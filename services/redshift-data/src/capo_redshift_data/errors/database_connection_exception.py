@@ -16,12 +16,6 @@ class DatabaseConnectionException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseConnectionException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatabaseConnectionException_:
     out: DatabaseConnectionException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

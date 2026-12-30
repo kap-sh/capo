@@ -20,14 +20,3 @@ class DeletePackageRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePackageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePackageRequest:
-    out: DeletePackageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("packageName") is not None:
-        out["package_name"] = data["packageName"]
-    else:
-        out["package_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -46,47 +46,6 @@ class ControlOperationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlOperationSummary) -> dict:
-    out: dict = {}
-    if "operation_type" in value:
-        import capo_controltower.types.control_operation_type
-
-        out["operationType"] = (
-            capo_controltower.types.control_operation_type.serialize_json(
-                value["operation_type"]
-            )
-        )
-    if "start_time" in value:
-        import capo_controltower._protocol.serialize
-
-        out["startTime"] = capo_controltower._protocol.serialize.fmt_date_time(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_controltower._protocol.serialize
-
-        out["endTime"] = capo_controltower._protocol.serialize.fmt_date_time(
-            value["end_time"]
-        )
-    if "status" in value:
-        import capo_controltower.types.control_operation_status
-
-        out["status"] = capo_controltower.types.control_operation_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "operation_identifier" in value:
-        out["operationIdentifier"] = value["operation_identifier"]
-    if "control_identifier" in value:
-        out["controlIdentifier"] = value["control_identifier"]
-    if "target_identifier" in value:
-        out["targetIdentifier"] = value["target_identifier"]
-    if "enabled_control_identifier" in value:
-        out["enabledControlIdentifier"] = value["enabled_control_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> ControlOperationSummary:
     out: ControlOperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("operationType") is not None:

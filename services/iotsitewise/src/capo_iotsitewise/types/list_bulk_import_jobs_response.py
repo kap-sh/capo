@@ -17,18 +17,6 @@ class ListBulkImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBulkImportJobsResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.job_summaries
-
-    out["jobSummaries"] = capo_iotsitewise.types.job_summaries.serialize_json(
-        value["job_summaries"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBulkImportJobsResponse:
     out: ListBulkImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobSummaries") is not None:

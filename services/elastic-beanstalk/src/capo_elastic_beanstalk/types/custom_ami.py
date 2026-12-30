@@ -21,18 +21,6 @@ class CustomAmi(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CustomAmi, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtualization_type" in value:
-        pairs.append(
-            (f"{key_prefix}VirtualizationType", str(value["virtualization_type"]))
-        )
-    if "image_id" in value:
-        pairs.append((f"{key_prefix}ImageId", str(value["image_id"])))
-
-
 def deserialize_query(el: Element) -> CustomAmi:
     out: CustomAmi = {}  # type: ignore[typeddict-item]
     child_virtualization_type = el.find("VirtualizationType")

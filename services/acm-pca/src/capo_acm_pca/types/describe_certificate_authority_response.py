@@ -16,19 +16,6 @@ class DescribeCertificateAuthorityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCertificateAuthorityResponse) -> dict:
-    out: dict = {}
-    if "certificate_authority" in value:
-        import capo_acm_pca.types.certificate_authority
-
-        out["CertificateAuthority"] = (
-            capo_acm_pca.types.certificate_authority.serialize_aws_json_1_1(
-                value["certificate_authority"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateAuthorityResponse:
     out: DescribeCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthority") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateAuthorityResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeCertificateAuthorityResponse) -> dict:
-    out: dict = {}
-    if "certificate_authority" in value:
-        import capo_acm_pca.types.certificate_authority
-
-        out["CertificateAuthority"] = (
-            capo_acm_pca.types.certificate_authority.serialize_cbor(
-                value["certificate_authority"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeCertificateAuthorityResponse:
     out: DescribeCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthority") is not None:

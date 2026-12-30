@@ -31,27 +31,6 @@ class CreateInboundConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInboundConnectorResponse) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    out["InboundConnectorId"] = value["inbound_connector_id"]
-    out["Arn"] = value["arn"]
-    out["TenantUrl"] = value["tenant_url"]
-    import capo_quicksight.types.inbound_connector_status
-
-    out["InboundConnectorStatus"] = (
-        capo_quicksight.types.inbound_connector_status.serialize_json(
-            value["inbound_connector_status"]
-        )
-    )
-    import capo_quicksight.types._prelude.timestamp
-
-    out["CreatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["created_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateInboundConnectorResponse:
     out: CreateInboundConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

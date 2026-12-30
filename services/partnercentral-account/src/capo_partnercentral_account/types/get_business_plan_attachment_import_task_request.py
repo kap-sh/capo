@@ -26,20 +26,3 @@ def serialize_aws_json_1_0(value: GetBusinessPlanAttachmentImportTaskRequest) ->
     out["PlanIdentifier"] = value["plan_identifier"]
     out["TaskId"] = value["task_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanAttachmentImportTaskRequest:
-    out: GetBusinessPlanAttachmentImportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("PlanIdentifier") is not None:
-        out["plan_identifier"] = data["PlanIdentifier"]
-    else:
-        out["plan_identifier"] = ""
-    if data.get("TaskId") is not None:
-        out["task_id"] = data["TaskId"]
-    else:
-        out["task_id"] = ""
-    return out

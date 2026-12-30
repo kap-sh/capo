@@ -11,19 +11,6 @@ ManagedThingSchemaListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedThingSchemaListDefinition) -> list:
-    import capo_iot_managed_integrations.types.managed_thing_schema_list_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iot_managed_integrations.types.managed_thing_schema_list_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ManagedThingSchemaListDefinition:
     import capo_iot_managed_integrations.types.managed_thing_schema_list_item
 

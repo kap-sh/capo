@@ -22,19 +22,6 @@ def serialize_json(value: IsolineAvoidanceAreaGeometryList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> IsolineAvoidanceAreaGeometryList:
-    import capo_geo_routes.types.isoline_avoidance_area_geometry
-
-    out: IsolineAvoidanceAreaGeometryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.isoline_avoidance_area_geometry.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: IsolineAvoidanceAreaGeometryList) -> list[Any]:
     import capo_geo_routes.types.isoline_avoidance_area_geometry
 

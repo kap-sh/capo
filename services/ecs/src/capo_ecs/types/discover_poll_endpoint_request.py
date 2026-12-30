@@ -23,12 +23,3 @@ def serialize_aws_json_1_1(value: DiscoverPollEndpointRequest) -> dict:
     if "cluster" in value:
         out["cluster"] = value["cluster"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DiscoverPollEndpointRequest:
-    out: DiscoverPollEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("containerInstance") is not None:
-        out["container_instance"] = data["containerInstance"]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    return out

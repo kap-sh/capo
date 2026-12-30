@@ -43,28 +43,3 @@ def serialize_json(value: ApplianceNetworkConfigurationForUpdate) -> dict:
             value["ntp_servers"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ApplianceNetworkConfigurationForUpdate:
-    out: ApplianceNetworkConfigurationForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    if data.get("SearchDomains") is not None:
-        import capo_backup_external.types.string_list
-
-        out["search_domains"] = capo_backup_external.types.string_list.deserialize_json(
-            data["SearchDomains"]
-        )
-    if data.get("DnsServers") is not None:
-        import capo_backup_external.types.string_list
-
-        out["dns_servers"] = capo_backup_external.types.string_list.deserialize_json(
-            data["DnsServers"]
-        )
-    if data.get("NtpServers") is not None:
-        import capo_backup_external.types.string_list
-
-        out["ntp_servers"] = capo_backup_external.types.string_list.deserialize_json(
-            data["NtpServers"]
-        )
-    return out

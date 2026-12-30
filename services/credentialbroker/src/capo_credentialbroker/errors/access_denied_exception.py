@@ -19,18 +19,6 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessDeniedException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "reason" in value:
-        import capo_credentialbroker.types.access_denied_reason
-
-        out["reason"] = capo_credentialbroker.types.access_denied_reason.serialize_json(
-            value["reason"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

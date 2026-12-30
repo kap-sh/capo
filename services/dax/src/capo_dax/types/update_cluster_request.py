@@ -51,30 +51,3 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateClusterRequest:
-    out: UpdateClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("PreferredMaintenanceWindow") is not None:
-        out["preferred_maintenance_window"] = data["PreferredMaintenanceWindow"]
-    if data.get("NotificationTopicArn") is not None:
-        out["notification_topic_arn"] = data["NotificationTopicArn"]
-    if data.get("NotificationTopicStatus") is not None:
-        out["notification_topic_status"] = data["NotificationTopicStatus"]
-    if data.get("ParameterGroupName") is not None:
-        out["parameter_group_name"] = data["ParameterGroupName"]
-    if data.get("SecurityGroupIds") is not None:
-        import capo_dax.types.security_group_identifier_list
-
-        out["security_group_ids"] = (
-            capo_dax.types.security_group_identifier_list.deserialize_aws_json_1_1(
-                data["SecurityGroupIds"]
-            )
-        )
-    return out

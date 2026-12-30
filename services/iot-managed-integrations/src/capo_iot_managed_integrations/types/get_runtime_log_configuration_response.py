@@ -21,21 +21,6 @@ class GetRuntimeLogConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRuntimeLogConfigurationResponse) -> dict:
-    out: dict = {}
-    if "managed_thing_id" in value:
-        out["ManagedThingId"] = value["managed_thing_id"]
-    if "runtime_log_configurations" in value:
-        import capo_iot_managed_integrations.types.runtime_log_configurations
-
-        out["RuntimeLogConfigurations"] = (
-            capo_iot_managed_integrations.types.runtime_log_configurations.serialize_json(
-                value["runtime_log_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRuntimeLogConfigurationResponse:
     out: GetRuntimeLogConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedThingId") is not None:

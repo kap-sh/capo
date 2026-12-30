@@ -75,45 +75,6 @@ def serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AdvancedSecurityOptionsInput:
-    out: AdvancedSecurityOptionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("InternalUserDatabaseEnabled") is not None:
-        out["internal_user_database_enabled"] = data["InternalUserDatabaseEnabled"]
-    if data.get("MasterUserOptions") is not None:
-        import capo_opensearch.types.master_user_options
-
-        out["master_user_options"] = (
-            capo_opensearch.types.master_user_options.deserialize_json(
-                data["MasterUserOptions"]
-            )
-        )
-    if data.get("SAMLOptions") is not None:
-        import capo_opensearch.types.saml_options_input
-
-        out["saml_options"] = capo_opensearch.types.saml_options_input.deserialize_json(
-            data["SAMLOptions"]
-        )
-    if data.get("JWTOptions") is not None:
-        import capo_opensearch.types.jwt_options_input
-
-        out["jwt_options"] = capo_opensearch.types.jwt_options_input.deserialize_json(
-            data["JWTOptions"]
-        )
-    if data.get("IAMFederationOptions") is not None:
-        import capo_opensearch.types.iam_federation_options_input
-
-        out["iam_federation_options"] = (
-            capo_opensearch.types.iam_federation_options_input.deserialize_json(
-                data["IAMFederationOptions"]
-            )
-        )
-    if data.get("AnonymousAuthEnabled") is not None:
-        out["anonymous_auth_enabled"] = data["AnonymousAuthEnabled"]
-    return out
-
-
 def redact_sensitive(value: AdvancedSecurityOptionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_options" in value:

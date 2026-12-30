@@ -35,27 +35,6 @@ def serialize_aws_json_1_1(value: UpdateDomainNameserversRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateDomainNameserversRequest:
-    out: UpdateDomainNameserversRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("FIAuthKey") is not None:
-        out["fi_auth_key"] = data["FIAuthKey"]
-    if data.get("Nameservers") is not None:
-        import capo_route_53_domains.types.nameserver_list
-
-        out["nameservers"] = (
-            capo_route_53_domains.types.nameserver_list.deserialize_aws_json_1_1(
-                data["Nameservers"]
-            )
-        )
-    else:
-        out["nameservers"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateDomainNameserversRequest) -> dict:
     out: dict = {}
@@ -67,27 +46,6 @@ def serialize_cbor(value: UpdateDomainNameserversRequest) -> dict:
     out["Nameservers"] = capo_route_53_domains.types.nameserver_list.serialize_cbor(
         value["nameservers"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateDomainNameserversRequest:
-    out: UpdateDomainNameserversRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("FIAuthKey") is not None:
-        out["fi_auth_key"] = data["FIAuthKey"]
-    if data.get("Nameservers") is not None:
-        import capo_route_53_domains.types.nameserver_list
-
-        out["nameservers"] = (
-            capo_route_53_domains.types.nameserver_list.deserialize_cbor(
-                data["Nameservers"]
-            )
-        )
-    else:
-        out["nameservers"] = []
     return out
 
 

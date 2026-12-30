@@ -19,19 +19,6 @@ class DetectPHIResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectPHIResponse) -> dict:
-    out: dict = {}
-    import capo_comprehendmedical.types.entity_list
-
-    out["Entities"] = capo_comprehendmedical.types.entity_list.serialize_aws_json_1_1(
-        value["entities"]
-    )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    out["ModelVersion"] = value["model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectPHIResponse:
     out: DetectPHIResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
@@ -54,19 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> DetectPHIResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectPHIResponse) -> dict:
-    out: dict = {}
-    import capo_comprehendmedical.types.entity_list
-
-    out["Entities"] = capo_comprehendmedical.types.entity_list.serialize_cbor(
-        value["entities"]
-    )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    out["ModelVersion"] = value["model_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DetectPHIResponse:
     out: DetectPHIResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:

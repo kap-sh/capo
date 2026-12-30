@@ -48,26 +48,3 @@ def serialize_aws_json_1_1(value: UpdateGatewayInformationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGatewayInformationInput:
-    out: UpdateGatewayInformationInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("GatewayName") is not None:
-        out["gateway_name"] = data["GatewayName"]
-    if data.get("GatewayTimezone") is not None:
-        out["gateway_timezone"] = data["GatewayTimezone"]
-    if data.get("CloudWatchLogGroupARN") is not None:
-        out["cloud_watch_log_group_arn"] = data["CloudWatchLogGroupARN"]
-    if data.get("GatewayCapacity") is not None:
-        import capo_storage_gateway.types.gateway_capacity
-
-        out["gateway_capacity"] = (
-            capo_storage_gateway.types.gateway_capacity.deserialize_aws_json_1_1(
-                data["GatewayCapacity"]
-            )
-        )
-    return out

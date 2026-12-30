@@ -16,16 +16,6 @@ class DescribeHostKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHostKeyResponse) -> dict:
-    out: dict = {}
-    import capo_transfer.types.described_host_key
-
-    out["HostKey"] = capo_transfer.types.described_host_key.serialize_aws_json_1_1(
-        value["host_key"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeHostKeyResponse:
     out: DescribeHostKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("HostKey") is not None:

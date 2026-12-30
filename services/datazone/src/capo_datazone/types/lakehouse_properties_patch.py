@@ -14,10 +14,3 @@ def serialize_json(value: LakehousePropertiesPatch) -> dict:
     if "glue_lineage_sync_enabled" in value:
         out["glueLineageSyncEnabled"] = value["glue_lineage_sync_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> LakehousePropertiesPatch:
-    out: LakehousePropertiesPatch = {}  # type: ignore[typeddict-item]
-    if data.get("glueLineageSyncEnabled") is not None:
-        out["glue_lineage_sync_enabled"] = data["glueLineageSyncEnabled"]
-    return out

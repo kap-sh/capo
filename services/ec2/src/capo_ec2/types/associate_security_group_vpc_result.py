@@ -18,18 +18,6 @@ class AssociateSecurityGroupVpcResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AssociateSecurityGroupVpcResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_ec2.types.security_group_vpc_association_state
-
-        capo_ec2.types.security_group_vpc_association_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AssociateSecurityGroupVpcResult:
     out: AssociateSecurityGroupVpcResult = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")

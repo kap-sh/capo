@@ -16,21 +16,6 @@ class GetAssociationForServiceQuotaTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetAssociationForServiceQuotaTemplateResponse,
-) -> dict:
-    out: dict = {}
-    if "service_quota_template_association_status" in value:
-        import capo_service_quotas.types.service_quota_template_association_status
-
-        out["ServiceQuotaTemplateAssociationStatus"] = (
-            capo_service_quotas.types.service_quota_template_association_status.serialize_aws_json_1_1(
-                value["service_quota_template_association_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetAssociationForServiceQuotaTemplateResponse:

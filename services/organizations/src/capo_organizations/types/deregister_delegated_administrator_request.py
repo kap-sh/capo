@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeregisterDelegatedAdministratorRequest) -> di
     out["AccountId"] = value["account_id"]
     out["ServicePrincipal"] = value["service_principal"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeregisterDelegatedAdministratorRequest:
-    out: DeregisterDelegatedAdministratorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("ServicePrincipal") is not None:
-        out["service_principal"] = data["ServicePrincipal"]
-    else:
-        out["service_principal"] = ""
-    return out

@@ -27,16 +27,3 @@ def serialize_json(value: EntitlementFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EntitlementFilter:
-    out: EntitlementFilter = {}  # type: ignore[typeddict-item]
-    if data.get("principalRole") is not None:
-        import capo_account_access.types.principal_role_entitlement_filter
-
-        out["principal_role"] = (
-            capo_account_access.types.principal_role_entitlement_filter.deserialize_json(
-                data["principalRole"]
-            )
-        )
-    return out

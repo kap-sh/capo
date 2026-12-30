@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_chime_sdk_meetings.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_chime_sdk_meetings.types.attendee_capabilities
     import capo_chime_sdk_meetings.types.attendee_ids_list
@@ -42,35 +40,4 @@ def serialize_json(value: BatchUpdateAttendeeCapabilitiesExceptRequest) -> dict:
             value["capabilities"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateAttendeeCapabilitiesExceptRequest:
-    out: BatchUpdateAttendeeCapabilitiesExceptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MeetingId") is not None:
-        out["meeting_id"] = data["MeetingId"]
-    else:
-        out["meeting_id"] = ""
-    if data.get("ExcludedAttendeeIds") is not None:
-        import capo_chime_sdk_meetings.types.attendee_ids_list
-
-        out["excluded_attendee_ids"] = (
-            capo_chime_sdk_meetings.types.attendee_ids_list.deserialize_json(
-                data["ExcludedAttendeeIds"]
-            )
-        )
-    else:
-        out["excluded_attendee_ids"] = []
-    if data.get("Capabilities") is not None:
-        import capo_chime_sdk_meetings.types.attendee_capabilities
-
-        out["capabilities"] = (
-            capo_chime_sdk_meetings.types.attendee_capabilities.deserialize_json(
-                data["Capabilities"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "BatchUpdateAttendeeCapabilitiesExceptRequest.capabilities required"
-        )
     return out

@@ -20,21 +20,6 @@ class ValidationExceptionField(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationExceptionField) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Message"] = value["message"]
-    if "code" in value:
-        import capo_partnercentral_benefits.types.validation_exception_error_code
-
-        out["Code"] = (
-            capo_partnercentral_benefits.types.validation_exception_error_code.serialize_aws_json_1_0(
-                value["code"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ValidationExceptionField:
     out: ValidationExceptionField = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

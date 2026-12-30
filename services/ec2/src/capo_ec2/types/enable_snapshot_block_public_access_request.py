@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.snapshot_block_public_access_state
@@ -35,20 +33,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> EnableSnapshotBlockPublicAccessRequest:
-    out: EnableSnapshotBlockPublicAccessRequest = {}  # type: ignore[typeddict-item]
-    child_state = el.find("State")
-    if child_state is not None:
-        import capo_ec2.types.snapshot_block_public_access_state
-
-        out["state"] = (
-            capo_ec2.types.snapshot_block_public_access_state.deserialize_ec2_query(
-                child_state
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

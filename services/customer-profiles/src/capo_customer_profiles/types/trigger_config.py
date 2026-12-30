@@ -35,30 +35,3 @@ def serialize_json(value: TriggerConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TriggerConfig:
-    out: TriggerConfig = {}  # type: ignore[typeddict-item]
-    if data.get("TriggerType") is not None:
-        import capo_customer_profiles.types.trigger_type
-
-        out["trigger_type"] = (
-            capo_customer_profiles.types.trigger_type.deserialize_json(
-                data["TriggerType"]
-            )
-        )
-    else:
-        import typing
-
-        out["trigger_type"] = typing.cast(
-            "capo_customer_profiles.types.trigger_type.TriggerType", ""
-        )
-    if data.get("TriggerProperties") is not None:
-        import capo_customer_profiles.types.trigger_properties
-
-        out["trigger_properties"] = (
-            capo_customer_profiles.types.trigger_properties.deserialize_json(
-                data["TriggerProperties"]
-            )
-        )
-    return out

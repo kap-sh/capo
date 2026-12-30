@@ -20,25 +20,6 @@ class MetricDataResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDataResult) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "timestamps" in value:
-        import capo_sesv2.types.timestamp_list
-
-        out["Timestamps"] = capo_sesv2.types.timestamp_list.serialize_json(
-            value["timestamps"]
-        )
-    if "values" in value:
-        import capo_sesv2.types.metric_value_list
-
-        out["Values"] = capo_sesv2.types.metric_value_list.serialize_json(
-            value["values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetricDataResult:
     out: MetricDataResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -11,19 +11,6 @@ WorkspaceInstanceErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkspaceInstanceErrors) -> list:
-    import capo_workspaces_instances.types.workspace_instance_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces_instances.types.workspace_instance_error.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> WorkspaceInstanceErrors:
     import capo_workspaces_instances.types.workspace_instance_error
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> WorkspaceInstanceErrors:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceInstanceErrors) -> list:
-    import capo_workspaces_instances.types.workspace_instance_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces_instances.types.workspace_instance_error.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> WorkspaceInstanceErrors:
     import capo_workspaces_instances.types.workspace_instance_error
 

@@ -19,15 +19,6 @@ class NotifyWhenUploadedOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotifyWhenUploadedOutput) -> dict:
-    out: dict = {}
-    if "file_share_arn" in value:
-        out["FileShareARN"] = value["file_share_arn"]
-    if "notification_id" in value:
-        out["NotificationId"] = value["notification_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NotifyWhenUploadedOutput:
     out: NotifyWhenUploadedOutput = {}  # type: ignore[typeddict-item]
     if data.get("FileShareARN") is not None:

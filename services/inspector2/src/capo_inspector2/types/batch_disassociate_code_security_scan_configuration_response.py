@@ -21,29 +21,6 @@ class BatchDisassociateCodeSecurityScanConfigurationResponse(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: BatchDisassociateCodeSecurityScanConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "failed_associations" in value:
-        import capo_inspector2.types.failed_association_result_list
-
-        out["failedAssociations"] = (
-            capo_inspector2.types.failed_association_result_list.serialize_json(
-                value["failed_associations"]
-            )
-        )
-    if "successful_associations" in value:
-        import capo_inspector2.types.successful_association_result_list
-
-        out["successfulAssociations"] = (
-            capo_inspector2.types.successful_association_result_list.serialize_json(
-                value["successful_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> BatchDisassociateCodeSecurityScanConfigurationResponse:

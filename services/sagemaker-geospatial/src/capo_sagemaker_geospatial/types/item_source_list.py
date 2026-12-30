@@ -11,15 +11,6 @@ ItemSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemSourceList) -> list:
-    import capo_sagemaker_geospatial.types.item_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_sagemaker_geospatial.types.item_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ItemSourceList:
     import capo_sagemaker_geospatial.types.item_source
 

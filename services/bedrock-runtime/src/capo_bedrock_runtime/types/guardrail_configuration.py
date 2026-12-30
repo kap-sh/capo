@@ -32,24 +32,3 @@ def serialize_json(value: GuardrailConfiguration) -> dict:
         value.get("trace", "disabled")
     )
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailConfiguration:
-    out: GuardrailConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("guardrailIdentifier") is not None:
-        out["guardrail_identifier"] = data["guardrailIdentifier"]
-    else:
-        out["guardrail_identifier"] = ""
-    if data.get("guardrailVersion") is not None:
-        out["guardrail_version"] = data["guardrailVersion"]
-    else:
-        out["guardrail_version"] = ""
-    if data.get("trace") is not None:
-        import capo_bedrock_runtime.types.guardrail_trace
-
-        out["trace"] = capo_bedrock_runtime.types.guardrail_trace.deserialize_json(
-            data["trace"]
-        )
-    else:
-        out["trace"] = "disabled"
-    return out

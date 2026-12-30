@@ -42,46 +42,6 @@ class ManagedServicesAttestationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedServicesAttestationDetails) -> dict:
-    out: dict = {}
-    out["legalEntityName"] = value["legal_entity_name"]
-    out["relationshipIdentifier"] = value["relationship_identifier"]
-    out["programManagementAccountIdentifier"] = value[
-        "program_management_account_identifier"
-    ]
-    if "member_account_ids" in value:
-        import capo_partnercentral_channel.types.member_account_id_list
-
-        out["memberAccountIds"] = (
-            capo_partnercentral_channel.types.member_account_id_list.serialize_aws_json_1_0(
-                value["member_account_ids"]
-            )
-        )
-    import capo_partnercentral_channel.types.date_time
-
-    out["endDate"] = capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-        value["end_date"]
-    )
-    import capo_partnercentral_channel.types.managed_services_supported_service_list
-
-    out["supportedServices"] = (
-        capo_partnercentral_channel.types.managed_services_supported_service_list.serialize_aws_json_1_0(
-            value["supported_services"]
-        )
-    )
-    out["signatoryName"] = value["signatory_name"]
-    out["signatoryEmail"] = value["signatory_email"]
-    if "legal_entity_address" in value:
-        import capo_partnercentral_channel.types.address
-
-        out["legalEntityAddress"] = (
-            capo_partnercentral_channel.types.address.serialize_aws_json_1_0(
-                value["legal_entity_address"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationDetails:
     out: ManagedServicesAttestationDetails = {}  # type: ignore[typeddict-item]
     if data.get("legalEntityName") is not None:

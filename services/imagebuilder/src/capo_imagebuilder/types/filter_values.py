@@ -11,7 +11,3 @@ FilterValues: TypeAlias = list["capo_imagebuilder.types.filter_value.FilterValue
 # --- restJson1 ser/de ---
 def serialize_json(value: FilterValues) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> FilterValues:
-    return [item for item in data if item is not None]

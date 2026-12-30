@@ -16,14 +16,6 @@ class AppBundle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppBundle) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    if "customer_managed_key_arn" in value:
-        out["customerManagedKeyArn"] = value["customer_managed_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppBundle:
     out: AppBundle = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

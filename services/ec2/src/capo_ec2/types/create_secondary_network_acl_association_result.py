@@ -21,24 +21,6 @@ class CreateSecondaryNetworkAclAssociationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateSecondaryNetworkAclAssociationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "secondary_network_acl_association" in value:
-        import capo_ec2.types.secondary_network_acl_association
-
-        capo_ec2.types.secondary_network_acl_association.serialize_ec2_query(
-            value["secondary_network_acl_association"],
-            pairs,
-            f"{key_prefix}SecondaryNetworkAclAssociation",
-        )
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> CreateSecondaryNetworkAclAssociationResult:
     out: CreateSecondaryNetworkAclAssociationResult = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl_association = el.find("secondaryNetworkAclAssociation")

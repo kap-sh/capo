@@ -16,13 +16,6 @@ class ExpiredTokenException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpiredTokenException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpiredTokenException_:
     out: ExpiredTokenException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

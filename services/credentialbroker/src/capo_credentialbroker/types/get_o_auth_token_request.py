@@ -79,57 +79,6 @@ def serialize_json(value: GetOAuthTokenRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetOAuthTokenRequest:
-    out: GetOAuthTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("credentialProviderArn") is not None:
-        out["credential_provider_arn"] = data["credentialProviderArn"]
-    else:
-        out["credential_provider_arn"] = ""
-    if data.get("grantType") is not None:
-        import capo_credentialbroker.types.grant_type
-
-        out["grant_type"] = capo_credentialbroker.types.grant_type.deserialize_json(
-            data["grantType"]
-        )
-    else:
-        import typing
-
-        out["grant_type"] = typing.cast(
-            "capo_credentialbroker.types.grant_type.GrantType", ""
-        )
-    if data.get("scopes") is not None:
-        import capo_credentialbroker.types.scopes
-
-        out["scopes"] = capo_credentialbroker.types.scopes.deserialize_json(
-            data["scopes"]
-        )
-    if data.get("resources") is not None:
-        import capo_credentialbroker.types.resources
-
-        out["resources"] = capo_credentialbroker.types.resources.deserialize_json(
-            data["resources"]
-        )
-    if data.get("audiences") is not None:
-        import capo_credentialbroker.types.audiences
-
-        out["audiences"] = capo_credentialbroker.types.audiences.deserialize_json(
-            data["audiences"]
-        )
-    if data.get("customParameters") is not None:
-        import capo_credentialbroker.types.custom_parameters
-
-        out["custom_parameters"] = (
-            capo_credentialbroker.types.custom_parameters.deserialize_json(
-                data["customParameters"]
-            )
-        )
-    if data.get("forceAuthentication") is not None:
-        out["force_authentication"] = data["forceAuthentication"]
-    if data.get("sessionUri") is not None:
-        out["session_uri"] = data["sessionUri"]
-    return out
-
-
 def redact_sensitive(value: GetOAuthTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_parameters" in value:

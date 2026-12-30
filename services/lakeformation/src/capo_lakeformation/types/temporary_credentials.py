@@ -31,25 +31,6 @@ class TemporaryCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemporaryCredentials) -> dict:
-    out: dict = {}
-    if "access_key_id" in value:
-        out["AccessKeyId"] = value["access_key_id"]
-    if "secret_access_key" in value:
-        out["SecretAccessKey"] = value["secret_access_key"]
-    if "session_token" in value:
-        out["SessionToken"] = value["session_token"]
-    if "expiration" in value:
-        import capo_lakeformation.types.expiration_timestamp
-
-        out["Expiration"] = (
-            capo_lakeformation.types.expiration_timestamp.serialize_json(
-                value["expiration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TemporaryCredentials:
     out: TemporaryCredentials = {}  # type: ignore[typeddict-item]
     if data.get("AccessKeyId") is not None:

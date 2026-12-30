@@ -11,15 +11,6 @@ ClusterInformationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterInformationList) -> list:
-    import capo_inspector2.types.cluster_information
-
-    out: list = []
-    for item in value:
-        out.append(capo_inspector2.types.cluster_information.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ClusterInformationList:
     import capo_inspector2.types.cluster_information
 

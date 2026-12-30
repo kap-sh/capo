@@ -14,12 +14,6 @@ class CreateModelInvocationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateModelInvocationJobResponse) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateModelInvocationJobResponse:
     out: CreateModelInvocationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

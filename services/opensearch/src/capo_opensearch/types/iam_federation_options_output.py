@@ -24,17 +24,6 @@ class IAMFederationOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IAMFederationOptionsOutput) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "subject_key" in value:
-        out["SubjectKey"] = value["subject_key"]
-    if "roles_key" in value:
-        out["RolesKey"] = value["roles_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> IAMFederationOptionsOutput:
     out: IAMFederationOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:

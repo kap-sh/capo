@@ -28,43 +28,6 @@ class Achievability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Achievability) -> dict:
-    out: dict = {}
-    if "availability_slo" in value:
-        import capo_resiliencehubv2.types.achievability_status
-
-        out["availabilitySlo"] = (
-            capo_resiliencehubv2.types.achievability_status.serialize_json(
-                value["availability_slo"]
-            )
-        )
-    if "multi_az_rto_rpo" in value:
-        import capo_resiliencehubv2.types.achievability_status
-
-        out["multiAzRtoRpo"] = (
-            capo_resiliencehubv2.types.achievability_status.serialize_json(
-                value["multi_az_rto_rpo"]
-            )
-        )
-    if "multi_region_rto_rpo" in value:
-        import capo_resiliencehubv2.types.achievability_status
-
-        out["multiRegionRtoRpo"] = (
-            capo_resiliencehubv2.types.achievability_status.serialize_json(
-                value["multi_region_rto_rpo"]
-            )
-        )
-    if "data_recovery_time_between_backups" in value:
-        import capo_resiliencehubv2.types.achievability_status
-
-        out["dataRecoveryTimeBetweenBackups"] = (
-            capo_resiliencehubv2.types.achievability_status.serialize_json(
-                value["data_recovery_time_between_backups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Achievability:
     out: Achievability = {}  # type: ignore[typeddict-item]
     if data.get("availabilitySlo") is not None:

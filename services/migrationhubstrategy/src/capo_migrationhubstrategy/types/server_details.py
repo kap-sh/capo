@@ -11,15 +11,6 @@ ServerDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerDetails) -> list:
-    import capo_migrationhubstrategy.types.server_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_migrationhubstrategy.types.server_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ServerDetails:
     import capo_migrationhubstrategy.types.server_detail
 

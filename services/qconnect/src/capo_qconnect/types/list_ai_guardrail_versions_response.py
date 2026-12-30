@@ -17,20 +17,6 @@ class ListAIGuardrailVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAIGuardrailVersionsResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.ai_guardrail_version_summaries_list
-
-    out["aiGuardrailVersionSummaries"] = (
-        capo_qconnect.types.ai_guardrail_version_summaries_list.serialize_json(
-            value["ai_guardrail_version_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAIGuardrailVersionsResponse:
     out: ListAIGuardrailVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiGuardrailVersionSummaries") is not None:

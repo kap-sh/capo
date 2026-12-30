@@ -46,45 +46,6 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentSummary) -> dict:
-    out: dict = {}
-    if "assessment_arn" in value:
-        out["AssessmentArn"] = value["assessment_arn"]
-    if "assessment_id" in value:
-        out["AssessmentId"] = value["assessment_id"]
-    if "framework_id" in value:
-        out["FrameworkId"] = value["framework_id"]
-    if "assessment_target_summary" in value:
-        import capo_marketplace_catalog.types.assessment_target_summary
-
-        out["AssessmentTargetSummary"] = (
-            capo_marketplace_catalog.types.assessment_target_summary.serialize_json(
-                value["assessment_target_summary"]
-            )
-        )
-    if "framework_summary" in value:
-        import capo_marketplace_catalog.types.framework_summary
-
-        out["FrameworkSummary"] = (
-            capo_marketplace_catalog.types.framework_summary.serialize_json(
-                value["framework_summary"]
-            )
-        )
-    if "assessment_result" in value:
-        import capo_marketplace_catalog.types.assessment_result
-
-        out["AssessmentResult"] = (
-            capo_marketplace_catalog.types.assessment_result.serialize_json(
-                value["assessment_result"]
-            )
-        )
-    if "created_at" in value:
-        out["CreatedAt"] = value["created_at"]
-    if "expires_at" in value:
-        out["ExpiresAt"] = value["expires_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentArn") is not None:

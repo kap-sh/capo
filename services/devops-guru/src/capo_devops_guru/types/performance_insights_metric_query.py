@@ -26,29 +26,6 @@ class PerformanceInsightsMetricQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceInsightsMetricQuery) -> dict:
-    out: dict = {}
-    if "metric" in value:
-        out["Metric"] = value["metric"]
-    if "group_by" in value:
-        import capo_devops_guru.types.performance_insights_metric_dimension_group
-
-        out["GroupBy"] = (
-            capo_devops_guru.types.performance_insights_metric_dimension_group.serialize_json(
-                value["group_by"]
-            )
-        )
-    if "filter" in value:
-        import capo_devops_guru.types.performance_insights_metric_filter_map
-
-        out["Filter"] = (
-            capo_devops_guru.types.performance_insights_metric_filter_map.serialize_json(
-                value["filter"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PerformanceInsightsMetricQuery:
     out: PerformanceInsightsMetricQuery = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:

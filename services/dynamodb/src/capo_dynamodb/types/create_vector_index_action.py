@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_dynamodb.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_dynamodb.types.index_name
     import capo_dynamodb.types.positive_long_object
@@ -64,57 +62,4 @@ def serialize_aws_json_1_0(value: CreateVectorIndexAction) -> dict:
             value["distance_function"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateVectorIndexAction:
-    out: CreateVectorIndexAction = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("VectorAttribute") is not None:
-        import capo_dynamodb.types.vector_attribute_definition
-
-        out["vector_attribute"] = (
-            capo_dynamodb.types.vector_attribute_definition.deserialize_aws_json_1_0(
-                data["VectorAttribute"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateVectorIndexAction.vector_attribute required")
-    if data.get("SearchSchema") is not None:
-        import capo_dynamodb.types.search_schema
-
-        out["search_schema"] = (
-            capo_dynamodb.types.search_schema.deserialize_aws_json_1_0(
-                data["SearchSchema"]
-            )
-        )
-    if data.get("Projection") is not None:
-        import capo_dynamodb.types.projection
-
-        out["projection"] = capo_dynamodb.types.projection.deserialize_aws_json_1_0(
-            data["Projection"]
-        )
-    else:
-        raise DeserializationError("CreateVectorIndexAction.projection required")
-    if data.get("Dimensions") is not None:
-        out["dimensions"] = data["Dimensions"]
-    else:
-        out["dimensions"] = 0
-    if data.get("DistanceFunction") is not None:
-        import capo_dynamodb.types.vector_distance_function
-
-        out["distance_function"] = (
-            capo_dynamodb.types.vector_distance_function.deserialize_aws_json_1_0(
-                data["DistanceFunction"]
-            )
-        )
-    else:
-        import typing
-
-        out["distance_function"] = typing.cast(
-            "capo_dynamodb.types.vector_distance_function.VectorDistanceFunction", ""
-        )
     return out

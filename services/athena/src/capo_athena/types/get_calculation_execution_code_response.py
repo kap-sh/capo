@@ -14,13 +14,6 @@ class GetCalculationExecutionCodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCalculationExecutionCodeResponse) -> dict:
-    out: dict = {}
-    if "code_block" in value:
-        out["CodeBlock"] = value["code_block"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCalculationExecutionCodeResponse:
     out: GetCalculationExecutionCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeBlock") is not None:

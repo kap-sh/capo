@@ -18,14 +18,5 @@ def serialize_json(input_to_serialize: ExchangeParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExchangeParameters:
-    out: ExchangeParameters = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out
-
-
 def redact_sensitive(value: ExchangeParameters) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

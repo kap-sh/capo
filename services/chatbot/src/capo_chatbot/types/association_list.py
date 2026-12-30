@@ -11,15 +11,6 @@ AssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationList) -> list:
-    import capo_chatbot.types.association_listing
-
-    out: list = []
-    for item in value:
-        out.append(capo_chatbot.types.association_listing.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AssociationList:
     import capo_chatbot.types.association_listing
 

@@ -24,23 +24,6 @@ class RecommendationSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationSet) -> dict:
-    out: dict = {}
-    if "transformation_tool" in value:
-        import capo_migrationhubstrategy.types.transformation_tool
-
-        out["transformationTool"] = (
-            capo_migrationhubstrategy.types.transformation_tool.serialize_json(
-                value["transformation_tool"]
-            )
-        )
-    if "target_destination" in value:
-        out["targetDestination"] = value["target_destination"]
-    if "strategy" in value:
-        out["strategy"] = value["strategy"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationSet:
     out: RecommendationSet = {}  # type: ignore[typeddict-item]
     if data.get("transformationTool") is not None:

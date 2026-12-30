@@ -17,10 +17,3 @@ class GetCostEstimationRequest(TypedDict, closed=True):
 def serialize_json(value: GetCostEstimationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCostEstimationRequest:
-    out: GetCostEstimationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

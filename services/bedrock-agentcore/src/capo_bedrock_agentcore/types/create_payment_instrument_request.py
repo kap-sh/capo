@@ -63,46 +63,6 @@ def serialize_json(value: CreatePaymentInstrumentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePaymentInstrumentRequest:
-    out: CreatePaymentInstrumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerArn") is not None:
-        out["payment_manager_arn"] = data["paymentManagerArn"]
-    else:
-        out["payment_manager_arn"] = ""
-    if data.get("paymentConnectorId") is not None:
-        out["payment_connector_id"] = data["paymentConnectorId"]
-    else:
-        out["payment_connector_id"] = ""
-    if data.get("paymentInstrumentType") is not None:
-        import capo_bedrock_agentcore.types.payment_instrument_type
-
-        out["payment_instrument_type"] = (
-            capo_bedrock_agentcore.types.payment_instrument_type.deserialize_json(
-                data["paymentInstrumentType"]
-            )
-        )
-    else:
-        import typing
-
-        out["payment_instrument_type"] = typing.cast(
-            "capo_bedrock_agentcore.types.payment_instrument_type.PaymentInstrumentType",
-            "",
-        )
-    if data.get("paymentInstrumentDetails") is not None:
-        import capo_bedrock_agentcore.types.payment_instrument_details
-
-        out["payment_instrument_details"] = (
-            capo_bedrock_agentcore.types.payment_instrument_details.deserialize_json(
-                data["paymentInstrumentDetails"]
-            )
-        )
-    else:
-        out["payment_instrument_details"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreatePaymentInstrumentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payment_instrument_details" in value:

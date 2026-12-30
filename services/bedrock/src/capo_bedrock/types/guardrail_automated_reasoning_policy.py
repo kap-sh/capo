@@ -19,28 +19,6 @@ class GuardrailAutomatedReasoningPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningPolicy) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_arn_list
-
-    out["policies"] = (
-        capo_bedrock.types.automated_reasoning_policy_arn_list.serialize_json(
-            value["policies"]
-        )
-    )
-    if "confidence_threshold" in value:
-        out["confidenceThreshold"] = (
-            "NaN"
-            if value["confidence_threshold"] != value["confidence_threshold"]
-            else "Infinity"
-            if value["confidence_threshold"] == float("inf")
-            else "-Infinity"
-            if value["confidence_threshold"] == float("-inf")
-            else value["confidence_threshold"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailAutomatedReasoningPolicy:
     out: GuardrailAutomatedReasoningPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:

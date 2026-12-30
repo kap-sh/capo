@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
 
@@ -59,57 +58,6 @@ PaymentProviderConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentProviderConfigurationOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PaymentProviderConfigurationOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "coinbaseCdpConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_output
-
-        return {
-            "coinbaseCdpConfiguration": capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_output.serialize_json(
-                value["coinbaseCdpConfiguration"]
-            )
-        }
-    elif "stripePrivyConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.stripe_privy_configuration_output
-
-        return {
-            "stripePrivyConfiguration": capo_bedrock_agentcore_control.types.stripe_privy_configuration_output.serialize_json(
-                value["stripePrivyConfiguration"]
-            )
-        }
-    elif "stripeConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.stripe_configuration_output
-
-        return {
-            "stripeConfiguration": capo_bedrock_agentcore_control.types.stripe_configuration_output.serialize_json(
-                value["stripeConfiguration"]
-            )
-        }
-    elif "payPalConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.pay_pal_configuration_output
-
-        return {
-            "payPalConfiguration": capo_bedrock_agentcore_control.types.pay_pal_configuration_output.serialize_json(
-                value["payPalConfiguration"]
-            )
-        }
-    elif "amazonPayConfiguration" in value:
-        import capo_bedrock_agentcore_control.types.amazon_pay_configuration_output
-
-        return {
-            "amazonPayConfiguration": capo_bedrock_agentcore_control.types.amazon_pay_configuration_output.serialize_json(
-                value["amazonPayConfiguration"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "PaymentProviderConfigurationOutput: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> PaymentProviderConfigurationOutput:
     if data.get("coinbaseCdpConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_output

@@ -41,22 +41,3 @@ def serialize_json(value: CreateBuyerApprovalUrlRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateBuyerApprovalUrlRequest:
-    out: CreateBuyerApprovalUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerArn") is not None:
-        out["payment_manager_arn"] = data["paymentManagerArn"]
-    else:
-        out["payment_manager_arn"] = ""
-    if data.get("paymentIntentId") is not None:
-        out["payment_intent_id"] = data["paymentIntentId"]
-    else:
-        out["payment_intent_id"] = ""
-    if data.get("parentOrigin") is not None:
-        out["parent_origin"] = data["parentOrigin"]
-    else:
-        out["parent_origin"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

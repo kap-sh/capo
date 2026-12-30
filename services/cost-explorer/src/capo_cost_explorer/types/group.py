@@ -17,23 +17,6 @@ class Group(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Group) -> dict:
-    out: dict = {}
-    if "keys" in value:
-        import capo_cost_explorer.types.keys
-
-        out["Keys"] = capo_cost_explorer.types.keys.serialize_aws_json_1_1(
-            value["keys"]
-        )
-    if "metrics" in value:
-        import capo_cost_explorer.types.metrics
-
-        out["Metrics"] = capo_cost_explorer.types.metrics.serialize_aws_json_1_1(
-            value["metrics"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:

@@ -50,59 +50,6 @@ class CreateKxVolumeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxVolumeResponse) -> dict:
-    out: dict = {}
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "volume_name" in value:
-        out["volumeName"] = value["volume_name"]
-    if "volume_type" in value:
-        import capo_finspace.types.kx_volume_type
-
-        out["volumeType"] = capo_finspace.types.kx_volume_type.serialize_json(
-            value["volume_type"]
-        )
-    if "volume_arn" in value:
-        out["volumeArn"] = value["volume_arn"]
-    if "nas1_configuration" in value:
-        import capo_finspace.types.kx_nas1_configuration
-
-        out["nas1Configuration"] = (
-            capo_finspace.types.kx_nas1_configuration.serialize_json(
-                value["nas1_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_finspace.types.kx_volume_status
-
-        out["status"] = capo_finspace.types.kx_volume_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "az_mode" in value:
-        import capo_finspace.types.kx_az_mode
-
-        out["azMode"] = capo_finspace.types.kx_az_mode.serialize_json(value["az_mode"])
-    if "description" in value:
-        out["description"] = value["description"]
-    if "availability_zone_ids" in value:
-        import capo_finspace.types.availability_zone_ids
-
-        out["availabilityZoneIds"] = (
-            capo_finspace.types.availability_zone_ids.serialize_json(
-                value["availability_zone_ids"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateKxVolumeResponse:
     out: CreateKxVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

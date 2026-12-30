@@ -38,32 +38,3 @@ def serialize_cbor(value: GetTaskInput) -> dict:
     out["controlId"] = value["control_id"]
     out["taskId"] = value["task_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetTaskInput:
-    out: GetTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    if data.get("framework") is not None:
-        out["framework"] = data["framework"]
-    else:
-        out["framework"] = ""
-    if data.get("frameworkVersion") is not None:
-        out["framework_version"] = data["frameworkVersion"]
-    else:
-        out["framework_version"] = ""
-    if data.get("controlId") is not None:
-        out["control_id"] = data["controlId"]
-    else:
-        out["control_id"] = ""
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    else:
-        out["task_id"] = ""
-    return out

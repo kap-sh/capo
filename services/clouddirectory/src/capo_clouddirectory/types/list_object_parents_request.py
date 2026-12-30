@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.arn
     import capo_clouddirectory.types.bool
@@ -46,25 +44,4 @@ def serialize_json(value: ListObjectParentsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "include_all_links_to_each_parent" in value:
         out["IncludeAllLinksToEachParent"] = value["include_all_links_to_each_parent"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListObjectParentsRequest:
-    out: ListObjectParentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ObjectReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["object_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["ObjectReference"]
-            )
-        )
-    else:
-        raise DeserializationError("ListObjectParentsRequest.object_reference required")
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("IncludeAllLinksToEachParent") is not None:
-        out["include_all_links_to_each_parent"] = data["IncludeAllLinksToEachParent"]
     return out

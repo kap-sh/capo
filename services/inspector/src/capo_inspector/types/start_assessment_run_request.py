@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: StartAssessmentRunRequest) -> dict:
     if "assessment_run_name" in value:
         out["assessmentRunName"] = value["assessment_run_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartAssessmentRunRequest:
-    out: StartAssessmentRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentTemplateArn") is not None:
-        out["assessment_template_arn"] = data["assessmentTemplateArn"]
-    else:
-        out["assessment_template_arn"] = ""
-    if data.get("assessmentRunName") is not None:
-        out["assessment_run_name"] = data["assessmentRunName"]
-    return out

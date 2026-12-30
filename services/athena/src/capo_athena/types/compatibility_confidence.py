@@ -10,9 +10,5 @@ CompatibilityConfidence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompatibilityConfidence) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CompatibilityConfidence:
     return cast(CompatibilityConfidence, data)

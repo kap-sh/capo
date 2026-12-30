@@ -12,9 +12,5 @@ RetrievalResultContentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalResultContentType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RetrievalResultContentType:
     return cast(RetrievalResultContentType, data)

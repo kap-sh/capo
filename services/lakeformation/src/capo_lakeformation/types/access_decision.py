@@ -36,49 +36,6 @@ class AccessDecision(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessDecision) -> dict:
-    out: dict = {}
-    if "principal" in value:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
-            value["principal"]
-        )
-    if "authorized_actions" in value:
-        import capo_lakeformation.types.permission_list
-
-        out["AuthorizedActions"] = (
-            capo_lakeformation.types.permission_list.serialize_json(
-                value["authorized_actions"]
-            )
-        )
-    if "select_action_details" in value:
-        import capo_lakeformation.types.select_action_details
-
-        out["SelectActionDetails"] = (
-            capo_lakeformation.types.select_action_details.serialize_json(
-                value["select_action_details"]
-            )
-        )
-    if "contributing_grants" in value:
-        import capo_lakeformation.types.access_contribution_list
-
-        out["ContributingGrants"] = (
-            capo_lakeformation.types.access_contribution_list.serialize_json(
-                value["contributing_grants"]
-            )
-        )
-    if "contributing_rls_policies" in value:
-        import capo_lakeformation.types.rls_contribution_list
-
-        out["ContributingRLSPolicies"] = (
-            capo_lakeformation.types.rls_contribution_list.serialize_json(
-                value["contributing_rls_policies"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessDecision:
     out: AccessDecision = {}  # type: ignore[typeddict-item]
     if data.get("Principal") is not None:

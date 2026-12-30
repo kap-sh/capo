@@ -17,19 +17,6 @@ class StorageTypeLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageTypeLimit) -> dict:
-    out: dict = {}
-    if "limit_name" in value:
-        out["LimitName"] = value["limit_name"]
-    if "limit_values" in value:
-        import capo_opensearch.types.limit_value_list
-
-        out["LimitValues"] = capo_opensearch.types.limit_value_list.serialize_json(
-            value["limit_values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StorageTypeLimit:
     out: StorageTypeLimit = {}  # type: ignore[typeddict-item]
     if data.get("LimitName") is not None:

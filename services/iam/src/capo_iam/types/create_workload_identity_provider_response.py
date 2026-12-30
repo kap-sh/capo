@@ -49,53 +49,6 @@ class CreateWorkloadIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateWorkloadIdentityProviderResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    import capo_iam.types.workload_identity_provider_scope_type
-
-    capo_iam.types.workload_identity_provider_scope_type.serialize_query(
-        value["resource_scope"], pairs, f"{key_prefix}ResourceScope"
-    )
-    pairs.append((f"{key_prefix}ProviderName", str(value["provider_name"])))
-    pairs.append((f"{key_prefix}ProviderId", str(value["provider_id"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    import capo_iam.types.workload_identity_provider_scheme_type
-
-    capo_iam.types.workload_identity_provider_scheme_type.serialize_query(
-        value["scheme"], pairs, f"{key_prefix}Scheme"
-    )
-    if "workload_identity_domain" in value:
-        pairs.append(
-            (
-                f"{key_prefix}WorkloadIdentityDomain",
-                str(value["workload_identity_domain"]),
-            )
-        )
-    if "outbound_signers" in value:
-        import capo_iam.types.workload_identity_outbound_signers
-
-        capo_iam.types.workload_identity_outbound_signers.serialize_query(
-            value["outbound_signers"], pairs, f"{key_prefix}OutboundSigners"
-        )
-    if "tags" in value:
-        import capo_iam.types.tag_list_type
-
-        capo_iam.types.tag_list_type.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["create_date"], pairs, f"{key_prefix}CreateDate"
-    )
-
-
 def deserialize_query(el: Element) -> CreateWorkloadIdentityProviderResponse:
     out: CreateWorkloadIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")

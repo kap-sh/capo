@@ -73,54 +73,6 @@ class GetCommandInvocationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCommandInvocationResult) -> dict:
-    out: dict = {}
-    if "command_id" in value:
-        out["CommandId"] = value["command_id"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "comment" in value:
-        out["Comment"] = value["comment"]
-    if "document_name" in value:
-        out["DocumentName"] = value["document_name"]
-    if "document_version" in value:
-        out["DocumentVersion"] = value["document_version"]
-    if "plugin_name" in value:
-        out["PluginName"] = value["plugin_name"]
-    out["ResponseCode"] = value.get("response_code", 0)
-    if "execution_start_date_time" in value:
-        out["ExecutionStartDateTime"] = value["execution_start_date_time"]
-    if "execution_elapsed_time" in value:
-        out["ExecutionElapsedTime"] = value["execution_elapsed_time"]
-    if "execution_end_date_time" in value:
-        out["ExecutionEndDateTime"] = value["execution_end_date_time"]
-    if "status" in value:
-        import capo_ssm.types.command_invocation_status
-
-        out["Status"] = capo_ssm.types.command_invocation_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    if "standard_output_content" in value:
-        out["StandardOutputContent"] = value["standard_output_content"]
-    if "standard_output_url" in value:
-        out["StandardOutputUrl"] = value["standard_output_url"]
-    if "standard_error_content" in value:
-        out["StandardErrorContent"] = value["standard_error_content"]
-    if "standard_error_url" in value:
-        out["StandardErrorUrl"] = value["standard_error_url"]
-    if "cloud_watch_output_config" in value:
-        import capo_ssm.types.cloud_watch_output_config
-
-        out["CloudWatchOutputConfig"] = (
-            capo_ssm.types.cloud_watch_output_config.serialize_aws_json_1_1(
-                value["cloud_watch_output_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCommandInvocationResult:
     out: GetCommandInvocationResult = {}  # type: ignore[typeddict-item]
     if data.get("CommandId") is not None:

@@ -27,43 +27,6 @@ class MetricDatum(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricDatum) -> dict:
-    out: dict = {}
-    if "metric_name" in value:
-        import capo_sagemaker.types.auto_ml_metric_enum
-
-        out["MetricName"] = (
-            capo_sagemaker.types.auto_ml_metric_enum.serialize_aws_json_1_1(
-                value["metric_name"]
-            )
-        )
-    if "standard_metric_name" in value:
-        import capo_sagemaker.types.auto_ml_metric_extended_enum
-
-        out["StandardMetricName"] = (
-            capo_sagemaker.types.auto_ml_metric_extended_enum.serialize_aws_json_1_1(
-                value["standard_metric_name"]
-            )
-        )
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    if "set" in value:
-        import capo_sagemaker.types.metric_set_source
-
-        out["Set"] = capo_sagemaker.types.metric_set_source.serialize_aws_json_1_1(
-            value["set"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricDatum:
     out: MetricDatum = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:

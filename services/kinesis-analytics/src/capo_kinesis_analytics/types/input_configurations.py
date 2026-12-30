@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: InputConfigurations) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> InputConfigurations:
-    import capo_kinesis_analytics.types.input_configuration
-
-    out: InputConfigurations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_kinesis_analytics.types.input_configuration.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

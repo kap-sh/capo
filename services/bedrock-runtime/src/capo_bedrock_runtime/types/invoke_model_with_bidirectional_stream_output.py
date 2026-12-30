@@ -85,64 +85,6 @@ InvokeModelWithBidirectionalStreamOutput: TypeAlias = AnyIterator[
 ]
 
 
-def serialize_event_json(value: _InvokeModelWithBidirectionalStreamOutput) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"InvokeModelWithBidirectionalStreamOutput: cannot serialize unknown event {name!r}"
-            )
-        case {"chunk": payload}:
-            import capo_bedrock_runtime.types.bidirectional_output_payload_part
-
-            return capo_bedrock_runtime.types.bidirectional_output_payload_part.serialize_event_json(
-                payload
-            )
-        case {"internalServerException": payload}:
-            import capo_bedrock_runtime.errors.internal_server_exception
-
-            return capo_bedrock_runtime.errors.internal_server_exception.serialize_event_json(
-                payload
-            )
-        case {"modelStreamErrorException": payload}:
-            import capo_bedrock_runtime.errors.model_stream_error_exception
-
-            return capo_bedrock_runtime.errors.model_stream_error_exception.serialize_event_json(
-                payload
-            )
-        case {"validationException": payload}:
-            import capo_bedrock_runtime.errors.validation_exception
-
-            return (
-                capo_bedrock_runtime.errors.validation_exception.serialize_event_json(
-                    payload
-                )
-            )
-        case {"throttlingException": payload}:
-            import capo_bedrock_runtime.errors.throttling_exception
-
-            return (
-                capo_bedrock_runtime.errors.throttling_exception.serialize_event_json(
-                    payload
-                )
-            )
-        case {"modelTimeoutException": payload}:
-            import capo_bedrock_runtime.errors.model_timeout_exception
-
-            return capo_bedrock_runtime.errors.model_timeout_exception.serialize_event_json(
-                payload
-            )
-        case {"serviceUnavailableException": payload}:
-            import capo_bedrock_runtime.errors.service_unavailable_exception
-
-            return capo_bedrock_runtime.errors.service_unavailable_exception.serialize_event_json(
-                payload
-            )
-        case _:
-            raise ValueError(
-                f"InvokeModelWithBidirectionalStreamOutput: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _InvokeModelWithBidirectionalStreamOutput:

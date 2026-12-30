@@ -11,13 +11,6 @@ class GoalContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoalContent) -> dict:
-    out: dict = {}
-    out["description"] = value["description"]
-    out["objectives"] = value["objectives"]
-    return out
-
-
 def deserialize_json(data: dict) -> GoalContent:
     out: GoalContent = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_account_access.errors import DeserializationError, SerializationError
+from capo_account_access.errors import DeserializationError
 from capo_account_access.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ EntitlementDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitlementDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EntitlementDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "principalRole" in value:
-        import capo_account_access.types.principal_role_entitlement_details
-
-        return {
-            "principalRole": capo_account_access.types.principal_role_entitlement_details.serialize_json(
-                value["principalRole"]
-            )
-        }
-    else:
-        raise SerializationError("EntitlementDetails: no variant present")
-
-
 def deserialize_json(data: dict) -> EntitlementDetails:
     if data.get("principalRole") is not None:
         import capo_account_access.types.principal_role_entitlement_details

@@ -22,19 +22,6 @@ def serialize_json(value: SelfServiceConversationHistoryList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> SelfServiceConversationHistoryList:
-    import capo_qconnect.types.self_service_conversation_history
-
-    out: SelfServiceConversationHistoryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_qconnect.types.self_service_conversation_history.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: SelfServiceConversationHistoryList) -> list[Any]:
     import capo_qconnect.types.self_service_conversation_history
 

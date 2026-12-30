@@ -39,34 +39,3 @@ def serialize_json(value: EventMetadataFilterExpression) -> dict:
             value["right"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EventMetadataFilterExpression:
-    out: EventMetadataFilterExpression = {}  # type: ignore[typeddict-item]
-    if data.get("left") is not None:
-        import capo_bedrock_agentcore.types.left_expression
-
-        out["left"] = capo_bedrock_agentcore.types.left_expression.deserialize_json(
-            data["left"]
-        )
-    else:
-        out["left"] = {"$unknown": {"name": ""}}
-    if data.get("operator") is not None:
-        import capo_bedrock_agentcore.types.operator_type
-
-        out["operator"] = capo_bedrock_agentcore.types.operator_type.deserialize_json(
-            data["operator"]
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_bedrock_agentcore.types.operator_type.OperatorType", ""
-        )
-    if data.get("right") is not None:
-        import capo_bedrock_agentcore.types.right_expression
-
-        out["right"] = capo_bedrock_agentcore.types.right_expression.deserialize_json(
-            data["right"]
-        )
-    return out

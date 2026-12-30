@@ -19,21 +19,6 @@ class ListImportedModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportedModelsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "model_summaries" in value:
-        import capo_bedrock.types.imported_model_summary_list
-
-        out["modelSummaries"] = (
-            capo_bedrock.types.imported_model_summary_list.serialize_json(
-                value["model_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListImportedModelsResponse:
     out: ListImportedModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

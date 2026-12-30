@@ -14,17 +14,6 @@ class UpdateClusterPeerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterPeerResponse) -> dict:
-    out: dict = {}
-    if "cluster_peer" in value:
-        import capo_fsx.types.cluster_peer
-
-        out["ClusterPeer"] = capo_fsx.types.cluster_peer.serialize_aws_json_1_1(
-            value["cluster_peer"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateClusterPeerResponse:
     out: UpdateClusterPeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterPeer") is not None:

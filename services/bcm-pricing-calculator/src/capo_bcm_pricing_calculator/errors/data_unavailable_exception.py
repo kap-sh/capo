@@ -11,12 +11,6 @@ class DataUnavailableException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataUnavailableException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DataUnavailableException_:
     out: DataUnavailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

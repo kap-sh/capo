@@ -16,19 +16,6 @@ class ServiceRevisionOverrides(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceRevisionOverrides) -> dict:
-    out: dict = {}
-    if "runtime_platform" in value:
-        import capo_ecs.types.runtime_platform_override
-
-        out["runtimePlatform"] = (
-            capo_ecs.types.runtime_platform_override.serialize_aws_json_1_1(
-                value["runtime_platform"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceRevisionOverrides:
     out: ServiceRevisionOverrides = {}  # type: ignore[typeddict-item]
     if data.get("runtimePlatform") is not None:

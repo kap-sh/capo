@@ -20,16 +20,3 @@ class GetAccessPreviewRequest(TypedDict, closed=True):
 def serialize_json(value: GetAccessPreviewRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccessPreviewRequest:
-    out: GetAccessPreviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accessPreviewId") is not None:
-        out["access_preview_id"] = data["accessPreviewId"]
-    else:
-        out["access_preview_id"] = ""
-    if data.get("analyzerArn") is not None:
-        out["analyzer_arn"] = data["analyzerArn"]
-    else:
-        out["analyzer_arn"] = ""
-    return out

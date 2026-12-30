@@ -20,25 +20,6 @@ class BadRequestException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BadRequestException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        import capo_appsync.types.bad_request_reason
-
-        out["reason"] = capo_appsync.types.bad_request_reason.serialize_json(
-            value["reason"]
-        )
-    if "detail" in value:
-        import capo_appsync.types.bad_request_detail
-
-        out["detail"] = capo_appsync.types.bad_request_detail.serialize_json(
-            value["detail"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BadRequestException_:
     out: BadRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

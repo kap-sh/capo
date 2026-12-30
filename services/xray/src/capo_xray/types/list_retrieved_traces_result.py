@@ -23,29 +23,6 @@ class ListRetrievedTracesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRetrievedTracesResult) -> dict:
-    out: dict = {}
-    if "retrieval_status" in value:
-        import capo_xray.types.retrieval_status
-
-        out["RetrievalStatus"] = capo_xray.types.retrieval_status.serialize_json(
-            value["retrieval_status"]
-        )
-    if "trace_format" in value:
-        import capo_xray.types.trace_format_type
-
-        out["TraceFormat"] = capo_xray.types.trace_format_type.serialize_json(
-            value["trace_format"]
-        )
-    if "traces" in value:
-        import capo_xray.types.trace_span_list
-
-        out["Traces"] = capo_xray.types.trace_span_list.serialize_json(value["traces"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRetrievedTracesResult:
     out: ListRetrievedTracesResult = {}  # type: ignore[typeddict-item]
     if data.get("RetrievalStatus") is not None:

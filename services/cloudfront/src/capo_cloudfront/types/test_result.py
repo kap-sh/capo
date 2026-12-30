@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.function_execution_log_list
@@ -35,30 +35,6 @@ class TestResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TestResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "function_summary" in value:
-        import capo_cloudfront.types.function_summary
-
-        capo_cloudfront.types.function_summary.serialize_xml(
-            value["function_summary"], el, "FunctionSummary"
-        )
-    if "compute_utilization" in value:
-        SubElement(el, "ComputeUtilization").text = str(value["compute_utilization"])
-    if "function_execution_logs" in value:
-        import capo_cloudfront.types.function_execution_log_list
-
-        capo_cloudfront.types.function_execution_log_list.serialize_xml(
-            value["function_execution_logs"], el, "FunctionExecutionLogs"
-        )
-    if "function_error_message" in value:
-        SubElement(el, "FunctionErrorMessage").text = str(
-            value["function_error_message"]
-        )
-    if "function_output" in value:
-        SubElement(el, "FunctionOutput").text = str(value["function_output"])
-
-
 def deserialize_xml(el: Element) -> TestResult:
     out: TestResult = {}  # type: ignore[typeddict-item]
     child_function_summary = el.find("FunctionSummary")

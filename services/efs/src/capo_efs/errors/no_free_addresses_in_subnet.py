@@ -18,14 +18,6 @@ class NoFreeAddressesInSubnet_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoFreeAddressesInSubnet_) -> dict:
-    out: dict = {}
-    out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> NoFreeAddressesInSubnet_:
     out: NoFreeAddressesInSubnet_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

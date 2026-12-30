@@ -26,37 +26,9 @@ def serialize_aws_json_1_1(value: DeleteCertificateAuthorityAssociationRequest) 
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DeleteCertificateAuthorityAssociationRequest:
-    out: DeleteCertificateAuthorityAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("AssociatedResourceArn") is not None:
-        out["associated_resource_arn"] = data["AssociatedResourceArn"]
-    else:
-        out["associated_resource_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteCertificateAuthorityAssociationRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["AssociatedResourceArn"] = value["associated_resource_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteCertificateAuthorityAssociationRequest:
-    out: DeleteCertificateAuthorityAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("AssociatedResourceArn") is not None:
-        out["associated_resource_arn"] = data["AssociatedResourceArn"]
-    else:
-        out["associated_resource_arn"] = ""
     return out

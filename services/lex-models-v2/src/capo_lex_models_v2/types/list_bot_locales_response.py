@@ -25,25 +25,6 @@ class ListBotLocalesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotLocalesResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "bot_locale_summaries" in value:
-        import capo_lex_models_v2.types.bot_locale_summary_list
-
-        out["botLocaleSummaries"] = (
-            capo_lex_models_v2.types.bot_locale_summary_list.serialize_json(
-                value["bot_locale_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListBotLocalesResponse:
     out: ListBotLocalesResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

@@ -70,39 +70,6 @@ def serialize_aws_json_1_1(value: CreateStorageVirtualMachineRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateStorageVirtualMachineRequest:
-    out: CreateStorageVirtualMachineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ActiveDirectoryConfiguration") is not None:
-        import capo_fsx.types.create_svm_active_directory_configuration
-
-        out["active_directory_configuration"] = (
-            capo_fsx.types.create_svm_active_directory_configuration.deserialize_aws_json_1_1(
-                data["ActiveDirectoryConfiguration"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SvmAdminPassword") is not None:
-        out["svm_admin_password"] = data["SvmAdminPassword"]
-    if data.get("Tags") is not None:
-        import capo_fsx.types.tags
-
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("RootVolumeSecurityStyle") is not None:
-        import capo_fsx.types.storage_virtual_machine_root_volume_security_style
-
-        out["root_volume_security_style"] = (
-            capo_fsx.types.storage_virtual_machine_root_volume_security_style.deserialize_aws_json_1_1(
-                data["RootVolumeSecurityStyle"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateStorageVirtualMachineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "active_directory_configuration" in value:

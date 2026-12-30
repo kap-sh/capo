@@ -26,29 +26,6 @@ class GetUpgradeStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUpgradeStatusResponse) -> dict:
-    out: dict = {}
-    if "upgrade_step" in value:
-        import capo_elasticsearch_service.types.upgrade_step
-
-        out["UpgradeStep"] = (
-            capo_elasticsearch_service.types.upgrade_step.serialize_json(
-                value["upgrade_step"]
-            )
-        )
-    if "step_status" in value:
-        import capo_elasticsearch_service.types.upgrade_status
-
-        out["StepStatus"] = (
-            capo_elasticsearch_service.types.upgrade_status.serialize_json(
-                value["step_status"]
-            )
-        )
-    if "upgrade_name" in value:
-        out["UpgradeName"] = value["upgrade_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetUpgradeStatusResponse:
     out: GetUpgradeStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeStep") is not None:

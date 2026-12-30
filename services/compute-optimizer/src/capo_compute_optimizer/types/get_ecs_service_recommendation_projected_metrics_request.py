@@ -49,59 +49,6 @@ def serialize_aws_json_1_0(
     return out
 
 
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> GetECSServiceRecommendationProjectedMetricsRequest:
-    out: GetECSServiceRecommendationProjectedMetricsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("stat") is not None:
-        import capo_compute_optimizer.types.metric_statistic
-
-        out["stat"] = (
-            capo_compute_optimizer.types.metric_statistic.deserialize_aws_json_1_0(
-                data["stat"]
-            )
-        )
-    else:
-        import typing
-
-        out["stat"] = typing.cast(
-            "capo_compute_optimizer.types.metric_statistic.MetricStatistic", ""
-        )
-    if data.get("period") is not None:
-        out["period"] = data["period"]
-    else:
-        out["period"] = 0
-    if data.get("startTime") is not None:
-        import capo_compute_optimizer.types.timestamp
-
-        out["start_time"] = (
-            capo_compute_optimizer.types.timestamp.deserialize_aws_json_1_0(
-                data["startTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("endTime") is not None:
-        import capo_compute_optimizer.types.timestamp
-
-        out["end_time"] = (
-            capo_compute_optimizer.types.timestamp.deserialize_aws_json_1_0(
-                data["endTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetECSServiceRecommendationProjectedMetricsRequest) -> dict:
     out: dict = {}
@@ -122,49 +69,4 @@ def serialize_cbor(value: GetECSServiceRecommendationProjectedMetricsRequest) ->
     out["endTime"] = capo_compute_optimizer.types.timestamp.serialize_cbor(
         value["end_time"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetECSServiceRecommendationProjectedMetricsRequest:
-    out: GetECSServiceRecommendationProjectedMetricsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("stat") is not None:
-        import capo_compute_optimizer.types.metric_statistic
-
-        out["stat"] = capo_compute_optimizer.types.metric_statistic.deserialize_cbor(
-            data["stat"]
-        )
-    else:
-        import typing
-
-        out["stat"] = typing.cast(
-            "capo_compute_optimizer.types.metric_statistic.MetricStatistic", ""
-        )
-    if data.get("period") is not None:
-        out["period"] = data["period"]
-    else:
-        out["period"] = 0
-    if data.get("startTime") is not None:
-        import capo_compute_optimizer.types.timestamp
-
-        out["start_time"] = capo_compute_optimizer.types.timestamp.deserialize_cbor(
-            data["startTime"]
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("endTime") is not None:
-        import capo_compute_optimizer.types.timestamp
-
-        out["end_time"] = capo_compute_optimizer.types.timestamp.deserialize_cbor(
-            data["endTime"]
-        )
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
     return out

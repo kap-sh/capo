@@ -24,18 +24,3 @@ def serialize_json(value: BatchStartViewerSessionRevocationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchStartViewerSessionRevocationRequest:
-    out: BatchStartViewerSessionRevocationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("viewerSessions") is not None:
-        import capo_ivs.types.batch_start_viewer_session_revocation_viewer_session_list
-
-        out["viewer_sessions"] = (
-            capo_ivs.types.batch_start_viewer_session_revocation_viewer_session_list.deserialize_json(
-                data["viewerSessions"]
-            )
-        )
-    else:
-        out["viewer_sessions"] = []
-    return out

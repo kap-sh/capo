@@ -26,17 +26,6 @@ def serialize_json(value: RefreshTokenRequestBody) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RefreshTokenRequestBody:
-    out: RefreshTokenRequestBody = {}  # type: ignore[typeddict-item]
-    if data.get("token") is not None:
-        out["token"] = data["token"]
-    else:
-        out["token"] = ""
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    return out
-
-
 def redact_sensitive(value: RefreshTokenRequestBody) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:

@@ -49,34 +49,3 @@ def serialize_json(value: BatchUpdateExclusionWindowsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateExclusionWindowsInput:
-    out: BatchUpdateExclusionWindowsInput = {}  # type: ignore[typeddict-item]
-    if data.get("SloIds") is not None:
-        import capo_application_signals.types.service_level_objective_ids
-
-        out["slo_ids"] = (
-            capo_application_signals.types.service_level_objective_ids.deserialize_json(
-                data["SloIds"]
-            )
-        )
-    else:
-        out["slo_ids"] = []
-    if data.get("AddExclusionWindows") is not None:
-        import capo_application_signals.types.exclusion_windows
-
-        out["add_exclusion_windows"] = (
-            capo_application_signals.types.exclusion_windows.deserialize_json(
-                data["AddExclusionWindows"]
-            )
-        )
-    if data.get("RemoveExclusionWindows") is not None:
-        import capo_application_signals.types.exclusion_windows
-
-        out["remove_exclusion_windows"] = (
-            capo_application_signals.types.exclusion_windows.deserialize_json(
-                data["RemoveExclusionWindows"]
-            )
-        )
-    return out

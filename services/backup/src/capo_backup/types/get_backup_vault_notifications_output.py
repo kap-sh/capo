@@ -31,31 +31,6 @@ class GetBackupVaultNotificationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackupVaultNotificationsOutput) -> dict:
-    out: dict = {}
-    if "backup_vault_name" in value:
-        out["BackupVaultName"] = value["backup_vault_name"]
-    if "backup_vault_arn" in value:
-        out["BackupVaultArn"] = value["backup_vault_arn"]
-    if "sns_topic_arn" in value:
-        out["SNSTopicArn"] = value["sns_topic_arn"]
-    if "backup_vault_events" in value:
-        import capo_backup.types.backup_vault_events
-
-        out["BackupVaultEvents"] = capo_backup.types.backup_vault_events.serialize_json(
-            value["backup_vault_events"]
-        )
-    if "reports_in_s3" in value:
-        import capo_backup.types.reports_in_s3_configuration
-
-        out["ReportsInS3"] = (
-            capo_backup.types.reports_in_s3_configuration.serialize_json(
-                value["reports_in_s3"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetBackupVaultNotificationsOutput:
     out: GetBackupVaultNotificationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultName") is not None:

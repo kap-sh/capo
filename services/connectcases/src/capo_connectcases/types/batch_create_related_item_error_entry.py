@@ -20,18 +20,6 @@ class BatchCreateRelatedItemErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRelatedItemErrorEntry) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.case_identifier
-
-    out["caseIdentifier"] = capo_connectcases.types.case_identifier.serialize_json(
-        value["case_identifier"]
-    )
-    out["errorCode"] = value["error_code"]
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchCreateRelatedItemErrorEntry:
     out: BatchCreateRelatedItemErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("caseIdentifier") is not None:

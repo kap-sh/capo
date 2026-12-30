@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.marketplacediscovery#SearchListingsSortOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchListingsSortOrder: TypeAlias = Literal[
     "DESCENDING",
@@ -11,7 +11,3 @@ SearchListingsSortOrder: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchListingsSortOrder) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchListingsSortOrder:
-    return cast(SearchListingsSortOrder, data)

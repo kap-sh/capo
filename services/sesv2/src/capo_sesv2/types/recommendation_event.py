@@ -28,27 +28,6 @@ class RecommendationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationEvent) -> dict:
-    out: dict = {}
-    out["EventId"] = value["event_id"]
-    import capo_sesv2.types.recommendation_event_type
-
-    out["Type"] = capo_sesv2.types.recommendation_event_type.serialize_json(
-        value["type"]
-    )
-    import capo_sesv2.types.timestamp
-
-    out["Timestamp"] = capo_sesv2.types.timestamp.serialize_json(value["timestamp"])
-    out["Description"] = value["description"]
-    if "metadata" in value:
-        import capo_sesv2.types.recommendation_event_metadata
-
-        out["Metadata"] = capo_sesv2.types.recommendation_event_metadata.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationEvent:
     out: RecommendationEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

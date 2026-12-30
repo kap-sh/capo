@@ -13,9 +13,5 @@ ServiceScoreEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceScoreEventType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ServiceScoreEventType:
     return cast(ServiceScoreEventType, data)

@@ -14,17 +14,6 @@ class Attribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attribution) -> dict:
-    out: dict = {}
-    if "citations" in value:
-        import capo_bedrock_agent_runtime.types.citations
-
-        out["citations"] = capo_bedrock_agent_runtime.types.citations.serialize_json(
-            value["citations"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Attribution:
     out: Attribution = {}  # type: ignore[typeddict-item]
     if data.get("citations") is not None:

@@ -17,19 +17,6 @@ class SuggestQueryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestQueryResult) -> dict:
-    out: dict = {}
-    if "query_id" in value:
-        out["QueryId"] = value["query_id"]
-    if "query_type" in value:
-        import capo_geo_places.types.query_type
-
-        out["QueryType"] = capo_geo_places.types.query_type.serialize_json(
-            value["query_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestQueryResult:
     out: SuggestQueryResult = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:

@@ -27,16 +27,3 @@ def serialize_json(value: AppWebConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AppWebConfigRequest:
-    out: AppWebConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BuildConfig") is not None:
-        import capo_amplifygen3.types.app_build_config_request
-
-        out["build_config"] = (
-            capo_amplifygen3.types.app_build_config_request.deserialize_json(
-                data["BuildConfig"]
-            )
-        )
-    return out

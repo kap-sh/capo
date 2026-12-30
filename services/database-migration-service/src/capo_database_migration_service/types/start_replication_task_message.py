@@ -51,39 +51,3 @@ def serialize_aws_json_1_1(value: StartReplicationTaskMessage) -> dict:
     if "cdc_stop_position" in value:
         out["CdcStopPosition"] = value["cdc_stop_position"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartReplicationTaskMessage:
-    out: StartReplicationTaskMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationTaskArn") is not None:
-        out["replication_task_arn"] = data["ReplicationTaskArn"]
-    else:
-        out["replication_task_arn"] = ""
-    if data.get("StartReplicationTaskType") is not None:
-        import capo_database_migration_service.types.start_replication_task_type_value
-
-        out["start_replication_task_type"] = (
-            capo_database_migration_service.types.start_replication_task_type_value.deserialize_aws_json_1_1(
-                data["StartReplicationTaskType"]
-            )
-        )
-    else:
-        import typing
-
-        out["start_replication_task_type"] = typing.cast(
-            "capo_database_migration_service.types.start_replication_task_type_value.StartReplicationTaskTypeValue",
-            "",
-        )
-    if data.get("CdcStartTime") is not None:
-        import capo_database_migration_service.types.t_stamp
-
-        out["cdc_start_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
-                data["CdcStartTime"]
-            )
-        )
-    if data.get("CdcStartPosition") is not None:
-        out["cdc_start_position"] = data["CdcStartPosition"]
-    if data.get("CdcStopPosition") is not None:
-        out["cdc_stop_position"] = data["CdcStopPosition"]
-    return out

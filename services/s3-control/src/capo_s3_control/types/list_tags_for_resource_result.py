@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.tag_list
@@ -16,14 +16,6 @@ class ListTagsForResourceResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListTagsForResourceResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "tags" in value:
-        import capo_s3_control.types.tag_list
-
-        capo_s3_control.types.tag_list.serialize_xml(value["tags"], el, "Tags")
-
-
 def deserialize_xml(el: Element) -> ListTagsForResourceResult:
     out: ListTagsForResourceResult = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")

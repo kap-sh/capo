@@ -18,14 +18,3 @@ def serialize_json(value: LambdaVolumeList) -> list:
     for item in value:
         out.append(capo_greengrassv2.types.lambda_volume_mount.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> LambdaVolumeList:
-    import capo_greengrassv2.types.lambda_volume_mount
-
-    out: LambdaVolumeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_greengrassv2.types.lambda_volume_mount.deserialize_json(item))
-    return out

@@ -43,48 +43,6 @@ class ClusterPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterPendingModifiedValues, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "pending_cloudwatch_logs_exports" in value:
-        import capo_neptune.types.pending_cloudwatch_logs_exports
-
-        capo_neptune.types.pending_cloudwatch_logs_exports.serialize_query(
-            value["pending_cloudwatch_logs_exports"],
-            pairs,
-            f"{key_prefix}PendingCloudwatchLogsExports",
-        )
-    if "db_cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}DBClusterIdentifier", str(value["db_cluster_identifier"]))
-        )
-    if "iam_database_authentication_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IAMDatabaseAuthenticationEnabled",
-                "true" if value["iam_database_authentication_enabled"] else "false",
-            )
-        )
-    if "engine_version" in value:
-        pairs.append((f"{key_prefix}EngineVersion", str(value["engine_version"])))
-    if "backup_retention_period" in value:
-        pairs.append(
-            (
-                f"{key_prefix}BackupRetentionPeriod",
-                str(value["backup_retention_period"]),
-            )
-        )
-    if "storage_type" in value:
-        pairs.append((f"{key_prefix}StorageType", str(value["storage_type"])))
-    if "allocated_storage" in value:
-        pairs.append((f"{key_prefix}AllocatedStorage", str(value["allocated_storage"])))
-    if "iops" in value:
-        pairs.append((f"{key_prefix}Iops", str(value["iops"])))
-    if "network_type" in value:
-        pairs.append((f"{key_prefix}NetworkType", str(value["network_type"])))
-
-
 def deserialize_query(el: Element) -> ClusterPendingModifiedValues:
     out: ClusterPendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_pending_cloudwatch_logs_exports = el.find("PendingCloudwatchLogsExports")

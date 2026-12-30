@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mediastoredata#UploadAvailability``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UploadAvailability: TypeAlias = Literal[
     "STANDARD",
@@ -11,7 +11,3 @@ UploadAvailability: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UploadAvailability) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UploadAvailability:
-    return cast(UploadAvailability, data)

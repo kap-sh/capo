@@ -19,27 +19,6 @@ class BillingViewHealthStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingViewHealthStatus) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        import capo_billing.types.billing_view_status
-
-        out["statusCode"] = (
-            capo_billing.types.billing_view_status.serialize_aws_json_1_0(
-                value["status_code"]
-            )
-        )
-    if "status_reasons" in value:
-        import capo_billing.types.billing_view_status_reasons
-
-        out["statusReasons"] = (
-            capo_billing.types.billing_view_status_reasons.serialize_aws_json_1_0(
-                value["status_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillingViewHealthStatus:
     out: BillingViewHealthStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

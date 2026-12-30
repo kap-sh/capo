@@ -11,7 +11,3 @@ SiteIdList: TypeAlias = list["capo_networkmanager.types.site_id.SiteId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: SiteIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> SiteIdList:
-    return [item for item in data if item is not None]

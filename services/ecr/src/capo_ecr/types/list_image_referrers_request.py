@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ecr.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecr.types.fifty_max_results
     import capo_ecr.types.list_image_referrers_filter
@@ -55,35 +53,4 @@ def serialize_aws_json_1_1(value: ListImageReferrersRequest) -> dict:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListImageReferrersRequest:
-    out: ListImageReferrersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("subjectId") is not None:
-        import capo_ecr.types.subject_identifier
-
-        out["subject_id"] = capo_ecr.types.subject_identifier.deserialize_aws_json_1_1(
-            data["subjectId"]
-        )
-    else:
-        raise DeserializationError("ListImageReferrersRequest.subject_id required")
-    if data.get("filter") is not None:
-        import capo_ecr.types.list_image_referrers_filter
-
-        out["filter"] = (
-            capo_ecr.types.list_image_referrers_filter.deserialize_aws_json_1_1(
-                data["filter"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
     return out

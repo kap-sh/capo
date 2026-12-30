@@ -20,21 +20,6 @@ class FindingTypeStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingTypeStatistics) -> dict:
-    out: dict = {}
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    if "last_generated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["lastGeneratedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["last_generated_at"]
-        )
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingTypeStatistics:
     out: FindingTypeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:

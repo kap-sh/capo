@@ -34,20 +34,3 @@ def serialize_json(value: GetDiscoveredSchemaRequest) -> dict:
 
         out["Type"] = capo_schemas.types.type.serialize_json(value["type"])
     return out
-
-
-def deserialize_json(data: dict) -> GetDiscoveredSchemaRequest:
-    out: GetDiscoveredSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Events") is not None:
-        import capo_schemas.types.__list_of_get_discovered_schema_version_item_input
-
-        out["events"] = (
-            capo_schemas.types.__list_of_get_discovered_schema_version_item_input.deserialize_json(
-                data["Events"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_schemas.types.type
-
-        out["type"] = capo_schemas.types.type.deserialize_json(data["Type"])
-    return out

@@ -32,30 +32,3 @@ def serialize_aws_json_1_1(value: Filter) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("Condition") is not None:
-        import capo_forecast.types.filter_condition_string
-
-        out["condition"] = (
-            capo_forecast.types.filter_condition_string.deserialize_aws_json_1_1(
-                data["Condition"]
-            )
-        )
-    else:
-        import typing
-
-        out["condition"] = typing.cast(
-            "capo_forecast.types.filter_condition_string.FilterConditionString", ""
-        )
-    return out

@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: CfnUpdateTemplateProvider) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CfnUpdateTemplateProvider:
-    out: CfnUpdateTemplateProvider = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    if data.get("TemplateURL") is not None:
-        out["template_url"] = data["TemplateURL"]
-    if data.get("Parameters") is not None:
-        import capo_sagemaker.types.cfn_stack_update_parameters
-
-        out["parameters"] = (
-            capo_sagemaker.types.cfn_stack_update_parameters.deserialize_aws_json_1_1(
-                data["Parameters"]
-            )
-        )
-    return out

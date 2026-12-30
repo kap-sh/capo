@@ -24,29 +24,6 @@ class ListMedicalTranscriptionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMedicalTranscriptionJobsResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_transcribe.types.transcription_job_status
-
-        out["Status"] = (
-            capo_transcribe.types.transcription_job_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "medical_transcription_job_summaries" in value:
-        import capo_transcribe.types.medical_transcription_job_summaries
-
-        out["MedicalTranscriptionJobSummaries"] = (
-            capo_transcribe.types.medical_transcription_job_summaries.serialize_aws_json_1_1(
-                value["medical_transcription_job_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMedicalTranscriptionJobsResponse:
     out: ListMedicalTranscriptionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListMedicalTranscriptionJobsResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMedicalTranscriptionJobsResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_transcribe.types.transcription_job_status
-
-        out["Status"] = capo_transcribe.types.transcription_job_status.serialize_cbor(
-            value["status"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "medical_transcription_job_summaries" in value:
-        import capo_transcribe.types.medical_transcription_job_summaries
-
-        out["MedicalTranscriptionJobSummaries"] = (
-            capo_transcribe.types.medical_transcription_job_summaries.serialize_cbor(
-                value["medical_transcription_job_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListMedicalTranscriptionJobsResponse:
     out: ListMedicalTranscriptionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

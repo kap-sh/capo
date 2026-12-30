@@ -40,26 +40,3 @@ def serialize_aws_json_1_0(value: CreateDbBackupInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateDbBackupInput:
-    out: CreateDbBackupInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("dbResourceId") is not None:
-        out["db_resource_id"] = data["dbResourceId"]
-    else:
-        out["db_resource_id"] = ""
-    if data.get("retentionDays") is not None:
-        out["retention_days"] = data["retentionDays"]
-    if data.get("tags") is not None:
-        import capo_timestream_influxdb.types.request_tag_map
-
-        out["tags"] = (
-            capo_timestream_influxdb.types.request_tag_map.deserialize_aws_json_1_0(
-                data["tags"]
-            )
-        )
-    return out

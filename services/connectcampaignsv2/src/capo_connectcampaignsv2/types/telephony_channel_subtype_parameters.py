@@ -50,35 +50,6 @@ def serialize_json(value: TelephonyChannelSubtypeParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TelephonyChannelSubtypeParameters:
-    out: TelephonyChannelSubtypeParameters = {}  # type: ignore[typeddict-item]
-    if data.get("destinationPhoneNumber") is not None:
-        out["destination_phone_number"] = data["destinationPhoneNumber"]
-    else:
-        out["destination_phone_number"] = ""
-    if data.get("attributes") is not None:
-        import capo_connectcampaignsv2.types.attributes
-
-        out["attributes"] = capo_connectcampaignsv2.types.attributes.deserialize_json(
-            data["attributes"]
-        )
-    else:
-        out["attributes"] = {}
-    if data.get("connectSourcePhoneNumber") is not None:
-        out["connect_source_phone_number"] = data["connectSourcePhoneNumber"]
-    if data.get("answerMachineDetectionConfig") is not None:
-        import capo_connectcampaignsv2.types.answer_machine_detection_config
-
-        out["answer_machine_detection_config"] = (
-            capo_connectcampaignsv2.types.answer_machine_detection_config.deserialize_json(
-                data["answerMachineDetectionConfig"]
-            )
-        )
-    if data.get("ringTimeout") is not None:
-        out["ring_timeout"] = data["ringTimeout"]
-    return out
-
-
 def redact_sensitive(value: TelephonyChannelSubtypeParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_phone_number" in value:

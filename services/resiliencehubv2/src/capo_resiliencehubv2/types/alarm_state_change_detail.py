@@ -18,22 +18,6 @@ class AlarmStateChangeDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmStateChangeDetail) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.alarm_state
-
-    out["state"] = capo_resiliencehubv2.types.alarm_state.serialize_json(value["state"])
-    if "previous_state" in value:
-        import capo_resiliencehubv2.types.alarm_state
-
-        out["previousState"] = capo_resiliencehubv2.types.alarm_state.serialize_json(
-            value["previous_state"]
-        )
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> AlarmStateChangeDetail:
     out: AlarmStateChangeDetail = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

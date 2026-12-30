@@ -22,16 +22,6 @@ class TargetsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetsSummary) -> dict:
-    out: dict = {}
-    out["TotalCount"] = value.get("total_count", 0)
-    out["StartedCount"] = value.get("started_count", 0)
-    out["CompletedCount"] = value.get("completed_count", 0)
-    out["SuccessfulCount"] = value.get("successful_count", 0)
-    out["FailedCount"] = value.get("failed_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TargetsSummary:
     out: TargetsSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalCount") is not None:

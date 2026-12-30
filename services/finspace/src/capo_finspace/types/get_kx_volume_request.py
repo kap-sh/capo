@@ -20,16 +20,3 @@ class GetKxVolumeRequest(TypedDict, closed=True):
 def serialize_json(value: GetKxVolumeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetKxVolumeRequest:
-    out: GetKxVolumeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("volumeName") is not None:
-        out["volume_name"] = data["volumeName"]
-    else:
-        out["volume_name"] = ""
-    return out

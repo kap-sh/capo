@@ -21,19 +21,6 @@ class PullRequestCreatedEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PullRequestCreatedEventMetadata) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "source_commit_id" in value:
-        out["sourceCommitId"] = value["source_commit_id"]
-    if "destination_commit_id" in value:
-        out["destinationCommitId"] = value["destination_commit_id"]
-    if "merge_base" in value:
-        out["mergeBase"] = value["merge_base"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PullRequestCreatedEventMetadata:
     out: PullRequestCreatedEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

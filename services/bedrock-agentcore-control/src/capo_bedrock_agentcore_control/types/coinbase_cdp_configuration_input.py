@@ -78,55 +78,6 @@ def serialize_json(value: CoinbaseCdpConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CoinbaseCdpConfigurationInput:
-    out: CoinbaseCdpConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("apiKeyId") is not None:
-        out["api_key_id"] = data["apiKeyId"]
-    else:
-        out["api_key_id"] = ""
-    if data.get("apiKeySecret") is not None:
-        out["api_key_secret"] = data["apiKeySecret"]
-    else:
-        out["api_key_secret"] = ""
-    if data.get("apiKeySecretSource") is not None:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["api_key_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
-                data["apiKeySecretSource"]
-            )
-        )
-    if data.get("apiKeySecretConfig") is not None:
-        import capo_bedrock_agentcore_control.types.secret_reference
-
-        out["api_key_secret_config"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.deserialize_json(
-                data["apiKeySecretConfig"]
-            )
-        )
-    if data.get("walletSecret") is not None:
-        out["wallet_secret"] = data["walletSecret"]
-    else:
-        out["wallet_secret"] = ""
-    if data.get("walletSecretSource") is not None:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["wallet_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
-                data["walletSecretSource"]
-            )
-        )
-    if data.get("walletSecretConfig") is not None:
-        import capo_bedrock_agentcore_control.types.secret_reference
-
-        out["wallet_secret_config"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.deserialize_json(
-                data["walletSecretConfig"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CoinbaseCdpConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key_secret" in value:

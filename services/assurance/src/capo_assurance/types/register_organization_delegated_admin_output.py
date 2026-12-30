@@ -17,13 +17,6 @@ class RegisterOrganizationDelegatedAdminOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterOrganizationDelegatedAdminOutput) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["organizationId"] = value["organization_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RegisterOrganizationDelegatedAdminOutput:
     out: RegisterOrganizationDelegatedAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

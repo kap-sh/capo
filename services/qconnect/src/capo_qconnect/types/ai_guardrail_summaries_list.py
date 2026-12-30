@@ -11,15 +11,6 @@ AIGuardrailSummariesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIGuardrailSummariesList) -> list:
-    import capo_qconnect.types.ai_guardrail_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_qconnect.types.ai_guardrail_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AIGuardrailSummariesList:
     import capo_qconnect.types.ai_guardrail_summary
 

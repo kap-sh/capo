@@ -38,25 +38,6 @@ def serialize_cbor(value: RotateWebhookCredentialsRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RotateWebhookCredentialsRequest:
-    out: RotateWebhookCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventSourceArn") is not None:
-        out["event_source_arn"] = data["EventSourceArn"]
-    else:
-        out["event_source_arn"] = ""
-    if data.get("Credential") is not None:
-        import capo_eventbridgev2.types.webhook_credential
-
-        out["credential"] = (
-            capo_eventbridgev2.types.webhook_credential.deserialize_cbor(
-                data["Credential"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: RotateWebhookCredentialsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:

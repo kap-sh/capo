@@ -37,29 +37,6 @@ def serialize_json(value: EmailChannelSubtypeParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmailChannelSubtypeParameters:
-    out: EmailChannelSubtypeParameters = {}  # type: ignore[typeddict-item]
-    if data.get("destinationEmailAddress") is not None:
-        out["destination_email_address"] = data["destinationEmailAddress"]
-    else:
-        out["destination_email_address"] = ""
-    if data.get("connectSourceEmailAddress") is not None:
-        out["connect_source_email_address"] = data["connectSourceEmailAddress"]
-    if data.get("templateArn") is not None:
-        out["template_arn"] = data["templateArn"]
-    if data.get("templateParameters") is not None:
-        import capo_connectcampaignsv2.types.attributes
-
-        out["template_parameters"] = (
-            capo_connectcampaignsv2.types.attributes.deserialize_json(
-                data["templateParameters"]
-            )
-        )
-    else:
-        out["template_parameters"] = {}
-    return out
-
-
 def redact_sensitive(value: EmailChannelSubtypeParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_email_address" in value:

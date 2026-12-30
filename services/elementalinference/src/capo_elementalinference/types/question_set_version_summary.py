@@ -26,22 +26,6 @@ class QuestionSetVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionSetVersionSummary) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["sha256"] = value["sha256"]
-    import capo_elementalinference.types._prelude.timestamp
-
-    out["lastModifiedAt"] = (
-        capo_elementalinference.types._prelude.timestamp.serialize_json(
-            value["last_modified_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> QuestionSetVersionSummary:
     out: QuestionSetVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

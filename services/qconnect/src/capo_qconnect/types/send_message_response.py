@@ -22,19 +22,6 @@ class SendMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendMessageResponse) -> dict:
-    out: dict = {}
-    out["requestMessageId"] = value["request_message_id"]
-    if "configuration" in value:
-        import capo_qconnect.types.message_configuration
-
-        out["configuration"] = capo_qconnect.types.message_configuration.serialize_json(
-            value["configuration"]
-        )
-    out["nextMessageToken"] = value["next_message_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendMessageResponse:
     out: SendMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestMessageId") is not None:

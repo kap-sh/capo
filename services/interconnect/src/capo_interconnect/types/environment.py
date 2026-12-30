@@ -38,39 +38,6 @@ class Environment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Environment) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.provider
-
-    out["provider"] = capo_interconnect.types.provider.serialize_aws_json_1_0(
-        value["provider"]
-    )
-    out["location"] = value["location"]
-    out["environmentId"] = value["environment_id"]
-    import capo_interconnect.types.environment_state
-
-    out["state"] = capo_interconnect.types.environment_state.serialize_aws_json_1_0(
-        value["state"]
-    )
-    import capo_interconnect.types.bandwidths
-
-    out["bandwidths"] = capo_interconnect.types.bandwidths.serialize_aws_json_1_0(
-        value["bandwidths"]
-    )
-    out["type"] = value["type"]
-    if "activation_page_url" in value:
-        out["activationPageUrl"] = value["activation_page_url"]
-    if "remote_identifier_type" in value:
-        import capo_interconnect.types.remote_account_identifier_type
-
-        out["remoteIdentifierType"] = (
-            capo_interconnect.types.remote_account_identifier_type.serialize_aws_json_1_0(
-                value["remote_identifier_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:
@@ -129,37 +96,6 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Environment) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.provider
-
-    out["provider"] = capo_interconnect.types.provider.serialize_cbor(value["provider"])
-    out["location"] = value["location"]
-    out["environmentId"] = value["environment_id"]
-    import capo_interconnect.types.environment_state
-
-    out["state"] = capo_interconnect.types.environment_state.serialize_cbor(
-        value["state"]
-    )
-    import capo_interconnect.types.bandwidths
-
-    out["bandwidths"] = capo_interconnect.types.bandwidths.serialize_cbor(
-        value["bandwidths"]
-    )
-    out["type"] = value["type"]
-    if "activation_page_url" in value:
-        out["activationPageUrl"] = value["activation_page_url"]
-    if "remote_identifier_type" in value:
-        import capo_interconnect.types.remote_account_identifier_type
-
-        out["remoteIdentifierType"] = (
-            capo_interconnect.types.remote_account_identifier_type.serialize_cbor(
-                value["remote_identifier_type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:

@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: PutInlinePolicyToPermissionSetRequest) -> dict
     out["PermissionSetArn"] = value["permission_set_arn"]
     out["InlinePolicy"] = value["inline_policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutInlinePolicyToPermissionSetRequest:
-    out: PutInlinePolicyToPermissionSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("PermissionSetArn") is not None:
-        out["permission_set_arn"] = data["PermissionSetArn"]
-    else:
-        out["permission_set_arn"] = ""
-    if data.get("InlinePolicy") is not None:
-        out["inline_policy"] = data["InlinePolicy"]
-    else:
-        out["inline_policy"] = ""
-    return out

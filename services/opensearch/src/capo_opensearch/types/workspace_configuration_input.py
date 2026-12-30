@@ -21,16 +21,3 @@ def serialize_json(value: WorkspaceConfigurationInput) -> dict:
     out["name"] = value["name"]
     out["workspaceType"] = value["workspace_type"]
     return out
-
-
-def deserialize_json(data: dict) -> WorkspaceConfigurationInput:
-    out: WorkspaceConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("workspaceType") is not None:
-        out["workspace_type"] = data["workspaceType"]
-    else:
-        out["workspace_type"] = ""
-    return out

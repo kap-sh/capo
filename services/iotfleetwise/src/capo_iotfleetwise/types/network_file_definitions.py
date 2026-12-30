@@ -20,18 +20,3 @@ def serialize_aws_json_1_0(value: NetworkFileDefinitions) -> list:
             capo_iotfleetwise.types.network_file_definition.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> NetworkFileDefinitions:
-    import capo_iotfleetwise.types.network_file_definition
-
-    out: NetworkFileDefinitions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iotfleetwise.types.network_file_definition.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

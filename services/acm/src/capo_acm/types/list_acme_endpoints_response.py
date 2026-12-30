@@ -16,19 +16,6 @@ class ListAcmeEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAcmeEndpointsResponse) -> dict:
-    out: dict = {}
-    if "acme_endpoints" in value:
-        import capo_acm.types.acme_endpoint_list
-
-        out["AcmeEndpoints"] = capo_acm.types.acme_endpoint_list.serialize_aws_json_1_1(
-            value["acme_endpoints"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAcmeEndpointsResponse:
     out: ListAcmeEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcmeEndpoints") is not None:

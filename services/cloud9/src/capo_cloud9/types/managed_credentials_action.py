@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cloud9#ManagedCredentialsAction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ManagedCredentialsAction: TypeAlias = Literal[
     "ENABLE",
@@ -11,7 +11,3 @@ ManagedCredentialsAction: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ManagedCredentialsAction) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ManagedCredentialsAction:
-    return cast(ManagedCredentialsAction, data)

@@ -13,20 +13,6 @@ AdditionalStorageVolumesOutputList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AdditionalStorageVolumesOutputList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.additional_storage_volume_output
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.additional_storage_volume_output.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AdditionalStorageVolumesOutputList:
     import capo_rds.types.additional_storage_volume_output
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> AdditionalStorageVolumesOutputList:
             capo_rds.types.additional_storage_volume_output.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: AdditionalStorageVolumesOutputList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.additional_storage_volume_output
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.additional_storage_volume_output.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

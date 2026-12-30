@@ -37,20 +37,3 @@ def serialize_json(value: ListCustomDetectionRulesRequest) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListCustomDetectionRulesRequest:
-    out: ListCustomDetectionRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("filters") is not None:
-        import capo_guardduty.types.detection_rule_filter_list
-
-        out["filters"] = (
-            capo_guardduty.types.detection_rule_filter_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    return out

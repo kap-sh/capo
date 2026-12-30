@@ -28,19 +28,6 @@ class LogGroupImpact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogGroupImpact) -> dict:
-    out: dict = {}
-    if "log_group_name" in value:
-        out["logGroupName"] = value["log_group_name"]
-    if "current_retention" in value:
-        out["currentRetention"] = value["current_retention"]
-    if "proposed_retention" in value:
-        out["proposedRetention"] = value["proposed_retention"]
-    if "stored_bytes" in value:
-        out["storedBytes"] = value["stored_bytes"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogGroupImpact:
     out: LogGroupImpact = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:

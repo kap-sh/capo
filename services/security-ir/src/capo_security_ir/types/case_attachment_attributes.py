@@ -29,26 +29,6 @@ class CaseAttachmentAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseAttachmentAttributes) -> dict:
-    out: dict = {}
-    out["attachmentId"] = value["attachment_id"]
-    out["fileName"] = value["file_name"]
-    import capo_security_ir.types.case_attachment_status
-
-    out["attachmentStatus"] = (
-        capo_security_ir.types.case_attachment_status.serialize_json(
-            value["attachment_status"]
-        )
-    )
-    out["creator"] = value["creator"]
-    import capo_security_ir.types._prelude.timestamp
-
-    out["createdDate"] = capo_security_ir.types._prelude.timestamp.serialize_json(
-        value["created_date"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CaseAttachmentAttributes:
     out: CaseAttachmentAttributes = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:

@@ -55,45 +55,6 @@ class NetworkResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkResource) -> dict:
-    out: dict = {}
-    if "registered_gateway_arn" in value:
-        out["RegisteredGatewayArn"] = value["registered_gateway_arn"]
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "aws_region" in value:
-        out["AwsRegion"] = value["aws_region"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "definition" in value:
-        out["Definition"] = value["definition"]
-    if "definition_timestamp" in value:
-        import capo_networkmanager.types.date_time
-
-        out["DefinitionTimestamp"] = capo_networkmanager.types.date_time.serialize_json(
-            value["definition_timestamp"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    if "metadata" in value:
-        import capo_networkmanager.types.network_resource_metadata_map
-
-        out["Metadata"] = (
-            capo_networkmanager.types.network_resource_metadata_map.serialize_json(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkResource:
     out: NetworkResource = {}  # type: ignore[typeddict-item]
     if data.get("RegisteredGatewayArn") is not None:

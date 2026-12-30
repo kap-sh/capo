@@ -14,17 +14,6 @@ class DeleteEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteEnvironmentResponse) -> dict:
-    out: dict = {}
-    if "environment" in value:
-        import capo_evs.types.environment
-
-        out["environment"] = capo_evs.types.environment.serialize_aws_json_1_0(
-            value["environment"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteEnvironmentResponse:
     out: DeleteEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

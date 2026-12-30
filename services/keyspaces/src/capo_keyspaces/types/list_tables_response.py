@@ -17,19 +17,6 @@ class ListTablesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTablesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "tables" in value:
-        import capo_keyspaces.types.table_summary_list
-
-        out["tables"] = capo_keyspaces.types.table_summary_list.serialize_aws_json_1_0(
-            value["tables"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTablesResponse:
     out: ListTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListTablesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTablesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "tables" in value:
-        import capo_keyspaces.types.table_summary_list
-
-        out["tables"] = capo_keyspaces.types.table_summary_list.serialize_cbor(
-            value["tables"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTablesResponse:
     out: ListTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

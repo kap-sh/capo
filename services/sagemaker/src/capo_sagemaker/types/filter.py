@@ -35,18 +35,3 @@ def serialize_aws_json_1_1(value: Filter) -> dict:
     if "value" in value:
         out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Operator") is not None:
-        import capo_sagemaker.types.operator
-
-        out["operator"] = capo_sagemaker.types.operator.deserialize_aws_json_1_1(
-            data["Operator"]
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out

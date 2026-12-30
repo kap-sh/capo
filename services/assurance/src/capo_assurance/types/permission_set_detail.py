@@ -31,31 +31,6 @@ class PermissionSetDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PermissionSetDetail) -> dict:
-    out: dict = {}
-    out["permissionSetId"] = value["permission_set_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_assurance.types.permissions_list
-
-    out["permissions"] = capo_assurance.types.permissions_list.serialize_cbor(
-        value["permissions"]
-    )
-    import capo_assurance.types._prelude.timestamp
-
-    out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PermissionSetDetail:
     out: PermissionSetDetail = {}  # type: ignore[typeddict-item]
     if data.get("permissionSetId") is not None:

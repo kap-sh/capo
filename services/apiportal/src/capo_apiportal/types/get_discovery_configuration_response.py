@@ -20,22 +20,6 @@ class GetDiscoveryConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDiscoveryConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_apiportal.types.discovery_configuration_data
-
-    out["discoveryConfiguration"] = (
-        capo_apiportal.types.discovery_configuration_data.serialize_json(
-            value["discovery_configuration"]
-        )
-    )
-    if "tags" in value:
-        import capo_apiportal.types.tags
-
-        out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetDiscoveryConfigurationResponse:
     out: GetDiscoveryConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("discoveryConfiguration") is not None:

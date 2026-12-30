@@ -26,18 +26,3 @@ def serialize_json(value: CoverageMapFilter) -> dict:
     if "value" in value:
         out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> CoverageMapFilter:
-    out: CoverageMapFilter = {}  # type: ignore[typeddict-item]
-    if data.get("comparison") is not None:
-        out["comparison"] = data["comparison"]
-    else:
-        out["comparison"] = ""
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    return out

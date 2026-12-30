@@ -22,18 +22,3 @@ class GetConfiguredAudienceModelAssociationInput(TypedDict, closed=True):
 def serialize_json(value: GetConfiguredAudienceModelAssociationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetConfiguredAudienceModelAssociationInput:
-    out: GetConfiguredAudienceModelAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("configuredAudienceModelAssociationIdentifier") is not None:
-        out["configured_audience_model_association_identifier"] = data[
-            "configuredAudienceModelAssociationIdentifier"
-        ]
-    else:
-        out["configured_audience_model_association_identifier"] = ""
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    return out

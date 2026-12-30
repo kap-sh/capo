@@ -30,26 +30,3 @@ def serialize_aws_json_1_1(value: PutDataQualityProfileAnnotationRequest) -> dic
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutDataQualityProfileAnnotationRequest:
-    out: PutDataQualityProfileAnnotationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("InclusionAnnotation") is not None:
-        import capo_glue.types.inclusion_annotation_value
-
-        out["inclusion_annotation"] = (
-            capo_glue.types.inclusion_annotation_value.deserialize_aws_json_1_1(
-                data["InclusionAnnotation"]
-            )
-        )
-    else:
-        import typing
-
-        out["inclusion_annotation"] = typing.cast(
-            "capo_glue.types.inclusion_annotation_value.InclusionAnnotationValue", ""
-        )
-    return out

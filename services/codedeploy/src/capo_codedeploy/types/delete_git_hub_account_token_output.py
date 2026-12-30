@@ -16,13 +16,6 @@ class DeleteGitHubAccountTokenOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGitHubAccountTokenOutput) -> dict:
-    out: dict = {}
-    if "token_name" in value:
-        out["tokenName"] = value["token_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteGitHubAccountTokenOutput:
     out: DeleteGitHubAccountTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("tokenName") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteGitHubAccountTokenOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteGitHubAccountTokenOutput) -> dict:
-    out: dict = {}
-    if "token_name" in value:
-        out["tokenName"] = value["token_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteGitHubAccountTokenOutput:
     out: DeleteGitHubAccountTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("tokenName") is not None:

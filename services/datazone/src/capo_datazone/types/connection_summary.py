@@ -46,45 +46,6 @@ class ConnectionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionSummary) -> dict:
-    out: dict = {}
-    if "configurations" in value:
-        import capo_datazone.types.configurations
-
-        out["configurations"] = capo_datazone.types.configurations.serialize_json(
-            value["configurations"]
-        )
-    out["connectionId"] = value["connection_id"]
-    out["domainId"] = value["domain_id"]
-    out["domainUnitId"] = value["domain_unit_id"]
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    out["name"] = value["name"]
-    import capo_datazone.types.physical_endpoints
-
-    out["physicalEndpoints"] = capo_datazone.types.physical_endpoints.serialize_json(
-        value["physical_endpoints"]
-    )
-    if "project_id" in value:
-        out["projectId"] = value["project_id"]
-    if "props" in value:
-        import capo_datazone.types.connection_properties_output
-
-        out["props"] = capo_datazone.types.connection_properties_output.serialize_json(
-            value["props"]
-        )
-    import capo_datazone.types.connection_type
-
-    out["type"] = capo_datazone.types.connection_type.serialize_json(value["type"])
-    if "scope" in value:
-        import capo_datazone.types.connection_scope
-
-        out["scope"] = capo_datazone.types.connection_scope.serialize_json(
-            value["scope"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectionSummary:
     out: ConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("configurations") is not None:

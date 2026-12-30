@@ -24,16 +24,3 @@ class GetProtectedQueryInput(TypedDict, closed=True):
 def serialize_json(value: GetProtectedQueryInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProtectedQueryInput:
-    out: GetProtectedQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("protectedQueryIdentifier") is not None:
-        out["protected_query_identifier"] = data["protectedQueryIdentifier"]
-    else:
-        out["protected_query_identifier"] = ""
-    return out

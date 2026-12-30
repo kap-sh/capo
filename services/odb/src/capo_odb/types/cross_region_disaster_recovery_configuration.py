@@ -34,28 +34,3 @@ def serialize_aws_json_1_0(value: CrossRegionDisasterRecoveryConfiguration) -> d
     if "is_replicate_automatic_backups" in value:
         out["isReplicateAutomaticBackups"] = value["is_replicate_automatic_backups"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CrossRegionDisasterRecoveryConfiguration:
-    out: CrossRegionDisasterRecoveryConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("sourceAutonomousDatabaseArn") is not None:
-        out["source_autonomous_database_arn"] = data["sourceAutonomousDatabaseArn"]
-    else:
-        out["source_autonomous_database_arn"] = ""
-    if data.get("remoteDisasterRecoveryType") is not None:
-        import capo_odb.types.disaster_recovery_type
-
-        out["remote_disaster_recovery_type"] = (
-            capo_odb.types.disaster_recovery_type.deserialize_aws_json_1_0(
-                data["remoteDisasterRecoveryType"]
-            )
-        )
-    else:
-        import typing
-
-        out["remote_disaster_recovery_type"] = typing.cast(
-            "capo_odb.types.disaster_recovery_type.DisasterRecoveryType", ""
-        )
-    if data.get("isReplicateAutomaticBackups") is not None:
-        out["is_replicate_automatic_backups"] = data["isReplicateAutomaticBackups"]
-    return out

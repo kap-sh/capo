@@ -68,38 +68,3 @@ def serialize_aws_json_1_1(
             value["sort_order"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> ListTrainingJobsForHyperParameterTuningJobRequest:
-    out: ListTrainingJobsForHyperParameterTuningJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HyperParameterTuningJobName") is not None:
-        out["hyper_parameter_tuning_job_name"] = data["HyperParameterTuningJobName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("StatusEquals") is not None:
-        import capo_sagemaker.types.training_job_status
-
-        out["status_equals"] = (
-            capo_sagemaker.types.training_job_status.deserialize_aws_json_1_1(
-                data["StatusEquals"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_sagemaker.types.training_job_sort_by_options
-
-        out["sort_by"] = (
-            capo_sagemaker.types.training_job_sort_by_options.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_sagemaker.types.sort_order
-
-        out["sort_order"] = capo_sagemaker.types.sort_order.deserialize_aws_json_1_1(
-            data["SortOrder"]
-        )
-    return out

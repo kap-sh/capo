@@ -20,16 +20,3 @@ def serialize_json(value: RegistryRecordsEntryList) -> list:
             capo_agent_registry.types.registry_records_entry.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> RegistryRecordsEntryList:
-    import capo_agent_registry.types.registry_records_entry
-
-    out: RegistryRecordsEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_agent_registry.types.registry_records_entry.deserialize_json(item)
-        )
-    return out

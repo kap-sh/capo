@@ -16,18 +16,6 @@ class GetPaymentInstrumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPaymentInstrumentResponse) -> dict:
-    out: dict = {}
-    import capo_payments.types.payment_instrument
-
-    out["paymentInstrument"] = (
-        capo_payments.types.payment_instrument.serialize_aws_json_1_0(
-            value["payment_instrument"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPaymentInstrumentResponse:
     out: GetPaymentInstrumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentInstrument") is not None:

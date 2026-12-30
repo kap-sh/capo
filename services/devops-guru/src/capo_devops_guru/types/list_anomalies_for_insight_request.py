@@ -58,34 +58,3 @@ def serialize_json(value: ListAnomaliesForInsightRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListAnomaliesForInsightRequest:
-    out: ListAnomaliesForInsightRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InsightId") is not None:
-        out["insight_id"] = data["InsightId"]
-    else:
-        out["insight_id"] = ""
-    if data.get("StartTimeRange") is not None:
-        import capo_devops_guru.types.start_time_range
-
-        out["start_time_range"] = (
-            capo_devops_guru.types.start_time_range.deserialize_json(
-                data["StartTimeRange"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("Filters") is not None:
-        import capo_devops_guru.types.list_anomalies_for_insight_filters
-
-        out["filters"] = (
-            capo_devops_guru.types.list_anomalies_for_insight_filters.deserialize_json(
-                data["Filters"]
-            )
-        )
-    return out

@@ -38,31 +38,6 @@ class NetworkMigrationDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationDefinitionSummary) -> dict:
-    out: dict = {}
-    if "network_migration_definition_id" in value:
-        out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "source_environment" in value:
-        out["sourceEnvironment"] = value["source_environment"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    if "scope_tags" in value:
-        import capo_mgn.types.scope_tags_map
-
-        out["scopeTags"] = capo_mgn.types.scope_tags_map.serialize_json(
-            value["scope_tags"]
-        )
-    if "definition_type" in value:
-        out["definitionType"] = value["definition_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationDefinitionSummary:
     out: NetworkMigrationDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("networkMigrationDefinitionID") is not None:

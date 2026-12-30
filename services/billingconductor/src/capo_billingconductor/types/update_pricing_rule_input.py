@@ -69,35 +69,6 @@ def serialize_json(value: UpdatePricingRuleInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePricingRuleInput:
-    out: UpdatePricingRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Type") is not None:
-        import capo_billingconductor.types.pricing_rule_type
-
-        out["type"] = capo_billingconductor.types.pricing_rule_type.deserialize_json(
-            data["Type"]
-        )
-    if data.get("ModifierPercentage") is not None:
-        out["modifier_percentage"] = float(data["ModifierPercentage"])
-    if data.get("Tiering") is not None:
-        import capo_billingconductor.types.update_tiering_input
-
-        out["tiering"] = (
-            capo_billingconductor.types.update_tiering_input.deserialize_json(
-                data["Tiering"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatePricingRuleInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

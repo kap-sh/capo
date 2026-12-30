@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_network_security_manager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_network_security_manager.types.description
     import capo_network_security_manager.types.idempotency_token
@@ -89,63 +87,5 @@ def serialize_json(value: CreatePolicyInput) -> dict:
 
         out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreatePolicyInput:
-    out: CreatePolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("policyDescription") is not None:
-        out["policy_description"] = data["policyDescription"]
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    else:
-        out["priority"] = 0
-    if data.get("associatedTemplateAndRuleList") is not None:
-        import capo_network_security_manager.types.template_and_rule_reference_list
-
-        out["associated_template_and_rule_list"] = (
-            capo_network_security_manager.types.template_and_rule_reference_list.deserialize_json(
-                data["associatedTemplateAndRuleList"]
-            )
-        )
-    if data.get("firewallType") is not None:
-        import capo_network_security_manager.types.policy_firewall_type
-
-        out["firewall_type"] = (
-            capo_network_security_manager.types.policy_firewall_type.deserialize_json(
-                data["firewallType"]
-            )
-        )
-    else:
-        import typing
-
-        out["firewall_type"] = typing.cast(
-            "capo_network_security_manager.types.policy_firewall_type.PolicyFirewallType",
-            "",
-        )
-    if data.get("policyConfiguration") is not None:
-        import capo_network_security_manager.types.policy_configuration
-
-        out["policy_configuration"] = (
-            capo_network_security_manager.types.policy_configuration.deserialize_json(
-                data["policyConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("CreatePolicyInput.policy_configuration required")
-    if data.get("isPublished") is not None:
-        out["is_published"] = data["isPublished"]
-    if data.get("tags") is not None:
-        import capo_network_security_manager.types.tag_map
-
-        out["tags"] = capo_network_security_manager.types.tag_map.deserialize_json(
-            data["tags"]
         )
     return out

@@ -25,25 +25,6 @@ class TopicSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "user_experience_version" in value:
-        import capo_quicksight.types.topic_user_experience_version
-
-        out["UserExperienceVersion"] = (
-            capo_quicksight.types.topic_user_experience_version.serialize_json(
-                value["user_experience_version"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TopicSummary:
     out: TopicSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

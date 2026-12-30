@@ -20,16 +20,6 @@ class ListHlsManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHlsManifestConfiguration) -> dict:
-    out: dict = {}
-    out["ManifestName"] = value["manifest_name"]
-    if "child_manifest_name" in value:
-        out["ChildManifestName"] = value["child_manifest_name"]
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListHlsManifestConfiguration:
     out: ListHlsManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:

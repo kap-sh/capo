@@ -11,10 +11,3 @@ class DisableSagemakerServicecatalogPortfolioInput(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: DisableSagemakerServicecatalogPortfolioInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DisableSagemakerServicecatalogPortfolioInput:
-    out: DisableSagemakerServicecatalogPortfolioInput = {}  # type: ignore[typeddict-item]
-    return out

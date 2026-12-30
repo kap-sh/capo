@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wellarchitected#QuestionPriority``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 QuestionPriority: TypeAlias = Literal[
     "PRIORITIZED",
@@ -11,7 +11,3 @@ QuestionPriority: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: QuestionPriority) -> str:
     return value
-
-
-def deserialize_json(data: str) -> QuestionPriority:
-    return cast(QuestionPriority, data)

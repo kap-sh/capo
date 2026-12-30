@@ -9,9 +9,5 @@ TestCaseScenarioType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseScenarioType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TestCaseScenarioType:
     return cast(TestCaseScenarioType, data)

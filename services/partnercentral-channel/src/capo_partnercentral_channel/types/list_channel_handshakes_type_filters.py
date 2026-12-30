@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_channel.errors import DeserializationError, SerializationError
+from capo_partnercentral_channel.errors import SerializationError
 from capo_partnercentral_channel.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -71,39 +71,3 @@ def serialize_aws_json_1_0(value: ListChannelHandshakesTypeFilters) -> dict:
         }
     else:
         raise SerializationError("ListChannelHandshakesTypeFilters: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListChannelHandshakesTypeFilters:
-    if data.get("startServicePeriodTypeFilters") is not None:
-        import capo_partnercentral_channel.types.start_service_period_type_filters
-
-        return {
-            "startServicePeriodTypeFilters": capo_partnercentral_channel.types.start_service_period_type_filters.deserialize_aws_json_1_0(
-                data["startServicePeriodTypeFilters"]
-            )
-        }
-    elif data.get("revokeServicePeriodTypeFilters") is not None:
-        import capo_partnercentral_channel.types.revoke_service_period_type_filters
-
-        return {
-            "revokeServicePeriodTypeFilters": capo_partnercentral_channel.types.revoke_service_period_type_filters.deserialize_aws_json_1_0(
-                data["revokeServicePeriodTypeFilters"]
-            )
-        }
-    elif data.get("programManagementAccountTypeFilters") is not None:
-        import capo_partnercentral_channel.types.program_management_account_type_filters
-
-        return {
-            "programManagementAccountTypeFilters": capo_partnercentral_channel.types.program_management_account_type_filters.deserialize_aws_json_1_0(
-                data["programManagementAccountTypeFilters"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "ListChannelHandshakesTypeFilters: no recognized variant key"
-        )

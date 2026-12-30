@@ -17,19 +17,6 @@ class RegistrantVerificationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrantVerificationResponse) -> dict:
-    out: dict = {}
-    out["CompletionUrl"] = value["completion_url"]
-    import capo_partnercentral_account.types.date_time
-
-    out["CompletionUrlExpiresAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["completion_url_expires_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrantVerificationResponse:
     out: RegistrantVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CompletionUrl") is not None:

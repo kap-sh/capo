@@ -26,30 +26,6 @@ class UpdateLaunchConfigurationDefaultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLaunchConfigurationDefaultsResponse) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    out["smallVolumeMaxSize"] = value.get("small_volume_max_size", 0)
-    if "small_volume_configuration" in value:
-        import capo_mgn.types.source_server_volume_configuration
-
-        out["smallVolumeConfiguration"] = (
-            capo_mgn.types.source_server_volume_configuration.serialize_json(
-                value["small_volume_configuration"]
-            )
-        )
-    if "large_volume_configuration" in value:
-        import capo_mgn.types.source_server_volume_configuration
-
-        out["largeVolumeConfiguration"] = (
-            capo_mgn.types.source_server_volume_configuration.serialize_json(
-                value["large_volume_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateLaunchConfigurationDefaultsResponse:
     out: UpdateLaunchConfigurationDefaultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

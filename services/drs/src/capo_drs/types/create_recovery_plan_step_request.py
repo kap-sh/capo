@@ -45,30 +45,3 @@ def serialize_json(value: CreateRecoveryPlanStepRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRecoveryPlanStepRequest:
-    out: CreateRecoveryPlanStepRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPlanArn") is not None:
-        out["recovery_plan_arn"] = data["recoveryPlanArn"]
-    else:
-        out["recovery_plan_arn"] = ""
-    if data.get("stepName") is not None:
-        out["step_name"] = data["stepName"]
-    else:
-        out["step_name"] = ""
-    if data.get("stepOrder") is not None:
-        out["step_order"] = data["stepOrder"]
-    if data.get("configuration") is not None:
-        import capo_drs.types.recovery_plan_step_configuration
-
-        out["configuration"] = (
-            capo_drs.types.recovery_plan_step_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

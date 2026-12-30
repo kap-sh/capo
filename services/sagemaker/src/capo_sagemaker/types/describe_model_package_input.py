@@ -30,18 +30,3 @@ def serialize_aws_json_1_1(value: DescribeModelPackageInput) -> dict:
             value["included_data"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeModelPackageInput:
-    out: DescribeModelPackageInput = {}  # type: ignore[typeddict-item]
-    if data.get("ModelPackageName") is not None:
-        out["model_package_name"] = data["ModelPackageName"]
-    if data.get("IncludedData") is not None:
-        import capo_sagemaker.types.included_data
-
-        out["included_data"] = (
-            capo_sagemaker.types.included_data.deserialize_aws_json_1_1(
-                data["IncludedData"]
-            )
-        )
-    return out

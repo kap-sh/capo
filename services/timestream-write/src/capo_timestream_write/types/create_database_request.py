@@ -36,20 +36,3 @@ def serialize_aws_json_1_0(value: CreateDatabaseRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateDatabaseRequest:
-    out: CreateDatabaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("Tags") is not None:
-        import capo_timestream_write.types.tag_list
-
-        out["tags"] = capo_timestream_write.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out

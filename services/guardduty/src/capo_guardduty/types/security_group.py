@@ -16,15 +16,6 @@ class SecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroup) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityGroup:
     out: SecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:

@@ -29,18 +29,3 @@ def serialize_xml(value: OutputSerialization, parent: Element, tag: str) -> None
         import capo_s3.types.json_output
 
         capo_s3.types.json_output.serialize_xml(value["json"], el, "JSON")
-
-
-def deserialize_xml(el: Element) -> OutputSerialization:
-    out: OutputSerialization = {}  # type: ignore[typeddict-item]
-    child_csv = el.find("CSV")
-    if child_csv is not None:
-        import capo_s3.types.csv_output
-
-        out["csv"] = capo_s3.types.csv_output.deserialize_xml(child_csv)
-    child_json = el.find("JSON")
-    if child_json is not None:
-        import capo_s3.types.json_output
-
-        out["json"] = capo_s3.types.json_output.deserialize_xml(child_json)
-    return out

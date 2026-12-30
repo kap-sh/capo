@@ -19,15 +19,6 @@ class GroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupSummary) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["GroupId"] = value["group_id"]
-    if "ordering_id" in value:
-        out["OrderingId"] = value["ordering_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GroupSummary:
     out: GroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:

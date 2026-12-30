@@ -16,19 +16,6 @@ class GetJobBookmarkResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobBookmarkResponse) -> dict:
-    out: dict = {}
-    if "job_bookmark_entry" in value:
-        import capo_glue.types.job_bookmark_entry
-
-        out["JobBookmarkEntry"] = (
-            capo_glue.types.job_bookmark_entry.serialize_aws_json_1_1(
-                value["job_bookmark_entry"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetJobBookmarkResponse:
     out: GetJobBookmarkResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobBookmarkEntry") is not None:

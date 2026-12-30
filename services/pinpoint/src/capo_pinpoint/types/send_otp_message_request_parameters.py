@@ -60,30 +60,3 @@ def serialize_json(value: SendOTPMessageRequestParameters) -> dict:
     if "validity_period" in value:
         out["ValidityPeriod"] = value["validity_period"]
     return out
-
-
-def deserialize_json(data: dict) -> SendOTPMessageRequestParameters:
-    out: SendOTPMessageRequestParameters = {}  # type: ignore[typeddict-item]
-    if data.get("AllowedAttempts") is not None:
-        out["allowed_attempts"] = data["AllowedAttempts"]
-    if data.get("BrandName") is not None:
-        out["brand_name"] = data["BrandName"]
-    if data.get("Channel") is not None:
-        out["channel"] = data["Channel"]
-    if data.get("CodeLength") is not None:
-        out["code_length"] = data["CodeLength"]
-    if data.get("DestinationIdentity") is not None:
-        out["destination_identity"] = data["DestinationIdentity"]
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    if data.get("Language") is not None:
-        out["language"] = data["Language"]
-    if data.get("OriginationIdentity") is not None:
-        out["origination_identity"] = data["OriginationIdentity"]
-    if data.get("ReferenceId") is not None:
-        out["reference_id"] = data["ReferenceId"]
-    if data.get("TemplateId") is not None:
-        out["template_id"] = data["TemplateId"]
-    if data.get("ValidityPeriod") is not None:
-        out["validity_period"] = data["ValidityPeriod"]
-    return out

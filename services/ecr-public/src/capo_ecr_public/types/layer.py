@@ -27,25 +27,6 @@ class Layer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Layer) -> dict:
-    out: dict = {}
-    if "layer_digest" in value:
-        out["layerDigest"] = value["layer_digest"]
-    if "layer_availability" in value:
-        import capo_ecr_public.types.layer_availability
-
-        out["layerAvailability"] = (
-            capo_ecr_public.types.layer_availability.serialize_aws_json_1_1(
-                value["layer_availability"]
-            )
-        )
-    if "layer_size" in value:
-        out["layerSize"] = value["layer_size"]
-    if "media_type" in value:
-        out["mediaType"] = value["media_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Layer:
     out: Layer = {}  # type: ignore[typeddict-item]
     if data.get("layerDigest") is not None:

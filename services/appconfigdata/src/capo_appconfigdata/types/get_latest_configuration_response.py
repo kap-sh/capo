@@ -25,17 +25,6 @@ class GetLatestConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLatestConfigurationResponse) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_appconfigdata.types.sensitive_blob
-
-        out["Configuration"] = capo_appconfigdata.types.sensitive_blob.serialize_json(
-            value["configuration"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLatestConfigurationResponse:
     out: GetLatestConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:

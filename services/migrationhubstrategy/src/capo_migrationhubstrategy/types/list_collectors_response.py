@@ -17,19 +17,6 @@ class ListCollectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCollectorsResponse) -> dict:
-    out: dict = {}
-    if "collectors" in value:
-        import capo_migrationhubstrategy.types.collectors
-
-        out["Collectors"] = capo_migrationhubstrategy.types.collectors.serialize_json(
-            value["collectors"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCollectorsResponse:
     out: ListCollectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Collectors") is not None:

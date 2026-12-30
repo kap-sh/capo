@@ -32,33 +32,6 @@ class DescribeFleetPortSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFleetPortSettingsOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "inbound_permissions" in value:
-        import capo_gamelift.types.ip_permissions_list
-
-        out["InboundPermissions"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_aws_json_1_1(
-                value["inbound_permissions"]
-            )
-        )
-    if "update_status" in value:
-        import capo_gamelift.types.location_update_status
-
-        out["UpdateStatus"] = (
-            capo_gamelift.types.location_update_status.serialize_aws_json_1_1(
-                value["update_status"]
-            )
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFleetPortSettingsOutput:
     out: DescribeFleetPortSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -87,31 +60,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetPortSettingsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFleetPortSettingsOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "inbound_permissions" in value:
-        import capo_gamelift.types.ip_permissions_list
-
-        out["InboundPermissions"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_cbor(
-                value["inbound_permissions"]
-            )
-        )
-    if "update_status" in value:
-        import capo_gamelift.types.location_update_status
-
-        out["UpdateStatus"] = capo_gamelift.types.location_update_status.serialize_cbor(
-            value["update_status"]
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeFleetPortSettingsOutput:
     out: DescribeFleetPortSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

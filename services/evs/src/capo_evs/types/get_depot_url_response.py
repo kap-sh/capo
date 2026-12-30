@@ -11,13 +11,6 @@ class GetDepotUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDepotUrlResponse) -> dict:
-    out: dict = {}
-    out["depotUrl"] = value["depot_url"]
-    out["token"] = value["token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetDepotUrlResponse:
     out: GetDepotUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("depotUrl") is not None:

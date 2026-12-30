@@ -9,15 +9,6 @@ PillarCountList: TypeAlias = list["capo_wellarchitected.types.pillar_count.Pilla
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PillarCountList) -> list:
-    import capo_wellarchitected.types.pillar_count
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.pillar_count.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PillarCountList:
     import capo_wellarchitected.types.pillar_count
 

@@ -26,41 +26,6 @@ class SetImageStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetImageStatusResponse) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "repository_type" in value:
-        import capo_ecr_public.types.repository_type
-
-        out["repositoryType"] = (
-            capo_ecr_public.types.repository_type.serialize_aws_json_1_1(
-                value["repository_type"]
-            )
-        )
-    if "image_id" in value:
-        import capo_ecr_public.types.image_identifier
-
-        out["imageId"] = capo_ecr_public.types.image_identifier.serialize_aws_json_1_1(
-            value["image_id"]
-        )
-    if "status" in value:
-        import capo_ecr_public.types.image_status
-
-        out["status"] = capo_ecr_public.types.image_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "scheduled_deletion_at" in value:
-        import capo_ecr_public.types.timestamp
-
-        out["scheduledDeletionAt"] = (
-            capo_ecr_public.types.timestamp.serialize_aws_json_1_1(
-                value["scheduled_deletion_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetImageStatusResponse:
     out: SetImageStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

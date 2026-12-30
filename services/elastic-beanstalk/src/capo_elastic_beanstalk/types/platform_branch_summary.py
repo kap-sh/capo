@@ -34,25 +34,6 @@ class PlatformBranchSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PlatformBranchSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "platform_name" in value:
-        pairs.append((f"{key_prefix}PlatformName", str(value["platform_name"])))
-    if "branch_name" in value:
-        pairs.append((f"{key_prefix}BranchName", str(value["branch_name"])))
-    if "lifecycle_state" in value:
-        pairs.append((f"{key_prefix}LifecycleState", str(value["lifecycle_state"])))
-    pairs.append((f"{key_prefix}BranchOrder", str(value.get("branch_order", 0))))
-    if "supported_tier_list" in value:
-        import capo_elastic_beanstalk.types.supported_tier_list
-
-        capo_elastic_beanstalk.types.supported_tier_list.serialize_query(
-            value["supported_tier_list"], pairs, f"{key_prefix}SupportedTierList"
-        )
-
-
 def deserialize_query(el: Element) -> PlatformBranchSummary:
     out: PlatformBranchSummary = {}  # type: ignore[typeddict-item]
     child_platform_name = el.find("PlatformName")

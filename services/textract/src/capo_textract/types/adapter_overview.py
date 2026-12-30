@@ -23,27 +23,6 @@ class AdapterOverview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdapterOverview) -> dict:
-    out: dict = {}
-    if "adapter_id" in value:
-        out["AdapterId"] = value["adapter_id"]
-    if "adapter_name" in value:
-        out["AdapterName"] = value["adapter_name"]
-    if "creation_time" in value:
-        import capo_textract.types.date_time
-
-        out["CreationTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "feature_types" in value:
-        import capo_textract.types.feature_types
-
-        out["FeatureTypes"] = capo_textract.types.feature_types.serialize_aws_json_1_1(
-            value["feature_types"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdapterOverview:
     out: AdapterOverview = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
@@ -68,27 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> AdapterOverview:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AdapterOverview) -> dict:
-    out: dict = {}
-    if "adapter_id" in value:
-        out["AdapterId"] = value["adapter_id"]
-    if "adapter_name" in value:
-        out["AdapterName"] = value["adapter_name"]
-    if "creation_time" in value:
-        import capo_textract.types.date_time
-
-        out["CreationTime"] = capo_textract.types.date_time.serialize_cbor(
-            value["creation_time"]
-        )
-    if "feature_types" in value:
-        import capo_textract.types.feature_types
-
-        out["FeatureTypes"] = capo_textract.types.feature_types.serialize_cbor(
-            value["feature_types"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AdapterOverview:
     out: AdapterOverview = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:

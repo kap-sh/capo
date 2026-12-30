@@ -19,25 +19,6 @@ class DeleteMembersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMembersResponse) -> dict:
-    out: dict = {}
-    if "account_ids" in value:
-        import capo_detective.types.account_id_list
-
-        out["AccountIds"] = capo_detective.types.account_id_list.serialize_json(
-            value["account_ids"]
-        )
-    if "unprocessed_accounts" in value:
-        import capo_detective.types.unprocessed_account_list
-
-        out["UnprocessedAccounts"] = (
-            capo_detective.types.unprocessed_account_list.serialize_json(
-                value["unprocessed_accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteMembersResponse:
     out: DeleteMembersResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountIds") is not None:

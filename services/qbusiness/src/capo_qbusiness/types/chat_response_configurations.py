@@ -11,17 +11,6 @@ ChatResponseConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatResponseConfigurations) -> list:
-    import capo_qbusiness.types.chat_response_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_qbusiness.types.chat_response_configuration.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ChatResponseConfigurations:
     import capo_qbusiness.types.chat_response_configuration
 

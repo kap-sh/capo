@@ -24,15 +24,6 @@ class MetaFlowApplicationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaFlowApplicationInfo) -> dict:
-    out: dict = {}
-    if "link" in value:
-        out["link"] = value["link"]
-    out["name"] = value["name"]
-    out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetaFlowApplicationInfo:
     out: MetaFlowApplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("link") is not None:

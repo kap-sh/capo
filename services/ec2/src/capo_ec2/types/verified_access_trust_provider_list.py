@@ -13,19 +13,6 @@ VerifiedAccessTrustProviderList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessTrustProviderList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.verified_access_trust_provider
-
-        capo_ec2.types.verified_access_trust_provider.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VerifiedAccessTrustProviderList:
     import capo_ec2.types.verified_access_trust_provider
 

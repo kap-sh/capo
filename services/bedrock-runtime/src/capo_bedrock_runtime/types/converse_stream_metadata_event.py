@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_runtime._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_runtime._protocol.eventstream import Message
 from capo_bedrock_runtime.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ class ConverseStreamMetadataEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConverseStreamMetadataEvent) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.token_usage
-
-    out["usage"] = capo_bedrock_runtime.types.token_usage.serialize_json(value["usage"])
-    import capo_bedrock_runtime.types.converse_stream_metrics
-
-    out["metrics"] = capo_bedrock_runtime.types.converse_stream_metrics.serialize_json(
-        value["metrics"]
-    )
-    if "trace" in value:
-        import capo_bedrock_runtime.types.converse_stream_trace
-
-        out["trace"] = capo_bedrock_runtime.types.converse_stream_trace.serialize_json(
-            value["trace"]
-        )
-    if "performance_config" in value:
-        import capo_bedrock_runtime.types.performance_configuration
-
-        out["performanceConfig"] = (
-            capo_bedrock_runtime.types.performance_configuration.serialize_json(
-                value["performance_config"]
-            )
-        )
-    if "service_tier" in value:
-        import capo_bedrock_runtime.types.service_tier
-
-        out["serviceTier"] = capo_bedrock_runtime.types.service_tier.serialize_json(
-            value["service_tier"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConverseStreamMetadataEvent:
     out: ConverseStreamMetadataEvent = {}  # type: ignore[typeddict-item]
     if data.get("usage") is not None:
@@ -110,17 +77,6 @@ def deserialize_json(data: dict) -> ConverseStreamMetadataEvent:
             data["serviceTier"]
         )
     return out
-
-
-def serialize_event_json(value: ConverseStreamMetadataEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "metadata",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> ConverseStreamMetadataEvent:

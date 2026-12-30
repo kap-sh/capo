@@ -14,13 +14,6 @@ class StopICD10CMInferenceJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopICD10CMInferenceJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopICD10CMInferenceJobResponse:
     out: StopICD10CMInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> StopICD10CMInferenceJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopICD10CMInferenceJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StopICD10CMInferenceJobResponse:
     out: StopICD10CMInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

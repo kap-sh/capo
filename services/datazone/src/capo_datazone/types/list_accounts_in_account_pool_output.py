@@ -17,19 +17,6 @@ class ListAccountsInAccountPoolOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountsInAccountPoolOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_datazone.types.account_info_list
-
-        out["items"] = capo_datazone.types.account_info_list.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccountsInAccountPoolOutput:
     out: ListAccountsInAccountPoolOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

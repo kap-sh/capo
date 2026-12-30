@@ -17,13 +17,6 @@ class RegionalPrice(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegionalPrice) -> dict:
-    out: dict = {}
-    out["region"] = value["region"]
-    out["price"] = value["price"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegionalPrice:
     out: RegionalPrice = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> RegionalPrice:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegionalPrice) -> dict:
-    out: dict = {}
-    out["region"] = value["region"]
-    out["price"] = value["price"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RegionalPrice:
     out: RegionalPrice = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:

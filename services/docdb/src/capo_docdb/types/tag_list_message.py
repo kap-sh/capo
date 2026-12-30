@@ -16,18 +16,6 @@ class TagListMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TagListMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "tag_list" in value:
-        import capo_docdb.types.tag_list
-
-        capo_docdb.types.tag_list.serialize_query(
-            value["tag_list"], pairs, f"{key_prefix}TagList"
-        )
-
-
 def deserialize_query(el: Element) -> TagListMessage:
     out: TagListMessage = {}  # type: ignore[typeddict-item]
     child_tag_list = el.find("TagList")

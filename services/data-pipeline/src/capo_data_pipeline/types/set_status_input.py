@@ -30,24 +30,3 @@ def serialize_aws_json_1_1(value: SetStatusInput) -> dict:
     )
     out["status"] = value["status"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetStatusInput:
-    out: SetStatusInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("objectIds") is not None:
-        import capo_data_pipeline.types.id_list
-
-        out["object_ids"] = capo_data_pipeline.types.id_list.deserialize_aws_json_1_1(
-            data["objectIds"]
-        )
-    else:
-        out["object_ids"] = []
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    else:
-        out["status"] = ""
-    return out

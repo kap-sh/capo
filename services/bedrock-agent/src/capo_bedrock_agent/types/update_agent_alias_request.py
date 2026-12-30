@@ -55,38 +55,3 @@ def serialize_json(value: UpdateAgentAliasRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAgentAliasRequest:
-    out: UpdateAgentAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("agentAliasId") is not None:
-        out["agent_alias_id"] = data["agentAliasId"]
-    else:
-        out["agent_alias_id"] = ""
-    if data.get("agentAliasName") is not None:
-        out["agent_alias_name"] = data["agentAliasName"]
-    else:
-        out["agent_alias_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("routingConfiguration") is not None:
-        import capo_bedrock_agent.types.agent_alias_routing_configuration
-
-        out["routing_configuration"] = (
-            capo_bedrock_agent.types.agent_alias_routing_configuration.deserialize_json(
-                data["routingConfiguration"]
-            )
-        )
-    if data.get("aliasInvocationState") is not None:
-        import capo_bedrock_agent.types.alias_invocation_state
-
-        out["alias_invocation_state"] = (
-            capo_bedrock_agent.types.alias_invocation_state.deserialize_json(
-                data["aliasInvocationState"]
-            )
-        )
-    return out

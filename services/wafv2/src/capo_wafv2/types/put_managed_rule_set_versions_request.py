@@ -52,38 +52,3 @@ def serialize_aws_json_1_1(value: PutManagedRuleSetVersionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutManagedRuleSetVersionsRequest:
-    out: PutManagedRuleSetVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("LockToken") is not None:
-        out["lock_token"] = data["LockToken"]
-    else:
-        out["lock_token"] = ""
-    if data.get("RecommendedVersion") is not None:
-        out["recommended_version"] = data["RecommendedVersion"]
-    if data.get("VersionsToPublish") is not None:
-        import capo_wafv2.types.versions_to_publish
-
-        out["versions_to_publish"] = (
-            capo_wafv2.types.versions_to_publish.deserialize_aws_json_1_1(
-                data["VersionsToPublish"]
-            )
-        )
-    return out

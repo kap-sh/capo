@@ -55,36 +55,3 @@ def serialize_json(value: StartAssessmentRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartAssessmentRequest:
-    out: StartAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("FrameworkId") is not None:
-        out["framework_id"] = data["FrameworkId"]
-    else:
-        out["framework_id"] = ""
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    else:
-        out["entity_id"] = ""
-    if data.get("Controls") is not None:
-        import capo_marketplace_catalog.types.control_input_list
-
-        out["controls"] = (
-            capo_marketplace_catalog.types.control_input_list.deserialize_json(
-                data["Controls"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_marketplace_catalog.types.tag_map
-
-        out["tags"] = capo_marketplace_catalog.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out

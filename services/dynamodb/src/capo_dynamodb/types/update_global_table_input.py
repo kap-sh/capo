@@ -28,22 +28,3 @@ def serialize_aws_json_1_0(value: UpdateGlobalTableInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateGlobalTableInput:
-    out: UpdateGlobalTableInput = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalTableName") is not None:
-        out["global_table_name"] = data["GlobalTableName"]
-    else:
-        out["global_table_name"] = ""
-    if data.get("ReplicaUpdates") is not None:
-        import capo_dynamodb.types.replica_update_list
-
-        out["replica_updates"] = (
-            capo_dynamodb.types.replica_update_list.deserialize_aws_json_1_0(
-                data["ReplicaUpdates"]
-            )
-        )
-    else:
-        out["replica_updates"] = []
-    return out

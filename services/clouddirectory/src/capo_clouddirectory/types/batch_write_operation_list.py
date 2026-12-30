@@ -18,16 +18,3 @@ def serialize_json(value: BatchWriteOperationList) -> list:
     for item in value:
         out.append(capo_clouddirectory.types.batch_write_operation.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> BatchWriteOperationList:
-    import capo_clouddirectory.types.batch_write_operation
-
-    out: BatchWriteOperationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_clouddirectory.types.batch_write_operation.deserialize_json(item)
-        )
-    return out

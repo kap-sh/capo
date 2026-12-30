@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: StopAssessmentRunRequest) -> dict:
             value["stop_action"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopAssessmentRunRequest:
-    out: StopAssessmentRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentRunArn") is not None:
-        out["assessment_run_arn"] = data["assessmentRunArn"]
-    else:
-        out["assessment_run_arn"] = ""
-    if data.get("stopAction") is not None:
-        import capo_inspector.types.stop_action
-
-        out["stop_action"] = capo_inspector.types.stop_action.deserialize_aws_json_1_1(
-            data["stopAction"]
-        )
-    return out

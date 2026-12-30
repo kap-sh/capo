@@ -54,48 +54,6 @@ class Listener(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Listener, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "listener_arn" in value:
-        pairs.append((f"{key_prefix}ListenerArn", str(value["listener_arn"])))
-    if "load_balancer_arn" in value:
-        pairs.append((f"{key_prefix}LoadBalancerArn", str(value["load_balancer_arn"])))
-    if "port" in value:
-        pairs.append((f"{key_prefix}Port", str(value["port"])))
-    if "protocol" in value:
-        import capo_elastic_load_balancing_v2.types.protocol_enum
-
-        capo_elastic_load_balancing_v2.types.protocol_enum.serialize_query(
-            value["protocol"], pairs, f"{key_prefix}Protocol"
-        )
-    if "certificates" in value:
-        import capo_elastic_load_balancing_v2.types.certificate_list
-
-        capo_elastic_load_balancing_v2.types.certificate_list.serialize_query(
-            value["certificates"], pairs, f"{key_prefix}Certificates"
-        )
-    if "ssl_policy" in value:
-        pairs.append((f"{key_prefix}SslPolicy", str(value["ssl_policy"])))
-    if "default_actions" in value:
-        import capo_elastic_load_balancing_v2.types.actions
-
-        capo_elastic_load_balancing_v2.types.actions.serialize_query(
-            value["default_actions"], pairs, f"{key_prefix}DefaultActions"
-        )
-    if "alpn_policy" in value:
-        import capo_elastic_load_balancing_v2.types.alpn_policy_name
-
-        capo_elastic_load_balancing_v2.types.alpn_policy_name.serialize_query(
-            value["alpn_policy"], pairs, f"{key_prefix}AlpnPolicy"
-        )
-    if "mutual_authentication" in value:
-        import capo_elastic_load_balancing_v2.types.mutual_authentication_attributes
-
-        capo_elastic_load_balancing_v2.types.mutual_authentication_attributes.serialize_query(
-            value["mutual_authentication"], pairs, f"{key_prefix}MutualAuthentication"
-        )
-
-
 def deserialize_query(el: Element) -> Listener:
     out: Listener = {}  # type: ignore[typeddict-item]
     child_listener_arn = el.find("ListenerArn")

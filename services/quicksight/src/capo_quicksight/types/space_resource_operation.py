@@ -34,33 +34,3 @@ def serialize_json(value: SpaceResourceOperation) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> SpaceResourceOperation:
-    out: SpaceResourceOperation = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        import capo_quicksight.types.space_quick_sight_resource_type
-
-        out["resource_type"] = (
-            capo_quicksight.types.space_quick_sight_resource_type.deserialize_json(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_quicksight.types.space_quick_sight_resource_type.SpaceQuickSightResourceType",
-            "",
-        )
-    if data.get("ResourceDetails") is not None:
-        import capo_quicksight.types.space_quick_sight_resource_details
-
-        out["resource_details"] = (
-            capo_quicksight.types.space_quick_sight_resource_details.deserialize_json(
-                data["ResourceDetails"]
-            )
-        )
-    else:
-        out["resource_details"] = {"$unknown": {"name": ""}}
-    return out

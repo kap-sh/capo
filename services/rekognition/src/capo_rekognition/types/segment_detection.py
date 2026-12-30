@@ -43,47 +43,6 @@ class SegmentDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SegmentDetection) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_rekognition.types.segment_type
-
-        out["Type"] = capo_rekognition.types.segment_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    out["StartTimestampMillis"] = value.get("start_timestamp_millis", 0)
-    out["EndTimestampMillis"] = value.get("end_timestamp_millis", 0)
-    if "duration_millis" in value:
-        out["DurationMillis"] = value["duration_millis"]
-    if "start_timecode_smpte" in value:
-        out["StartTimecodeSMPTE"] = value["start_timecode_smpte"]
-    if "end_timecode_smpte" in value:
-        out["EndTimecodeSMPTE"] = value["end_timecode_smpte"]
-    if "duration_smpte" in value:
-        out["DurationSMPTE"] = value["duration_smpte"]
-    if "technical_cue_segment" in value:
-        import capo_rekognition.types.technical_cue_segment
-
-        out["TechnicalCueSegment"] = (
-            capo_rekognition.types.technical_cue_segment.serialize_aws_json_1_1(
-                value["technical_cue_segment"]
-            )
-        )
-    if "shot_segment" in value:
-        import capo_rekognition.types.shot_segment
-
-        out["ShotSegment"] = capo_rekognition.types.shot_segment.serialize_aws_json_1_1(
-            value["shot_segment"]
-        )
-    if "start_frame_number" in value:
-        out["StartFrameNumber"] = value["start_frame_number"]
-    if "end_frame_number" in value:
-        out["EndFrameNumber"] = value["end_frame_number"]
-    if "duration_frames" in value:
-        out["DurationFrames"] = value["duration_frames"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SegmentDetection:
     out: SegmentDetection = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

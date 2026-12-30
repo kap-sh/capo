@@ -19,10 +19,3 @@ def serialize_json(value: ContextOptions) -> dict:
     if "replay_children" in value:
         out["ReplayChildren"] = value["replay_children"]
     return out
-
-
-def deserialize_json(data: dict) -> ContextOptions:
-    out: ContextOptions = {}  # type: ignore[typeddict-item]
-    if data.get("ReplayChildren") is not None:
-        out["replay_children"] = data["ReplayChildren"]
-    return out

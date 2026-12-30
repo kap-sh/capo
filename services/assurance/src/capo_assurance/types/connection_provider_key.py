@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_assurance.errors import DeserializationError, SerializationError
+from capo_assurance.errors import SerializationError
 from capo_assurance.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -65,35 +65,3 @@ def serialize_cbor(value: ConnectionProviderKey) -> dict:
         }
     else:
         raise SerializationError("ConnectionProviderKey: no variant present")
-
-
-def deserialize_cbor(data: dict) -> ConnectionProviderKey:
-    if data.get("s3") is not None:
-        import capo_assurance.types.s3_connection_key
-
-        return {
-            "s3": capo_assurance.types.s3_connection_key.deserialize_cbor(data["s3"])
-        }
-    elif data.get("github") is not None:
-        import capo_assurance.types.git_hub_connection_key
-
-        return {
-            "github": capo_assurance.types.git_hub_connection_key.deserialize_cbor(
-                data["github"]
-            )
-        }
-    elif data.get("sharepoint") is not None:
-        import capo_assurance.types.share_point_connection_key
-
-        return {
-            "sharepoint": capo_assurance.types.share_point_connection_key.deserialize_cbor(
-                data["sharepoint"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ConnectionProviderKey: no recognized variant key")

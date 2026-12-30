@@ -27,14 +27,3 @@ def serialize_xml(
     value: ListDirectoryBucketsRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> ListDirectoryBucketsRequest:
-    out: ListDirectoryBucketsRequest = {}  # type: ignore[typeddict-item]
-    child_continuation_token = el.find("ContinuationToken")
-    if child_continuation_token is not None:
-        out["continuation_token"] = str(child_continuation_token.text or "")
-    child_max_directory_buckets = el.find("MaxDirectoryBuckets")
-    if child_max_directory_buckets is not None:
-        out["max_directory_buckets"] = int(child_max_directory_buckets.text or "")
-    return out

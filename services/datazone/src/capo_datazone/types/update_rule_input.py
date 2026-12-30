@@ -50,33 +50,6 @@ def serialize_json(value: UpdateRuleInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateRuleInput:
-    out: UpdateRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("scope") is not None:
-        import capo_datazone.types.rule_scope
-
-        out["scope"] = capo_datazone.types.rule_scope.deserialize_json(data["scope"])
-    if data.get("detail") is not None:
-        import capo_datazone.types.rule_detail
-
-        out["detail"] = capo_datazone.types.rule_detail.deserialize_json(data["detail"])
-    if data.get("includeChildDomainUnits") is not None:
-        out["include_child_domain_units"] = data["includeChildDomainUnits"]
-    return out
-
-
 def redact_sensitive(value: UpdateRuleInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

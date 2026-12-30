@@ -16,20 +16,6 @@ class DetachLoadBalancerFromSubnetsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DetachLoadBalancerFromSubnetsOutput,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subnets" in value:
-        import capo_elastic_load_balancing.types.subnets
-
-        capo_elastic_load_balancing.types.subnets.serialize_query(
-            value["subnets"], pairs, f"{key_prefix}Subnets"
-        )
-
-
 def deserialize_query(el: Element) -> DetachLoadBalancerFromSubnetsOutput:
     out: DetachLoadBalancerFromSubnetsOutput = {}  # type: ignore[typeddict-item]
     child_subnets = el.find("Subnets")

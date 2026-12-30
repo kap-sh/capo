@@ -34,22 +34,6 @@ class NetworkResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkResourceSummary) -> dict:
-    out: dict = {}
-    if "registered_gateway_arn" in value:
-        out["RegisteredGatewayArn"] = value["registered_gateway_arn"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "definition" in value:
-        out["Definition"] = value["definition"]
-    if "name_tag" in value:
-        out["NameTag"] = value["name_tag"]
-    out["IsMiddlebox"] = value.get("is_middlebox", False)
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkResourceSummary:
     out: NetworkResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("RegisteredGatewayArn") is not None:

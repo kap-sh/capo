@@ -16,19 +16,6 @@ class ListAcmeAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAcmeAccountsResponse) -> dict:
-    out: dict = {}
-    if "acme_accounts" in value:
-        import capo_acm.types.acme_account_list
-
-        out["AcmeAccounts"] = capo_acm.types.acme_account_list.serialize_aws_json_1_1(
-            value["acme_accounts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAcmeAccountsResponse:
     out: ListAcmeAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcmeAccounts") is not None:

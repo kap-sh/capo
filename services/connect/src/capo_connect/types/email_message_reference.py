@@ -17,15 +17,6 @@ class EmailMessageReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailMessageReference) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> EmailMessageReference:
     out: EmailMessageReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

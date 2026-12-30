@@ -17,17 +17,6 @@ class TableVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableVersion) -> dict:
-    out: dict = {}
-    if "table" in value:
-        import capo_glue.types.table
-
-        out["Table"] = capo_glue.types.table.serialize_aws_json_1_1(value["table"])
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableVersion:
     out: TableVersion = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:

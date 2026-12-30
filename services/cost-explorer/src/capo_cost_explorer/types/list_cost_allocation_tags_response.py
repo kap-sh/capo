@@ -19,21 +19,6 @@ class ListCostAllocationTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCostAllocationTagsResponse) -> dict:
-    out: dict = {}
-    if "cost_allocation_tags" in value:
-        import capo_cost_explorer.types.cost_allocation_tag_list
-
-        out["CostAllocationTags"] = (
-            capo_cost_explorer.types.cost_allocation_tag_list.serialize_aws_json_1_1(
-                value["cost_allocation_tags"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCostAllocationTagsResponse:
     out: ListCostAllocationTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CostAllocationTags") is not None:

@@ -14,12 +14,6 @@ class LifecycleExecutionResourcesImpactedSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleExecutionResourcesImpactedSummary) -> dict:
-    out: dict = {}
-    out["hasImpactedResources"] = value.get("has_impacted_resources", False)
-    return out
-
-
 def deserialize_json(data: dict) -> LifecycleExecutionResourcesImpactedSummary:
     out: LifecycleExecutionResourcesImpactedSummary = {}  # type: ignore[typeddict-item]
     if data.get("hasImpactedResources") is not None:

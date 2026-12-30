@@ -20,20 +20,6 @@ class ListGrantsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGrantsResponse) -> dict:
-    out: dict = {}
-    if "grants" in value:
-        import capo_kms.types.grant_list
-
-        out["Grants"] = capo_kms.types.grant_list.serialize_aws_json_1_1(
-            value["grants"]
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    out["Truncated"] = value.get("truncated", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGrantsResponse:
     out: ListGrantsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Grants") is not None:

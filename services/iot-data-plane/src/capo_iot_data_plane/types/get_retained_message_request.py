@@ -17,12 +17,3 @@ class GetRetainedMessageRequest(TypedDict, closed=True):
 def serialize_json(value: GetRetainedMessageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRetainedMessageRequest:
-    out: GetRetainedMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("topic") is not None:
-        out["topic"] = data["topic"]
-    else:
-        out["topic"] = ""
-    return out

@@ -18,18 +18,6 @@ class GlobalNodeGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GlobalNodeGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "global_node_group_id" in value:
-        pairs.append(
-            (f"{key_prefix}GlobalNodeGroupId", str(value["global_node_group_id"]))
-        )
-    if "slots" in value:
-        pairs.append((f"{key_prefix}Slots", str(value["slots"])))
-
-
 def deserialize_query(el: Element) -> GlobalNodeGroup:
     out: GlobalNodeGroup = {}  # type: ignore[typeddict-item]
     child_global_node_group_id = el.find("GlobalNodeGroupId")

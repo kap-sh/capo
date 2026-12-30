@@ -42,32 +42,3 @@ def serialize_aws_json_1_1(value: IcebergInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> IcebergInput:
-    out: IcebergInput = {}  # type: ignore[typeddict-item]
-    if data.get("MetadataOperation") is not None:
-        import capo_glue.types.metadata_operation
-
-        out["metadata_operation"] = (
-            capo_glue.types.metadata_operation.deserialize_aws_json_1_1(
-                data["MetadataOperation"]
-            )
-        )
-    else:
-        import typing
-
-        out["metadata_operation"] = typing.cast(
-            "capo_glue.types.metadata_operation.MetadataOperation", ""
-        )
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    if data.get("CreateIcebergTableInput") is not None:
-        import capo_glue.types.create_iceberg_table_input
-
-        out["create_iceberg_table_input"] = (
-            capo_glue.types.create_iceberg_table_input.deserialize_aws_json_1_1(
-                data["CreateIcebergTableInput"]
-            )
-        )
-    return out

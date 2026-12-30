@@ -34,29 +34,6 @@ def serialize_json(value: PagerDutyDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PagerDutyDetails:
-    out: PagerDutyDetails = {}  # type: ignore[typeddict-item]
-    if data.get("scopes") is not None:
-        import capo_devops_agent.types.pager_duty_scopes
-
-        out["scopes"] = capo_devops_agent.types.pager_duty_scopes.deserialize_json(
-            data["scopes"]
-        )
-    else:
-        out["scopes"] = []
-    if data.get("authorizationConfig") is not None:
-        import capo_devops_agent.types.pager_duty_authorization_config
-
-        out["authorization_config"] = (
-            capo_devops_agent.types.pager_duty_authorization_config.deserialize_json(
-                data["authorizationConfig"]
-            )
-        )
-    else:
-        out["authorization_config"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: PagerDutyDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_config" in value:

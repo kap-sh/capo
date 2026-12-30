@@ -16,19 +16,6 @@ class ListCrossAccountResourceAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCrossAccountResourceAccountsResponse) -> dict:
-    out: dict = {}
-    if "resource_owner_aws_account_ids" in value:
-        import capo_global_accelerator.types.aws_account_ids
-
-        out["ResourceOwnerAwsAccountIds"] = (
-            capo_global_accelerator.types.aws_account_ids.serialize_aws_json_1_1(
-                value["resource_owner_aws_account_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCrossAccountResourceAccountsResponse:
     out: ListCrossAccountResourceAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceOwnerAwsAccountIds") is not None:

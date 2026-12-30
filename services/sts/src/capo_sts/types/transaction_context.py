@@ -18,18 +18,6 @@ class TransactionContext(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TransactionContext, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "identity_provider" in value:
-        import capo_sts.types.transaction_context_identity_provider_map_type
-
-        capo_sts.types.transaction_context_identity_provider_map_type.serialize_query(
-            value["identity_provider"], pairs, f"{key_prefix}IdentityProvider"
-        )
-
-
 def deserialize_query(el: Element) -> TransactionContext:
     out: TransactionContext = {}  # type: ignore[typeddict-item]
     child_identity_provider = el.find("IdentityProvider")

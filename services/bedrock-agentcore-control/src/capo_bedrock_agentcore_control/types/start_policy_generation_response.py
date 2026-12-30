@@ -43,50 +43,6 @@ class StartPolicyGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPolicyGenerationResponse) -> dict:
-    out: dict = {}
-    out["policyEngineId"] = value["policy_engine_id"]
-    out["policyGenerationId"] = value["policy_generation_id"]
-    out["name"] = value["name"]
-    out["policyGenerationArn"] = value["policy_generation_arn"]
-    import capo_bedrock_agentcore_control.types.resource
-
-    out["resource"] = capo_bedrock_agentcore_control.types.resource.serialize_json(
-        value["resource"]
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.policy_generation_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.policy_generation_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "findings" in value:
-        out["findings"] = value["findings"]
-    import capo_bedrock_agentcore_control.types.policy_status_reasons
-
-    out["statusReasons"] = (
-        capo_bedrock_agentcore_control.types.policy_status_reasons.serialize_json(
-            value["status_reasons"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartPolicyGenerationResponse:
     out: StartPolicyGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyEngineId") is not None:

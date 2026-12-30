@@ -25,20 +25,3 @@ def serialize_json(value: BatchGetFindingsInput) -> dict:
     )
     out["agentSpaceId"] = value["agent_space_id"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetFindingsInput:
-    out: BatchGetFindingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("findingIds") is not None:
-        import capo_securityagent.types.finding_id_list
-
-        out["finding_ids"] = capo_securityagent.types.finding_id_list.deserialize_json(
-            data["findingIds"]
-        )
-    else:
-        out["finding_ids"] = []
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    return out

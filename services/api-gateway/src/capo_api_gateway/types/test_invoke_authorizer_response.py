@@ -34,33 +34,6 @@ class TestInvokeAuthorizerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestInvokeAuthorizerResponse) -> dict:
-    out: dict = {}
-    out["clientStatus"] = value.get("client_status", 0)
-    if "log" in value:
-        out["log"] = value["log"]
-    out["latency"] = value.get("latency", 0)
-    if "principal_id" in value:
-        out["principalId"] = value["principal_id"]
-    if "policy" in value:
-        out["policy"] = value["policy"]
-    if "authorization" in value:
-        import capo_api_gateway.types.map_of_string_to_list
-
-        out["authorization"] = (
-            capo_api_gateway.types.map_of_string_to_list.serialize_json(
-                value["authorization"]
-            )
-        )
-    if "claims" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["claims"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
-            value["claims"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestInvokeAuthorizerResponse:
     out: TestInvokeAuthorizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientStatus") is not None:

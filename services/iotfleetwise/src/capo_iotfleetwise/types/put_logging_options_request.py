@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iotfleetwise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotfleetwise.types.cloud_watch_log_delivery_options
 
@@ -25,21 +23,4 @@ def serialize_aws_json_1_0(value: PutLoggingOptionsRequest) -> dict:
             value["cloud_watch_log_delivery"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutLoggingOptionsRequest:
-    out: PutLoggingOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cloudWatchLogDelivery") is not None:
-        import capo_iotfleetwise.types.cloud_watch_log_delivery_options
-
-        out["cloud_watch_log_delivery"] = (
-            capo_iotfleetwise.types.cloud_watch_log_delivery_options.deserialize_aws_json_1_0(
-                data["cloudWatchLogDelivery"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutLoggingOptionsRequest.cloud_watch_log_delivery required"
-        )
     return out

@@ -19,25 +19,6 @@ class FraudRiskDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FraudRiskDetails) -> dict:
-    out: dict = {}
-    import capo_voice_id.types.known_fraudster_risk
-
-    out["KnownFraudsterRisk"] = (
-        capo_voice_id.types.known_fraudster_risk.serialize_aws_json_1_0(
-            value["known_fraudster_risk"]
-        )
-    )
-    import capo_voice_id.types.voice_spoofing_risk
-
-    out["VoiceSpoofingRisk"] = (
-        capo_voice_id.types.voice_spoofing_risk.serialize_aws_json_1_0(
-            value["voice_spoofing_risk"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FraudRiskDetails:
     out: FraudRiskDetails = {}  # type: ignore[typeddict-item]
     if data.get("KnownFraudsterRisk") is not None:

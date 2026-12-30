@@ -31,27 +31,6 @@ class ImportedSidewalkDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportedSidewalkDevice) -> dict:
-    out: dict = {}
-    if "sidewalk_manufacturing_sn" in value:
-        out["SidewalkManufacturingSn"] = value["sidewalk_manufacturing_sn"]
-    if "onboarding_status" in value:
-        import capo_iot_wireless.types.onboard_status
-
-        out["OnboardingStatus"] = capo_iot_wireless.types.onboard_status.serialize_json(
-            value["onboarding_status"]
-        )
-    if "onboarding_status_reason" in value:
-        out["OnboardingStatusReason"] = value["onboarding_status_reason"]
-    if "last_update_time" in value:
-        import capo_iot_wireless.types.last_update_time
-
-        out["LastUpdateTime"] = capo_iot_wireless.types.last_update_time.serialize_json(
-            value["last_update_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportedSidewalkDevice:
     out: ImportedSidewalkDevice = {}  # type: ignore[typeddict-item]
     if data.get("SidewalkManufacturingSn") is not None:

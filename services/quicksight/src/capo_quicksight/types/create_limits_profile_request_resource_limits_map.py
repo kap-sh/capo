@@ -25,18 +25,3 @@ def serialize_json(
             capo_quicksight.types.profile_limit_value.serialize_json(value)
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateLimitsProfileRequestResourceLimitsMap:
-    out: CreateLimitsProfileRequestResourceLimitsMap = {}
-    for key, value in data.items():
-        import capo_quicksight.types.resource_type
-
-        if value is None:
-            continue
-        import capo_quicksight.types.profile_limit_value
-
-        out[capo_quicksight.types.resource_type.deserialize_json(key)] = (
-            capo_quicksight.types.profile_limit_value.deserialize_json(value)
-        )
-    return out

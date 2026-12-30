@@ -17,19 +17,6 @@ class ContactAttributesSchemaDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributesSchemaDetail) -> dict:
-    out: dict = {}
-    import capo_sesv2.types.contact_attribute_type
-
-    out["Type"] = capo_sesv2.types.contact_attribute_type.serialize_json(value["type"])
-    import capo_sesv2.types.contact_attributes_schema_status
-
-    out["Status"] = capo_sesv2.types.contact_attributes_schema_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ContactAttributesSchemaDetail:
     out: ContactAttributesSchemaDetail = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

@@ -35,28 +35,3 @@ def serialize_json(value: UpdateProxySessionRequest) -> dict:
     if "expiry_minutes" in value:
         out["ExpiryMinutes"] = value["expiry_minutes"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProxySessionRequest:
-    out: UpdateProxySessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorId") is not None:
-        out["voice_connector_id"] = data["VoiceConnectorId"]
-    else:
-        out["voice_connector_id"] = ""
-    if data.get("ProxySessionId") is not None:
-        out["proxy_session_id"] = data["ProxySessionId"]
-    else:
-        out["proxy_session_id"] = ""
-    if data.get("Capabilities") is not None:
-        import capo_chime_sdk_voice.types.capability_list
-
-        out["capabilities"] = (
-            capo_chime_sdk_voice.types.capability_list.deserialize_json(
-                data["Capabilities"]
-            )
-        )
-    else:
-        out["capabilities"] = []
-    if data.get("ExpiryMinutes") is not None:
-        out["expiry_minutes"] = data["ExpiryMinutes"]
-    return out

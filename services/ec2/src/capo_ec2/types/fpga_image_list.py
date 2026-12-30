@@ -11,17 +11,6 @@ FpgaImageList: TypeAlias = list["capo_ec2.types.fpga_image.FpgaImage"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FpgaImageList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.fpga_image
-
-        capo_ec2.types.fpga_image.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> FpgaImageList:
     import capo_ec2.types.fpga_image
 

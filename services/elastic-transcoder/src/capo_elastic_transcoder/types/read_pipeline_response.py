@@ -17,23 +17,6 @@ class ReadPipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadPipelineResponse) -> dict:
-    out: dict = {}
-    if "pipeline" in value:
-        import capo_elastic_transcoder.types.pipeline
-
-        out["Pipeline"] = capo_elastic_transcoder.types.pipeline.serialize_json(
-            value["pipeline"]
-        )
-    if "warnings" in value:
-        import capo_elastic_transcoder.types.warnings
-
-        out["Warnings"] = capo_elastic_transcoder.types.warnings.serialize_json(
-            value["warnings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReadPipelineResponse:
     out: ReadPipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipeline") is not None:

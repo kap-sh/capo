@@ -11,9 +11,5 @@ WorkloadEstimateUpdateUsageErrorCode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkloadEstimateUpdateUsageErrorCode) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> WorkloadEstimateUpdateUsageErrorCode:
     return cast(WorkloadEstimateUpdateUsageErrorCode, data)

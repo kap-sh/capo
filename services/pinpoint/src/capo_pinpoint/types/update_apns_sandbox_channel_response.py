@@ -15,19 +15,6 @@ class UpdateApnsSandboxChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApnsSandboxChannelResponse) -> dict:
-    out: dict = {}
-    if "apns_sandbox_channel_response" in value:
-        import capo_pinpoint.types.apns_sandbox_channel_response
-
-        out["APNSSandboxChannelResponse"] = (
-            capo_pinpoint.types.apns_sandbox_channel_response.serialize_json(
-                value["apns_sandbox_channel_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateApnsSandboxChannelResponse:
     out: UpdateApnsSandboxChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("APNSSandboxChannelResponse") is not None:

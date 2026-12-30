@@ -21,20 +21,6 @@ class ClusterParameterGroupsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterParameterGroupsMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "parameter_groups" in value:
-        import capo_redshift.types.parameter_group_list
-
-        capo_redshift.types.parameter_group_list.serialize_query(
-            value["parameter_groups"], pairs, f"{key_prefix}ParameterGroups"
-        )
-
-
 def deserialize_query(el: Element) -> ClusterParameterGroupsMessage:
     out: ClusterParameterGroupsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

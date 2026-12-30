@@ -46,43 +46,6 @@ class Group(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Group) -> dict:
-    out: dict = {}
-    out["IdentityStoreId"] = value["identity_store_id"]
-    out["GroupId"] = value["group_id"]
-    out["GroupArn"] = value["group_arn"]
-    out["Revision"] = value["revision"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "external_ids" in value:
-        import capo_identitystore.types.external_ids
-
-        out["ExternalIds"] = (
-            capo_identitystore.types.external_ids.serialize_aws_json_1_1(
-                value["external_ids"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_identitystore.types.date_type
-
-        out["CreatedAt"] = capo_identitystore.types.date_type.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_identitystore.types.date_type
-
-        out["UpdatedAt"] = capo_identitystore.types.date_type.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "updated_by" in value:
-        out["UpdatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:

@@ -32,19 +32,6 @@ def serialize_aws_json_1_1(value: UpdateLongTermPricingRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateLongTermPricingRequest:
-    out: UpdateLongTermPricingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LongTermPricingId") is not None:
-        out["long_term_pricing_id"] = data["LongTermPricingId"]
-    else:
-        out["long_term_pricing_id"] = ""
-    if data.get("ReplacementJob") is not None:
-        out["replacement_job"] = data["ReplacementJob"]
-    if data.get("IsLongTermPricingAutoRenew") is not None:
-        out["is_long_term_pricing_auto_renew"] = data["IsLongTermPricingAutoRenew"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateLongTermPricingRequest) -> dict:
     out: dict = {}
@@ -53,17 +40,4 @@ def serialize_cbor(value: UpdateLongTermPricingRequest) -> dict:
         out["ReplacementJob"] = value["replacement_job"]
     if "is_long_term_pricing_auto_renew" in value:
         out["IsLongTermPricingAutoRenew"] = value["is_long_term_pricing_auto_renew"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateLongTermPricingRequest:
-    out: UpdateLongTermPricingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LongTermPricingId") is not None:
-        out["long_term_pricing_id"] = data["LongTermPricingId"]
-    else:
-        out["long_term_pricing_id"] = ""
-    if data.get("ReplacementJob") is not None:
-        out["replacement_job"] = data["ReplacementJob"]
-    if data.get("IsLongTermPricingAutoRenew") is not None:
-        out["is_long_term_pricing_auto_renew"] = data["IsLongTermPricingAutoRenew"]
     return out

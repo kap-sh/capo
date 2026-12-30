@@ -23,29 +23,6 @@ class GetOAuthTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOAuthTokenResponse) -> dict:
-    out: dict = {}
-    if "access_token" in value:
-        out["accessToken"] = value["access_token"]
-    if "expires_at" in value:
-        import capo_credentialbroker.types._prelude.timestamp
-
-        out["expiresAt"] = (
-            capo_credentialbroker.types._prelude.timestamp.serialize_json(
-                value["expires_at"]
-            )
-        )
-    if "session_status" in value:
-        import capo_credentialbroker.types.session_status
-
-        out["sessionStatus"] = (
-            capo_credentialbroker.types.session_status.serialize_json(
-                value["session_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetOAuthTokenResponse:
     out: GetOAuthTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:

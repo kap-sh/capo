@@ -11,15 +11,6 @@ StepOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepOutputList) -> list:
-    import capo_migrationhuborchestrator.types.step_output
-
-    out: list = []
-    for item in value:
-        out.append(capo_migrationhuborchestrator.types.step_output.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> StepOutputList:
     import capo_migrationhuborchestrator.types.step_output
 

@@ -18,12 +18,3 @@ def serialize_json(value: DeregisterSubscriptionProviderRequest) -> dict:
     out: dict = {}
     out["SubscriptionProviderArn"] = value["subscription_provider_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterSubscriptionProviderRequest:
-    out: DeregisterSubscriptionProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriptionProviderArn") is not None:
-        out["subscription_provider_arn"] = data["SubscriptionProviderArn"]
-    else:
-        out["subscription_provider_arn"] = ""
-    return out

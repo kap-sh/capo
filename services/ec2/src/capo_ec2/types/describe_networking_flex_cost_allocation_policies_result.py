@@ -21,24 +21,6 @@ class DescribeNetworkingFlexCostAllocationPoliciesResult(TypedDict, closed=True)
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeNetworkingFlexCostAllocationPoliciesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "flex_cost_allocation_policies" in value:
-        import capo_ec2.types.flex_cost_allocation_policy_set
-
-        capo_ec2.types.flex_cost_allocation_policy_set.serialize_ec2_query(
-            value["flex_cost_allocation_policies"],
-            pairs,
-            f"{key_prefix}FlexCostAllocationPolicies",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeNetworkingFlexCostAllocationPoliciesResult:

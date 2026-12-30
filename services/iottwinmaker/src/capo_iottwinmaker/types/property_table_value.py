@@ -12,15 +12,6 @@ PropertyTableValue: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: PropertyTableValue) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_iottwinmaker.types.data_value
-
-        out[key] = capo_iottwinmaker.types.data_value.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> PropertyTableValue:
     out: PropertyTableValue = {}
     for key, value in data.items():

@@ -43,25 +43,6 @@ class NetworkRouteDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkRouteDestination) -> dict:
-    out: dict = {}
-    if "core_network_attachment_id" in value:
-        out["CoreNetworkAttachmentId"] = value["core_network_attachment_id"]
-    if "transit_gateway_attachment_id" in value:
-        out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
-    if "segment_name" in value:
-        out["SegmentName"] = value["segment_name"]
-    if "network_function_group_name" in value:
-        out["NetworkFunctionGroupName"] = value["network_function_group_name"]
-    if "edge_location" in value:
-        out["EdgeLocation"] = value["edge_location"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkRouteDestination:
     out: NetworkRouteDestination = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkAttachmentId") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteEvaluationInput) -> dict:
     out: dict = {}
     out["EvaluationId"] = value["evaluation_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteEvaluationInput:
-    out: DeleteEvaluationInput = {}  # type: ignore[typeddict-item]
-    if data.get("EvaluationId") is not None:
-        out["evaluation_id"] = data["EvaluationId"]
-    else:
-        out["evaluation_id"] = ""
-    return out

@@ -9,15 +9,6 @@ OverrideList: TypeAlias = list["capo_tnb.types.tosca_override.ToscaOverride"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverrideList) -> list:
-    import capo_tnb.types.tosca_override
-
-    out: list = []
-    for item in value:
-        out.append(capo_tnb.types.tosca_override.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> OverrideList:
     import capo_tnb.types.tosca_override
 

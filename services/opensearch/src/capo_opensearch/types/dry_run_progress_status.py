@@ -31,31 +31,6 @@ class DryRunProgressStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DryRunProgressStatus) -> dict:
-    out: dict = {}
-    out["DryRunId"] = value["dry_run_id"]
-    out["DryRunStatus"] = value["dry_run_status"]
-    out["CreationDate"] = value["creation_date"]
-    out["UpdateDate"] = value["update_date"]
-    if "validation_failures" in value:
-        import capo_opensearch.types.validation_failures
-
-        out["ValidationFailures"] = (
-            capo_opensearch.types.validation_failures.serialize_json(
-                value["validation_failures"]
-            )
-        )
-    if "accepted_warnings" in value:
-        import capo_opensearch.types.accepted_warnings_list
-
-        out["AcceptedWarnings"] = (
-            capo_opensearch.types.accepted_warnings_list.serialize_json(
-                value["accepted_warnings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DryRunProgressStatus:
     out: DryRunProgressStatus = {}  # type: ignore[typeddict-item]
     if data.get("DryRunId") is not None:

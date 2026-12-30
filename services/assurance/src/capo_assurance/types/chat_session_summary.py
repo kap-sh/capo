@@ -21,18 +21,6 @@ class ChatSessionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChatSessionSummary) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["lastMessageAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["last_message_at"]
-    )
-    out["sequenceNumber"] = value["sequence_number"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ChatSessionSummary:
     out: ChatSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

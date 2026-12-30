@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 StatusReasonCode: TypeAlias = Literal[
     "domain-control-not-established",
@@ -16,16 +16,8 @@ StatusReasonCode: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: StatusReasonCode) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> StatusReasonCode:
     return cast(StatusReasonCode, text)
-
-
-def serialize_xml(value: StatusReasonCode, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> StatusReasonCode:

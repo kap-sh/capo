@@ -14,13 +14,6 @@ class CanaryDryRunConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryDryRunConfigOutput) -> dict:
-    out: dict = {}
-    if "dry_run_id" in value:
-        out["DryRunId"] = value["dry_run_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CanaryDryRunConfigOutput:
     out: CanaryDryRunConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("DryRunId") is not None:

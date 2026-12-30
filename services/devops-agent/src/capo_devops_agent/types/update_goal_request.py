@@ -38,26 +38,3 @@ def serialize_json(value: UpdateGoalRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGoalRequest:
-    out: UpdateGoalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("goalId") is not None:
-        out["goal_id"] = data["goalId"]
-    else:
-        out["goal_id"] = ""
-    if data.get("evaluationSchedule") is not None:
-        import capo_devops_agent.types.goal_schedule_input
-
-        out["evaluation_schedule"] = (
-            capo_devops_agent.types.goal_schedule_input.deserialize_json(
-                data["evaluationSchedule"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -11,9 +11,5 @@ CallingNameStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallingNameStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CallingNameStatus:
     return cast(CallingNameStatus, data)

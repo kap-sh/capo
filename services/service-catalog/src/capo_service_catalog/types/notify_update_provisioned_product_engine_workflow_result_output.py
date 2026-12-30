@@ -8,13 +8,6 @@ class NotifyUpdateProvisionedProductEngineWorkflowResultOutput(TypedDict, closed
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: NotifyUpdateProvisionedProductEngineWorkflowResultOutput,
-) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> NotifyUpdateProvisionedProductEngineWorkflowResultOutput:
@@ -23,13 +16,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
-    value: NotifyUpdateProvisionedProductEngineWorkflowResultOutput,
-) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(
     data: dict,
 ) -> NotifyUpdateProvisionedProductEngineWorkflowResultOutput:

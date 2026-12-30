@@ -24,25 +24,6 @@ class AwsTeamMember(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsTeamMember) -> dict:
-    out: dict = {}
-    if "email" in value:
-        out["Email"] = value["email"]
-    if "first_name" in value:
-        out["FirstName"] = value["first_name"]
-    if "last_name" in value:
-        out["LastName"] = value["last_name"]
-    if "business_title" in value:
-        import capo_partnercentral_selling.types.aws_member_business_title
-
-        out["BusinessTitle"] = (
-            capo_partnercentral_selling.types.aws_member_business_title.serialize_aws_json_1_0(
-                value["business_title"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsTeamMember:
     out: AwsTeamMember = {}  # type: ignore[typeddict-item]
     if data.get("Email") is not None:

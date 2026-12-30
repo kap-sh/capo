@@ -25,35 +25,6 @@ class CustomArtifactConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomArtifactConfigurationDescription) -> dict:
-    out: dict = {}
-    if "artifact_type" in value:
-        import capo_kinesis_analytics_v2.types.artifact_type
-
-        out["ArtifactType"] = (
-            capo_kinesis_analytics_v2.types.artifact_type.serialize_aws_json_1_1(
-                value["artifact_type"]
-            )
-        )
-    if "s3_content_location_description" in value:
-        import capo_kinesis_analytics_v2.types.s3_content_location
-
-        out["S3ContentLocationDescription"] = (
-            capo_kinesis_analytics_v2.types.s3_content_location.serialize_aws_json_1_1(
-                value["s3_content_location_description"]
-            )
-        )
-    if "maven_reference_description" in value:
-        import capo_kinesis_analytics_v2.types.maven_reference
-
-        out["MavenReferenceDescription"] = (
-            capo_kinesis_analytics_v2.types.maven_reference.serialize_aws_json_1_1(
-                value["maven_reference_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomArtifactConfigurationDescription:
     out: CustomArtifactConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactType") is not None:

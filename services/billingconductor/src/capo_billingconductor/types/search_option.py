@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.billingconductor#SearchOption``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchOption: TypeAlias = Literal["STARTS_WITH",]
 
@@ -8,7 +8,3 @@ SearchOption: TypeAlias = Literal["STARTS_WITH",]
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchOption) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchOption:
-    return cast(SearchOption, data)

@@ -18,21 +18,6 @@ class ListKeysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKeysResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "items" in value:
-        import capo_cloudfront_keyvaluestore.types.list_keys_response_list
-
-        out["Items"] = (
-            capo_cloudfront_keyvaluestore.types.list_keys_response_list.serialize_json(
-                value["items"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListKeysResponse:
     out: ListKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -22,7 +22,3 @@ def serialize_json(value: AssistPosition) -> list:
         )
         for item in value
     ]
-
-
-def deserialize_json(data: list) -> AssistPosition:
-    return [float(item) for item in data if item is not None]

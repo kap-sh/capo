@@ -16,25 +16,6 @@ class Constraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Constraints) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.rate_card_constraint_type
-
-    out["multipleDimensionSelection"] = (
-        capo_marketplace_discovery.types.rate_card_constraint_type.serialize_json(
-            value["multiple_dimension_selection"]
-        )
-    )
-    import capo_marketplace_discovery.types.rate_card_constraint_type
-
-    out["quantityConfiguration"] = (
-        capo_marketplace_discovery.types.rate_card_constraint_type.serialize_json(
-            value["quantity_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Constraints:
     out: Constraints = {}  # type: ignore[typeddict-item]
     if data.get("multipleDimensionSelection") is not None:

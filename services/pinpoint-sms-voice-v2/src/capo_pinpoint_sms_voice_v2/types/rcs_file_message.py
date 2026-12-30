@@ -24,14 +24,3 @@ def serialize_aws_json_1_0(value: RcsFileMessage) -> dict:
     if "thumbnail_url" in value:
         out["ThumbnailUrl"] = value["thumbnail_url"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsFileMessage:
-    out: RcsFileMessage = {}  # type: ignore[typeddict-item]
-    if data.get("FileUrl") is not None:
-        out["file_url"] = data["FileUrl"]
-    else:
-        out["file_url"] = ""
-    if data.get("ThumbnailUrl") is not None:
-        out["thumbnail_url"] = data["ThumbnailUrl"]
-    return out

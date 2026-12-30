@@ -16,21 +16,6 @@ class ServiceNetworkEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceNetworkEndpoint) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_id" in value:
-        out["vpcEndpointId"] = value["vpc_endpoint_id"]
-    if "vpc_endpoint_type" in value:
-        import capo_odb.types.vpc_endpoint_type
-
-        out["vpcEndpointType"] = (
-            capo_odb.types.vpc_endpoint_type.serialize_aws_json_1_0(
-                value["vpc_endpoint_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceNetworkEndpoint:
     out: ServiceNetworkEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("vpcEndpointId") is not None:

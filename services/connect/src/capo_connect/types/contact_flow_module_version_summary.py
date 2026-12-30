@@ -22,17 +22,6 @@ class ContactFlowModuleVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowModuleVersionSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "version_description" in value:
-        out["VersionDescription"] = value["version_description"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactFlowModuleVersionSummary:
     out: ContactFlowModuleVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

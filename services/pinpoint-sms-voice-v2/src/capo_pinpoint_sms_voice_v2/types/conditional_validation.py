@@ -22,25 +22,6 @@ class ConditionalValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConditionalValidation) -> dict:
-    out: dict = {}
-    if "min_length" in value:
-        out["MinLength"] = value["min_length"]
-    if "max_length" in value:
-        out["MaxLength"] = value["max_length"]
-    if "pattern" in value:
-        out["Pattern"] = value["pattern"]
-    if "allowed_values" in value:
-        import capo_pinpoint_sms_voice_v2.types.select_choice_list
-
-        out["AllowedValues"] = (
-            capo_pinpoint_sms_voice_v2.types.select_choice_list.serialize_aws_json_1_0(
-                value["allowed_values"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConditionalValidation:
     out: ConditionalValidation = {}  # type: ignore[typeddict-item]
     if data.get("MinLength") is not None:

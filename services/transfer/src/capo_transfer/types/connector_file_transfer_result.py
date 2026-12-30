@@ -23,23 +23,6 @@ class ConnectorFileTransferResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorFileTransferResult) -> dict:
-    out: dict = {}
-    out["FilePath"] = value["file_path"]
-    import capo_transfer.types.transfer_table_status
-
-    out["StatusCode"] = (
-        capo_transfer.types.transfer_table_status.serialize_aws_json_1_1(
-            value["status_code"]
-        )
-    )
-    if "failure_code" in value:
-        out["FailureCode"] = value["failure_code"]
-    if "failure_message" in value:
-        out["FailureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectorFileTransferResult:
     out: ConnectorFileTransferResult = {}  # type: ignore[typeddict-item]
     if data.get("FilePath") is not None:

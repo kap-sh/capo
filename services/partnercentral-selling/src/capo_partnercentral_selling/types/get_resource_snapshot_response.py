@@ -58,56 +58,6 @@ class GetResourceSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetResourceSnapshotResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["CreatedAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "engagement_id" in value:
-        out["EngagementId"] = value["engagement_id"]
-    if "resource_type" in value:
-        import capo_partnercentral_selling.types.resource_type
-
-        out["ResourceType"] = (
-            capo_partnercentral_selling.types.resource_type.serialize_aws_json_1_0(
-                value["resource_type"]
-            )
-        )
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_snapshot_template_name" in value:
-        out["ResourceSnapshotTemplateName"] = value["resource_snapshot_template_name"]
-    if "revision" in value:
-        out["Revision"] = value["revision"]
-    if "payload" in value:
-        import capo_partnercentral_selling.types.resource_snapshot_payload
-
-        out["Payload"] = (
-            capo_partnercentral_selling.types.resource_snapshot_payload.serialize_aws_json_1_0(
-                value["payload"]
-            )
-        )
-    if "target_member_accounts" in value:
-        import capo_partnercentral_selling.types.aws_account_id_or_alias_list
-
-        out["TargetMemberAccounts"] = (
-            capo_partnercentral_selling.types.aws_account_id_or_alias_list.serialize_aws_json_1_0(
-                value["target_member_accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotResponse:
     out: GetResourceSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

@@ -21,24 +21,6 @@ class DescribeCapacityBlockExtensionOfferingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeCapacityBlockExtensionOfferingsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_block_extension_offerings" in value:
-        import capo_ec2.types.capacity_block_extension_offering_set
-
-        capo_ec2.types.capacity_block_extension_offering_set.serialize_ec2_query(
-            value["capacity_block_extension_offerings"],
-            pairs,
-            f"{key_prefix}CapacityBlockExtensionOfferingSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeCapacityBlockExtensionOfferingsResult:
     out: DescribeCapacityBlockExtensionOfferingsResult = {}  # type: ignore[typeddict-item]
     child_capacity_block_extension_offerings = el.find(

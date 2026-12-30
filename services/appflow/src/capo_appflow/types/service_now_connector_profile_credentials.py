@@ -39,23 +39,6 @@ def serialize_json(value: ServiceNowConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServiceNowConnectorProfileCredentials:
-    out: ServiceNowConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    if data.get("password") is not None:
-        out["password"] = data["password"]
-    if data.get("oAuth2Credentials") is not None:
-        import capo_appflow.types.o_auth2_credentials
-
-        out["o_auth2_credentials"] = (
-            capo_appflow.types.o_auth2_credentials.deserialize_json(
-                data["oAuth2Credentials"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ServiceNowConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

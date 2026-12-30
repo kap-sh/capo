@@ -18,18 +18,6 @@ class UpdateConfiguredTableAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfiguredTableAssociationOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.configured_table_association
-
-    out["configuredTableAssociation"] = (
-        capo_cleanrooms.types.configured_table_association.serialize_json(
-            value["configured_table_association"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConfiguredTableAssociationOutput:
     out: UpdateConfiguredTableAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("configuredTableAssociation") is not None:

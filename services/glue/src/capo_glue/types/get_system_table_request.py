@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetSystemTableRequest) -> dict:
     out: dict = {}
     out["SystemTableType"] = value["system_table_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSystemTableRequest:
-    out: GetSystemTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SystemTableType") is not None:
-        out["system_table_type"] = data["SystemTableType"]
-    else:
-        out["system_table_type"] = ""
-    return out

@@ -22,23 +22,6 @@ class GetHypervisorPropertyMappingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetHypervisorPropertyMappingsOutput) -> dict:
-    out: dict = {}
-    if "hypervisor_arn" in value:
-        out["HypervisorArn"] = value["hypervisor_arn"]
-    if "vmware_to_aws_tag_mappings" in value:
-        import capo_backup_gateway.types.vmware_to_aws_tag_mappings
-
-        out["VmwareToAwsTagMappings"] = (
-            capo_backup_gateway.types.vmware_to_aws_tag_mappings.serialize_aws_json_1_0(
-                value["vmware_to_aws_tag_mappings"]
-            )
-        )
-    if "iam_role_arn" in value:
-        out["IamRoleArn"] = value["iam_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetHypervisorPropertyMappingsOutput:
     out: GetHypervisorPropertyMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("HypervisorArn") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetHypervisorPropertyMappingsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetHypervisorPropertyMappingsOutput) -> dict:
-    out: dict = {}
-    if "hypervisor_arn" in value:
-        out["HypervisorArn"] = value["hypervisor_arn"]
-    if "vmware_to_aws_tag_mappings" in value:
-        import capo_backup_gateway.types.vmware_to_aws_tag_mappings
-
-        out["VmwareToAwsTagMappings"] = (
-            capo_backup_gateway.types.vmware_to_aws_tag_mappings.serialize_cbor(
-                value["vmware_to_aws_tag_mappings"]
-            )
-        )
-    if "iam_role_arn" in value:
-        out["IamRoleArn"] = value["iam_role_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetHypervisorPropertyMappingsOutput:
     out: GetHypervisorPropertyMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("HypervisorArn") is not None:

@@ -11,17 +11,6 @@ PricingRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingRuleList) -> list:
-    import capo_billingconductor.types.pricing_rule_list_element
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_billingconductor.types.pricing_rule_list_element.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PricingRuleList:
     import capo_billingconductor.types.pricing_rule_list_element
 

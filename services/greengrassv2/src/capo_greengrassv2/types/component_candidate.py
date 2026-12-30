@@ -41,20 +41,3 @@ def serialize_json(value: ComponentCandidate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ComponentCandidate:
-    out: ComponentCandidate = {}  # type: ignore[typeddict-item]
-    if data.get("componentName") is not None:
-        out["component_name"] = data["componentName"]
-    if data.get("componentVersion") is not None:
-        out["component_version"] = data["componentVersion"]
-    if data.get("versionRequirements") is not None:
-        import capo_greengrassv2.types.component_version_requirement_map
-
-        out["version_requirements"] = (
-            capo_greengrassv2.types.component_version_requirement_map.deserialize_json(
-                data["versionRequirements"]
-            )
-        )
-    return out

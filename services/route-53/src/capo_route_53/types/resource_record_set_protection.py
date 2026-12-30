@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.dns_name
@@ -22,18 +22,6 @@ class ResourceRecordSetProtection(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ResourceRecordSetProtection, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "RecordName").text = str(value["record_name"])
-    import capo_route_53.types.rr_type
-
-    capo_route_53.types.rr_type.serialize_xml(value["record_type"], el, "RecordType")
-    if "comment" in value:
-        SubElement(el, "Comment").text = str(value["comment"])
-
-
 def deserialize_xml(el: Element) -> ResourceRecordSetProtection:
     out: ResourceRecordSetProtection = {}  # type: ignore[typeddict-item]
     child_record_name = el.find("RecordName")

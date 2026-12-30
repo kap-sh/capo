@@ -21,15 +21,6 @@ class NotifyRecommendationsReceivedError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyRecommendationsReceivedError) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["recommendationId"] = value["recommendation_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> NotifyRecommendationsReceivedError:
     out: NotifyRecommendationsReceivedError = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:

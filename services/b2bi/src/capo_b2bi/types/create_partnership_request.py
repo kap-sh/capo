@@ -67,49 +67,6 @@ def serialize_aws_json_1_0(value: CreatePartnershipRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreatePartnershipRequest:
-    out: CreatePartnershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("email") is not None:
-        out["email"] = data["email"]
-    else:
-        out["email"] = ""
-    if data.get("phone") is not None:
-        out["phone"] = data["phone"]
-    if data.get("capabilities") is not None:
-        import capo_b2bi.types.partnership_capabilities
-
-        out["capabilities"] = (
-            capo_b2bi.types.partnership_capabilities.deserialize_aws_json_1_0(
-                data["capabilities"]
-            )
-        )
-    else:
-        out["capabilities"] = []
-    if data.get("capabilityOptions") is not None:
-        import capo_b2bi.types.capability_options
-
-        out["capability_options"] = (
-            capo_b2bi.types.capability_options.deserialize_aws_json_1_0(
-                data["capabilityOptions"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_b2bi.types.tag_list
-
-        out["tags"] = capo_b2bi.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreatePartnershipRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:

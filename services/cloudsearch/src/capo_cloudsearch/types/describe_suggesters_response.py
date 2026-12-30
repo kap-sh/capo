@@ -16,17 +16,6 @@ class DescribeSuggestersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeSuggestersResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.suggester_status_list
-
-    capo_cloudsearch.types.suggester_status_list.serialize_query(
-        value["suggesters"], pairs, f"{key_prefix}Suggesters"
-    )
-
-
 def deserialize_query(el: Element) -> DescribeSuggestersResponse:
     out: DescribeSuggestersResponse = {}  # type: ignore[typeddict-item]
     child_suggesters = el.find("Suggesters")

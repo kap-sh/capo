@@ -25,35 +25,6 @@ class EndpointSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointSummary) -> dict:
-    out: dict = {}
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "endpoint_arn" in value:
-        out["EndpointArn"] = value["endpoint_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "endpoint_status" in value:
-        import capo_sagemaker.types.endpoint_status
-
-        out["EndpointStatus"] = (
-            capo_sagemaker.types.endpoint_status.serialize_aws_json_1_1(
-                value["endpoint_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EndpointSummary:
     out: EndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:

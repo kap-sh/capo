@@ -31,23 +31,6 @@ class PluginSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginSummary) -> dict:
-    out: dict = {}
-    if "plugin_id" in value:
-        out["pluginId"] = value["plugin_id"]
-    if "hostname" in value:
-        out["hostname"] = value["hostname"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "registered_time" in value:
-        out["registeredTime"] = value["registered_time"]
-    return out
-
-
 def deserialize_json(data: dict) -> PluginSummary:
     out: PluginSummary = {}  # type: ignore[typeddict-item]
     if data.get("pluginId") is not None:

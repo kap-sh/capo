@@ -9,13 +9,6 @@ class CustomOrchestrationTraceEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomOrchestrationTraceEvent) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["text"] = value["text"]
-    return out
-
-
 def deserialize_json(data: dict) -> CustomOrchestrationTraceEvent:
     out: CustomOrchestrationTraceEvent = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:

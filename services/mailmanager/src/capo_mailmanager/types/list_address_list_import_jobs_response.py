@@ -17,18 +17,6 @@ class ListAddressListImportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAddressListImportJobsResponse) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.import_jobs
-
-    out["ImportJobs"] = capo_mailmanager.types.import_jobs.serialize_aws_json_1_0(
-        value["import_jobs"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAddressListImportJobsResponse:
     out: ListAddressListImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportJobs") is not None:
@@ -47,18 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAddressListImportJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAddressListImportJobsResponse) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.import_jobs
-
-    out["ImportJobs"] = capo_mailmanager.types.import_jobs.serialize_cbor(
-        value["import_jobs"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAddressListImportJobsResponse:
     out: ListAddressListImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportJobs") is not None:

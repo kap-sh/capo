@@ -50,31 +50,6 @@ def serialize_aws_json_1_1(value: DefaultImportClientBrandingAttributes) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DefaultImportClientBrandingAttributes:
-    out: DefaultImportClientBrandingAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("Logo") is not None:
-        import capo_workspaces.types.default_logo
-
-        out["logo"] = capo_workspaces.types.default_logo.deserialize_aws_json_1_1(
-            data["Logo"]
-        )
-    if data.get("SupportEmail") is not None:
-        out["support_email"] = data["SupportEmail"]
-    if data.get("SupportLink") is not None:
-        out["support_link"] = data["SupportLink"]
-    if data.get("ForgotPasswordLink") is not None:
-        out["forgot_password_link"] = data["ForgotPasswordLink"]
-    if data.get("LoginMessage") is not None:
-        import capo_workspaces.types.login_message
-
-        out["login_message"] = (
-            capo_workspaces.types.login_message.deserialize_aws_json_1_1(
-                data["LoginMessage"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DefaultImportClientBrandingAttributes) -> dict:
     out: dict = {}
@@ -93,26 +68,5 @@ def serialize_cbor(value: DefaultImportClientBrandingAttributes) -> dict:
 
         out["LoginMessage"] = capo_workspaces.types.login_message.serialize_cbor(
             value["login_message"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DefaultImportClientBrandingAttributes:
-    out: DefaultImportClientBrandingAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("Logo") is not None:
-        import capo_workspaces.types.default_logo
-
-        out["logo"] = capo_workspaces.types.default_logo.deserialize_cbor(data["Logo"])
-    if data.get("SupportEmail") is not None:
-        out["support_email"] = data["SupportEmail"]
-    if data.get("SupportLink") is not None:
-        out["support_link"] = data["SupportLink"]
-    if data.get("ForgotPasswordLink") is not None:
-        out["forgot_password_link"] = data["ForgotPasswordLink"]
-    if data.get("LoginMessage") is not None:
-        import capo_workspaces.types.login_message
-
-        out["login_message"] = capo_workspaces.types.login_message.deserialize_cbor(
-            data["LoginMessage"]
         )
     return out

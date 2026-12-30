@@ -21,27 +21,6 @@ class RouteTransitSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitSummary) -> dict:
-    out: dict = {}
-    if "overview" in value:
-        import capo_geo_routes.types.route_transit_overview_summary
-
-        out["Overview"] = (
-            capo_geo_routes.types.route_transit_overview_summary.serialize_json(
-                value["overview"]
-            )
-        )
-    if "travel_only" in value:
-        import capo_geo_routes.types.route_transit_travel_only_summary
-
-        out["TravelOnly"] = (
-            capo_geo_routes.types.route_transit_travel_only_summary.serialize_json(
-                value["travel_only"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransitSummary:
     out: RouteTransitSummary = {}  # type: ignore[typeddict-item]
     if data.get("Overview") is not None:

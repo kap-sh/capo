@@ -18,18 +18,6 @@ class UpdateRepositoryLinkOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRepositoryLinkOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.repository_link_info
-
-    out["RepositoryLinkInfo"] = (
-        capo_codeconnections.types.repository_link_info.serialize_aws_json_1_0(
-            value["repository_link_info"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateRepositoryLinkOutput:
     out: UpdateRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinkInfo") is not None:
@@ -48,18 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateRepositoryLinkOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateRepositoryLinkOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.repository_link_info
-
-    out["RepositoryLinkInfo"] = (
-        capo_codeconnections.types.repository_link_info.serialize_cbor(
-            value["repository_link_info"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateRepositoryLinkOutput:
     out: UpdateRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinkInfo") is not None:

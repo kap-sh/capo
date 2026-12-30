@@ -19,17 +19,6 @@ class UpdateTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTaskResponse) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    import capo_iotsitewise.types.resource_status
-
-    out["status"] = capo_iotsitewise.types.resource_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateTaskResponse:
     out: UpdateTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

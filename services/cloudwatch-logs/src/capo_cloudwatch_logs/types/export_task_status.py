@@ -21,21 +21,6 @@ class ExportTaskStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportTaskStatus) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_cloudwatch_logs.types.export_task_status_code
-
-        out["code"] = (
-            capo_cloudwatch_logs.types.export_task_status_code.serialize_aws_json_1_1(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExportTaskStatus:
     out: ExportTaskStatus = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

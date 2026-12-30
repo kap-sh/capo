@@ -13,17 +13,6 @@ MatchedDetails: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MatchedDetails) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_connect_contact_lens.types.category_details
-
-        out[key] = capo_connect_contact_lens.types.category_details.serialize_json(
-            value
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MatchedDetails:
     out: MatchedDetails = {}
     for key, value in data.items():

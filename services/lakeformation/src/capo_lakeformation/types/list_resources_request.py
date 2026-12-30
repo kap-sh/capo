@@ -37,20 +37,3 @@ def serialize_json(value: ListResourcesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListResourcesRequest:
-    out: ListResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FilterConditionList") is not None:
-        import capo_lakeformation.types.filter_condition_list
-
-        out["filter_condition_list"] = (
-            capo_lakeformation.types.filter_condition_list.deserialize_json(
-                data["FilterConditionList"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

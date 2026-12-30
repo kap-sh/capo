@@ -11,15 +11,6 @@ CriticalitySourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CriticalitySourceList) -> list:
-    import capo_securityhub.types.criticality_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.criticality_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CriticalitySourceList:
     import capo_securityhub.types.criticality_source
 

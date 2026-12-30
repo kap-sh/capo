@@ -21,23 +21,6 @@ class DescribeDirectConnectGatewayAttachmentsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeDirectConnectGatewayAttachmentsResult,
-) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_attachments" in value:
-        import capo_direct_connect.types.direct_connect_gateway_attachment_list
-
-        out["directConnectGatewayAttachments"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_list.serialize_aws_json_1_1(
-                value["direct_connect_gateway_attachments"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeDirectConnectGatewayAttachmentsResult:
@@ -56,21 +39,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDirectConnectGatewayAttachmentsResult) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_attachments" in value:
-        import capo_direct_connect.types.direct_connect_gateway_attachment_list
-
-        out["directConnectGatewayAttachments"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_list.serialize_cbor(
-                value["direct_connect_gateway_attachments"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeDirectConnectGatewayAttachmentsResult:
     out: DescribeDirectConnectGatewayAttachmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayAttachments") is not None:

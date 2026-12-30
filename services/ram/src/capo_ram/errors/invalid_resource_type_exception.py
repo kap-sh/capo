@@ -16,12 +16,6 @@ class InvalidResourceTypeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidResourceTypeException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidResourceTypeException_:
     out: InvalidResourceTypeException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -40,43 +40,6 @@ class DescribePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePackageResponse) -> dict:
-    out: dict = {}
-    out["PackageId"] = value["package_id"]
-    out["PackageName"] = value["package_name"]
-    out["Arn"] = value["arn"]
-    import capo_panorama.types.storage_location
-
-    out["StorageLocation"] = capo_panorama.types.storage_location.serialize_json(
-        value["storage_location"]
-    )
-    if "read_access_principal_arns" in value:
-        import capo_panorama.types.principal_arns_list
-
-        out["ReadAccessPrincipalArns"] = (
-            capo_panorama.types.principal_arns_list.serialize_json(
-                value["read_access_principal_arns"]
-            )
-        )
-    if "write_access_principal_arns" in value:
-        import capo_panorama.types.principal_arns_list
-
-        out["WriteAccessPrincipalArns"] = (
-            capo_panorama.types.principal_arns_list.serialize_json(
-                value["write_access_principal_arns"]
-            )
-        )
-    import capo_panorama.types.time_stamp
-
-    out["CreatedTime"] = capo_panorama.types.time_stamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_panorama.types.tag_map
-
-    out["Tags"] = capo_panorama.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePackageResponse:
     out: DescribePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageId") is not None:

@@ -16,18 +16,6 @@ class GetResourcePolicyResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetResourcePolicyResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_policy" in value:
-        import capo_redshift.types.resource_policy
-
-        capo_redshift.types.resource_policy.serialize_query(
-            value["resource_policy"], pairs, f"{key_prefix}ResourcePolicy"
-        )
-
-
 def deserialize_query(el: Element) -> GetResourcePolicyResult:
     out: GetResourcePolicyResult = {}  # type: ignore[typeddict-item]
     child_resource_policy = el.find("ResourcePolicy")

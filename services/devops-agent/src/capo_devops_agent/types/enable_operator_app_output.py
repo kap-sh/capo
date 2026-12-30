@@ -31,32 +31,6 @@ class EnableOperatorAppOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableOperatorAppOutput) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    if "operator_app_url" in value:
-        out["operatorAppUrl"] = value["operator_app_url"]
-    if "iam" in value:
-        import capo_devops_agent.types.iam_auth_configuration
-
-        out["iam"] = capo_devops_agent.types.iam_auth_configuration.serialize_json(
-            value["iam"]
-        )
-    if "idc" in value:
-        import capo_devops_agent.types.idc_auth_configuration
-
-        out["idc"] = capo_devops_agent.types.idc_auth_configuration.serialize_json(
-            value["idc"]
-        )
-    if "idp" in value:
-        import capo_devops_agent.types.idp_auth_configuration
-
-        out["idp"] = capo_devops_agent.types.idp_auth_configuration.serialize_json(
-            value["idp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnableOperatorAppOutput:
     out: EnableOperatorAppOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

@@ -41,24 +41,3 @@ def serialize_json(value: UpdateThingRequest) -> dict:
     if "remove_thing_type" in value:
         out["removeThingType"] = value["remove_thing_type"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateThingRequest:
-    out: UpdateThingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    if data.get("thingTypeName") is not None:
-        out["thing_type_name"] = data["thingTypeName"]
-    if data.get("attributePayload") is not None:
-        import capo_iot.types.attribute_payload
-
-        out["attribute_payload"] = capo_iot.types.attribute_payload.deserialize_json(
-            data["attributePayload"]
-        )
-    if data.get("expectedVersion") is not None:
-        out["expected_version"] = data["expectedVersion"]
-    if data.get("removeThingType") is not None:
-        out["remove_thing_type"] = data["removeThingType"]
-    return out

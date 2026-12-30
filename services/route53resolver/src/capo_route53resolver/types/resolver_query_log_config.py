@@ -51,42 +51,6 @@ class ResolverQueryLogConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolverQueryLogConfig) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "status" in value:
-        import capo_route53resolver.types.resolver_query_log_config_status
-
-        out["Status"] = (
-            capo_route53resolver.types.resolver_query_log_config_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "share_status" in value:
-        import capo_route53resolver.types.share_status
-
-        out["ShareStatus"] = (
-            capo_route53resolver.types.share_status.serialize_aws_json_1_1(
-                value["share_status"]
-            )
-        )
-    out["AssociationCount"] = value.get("association_count", 0)
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "destination_arn" in value:
-        out["DestinationArn"] = value["destination_arn"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "creation_time" in value:
-        out["CreationTime"] = value["creation_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolverQueryLogConfig:
     out: ResolverQueryLogConfig = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

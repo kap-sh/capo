@@ -16,14 +16,6 @@ class ConfirmSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ConfirmSubscriptionResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subscription_arn" in value:
-        pairs.append((f"{key_prefix}SubscriptionArn", str(value["subscription_arn"])))
-
-
 def deserialize_query(el: Element) -> ConfirmSubscriptionResponse:
     out: ConfirmSubscriptionResponse = {}  # type: ignore[typeddict-item]
     child_subscription_arn = el.find("SubscriptionArn")

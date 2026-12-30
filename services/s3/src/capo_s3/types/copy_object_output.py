@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.bucket_key_enabled
@@ -55,16 +55,6 @@ class CopyObjectOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CopyObjectOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "copy_object_result" in value:
-        import capo_s3.types.copy_object_result
-
-        capo_s3.types.copy_object_result.serialize_xml(
-            value["copy_object_result"], el, "CopyObjectResult"
-        )
-
-
 def deserialize_xml(el: Element) -> CopyObjectOutput:
     out: CopyObjectOutput = {}  # type: ignore[typeddict-item]
     child_copy_object_result = el.find("CopyObjectResult")

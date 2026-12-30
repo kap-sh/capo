@@ -29,25 +29,6 @@ class GetGlueIdentityCenterConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGlueIdentityCenterConfigurationResponse) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    if "instance_arn" in value:
-        out["InstanceArn"] = value["instance_arn"]
-    if "scopes" in value:
-        import capo_glue.types.orchestration_string_list
-
-        out["Scopes"] = (
-            capo_glue.types.orchestration_string_list.serialize_aws_json_1_1(
-                value["scopes"]
-            )
-        )
-    if "user_background_sessions_enabled" in value:
-        out["UserBackgroundSessionsEnabled"] = value["user_background_sessions_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetGlueIdentityCenterConfigurationResponse:
     out: GetGlueIdentityCenterConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:

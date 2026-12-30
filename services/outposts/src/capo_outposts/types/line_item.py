@@ -38,43 +38,6 @@ class LineItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineItem) -> dict:
-    out: dict = {}
-    if "catalog_item_id" in value:
-        out["CatalogItemId"] = value["catalog_item_id"]
-    if "line_item_id" in value:
-        out["LineItemId"] = value["line_item_id"]
-    if "quantity" in value:
-        out["Quantity"] = value["quantity"]
-    if "status" in value:
-        import capo_outposts.types.line_item_status
-
-        out["Status"] = capo_outposts.types.line_item_status.serialize_json(
-            value["status"]
-        )
-    if "shipment_information" in value:
-        import capo_outposts.types.shipment_information
-
-        out["ShipmentInformation"] = (
-            capo_outposts.types.shipment_information.serialize_json(
-                value["shipment_information"]
-            )
-        )
-    if "asset_information_list" in value:
-        import capo_outposts.types.line_item_asset_information_list
-
-        out["AssetInformationList"] = (
-            capo_outposts.types.line_item_asset_information_list.serialize_json(
-                value["asset_information_list"]
-            )
-        )
-    if "previous_line_item_id" in value:
-        out["PreviousLineItemId"] = value["previous_line_item_id"]
-    if "previous_order_id" in value:
-        out["PreviousOrderId"] = value["previous_order_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> LineItem:
     out: LineItem = {}  # type: ignore[typeddict-item]
     if data.get("CatalogItemId") is not None:

@@ -46,39 +46,6 @@ class OntologySummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologySummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_context.types.ontology_status
-
-    out["status"] = capo_context.types.ontology_status.serialize_cbor(value["status"])
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "ontology_induction_id" in value:
-        out["ontologyInductionId"] = value["ontology_induction_id"]
-    if "default_version" in value:
-        out["defaultVersion"] = value["default_version"]
-    if "published_at" in value:
-        import capo_context.types._prelude.timestamp
-
-        out["publishedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-            value["published_at"]
-        )
-    if "node_type_count" in value:
-        out["nodeTypeCount"] = value["node_type_count"]
-    if "edge_type_count" in value:
-        out["edgeTypeCount"] = value["edge_type_count"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> OntologySummary:
     out: OntologySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

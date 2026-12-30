@@ -24,15 +24,6 @@ def serialize_json(value: DeleteDocumentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeleteDocumentRequest:
-    out: DeleteDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentId") is not None:
-        out["document_id"] = data["DocumentId"]
-    else:
-        out["document_id"] = ""
-    return out
-
-
 def redact_sensitive(value: DeleteDocumentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

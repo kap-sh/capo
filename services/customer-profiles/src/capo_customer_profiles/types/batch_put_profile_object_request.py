@@ -33,29 +33,6 @@ def serialize_json(value: BatchPutProfileObjectRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchPutProfileObjectRequest:
-    out: BatchPutProfileObjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    else:
-        out["object_type_name"] = ""
-    if data.get("Items") is not None:
-        import capo_customer_profiles.types.batch_put_profile_object_request_item_list
-
-        out["items"] = (
-            capo_customer_profiles.types.batch_put_profile_object_request_item_list.deserialize_json(
-                data["Items"]
-            )
-        )
-    else:
-        out["items"] = []
-    return out
-
-
 def redact_sensitive(value: BatchPutProfileObjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:

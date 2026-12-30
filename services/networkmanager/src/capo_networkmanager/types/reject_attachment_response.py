@@ -14,17 +14,6 @@ class RejectAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectAttachmentResponse) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_networkmanager.types.attachment
-
-        out["Attachment"] = capo_networkmanager.types.attachment.serialize_json(
-            value["attachment"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RejectAttachmentResponse:
     out: RejectAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:

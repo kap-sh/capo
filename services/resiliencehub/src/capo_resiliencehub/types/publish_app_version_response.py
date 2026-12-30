@@ -22,18 +22,6 @@ class PublishAppVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishAppVersionResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    if "app_version" in value:
-        out["appVersion"] = value["app_version"]
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "version_name" in value:
-        out["versionName"] = value["version_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> PublishAppVersionResponse:
     out: PublishAppVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

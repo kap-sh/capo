@@ -10,7 +10,3 @@ RequestPayloadBlob: TypeAlias = bytes
 # --- restJson1 ser/de ---
 def serialize_json(value: RequestPayloadBlob) -> str:
     return base64.b64encode(value).decode("ascii")
-
-
-def deserialize_json(data: str) -> RequestPayloadBlob:
-    return base64.b64decode(data)

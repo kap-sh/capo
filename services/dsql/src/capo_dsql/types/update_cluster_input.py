@@ -67,36 +67,3 @@ def serialize_json(value: UpdateClusterInput) -> dict:
             value["metric_groups"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateClusterInput:
-    out: UpdateClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("deletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
-    if data.get("kmsEncryptionKey") is not None:
-        out["kms_encryption_key"] = data["kmsEncryptionKey"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("multiRegionProperties") is not None:
-        import capo_dsql.types.multi_region_properties
-
-        out["multi_region_properties"] = (
-            capo_dsql.types.multi_region_properties.deserialize_json(
-                data["multiRegionProperties"]
-            )
-        )
-    if data.get("recoveryPeriodInDays") is not None:
-        out["recovery_period_in_days"] = data["recoveryPeriodInDays"]
-    if data.get("metricGroups") is not None:
-        import capo_dsql.types.metric_group_request_list
-
-        out["metric_groups"] = (
-            capo_dsql.types.metric_group_request_list.deserialize_json(
-                data["metricGroups"]
-            )
-        )
-    return out

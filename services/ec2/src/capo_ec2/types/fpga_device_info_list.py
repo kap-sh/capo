@@ -11,19 +11,6 @@ FpgaDeviceInfoList: TypeAlias = list["capo_ec2.types.fpga_device_info.FpgaDevice
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FpgaDeviceInfoList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.fpga_device_info
-
-        capo_ec2.types.fpga_device_info.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> FpgaDeviceInfoList:
     import capo_ec2.types.fpga_device_info
 

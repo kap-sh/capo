@@ -39,26 +39,3 @@ def serialize_json(value: EnvironmentGitSourceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EnvironmentGitSourceRequest:
-    out: EnvironmentGitSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BranchMatchPatterns") is not None:
-        import capo_amplifygen3.types.branch_match_patterns
-
-        out["branch_match_patterns"] = (
-            capo_amplifygen3.types.branch_match_patterns.deserialize_json(
-                data["BranchMatchPatterns"]
-            )
-        )
-    else:
-        out["branch_match_patterns"] = []
-    if data.get("DeploymentTriggerEvents") is not None:
-        import capo_amplifygen3.types.deployment_trigger_events
-
-        out["deployment_trigger_events"] = (
-            capo_amplifygen3.types.deployment_trigger_events.deserialize_json(
-                data["DeploymentTriggerEvents"]
-            )
-        )
-    return out

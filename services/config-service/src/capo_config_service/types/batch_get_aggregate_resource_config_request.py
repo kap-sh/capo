@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: BatchGetAggregateResourceConfigRequest) -> dic
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAggregateResourceConfigRequest:
-    out: BatchGetAggregateResourceConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationAggregatorName") is not None:
-        out["configuration_aggregator_name"] = data["ConfigurationAggregatorName"]
-    else:
-        out["configuration_aggregator_name"] = ""
-    if data.get("ResourceIdentifiers") is not None:
-        import capo_config_service.types.resource_identifiers_list
-
-        out["resource_identifiers"] = (
-            capo_config_service.types.resource_identifiers_list.deserialize_aws_json_1_1(
-                data["ResourceIdentifiers"]
-            )
-        )
-    else:
-        out["resource_identifiers"] = []
-    return out

@@ -18,23 +18,6 @@ class DescribeBudgetNotificationsForAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeBudgetNotificationsForAccountResponse,
-) -> dict:
-    out: dict = {}
-    if "budget_notifications_for_account" in value:
-        import capo_budgets.types.budget_notifications_for_account_list
-
-        out["BudgetNotificationsForAccount"] = (
-            capo_budgets.types.budget_notifications_for_account_list.serialize_aws_json_1_1(
-                value["budget_notifications_for_account"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeBudgetNotificationsForAccountResponse:

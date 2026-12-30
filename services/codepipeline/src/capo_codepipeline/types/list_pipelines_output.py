@@ -17,19 +17,6 @@ class ListPipelinesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPipelinesOutput) -> dict:
-    out: dict = {}
-    if "pipelines" in value:
-        import capo_codepipeline.types.pipeline_list
-
-        out["pipelines"] = capo_codepipeline.types.pipeline_list.serialize_aws_json_1_1(
-            value["pipelines"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPipelinesOutput:
     out: ListPipelinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelines") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListPipelinesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPipelinesOutput) -> dict:
-    out: dict = {}
-    if "pipelines" in value:
-        import capo_codepipeline.types.pipeline_list
-
-        out["pipelines"] = capo_codepipeline.types.pipeline_list.serialize_cbor(
-            value["pipelines"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListPipelinesOutput:
     out: ListPipelinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelines") is not None:

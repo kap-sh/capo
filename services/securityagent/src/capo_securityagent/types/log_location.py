@@ -19,23 +19,6 @@ class LogLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogLocation) -> dict:
-    out: dict = {}
-    if "log_type" in value:
-        import capo_securityagent.types.log_type
-
-        out["logType"] = capo_securityagent.types.log_type.serialize_json(
-            value["log_type"]
-        )
-    if "cloud_watch_log" in value:
-        import capo_securityagent.types.cloud_watch_log
-
-        out["cloudWatchLog"] = capo_securityagent.types.cloud_watch_log.serialize_json(
-            value["cloud_watch_log"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LogLocation:
     out: LogLocation = {}  # type: ignore[typeddict-item]
     if data.get("logType") is not None:

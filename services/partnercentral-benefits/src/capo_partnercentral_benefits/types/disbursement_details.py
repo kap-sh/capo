@@ -21,27 +21,6 @@ class DisbursementDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisbursementDetails) -> dict:
-    out: dict = {}
-    if "disbursed_amount" in value:
-        import capo_partnercentral_benefits.types.monetary_value
-
-        out["DisbursedAmount"] = (
-            capo_partnercentral_benefits.types.monetary_value.serialize_aws_json_1_0(
-                value["disbursed_amount"]
-            )
-        )
-    if "issuance_details" in value:
-        import capo_partnercentral_benefits.types.issuance_detail
-
-        out["IssuanceDetails"] = (
-            capo_partnercentral_benefits.types.issuance_detail.serialize_aws_json_1_0(
-                value["issuance_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DisbursementDetails:
     out: DisbursementDetails = {}  # type: ignore[typeddict-item]
     if data.get("DisbursedAmount") is not None:

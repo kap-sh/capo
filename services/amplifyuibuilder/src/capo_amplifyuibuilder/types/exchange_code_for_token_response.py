@@ -18,14 +18,6 @@ class ExchangeCodeForTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExchangeCodeForTokenResponse) -> dict:
-    out: dict = {}
-    out["accessToken"] = value["access_token"]
-    out["expiresIn"] = value["expires_in"]
-    out["refreshToken"] = value["refresh_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExchangeCodeForTokenResponse:
     out: ExchangeCodeForTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:

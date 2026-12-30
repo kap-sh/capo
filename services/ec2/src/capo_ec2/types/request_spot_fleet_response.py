@@ -16,16 +16,6 @@ class RequestSpotFleetResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RequestSpotFleetResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "spot_fleet_request_id" in value:
-        pairs.append(
-            (f"{key_prefix}SpotFleetRequestId", str(value["spot_fleet_request_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RequestSpotFleetResponse:
     out: RequestSpotFleetResponse = {}  # type: ignore[typeddict-item]
     child_spot_fleet_request_id = el.find("spotFleetRequestId")

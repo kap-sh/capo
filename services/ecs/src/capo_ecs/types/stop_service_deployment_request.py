@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: StopServiceDeploymentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopServiceDeploymentRequest:
-    out: StopServiceDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceDeploymentArn") is not None:
-        out["service_deployment_arn"] = data["serviceDeploymentArn"]
-    else:
-        out["service_deployment_arn"] = ""
-    if data.get("stopType") is not None:
-        import capo_ecs.types.stop_service_deployment_stop_type
-
-        out["stop_type"] = (
-            capo_ecs.types.stop_service_deployment_stop_type.deserialize_aws_json_1_1(
-                data["stopType"]
-            )
-        )
-    return out

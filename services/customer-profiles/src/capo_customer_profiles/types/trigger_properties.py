@@ -27,16 +27,3 @@ def serialize_json(value: TriggerProperties) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TriggerProperties:
-    out: TriggerProperties = {}  # type: ignore[typeddict-item]
-    if data.get("Scheduled") is not None:
-        import capo_customer_profiles.types.scheduled_trigger_properties
-
-        out["scheduled"] = (
-            capo_customer_profiles.types.scheduled_trigger_properties.deserialize_json(
-                data["Scheduled"]
-            )
-        )
-    return out

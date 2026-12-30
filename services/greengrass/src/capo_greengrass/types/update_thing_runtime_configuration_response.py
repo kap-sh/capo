@@ -8,11 +8,6 @@ class UpdateThingRuntimeConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThingRuntimeConfigurationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateThingRuntimeConfigurationResponse:
     out: UpdateThingRuntimeConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

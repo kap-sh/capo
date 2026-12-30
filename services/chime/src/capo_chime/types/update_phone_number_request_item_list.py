@@ -22,19 +22,6 @@ def serialize_json(value: UpdatePhoneNumberRequestItemList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> UpdatePhoneNumberRequestItemList:
-    import capo_chime.types.update_phone_number_request_item
-
-    out: UpdatePhoneNumberRequestItemList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_chime.types.update_phone_number_request_item.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatePhoneNumberRequestItemList) -> list[Any]:
     import capo_chime.types.update_phone_number_request_item
 

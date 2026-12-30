@@ -38,54 +38,6 @@ class MemoryRecordSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryRecordSummary) -> dict:
-    out: dict = {}
-    out["memoryRecordId"] = value["memory_record_id"]
-    import capo_bedrock_agentcore.types.memory_content
-
-    out["content"] = capo_bedrock_agentcore.types.memory_content.serialize_json(
-        value["content"]
-    )
-    out["memoryStrategyId"] = value["memory_strategy_id"]
-    import capo_bedrock_agentcore.types.namespaces_list
-
-    out["namespaces"] = capo_bedrock_agentcore.types.namespaces_list.serialize_json(
-        value["namespaces"]
-    )
-    import capo_bedrock_agentcore.types._prelude.timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "score" in value:
-        out["score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "timestamp" in value:
-        import capo_bedrock_agentcore.types._prelude.timestamp
-
-        out["timestamp"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
-                value["timestamp"]
-            )
-        )
-    if "metadata" in value:
-        import capo_bedrock_agentcore.types.memory_record_metadata_map
-
-        out["metadata"] = (
-            capo_bedrock_agentcore.types.memory_record_metadata_map.serialize_json(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MemoryRecordSummary:
     out: MemoryRecordSummary = {}  # type: ignore[typeddict-item]
     if data.get("memoryRecordId") is not None:

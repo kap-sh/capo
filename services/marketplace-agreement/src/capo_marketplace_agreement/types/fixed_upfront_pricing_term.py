@@ -34,29 +34,6 @@ class FixedUpfrontPricingTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FixedUpfrontPricingTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "duration" in value:
-        out["duration"] = value["duration"]
-    if "price" in value:
-        out["price"] = value["price"]
-    if "grants" in value:
-        import capo_marketplace_agreement.types.grant_list
-
-        out["grants"] = (
-            capo_marketplace_agreement.types.grant_list.serialize_aws_json_1_0(
-                value["grants"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FixedUpfrontPricingTerm:
     out: FixedUpfrontPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -81,27 +58,6 @@ def deserialize_aws_json_1_0(data: dict) -> FixedUpfrontPricingTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FixedUpfrontPricingTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "duration" in value:
-        out["duration"] = value["duration"]
-    if "price" in value:
-        out["price"] = value["price"]
-    if "grants" in value:
-        import capo_marketplace_agreement.types.grant_list
-
-        out["grants"] = capo_marketplace_agreement.types.grant_list.serialize_cbor(
-            value["grants"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> FixedUpfrontPricingTerm:
     out: FixedUpfrontPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

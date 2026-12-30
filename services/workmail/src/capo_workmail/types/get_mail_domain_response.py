@@ -28,35 +28,6 @@ class GetMailDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMailDomainResponse) -> dict:
-    out: dict = {}
-    if "records" in value:
-        import capo_workmail.types.dns_records
-
-        out["Records"] = capo_workmail.types.dns_records.serialize_aws_json_1_1(
-            value["records"]
-        )
-    out["IsTestDomain"] = value.get("is_test_domain", False)
-    out["IsDefault"] = value.get("is_default", False)
-    if "ownership_verification_status" in value:
-        import capo_workmail.types.dns_record_verification_status
-
-        out["OwnershipVerificationStatus"] = (
-            capo_workmail.types.dns_record_verification_status.serialize_aws_json_1_1(
-                value["ownership_verification_status"]
-            )
-        )
-    if "dkim_verification_status" in value:
-        import capo_workmail.types.dns_record_verification_status
-
-        out["DkimVerificationStatus"] = (
-            capo_workmail.types.dns_record_verification_status.serialize_aws_json_1_1(
-                value["dkim_verification_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMailDomainResponse:
     out: GetMailDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:

@@ -38,33 +38,6 @@ def serialize_aws_json_1_1(value: UnlinkIdentityInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UnlinkIdentityInput:
-    out: UnlinkIdentityInput = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityId") is not None:
-        out["identity_id"] = data["IdentityId"]
-    else:
-        out["identity_id"] = ""
-    if data.get("Logins") is not None:
-        import capo_cognito_identity.types.logins_map
-
-        out["logins"] = capo_cognito_identity.types.logins_map.deserialize_aws_json_1_1(
-            data["Logins"]
-        )
-    else:
-        out["logins"] = {}
-    if data.get("LoginsToRemove") is not None:
-        import capo_cognito_identity.types.logins_list
-
-        out["logins_to_remove"] = (
-            capo_cognito_identity.types.logins_list.deserialize_aws_json_1_1(
-                data["LoginsToRemove"]
-            )
-        )
-    else:
-        out["logins_to_remove"] = []
-    return out
-
-
 def redact_sensitive(value: UnlinkIdentityInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logins" in value:

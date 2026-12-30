@@ -14,13 +14,6 @@ class SubmitTaskStateChangeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubmitTaskStateChangeResponse) -> dict:
-    out: dict = {}
-    if "acknowledgment" in value:
-        out["acknowledgment"] = value["acknowledgment"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubmitTaskStateChangeResponse:
     out: SubmitTaskStateChangeResponse = {}  # type: ignore[typeddict-item]
     if data.get("acknowledgment") is not None:

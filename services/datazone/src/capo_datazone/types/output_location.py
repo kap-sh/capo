@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import DeserializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,19 +19,6 @@ OutputLocation: TypeAlias = OutputLocationS3Member | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputLocation) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"OutputLocation: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "s3" in value:
-        import capo_datazone.types.s3_destination
-
-        return {"s3": capo_datazone.types.s3_destination.serialize_json(value["s3"])}
-    else:
-        raise SerializationError("OutputLocation: no variant present")
-
-
 def deserialize_json(data: dict) -> OutputLocation:
     if data.get("s3") is not None:
         import capo_datazone.types.s3_destination

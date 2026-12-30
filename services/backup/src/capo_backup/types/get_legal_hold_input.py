@@ -17,12 +17,3 @@ class GetLegalHoldInput(TypedDict, closed=True):
 def serialize_json(value: GetLegalHoldInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLegalHoldInput:
-    out: GetLegalHoldInput = {}  # type: ignore[typeddict-item]
-    if data.get("LegalHoldId") is not None:
-        out["legal_hold_id"] = data["LegalHoldId"]
-    else:
-        out["legal_hold_id"] = ""
-    return out

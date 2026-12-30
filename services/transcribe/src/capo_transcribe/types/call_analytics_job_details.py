@@ -16,19 +16,6 @@ class CallAnalyticsJobDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CallAnalyticsJobDetails) -> dict:
-    out: dict = {}
-    if "skipped" in value:
-        import capo_transcribe.types.call_analytics_skipped_feature_list
-
-        out["Skipped"] = (
-            capo_transcribe.types.call_analytics_skipped_feature_list.serialize_aws_json_1_1(
-                value["skipped"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobDetails:
     out: CallAnalyticsJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("Skipped") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJobDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CallAnalyticsJobDetails) -> dict:
-    out: dict = {}
-    if "skipped" in value:
-        import capo_transcribe.types.call_analytics_skipped_feature_list
-
-        out["Skipped"] = (
-            capo_transcribe.types.call_analytics_skipped_feature_list.serialize_cbor(
-                value["skipped"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CallAnalyticsJobDetails:
     out: CallAnalyticsJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("Skipped") is not None:

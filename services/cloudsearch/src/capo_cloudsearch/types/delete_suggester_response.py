@@ -17,17 +17,6 @@ class DeleteSuggesterResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteSuggesterResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.suggester_status
-
-    capo_cloudsearch.types.suggester_status.serialize_query(
-        value["suggester"], pairs, f"{key_prefix}Suggester"
-    )
-
-
 def deserialize_query(el: Element) -> DeleteSuggesterResponse:
     out: DeleteSuggesterResponse = {}  # type: ignore[typeddict-item]
     child_suggester = el.find("Suggester")

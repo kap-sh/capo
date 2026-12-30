@@ -9,15 +9,6 @@ AccountList: TypeAlias = list["capo_chime.types.account.Account"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountList) -> list:
-    import capo_chime.types.account
-
-    out: list = []
-    for item in value:
-        out.append(capo_chime.types.account.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AccountList:
     import capo_chime.types.account
 

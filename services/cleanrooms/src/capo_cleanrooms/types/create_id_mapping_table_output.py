@@ -16,16 +16,6 @@ class CreateIdMappingTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIdMappingTableOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.id_mapping_table
-
-    out["idMappingTable"] = capo_cleanrooms.types.id_mapping_table.serialize_json(
-        value["id_mapping_table"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIdMappingTableOutput:
     out: CreateIdMappingTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("idMappingTable") is not None:

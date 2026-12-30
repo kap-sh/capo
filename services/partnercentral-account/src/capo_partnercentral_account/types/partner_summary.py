@@ -26,22 +26,6 @@ class PartnerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartnerSummary) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    out["LegalName"] = value["legal_name"]
-    import capo_partnercentral_account.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PartnerSummary:
     out: PartnerSummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: AssociateServiceRoleToAccountRequest) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateServiceRoleToAccountRequest:
-    out: AssociateServiceRoleToAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    return out

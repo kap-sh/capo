@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_location.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_location.types.api_key_restrictions
     import capo_location.types.resource_description
@@ -54,37 +52,6 @@ def serialize_json(value: CreateKeyRequest) -> dict:
         import capo_location.types.tag_map
 
         out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateKeyRequest:
-    out: CreateKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyName") is not None:
-        out["key_name"] = data["KeyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("Restrictions") is not None:
-        import capo_location.types.api_key_restrictions
-
-        out["restrictions"] = capo_location.types.api_key_restrictions.deserialize_json(
-            data["Restrictions"]
-        )
-    else:
-        raise DeserializationError("CreateKeyRequest.restrictions required")
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ExpireTime") is not None:
-        import capo_location.types.timestamp
-
-        out["expire_time"] = capo_location.types.timestamp.deserialize_json(
-            data["ExpireTime"]
-        )
-    if data.get("NoExpiry") is not None:
-        out["no_expiry"] = data["NoExpiry"]
-    if data.get("Tags") is not None:
-        import capo_location.types.tag_map
-
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
     return out
 
 

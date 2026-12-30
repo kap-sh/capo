@@ -28,37 +28,6 @@ class TransitGatewayMulticastDomainAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayMulticastDomainAssociation,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_attachment_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayAttachmentId",
-                str(value["transit_gateway_attachment_id"]),
-            )
-        )
-    if "resource_id" in value:
-        pairs.append((f"{key_prefix}ResourceId", str(value["resource_id"])))
-    if "resource_type" in value:
-        import capo_ec2.types.transit_gateway_attachment_resource_type
-
-        capo_ec2.types.transit_gateway_attachment_resource_type.serialize_ec2_query(
-            value["resource_type"], pairs, f"{key_prefix}ResourceType"
-        )
-    if "resource_owner_id" in value:
-        pairs.append((f"{key_prefix}ResourceOwnerId", str(value["resource_owner_id"])))
-    if "subnet" in value:
-        import capo_ec2.types.subnet_association
-
-        capo_ec2.types.subnet_association.serialize_ec2_query(
-            value["subnet"], pairs, f"{key_prefix}Subnet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainAssociation:
     out: TransitGatewayMulticastDomainAssociation = {}  # type: ignore[typeddict-item]
     child_transit_gateway_attachment_id = el.find("transitGatewayAttachmentId")

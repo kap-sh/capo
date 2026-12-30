@@ -21,19 +21,6 @@ class StartPatientInsightsJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPatientInsightsJobResponse) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    out["jobId"] = value["job_id"]
-    if "creation_time" in value:
-        import capo_connecthealth._protocol.serialize
-
-        out["creationTime"] = capo_connecthealth._protocol.serialize.fmt_date_time(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartPatientInsightsJobResponse:
     out: StartPatientInsightsJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

@@ -32,42 +32,6 @@ class CreateTargetDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTargetDomainOutput) -> dict:
-    out: dict = {}
-    out["targetDomainId"] = value["target_domain_id"]
-    out["domainName"] = value["domain_name"]
-    import capo_continuum.types.target_domain_status
-
-    out["verificationStatus"] = (
-        capo_continuum.types.target_domain_status.serialize_json(
-            value["verification_status"]
-        )
-    )
-    if "verification_status_reason" in value:
-        out["verificationStatusReason"] = value["verification_status_reason"]
-    if "verification_details" in value:
-        import capo_continuum.types.target_domain_verification_details
-
-        out["verificationDetails"] = (
-            capo_continuum.types.target_domain_verification_details.serialize_json(
-                value["verification_details"]
-            )
-        )
-    if "created_at" in value:
-        import capo_continuum._protocol.serialize
-
-        out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "verified_at" in value:
-        import capo_continuum._protocol.serialize
-
-        out["verifiedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-            value["verified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTargetDomainOutput:
     out: CreateTargetDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetDomainId") is not None:

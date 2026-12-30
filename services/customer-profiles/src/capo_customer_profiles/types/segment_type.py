@@ -9,9 +9,5 @@ SegmentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SegmentType:
     return cast(SegmentType, data)

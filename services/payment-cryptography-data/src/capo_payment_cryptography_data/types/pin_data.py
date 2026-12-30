@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
 
@@ -29,19 +28,6 @@ PinData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PinData) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PinData: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "PinOffset" in value:
-        return {"PinOffset": value["PinOffset"]}
-    elif "VerificationValue" in value:
-        return {"VerificationValue": value["VerificationValue"]}
-    else:
-        raise SerializationError("PinData: no variant present")
-
-
 def deserialize_json(data: dict) -> PinData:
     if data.get("PinOffset") is not None:
         return {"PinOffset": data["PinOffset"]}

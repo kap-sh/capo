@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.db_group_list
@@ -61,33 +59,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}CustomDomainName", str(value["custom_domain_name"]))
         )
-
-
-def deserialize_query(el: Element) -> GetClusterCredentialsMessage:
-    out: GetClusterCredentialsMessage = {}  # type: ignore[typeddict-item]
-    child_db_user = el.find("DbUser")
-    if child_db_user is not None:
-        out["db_user"] = str(child_db_user.text or "")
-    child_db_name = el.find("DbName")
-    if child_db_name is not None:
-        out["db_name"] = str(child_db_name.text or "")
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_auto_create = el.find("AutoCreate")
-    if child_auto_create is not None:
-        out["auto_create"] = (child_auto_create.text or "").lower() == "true"
-    child_db_groups = el.find("DbGroups")
-    if child_db_groups is not None:
-        import capo_redshift.types.db_group_list
-
-        out["db_groups"] = capo_redshift.types.db_group_list.deserialize_query(
-            child_db_groups
-        )
-    child_custom_domain_name = el.find("CustomDomainName")
-    if child_custom_domain_name is not None:
-        out["custom_domain_name"] = str(child_custom_domain_name.text or "")
-    return out

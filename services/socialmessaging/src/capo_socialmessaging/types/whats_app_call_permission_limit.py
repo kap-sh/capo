@@ -22,22 +22,6 @@ class WhatsAppCallPermissionLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppCallPermissionLimit) -> dict:
-    out: dict = {}
-    out["timePeriod"] = value["time_period"]
-    out["maxAllowed"] = value["max_allowed"]
-    out["currentUsage"] = value["current_usage"]
-    if "limit_expiration_time" in value:
-        import capo_socialmessaging.types._prelude.timestamp
-
-        out["limitExpirationTime"] = (
-            capo_socialmessaging.types._prelude.timestamp.serialize_json(
-                value["limit_expiration_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WhatsAppCallPermissionLimit:
     out: WhatsAppCallPermissionLimit = {}  # type: ignore[typeddict-item]
     if data.get("timePeriod") is not None:

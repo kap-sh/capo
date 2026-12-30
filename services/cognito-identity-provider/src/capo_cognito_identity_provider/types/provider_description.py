@@ -30,37 +30,6 @@ class ProviderDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProviderDescription) -> dict:
-    out: dict = {}
-    if "provider_name" in value:
-        out["ProviderName"] = value["provider_name"]
-    if "provider_type" in value:
-        import capo_cognito_identity_provider.types.identity_provider_type_type
-
-        out["ProviderType"] = (
-            capo_cognito_identity_provider.types.identity_provider_type_type.serialize_aws_json_1_1(
-                value["provider_type"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["LastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CreationDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProviderDescription:
     out: ProviderDescription = {}  # type: ignore[typeddict-item]
     if data.get("ProviderName") is not None:

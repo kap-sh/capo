@@ -25,21 +25,6 @@ class AssessmentRunInProgressException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentRunInProgressException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_inspector.types.assessment_run_in_progress_arn_list
-
-    out["assessmentRunArns"] = (
-        capo_inspector.types.assessment_run_in_progress_arn_list.serialize_aws_json_1_1(
-            value["assessment_run_arns"]
-        )
-    )
-    out["assessmentRunArnsTruncated"] = value["assessment_run_arns_truncated"]
-    out["canRetry"] = value["can_retry"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssessmentRunInProgressException_:
     out: AssessmentRunInProgressException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

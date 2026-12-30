@@ -52,9 +52,5 @@ IngestionErrorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionErrorType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IngestionErrorType:
     return cast(IngestionErrorType, data)

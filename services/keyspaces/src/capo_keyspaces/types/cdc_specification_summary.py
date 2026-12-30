@@ -17,14 +17,6 @@ class CdcSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CdcSpecificationSummary) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    if "view_type" in value:
-        out["viewType"] = value["view_type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CdcSpecificationSummary:
     out: CdcSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
@@ -37,14 +29,6 @@ def deserialize_aws_json_1_0(data: dict) -> CdcSpecificationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CdcSpecificationSummary) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    if "view_type" in value:
-        out["viewType"] = value["view_type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CdcSpecificationSummary:
     out: CdcSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -30,31 +30,6 @@ class PhoneNumberSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "phone_number" in value:
-        out["PhoneNumber"] = value["phone_number"]
-    if "phone_number_type" in value:
-        import capo_connect.types.phone_number_type
-
-        out["PhoneNumberType"] = capo_connect.types.phone_number_type.serialize_json(
-            value["phone_number_type"]
-        )
-    if "phone_number_country_code" in value:
-        import capo_connect.types.phone_number_country_code
-
-        out["PhoneNumberCountryCode"] = (
-            capo_connect.types.phone_number_country_code.serialize_json(
-                value["phone_number_country_code"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PhoneNumberSummary:
     out: PhoneNumberSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: ClusterSharedEnvironmentConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClusterSharedEnvironmentConfig:
-    out: ClusterSharedEnvironmentConfig = {}  # type: ignore[typeddict-item]
-    if data.get("FSxLustreDeletionPolicy") is not None:
-        import capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy
-
-        out["f_sx_lustre_deletion_policy"] = (
-            capo_sagemaker.types.cluster_f_sx_lustre_deletion_policy.deserialize_aws_json_1_1(
-                data["FSxLustreDeletionPolicy"]
-            )
-        )
-    if data.get("FSxLustreConfig") is not None:
-        import capo_sagemaker.types.f_sx_lustre_config
-
-        out["f_sx_lustre_config"] = (
-            capo_sagemaker.types.f_sx_lustre_config.deserialize_aws_json_1_1(
-                data["FSxLustreConfig"]
-            )
-        )
-    return out

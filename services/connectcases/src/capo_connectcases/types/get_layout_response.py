@@ -37,38 +37,6 @@ class GetLayoutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLayoutResponse) -> dict:
-    out: dict = {}
-    out["layoutId"] = value["layout_id"]
-    out["layoutArn"] = value["layout_arn"]
-    out["name"] = value["name"]
-    import capo_connectcases.types.layout_content
-
-    out["content"] = capo_connectcases.types.layout_content.serialize_json(
-        value["content"]
-    )
-    if "tags" in value:
-        import capo_connectcases.types.tags
-
-        out["tags"] = capo_connectcases.types.tags.serialize_json(value["tags"])
-    out["deleted"] = value.get("deleted", False)
-    if "created_time" in value:
-        import capo_connectcases.types.created_time
-
-        out["createdTime"] = capo_connectcases.types.created_time.serialize_json(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_connectcases.types.last_modified_time
-
-        out["lastModifiedTime"] = (
-            capo_connectcases.types.last_modified_time.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLayoutResponse:
     out: GetLayoutResponse = {}  # type: ignore[typeddict-item]
     if data.get("layoutId") is not None:

@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -91,50 +90,6 @@ def serialize_json(value: CustomConsolidationConfigurationInput) -> dict:
     else:
         raise SerializationError(
             "CustomConsolidationConfigurationInput: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> CustomConsolidationConfigurationInput:
-    if data.get("semanticConsolidationOverride") is not None:
-        import capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input
-
-        return {
-            "semanticConsolidationOverride": capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input.deserialize_json(
-                data["semanticConsolidationOverride"]
-            )
-        }
-    elif data.get("summaryConsolidationOverride") is not None:
-        import capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input
-
-        return {
-            "summaryConsolidationOverride": capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input.deserialize_json(
-                data["summaryConsolidationOverride"]
-            )
-        }
-    elif data.get("userPreferenceConsolidationOverride") is not None:
-        import capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input
-
-        return {
-            "userPreferenceConsolidationOverride": capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input.deserialize_json(
-                data["userPreferenceConsolidationOverride"]
-            )
-        }
-    elif data.get("episodicConsolidationOverride") is not None:
-        import capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input
-
-        return {
-            "episodicConsolidationOverride": capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input.deserialize_json(
-                data["episodicConsolidationOverride"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "CustomConsolidationConfigurationInput: no recognized variant key"
         )
 
 

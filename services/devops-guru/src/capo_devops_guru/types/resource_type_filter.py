@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.devopsguru#ResourceTypeFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResourceTypeFilter: TypeAlias = Literal[
     "LOG_GROUPS",
@@ -36,7 +36,3 @@ ResourceTypeFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceTypeFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourceTypeFilter:
-    return cast(ResourceTypeFilter, data)

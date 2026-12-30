@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import SerializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -226,109 +226,3 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         return {"SignatureAlgorithm": value["SignatureAlgorithm"]}
     else:
         raise SerializationError("InventoryFilterPredicate: no variant present")
-
-
-def deserialize_aws_json_1_1(data: dict) -> InventoryFilterPredicate:
-    if data.get("Identifier") is not None:
-        return {"Identifier": data["Identifier"]}
-    elif data.get("MaterialType") is not None:
-        import capo_acm.types.material_type
-
-        return {
-            "MaterialType": capo_acm.types.material_type.deserialize_aws_json_1_1(
-                data["MaterialType"]
-            )
-        }
-    elif data.get("AccountId") is not None:
-        return {"AccountId": data["AccountId"]}
-    elif data.get("Region") is not None:
-        return {"Region": data["Region"]}
-    elif data.get("IssuanceType") is not None:
-        import capo_acm.types.issuance_type
-
-        return {
-            "IssuanceType": capo_acm.types.issuance_type.deserialize_aws_json_1_1(
-                data["IssuanceType"]
-            )
-        }
-    elif data.get("KeyAlgorithm") is not None:
-        import capo_acm.types.inventory_key_algorithm
-
-        return {
-            "KeyAlgorithm": capo_acm.types.inventory_key_algorithm.deserialize_aws_json_1_1(
-                data["KeyAlgorithm"]
-            )
-        }
-    elif data.get("UsageStatus") is not None:
-        import capo_acm.types.inventory_usage_status
-
-        return {
-            "UsageStatus": capo_acm.types.inventory_usage_status.deserialize_aws_json_1_1(
-                data["UsageStatus"]
-            )
-        }
-    elif data.get("Issuer") is not None:
-        return {"Issuer": data["Issuer"]}
-    elif data.get("Domain") is not None:
-        import capo_acm.types.domain_predicate
-
-        return {
-            "Domain": capo_acm.types.domain_predicate.deserialize_aws_json_1_1(
-                data["Domain"]
-            )
-        }
-    elif data.get("NotAfter") is not None:
-        import capo_acm.types.inventory_time_range
-
-        return {
-            "NotAfter": capo_acm.types.inventory_time_range.deserialize_aws_json_1_1(
-                data["NotAfter"]
-            )
-        }
-    elif data.get("RelatedResourceType") is not None:
-        import capo_acm.types.related_resource_type
-
-        return {
-            "RelatedResourceType": capo_acm.types.related_resource_type.deserialize_aws_json_1_1(
-                data["RelatedResourceType"]
-            )
-        }
-    elif data.get("HighestFindingSeverity") is not None:
-        import capo_acm.types.certificate_health_severity
-
-        return {
-            "HighestFindingSeverity": capo_acm.types.certificate_health_severity.deserialize_aws_json_1_1(
-                data["HighestFindingSeverity"]
-            )
-        }
-    elif data.get("AcmCertificateArn") is not None:
-        import capo_acm.types.acm_certificate_arn_predicate
-
-        return {
-            "AcmCertificateArn": capo_acm.types.acm_certificate_arn_predicate.deserialize_aws_json_1_1(
-                data["AcmCertificateArn"]
-            )
-        }
-    elif data.get("PcaCertificateArn") is not None:
-        return {"PcaCertificateArn": data["PcaCertificateArn"]}
-    elif data.get("PcaCertificateAuthorityArn") is not None:
-        import capo_acm.types.private_ca_certificate_authority_arn_predicate
-
-        return {
-            "PcaCertificateAuthorityArn": capo_acm.types.private_ca_certificate_authority_arn_predicate.deserialize_aws_json_1_1(
-                data["PcaCertificateAuthorityArn"]
-            )
-        }
-    elif data.get("IssuerWords") is not None:
-        return {"IssuerWords": data["IssuerWords"]}
-    elif data.get("SignatureAlgorithm") is not None:
-        return {"SignatureAlgorithm": data["SignatureAlgorithm"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "InventoryFilterPredicate: no recognized variant key"
-        )

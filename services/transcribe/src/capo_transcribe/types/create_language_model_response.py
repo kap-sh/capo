@@ -30,43 +30,6 @@ class CreateLanguageModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLanguageModelResponse) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        import capo_transcribe.types.clm_language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.clm_language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "base_model_name" in value:
-        import capo_transcribe.types.base_model_name
-
-        out["BaseModelName"] = (
-            capo_transcribe.types.base_model_name.serialize_aws_json_1_1(
-                value["base_model_name"]
-            )
-        )
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "input_data_config" in value:
-        import capo_transcribe.types.input_data_config
-
-        out["InputDataConfig"] = (
-            capo_transcribe.types.input_data_config.serialize_aws_json_1_1(
-                value["input_data_config"]
-            )
-        )
-    if "model_status" in value:
-        import capo_transcribe.types.model_status
-
-        out["ModelStatus"] = capo_transcribe.types.model_status.serialize_aws_json_1_1(
-            value["model_status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLanguageModelResponse:
     out: CreateLanguageModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
@@ -107,37 +70,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLanguageModelResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLanguageModelResponse) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        import capo_transcribe.types.clm_language_code
-
-        out["LanguageCode"] = capo_transcribe.types.clm_language_code.serialize_cbor(
-            value["language_code"]
-        )
-    if "base_model_name" in value:
-        import capo_transcribe.types.base_model_name
-
-        out["BaseModelName"] = capo_transcribe.types.base_model_name.serialize_cbor(
-            value["base_model_name"]
-        )
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "input_data_config" in value:
-        import capo_transcribe.types.input_data_config
-
-        out["InputDataConfig"] = capo_transcribe.types.input_data_config.serialize_cbor(
-            value["input_data_config"]
-        )
-    if "model_status" in value:
-        import capo_transcribe.types.model_status
-
-        out["ModelStatus"] = capo_transcribe.types.model_status.serialize_cbor(
-            value["model_status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateLanguageModelResponse:
     out: CreateLanguageModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:

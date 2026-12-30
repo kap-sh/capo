@@ -40,24 +40,3 @@ def serialize_json(value: UpdatedAgentSkillsDescriptorFields) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedAgentSkillsDescriptorFields:
-    out: UpdatedAgentSkillsDescriptorFields = {}  # type: ignore[typeddict-item]
-    if data.get("skillMd") is not None:
-        import capo_bedrock_agentcore_control.types.updated_skill_md_definition
-
-        out["skill_md"] = (
-            capo_bedrock_agentcore_control.types.updated_skill_md_definition.deserialize_json(
-                data["skillMd"]
-            )
-        )
-    if data.get("skillDefinition") is not None:
-        import capo_bedrock_agentcore_control.types.updated_skill_definition
-
-        out["skill_definition"] = (
-            capo_bedrock_agentcore_control.types.updated_skill_definition.deserialize_json(
-                data["skillDefinition"]
-            )
-        )
-    return out

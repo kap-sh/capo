@@ -16,19 +16,6 @@ class LocationalDeployment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LocationalDeployment) -> dict:
-    out: dict = {}
-    if "deployment_status" in value:
-        import capo_gamelift.types.deployment_status
-
-        out["DeploymentStatus"] = (
-            capo_gamelift.types.deployment_status.serialize_aws_json_1_1(
-                value["deployment_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LocationalDeployment:
     out: LocationalDeployment = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentStatus") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> LocationalDeployment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LocationalDeployment) -> dict:
-    out: dict = {}
-    if "deployment_status" in value:
-        import capo_gamelift.types.deployment_status
-
-        out["DeploymentStatus"] = capo_gamelift.types.deployment_status.serialize_cbor(
-            value["deployment_status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LocationalDeployment:
     out: LocationalDeployment = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentStatus") is not None:

@@ -50,22 +50,3 @@ def serialize_aws_json_1_1(value: DesiredWeightAndCapacity) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DesiredWeightAndCapacity:
-    out: DesiredWeightAndCapacity = {}  # type: ignore[typeddict-item]
-    if data.get("VariantName") is not None:
-        out["variant_name"] = data["VariantName"]
-    if data.get("DesiredWeight") is not None:
-        out["desired_weight"] = float(data["DesiredWeight"])
-    if data.get("DesiredInstanceCount") is not None:
-        out["desired_instance_count"] = data["DesiredInstanceCount"]
-    if data.get("ServerlessUpdateConfig") is not None:
-        import capo_sagemaker.types.production_variant_serverless_update_config
-
-        out["serverless_update_config"] = (
-            capo_sagemaker.types.production_variant_serverless_update_config.deserialize_aws_json_1_1(
-                data["ServerlessUpdateConfig"]
-            )
-        )
-    return out

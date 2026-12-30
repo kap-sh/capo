@@ -21,21 +21,6 @@ class ListIdentityProvidersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdentityProvidersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "identity_providers" in value:
-        import capo_workspaces_web.types.identity_provider_list
-
-        out["identityProviders"] = (
-            capo_workspaces_web.types.identity_provider_list.serialize_json(
-                value["identity_providers"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListIdentityProvidersResponse:
     out: ListIdentityProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

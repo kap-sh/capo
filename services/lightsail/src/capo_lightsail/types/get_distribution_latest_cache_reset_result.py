@@ -17,19 +17,6 @@ class GetDistributionLatestCacheResetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDistributionLatestCacheResetResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "create_time" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDistributionLatestCacheResetResult:
     out: GetDistributionLatestCacheResetResult = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

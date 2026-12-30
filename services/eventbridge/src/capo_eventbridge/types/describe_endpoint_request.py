@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DescribeEndpointRequest) -> dict:
     if "home_region" in value:
         out["HomeRegion"] = value["home_region"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointRequest:
-    out: DescribeEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("HomeRegion") is not None:
-        out["home_region"] = data["HomeRegion"]
-    return out

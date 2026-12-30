@@ -22,21 +22,6 @@ class GetEmailTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEmailTemplateResponse) -> dict:
-    out: dict = {}
-    out["TemplateName"] = value["template_name"]
-    import capo_sesv2.types.email_template_content
-
-    out["TemplateContent"] = capo_sesv2.types.email_template_content.serialize_json(
-        value["template_content"]
-    )
-    if "tags" in value:
-        import capo_sesv2.types.tag_list
-
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetEmailTemplateResponse:
     out: GetEmailTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:

@@ -29,19 +29,6 @@ def serialize_json(value: IntegrationConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IntegrationConfig:
-    out: IntegrationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("AppflowIntegration") is not None:
-        import capo_customer_profiles.types.appflow_integration
-
-        out["appflow_integration"] = (
-            capo_customer_profiles.types.appflow_integration.deserialize_json(
-                data["AppflowIntegration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: IntegrationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "appflow_integration" in value:

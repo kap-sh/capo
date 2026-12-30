@@ -34,19 +34,6 @@ def serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListDevicesRequest:
-    out: ListDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("PaginationToken") is not None:
-        out["pagination_token"] = data["PaginationToken"]
-    return out
-
-
 def redact_sensitive(value: ListDevicesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

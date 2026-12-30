@@ -16,15 +16,6 @@ class UpdateGatewayInformationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGatewayInformationOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "gateway_name" in value:
-        out["GatewayName"] = value["gateway_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateGatewayInformationOutput:
     out: UpdateGatewayInformationOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

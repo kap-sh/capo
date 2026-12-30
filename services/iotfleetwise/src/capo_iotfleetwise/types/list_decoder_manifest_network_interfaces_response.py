@@ -19,21 +19,6 @@ class ListDecoderManifestNetworkInterfacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDecoderManifestNetworkInterfacesResponse) -> dict:
-    out: dict = {}
-    if "network_interfaces" in value:
-        import capo_iotfleetwise.types.network_interfaces
-
-        out["networkInterfaces"] = (
-            capo_iotfleetwise.types.network_interfaces.serialize_aws_json_1_0(
-                value["network_interfaces"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ListDecoderManifestNetworkInterfacesResponse:

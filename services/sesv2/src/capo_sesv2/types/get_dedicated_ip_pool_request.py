@@ -17,12 +17,3 @@ class GetDedicatedIpPoolRequest(TypedDict, closed=True):
 def serialize_json(value: GetDedicatedIpPoolRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDedicatedIpPoolRequest:
-    out: GetDedicatedIpPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolName") is not None:
-        out["pool_name"] = data["PoolName"]
-    else:
-        out["pool_name"] = ""
-    return out

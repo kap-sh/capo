@@ -62,38 +62,3 @@ def serialize_json(value: UpdateTimelineEventInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTimelineEventInput:
-    out: UpdateTimelineEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("incidentRecordArn") is not None:
-        out["incident_record_arn"] = data["incidentRecordArn"]
-    else:
-        out["incident_record_arn"] = ""
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("eventTime") is not None:
-        import capo_ssm_incidents.types._prelude.timestamp
-
-        out["event_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
-                data["eventTime"]
-            )
-        )
-    if data.get("eventType") is not None:
-        out["event_type"] = data["eventType"]
-    if data.get("eventData") is not None:
-        out["event_data"] = data["eventData"]
-    if data.get("eventReferences") is not None:
-        import capo_ssm_incidents.types.event_reference_list
-
-        out["event_references"] = (
-            capo_ssm_incidents.types.event_reference_list.deserialize_json(
-                data["eventReferences"]
-            )
-        )
-    return out

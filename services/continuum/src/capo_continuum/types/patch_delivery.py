@@ -26,33 +26,6 @@ class PatchDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatchDelivery) -> dict:
-    out: dict = {}
-    import capo_continuum.types.delivery_status
-
-    out["status"] = capo_continuum.types.delivery_status.serialize_json(value["status"])
-    if "target" in value:
-        import capo_continuum.types.destination_target
-
-        out["target"] = capo_continuum.types.destination_target.serialize_json(
-            value["target"]
-        )
-    import capo_continuum._protocol.serialize
-
-    out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    if "change_request" in value:
-        import capo_continuum.types.delivered_change_request
-
-        out["changeRequest"] = (
-            capo_continuum.types.delivered_change_request.serialize_json(
-                value["change_request"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PatchDelivery:
     out: PatchDelivery = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

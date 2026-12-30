@@ -36,49 +36,6 @@ class GetOciOnboardingStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetOciOnboardingStatusOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_odb.types.oci_onboarding_status
-
-        out["status"] = capo_odb.types.oci_onboarding_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "existing_tenancy_activation_link" in value:
-        out["existingTenancyActivationLink"] = value["existing_tenancy_activation_link"]
-    if "new_tenancy_activation_link" in value:
-        out["newTenancyActivationLink"] = value["new_tenancy_activation_link"]
-    if "oci_identity_domain" in value:
-        import capo_odb.types.oci_identity_domain
-
-        out["ociIdentityDomain"] = (
-            capo_odb.types.oci_identity_domain.serialize_aws_json_1_0(
-                value["oci_identity_domain"]
-            )
-        )
-    if "autonomous_database_oci_integration_iam_roles" in value:
-        import capo_odb.types.oci_iam_role_list
-
-        out["autonomousDatabaseOciIntegrationIamRoles"] = (
-            capo_odb.types.oci_iam_role_list.serialize_aws_json_1_0(
-                value["autonomous_database_oci_integration_iam_roles"]
-            )
-        )
-    if "linked_oci_tenancy_id" in value:
-        out["linkedOciTenancyId"] = value["linked_oci_tenancy_id"]
-    if "linked_oci_compartment_id" in value:
-        out["linkedOciCompartmentId"] = value["linked_oci_compartment_id"]
-    if "subscription_errors" in value:
-        import capo_odb.types.subscription_errors
-
-        out["subscriptionErrors"] = (
-            capo_odb.types.subscription_errors.serialize_aws_json_1_0(
-                value["subscription_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetOciOnboardingStatusOutput:
     out: GetOciOnboardingStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.date_time
     import capo_ec2.types.double
@@ -57,28 +55,3 @@ def serialize_ec2_query(
         capo_ec2.types.date_time.serialize_ec2_query(
             value["upload_start"], pairs, f"{key_prefix}UploadStart"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ClientData:
-    out: ClientData = {}  # type: ignore[typeddict-item]
-    child_comment = el.find("Comment")
-    if child_comment is not None:
-        out["comment"] = str(child_comment.text or "")
-    child_upload_end = el.find("UploadEnd")
-    if child_upload_end is not None:
-        import capo_ec2.types.date_time
-
-        out["upload_end"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_upload_end
-        )
-    child_upload_size = el.find("UploadSize")
-    if child_upload_size is not None:
-        out["upload_size"] = float(child_upload_size.text or "")
-    child_upload_start = el.find("UploadStart")
-    if child_upload_start is not None:
-        import capo_ec2.types.date_time
-
-        out["upload_start"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_upload_start
-        )
-    return out

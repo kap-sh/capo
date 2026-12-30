@@ -18,19 +18,6 @@ class GetMemberOfAddressListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMemberOfAddressListResponse) -> dict:
-    out: dict = {}
-    out["Address"] = value["address"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetMemberOfAddressListResponse:
     out: GetMemberOfAddressListResponse = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
@@ -55,17 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetMemberOfAddressListResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMemberOfAddressListResponse) -> dict:
-    out: dict = {}
-    out["Address"] = value["address"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-        value["created_timestamp"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetMemberOfAddressListResponse:
     out: GetMemberOfAddressListResponse = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:

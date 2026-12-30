@@ -13,17 +13,6 @@ class ReasonSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReasonSummary) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "statement_index" in value:
-        out["statementIndex"] = value["statement_index"]
-    if "statement_id" in value:
-        out["statementId"] = value["statement_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReasonSummary:
     out: ReasonSummary = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

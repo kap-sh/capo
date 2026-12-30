@@ -20,16 +20,3 @@ class GetLinkRequest(TypedDict, closed=True):
 def serialize_json(value: GetLinkRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLinkRequest:
-    out: GetLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("linkId") is not None:
-        out["link_id"] = data["linkId"]
-    else:
-        out["link_id"] = ""
-    return out

@@ -16,18 +16,6 @@ class AssociateTermsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateTermsResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.terms_association_type
-
-    out["TermsAssociation"] = (
-        capo_cognito_identity_provider.types.terms_association_type.serialize_aws_json_1_1(
-            value["terms_association"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociateTermsResponse:
     out: AssociateTermsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TermsAssociation") is not None:

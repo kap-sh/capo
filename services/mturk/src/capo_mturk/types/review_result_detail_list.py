@@ -11,15 +11,6 @@ ReviewResultDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReviewResultDetailList) -> list:
-    import capo_mturk.types.review_result_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_mturk.types.review_result_detail.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ReviewResultDetailList:
     import capo_mturk.types.review_result_detail
 

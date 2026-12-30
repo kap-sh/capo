@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#ParticipantTimerType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ParticipantTimerType: TypeAlias = Literal[
     "IDLE",
@@ -11,7 +11,3 @@ ParticipantTimerType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ParticipantTimerType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ParticipantTimerType:
-    return cast(ParticipantTimerType, data)

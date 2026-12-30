@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.receipt_filter_name
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}FilterName", str(value["filter_name"])))
-
-
-def deserialize_query(el: Element) -> DeleteReceiptFilterRequest:
-    out: DeleteReceiptFilterRequest = {}  # type: ignore[typeddict-item]
-    child_filter_name = el.find("FilterName")
-    if child_filter_name is not None:
-        out["filter_name"] = str(child_filter_name.text or "")
-    else:
-        out["filter_name"] = ""
-    return out

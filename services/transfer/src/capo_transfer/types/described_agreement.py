@@ -55,62 +55,6 @@ class DescribedAgreement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribedAgreement) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "agreement_id" in value:
-        out["AgreementId"] = value["agreement_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_transfer.types.agreement_status_type
-
-        out["Status"] = (
-            capo_transfer.types.agreement_status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "server_id" in value:
-        out["ServerId"] = value["server_id"]
-    if "local_profile_id" in value:
-        out["LocalProfileId"] = value["local_profile_id"]
-    if "partner_profile_id" in value:
-        out["PartnerProfileId"] = value["partner_profile_id"]
-    if "base_directory" in value:
-        out["BaseDirectory"] = value["base_directory"]
-    if "access_role" in value:
-        out["AccessRole"] = value["access_role"]
-    if "tags" in value:
-        import capo_transfer.types.tags
-
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "preserve_filename" in value:
-        import capo_transfer.types.preserve_filename_type
-
-        out["PreserveFilename"] = (
-            capo_transfer.types.preserve_filename_type.serialize_aws_json_1_1(
-                value["preserve_filename"]
-            )
-        )
-    if "enforce_message_signing" in value:
-        import capo_transfer.types.enforce_message_signing_type
-
-        out["EnforceMessageSigning"] = (
-            capo_transfer.types.enforce_message_signing_type.serialize_aws_json_1_1(
-                value["enforce_message_signing"]
-            )
-        )
-    if "custom_directories" in value:
-        import capo_transfer.types.custom_directories_type
-
-        out["CustomDirectories"] = (
-            capo_transfer.types.custom_directories_type.serialize_aws_json_1_1(
-                value["custom_directories"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribedAgreement:
     out: DescribedAgreement = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

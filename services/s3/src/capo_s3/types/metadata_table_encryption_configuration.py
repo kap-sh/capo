@@ -30,24 +30,3 @@ def serialize_xml(
     )
     if "kms_key_arn" in value:
         SubElement(el, "KmsKeyArn").text = str(value["kms_key_arn"])
-
-
-def deserialize_xml(el: Element) -> MetadataTableEncryptionConfiguration:
-    out: MetadataTableEncryptionConfiguration = {}  # type: ignore[typeddict-item]
-    child_sse_algorithm = el.find("SseAlgorithm")
-    if child_sse_algorithm is not None:
-        import capo_s3.types.table_sse_algorithm
-
-        out["sse_algorithm"] = capo_s3.types.table_sse_algorithm.deserialize_xml(
-            child_sse_algorithm
-        )
-    else:
-        import typing
-
-        out["sse_algorithm"] = typing.cast(
-            "capo_s3.types.table_sse_algorithm.TableSseAlgorithm", ""
-        )
-    child_kms_key_arn = el.find("KmsKeyArn")
-    if child_kms_key_arn is not None:
-        out["kms_key_arn"] = str(child_kms_key_arn.text or "")
-    return out

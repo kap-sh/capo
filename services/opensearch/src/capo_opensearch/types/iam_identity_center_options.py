@@ -22,23 +22,6 @@ class IamIdentityCenterOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamIdentityCenterOptions) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "iam_identity_center_instance_arn" in value:
-        out["iamIdentityCenterInstanceArn"] = value["iam_identity_center_instance_arn"]
-    if "iam_role_for_identity_center_application_arn" in value:
-        out["iamRoleForIdentityCenterApplicationArn"] = value[
-            "iam_role_for_identity_center_application_arn"
-        ]
-    if "iam_identity_center_application_arn" in value:
-        out["iamIdentityCenterApplicationArn"] = value[
-            "iam_identity_center_application_arn"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> IamIdentityCenterOptions:
     out: IamIdentityCenterOptions = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:

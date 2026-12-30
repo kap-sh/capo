@@ -29,9 +29,5 @@ IndicatorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndicatorType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IndicatorType:
     return cast(IndicatorType, data)

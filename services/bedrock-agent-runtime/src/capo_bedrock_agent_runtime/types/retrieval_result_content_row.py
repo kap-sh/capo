@@ -11,19 +11,6 @@ RetrievalResultContentRow: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalResultContentRow) -> list:
-    import capo_bedrock_agent_runtime.types.retrieval_result_content_column
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent_runtime.types.retrieval_result_content_column.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RetrievalResultContentRow:
     import capo_bedrock_agent_runtime.types.retrieval_result_content_column
 

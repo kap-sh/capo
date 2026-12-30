@@ -22,20 +22,3 @@ class GetAgentKnowledgeBaseRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentKnowledgeBaseRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentKnowledgeBaseRequest:
-    out: GetAgentKnowledgeBaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("agentVersion") is not None:
-        out["agent_version"] = data["agentVersion"]
-    else:
-        out["agent_version"] = ""
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    return out

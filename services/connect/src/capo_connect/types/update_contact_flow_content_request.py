@@ -24,20 +24,3 @@ def serialize_json(value: UpdateContactFlowContentRequest) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContactFlowContentRequest:
-    out: UpdateContactFlowContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactFlowId") is not None:
-        out["contact_flow_id"] = data["ContactFlowId"]
-    else:
-        out["contact_flow_id"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    else:
-        out["content"] = ""
-    return out

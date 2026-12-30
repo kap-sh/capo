@@ -50,52 +50,6 @@ class ConnectorEntityField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorEntityField) -> dict:
-    out: dict = {}
-    out["identifier"] = value["identifier"]
-    if "parent_identifier" in value:
-        out["parentIdentifier"] = value["parent_identifier"]
-    if "label" in value:
-        out["label"] = value["label"]
-    out["isPrimaryKey"] = value.get("is_primary_key", False)
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    out["isDeprecated"] = value.get("is_deprecated", False)
-    if "supported_field_type_details" in value:
-        import capo_appflow.types.supported_field_type_details
-
-        out["supportedFieldTypeDetails"] = (
-            capo_appflow.types.supported_field_type_details.serialize_json(
-                value["supported_field_type_details"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "source_properties" in value:
-        import capo_appflow.types.source_field_properties
-
-        out["sourceProperties"] = (
-            capo_appflow.types.source_field_properties.serialize_json(
-                value["source_properties"]
-            )
-        )
-    if "destination_properties" in value:
-        import capo_appflow.types.destination_field_properties
-
-        out["destinationProperties"] = (
-            capo_appflow.types.destination_field_properties.serialize_json(
-                value["destination_properties"]
-            )
-        )
-    if "custom_properties" in value:
-        import capo_appflow.types.custom_properties
-
-        out["customProperties"] = capo_appflow.types.custom_properties.serialize_json(
-            value["custom_properties"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorEntityField:
     out: ConnectorEntityField = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

@@ -21,21 +21,6 @@ class ListApplicationDependenciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationDependenciesResponse) -> dict:
-    out: dict = {}
-    if "dependencies" in value:
-        import capo_serverlessapplicationrepository.types.__list_of_application_dependency_summary
-
-        out["dependencies"] = (
-            capo_serverlessapplicationrepository.types.__list_of_application_dependency_summary.serialize_json(
-                value["dependencies"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApplicationDependenciesResponse:
     out: ListApplicationDependenciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dependencies") is not None:

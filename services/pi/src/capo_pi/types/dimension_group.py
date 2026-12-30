@@ -34,25 +34,6 @@ def serialize_aws_json_1_1(value: DimensionGroup) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DimensionGroup:
-    out: DimensionGroup = {}  # type: ignore[typeddict-item]
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    else:
-        out["group"] = ""
-    if data.get("Dimensions") is not None:
-        import capo_pi.types.sanitized_string_list
-
-        out["dimensions"] = (
-            capo_pi.types.sanitized_string_list.deserialize_aws_json_1_1(
-                data["Dimensions"]
-            )
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DimensionGroup) -> dict:
     out: dict = {}
@@ -65,21 +46,4 @@ def serialize_cbor(value: DimensionGroup) -> dict:
         )
     if "limit" in value:
         out["Limit"] = value["limit"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DimensionGroup:
-    out: DimensionGroup = {}  # type: ignore[typeddict-item]
-    if data.get("Group") is not None:
-        out["group"] = data["Group"]
-    else:
-        out["group"] = ""
-    if data.get("Dimensions") is not None:
-        import capo_pi.types.sanitized_string_list
-
-        out["dimensions"] = capo_pi.types.sanitized_string_list.deserialize_cbor(
-            data["Dimensions"]
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
     return out

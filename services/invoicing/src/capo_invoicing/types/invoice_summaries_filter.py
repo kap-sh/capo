@@ -48,34 +48,3 @@ def serialize_aws_json_1_0(value: InvoiceSummariesFilter) -> dict:
             value["receiver_role"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> InvoiceSummariesFilter:
-    out: InvoiceSummariesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("TimeInterval") is not None:
-        import capo_invoicing.types.date_interval
-
-        out["time_interval"] = (
-            capo_invoicing.types.date_interval.deserialize_aws_json_1_0(
-                data["TimeInterval"]
-            )
-        )
-    if data.get("BillingPeriod") is not None:
-        import capo_invoicing.types.billing_period
-
-        out["billing_period"] = (
-            capo_invoicing.types.billing_period.deserialize_aws_json_1_0(
-                data["BillingPeriod"]
-            )
-        )
-    if data.get("InvoicingEntity") is not None:
-        out["invoicing_entity"] = data["InvoicingEntity"]
-    if data.get("ReceiverRole") is not None:
-        import capo_invoicing.types.receiver_role
-
-        out["receiver_role"] = (
-            capo_invoicing.types.receiver_role.deserialize_aws_json_1_0(
-                data["ReceiverRole"]
-            )
-        )
-    return out

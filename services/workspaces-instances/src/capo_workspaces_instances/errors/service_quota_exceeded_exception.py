@@ -20,16 +20,6 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    out["ResourceId"] = value["resource_id"]
-    out["ResourceType"] = value["resource_type"]
-    out["ServiceCode"] = value["service_code"]
-    out["QuotaCode"] = value["quota_code"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -56,16 +46,6 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaExceededException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    out["ResourceId"] = value["resource_id"]
-    out["ResourceType"] = value["resource_type"]
-    out["ServiceCode"] = value["service_code"]
-    out["QuotaCode"] = value["quota_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

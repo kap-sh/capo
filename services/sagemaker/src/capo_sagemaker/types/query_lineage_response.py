@@ -20,23 +20,6 @@ class QueryLineageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryLineageResponse) -> dict:
-    out: dict = {}
-    if "vertices" in value:
-        import capo_sagemaker.types.vertices
-
-        out["Vertices"] = capo_sagemaker.types.vertices.serialize_aws_json_1_1(
-            value["vertices"]
-        )
-    if "edges" in value:
-        import capo_sagemaker.types.edges
-
-        out["Edges"] = capo_sagemaker.types.edges.serialize_aws_json_1_1(value["edges"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueryLineageResponse:
     out: QueryLineageResponse = {}  # type: ignore[typeddict-item]
     if data.get("Vertices") is not None:

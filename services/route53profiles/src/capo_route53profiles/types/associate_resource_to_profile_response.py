@@ -16,19 +16,6 @@ class AssociateResourceToProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateResourceToProfileResponse) -> dict:
-    out: dict = {}
-    if "profile_resource_association" in value:
-        import capo_route53profiles.types.profile_resource_association
-
-        out["ProfileResourceAssociation"] = (
-            capo_route53profiles.types.profile_resource_association.serialize_json(
-                value["profile_resource_association"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateResourceToProfileResponse:
     out: AssociateResourceToProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileResourceAssociation") is not None:

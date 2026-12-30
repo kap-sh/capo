@@ -19,12 +19,3 @@ class GetInvestigationGroupPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetInvestigationGroupPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInvestigationGroupPolicyRequest:
-    out: GetInvestigationGroupPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

@@ -79,64 +79,6 @@ _OptimizedPromptStream: TypeAlias = (
 OptimizedPromptStream: TypeAlias = AnyIterator[_OptimizedPromptStream]
 
 
-def serialize_event_json(value: _OptimizedPromptStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"OptimizedPromptStream: cannot serialize unknown event {name!r}"
-            )
-        case {"optimizedPromptEvent": payload}:
-            import capo_bedrock_agent_runtime.types.optimized_prompt_event
-
-            return capo_bedrock_agent_runtime.types.optimized_prompt_event.serialize_event_json(
-                payload
-            )
-        case {"analyzePromptEvent": payload}:
-            import capo_bedrock_agent_runtime.types.analyze_prompt_event
-
-            return capo_bedrock_agent_runtime.types.analyze_prompt_event.serialize_event_json(
-                payload
-            )
-        case {"internalServerException": payload}:
-            import capo_bedrock_agent_runtime.errors.internal_server_exception
-
-            return capo_bedrock_agent_runtime.errors.internal_server_exception.serialize_event_json(
-                payload
-            )
-        case {"throttlingException": payload}:
-            import capo_bedrock_agent_runtime.errors.throttling_exception
-
-            return capo_bedrock_agent_runtime.errors.throttling_exception.serialize_event_json(
-                payload
-            )
-        case {"validationException": payload}:
-            import capo_bedrock_agent_runtime.errors.validation_exception
-
-            return capo_bedrock_agent_runtime.errors.validation_exception.serialize_event_json(
-                payload
-            )
-        case {"dependencyFailedException": payload}:
-            import capo_bedrock_agent_runtime.errors.dependency_failed_exception
-
-            return capo_bedrock_agent_runtime.errors.dependency_failed_exception.serialize_event_json(
-                payload
-            )
-        case {"accessDeniedException": payload}:
-            import capo_bedrock_agent_runtime.errors.access_denied_exception
-
-            return capo_bedrock_agent_runtime.errors.access_denied_exception.serialize_event_json(
-                payload
-            )
-        case {"badGatewayException": payload}:
-            import capo_bedrock_agent_runtime.errors.bad_gateway_exception
-
-            return capo_bedrock_agent_runtime.errors.bad_gateway_exception.serialize_event_json(
-                payload
-            )
-        case _:
-            raise ValueError(f"OptimizedPromptStream: unrecognized variant {value!r}")
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _OptimizedPromptStream:

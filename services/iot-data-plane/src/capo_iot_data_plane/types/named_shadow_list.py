@@ -9,9 +9,5 @@ NamedShadowList: TypeAlias = list["capo_iot_data_plane.types.shadow_name.ShadowN
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedShadowList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> NamedShadowList:
     return [item for item in data if item is not None]

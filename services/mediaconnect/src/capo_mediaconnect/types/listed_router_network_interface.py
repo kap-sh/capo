@@ -38,41 +38,6 @@ class ListedRouterNetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListedRouterNetworkInterface) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    import capo_mediaconnect.types.router_network_interface_type
-
-    out["networkInterfaceType"] = (
-        capo_mediaconnect.types.router_network_interface_type.serialize_json(
-            value["network_interface_type"]
-        )
-    )
-    out["associatedOutputCount"] = value["associated_output_count"]
-    out["associatedInputCount"] = value["associated_input_count"]
-    import capo_mediaconnect.types.router_network_interface_state
-
-    out["state"] = (
-        capo_mediaconnect.types.router_network_interface_state.serialize_json(
-            value["state"]
-        )
-    )
-    out["regionName"] = value["region_name"]
-    import capo_mediaconnect._protocol.serialize
-
-    out["createdAt"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_mediaconnect._protocol.serialize
-
-    out["updatedAt"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListedRouterNetworkInterface:
     out: ListedRouterNetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

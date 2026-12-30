@@ -39,34 +39,3 @@ def serialize_cbor(value: GetRevenueAttributionAllocationInput) -> dict:
     if "revenue_attribution_revision" in value:
         out["RevenueAttributionRevision"] = value["revenue_attribution_revision"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetRevenueAttributionAllocationInput:
-    out: GetRevenueAttributionAllocationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_revenue_measurement.types.catalog_name
-
-        out["catalog"] = (
-            capo_partnercentral_revenue_measurement.types.catalog_name.deserialize_cbor(
-                data["Catalog"]
-            )
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName", ""
-        )
-    if data.get("RevenueAttributionIdentifier") is not None:
-        out["revenue_attribution_identifier"] = data["RevenueAttributionIdentifier"]
-    else:
-        out["revenue_attribution_identifier"] = ""
-    if data.get("RevenueAttributionAllocationId") is not None:
-        out["revenue_attribution_allocation_id"] = data[
-            "RevenueAttributionAllocationId"
-        ]
-    else:
-        out["revenue_attribution_allocation_id"] = ""
-    if data.get("RevenueAttributionRevision") is not None:
-        out["revenue_attribution_revision"] = data["RevenueAttributionRevision"]
-    return out

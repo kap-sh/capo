@@ -22,21 +22,6 @@ class MitigationActionIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MitigationActionIdentifier) -> dict:
-    out: dict = {}
-    if "action_name" in value:
-        out["actionName"] = value["action_name"]
-    if "action_arn" in value:
-        out["actionArn"] = value["action_arn"]
-    if "creation_date" in value:
-        import capo_iot.types.timestamp
-
-        out["creationDate"] = capo_iot.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MitigationActionIdentifier:
     out: MitigationActionIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:

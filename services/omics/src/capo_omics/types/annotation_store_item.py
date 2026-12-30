@@ -47,37 +47,6 @@ class AnnotationStoreItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnnotationStoreItem) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_omics.types.reference_item
-
-    out["reference"] = capo_omics.types.reference_item.serialize_json(
-        value["reference"]
-    )
-    out["status"] = value["status"]
-    out["storeArn"] = value["store_arn"]
-    out["name"] = value["name"]
-    out["storeFormat"] = value["store_format"]
-    out["description"] = value["description"]
-    import capo_omics.types.sse_config
-
-    out["sseConfig"] = capo_omics.types.sse_config.serialize_json(value["sse_config"])
-    import capo_omics.types.creation_time
-
-    out["creationTime"] = capo_omics.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_omics.types.update_time
-
-    out["updateTime"] = capo_omics.types.update_time.serialize_json(
-        value["update_time"]
-    )
-    out["statusMessage"] = value["status_message"]
-    out["storeSizeBytes"] = value["store_size_bytes"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnnotationStoreItem:
     out: AnnotationStoreItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

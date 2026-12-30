@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: StartApplicationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartApplicationRequest:
-    out: StartApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("InputConfigurations") is not None:
-        import capo_kinesis_analytics.types.input_configurations
-
-        out["input_configurations"] = (
-            capo_kinesis_analytics.types.input_configurations.deserialize_aws_json_1_1(
-                data["InputConfigurations"]
-            )
-        )
-    else:
-        out["input_configurations"] = []
-    return out

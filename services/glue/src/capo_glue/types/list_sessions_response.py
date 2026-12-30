@@ -20,25 +20,6 @@ class ListSessionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSessionsResponse) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_glue.types.session_id_list
-
-        out["Ids"] = capo_glue.types.session_id_list.serialize_aws_json_1_1(
-            value["ids"]
-        )
-    if "sessions" in value:
-        import capo_glue.types.session_list
-
-        out["Sessions"] = capo_glue.types.session_list.serialize_aws_json_1_1(
-            value["sessions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSessionsResponse:
     out: ListSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Ids") is not None:

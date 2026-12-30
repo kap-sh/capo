@@ -11,15 +11,6 @@ GroupedByFindingType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupedByFindingType) -> list:
-    import capo_guardduty.types.finding_type_statistics
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.finding_type_statistics.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GroupedByFindingType:
     import capo_guardduty.types.finding_type_statistics
 

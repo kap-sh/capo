@@ -28,19 +28,6 @@ class CreateCloudFormationChangeSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCloudFormationChangeSetResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "change_set_id" in value:
-        out["changeSetId"] = value["change_set_id"]
-    if "semantic_version" in value:
-        out["semanticVersion"] = value["semantic_version"]
-    if "stack_id" in value:
-        out["stackId"] = value["stack_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCloudFormationChangeSetResponse:
     out: CreateCloudFormationChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

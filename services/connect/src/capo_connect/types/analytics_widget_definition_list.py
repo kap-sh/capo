@@ -11,15 +11,6 @@ AnalyticsWidgetDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsWidgetDefinitionList) -> list:
-    import capo_connect.types.analytics_widget_definition
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.analytics_widget_definition.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AnalyticsWidgetDefinitionList:
     import capo_connect.types.analytics_widget_definition
 

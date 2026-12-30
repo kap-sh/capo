@@ -19,25 +19,6 @@ class GetPartnerAvailabilitySearchResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPartnerAvailabilitySearchResponse) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.partner_availability_search_metadata
-
-    out["metadata"] = (
-        capo_interconnect.types.partner_availability_search_metadata.serialize_aws_json_1_0(
-            value["metadata"]
-        )
-    )
-    import capo_interconnect.types.partner_availability_search_result_list
-
-    out["results"] = (
-        capo_interconnect.types.partner_availability_search_result_list.serialize_aws_json_1_0(
-            value["results"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPartnerAvailabilitySearchResponse:
     out: GetPartnerAvailabilitySearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadata") is not None:
@@ -66,25 +47,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetPartnerAvailabilitySearchResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPartnerAvailabilitySearchResponse) -> dict:
-    out: dict = {}
-    import capo_interconnect.types.partner_availability_search_metadata
-
-    out["metadata"] = (
-        capo_interconnect.types.partner_availability_search_metadata.serialize_cbor(
-            value["metadata"]
-        )
-    )
-    import capo_interconnect.types.partner_availability_search_result_list
-
-    out["results"] = (
-        capo_interconnect.types.partner_availability_search_result_list.serialize_cbor(
-            value["results"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPartnerAvailabilitySearchResponse:
     out: GetPartnerAvailabilitySearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadata") is not None:

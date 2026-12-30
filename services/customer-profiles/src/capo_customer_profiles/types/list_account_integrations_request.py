@@ -29,18 +29,3 @@ def serialize_json(value: ListAccountIntegrationsRequest) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAccountIntegrationsRequest:
-    out: ListAccountIntegrationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Uri") is not None:
-        out["uri"] = data["Uri"]
-    else:
-        out["uri"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("IncludeHidden") is not None:
-        out["include_hidden"] = data["IncludeHidden"]
-    return out

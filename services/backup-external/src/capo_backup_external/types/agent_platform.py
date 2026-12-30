@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.backupexternal#AgentPlatform``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AgentPlatform: TypeAlias = Literal[
     "WINDOWS",
@@ -14,7 +14,3 @@ AgentPlatform: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AgentPlatform) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AgentPlatform:
-    return cast(AgentPlatform, data)

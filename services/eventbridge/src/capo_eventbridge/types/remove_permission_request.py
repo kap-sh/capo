@@ -31,14 +31,3 @@ def serialize_aws_json_1_1(value: RemovePermissionRequest) -> dict:
     if "event_bus_name" in value:
         out["EventBusName"] = value["event_bus_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemovePermissionRequest:
-    out: RemovePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StatementId") is not None:
-        out["statement_id"] = data["StatementId"]
-    if data.get("RemoveAllPermissions") is not None:
-        out["remove_all_permissions"] = data["RemoveAllPermissions"]
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    return out

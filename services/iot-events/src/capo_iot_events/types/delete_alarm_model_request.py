@@ -17,12 +17,3 @@ class DeleteAlarmModelRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAlarmModelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAlarmModelRequest:
-    out: DeleteAlarmModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("alarmModelName") is not None:
-        out["alarm_model_name"] = data["alarmModelName"]
-    else:
-        out["alarm_model_name"] = ""
-    return out

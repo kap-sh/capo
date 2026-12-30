@@ -25,14 +25,3 @@ class ListGroundStationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListGroundStationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListGroundStationsRequest:
-    out: ListGroundStationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("satelliteId") is not None:
-        out["satellite_id"] = data["satelliteId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

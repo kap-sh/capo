@@ -19,21 +19,6 @@ class ListSentimentDetectionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSentimentDetectionJobsResponse) -> dict:
-    out: dict = {}
-    if "sentiment_detection_job_properties_list" in value:
-        import capo_comprehend.types.sentiment_detection_job_properties_list
-
-        out["SentimentDetectionJobPropertiesList"] = (
-            capo_comprehend.types.sentiment_detection_job_properties_list.serialize_aws_json_1_1(
-                value["sentiment_detection_job_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSentimentDetectionJobsResponse:
     out: ListSentimentDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SentimentDetectionJobPropertiesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListSentimentDetectionJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSentimentDetectionJobsResponse) -> dict:
-    out: dict = {}
-    if "sentiment_detection_job_properties_list" in value:
-        import capo_comprehend.types.sentiment_detection_job_properties_list
-
-        out["SentimentDetectionJobPropertiesList"] = (
-            capo_comprehend.types.sentiment_detection_job_properties_list.serialize_cbor(
-                value["sentiment_detection_job_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSentimentDetectionJobsResponse:
     out: ListSentimentDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SentimentDetectionJobPropertiesList") is not None:

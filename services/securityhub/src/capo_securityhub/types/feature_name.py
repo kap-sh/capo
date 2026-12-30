@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityhub#FeatureName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The name of an opt-in feature. Valid values: <code>NETWORK_SCANNING</code>.</p>"""
 FeatureName: TypeAlias = Literal["NETWORK_SCANNING",]
@@ -9,7 +9,3 @@ FeatureName: TypeAlias = Literal["NETWORK_SCANNING",]
 # --- restJson1 ser/de ---
 def serialize_json(value: FeatureName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FeatureName:
-    return cast(FeatureName, data)

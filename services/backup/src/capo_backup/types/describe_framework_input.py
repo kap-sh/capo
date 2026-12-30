@@ -17,12 +17,3 @@ class DescribeFrameworkInput(TypedDict, closed=True):
 def serialize_json(value: DescribeFrameworkInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeFrameworkInput:
-    out: DescribeFrameworkInput = {}  # type: ignore[typeddict-item]
-    if data.get("FrameworkName") is not None:
-        out["framework_name"] = data["FrameworkName"]
-    else:
-        out["framework_name"] = ""
-    return out

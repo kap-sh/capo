@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: DeleteObservabilityConfigurationRequest) -> di
     out: dict = {}
     out["ObservabilityConfigurationArn"] = value["observability_configuration_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteObservabilityConfigurationRequest:
-    out: DeleteObservabilityConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ObservabilityConfigurationArn") is not None:
-        out["observability_configuration_arn"] = data["ObservabilityConfigurationArn"]
-    else:
-        out["observability_configuration_arn"] = ""
-    return out

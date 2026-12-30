@@ -22,18 +22,3 @@ def serialize_json(value: HoursOfOperationOverrideSearchConditionList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> HoursOfOperationOverrideSearchConditionList:
-    import capo_connect.types.hours_of_operation_override_search_criteria
-
-    out: HoursOfOperationOverrideSearchConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.hours_of_operation_override_search_criteria.deserialize_json(
-                item
-            )
-        )
-    return out

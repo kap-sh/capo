@@ -9,15 +9,6 @@ EdgeStructures: TypeAlias = list["capo_neptunedata.types.edge_structure.EdgeStru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdgeStructures) -> list:
-    import capo_neptunedata.types.edge_structure
-
-    out: list = []
-    for item in value:
-        out.append(capo_neptunedata.types.edge_structure.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EdgeStructures:
     import capo_neptunedata.types.edge_structure
 

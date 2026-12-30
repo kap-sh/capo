@@ -11,8 +11,3 @@ class GetFindingsPublicationConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetFindingsPublicationConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetFindingsPublicationConfigurationRequest:
-    out: GetFindingsPublicationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

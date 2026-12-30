@@ -22,17 +22,6 @@ def serialize_json(value: MessageInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MessageInput:
-    out: MessageInput = {}  # type: ignore[typeddict-item]
-    if data.get("value") is not None:
-        import capo_qconnect.types.message_data
-
-        out["value"] = capo_qconnect.types.message_data.deserialize_json(data["value"])
-    else:
-        out["value"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: MessageInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

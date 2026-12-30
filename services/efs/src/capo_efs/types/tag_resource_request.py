@@ -23,18 +23,3 @@ def serialize_json(value: TagResourceRequest) -> dict:
 
     out["Tags"] = capo_efs.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_efs.types.tags
-
-        out["tags"] = capo_efs.types.tags.deserialize_json(data["Tags"])
-    else:
-        out["tags"] = []
-    return out

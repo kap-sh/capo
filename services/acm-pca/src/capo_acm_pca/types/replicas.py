@@ -9,15 +9,6 @@ Replicas: TypeAlias = list["capo_acm_pca.types.replica.Replica"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Replicas) -> list:
-    import capo_acm_pca.types.replica
-
-    out: list = []
-    for item in value:
-        out.append(capo_acm_pca.types.replica.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> Replicas:
     import capo_acm_pca.types.replica
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> Replicas:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Replicas) -> list:
-    import capo_acm_pca.types.replica
-
-    out: list = []
-    for item in value:
-        out.append(capo_acm_pca.types.replica.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> Replicas:
     import capo_acm_pca.types.replica
 

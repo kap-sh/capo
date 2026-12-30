@@ -39,46 +39,6 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Subscription) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["planFamily"] = value["plan_family"]
-    out["planTier"] = value["plan_tier"]
-    if "usage_level" in value:
-        out["usageLevel"] = value["usage_level"]
-    if "scheduled_change" in value:
-        import capo_pricing_plan_manager.types.scheduled_change
-
-        out["scheduledChange"] = (
-            capo_pricing_plan_manager.types.scheduled_change.serialize_json(
-                value["scheduled_change"]
-            )
-        )
-    import capo_pricing_plan_manager.types.status
-
-    out["status"] = capo_pricing_plan_manager.types.status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_pricing_plan_manager.types.resource_arns
-
-    out["resourceArns"] = capo_pricing_plan_manager.types.resource_arns.serialize_json(
-        value["resource_arns"]
-    )
-    import capo_pricing_plan_manager._protocol.serialize
-
-    out["createdAt"] = capo_pricing_plan_manager._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_pricing_plan_manager._protocol.serialize
-
-    out["updatedAt"] = capo_pricing_plan_manager._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -19,17 +19,6 @@ class ExportComplianceInquiryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportComplianceInquiryResponse) -> dict:
-    out: dict = {}
-    if "document_presigned_url" in value:
-        out["documentPresignedUrl"] = value["document_presigned_url"]
-    if "tags" in value:
-        import capo_artifact.types.tags_map
-
-        out["tags"] = capo_artifact.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ExportComplianceInquiryResponse:
     out: ExportComplianceInquiryResponse = {}  # type: ignore[typeddict-item]
     if data.get("documentPresignedUrl") is not None:

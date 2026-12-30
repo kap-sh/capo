@@ -22,21 +22,6 @@ class BlacklistEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlacklistEntry) -> dict:
-    out: dict = {}
-    if "rbl_name" in value:
-        out["RblName"] = value["rbl_name"]
-    if "listing_time" in value:
-        import capo_pinpoint_email.types.timestamp
-
-        out["ListingTime"] = capo_pinpoint_email.types.timestamp.serialize_json(
-            value["listing_time"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> BlacklistEntry:
     out: BlacklistEntry = {}  # type: ignore[typeddict-item]
     if data.get("RblName") is not None:

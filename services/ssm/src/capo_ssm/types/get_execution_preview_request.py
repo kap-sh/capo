@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetExecutionPreviewRequest) -> dict:
     out: dict = {}
     out["ExecutionPreviewId"] = value["execution_preview_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetExecutionPreviewRequest:
-    out: GetExecutionPreviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExecutionPreviewId") is not None:
-        out["execution_preview_id"] = data["ExecutionPreviewId"]
-    else:
-        out["execution_preview_id"] = ""
-    return out

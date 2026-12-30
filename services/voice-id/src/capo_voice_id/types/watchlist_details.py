@@ -14,12 +14,6 @@ class WatchlistDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WatchlistDetails) -> dict:
-    out: dict = {}
-    out["DefaultWatchlistId"] = value["default_watchlist_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WatchlistDetails:
     out: WatchlistDetails = {}  # type: ignore[typeddict-item]
     if data.get("DefaultWatchlistId") is not None:

@@ -30,28 +30,3 @@ def serialize_json(value: DeleteAllEntitySessionsRequest) -> dict:
         value["entity_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAllEntitySessionsRequest:
-    out: DeleteAllEntitySessionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    else:
-        out["entity_id"] = ""
-    if data.get("EntityType") is not None:
-        import capo_connect.types.session_entity_type
-
-        out["entity_type"] = capo_connect.types.session_entity_type.deserialize_json(
-            data["EntityType"]
-        )
-    else:
-        import typing
-
-        out["entity_type"] = typing.cast(
-            "capo_connect.types.session_entity_type.SessionEntityType", ""
-        )
-    return out

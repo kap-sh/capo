@@ -11,19 +11,6 @@ UnprocessedBatchWriteRecordEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedBatchWriteRecordEntries) -> list:
-    import capo_sagemaker_featurestore_runtime.types.batch_write_record_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_sagemaker_featurestore_runtime.types.batch_write_record_entry.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> UnprocessedBatchWriteRecordEntries:
     import capo_sagemaker_featurestore_runtime.types.batch_write_record_entry
 

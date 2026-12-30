@@ -19,15 +19,6 @@ class BatchPutGeofenceError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutGeofenceError) -> dict:
-    out: dict = {}
-    out["GeofenceId"] = value["geofence_id"]
-    import capo_location.types.batch_item_error
-
-    out["Error"] = capo_location.types.batch_item_error.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutGeofenceError:
     out: BatchPutGeofenceError = {}  # type: ignore[typeddict-item]
     if data.get("GeofenceId") is not None:

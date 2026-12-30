@@ -14,17 +14,6 @@ class AgUiDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgUiDescriptor) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_agent_registry.types.descriptor_source
-
-        out["source"] = capo_agent_registry.types.descriptor_source.serialize_json(
-            value["source"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgUiDescriptor:
     out: AgUiDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

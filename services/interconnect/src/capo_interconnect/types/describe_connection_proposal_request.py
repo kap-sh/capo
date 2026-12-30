@@ -20,28 +20,10 @@ def serialize_aws_json_1_0(value: DescribeConnectionProposalRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DescribeConnectionProposalRequest:
-    out: DescribeConnectionProposalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("activationKey") is not None:
-        out["activation_key"] = data["activationKey"]
-    else:
-        out["activation_key"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeConnectionProposalRequest) -> dict:
     out: dict = {}
     out["activationKey"] = value["activation_key"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeConnectionProposalRequest:
-    out: DescribeConnectionProposalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("activationKey") is not None:
-        out["activation_key"] = data["activationKey"]
-    else:
-        out["activation_key"] = ""
     return out
 
 

@@ -25,21 +25,6 @@ class OrganizationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationSummary) -> dict:
-    out: dict = {}
-    if "organization_id" in value:
-        out["OrganizationId"] = value["organization_id"]
-    if "alias" in value:
-        out["Alias"] = value["alias"]
-    if "default_mail_domain" in value:
-        out["DefaultMailDomain"] = value["default_mail_domain"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "state" in value:
-        out["State"] = value["state"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrganizationSummary:
     out: OrganizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:

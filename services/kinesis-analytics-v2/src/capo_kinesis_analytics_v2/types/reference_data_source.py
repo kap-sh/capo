@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.in_app_table_name
     import capo_kinesis_analytics_v2.types.s3_reference_data_source
@@ -42,31 +40,4 @@ def serialize_aws_json_1_1(value: ReferenceDataSource) -> dict:
             value["reference_schema"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReferenceDataSource:
-    out: ReferenceDataSource = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("S3ReferenceDataSource") is not None:
-        import capo_kinesis_analytics_v2.types.s3_reference_data_source
-
-        out["s3_reference_data_source"] = (
-            capo_kinesis_analytics_v2.types.s3_reference_data_source.deserialize_aws_json_1_1(
-                data["S3ReferenceDataSource"]
-            )
-        )
-    if data.get("ReferenceSchema") is not None:
-        import capo_kinesis_analytics_v2.types.source_schema
-
-        out["reference_schema"] = (
-            capo_kinesis_analytics_v2.types.source_schema.deserialize_aws_json_1_1(
-                data["ReferenceSchema"]
-            )
-        )
-    else:
-        raise DeserializationError("ReferenceDataSource.reference_schema required")
     return out

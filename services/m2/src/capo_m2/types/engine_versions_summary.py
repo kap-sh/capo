@@ -11,13 +11,6 @@ class EngineVersionsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EngineVersionsSummary) -> dict:
-    out: dict = {}
-    out["engineType"] = value["engine_type"]
-    out["engineVersion"] = value["engine_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> EngineVersionsSummary:
     out: EngineVersionsSummary = {}  # type: ignore[typeddict-item]
     if data.get("engineType") is not None:

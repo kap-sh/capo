@@ -31,35 +31,6 @@ class CloudComponentStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudComponentStatus) -> dict:
-    out: dict = {}
-    if "component_state" in value:
-        import capo_greengrassv2.types.cloud_component_state
-
-        out["componentState"] = (
-            capo_greengrassv2.types.cloud_component_state.serialize_json(
-                value["component_state"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "errors" in value:
-        import capo_greengrassv2.types.string_map
-
-        out["errors"] = capo_greengrassv2.types.string_map.serialize_json(
-            value["errors"]
-        )
-    if "vendor_guidance" in value:
-        import capo_greengrassv2.types.vendor_guidance
-
-        out["vendorGuidance"] = capo_greengrassv2.types.vendor_guidance.serialize_json(
-            value["vendor_guidance"]
-        )
-    if "vendor_guidance_message" in value:
-        out["vendorGuidanceMessage"] = value["vendor_guidance_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CloudComponentStatus:
     out: CloudComponentStatus = {}  # type: ignore[typeddict-item]
     if data.get("componentState") is not None:

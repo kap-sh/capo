@@ -9,15 +9,6 @@ Steps: TypeAlias = list["capo_amplify.types.step.Step"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Steps) -> list:
-    import capo_amplify.types.step
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplify.types.step.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Steps:
     import capo_amplify.types.step
 

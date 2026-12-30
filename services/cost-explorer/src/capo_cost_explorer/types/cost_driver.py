@@ -21,23 +21,6 @@ class CostDriver(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostDriver) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "metrics" in value:
-        import capo_cost_explorer.types.comparison_metrics
-
-        out["Metrics"] = (
-            capo_cost_explorer.types.comparison_metrics.serialize_aws_json_1_1(
-                value["metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CostDriver:
     out: CostDriver = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

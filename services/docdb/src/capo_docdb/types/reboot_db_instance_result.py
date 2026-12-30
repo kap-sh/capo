@@ -15,18 +15,6 @@ class RebootDBInstanceResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RebootDBInstanceResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_instance" in value:
-        import capo_docdb.types.db_instance
-
-        capo_docdb.types.db_instance.serialize_query(
-            value["db_instance"], pairs, f"{key_prefix}DBInstance"
-        )
-
-
 def deserialize_query(el: Element) -> RebootDBInstanceResult:
     out: RebootDBInstanceResult = {}  # type: ignore[typeddict-item]
     child_db_instance = el.find("DBInstance")

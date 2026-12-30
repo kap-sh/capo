@@ -21,16 +21,3 @@ def serialize_json(value: UpdatePipelineStatusRequest) -> dict:
     out: dict = {}
     out["Status"] = value["status"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePipelineStatusRequest:
-    out: UpdatePipelineStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Status") is not None:
-        out["status"] = data["Status"]
-    else:
-        out["status"] = ""
-    return out

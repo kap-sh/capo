@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: GetServiceSyncBlockerSummaryInput) -> dict:
     if "service_instance_name" in value:
         out["serviceInstanceName"] = value["service_instance_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetServiceSyncBlockerSummaryInput:
-    out: GetServiceSyncBlockerSummaryInput = {}  # type: ignore[typeddict-item]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("serviceInstanceName") is not None:
-        out["service_instance_name"] = data["serviceInstanceName"]
-    return out

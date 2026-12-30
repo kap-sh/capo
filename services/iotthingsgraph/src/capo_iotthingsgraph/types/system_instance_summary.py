@@ -43,49 +43,6 @@ class SystemInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemInstanceSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_iotthingsgraph.types.system_instance_deployment_status
-
-        out["status"] = (
-            capo_iotthingsgraph.types.system_instance_deployment_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "target" in value:
-        import capo_iotthingsgraph.types.deployment_target
-
-        out["target"] = (
-            capo_iotthingsgraph.types.deployment_target.serialize_aws_json_1_1(
-                value["target"]
-            )
-        )
-    if "greengrass_group_name" in value:
-        out["greengrassGroupName"] = value["greengrass_group_name"]
-    if "created_at" in value:
-        import capo_iotthingsgraph.types.timestamp
-
-        out["createdAt"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_iotthingsgraph.types.timestamp
-
-        out["updatedAt"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "greengrass_group_id" in value:
-        out["greengrassGroupId"] = value["greengrass_group_id"]
-    if "greengrass_group_version_id" in value:
-        out["greengrassGroupVersionId"] = value["greengrass_group_version_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SystemInstanceSummary:
     out: SystemInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

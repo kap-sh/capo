@@ -91,55 +91,6 @@ def serialize_aws_json_1_1(value: AuthenticationConfigurationInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfigurationInput:
-    out: AuthenticationConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("AuthenticationType") is not None:
-        import capo_glue.types.authentication_type
-
-        out["authentication_type"] = (
-            capo_glue.types.authentication_type.deserialize_aws_json_1_1(
-                data["AuthenticationType"]
-            )
-        )
-    if data.get("OAuth2Properties") is not None:
-        import capo_glue.types.o_auth2_properties_input
-
-        out["o_auth2_properties"] = (
-            capo_glue.types.o_auth2_properties_input.deserialize_aws_json_1_1(
-                data["OAuth2Properties"]
-            )
-        )
-    if data.get("SecretArn") is not None:
-        out["secret_arn"] = data["SecretArn"]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("CredentialBrokerProperties") is not None:
-        import capo_glue.types.credential_broker_properties
-
-        out["credential_broker_properties"] = (
-            capo_glue.types.credential_broker_properties.deserialize_aws_json_1_1(
-                data["CredentialBrokerProperties"]
-            )
-        )
-    if data.get("BasicAuthenticationCredentials") is not None:
-        import capo_glue.types.basic_authentication_credentials
-
-        out["basic_authentication_credentials"] = (
-            capo_glue.types.basic_authentication_credentials.deserialize_aws_json_1_1(
-                data["BasicAuthenticationCredentials"]
-            )
-        )
-    if data.get("CustomAuthenticationCredentials") is not None:
-        import capo_glue.types.credential_map
-
-        out["custom_authentication_credentials"] = (
-            capo_glue.types.credential_map.deserialize_aws_json_1_1(
-                data["CustomAuthenticationCredentials"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AuthenticationConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth2_properties" in value:

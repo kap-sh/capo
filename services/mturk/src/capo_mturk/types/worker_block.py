@@ -17,15 +17,6 @@ class WorkerBlock(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkerBlock) -> dict:
-    out: dict = {}
-    if "worker_id" in value:
-        out["WorkerId"] = value["worker_id"]
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkerBlock:
     out: WorkerBlock = {}  # type: ignore[typeddict-item]
     if data.get("WorkerId") is not None:

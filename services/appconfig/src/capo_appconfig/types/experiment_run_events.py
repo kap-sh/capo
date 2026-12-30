@@ -19,19 +19,6 @@ class ExperimentRunEvents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentRunEvents) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_appconfig.types.experiment_run_event_list
-
-        out["Items"] = capo_appconfig.types.experiment_run_event_list.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentRunEvents:
     out: ExperimentRunEvents = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

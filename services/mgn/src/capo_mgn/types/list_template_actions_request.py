@@ -41,24 +41,3 @@ def serialize_json(value: ListTemplateActionsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTemplateActionsRequest:
-    out: ListTemplateActionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("launchConfigurationTemplateID") is not None:
-        out["launch_configuration_template_id"] = data["launchConfigurationTemplateID"]
-    else:
-        out["launch_configuration_template_id"] = ""
-    if data.get("filters") is not None:
-        import capo_mgn.types.template_actions_request_filters
-
-        out["filters"] = (
-            capo_mgn.types.template_actions_request_filters.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

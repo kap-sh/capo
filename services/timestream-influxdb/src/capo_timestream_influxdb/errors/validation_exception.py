@@ -18,19 +18,6 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_timestream_influxdb.types.validation_exception_reason
-
-    out["reason"] = (
-        capo_timestream_influxdb.types.validation_exception_reason.serialize_aws_json_1_0(
-            value["reason"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

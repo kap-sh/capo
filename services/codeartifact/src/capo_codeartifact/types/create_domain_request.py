@@ -29,18 +29,3 @@ def serialize_json(value: CreateDomainRequest) -> dict:
 
         out["tags"] = capo_codeartifact.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDomainRequest:
-    out: CreateDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("encryptionKey") is not None:
-        out["encryption_key"] = data["encryptionKey"]
-    if data.get("tags") is not None:
-        import capo_codeartifact.types.tag_list
-
-        out["tags"] = capo_codeartifact.types.tag_list.deserialize_json(data["tags"])
-    return out

@@ -22,25 +22,6 @@ class CreateIdentitySourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIdentitySourceResponse) -> dict:
-    out: dict = {}
-    if "identity_source_type" in value:
-        import capo_mpa.types.identity_source_type
-
-        out["IdentitySourceType"] = capo_mpa.types.identity_source_type.serialize_json(
-            value["identity_source_type"]
-        )
-    if "identity_source_arn" in value:
-        out["IdentitySourceArn"] = value["identity_source_arn"]
-    if "creation_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["CreationTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIdentitySourceResponse:
     out: CreateIdentitySourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentitySourceType") is not None:

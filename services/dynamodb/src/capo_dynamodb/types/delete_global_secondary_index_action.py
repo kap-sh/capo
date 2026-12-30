@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteGlobalSecondaryIndexAction) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteGlobalSecondaryIndexAction:
-    out: DeleteGlobalSecondaryIndexAction = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    return out

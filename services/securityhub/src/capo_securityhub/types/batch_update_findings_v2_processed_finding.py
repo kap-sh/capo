@@ -19,21 +19,6 @@ class BatchUpdateFindingsV2ProcessedFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateFindingsV2ProcessedFinding) -> dict:
-    out: dict = {}
-    if "finding_identifier" in value:
-        import capo_securityhub.types.ocsf_finding_identifier
-
-        out["FindingIdentifier"] = (
-            capo_securityhub.types.ocsf_finding_identifier.serialize_json(
-                value["finding_identifier"]
-            )
-        )
-    if "metadata_uid" in value:
-        out["MetadataUid"] = value["metadata_uid"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateFindingsV2ProcessedFinding:
     out: BatchUpdateFindingsV2ProcessedFinding = {}  # type: ignore[typeddict-item]
     if data.get("FindingIdentifier") is not None:

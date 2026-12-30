@@ -10,9 +10,5 @@ DatasetEnrichmentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetEnrichmentStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DatasetEnrichmentStatus:
     return cast(DatasetEnrichmentStatus, data)

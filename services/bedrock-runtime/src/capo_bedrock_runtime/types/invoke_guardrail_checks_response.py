@@ -21,23 +21,6 @@ class InvokeGuardrailChecksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeGuardrailChecksResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.guardrail_checks_results
-
-    out["results"] = capo_bedrock_runtime.types.guardrail_checks_results.serialize_json(
-        value["results"]
-    )
-    import capo_bedrock_runtime.types.guardrail_checks_usage_results
-
-    out["usage"] = (
-        capo_bedrock_runtime.types.guardrail_checks_usage_results.serialize_json(
-            value["usage"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> InvokeGuardrailChecksResponse:
     out: InvokeGuardrailChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:

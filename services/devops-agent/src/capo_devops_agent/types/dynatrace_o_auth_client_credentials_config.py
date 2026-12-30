@@ -41,29 +41,6 @@ def serialize_json(value: DynatraceOAuthClientCredentialsConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DynatraceOAuthClientCredentialsConfig:
-    out: DynatraceOAuthClientCredentialsConfig = {}  # type: ignore[typeddict-item]
-    if data.get("clientName") is not None:
-        out["client_name"] = data["clientName"]
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("exchangeParameters") is not None:
-        import capo_devops_agent.types.exchange_parameters
-
-        out["exchange_parameters"] = (
-            capo_devops_agent.types.exchange_parameters.deserialize_json(
-                data["exchangeParameters"]
-            )
-        )
-    if data.get("clientSecret") is not None:
-        out["client_secret"] = data["clientSecret"]
-    else:
-        out["client_secret"] = ""
-    return out
-
-
 def redact_sensitive(value: DynatraceOAuthClientCredentialsConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

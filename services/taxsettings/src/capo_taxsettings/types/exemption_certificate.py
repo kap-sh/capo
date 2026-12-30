@@ -28,22 +28,3 @@ def serialize_json(value: ExemptionCertificate) -> dict:
         value["document_file"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ExemptionCertificate:
-    out: ExemptionCertificate = {}  # type: ignore[typeddict-item]
-    if data.get("documentName") is not None:
-        out["document_name"] = data["documentName"]
-    else:
-        out["document_name"] = ""
-    if data.get("documentFile") is not None:
-        import capo_taxsettings.types.exemption_file_blob
-
-        out["document_file"] = (
-            capo_taxsettings.types.exemption_file_blob.deserialize_json(
-                data["documentFile"]
-            )
-        )
-    else:
-        out["document_file"] = b""
-    return out

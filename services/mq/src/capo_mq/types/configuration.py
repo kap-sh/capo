@@ -41,51 +41,6 @@ class Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Configuration) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "authentication_strategy" in value:
-        import capo_mq.types.authentication_strategy
-
-        out["authenticationStrategy"] = (
-            capo_mq.types.authentication_strategy.serialize_json(
-                value["authentication_strategy"]
-            )
-        )
-    if "created" in value:
-        import capo_mq.types.__timestamp_iso8601
-
-        out["created"] = capo_mq.types.__timestamp_iso8601.serialize_json(
-            value["created"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "engine_type" in value:
-        import capo_mq.types.engine_type
-
-        out["engineType"] = capo_mq.types.engine_type.serialize_json(
-            value["engine_type"]
-        )
-    if "engine_version" in value:
-        out["engineVersion"] = value["engine_version"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "latest_revision" in value:
-        import capo_mq.types.configuration_revision
-
-        out["latestRevision"] = capo_mq.types.configuration_revision.serialize_json(
-            value["latest_revision"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "tags" in value:
-        import capo_mq.types.__map_of__string
-
-        out["tags"] = capo_mq.types.__map_of__string.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Configuration:
     out: Configuration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

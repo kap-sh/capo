@@ -13,20 +13,6 @@ DBClusterSnapshotAttributeList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterSnapshotAttributeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_docdb.types.db_cluster_snapshot_attribute
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_docdb.types.db_cluster_snapshot_attribute.serialize_query(
-            item, pairs, f"{prefix}.DBClusterSnapshotAttribute.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterSnapshotAttributeList:
     import capo_docdb.types.db_cluster_snapshot_attribute
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> DBClusterSnapshotAttributeList:
             capo_docdb.types.db_cluster_snapshot_attribute.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: DBClusterSnapshotAttributeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_docdb.types.db_cluster_snapshot_attribute
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_docdb.types.db_cluster_snapshot_attribute.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DBClusterSnapshotAttributeList:

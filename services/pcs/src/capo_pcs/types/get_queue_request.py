@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: GetQueueRequest) -> dict:
     out["clusterIdentifier"] = value["cluster_identifier"]
     out["queueIdentifier"] = value["queue_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetQueueRequest:
-    out: GetQueueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterIdentifier") is not None:
-        out["cluster_identifier"] = data["clusterIdentifier"]
-    else:
-        out["cluster_identifier"] = ""
-    if data.get("queueIdentifier") is not None:
-        out["queue_identifier"] = data["queueIdentifier"]
-    else:
-        out["queue_identifier"] = ""
-    return out

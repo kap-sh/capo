@@ -14,15 +14,6 @@ class DeleteClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteClusterResponse) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        import capo_eks.types.cluster
-
-        out["cluster"] = capo_eks.types.cluster.serialize_json(value["cluster"])
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteClusterResponse:
     out: DeleteClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:

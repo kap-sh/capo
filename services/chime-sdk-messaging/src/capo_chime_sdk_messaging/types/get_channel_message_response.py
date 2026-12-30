@@ -16,19 +16,6 @@ class GetChannelMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelMessageResponse) -> dict:
-    out: dict = {}
-    if "channel_message" in value:
-        import capo_chime_sdk_messaging.types.channel_message
-
-        out["ChannelMessage"] = (
-            capo_chime_sdk_messaging.types.channel_message.serialize_json(
-                value["channel_message"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetChannelMessageResponse:
     out: GetChannelMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelMessage") is not None:

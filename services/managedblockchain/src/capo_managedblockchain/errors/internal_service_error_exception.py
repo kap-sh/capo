@@ -11,11 +11,6 @@ class InternalServiceErrorException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalServiceErrorException_) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> InternalServiceErrorException_:
     out: InternalServiceErrorException_ = {}  # type: ignore[typeddict-item]
     return out

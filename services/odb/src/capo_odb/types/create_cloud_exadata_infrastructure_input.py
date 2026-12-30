@@ -89,59 +89,6 @@ def serialize_aws_json_1_0(value: CreateCloudExadataInfrastructureInput) -> dict
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateCloudExadataInfrastructureInput:
-    out: CreateCloudExadataInfrastructureInput = {}  # type: ignore[typeddict-item]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("shape") is not None:
-        out["shape"] = data["shape"]
-    else:
-        out["shape"] = ""
-    if data.get("availabilityZone") is not None:
-        out["availability_zone"] = data["availabilityZone"]
-    if data.get("availabilityZoneId") is not None:
-        out["availability_zone_id"] = data["availabilityZoneId"]
-    if data.get("tags") is not None:
-        import capo_odb.types.request_tag_map
-
-        out["tags"] = capo_odb.types.request_tag_map.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    if data.get("computeCount") is not None:
-        out["compute_count"] = data["computeCount"]
-    else:
-        out["compute_count"] = 0
-    if data.get("customerContactsToSendToOCI") is not None:
-        import capo_odb.types.customer_contacts
-
-        out["customer_contacts_to_send_to_oci"] = (
-            capo_odb.types.customer_contacts.deserialize_aws_json_1_0(
-                data["customerContactsToSendToOCI"]
-            )
-        )
-    if data.get("maintenanceWindow") is not None:
-        import capo_odb.types.maintenance_window
-
-        out["maintenance_window"] = (
-            capo_odb.types.maintenance_window.deserialize_aws_json_1_0(
-                data["maintenanceWindow"]
-            )
-        )
-    if data.get("storageCount") is not None:
-        out["storage_count"] = data["storageCount"]
-    else:
-        out["storage_count"] = 0
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("databaseServerType") is not None:
-        out["database_server_type"] = data["databaseServerType"]
-    if data.get("storageServerType") is not None:
-        out["storage_server_type"] = data["storageServerType"]
-    return out
-
-
 def redact_sensitive(value: CreateCloudExadataInfrastructureInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_contacts_to_send_to_oci" in value:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_s3tables.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_s3tables.types.encryption_configuration
     import capo_s3tables.types.table_bucket_arn
@@ -30,25 +28,4 @@ def serialize_json(value: PutTableBucketEncryptionRequest) -> dict:
             value["encryption_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutTableBucketEncryptionRequest:
-    out: PutTableBucketEncryptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableBucketARN") is not None:
-        out["table_bucket_arn"] = data["tableBucketARN"]
-    else:
-        out["table_bucket_arn"] = ""
-    if data.get("encryptionConfiguration") is not None:
-        import capo_s3tables.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_s3tables.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutTableBucketEncryptionRequest.encryption_configuration required"
-        )
     return out

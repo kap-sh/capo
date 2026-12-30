@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: DescribeConformancePacksFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeConformancePacksFilters:
-    out: DescribeConformancePacksFilters = {}  # type: ignore[typeddict-item]
-    if data.get("Types") is not None:
-        import capo_config_service.types.conformance_pack_type_list
-
-        out["types"] = (
-            capo_config_service.types.conformance_pack_type_list.deserialize_aws_json_1_1(
-                data["Types"]
-            )
-        )
-    return out

@@ -34,23 +34,6 @@ class WorkspaceAssociationSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceAssociationSearchSummary) -> dict:
-    out: dict = {}
-    if "workspace_id" in value:
-        out["WorkspaceId"] = value["workspace_id"]
-    if "workspace_arn" in value:
-        out["WorkspaceArn"] = value["workspace_arn"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_name" in value:
-        out["ResourceName"] = value["resource_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkspaceAssociationSearchSummary:
     out: WorkspaceAssociationSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:

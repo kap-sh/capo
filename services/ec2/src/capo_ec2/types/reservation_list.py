@@ -11,17 +11,6 @@ ReservationList: TypeAlias = list["capo_ec2.types.reservation.Reservation"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ReservationList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.reservation
-
-        capo_ec2.types.reservation.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> ReservationList:
     import capo_ec2.types.reservation
 

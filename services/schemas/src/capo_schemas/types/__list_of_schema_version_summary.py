@@ -11,15 +11,6 @@ __listOfSchemaVersionSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSchemaVersionSummary) -> list:
-    import capo_schemas.types.schema_version_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_schemas.types.schema_version_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfSchemaVersionSummary:
     import capo_schemas.types.schema_version_summary
 

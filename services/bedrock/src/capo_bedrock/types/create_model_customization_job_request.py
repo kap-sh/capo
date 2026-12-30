@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock.types.base_model_identifier
     import capo_bedrock.types.custom_model_name
@@ -133,103 +131,6 @@ def serialize_json(value: CreateModelCustomizationJobRequest) -> dict:
         out["customizationConfig"] = (
             capo_bedrock.types.customization_config.serialize_json(
                 value["customization_config"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateModelCustomizationJobRequest:
-    out: CreateModelCustomizationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("customModelName") is not None:
-        out["custom_model_name"] = data["customModelName"]
-    else:
-        out["custom_model_name"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("baseModelIdentifier") is not None:
-        out["base_model_identifier"] = data["baseModelIdentifier"]
-    else:
-        out["base_model_identifier"] = ""
-    if data.get("customizationType") is not None:
-        import capo_bedrock.types.customization_type
-
-        out["customization_type"] = (
-            capo_bedrock.types.customization_type.deserialize_json(
-                data["customizationType"]
-            )
-        )
-    if data.get("customModelKmsKeyId") is not None:
-        out["custom_model_kms_key_id"] = data["customModelKmsKeyId"]
-    if data.get("jobTags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["job_tags"] = capo_bedrock.types.tag_list.deserialize_json(data["jobTags"])
-    if data.get("customModelTags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["custom_model_tags"] = capo_bedrock.types.tag_list.deserialize_json(
-            data["customModelTags"]
-        )
-    if data.get("trainingDataConfig") is not None:
-        import capo_bedrock.types.training_data_config
-
-        out["training_data_config"] = (
-            capo_bedrock.types.training_data_config.deserialize_json(
-                data["trainingDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateModelCustomizationJobRequest.training_data_config required"
-        )
-    if data.get("validationDataConfig") is not None:
-        import capo_bedrock.types.validation_data_config
-
-        out["validation_data_config"] = (
-            capo_bedrock.types.validation_data_config.deserialize_json(
-                data["validationDataConfig"]
-            )
-        )
-    if data.get("outputDataConfig") is not None:
-        import capo_bedrock.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_bedrock.types.output_data_config.deserialize_json(
-                data["outputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateModelCustomizationJobRequest.output_data_config required"
-        )
-    if data.get("hyperParameters") is not None:
-        import capo_bedrock.types.model_customization_hyper_parameters
-
-        out["hyper_parameters"] = (
-            capo_bedrock.types.model_customization_hyper_parameters.deserialize_json(
-                data["hyperParameters"]
-            )
-        )
-    if data.get("vpcConfig") is not None:
-        import capo_bedrock.types.vpc_config
-
-        out["vpc_config"] = capo_bedrock.types.vpc_config.deserialize_json(
-            data["vpcConfig"]
-        )
-    if data.get("customizationConfig") is not None:
-        import capo_bedrock.types.customization_config
-
-        out["customization_config"] = (
-            capo_bedrock.types.customization_config.deserialize_json(
-                data["customizationConfig"]
             )
         )
     return out

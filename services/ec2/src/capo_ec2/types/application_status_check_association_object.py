@@ -28,31 +28,6 @@ class ApplicationStatusCheckAssociationObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ApplicationStatusCheckAssociationObject,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "application_status_check_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ApplicationStatusCheckId",
-                str(value["application_status_check_id"]),
-            )
-        )
-    if "association_type" in value:
-        import capo_ec2.types.association_type_enum
-
-        capo_ec2.types.association_type_enum.serialize_ec2_query(
-            value["association_type"], pairs, f"{key_prefix}AssociationType"
-        )
-    if "key" in value:
-        pairs.append((f"{key_prefix}Key", str(value["key"])))
-    if "value" in value:
-        pairs.append((f"{key_prefix}Value", str(value["value"])))
-
-
 def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckAssociationObject:
     out: ApplicationStatusCheckAssociationObject = {}  # type: ignore[typeddict-item]
     child_application_status_check_id = el.find("applicationStatusCheckId")

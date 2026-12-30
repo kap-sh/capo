@@ -36,22 +36,3 @@ def serialize_json(value: ObjectAttributeRange) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ObjectAttributeRange:
-    out: ObjectAttributeRange = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeKey") is not None:
-        import capo_clouddirectory.types.attribute_key
-
-        out["attribute_key"] = capo_clouddirectory.types.attribute_key.deserialize_json(
-            data["AttributeKey"]
-        )
-    if data.get("Range") is not None:
-        import capo_clouddirectory.types.typed_attribute_value_range
-
-        out["range"] = (
-            capo_clouddirectory.types.typed_attribute_value_range.deserialize_json(
-                data["Range"]
-            )
-        )
-    return out

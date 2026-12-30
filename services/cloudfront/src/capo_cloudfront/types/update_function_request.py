@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import TypedDict
 
 from capo_cloudfront._protocol.xml import Element, SubElement
-from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.function_blob
@@ -38,34 +37,6 @@ def serialize_xml(value: UpdateFunctionRequest, parent: Element, tag: str) -> No
     capo_cloudfront.types.function_blob.serialize_xml(
         value["function_code"], el, "FunctionCode"
     )
-
-
-def deserialize_xml(el: Element) -> UpdateFunctionRequest:
-    out: UpdateFunctionRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_function_config = el.find("FunctionConfig")
-    if child_function_config is not None:
-        import capo_cloudfront.types.function_config
-
-        out["function_config"] = capo_cloudfront.types.function_config.deserialize_xml(
-            child_function_config
-        )
-    else:
-        raise DeserializationError("UpdateFunctionRequest.function_config required")
-    child_function_code = el.find("FunctionCode")
-    if child_function_code is not None:
-        import capo_cloudfront.types.function_blob
-
-        out["function_code"] = capo_cloudfront.types.function_blob.deserialize_xml(
-            child_function_code
-        )
-    else:
-        out["function_code"] = b""
-    return out
 
 
 def redact_sensitive(value: UpdateFunctionRequest) -> dict[str, Any]:

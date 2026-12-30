@@ -14,13 +14,6 @@ class StartOnDemandAuditTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOnDemandAuditTaskResponse) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartOnDemandAuditTaskResponse:
     out: StartOnDemandAuditTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

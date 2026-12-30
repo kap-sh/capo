@@ -14,15 +14,6 @@ class CreateACLResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateACLResponse) -> dict:
-    out: dict = {}
-    if "acl" in value:
-        import capo_memorydb.types.acl
-
-        out["ACL"] = capo_memorydb.types.acl.serialize_aws_json_1_1(value["acl"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateACLResponse:
     out: CreateACLResponse = {}  # type: ignore[typeddict-item]
     if data.get("ACL") is not None:
@@ -33,15 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateACLResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateACLResponse) -> dict:
-    out: dict = {}
-    if "acl" in value:
-        import capo_memorydb.types.acl
-
-        out["ACL"] = capo_memorydb.types.acl.serialize_cbor(value["acl"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateACLResponse:
     out: CreateACLResponse = {}  # type: ignore[typeddict-item]
     if data.get("ACL") is not None:

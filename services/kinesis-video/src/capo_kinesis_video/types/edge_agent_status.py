@@ -21,27 +21,6 @@ class EdgeAgentStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdgeAgentStatus) -> dict:
-    out: dict = {}
-    if "last_recorder_status" in value:
-        import capo_kinesis_video.types.last_recorder_status
-
-        out["LastRecorderStatus"] = (
-            capo_kinesis_video.types.last_recorder_status.serialize_json(
-                value["last_recorder_status"]
-            )
-        )
-    if "last_uploader_status" in value:
-        import capo_kinesis_video.types.last_uploader_status
-
-        out["LastUploaderStatus"] = (
-            capo_kinesis_video.types.last_uploader_status.serialize_json(
-                value["last_uploader_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EdgeAgentStatus:
     out: EdgeAgentStatus = {}  # type: ignore[typeddict-item]
     if data.get("LastRecorderStatus") is not None:

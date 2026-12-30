@@ -28,16 +28,3 @@ def serialize_aws_json_1_0(value: RcsCardMedia) -> dict:
     if "height" in value:
         out["Height"] = value["height"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsCardMedia:
-    out: RcsCardMedia = {}  # type: ignore[typeddict-item]
-    if data.get("FileUrl") is not None:
-        out["file_url"] = data["FileUrl"]
-    else:
-        out["file_url"] = ""
-    if data.get("ThumbnailUrl") is not None:
-        out["thumbnail_url"] = data["ThumbnailUrl"]
-    if data.get("Height") is not None:
-        out["height"] = data["Height"]
-    return out

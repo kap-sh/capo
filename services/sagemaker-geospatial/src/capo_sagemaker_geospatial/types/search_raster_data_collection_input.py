@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemaker_geospatial.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sagemaker_geospatial.types.data_collection_arn
     import capo_sagemaker_geospatial.types.next_token
@@ -34,29 +32,6 @@ def serialize_json(value: SearchRasterDataCollectionInput) -> dict:
     )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> SearchRasterDataCollectionInput:
-    out: SearchRasterDataCollectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("RasterDataCollectionQuery") is not None:
-        import capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input
-
-        out["raster_data_collection_query"] = (
-            capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.deserialize_json(
-                data["RasterDataCollectionQuery"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SearchRasterDataCollectionInput.raster_data_collection_query required"
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out
 
 

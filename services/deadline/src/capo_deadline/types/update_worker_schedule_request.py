@@ -38,31 +38,6 @@ def serialize_json(value: UpdateWorkerScheduleRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateWorkerScheduleRequest:
-    out: UpdateWorkerScheduleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("fleetId") is not None:
-        out["fleet_id"] = data["fleetId"]
-    else:
-        out["fleet_id"] = ""
-    if data.get("workerId") is not None:
-        out["worker_id"] = data["workerId"]
-    else:
-        out["worker_id"] = ""
-    if data.get("updatedSessionActions") is not None:
-        import capo_deadline.types.updated_session_actions
-
-        out["updated_session_actions"] = (
-            capo_deadline.types.updated_session_actions.deserialize_json(
-                data["updatedSessionActions"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateWorkerScheduleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "updated_session_actions" in value:

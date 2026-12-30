@@ -32,33 +32,6 @@ class ImportAssetsFromLakeFormationTagPolicyResponseDetails(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: ImportAssetsFromLakeFormationTagPolicyResponseDetails,
-) -> dict:
-    out: dict = {}
-    out["CatalogId"] = value["catalog_id"]
-    if "database" in value:
-        import capo_dataexchange.types.database_lf_tag_policy_and_permissions
-
-        out["Database"] = (
-            capo_dataexchange.types.database_lf_tag_policy_and_permissions.serialize_json(
-                value["database"]
-            )
-        )
-    if "table" in value:
-        import capo_dataexchange.types.table_lf_tag_policy_and_permissions
-
-        out["Table"] = (
-            capo_dataexchange.types.table_lf_tag_policy_and_permissions.serialize_json(
-                value["table"]
-            )
-        )
-    out["RoleArn"] = value["role_arn"]
-    out["DataSetId"] = value["data_set_id"]
-    out["RevisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> ImportAssetsFromLakeFormationTagPolicyResponseDetails:

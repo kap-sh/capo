@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#CodeRepositorySortBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CodeRepositorySortBy: TypeAlias = Literal[
     "Name",
@@ -12,7 +12,3 @@ CodeRepositorySortBy: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: CodeRepositorySortBy) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> CodeRepositorySortBy:
-    return cast(CodeRepositorySortBy, data)

@@ -10,9 +10,5 @@ AvailableFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailableFilterType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AvailableFilterType:
     return cast(AvailableFilterType, data)

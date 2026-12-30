@@ -35,28 +35,3 @@ def serialize_aws_json_1_1(value: DocumentReviews) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DocumentReviews:
-    out: DocumentReviews = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_ssm.types.document_review_action
-
-        out["action"] = capo_ssm.types.document_review_action.deserialize_aws_json_1_1(
-            data["Action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_ssm.types.document_review_action.DocumentReviewAction", ""
-        )
-    if data.get("Comment") is not None:
-        import capo_ssm.types.document_review_comment_list
-
-        out["comment"] = (
-            capo_ssm.types.document_review_comment_list.deserialize_aws_json_1_1(
-                data["Comment"]
-            )
-        )
-    return out

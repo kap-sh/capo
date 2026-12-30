@@ -55,39 +55,6 @@ def serialize_json(value: EnableOperatorAppInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EnableOperatorAppInput:
-    out: EnableOperatorAppInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("authFlow") is not None:
-        import capo_devops_agent.types.auth_flow
-
-        out["auth_flow"] = capo_devops_agent.types.auth_flow.deserialize_json(
-            data["authFlow"]
-        )
-    else:
-        import typing
-
-        out["auth_flow"] = typing.cast("capo_devops_agent.types.auth_flow.AuthFlow", "")
-    if data.get("operatorAppRoleArn") is not None:
-        out["operator_app_role_arn"] = data["operatorAppRoleArn"]
-    else:
-        out["operator_app_role_arn"] = ""
-    if data.get("idcInstanceArn") is not None:
-        out["idc_instance_arn"] = data["idcInstanceArn"]
-    if data.get("issuerUrl") is not None:
-        out["issuer_url"] = data["issuerUrl"]
-    if data.get("idpClientId") is not None:
-        out["idp_client_id"] = data["idpClientId"]
-    if data.get("idpClientSecret") is not None:
-        out["idp_client_secret"] = data["idpClientSecret"]
-    if data.get("provider") is not None:
-        out["provider"] = data["provider"]
-    return out
-
-
 def redact_sensitive(value: EnableOperatorAppInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "idp_client_secret" in value:

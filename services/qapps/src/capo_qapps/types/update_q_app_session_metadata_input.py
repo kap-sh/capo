@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qapps.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_qapps.types.instance_id
     import capo_qapps.types.session_name
@@ -39,27 +37,4 @@ def serialize_json(value: UpdateQAppSessionMetadataInput) -> dict:
             value["sharing_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateQAppSessionMetadataInput:
-    out: UpdateQAppSessionMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("sessionName") is not None:
-        out["session_name"] = data["sessionName"]
-    if data.get("sharingConfiguration") is not None:
-        import capo_qapps.types.session_sharing_configuration
-
-        out["sharing_configuration"] = (
-            capo_qapps.types.session_sharing_configuration.deserialize_json(
-                data["sharingConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateQAppSessionMetadataInput.sharing_configuration required"
-        )
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_proxy_endpoint_name
 
@@ -26,11 +24,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DBProxyEndpointName", str(value["db_proxy_endpoint_name"]))
         )
-
-
-def deserialize_query(el: Element) -> DeleteDBProxyEndpointRequest:
-    out: DeleteDBProxyEndpointRequest = {}  # type: ignore[typeddict-item]
-    child_db_proxy_endpoint_name = el.find("DBProxyEndpointName")
-    if child_db_proxy_endpoint_name is not None:
-        out["db_proxy_endpoint_name"] = str(child_db_proxy_endpoint_name.text or "")
-    return out

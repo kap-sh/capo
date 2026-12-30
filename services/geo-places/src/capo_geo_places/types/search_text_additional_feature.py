@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geoplaces#SearchTextAdditionalFeature``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchTextAdditionalFeature: TypeAlias = Literal[
     "TimeZone",
@@ -14,7 +14,3 @@ SearchTextAdditionalFeature: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchTextAdditionalFeature) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchTextAdditionalFeature:
-    return cast(SearchTextAdditionalFeature, data)

@@ -17,14 +17,3 @@ class DeleteServiceNetworkServiceAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteServiceNetworkServiceAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteServiceNetworkServiceAssociationRequest:
-    out: DeleteServiceNetworkServiceAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceNetworkServiceAssociationIdentifier") is not None:
-        out["service_network_service_association_identifier"] = data[
-            "serviceNetworkServiceAssociationIdentifier"
-        ]
-    else:
-        out["service_network_service_association_identifier"] = ""
-    return out

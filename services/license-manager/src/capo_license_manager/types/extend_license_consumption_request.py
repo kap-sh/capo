@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: ExtendLicenseConsumptionRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExtendLicenseConsumptionRequest:
-    out: ExtendLicenseConsumptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseConsumptionToken") is not None:
-        out["license_consumption_token"] = data["LicenseConsumptionToken"]
-    else:
-        out["license_consumption_token"] = ""
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

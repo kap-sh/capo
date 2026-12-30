@@ -34,16 +34,3 @@ def serialize_aws_json_1_1(value: DescribeStreamConsumerInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeStreamConsumerInput:
-    out: DescribeStreamConsumerInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("ConsumerName") is not None:
-        out["consumer_name"] = data["ConsumerName"]
-    if data.get("ConsumerARN") is not None:
-        out["consumer_arn"] = data["ConsumerARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

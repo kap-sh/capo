@@ -19,21 +19,6 @@ class ListApplicationVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationVersionsResponse) -> dict:
-    out: dict = {}
-    if "application_version_summaries" in value:
-        import capo_kinesis_analytics_v2.types.application_version_summaries
-
-        out["ApplicationVersionSummaries"] = (
-            capo_kinesis_analytics_v2.types.application_version_summaries.serialize_aws_json_1_1(
-                value["application_version_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListApplicationVersionsResponse:
     out: ListApplicationVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationVersionSummaries") is not None:

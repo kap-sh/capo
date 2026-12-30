@@ -48,63 +48,6 @@ class RemediationV2Item(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationV2Item) -> dict:
-    out: dict = {}
-    if "target_uid" in value:
-        out["TargetUid"] = value["target_uid"]
-    if "outcome" in value:
-        import capo_securityhub.types.remediation_outcome
-
-        out["Outcome"] = capo_securityhub.types.remediation_outcome.serialize_json(
-            value["outcome"]
-        )
-    if "priority" in value:
-        import capo_securityhub.types.remediation_priority
-
-        out["Priority"] = capo_securityhub.types.remediation_priority.serialize_json(
-            value["priority"]
-        )
-    if "remediation_summary" in value:
-        import capo_securityhub.types.remediation_summary_detail
-
-        out["RemediationSummary"] = (
-            capo_securityhub.types.remediation_summary_detail.serialize_json(
-                value["remediation_summary"]
-            )
-        )
-    if "resource" in value:
-        import capo_securityhub.types.remediation_resource
-
-        out["Resource"] = capo_securityhub.types.remediation_resource.serialize_json(
-            value["resource"]
-        )
-    if "status" in value:
-        import capo_securityhub.types.remediation_status
-
-        out["Status"] = capo_securityhub.types.remediation_status.serialize_json(
-            value["status"]
-        )
-    if "trait" in value:
-        import capo_securityhub.types.remediation_trait
-
-        out["Trait"] = capo_securityhub.types.remediation_trait.serialize_json(
-            value["trait"]
-        )
-    if "guidance" in value:
-        import capo_securityhub.types.remediation_guidance
-
-        out["Guidance"] = capo_securityhub.types.remediation_guidance.serialize_json(
-            value["guidance"]
-        )
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationV2Item:
     out: RemediationV2Item = {}  # type: ignore[typeddict-item]
     if data.get("TargetUid") is not None:

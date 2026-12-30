@@ -19,20 +19,6 @@ class ListAgreementAcceptancesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgreementAcceptancesOutput) -> dict:
-    out: dict = {}
-    import capo_endusermessaging.types.agreement_acceptance_list
-
-    out["agreementAcceptances"] = (
-        capo_endusermessaging.types.agreement_acceptance_list.serialize_json(
-            value["agreement_acceptances"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAgreementAcceptancesOutput:
     out: ListAgreementAcceptancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementAcceptances") is not None:

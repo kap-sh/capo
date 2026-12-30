@@ -19,16 +19,3 @@ class DeleteJourneyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteJourneyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteJourneyRequest:
-    out: DeleteJourneyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("JourneyId") is not None:
-        out["journey_id"] = data["JourneyId"]
-    else:
-        out["journey_id"] = ""
-    return out

@@ -22,26 +22,6 @@ class GetSampledRequestsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSampledRequestsResponse) -> dict:
-    out: dict = {}
-    if "sampled_requests" in value:
-        import capo_waf_regional.types.sampled_http_requests
-
-        out["SampledRequests"] = (
-            capo_waf_regional.types.sampled_http_requests.serialize_aws_json_1_1(
-                value["sampled_requests"]
-            )
-        )
-    out["PopulationSize"] = value.get("population_size", 0)
-    if "time_window" in value:
-        import capo_waf_regional.types.time_window
-
-        out["TimeWindow"] = capo_waf_regional.types.time_window.serialize_aws_json_1_1(
-            value["time_window"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSampledRequestsResponse:
     out: GetSampledRequestsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SampledRequests") is not None:

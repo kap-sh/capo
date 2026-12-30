@@ -9,15 +9,6 @@ __listOfLiveSource: TypeAlias = list["capo_mediatailor.types.live_source.LiveSou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfLiveSource) -> list:
-    import capo_mediatailor.types.live_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediatailor.types.live_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfLiveSource:
     import capo_mediatailor.types.live_source
 

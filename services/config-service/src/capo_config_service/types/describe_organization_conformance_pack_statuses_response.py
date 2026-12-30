@@ -19,23 +19,6 @@ class DescribeOrganizationConformancePackStatusesResponse(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeOrganizationConformancePackStatusesResponse,
-) -> dict:
-    out: dict = {}
-    if "organization_conformance_pack_statuses" in value:
-        import capo_config_service.types.organization_conformance_pack_statuses
-
-        out["OrganizationConformancePackStatuses"] = (
-            capo_config_service.types.organization_conformance_pack_statuses.serialize_aws_json_1_1(
-                value["organization_conformance_pack_statuses"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeOrganizationConformancePackStatusesResponse:

@@ -11,19 +11,6 @@ BatchDeleteFirewallRuleOutputItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteFirewallRuleOutputItems) -> list:
-    import capo_route53globalresolver.types.batch_delete_firewall_rule_output_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53globalresolver.types.batch_delete_firewall_rule_output_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchDeleteFirewallRuleOutputItems:
     import capo_route53globalresolver.types.batch_delete_firewall_rule_output_item
 

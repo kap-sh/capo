@@ -11,19 +11,6 @@ ProtectedQueryMemberOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryMemberOutputList) -> list:
-    import capo_cleanrooms.types.protected_query_single_member_output
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanrooms.types.protected_query_single_member_output.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProtectedQueryMemberOutputList:
     import capo_cleanrooms.types.protected_query_single_member_output
 

@@ -14,10 +14,3 @@ def serialize_json(value: AthenaPropertiesInput) -> dict:
     if "workgroup_name" in value:
         out["workgroupName"] = value["workgroup_name"]
     return out
-
-
-def deserialize_json(data: dict) -> AthenaPropertiesInput:
-    out: AthenaPropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    return out

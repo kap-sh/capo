@@ -17,19 +17,6 @@ class ListPipelinesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPipelinesResponse) -> dict:
-    out: dict = {}
-    if "pipelines" in value:
-        import capo_elastic_transcoder.types.pipelines
-
-        out["Pipelines"] = capo_elastic_transcoder.types.pipelines.serialize_json(
-            value["pipelines"]
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPipelinesResponse:
     out: ListPipelinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipelines") is not None:

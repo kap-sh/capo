@@ -14,12 +14,6 @@ class BrowserSettingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserSettingsSummary) -> dict:
-    out: dict = {}
-    out["browserSettingsArn"] = value["browser_settings_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> BrowserSettingsSummary:
     out: BrowserSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("browserSettingsArn") is not None:

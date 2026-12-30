@@ -19,19 +19,6 @@ class ListEphemeridesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEphemeridesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "ephemerides" in value:
-        import capo_groundstation.types.ephemerides_list
-
-        out["ephemerides"] = capo_groundstation.types.ephemerides_list.serialize_json(
-            value["ephemerides"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListEphemeridesResponse:
     out: ListEphemeridesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

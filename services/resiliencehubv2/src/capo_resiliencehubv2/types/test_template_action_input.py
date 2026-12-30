@@ -50,32 +50,3 @@ def serialize_json(value: TestTemplateActionInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TestTemplateActionInput:
-    out: TestTemplateActionInput = {}  # type: ignore[typeddict-item]
-    if data.get("actionName") is not None:
-        out["action_name"] = data["actionName"]
-    else:
-        out["action_name"] = ""
-    if data.get("actionId") is not None:
-        out["action_id"] = data["actionId"]
-    else:
-        out["action_id"] = ""
-    if data.get("parameters") is not None:
-        import capo_resiliencehubv2.types.test_template_action_parameters
-
-        out["parameters"] = (
-            capo_resiliencehubv2.types.test_template_action_parameters.deserialize_json(
-                data["parameters"]
-            )
-        )
-    if data.get("startAfter") is not None:
-        import capo_resiliencehubv2.types.test_template_action_start_after_list
-
-        out["start_after"] = (
-            capo_resiliencehubv2.types.test_template_action_start_after_list.deserialize_json(
-                data["startAfter"]
-            )
-        )
-    return out

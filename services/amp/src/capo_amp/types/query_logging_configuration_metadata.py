@@ -28,32 +28,6 @@ class QueryLoggingConfigurationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryLoggingConfigurationMetadata) -> dict:
-    out: dict = {}
-    import capo_amp.types.query_logging_configuration_status
-
-    out["status"] = capo_amp.types.query_logging_configuration_status.serialize_json(
-        value["status"]
-    )
-    out["workspace"] = value["workspace"]
-    import capo_amp.types.logging_destinations
-
-    out["destinations"] = capo_amp.types.logging_destinations.serialize_json(
-        value["destinations"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["createdAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["modifiedAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryLoggingConfigurationMetadata:
     out: QueryLoggingConfigurationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

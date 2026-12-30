@@ -29,27 +29,6 @@ class DomainNameConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainNameConfig) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    if "appsync_domain_name" in value:
-        out["appsyncDomainName"] = value["appsync_domain_name"]
-    if "hosted_zone_id" in value:
-        out["hostedZoneId"] = value["hosted_zone_id"]
-    if "tags" in value:
-        import capo_appsync.types.tag_map
-
-        out["tags"] = capo_appsync.types.tag_map.serialize_json(value["tags"])
-    if "domain_name_arn" in value:
-        out["domainNameArn"] = value["domain_name_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainNameConfig:
     out: DomainNameConfig = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:

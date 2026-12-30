@@ -35,18 +35,3 @@ def serialize_json(value: CreateReadinessCheckRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateReadinessCheckRequest:
-    out: CreateReadinessCheckRequest = {}  # type: ignore[typeddict-item]
-    if data.get("readinessCheckName") is not None:
-        out["readiness_check_name"] = data["readinessCheckName"]
-    if data.get("resourceSetName") is not None:
-        out["resource_set_name"] = data["resourceSetName"]
-    if data.get("tags") is not None:
-        import capo_route53_recovery_readiness.types.tags
-
-        out["tags"] = capo_route53_recovery_readiness.types.tags.deserialize_json(
-            data["tags"]
-        )
-    return out

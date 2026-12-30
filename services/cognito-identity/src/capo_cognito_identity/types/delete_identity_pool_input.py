@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteIdentityPoolInput) -> dict:
     out: dict = {}
     out["IdentityPoolId"] = value["identity_pool_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteIdentityPoolInput:
-    out: DeleteIdentityPoolInput = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    return out

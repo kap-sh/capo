@@ -39,28 +39,3 @@ def serialize_json(value: CreateStreamRequest) -> dict:
 
         out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateStreamRequest:
-    out: CreateStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("streamId") is not None:
-        out["stream_id"] = data["streamId"]
-    else:
-        out["stream_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("files") is not None:
-        import capo_iot.types.stream_files
-
-        out["files"] = capo_iot.types.stream_files.deserialize_json(data["files"])
-    else:
-        out["files"] = []
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
-    return out

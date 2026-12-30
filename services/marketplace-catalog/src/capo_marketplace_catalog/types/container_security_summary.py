@@ -16,13 +16,6 @@ class ContainerSecuritySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerSecuritySummary) -> dict:
-    out: dict = {}
-    if "delivery_option_id" in value:
-        out["DeliveryOptionId"] = value["delivery_option_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerSecuritySummary:
     out: ContainerSecuritySummary = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryOptionId") is not None:

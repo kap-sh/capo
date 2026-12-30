@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#SortFieldProject``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortFieldProject: TypeAlias = Literal["NAME",]
 
@@ -8,7 +8,3 @@ SortFieldProject: TypeAlias = Literal["NAME",]
 # --- restJson1 ser/de ---
 def serialize_json(value: SortFieldProject) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SortFieldProject:
-    return cast(SortFieldProject, data)

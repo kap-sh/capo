@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.acmpca#ExtendedKeyUsageType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ExtendedKeyUsageType: TypeAlias = Literal[
     "SERVER_AUTH",
@@ -20,14 +20,6 @@ def serialize_aws_json_1_1(value: ExtendedKeyUsageType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ExtendedKeyUsageType:
-    return cast(ExtendedKeyUsageType, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ExtendedKeyUsageType) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> ExtendedKeyUsageType:
-    return cast(ExtendedKeyUsageType, data)

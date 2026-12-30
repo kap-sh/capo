@@ -47,46 +47,6 @@ class KnowledgeBaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseSummary) -> dict:
-    out: dict = {}
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["name"] = value["name"]
-    out["knowledgeBaseType"] = value["knowledge_base_type"]
-    out["status"] = value["status"]
-    if "source_configuration" in value:
-        import capo_wisdom.types.source_configuration
-
-        out["sourceConfiguration"] = (
-            capo_wisdom.types.source_configuration.serialize_json(
-                value["source_configuration"]
-            )
-        )
-    if "rendering_configuration" in value:
-        import capo_wisdom.types.rendering_configuration
-
-        out["renderingConfiguration"] = (
-            capo_wisdom.types.rendering_configuration.serialize_json(
-                value["rendering_configuration"]
-            )
-        )
-    if "server_side_encryption_configuration" in value:
-        import capo_wisdom.types.server_side_encryption_configuration
-
-        out["serverSideEncryptionConfiguration"] = (
-            capo_wisdom.types.server_side_encryption_configuration.serialize_json(
-                value["server_side_encryption_configuration"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_wisdom.types.tags
-
-        out["tags"] = capo_wisdom.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     out: KnowledgeBaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

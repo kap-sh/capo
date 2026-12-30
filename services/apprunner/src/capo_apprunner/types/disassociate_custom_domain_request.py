@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: DisassociateCustomDomainRequest) -> dict:
     out["ServiceArn"] = value["service_arn"]
     out["DomainName"] = value["domain_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisassociateCustomDomainRequest:
-    out: DisassociateCustomDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceArn") is not None:
-        out["service_arn"] = data["ServiceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

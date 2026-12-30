@@ -32,21 +32,6 @@ class CreateServiceNetworkResourceAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceNetworkResourceAssociationResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "private_dns_enabled" in value:
-        out["privateDnsEnabled"] = value["private_dns_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateServiceNetworkResourceAssociationResponse:
     out: CreateServiceNetworkResourceAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

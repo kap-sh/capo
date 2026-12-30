@@ -31,20 +31,3 @@ def serialize_json(value: S3DataAccessDetails) -> dict:
             value["keys"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> S3DataAccessDetails:
-    out: S3DataAccessDetails = {}  # type: ignore[typeddict-item]
-    if data.get("KeyPrefixes") is not None:
-        import capo_dataexchange.types.list_of__string
-
-        out["key_prefixes"] = capo_dataexchange.types.list_of__string.deserialize_json(
-            data["KeyPrefixes"]
-        )
-    if data.get("Keys") is not None:
-        import capo_dataexchange.types.list_of__string
-
-        out["keys"] = capo_dataexchange.types.list_of__string.deserialize_json(
-            data["Keys"]
-        )
-    return out

@@ -26,23 +26,6 @@ def serialize_aws_json_1_1(value: BatchAssociateResourceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchAssociateResourceRequest:
-    out: BatchAssociateResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceSetIdentifier") is not None:
-        out["resource_set_identifier"] = data["ResourceSetIdentifier"]
-    else:
-        out["resource_set_identifier"] = ""
-    if data.get("Items") is not None:
-        import capo_fms.types.identifier_list
-
-        out["items"] = capo_fms.types.identifier_list.deserialize_aws_json_1_1(
-            data["Items"]
-        )
-    else:
-        out["items"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchAssociateResourceRequest) -> dict:
     out: dict = {}
@@ -50,19 +33,4 @@ def serialize_cbor(value: BatchAssociateResourceRequest) -> dict:
     import capo_fms.types.identifier_list
 
     out["Items"] = capo_fms.types.identifier_list.serialize_cbor(value["items"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchAssociateResourceRequest:
-    out: BatchAssociateResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceSetIdentifier") is not None:
-        out["resource_set_identifier"] = data["ResourceSetIdentifier"]
-    else:
-        out["resource_set_identifier"] = ""
-    if data.get("Items") is not None:
-        import capo_fms.types.identifier_list
-
-        out["items"] = capo_fms.types.identifier_list.deserialize_cbor(data["Items"])
-    else:
-        out["items"] = []
     return out

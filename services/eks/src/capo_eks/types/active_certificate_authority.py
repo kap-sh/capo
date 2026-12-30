@@ -19,21 +19,6 @@ class ActiveCertificateAuthority(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveCertificateAuthority) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "activated_by" in value:
-        import capo_eks.types.certificate_authority_activated_by
-
-        out["activatedBy"] = (
-            capo_eks.types.certificate_authority_activated_by.serialize_json(
-                value["activated_by"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActiveCertificateAuthority:
     out: ActiveCertificateAuthority = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

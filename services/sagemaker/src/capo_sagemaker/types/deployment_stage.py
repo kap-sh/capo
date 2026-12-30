@@ -45,26 +45,3 @@ def serialize_aws_json_1_1(value: DeploymentStage) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeploymentStage:
-    out: DeploymentStage = {}  # type: ignore[typeddict-item]
-    if data.get("StageName") is not None:
-        out["stage_name"] = data["StageName"]
-    if data.get("DeviceSelectionConfig") is not None:
-        import capo_sagemaker.types.device_selection_config
-
-        out["device_selection_config"] = (
-            capo_sagemaker.types.device_selection_config.deserialize_aws_json_1_1(
-                data["DeviceSelectionConfig"]
-            )
-        )
-    if data.get("DeploymentConfig") is not None:
-        import capo_sagemaker.types.edge_deployment_config
-
-        out["deployment_config"] = (
-            capo_sagemaker.types.edge_deployment_config.deserialize_aws_json_1_1(
-                data["DeploymentConfig"]
-            )
-        )
-    return out

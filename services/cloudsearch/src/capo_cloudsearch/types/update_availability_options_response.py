@@ -18,18 +18,6 @@ class UpdateAvailabilityOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UpdateAvailabilityOptionsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "availability_options" in value:
-        import capo_cloudsearch.types.availability_options_status
-
-        capo_cloudsearch.types.availability_options_status.serialize_query(
-            value["availability_options"], pairs, f"{key_prefix}AvailabilityOptions"
-        )
-
-
 def deserialize_query(el: Element) -> UpdateAvailabilityOptionsResponse:
     out: UpdateAvailabilityOptionsResponse = {}  # type: ignore[typeddict-item]
     child_availability_options = el.find("AvailabilityOptions")

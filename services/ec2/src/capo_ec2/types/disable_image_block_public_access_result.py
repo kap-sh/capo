@@ -18,22 +18,6 @@ class DisableImageBlockPublicAccessResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisableImageBlockPublicAccessResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "image_block_public_access_state" in value:
-        import capo_ec2.types.image_block_public_access_disabled_state
-
-        capo_ec2.types.image_block_public_access_disabled_state.serialize_ec2_query(
-            value["image_block_public_access_state"],
-            pairs,
-            f"{key_prefix}ImageBlockPublicAccessState",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DisableImageBlockPublicAccessResult:
     out: DisableImageBlockPublicAccessResult = {}  # type: ignore[typeddict-item]
     child_image_block_public_access_state = el.find("imageBlockPublicAccessState")

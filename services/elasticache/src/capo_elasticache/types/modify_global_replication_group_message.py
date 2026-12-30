@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean
     import capo_elasticache.types.boolean_optional
@@ -83,44 +81,3 @@ def serialize_query(
                 "true" if value["automatic_failover_enabled"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyGlobalReplicationGroupMessage:
-    out: ModifyGlobalReplicationGroupMessage = {}  # type: ignore[typeddict-item]
-    child_global_replication_group_id = el.find("GlobalReplicationGroupId")
-    if child_global_replication_group_id is not None:
-        out["global_replication_group_id"] = str(
-            child_global_replication_group_id.text or ""
-        )
-    child_apply_immediately = el.find("ApplyImmediately")
-    if child_apply_immediately is not None:
-        out["apply_immediately"] = (
-            child_apply_immediately.text or ""
-        ).lower() == "true"
-    child_cache_node_type = el.find("CacheNodeType")
-    if child_cache_node_type is not None:
-        out["cache_node_type"] = str(child_cache_node_type.text or "")
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_engine_version = el.find("EngineVersion")
-    if child_engine_version is not None:
-        out["engine_version"] = str(child_engine_version.text or "")
-    child_cache_parameter_group_name = el.find("CacheParameterGroupName")
-    if child_cache_parameter_group_name is not None:
-        out["cache_parameter_group_name"] = str(
-            child_cache_parameter_group_name.text or ""
-        )
-    child_global_replication_group_description = el.find(
-        "GlobalReplicationGroupDescription"
-    )
-    if child_global_replication_group_description is not None:
-        out["global_replication_group_description"] = str(
-            child_global_replication_group_description.text or ""
-        )
-    child_automatic_failover_enabled = el.find("AutomaticFailoverEnabled")
-    if child_automatic_failover_enabled is not None:
-        out["automatic_failover_enabled"] = (
-            child_automatic_failover_enabled.text or ""
-        ).lower() == "true"
-    return out

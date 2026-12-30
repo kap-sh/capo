@@ -23,17 +23,6 @@ class Policy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Policy) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["DefaultVersion"] = value["default_version"]
-    import capo_mpa.types.policy_type
-
-    out["PolicyType"] = capo_mpa.types.policy_type.serialize_json(value["policy_type"])
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

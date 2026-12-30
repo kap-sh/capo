@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetXssMatchSetRequest) -> dict:
     out: dict = {}
     out["XssMatchSetId"] = value["xss_match_set_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetXssMatchSetRequest:
-    out: GetXssMatchSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("XssMatchSetId") is not None:
-        out["xss_match_set_id"] = data["XssMatchSetId"]
-    else:
-        out["xss_match_set_id"] = ""
-    return out

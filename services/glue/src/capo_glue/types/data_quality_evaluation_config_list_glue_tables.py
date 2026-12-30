@@ -18,16 +18,6 @@ class DataQualityEvaluationConfigListGlueTables(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityEvaluationConfigListGlueTables) -> dict:
-    out: dict = {}
-    out["CatalogId"] = value["catalog_id"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "table_name_pattern" in value:
-        out["TableNamePattern"] = value["table_name_pattern"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataQualityEvaluationConfigListGlueTables:
     out: DataQualityEvaluationConfigListGlueTables = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:

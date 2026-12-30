@@ -55,34 +55,3 @@ def serialize_json(value: UpdateAccessSourceInput) -> dict:
             value["protocol"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccessSourceInput:
-    out: UpdateAccessSourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("accessSourceId") is not None:
-        out["access_source_id"] = data["accessSourceId"]
-    else:
-        out["access_source_id"] = ""
-    if data.get("cidr") is not None:
-        out["cidr"] = data["cidr"]
-    if data.get("dnsViewId") is not None:
-        out["dns_view_id"] = data["dnsViewId"]
-    if data.get("ipAddressType") is not None:
-        import capo_route53globalresolver.types.ip_address_type
-
-        out["ip_address_type"] = (
-            capo_route53globalresolver.types.ip_address_type.deserialize_json(
-                data["ipAddressType"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("protocol") is not None:
-        import capo_route53globalresolver.types.dns_protocol
-
-        out["protocol"] = (
-            capo_route53globalresolver.types.dns_protocol.deserialize_json(
-                data["protocol"]
-            )
-        )
-    return out

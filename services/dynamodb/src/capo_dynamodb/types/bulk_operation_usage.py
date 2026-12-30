@@ -36,45 +36,6 @@ class BulkOperationUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BulkOperationUsage) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "bulk_put_bytes" in value:
-        out["BulkPutBytes"] = value["bulk_put_bytes"]
-    if "table" in value:
-        import capo_dynamodb.types.bulk_operation_bytes
-
-        out["Table"] = capo_dynamodb.types.bulk_operation_bytes.serialize_aws_json_1_0(
-            value["table"]
-        )
-    if "local_secondary_indexes" in value:
-        import capo_dynamodb.types.secondary_indexes_bulk_bytes_map
-
-        out["LocalSecondaryIndexes"] = (
-            capo_dynamodb.types.secondary_indexes_bulk_bytes_map.serialize_aws_json_1_0(
-                value["local_secondary_indexes"]
-            )
-        )
-    if "global_secondary_indexes" in value:
-        import capo_dynamodb.types.secondary_indexes_bulk_bytes_map
-
-        out["GlobalSecondaryIndexes"] = (
-            capo_dynamodb.types.secondary_indexes_bulk_bytes_map.serialize_aws_json_1_0(
-                value["global_secondary_indexes"]
-            )
-        )
-    if "vector_indexes" in value:
-        import capo_dynamodb.types.vector_indexes_bulk_vector_bytes_map
-
-        out["VectorIndexes"] = (
-            capo_dynamodb.types.vector_indexes_bulk_vector_bytes_map.serialize_aws_json_1_0(
-                value["vector_indexes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BulkOperationUsage:
     out: BulkOperationUsage = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

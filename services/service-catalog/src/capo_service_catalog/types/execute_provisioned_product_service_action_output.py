@@ -14,19 +14,6 @@ class ExecuteProvisionedProductServiceActionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecuteProvisionedProductServiceActionOutput) -> dict:
-    out: dict = {}
-    if "record_detail" in value:
-        import capo_service_catalog.types.record_detail
-
-        out["RecordDetail"] = (
-            capo_service_catalog.types.record_detail.serialize_aws_json_1_1(
-                value["record_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ExecuteProvisionedProductServiceActionOutput:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecuteProvisionedProductServiceActionOutput) -> dict:
-    out: dict = {}
-    if "record_detail" in value:
-        import capo_service_catalog.types.record_detail
-
-        out["RecordDetail"] = capo_service_catalog.types.record_detail.serialize_cbor(
-            value["record_detail"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExecuteProvisionedProductServiceActionOutput:
     out: ExecuteProvisionedProductServiceActionOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecordDetail") is not None:

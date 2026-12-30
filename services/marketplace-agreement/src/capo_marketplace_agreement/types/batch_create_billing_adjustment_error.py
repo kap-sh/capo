@@ -19,20 +19,6 @@ class BatchCreateBillingAdjustmentError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentError) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.billing_adjustment_error_code
-
-    out["code"] = (
-        capo_marketplace_agreement.types.billing_adjustment_error_code.serialize_aws_json_1_0(
-            value["code"]
-        )
-    )
-    out["message"] = value["message"]
-    out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentError:
     out: BatchCreateBillingAdjustmentError = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
@@ -62,20 +48,6 @@ def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentError:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateBillingAdjustmentError) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.billing_adjustment_error_code
-
-    out["code"] = (
-        capo_marketplace_agreement.types.billing_adjustment_error_code.serialize_cbor(
-            value["code"]
-        )
-    )
-    out["message"] = value["message"]
-    out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchCreateBillingAdjustmentError:
     out: BatchCreateBillingAdjustmentError = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

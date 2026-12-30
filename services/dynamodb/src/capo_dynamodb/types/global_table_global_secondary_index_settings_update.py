@@ -40,24 +40,3 @@ def serialize_aws_json_1_0(
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> GlobalTableGlobalSecondaryIndexSettingsUpdate:
-    out: GlobalTableGlobalSecondaryIndexSettingsUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("ProvisionedWriteCapacityUnits") is not None:
-        out["provisioned_write_capacity_units"] = data["ProvisionedWriteCapacityUnits"]
-    if data.get("ProvisionedWriteCapacityAutoScalingSettingsUpdate") is not None:
-        import capo_dynamodb.types.auto_scaling_settings_update
-
-        out["provisioned_write_capacity_auto_scaling_settings_update"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.deserialize_aws_json_1_0(
-                data["ProvisionedWriteCapacityAutoScalingSettingsUpdate"]
-            )
-        )
-    return out

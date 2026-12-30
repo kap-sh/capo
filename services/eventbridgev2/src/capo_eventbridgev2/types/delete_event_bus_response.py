@@ -8,11 +8,6 @@ class DeleteEventBusResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteEventBusResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteEventBusResponse:
     out: DeleteEventBusResponse = {}  # type: ignore[typeddict-item]
     return out

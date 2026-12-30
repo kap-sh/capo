@@ -22,23 +22,6 @@ class LastUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LastUpdate) -> dict:
-    out: dict = {}
-    if "target_query_tcu" in value:
-        out["TargetQueryTCU"] = value["target_query_tcu"]
-    if "status" in value:
-        import capo_timestream_query.types.last_update_status
-
-        out["Status"] = (
-            capo_timestream_query.types.last_update_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LastUpdate:
     out: LastUpdate = {}  # type: ignore[typeddict-item]
     if data.get("TargetQueryTCU") is not None:

@@ -42,49 +42,6 @@ def serialize_json(value: BatchGetIntentForProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchGetIntentForProfileRequest:
-    out: BatchGetIntentForProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("IntentDomain") is not None:
-        import capo_customer_profiles.types.intent_domain
-
-        out["intent_domain"] = (
-            capo_customer_profiles.types.intent_domain.deserialize_json(
-                data["IntentDomain"]
-            )
-        )
-    else:
-        import typing
-
-        out["intent_domain"] = typing.cast(
-            "capo_customer_profiles.types.intent_domain.IntentDomain", ""
-        )
-    if data.get("Intents") is not None:
-        import capo_customer_profiles.types.intent_type_list
-
-        out["intents"] = capo_customer_profiles.types.intent_type_list.deserialize_json(
-            data["Intents"]
-        )
-    else:
-        out["intents"] = []
-    if data.get("KeyName") is not None:
-        out["key_name"] = data["KeyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("KeyValues") is not None:
-        import capo_customer_profiles.types.key_values
-
-        out["key_values"] = capo_customer_profiles.types.key_values.deserialize_json(
-            data["KeyValues"]
-        )
-    else:
-        out["key_values"] = []
-    return out
-
-
 def redact_sensitive(value: BatchGetIntentForProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_values" in value:

@@ -14,13 +14,6 @@ class Account(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Account) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountID"] = value["account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("accountID") is not None:

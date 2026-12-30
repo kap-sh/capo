@@ -23,18 +23,3 @@ def serialize_json(input_to_serialize: RevenueSummaryFilterBy) -> dict:
             capo_appmonetization.types.revenue_summary_dimension.serialize_json(key)
         ] = capo_appmonetization.types.filter_values.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> RevenueSummaryFilterBy:
-    out: RevenueSummaryFilterBy = {}
-    for key, value in data.items():
-        import capo_appmonetization.types.revenue_summary_dimension
-
-        if value is None:
-            continue
-        import capo_appmonetization.types.filter_values
-
-        out[
-            capo_appmonetization.types.revenue_summary_dimension.deserialize_json(key)
-        ] = capo_appmonetization.types.filter_values.deserialize_json(value)
-    return out

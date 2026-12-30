@@ -21,21 +21,6 @@ class EvaluationGenAIAnswerAnalysisDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationGenAIAnswerAnalysisDetails) -> dict:
-    out: dict = {}
-    if "justification" in value:
-        out["Justification"] = value["justification"]
-    if "points_of_interest" in value:
-        import capo_connect.types.evaluation_transcript_points_of_interest
-
-        out["PointsOfInterest"] = (
-            capo_connect.types.evaluation_transcript_points_of_interest.serialize_json(
-                value["points_of_interest"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationGenAIAnswerAnalysisDetails:
     out: EvaluationGenAIAnswerAnalysisDetails = {}  # type: ignore[typeddict-item]
     if data.get("Justification") is not None:

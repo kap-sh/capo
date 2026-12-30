@@ -11,17 +11,6 @@ ImageFormatList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImageFormatList) -> list:
-    import capo_partnercentral_marketing.types.image_format
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_marketing.types.image_format.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ImageFormatList:
     import capo_partnercentral_marketing.types.image_format
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_amplifyuibuilder.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_amplifyuibuilder.types.fields_map
     import capo_amplifyuibuilder.types.form_action_type
@@ -85,77 +83,4 @@ def serialize_json(value: CreateFormData) -> dict:
         out["tags"] = capo_amplifyuibuilder.types.tags.serialize_json(value["tags"])
     if "label_decorator" in value:
         out["labelDecorator"] = value["label_decorator"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateFormData:
-    out: CreateFormData = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("dataType") is not None:
-        import capo_amplifyuibuilder.types.form_data_type_config
-
-        out["data_type"] = (
-            capo_amplifyuibuilder.types.form_data_type_config.deserialize_json(
-                data["dataType"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateFormData.data_type required")
-    if data.get("formActionType") is not None:
-        import capo_amplifyuibuilder.types.form_action_type
-
-        out["form_action_type"] = (
-            capo_amplifyuibuilder.types.form_action_type.deserialize_json(
-                data["formActionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["form_action_type"] = typing.cast(
-            "capo_amplifyuibuilder.types.form_action_type.FormActionType", ""
-        )
-    if data.get("fields") is not None:
-        import capo_amplifyuibuilder.types.fields_map
-
-        out["fields"] = capo_amplifyuibuilder.types.fields_map.deserialize_json(
-            data["fields"]
-        )
-    else:
-        out["fields"] = {}
-    if data.get("style") is not None:
-        import capo_amplifyuibuilder.types.form_style
-
-        out["style"] = capo_amplifyuibuilder.types.form_style.deserialize_json(
-            data["style"]
-        )
-    else:
-        raise DeserializationError("CreateFormData.style required")
-    if data.get("sectionalElements") is not None:
-        import capo_amplifyuibuilder.types.sectional_element_map
-
-        out["sectional_elements"] = (
-            capo_amplifyuibuilder.types.sectional_element_map.deserialize_json(
-                data["sectionalElements"]
-            )
-        )
-    else:
-        out["sectional_elements"] = {}
-    if data.get("schemaVersion") is not None:
-        out["schema_version"] = data["schemaVersion"]
-    else:
-        out["schema_version"] = ""
-    if data.get("cta") is not None:
-        import capo_amplifyuibuilder.types.form_cta
-
-        out["cta"] = capo_amplifyuibuilder.types.form_cta.deserialize_json(data["cta"])
-    if data.get("tags") is not None:
-        import capo_amplifyuibuilder.types.tags
-
-        out["tags"] = capo_amplifyuibuilder.types.tags.deserialize_json(data["tags"])
-    if data.get("labelDecorator") is not None:
-        out["label_decorator"] = data["labelDecorator"]
     return out

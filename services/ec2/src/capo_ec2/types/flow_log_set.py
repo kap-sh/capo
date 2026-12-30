@@ -11,17 +11,6 @@ FlowLogSet: TypeAlias = list["capo_ec2.types.flow_log.FlowLog"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FlowLogSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.flow_log
-
-        capo_ec2.types.flow_log.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> FlowLogSet:
     import capo_ec2.types.flow_log
 

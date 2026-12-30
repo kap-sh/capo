@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: RcsCarouselCardContentList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> RcsCarouselCardContentList:
-    import capo_pinpoint_sms_voice_v2.types.rcs_carousel_card_content
-
-    out: RcsCarouselCardContentList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_pinpoint_sms_voice_v2.types.rcs_carousel_card_content.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

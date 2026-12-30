@@ -37,30 +37,3 @@ def serialize_json(value: CreateResourceExplorerSetupInput) -> dict:
         )
     out["ViewName"] = value["view_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateResourceExplorerSetupInput:
-    out: CreateResourceExplorerSetupInput = {}  # type: ignore[typeddict-item]
-    if data.get("RegionList") is not None:
-        import capo_resource_explorer_2.types.region_list
-
-        out["region_list"] = (
-            capo_resource_explorer_2.types.region_list.deserialize_json(
-                data["RegionList"]
-            )
-        )
-    else:
-        out["region_list"] = []
-    if data.get("AggregatorRegions") is not None:
-        import capo_resource_explorer_2.types.region_list
-
-        out["aggregator_regions"] = (
-            capo_resource_explorer_2.types.region_list.deserialize_json(
-                data["AggregatorRegions"]
-            )
-        )
-    if data.get("ViewName") is not None:
-        out["view_name"] = data["ViewName"]
-    else:
-        out["view_name"] = ""
-    return out

@@ -56,39 +56,6 @@ def serialize_json(value: UpdateContactRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateContactRequest:
-    out: UpdateContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactListName") is not None:
-        out["contact_list_name"] = data["ContactListName"]
-    else:
-        out["contact_list_name"] = ""
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    else:
-        out["email_address"] = ""
-    if data.get("TopicPreferences") is not None:
-        import capo_sesv2.types.topic_preference_list
-
-        out["topic_preferences"] = (
-            capo_sesv2.types.topic_preference_list.deserialize_json(
-                data["TopicPreferences"]
-            )
-        )
-    if data.get("UnsubscribeAll") is not None:
-        out["unsubscribe_all"] = data["UnsubscribeAll"]
-    if data.get("AttributesData") is not None:
-        out["attributes_data"] = data["AttributesData"]
-    if data.get("DefaultSubscriptionStatus") is not None:
-        import capo_sesv2.types.default_contact_subscription_status
-
-        out["default_subscription_status"] = (
-            capo_sesv2.types.default_contact_subscription_status.deserialize_json(
-                data["DefaultSubscriptionStatus"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes_data" in value:

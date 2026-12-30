@@ -36,47 +36,6 @@ class DataSubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSubscriptionSummary) -> dict:
-    out: dict = {}
-    out["dataSubscriptionIdentifier"] = value["data_subscription_identifier"]
-    out["datasetName"] = value["dataset_name"]
-    if "delivery_state" in value:
-        import capo_partnercentral_analytics.types.delivery_state
-
-        out["deliveryState"] = (
-            capo_partnercentral_analytics.types.delivery_state.serialize_json(
-                value["delivery_state"]
-            )
-        )
-    if "delivered_through" in value:
-        import capo_partnercentral_analytics.types._prelude.timestamp
-
-        out["deliveredThrough"] = (
-            capo_partnercentral_analytics.types._prelude.timestamp.serialize_json(
-                value["delivered_through"]
-            )
-        )
-    if "last_delivery_time" in value:
-        import capo_partnercentral_analytics.types._prelude.timestamp
-
-        out["lastDeliveryTime"] = (
-            capo_partnercentral_analytics.types._prelude.timestamp.serialize_json(
-                value["last_delivery_time"]
-            )
-        )
-    if "delivery_state_message" in value:
-        out["deliveryStateMessage"] = value["delivery_state_message"]
-    if "initial_delivery_progress" in value:
-        import capo_partnercentral_analytics.types.initial_delivery_progress
-
-        out["initialDeliveryProgress"] = (
-            capo_partnercentral_analytics.types.initial_delivery_progress.serialize_json(
-                value["initial_delivery_progress"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSubscriptionSummary:
     out: DataSubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptionIdentifier") is not None:

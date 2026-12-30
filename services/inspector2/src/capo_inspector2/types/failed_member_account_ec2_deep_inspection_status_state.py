@@ -20,16 +20,6 @@ class FailedMemberAccountEc2DeepInspectionStatusState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedMemberAccountEc2DeepInspectionStatusState) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    if "ec2_scan_status" in value:
-        out["ec2ScanStatus"] = value["ec2_scan_status"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedMemberAccountEc2DeepInspectionStatusState:
     out: FailedMemberAccountEc2DeepInspectionStatusState = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

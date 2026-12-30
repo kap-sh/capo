@@ -21,21 +21,6 @@ class ComplianceSummaryByResourceType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceSummaryByResourceType) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "compliance_summary" in value:
-        import capo_config_service.types.compliance_summary
-
-        out["ComplianceSummary"] = (
-            capo_config_service.types.compliance_summary.serialize_aws_json_1_1(
-                value["compliance_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComplianceSummaryByResourceType:
     out: ComplianceSummaryByResourceType = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

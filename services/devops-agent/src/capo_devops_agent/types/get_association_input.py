@@ -20,16 +20,3 @@ class GetAssociationInput(TypedDict, closed=True):
 def serialize_json(value: GetAssociationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAssociationInput:
-    out: GetAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("associationId") is not None:
-        out["association_id"] = data["associationId"]
-    else:
-        out["association_id"] = ""
-    return out

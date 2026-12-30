@@ -55,28 +55,3 @@ def serialize_json(value: UpdateMetadataConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMetadataConfigurationInput:
-    out: UpdateMetadataConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("indexArn") is not None:
-        out["index_arn"] = data["indexArn"]
-    if data.get("add") is not None:
-        import capo_s3vectors.types.metadata_configuration_add
-
-        out["add"] = capo_s3vectors.types.metadata_configuration_add.deserialize_json(
-            data["add"]
-        )
-    if data.get("delete") is not None:
-        import capo_s3vectors.types.metadata_configuration_delete
-
-        out["delete"] = (
-            capo_s3vectors.types.metadata_configuration_delete.deserialize_json(
-                data["delete"]
-            )
-        )
-    return out

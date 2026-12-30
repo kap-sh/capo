@@ -11,15 +11,6 @@ DomainInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainInfoList) -> list:
-    import capo_elasticsearch_service.types.domain_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_elasticsearch_service.types.domain_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DomainInfoList:
     import capo_elasticsearch_service.types.domain_info
 

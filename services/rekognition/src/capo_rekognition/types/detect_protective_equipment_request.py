@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.image
     import capo_rekognition.types.protective_equipment_summarization_attributes
@@ -32,27 +30,6 @@ def serialize_aws_json_1_1(value: DetectProtectiveEquipmentRequest) -> dict:
         out["SummarizationAttributes"] = (
             capo_rekognition.types.protective_equipment_summarization_attributes.serialize_aws_json_1_1(
                 value["summarization_attributes"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetectProtectiveEquipmentRequest:
-    out: DetectProtectiveEquipmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Image") is not None:
-        import capo_rekognition.types.image
-
-        out["image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["Image"]
-        )
-    else:
-        raise DeserializationError("DetectProtectiveEquipmentRequest.image required")
-    if data.get("SummarizationAttributes") is not None:
-        import capo_rekognition.types.protective_equipment_summarization_attributes
-
-        out["summarization_attributes"] = (
-            capo_rekognition.types.protective_equipment_summarization_attributes.deserialize_aws_json_1_1(
-                data["SummarizationAttributes"]
             )
         )
     return out

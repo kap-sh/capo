@@ -13,15 +13,6 @@ DimensionsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DimensionsMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_sustainability.types.dimension
-
-        out[capo_sustainability.types.dimension.serialize_json(key)] = value
-    return out
-
-
 def deserialize_json(data: dict) -> DimensionsMap:
     out: DimensionsMap = {}
     for key, value in data.items():

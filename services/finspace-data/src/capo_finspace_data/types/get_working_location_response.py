@@ -25,17 +25,6 @@ class GetWorkingLocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkingLocationResponse) -> dict:
-    out: dict = {}
-    if "s3_uri" in value:
-        out["s3Uri"] = value["s3_uri"]
-    if "s3_path" in value:
-        out["s3Path"] = value["s3_path"]
-    if "s3_bucket" in value:
-        out["s3Bucket"] = value["s3_bucket"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkingLocationResponse:
     out: GetWorkingLocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:

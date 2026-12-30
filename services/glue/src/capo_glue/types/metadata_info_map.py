@@ -13,15 +13,6 @@ MetadataInfoMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: MetadataInfoMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_glue.types.metadata_info
-
-        out[key] = capo_glue.types.metadata_info.serialize_aws_json_1_1(value)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetadataInfoMap:
     out: MetadataInfoMap = {}
     for key, value in data.items():

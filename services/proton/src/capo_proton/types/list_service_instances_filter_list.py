@@ -20,18 +20,3 @@ def serialize_aws_json_1_0(value: ListServiceInstancesFilterList) -> list:
             capo_proton.types.list_service_instances_filter.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ListServiceInstancesFilterList:
-    import capo_proton.types.list_service_instances_filter
-
-    out: ListServiceInstancesFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_proton.types.list_service_instances_filter.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

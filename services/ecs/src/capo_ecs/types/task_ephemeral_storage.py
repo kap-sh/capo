@@ -17,14 +17,6 @@ class TaskEphemeralStorage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskEphemeralStorage) -> dict:
-    out: dict = {}
-    out["sizeInGiB"] = value.get("size_in_gi_b", 0)
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TaskEphemeralStorage:
     out: TaskEphemeralStorage = {}  # type: ignore[typeddict-item]
     if data.get("sizeInGiB") is not None:

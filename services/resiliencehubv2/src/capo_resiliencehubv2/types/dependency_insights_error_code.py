@@ -10,9 +10,5 @@ DependencyInsightsErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyInsightsErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DependencyInsightsErrorCode:
     return cast(DependencyInsightsErrorCode, data)

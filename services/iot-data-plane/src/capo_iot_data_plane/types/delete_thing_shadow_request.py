@@ -20,14 +20,3 @@ class DeleteThingShadowRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteThingShadowRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteThingShadowRequest:
-    out: DeleteThingShadowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    if data.get("shadowName") is not None:
-        out["shadow_name"] = data["shadowName"]
-    return out

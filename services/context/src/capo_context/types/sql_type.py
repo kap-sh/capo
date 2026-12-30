@@ -26,9 +26,5 @@ SqlType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlType) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> SqlType:
     return cast(SqlType, data)

@@ -14,19 +14,6 @@ class AdminCreateUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminCreateUserResponse) -> dict:
-    out: dict = {}
-    if "user" in value:
-        import capo_cognito_identity_provider.types.user_type
-
-        out["User"] = (
-            capo_cognito_identity_provider.types.user_type.serialize_aws_json_1_1(
-                value["user"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminCreateUserResponse:
     out: AdminCreateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:

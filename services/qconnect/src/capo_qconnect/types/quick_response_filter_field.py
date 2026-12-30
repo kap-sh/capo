@@ -41,26 +41,3 @@ def serialize_json(value: QuickResponseFilterField) -> dict:
     if "include_no_existence" in value:
         out["includeNoExistence"] = value["include_no_existence"]
     return out
-
-
-def deserialize_json(data: dict) -> QuickResponseFilterField:
-    out: QuickResponseFilterField = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("values") is not None:
-        import capo_qconnect.types.quick_response_filter_value_list
-
-        out["values"] = (
-            capo_qconnect.types.quick_response_filter_value_list.deserialize_json(
-                data["values"]
-            )
-        )
-    if data.get("operator") is not None:
-        out["operator"] = data["operator"]
-    else:
-        out["operator"] = ""
-    if data.get("includeNoExistence") is not None:
-        out["include_no_existence"] = data["includeNoExistence"]
-    return out

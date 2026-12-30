@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_billing.errors import DeserializationError, SerializationError
+from capo_billing.errors import DeserializationError
 from capo_billing.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -32,31 +32,6 @@ Investment: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Investment) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"Investment: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "milestoneBasedInvestment" in value:
-        import capo_billing.types.milestone_based_investment
-
-        return {
-            "milestoneBasedInvestment": capo_billing.types.milestone_based_investment.serialize_aws_json_1_0(
-                value["milestoneBasedInvestment"]
-            )
-        }
-    elif "outcomeBasedInvestment" in value:
-        import capo_billing.types.outcome_based_investment
-
-        return {
-            "outcomeBasedInvestment": capo_billing.types.outcome_based_investment.serialize_aws_json_1_0(
-                value["outcomeBasedInvestment"]
-            )
-        }
-    else:
-        raise SerializationError("Investment: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> Investment:
     if data.get("milestoneBasedInvestment") is not None:
         import capo_billing.types.milestone_based_investment

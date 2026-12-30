@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.input_authentication_type
     import capo_elasticache.types.password_list_input
@@ -39,24 +37,3 @@ def serialize_query(
         capo_elasticache.types.password_list_input.serialize_query(
             value["passwords"], pairs, f"{key_prefix}Passwords"
         )
-
-
-def deserialize_query(el: Element) -> AuthenticationMode:
-    out: AuthenticationMode = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_elasticache.types.input_authentication_type
-
-        out["type"] = (
-            capo_elasticache.types.input_authentication_type.deserialize_query(
-                child_type
-            )
-        )
-    child_passwords = el.find("Passwords")
-    if child_passwords is not None:
-        import capo_elasticache.types.password_list_input
-
-        out["passwords"] = capo_elasticache.types.password_list_input.deserialize_query(
-            child_passwords
-        )
-    return out

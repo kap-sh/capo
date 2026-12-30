@@ -19,21 +19,6 @@ class GetPartitionIndexesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPartitionIndexesResponse) -> dict:
-    out: dict = {}
-    if "partition_index_descriptor_list" in value:
-        import capo_glue.types.partition_index_descriptor_list
-
-        out["PartitionIndexDescriptorList"] = (
-            capo_glue.types.partition_index_descriptor_list.serialize_aws_json_1_1(
-                value["partition_index_descriptor_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPartitionIndexesResponse:
     out: GetPartitionIndexesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PartitionIndexDescriptorList") is not None:

@@ -20,27 +20,6 @@ class DescribeComponentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeComponentResponse) -> dict:
-    out: dict = {}
-    if "application_component" in value:
-        import capo_application_insights.types.application_component
-
-        out["ApplicationComponent"] = (
-            capo_application_insights.types.application_component.serialize_aws_json_1_1(
-                value["application_component"]
-            )
-        )
-    if "resource_list" in value:
-        import capo_application_insights.types.resource_list
-
-        out["ResourceList"] = (
-            capo_application_insights.types.resource_list.serialize_aws_json_1_1(
-                value["resource_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeComponentResponse:
     out: DescribeComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationComponent") is not None:
@@ -63,27 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeComponentResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeComponentResponse) -> dict:
-    out: dict = {}
-    if "application_component" in value:
-        import capo_application_insights.types.application_component
-
-        out["ApplicationComponent"] = (
-            capo_application_insights.types.application_component.serialize_cbor(
-                value["application_component"]
-            )
-        )
-    if "resource_list" in value:
-        import capo_application_insights.types.resource_list
-
-        out["ResourceList"] = (
-            capo_application_insights.types.resource_list.serialize_cbor(
-                value["resource_list"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeComponentResponse:
     out: DescribeComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationComponent") is not None:

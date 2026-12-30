@@ -18,21 +18,6 @@ class ListSourcesForS3TableIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSourcesForS3TableIntegrationResponse) -> dict:
-    out: dict = {}
-    if "sources" in value:
-        import capo_cloudwatch_logs.types.s3_table_integration_sources
-
-        out["sources"] = (
-            capo_cloudwatch_logs.types.s3_table_integration_sources.serialize_aws_json_1_1(
-                value["sources"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSourcesForS3TableIntegrationResponse:
     out: ListSourcesForS3TableIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("sources") is not None:

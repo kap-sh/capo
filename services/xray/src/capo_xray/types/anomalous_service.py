@@ -13,17 +13,6 @@ class AnomalousService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalousService) -> dict:
-    out: dict = {}
-    if "service_id" in value:
-        import capo_xray.types.service_id
-
-        out["ServiceId"] = capo_xray.types.service_id.serialize_json(
-            value["service_id"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnomalousService:
     out: AnomalousService = {}  # type: ignore[typeddict-item]
     if data.get("ServiceId") is not None:

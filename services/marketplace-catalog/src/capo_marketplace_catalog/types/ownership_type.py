@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.marketplacecatalog#OwnershipType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OwnershipType: TypeAlias = Literal[
     "SELF",
@@ -11,7 +11,3 @@ OwnershipType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: OwnershipType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> OwnershipType:
-    return cast(OwnershipType, data)

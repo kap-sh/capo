@@ -18,12 +18,3 @@ def serialize_cbor(value: GetLookupRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetLookupRequest:
-    out: GetLookupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

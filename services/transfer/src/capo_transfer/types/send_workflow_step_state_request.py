@@ -34,32 +34,3 @@ def serialize_aws_json_1_1(value: SendWorkflowStepStateRequest) -> dict:
         value["status"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SendWorkflowStepStateRequest:
-    out: SendWorkflowStepStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkflowId") is not None:
-        out["workflow_id"] = data["WorkflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("ExecutionId") is not None:
-        out["execution_id"] = data["ExecutionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("Token") is not None:
-        out["token"] = data["Token"]
-    else:
-        out["token"] = ""
-    if data.get("Status") is not None:
-        import capo_transfer.types.custom_step_status
-
-        out["status"] = capo_transfer.types.custom_step_status.deserialize_aws_json_1_1(
-            data["Status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_transfer.types.custom_step_status.CustomStepStatus", ""
-        )
-    return out

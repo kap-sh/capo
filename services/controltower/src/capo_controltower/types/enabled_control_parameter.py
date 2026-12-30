@@ -16,16 +16,3 @@ def serialize_json(value: EnabledControlParameter) -> dict:
     out["key"] = value["key"]
     out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> EnabledControlParameter:
-    out: EnabledControlParameter = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = None
-    return out

@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: AddInstanceGroupsInput) -> dict:
     if "job_flow_id" in value:
         out["JobFlowId"] = value["job_flow_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddInstanceGroupsInput:
-    out: AddInstanceGroupsInput = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceGroups") is not None:
-        import capo_emr.types.instance_group_config_list
-
-        out["instance_groups"] = (
-            capo_emr.types.instance_group_config_list.deserialize_aws_json_1_1(
-                data["InstanceGroups"]
-            )
-        )
-    if data.get("JobFlowId") is not None:
-        out["job_flow_id"] = data["JobFlowId"]
-    return out

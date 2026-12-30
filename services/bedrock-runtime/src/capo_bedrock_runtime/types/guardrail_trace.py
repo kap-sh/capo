@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockruntime#GuardrailTrace``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 GuardrailTrace: TypeAlias = Literal[
     "enabled",
@@ -12,7 +12,3 @@ GuardrailTrace: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GuardrailTrace) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GuardrailTrace:
-    return cast(GuardrailTrace, data)

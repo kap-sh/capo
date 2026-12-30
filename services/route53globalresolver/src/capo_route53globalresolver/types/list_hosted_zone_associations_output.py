@@ -16,20 +16,6 @@ class ListHostedZoneAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHostedZoneAssociationsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_route53globalresolver.types.hosted_zone_associations
-
-    out["hostedZoneAssociations"] = (
-        capo_route53globalresolver.types.hosted_zone_associations.serialize_json(
-            value["hosted_zone_associations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListHostedZoneAssociationsOutput:
     out: ListHostedZoneAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#SortLineageGroupsBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortLineageGroupsBy: TypeAlias = Literal[
     "Name",
@@ -11,7 +11,3 @@ SortLineageGroupsBy: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: SortLineageGroupsBy) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> SortLineageGroupsBy:
-    return cast(SortLineageGroupsBy, data)

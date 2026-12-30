@@ -24,33 +24,6 @@ class DailyVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DailyVolume) -> dict:
-    out: dict = {}
-    if "start_date" in value:
-        import capo_pinpoint_email.types.timestamp
-
-        out["StartDate"] = capo_pinpoint_email.types.timestamp.serialize_json(
-            value["start_date"]
-        )
-    if "volume_statistics" in value:
-        import capo_pinpoint_email.types.volume_statistics
-
-        out["VolumeStatistics"] = (
-            capo_pinpoint_email.types.volume_statistics.serialize_json(
-                value["volume_statistics"]
-            )
-        )
-    if "domain_isp_placements" in value:
-        import capo_pinpoint_email.types.domain_isp_placements
-
-        out["DomainIspPlacements"] = (
-            capo_pinpoint_email.types.domain_isp_placements.serialize_json(
-                value["domain_isp_placements"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DailyVolume:
     out: DailyVolume = {}  # type: ignore[typeddict-item]
     if data.get("StartDate") is not None:

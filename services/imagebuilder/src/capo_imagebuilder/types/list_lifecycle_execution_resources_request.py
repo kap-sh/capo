@@ -39,18 +39,3 @@ def serialize_json(value: ListLifecycleExecutionResourcesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListLifecycleExecutionResourcesRequest:
-    out: ListLifecycleExecutionResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lifecycleExecutionId") is not None:
-        out["lifecycle_execution_id"] = data["lifecycleExecutionId"]
-    else:
-        out["lifecycle_execution_id"] = ""
-    if data.get("parentResourceId") is not None:
-        out["parent_resource_id"] = data["parentResourceId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

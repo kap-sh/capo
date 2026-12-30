@@ -19,21 +19,6 @@ class CategoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryDetails) -> dict:
-    out: dict = {}
-    if "points_of_interest" in value:
-        import capo_connect_contact_lens.types.points_of_interest
-
-        out["PointsOfInterest"] = (
-            capo_connect_contact_lens.types.points_of_interest.serialize_json(
-                value["points_of_interest"]
-            )
-        )
-    if "rule_id" in value:
-        out["RuleId"] = value["rule_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CategoryDetails:
     out: CategoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("PointsOfInterest") is not None:

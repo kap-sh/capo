@@ -35,32 +35,6 @@ class AttachmentDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttachmentDetail) -> dict:
-    out: dict = {}
-    out["FileName"] = value["file_name"]
-    import capo_partnercentral_account.types.attachment_source
-
-    out["Source"] = (
-        capo_partnercentral_account.types.attachment_source.serialize_aws_json_1_0(
-            value["source"]
-        )
-    )
-    if "plan_item_id" in value:
-        out["PlanItemId"] = value["plan_item_id"]
-    if "size_bytes" in value:
-        out["SizeBytes"] = value["size_bytes"]
-    if "content_type" in value:
-        out["ContentType"] = value["content_type"]
-    import capo_partnercentral_account.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AttachmentDetail:
     out: AttachmentDetail = {}  # type: ignore[typeddict-item]
     if data.get("FileName") is not None:

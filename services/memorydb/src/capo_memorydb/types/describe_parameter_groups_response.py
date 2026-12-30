@@ -19,21 +19,6 @@ class DescribeParameterGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeParameterGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "parameter_groups" in value:
-        import capo_memorydb.types.parameter_group_list
-
-        out["ParameterGroups"] = (
-            capo_memorydb.types.parameter_group_list.serialize_aws_json_1_1(
-                value["parameter_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeParameterGroupsResponse:
     out: DescribeParameterGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeParameterGroupsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeParameterGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "parameter_groups" in value:
-        import capo_memorydb.types.parameter_group_list
-
-        out["ParameterGroups"] = (
-            capo_memorydb.types.parameter_group_list.serialize_cbor(
-                value["parameter_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeParameterGroupsResponse:
     out: DescribeParameterGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

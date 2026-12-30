@@ -35,22 +35,3 @@ def serialize_json(value: CreateRoleAliasRequest) -> dict:
 
         out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateRoleAliasRequest:
-    out: CreateRoleAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleAlias") is not None:
-        out["role_alias"] = data["roleAlias"]
-    else:
-        out["role_alias"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("credentialDurationSeconds") is not None:
-        out["credential_duration_seconds"] = data["credentialDurationSeconds"]
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
-    return out

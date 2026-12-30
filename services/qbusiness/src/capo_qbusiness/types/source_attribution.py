@@ -35,39 +35,6 @@ class SourceAttribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceAttribution) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["title"] = value["title"]
-    if "snippet" in value:
-        out["snippet"] = value["snippet"]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "citation_number" in value:
-        out["citationNumber"] = value["citation_number"]
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "text_message_segments" in value:
-        import capo_qbusiness.types.text_segment_list
-
-        out["textMessageSegments"] = (
-            capo_qbusiness.types.text_segment_list.serialize_json(
-                value["text_message_segments"]
-            )
-        )
-    if "document_id" in value:
-        out["documentId"] = value["document_id"]
-    if "index_id" in value:
-        out["indexId"] = value["index_id"]
-    if "datasource_id" in value:
-        out["datasourceId"] = value["datasource_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SourceAttribution:
     out: SourceAttribution = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

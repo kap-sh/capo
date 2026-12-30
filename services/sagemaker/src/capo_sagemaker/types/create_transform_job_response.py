@@ -16,13 +16,6 @@ class CreateTransformJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTransformJobResponse) -> dict:
-    out: dict = {}
-    if "transform_job_arn" in value:
-        out["TransformJobArn"] = value["transform_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateTransformJobResponse:
     out: CreateTransformJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransformJobArn") is not None:

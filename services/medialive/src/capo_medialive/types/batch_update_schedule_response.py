@@ -21,27 +21,6 @@ class BatchUpdateScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateScheduleResponse) -> dict:
-    out: dict = {}
-    if "creates" in value:
-        import capo_medialive.types.batch_schedule_action_create_result
-
-        out["creates"] = (
-            capo_medialive.types.batch_schedule_action_create_result.serialize_json(
-                value["creates"]
-            )
-        )
-    if "deletes" in value:
-        import capo_medialive.types.batch_schedule_action_delete_result
-
-        out["deletes"] = (
-            capo_medialive.types.batch_schedule_action_delete_result.serialize_json(
-                value["deletes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateScheduleResponse:
     out: BatchUpdateScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("creates") is not None:

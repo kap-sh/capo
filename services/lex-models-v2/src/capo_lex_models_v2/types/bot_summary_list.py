@@ -9,15 +9,6 @@ BotSummaryList: TypeAlias = list["capo_lex_models_v2.types.bot_summary.BotSummar
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotSummaryList) -> list:
-    import capo_lex_models_v2.types.bot_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_lex_models_v2.types.bot_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BotSummaryList:
     import capo_lex_models_v2.types.bot_summary
 

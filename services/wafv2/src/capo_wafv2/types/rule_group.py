@@ -52,58 +52,6 @@ class RuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleGroup) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Id"] = value["id"]
-    out["Capacity"] = value["capacity"]
-    out["ARN"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "rules" in value:
-        import capo_wafv2.types.rules
-
-        out["Rules"] = capo_wafv2.types.rules.serialize_aws_json_1_1(value["rules"])
-    import capo_wafv2.types.visibility_config
-
-    out["VisibilityConfig"] = capo_wafv2.types.visibility_config.serialize_aws_json_1_1(
-        value["visibility_config"]
-    )
-    if "label_namespace" in value:
-        out["LabelNamespace"] = value["label_namespace"]
-    if "custom_response_bodies" in value:
-        import capo_wafv2.types.custom_response_bodies
-
-        out["CustomResponseBodies"] = (
-            capo_wafv2.types.custom_response_bodies.serialize_aws_json_1_1(
-                value["custom_response_bodies"]
-            )
-        )
-    if "available_labels" in value:
-        import capo_wafv2.types.label_summaries
-
-        out["AvailableLabels"] = (
-            capo_wafv2.types.label_summaries.serialize_aws_json_1_1(
-                value["available_labels"]
-            )
-        )
-    if "consumed_labels" in value:
-        import capo_wafv2.types.label_summaries
-
-        out["ConsumedLabels"] = capo_wafv2.types.label_summaries.serialize_aws_json_1_1(
-            value["consumed_labels"]
-        )
-    if "monetization_config" in value:
-        import capo_wafv2.types.monetization_config
-
-        out["MonetizationConfig"] = (
-            capo_wafv2.types.monetization_config.serialize_aws_json_1_1(
-                value["monetization_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleGroup:
     out: RuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

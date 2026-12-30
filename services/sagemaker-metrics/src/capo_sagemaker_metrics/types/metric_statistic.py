@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemakermetrics#MetricStatistic``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MetricStatistic: TypeAlias = Literal[
     "Min",
@@ -15,7 +15,3 @@ MetricStatistic: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MetricStatistic) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MetricStatistic:
-    return cast(MetricStatistic, data)

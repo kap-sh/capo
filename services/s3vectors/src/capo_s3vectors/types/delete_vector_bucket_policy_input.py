@@ -28,12 +28,3 @@ def serialize_json(value: DeleteVectorBucketPolicyInput) -> dict:
     if "vector_bucket_arn" in value:
         out["vectorBucketArn"] = value["vector_bucket_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteVectorBucketPolicyInput:
-    out: DeleteVectorBucketPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("vectorBucketArn") is not None:
-        out["vector_bucket_arn"] = data["vectorBucketArn"]
-    return out

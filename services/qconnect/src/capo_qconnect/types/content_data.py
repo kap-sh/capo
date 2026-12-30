@@ -59,43 +59,6 @@ class ContentData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentData) -> dict:
-    out: dict = {}
-    out["contentArn"] = value["content_arn"]
-    out["contentId"] = value["content_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["name"] = value["name"]
-    out["revisionId"] = value["revision_id"]
-    out["title"] = value["title"]
-    out["contentType"] = value["content_type"]
-    out["status"] = value["status"]
-    import capo_qconnect.types.content_metadata
-
-    out["metadata"] = capo_qconnect.types.content_metadata.serialize_json(
-        value["metadata"]
-    )
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    if "link_out_uri" in value:
-        out["linkOutUri"] = value["link_out_uri"]
-    out["url"] = value["url"]
-    out["urlExpiry"] = value["url_expiry"].timestamp()
-    if "last_modified_time" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["lastModifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["lastModifiedRegion"] = value["last_modified_region"]
-    if "file_hash" in value:
-        out["fileHash"] = value["file_hash"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContentData:
     out: ContentData = {}  # type: ignore[typeddict-item]
     if data.get("contentArn") is not None:

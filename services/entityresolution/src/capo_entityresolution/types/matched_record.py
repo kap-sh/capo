@@ -16,13 +16,6 @@ class MatchedRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchedRecord) -> dict:
-    out: dict = {}
-    out["inputSourceARN"] = value["input_source_arn"]
-    out["recordId"] = value["record_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MatchedRecord:
     out: MatchedRecord = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceARN") is not None:

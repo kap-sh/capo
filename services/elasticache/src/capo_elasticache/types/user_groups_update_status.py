@@ -22,26 +22,6 @@ class UserGroupsUpdateStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UserGroupsUpdateStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "user_group_ids_to_add" in value:
-        import capo_elasticache.types.user_group_id_list
-
-        capo_elasticache.types.user_group_id_list.serialize_query(
-            value["user_group_ids_to_add"], pairs, f"{key_prefix}UserGroupIdsToAdd"
-        )
-    if "user_group_ids_to_remove" in value:
-        import capo_elasticache.types.user_group_id_list
-
-        capo_elasticache.types.user_group_id_list.serialize_query(
-            value["user_group_ids_to_remove"],
-            pairs,
-            f"{key_prefix}UserGroupIdsToRemove",
-        )
-
-
 def deserialize_query(el: Element) -> UserGroupsUpdateStatus:
     out: UserGroupsUpdateStatus = {}  # type: ignore[typeddict-item]
     child_user_group_ids_to_add = el.find("UserGroupIdsToAdd")

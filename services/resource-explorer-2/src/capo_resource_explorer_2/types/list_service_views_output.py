@@ -18,21 +18,6 @@ class ListServiceViewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceViewsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "service_views" in value:
-        import capo_resource_explorer_2.types.service_view_arn_list
-
-        out["ServiceViews"] = (
-            capo_resource_explorer_2.types.service_view_arn_list.serialize_json(
-                value["service_views"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListServiceViewsOutput:
     out: ListServiceViewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

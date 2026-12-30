@@ -11,19 +11,6 @@ NotifyRecommendationsReceivedErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyRecommendationsReceivedErrorList) -> list:
-    import capo_qconnect.types.notify_recommendations_received_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_qconnect.types.notify_recommendations_received_error.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> NotifyRecommendationsReceivedErrorList:
     import capo_qconnect.types.notify_recommendations_received_error
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum
     import capo_elastic_load_balancing_v2.types.load_balancer_arn
@@ -48,31 +46,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic",
         )
-
-
-def deserialize_query(el: Element) -> SetSecurityGroupsInput:
-    out: SetSecurityGroupsInput = {}  # type: ignore[typeddict-item]
-    child_load_balancer_arn = el.find("LoadBalancerArn")
-    if child_load_balancer_arn is not None:
-        out["load_balancer_arn"] = str(child_load_balancer_arn.text or "")
-    child_security_groups = el.find("SecurityGroups")
-    if child_security_groups is not None:
-        import capo_elastic_load_balancing_v2.types.security_groups
-
-        out["security_groups"] = (
-            capo_elastic_load_balancing_v2.types.security_groups.deserialize_query(
-                child_security_groups
-            )
-        )
-    child_enforce_security_group_inbound_rules_on_private_link_traffic = el.find(
-        "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic"
-    )
-    if child_enforce_security_group_inbound_rules_on_private_link_traffic is not None:
-        import capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum
-
-        out["enforce_security_group_inbound_rules_on_private_link_traffic"] = (
-            capo_elastic_load_balancing_v2.types.enforce_security_group_inbound_rules_on_private_link_traffic_enum.deserialize_query(
-                child_enforce_security_group_inbound_rules_on_private_link_traffic
-            )
-        )
-    return out

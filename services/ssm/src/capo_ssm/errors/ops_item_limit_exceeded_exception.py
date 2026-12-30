@@ -23,24 +23,6 @@ class OpsItemLimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsItemLimitExceededException_) -> dict:
-    out: dict = {}
-    if "resource_types" in value:
-        import capo_ssm.types.ops_item_parameter_names_list
-
-        out["ResourceTypes"] = (
-            capo_ssm.types.ops_item_parameter_names_list.serialize_aws_json_1_1(
-                value["resource_types"]
-            )
-        )
-    out["Limit"] = value.get("limit", 0)
-    if "limit_type" in value:
-        out["LimitType"] = value["limit_type"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpsItemLimitExceededException_:
     out: OpsItemLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceTypes") is not None:

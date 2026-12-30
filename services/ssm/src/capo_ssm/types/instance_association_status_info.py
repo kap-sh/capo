@@ -52,45 +52,6 @@ class InstanceAssociationStatusInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceAssociationStatusInfo) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "document_version" in value:
-        out["DocumentVersion"] = value["document_version"]
-    if "association_version" in value:
-        out["AssociationVersion"] = value["association_version"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "execution_date" in value:
-        import capo_ssm.types.date_time
-
-        out["ExecutionDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["execution_date"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "detailed_status" in value:
-        out["DetailedStatus"] = value["detailed_status"]
-    if "execution_summary" in value:
-        out["ExecutionSummary"] = value["execution_summary"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "output_url" in value:
-        import capo_ssm.types.instance_association_output_url
-
-        out["OutputUrl"] = (
-            capo_ssm.types.instance_association_output_url.serialize_aws_json_1_1(
-                value["output_url"]
-            )
-        )
-    if "association_name" in value:
-        out["AssociationName"] = value["association_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceAssociationStatusInfo:
     out: InstanceAssociationStatusInfo = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:

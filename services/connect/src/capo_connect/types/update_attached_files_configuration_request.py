@@ -40,34 +40,3 @@ def serialize_json(value: UpdateAttachedFilesConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAttachedFilesConfigurationRequest:
-    out: UpdateAttachedFilesConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("AttachmentScope") is not None:
-        import capo_connect.types.attachment_scope
-
-        out["attachment_scope"] = capo_connect.types.attachment_scope.deserialize_json(
-            data["AttachmentScope"]
-        )
-    else:
-        import typing
-
-        out["attachment_scope"] = typing.cast(
-            "capo_connect.types.attachment_scope.AttachmentScope", ""
-        )
-    if data.get("MaximumSizeLimitInBytes") is not None:
-        out["maximum_size_limit_in_bytes"] = data["MaximumSizeLimitInBytes"]
-    if data.get("ExtensionConfiguration") is not None:
-        import capo_connect.types.extension_configuration
-
-        out["extension_configuration"] = (
-            capo_connect.types.extension_configuration.deserialize_json(
-                data["ExtensionConfiguration"]
-            )
-        )
-    return out

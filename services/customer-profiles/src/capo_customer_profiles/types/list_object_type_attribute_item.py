@@ -17,17 +17,6 @@ class ListObjectTypeAttributeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListObjectTypeAttributeItem) -> dict:
-    out: dict = {}
-    out["AttributeName"] = value["attribute_name"]
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListObjectTypeAttributeItem:
     out: ListObjectTypeAttributeItem = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:

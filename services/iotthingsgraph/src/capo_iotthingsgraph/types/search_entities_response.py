@@ -19,21 +19,6 @@ class SearchEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchEntitiesResponse) -> dict:
-    out: dict = {}
-    if "descriptions" in value:
-        import capo_iotthingsgraph.types.entity_descriptions
-
-        out["descriptions"] = (
-            capo_iotthingsgraph.types.entity_descriptions.serialize_aws_json_1_1(
-                value["descriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchEntitiesResponse:
     out: SearchEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("descriptions") is not None:

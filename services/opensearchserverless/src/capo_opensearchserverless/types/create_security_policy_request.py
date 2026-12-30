@@ -40,24 +40,3 @@ def serialize_aws_json_1_0(value: CreateSecurityPolicyRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateSecurityPolicyRequest:
-    out: CreateSecurityPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("policy") is not None:
-        out["policy"] = data["policy"]
-    else:
-        out["policy"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

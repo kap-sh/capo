@@ -22,16 +22,3 @@ def serialize_json(value: ProvisionedCapacityUpdate) -> dict:
     out["mcuCount"] = value.get("mcu_count", 0)
     out["workerCount"] = value.get("worker_count", 0)
     return out
-
-
-def deserialize_json(data: dict) -> ProvisionedCapacityUpdate:
-    out: ProvisionedCapacityUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("mcuCount") is not None:
-        out["mcu_count"] = data["mcuCount"]
-    else:
-        out["mcu_count"] = 0
-    if data.get("workerCount") is not None:
-        out["worker_count"] = data["workerCount"]
-    else:
-        out["worker_count"] = 0
-    return out

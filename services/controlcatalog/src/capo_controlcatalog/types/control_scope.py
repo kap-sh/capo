@@ -9,9 +9,5 @@ ControlScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlScope) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ControlScope:
     return cast(ControlScope, data)

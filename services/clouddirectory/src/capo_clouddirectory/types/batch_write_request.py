@@ -29,18 +29,3 @@ def serialize_json(value: BatchWriteRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchWriteRequest:
-    out: BatchWriteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Operations") is not None:
-        import capo_clouddirectory.types.batch_write_operation_list
-
-        out["operations"] = (
-            capo_clouddirectory.types.batch_write_operation_list.deserialize_json(
-                data["Operations"]
-            )
-        )
-    else:
-        out["operations"] = []
-    return out

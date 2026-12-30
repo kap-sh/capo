@@ -46,20 +46,3 @@ def serialize_json(value: EdgeMetric) -> dict:
             value["timestamp"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EdgeMetric:
-    out: EdgeMetric = {}  # type: ignore[typeddict-item]
-    if data.get("Dimension") is not None:
-        out["dimension"] = data["Dimension"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Value") is not None:
-        out["value"] = float(data["Value"])
-    if data.get("Timestamp") is not None:
-        import capo_sagemaker_edge.types.timestamp
-
-        out["timestamp"] = capo_sagemaker_edge.types.timestamp.deserialize_json(
-            data["Timestamp"]
-        )
-    return out

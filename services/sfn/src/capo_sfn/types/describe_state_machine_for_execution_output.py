@@ -53,58 +53,6 @@ class DescribeStateMachineForExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeStateMachineForExecutionOutput) -> dict:
-    out: dict = {}
-    out["stateMachineArn"] = value["state_machine_arn"]
-    out["name"] = value["name"]
-    out["definition"] = value["definition"]
-    out["roleArn"] = value["role_arn"]
-    import capo_sfn.types.timestamp
-
-    out["updateDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["update_date"]
-    )
-    if "logging_configuration" in value:
-        import capo_sfn.types.logging_configuration
-
-        out["loggingConfiguration"] = (
-            capo_sfn.types.logging_configuration.serialize_aws_json_1_0(
-                value["logging_configuration"]
-            )
-        )
-    if "tracing_configuration" in value:
-        import capo_sfn.types.tracing_configuration
-
-        out["tracingConfiguration"] = (
-            capo_sfn.types.tracing_configuration.serialize_aws_json_1_0(
-                value["tracing_configuration"]
-            )
-        )
-    if "map_run_arn" in value:
-        out["mapRunArn"] = value["map_run_arn"]
-    if "label" in value:
-        out["label"] = value["label"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "encryption_configuration" in value:
-        import capo_sfn.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_sfn.types.encryption_configuration.serialize_aws_json_1_0(
-                value["encryption_configuration"]
-            )
-        )
-    if "variable_references" in value:
-        import capo_sfn.types.variable_references
-
-        out["variableReferences"] = (
-            capo_sfn.types.variable_references.serialize_aws_json_1_0(
-                value["variable_references"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineForExecutionOutput:
     out: DescribeStateMachineForExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineArn") is not None:

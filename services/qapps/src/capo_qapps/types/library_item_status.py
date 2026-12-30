@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.qapps#LibraryItemStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 LibraryItemStatus: TypeAlias = Literal[
     "PUBLISHED",
@@ -11,7 +11,3 @@ LibraryItemStatus: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: LibraryItemStatus) -> str:
     return value
-
-
-def deserialize_json(data: str) -> LibraryItemStatus:
-    return cast(LibraryItemStatus, data)

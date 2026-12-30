@@ -34,24 +34,3 @@ def serialize_json(value: CreateEnrichmentJobRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateEnrichmentJobRequest:
-    out: CreateEnrichmentJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("jobConfiguration") is not None:
-        import capo_iotsitewise.types.enrichment_job_configuration
-
-        out["job_configuration"] = (
-            capo_iotsitewise.types.enrichment_job_configuration.deserialize_json(
-                data["jobConfiguration"]
-            )
-        )
-    else:
-        out["job_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

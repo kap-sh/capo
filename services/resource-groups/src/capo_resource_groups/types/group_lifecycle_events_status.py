@@ -11,9 +11,5 @@ GroupLifecycleEventsStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupLifecycleEventsStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GroupLifecycleEventsStatus:
     return cast(GroupLifecycleEventsStatus, data)

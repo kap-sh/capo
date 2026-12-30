@@ -11,15 +11,6 @@ __listOfBridgeSource: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfBridgeSource) -> list:
-    import capo_mediaconnect.types.bridge_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediaconnect.types.bridge_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfBridgeSource:
     import capo_mediaconnect.types.bridge_source
 

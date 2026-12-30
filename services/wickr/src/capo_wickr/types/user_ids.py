@@ -11,7 +11,3 @@ UserIds: TypeAlias = list["capo_wickr.types.user_id.UserId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: UserIds) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> UserIds:
-    return [item for item in data if item is not None]

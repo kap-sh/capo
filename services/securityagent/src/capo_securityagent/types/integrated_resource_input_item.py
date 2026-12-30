@@ -35,24 +35,3 @@ def serialize_json(value: IntegratedResourceInputItem) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> IntegratedResourceInputItem:
-    out: IntegratedResourceInputItem = {}  # type: ignore[typeddict-item]
-    if data.get("resource") is not None:
-        import capo_securityagent.types.integrated_resource
-
-        out["resource"] = capo_securityagent.types.integrated_resource.deserialize_json(
-            data["resource"]
-        )
-    else:
-        out["resource"] = {"$unknown": {"name": ""}}
-    if data.get("capabilities") is not None:
-        import capo_securityagent.types.provider_resource_capabilities
-
-        out["capabilities"] = (
-            capo_securityagent.types.provider_resource_capabilities.deserialize_json(
-                data["capabilities"]
-            )
-        )
-    return out

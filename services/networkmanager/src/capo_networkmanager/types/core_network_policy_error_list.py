@@ -11,17 +11,6 @@ CoreNetworkPolicyErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkPolicyErrorList) -> list:
-    import capo_networkmanager.types.core_network_policy_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_networkmanager.types.core_network_policy_error.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CoreNetworkPolicyErrorList:
     import capo_networkmanager.types.core_network_policy_error
 

@@ -45,52 +45,6 @@ class CustomerAccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerAccountSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    out["Catalog"] = value["catalog"]
-    import capo_partnercentral_selling.types.enrichment_status
-
-    out["EnrichmentStatus"] = (
-        capo_partnercentral_selling.types.enrichment_status.serialize_aws_json_1_0(
-            value["enrichment_status"]
-        )
-    )
-    if "partner_account_identifier" in value:
-        out["PartnerAccountIdentifier"] = value["partner_account_identifier"]
-    import capo_partnercentral_selling.types.date_time
-
-    out["CreatedDate"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    import capo_partnercentral_selling.types.date_time
-
-    out["LastModifiedDate"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-            value["last_modified_date"]
-        )
-    )
-    import capo_partnercentral_selling.types.customer_account_details_summary
-
-    out["CustomerAccount"] = (
-        capo_partnercentral_selling.types.customer_account_details_summary.serialize_aws_json_1_0(
-            value["customer_account"]
-        )
-    )
-    if "aws_enrichment" in value:
-        import capo_partnercentral_selling.types.aws_enrichment_summary
-
-        out["AwsEnrichment"] = (
-            capo_partnercentral_selling.types.aws_enrichment_summary.serialize_aws_json_1_0(
-                value["aws_enrichment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CustomerAccountSummary:
     out: CustomerAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

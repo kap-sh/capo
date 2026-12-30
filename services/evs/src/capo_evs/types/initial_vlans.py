@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_evs.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_evs.types.initial_vlan_info
     import capo_evs.types.network_acl_id
@@ -92,103 +90,4 @@ def serialize_aws_json_1_0(value: InitialVlans) -> dict:
     out["isHcxPublic"] = value.get("is_hcx_public", False)
     if "hcx_network_acl_id" in value:
         out["hcxNetworkAclId"] = value["hcx_network_acl_id"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> InitialVlans:
-    out: InitialVlans = {}  # type: ignore[typeddict-item]
-    if data.get("vmkManagement") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["vmk_management"] = (
-            capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-                data["vmkManagement"]
-            )
-        )
-    else:
-        raise DeserializationError("InitialVlans.vmk_management required")
-    if data.get("vmManagement") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["vm_management"] = (
-            capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-                data["vmManagement"]
-            )
-        )
-    else:
-        raise DeserializationError("InitialVlans.vm_management required")
-    if data.get("vMotion") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["v_motion"] = capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-            data["vMotion"]
-        )
-    else:
-        raise DeserializationError("InitialVlans.v_motion required")
-    if data.get("vSan") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["v_san"] = capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-            data["vSan"]
-        )
-    else:
-        raise DeserializationError("InitialVlans.v_san required")
-    if data.get("vTep") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["v_tep"] = capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-            data["vTep"]
-        )
-    else:
-        raise DeserializationError("InitialVlans.v_tep required")
-    if data.get("edgeVTep") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["edge_v_tep"] = capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-            data["edgeVTep"]
-        )
-    else:
-        raise DeserializationError("InitialVlans.edge_v_tep required")
-    if data.get("nsxUplink") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["nsx_uplink"] = capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-            data["nsxUplink"]
-        )
-    else:
-        raise DeserializationError("InitialVlans.nsx_uplink required")
-    if data.get("hcx") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["hcx"] = capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-            data["hcx"]
-        )
-    else:
-        raise DeserializationError("InitialVlans.hcx required")
-    if data.get("expansionVlan1") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["expansion_vlan1"] = (
-            capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-                data["expansionVlan1"]
-            )
-        )
-    else:
-        raise DeserializationError("InitialVlans.expansion_vlan1 required")
-    if data.get("expansionVlan2") is not None:
-        import capo_evs.types.initial_vlan_info
-
-        out["expansion_vlan2"] = (
-            capo_evs.types.initial_vlan_info.deserialize_aws_json_1_0(
-                data["expansionVlan2"]
-            )
-        )
-    else:
-        raise DeserializationError("InitialVlans.expansion_vlan2 required")
-    if data.get("isHcxPublic") is not None:
-        out["is_hcx_public"] = data["isHcxPublic"]
-    else:
-        out["is_hcx_public"] = False
-    if data.get("hcxNetworkAclId") is not None:
-        out["hcx_network_acl_id"] = data["hcxNetworkAclId"]
     return out

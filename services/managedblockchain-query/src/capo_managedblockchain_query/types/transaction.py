@@ -53,51 +53,6 @@ Transaction = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Transaction) -> dict:
-    out: dict = {}
-    out["network"] = value["network"]
-    if "block_hash" in value:
-        out["blockHash"] = value["block_hash"]
-    out["transactionHash"] = value["transaction_hash"]
-    if "block_number" in value:
-        out["blockNumber"] = value["block_number"]
-    import capo_managedblockchain_query.types._prelude.timestamp
-
-    out["transactionTimestamp"] = (
-        capo_managedblockchain_query.types._prelude.timestamp.serialize_json(
-            value["transaction_timestamp"]
-        )
-    )
-    out["transactionIndex"] = value["transaction_index"]
-    out["numberOfTransactions"] = value["number_of_transactions"]
-    out["to"] = value["to"]
-    if "from" in value:
-        out["from"] = value["from"]
-    if "contract_address" in value:
-        out["contractAddress"] = value["contract_address"]
-    if "gas_used" in value:
-        out["gasUsed"] = value["gas_used"]
-    if "cumulative_gas_used" in value:
-        out["cumulativeGasUsed"] = value["cumulative_gas_used"]
-    if "effective_gas_price" in value:
-        out["effectiveGasPrice"] = value["effective_gas_price"]
-    if "signature_v" in value:
-        out["signatureV"] = value["signature_v"]
-    if "signature_r" in value:
-        out["signatureR"] = value["signature_r"]
-    if "signature_s" in value:
-        out["signatureS"] = value["signature_s"]
-    if "transaction_fee" in value:
-        out["transactionFee"] = value["transaction_fee"]
-    if "transaction_id" in value:
-        out["transactionId"] = value["transaction_id"]
-    if "confirmation_status" in value:
-        out["confirmationStatus"] = value["confirmation_status"]
-    if "execution_status" in value:
-        out["executionStatus"] = value["execution_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> Transaction:
     out: Transaction = {}  # type: ignore[typeddict-item]
     if data.get("network") is not None:

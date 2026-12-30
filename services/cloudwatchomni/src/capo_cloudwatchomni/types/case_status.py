@@ -15,9 +15,5 @@ CaseStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CaseStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> CaseStatus:
     return cast(CaseStatus, data)

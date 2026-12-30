@@ -16,18 +16,6 @@ class EnableAddressTransferResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EnableAddressTransferResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "address_transfer" in value:
-        import capo_ec2.types.address_transfer
-
-        capo_ec2.types.address_transfer.serialize_ec2_query(
-            value["address_transfer"], pairs, f"{key_prefix}AddressTransfer"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> EnableAddressTransferResult:
     out: EnableAddressTransferResult = {}  # type: ignore[typeddict-item]
     child_address_transfer = el.find("addressTransfer")

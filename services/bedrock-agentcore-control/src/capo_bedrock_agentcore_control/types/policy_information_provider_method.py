@@ -21,32 +21,6 @@ class PolicyInformationProviderMethod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyInformationProviderMethod) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type
-
-    out["inputType"] = (
-        capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type.serialize_json(
-            value["input_type"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_types
-
-    out["argumentTypes"] = (
-        capo_bedrock_agentcore_control.types.policy_information_provider_parameter_types.serialize_json(
-            value["argument_types"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type
-
-    out["outputType"] = (
-        capo_bedrock_agentcore_control.types.policy_information_provider_parameter_type.serialize_json(
-            value["output_type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyInformationProviderMethod:
     out: PolicyInformationProviderMethod = {}  # type: ignore[typeddict-item]
     if data.get("inputType") is not None:

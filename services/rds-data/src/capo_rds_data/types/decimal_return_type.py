@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.rdsdata#DecimalReturnType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DecimalReturnType: TypeAlias = Literal[
     "STRING",
@@ -11,7 +11,3 @@ DecimalReturnType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DecimalReturnType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DecimalReturnType:
-    return cast(DecimalReturnType, data)

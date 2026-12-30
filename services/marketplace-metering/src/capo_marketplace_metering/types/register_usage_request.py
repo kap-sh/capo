@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: RegisterUsageRequest) -> dict:
     if "nonce" in value:
         out["Nonce"] = value["nonce"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegisterUsageRequest:
-    out: RegisterUsageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProductCode") is not None:
-        out["product_code"] = data["ProductCode"]
-    else:
-        out["product_code"] = ""
-    if data.get("PublicKeyVersion") is not None:
-        out["public_key_version"] = data["PublicKeyVersion"]
-    else:
-        out["public_key_version"] = 0
-    if data.get("Nonce") is not None:
-        out["nonce"] = data["Nonce"]
-    return out

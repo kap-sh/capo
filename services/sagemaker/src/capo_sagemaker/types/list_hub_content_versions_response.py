@@ -19,21 +19,6 @@ class ListHubContentVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListHubContentVersionsResponse) -> dict:
-    out: dict = {}
-    if "hub_content_summaries" in value:
-        import capo_sagemaker.types.hub_content_info_list
-
-        out["HubContentSummaries"] = (
-            capo_sagemaker.types.hub_content_info_list.serialize_aws_json_1_1(
-                value["hub_content_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListHubContentVersionsResponse:
     out: ListHubContentVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubContentSummaries") is not None:

@@ -49,35 +49,3 @@ def serialize_json(value: CoinbaseCdpTokenRequestInput) -> dict:
     if "request_body" in value:
         out["requestBody"] = value["request_body"]
     return out
-
-
-def deserialize_json(data: dict) -> CoinbaseCdpTokenRequestInput:
-    out: CoinbaseCdpTokenRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("requestMethod") is not None:
-        import capo_bedrock_agentcore.types.payment_http_method_type
-
-        out["request_method"] = (
-            capo_bedrock_agentcore.types.payment_http_method_type.deserialize_json(
-                data["requestMethod"]
-            )
-        )
-    else:
-        import typing
-
-        out["request_method"] = typing.cast(
-            "capo_bedrock_agentcore.types.payment_http_method_type.PaymentHttpMethodType",
-            "",
-        )
-    if data.get("requestHost") is not None:
-        out["request_host"] = data["requestHost"]
-    if data.get("requestPath") is not None:
-        out["request_path"] = data["requestPath"]
-    else:
-        out["request_path"] = ""
-    if data.get("includeWalletAuthToken") is not None:
-        out["include_wallet_auth_token"] = data["includeWalletAuthToken"]
-    else:
-        out["include_wallet_auth_token"] = False
-    if data.get("requestBody") is not None:
-        out["request_body"] = data["requestBody"]
-    return out

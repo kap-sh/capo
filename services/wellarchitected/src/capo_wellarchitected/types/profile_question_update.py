@@ -31,18 +31,3 @@ def serialize_json(value: ProfileQuestionUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ProfileQuestionUpdate:
-    out: ProfileQuestionUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("QuestionId") is not None:
-        out["question_id"] = data["QuestionId"]
-    if data.get("SelectedChoiceIds") is not None:
-        import capo_wellarchitected.types.selected_profile_choice_ids
-
-        out["selected_choice_ids"] = (
-            capo_wellarchitected.types.selected_profile_choice_ids.deserialize_json(
-                data["SelectedChoiceIds"]
-            )
-        )
-    return out

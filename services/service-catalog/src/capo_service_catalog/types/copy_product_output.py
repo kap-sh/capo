@@ -14,13 +14,6 @@ class CopyProductOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyProductOutput) -> dict:
-    out: dict = {}
-    if "copy_product_token" in value:
-        out["CopyProductToken"] = value["copy_product_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CopyProductOutput:
     out: CopyProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("CopyProductToken") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CopyProductOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CopyProductOutput) -> dict:
-    out: dict = {}
-    if "copy_product_token" in value:
-        out["CopyProductToken"] = value["copy_product_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CopyProductOutput:
     out: CopyProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("CopyProductToken") is not None:

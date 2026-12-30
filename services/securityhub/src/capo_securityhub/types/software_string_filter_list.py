@@ -18,14 +18,3 @@ def serialize_json(value: SoftwareStringFilterList) -> list:
     for item in value:
         out.append(capo_securityhub.types.software_string_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SoftwareStringFilterList:
-    import capo_securityhub.types.software_string_filter
-
-    out: SoftwareStringFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_securityhub.types.software_string_filter.deserialize_json(item))
-    return out

@@ -30,28 +30,3 @@ def serialize_json(value: Filter) -> dict:
         value["operator"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("Operator") is not None:
-        import capo_ssm_sap.types.filter_operator
-
-        out["operator"] = capo_ssm_sap.types.filter_operator.deserialize_json(
-            data["Operator"]
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_ssm_sap.types.filter_operator.FilterOperator", ""
-        )
-    return out

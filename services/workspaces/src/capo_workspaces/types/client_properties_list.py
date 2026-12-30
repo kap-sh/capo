@@ -11,17 +11,6 @@ ClientPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientPropertiesList) -> list:
-    import capo_workspaces.types.client_properties_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces.types.client_properties_result.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ClientPropertiesList:
     import capo_workspaces.types.client_properties_result
 
@@ -38,15 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> ClientPropertiesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClientPropertiesList) -> list:
-    import capo_workspaces.types.client_properties_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.client_properties_result.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ClientPropertiesList:
     import capo_workspaces.types.client_properties_result
 

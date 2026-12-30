@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ipam_policy_allocation_rule_list_request
@@ -56,35 +54,3 @@ def serialize_ec2_query(
         capo_ec2.types.ipam_policy_allocation_rule_list_request.serialize_ec2_query(
             value["allocation_rules"], pairs, f"{key_prefix}AllocationRule"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyIpamPolicyAllocationRulesRequest:
-    out: ModifyIpamPolicyAllocationRulesRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_policy_id = el.find("IpamPolicyId")
-    if child_ipam_policy_id is not None:
-        out["ipam_policy_id"] = str(child_ipam_policy_id.text or "")
-    child_locale = el.find("Locale")
-    if child_locale is not None:
-        out["locale"] = str(child_locale.text or "")
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        import capo_ec2.types.ipam_policy_resource_type
-
-        out["resource_type"] = (
-            capo_ec2.types.ipam_policy_resource_type.deserialize_ec2_query(
-                child_resource_type
-            )
-        )
-    child_allocation_rules = el.find("AllocationRule")
-    if child_allocation_rules is not None:
-        import capo_ec2.types.ipam_policy_allocation_rule_list_request
-
-        out["allocation_rules"] = (
-            capo_ec2.types.ipam_policy_allocation_rule_list_request.deserialize_ec2_query(
-                child_allocation_rules
-            )
-        )
-    return out

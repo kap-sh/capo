@@ -19,23 +19,6 @@ class ListAssociatedApprovalRuleTemplatesForRepositoryOutput(TypedDict, closed=T
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListAssociatedApprovalRuleTemplatesForRepositoryOutput,
-) -> dict:
-    out: dict = {}
-    if "approval_rule_template_names" in value:
-        import capo_codecommit.types.approval_rule_template_name_list
-
-        out["approvalRuleTemplateNames"] = (
-            capo_codecommit.types.approval_rule_template_name_list.serialize_aws_json_1_1(
-                value["approval_rule_template_names"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListAssociatedApprovalRuleTemplatesForRepositoryOutput:

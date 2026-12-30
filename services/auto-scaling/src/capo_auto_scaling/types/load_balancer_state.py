@@ -22,18 +22,6 @@ class LoadBalancerState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LoadBalancerState, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "load_balancer_name" in value:
-        pairs.append(
-            (f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"]))
-        )
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-
-
 def deserialize_query(el: Element) -> LoadBalancerState:
     out: LoadBalancerState = {}  # type: ignore[typeddict-item]
     child_load_balancer_name = el.find("LoadBalancerName")

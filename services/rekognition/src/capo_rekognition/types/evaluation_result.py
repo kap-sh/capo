@@ -17,27 +17,6 @@ class EvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationResult) -> dict:
-    out: dict = {}
-    if "f1_score" in value:
-        out["F1Score"] = (
-            "NaN"
-            if value["f1_score"] != value["f1_score"]
-            else "Infinity"
-            if value["f1_score"] == float("inf")
-            else "-Infinity"
-            if value["f1_score"] == float("-inf")
-            else value["f1_score"]
-        )
-    if "summary" in value:
-        import capo_rekognition.types.summary
-
-        out["Summary"] = capo_rekognition.types.summary.serialize_aws_json_1_1(
-            value["summary"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("F1Score") is not None:

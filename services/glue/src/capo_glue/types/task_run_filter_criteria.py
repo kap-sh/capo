@@ -49,32 +49,3 @@ def serialize_aws_json_1_1(value: TaskRunFilterCriteria) -> dict:
             value["started_after"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TaskRunFilterCriteria:
-    out: TaskRunFilterCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("TaskRunType") is not None:
-        import capo_glue.types.task_type
-
-        out["task_run_type"] = capo_glue.types.task_type.deserialize_aws_json_1_1(
-            data["TaskRunType"]
-        )
-    if data.get("Status") is not None:
-        import capo_glue.types.task_status_type
-
-        out["status"] = capo_glue.types.task_status_type.deserialize_aws_json_1_1(
-            data["Status"]
-        )
-    if data.get("StartedBefore") is not None:
-        import capo_glue.types.timestamp
-
-        out["started_before"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
-            data["StartedBefore"]
-        )
-    if data.get("StartedAfter") is not None:
-        import capo_glue.types.timestamp
-
-        out["started_after"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
-            data["StartedAfter"]
-        )
-    return out

@@ -16,19 +16,6 @@ class DescribeIdentityProviderConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeIdentityProviderConfigResponse) -> dict:
-    out: dict = {}
-    if "identity_provider_config" in value:
-        import capo_eks.types.identity_provider_config_response
-
-        out["identityProviderConfig"] = (
-            capo_eks.types.identity_provider_config_response.serialize_json(
-                value["identity_provider_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeIdentityProviderConfigResponse:
     out: DescribeIdentityProviderConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderConfig") is not None:

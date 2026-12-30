@@ -23,24 +23,6 @@ class Stages(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Stages, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "role_provisioning" in value:
-        import capo_cloudformation.types.role_provisioning
-
-        capo_cloudformation.types.role_provisioning.serialize_query(
-            value["role_provisioning"], pairs, f"{key_prefix}RoleProvisioning"
-        )
-    if "stack_instances_deployment" in value:
-        import capo_cloudformation.types.stack_instances_deployment
-
-        capo_cloudformation.types.stack_instances_deployment.serialize_query(
-            value["stack_instances_deployment"],
-            pairs,
-            f"{key_prefix}StackInstancesDeployment",
-        )
-
-
 def deserialize_query(el: Element) -> Stages:
     out: Stages = {}  # type: ignore[typeddict-item]
     child_role_provisioning = el.find("RoleProvisioning")

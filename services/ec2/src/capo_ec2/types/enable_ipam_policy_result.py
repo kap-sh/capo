@@ -16,14 +16,6 @@ class EnableIpamPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EnableIpamPolicyResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_policy_id" in value:
-        pairs.append((f"{key_prefix}IpamPolicyId", str(value["ipam_policy_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> EnableIpamPolicyResult:
     out: EnableIpamPolicyResult = {}  # type: ignore[typeddict-item]
     child_ipam_policy_id = el.find("ipamPolicyId")

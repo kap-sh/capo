@@ -18,17 +18,6 @@ class ArgoCdAwsIdcConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArgoCdAwsIdcConfigResponse) -> dict:
-    out: dict = {}
-    if "idc_instance_arn" in value:
-        out["idcInstanceArn"] = value["idc_instance_arn"]
-    if "idc_region" in value:
-        out["idcRegion"] = value["idc_region"]
-    if "idc_managed_application_arn" in value:
-        out["idcManagedApplicationArn"] = value["idc_managed_application_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ArgoCdAwsIdcConfigResponse:
     out: ArgoCdAwsIdcConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("idcInstanceArn") is not None:

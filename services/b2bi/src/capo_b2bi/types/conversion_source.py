@@ -30,30 +30,3 @@ def serialize_aws_json_1_0(value: ConversionSource) -> dict:
         value["input_file"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ConversionSource:
-    out: ConversionSource = {}  # type: ignore[typeddict-item]
-    if data.get("fileFormat") is not None:
-        import capo_b2bi.types.conversion_source_format
-
-        out["file_format"] = (
-            capo_b2bi.types.conversion_source_format.deserialize_aws_json_1_0(
-                data["fileFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["file_format"] = typing.cast(
-            "capo_b2bi.types.conversion_source_format.ConversionSourceFormat", ""
-        )
-    if data.get("inputFile") is not None:
-        import capo_b2bi.types.input_file_source
-
-        out["input_file"] = capo_b2bi.types.input_file_source.deserialize_aws_json_1_0(
-            data["inputFile"]
-        )
-    else:
-        out["input_file"] = {"$unknown": {"name": ""}}
-    return out

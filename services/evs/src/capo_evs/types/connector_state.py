@@ -14,9 +14,5 @@ ConnectorState: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectorState) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> ConnectorState:
     return cast(ConnectorState, data)

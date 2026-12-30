@@ -29,31 +29,6 @@ class KnowledgeBaseDocumentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseDocumentDetail) -> dict:
-    out: dict = {}
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["dataSourceId"] = value["data_source_id"]
-    import capo_bedrock_agent.types.document_status
-
-    out["status"] = capo_bedrock_agent.types.document_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agent.types.document_identifier
-
-    out["identifier"] = capo_bedrock_agent.types.document_identifier.serialize_json(
-        value["identifier"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "updated_at" in value:
-        import capo_bedrock_agent.types.date_timestamp
-
-        out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KnowledgeBaseDocumentDetail:
     out: KnowledgeBaseDocumentDetail = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

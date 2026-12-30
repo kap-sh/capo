@@ -17,19 +17,6 @@ class GetOpsSummaryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOpsSummaryResult) -> dict:
-    out: dict = {}
-    if "entities" in value:
-        import capo_ssm.types.ops_entity_list
-
-        out["Entities"] = capo_ssm.types.ops_entity_list.serialize_aws_json_1_1(
-            value["entities"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetOpsSummaryResult:
     out: GetOpsSummaryResult = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:

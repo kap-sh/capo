@@ -19,14 +19,6 @@ class IamPrincipalOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IamPrincipalOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    if "resolved_unique_id" in value:
-        out["resolvedUniqueId"] = value["resolved_unique_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IamPrincipalOutput:
     out: IamPrincipalOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

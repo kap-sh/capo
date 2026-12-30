@@ -14,21 +14,6 @@ class TrainingMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainingMetrics) -> dict:
-    out: dict = {}
-    if "training_loss" in value:
-        out["trainingLoss"] = (
-            "NaN"
-            if value["training_loss"] != value["training_loss"]
-            else "Infinity"
-            if value["training_loss"] == float("inf")
-            else "-Infinity"
-            if value["training_loss"] == float("-inf")
-            else value["training_loss"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TrainingMetrics:
     out: TrainingMetrics = {}  # type: ignore[typeddict-item]
     if data.get("trainingLoss") is not None:

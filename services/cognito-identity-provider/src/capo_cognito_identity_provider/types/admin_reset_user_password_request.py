@@ -52,35 +52,6 @@ def serialize_aws_json_1_1(value: AdminResetUserPasswordRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminResetUserPasswordRequest:
-    out: AdminResetUserPasswordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    if data.get("MessageAction") is not None:
-        import capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type
-
-        out["message_action"] = (
-            capo_cognito_identity_provider.types.admin_reset_user_password_message_action_type.deserialize_aws_json_1_1(
-                data["MessageAction"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AdminResetUserPasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

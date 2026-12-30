@@ -41,20 +41,3 @@ def serialize_json(value: SidewalkCreateWirelessDevice) -> dict:
     if "sidewalk_manufacturing_sn" in value:
         out["SidewalkManufacturingSn"] = value["sidewalk_manufacturing_sn"]
     return out
-
-
-def deserialize_json(data: dict) -> SidewalkCreateWirelessDevice:
-    out: SidewalkCreateWirelessDevice = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceProfileId") is not None:
-        out["device_profile_id"] = data["DeviceProfileId"]
-    if data.get("Positioning") is not None:
-        import capo_iot_wireless.types.sidewalk_positioning
-
-        out["positioning"] = (
-            capo_iot_wireless.types.sidewalk_positioning.deserialize_json(
-                data["Positioning"]
-            )
-        )
-    if data.get("SidewalkManufacturingSn") is not None:
-        out["sidewalk_manufacturing_sn"] = data["SidewalkManufacturingSn"]
-    return out

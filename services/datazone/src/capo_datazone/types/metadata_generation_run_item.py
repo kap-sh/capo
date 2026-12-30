@@ -46,50 +46,6 @@ class MetadataGenerationRunItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataGenerationRunItem) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    if "target" in value:
-        import capo_datazone.types.metadata_generation_run_target
-
-        out["target"] = (
-            capo_datazone.types.metadata_generation_run_target.serialize_json(
-                value["target"]
-            )
-        )
-    if "status" in value:
-        import capo_datazone.types.metadata_generation_run_status
-
-        out["status"] = (
-            capo_datazone.types.metadata_generation_run_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "type" in value:
-        import capo_datazone.types.metadata_generation_run_type
-
-        out["type"] = capo_datazone.types.metadata_generation_run_type.serialize_json(
-            value["type"]
-        )
-    if "types" in value:
-        import capo_datazone.types.metadata_generation_run_types
-
-        out["types"] = capo_datazone.types.metadata_generation_run_types.serialize_json(
-            value["types"]
-        )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    out["owningProjectId"] = value["owning_project_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetadataGenerationRunItem:
     out: MetadataGenerationRunItem = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

@@ -40,50 +40,6 @@ class CapacityReservationBillingRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationBillingRequest, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_reservation_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityReservationId",
-                str(value["capacity_reservation_id"]),
-            )
-        )
-    if "requested_by" in value:
-        pairs.append((f"{key_prefix}RequestedBy", str(value["requested_by"])))
-    if "unused_reservation_billing_owner_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}UnusedReservationBillingOwnerId",
-                str(value["unused_reservation_billing_owner_id"]),
-            )
-        )
-    if "last_update_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["last_update_time"], pairs, f"{key_prefix}LastUpdateTime"
-        )
-    if "status" in value:
-        import capo_ec2.types.capacity_reservation_billing_request_status
-
-        capo_ec2.types.capacity_reservation_billing_request_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "status_message" in value:
-        pairs.append((f"{key_prefix}StatusMessage", str(value["status_message"])))
-    if "capacity_reservation_info" in value:
-        import capo_ec2.types.capacity_reservation_info
-
-        capo_ec2.types.capacity_reservation_info.serialize_ec2_query(
-            value["capacity_reservation_info"],
-            pairs,
-            f"{key_prefix}CapacityReservationInfo",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationBillingRequest:
     out: CapacityReservationBillingRequest = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")

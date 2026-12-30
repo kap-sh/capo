@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
 
@@ -27,11 +25,3 @@ def serialize_query(
                 str(value["snapshot_copy_grant_name"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteSnapshotCopyGrantMessage:
-    out: DeleteSnapshotCopyGrantMessage = {}  # type: ignore[typeddict-item]
-    child_snapshot_copy_grant_name = el.find("SnapshotCopyGrantName")
-    if child_snapshot_copy_grant_name is not None:
-        out["snapshot_copy_grant_name"] = str(child_snapshot_copy_grant_name.text or "")
-    return out

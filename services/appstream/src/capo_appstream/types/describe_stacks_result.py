@@ -17,19 +17,6 @@ class DescribeStacksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStacksResult) -> dict:
-    out: dict = {}
-    if "stacks" in value:
-        import capo_appstream.types.stack_list
-
-        out["Stacks"] = capo_appstream.types.stack_list.serialize_aws_json_1_1(
-            value["stacks"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeStacksResult:
     out: DescribeStacksResult = {}  # type: ignore[typeddict-item]
     if data.get("Stacks") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStacksResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeStacksResult) -> dict:
-    out: dict = {}
-    if "stacks" in value:
-        import capo_appstream.types.stack_list
-
-        out["Stacks"] = capo_appstream.types.stack_list.serialize_cbor(value["stacks"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeStacksResult:
     out: DescribeStacksResult = {}  # type: ignore[typeddict-item]
     if data.get("Stacks") is not None:

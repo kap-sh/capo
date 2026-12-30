@@ -14,13 +14,6 @@ class S3OutputUrl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3OutputUrl) -> dict:
-    out: dict = {}
-    if "output_url" in value:
-        out["OutputUrl"] = value["output_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3OutputUrl:
     out: S3OutputUrl = {}  # type: ignore[typeddict-item]
     if data.get("OutputUrl") is not None:

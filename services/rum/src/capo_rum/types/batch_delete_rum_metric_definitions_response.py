@@ -19,26 +19,6 @@ class BatchDeleteRumMetricDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteRumMetricDefinitionsResponse) -> dict:
-    out: dict = {}
-    import capo_rum.types.batch_delete_rum_metric_definitions_errors
-
-    out["Errors"] = (
-        capo_rum.types.batch_delete_rum_metric_definitions_errors.serialize_json(
-            value["errors"]
-        )
-    )
-    if "metric_definition_ids" in value:
-        import capo_rum.types.metric_definition_ids
-
-        out["MetricDefinitionIds"] = (
-            capo_rum.types.metric_definition_ids.serialize_json(
-                value["metric_definition_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteRumMetricDefinitionsResponse:
     out: BatchDeleteRumMetricDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

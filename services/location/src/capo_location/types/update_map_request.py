@@ -44,27 +44,6 @@ def serialize_json(value: UpdateMapRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateMapRequest:
-    out: UpdateMapRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MapName") is not None:
-        out["map_name"] = data["MapName"]
-    else:
-        out["map_name"] = ""
-    if data.get("PricingPlan") is not None:
-        out["pricing_plan"] = data["PricingPlan"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ConfigurationUpdate") is not None:
-        import capo_location.types.map_configuration_update
-
-        out["configuration_update"] = (
-            capo_location.types.map_configuration_update.deserialize_json(
-                data["ConfigurationUpdate"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateMapRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_update" in value:

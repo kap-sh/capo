@@ -17,20 +17,6 @@ class ListEncoderConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEncoderConfigurationsResponse) -> dict:
-    out: dict = {}
-    import capo_ivs_realtime.types.encoder_configuration_summary_list
-
-    out["encoderConfigurations"] = (
-        capo_ivs_realtime.types.encoder_configuration_summary_list.serialize_json(
-            value["encoder_configurations"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEncoderConfigurationsResponse:
     out: ListEncoderConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("encoderConfigurations") is not None:

@@ -30,33 +30,3 @@ def serialize_json(value: BuiltInSlotTypeSortBy) -> dict:
 
     out["order"] = capo_lex_models_v2.types.sort_order.serialize_json(value["order"])
     return out
-
-
-def deserialize_json(data: dict) -> BuiltInSlotTypeSortBy:
-    out: BuiltInSlotTypeSortBy = {}  # type: ignore[typeddict-item]
-    if data.get("attribute") is not None:
-        import capo_lex_models_v2.types.built_in_slot_type_sort_attribute
-
-        out["attribute"] = (
-            capo_lex_models_v2.types.built_in_slot_type_sort_attribute.deserialize_json(
-                data["attribute"]
-            )
-        )
-    else:
-        import typing
-
-        out["attribute"] = typing.cast(
-            "capo_lex_models_v2.types.built_in_slot_type_sort_attribute.BuiltInSlotTypeSortAttribute",
-            "",
-        )
-    if data.get("order") is not None:
-        import capo_lex_models_v2.types.sort_order
-
-        out["order"] = capo_lex_models_v2.types.sort_order.deserialize_json(
-            data["order"]
-        )
-    else:
-        import typing
-
-        out["order"] = typing.cast("capo_lex_models_v2.types.sort_order.SortOrder", "")
-    return out

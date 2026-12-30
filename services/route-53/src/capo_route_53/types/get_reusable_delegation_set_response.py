@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -17,17 +17,6 @@ class GetReusableDelegationSetResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetReusableDelegationSetResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.delegation_set
-
-    capo_route_53.types.delegation_set.serialize_xml(
-        value["delegation_set"], el, "DelegationSet"
-    )
-
-
 def deserialize_xml(el: Element) -> GetReusableDelegationSetResponse:
     out: GetReusableDelegationSetResponse = {}  # type: ignore[typeddict-item]
     child_delegation_set = el.find("DelegationSet")

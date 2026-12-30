@@ -11,19 +11,6 @@ BatchCreateDelegationByAssessmentErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateDelegationByAssessmentErrors) -> list:
-    import capo_auditmanager.types.batch_create_delegation_by_assessment_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_auditmanager.types.batch_create_delegation_by_assessment_error.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchCreateDelegationByAssessmentErrors:
     import capo_auditmanager.types.batch_create_delegation_by_assessment_error
 

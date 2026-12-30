@@ -41,57 +41,6 @@ class ScheduledQueryRunSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduledQueryRunSummary) -> dict:
-    out: dict = {}
-    if "invocation_time" in value:
-        import capo_timestream_query.types.time
-
-        out["InvocationTime"] = capo_timestream_query.types.time.serialize_aws_json_1_0(
-            value["invocation_time"]
-        )
-    if "trigger_time" in value:
-        import capo_timestream_query.types.time
-
-        out["TriggerTime"] = capo_timestream_query.types.time.serialize_aws_json_1_0(
-            value["trigger_time"]
-        )
-    if "run_status" in value:
-        import capo_timestream_query.types.scheduled_query_run_status
-
-        out["RunStatus"] = (
-            capo_timestream_query.types.scheduled_query_run_status.serialize_aws_json_1_0(
-                value["run_status"]
-            )
-        )
-    if "execution_stats" in value:
-        import capo_timestream_query.types.execution_stats
-
-        out["ExecutionStats"] = (
-            capo_timestream_query.types.execution_stats.serialize_aws_json_1_0(
-                value["execution_stats"]
-            )
-        )
-    if "query_insights_response" in value:
-        import capo_timestream_query.types.scheduled_query_insights_response
-
-        out["QueryInsightsResponse"] = (
-            capo_timestream_query.types.scheduled_query_insights_response.serialize_aws_json_1_0(
-                value["query_insights_response"]
-            )
-        )
-    if "error_report_location" in value:
-        import capo_timestream_query.types.error_report_location
-
-        out["ErrorReportLocation"] = (
-            capo_timestream_query.types.error_report_location.serialize_aws_json_1_0(
-                value["error_report_location"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryRunSummary:
     out: ScheduledQueryRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("InvocationTime") is not None:

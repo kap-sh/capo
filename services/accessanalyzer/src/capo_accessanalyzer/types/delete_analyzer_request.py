@@ -19,14 +19,3 @@ class DeleteAnalyzerRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAnalyzerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAnalyzerRequest:
-    out: DeleteAnalyzerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerName") is not None:
-        out["analyzer_name"] = data["analyzerName"]
-    else:
-        out["analyzer_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

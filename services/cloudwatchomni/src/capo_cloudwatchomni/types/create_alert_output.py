@@ -19,16 +19,6 @@ class CreateAlertOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAlertOutput) -> dict:
-    out: dict = {}
-    if "alert_arn" in value:
-        out["alertArn"] = value["alert_arn"]
-    import capo_cloudwatchomni.types.alert
-
-    out["alert"] = capo_cloudwatchomni.types.alert.serialize_cbor(value["alert"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateAlertOutput:
     out: CreateAlertOutput = {}  # type: ignore[typeddict-item]
     if data.get("alertArn") is not None:

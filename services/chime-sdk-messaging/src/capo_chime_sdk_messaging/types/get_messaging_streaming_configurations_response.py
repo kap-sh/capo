@@ -16,19 +16,6 @@ class GetMessagingStreamingConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMessagingStreamingConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "streaming_configurations" in value:
-        import capo_chime_sdk_messaging.types.streaming_configuration_list
-
-        out["StreamingConfigurations"] = (
-            capo_chime_sdk_messaging.types.streaming_configuration_list.serialize_json(
-                value["streaming_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMessagingStreamingConfigurationsResponse:
     out: GetMessagingStreamingConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("StreamingConfigurations") is not None:

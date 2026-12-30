@@ -17,19 +17,6 @@ class ListUltraServersByReservedCapacityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUltraServersByReservedCapacityResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "ultra_servers" in value:
-        import capo_sagemaker.types.ultra_servers
-
-        out["UltraServers"] = capo_sagemaker.types.ultra_servers.serialize_aws_json_1_1(
-            value["ultra_servers"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListUltraServersByReservedCapacityResponse:
     out: ListUltraServersByReservedCapacityResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

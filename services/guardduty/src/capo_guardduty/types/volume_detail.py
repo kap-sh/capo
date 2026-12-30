@@ -27,25 +27,6 @@ class VolumeDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VolumeDetail) -> dict:
-    out: dict = {}
-    if "volume_arn" in value:
-        out["volumeArn"] = value["volume_arn"]
-    if "volume_type" in value:
-        out["volumeType"] = value["volume_type"]
-    if "device_name" in value:
-        out["deviceName"] = value["device_name"]
-    if "volume_size_in_gb" in value:
-        out["volumeSizeInGB"] = value["volume_size_in_gb"]
-    if "encryption_type" in value:
-        out["encryptionType"] = value["encryption_type"]
-    if "snapshot_arn" in value:
-        out["snapshotArn"] = value["snapshot_arn"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> VolumeDetail:
     out: VolumeDetail = {}  # type: ignore[typeddict-item]
     if data.get("volumeArn") is not None:

@@ -31,26 +31,3 @@ class ListDataSourceRunsInput(TypedDict, closed=True):
 def serialize_json(value: ListDataSourceRunsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDataSourceRunsInput:
-    out: ListDataSourceRunsInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("dataSourceIdentifier") is not None:
-        out["data_source_identifier"] = data["dataSourceIdentifier"]
-    else:
-        out["data_source_identifier"] = ""
-    if data.get("status") is not None:
-        import capo_datazone.types.data_source_run_status
-
-        out["status"] = capo_datazone.types.data_source_run_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

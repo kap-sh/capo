@@ -16,19 +16,6 @@ class CreatePlatformApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreatePlatformApplicationResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "platform_application_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PlatformApplicationArn",
-                str(value["platform_application_arn"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> CreatePlatformApplicationResponse:
     out: CreatePlatformApplicationResponse = {}  # type: ignore[typeddict-item]
     child_platform_application_arn = el.find("PlatformApplicationArn")

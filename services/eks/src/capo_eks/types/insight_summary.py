@@ -31,41 +31,6 @@ class InsightSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "category" in value:
-        import capo_eks.types.category
-
-        out["category"] = capo_eks.types.category.serialize_json(value["category"])
-    if "kubernetes_version" in value:
-        out["kubernetesVersion"] = value["kubernetes_version"]
-    if "last_refresh_time" in value:
-        import capo_eks.types.timestamp
-
-        out["lastRefreshTime"] = capo_eks.types.timestamp.serialize_json(
-            value["last_refresh_time"]
-        )
-    if "last_transition_time" in value:
-        import capo_eks.types.timestamp
-
-        out["lastTransitionTime"] = capo_eks.types.timestamp.serialize_json(
-            value["last_transition_time"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "insight_status" in value:
-        import capo_eks.types.insight_status
-
-        out["insightStatus"] = capo_eks.types.insight_status.serialize_json(
-            value["insight_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InsightSummary:
     out: InsightSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

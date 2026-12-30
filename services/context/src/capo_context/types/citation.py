@@ -18,18 +18,6 @@ class Citation(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Citation) -> dict:
-    out: dict = {}
-    out["startIndex"] = value["start_index"]
-    out["endIndex"] = value["end_index"]
-    import capo_context.types.reference_list
-
-    out["references"] = capo_context.types.reference_list.serialize_cbor(
-        value["references"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Citation:
     out: Citation = {}  # type: ignore[typeddict-item]
     if data.get("startIndex") is not None:

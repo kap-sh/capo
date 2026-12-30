@@ -53,32 +53,3 @@ def serialize_json(value: QuickResponseSearchExpression) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> QuickResponseSearchExpression:
-    out: QuickResponseSearchExpression = {}  # type: ignore[typeddict-item]
-    if data.get("queries") is not None:
-        import capo_qconnect.types.quick_response_query_field_list
-
-        out["queries"] = (
-            capo_qconnect.types.quick_response_query_field_list.deserialize_json(
-                data["queries"]
-            )
-        )
-    if data.get("filters") is not None:
-        import capo_qconnect.types.quick_response_filter_field_list
-
-        out["filters"] = (
-            capo_qconnect.types.quick_response_filter_field_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("orderOnField") is not None:
-        import capo_qconnect.types.quick_response_order_field
-
-        out["order_on_field"] = (
-            capo_qconnect.types.quick_response_order_field.deserialize_json(
-                data["orderOnField"]
-            )
-        )
-    return out

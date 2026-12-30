@@ -22,30 +22,6 @@ class DeleteWorkloadIdentityProviderOutboundSignerResponse(TypedDict, closed=Tru
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteWorkloadIdentityProviderOutboundSignerResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}WorkloadIdentityProviderArn",
-            str(value["workload_identity_provider_arn"]),
-        )
-    )
-    import capo_iam.types.workload_identity_outbound_signer_configuration
-
-    capo_iam.types.workload_identity_outbound_signer_configuration.serialize_query(
-        value["outbound_signer"], pairs, f"{key_prefix}OutboundSigner"
-    )
-    import capo_iam.types.workload_identity_outbound_signer_deletion_status_type
-
-    capo_iam.types.workload_identity_outbound_signer_deletion_status_type.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-
-
 def deserialize_query(
     el: Element,
 ) -> DeleteWorkloadIdentityProviderOutboundSignerResponse:

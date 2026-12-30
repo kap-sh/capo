@@ -7,9 +7,5 @@ OAuthCodeChallengeMethod: TypeAlias = Literal["S256",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthCodeChallengeMethod) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> OAuthCodeChallengeMethod:
     return cast(OAuthCodeChallengeMethod, data)

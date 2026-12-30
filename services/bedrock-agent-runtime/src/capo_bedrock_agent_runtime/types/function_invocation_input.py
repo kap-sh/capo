@@ -30,34 +30,6 @@ class FunctionInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionInvocationInput) -> dict:
-    out: dict = {}
-    out["actionGroup"] = value["action_group"]
-    if "parameters" in value:
-        import capo_bedrock_agent_runtime.types.function_parameters
-
-        out["parameters"] = (
-            capo_bedrock_agent_runtime.types.function_parameters.serialize_json(
-                value["parameters"]
-            )
-        )
-    if "function" in value:
-        out["function"] = value["function"]
-    if "action_invocation_type" in value:
-        import capo_bedrock_agent_runtime.types.action_invocation_type
-
-        out["actionInvocationType"] = (
-            capo_bedrock_agent_runtime.types.action_invocation_type.serialize_json(
-                value["action_invocation_type"]
-            )
-        )
-    if "agent_id" in value:
-        out["agentId"] = value["agent_id"]
-    if "collaborator_name" in value:
-        out["collaboratorName"] = value["collaborator_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> FunctionInvocationInput:
     out: FunctionInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("actionGroup") is not None:

@@ -28,33 +28,6 @@ class CfnTemplateProviderDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CfnTemplateProviderDetail) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "template_url" in value:
-        out["TemplateURL"] = value["template_url"]
-    if "role_arn" in value:
-        out["RoleARN"] = value["role_arn"]
-    if "parameters" in value:
-        import capo_sagemaker.types.cfn_stack_parameters
-
-        out["Parameters"] = (
-            capo_sagemaker.types.cfn_stack_parameters.serialize_aws_json_1_1(
-                value["parameters"]
-            )
-        )
-    if "stack_detail" in value:
-        import capo_sagemaker.types.cfn_stack_detail
-
-        out["StackDetail"] = (
-            capo_sagemaker.types.cfn_stack_detail.serialize_aws_json_1_1(
-                value["stack_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CfnTemplateProviderDetail:
     out: CfnTemplateProviderDetail = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:

@@ -18,22 +18,6 @@ class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult(TypedDict, close
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_allowed_advertisement" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement
-
-        capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement.serialize_ec2_query(
-            value["virtual_edge_network_gateway_allowed_advertisement"],
-            pairs,
-            f"{key_prefix}VirtualEdgeNetworkGatewayAllowedAdvertisement",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult:

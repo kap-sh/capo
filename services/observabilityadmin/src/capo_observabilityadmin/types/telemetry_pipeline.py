@@ -53,67 +53,6 @@ class TelemetryPipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryPipeline) -> dict:
-    out: dict = {}
-    if "created_time_stamp" in value:
-        out["CreatedTimeStamp"] = value["created_time_stamp"]
-    if "last_update_time_stamp" in value:
-        out["LastUpdateTimeStamp"] = value["last_update_time_stamp"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "configuration" in value:
-        import capo_observabilityadmin.types.telemetry_pipeline_configuration
-
-        out["Configuration"] = (
-            capo_observabilityadmin.types.telemetry_pipeline_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_observabilityadmin.types.telemetry_pipeline_status
-
-        out["Status"] = (
-            capo_observabilityadmin.types.telemetry_pipeline_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        import capo_observabilityadmin.types.telemetry_pipeline_status_reason
-
-        out["StatusReason"] = (
-            capo_observabilityadmin.types.telemetry_pipeline_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    if "tags" in value:
-        import capo_observabilityadmin.types.tag_map_output
-
-        out["Tags"] = capo_observabilityadmin.types.tag_map_output.serialize_json(
-            value["tags"]
-        )
-    if "last_refresh_time_stamp" in value:
-        out["LastRefreshTimeStamp"] = value["last_refresh_time_stamp"]
-    if "source_progress" in value:
-        import capo_observabilityadmin.types.source_progress
-
-        out["SourceProgress"] = (
-            capo_observabilityadmin.types.source_progress.serialize_json(
-                value["source_progress"]
-            )
-        )
-    if "configuration_summary" in value:
-        import capo_observabilityadmin.types.configuration_summary
-
-        out["ConfigurationSummary"] = (
-            capo_observabilityadmin.types.configuration_summary.serialize_json(
-                value["configuration_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TelemetryPipeline:
     out: TelemetryPipeline = {}  # type: ignore[typeddict-item]
     if data.get("CreatedTimeStamp") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: DeleteTenantRequest) -> dict:
     out: dict = {}
     out["TenantName"] = value["tenant_name"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTenantRequest:
-    out: DeleteTenantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TenantName") is not None:
-        out["tenant_name"] = data["TenantName"]
-    else:
-        out["tenant_name"] = ""
-    return out

@@ -21,21 +21,6 @@ class GetEntitlementsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEntitlementsResult) -> dict:
-    out: dict = {}
-    if "entitlements" in value:
-        import capo_marketplace_entitlement_service.types.entitlement_list
-
-        out["Entitlements"] = (
-            capo_marketplace_entitlement_service.types.entitlement_list.serialize_aws_json_1_1(
-                value["entitlements"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetEntitlementsResult:
     out: GetEntitlementsResult = {}  # type: ignore[typeddict-item]
     if data.get("Entitlements") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetEntitlementsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEntitlementsResult) -> dict:
-    out: dict = {}
-    if "entitlements" in value:
-        import capo_marketplace_entitlement_service.types.entitlement_list
-
-        out["Entitlements"] = (
-            capo_marketplace_entitlement_service.types.entitlement_list.serialize_cbor(
-                value["entitlements"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEntitlementsResult:
     out: GetEntitlementsResult = {}  # type: ignore[typeddict-item]
     if data.get("Entitlements") is not None:

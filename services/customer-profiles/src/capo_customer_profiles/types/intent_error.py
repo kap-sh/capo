@@ -22,23 +22,6 @@ class IntentError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentError) -> dict:
-    out: dict = {}
-    import capo_customer_profiles.types.intent_type
-
-    out["IntentType"] = capo_customer_profiles.types.intent_type.serialize_json(
-        value["intent_type"]
-    )
-    import capo_customer_profiles.types.intent_error_code
-
-    out["Code"] = capo_customer_profiles.types.intent_error_code.serialize_json(
-        value["code"]
-    )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntentError:
     out: IntentError = {}  # type: ignore[typeddict-item]
     if data.get("IntentType") is not None:

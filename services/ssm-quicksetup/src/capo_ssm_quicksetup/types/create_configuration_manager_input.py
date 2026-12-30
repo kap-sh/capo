@@ -41,29 +41,6 @@ def serialize_json(value: CreateConfigurationManagerInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateConfigurationManagerInput:
-    out: CreateConfigurationManagerInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ConfigurationDefinitions") is not None:
-        import capo_ssm_quicksetup.types.configuration_definitions_input_list
-
-        out["configuration_definitions"] = (
-            capo_ssm_quicksetup.types.configuration_definitions_input_list.deserialize_json(
-                data["ConfigurationDefinitions"]
-            )
-        )
-    else:
-        out["configuration_definitions"] = []
-    if data.get("Tags") is not None:
-        import capo_ssm_quicksetup.types.tags_map
-
-        out["tags"] = capo_ssm_quicksetup.types.tags_map.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateConfigurationManagerInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

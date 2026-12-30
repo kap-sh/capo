@@ -16,19 +16,6 @@ class DescribeCachediSCSIVolumesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCachediSCSIVolumesOutput) -> dict:
-    out: dict = {}
-    if "cachedi_scsi_volumes" in value:
-        import capo_storage_gateway.types.cachedi_scsi_volumes
-
-        out["CachediSCSIVolumes"] = (
-            capo_storage_gateway.types.cachedi_scsi_volumes.serialize_aws_json_1_1(
-                value["cachedi_scsi_volumes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCachediSCSIVolumesOutput:
     out: DescribeCachediSCSIVolumesOutput = {}  # type: ignore[typeddict-item]
     if data.get("CachediSCSIVolumes") is not None:

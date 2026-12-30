@@ -18,16 +18,6 @@ class VolumeStatusAttachmentStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VolumeStatusAttachmentStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "io_performance" in value:
-        pairs.append((f"{key_prefix}IoPerformance", str(value["io_performance"])))
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> VolumeStatusAttachmentStatus:
     out: VolumeStatusAttachmentStatus = {}  # type: ignore[typeddict-item]
     child_io_performance = el.find("ioPerformance")

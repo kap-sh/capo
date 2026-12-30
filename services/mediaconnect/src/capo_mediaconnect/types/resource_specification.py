@@ -16,19 +16,6 @@ class ResourceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceSpecification) -> dict:
-    out: dict = {}
-    if "reserved_bitrate" in value:
-        out["reservedBitrate"] = value["reserved_bitrate"]
-    if "resource_type" in value:
-        import capo_mediaconnect.types.resource_type
-
-        out["resourceType"] = capo_mediaconnect.types.resource_type.serialize_json(
-            value["resource_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceSpecification:
     out: ResourceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("reservedBitrate") is not None:

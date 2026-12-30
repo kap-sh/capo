@@ -42,29 +42,6 @@ def serialize_json(value: UpdateAppInstanceUserEndpointRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAppInstanceUserEndpointRequest:
-    out: UpdateAppInstanceUserEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceUserArn") is not None:
-        out["app_instance_user_arn"] = data["AppInstanceUserArn"]
-    else:
-        out["app_instance_user_arn"] = ""
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    else:
-        out["endpoint_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("AllowMessages") is not None:
-        import capo_chime_sdk_identity.types.allow_messages
-
-        out["allow_messages"] = (
-            capo_chime_sdk_identity.types.allow_messages.deserialize_json(
-                data["AllowMessages"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAppInstanceUserEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

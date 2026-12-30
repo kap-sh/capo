@@ -16,14 +16,3 @@ def serialize_json(value: BotFilters) -> list:
     for item in value:
         out.append(capo_lex_models_v2.types.bot_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> BotFilters:
-    import capo_lex_models_v2.types.bot_filter
-
-    out: BotFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lex_models_v2.types.bot_filter.deserialize_json(item))
-    return out

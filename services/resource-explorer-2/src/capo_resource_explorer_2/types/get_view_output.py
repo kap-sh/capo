@@ -17,21 +17,6 @@ class GetViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetViewOutput) -> dict:
-    out: dict = {}
-    if "view" in value:
-        import capo_resource_explorer_2.types.view
-
-        out["View"] = capo_resource_explorer_2.types.view.serialize_json(value["view"])
-    if "tags" in value:
-        import capo_resource_explorer_2.types.tag_map
-
-        out["Tags"] = capo_resource_explorer_2.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetViewOutput:
     out: GetViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("View") is not None:

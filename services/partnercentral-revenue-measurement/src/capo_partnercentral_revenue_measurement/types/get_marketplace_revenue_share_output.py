@@ -60,61 +60,6 @@ class GetMarketplaceRevenueShareOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMarketplaceRevenueShareOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    import capo_partnercentral_revenue_measurement.types.catalog_name
-
-    out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
-            value["catalog"]
-        )
-    )
-    if "products" in value:
-        import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail_list
-
-        out["Products"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail_list.serialize_cbor(
-                value["products"]
-            )
-        )
-    if "created_date" in value:
-        import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-        out["CreatedDate"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-                value["created_date"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-        out["LastModifiedDate"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-                value["last_modified_date"]
-            )
-        )
-    if "revision" in value:
-        out["Revision"] = value["revision"]
-    if "latest_revision" in value:
-        out["LatestRevision"] = value["latest_revision"]
-    if "effective_from" in value:
-        out["EffectiveFrom"] = value["effective_from"]
-    if "effective_until" in value:
-        out["EffectiveUntil"] = value["effective_until"]
-    if "total_active_marketplace_revenue_share_allocation_count" in value:
-        out["TotalActiveMarketplaceRevenueShareAllocationCount"] = value[
-            "total_active_marketplace_revenue_share_allocation_count"
-        ]
-    if "total_marketplace_revenue_share_allocation_count" in value:
-        out["TotalMarketplaceRevenueShareAllocationCount"] = value[
-            "total_marketplace_revenue_share_allocation_count"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareOutput:
     out: GetMarketplaceRevenueShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -31,20 +31,3 @@ def serialize_cbor(value: SchemaRegistryConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> SchemaRegistryConfiguration:
-    out: SchemaRegistryConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("RegistryUri") is not None:
-        out["registry_uri"] = data["RegistryUri"]
-    else:
-        out["registry_uri"] = ""
-    if data.get("ConfluentPublicRegistryConfiguration") is not None:
-        import capo_eventbridgev2.types.confluent_public_registry_configuration
-
-        out["confluent_public_registry_configuration"] = (
-            capo_eventbridgev2.types.confluent_public_registry_configuration.deserialize_cbor(
-                data["ConfluentPublicRegistryConfiguration"]
-            )
-        )
-    return out

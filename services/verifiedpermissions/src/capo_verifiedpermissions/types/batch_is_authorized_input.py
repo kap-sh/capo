@@ -43,33 +43,6 @@ def serialize_aws_json_1_0(value: BatchIsAuthorizedInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BatchIsAuthorizedInput:
-    out: BatchIsAuthorizedInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("entities") is not None:
-        import capo_verifiedpermissions.types.entities_definition
-
-        out["entities"] = (
-            capo_verifiedpermissions.types.entities_definition.deserialize_aws_json_1_0(
-                data["entities"]
-            )
-        )
-    if data.get("requests") is not None:
-        import capo_verifiedpermissions.types.batch_is_authorized_input_list
-
-        out["requests"] = (
-            capo_verifiedpermissions.types.batch_is_authorized_input_list.deserialize_aws_json_1_0(
-                data["requests"]
-            )
-        )
-    else:
-        out["requests"] = []
-    return out
-
-
 def redact_sensitive(value: BatchIsAuthorizedInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entities" in value:

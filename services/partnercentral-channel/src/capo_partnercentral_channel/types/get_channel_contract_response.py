@@ -16,19 +16,6 @@ class GetChannelContractResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetChannelContractResponse) -> dict:
-    out: dict = {}
-    if "channel_contract_detail" in value:
-        import capo_partnercentral_channel.types.channel_contract_detail
-
-        out["channelContractDetail"] = (
-            capo_partnercentral_channel.types.channel_contract_detail.serialize_aws_json_1_0(
-                value["channel_contract_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetChannelContractResponse:
     out: GetChannelContractResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelContractDetail") is not None:

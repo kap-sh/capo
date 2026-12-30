@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_deadline.errors import DeserializationError, SerializationError
+from capo_deadline.errors import DeserializationError
 from capo_deadline.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,35 +40,6 @@ MembershipSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipSummary) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"MembershipSummary: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "farm" in value:
-        import capo_deadline.types.farm_member
-
-        return {"farm": capo_deadline.types.farm_member.serialize_json(value["farm"])}
-    elif "queue" in value:
-        import capo_deadline.types.queue_member
-
-        return {
-            "queue": capo_deadline.types.queue_member.serialize_json(value["queue"])
-        }
-    elif "fleet" in value:
-        import capo_deadline.types.fleet_member
-
-        return {
-            "fleet": capo_deadline.types.fleet_member.serialize_json(value["fleet"])
-        }
-    elif "job" in value:
-        import capo_deadline.types.job_member
-
-        return {"job": capo_deadline.types.job_member.serialize_json(value["job"])}
-    else:
-        raise SerializationError("MembershipSummary: no variant present")
-
-
 def deserialize_json(data: dict) -> MembershipSummary:
     if data.get("farm") is not None:
         import capo_deadline.types.farm_member

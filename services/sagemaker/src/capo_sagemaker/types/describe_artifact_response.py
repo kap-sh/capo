@@ -47,67 +47,6 @@ class DescribeArtifactResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeArtifactResponse) -> dict:
-    out: dict = {}
-    if "artifact_name" in value:
-        out["ArtifactName"] = value["artifact_name"]
-    if "artifact_arn" in value:
-        out["ArtifactArn"] = value["artifact_arn"]
-    if "source" in value:
-        import capo_sagemaker.types.artifact_source
-
-        out["Source"] = capo_sagemaker.types.artifact_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    if "artifact_type" in value:
-        out["ArtifactType"] = value["artifact_type"]
-    if "properties" in value:
-        import capo_sagemaker.types.lineage_entity_parameters
-
-        out["Properties"] = (
-            capo_sagemaker.types.lineage_entity_parameters.serialize_aws_json_1_1(
-                value["properties"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "created_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["CreatedBy"] = capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "last_modified_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["LastModifiedBy"] = (
-            capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-                value["last_modified_by"]
-            )
-        )
-    if "metadata_properties" in value:
-        import capo_sagemaker.types.metadata_properties
-
-        out["MetadataProperties"] = (
-            capo_sagemaker.types.metadata_properties.serialize_aws_json_1_1(
-                value["metadata_properties"]
-            )
-        )
-    if "lineage_group_arn" in value:
-        out["LineageGroupArn"] = value["lineage_group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeArtifactResponse:
     out: DescribeArtifactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactName") is not None:

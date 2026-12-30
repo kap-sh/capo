@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: GetCandidateRequest) -> dict:
     if "candidate_id" in value:
         out["CandidateId"] = value["candidate_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCandidateRequest:
-    out: GetCandidateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LeaderboardArn") is not None:
-        out["leaderboard_arn"] = data["LeaderboardArn"]
-    if data.get("CandidateId") is not None:
-        out["candidate_id"] = data["CandidateId"]
-    return out

@@ -51,34 +51,3 @@ def serialize_json(value: ListUserAssociationsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListUserAssociationsRequest:
-    out: ListUserAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("IdentityProvider") is not None:
-        import capo_license_manager_user_subscriptions.types.identity_provider
-
-        out["identity_provider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.deserialize_json(
-                data["IdentityProvider"]
-            )
-        )
-    else:
-        out["identity_provider"] = {"$unknown": {"name": ""}}
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_license_manager_user_subscriptions.types.filter_list
-
-        out["filters"] = (
-            capo_license_manager_user_subscriptions.types.filter_list.deserialize_json(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

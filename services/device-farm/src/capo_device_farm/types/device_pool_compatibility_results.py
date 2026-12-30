@@ -11,19 +11,6 @@ DevicePoolCompatibilityResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DevicePoolCompatibilityResults) -> list:
-    import capo_device_farm.types.device_pool_compatibility_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_device_farm.types.device_pool_compatibility_result.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DevicePoolCompatibilityResults:
     import capo_device_farm.types.device_pool_compatibility_result
 

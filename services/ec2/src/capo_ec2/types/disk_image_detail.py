@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.disk_image_format
     import capo_ec2.types.import_manifest_url
@@ -40,24 +38,6 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}ImportManifestUrl", str(value["import_manifest_url"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> DiskImageDetail:
-    out: DiskImageDetail = {}  # type: ignore[typeddict-item]
-    child_format = el.find("format")
-    if child_format is not None:
-        import capo_ec2.types.disk_image_format
-
-        out["format"] = capo_ec2.types.disk_image_format.deserialize_ec2_query(
-            child_format
-        )
-    child_bytes = el.find("bytes")
-    if child_bytes is not None:
-        out["bytes"] = int(child_bytes.text or "")
-    child_import_manifest_url = el.find("importManifestUrl")
-    if child_import_manifest_url is not None:
-        out["import_manifest_url"] = str(child_import_manifest_url.text or "")
-    return out
 
 
 def redact_sensitive(value: DiskImageDetail) -> dict[str, Any]:

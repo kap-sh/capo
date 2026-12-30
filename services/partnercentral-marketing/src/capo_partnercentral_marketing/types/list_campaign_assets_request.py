@@ -40,28 +40,3 @@ def serialize_cbor(value: ListCampaignAssetsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListCampaignAssetsRequest:
-    out: ListCampaignAssetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_marketing.types.catalog
-
-        out["catalog"] = capo_partnercentral_marketing.types.catalog.deserialize_cbor(
-            data["Catalog"]
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_marketing.types.catalog.Catalog", ""
-        )
-    if data.get("CampaignIdentifier") is not None:
-        out["campaign_identifier"] = data["CampaignIdentifier"]
-    else:
-        out["campaign_identifier"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

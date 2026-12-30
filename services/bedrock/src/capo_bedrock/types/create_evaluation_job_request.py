@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock.types.application_type
     import capo_bedrock.types.evaluation_config
@@ -90,67 +88,6 @@ def serialize_json(value: CreateEvaluationJobRequest) -> dict:
             value["output_data_config"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateEvaluationJobRequest:
-    out: CreateEvaluationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("jobDescription") is not None:
-        out["job_description"] = data["jobDescription"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("customerEncryptionKeyId") is not None:
-        out["customer_encryption_key_id"] = data["customerEncryptionKeyId"]
-    if data.get("jobTags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["job_tags"] = capo_bedrock.types.tag_list.deserialize_json(data["jobTags"])
-    if data.get("applicationType") is not None:
-        import capo_bedrock.types.application_type
-
-        out["application_type"] = capo_bedrock.types.application_type.deserialize_json(
-            data["applicationType"]
-        )
-    if data.get("evaluationConfig") is not None:
-        import capo_bedrock.types.evaluation_config
-
-        out["evaluation_config"] = (
-            capo_bedrock.types.evaluation_config.deserialize_json(
-                data["evaluationConfig"]
-            )
-        )
-    else:
-        out["evaluation_config"] = {"$unknown": {"name": ""}}
-    if data.get("inferenceConfig") is not None:
-        import capo_bedrock.types.evaluation_inference_config
-
-        out["inference_config"] = (
-            capo_bedrock.types.evaluation_inference_config.deserialize_json(
-                data["inferenceConfig"]
-            )
-        )
-    else:
-        out["inference_config"] = {"$unknown": {"name": ""}}
-    if data.get("outputDataConfig") is not None:
-        import capo_bedrock.types.evaluation_output_data_config
-
-        out["output_data_config"] = (
-            capo_bedrock.types.evaluation_output_data_config.deserialize_json(
-                data["outputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateEvaluationJobRequest.output_data_config required"
-        )
     return out
 
 

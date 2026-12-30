@@ -40,61 +40,6 @@ class Table(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Table) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "table_status" in value:
-        import capo_timestream_write.types.table_status
-
-        out["TableStatus"] = (
-            capo_timestream_write.types.table_status.serialize_aws_json_1_0(
-                value["table_status"]
-            )
-        )
-    if "retention_properties" in value:
-        import capo_timestream_write.types.retention_properties
-
-        out["RetentionProperties"] = (
-            capo_timestream_write.types.retention_properties.serialize_aws_json_1_0(
-                value["retention_properties"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_timestream_write.types.date
-
-        out["CreationTime"] = capo_timestream_write.types.date.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_timestream_write.types.date
-
-        out["LastUpdatedTime"] = (
-            capo_timestream_write.types.date.serialize_aws_json_1_0(
-                value["last_updated_time"]
-            )
-        )
-    if "magnetic_store_write_properties" in value:
-        import capo_timestream_write.types.magnetic_store_write_properties
-
-        out["MagneticStoreWriteProperties"] = (
-            capo_timestream_write.types.magnetic_store_write_properties.serialize_aws_json_1_0(
-                value["magnetic_store_write_properties"]
-            )
-        )
-    if "schema" in value:
-        import capo_timestream_write.types.schema
-
-        out["Schema"] = capo_timestream_write.types.schema.serialize_aws_json_1_0(
-            value["schema"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Table:
     out: Table = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

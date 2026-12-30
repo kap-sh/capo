@@ -20,16 +20,3 @@ def serialize_json(value: ListPendingMessagesRequest) -> dict:
     out: dict = {}
     out["executionId"] = value["execution_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ListPendingMessagesRequest:
-    out: ListPendingMessagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    return out

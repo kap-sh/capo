@@ -43,62 +43,6 @@ class FinancialRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FinancialRecord) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_payments.types.financial_record_type
-
-    out["type"] = capo_payments.types.financial_record_type.serialize_aws_json_1_0(
-        value["type"]
-    )
-    import capo_payments.types.business_unit
-
-    out["businessUnit"] = capo_payments.types.business_unit.serialize_aws_json_1_0(
-        value["business_unit"]
-    )
-    import capo_payments.types.currency_amount
-
-    out["amount"] = capo_payments.types.currency_amount.serialize_aws_json_1_0(
-        value["amount"]
-    )
-    import capo_payments.types.balances
-
-    out["balances"] = capo_payments.types.balances.serialize_aws_json_1_0(
-        value["balances"]
-    )
-    import capo_payments.types.settlement_status
-
-    out["settlementStatus"] = (
-        capo_payments.types.settlement_status.serialize_aws_json_1_0(
-            value["settlement_status"]
-        )
-    )
-    import capo_payments.types.financial_record_status
-
-    out["status"] = capo_payments.types.financial_record_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    import capo_payments.types._prelude.timestamp
-
-    out["issuedAt"] = capo_payments.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["issued_at"]
-    )
-    if "closed_at" in value:
-        import capo_payments.types._prelude.timestamp
-
-        out["closedAt"] = capo_payments.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["closed_at"]
-        )
-    import capo_payments.types.financial_record_details
-
-    out["details"] = (
-        capo_payments.types.financial_record_details.serialize_aws_json_1_0(
-            value["details"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
     out: FinancialRecord = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

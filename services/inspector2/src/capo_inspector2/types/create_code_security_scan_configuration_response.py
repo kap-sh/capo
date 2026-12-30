@@ -16,12 +16,6 @@ class CreateCodeSecurityScanConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeSecurityScanConfigurationResponse) -> dict:
-    out: dict = {}
-    out["scanConfigurationArn"] = value["scan_configuration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCodeSecurityScanConfigurationResponse:
     out: CreateCodeSecurityScanConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_events.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_events.types.input_identifier
     import capo_iot_events.types.max_results
@@ -33,23 +31,4 @@ def serialize_json(value: ListInputRoutingsRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListInputRoutingsRequest:
-    out: ListInputRoutingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputIdentifier") is not None:
-        import capo_iot_events.types.input_identifier
-
-        out["input_identifier"] = (
-            capo_iot_events.types.input_identifier.deserialize_json(
-                data["inputIdentifier"]
-            )
-        )
-    else:
-        raise DeserializationError("ListInputRoutingsRequest.input_identifier required")
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

@@ -26,30 +26,6 @@ class DescribeFleetError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeFleetError, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "launch_template_and_overrides" in value:
-        import capo_ec2.types.launch_template_and_overrides_response
-
-        capo_ec2.types.launch_template_and_overrides_response.serialize_ec2_query(
-            value["launch_template_and_overrides"],
-            pairs,
-            f"{key_prefix}LaunchTemplateAndOverrides",
-        )
-    if "lifecycle" in value:
-        import capo_ec2.types.instance_lifecycle
-
-        capo_ec2.types.instance_lifecycle.serialize_ec2_query(
-            value["lifecycle"], pairs, f"{key_prefix}Lifecycle"
-        )
-    if "error_code" in value:
-        pairs.append((f"{key_prefix}ErrorCode", str(value["error_code"])))
-    if "error_message" in value:
-        pairs.append((f"{key_prefix}ErrorMessage", str(value["error_message"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeFleetError:
     out: DescribeFleetError = {}  # type: ignore[typeddict-item]
     child_launch_template_and_overrides = el.find("launchTemplateAndOverrides")

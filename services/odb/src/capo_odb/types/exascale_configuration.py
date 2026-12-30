@@ -15,19 +15,6 @@ class ExascaleConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExascaleConfiguration) -> dict:
-    out: dict = {}
-    if "total_storage_size_in_g_bs" in value:
-        out["totalStorageSizeInGBs"] = value["total_storage_size_in_g_bs"]
-    if "available_storage_size_in_g_bs" in value:
-        out["availableStorageSizeInGBs"] = value["available_storage_size_in_g_bs"]
-    if "total_vm_storage_size_in_g_bs" in value:
-        out["totalVmStorageSizeInGBs"] = value["total_vm_storage_size_in_g_bs"]
-    if "available_vm_storage_size_in_g_bs" in value:
-        out["availableVmStorageSizeInGBs"] = value["available_vm_storage_size_in_g_bs"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExascaleConfiguration:
     out: ExascaleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("totalStorageSizeInGBs") is not None:

@@ -9,15 +9,6 @@ Delegations: TypeAlias = list["capo_auditmanager.types.delegation.Delegation"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Delegations) -> list:
-    import capo_auditmanager.types.delegation
-
-    out: list = []
-    for item in value:
-        out.append(capo_auditmanager.types.delegation.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Delegations:
     import capo_auditmanager.types.delegation
 

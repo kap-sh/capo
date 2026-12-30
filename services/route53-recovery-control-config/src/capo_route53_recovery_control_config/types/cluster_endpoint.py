@@ -21,15 +21,6 @@ class ClusterEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterEndpoint) -> dict:
-    out: dict = {}
-    if "endpoint" in value:
-        out["Endpoint"] = value["endpoint"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterEndpoint:
     out: ClusterEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:

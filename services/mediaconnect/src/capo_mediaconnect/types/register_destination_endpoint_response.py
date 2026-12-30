@@ -18,18 +18,6 @@ class RegisterDestinationEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterDestinationEndpointResponse) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.destination_endpoint
-
-    out["destinationEndpoint"] = (
-        capo_mediaconnect.types.destination_endpoint.serialize_json(
-            value["destination_endpoint"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterDestinationEndpointResponse:
     out: RegisterDestinationEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationEndpoint") is not None:

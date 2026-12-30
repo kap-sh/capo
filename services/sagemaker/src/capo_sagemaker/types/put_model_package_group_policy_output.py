@@ -16,13 +16,6 @@ class PutModelPackageGroupPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutModelPackageGroupPolicyOutput) -> dict:
-    out: dict = {}
-    if "model_package_group_arn" in value:
-        out["ModelPackageGroupArn"] = value["model_package_group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutModelPackageGroupPolicyOutput:
     out: PutModelPackageGroupPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.aggregation_field
     import capo_iot.types.buckets_aggregation_type
@@ -45,33 +43,4 @@ def serialize_json(value: GetBucketsAggregationRequest) -> dict:
             value["buckets_aggregation_type"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> GetBucketsAggregationRequest:
-    out: GetBucketsAggregationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("queryString") is not None:
-        out["query_string"] = data["queryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("aggregationField") is not None:
-        out["aggregation_field"] = data["aggregationField"]
-    else:
-        out["aggregation_field"] = ""
-    if data.get("queryVersion") is not None:
-        out["query_version"] = data["queryVersion"]
-    if data.get("bucketsAggregationType") is not None:
-        import capo_iot.types.buckets_aggregation_type
-
-        out["buckets_aggregation_type"] = (
-            capo_iot.types.buckets_aggregation_type.deserialize_json(
-                data["bucketsAggregationType"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetBucketsAggregationRequest.buckets_aggregation_type required"
-        )
     return out

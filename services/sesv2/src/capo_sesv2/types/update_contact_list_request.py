@@ -42,26 +42,3 @@ def serialize_json(value: UpdateContactListRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContactListRequest:
-    out: UpdateContactListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactListName") is not None:
-        out["contact_list_name"] = data["ContactListName"]
-    else:
-        out["contact_list_name"] = ""
-    if data.get("Topics") is not None:
-        import capo_sesv2.types.topics
-
-        out["topics"] = capo_sesv2.types.topics.deserialize_json(data["Topics"])
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AttributesSchema") is not None:
-        import capo_sesv2.types.contact_attributes_schema
-
-        out["attributes_schema"] = (
-            capo_sesv2.types.contact_attributes_schema.deserialize_json(
-                data["AttributesSchema"]
-            )
-        )
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import SerializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -59,34 +59,6 @@ def serialize_json(value: RerankingMetadataSelectiveModeConfiguration) -> dict:
     else:
         raise SerializationError(
             "RerankingMetadataSelectiveModeConfiguration: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> RerankingMetadataSelectiveModeConfiguration:
-    if data.get("fieldsToInclude") is not None:
-        import capo_bedrock_agent_runtime.types.fields_for_reranking
-
-        return {
-            "fieldsToInclude": capo_bedrock_agent_runtime.types.fields_for_reranking.deserialize_json(
-                data["fieldsToInclude"]
-            )
-        }
-    elif data.get("fieldsToExclude") is not None:
-        import capo_bedrock_agent_runtime.types.fields_for_reranking
-
-        return {
-            "fieldsToExclude": capo_bedrock_agent_runtime.types.fields_for_reranking.deserialize_json(
-                data["fieldsToExclude"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "RerankingMetadataSelectiveModeConfiguration: no recognized variant key"
         )
 
 

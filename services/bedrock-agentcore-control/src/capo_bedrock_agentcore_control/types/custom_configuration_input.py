@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
@@ -96,58 +95,6 @@ def serialize_json(value: CustomConfigurationInput) -> dict:
         }
     else:
         raise SerializationError("CustomConfigurationInput: no variant present")
-
-
-def deserialize_json(data: dict) -> CustomConfigurationInput:
-    if data.get("semanticOverride") is not None:
-        import capo_bedrock_agentcore_control.types.semantic_override_configuration_input
-
-        return {
-            "semanticOverride": capo_bedrock_agentcore_control.types.semantic_override_configuration_input.deserialize_json(
-                data["semanticOverride"]
-            )
-        }
-    elif data.get("summaryOverride") is not None:
-        import capo_bedrock_agentcore_control.types.summary_override_configuration_input
-
-        return {
-            "summaryOverride": capo_bedrock_agentcore_control.types.summary_override_configuration_input.deserialize_json(
-                data["summaryOverride"]
-            )
-        }
-    elif data.get("userPreferenceOverride") is not None:
-        import capo_bedrock_agentcore_control.types.user_preference_override_configuration_input
-
-        return {
-            "userPreferenceOverride": capo_bedrock_agentcore_control.types.user_preference_override_configuration_input.deserialize_json(
-                data["userPreferenceOverride"]
-            )
-        }
-    elif data.get("episodicOverride") is not None:
-        import capo_bedrock_agentcore_control.types.episodic_override_configuration_input
-
-        return {
-            "episodicOverride": capo_bedrock_agentcore_control.types.episodic_override_configuration_input.deserialize_json(
-                data["episodicOverride"]
-            )
-        }
-    elif data.get("selfManagedConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.self_managed_configuration_input
-
-        return {
-            "selfManagedConfiguration": capo_bedrock_agentcore_control.types.self_managed_configuration_input.deserialize_json(
-                data["selfManagedConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "CustomConfigurationInput: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: CustomConfigurationInput) -> dict[str, Any]:

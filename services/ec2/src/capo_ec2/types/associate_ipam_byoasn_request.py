@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -31,17 +29,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Asn", str(value["asn"])))
     if "cidr" in value:
         pairs.append((f"{key_prefix}Cidr", str(value["cidr"])))
-
-
-def deserialize_ec2_query(el: Element) -> AssociateIpamByoasnRequest:
-    out: AssociateIpamByoasnRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_asn = el.find("Asn")
-    if child_asn is not None:
-        out["asn"] = str(child_asn.text or "")
-    child_cidr = el.find("Cidr")
-    if child_cidr is not None:
-        out["cidr"] = str(child_cidr.text or "")
-    return out

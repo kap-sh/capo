@@ -18,18 +18,6 @@ class GetSyncBlockerSummaryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetSyncBlockerSummaryOutput) -> dict:
-    out: dict = {}
-    import capo_codestar_connections.types.sync_blocker_summary
-
-    out["SyncBlockerSummary"] = (
-        capo_codestar_connections.types.sync_blocker_summary.serialize_aws_json_1_0(
-            value["sync_blocker_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetSyncBlockerSummaryOutput:
     out: GetSyncBlockerSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncBlockerSummary") is not None:

@@ -19,15 +19,6 @@ class DataflowEndpointListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataflowEndpointListItem) -> dict:
-    out: dict = {}
-    if "dataflow_endpoint_group_id" in value:
-        out["dataflowEndpointGroupId"] = value["dataflow_endpoint_group_id"]
-    if "dataflow_endpoint_group_arn" in value:
-        out["dataflowEndpointGroupArn"] = value["dataflow_endpoint_group_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataflowEndpointListItem:
     out: DataflowEndpointListItem = {}  # type: ignore[typeddict-item]
     if data.get("dataflowEndpointGroupId") is not None:

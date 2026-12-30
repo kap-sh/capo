@@ -8,11 +8,6 @@ class UpdateSchedulingPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSchedulingPolicyResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSchedulingPolicyResponse:
     out: UpdateSchedulingPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

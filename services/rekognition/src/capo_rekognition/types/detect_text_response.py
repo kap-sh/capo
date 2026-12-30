@@ -19,21 +19,6 @@ class DetectTextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectTextResponse) -> dict:
-    out: dict = {}
-    if "text_detections" in value:
-        import capo_rekognition.types.text_detection_list
-
-        out["TextDetections"] = (
-            capo_rekognition.types.text_detection_list.serialize_aws_json_1_1(
-                value["text_detections"]
-            )
-        )
-    if "text_model_version" in value:
-        out["TextModelVersion"] = value["text_model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectTextResponse:
     out: DetectTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("TextDetections") is not None:

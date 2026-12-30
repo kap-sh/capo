@@ -37,18 +37,3 @@ def serialize_json(value: UpdateSecurityControlRequest) -> dict:
     if "last_update_reason" in value:
         out["LastUpdateReason"] = value["last_update_reason"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSecurityControlRequest:
-    out: UpdateSecurityControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecurityControlId") is not None:
-        out["security_control_id"] = data["SecurityControlId"]
-    if data.get("Parameters") is not None:
-        import capo_securityhub.types.parameters
-
-        out["parameters"] = capo_securityhub.types.parameters.deserialize_json(
-            data["Parameters"]
-        )
-    if data.get("LastUpdateReason") is not None:
-        out["last_update_reason"] = data["LastUpdateReason"]
-    return out

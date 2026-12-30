@@ -25,20 +25,6 @@ class CreateScraperResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScraperResponse) -> dict:
-    out: dict = {}
-    out["scraperId"] = value["scraper_id"]
-    out["arn"] = value["arn"]
-    import capo_amp.types.scraper_status
-
-    out["status"] = capo_amp.types.scraper_status.serialize_json(value["status"])
-    if "tags" in value:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateScraperResponse:
     out: CreateScraperResponse = {}  # type: ignore[typeddict-item]
     if data.get("scraperId") is not None:

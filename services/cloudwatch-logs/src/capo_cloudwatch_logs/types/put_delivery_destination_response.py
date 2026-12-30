@@ -16,19 +16,6 @@ class PutDeliveryDestinationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDeliveryDestinationResponse) -> dict:
-    out: dict = {}
-    if "delivery_destination" in value:
-        import capo_cloudwatch_logs.types.delivery_destination
-
-        out["deliveryDestination"] = (
-            capo_cloudwatch_logs.types.delivery_destination.serialize_aws_json_1_1(
-                value["delivery_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutDeliveryDestinationResponse:
     out: PutDeliveryDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("deliveryDestination") is not None:

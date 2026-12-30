@@ -11,9 +11,5 @@ ProductApiPageStatusExceptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProductApiPageStatusExceptionType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ProductApiPageStatusExceptionType:
     return cast(ProductApiPageStatusExceptionType, data)

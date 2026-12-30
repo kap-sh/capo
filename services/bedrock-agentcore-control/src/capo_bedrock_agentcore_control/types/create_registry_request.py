@@ -73,43 +73,6 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRegistryRequest:
-    out: CreateRegistryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("authorizerType") is not None:
-        import capo_bedrock_agentcore_control.types.registry_authorizer_type
-
-        out["authorizer_type"] = (
-            capo_bedrock_agentcore_control.types.registry_authorizer_type.deserialize_json(
-                data["authorizerType"]
-            )
-        )
-    if data.get("authorizerConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.authorizer_configuration
-
-        out["authorizer_configuration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.deserialize_json(
-                data["authorizerConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("approvalConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.approval_configuration
-
-        out["approval_configuration"] = (
-            capo_bedrock_agentcore_control.types.approval_configuration.deserialize_json(
-                data["approvalConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateRegistryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

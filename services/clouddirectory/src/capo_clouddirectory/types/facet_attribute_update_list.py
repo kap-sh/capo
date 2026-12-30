@@ -20,16 +20,3 @@ def serialize_json(value: FacetAttributeUpdateList) -> list:
             capo_clouddirectory.types.facet_attribute_update.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> FacetAttributeUpdateList:
-    import capo_clouddirectory.types.facet_attribute_update
-
-    out: FacetAttributeUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_clouddirectory.types.facet_attribute_update.deserialize_json(item)
-        )
-    return out

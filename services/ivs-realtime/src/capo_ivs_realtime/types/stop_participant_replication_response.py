@@ -26,11 +26,6 @@ class StopParticipantReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopParticipantReplicationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StopParticipantReplicationResponse:
     out: StopParticipantReplicationResponse = {}  # type: ignore[typeddict-item]
     return out

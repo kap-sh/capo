@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_chatbot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_chatbot.types.client_token
     import capo_chatbot.types.custom_action_alias_name
@@ -59,39 +57,4 @@ def serialize_json(value: CreateCustomActionRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     out["ActionName"] = value["action_name"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCustomActionRequest:
-    out: CreateCustomActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Definition") is not None:
-        import capo_chatbot.types.custom_action_definition
-
-        out["definition"] = (
-            capo_chatbot.types.custom_action_definition.deserialize_json(
-                data["Definition"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateCustomActionRequest.definition required")
-    if data.get("AliasName") is not None:
-        out["alias_name"] = data["AliasName"]
-    if data.get("Attachments") is not None:
-        import capo_chatbot.types.custom_action_attachment_list
-
-        out["attachments"] = (
-            capo_chatbot.types.custom_action_attachment_list.deserialize_json(
-                data["Attachments"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_chatbot.types.tag_list
-
-        out["tags"] = capo_chatbot.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ActionName") is not None:
-        out["action_name"] = data["ActionName"]
-    else:
-        out["action_name"] = ""
     return out

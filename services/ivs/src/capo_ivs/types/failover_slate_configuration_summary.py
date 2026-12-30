@@ -40,25 +40,6 @@ class FailoverSlateConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverSlateConfigurationSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "activation_threshold_seconds" in value:
-        out["activationThresholdSeconds"] = value["activation_threshold_seconds"]
-    if "min_slate_display_seconds" in value:
-        out["minSlateDisplaySeconds"] = value["min_slate_display_seconds"]
-    if "max_slate_display_seconds" in value:
-        out["maxSlateDisplaySeconds"] = value["max_slate_display_seconds"]
-    out["state"] = value["state"]
-    if "tags" in value:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> FailoverSlateConfigurationSummary:
     out: FailoverSlateConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

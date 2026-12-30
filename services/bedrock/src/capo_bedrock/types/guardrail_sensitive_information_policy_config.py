@@ -40,24 +40,3 @@ def serialize_json(value: GuardrailSensitiveInformationPolicyConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailSensitiveInformationPolicyConfig:
-    out: GuardrailSensitiveInformationPolicyConfig = {}  # type: ignore[typeddict-item]
-    if data.get("piiEntitiesConfig") is not None:
-        import capo_bedrock.types.guardrail_pii_entities_config
-
-        out["pii_entities_config"] = (
-            capo_bedrock.types.guardrail_pii_entities_config.deserialize_json(
-                data["piiEntitiesConfig"]
-            )
-        )
-    if data.get("regexesConfig") is not None:
-        import capo_bedrock.types.guardrail_regexes_config
-
-        out["regexes_config"] = (
-            capo_bedrock.types.guardrail_regexes_config.deserialize_json(
-                data["regexesConfig"]
-            )
-        )
-    return out

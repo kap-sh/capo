@@ -11,15 +11,6 @@ ReceiverConfigurationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReceiverConfigurationsList) -> list:
-    import capo_cleanrooms.types.receiver_configuration
-
-    out: list = []
-    for item in value:
-        out.append(capo_cleanrooms.types.receiver_configuration.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ReceiverConfigurationsList:
     import capo_cleanrooms.types.receiver_configuration
 

@@ -11,9 +11,5 @@ ConnectPeerState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectPeerState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ConnectPeerState:
     return cast(ConnectPeerState, data)

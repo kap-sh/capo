@@ -53,34 +53,3 @@ def serialize_json(value: UpdatePodIdentityAssociationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePodIdentityAssociationRequest:
-    out: UpdatePodIdentityAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("associationId") is not None:
-        out["association_id"] = data["associationId"]
-    else:
-        out["association_id"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("disableSessionTags") is not None:
-        out["disable_session_tags"] = data["disableSessionTags"]
-    if data.get("targetRoleArn") is not None:
-        out["target_role_arn"] = data["targetRoleArn"]
-    if data.get("policy") is not None:
-        out["policy"] = data["policy"]
-    if data.get("workloadIdentityConfig") is not None:
-        import capo_eks.types.workload_identity_config_request
-
-        out["workload_identity_config"] = (
-            capo_eks.types.workload_identity_config_request.deserialize_json(
-                data["workloadIdentityConfig"]
-            )
-        )
-    return out

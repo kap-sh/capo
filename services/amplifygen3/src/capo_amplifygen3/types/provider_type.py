@@ -9,9 +9,5 @@ ProviderType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ProviderType:
     return cast(ProviderType, data)

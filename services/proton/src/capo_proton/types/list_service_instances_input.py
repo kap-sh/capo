@@ -54,26 +54,3 @@ def serialize_aws_json_1_0(value: ListServiceInstancesInput) -> dict:
     if "sort_order" in value:
         out["sortOrder"] = value["sort_order"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListServiceInstancesInput:
-    out: ListServiceInstancesInput = {}  # type: ignore[typeddict-item]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_proton.types.list_service_instances_filter_list
-
-        out["filters"] = (
-            capo_proton.types.list_service_instances_filter_list.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    return out

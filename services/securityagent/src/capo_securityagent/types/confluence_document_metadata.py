@@ -25,19 +25,6 @@ class ConfluenceDocumentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfluenceDocumentMetadata) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["providerResourceId"] = value["provider_resource_id"]
-    out["spaceKey"] = value["space_key"]
-    out["pageId"] = value["page_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "space_title" in value:
-        out["spaceTitle"] = value["space_title"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfluenceDocumentMetadata:
     out: ConfluenceDocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

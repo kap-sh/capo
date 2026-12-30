@@ -38,45 +38,6 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobSummary) -> dict:
-    out: dict = {}
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "thing_group_id" in value:
-        out["thingGroupId"] = value["thing_group_id"]
-    if "target_selection" in value:
-        import capo_iot.types.target_selection
-
-        out["targetSelection"] = capo_iot.types.target_selection.serialize_json(
-            value["target_selection"]
-        )
-    if "status" in value:
-        import capo_iot.types.job_status
-
-        out["status"] = capo_iot.types.job_status.serialize_json(value["status"])
-    if "created_at" in value:
-        import capo_iot.types.date_type
-
-        out["createdAt"] = capo_iot.types.date_type.serialize_json(value["created_at"])
-    if "last_updated_at" in value:
-        import capo_iot.types.date_type
-
-        out["lastUpdatedAt"] = capo_iot.types.date_type.serialize_json(
-            value["last_updated_at"]
-        )
-    if "completed_at" in value:
-        import capo_iot.types.date_type
-
-        out["completedAt"] = capo_iot.types.date_type.serialize_json(
-            value["completed_at"]
-        )
-    if "is_concurrent" in value:
-        out["isConcurrent"] = value["is_concurrent"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

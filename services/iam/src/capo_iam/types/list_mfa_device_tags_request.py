@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.marker_type
     import capo_iam.types.max_items_type
@@ -31,19 +29,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
     if "max_items" in value:
         pairs.append((f"{key_prefix}MaxItems", str(value["max_items"])))
-
-
-def deserialize_query(el: Element) -> ListMFADeviceTagsRequest:
-    out: ListMFADeviceTagsRequest = {}  # type: ignore[typeddict-item]
-    child_serial_number = el.find("SerialNumber")
-    if child_serial_number is not None:
-        out["serial_number"] = str(child_serial_number.text or "")
-    else:
-        out["serial_number"] = ""
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    return out

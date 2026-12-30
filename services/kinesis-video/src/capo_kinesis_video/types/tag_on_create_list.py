@@ -16,14 +16,3 @@ def serialize_json(value: TagOnCreateList) -> list:
     for item in value:
         out.append(capo_kinesis_video.types.tag.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TagOnCreateList:
-    import capo_kinesis_video.types.tag
-
-    out: TagOnCreateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_kinesis_video.types.tag.deserialize_json(item))
-    return out

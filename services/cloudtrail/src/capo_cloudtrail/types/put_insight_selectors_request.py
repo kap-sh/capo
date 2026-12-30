@@ -42,24 +42,3 @@ def serialize_aws_json_1_1(value: PutInsightSelectorsRequest) -> dict:
     if "insights_destination" in value:
         out["InsightsDestination"] = value["insights_destination"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutInsightSelectorsRequest:
-    out: PutInsightSelectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrailName") is not None:
-        out["trail_name"] = data["TrailName"]
-    if data.get("InsightSelectors") is not None:
-        import capo_cloudtrail.types.insight_selectors
-
-        out["insight_selectors"] = (
-            capo_cloudtrail.types.insight_selectors.deserialize_aws_json_1_1(
-                data["InsightSelectors"]
-            )
-        )
-    else:
-        out["insight_selectors"] = []
-    if data.get("EventDataStore") is not None:
-        out["event_data_store"] = data["EventDataStore"]
-    if data.get("InsightsDestination") is not None:
-        out["insights_destination"] = data["InsightsDestination"]
-    return out

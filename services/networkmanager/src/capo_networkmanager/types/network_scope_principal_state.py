@@ -13,9 +13,5 @@ NetworkScopePrincipalState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkScopePrincipalState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NetworkScopePrincipalState:
     return cast(NetworkScopePrincipalState, data)

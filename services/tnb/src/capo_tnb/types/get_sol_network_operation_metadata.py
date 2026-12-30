@@ -32,39 +32,6 @@ class GetSolNetworkOperationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolNetworkOperationMetadata) -> dict:
-    out: dict = {}
-    if "update_ns_metadata" in value:
-        import capo_tnb.types.update_ns_metadata
-
-        out["updateNsMetadata"] = capo_tnb.types.update_ns_metadata.serialize_json(
-            value["update_ns_metadata"]
-        )
-    if "modify_vnf_info_metadata" in value:
-        import capo_tnb.types.modify_vnf_info_metadata
-
-        out["modifyVnfInfoMetadata"] = (
-            capo_tnb.types.modify_vnf_info_metadata.serialize_json(
-                value["modify_vnf_info_metadata"]
-            )
-        )
-    if "instantiate_metadata" in value:
-        import capo_tnb.types.instantiate_metadata
-
-        out["instantiateMetadata"] = capo_tnb.types.instantiate_metadata.serialize_json(
-            value["instantiate_metadata"]
-        )
-    import capo_tnb._protocol.serialize
-
-    out["createdAt"] = capo_tnb._protocol.serialize.fmt_date_time(value["created_at"])
-    import capo_tnb._protocol.serialize
-
-    out["lastModified"] = capo_tnb._protocol.serialize.fmt_date_time(
-        value["last_modified"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolNetworkOperationMetadata:
     out: GetSolNetworkOperationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("updateNsMetadata") is not None:

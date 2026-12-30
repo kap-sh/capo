@@ -9,9 +9,5 @@ FacetNameList: TypeAlias = list["capo_clouddirectory.types.facet_name.FacetName"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FacetNameList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> FacetNameList:
     return [item for item in data if item is not None]

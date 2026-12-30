@@ -18,17 +18,6 @@ class GetConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConfigResponse) -> dict:
-    out: dict = {}
-    if "config_type" in value:
-        out["ConfigType"] = value["config_type"]
-    if "config_file" in value:
-        out["ConfigFile"] = value["config_file"]
-    if "config_cred" in value:
-        out["ConfigCred"] = value["config_cred"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetConfigResponse:
     out: GetConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigType") is not None:

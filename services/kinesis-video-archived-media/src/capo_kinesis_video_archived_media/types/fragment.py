@@ -30,33 +30,6 @@ class Fragment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Fragment) -> dict:
-    out: dict = {}
-    if "fragment_number" in value:
-        out["FragmentNumber"] = value["fragment_number"]
-    out["FragmentSizeInBytes"] = value.get("fragment_size_in_bytes", 0)
-    if "producer_timestamp" in value:
-        import capo_kinesis_video_archived_media.types.timestamp
-
-        out["ProducerTimestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.serialize_json(
-                value["producer_timestamp"]
-            )
-        )
-    if "server_timestamp" in value:
-        import capo_kinesis_video_archived_media.types.timestamp
-
-        out["ServerTimestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.serialize_json(
-                value["server_timestamp"]
-            )
-        )
-    out["FragmentLengthInMilliseconds"] = value.get(
-        "fragment_length_in_milliseconds", 0
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Fragment:
     out: Fragment = {}  # type: ignore[typeddict-item]
     if data.get("FragmentNumber") is not None:

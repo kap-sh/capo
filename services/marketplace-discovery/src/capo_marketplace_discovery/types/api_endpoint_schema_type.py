@@ -10,9 +10,5 @@ ApiEndpointSchemaType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiEndpointSchemaType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ApiEndpointSchemaType:
     return cast(ApiEndpointSchemaType, data)

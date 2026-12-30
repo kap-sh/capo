@@ -19,20 +19,6 @@ class PathEdge(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PathEdge) -> dict:
-    out: dict = {}
-    import capo_context.types.edge_identifier
-
-    out["edgeId"] = capo_context.types.edge_identifier.serialize_cbor(value["edge_id"])
-    if "properties" in value:
-        import capo_context.types.metadata
-
-        out["properties"] = capo_context.types.metadata.serialize_cbor(
-            value["properties"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PathEdge:
     out: PathEdge = {}  # type: ignore[typeddict-item]
     if data.get("edgeId") is not None:

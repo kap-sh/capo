@@ -20,19 +20,6 @@ class ContextDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextDetails) -> dict:
-    out: dict = {}
-    if "replay_children" in value:
-        out["ReplayChildren"] = value["replay_children"]
-    if "result" in value:
-        out["Result"] = value["result"]
-    if "error" in value:
-        import capo_lambda.types.error_object
-
-        out["Error"] = capo_lambda.types.error_object.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> ContextDetails:
     out: ContextDetails = {}  # type: ignore[typeddict-item]
     if data.get("ReplayChildren") is not None:

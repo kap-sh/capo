@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: MeasureValues) -> list:
             capo_timestream_write.types.measure_value.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> MeasureValues:
-    import capo_timestream_write.types.measure_value
-
-    out: MeasureValues = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_timestream_write.types.measure_value.deserialize_aws_json_1_0(item)
-        )
-    return out

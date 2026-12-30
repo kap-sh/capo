@@ -21,28 +21,6 @@ class ClientMetadataURLType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientMetadataURLType) -> dict:
-    out: dict = {}
-    out["URL"] = value["url"]
-    if "cached_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CachedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["cached_date"]
-            )
-        )
-    if "expiration_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["ExpirationDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["expiration_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClientMetadataURLType:
     out: ClientMetadataURLType = {}  # type: ignore[typeddict-item]
     if data.get("URL") is not None:

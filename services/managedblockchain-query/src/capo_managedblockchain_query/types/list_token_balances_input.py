@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_managedblockchain_query.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_managedblockchain_query.types.next_token
     import capo_managedblockchain_query.types.owner_filter
@@ -45,31 +43,4 @@ def serialize_json(value: ListTokenBalancesInput) -> dict:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListTokenBalancesInput:
-    out: ListTokenBalancesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ownerFilter") is not None:
-        import capo_managedblockchain_query.types.owner_filter
-
-        out["owner_filter"] = (
-            capo_managedblockchain_query.types.owner_filter.deserialize_json(
-                data["ownerFilter"]
-            )
-        )
-    if data.get("tokenFilter") is not None:
-        import capo_managedblockchain_query.types.token_filter
-
-        out["token_filter"] = (
-            capo_managedblockchain_query.types.token_filter.deserialize_json(
-                data["tokenFilter"]
-            )
-        )
-    else:
-        raise DeserializationError("ListTokenBalancesInput.token_filter required")
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
     return out

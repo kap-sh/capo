@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: SenderIdAndCountry) -> dict:
     out["SenderId"] = value["sender_id"]
     out["IsoCountryCode"] = value["iso_country_code"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SenderIdAndCountry:
-    out: SenderIdAndCountry = {}  # type: ignore[typeddict-item]
-    if data.get("SenderId") is not None:
-        out["sender_id"] = data["SenderId"]
-    else:
-        out["sender_id"] = ""
-    if data.get("IsoCountryCode") is not None:
-        out["iso_country_code"] = data["IsoCountryCode"]
-    else:
-        out["iso_country_code"] = ""
-    return out

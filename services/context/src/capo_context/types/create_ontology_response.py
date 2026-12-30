@@ -37,32 +37,6 @@ class CreateOntologyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateOntologyResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "validation_issues" in value:
-        import capo_context.types.ontology_validation_issues
-
-        out["validationIssues"] = (
-            capo_context.types.ontology_validation_issues.serialize_cbor(
-                value["validation_issues"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateOntologyResponse:
     out: CreateOntologyResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

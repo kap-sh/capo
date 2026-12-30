@@ -25,14 +25,3 @@ class ListItemsRequest(TypedDict, closed=True):
 def serialize_json(value: ListItemsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListItemsRequest:
-    out: ListItemsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Path") is not None:
-        out["path"] = data["Path"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

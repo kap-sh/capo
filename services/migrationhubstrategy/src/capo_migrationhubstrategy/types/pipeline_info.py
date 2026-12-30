@@ -21,17 +21,6 @@ class PipelineInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineInfo) -> dict:
-    out: dict = {}
-    if "pipeline_type" in value:
-        out["pipelineType"] = value["pipeline_type"]
-    if "pipeline_configuration_time_stamp" in value:
-        out["pipelineConfigurationTimeStamp"] = value[
-            "pipeline_configuration_time_stamp"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineInfo:
     out: PipelineInfo = {}  # type: ignore[typeddict-item]
     if data.get("pipelineType") is not None:

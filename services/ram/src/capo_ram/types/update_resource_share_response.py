@@ -17,19 +17,6 @@ class UpdateResourceShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceShareResponse) -> dict:
-    out: dict = {}
-    if "resource_share" in value:
-        import capo_ram.types.resource_share
-
-        out["resourceShare"] = capo_ram.types.resource_share.serialize_json(
-            value["resource_share"]
-        )
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateResourceShareResponse:
     out: UpdateResourceShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceShare") is not None:

@@ -49,61 +49,6 @@ class CatalogItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CatalogItem) -> dict:
-    out: dict = {}
-    if "catalog_item_id" in value:
-        out["CatalogItemId"] = value["catalog_item_id"]
-    if "item_status" in value:
-        import capo_outposts.types.catalog_item_status
-
-        out["ItemStatus"] = capo_outposts.types.catalog_item_status.serialize_json(
-            value["item_status"]
-        )
-    if "ec2_capacities" in value:
-        import capo_outposts.types.ec2_capacity_list_definition
-
-        out["EC2Capacities"] = (
-            capo_outposts.types.ec2_capacity_list_definition.serialize_json(
-                value["ec2_capacities"]
-            )
-        )
-    if "power_kva" in value:
-        out["PowerKva"] = (
-            "NaN"
-            if value["power_kva"] != value["power_kva"]
-            else "Infinity"
-            if value["power_kva"] == float("inf")
-            else "-Infinity"
-            if value["power_kva"] == float("-inf")
-            else value["power_kva"]
-        )
-    if "weight_lbs" in value:
-        out["WeightLbs"] = value["weight_lbs"]
-    if "supported_uplink_gbps" in value:
-        import capo_outposts.types.supported_uplink_gbps_list_definition
-
-        out["SupportedUplinkGbps"] = (
-            capo_outposts.types.supported_uplink_gbps_list_definition.serialize_json(
-                value["supported_uplink_gbps"]
-            )
-        )
-    if "supported_storage" in value:
-        import capo_outposts.types.supported_storage_list
-
-        out["SupportedStorage"] = (
-            capo_outposts.types.supported_storage_list.serialize_json(
-                value["supported_storage"]
-            )
-        )
-    if "rack_scaling_type" in value:
-        import capo_outposts.types.rack_scaling_type
-
-        out["RackScalingType"] = capo_outposts.types.rack_scaling_type.serialize_json(
-            value["rack_scaling_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CatalogItem:
     out: CatalogItem = {}  # type: ignore[typeddict-item]
     if data.get("CatalogItemId") is not None:

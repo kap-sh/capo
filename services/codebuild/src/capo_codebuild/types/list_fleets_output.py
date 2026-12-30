@@ -17,19 +17,6 @@ class ListFleetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFleetsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "fleets" in value:
-        import capo_codebuild.types.fleet_arns
-
-        out["fleets"] = capo_codebuild.types.fleet_arns.serialize_aws_json_1_1(
-            value["fleets"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFleetsOutput:
     out: ListFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListFleetsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFleetsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "fleets" in value:
-        import capo_codebuild.types.fleet_arns
-
-        out["fleets"] = capo_codebuild.types.fleet_arns.serialize_cbor(value["fleets"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListFleetsOutput:
     out: ListFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

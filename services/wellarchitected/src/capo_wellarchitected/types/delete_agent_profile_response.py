@@ -8,11 +8,6 @@ class DeleteAgentProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAgentProfileResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAgentProfileResponse:
     out: DeleteAgentProfileResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_devops_guru.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_devops_guru.types.insight_type
     import capo_devops_guru.types.search_insights_account_id_list
@@ -63,51 +61,4 @@ def serialize_json(value: SearchOrganizationInsightsRequest) -> dict:
     import capo_devops_guru.types.insight_type
 
     out["Type"] = capo_devops_guru.types.insight_type.serialize_json(value["type"])
-    return out
-
-
-def deserialize_json(data: dict) -> SearchOrganizationInsightsRequest:
-    out: SearchOrganizationInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountIds") is not None:
-        import capo_devops_guru.types.search_insights_account_id_list
-
-        out["account_ids"] = (
-            capo_devops_guru.types.search_insights_account_id_list.deserialize_json(
-                data["AccountIds"]
-            )
-        )
-    else:
-        out["account_ids"] = []
-    if data.get("StartTimeRange") is not None:
-        import capo_devops_guru.types.start_time_range
-
-        out["start_time_range"] = (
-            capo_devops_guru.types.start_time_range.deserialize_json(
-                data["StartTimeRange"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SearchOrganizationInsightsRequest.start_time_range required"
-        )
-    if data.get("Filters") is not None:
-        import capo_devops_guru.types.search_organization_insights_filters
-
-        out["filters"] = (
-            capo_devops_guru.types.search_organization_insights_filters.deserialize_json(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Type") is not None:
-        import capo_devops_guru.types.insight_type
-
-        out["type"] = capo_devops_guru.types.insight_type.deserialize_json(data["Type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_devops_guru.types.insight_type.InsightType", "")
     return out

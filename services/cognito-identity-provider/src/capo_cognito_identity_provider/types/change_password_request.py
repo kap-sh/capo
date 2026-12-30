@@ -30,21 +30,6 @@ def serialize_aws_json_1_1(value: ChangePasswordRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ChangePasswordRequest:
-    out: ChangePasswordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PreviousPassword") is not None:
-        out["previous_password"] = data["PreviousPassword"]
-    if data.get("ProposedPassword") is not None:
-        out["proposed_password"] = data["ProposedPassword"]
-    else:
-        out["proposed_password"] = ""
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    return out
-
-
 def redact_sensitive(value: ChangePasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "previous_password" in value:

@@ -22,25 +22,6 @@ class ListPolicyTagsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListPolicyTagsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.tag_list_type
-
-    capo_iam.types.tag_list_type.serialize_query(
-        value["tags"], pairs, f"{key_prefix}Tags"
-    )
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> ListPolicyTagsResponse:
     out: ListPolicyTagsResponse = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")

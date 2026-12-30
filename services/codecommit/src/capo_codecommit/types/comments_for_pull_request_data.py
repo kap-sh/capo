@@ -11,17 +11,6 @@ CommentsForPullRequestData: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommentsForPullRequestData) -> list:
-    import capo_codecommit.types.comments_for_pull_request
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codecommit.types.comments_for_pull_request.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CommentsForPullRequestData:
     import capo_codecommit.types.comments_for_pull_request
 

@@ -11,8 +11,3 @@ class DeleteVoiceMessageSpendLimitOverrideRequest(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: DeleteVoiceMessageSpendLimitOverrideRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteVoiceMessageSpendLimitOverrideRequest:
-    out: DeleteVoiceMessageSpendLimitOverrideRequest = {}  # type: ignore[typeddict-item]
-    return out

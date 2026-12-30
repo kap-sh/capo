@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: BatchGetTriggersRequest) -> dict:
         value["trigger_names"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetTriggersRequest:
-    out: BatchGetTriggersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TriggerNames") is not None:
-        import capo_glue.types.trigger_name_list
-
-        out["trigger_names"] = (
-            capo_glue.types.trigger_name_list.deserialize_aws_json_1_1(
-                data["TriggerNames"]
-            )
-        )
-    else:
-        out["trigger_names"] = []
-    return out

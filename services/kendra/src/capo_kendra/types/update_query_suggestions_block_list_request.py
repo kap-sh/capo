@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: UpdateQuerySuggestionsBlockListRequest) -> dic
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateQuerySuggestionsBlockListRequest:
-    out: UpdateQuerySuggestionsBlockListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SourceS3Path") is not None:
-        import capo_kendra.types.s3_path
-
-        out["source_s3_path"] = capo_kendra.types.s3_path.deserialize_aws_json_1_1(
-            data["SourceS3Path"]
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    return out

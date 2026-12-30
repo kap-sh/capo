@@ -25,27 +25,6 @@ class DynamicScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DynamicScalingConfiguration) -> dict:
-    out: dict = {}
-    if "min_capacity" in value:
-        out["MinCapacity"] = value["min_capacity"]
-    if "max_capacity" in value:
-        out["MaxCapacity"] = value["max_capacity"]
-    if "scale_in_cooldown" in value:
-        out["ScaleInCooldown"] = value["scale_in_cooldown"]
-    if "scale_out_cooldown" in value:
-        out["ScaleOutCooldown"] = value["scale_out_cooldown"]
-    if "scaling_policies" in value:
-        import capo_sagemaker.types.scaling_policies
-
-        out["ScalingPolicies"] = (
-            capo_sagemaker.types.scaling_policies.serialize_aws_json_1_1(
-                value["scaling_policies"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DynamicScalingConfiguration:
     out: DynamicScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MinCapacity") is not None:

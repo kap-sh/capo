@@ -34,28 +34,3 @@ def serialize_json(value: WorkerCapabilities) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> WorkerCapabilities:
-    out: WorkerCapabilities = {}  # type: ignore[typeddict-item]
-    if data.get("amounts") is not None:
-        import capo_deadline.types.worker_amount_capability_list
-
-        out["amounts"] = (
-            capo_deadline.types.worker_amount_capability_list.deserialize_json(
-                data["amounts"]
-            )
-        )
-    else:
-        out["amounts"] = []
-    if data.get("attributes") is not None:
-        import capo_deadline.types.worker_attribute_capability_list
-
-        out["attributes"] = (
-            capo_deadline.types.worker_attribute_capability_list.deserialize_json(
-                data["attributes"]
-            )
-        )
-    else:
-        out["attributes"] = []
-    return out

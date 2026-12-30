@@ -19,17 +19,6 @@ class RegisterJobDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterJobDefinitionResponse) -> dict:
-    out: dict = {}
-    if "job_definition_name" in value:
-        out["jobDefinitionName"] = value["job_definition_name"]
-    if "job_definition_arn" in value:
-        out["jobDefinitionArn"] = value["job_definition_arn"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterJobDefinitionResponse:
     out: RegisterJobDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobDefinitionName") is not None:

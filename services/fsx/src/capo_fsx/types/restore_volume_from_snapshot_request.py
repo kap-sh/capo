@@ -43,22 +43,3 @@ def serialize_aws_json_1_1(value: RestoreVolumeFromSnapshotRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RestoreVolumeFromSnapshotRequest:
-    out: RestoreVolumeFromSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    if data.get("SnapshotId") is not None:
-        out["snapshot_id"] = data["SnapshotId"]
-    if data.get("Options") is not None:
-        import capo_fsx.types.restore_open_zfs_volume_options
-
-        out["options"] = (
-            capo_fsx.types.restore_open_zfs_volume_options.deserialize_aws_json_1_1(
-                data["Options"]
-            )
-        )
-    return out

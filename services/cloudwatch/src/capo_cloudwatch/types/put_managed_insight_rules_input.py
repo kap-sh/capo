@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.managed_rules
 
@@ -29,19 +27,6 @@ def serialize_aws_json_1_0(value: PutManagedInsightRulesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutManagedInsightRulesInput:
-    out: PutManagedInsightRulesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ManagedRules") is not None:
-        import capo_cloudwatch.types.managed_rules
-
-        out["managed_rules"] = (
-            capo_cloudwatch.types.managed_rules.deserialize_aws_json_1_0(
-                data["ManagedRules"]
-            )
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: PutManagedInsightRulesInput, pairs: list[tuple[str, str]], prefix: str
@@ -55,18 +40,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PutManagedInsightRulesInput:
-    out: PutManagedInsightRulesInput = {}  # type: ignore[typeddict-item]
-    child_managed_rules = el.find("ManagedRules")
-    if child_managed_rules is not None:
-        import capo_cloudwatch.types.managed_rules
-
-        out["managed_rules"] = capo_cloudwatch.types.managed_rules.deserialize_query(
-            child_managed_rules
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutManagedInsightRulesInput) -> dict:
     out: dict = {}
@@ -75,16 +48,5 @@ def serialize_cbor(value: PutManagedInsightRulesInput) -> dict:
 
         out["ManagedRules"] = capo_cloudwatch.types.managed_rules.serialize_cbor(
             value["managed_rules"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutManagedInsightRulesInput:
-    out: PutManagedInsightRulesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ManagedRules") is not None:
-        import capo_cloudwatch.types.managed_rules
-
-        out["managed_rules"] = capo_cloudwatch.types.managed_rules.deserialize_cbor(
-            data["ManagedRules"]
         )
     return out

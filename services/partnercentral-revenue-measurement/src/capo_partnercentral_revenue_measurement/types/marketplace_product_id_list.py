@@ -13,7 +13,3 @@ MarketplaceProductIdList: TypeAlias = list[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: MarketplaceProductIdList) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> MarketplaceProductIdList:
-    return [item for item in data if item is not None]

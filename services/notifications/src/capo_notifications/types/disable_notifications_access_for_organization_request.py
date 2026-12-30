@@ -11,8 +11,3 @@ class DisableNotificationsAccessForOrganizationRequest(TypedDict, closed=True):
 def serialize_json(value: DisableNotificationsAccessForOrganizationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisableNotificationsAccessForOrganizationRequest:
-    out: DisableNotificationsAccessForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    return out

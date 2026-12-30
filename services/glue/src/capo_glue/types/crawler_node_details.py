@@ -14,17 +14,6 @@ class CrawlerNodeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrawlerNodeDetails) -> dict:
-    out: dict = {}
-    if "crawls" in value:
-        import capo_glue.types.crawl_list
-
-        out["Crawls"] = capo_glue.types.crawl_list.serialize_aws_json_1_1(
-            value["crawls"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CrawlerNodeDetails:
     out: CrawlerNodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Crawls") is not None:

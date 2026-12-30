@@ -31,21 +31,6 @@ def serialize_json(value: KeyPairCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KeyPairCredentials:
-    out: KeyPairCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("KeyPairUsername") is not None:
-        out["key_pair_username"] = data["KeyPairUsername"]
-    else:
-        out["key_pair_username"] = ""
-    if data.get("PrivateKey") is not None:
-        out["private_key"] = data["PrivateKey"]
-    else:
-        out["private_key"] = ""
-    if data.get("PrivateKeyPassphrase") is not None:
-        out["private_key_passphrase"] = data["PrivateKeyPassphrase"]
-    return out
-
-
 def redact_sensitive(value: KeyPairCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key" in value:

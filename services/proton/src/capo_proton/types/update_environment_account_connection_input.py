@@ -31,18 +31,3 @@ def serialize_aws_json_1_0(value: UpdateEnvironmentAccountConnectionInput) -> di
     if "codebuild_role_arn" in value:
         out["codebuildRoleArn"] = value["codebuild_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateEnvironmentAccountConnectionInput:
-    out: UpdateEnvironmentAccountConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("componentRoleArn") is not None:
-        out["component_role_arn"] = data["componentRoleArn"]
-    if data.get("codebuildRoleArn") is not None:
-        out["codebuild_role_arn"] = data["codebuildRoleArn"]
-    return out

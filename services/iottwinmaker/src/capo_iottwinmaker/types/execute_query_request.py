@@ -34,20 +34,3 @@ def serialize_json(value: ExecuteQueryRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ExecuteQueryRequest:
-    out: ExecuteQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("queryStatement") is not None:
-        out["query_statement"] = data["queryStatement"]
-    else:
-        out["query_statement"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

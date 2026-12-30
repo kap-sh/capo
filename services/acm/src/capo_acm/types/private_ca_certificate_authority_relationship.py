@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.acm#PrivateCaCertificateAuthorityRelationship``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """How a certificate relates to an AWS Private Certificate Authority (AWS Private CA) certificate authority. Values can be added; clients must accept values they do not know."""
 PrivateCaCertificateAuthorityRelationship: TypeAlias = Literal[
@@ -12,7 +12,3 @@ PrivateCaCertificateAuthorityRelationship: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: PrivateCaCertificateAuthorityRelationship) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> PrivateCaCertificateAuthorityRelationship:
-    return cast(PrivateCaCertificateAuthorityRelationship, data)

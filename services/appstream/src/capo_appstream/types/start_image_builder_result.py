@@ -14,17 +14,6 @@ class StartImageBuilderResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartImageBuilderResult) -> dict:
-    out: dict = {}
-    if "image_builder" in value:
-        import capo_appstream.types.image_builder
-
-        out["ImageBuilder"] = capo_appstream.types.image_builder.serialize_aws_json_1_1(
-            value["image_builder"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartImageBuilderResult:
     out: StartImageBuilderResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageBuilder") is not None:
@@ -39,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartImageBuilderResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartImageBuilderResult) -> dict:
-    out: dict = {}
-    if "image_builder" in value:
-        import capo_appstream.types.image_builder
-
-        out["ImageBuilder"] = capo_appstream.types.image_builder.serialize_cbor(
-            value["image_builder"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartImageBuilderResult:
     out: StartImageBuilderResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageBuilder") is not None:

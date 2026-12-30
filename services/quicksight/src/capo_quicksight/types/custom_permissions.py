@@ -25,27 +25,6 @@ class CustomPermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPermissions) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "custom_permissions_name" in value:
-        out["CustomPermissionsName"] = value["custom_permissions_name"]
-    if "capabilities" in value:
-        import capo_quicksight.types.capabilities
-
-        out["Capabilities"] = capo_quicksight.types.capabilities.serialize_json(
-            value["capabilities"]
-        )
-    if "governance" in value:
-        import capo_quicksight.types.governance
-
-        out["Governance"] = capo_quicksight.types.governance.serialize_json(
-            value["governance"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomPermissions:
     out: CustomPermissions = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

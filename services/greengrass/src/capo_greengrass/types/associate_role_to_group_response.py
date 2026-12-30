@@ -14,13 +14,6 @@ class AssociateRoleToGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateRoleToGroupResponse) -> dict:
-    out: dict = {}
-    if "associated_at" in value:
-        out["AssociatedAt"] = value["associated_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateRoleToGroupResponse:
     out: AssociateRoleToGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedAt") is not None:

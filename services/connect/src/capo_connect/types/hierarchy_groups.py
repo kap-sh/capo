@@ -22,41 +22,6 @@ class HierarchyGroups(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyGroups) -> dict:
-    out: dict = {}
-    if "level1" in value:
-        import capo_connect.types.agent_hierarchy_group
-
-        out["Level1"] = capo_connect.types.agent_hierarchy_group.serialize_json(
-            value["level1"]
-        )
-    if "level2" in value:
-        import capo_connect.types.agent_hierarchy_group
-
-        out["Level2"] = capo_connect.types.agent_hierarchy_group.serialize_json(
-            value["level2"]
-        )
-    if "level3" in value:
-        import capo_connect.types.agent_hierarchy_group
-
-        out["Level3"] = capo_connect.types.agent_hierarchy_group.serialize_json(
-            value["level3"]
-        )
-    if "level4" in value:
-        import capo_connect.types.agent_hierarchy_group
-
-        out["Level4"] = capo_connect.types.agent_hierarchy_group.serialize_json(
-            value["level4"]
-        )
-    if "level5" in value:
-        import capo_connect.types.agent_hierarchy_group
-
-        out["Level5"] = capo_connect.types.agent_hierarchy_group.serialize_json(
-            value["level5"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HierarchyGroups:
     out: HierarchyGroups = {}  # type: ignore[typeddict-item]
     if data.get("Level1") is not None:

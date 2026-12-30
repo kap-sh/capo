@@ -21,27 +21,6 @@ class NaturalLanguageQueryGenerationOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NaturalLanguageQueryGenerationOptionsOutput) -> dict:
-    out: dict = {}
-    if "desired_state" in value:
-        import capo_opensearch.types.natural_language_query_generation_desired_state
-
-        out["DesiredState"] = (
-            capo_opensearch.types.natural_language_query_generation_desired_state.serialize_json(
-                value["desired_state"]
-            )
-        )
-    if "current_state" in value:
-        import capo_opensearch.types.natural_language_query_generation_current_state
-
-        out["CurrentState"] = (
-            capo_opensearch.types.natural_language_query_generation_current_state.serialize_json(
-                value["current_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NaturalLanguageQueryGenerationOptionsOutput:
     out: NaturalLanguageQueryGenerationOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("DesiredState") is not None:

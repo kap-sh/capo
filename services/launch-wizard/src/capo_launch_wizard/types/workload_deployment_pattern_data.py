@@ -50,49 +50,6 @@ class WorkloadDeploymentPatternData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadDeploymentPatternData) -> dict:
-    out: dict = {}
-    if "workload_name" in value:
-        out["workloadName"] = value["workload_name"]
-    if "deployment_pattern_name" in value:
-        out["deploymentPatternName"] = value["deployment_pattern_name"]
-    if "workload_version_name" in value:
-        out["workloadVersionName"] = value["workload_version_name"]
-    if "deployment_pattern_version_name" in value:
-        out["deploymentPatternVersionName"] = value["deployment_pattern_version_name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_launch_wizard.types.workload_deployment_pattern_status
-
-        out["status"] = (
-            capo_launch_wizard.types.workload_deployment_pattern_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "account_constraints" in value:
-        import capo_launch_wizard.types.account_constraints_list
-
-        out["accountConstraints"] = (
-            capo_launch_wizard.types.account_constraints_list.serialize_json(
-                value["account_constraints"]
-            )
-        )
-    if "specifications" in value:
-        import capo_launch_wizard.types.deployment_specifications_data
-
-        out["specifications"] = (
-            capo_launch_wizard.types.deployment_specifications_data.serialize_json(
-                value["specifications"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkloadDeploymentPatternData:
     out: WorkloadDeploymentPatternData = {}  # type: ignore[typeddict-item]
     if data.get("workloadName") is not None:

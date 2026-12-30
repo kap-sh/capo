@@ -8,11 +8,6 @@ class RotateIdentityProviderSecretResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RotateIdentityProviderSecretResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> RotateIdentityProviderSecretResponse:
     out: RotateIdentityProviderSecretResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -40,22 +40,3 @@ def serialize_aws_json_1_1(value: Blueprint) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Blueprint:
-    out: Blueprint = {}  # type: ignore[typeddict-item]
-    if data.get("blueprintArn") is not None:
-        out["blueprint_arn"] = data["blueprintArn"]
-    else:
-        out["blueprint_arn"] = ""
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    if data.get("stage") is not None:
-        import capo_bedrock_data_automation_runtime.types.blueprint_stage
-
-        out["stage"] = (
-            capo_bedrock_data_automation_runtime.types.blueprint_stage.deserialize_aws_json_1_1(
-                data["stage"]
-            )
-        )
-    return out

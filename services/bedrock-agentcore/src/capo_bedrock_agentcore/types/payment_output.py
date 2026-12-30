@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import DeserializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ PaymentOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PaymentOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "cryptoX402" in value:
-        import capo_bedrock_agentcore.types.crypto_x402_payment_output
-
-        return {
-            "cryptoX402": capo_bedrock_agentcore.types.crypto_x402_payment_output.serialize_json(
-                value["cryptoX402"]
-            )
-        }
-    elif "mpp" in value:
-        import capo_bedrock_agentcore.types.mpp_payment_output
-
-        return {
-            "mpp": capo_bedrock_agentcore.types.mpp_payment_output.serialize_json(
-                value["mpp"]
-            )
-        }
-    elif "awsBillingX402" in value:
-        import capo_bedrock_agentcore.types.aws_billing_x402_payment_output
-
-        return {
-            "awsBillingX402": capo_bedrock_agentcore.types.aws_billing_x402_payment_output.serialize_json(
-                value["awsBillingX402"]
-            )
-        }
-    else:
-        raise SerializationError("PaymentOutput: no variant present")
-
-
 def deserialize_json(data: dict) -> PaymentOutput:
     if data.get("cryptoX402") is not None:
         import capo_bedrock_agentcore.types.crypto_x402_payment_output

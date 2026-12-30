@@ -18,15 +18,6 @@ class CustomModelUnits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomModelUnits) -> dict:
-    out: dict = {}
-    if "custom_model_units_per_model_copy" in value:
-        out["customModelUnitsPerModelCopy"] = value["custom_model_units_per_model_copy"]
-    if "custom_model_units_version" in value:
-        out["customModelUnitsVersion"] = value["custom_model_units_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> CustomModelUnits:
     out: CustomModelUnits = {}  # type: ignore[typeddict-item]
     if data.get("customModelUnitsPerModelCopy") is not None:

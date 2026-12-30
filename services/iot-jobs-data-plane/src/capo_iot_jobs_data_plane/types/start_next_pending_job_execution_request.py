@@ -35,22 +35,3 @@ def serialize_json(value: StartNextPendingJobExecutionRequest) -> dict:
     if "step_timeout_in_minutes" in value:
         out["stepTimeoutInMinutes"] = value["step_timeout_in_minutes"]
     return out
-
-
-def deserialize_json(data: dict) -> StartNextPendingJobExecutionRequest:
-    out: StartNextPendingJobExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    if data.get("statusDetails") is not None:
-        import capo_iot_jobs_data_plane.types.details_map
-
-        out["status_details"] = (
-            capo_iot_jobs_data_plane.types.details_map.deserialize_json(
-                data["statusDetails"]
-            )
-        )
-    if data.get("stepTimeoutInMinutes") is not None:
-        out["step_timeout_in_minutes"] = data["stepTimeoutInMinutes"]
-    return out

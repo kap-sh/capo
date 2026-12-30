@@ -31,43 +31,6 @@ class SourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceDescription) -> dict:
-    out: dict = {}
-    if "direct_put_source_description" in value:
-        import capo_firehose.types.direct_put_source_description
-
-        out["DirectPutSourceDescription"] = (
-            capo_firehose.types.direct_put_source_description.serialize_aws_json_1_1(
-                value["direct_put_source_description"]
-            )
-        )
-    if "kinesis_stream_source_description" in value:
-        import capo_firehose.types.kinesis_stream_source_description
-
-        out["KinesisStreamSourceDescription"] = (
-            capo_firehose.types.kinesis_stream_source_description.serialize_aws_json_1_1(
-                value["kinesis_stream_source_description"]
-            )
-        )
-    if "msk_source_description" in value:
-        import capo_firehose.types.msk_source_description
-
-        out["MSKSourceDescription"] = (
-            capo_firehose.types.msk_source_description.serialize_aws_json_1_1(
-                value["msk_source_description"]
-            )
-        )
-    if "database_source_description" in value:
-        import capo_firehose.types.database_source_description
-
-        out["DatabaseSourceDescription"] = (
-            capo_firehose.types.database_source_description.serialize_aws_json_1_1(
-                value["database_source_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SourceDescription:
     out: SourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectPutSourceDescription") is not None:

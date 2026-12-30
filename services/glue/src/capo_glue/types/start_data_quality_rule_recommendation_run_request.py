@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.data_quality_rule_recommendation_run_additional_run_options
     import capo_glue.types.data_source
@@ -79,55 +77,6 @@ def serialize_aws_json_1_1(value: StartDataQualityRuleRecommendationRunRequest) 
         out["RecommendationMode"] = (
             capo_glue.types.recommendation_mode.serialize_aws_json_1_1(
                 value["recommendation_mode"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> StartDataQualityRuleRecommendationRunRequest:
-    out: StartDataQualityRuleRecommendationRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DataSource") is not None:
-        import capo_glue.types.data_source
-
-        out["data_source"] = capo_glue.types.data_source.deserialize_aws_json_1_1(
-            data["DataSource"]
-        )
-    else:
-        raise DeserializationError(
-            "StartDataQualityRuleRecommendationRunRequest.data_source required"
-        )
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("NumberOfWorkers") is not None:
-        out["number_of_workers"] = data["NumberOfWorkers"]
-    if data.get("Timeout") is not None:
-        out["timeout"] = data["Timeout"]
-    if data.get("CreatedRulesetName") is not None:
-        out["created_ruleset_name"] = data["CreatedRulesetName"]
-    if data.get("DataQualitySecurityConfiguration") is not None:
-        out["data_quality_security_configuration"] = data[
-            "DataQualitySecurityConfiguration"
-        ]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AdditionalRunOptions") is not None:
-        import capo_glue.types.data_quality_rule_recommendation_run_additional_run_options
-
-        out["additional_run_options"] = (
-            capo_glue.types.data_quality_rule_recommendation_run_additional_run_options.deserialize_aws_json_1_1(
-                data["AdditionalRunOptions"]
-            )
-        )
-    if data.get("RecommendationMode") is not None:
-        import capo_glue.types.recommendation_mode
-
-        out["recommendation_mode"] = (
-            capo_glue.types.recommendation_mode.deserialize_aws_json_1_1(
-                data["RecommendationMode"]
             )
         )
     return out

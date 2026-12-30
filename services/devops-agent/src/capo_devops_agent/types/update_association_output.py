@@ -18,22 +18,6 @@ class UpdateAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssociationOutput) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.association
-
-    out["association"] = capo_devops_agent.types.association.serialize_json(
-        value["association"]
-    )
-    if "webhook" in value:
-        import capo_devops_agent.types.generic_webhook
-
-        out["webhook"] = capo_devops_agent.types.generic_webhook.serialize_json(
-            value["webhook"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAssociationOutput:
     out: UpdateAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("association") is not None:

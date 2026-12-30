@@ -40,26 +40,3 @@ def serialize_aws_json_1_0(value: RegisterDomainInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RegisterDomainInput:
-    out: RegisterDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("workflowExecutionRetentionPeriodInDays") is not None:
-        out["workflow_execution_retention_period_in_days"] = data[
-            "workflowExecutionRetentionPeriodInDays"
-        ]
-    else:
-        out["workflow_execution_retention_period_in_days"] = ""
-    if data.get("tags") is not None:
-        import capo_swf.types.resource_tag_list
-
-        out["tags"] = capo_swf.types.resource_tag_list.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.anomaly_detector_id
     import capo_cloudwatch.types.anomaly_detector_metric_stat
@@ -77,41 +75,6 @@ def serialize_aws_json_1_0(value: DeleteAnomalyDetectorInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeleteAnomalyDetectorInput:
-    out: DeleteAnomalyDetectorInput = {}  # type: ignore[typeddict-item]
-    if data.get("AnomalyDetectorId") is not None:
-        out["anomaly_detector_id"] = data["AnomalyDetectorId"]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_aws_json_1_0(
-            data["Dimensions"]
-        )
-    if data.get("Stat") is not None:
-        out["stat"] = data["Stat"]
-    if data.get("SingleMetricAnomalyDetector") is not None:
-        import capo_cloudwatch.types.single_metric_anomaly_detector
-
-        out["single_metric_anomaly_detector"] = (
-            capo_cloudwatch.types.single_metric_anomaly_detector.deserialize_aws_json_1_0(
-                data["SingleMetricAnomalyDetector"]
-            )
-        )
-    if data.get("MetricMathAnomalyDetector") is not None:
-        import capo_cloudwatch.types.metric_math_anomaly_detector
-
-        out["metric_math_anomaly_detector"] = (
-            capo_cloudwatch.types.metric_math_anomaly_detector.deserialize_aws_json_1_0(
-                data["MetricMathAnomalyDetector"]
-            )
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: DeleteAnomalyDetectorInput, pairs: list[tuple[str, str]], prefix: str
@@ -151,48 +114,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> DeleteAnomalyDetectorInput:
-    out: DeleteAnomalyDetectorInput = {}  # type: ignore[typeddict-item]
-    child_anomaly_detector_id = el.find("AnomalyDetectorId")
-    if child_anomaly_detector_id is not None:
-        out["anomaly_detector_id"] = str(child_anomaly_detector_id.text or "")
-    child_namespace = el.find("Namespace")
-    if child_namespace is not None:
-        out["namespace"] = str(child_namespace.text or "")
-    child_metric_name = el.find("MetricName")
-    if child_metric_name is not None:
-        out["metric_name"] = str(child_metric_name.text or "")
-    child_dimensions = el.find("Dimensions")
-    if child_dimensions is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_query(
-            child_dimensions
-        )
-    child_stat = el.find("Stat")
-    if child_stat is not None:
-        out["stat"] = str(child_stat.text or "")
-    child_single_metric_anomaly_detector = el.find("SingleMetricAnomalyDetector")
-    if child_single_metric_anomaly_detector is not None:
-        import capo_cloudwatch.types.single_metric_anomaly_detector
-
-        out["single_metric_anomaly_detector"] = (
-            capo_cloudwatch.types.single_metric_anomaly_detector.deserialize_query(
-                child_single_metric_anomaly_detector
-            )
-        )
-    child_metric_math_anomaly_detector = el.find("MetricMathAnomalyDetector")
-    if child_metric_math_anomaly_detector is not None:
-        import capo_cloudwatch.types.metric_math_anomaly_detector
-
-        out["metric_math_anomaly_detector"] = (
-            capo_cloudwatch.types.metric_math_anomaly_detector.deserialize_query(
-                child_metric_math_anomaly_detector
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteAnomalyDetectorInput) -> dict:
     out: dict = {}
@@ -224,41 +145,6 @@ def serialize_cbor(value: DeleteAnomalyDetectorInput) -> dict:
         out["MetricMathAnomalyDetector"] = (
             capo_cloudwatch.types.metric_math_anomaly_detector.serialize_cbor(
                 value["metric_math_anomaly_detector"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteAnomalyDetectorInput:
-    out: DeleteAnomalyDetectorInput = {}  # type: ignore[typeddict-item]
-    if data.get("AnomalyDetectorId") is not None:
-        out["anomaly_detector_id"] = data["AnomalyDetectorId"]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_cbor(
-            data["Dimensions"]
-        )
-    if data.get("Stat") is not None:
-        out["stat"] = data["Stat"]
-    if data.get("SingleMetricAnomalyDetector") is not None:
-        import capo_cloudwatch.types.single_metric_anomaly_detector
-
-        out["single_metric_anomaly_detector"] = (
-            capo_cloudwatch.types.single_metric_anomaly_detector.deserialize_cbor(
-                data["SingleMetricAnomalyDetector"]
-            )
-        )
-    if data.get("MetricMathAnomalyDetector") is not None:
-        import capo_cloudwatch.types.metric_math_anomaly_detector
-
-        out["metric_math_anomaly_detector"] = (
-            capo_cloudwatch.types.metric_math_anomaly_detector.deserialize_cbor(
-                data["MetricMathAnomalyDetector"]
             )
         )
     return out

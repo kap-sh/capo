@@ -22,16 +22,3 @@ def serialize_json(value: JoinStorageSessionAsViewerInput) -> dict:
     out["channelArn"] = value["channel_arn"]
     out["clientId"] = value["client_id"]
     return out
-
-
-def deserialize_json(data: dict) -> JoinStorageSessionAsViewerInput:
-    out: JoinStorageSessionAsViewerInput = {}  # type: ignore[typeddict-item]
-    if data.get("channelArn") is not None:
-        out["channel_arn"] = data["channelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    return out

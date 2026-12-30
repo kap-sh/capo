@@ -18,20 +18,6 @@ class DeregisterInstanceEventNotificationAttributesResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeregisterInstanceEventNotificationAttributesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_tag_attribute" in value:
-        import capo_ec2.types.instance_tag_notification_attribute
-
-        capo_ec2.types.instance_tag_notification_attribute.serialize_ec2_query(
-            value["instance_tag_attribute"], pairs, f"{key_prefix}InstanceTagAttribute"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DeregisterInstanceEventNotificationAttributesResult:

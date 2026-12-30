@@ -2,7 +2,7 @@
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 
 class DeleteHealthCheckResponse(TypedDict, closed=True):
@@ -10,10 +10,6 @@ class DeleteHealthCheckResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DeleteHealthCheckResponse, parent: Element, tag: str) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> DeleteHealthCheckResponse:
     out: DeleteHealthCheckResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -86,53 +86,6 @@ def serialize_aws_json_1_1(value: OAuth2PropertiesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OAuth2PropertiesInput:
-    out: OAuth2PropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("OAuth2GrantType") is not None:
-        import capo_glue.types.o_auth2_grant_type
-
-        out["o_auth2_grant_type"] = (
-            capo_glue.types.o_auth2_grant_type.deserialize_aws_json_1_1(
-                data["OAuth2GrantType"]
-            )
-        )
-    if data.get("OAuth2ClientApplication") is not None:
-        import capo_glue.types.o_auth2_client_application
-
-        out["o_auth2_client_application"] = (
-            capo_glue.types.o_auth2_client_application.deserialize_aws_json_1_1(
-                data["OAuth2ClientApplication"]
-            )
-        )
-    if data.get("TokenUrl") is not None:
-        out["token_url"] = data["TokenUrl"]
-    if data.get("TokenUrlParametersMap") is not None:
-        import capo_glue.types.token_url_parameters_map
-
-        out["token_url_parameters_map"] = (
-            capo_glue.types.token_url_parameters_map.deserialize_aws_json_1_1(
-                data["TokenUrlParametersMap"]
-            )
-        )
-    if data.get("AuthorizationCodeProperties") is not None:
-        import capo_glue.types.authorization_code_properties
-
-        out["authorization_code_properties"] = (
-            capo_glue.types.authorization_code_properties.deserialize_aws_json_1_1(
-                data["AuthorizationCodeProperties"]
-            )
-        )
-    if data.get("OAuth2Credentials") is not None:
-        import capo_glue.types.o_auth2_credentials
-
-        out["o_auth2_credentials"] = (
-            capo_glue.types.o_auth2_credentials.deserialize_aws_json_1_1(
-                data["OAuth2Credentials"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: OAuth2PropertiesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_code_properties" in value:

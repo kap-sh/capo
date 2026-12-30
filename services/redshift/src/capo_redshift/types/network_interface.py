@@ -24,26 +24,6 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: NetworkInterface, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_interface_id" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkInterfaceId", str(value["network_interface_id"]))
-        )
-    if "subnet_id" in value:
-        pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
-    if "private_ip_address" in value:
-        pairs.append(
-            (f"{key_prefix}PrivateIpAddress", str(value["private_ip_address"]))
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "ipv6_address" in value:
-        pairs.append((f"{key_prefix}Ipv6Address", str(value["ipv6_address"])))
-
-
 def deserialize_query(el: Element) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     child_network_interface_id = el.find("NetworkInterfaceId")

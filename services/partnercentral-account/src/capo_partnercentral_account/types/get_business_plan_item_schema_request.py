@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: GetBusinessPlanItemSchemaRequest) -> dict:
     out["Catalog"] = value["catalog"]
     out["PlanIdentifier"] = value["plan_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanItemSchemaRequest:
-    out: GetBusinessPlanItemSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("PlanIdentifier") is not None:
-        out["plan_identifier"] = data["PlanIdentifier"]
-    else:
-        out["plan_identifier"] = ""
-    return out

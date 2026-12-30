@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: HumanLoopDataAttributes) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> HumanLoopDataAttributes:
-    out: HumanLoopDataAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("ContentClassifiers") is not None:
-        import capo_rekognition.types.content_classifiers
-
-        out["content_classifiers"] = (
-            capo_rekognition.types.content_classifiers.deserialize_aws_json_1_1(
-                data["ContentClassifiers"]
-            )
-        )
-    return out

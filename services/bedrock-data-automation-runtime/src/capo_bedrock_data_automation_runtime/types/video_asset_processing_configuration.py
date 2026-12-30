@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: VideoAssetProcessingConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> VideoAssetProcessingConfiguration:
-    out: VideoAssetProcessingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("segmentConfiguration") is not None:
-        import capo_bedrock_data_automation_runtime.types.video_segment_configuration
-
-        out["segment_configuration"] = (
-            capo_bedrock_data_automation_runtime.types.video_segment_configuration.deserialize_aws_json_1_1(
-                data["segmentConfiguration"]
-            )
-        )
-    return out

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: RegistrationMetadataItem) -> dict:
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegistrationMetadataItem:
-    out: RegistrationMetadataItem = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

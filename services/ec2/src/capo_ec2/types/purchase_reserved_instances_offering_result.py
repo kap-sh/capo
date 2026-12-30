@@ -16,18 +16,6 @@ class PurchaseReservedInstancesOfferingResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PurchaseReservedInstancesOfferingResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reserved_instances_id" in value:
-        pairs.append(
-            (f"{key_prefix}ReservedInstancesId", str(value["reserved_instances_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PurchaseReservedInstancesOfferingResult:
     out: PurchaseReservedInstancesOfferingResult = {}  # type: ignore[typeddict-item]
     child_reserved_instances_id = el.find("reservedInstancesId")

@@ -50,30 +50,3 @@ def serialize_json(value: UpdateAliasRequest) -> dict:
     if "revision_id" in value:
         out["RevisionId"] = value["revision_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAliasRequest:
-    out: UpdateAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("FunctionVersion") is not None:
-        out["function_version"] = data["FunctionVersion"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoutingConfig") is not None:
-        import capo_lambda.types.alias_routing_configuration
-
-        out["routing_config"] = (
-            capo_lambda.types.alias_routing_configuration.deserialize_json(
-                data["RoutingConfig"]
-            )
-        )
-    if data.get("RevisionId") is not None:
-        out["revision_id"] = data["RevisionId"]
-    return out

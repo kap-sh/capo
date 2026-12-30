@@ -42,39 +42,3 @@ def serialize_json(value: StartMigrationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> StartMigrationRequest:
-    out: StartMigrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("v1BotName") is not None:
-        out["v1_bot_name"] = data["v1BotName"]
-    else:
-        out["v1_bot_name"] = ""
-    if data.get("v1BotVersion") is not None:
-        out["v1_bot_version"] = data["v1BotVersion"]
-    else:
-        out["v1_bot_version"] = ""
-    if data.get("v2BotName") is not None:
-        out["v2_bot_name"] = data["v2BotName"]
-    else:
-        out["v2_bot_name"] = ""
-    if data.get("v2BotRole") is not None:
-        out["v2_bot_role"] = data["v2BotRole"]
-    else:
-        out["v2_bot_role"] = ""
-    if data.get("migrationStrategy") is not None:
-        import capo_lex_model_building_service.types.migration_strategy
-
-        out["migration_strategy"] = (
-            capo_lex_model_building_service.types.migration_strategy.deserialize_json(
-                data["migrationStrategy"]
-            )
-        )
-    else:
-        import typing
-
-        out["migration_strategy"] = typing.cast(
-            "capo_lex_model_building_service.types.migration_strategy.MigrationStrategy",
-            "",
-        )
-    return out

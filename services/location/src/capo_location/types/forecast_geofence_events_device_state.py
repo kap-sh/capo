@@ -34,21 +34,6 @@ def serialize_json(value: ForecastGeofenceEventsDeviceState) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ForecastGeofenceEventsDeviceState:
-    out: ForecastGeofenceEventsDeviceState = {}  # type: ignore[typeddict-item]
-    if data.get("Position") is not None:
-        import capo_location.types.position
-
-        out["position"] = capo_location.types.position.deserialize_json(
-            data["Position"]
-        )
-    else:
-        out["position"] = []
-    if data.get("Speed") is not None:
-        out["speed"] = float(data["Speed"])
-    return out
-
-
 def redact_sensitive(value: ForecastGeofenceEventsDeviceState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "position" in value:

@@ -9,9 +9,5 @@ IsolatedRegionsList: TypeAlias = list["capo_connect.types.aws_region.AwsRegion"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolatedRegionsList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> IsolatedRegionsList:
     return [item for item in data if item is not None]

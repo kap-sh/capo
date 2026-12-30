@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_selling.types.catalog_identifier
     import capo_partnercentral_selling.types.client_token
@@ -58,37 +56,6 @@ def serialize_aws_json_1_0(value: CreateCustomerAccountRequest) -> dict:
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateCustomerAccountRequest:
-    out: CreateCustomerAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Account") is not None:
-        import capo_partnercentral_selling.types.customer_account_data
-
-        out["account"] = (
-            capo_partnercentral_selling.types.customer_account_data.deserialize_aws_json_1_0(
-                data["Account"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateCustomerAccountRequest.account required")
-    if data.get("PartnerAccountIdentifier") is not None:
-        out["partner_account_identifier"] = data["PartnerAccountIdentifier"]
-    if data.get("Tags") is not None:
-        import capo_partnercentral_selling.types.customer_account_tag_list
-
-        out["tags"] = (
-            capo_partnercentral_selling.types.customer_account_tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out
 
 

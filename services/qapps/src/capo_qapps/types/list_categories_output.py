@@ -14,17 +14,6 @@ class ListCategoriesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCategoriesOutput) -> dict:
-    out: dict = {}
-    if "categories" in value:
-        import capo_qapps.types.categories_list
-
-        out["categories"] = capo_qapps.types.categories_list.serialize_json(
-            value["categories"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCategoriesOutput:
     out: ListCategoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("categories") is not None:

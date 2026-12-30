@@ -61,37 +61,6 @@ def serialize_cbor(value: UpdateProxyConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateProxyConfigurationRequest:
-    out: UpdateProxyConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("proxyIdentifier") is not None:
-        out["proxy_identifier"] = data["proxyIdentifier"]
-    else:
-        out["proxy_identifier"] = ""
-    if data.get("configurationFile") is not None:
-        import capo_elb_proxy.types.configuration_file
-
-        out["configuration_file"] = (
-            capo_elb_proxy.types.configuration_file.deserialize_cbor(
-                data["configurationFile"]
-            )
-        )
-    if data.get("configurationArchive") is not None:
-        import capo_elb_proxy.types.configuration_archive
-
-        out["configuration_archive"] = (
-            capo_elb_proxy.types.configuration_archive.deserialize_cbor(
-                data["configurationArchive"]
-            )
-        )
-    if data.get("resetConfigurationArchive") is not None:
-        out["reset_configuration_archive"] = data["resetConfigurationArchive"]
-    if data.get("customerKmsKeyArn") is not None:
-        out["customer_kms_key_arn"] = data["customerKmsKeyArn"]
-    if data.get("resetCustomerKmsKeyArn") is not None:
-        out["reset_customer_kms_key_arn"] = data["resetCustomerKmsKeyArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateProxyConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_file" in value:

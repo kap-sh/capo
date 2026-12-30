@@ -21,20 +21,6 @@ class DeleteSecondaryNetworkAclResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteSecondaryNetworkAclResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "secondary_network_acl" in value:
-        import capo_ec2.types.secondary_network_acl
-
-        capo_ec2.types.secondary_network_acl.serialize_ec2_query(
-            value["secondary_network_acl"], pairs, f"{key_prefix}SecondaryNetworkAcl"
-        )
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DeleteSecondaryNetworkAclResult:
     out: DeleteSecondaryNetworkAclResult = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl = el.find("secondaryNetworkAcl")

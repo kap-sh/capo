@@ -23,24 +23,6 @@ class HealthCheckPathResponseObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: HealthCheckPathResponseObject, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source" in value:
-        import capo_ec2.types.health_check_path_source_response_object
-
-        capo_ec2.types.health_check_path_source_response_object.serialize_ec2_query(
-            value["source"], pairs, f"{key_prefix}Source"
-        )
-    if "destinations" in value:
-        import capo_ec2.types.health_check_path_destination_response_list
-
-        capo_ec2.types.health_check_path_destination_response_list.serialize_ec2_query(
-            value["destinations"], pairs, f"{key_prefix}DestinationSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> HealthCheckPathResponseObject:
     out: HealthCheckPathResponseObject = {}  # type: ignore[typeddict-item]
     child_source = el.find("source")

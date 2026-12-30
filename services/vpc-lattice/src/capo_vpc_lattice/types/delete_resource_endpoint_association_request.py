@@ -17,14 +17,3 @@ class DeleteResourceEndpointAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteResourceEndpointAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResourceEndpointAssociationRequest:
-    out: DeleteResourceEndpointAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceEndpointAssociationIdentifier") is not None:
-        out["resource_endpoint_association_identifier"] = data[
-            "resourceEndpointAssociationIdentifier"
-        ]
-    else:
-        out["resource_endpoint_association_identifier"] = ""
-    return out

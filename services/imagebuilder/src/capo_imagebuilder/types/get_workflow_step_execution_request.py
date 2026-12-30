@@ -19,12 +19,3 @@ class GetWorkflowStepExecutionRequest(TypedDict, closed=True):
 def serialize_json(value: GetWorkflowStepExecutionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWorkflowStepExecutionRequest:
-    out: GetWorkflowStepExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("stepExecutionId") is not None:
-        out["step_execution_id"] = data["stepExecutionId"]
-    else:
-        out["step_execution_id"] = ""
-    return out

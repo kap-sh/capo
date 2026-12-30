@@ -30,22 +30,6 @@ class CreateFormTypeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFormTypeOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["name"] = value["name"]
-    out["revision"] = value["revision"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "owning_project_id" in value:
-        out["owningProjectId"] = value["owning_project_id"]
-    if "origin_domain_id" in value:
-        out["originDomainId"] = value["origin_domain_id"]
-    if "origin_project_id" in value:
-        out["originProjectId"] = value["origin_project_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateFormTypeOutput:
     out: CreateFormTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

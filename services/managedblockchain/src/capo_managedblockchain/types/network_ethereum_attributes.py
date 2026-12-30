@@ -14,13 +14,6 @@ class NetworkEthereumAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkEthereumAttributes) -> dict:
-    out: dict = {}
-    if "chain_id" in value:
-        out["ChainId"] = value["chain_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkEthereumAttributes:
     out: NetworkEthereumAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ChainId") is not None:

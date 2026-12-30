@@ -27,32 +27,6 @@ class VolumeStatusEvent(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VolumeStatusEvent, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "event_id" in value:
-        pairs.append((f"{key_prefix}EventId", str(value["event_id"])))
-    if "event_type" in value:
-        pairs.append((f"{key_prefix}EventType", str(value["event_type"])))
-    if "not_after" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["not_after"], pairs, f"{key_prefix}NotAfter"
-        )
-    if "not_before" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["not_before"], pairs, f"{key_prefix}NotBefore"
-        )
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> VolumeStatusEvent:
     out: VolumeStatusEvent = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")

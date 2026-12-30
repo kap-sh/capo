@@ -41,41 +41,6 @@ class ChangeSetHook(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ChangeSetHook, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "invocation_point" in value:
-        import capo_cloudformation.types.hook_invocation_point
-
-        capo_cloudformation.types.hook_invocation_point.serialize_query(
-            value["invocation_point"], pairs, f"{key_prefix}InvocationPoint"
-        )
-    if "failure_mode" in value:
-        import capo_cloudformation.types.hook_failure_mode
-
-        capo_cloudformation.types.hook_failure_mode.serialize_query(
-            value["failure_mode"], pairs, f"{key_prefix}FailureMode"
-        )
-    if "type_name" in value:
-        pairs.append((f"{key_prefix}TypeName", str(value["type_name"])))
-    if "type_version_id" in value:
-        pairs.append((f"{key_prefix}TypeVersionId", str(value["type_version_id"])))
-    if "type_configuration_version_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TypeConfigurationVersionId",
-                str(value["type_configuration_version_id"]),
-            )
-        )
-    if "target_details" in value:
-        import capo_cloudformation.types.change_set_hook_target_details
-
-        capo_cloudformation.types.change_set_hook_target_details.serialize_query(
-            value["target_details"], pairs, f"{key_prefix}TargetDetails"
-        )
-
-
 def deserialize_query(el: Element) -> ChangeSetHook:
     out: ChangeSetHook = {}  # type: ignore[typeddict-item]
     child_invocation_point = el.find("InvocationPoint")

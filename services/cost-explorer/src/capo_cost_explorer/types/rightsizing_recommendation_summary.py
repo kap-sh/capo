@@ -28,21 +28,6 @@ class RightsizingRecommendationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RightsizingRecommendationSummary) -> dict:
-    out: dict = {}
-    if "total_recommendation_count" in value:
-        out["TotalRecommendationCount"] = value["total_recommendation_count"]
-    if "estimated_total_monthly_savings_amount" in value:
-        out["EstimatedTotalMonthlySavingsAmount"] = value[
-            "estimated_total_monthly_savings_amount"
-        ]
-    if "savings_currency_code" in value:
-        out["SavingsCurrencyCode"] = value["savings_currency_code"]
-    if "savings_percentage" in value:
-        out["SavingsPercentage"] = value["savings_percentage"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendationSummary:
     out: RightsizingRecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalRecommendationCount") is not None:

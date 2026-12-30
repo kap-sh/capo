@@ -62,30 +62,3 @@ def serialize_aws_json_1_1(value: DataQualityTelemetry) -> dict:
             value["engine"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DataQualityTelemetry:
-    out: DataQualityTelemetry = {}  # type: ignore[typeddict-item]
-    if data.get("VcpuHours") is not None:
-        out["vcpu_hours"] = float(data["VcpuHours"])
-    if data.get("FlagsEnabled") is not None:
-        import capo_glue.types.data_quality_flags_enabled
-
-        out["flags_enabled"] = (
-            capo_glue.types.data_quality_flags_enabled.deserialize_aws_json_1_1(
-                data["FlagsEnabled"]
-            )
-        )
-    if data.get("LibraryVersion") is not None:
-        out["library_version"] = data["LibraryVersion"]
-    if data.get("SparkVersion") is not None:
-        out["spark_version"] = data["SparkVersion"]
-    if data.get("HostRuntimeVersion") is not None:
-        out["host_runtime_version"] = data["HostRuntimeVersion"]
-    if data.get("Engine") is not None:
-        import capo_glue.types.data_quality_engine
-
-        out["engine"] = capo_glue.types.data_quality_engine.deserialize_aws_json_1_1(
-            data["Engine"]
-        )
-    return out

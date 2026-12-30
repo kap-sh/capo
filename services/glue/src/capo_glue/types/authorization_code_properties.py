@@ -28,15 +28,6 @@ def serialize_aws_json_1_1(value: AuthorizationCodeProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AuthorizationCodeProperties:
-    out: AuthorizationCodeProperties = {}  # type: ignore[typeddict-item]
-    if data.get("AuthorizationCode") is not None:
-        out["authorization_code"] = data["AuthorizationCode"]
-    if data.get("RedirectUri") is not None:
-        out["redirect_uri"] = data["RedirectUri"]
-    return out
-
-
 def redact_sensitive(value: AuthorizationCodeProperties) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_code" in value:

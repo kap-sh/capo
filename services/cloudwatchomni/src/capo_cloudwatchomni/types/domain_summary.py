@@ -35,35 +35,6 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainSummary) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    if "domain_arn" in value:
-        out["domainArn"] = value["domain_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "identity_center_instance_arn" in value:
-        out["identityCenterInstanceArn"] = value["identity_center_instance_arn"]
-    if "region" in value:
-        out["region"] = value["region"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    import capo_cloudwatchomni.types.domain_status
-
-    out["status"] = capo_cloudwatchomni.types.domain_status.serialize_cbor(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

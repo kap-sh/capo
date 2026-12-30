@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: ModifyInstanceFleetInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyInstanceFleetInput:
-    out: ModifyInstanceFleetInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("InstanceFleet") is not None:
-        import capo_emr.types.instance_fleet_modify_config
-
-        out["instance_fleet"] = (
-            capo_emr.types.instance_fleet_modify_config.deserialize_aws_json_1_1(
-                data["InstanceFleet"]
-            )
-        )
-    return out

@@ -53,30 +53,3 @@ def serialize_aws_json_1_0(value: DescribePoolsRequest) -> dict:
     if "owner" in value:
         out["Owner"] = value["owner"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribePoolsRequest:
-    out: DescribePoolsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolIds") is not None:
-        import capo_pinpoint_sms_voice_v2.types.pool_id_list
-
-        out["pool_ids"] = (
-            capo_pinpoint_sms_voice_v2.types.pool_id_list.deserialize_aws_json_1_0(
-                data["PoolIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_pinpoint_sms_voice_v2.types.pool_filter_list
-
-        out["filters"] = (
-            capo_pinpoint_sms_voice_v2.types.pool_filter_list.deserialize_aws_json_1_0(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    return out

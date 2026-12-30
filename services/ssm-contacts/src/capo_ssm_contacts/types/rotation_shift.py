@@ -27,43 +27,6 @@ class RotationShift(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RotationShift) -> dict:
-    out: dict = {}
-    if "contact_ids" in value:
-        import capo_ssm_contacts.types.ssm_contacts_arn_list
-
-        out["ContactIds"] = (
-            capo_ssm_contacts.types.ssm_contacts_arn_list.serialize_aws_json_1_1(
-                value["contact_ids"]
-            )
-        )
-    import capo_ssm_contacts.types.date_time
-
-    out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-        value["start_time"]
-    )
-    import capo_ssm_contacts.types.date_time
-
-    out["EndTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-        value["end_time"]
-    )
-    if "type" in value:
-        import capo_ssm_contacts.types.shift_type
-
-        out["Type"] = capo_ssm_contacts.types.shift_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "shift_details" in value:
-        import capo_ssm_contacts.types.shift_details
-
-        out["ShiftDetails"] = (
-            capo_ssm_contacts.types.shift_details.serialize_aws_json_1_1(
-                value["shift_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RotationShift:
     out: RotationShift = {}  # type: ignore[typeddict-item]
     if data.get("ContactIds") is not None:

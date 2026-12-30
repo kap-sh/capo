@@ -9,15 +9,6 @@ ParametersList: TypeAlias = list["capo_memorydb.types.parameter.Parameter"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParametersList) -> list:
-    import capo_memorydb.types.parameter
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.parameter.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ParametersList:
     import capo_memorydb.types.parameter
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> ParametersList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ParametersList) -> list:
-    import capo_memorydb.types.parameter
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.parameter.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ParametersList:
     import capo_memorydb.types.parameter
 

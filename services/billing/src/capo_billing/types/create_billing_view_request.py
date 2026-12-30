@@ -66,45 +66,6 @@ def serialize_aws_json_1_0(value: CreateBillingViewRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateBillingViewRequest:
-    out: CreateBillingViewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("sourceViews") is not None:
-        import capo_billing.types.billing_view_source_views_list
-
-        out["source_views"] = (
-            capo_billing.types.billing_view_source_views_list.deserialize_aws_json_1_0(
-                data["sourceViews"]
-            )
-        )
-    else:
-        out["source_views"] = []
-    if data.get("dataFilterExpression") is not None:
-        import capo_billing.types.expression
-
-        out["data_filter_expression"] = (
-            capo_billing.types.expression.deserialize_aws_json_1_0(
-                data["dataFilterExpression"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("resourceTags") is not None:
-        import capo_billing.types.resource_tag_list
-
-        out["resource_tags"] = (
-            capo_billing.types.resource_tag_list.deserialize_aws_json_1_0(
-                data["resourceTags"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateBillingViewRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

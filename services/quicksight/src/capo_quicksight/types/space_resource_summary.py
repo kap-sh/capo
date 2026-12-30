@@ -23,33 +23,6 @@ class SpaceResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceResourceSummary) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.space_quick_sight_resource_type
-
-    out["ResourceType"] = (
-        capo_quicksight.types.space_quick_sight_resource_type.serialize_json(
-            value["resource_type"]
-        )
-    )
-    import capo_quicksight.types.space_quick_sight_resource_details
-
-    out["ResourceDetails"] = (
-        capo_quicksight.types.space_quick_sight_resource_details.serialize_json(
-            value["resource_details"]
-        )
-    )
-    if "resource_name" in value:
-        out["ResourceName"] = value["resource_name"]
-    if "updated_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SpaceResourceSummary:
     out: SpaceResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

@@ -52,54 +52,6 @@ class UpdateDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainResponse) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    if "default_expiration_days" in value:
-        out["DefaultExpirationDays"] = value["default_expiration_days"]
-    if "default_encryption_key" in value:
-        out["DefaultEncryptionKey"] = value["default_encryption_key"]
-    if "dead_letter_queue_url" in value:
-        out["DeadLetterQueueUrl"] = value["dead_letter_queue_url"]
-    if "matching" in value:
-        import capo_customer_profiles.types.matching_response
-
-        out["Matching"] = capo_customer_profiles.types.matching_response.serialize_json(
-            value["matching"]
-        )
-    if "rule_based_matching" in value:
-        import capo_customer_profiles.types.rule_based_matching_response
-
-        out["RuleBasedMatching"] = (
-            capo_customer_profiles.types.rule_based_matching_response.serialize_json(
-                value["rule_based_matching"]
-            )
-        )
-    if "data_store" in value:
-        import capo_customer_profiles.types.data_store_response
-
-        out["DataStore"] = (
-            capo_customer_profiles.types.data_store_response.serialize_json(
-                value["data_store"]
-            )
-        )
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.timestamp
-
-    out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDomainResponse:
     out: UpdateDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

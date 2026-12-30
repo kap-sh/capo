@@ -26,20 +26,3 @@ def serialize_json(value: UpdateEncryptionKeyRequest) -> dict:
     out["scanType"] = value["scan_type"]
     out["resourceType"] = value["resource_type"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEncryptionKeyRequest:
-    out: UpdateEncryptionKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    else:
-        out["kms_key_id"] = ""
-    if data.get("scanType") is not None:
-        out["scan_type"] = data["scanType"]
-    else:
-        out["scan_type"] = ""
-    if data.get("resourceType") is not None:
-        out["resource_type"] = data["resourceType"]
-    else:
-        out["resource_type"] = ""
-    return out

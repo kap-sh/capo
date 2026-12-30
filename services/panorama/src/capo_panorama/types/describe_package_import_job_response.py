@@ -46,52 +46,6 @@ class DescribePackageImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePackageImportJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    if "client_token" in value:
-        out["ClientToken"] = value["client_token"]
-    out["JobType"] = value["job_type"]
-    import capo_panorama.types.package_import_job_input_config
-
-    out["InputConfig"] = (
-        capo_panorama.types.package_import_job_input_config.serialize_json(
-            value["input_config"]
-        )
-    )
-    import capo_panorama.types.package_import_job_output_config
-
-    out["OutputConfig"] = (
-        capo_panorama.types.package_import_job_output_config.serialize_json(
-            value["output_config"]
-        )
-    )
-    import capo_panorama.types.package_import_job_output
-
-    out["Output"] = capo_panorama.types.package_import_job_output.serialize_json(
-        value["output"]
-    )
-    import capo_panorama.types.created_time
-
-    out["CreatedTime"] = capo_panorama.types.created_time.serialize_json(
-        value["created_time"]
-    )
-    import capo_panorama.types.last_updated_time
-
-    out["LastUpdatedTime"] = capo_panorama.types.last_updated_time.serialize_json(
-        value["last_updated_time"]
-    )
-    out["Status"] = value["status"]
-    out["StatusMessage"] = value["status_message"]
-    if "job_tags" in value:
-        import capo_panorama.types.job_tags_list
-
-        out["JobTags"] = capo_panorama.types.job_tags_list.serialize_json(
-            value["job_tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePackageImportJobResponse:
     out: DescribePackageImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

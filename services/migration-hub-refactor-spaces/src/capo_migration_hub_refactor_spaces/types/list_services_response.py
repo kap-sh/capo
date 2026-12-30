@@ -21,21 +21,6 @@ class ListServicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServicesResponse) -> dict:
-    out: dict = {}
-    if "service_summary_list" in value:
-        import capo_migration_hub_refactor_spaces.types.service_summaries
-
-        out["ServiceSummaryList"] = (
-            capo_migration_hub_refactor_spaces.types.service_summaries.serialize_json(
-                value["service_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListServicesResponse:
     out: ListServicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSummaryList") is not None:

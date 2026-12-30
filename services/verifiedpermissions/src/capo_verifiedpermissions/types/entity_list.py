@@ -20,19 +20,6 @@ def serialize_aws_json_1_0(value: EntityList) -> list:
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> EntityList:
-    import capo_verifiedpermissions.types.entity_item
-
-    out: EntityList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_verifiedpermissions.types.entity_item.deserialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def redact_sensitive(value: EntityList) -> list[Any]:
     import capo_verifiedpermissions.types.entity_item
 

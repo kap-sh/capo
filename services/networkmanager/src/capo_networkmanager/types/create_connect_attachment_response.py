@@ -16,19 +16,6 @@ class CreateConnectAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectAttachmentResponse) -> dict:
-    out: dict = {}
-    if "connect_attachment" in value:
-        import capo_networkmanager.types.connect_attachment
-
-        out["ConnectAttachment"] = (
-            capo_networkmanager.types.connect_attachment.serialize_json(
-                value["connect_attachment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConnectAttachmentResponse:
     out: CreateConnectAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectAttachment") is not None:

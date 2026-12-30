@@ -24,15 +24,6 @@ class GenerateAs2805KekValidationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateAs2805KekValidationOutput) -> dict:
-    out: dict = {}
-    out["KeyArn"] = value["key_arn"]
-    out["KeyCheckValue"] = value["key_check_value"]
-    out["RandomKeySend"] = value["random_key_send"]
-    out["RandomKeyReceive"] = value["random_key_receive"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerateAs2805KekValidationOutput:
     out: GenerateAs2805KekValidationOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

@@ -21,21 +21,6 @@ class ListNetworksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworksOutput) -> dict:
-    out: dict = {}
-    if "networks" in value:
-        import capo_managedblockchain.types.network_summary_list
-
-        out["Networks"] = (
-            capo_managedblockchain.types.network_summary_list.serialize_json(
-                value["networks"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListNetworksOutput:
     out: ListNetworksOutput = {}  # type: ignore[typeddict-item]
     if data.get("Networks") is not None:

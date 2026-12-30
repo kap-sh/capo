@@ -29,43 +29,6 @@ class ElasticInferenceAcceleratorAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ElasticInferenceAcceleratorAssociation,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "elastic_inference_accelerator_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ElasticInferenceAcceleratorArn",
-                str(value["elastic_inference_accelerator_arn"]),
-            )
-        )
-    if "elastic_inference_accelerator_association_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ElasticInferenceAcceleratorAssociationId",
-                str(value["elastic_inference_accelerator_association_id"]),
-            )
-        )
-    if "elastic_inference_accelerator_association_state" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ElasticInferenceAcceleratorAssociationState",
-                str(value["elastic_inference_accelerator_association_state"]),
-            )
-        )
-    if "elastic_inference_accelerator_association_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["elastic_inference_accelerator_association_time"],
-            pairs,
-            f"{key_prefix}ElasticInferenceAcceleratorAssociationTime",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ElasticInferenceAcceleratorAssociation:
     out: ElasticInferenceAcceleratorAssociation = {}  # type: ignore[typeddict-item]
     child_elastic_inference_accelerator_arn = el.find("elasticInferenceAcceleratorArn")

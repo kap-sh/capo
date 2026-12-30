@@ -21,19 +21,6 @@ class S3LogDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3LogDestination) -> dict:
-    out: dict = {}
-    if "bucket_name" in value:
-        out["BucketName"] = value["bucket_name"]
-    if "prefix" in value:
-        out["Prefix"] = value["prefix"]
-    if "bucket_owner" in value:
-        out["BucketOwner"] = value["bucket_owner"]
-    if "output_format" in value:
-        out["OutputFormat"] = value["output_format"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3LogDestination:
     out: S3LogDestination = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:

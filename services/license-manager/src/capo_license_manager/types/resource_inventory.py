@@ -40,47 +40,6 @@ class ResourceInventory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceInventory) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        import capo_license_manager.types.resource_type
-
-        out["ResourceType"] = (
-            capo_license_manager.types.resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "platform" in value:
-        out["Platform"] = value["platform"]
-    if "platform_version" in value:
-        out["PlatformVersion"] = value["platform_version"]
-    if "resource_owning_account_id" in value:
-        out["ResourceOwningAccountId"] = value["resource_owning_account_id"]
-    if "marketplace_product_codes" in value:
-        import capo_license_manager.types.string_list
-
-        out["MarketplaceProductCodes"] = (
-            capo_license_manager.types.string_list.serialize_aws_json_1_1(
-                value["marketplace_product_codes"]
-            )
-        )
-    if "usage_operation" in value:
-        out["UsageOperation"] = value["usage_operation"]
-    if "ami_id" in value:
-        out["AmiId"] = value["ami_id"]
-    if "host_id" in value:
-        out["HostId"] = value["host_id"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceInventory:
     out: ResourceInventory = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

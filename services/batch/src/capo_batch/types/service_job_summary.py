@@ -52,61 +52,6 @@ class ServiceJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobSummary) -> dict:
-    out: dict = {}
-    if "latest_attempt" in value:
-        import capo_batch.types.latest_service_job_attempt
-
-        out["latestAttempt"] = (
-            capo_batch.types.latest_service_job_attempt.serialize_json(
-                value["latest_attempt"]
-            )
-        )
-    if "capacity_usage" in value:
-        import capo_batch.types.service_job_capacity_usage_summary_list
-
-        out["capacityUsage"] = (
-            capo_batch.types.service_job_capacity_usage_summary_list.serialize_json(
-                value["capacity_usage"]
-            )
-        )
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "scheduled_at" in value:
-        out["scheduledAt"] = value["scheduled_at"]
-    if "service_job_type" in value:
-        import capo_batch.types.service_job_type
-
-        out["serviceJobType"] = capo_batch.types.service_job_type.serialize_json(
-            value["service_job_type"]
-        )
-    if "share_identifier" in value:
-        out["shareIdentifier"] = value["share_identifier"]
-    if "quota_share_name" in value:
-        out["quotaShareName"] = value["quota_share_name"]
-    if "status" in value:
-        import capo_batch.types.service_job_status
-
-        out["status"] = capo_batch.types.service_job_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "started_at" in value:
-        out["startedAt"] = value["started_at"]
-    if "stopped_at" in value:
-        out["stoppedAt"] = value["stopped_at"]
-    if "is_terminated" in value:
-        out["isTerminated"] = value["is_terminated"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceJobSummary:
     out: ServiceJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("latestAttempt") is not None:

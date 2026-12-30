@@ -37,30 +37,3 @@ def serialize_aws_json_1_1(value: ClusterSlurmConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClusterSlurmConfig:
-    out: ClusterSlurmConfig = {}  # type: ignore[typeddict-item]
-    if data.get("NodeType") is not None:
-        import capo_sagemaker.types.cluster_slurm_node_type
-
-        out["node_type"] = (
-            capo_sagemaker.types.cluster_slurm_node_type.deserialize_aws_json_1_1(
-                data["NodeType"]
-            )
-        )
-    else:
-        import typing
-
-        out["node_type"] = typing.cast(
-            "capo_sagemaker.types.cluster_slurm_node_type.ClusterSlurmNodeType", ""
-        )
-    if data.get("PartitionNames") is not None:
-        import capo_sagemaker.types.cluster_partition_names
-
-        out["partition_names"] = (
-            capo_sagemaker.types.cluster_partition_names.deserialize_aws_json_1_1(
-                data["PartitionNames"]
-            )
-        )
-    return out

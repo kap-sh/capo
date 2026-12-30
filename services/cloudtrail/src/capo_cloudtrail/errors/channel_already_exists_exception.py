@@ -17,13 +17,6 @@ class ChannelAlreadyExistsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelAlreadyExistsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ChannelAlreadyExistsException_:
     out: ChannelAlreadyExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

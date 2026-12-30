@@ -12,9 +12,5 @@ ValidationTerminalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationTerminalStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ValidationTerminalStatus:
     return cast(ValidationTerminalStatus, data)

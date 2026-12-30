@@ -21,20 +21,3 @@ class DeleteWorkspaceServiceAccountTokenRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteWorkspaceServiceAccountTokenRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteWorkspaceServiceAccountTokenRequest:
-    out: DeleteWorkspaceServiceAccountTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tokenId") is not None:
-        out["token_id"] = data["tokenId"]
-    else:
-        out["token_id"] = ""
-    if data.get("serviceAccountId") is not None:
-        out["service_account_id"] = data["serviceAccountId"]
-    else:
-        out["service_account_id"] = ""
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    return out

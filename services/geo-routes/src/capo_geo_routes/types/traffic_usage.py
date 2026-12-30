@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.georoutes#TrafficUsage``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TrafficUsage: TypeAlias = Literal[
     "IgnoreTrafficData",
@@ -11,7 +11,3 @@ TrafficUsage: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TrafficUsage) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TrafficUsage:
-    return cast(TrafficUsage, data)

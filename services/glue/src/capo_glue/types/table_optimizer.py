@@ -27,39 +27,6 @@ class TableOptimizer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableOptimizer) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_glue.types.table_optimizer_type
-
-        out["type"] = capo_glue.types.table_optimizer_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "configuration" in value:
-        import capo_glue.types.table_optimizer_configuration
-
-        out["configuration"] = (
-            capo_glue.types.table_optimizer_configuration.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    if "last_run" in value:
-        import capo_glue.types.table_optimizer_run
-
-        out["lastRun"] = capo_glue.types.table_optimizer_run.serialize_aws_json_1_1(
-            value["last_run"]
-        )
-    if "configuration_source" in value:
-        import capo_glue.types.configuration_source
-
-        out["configurationSource"] = (
-            capo_glue.types.configuration_source.serialize_aws_json_1_1(
-                value["configuration_source"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableOptimizer:
     out: TableOptimizer = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

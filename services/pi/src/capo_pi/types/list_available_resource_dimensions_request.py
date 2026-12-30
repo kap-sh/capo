@@ -59,45 +59,6 @@ def serialize_aws_json_1_1(value: ListAvailableResourceDimensionsRequest) -> dic
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceDimensionsRequest:
-    out: ListAvailableResourceDimensionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceType") is not None:
-        import capo_pi.types.service_type
-
-        out["service_type"] = capo_pi.types.service_type.deserialize_aws_json_1_1(
-            data["ServiceType"]
-        )
-    else:
-        import typing
-
-        out["service_type"] = typing.cast("capo_pi.types.service_type.ServiceType", "")
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Metrics") is not None:
-        import capo_pi.types.dimensions_metric_list
-
-        out["metrics"] = capo_pi.types.dimensions_metric_list.deserialize_aws_json_1_1(
-            data["Metrics"]
-        )
-    else:
-        out["metrics"] = []
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AuthorizedActions") is not None:
-        import capo_pi.types.authorized_actions_list
-
-        out["authorized_actions"] = (
-            capo_pi.types.authorized_actions_list.deserialize_aws_json_1_1(
-                data["AuthorizedActions"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListAvailableResourceDimensionsRequest) -> dict:
     out: dict = {}
@@ -121,44 +82,5 @@ def serialize_cbor(value: ListAvailableResourceDimensionsRequest) -> dict:
 
         out["AuthorizedActions"] = capo_pi.types.authorized_actions_list.serialize_cbor(
             value["authorized_actions"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListAvailableResourceDimensionsRequest:
-    out: ListAvailableResourceDimensionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceType") is not None:
-        import capo_pi.types.service_type
-
-        out["service_type"] = capo_pi.types.service_type.deserialize_cbor(
-            data["ServiceType"]
-        )
-    else:
-        import typing
-
-        out["service_type"] = typing.cast("capo_pi.types.service_type.ServiceType", "")
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Metrics") is not None:
-        import capo_pi.types.dimensions_metric_list
-
-        out["metrics"] = capo_pi.types.dimensions_metric_list.deserialize_cbor(
-            data["Metrics"]
-        )
-    else:
-        out["metrics"] = []
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AuthorizedActions") is not None:
-        import capo_pi.types.authorized_actions_list
-
-        out["authorized_actions"] = (
-            capo_pi.types.authorized_actions_list.deserialize_cbor(
-                data["AuthorizedActions"]
-            )
         )
     return out

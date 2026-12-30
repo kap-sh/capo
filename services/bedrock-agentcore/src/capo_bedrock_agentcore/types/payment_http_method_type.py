@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#PaymentHttpMethodType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PaymentHttpMethodType: TypeAlias = Literal[
     "GET",
@@ -14,7 +14,3 @@ PaymentHttpMethodType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PaymentHttpMethodType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PaymentHttpMethodType:
-    return cast(PaymentHttpMethodType, data)

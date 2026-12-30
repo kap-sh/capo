@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.aqua_configuration_status
     import capo_redshift.types.string
@@ -37,20 +35,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}AquaConfigurationStatus",
         )
-
-
-def deserialize_query(el: Element) -> ModifyAquaInputMessage:
-    out: ModifyAquaInputMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_aqua_configuration_status = el.find("AquaConfigurationStatus")
-    if child_aqua_configuration_status is not None:
-        import capo_redshift.types.aqua_configuration_status
-
-        out["aqua_configuration_status"] = (
-            capo_redshift.types.aqua_configuration_status.deserialize_query(
-                child_aqua_configuration_status
-            )
-        )
-    return out

@@ -9,9 +9,5 @@ MedicalScribeTranscriptItemType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeTranscriptItemType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MedicalScribeTranscriptItemType:
     return cast(MedicalScribeTranscriptItemType, data)

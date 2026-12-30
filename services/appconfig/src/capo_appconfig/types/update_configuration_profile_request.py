@@ -52,33 +52,6 @@ def serialize_json(value: UpdateConfigurationProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateConfigurationProfileRequest:
-    out: UpdateConfigurationProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("ConfigurationProfileId") is not None:
-        out["configuration_profile_id"] = data["ConfigurationProfileId"]
-    else:
-        out["configuration_profile_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RetrievalRoleArn") is not None:
-        out["retrieval_role_arn"] = data["RetrievalRoleArn"]
-    if data.get("Validators") is not None:
-        import capo_appconfig.types.validator_list
-
-        out["validators"] = capo_appconfig.types.validator_list.deserialize_json(
-            data["Validators"]
-        )
-    if data.get("KmsKeyIdentifier") is not None:
-        out["kms_key_identifier"] = data["KmsKeyIdentifier"]
-    return out
-
-
 def redact_sensitive(value: UpdateConfigurationProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "validators" in value:

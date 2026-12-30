@@ -19,25 +19,6 @@ class ReadAuthConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadAuthConfig) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.connection_auth_type
-
-    out["AuthenticationType"] = (
-        capo_quicksight.types.connection_auth_type.serialize_json(
-            value["authentication_type"]
-        )
-    )
-    import capo_quicksight.types.read_authentication_metadata
-
-    out["AuthenticationMetadata"] = (
-        capo_quicksight.types.read_authentication_metadata.serialize_json(
-            value["authentication_metadata"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ReadAuthConfig:
     out: ReadAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:

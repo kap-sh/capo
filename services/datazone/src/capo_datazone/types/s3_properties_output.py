@@ -26,26 +26,6 @@ class S3PropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3PropertiesOutput) -> dict:
-    out: dict = {}
-    out["s3Uri"] = value["s3_uri"]
-    if "s3_access_grant_location_id" in value:
-        out["s3AccessGrantLocationId"] = value["s3_access_grant_location_id"]
-    if "register_s3_access_grant_location" in value:
-        out["registerS3AccessGrantLocation"] = value[
-            "register_s3_access_grant_location"
-        ]
-    if "status" in value:
-        import capo_datazone.types.connection_status
-
-        out["status"] = capo_datazone.types.connection_status.serialize_json(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3PropertiesOutput:
     out: S3PropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:

@@ -29,20 +29,3 @@ def serialize_json(value: ConfigureLogsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ConfigureLogsRequest:
-    out: ConfigureLogsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("egressAccessLogs") is not None:
-        import capo_mediapackage_vod.types.egress_access_logs
-
-        out["egress_access_logs"] = (
-            capo_mediapackage_vod.types.egress_access_logs.deserialize_json(
-                data["egressAccessLogs"]
-            )
-        )
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

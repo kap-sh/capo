@@ -49,60 +49,6 @@ class PurchaseOptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseOptionSummary) -> dict:
-    out: dict = {}
-    out["purchaseOptionId"] = value["purchase_option_id"]
-    out["catalog"] = value["catalog"]
-    import capo_marketplace_discovery.types.purchase_option_type
-
-    out["purchaseOptionType"] = (
-        capo_marketplace_discovery.types.purchase_option_type.serialize_json(
-            value["purchase_option_type"]
-        )
-    )
-    if "purchase_option_name" in value:
-        out["purchaseOptionName"] = value["purchase_option_name"]
-    if "available_from_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["availableFromTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["available_from_time"]
-            )
-        )
-    if "expiration_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["expirationTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["expiration_time"]
-            )
-        )
-    import capo_marketplace_discovery.types.seller_information
-
-    out["sellerOfRecord"] = (
-        capo_marketplace_discovery.types.seller_information.serialize_json(
-            value["seller_of_record"]
-        )
-    )
-    if "badges" in value:
-        import capo_marketplace_discovery.types.purchase_option_badge_list
-
-        out["badges"] = (
-            capo_marketplace_discovery.types.purchase_option_badge_list.serialize_json(
-                value["badges"]
-            )
-        )
-    import capo_marketplace_discovery.types.purchase_option_associated_entity_list
-
-    out["associatedEntities"] = (
-        capo_marketplace_discovery.types.purchase_option_associated_entity_list.serialize_json(
-            value["associated_entities"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PurchaseOptionSummary:
     out: PurchaseOptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("purchaseOptionId") is not None:

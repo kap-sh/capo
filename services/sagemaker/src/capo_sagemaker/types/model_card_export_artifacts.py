@@ -14,13 +14,6 @@ class ModelCardExportArtifacts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelCardExportArtifacts) -> dict:
-    out: dict = {}
-    if "s3_export_artifacts" in value:
-        out["S3ExportArtifacts"] = value["s3_export_artifacts"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelCardExportArtifacts:
     out: ModelCardExportArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("S3ExportArtifacts") is not None:

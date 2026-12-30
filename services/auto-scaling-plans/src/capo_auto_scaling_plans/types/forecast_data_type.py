@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.autoscalingplans#ForecastDataType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ForecastDataType: TypeAlias = Literal[
     "CapacityForecast",
@@ -13,7 +13,3 @@ ForecastDataType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ForecastDataType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ForecastDataType:
-    return cast(ForecastDataType, data)

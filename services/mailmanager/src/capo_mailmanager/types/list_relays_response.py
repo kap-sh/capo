@@ -17,18 +17,6 @@ class ListRelaysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRelaysResponse) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.relays
-
-    out["Relays"] = capo_mailmanager.types.relays.serialize_aws_json_1_0(
-        value["relays"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRelaysResponse:
     out: ListRelaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("Relays") is not None:
@@ -45,16 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListRelaysResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRelaysResponse) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.relays
-
-    out["Relays"] = capo_mailmanager.types.relays.serialize_cbor(value["relays"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRelaysResponse:
     out: ListRelaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("Relays") is not None:

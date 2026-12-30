@@ -24,25 +24,6 @@ class ScheduleAdBreak(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleAdBreak) -> dict:
-    out: dict = {}
-    if "approximate_duration_seconds" in value:
-        out["ApproximateDurationSeconds"] = value["approximate_duration_seconds"]
-    if "approximate_start_time" in value:
-        import capo_mediatailor.types.__timestamp_unix
-
-        out["ApproximateStartTime"] = (
-            capo_mediatailor.types.__timestamp_unix.serialize_json(
-                value["approximate_start_time"]
-            )
-        )
-    if "source_location_name" in value:
-        out["SourceLocationName"] = value["source_location_name"]
-    if "vod_source_name" in value:
-        out["VodSourceName"] = value["vod_source_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduleAdBreak:
     out: ScheduleAdBreak = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateDurationSeconds") is not None:

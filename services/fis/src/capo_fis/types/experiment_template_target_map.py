@@ -13,15 +13,6 @@ ExperimentTemplateTargetMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ExperimentTemplateTargetMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_fis.types.experiment_template_target
-
-        out[key] = capo_fis.types.experiment_template_target.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentTemplateTargetMap:
     out: ExperimentTemplateTargetMap = {}
     for key, value in data.items():

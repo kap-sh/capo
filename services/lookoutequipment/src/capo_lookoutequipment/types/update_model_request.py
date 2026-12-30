@@ -48,30 +48,3 @@ def serialize_aws_json_1_0(value: UpdateModelRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateModelRequest:
-    out: UpdateModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    else:
-        out["model_name"] = ""
-    if data.get("LabelsInputConfiguration") is not None:
-        import capo_lookoutequipment.types.labels_input_configuration
-
-        out["labels_input_configuration"] = (
-            capo_lookoutequipment.types.labels_input_configuration.deserialize_aws_json_1_0(
-                data["LabelsInputConfiguration"]
-            )
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("ModelDiagnosticsOutputConfiguration") is not None:
-        import capo_lookoutequipment.types.model_diagnostics_output_configuration
-
-        out["model_diagnostics_output_configuration"] = (
-            capo_lookoutequipment.types.model_diagnostics_output_configuration.deserialize_aws_json_1_0(
-                data["ModelDiagnosticsOutputConfiguration"]
-            )
-        )
-    return out

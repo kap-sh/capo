@@ -36,37 +36,6 @@ class ExperimentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "experiment_template_id" in value:
-        out["experimentTemplateId"] = value["experiment_template_id"]
-    if "state" in value:
-        import capo_fis.types.experiment_state
-
-        out["state"] = capo_fis.types.experiment_state.serialize_json(value["state"])
-    if "creation_time" in value:
-        import capo_fis.types.creation_time
-
-        out["creationTime"] = capo_fis.types.creation_time.serialize_json(
-            value["creation_time"]
-        )
-    if "tags" in value:
-        import capo_fis.types.tag_map
-
-        out["tags"] = capo_fis.types.tag_map.serialize_json(value["tags"])
-    if "experiment_options" in value:
-        import capo_fis.types.experiment_options
-
-        out["experimentOptions"] = capo_fis.types.experiment_options.serialize_json(
-            value["experiment_options"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentSummary:
     out: ExperimentSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

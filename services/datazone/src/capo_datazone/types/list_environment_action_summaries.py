@@ -11,15 +11,6 @@ ListEnvironmentActionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEnvironmentActionSummaries) -> list:
-    import capo_datazone.types.environment_action_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.environment_action_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListEnvironmentActionSummaries:
     import capo_datazone.types.environment_action_summary
 

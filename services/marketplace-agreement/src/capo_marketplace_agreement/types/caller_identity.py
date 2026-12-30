@@ -14,12 +14,6 @@ class CallerIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CallerIdentity) -> dict:
-    out: dict = {}
-    out["principalArn"] = value["principal_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CallerIdentity:
     out: CallerIdentity = {}  # type: ignore[typeddict-item]
     if data.get("principalArn") is not None:
@@ -30,12 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> CallerIdentity:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CallerIdentity) -> dict:
-    out: dict = {}
-    out["principalArn"] = value["principal_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CallerIdentity:
     out: CallerIdentity = {}  # type: ignore[typeddict-item]
     if data.get("principalArn") is not None:

@@ -23,12 +23,3 @@ def serialize_json(value: MutualTlsAuthenticationInput) -> dict:
     if "truststore_version" in value:
         out["truststoreVersion"] = value["truststore_version"]
     return out
-
-
-def deserialize_json(data: dict) -> MutualTlsAuthenticationInput:
-    out: MutualTlsAuthenticationInput = {}  # type: ignore[typeddict-item]
-    if data.get("truststoreUri") is not None:
-        out["truststore_uri"] = data["truststoreUri"]
-    if data.get("truststoreVersion") is not None:
-        out["truststore_version"] = data["truststoreVersion"]
-    return out

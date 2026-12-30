@@ -22,18 +22,3 @@ def serialize_cbor(value: EntityTypeFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_cbor(data: list) -> EntityTypeFilterList:
-    import capo_partnercentral_revenue_measurement.types.entity_type
-
-    out: EntityTypeFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_revenue_measurement.types.entity_type.deserialize_cbor(
-                item
-            )
-        )
-    return out

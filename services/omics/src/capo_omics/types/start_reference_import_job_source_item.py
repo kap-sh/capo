@@ -36,22 +36,3 @@ def serialize_json(value: StartReferenceImportJobSourceItem) -> dict:
 
         out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> StartReferenceImportJobSourceItem:
-    out: StartReferenceImportJobSourceItem = {}  # type: ignore[typeddict-item]
-    if data.get("sourceFile") is not None:
-        out["source_file"] = data["sourceFile"]
-    else:
-        out["source_file"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
-    return out

@@ -15,19 +15,6 @@ class ResourceProviderMetadataForMssqlServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderMetadataForMssqlServer) -> dict:
-    out: dict = {}
-    if "database_count" in value:
-        out["DatabaseCount"] = value["database_count"]
-    if "instance_count" in value:
-        out["InstanceCount"] = value["instance_count"]
-    if "os_name" in value:
-        out["OsName"] = value["os_name"]
-    if "os_type" in value:
-        out["OsType"] = value["os_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceProviderMetadataForMssqlServer:
     out: ResourceProviderMetadataForMssqlServer = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseCount") is not None:

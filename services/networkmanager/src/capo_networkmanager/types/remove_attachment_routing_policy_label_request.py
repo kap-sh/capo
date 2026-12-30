@@ -20,16 +20,3 @@ class RemoveAttachmentRoutingPolicyLabelRequest(TypedDict, closed=True):
 def serialize_json(value: RemoveAttachmentRoutingPolicyLabelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RemoveAttachmentRoutingPolicyLabelRequest:
-    out: RemoveAttachmentRoutingPolicyLabelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CoreNetworkId") is not None:
-        out["core_network_id"] = data["CoreNetworkId"]
-    else:
-        out["core_network_id"] = ""
-    if data.get("AttachmentId") is not None:
-        out["attachment_id"] = data["AttachmentId"]
-    else:
-        out["attachment_id"] = ""
-    return out

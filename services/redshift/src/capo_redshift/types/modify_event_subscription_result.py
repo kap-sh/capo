@@ -17,18 +17,6 @@ class ModifyEventSubscriptionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyEventSubscriptionResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "event_subscription" in value:
-        import capo_redshift.types.event_subscription
-
-        capo_redshift.types.event_subscription.serialize_query(
-            value["event_subscription"], pairs, f"{key_prefix}EventSubscription"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyEventSubscriptionResult:
     out: ModifyEventSubscriptionResult = {}  # type: ignore[typeddict-item]
     child_event_subscription = el.find("EventSubscription")

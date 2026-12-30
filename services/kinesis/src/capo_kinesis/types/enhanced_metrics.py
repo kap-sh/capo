@@ -16,19 +16,6 @@ class EnhancedMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnhancedMetrics) -> dict:
-    out: dict = {}
-    if "shard_level_metrics" in value:
-        import capo_kinesis.types.metrics_name_list
-
-        out["ShardLevelMetrics"] = (
-            capo_kinesis.types.metrics_name_list.serialize_aws_json_1_1(
-                value["shard_level_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EnhancedMetrics:
     out: EnhancedMetrics = {}  # type: ignore[typeddict-item]
     if data.get("ShardLevelMetrics") is not None:

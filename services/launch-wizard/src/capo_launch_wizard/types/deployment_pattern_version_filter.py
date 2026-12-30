@@ -34,33 +34,3 @@ def serialize_json(value: DeploymentPatternVersionFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> DeploymentPatternVersionFilter:
-    out: DeploymentPatternVersionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_launch_wizard.types.deployment_pattern_version_filter_key
-
-        out["name"] = (
-            capo_launch_wizard.types.deployment_pattern_version_filter_key.deserialize_json(
-                data["name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_launch_wizard.types.deployment_pattern_version_filter_key.DeploymentPatternVersionFilterKey",
-            "",
-        )
-    if data.get("values") is not None:
-        import capo_launch_wizard.types.deployment_pattern_version_filter_values
-
-        out["values"] = (
-            capo_launch_wizard.types.deployment_pattern_version_filter_values.deserialize_json(
-                data["values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

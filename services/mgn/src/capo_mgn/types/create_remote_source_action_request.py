@@ -57,31 +57,6 @@ def serialize_json(value: CreateRemoteSourceActionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRemoteSourceActionRequest:
-    out: CreateRemoteSourceActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("ssmParameterName") is not None:
-        out["ssm_parameter_name"] = data["ssmParameterName"]
-    else:
-        out["ssm_parameter_name"] = ""
-    if data.get("timeoutSeconds") is not None:
-        out["timeout_seconds"] = data["timeoutSeconds"]
-    if data.get("operatingSystem") is not None:
-        out["operating_system"] = data["operatingSystem"]
-    if data.get("tags") is not None:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out
-
-
 def redact_sensitive(value: CreateRemoteSourceActionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

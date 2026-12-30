@@ -26,37 +26,6 @@ class PredictedItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictedItem) -> dict:
-    out: dict = {}
-    if "item_id" in value:
-        out["itemId"] = value["item_id"]
-    if "score" in value:
-        out["score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "promotion_name" in value:
-        out["promotionName"] = value["promotion_name"]
-    if "metadata" in value:
-        import capo_personalize_runtime.types.metadata
-
-        out["metadata"] = capo_personalize_runtime.types.metadata.serialize_json(
-            value["metadata"]
-        )
-    if "reason" in value:
-        import capo_personalize_runtime.types.reason_list
-
-        out["reason"] = capo_personalize_runtime.types.reason_list.serialize_json(
-            value["reason"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PredictedItem:
     out: PredictedItem = {}  # type: ignore[typeddict-item]
     if data.get("itemId") is not None:

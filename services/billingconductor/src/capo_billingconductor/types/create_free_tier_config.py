@@ -18,12 +18,3 @@ def serialize_json(value: CreateFreeTierConfig) -> dict:
     out: dict = {}
     out["Activated"] = value["activated"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateFreeTierConfig:
-    out: CreateFreeTierConfig = {}  # type: ignore[typeddict-item]
-    if data.get("Activated") is not None:
-        out["activated"] = data["Activated"]
-    else:
-        out["activated"] = False
-    return out

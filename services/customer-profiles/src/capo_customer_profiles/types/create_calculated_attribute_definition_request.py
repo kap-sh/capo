@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_customer_profiles.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_customer_profiles.types.attribute_details
     import capo_customer_profiles.types.conditions
@@ -83,67 +81,6 @@ def serialize_json(value: CreateCalculatedAttributeDefinitionRequest) -> dict:
         import capo_customer_profiles.types.tag_map
 
         out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCalculatedAttributeDefinitionRequest:
-    out: CreateCalculatedAttributeDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("CalculatedAttributeName") is not None:
-        out["calculated_attribute_name"] = data["CalculatedAttributeName"]
-    else:
-        out["calculated_attribute_name"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AttributeDetails") is not None:
-        import capo_customer_profiles.types.attribute_details
-
-        out["attribute_details"] = (
-            capo_customer_profiles.types.attribute_details.deserialize_json(
-                data["AttributeDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCalculatedAttributeDefinitionRequest.attribute_details required"
-        )
-    if data.get("Conditions") is not None:
-        import capo_customer_profiles.types.conditions
-
-        out["conditions"] = capo_customer_profiles.types.conditions.deserialize_json(
-            data["Conditions"]
-        )
-    if data.get("Filter") is not None:
-        import capo_customer_profiles.types.filter
-
-        out["filter"] = capo_customer_profiles.types.filter.deserialize_json(
-            data["Filter"]
-        )
-    if data.get("Statistic") is not None:
-        import capo_customer_profiles.types.statistic
-
-        out["statistic"] = capo_customer_profiles.types.statistic.deserialize_json(
-            data["Statistic"]
-        )
-    else:
-        import typing
-
-        out["statistic"] = typing.cast(
-            "capo_customer_profiles.types.statistic.Statistic", ""
-        )
-    if data.get("UseHistoricalData") is not None:
-        out["use_historical_data"] = data["UseHistoricalData"]
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
     return out
 
 

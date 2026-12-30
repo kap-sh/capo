@@ -11,19 +11,6 @@ EksAddOnOperatingSystemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAddOnOperatingSystemList) -> list:
-    import capo_marketplace_discovery.types.eks_add_on_operating_system
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.eks_add_on_operating_system.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EksAddOnOperatingSystemList:
     import capo_marketplace_discovery.types.eks_add_on_operating_system
 

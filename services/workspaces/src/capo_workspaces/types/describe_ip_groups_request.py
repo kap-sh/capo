@@ -35,23 +35,6 @@ def serialize_aws_json_1_1(value: DescribeIpGroupsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeIpGroupsRequest:
-    out: DescribeIpGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupIds") is not None:
-        import capo_workspaces.types.ip_group_id_list
-
-        out["group_ids"] = (
-            capo_workspaces.types.ip_group_id_list.deserialize_aws_json_1_1(
-                data["GroupIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeIpGroupsRequest) -> dict:
     out: dict = {}
@@ -65,19 +48,4 @@ def serialize_cbor(value: DescribeIpGroupsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeIpGroupsRequest:
-    out: DescribeIpGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupIds") is not None:
-        import capo_workspaces.types.ip_group_id_list
-
-        out["group_ids"] = capo_workspaces.types.ip_group_id_list.deserialize_cbor(
-            data["GroupIds"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

@@ -19,23 +19,6 @@ class DescribeMaintenanceWindowExecutionTaskInvocationsResult(TypedDict, closed=
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeMaintenanceWindowExecutionTaskInvocationsResult,
-) -> dict:
-    out: dict = {}
-    if "window_execution_task_invocation_identities" in value:
-        import capo_ssm.types.maintenance_window_execution_task_invocation_identity_list
-
-        out["WindowExecutionTaskInvocationIdentities"] = (
-            capo_ssm.types.maintenance_window_execution_task_invocation_identity_list.serialize_aws_json_1_1(
-                value["window_execution_task_invocation_identities"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeMaintenanceWindowExecutionTaskInvocationsResult:

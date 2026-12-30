@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribePredictorBacktestExportJobRequest) -> 
     out: dict = {}
     out["PredictorBacktestExportJobArn"] = value["predictor_backtest_export_job_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribePredictorBacktestExportJobRequest:
-    out: DescribePredictorBacktestExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PredictorBacktestExportJobArn") is not None:
-        out["predictor_backtest_export_job_arn"] = data["PredictorBacktestExportJobArn"]
-    else:
-        out["predictor_backtest_export_job_arn"] = ""
-    return out

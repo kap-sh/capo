@@ -16,15 +16,6 @@ class AssociatedDomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedDomainSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedDomainSummary:
     out: AssociatedDomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

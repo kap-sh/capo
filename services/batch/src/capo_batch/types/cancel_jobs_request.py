@@ -26,14 +26,3 @@ def serialize_json(value: CancelJobsRequest) -> dict:
     if "reason" in value:
         out["reason"] = value["reason"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelJobsRequest:
-    out: CancelJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobs") is not None:
-        import capo_batch.types.string_list
-
-        out["jobs"] = capo_batch.types.string_list.deserialize_json(data["jobs"])
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    return out

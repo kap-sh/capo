@@ -33,23 +33,6 @@ class MapRunItemCounts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MapRunItemCounts) -> dict:
-    out: dict = {}
-    out["pending"] = value.get("pending", 0)
-    out["running"] = value.get("running", 0)
-    out["succeeded"] = value.get("succeeded", 0)
-    out["failed"] = value.get("failed", 0)
-    out["timedOut"] = value.get("timed_out", 0)
-    out["aborted"] = value.get("aborted", 0)
-    out["total"] = value.get("total", 0)
-    out["resultsWritten"] = value.get("results_written", 0)
-    if "failures_not_redrivable" in value:
-        out["failuresNotRedrivable"] = value["failures_not_redrivable"]
-    if "pending_redrive" in value:
-        out["pendingRedrive"] = value["pending_redrive"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MapRunItemCounts:
     out: MapRunItemCounts = {}  # type: ignore[typeddict-item]
     if data.get("pending") is not None:

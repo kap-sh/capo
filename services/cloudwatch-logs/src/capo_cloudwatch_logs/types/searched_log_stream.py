@@ -21,15 +21,6 @@ class SearchedLogStream(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchedLogStream) -> dict:
-    out: dict = {}
-    if "log_stream_name" in value:
-        out["logStreamName"] = value["log_stream_name"]
-    if "searched_completely" in value:
-        out["searchedCompletely"] = value["searched_completely"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchedLogStream:
     out: SearchedLogStream = {}  # type: ignore[typeddict-item]
     if data.get("logStreamName") is not None:

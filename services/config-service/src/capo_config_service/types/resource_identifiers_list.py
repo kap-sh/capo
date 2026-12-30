@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: ResourceIdentifiersList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ResourceIdentifiersList:
-    import capo_config_service.types.aggregate_resource_identifier
-
-    out: ResourceIdentifiersList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_config_service.types.aggregate_resource_identifier.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

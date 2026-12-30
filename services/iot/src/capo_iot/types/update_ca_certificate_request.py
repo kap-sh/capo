@@ -43,36 +43,3 @@ def serialize_json(value: UpdateCACertificateRequest) -> dict:
     if "remove_auto_registration" in value:
         out["removeAutoRegistration"] = value["remove_auto_registration"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCACertificateRequest:
-    out: UpdateCACertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("certificateId") is not None:
-        out["certificate_id"] = data["certificateId"]
-    else:
-        out["certificate_id"] = ""
-    if data.get("newStatus") is not None:
-        import capo_iot.types.ca_certificate_status
-
-        out["new_status"] = capo_iot.types.ca_certificate_status.deserialize_json(
-            data["newStatus"]
-        )
-    if data.get("newAutoRegistrationStatus") is not None:
-        import capo_iot.types.auto_registration_status
-
-        out["new_auto_registration_status"] = (
-            capo_iot.types.auto_registration_status.deserialize_json(
-                data["newAutoRegistrationStatus"]
-            )
-        )
-    if data.get("registrationConfig") is not None:
-        import capo_iot.types.registration_config
-
-        out["registration_config"] = (
-            capo_iot.types.registration_config.deserialize_json(
-                data["registrationConfig"]
-            )
-        )
-    if data.get("removeAutoRegistration") is not None:
-        out["remove_auto_registration"] = data["removeAutoRegistration"]
-    return out

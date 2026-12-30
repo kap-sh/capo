@@ -54,59 +54,6 @@ class ManagedNotificationChildEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedNotificationChildEvent) -> dict:
-    out: dict = {}
-    out["schemaVersion"] = value["schema_version"]
-    out["id"] = value["id"]
-    import capo_notifications.types.message_components
-
-    out["messageComponents"] = (
-        capo_notifications.types.message_components.serialize_json(
-            value["message_components"]
-        )
-    )
-    if "source_event_detail_url" in value:
-        out["sourceEventDetailUrl"] = value["source_event_detail_url"]
-    if "source_event_detail_url_display_text" in value:
-        out["sourceEventDetailUrlDisplayText"] = value[
-            "source_event_detail_url_display_text"
-        ]
-    out["notificationType"] = value["notification_type"]
-    if "event_status" in value:
-        out["eventStatus"] = value["event_status"]
-    out["aggregateManagedNotificationEventArn"] = value[
-        "aggregate_managed_notification_event_arn"
-    ]
-    if "start_time" in value:
-        import capo_notifications._protocol.serialize
-
-        out["startTime"] = capo_notifications._protocol.serialize.fmt_date_time(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_notifications._protocol.serialize
-
-        out["endTime"] = capo_notifications._protocol.serialize.fmt_date_time(
-            value["end_time"]
-        )
-    import capo_notifications.types.text_parts
-
-    out["textParts"] = capo_notifications.types.text_parts.serialize_json(
-        value["text_parts"]
-    )
-    if "organizational_unit_id" in value:
-        out["organizationalUnitId"] = value["organizational_unit_id"]
-    if "aggregation_detail" in value:
-        import capo_notifications.types.aggregation_detail
-
-        out["aggregationDetail"] = (
-            capo_notifications.types.aggregation_detail.serialize_json(
-                value["aggregation_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedNotificationChildEvent:
     out: ManagedNotificationChildEvent = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:

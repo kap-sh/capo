@@ -11,17 +11,6 @@ TrainingDatasetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainingDatasetList) -> list:
-    import capo_cleanroomsml.types.training_dataset_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanroomsml.types.training_dataset_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TrainingDatasetList:
     import capo_cleanroomsml.types.training_dataset_summary
 

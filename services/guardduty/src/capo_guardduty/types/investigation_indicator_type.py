@@ -10,9 +10,5 @@ InvestigationIndicatorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationIndicatorType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InvestigationIndicatorType:
     return cast(InvestigationIndicatorType, data)

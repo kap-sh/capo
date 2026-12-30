@@ -34,44 +34,6 @@ RouteTollRate = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollRate) -> dict:
-    out: dict = {}
-    if "applicable_times" in value:
-        out["ApplicableTimes"] = value["applicable_times"]
-    if "converted_price" in value:
-        import capo_geo_routes.types.route_toll_price
-
-        out["ConvertedPrice"] = capo_geo_routes.types.route_toll_price.serialize_json(
-            value["converted_price"]
-        )
-    out["Id"] = value["id"]
-    import capo_geo_routes.types.route_toll_price
-
-    out["LocalPrice"] = capo_geo_routes.types.route_toll_price.serialize_json(
-        value["local_price"]
-    )
-    out["Name"] = value["name"]
-    if "pass" in value:
-        import capo_geo_routes.types.route_toll_pass
-
-        out["Pass"] = capo_geo_routes.types.route_toll_pass.serialize_json(
-            value["pass"]
-        )
-    import capo_geo_routes.types.route_toll_payment_method_list
-
-    out["PaymentMethods"] = (
-        capo_geo_routes.types.route_toll_payment_method_list.serialize_json(
-            value["payment_methods"]
-        )
-    )
-    import capo_geo_routes.types.route_transponder_list
-
-    out["Transponders"] = capo_geo_routes.types.route_transponder_list.serialize_json(
-        value["transponders"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTollRate:
     out: RouteTollRate = {}  # type: ignore[typeddict-item]
     if data.get("ApplicableTimes") is not None:

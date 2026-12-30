@@ -21,22 +21,6 @@ class DescribeStaleSecurityGroupsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeStaleSecurityGroupsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "stale_security_group_set" in value:
-        import capo_ec2.types.stale_security_group_set
-
-        capo_ec2.types.stale_security_group_set.serialize_ec2_query(
-            value["stale_security_group_set"],
-            pairs,
-            f"{key_prefix}StaleSecurityGroupSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeStaleSecurityGroupsResult:
     out: DescribeStaleSecurityGroupsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

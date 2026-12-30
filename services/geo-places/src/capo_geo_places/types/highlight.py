@@ -18,17 +18,6 @@ class Highlight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Highlight) -> dict:
-    out: dict = {}
-    if "start_index" in value:
-        out["StartIndex"] = value["start_index"]
-    if "end_index" in value:
-        out["EndIndex"] = value["end_index"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> Highlight:
     out: Highlight = {}  # type: ignore[typeddict-item]
     if data.get("StartIndex") is not None:

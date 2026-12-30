@@ -17,19 +17,6 @@ class Warning(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Warning) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        import capo_kendra.types.warning_code
-
-        out["Code"] = capo_kendra.types.warning_code.serialize_aws_json_1_1(
-            value["code"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Warning:
     out: Warning = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

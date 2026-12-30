@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.update_iceberg_table_input
 
@@ -27,21 +25,4 @@ def serialize_aws_json_1_1(value: UpdateIcebergInput) -> dict:
             value["update_iceberg_table_input"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateIcebergInput:
-    out: UpdateIcebergInput = {}  # type: ignore[typeddict-item]
-    if data.get("UpdateIcebergTableInput") is not None:
-        import capo_glue.types.update_iceberg_table_input
-
-        out["update_iceberg_table_input"] = (
-            capo_glue.types.update_iceberg_table_input.deserialize_aws_json_1_1(
-                data["UpdateIcebergTableInput"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateIcebergInput.update_iceberg_table_input required"
-        )
     return out

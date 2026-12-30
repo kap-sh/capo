@@ -19,19 +19,6 @@ class DescribeBucketsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBucketsResponse) -> dict:
-    out: dict = {}
-    if "buckets" in value:
-        import capo_macie2.types.__list_of_bucket_metadata
-
-        out["buckets"] = capo_macie2.types.__list_of_bucket_metadata.serialize_json(
-            value["buckets"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeBucketsResponse:
     out: DescribeBucketsResponse = {}  # type: ignore[typeddict-item]
     if data.get("buckets") is not None:

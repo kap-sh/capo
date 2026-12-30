@@ -16,19 +16,6 @@ class BatchCreateVariableResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchCreateVariableResult) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_frauddetector.types.batch_create_variable_error_list
-
-        out["errors"] = (
-            capo_frauddetector.types.batch_create_variable_error_list.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchCreateVariableResult:
     out: BatchCreateVariableResult = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:

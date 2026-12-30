@@ -19,23 +19,6 @@ class Ec2InstanceSavingsPlansConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ec2InstanceSavingsPlansConfiguration) -> dict:
-    out: dict = {}
-    if "account_scope" in value:
-        out["accountScope"] = value["account_scope"]
-    if "term" in value:
-        out["term"] = value["term"]
-    if "payment_option" in value:
-        out["paymentOption"] = value["payment_option"]
-    if "hourly_commitment" in value:
-        out["hourlyCommitment"] = value["hourly_commitment"]
-    if "instance_family" in value:
-        out["instanceFamily"] = value["instance_family"]
-    if "savings_plans_region" in value:
-        out["savingsPlansRegion"] = value["savings_plans_region"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Ec2InstanceSavingsPlansConfiguration:
     out: Ec2InstanceSavingsPlansConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountScope") is not None:

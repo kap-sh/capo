@@ -20,23 +20,6 @@ class SupportedResourceType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedResourceType) -> dict:
-    out: dict = {}
-    if "service" in value:
-        out["Service"] = value["service"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "cfn_resource_types" in value:
-        import capo_resource_explorer_2.types.cfn_resource_type_list
-
-        out["CFNResourceTypes"] = (
-            capo_resource_explorer_2.types.cfn_resource_type_list.serialize_json(
-                value["cfn_resource_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SupportedResourceType:
     out: SupportedResourceType = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

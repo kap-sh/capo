@@ -20,16 +20,6 @@ SecondaryNetworkAclEntryPortRange = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecondaryNetworkAclEntryPortRange, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "from" in value:
-        pairs.append((f"{key_prefix}From", str(value["from"])))
-    if "to" in value:
-        pairs.append((f"{key_prefix}To", str(value["to"])))
-
-
 def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntryPortRange:
     out: SecondaryNetworkAclEntryPortRange = {}  # type: ignore[typeddict-item]
     child_from = el.find("from")

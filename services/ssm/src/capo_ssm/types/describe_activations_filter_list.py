@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: DescribeActivationsFilterList) -> list:
             capo_ssm.types.describe_activations_filter.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DescribeActivationsFilterList:
-    import capo_ssm.types.describe_activations_filter
-
-    out: DescribeActivationsFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ssm.types.describe_activations_filter.deserialize_aws_json_1_1(item)
-        )
-    return out

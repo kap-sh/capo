@@ -42,57 +42,6 @@ class ReplicationStats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationStats) -> dict:
-    out: dict = {}
-    out["FullLoadProgressPercent"] = value.get("full_load_progress_percent", 0)
-    out["ElapsedTimeMillis"] = value.get("elapsed_time_millis", 0)
-    out["TablesLoaded"] = value.get("tables_loaded", 0)
-    out["TablesLoading"] = value.get("tables_loading", 0)
-    out["TablesQueued"] = value.get("tables_queued", 0)
-    out["TablesErrored"] = value.get("tables_errored", 0)
-    if "fresh_start_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["FreshStartDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["fresh_start_date"]
-            )
-        )
-    if "start_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["StartDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["start_date"]
-            )
-        )
-    if "stop_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["StopDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["stop_date"]
-            )
-        )
-    if "full_load_start_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["FullLoadStartDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["full_load_start_date"]
-            )
-        )
-    if "full_load_finish_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["FullLoadFinishDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["full_load_finish_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationStats:
     out: ReplicationStats = {}  # type: ignore[typeddict-item]
     if data.get("FullLoadProgressPercent") is not None:

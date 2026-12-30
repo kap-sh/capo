@@ -46,37 +46,6 @@ class GetRuntimeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRuntimeResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "license_info" in value:
-        out["LicenseInfo"] = value["license_info"]
-    if "release_lifecycle" in value:
-        import capo_lambda_core.types.runtime_release_lifecycle
-
-        out["ReleaseLifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.serialize_json(
-                value["release_lifecycle"]
-            )
-        )
-    if "state" in value:
-        import capo_lambda_core.types.runtime_state
-
-        out["State"] = capo_lambda_core.types.runtime_state.serialize_json(
-            value["state"]
-        )
-    if "pending_deletion_at" in value:
-        out["PendingDeletionAt"] = value["pending_deletion_at"]
-    out["Created"] = value["created"]
-    out["LastModified"] = value["last_modified"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRuntimeResponse:
     out: GetRuntimeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

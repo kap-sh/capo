@@ -28,34 +28,6 @@ class CvssScoreDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CvssScoreDetails) -> dict:
-    out: dict = {}
-    if "adjustments" in value:
-        import capo_ecr_public.types.cvss_score_adjustment_list
-
-        out["adjustments"] = (
-            capo_ecr_public.types.cvss_score_adjustment_list.serialize_aws_json_1_1(
-                value["adjustments"]
-            )
-        )
-    out["score"] = (
-        "NaN"
-        if value.get("score", 0) != value.get("score", 0)
-        else "Infinity"
-        if value.get("score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("score", 0) == float("-inf")
-        else value.get("score", 0)
-    )
-    if "score_source" in value:
-        out["scoreSource"] = value["score_source"]
-    if "scoring_vector" in value:
-        out["scoringVector"] = value["scoring_vector"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CvssScoreDetails:
     out: CvssScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("adjustments") is not None:

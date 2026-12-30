@@ -26,20 +26,3 @@ def serialize_json(value: CreateEntitlementRequest) -> dict:
         value["entitlement"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateEntitlementRequest:
-    out: CreateEntitlementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationArn") is not None:
-        out["application_arn"] = data["applicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("entitlement") is not None:
-        import capo_account_access.types.entitlement
-
-        out["entitlement"] = capo_account_access.types.entitlement.deserialize_json(
-            data["entitlement"]
-        )
-    else:
-        out["entitlement"] = {"$unknown": {"name": ""}}
-    return out

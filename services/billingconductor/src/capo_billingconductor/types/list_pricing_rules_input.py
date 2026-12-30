@@ -46,22 +46,3 @@ def serialize_json(value: ListPricingRulesInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListPricingRulesInput:
-    out: ListPricingRulesInput = {}  # type: ignore[typeddict-item]
-    if data.get("BillingPeriod") is not None:
-        out["billing_period"] = data["BillingPeriod"]
-    if data.get("Filters") is not None:
-        import capo_billingconductor.types.list_pricing_rules_filter
-
-        out["filters"] = (
-            capo_billingconductor.types.list_pricing_rules_filter.deserialize_json(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

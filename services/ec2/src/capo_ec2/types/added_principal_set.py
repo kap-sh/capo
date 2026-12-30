@@ -11,17 +11,6 @@ AddedPrincipalSet: TypeAlias = list["capo_ec2.types.added_principal.AddedPrincip
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AddedPrincipalSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.added_principal
-
-        capo_ec2.types.added_principal.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> AddedPrincipalSet:
     import capo_ec2.types.added_principal
 

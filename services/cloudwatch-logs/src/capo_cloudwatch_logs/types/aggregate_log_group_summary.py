@@ -21,21 +21,6 @@ class AggregateLogGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateLogGroupSummary) -> dict:
-    out: dict = {}
-    if "log_group_count" in value:
-        out["logGroupCount"] = value["log_group_count"]
-    if "grouping_identifiers" in value:
-        import capo_cloudwatch_logs.types.grouping_identifiers
-
-        out["groupingIdentifiers"] = (
-            capo_cloudwatch_logs.types.grouping_identifiers.serialize_aws_json_1_1(
-                value["grouping_identifiers"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregateLogGroupSummary:
     out: AggregateLogGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("logGroupCount") is not None:

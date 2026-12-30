@@ -11,15 +11,6 @@ AlternativeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlternativeList) -> list:
-    import capo_transcribe_streaming.types.alternative
-
-    out: list = []
-    for item in value:
-        out.append(capo_transcribe_streaming.types.alternative.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AlternativeList:
     import capo_transcribe_streaming.types.alternative
 

@@ -20,23 +20,6 @@ class ThirdPartyJobDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThirdPartyJobDetails) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "data" in value:
-        import capo_codepipeline.types.third_party_job_data
-
-        out["data"] = (
-            capo_codepipeline.types.third_party_job_data.serialize_aws_json_1_1(
-                value["data"]
-            )
-        )
-    if "nonce" in value:
-        out["nonce"] = value["nonce"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ThirdPartyJobDetails:
     out: ThirdPartyJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -55,21 +38,6 @@ def deserialize_aws_json_1_1(data: dict) -> ThirdPartyJobDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThirdPartyJobDetails) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "data" in value:
-        import capo_codepipeline.types.third_party_job_data
-
-        out["data"] = capo_codepipeline.types.third_party_job_data.serialize_cbor(
-            value["data"]
-        )
-    if "nonce" in value:
-        out["nonce"] = value["nonce"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ThirdPartyJobDetails:
     out: ThirdPartyJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

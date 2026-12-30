@@ -31,24 +31,3 @@ def serialize_json(value: CreateSyncJobRequest) -> dict:
 
         out["tags"] = capo_iottwinmaker.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSyncJobRequest:
-    out: CreateSyncJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("syncSource") is not None:
-        out["sync_source"] = data["syncSource"]
-    else:
-        out["sync_source"] = ""
-    if data.get("syncRole") is not None:
-        out["sync_role"] = data["syncRole"]
-    else:
-        out["sync_role"] = ""
-    if data.get("tags") is not None:
-        import capo_iottwinmaker.types.tag_map
-
-        out["tags"] = capo_iottwinmaker.types.tag_map.deserialize_json(data["tags"])
-    return out

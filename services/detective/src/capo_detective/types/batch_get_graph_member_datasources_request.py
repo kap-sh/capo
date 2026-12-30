@@ -26,22 +26,3 @@ def serialize_json(value: BatchGetGraphMemberDatasourcesRequest) -> dict:
         value["account_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetGraphMemberDatasourcesRequest:
-    out: BatchGetGraphMemberDatasourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("AccountIds") is not None:
-        import capo_detective.types.account_id_extended_list
-
-        out["account_ids"] = (
-            capo_detective.types.account_id_extended_list.deserialize_json(
-                data["AccountIds"]
-            )
-        )
-    else:
-        out["account_ids"] = []
-    return out

@@ -30,20 +30,3 @@ class DescribeJobExecutionRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeJobExecutionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeJobExecutionRequest:
-    out: DescribeJobExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    if data.get("includeJobDocument") is not None:
-        out["include_job_document"] = data["includeJobDocument"]
-    if data.get("executionNumber") is not None:
-        out["execution_number"] = data["executionNumber"]
-    return out

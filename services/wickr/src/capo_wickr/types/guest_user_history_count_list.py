@@ -11,15 +11,6 @@ GuestUserHistoryCountList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuestUserHistoryCountList) -> list:
-    import capo_wickr.types.guest_user_history_count
-
-    out: list = []
-    for item in value:
-        out.append(capo_wickr.types.guest_user_history_count.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GuestUserHistoryCountList:
     import capo_wickr.types.guest_user_history_count
 

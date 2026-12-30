@@ -40,35 +40,3 @@ def serialize_json(value: CreateServiceFunctionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateServiceFunctionRequest:
-    out: CreateServiceFunctionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("criticality") is not None:
-        import capo_resiliencehubv2.types.service_function_criticality
-
-        out["criticality"] = (
-            capo_resiliencehubv2.types.service_function_criticality.deserialize_json(
-                data["criticality"]
-            )
-        )
-    else:
-        import typing
-
-        out["criticality"] = typing.cast(
-            "capo_resiliencehubv2.types.service_function_criticality.ServiceFunctionCriticality",
-            "",
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

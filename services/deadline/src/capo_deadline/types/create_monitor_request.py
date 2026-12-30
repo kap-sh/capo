@@ -47,30 +47,3 @@ def serialize_json(value: CreateMonitorRequest) -> dict:
 
         out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateMonitorRequest:
-    out: CreateMonitorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("identityCenterInstanceArn") is not None:
-        out["identity_center_instance_arn"] = data["identityCenterInstanceArn"]
-    else:
-        out["identity_center_instance_arn"] = ""
-    if data.get("identityCenterRegion") is not None:
-        out["identity_center_region"] = data["identityCenterRegion"]
-    if data.get("subdomain") is not None:
-        out["subdomain"] = data["subdomain"]
-    else:
-        out["subdomain"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_deadline.types.tags
-
-        out["tags"] = capo_deadline.types.tags.deserialize_json(data["tags"])
-    return out

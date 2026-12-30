@@ -40,29 +40,6 @@ def serialize_aws_json_1_1(value: CopySnapshotRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CopySnapshotRequest:
-    out: CopySnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceSnapshotName") is not None:
-        out["source_snapshot_name"] = data["SourceSnapshotName"]
-    else:
-        out["source_snapshot_name"] = ""
-    if data.get("TargetSnapshotName") is not None:
-        out["target_snapshot_name"] = data["TargetSnapshotName"]
-    else:
-        out["target_snapshot_name"] = ""
-    if data.get("TargetBucket") is not None:
-        out["target_bucket"] = data["TargetBucket"]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("Tags") is not None:
-        import capo_memorydb.types.tag_list
-
-        out["tags"] = capo_memorydb.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CopySnapshotRequest) -> dict:
     out: dict = {}
@@ -76,25 +53,4 @@ def serialize_cbor(value: CopySnapshotRequest) -> dict:
         import capo_memorydb.types.tag_list
 
         out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CopySnapshotRequest:
-    out: CopySnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceSnapshotName") is not None:
-        out["source_snapshot_name"] = data["SourceSnapshotName"]
-    else:
-        out["source_snapshot_name"] = ""
-    if data.get("TargetSnapshotName") is not None:
-        out["target_snapshot_name"] = data["TargetSnapshotName"]
-    else:
-        out["target_snapshot_name"] = ""
-    if data.get("TargetBucket") is not None:
-        out["target_bucket"] = data["TargetBucket"]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("Tags") is not None:
-        import capo_memorydb.types.tag_list
-
-        out["tags"] = capo_memorydb.types.tag_list.deserialize_cbor(data["Tags"])
     return out

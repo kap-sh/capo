@@ -28,45 +28,6 @@ class ApplicationOperationInfoDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationOperationInfoDetails) -> dict:
-    out: dict = {}
-    out["Operation"] = value["operation"]
-    import capo_kinesis_analytics_v2.types.timestamp
-
-    out["StartTime"] = capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-        value["start_time"]
-    )
-    import capo_kinesis_analytics_v2.types.timestamp
-
-    out["EndTime"] = capo_kinesis_analytics_v2.types.timestamp.serialize_aws_json_1_1(
-        value["end_time"]
-    )
-    import capo_kinesis_analytics_v2.types.operation_status
-
-    out["OperationStatus"] = (
-        capo_kinesis_analytics_v2.types.operation_status.serialize_aws_json_1_1(
-            value["operation_status"]
-        )
-    )
-    if "application_version_change_details" in value:
-        import capo_kinesis_analytics_v2.types.application_version_change_details
-
-        out["ApplicationVersionChangeDetails"] = (
-            capo_kinesis_analytics_v2.types.application_version_change_details.serialize_aws_json_1_1(
-                value["application_version_change_details"]
-            )
-        )
-    if "operation_failure_details" in value:
-        import capo_kinesis_analytics_v2.types.operation_failure_details
-
-        out["OperationFailureDetails"] = (
-            capo_kinesis_analytics_v2.types.operation_failure_details.serialize_aws_json_1_1(
-                value["operation_failure_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfoDetails:
     out: ApplicationOperationInfoDetails = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:

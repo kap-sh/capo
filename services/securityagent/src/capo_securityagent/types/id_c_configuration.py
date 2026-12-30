@@ -21,15 +21,6 @@ class IdCConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdCConfiguration) -> dict:
-    out: dict = {}
-    if "idc_application_arn" in value:
-        out["idcApplicationArn"] = value["idc_application_arn"]
-    if "idc_instance_arn" in value:
-        out["idcInstanceArn"] = value["idc_instance_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdCConfiguration:
     out: IdCConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("idcApplicationArn") is not None:

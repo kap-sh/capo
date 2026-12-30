@@ -19,21 +19,6 @@ class ListSegmentSubscriptionEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSegmentSubscriptionEventsResponse) -> dict:
-    out: dict = {}
-    if "events" in value:
-        import capo_customer_profiles.types.subscription_events_list
-
-        out["Events"] = (
-            capo_customer_profiles.types.subscription_events_list.serialize_json(
-                value["events"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSegmentSubscriptionEventsResponse:
     out: ListSegmentSubscriptionEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:

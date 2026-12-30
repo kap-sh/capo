@@ -22,21 +22,6 @@ class ListAnomalousLogGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnomalousLogGroupsResponse) -> dict:
-    out: dict = {}
-    out["InsightId"] = value["insight_id"]
-    import capo_devops_guru.types.anomalous_log_groups
-
-    out["AnomalousLogGroups"] = (
-        capo_devops_guru.types.anomalous_log_groups.serialize_json(
-            value["anomalous_log_groups"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAnomalousLogGroupsResponse:
     out: ListAnomalousLogGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:

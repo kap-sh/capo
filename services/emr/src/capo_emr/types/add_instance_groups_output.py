@@ -22,23 +22,6 @@ class AddInstanceGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddInstanceGroupsOutput) -> dict:
-    out: dict = {}
-    if "job_flow_id" in value:
-        out["JobFlowId"] = value["job_flow_id"]
-    if "instance_group_ids" in value:
-        import capo_emr.types.instance_group_ids_list
-
-        out["InstanceGroupIds"] = (
-            capo_emr.types.instance_group_ids_list.serialize_aws_json_1_1(
-                value["instance_group_ids"]
-            )
-        )
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddInstanceGroupsOutput:
     out: AddInstanceGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("JobFlowId") is not None:

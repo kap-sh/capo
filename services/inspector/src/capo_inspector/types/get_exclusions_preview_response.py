@@ -22,26 +22,6 @@ class GetExclusionsPreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExclusionsPreviewResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.preview_status
-
-    out["previewStatus"] = capo_inspector.types.preview_status.serialize_aws_json_1_1(
-        value["preview_status"]
-    )
-    if "exclusion_previews" in value:
-        import capo_inspector.types.exclusion_preview_list
-
-        out["exclusionPreviews"] = (
-            capo_inspector.types.exclusion_preview_list.serialize_aws_json_1_1(
-                value["exclusion_previews"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetExclusionsPreviewResponse:
     out: GetExclusionsPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("previewStatus") is not None:

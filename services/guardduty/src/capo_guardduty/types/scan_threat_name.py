@@ -22,23 +22,6 @@ class ScanThreatName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanThreatName) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "severity" in value:
-        out["severity"] = value["severity"]
-    if "item_count" in value:
-        out["itemCount"] = value["item_count"]
-    if "file_paths" in value:
-        import capo_guardduty.types.file_paths
-
-        out["filePaths"] = capo_guardduty.types.file_paths.serialize_json(
-            value["file_paths"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScanThreatName:
     out: ScanThreatName = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

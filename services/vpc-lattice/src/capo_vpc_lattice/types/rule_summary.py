@@ -31,33 +31,6 @@ class RuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "is_default" in value:
-        out["isDefault"] = value["is_default"]
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RuleSummary:
     out: RuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

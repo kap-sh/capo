@@ -21,21 +21,6 @@ class OpenSearchResourceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenSearchResourceStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_cloudwatch_logs.types.open_search_resource_status_type
-
-        out["status"] = (
-            capo_cloudwatch_logs.types.open_search_resource_status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpenSearchResourceStatus:
     out: OpenSearchResourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -23,19 +23,6 @@ class DaemonDeploymentCapacityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonDeploymentCapacityProvider) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "running_instance_count" in value:
-        out["runningInstanceCount"] = value["running_instance_count"]
-    if "without_daemon_instance_count" in value:
-        out["withoutDaemonInstanceCount"] = value["without_daemon_instance_count"]
-    if "draining_instance_count" in value:
-        out["drainingInstanceCount"] = value["draining_instance_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentCapacityProvider:
     out: DaemonDeploymentCapacityProvider = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -19,21 +19,6 @@ class ReplicaAutoScalingSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaAutoScalingSpecification) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["region"] = value["region"]
-    if "auto_scaling_specification" in value:
-        import capo_keyspaces.types.auto_scaling_specification
-
-        out["autoScalingSpecification"] = (
-            capo_keyspaces.types.auto_scaling_specification.serialize_aws_json_1_0(
-                value["auto_scaling_specification"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingSpecification:
     out: ReplicaAutoScalingSpecification = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaAutoScalingSpecification:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplicaAutoScalingSpecification) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["region"] = value["region"]
-    if "auto_scaling_specification" in value:
-        import capo_keyspaces.types.auto_scaling_specification
-
-        out["autoScalingSpecification"] = (
-            capo_keyspaces.types.auto_scaling_specification.serialize_cbor(
-                value["auto_scaling_specification"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ReplicaAutoScalingSpecification:
     out: ReplicaAutoScalingSpecification = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:

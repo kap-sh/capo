@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.auto_placement
     import capo_ec2.types.host_maintenance
@@ -62,42 +60,3 @@ def serialize_ec2_query(
         capo_ec2.types.auto_placement.serialize_ec2_query(
             value["auto_placement"], pairs, f"{key_prefix}AutoPlacement"
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyHostsRequest:
-    out: ModifyHostsRequest = {}  # type: ignore[typeddict-item]
-    child_host_recovery = el.find("HostRecovery")
-    if child_host_recovery is not None:
-        import capo_ec2.types.host_recovery
-
-        out["host_recovery"] = capo_ec2.types.host_recovery.deserialize_ec2_query(
-            child_host_recovery
-        )
-    child_instance_type = el.find("InstanceType")
-    if child_instance_type is not None:
-        out["instance_type"] = str(child_instance_type.text or "")
-    child_instance_family = el.find("InstanceFamily")
-    if child_instance_family is not None:
-        out["instance_family"] = str(child_instance_family.text or "")
-    child_host_maintenance = el.find("HostMaintenance")
-    if child_host_maintenance is not None:
-        import capo_ec2.types.host_maintenance
-
-        out["host_maintenance"] = capo_ec2.types.host_maintenance.deserialize_ec2_query(
-            child_host_maintenance
-        )
-    child_host_ids = el.find("hostId")
-    if child_host_ids is not None:
-        import capo_ec2.types.request_host_id_list
-
-        out["host_ids"] = capo_ec2.types.request_host_id_list.deserialize_ec2_query(
-            child_host_ids
-        )
-    child_auto_placement = el.find("autoPlacement")
-    if child_auto_placement is not None:
-        import capo_ec2.types.auto_placement
-
-        out["auto_placement"] = capo_ec2.types.auto_placement.deserialize_ec2_query(
-            child_auto_placement
-        )
-    return out

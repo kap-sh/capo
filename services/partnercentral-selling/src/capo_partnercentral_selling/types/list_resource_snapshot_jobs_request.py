@@ -58,34 +58,3 @@ def serialize_aws_json_1_0(value: ListResourceSnapshotJobsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListResourceSnapshotJobsRequest:
-    out: ListResourceSnapshotJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("EngagementIdentifier") is not None:
-        out["engagement_identifier"] = data["EngagementIdentifier"]
-    if data.get("Status") is not None:
-        import capo_partnercentral_selling.types.resource_snapshot_job_status
-
-        out["status"] = (
-            capo_partnercentral_selling.types.resource_snapshot_job_status.deserialize_aws_json_1_0(
-                data["Status"]
-            )
-        )
-    if data.get("Sort") is not None:
-        import capo_partnercentral_selling.types.sort_object
-
-        out["sort"] = (
-            capo_partnercentral_selling.types.sort_object.deserialize_aws_json_1_0(
-                data["Sort"]
-            )
-        )
-    return out

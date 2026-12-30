@@ -26,35 +26,6 @@ class GuardrailTraceAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTraceAssessment) -> dict:
-    out: dict = {}
-    if "model_output" in value:
-        import capo_bedrock_runtime.types.model_outputs
-
-        out["modelOutput"] = capo_bedrock_runtime.types.model_outputs.serialize_json(
-            value["model_output"]
-        )
-    if "input_assessment" in value:
-        import capo_bedrock_runtime.types.guardrail_assessment_map
-
-        out["inputAssessment"] = (
-            capo_bedrock_runtime.types.guardrail_assessment_map.serialize_json(
-                value["input_assessment"]
-            )
-        )
-    if "output_assessments" in value:
-        import capo_bedrock_runtime.types.guardrail_assessment_list_map
-
-        out["outputAssessments"] = (
-            capo_bedrock_runtime.types.guardrail_assessment_list_map.serialize_json(
-                value["output_assessments"]
-            )
-        )
-    if "action_reason" in value:
-        out["actionReason"] = value["action_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailTraceAssessment:
     out: GuardrailTraceAssessment = {}  # type: ignore[typeddict-item]
     if data.get("modelOutput") is not None:

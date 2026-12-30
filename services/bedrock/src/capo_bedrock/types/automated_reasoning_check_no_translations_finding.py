@@ -8,11 +8,6 @@ class AutomatedReasoningCheckNoTranslationsFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckNoTranslationsFinding) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningCheckNoTranslationsFinding:
     out: AutomatedReasoningCheckNoTranslationsFinding = {}  # type: ignore[typeddict-item]
     return out

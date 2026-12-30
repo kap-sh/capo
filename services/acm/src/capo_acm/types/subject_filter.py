@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import SerializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,21 +34,3 @@ def serialize_aws_json_1_1(value: SubjectFilter) -> dict:
         }
     else:
         raise SerializationError("SubjectFilter: no variant present")
-
-
-def deserialize_aws_json_1_1(data: dict) -> SubjectFilter:
-    if data.get("CommonName") is not None:
-        import capo_acm.types.common_name_filter
-
-        return {
-            "CommonName": capo_acm.types.common_name_filter.deserialize_aws_json_1_1(
-                data["CommonName"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SubjectFilter: no recognized variant key")

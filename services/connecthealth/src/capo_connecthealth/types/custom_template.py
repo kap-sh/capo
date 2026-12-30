@@ -49,43 +49,6 @@ def serialize_json(value: CustomTemplate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomTemplate:
-    out: CustomTemplate = {}  # type: ignore[typeddict-item]
-    if data.get("templateType") is not None:
-        import capo_connecthealth.types.custom_template_base
-
-        out["template_type"] = (
-            capo_connecthealth.types.custom_template_base.deserialize_json(
-                data["templateType"]
-            )
-        )
-    else:
-        import typing
-
-        out["template_type"] = typing.cast(
-            "capo_connecthealth.types.custom_template_base.CustomTemplateBase", ""
-        )
-    if data.get("templateInstructions") is not None:
-        import capo_connecthealth.types.template_instructions
-
-        out["template_instructions"] = (
-            capo_connecthealth.types.template_instructions.deserialize_json(
-                data["templateInstructions"]
-            )
-        )
-    else:
-        out["template_instructions"] = []
-    if data.get("baseSectionsToInclude") is not None:
-        import capo_connecthealth.types.base_section_selection
-
-        out["base_sections_to_include"] = (
-            capo_connecthealth.types.base_section_selection.deserialize_json(
-                data["baseSectionsToInclude"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CustomTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_instructions" in value:

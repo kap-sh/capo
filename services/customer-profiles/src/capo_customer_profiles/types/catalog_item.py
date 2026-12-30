@@ -61,49 +61,6 @@ class CatalogItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CatalogItem) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "category" in value:
-        out["Category"] = value["category"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "additional_information" in value:
-        out["AdditionalInformation"] = value["additional_information"]
-    if "image_link" in value:
-        out["ImageLink"] = value["image_link"]
-    if "link" in value:
-        out["Link"] = value["link"]
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["UpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "price" in value:
-        out["Price"] = value["price"]
-    if "attributes" in value:
-        import capo_customer_profiles.types.attributes
-
-        out["Attributes"] = capo_customer_profiles.types.attributes.serialize_json(
-            value["attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CatalogItem:
     out: CatalogItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

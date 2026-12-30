@@ -32,18 +32,3 @@ def serialize_aws_json_1_0(value: ListPackagesInput) -> dict:
             value["name"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListPackagesInput:
-    out: ListPackagesInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Name") is not None:
-        import capo_coda.types.string_filter_list
-
-        out["name"] = capo_coda.types.string_filter_list.deserialize_aws_json_1_0(
-            data["Name"]
-        )
-    return out

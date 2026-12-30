@@ -11,12 +11,6 @@ class RouterNetworkInterfaceServiceQuotaExceededException_(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterNetworkInterfaceServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> RouterNetworkInterfaceServiceQuotaExceededException_:

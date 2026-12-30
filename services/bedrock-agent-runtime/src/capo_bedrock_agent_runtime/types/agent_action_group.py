@@ -88,57 +88,6 @@ def serialize_json(value: AgentActionGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgentActionGroup:
-    out: AgentActionGroup = {}  # type: ignore[typeddict-item]
-    if data.get("actionGroupName") is not None:
-        out["action_group_name"] = data["actionGroupName"]
-    else:
-        out["action_group_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("parentActionGroupSignature") is not None:
-        import capo_bedrock_agent_runtime.types.action_group_signature
-
-        out["parent_action_group_signature"] = (
-            capo_bedrock_agent_runtime.types.action_group_signature.deserialize_json(
-                data["parentActionGroupSignature"]
-            )
-        )
-    if data.get("actionGroupExecutor") is not None:
-        import capo_bedrock_agent_runtime.types.action_group_executor
-
-        out["action_group_executor"] = (
-            capo_bedrock_agent_runtime.types.action_group_executor.deserialize_json(
-                data["actionGroupExecutor"]
-            )
-        )
-    if data.get("apiSchema") is not None:
-        import capo_bedrock_agent_runtime.types.api_schema
-
-        out["api_schema"] = (
-            capo_bedrock_agent_runtime.types.api_schema.deserialize_json(
-                data["apiSchema"]
-            )
-        )
-    if data.get("functionSchema") is not None:
-        import capo_bedrock_agent_runtime.types.function_schema
-
-        out["function_schema"] = (
-            capo_bedrock_agent_runtime.types.function_schema.deserialize_json(
-                data["functionSchema"]
-            )
-        )
-    if data.get("parentActionGroupSignatureParams") is not None:
-        import capo_bedrock_agent_runtime.types.action_group_signature_params
-
-        out["parent_action_group_signature_params"] = (
-            capo_bedrock_agent_runtime.types.action_group_signature_params.deserialize_json(
-                data["parentActionGroupSignatureParams"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AgentActionGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_group_name" in value:

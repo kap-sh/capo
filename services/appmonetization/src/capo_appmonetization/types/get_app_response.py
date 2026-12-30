@@ -16,14 +16,6 @@ class GetAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.app
-
-    out["app"] = capo_appmonetization.types.app.serialize_json(value["app"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetAppResponse:
     out: GetAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:

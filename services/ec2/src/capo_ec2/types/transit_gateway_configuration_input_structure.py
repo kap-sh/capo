@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.client_vpn_availability_zone_id_set
     import capo_ec2.types.client_vpn_availability_zone_set
@@ -50,29 +48,3 @@ def serialize_ec2_query(
         capo_ec2.types.client_vpn_availability_zone_id_set.serialize_ec2_query(
             value["availability_zone_ids"], pairs, f"{key_prefix}AvailabilityZoneId"
         )
-
-
-def deserialize_ec2_query(el: Element) -> TransitGatewayConfigurationInputStructure:
-    out: TransitGatewayConfigurationInputStructure = {}  # type: ignore[typeddict-item]
-    child_transit_gateway_id = el.find("TransitGatewayId")
-    if child_transit_gateway_id is not None:
-        out["transit_gateway_id"] = str(child_transit_gateway_id.text or "")
-    child_availability_zones = el.find("AvailabilityZone")
-    if child_availability_zones is not None:
-        import capo_ec2.types.client_vpn_availability_zone_set
-
-        out["availability_zones"] = (
-            capo_ec2.types.client_vpn_availability_zone_set.deserialize_ec2_query(
-                child_availability_zones
-            )
-        )
-    child_availability_zone_ids = el.find("AvailabilityZoneId")
-    if child_availability_zone_ids is not None:
-        import capo_ec2.types.client_vpn_availability_zone_id_set
-
-        out["availability_zone_ids"] = (
-            capo_ec2.types.client_vpn_availability_zone_id_set.deserialize_ec2_query(
-                child_availability_zone_ids
-            )
-        )
-    return out

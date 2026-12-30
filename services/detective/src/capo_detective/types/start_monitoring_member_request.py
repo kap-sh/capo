@@ -22,16 +22,3 @@ def serialize_json(value: StartMonitoringMemberRequest) -> dict:
     out["GraphArn"] = value["graph_arn"]
     out["AccountId"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StartMonitoringMemberRequest:
-    out: StartMonitoringMemberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    return out

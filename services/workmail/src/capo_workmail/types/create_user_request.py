@@ -62,39 +62,6 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    if data.get("Role") is not None:
-        import capo_workmail.types.user_role
-
-        out["role"] = capo_workmail.types.user_role.deserialize_aws_json_1_1(
-            data["Role"]
-        )
-    if data.get("FirstName") is not None:
-        out["first_name"] = data["FirstName"]
-    if data.get("LastName") is not None:
-        out["last_name"] = data["LastName"]
-    if data.get("HiddenFromGlobalAddressList") is not None:
-        out["hidden_from_global_address_list"] = data["HiddenFromGlobalAddressList"]
-    if data.get("IdentityProviderUserId") is not None:
-        out["identity_provider_user_id"] = data["IdentityProviderUserId"]
-    return out
-
-
 def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

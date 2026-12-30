@@ -21,27 +21,6 @@ class NotifyRecommendationsReceivedResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyRecommendationsReceivedResponse) -> dict:
-    out: dict = {}
-    if "recommendation_ids" in value:
-        import capo_qconnect.types.recommendation_id_list
-
-        out["recommendationIds"] = (
-            capo_qconnect.types.recommendation_id_list.serialize_json(
-                value["recommendation_ids"]
-            )
-        )
-    if "errors" in value:
-        import capo_qconnect.types.notify_recommendations_received_error_list
-
-        out["errors"] = (
-            capo_qconnect.types.notify_recommendations_received_error_list.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NotifyRecommendationsReceivedResponse:
     out: NotifyRecommendationsReceivedResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationIds") is not None:

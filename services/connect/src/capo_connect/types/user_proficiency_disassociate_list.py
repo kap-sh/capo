@@ -20,16 +20,3 @@ def serialize_json(value: UserProficiencyDisassociateList) -> list:
             capo_connect.types.user_proficiency_disassociate.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> UserProficiencyDisassociateList:
-    import capo_connect.types.user_proficiency_disassociate
-
-    out: UserProficiencyDisassociateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.user_proficiency_disassociate.deserialize_json(item)
-        )
-    return out

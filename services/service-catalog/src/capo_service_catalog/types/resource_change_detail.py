@@ -24,29 +24,6 @@ class ResourceChangeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceChangeDetail) -> dict:
-    out: dict = {}
-    if "target" in value:
-        import capo_service_catalog.types.resource_target_definition
-
-        out["Target"] = (
-            capo_service_catalog.types.resource_target_definition.serialize_aws_json_1_1(
-                value["target"]
-            )
-        )
-    if "evaluation" in value:
-        import capo_service_catalog.types.evaluation_type
-
-        out["Evaluation"] = (
-            capo_service_catalog.types.evaluation_type.serialize_aws_json_1_1(
-                value["evaluation"]
-            )
-        )
-    if "causing_entity" in value:
-        out["CausingEntity"] = value["causing_entity"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceChangeDetail:
     out: ResourceChangeDetail = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceChangeDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceChangeDetail) -> dict:
-    out: dict = {}
-    if "target" in value:
-        import capo_service_catalog.types.resource_target_definition
-
-        out["Target"] = (
-            capo_service_catalog.types.resource_target_definition.serialize_cbor(
-                value["target"]
-            )
-        )
-    if "evaluation" in value:
-        import capo_service_catalog.types.evaluation_type
-
-        out["Evaluation"] = capo_service_catalog.types.evaluation_type.serialize_cbor(
-            value["evaluation"]
-        )
-    if "causing_entity" in value:
-        out["CausingEntity"] = value["causing_entity"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceChangeDetail:
     out: ResourceChangeDetail = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:

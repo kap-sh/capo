@@ -43,26 +43,3 @@ def serialize_json(value: CreateGroupRequest) -> dict:
 
         out["Tags"] = capo_xray.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateGroupRequest:
-    out: CreateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupName") is not None:
-        out["group_name"] = data["GroupName"]
-    else:
-        out["group_name"] = ""
-    if data.get("FilterExpression") is not None:
-        out["filter_expression"] = data["FilterExpression"]
-    if data.get("InsightsConfiguration") is not None:
-        import capo_xray.types.insights_configuration
-
-        out["insights_configuration"] = (
-            capo_xray.types.insights_configuration.deserialize_json(
-                data["InsightsConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_xray.types.tag_list
-
-        out["tags"] = capo_xray.types.tag_list.deserialize_json(data["Tags"])
-    return out

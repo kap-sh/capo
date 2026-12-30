@@ -15,18 +15,6 @@ class UpdateIdentityProviderSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIdentityProviderSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_license_manager_user_subscriptions.types.identity_provider_summary
-
-    out["IdentityProviderSummary"] = (
-        capo_license_manager_user_subscriptions.types.identity_provider_summary.serialize_json(
-            value["identity_provider_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateIdentityProviderSettingsResponse:
     out: UpdateIdentityProviderSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProviderSummary") is not None:

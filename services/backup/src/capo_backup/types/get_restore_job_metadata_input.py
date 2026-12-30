@@ -17,12 +17,3 @@ class GetRestoreJobMetadataInput(TypedDict, closed=True):
 def serialize_json(value: GetRestoreJobMetadataInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRestoreJobMetadataInput:
-    out: GetRestoreJobMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("RestoreJobId") is not None:
-        out["restore_job_id"] = data["RestoreJobId"]
-    else:
-        out["restore_job_id"] = ""
-    return out

@@ -23,31 +23,6 @@ class AnalysisRuleIdMappingTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRuleIdMappingTable) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.analysis_rule_column_list
-
-    out["joinColumns"] = capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
-        value["join_columns"]
-    )
-    import capo_cleanrooms.types.query_constraint_list
-
-    out["queryConstraints"] = (
-        capo_cleanrooms.types.query_constraint_list.serialize_json(
-            value["query_constraints"]
-        )
-    )
-    if "dimension_columns" in value:
-        import capo_cleanrooms.types.analysis_rule_column_list
-
-        out["dimensionColumns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
-                value["dimension_columns"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnalysisRuleIdMappingTable:
     out: AnalysisRuleIdMappingTable = {}  # type: ignore[typeddict-item]
     if data.get("joinColumns") is not None:

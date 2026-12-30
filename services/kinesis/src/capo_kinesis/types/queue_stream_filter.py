@@ -29,20 +29,3 @@ def serialize_aws_json_1_1(value: QueueStreamFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> QueueStreamFilter:
-    out: QueueStreamFilter = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("StreamCreationTimestamp") is not None:
-        import capo_kinesis.types.timestamp
-
-        out["stream_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
-                data["StreamCreationTimestamp"]
-            )
-        )
-    return out

@@ -41,50 +41,6 @@ class RestoreSnapshotFromRecycleBinResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RestoreSnapshotFromRecycleBinResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-    if "outpost_arn" in value:
-        pairs.append((f"{key_prefix}OutpostArn", str(value["outpost_arn"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "encrypted" in value:
-        pairs.append(
-            (f"{key_prefix}Encrypted", "true" if value["encrypted"] else "false")
-        )
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "progress" in value:
-        pairs.append((f"{key_prefix}Progress", str(value["progress"])))
-    if "start_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["start_time"], pairs, f"{key_prefix}StartTime"
-        )
-    if "state" in value:
-        import capo_ec2.types.snapshot_state
-
-        capo_ec2.types.snapshot_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}Status"
-        )
-    if "volume_id" in value:
-        pairs.append((f"{key_prefix}VolumeId", str(value["volume_id"])))
-    if "volume_size" in value:
-        pairs.append((f"{key_prefix}VolumeSize", str(value["volume_size"])))
-    if "sse_type" in value:
-        import capo_ec2.types.sse_type
-
-        capo_ec2.types.sse_type.serialize_ec2_query(
-            value["sse_type"], pairs, f"{key_prefix}SseType"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RestoreSnapshotFromRecycleBinResult:
     out: RestoreSnapshotFromRecycleBinResult = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")

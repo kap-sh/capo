@@ -59,37 +59,6 @@ def serialize_json(value: ManagedSearchConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ManagedSearchConfiguration:
-    out: ManagedSearchConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("numberOfResults") is not None:
-        out["number_of_results"] = data["numberOfResults"]
-    if data.get("filter") is not None:
-        import capo_bedrock_agent_runtime.types.retrieval_filter
-
-        out["filter"] = (
-            capo_bedrock_agent_runtime.types.retrieval_filter.deserialize_json(
-                data["filter"]
-            )
-        )
-    if data.get("rerankingModelType") is not None:
-        import capo_bedrock_agent_runtime.types.reranking_model_type
-
-        out["reranking_model_type"] = (
-            capo_bedrock_agent_runtime.types.reranking_model_type.deserialize_json(
-                data["rerankingModelType"]
-            )
-        )
-    if data.get("rerankingConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.managed_search_reranking_configuration
-
-        out["reranking_configuration"] = (
-            capo_bedrock_agent_runtime.types.managed_search_reranking_configuration.deserialize_json(
-                data["rerankingConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ManagedSearchConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:

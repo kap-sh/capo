@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: ManagedAgentStateChanges) -> list:
             capo_ecs.types.managed_agent_state_change.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ManagedAgentStateChanges:
-    import capo_ecs.types.managed_agent_state_change
-
-    out: ManagedAgentStateChanges = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ecs.types.managed_agent_state_change.deserialize_aws_json_1_1(item)
-        )
-    return out

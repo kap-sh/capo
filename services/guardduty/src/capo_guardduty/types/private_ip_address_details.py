@@ -19,15 +19,6 @@ class PrivateIpAddressDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateIpAddressDetails) -> dict:
-    out: dict = {}
-    if "private_dns_name" in value:
-        out["privateDnsName"] = value["private_dns_name"]
-    if "private_ip_address" in value:
-        out["privateIpAddress"] = value["private_ip_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> PrivateIpAddressDetails:
     out: PrivateIpAddressDetails = {}  # type: ignore[typeddict-item]
     if data.get("privateDnsName") is not None:

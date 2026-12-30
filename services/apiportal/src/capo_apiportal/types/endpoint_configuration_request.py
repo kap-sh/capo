@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_apiportal.errors import DeserializationError, SerializationError
+from capo_apiportal.errors import SerializationError
 from capo_apiportal.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -47,27 +47,3 @@ def serialize_json(value: EndpointConfigurationRequest) -> dict:
         }
     else:
         raise SerializationError("EndpointConfigurationRequest: no variant present")
-
-
-def deserialize_json(data: dict) -> EndpointConfigurationRequest:
-    if data.get("none") is not None:
-        import capo_apiportal.types.none
-
-        return {"none": capo_apiportal.types.none.deserialize_json(data["none"])}
-    elif data.get("acmManaged") is not None:
-        import capo_apiportal.types.acm_managed
-
-        return {
-            "acmManaged": capo_apiportal.types.acm_managed.deserialize_json(
-                data["acmManaged"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "EndpointConfigurationRequest: no recognized variant key"
-        )

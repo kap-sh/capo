@@ -38,33 +38,6 @@ class MaintenanceWindowTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowTarget) -> dict:
-    out: dict = {}
-    if "window_id" in value:
-        out["WindowId"] = value["window_id"]
-    if "window_target_id" in value:
-        out["WindowTargetId"] = value["window_target_id"]
-    if "resource_type" in value:
-        import capo_ssm.types.maintenance_window_resource_type
-
-        out["ResourceType"] = (
-            capo_ssm.types.maintenance_window_resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "targets" in value:
-        import capo_ssm.types.targets
-
-        out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
-    if "owner_information" in value:
-        out["OwnerInformation"] = value["owner_information"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTarget:
     out: MaintenanceWindowTarget = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:

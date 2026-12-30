@@ -26,29 +26,6 @@ class SetUserPoolSessionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetUserPoolSessionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "user_session_tracking" in value:
-        import capo_cognito_identity_provider.types.user_session_tracking_type
-
-        out["UserSessionTracking"] = (
-            capo_cognito_identity_provider.types.user_session_tracking_type.serialize_aws_json_1_1(
-                value["user_session_tracking"]
-            )
-        )
-    if "token_session" in value:
-        import capo_cognito_identity_provider.types.user_pool_token_session_config_type
-
-        out["TokenSession"] = (
-            capo_cognito_identity_provider.types.user_pool_token_session_config_type.serialize_aws_json_1_1(
-                value["token_session"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetUserPoolSessionConfigurationResponse:
     out: SetUserPoolSessionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

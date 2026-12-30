@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lakeformation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lakeformation.types.audit_context
     import capo_lakeformation.types.credential_timeout_duration_second_integer
@@ -63,49 +61,6 @@ def serialize_json(value: GetTemporaryGluePartitionCredentialsRequest) -> dict:
         out["SupportedPermissionTypes"] = (
             capo_lakeformation.types.permission_type_list.serialize_json(
                 value["supported_permission_types"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> GetTemporaryGluePartitionCredentialsRequest:
-    out: GetTemporaryGluePartitionCredentialsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TableArn") is not None:
-        out["table_arn"] = data["TableArn"]
-    else:
-        out["table_arn"] = ""
-    if data.get("Partition") is not None:
-        import capo_lakeformation.types.partition_value_list
-
-        out["partition"] = (
-            capo_lakeformation.types.partition_value_list.deserialize_json(
-                data["Partition"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetTemporaryGluePartitionCredentialsRequest.partition required"
-        )
-    if data.get("Permissions") is not None:
-        import capo_lakeformation.types.permission_list
-
-        out["permissions"] = capo_lakeformation.types.permission_list.deserialize_json(
-            data["Permissions"]
-        )
-    if data.get("DurationSeconds") is not None:
-        out["duration_seconds"] = data["DurationSeconds"]
-    if data.get("AuditContext") is not None:
-        import capo_lakeformation.types.audit_context
-
-        out["audit_context"] = capo_lakeformation.types.audit_context.deserialize_json(
-            data["AuditContext"]
-        )
-    if data.get("SupportedPermissionTypes") is not None:
-        import capo_lakeformation.types.permission_type_list
-
-        out["supported_permission_types"] = (
-            capo_lakeformation.types.permission_type_list.deserialize_json(
-                data["SupportedPermissionTypes"]
             )
         )
     return out

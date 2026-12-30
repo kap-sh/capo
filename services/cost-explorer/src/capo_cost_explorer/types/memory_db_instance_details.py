@@ -23,19 +23,6 @@ class MemoryDBInstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MemoryDBInstanceDetails) -> dict:
-    out: dict = {}
-    if "family" in value:
-        out["Family"] = value["family"]
-    if "node_type" in value:
-        out["NodeType"] = value["node_type"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    out["CurrentGeneration"] = value.get("current_generation", False)
-    out["SizeFlexEligible"] = value.get("size_flex_eligible", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MemoryDBInstanceDetails:
     out: MemoryDBInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Family") is not None:

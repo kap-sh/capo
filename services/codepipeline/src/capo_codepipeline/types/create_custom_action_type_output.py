@@ -19,22 +19,6 @@ class CreateCustomActionTypeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCustomActionTypeOutput) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.action_type
-
-    out["actionType"] = capo_codepipeline.types.action_type.serialize_aws_json_1_1(
-        value["action_type"]
-    )
-    if "tags" in value:
-        import capo_codepipeline.types.tag_list
-
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCustomActionTypeOutput:
     out: CreateCustomActionTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
@@ -57,20 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCustomActionTypeOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCustomActionTypeOutput) -> dict:
-    out: dict = {}
-    import capo_codepipeline.types.action_type
-
-    out["actionType"] = capo_codepipeline.types.action_type.serialize_cbor(
-        value["action_type"]
-    )
-    if "tags" in value:
-        import capo_codepipeline.types.tag_list
-
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateCustomActionTypeOutput:
     out: CreateCustomActionTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:

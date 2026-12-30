@@ -9,9 +9,5 @@ ReviewType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReviewType:
     return cast(ReviewType, data)

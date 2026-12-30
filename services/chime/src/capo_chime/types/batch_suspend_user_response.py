@@ -14,17 +14,6 @@ class BatchSuspendUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchSuspendUserResponse) -> dict:
-    out: dict = {}
-    if "user_errors" in value:
-        import capo_chime.types.user_error_list
-
-        out["UserErrors"] = capo_chime.types.user_error_list.serialize_json(
-            value["user_errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchSuspendUserResponse:
     out: BatchSuspendUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserErrors") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.simulation_policy_list_type
@@ -34,22 +32,3 @@ def serialize_query(
         capo_iam.types.simulation_policy_list_type.serialize_query(
             value["policy_input_list"], pairs, f"{key_prefix}PolicyInputList"
         )
-
-
-def deserialize_query(el: Element) -> GetContextKeysForPrincipalPolicyRequest:
-    out: GetContextKeysForPrincipalPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_policy_source_arn = el.find("PolicySourceArn")
-    if child_policy_source_arn is not None:
-        out["policy_source_arn"] = str(child_policy_source_arn.text or "")
-    else:
-        out["policy_source_arn"] = ""
-    child_policy_input_list = el.find("PolicyInputList")
-    if child_policy_input_list is not None:
-        import capo_iam.types.simulation_policy_list_type
-
-        out["policy_input_list"] = (
-            capo_iam.types.simulation_policy_list_type.deserialize_query(
-                child_policy_input_list
-            )
-        )
-    return out

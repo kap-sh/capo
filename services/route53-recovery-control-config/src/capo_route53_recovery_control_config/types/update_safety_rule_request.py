@@ -40,24 +40,3 @@ def serialize_json(value: UpdateSafetyRuleRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSafetyRuleRequest:
-    out: UpdateSafetyRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssertionRuleUpdate") is not None:
-        import capo_route53_recovery_control_config.types.assertion_rule_update
-
-        out["assertion_rule_update"] = (
-            capo_route53_recovery_control_config.types.assertion_rule_update.deserialize_json(
-                data["AssertionRuleUpdate"]
-            )
-        )
-    if data.get("GatingRuleUpdate") is not None:
-        import capo_route53_recovery_control_config.types.gating_rule_update
-
-        out["gating_rule_update"] = (
-            capo_route53_recovery_control_config.types.gating_rule_update.deserialize_json(
-                data["GatingRuleUpdate"]
-            )
-        )
-    return out

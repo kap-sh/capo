@@ -33,43 +33,6 @@ class GetFolderOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFolderOutput) -> dict:
-    out: dict = {}
-    out["commitId"] = value["commit_id"]
-    out["folderPath"] = value["folder_path"]
-    if "tree_id" in value:
-        out["treeId"] = value["tree_id"]
-    if "sub_folders" in value:
-        import capo_codecommit.types.folder_list
-
-        out["subFolders"] = capo_codecommit.types.folder_list.serialize_aws_json_1_1(
-            value["sub_folders"]
-        )
-    if "files" in value:
-        import capo_codecommit.types.file_list
-
-        out["files"] = capo_codecommit.types.file_list.serialize_aws_json_1_1(
-            value["files"]
-        )
-    if "symbolic_links" in value:
-        import capo_codecommit.types.symbolic_link_list
-
-        out["symbolicLinks"] = (
-            capo_codecommit.types.symbolic_link_list.serialize_aws_json_1_1(
-                value["symbolic_links"]
-            )
-        )
-    if "sub_modules" in value:
-        import capo_codecommit.types.sub_module_list
-
-        out["subModules"] = (
-            capo_codecommit.types.sub_module_list.serialize_aws_json_1_1(
-                value["sub_modules"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetFolderOutput:
     out: GetFolderOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

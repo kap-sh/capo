@@ -22,23 +22,6 @@ class ListComponentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComponentsResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "component_version_list" in value:
-        import capo_imagebuilder.types.component_version_list
-
-        out["componentVersionList"] = (
-            capo_imagebuilder.types.component_version_list.serialize_json(
-                value["component_version_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListComponentsResponse:
     out: ListComponentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

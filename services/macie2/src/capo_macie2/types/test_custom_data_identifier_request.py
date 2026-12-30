@@ -45,26 +45,3 @@ def serialize_json(value: TestCustomDataIdentifierRequest) -> dict:
     if "sample_text" in value:
         out["sampleText"] = value["sample_text"]
     return out
-
-
-def deserialize_json(data: dict) -> TestCustomDataIdentifierRequest:
-    out: TestCustomDataIdentifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ignoreWords") is not None:
-        import capo_macie2.types.__list_of__string
-
-        out["ignore_words"] = capo_macie2.types.__list_of__string.deserialize_json(
-            data["ignoreWords"]
-        )
-    if data.get("keywords") is not None:
-        import capo_macie2.types.__list_of__string
-
-        out["keywords"] = capo_macie2.types.__list_of__string.deserialize_json(
-            data["keywords"]
-        )
-    if data.get("maximumMatchDistance") is not None:
-        out["maximum_match_distance"] = data["maximumMatchDistance"]
-    if data.get("regex") is not None:
-        out["regex"] = data["regex"]
-    if data.get("sampleText") is not None:
-        out["sample_text"] = data["sampleText"]
-    return out

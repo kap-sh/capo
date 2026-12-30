@@ -30,17 +30,6 @@ def serialize_aws_json_1_1(value: DescribeAppLicenseUsageRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeAppLicenseUsageRequest:
-    out: DescribeAppLicenseUsageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BillingPeriod") is not None:
-        out["billing_period"] = data["BillingPeriod"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeAppLicenseUsageRequest) -> dict:
     out: dict = {}
@@ -50,15 +39,4 @@ def serialize_cbor(value: DescribeAppLicenseUsageRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeAppLicenseUsageRequest:
-    out: DescribeAppLicenseUsageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BillingPeriod") is not None:
-        out["billing_period"] = data["BillingPeriod"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

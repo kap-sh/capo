@@ -27,25 +27,6 @@ class SepaBankAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SepaBankAccount) -> dict:
-    out: dict = {}
-    if "account_number_tail" in value:
-        out["accountNumberTail"] = value["account_number_tail"]
-    if "account_holder_name" in value:
-        out["accountHolderName"] = value["account_holder_name"]
-    if "bank_name" in value:
-        out["bankName"] = value["bank_name"]
-    if "account_type" in value:
-        import capo_payments.types.bank_account_type
-
-        out["accountType"] = (
-            capo_payments.types.bank_account_type.serialize_aws_json_1_0(
-                value["account_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SepaBankAccount:
     out: SepaBankAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountNumberTail") is not None:

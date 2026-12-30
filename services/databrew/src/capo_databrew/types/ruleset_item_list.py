@@ -9,15 +9,6 @@ RulesetItemList: TypeAlias = list["capo_databrew.types.ruleset_item.RulesetItem"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RulesetItemList) -> list:
-    import capo_databrew.types.ruleset_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_databrew.types.ruleset_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RulesetItemList:
     import capo_databrew.types.ruleset_item
 

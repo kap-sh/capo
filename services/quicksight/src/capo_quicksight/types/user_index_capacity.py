@@ -33,29 +33,6 @@ class UserIndexCapacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIndexCapacity) -> dict:
-    out: dict = {}
-    if "user_arn" in value:
-        out["userArn"] = value["user_arn"]
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    if "email" in value:
-        out["email"] = value["email"]
-    if "role" in value:
-        out["role"] = value["role"]
-    if "total_capacity_bytes" in value:
-        out["totalCapacityBytes"] = value["total_capacity_bytes"]
-    if "total_kb_capacity_bytes" in value:
-        out["totalKBCapacityBytes"] = value["total_kb_capacity_bytes"]
-    if "total_space_capacity_bytes" in value:
-        out["totalSpaceCapacityBytes"] = value["total_space_capacity_bytes"]
-    if "kb_count" in value:
-        out["kbCount"] = value["kb_count"]
-    if "space_count" in value:
-        out["spaceCount"] = value["space_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserIndexCapacity:
     out: UserIndexCapacity = {}  # type: ignore[typeddict-item]
     if data.get("userArn") is not None:

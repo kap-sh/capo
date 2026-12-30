@@ -9,9 +9,5 @@ ResourceTagSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTagSource) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ResourceTagSource:
     return cast(ResourceTagSource, data)

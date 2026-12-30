@@ -19,23 +19,6 @@ class GetCalculationExecutionStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCalculationExecutionStatusResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_athena.types.calculation_status
-
-        out["Status"] = capo_athena.types.calculation_status.serialize_json(
-            value["status"]
-        )
-    if "statistics" in value:
-        import capo_athena.types.calculation_statistics
-
-        out["Statistics"] = capo_athena.types.calculation_statistics.serialize_json(
-            value["statistics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCalculationExecutionStatusResponse:
     out: GetCalculationExecutionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

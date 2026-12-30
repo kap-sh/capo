@@ -26,12 +26,3 @@ def serialize_aws_json_1_0(value: GetFinancialRecordRequest) -> dict:
     if "invoice_identifier" in value:
         out["invoiceIdentifier"] = value["invoice_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetFinancialRecordRequest:
-    out: GetFinancialRecordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    if data.get("invoiceIdentifier") is not None:
-        out["invoice_identifier"] = data["invoiceIdentifier"]
-    return out

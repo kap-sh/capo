@@ -44,24 +44,3 @@ def serialize_aws_json_1_1(value: ListDataQualityStatisticAnnotationsRequest) ->
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDataQualityStatisticAnnotationsRequest:
-    out: ListDataQualityStatisticAnnotationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StatisticId") is not None:
-        out["statistic_id"] = data["StatisticId"]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    if data.get("TimestampFilter") is not None:
-        import capo_glue.types.timestamp_filter
-
-        out["timestamp_filter"] = (
-            capo_glue.types.timestamp_filter.deserialize_aws_json_1_1(
-                data["TimestampFilter"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

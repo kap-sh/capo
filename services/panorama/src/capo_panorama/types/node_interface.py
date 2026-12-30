@@ -17,19 +17,6 @@ class NodeInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeInterface) -> dict:
-    out: dict = {}
-    import capo_panorama.types.input_port_list
-
-    out["Inputs"] = capo_panorama.types.input_port_list.serialize_json(value["inputs"])
-    import capo_panorama.types.output_port_list
-
-    out["Outputs"] = capo_panorama.types.output_port_list.serialize_json(
-        value["outputs"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> NodeInterface:
     out: NodeInterface = {}  # type: ignore[typeddict-item]
     if data.get("Inputs") is not None:

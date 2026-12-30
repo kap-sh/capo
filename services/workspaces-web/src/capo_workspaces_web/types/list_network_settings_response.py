@@ -21,21 +21,6 @@ class ListNetworkSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkSettingsResponse) -> dict:
-    out: dict = {}
-    if "network_settings" in value:
-        import capo_workspaces_web.types.network_settings_list
-
-        out["networkSettings"] = (
-            capo_workspaces_web.types.network_settings_list.serialize_json(
-                value["network_settings"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListNetworkSettingsResponse:
     out: ListNetworkSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("networkSettings") is not None:

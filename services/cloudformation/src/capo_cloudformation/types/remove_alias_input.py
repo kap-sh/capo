@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.alias_name
 
@@ -22,11 +20,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "alias_name" in value:
         pairs.append((f"{key_prefix}AliasName", str(value["alias_name"])))
-
-
-def deserialize_query(el: Element) -> RemoveAliasInput:
-    out: RemoveAliasInput = {}  # type: ignore[typeddict-item]
-    child_alias_name = el.find("AliasName")
-    if child_alias_name is not None:
-        out["alias_name"] = str(child_alias_name.text or "")
-    return out

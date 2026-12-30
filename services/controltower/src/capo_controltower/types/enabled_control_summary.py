@@ -39,35 +39,6 @@ class EnabledControlSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledControlSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "control_identifier" in value:
-        out["controlIdentifier"] = value["control_identifier"]
-    if "target_identifier" in value:
-        out["targetIdentifier"] = value["target_identifier"]
-    if "status_summary" in value:
-        import capo_controltower.types.enablement_status_summary
-
-        out["statusSummary"] = (
-            capo_controltower.types.enablement_status_summary.serialize_json(
-                value["status_summary"]
-            )
-        )
-    if "drift_status_summary" in value:
-        import capo_controltower.types.drift_status_summary
-
-        out["driftStatusSummary"] = (
-            capo_controltower.types.drift_status_summary.serialize_json(
-                value["drift_status_summary"]
-            )
-        )
-    if "parent_identifier" in value:
-        out["parentIdentifier"] = value["parent_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnabledControlSummary:
     out: EnabledControlSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

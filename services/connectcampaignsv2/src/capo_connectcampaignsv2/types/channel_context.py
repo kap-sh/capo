@@ -26,16 +26,3 @@ def serialize_json(value: ChannelContext) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ChannelContext:
-    out: ChannelContext = {}  # type: ignore[typeddict-item]
-    if data.get("webNotificationContext") is not None:
-        import capo_connectcampaignsv2.types.web_notification_context
-
-        out["web_notification_context"] = (
-            capo_connectcampaignsv2.types.web_notification_context.deserialize_json(
-                data["webNotificationContext"]
-            )
-        )
-    return out

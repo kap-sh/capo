@@ -39,40 +39,6 @@ class DescribeKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeKeyResponse) -> dict:
-    out: dict = {}
-    out["Key"] = value["key"]
-    out["KeyArn"] = value["key_arn"]
-    out["KeyName"] = value["key_name"]
-    import capo_location.types.api_key_restrictions
-
-    out["Restrictions"] = capo_location.types.api_key_restrictions.serialize_json(
-        value["restrictions"]
-    )
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["ExpireTime"] = capo_location.types.timestamp.serialize_json(
-        value["expire_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_location.types.tag_map
-
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeKeyResponse:
     out: DescribeKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

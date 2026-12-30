@@ -51,24 +51,3 @@ def serialize_json(value: SendVoiceMessageRequest) -> dict:
     if "origination_phone_number" in value:
         out["OriginationPhoneNumber"] = value["origination_phone_number"]
     return out
-
-
-def deserialize_json(data: dict) -> SendVoiceMessageRequest:
-    out: SendVoiceMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CallerId") is not None:
-        out["caller_id"] = data["CallerId"]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    if data.get("Content") is not None:
-        import capo_pinpoint_sms_voice.types.voice_message_content
-
-        out["content"] = (
-            capo_pinpoint_sms_voice.types.voice_message_content.deserialize_json(
-                data["Content"]
-            )
-        )
-    if data.get("DestinationPhoneNumber") is not None:
-        out["destination_phone_number"] = data["DestinationPhoneNumber"]
-    if data.get("OriginationPhoneNumber") is not None:
-        out["origination_phone_number"] = data["OriginationPhoneNumber"]
-    return out

@@ -22,23 +22,6 @@ class PutImageScanningConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutImageScanningConfigurationResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "image_scanning_configuration" in value:
-        import capo_ecr.types.image_scanning_configuration
-
-        out["imageScanningConfiguration"] = (
-            capo_ecr.types.image_scanning_configuration.serialize_aws_json_1_1(
-                value["image_scanning_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutImageScanningConfigurationResponse:
     out: PutImageScanningConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

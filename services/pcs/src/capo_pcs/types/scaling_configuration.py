@@ -11,13 +11,6 @@ class ScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScalingConfiguration) -> dict:
-    out: dict = {}
-    out["minInstanceCount"] = value.get("min_instance_count", 0)
-    out["maxInstanceCount"] = value.get("max_instance_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ScalingConfiguration:
     out: ScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("minInstanceCount") is not None:

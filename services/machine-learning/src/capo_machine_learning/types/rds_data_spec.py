@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_machine_learning.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_machine_learning.types.data_rearrangement
     import capo_machine_learning.types.data_schema
@@ -87,67 +85,6 @@ def serialize_aws_json_1_1(value: RDSDataSpec) -> dict:
             value["security_group_ids"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RDSDataSpec:
-    out: RDSDataSpec = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseInformation") is not None:
-        import capo_machine_learning.types.rds_database
-
-        out["database_information"] = (
-            capo_machine_learning.types.rds_database.deserialize_aws_json_1_1(
-                data["DatabaseInformation"]
-            )
-        )
-    else:
-        raise DeserializationError("RDSDataSpec.database_information required")
-    if data.get("SelectSqlQuery") is not None:
-        out["select_sql_query"] = data["SelectSqlQuery"]
-    else:
-        out["select_sql_query"] = ""
-    if data.get("DatabaseCredentials") is not None:
-        import capo_machine_learning.types.rds_database_credentials
-
-        out["database_credentials"] = (
-            capo_machine_learning.types.rds_database_credentials.deserialize_aws_json_1_1(
-                data["DatabaseCredentials"]
-            )
-        )
-    else:
-        raise DeserializationError("RDSDataSpec.database_credentials required")
-    if data.get("S3StagingLocation") is not None:
-        out["s3_staging_location"] = data["S3StagingLocation"]
-    else:
-        out["s3_staging_location"] = ""
-    if data.get("DataRearrangement") is not None:
-        out["data_rearrangement"] = data["DataRearrangement"]
-    if data.get("DataSchema") is not None:
-        out["data_schema"] = data["DataSchema"]
-    if data.get("DataSchemaUri") is not None:
-        out["data_schema_uri"] = data["DataSchemaUri"]
-    if data.get("ResourceRole") is not None:
-        out["resource_role"] = data["ResourceRole"]
-    else:
-        out["resource_role"] = ""
-    if data.get("ServiceRole") is not None:
-        out["service_role"] = data["ServiceRole"]
-    else:
-        out["service_role"] = ""
-    if data.get("SubnetId") is not None:
-        out["subnet_id"] = data["SubnetId"]
-    else:
-        out["subnet_id"] = ""
-    if data.get("SecurityGroupIds") is not None:
-        import capo_machine_learning.types.edp_security_group_ids
-
-        out["security_group_ids"] = (
-            capo_machine_learning.types.edp_security_group_ids.deserialize_aws_json_1_1(
-                data["SecurityGroupIds"]
-            )
-        )
-    else:
-        out["security_group_ids"] = []
     return out
 
 

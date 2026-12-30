@@ -21,16 +21,3 @@ class ListFirewallDomainsInput(TypedDict, closed=True):
 def serialize_json(value: ListFirewallDomainsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListFirewallDomainsInput:
-    out: ListFirewallDomainsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("firewallDomainListId") is not None:
-        out["firewall_domain_list_id"] = data["firewallDomainListId"]
-    else:
-        out["firewall_domain_list_id"] = ""
-    return out

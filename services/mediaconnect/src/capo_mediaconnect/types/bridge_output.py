@@ -21,25 +21,6 @@ class BridgeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BridgeOutput) -> dict:
-    out: dict = {}
-    if "flow_output" in value:
-        import capo_mediaconnect.types.bridge_flow_output
-
-        out["flowOutput"] = capo_mediaconnect.types.bridge_flow_output.serialize_json(
-            value["flow_output"]
-        )
-    if "network_output" in value:
-        import capo_mediaconnect.types.bridge_network_output
-
-        out["networkOutput"] = (
-            capo_mediaconnect.types.bridge_network_output.serialize_json(
-                value["network_output"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BridgeOutput:
     out: BridgeOutput = {}  # type: ignore[typeddict-item]
     if data.get("flowOutput") is not None:

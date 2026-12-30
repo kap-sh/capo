@@ -32,67 +32,6 @@ class FindMatchesMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FindMatchesMetrics) -> dict:
-    out: dict = {}
-    if "area_under_pr_curve" in value:
-        out["AreaUnderPRCurve"] = (
-            "NaN"
-            if value["area_under_pr_curve"] != value["area_under_pr_curve"]
-            else "Infinity"
-            if value["area_under_pr_curve"] == float("inf")
-            else "-Infinity"
-            if value["area_under_pr_curve"] == float("-inf")
-            else value["area_under_pr_curve"]
-        )
-    if "precision" in value:
-        out["Precision"] = (
-            "NaN"
-            if value["precision"] != value["precision"]
-            else "Infinity"
-            if value["precision"] == float("inf")
-            else "-Infinity"
-            if value["precision"] == float("-inf")
-            else value["precision"]
-        )
-    if "recall" in value:
-        out["Recall"] = (
-            "NaN"
-            if value["recall"] != value["recall"]
-            else "Infinity"
-            if value["recall"] == float("inf")
-            else "-Infinity"
-            if value["recall"] == float("-inf")
-            else value["recall"]
-        )
-    if "f1" in value:
-        out["F1"] = (
-            "NaN"
-            if value["f1"] != value["f1"]
-            else "Infinity"
-            if value["f1"] == float("inf")
-            else "-Infinity"
-            if value["f1"] == float("-inf")
-            else value["f1"]
-        )
-    if "confusion_matrix" in value:
-        import capo_glue.types.confusion_matrix
-
-        out["ConfusionMatrix"] = (
-            capo_glue.types.confusion_matrix.serialize_aws_json_1_1(
-                value["confusion_matrix"]
-            )
-        )
-    if "column_importances" in value:
-        import capo_glue.types.column_importance_list
-
-        out["ColumnImportances"] = (
-            capo_glue.types.column_importance_list.serialize_aws_json_1_1(
-                value["column_importances"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FindMatchesMetrics:
     out: FindMatchesMetrics = {}  # type: ignore[typeddict-item]
     if data.get("AreaUnderPRCurve") is not None:

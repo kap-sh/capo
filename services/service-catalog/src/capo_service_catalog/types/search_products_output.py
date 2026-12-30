@@ -24,29 +24,6 @@ class SearchProductsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchProductsOutput) -> dict:
-    out: dict = {}
-    if "product_view_summaries" in value:
-        import capo_service_catalog.types.product_view_summaries
-
-        out["ProductViewSummaries"] = (
-            capo_service_catalog.types.product_view_summaries.serialize_aws_json_1_1(
-                value["product_view_summaries"]
-            )
-        )
-    if "product_view_aggregations" in value:
-        import capo_service_catalog.types.product_view_aggregations
-
-        out["ProductViewAggregations"] = (
-            capo_service_catalog.types.product_view_aggregations.serialize_aws_json_1_1(
-                value["product_view_aggregations"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchProductsOutput:
     out: SearchProductsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummaries") is not None:
@@ -71,29 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> SearchProductsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchProductsOutput) -> dict:
-    out: dict = {}
-    if "product_view_summaries" in value:
-        import capo_service_catalog.types.product_view_summaries
-
-        out["ProductViewSummaries"] = (
-            capo_service_catalog.types.product_view_summaries.serialize_cbor(
-                value["product_view_summaries"]
-            )
-        )
-    if "product_view_aggregations" in value:
-        import capo_service_catalog.types.product_view_aggregations
-
-        out["ProductViewAggregations"] = (
-            capo_service_catalog.types.product_view_aggregations.serialize_cbor(
-                value["product_view_aggregations"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SearchProductsOutput:
     out: SearchProductsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummaries") is not None:

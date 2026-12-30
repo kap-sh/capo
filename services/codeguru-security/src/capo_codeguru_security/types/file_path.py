@@ -22,25 +22,6 @@ class FilePath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilePath) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "path" in value:
-        out["path"] = value["path"]
-    if "start_line" in value:
-        out["startLine"] = value["start_line"]
-    if "end_line" in value:
-        out["endLine"] = value["end_line"]
-    if "code_snippet" in value:
-        import capo_codeguru_security.types.code_snippet
-
-        out["codeSnippet"] = capo_codeguru_security.types.code_snippet.serialize_json(
-            value["code_snippet"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FilePath:
     out: FilePath = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

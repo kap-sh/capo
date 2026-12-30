@@ -21,21 +21,6 @@ class ListVpcEndpointAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVpcEndpointAssociationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "vpc_endpoint_associations" in value:
-        import capo_network_firewall.types.vpc_endpoint_associations
-
-        out["VpcEndpointAssociations"] = (
-            capo_network_firewall.types.vpc_endpoint_associations.serialize_aws_json_1_0(
-                value["vpc_endpoint_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListVpcEndpointAssociationsResponse:
     out: ListVpcEndpointAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListVpcEndpointAssociationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListVpcEndpointAssociationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "vpc_endpoint_associations" in value:
-        import capo_network_firewall.types.vpc_endpoint_associations
-
-        out["VpcEndpointAssociations"] = (
-            capo_network_firewall.types.vpc_endpoint_associations.serialize_cbor(
-                value["vpc_endpoint_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListVpcEndpointAssociationsResponse:
     out: ListVpcEndpointAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

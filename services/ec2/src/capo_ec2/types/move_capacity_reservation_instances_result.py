@@ -25,32 +25,6 @@ class MoveCapacityReservationInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MoveCapacityReservationInstancesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source_capacity_reservation" in value:
-        import capo_ec2.types.capacity_reservation
-
-        capo_ec2.types.capacity_reservation.serialize_ec2_query(
-            value["source_capacity_reservation"],
-            pairs,
-            f"{key_prefix}SourceCapacityReservation",
-        )
-    if "destination_capacity_reservation" in value:
-        import capo_ec2.types.capacity_reservation
-
-        capo_ec2.types.capacity_reservation.serialize_ec2_query(
-            value["destination_capacity_reservation"],
-            pairs,
-            f"{key_prefix}DestinationCapacityReservation",
-        )
-    if "instance_count" in value:
-        pairs.append((f"{key_prefix}InstanceCount", str(value["instance_count"])))
-
-
 def deserialize_ec2_query(el: Element) -> MoveCapacityReservationInstancesResult:
     out: MoveCapacityReservationInstancesResult = {}  # type: ignore[typeddict-item]
     child_source_capacity_reservation = el.find("sourceCapacityReservation")

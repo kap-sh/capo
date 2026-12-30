@@ -19,21 +19,6 @@ class ListUserNotificationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUserNotificationsResponse) -> dict:
-    out: dict = {}
-    if "user_notifications" in value:
-        import capo_connect.types.user_notification_summary_list
-
-        out["UserNotifications"] = (
-            capo_connect.types.user_notification_summary_list.serialize_json(
-                value["user_notifications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListUserNotificationsResponse:
     out: ListUserNotificationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserNotifications") is not None:

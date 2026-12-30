@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteAssessmentTargetRequest) -> dict:
     out: dict = {}
     out["assessmentTargetArn"] = value["assessment_target_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAssessmentTargetRequest:
-    out: DeleteAssessmentTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentTargetArn") is not None:
-        out["assessment_target_arn"] = data["assessmentTargetArn"]
-    else:
-        out["assessment_target_arn"] = ""
-    return out

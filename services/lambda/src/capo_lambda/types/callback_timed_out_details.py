@@ -16,14 +16,6 @@ class CallbackTimedOutDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallbackTimedOutDetails) -> dict:
-    out: dict = {}
-    import capo_lambda.types.event_error
-
-    out["Error"] = capo_lambda.types.event_error.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> CallbackTimedOutDetails:
     out: CallbackTimedOutDetails = {}  # type: ignore[typeddict-item]
     if data.get("Error") is not None:

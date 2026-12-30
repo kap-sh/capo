@@ -18,16 +18,3 @@ def serialize_json(value: PutResourceConfigurations) -> list:
     for item in value:
         out.append(capo_datazone.types.put_resource_configuration.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> PutResourceConfigurations:
-    import capo_datazone.types.put_resource_configuration
-
-    out: PutResourceConfigurations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_datazone.types.put_resource_configuration.deserialize_json(item)
-        )
-    return out

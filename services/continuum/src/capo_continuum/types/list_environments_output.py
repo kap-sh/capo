@@ -17,18 +17,6 @@ class ListEnvironmentsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEnvironmentsOutput) -> dict:
-    out: dict = {}
-    import capo_continuum.types.environment_list_entries
-
-    out["items"] = capo_continuum.types.environment_list_entries.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEnvironmentsOutput:
     out: ListEnvironmentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

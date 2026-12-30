@@ -33,36 +33,6 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobSummary) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    out["jobArn"] = value["job_arn"]
-    out["jobName"] = value["job_name"]
-    out["device"] = value["device"]
-    import capo_braket._protocol.serialize
-
-    out["createdAt"] = capo_braket._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "started_at" in value:
-        import capo_braket._protocol.serialize
-
-        out["startedAt"] = capo_braket._protocol.serialize.fmt_date_time(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_braket._protocol.serialize
-
-        out["endedAt"] = capo_braket._protocol.serialize.fmt_date_time(
-            value["ended_at"]
-        )
-    if "tags" in value:
-        import capo_braket.types.tags_map
-
-        out["tags"] = capo_braket.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

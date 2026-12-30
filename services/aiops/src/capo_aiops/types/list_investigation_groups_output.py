@@ -21,21 +21,6 @@ class ListInvestigationGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvestigationGroupsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "investigation_groups" in value:
-        import capo_aiops.types.investigation_groups
-
-        out["investigationGroups"] = (
-            capo_aiops.types.investigation_groups.serialize_json(
-                value["investigation_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListInvestigationGroupsOutput:
     out: ListInvestigationGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

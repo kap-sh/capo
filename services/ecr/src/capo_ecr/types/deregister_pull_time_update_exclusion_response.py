@@ -14,13 +14,6 @@ class DeregisterPullTimeUpdateExclusionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeregisterPullTimeUpdateExclusionResponse) -> dict:
-    out: dict = {}
-    if "principal_arn" in value:
-        out["principalArn"] = value["principal_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeregisterPullTimeUpdateExclusionResponse:
     out: DeregisterPullTimeUpdateExclusionResponse = {}  # type: ignore[typeddict-item]
     if data.get("principalArn") is not None:

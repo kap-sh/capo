@@ -39,37 +39,6 @@ class DataProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataProvider) -> dict:
-    out: dict = {}
-    if "data_provider_name" in value:
-        out["DataProviderName"] = value["data_provider_name"]
-    if "data_provider_arn" in value:
-        out["DataProviderArn"] = value["data_provider_arn"]
-    if "data_provider_creation_time" in value:
-        import capo_database_migration_service.types.iso8601_date_time
-
-        out["DataProviderCreationTime"] = (
-            capo_database_migration_service.types.iso8601_date_time.serialize_aws_json_1_1(
-                value["data_provider_creation_time"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "engine" in value:
-        out["Engine"] = value["engine"]
-    if "virtual" in value:
-        out["Virtual"] = value["virtual"]
-    if "settings" in value:
-        import capo_database_migration_service.types.data_provider_settings
-
-        out["Settings"] = (
-            capo_database_migration_service.types.data_provider_settings.serialize_aws_json_1_1(
-                value["settings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataProvider:
     out: DataProvider = {}  # type: ignore[typeddict-item]
     if data.get("DataProviderName") is not None:

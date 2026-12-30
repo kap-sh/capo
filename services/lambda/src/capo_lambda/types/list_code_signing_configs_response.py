@@ -19,21 +19,6 @@ class ListCodeSigningConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeSigningConfigsResponse) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "code_signing_configs" in value:
-        import capo_lambda.types.code_signing_config_list
-
-        out["CodeSigningConfigs"] = (
-            capo_lambda.types.code_signing_config_list.serialize_json(
-                value["code_signing_configs"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListCodeSigningConfigsResponse:
     out: ListCodeSigningConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:

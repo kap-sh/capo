@@ -40,29 +40,3 @@ def serialize_xml(value: UpdateAnycastIpListRequest, parent: Element, tag: str) 
         capo_cloudfront.types.ipam_cidr_config_list.serialize_xml(
             value["ipam_cidr_configs"], el, "IpamCidrConfigs"
         )
-
-
-def deserialize_xml(el: Element) -> UpdateAnycastIpListRequest:
-    out: UpdateAnycastIpListRequest = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    child_ip_address_type = el.find("IpAddressType")
-    if child_ip_address_type is not None:
-        import capo_cloudfront.types.ip_address_type
-
-        out["ip_address_type"] = capo_cloudfront.types.ip_address_type.deserialize_xml(
-            child_ip_address_type
-        )
-    child_ipam_cidr_configs = el.find("IpamCidrConfigs")
-    if child_ipam_cidr_configs is not None:
-        import capo_cloudfront.types.ipam_cidr_config_list
-
-        out["ipam_cidr_configs"] = (
-            capo_cloudfront.types.ipam_cidr_config_list.deserialize_xml(
-                child_ipam_cidr_configs
-            )
-        )
-    return out

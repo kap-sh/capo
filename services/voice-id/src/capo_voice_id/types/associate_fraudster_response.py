@@ -13,17 +13,6 @@ class AssociateFraudsterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateFraudsterResponse) -> dict:
-    out: dict = {}
-    if "fraudster" in value:
-        import capo_voice_id.types.fraudster
-
-        out["Fraudster"] = capo_voice_id.types.fraudster.serialize_aws_json_1_0(
-            value["fraudster"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AssociateFraudsterResponse:
     out: AssociateFraudsterResponse = {}  # type: ignore[typeddict-item]
     if data.get("Fraudster") is not None:

@@ -11,19 +11,6 @@ CampaignTemplateSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignTemplateSummaryList) -> list:
-    import capo_partnercentral_marketing.types.campaign_template_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_marketing.types.campaign_template_summary.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> CampaignTemplateSummaryList:
     import capo_partnercentral_marketing.types.campaign_template_summary
 

@@ -51,69 +51,6 @@ class ICD10CMEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ICD10CMEntity) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "category" in value:
-        import capo_comprehendmedical.types.icd10_cm_entity_category
-
-        out["Category"] = (
-            capo_comprehendmedical.types.icd10_cm_entity_category.serialize_aws_json_1_1(
-                value["category"]
-            )
-        )
-    if "type" in value:
-        import capo_comprehendmedical.types.icd10_cm_entity_type
-
-        out["Type"] = (
-            capo_comprehendmedical.types.icd10_cm_entity_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "attributes" in value:
-        import capo_comprehendmedical.types.icd10_cm_attribute_list
-
-        out["Attributes"] = (
-            capo_comprehendmedical.types.icd10_cm_attribute_list.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    if "traits" in value:
-        import capo_comprehendmedical.types.icd10_cm_trait_list
-
-        out["Traits"] = (
-            capo_comprehendmedical.types.icd10_cm_trait_list.serialize_aws_json_1_1(
-                value["traits"]
-            )
-        )
-    if "icd10_cm_concepts" in value:
-        import capo_comprehendmedical.types.icd10_cm_concept_list
-
-        out["ICD10CMConcepts"] = (
-            capo_comprehendmedical.types.icd10_cm_concept_list.serialize_aws_json_1_1(
-                value["icd10_cm_concepts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ICD10CMEntity:
     out: ICD10CMEntity = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -170,57 +107,6 @@ def deserialize_aws_json_1_1(data: dict) -> ICD10CMEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ICD10CMEntity) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "category" in value:
-        import capo_comprehendmedical.types.icd10_cm_entity_category
-
-        out["Category"] = (
-            capo_comprehendmedical.types.icd10_cm_entity_category.serialize_cbor(
-                value["category"]
-            )
-        )
-    if "type" in value:
-        import capo_comprehendmedical.types.icd10_cm_entity_type
-
-        out["Type"] = capo_comprehendmedical.types.icd10_cm_entity_type.serialize_cbor(
-            value["type"]
-        )
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "attributes" in value:
-        import capo_comprehendmedical.types.icd10_cm_attribute_list
-
-        out["Attributes"] = (
-            capo_comprehendmedical.types.icd10_cm_attribute_list.serialize_cbor(
-                value["attributes"]
-            )
-        )
-    if "traits" in value:
-        import capo_comprehendmedical.types.icd10_cm_trait_list
-
-        out["Traits"] = capo_comprehendmedical.types.icd10_cm_trait_list.serialize_cbor(
-            value["traits"]
-        )
-    if "icd10_cm_concepts" in value:
-        import capo_comprehendmedical.types.icd10_cm_concept_list
-
-        out["ICD10CMConcepts"] = (
-            capo_comprehendmedical.types.icd10_cm_concept_list.serialize_cbor(
-                value["icd10_cm_concepts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ICD10CMEntity:
     out: ICD10CMEntity = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

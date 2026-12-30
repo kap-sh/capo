@@ -16,15 +16,6 @@ class CreateLakeFormationIdentityCenterConfigurationResponse(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: CreateLakeFormationIdentityCenterConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> CreateLakeFormationIdentityCenterConfigurationResponse:

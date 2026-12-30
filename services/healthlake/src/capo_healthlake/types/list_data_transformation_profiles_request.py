@@ -34,26 +34,3 @@ def serialize_aws_json_1_0(value: ListDataTransformationProfilesRequest) -> dict
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListDataTransformationProfilesRequest:
-    out: ListDataTransformationProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceFormat") is not None:
-        import capo_healthlake.types.source_format
-
-        out["source_format"] = (
-            capo_healthlake.types.source_format.deserialize_aws_json_1_0(
-                data["SourceFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["source_format"] = typing.cast(
-            "capo_healthlake.types.source_format.SourceFormat", ""
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -46,39 +46,3 @@ def serialize_json(value: CapabilitySchemaItem) -> dict:
     out["ExtrinsicVersion"] = value["extrinsic_version"]
     out["Schema"] = value["schema"]
     return out
-
-
-def deserialize_json(data: dict) -> CapabilitySchemaItem:
-    out: CapabilitySchemaItem = {}  # type: ignore[typeddict-item]
-    if data.get("Format") is not None:
-        import capo_iot_managed_integrations.types.schema_version_format
-
-        out["format"] = (
-            capo_iot_managed_integrations.types.schema_version_format.deserialize_json(
-                data["Format"]
-            )
-        )
-    else:
-        import typing
-
-        out["format"] = typing.cast(
-            "capo_iot_managed_integrations.types.schema_version_format.SchemaVersionFormat",
-            "",
-        )
-    if data.get("CapabilityId") is not None:
-        out["capability_id"] = data["CapabilityId"]
-    else:
-        out["capability_id"] = ""
-    if data.get("ExtrinsicId") is not None:
-        out["extrinsic_id"] = data["ExtrinsicId"]
-    else:
-        out["extrinsic_id"] = ""
-    if data.get("ExtrinsicVersion") is not None:
-        out["extrinsic_version"] = data["ExtrinsicVersion"]
-    else:
-        out["extrinsic_version"] = 0
-    if data.get("Schema") is not None:
-        out["schema"] = data["Schema"]
-    else:
-        out["schema"] = None
-    return out

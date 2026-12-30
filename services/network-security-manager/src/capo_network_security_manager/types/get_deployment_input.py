@@ -19,12 +19,3 @@ class GetDeploymentInput(TypedDict, closed=True):
 def serialize_json(value: GetDeploymentInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDeploymentInput:
-    out: GetDeploymentInput = {}  # type: ignore[typeddict-item]
-    if data.get("deploymentIdentifier") is not None:
-        out["deployment_identifier"] = data["deploymentIdentifier"]
-    else:
-        out["deployment_identifier"] = ""
-    return out

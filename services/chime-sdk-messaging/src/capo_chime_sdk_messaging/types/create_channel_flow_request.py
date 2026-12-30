@@ -47,39 +47,6 @@ def serialize_json(value: CreateChannelFlowRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateChannelFlowRequest:
-    out: CreateChannelFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceArn") is not None:
-        out["app_instance_arn"] = data["AppInstanceArn"]
-    else:
-        out["app_instance_arn"] = ""
-    if data.get("Processors") is not None:
-        import capo_chime_sdk_messaging.types.processor_list
-
-        out["processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.deserialize_json(
-                data["Processors"]
-            )
-        )
-    else:
-        out["processors"] = []
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_messaging.types.tag_list
-
-        out["tags"] = capo_chime_sdk_messaging.types.tag_list.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateChannelFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "processors" in value:

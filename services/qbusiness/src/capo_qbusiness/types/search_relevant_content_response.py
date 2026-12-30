@@ -19,21 +19,6 @@ class SearchRelevantContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchRelevantContentResponse) -> dict:
-    out: dict = {}
-    if "relevant_content" in value:
-        import capo_qbusiness.types.relevant_content_list
-
-        out["relevantContent"] = (
-            capo_qbusiness.types.relevant_content_list.serialize_json(
-                value["relevant_content"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchRelevantContentResponse:
     out: SearchRelevantContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("relevantContent") is not None:

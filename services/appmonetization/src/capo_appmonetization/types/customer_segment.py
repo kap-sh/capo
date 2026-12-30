@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.appmonetization#CustomerSegment``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Who buys the app."""
 CustomerSegment: TypeAlias = Literal[
@@ -13,7 +13,3 @@ CustomerSegment: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CustomerSegment) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CustomerSegment:
-    return cast(CustomerSegment, data)

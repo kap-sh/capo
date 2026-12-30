@@ -41,24 +41,3 @@ def serialize_json(value: UpdateStreamGroupInput) -> dict:
     if "default_application_identifier" in value:
         out["DefaultApplicationIdentifier"] = value["default_application_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateStreamGroupInput:
-    out: UpdateStreamGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("LocationConfigurations") is not None:
-        import capo_gameliftstreams.types.location_configurations
-
-        out["location_configurations"] = (
-            capo_gameliftstreams.types.location_configurations.deserialize_json(
-                data["LocationConfigurations"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DefaultApplicationIdentifier") is not None:
-        out["default_application_identifier"] = data["DefaultApplicationIdentifier"]
-    return out

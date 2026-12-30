@@ -20,19 +20,6 @@ class SlotNotAvailableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotNotAvailableException_) -> dict:
-    out: dict = {}
-    if "slot_suggestions" in value:
-        import capo_opensearch.types.slot_list
-
-        out["SlotSuggestions"] = capo_opensearch.types.slot_list.serialize_json(
-            value["slot_suggestions"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> SlotNotAvailableException_:
     out: SlotNotAvailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("SlotSuggestions") is not None:

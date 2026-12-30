@@ -31,31 +31,6 @@ class PermissionSetProvisioningStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PermissionSetProvisioningStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sso_admin.types.status_values
-
-        out["Status"] = capo_sso_admin.types.status_values.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "permission_set_arn" in value:
-        out["PermissionSetArn"] = value["permission_set_arn"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "created_date" in value:
-        import capo_sso_admin.types.date
-
-        out["CreatedDate"] = capo_sso_admin.types.date.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PermissionSetProvisioningStatus:
     out: PermissionSetProvisioningStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

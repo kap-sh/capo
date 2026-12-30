@@ -19,20 +19,6 @@ class TenantDatabasePendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TenantDatabasePendingModifiedValues,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "master_user_password" in value:
-        pairs.append(
-            (f"{key_prefix}MasterUserPassword", str(value["master_user_password"]))
-        )
-    if "tenant_db_name" in value:
-        pairs.append((f"{key_prefix}TenantDBName", str(value["tenant_db_name"])))
-
-
 def deserialize_query(el: Element) -> TenantDatabasePendingModifiedValues:
     out: TenantDatabasePendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_master_user_password = el.find("MasterUserPassword")

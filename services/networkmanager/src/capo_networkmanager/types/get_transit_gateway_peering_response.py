@@ -16,19 +16,6 @@ class GetTransitGatewayPeeringResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTransitGatewayPeeringResponse) -> dict:
-    out: dict = {}
-    if "transit_gateway_peering" in value:
-        import capo_networkmanager.types.transit_gateway_peering
-
-        out["TransitGatewayPeering"] = (
-            capo_networkmanager.types.transit_gateway_peering.serialize_json(
-                value["transit_gateway_peering"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTransitGatewayPeeringResponse:
     out: GetTransitGatewayPeeringResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayPeering") is not None:

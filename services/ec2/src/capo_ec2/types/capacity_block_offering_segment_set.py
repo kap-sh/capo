@@ -13,19 +13,6 @@ CapacityBlockOfferingSegmentSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityBlockOfferingSegmentSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.capacity_block_offering_segment
-
-        capo_ec2.types.capacity_block_offering_segment.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityBlockOfferingSegmentSet:
     import capo_ec2.types.capacity_block_offering_segment
 

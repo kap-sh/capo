@@ -23,12 +23,3 @@ def serialize_json(value: InterfaceMappingCreateRequest) -> dict:
     if "network_id" in value:
         out["networkId"] = value["network_id"]
     return out
-
-
-def deserialize_json(data: dict) -> InterfaceMappingCreateRequest:
-    out: InterfaceMappingCreateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logicalInterfaceName") is not None:
-        out["logical_interface_name"] = data["logicalInterfaceName"]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    return out

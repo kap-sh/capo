@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_network_security_manager.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_network_security_manager.types._unknown import UnknownUnionMember
 
@@ -33,31 +32,6 @@ OutOfSyncReasonsView: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutOfSyncReasonsView) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"OutOfSyncReasonsView: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "reasons" in value:
-        import capo_network_security_manager.types.out_of_sync_reasons
-
-        return {
-            "reasons": capo_network_security_manager.types.out_of_sync_reasons.serialize_json(
-                value["reasons"]
-            )
-        }
-    elif "notVisible" in value:
-        import capo_network_security_manager.types.not_visible_marker
-
-        return {
-            "notVisible": capo_network_security_manager.types.not_visible_marker.serialize_json(
-                value["notVisible"]
-            )
-        }
-    else:
-        raise SerializationError("OutOfSyncReasonsView: no variant present")
-
-
 def deserialize_json(data: dict) -> OutOfSyncReasonsView:
     if data.get("reasons") is not None:
         import capo_network_security_manager.types.out_of_sync_reasons

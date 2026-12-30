@@ -28,27 +28,6 @@ class ResourceSeverityBreakdown(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceSeverityBreakdown) -> dict:
-    out: dict = {}
-    if "other" in value:
-        out["Other"] = value["other"]
-    if "fatal" in value:
-        out["Fatal"] = value["fatal"]
-    if "critical" in value:
-        out["Critical"] = value["critical"]
-    if "high" in value:
-        out["High"] = value["high"]
-    if "medium" in value:
-        out["Medium"] = value["medium"]
-    if "low" in value:
-        out["Low"] = value["low"]
-    if "informational" in value:
-        out["Informational"] = value["informational"]
-    if "unknown" in value:
-        out["Unknown"] = value["unknown"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceSeverityBreakdown:
     out: ResourceSeverityBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("Other") is not None:

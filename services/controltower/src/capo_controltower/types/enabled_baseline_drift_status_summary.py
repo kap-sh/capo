@@ -16,19 +16,6 @@ class EnabledBaselineDriftStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledBaselineDriftStatusSummary) -> dict:
-    out: dict = {}
-    if "types" in value:
-        import capo_controltower.types.enabled_baseline_drift_types
-
-        out["types"] = (
-            capo_controltower.types.enabled_baseline_drift_types.serialize_json(
-                value["types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnabledBaselineDriftStatusSummary:
     out: EnabledBaselineDriftStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("types") is not None:

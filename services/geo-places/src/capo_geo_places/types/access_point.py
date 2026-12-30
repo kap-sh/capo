@@ -23,27 +23,6 @@ class AccessPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessPoint) -> dict:
-    out: dict = {}
-    if "position" in value:
-        import capo_geo_places.types.position
-
-        out["Position"] = capo_geo_places.types.position.serialize_json(
-            value["position"]
-        )
-    if "type" in value:
-        import capo_geo_places.types.access_point_type
-
-        out["Type"] = capo_geo_places.types.access_point_type.serialize_json(
-            value["type"]
-        )
-    if "primary" in value:
-        out["Primary"] = value["primary"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessPoint:
     out: AccessPoint = {}  # type: ignore[typeddict-item]
     if data.get("Position") is not None:

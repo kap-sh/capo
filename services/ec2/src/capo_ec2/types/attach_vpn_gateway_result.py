@@ -16,18 +16,6 @@ class AttachVpnGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AttachVpnGatewayResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_attachment" in value:
-        import capo_ec2.types.vpc_attachment
-
-        capo_ec2.types.vpc_attachment.serialize_ec2_query(
-            value["vpc_attachment"], pairs, f"{key_prefix}Attachment"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AttachVpnGatewayResult:
     out: AttachVpnGatewayResult = {}  # type: ignore[typeddict-item]
     child_vpc_attachment = el.find("attachment")

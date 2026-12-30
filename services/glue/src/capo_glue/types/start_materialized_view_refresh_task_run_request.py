@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: StartMaterializedViewRefreshTaskRunRequest) ->
     if "full_refresh" in value:
         out["FullRefresh"] = value["full_refresh"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartMaterializedViewRefreshTaskRunRequest:
-    out: StartMaterializedViewRefreshTaskRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    else:
-        out["catalog_id"] = ""
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("FullRefresh") is not None:
-        out["full_refresh"] = data["FullRefresh"]
-    return out

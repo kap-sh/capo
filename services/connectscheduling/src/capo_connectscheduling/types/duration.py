@@ -26,24 +26,3 @@ def serialize_json(value: Duration) -> dict:
         value["unit"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> Duration:
-    out: Duration = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = 0
-    if data.get("Unit") is not None:
-        import capo_connectscheduling.types.duration_unit
-
-        out["unit"] = capo_connectscheduling.types.duration_unit.deserialize_json(
-            data["Unit"]
-        )
-    else:
-        import typing
-
-        out["unit"] = typing.cast(
-            "capo_connectscheduling.types.duration_unit.DurationUnit", ""
-        )
-    return out

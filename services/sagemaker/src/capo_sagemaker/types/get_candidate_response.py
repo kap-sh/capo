@@ -44,53 +44,6 @@ class GetCandidateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCandidateResponse) -> dict:
-    out: dict = {}
-    if "candidate_id" in value:
-        out["CandidateId"] = value["candidate_id"]
-    if "leaderboard_arn" in value:
-        out["LeaderboardArn"] = value["leaderboard_arn"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "labels" in value:
-        import capo_sagemaker.types.leaderboard_label_map
-
-        out["Labels"] = (
-            capo_sagemaker.types.leaderboard_label_map.serialize_aws_json_1_1(
-                value["labels"]
-            )
-        )
-    if "candidate_config" in value:
-        import capo_sagemaker.types.leaderboard_candidate_config
-
-        out["CandidateConfig"] = (
-            capo_sagemaker.types.leaderboard_candidate_config.serialize_aws_json_1_1(
-                value["candidate_config"]
-            )
-        )
-    if "evaluation_results" in value:
-        import capo_sagemaker.types.leaderboard_evaluation_result_list
-
-        out["EvaluationResults"] = (
-            capo_sagemaker.types.leaderboard_evaluation_result_list.serialize_aws_json_1_1(
-                value["evaluation_results"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCandidateResponse:
     out: GetCandidateResponse = {}  # type: ignore[typeddict-item]
     if data.get("CandidateId") is not None:

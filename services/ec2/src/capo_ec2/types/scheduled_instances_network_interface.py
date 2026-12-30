@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -116,68 +114,3 @@ def serialize_ec2_query(
         )
     if "subnet_id" in value:
         pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
-
-
-def deserialize_ec2_query(el: Element) -> ScheduledInstancesNetworkInterface:
-    out: ScheduledInstancesNetworkInterface = {}  # type: ignore[typeddict-item]
-    child_associate_public_ip_address = el.find("AssociatePublicIpAddress")
-    if child_associate_public_ip_address is not None:
-        out["associate_public_ip_address"] = (
-            child_associate_public_ip_address.text or ""
-        ).lower() == "true"
-    child_delete_on_termination = el.find("DeleteOnTermination")
-    if child_delete_on_termination is not None:
-        out["delete_on_termination"] = (
-            child_delete_on_termination.text or ""
-        ).lower() == "true"
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_device_index = el.find("DeviceIndex")
-    if child_device_index is not None:
-        out["device_index"] = int(child_device_index.text or "")
-    child_groups = el.find("Group")
-    if child_groups is not None:
-        import capo_ec2.types.scheduled_instances_security_group_id_set
-
-        out["groups"] = (
-            capo_ec2.types.scheduled_instances_security_group_id_set.deserialize_ec2_query(
-                child_groups
-            )
-        )
-    child_ipv6_address_count = el.find("Ipv6AddressCount")
-    if child_ipv6_address_count is not None:
-        out["ipv6_address_count"] = int(child_ipv6_address_count.text or "")
-    child_ipv6_addresses = el.find("Ipv6Address")
-    if child_ipv6_addresses is not None:
-        import capo_ec2.types.scheduled_instances_ipv6_address_list
-
-        out["ipv6_addresses"] = (
-            capo_ec2.types.scheduled_instances_ipv6_address_list.deserialize_ec2_query(
-                child_ipv6_addresses
-            )
-        )
-    child_network_interface_id = el.find("NetworkInterfaceId")
-    if child_network_interface_id is not None:
-        out["network_interface_id"] = str(child_network_interface_id.text or "")
-    child_private_ip_address = el.find("PrivateIpAddress")
-    if child_private_ip_address is not None:
-        out["private_ip_address"] = str(child_private_ip_address.text or "")
-    child_private_ip_address_configs = el.find("PrivateIpAddressConfig")
-    if child_private_ip_address_configs is not None:
-        import capo_ec2.types.private_ip_address_config_set
-
-        out["private_ip_address_configs"] = (
-            capo_ec2.types.private_ip_address_config_set.deserialize_ec2_query(
-                child_private_ip_address_configs
-            )
-        )
-    child_secondary_private_ip_address_count = el.find("SecondaryPrivateIpAddressCount")
-    if child_secondary_private_ip_address_count is not None:
-        out["secondary_private_ip_address_count"] = int(
-            child_secondary_private_ip_address_count.text or ""
-        )
-    child_subnet_id = el.find("SubnetId")
-    if child_subnet_id is not None:
-        out["subnet_id"] = str(child_subnet_id.text or "")
-    return out

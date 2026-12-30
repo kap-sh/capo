@@ -37,29 +37,6 @@ def serialize_aws_json_1_0(value: CreateGatewayInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateGatewayInput:
-    out: CreateGatewayInput = {}  # type: ignore[typeddict-item]
-    if data.get("ActivationKey") is not None:
-        out["activation_key"] = data["ActivationKey"]
-    else:
-        out["activation_key"] = ""
-    if data.get("GatewayDisplayName") is not None:
-        out["gateway_display_name"] = data["GatewayDisplayName"]
-    else:
-        out["gateway_display_name"] = ""
-    if data.get("GatewayType") is not None:
-        out["gateway_type"] = data["GatewayType"]
-    else:
-        out["gateway_type"] = ""
-    if data.get("Tags") is not None:
-        import capo_backup_gateway.types.tags
-
-        out["tags"] = capo_backup_gateway.types.tags.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateGatewayInput) -> dict:
     out: dict = {}
@@ -70,25 +47,4 @@ def serialize_cbor(value: CreateGatewayInput) -> dict:
         import capo_backup_gateway.types.tags
 
         out["Tags"] = capo_backup_gateway.types.tags.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateGatewayInput:
-    out: CreateGatewayInput = {}  # type: ignore[typeddict-item]
-    if data.get("ActivationKey") is not None:
-        out["activation_key"] = data["ActivationKey"]
-    else:
-        out["activation_key"] = ""
-    if data.get("GatewayDisplayName") is not None:
-        out["gateway_display_name"] = data["GatewayDisplayName"]
-    else:
-        out["gateway_display_name"] = ""
-    if data.get("GatewayType") is not None:
-        out["gateway_type"] = data["GatewayType"]
-    else:
-        out["gateway_type"] = ""
-    if data.get("Tags") is not None:
-        import capo_backup_gateway.types.tags
-
-        out["tags"] = capo_backup_gateway.types.tags.deserialize_cbor(data["Tags"])
     return out

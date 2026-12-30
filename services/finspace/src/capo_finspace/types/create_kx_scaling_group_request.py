@@ -40,32 +40,3 @@ def serialize_json(value: CreateKxScalingGroupRequest) -> dict:
 
         out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateKxScalingGroupRequest:
-    out: CreateKxScalingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("scalingGroupName") is not None:
-        out["scaling_group_name"] = data["scalingGroupName"]
-    else:
-        out["scaling_group_name"] = ""
-    if data.get("hostType") is not None:
-        out["host_type"] = data["hostType"]
-    else:
-        out["host_type"] = ""
-    if data.get("availabilityZoneId") is not None:
-        out["availability_zone_id"] = data["availabilityZoneId"]
-    else:
-        out["availability_zone_id"] = ""
-    if data.get("tags") is not None:
-        import capo_finspace.types.tag_map
-
-        out["tags"] = capo_finspace.types.tag_map.deserialize_json(data["tags"])
-    return out

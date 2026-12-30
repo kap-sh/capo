@@ -21,17 +21,6 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
@@ -44,18 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceNotFoundException_:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ResourceNotFoundException_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_type" in value:
-        pairs.append((f"{key_prefix}ResourceType", str(value["resource_type"])))
-    if "resource_id" in value:
-        pairs.append((f"{key_prefix}ResourceId", str(value["resource_id"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("ResourceType")
@@ -71,17 +48,6 @@ def deserialize_query(el: Element) -> ResourceNotFoundException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

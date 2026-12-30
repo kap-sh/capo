@@ -46,29 +46,6 @@ def serialize_aws_json_1_1(value: CreateDatasetGroupRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetGroupRequest:
-    out: CreateDatasetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("domain") is not None:
-        import capo_personalize.types.domain
-
-        out["domain"] = capo_personalize.types.domain.deserialize_aws_json_1_1(
-            data["domain"]
-        )
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateDatasetGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

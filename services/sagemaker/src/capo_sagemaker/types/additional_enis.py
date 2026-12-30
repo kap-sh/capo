@@ -14,17 +14,6 @@ class AdditionalEnis(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalEnis) -> dict:
-    out: dict = {}
-    if "efa_enis" in value:
-        import capo_sagemaker.types.efa_enis
-
-        out["EfaEnis"] = capo_sagemaker.types.efa_enis.serialize_aws_json_1_1(
-            value["efa_enis"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdditionalEnis:
     out: AdditionalEnis = {}  # type: ignore[typeddict-item]
     if data.get("EfaEnis") is not None:

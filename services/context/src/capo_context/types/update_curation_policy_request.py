@@ -49,26 +49,3 @@ def serialize_cbor(value: UpdateCurationPolicyRequest) -> dict:
     if "auto_reject_after_seconds" in value:
         out["autoRejectAfterSeconds"] = value["auto_reject_after_seconds"]
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateCurationPolicyRequest:
-    out: UpdateCurationPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("curationPolicyId") is not None:
-        out["curation_policy_id"] = data["curationPolicyId"]
-    else:
-        out["curation_policy_id"] = ""
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    else:
-        out["revision_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("policyDocument") is not None:
-        out["policy_document"] = data["policyDocument"]
-    if data.get("autoRejectAfterSeconds") is not None:
-        out["auto_reject_after_seconds"] = data["autoRejectAfterSeconds"]
-    return out

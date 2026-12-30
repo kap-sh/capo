@@ -9,15 +9,6 @@ Collectors: TypeAlias = list["capo_migrationhubstrategy.types.collector.Collecto
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Collectors) -> list:
-    import capo_migrationhubstrategy.types.collector
-
-    out: list = []
-    for item in value:
-        out.append(capo_migrationhubstrategy.types.collector.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Collectors:
     import capo_migrationhubstrategy.types.collector
 

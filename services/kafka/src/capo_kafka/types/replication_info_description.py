@@ -31,37 +31,6 @@ class ReplicationInfoDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationInfoDescription) -> dict:
-    out: dict = {}
-    if "consumer_group_replication" in value:
-        import capo_kafka.types.consumer_group_replication
-
-        out["consumerGroupReplication"] = (
-            capo_kafka.types.consumer_group_replication.serialize_json(
-                value["consumer_group_replication"]
-            )
-        )
-    if "source_kafka_cluster_alias" in value:
-        out["sourceKafkaClusterAlias"] = value["source_kafka_cluster_alias"]
-    if "target_compression_type" in value:
-        import capo_kafka.types.target_compression_type
-
-        out["targetCompressionType"] = (
-            capo_kafka.types.target_compression_type.serialize_json(
-                value["target_compression_type"]
-            )
-        )
-    if "target_kafka_cluster_alias" in value:
-        out["targetKafkaClusterAlias"] = value["target_kafka_cluster_alias"]
-    if "topic_replication" in value:
-        import capo_kafka.types.topic_replication
-
-        out["topicReplication"] = capo_kafka.types.topic_replication.serialize_json(
-            value["topic_replication"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationInfoDescription:
     out: ReplicationInfoDescription = {}  # type: ignore[typeddict-item]
     if data.get("consumerGroupReplication") is not None:

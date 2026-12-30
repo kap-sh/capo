@@ -20,21 +20,6 @@ class StartFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartFlowResponse) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "flow_status" in value:
-        import capo_appflow.types.flow_status
-
-        out["flowStatus"] = capo_appflow.types.flow_status.serialize_json(
-            value["flow_status"]
-        )
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartFlowResponse:
     out: StartFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

@@ -22,15 +22,6 @@ class PromotionalEmbeddedImage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromotionalEmbeddedImage) -> dict:
-    out: dict = {}
-    out["title"] = value["title"]
-    out["url"] = value["url"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> PromotionalEmbeddedImage:
     out: PromotionalEmbeddedImage = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

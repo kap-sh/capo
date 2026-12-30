@@ -27,27 +27,6 @@ class CreateBrowserProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBrowserProfileResponse) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["profileArn"] = value["profile_arn"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.browser_profile_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.browser_profile_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBrowserProfileResponse:
     out: CreateBrowserProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

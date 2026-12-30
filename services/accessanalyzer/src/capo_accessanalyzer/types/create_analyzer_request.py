@@ -59,38 +59,3 @@ def serialize_json(value: CreateAnalyzerRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAnalyzerRequest:
-    out: CreateAnalyzerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerName") is not None:
-        out["analyzer_name"] = data["analyzerName"]
-    else:
-        out["analyzer_name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("archiveRules") is not None:
-        import capo_accessanalyzer.types.inline_archive_rules_list
-
-        out["archive_rules"] = (
-            capo_accessanalyzer.types.inline_archive_rules_list.deserialize_json(
-                data["archiveRules"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_accessanalyzer.types.tags_map
-
-        out["tags"] = capo_accessanalyzer.types.tags_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("configuration") is not None:
-        import capo_accessanalyzer.types.analyzer_configuration
-
-        out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    return out

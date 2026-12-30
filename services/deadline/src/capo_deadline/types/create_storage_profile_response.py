@@ -14,12 +14,6 @@ class CreateStorageProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStorageProfileResponse) -> dict:
-    out: dict = {}
-    out["storageProfileId"] = value["storage_profile_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateStorageProfileResponse:
     out: CreateStorageProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageProfileId") is not None:

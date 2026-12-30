@@ -17,19 +17,6 @@ class IntegerParameterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerParameterConfig) -> dict:
-    out: dict = {}
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    if "constraints" in value:
-        import capo_eks.types.integer_constraints
-
-        out["constraints"] = capo_eks.types.integer_constraints.serialize_json(
-            value["constraints"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntegerParameterConfig:
     out: IntegerParameterConfig = {}  # type: ignore[typeddict-item]
     if data.get("defaultValue") is not None:

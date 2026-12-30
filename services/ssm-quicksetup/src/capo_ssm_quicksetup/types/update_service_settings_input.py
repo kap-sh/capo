@@ -21,10 +21,3 @@ def serialize_json(value: UpdateServiceSettingsInput) -> dict:
     if "explorer_enabling_role_arn" in value:
         out["ExplorerEnablingRoleArn"] = value["explorer_enabling_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateServiceSettingsInput:
-    out: UpdateServiceSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ExplorerEnablingRoleArn") is not None:
-        out["explorer_enabling_role_arn"] = data["ExplorerEnablingRoleArn"]
-    return out

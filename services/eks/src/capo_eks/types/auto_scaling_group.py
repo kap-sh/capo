@@ -14,13 +14,6 @@ class AutoScalingGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScalingGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutoScalingGroup:
     out: AutoScalingGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

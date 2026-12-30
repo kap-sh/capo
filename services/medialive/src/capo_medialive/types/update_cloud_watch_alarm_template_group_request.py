@@ -24,14 +24,3 @@ def serialize_json(value: UpdateCloudWatchAlarmTemplateGroupRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCloudWatchAlarmTemplateGroupRequest:
-    out: UpdateCloudWatchAlarmTemplateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

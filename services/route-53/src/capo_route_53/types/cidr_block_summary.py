@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.cidr
@@ -21,14 +21,6 @@ class CidrBlockSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CidrBlockSummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "cidr_block" in value:
-        SubElement(el, "CidrBlock").text = str(value["cidr_block"])
-    if "location_name" in value:
-        SubElement(el, "LocationName").text = str(value["location_name"])
-
-
 def deserialize_xml(el: Element) -> CidrBlockSummary:
     out: CidrBlockSummary = {}  # type: ignore[typeddict-item]
     child_cidr_block = el.find("CidrBlock")

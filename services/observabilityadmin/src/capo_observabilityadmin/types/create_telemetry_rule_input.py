@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_observabilityadmin.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_observabilityadmin.types.rule_name
     import capo_observabilityadmin.types.tag_map_input
@@ -35,28 +33,5 @@ def serialize_json(value: CreateTelemetryRuleInput) -> dict:
 
         out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateTelemetryRuleInput:
-    out: CreateTelemetryRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    else:
-        out["rule_name"] = ""
-    if data.get("Rule") is not None:
-        import capo_observabilityadmin.types.telemetry_rule
-
-        out["rule"] = capo_observabilityadmin.types.telemetry_rule.deserialize_json(
-            data["Rule"]
-        )
-    else:
-        raise DeserializationError("CreateTelemetryRuleInput.rule required")
-    if data.get("Tags") is not None:
-        import capo_observabilityadmin.types.tag_map_input
-
-        out["tags"] = capo_observabilityadmin.types.tag_map_input.deserialize_json(
-            data["Tags"]
         )
     return out

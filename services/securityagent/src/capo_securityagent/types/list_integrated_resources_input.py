@@ -42,24 +42,3 @@ def serialize_json(value: ListIntegratedResourcesInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListIntegratedResourcesInput:
-    out: ListIntegratedResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("integrationId") is not None:
-        out["integration_id"] = data["integrationId"]
-    if data.get("resourceType") is not None:
-        import capo_securityagent.types.resource_type
-
-        out["resource_type"] = capo_securityagent.types.resource_type.deserialize_json(
-            data["resourceType"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

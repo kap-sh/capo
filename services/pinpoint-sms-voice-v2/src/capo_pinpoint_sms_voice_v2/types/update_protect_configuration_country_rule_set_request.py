@@ -36,28 +36,3 @@ def serialize_aws_json_1_0(
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> UpdateProtectConfigurationCountryRuleSetRequest:
-    out: UpdateProtectConfigurationCountryRuleSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectConfigurationId") is not None:
-        out["protect_configuration_id"] = data["ProtectConfigurationId"]
-    else:
-        out["protect_configuration_id"] = ""
-    if data.get("NumberCapability") is not None:
-        out["number_capability"] = data["NumberCapability"]
-    else:
-        out["number_capability"] = ""
-    if data.get("CountryRuleSetUpdates") is not None:
-        import capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set
-
-        out["country_rule_set_updates"] = (
-            capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set.deserialize_aws_json_1_0(
-                data["CountryRuleSetUpdates"]
-            )
-        )
-    else:
-        out["country_rule_set_updates"] = {}
-    return out

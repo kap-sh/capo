@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_shard_group_identifier
     import capo_rds.types.double_optional
@@ -71,22 +69,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}ComputeRedundancy", str(value["compute_redundancy"]))
         )
-
-
-def deserialize_query(el: Element) -> ModifyDBShardGroupMessage:
-    out: ModifyDBShardGroupMessage = {}  # type: ignore[typeddict-item]
-    child_db_shard_group_identifier = el.find("DBShardGroupIdentifier")
-    if child_db_shard_group_identifier is not None:
-        out["db_shard_group_identifier"] = str(
-            child_db_shard_group_identifier.text or ""
-        )
-    child_max_acu = el.find("MaxACU")
-    if child_max_acu is not None:
-        out["max_acu"] = float(child_max_acu.text or "")
-    child_min_acu = el.find("MinACU")
-    if child_min_acu is not None:
-        out["min_acu"] = float(child_min_acu.text or "")
-    child_compute_redundancy = el.find("ComputeRedundancy")
-    if child_compute_redundancy is not None:
-        out["compute_redundancy"] = int(child_compute_redundancy.text or "")
-    return out

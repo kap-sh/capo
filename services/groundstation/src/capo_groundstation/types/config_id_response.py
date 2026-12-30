@@ -21,23 +21,6 @@ class ConfigIdResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigIdResponse) -> dict:
-    out: dict = {}
-    if "config_id" in value:
-        out["configId"] = value["config_id"]
-    if "config_type" in value:
-        import capo_groundstation.types.config_capability_type
-
-        out["configType"] = (
-            capo_groundstation.types.config_capability_type.serialize_json(
-                value["config_type"]
-            )
-        )
-    if "config_arn" in value:
-        out["configArn"] = value["config_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigIdResponse:
     out: ConfigIdResponse = {}  # type: ignore[typeddict-item]
     if data.get("configId") is not None:

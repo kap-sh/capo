@@ -21,24 +21,6 @@ class ClusterAssociatedToSchedule(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterAssociatedToSchedule, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}ClusterIdentifier", str(value["cluster_identifier"]))
-        )
-    if "schedule_association_state" in value:
-        import capo_redshift.types.schedule_state
-
-        capo_redshift.types.schedule_state.serialize_query(
-            value["schedule_association_state"],
-            pairs,
-            f"{key_prefix}ScheduleAssociationState",
-        )
-
-
 def deserialize_query(el: Element) -> ClusterAssociatedToSchedule:
     out: ClusterAssociatedToSchedule = {}  # type: ignore[typeddict-item]
     child_cluster_identifier = el.find("ClusterIdentifier")

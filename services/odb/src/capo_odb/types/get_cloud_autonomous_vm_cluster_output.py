@@ -16,19 +16,6 @@ class GetCloudAutonomousVmClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCloudAutonomousVmClusterOutput) -> dict:
-    out: dict = {}
-    if "cloud_autonomous_vm_cluster" in value:
-        import capo_odb.types.cloud_autonomous_vm_cluster
-
-        out["cloudAutonomousVmCluster"] = (
-            capo_odb.types.cloud_autonomous_vm_cluster.serialize_aws_json_1_0(
-                value["cloud_autonomous_vm_cluster"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetCloudAutonomousVmClusterOutput:
     out: GetCloudAutonomousVmClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("cloudAutonomousVmCluster") is not None:

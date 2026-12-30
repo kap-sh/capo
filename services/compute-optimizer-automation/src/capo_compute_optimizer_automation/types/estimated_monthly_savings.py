@@ -20,37 +20,6 @@ class EstimatedMonthlySavings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EstimatedMonthlySavings) -> dict:
-    out: dict = {}
-    out["currency"] = value["currency"]
-    out["beforeDiscountSavings"] = (
-        "NaN"
-        if value["before_discount_savings"] != value["before_discount_savings"]
-        else "Infinity"
-        if value["before_discount_savings"] == float("inf")
-        else "-Infinity"
-        if value["before_discount_savings"] == float("-inf")
-        else value["before_discount_savings"]
-    )
-    out["afterDiscountSavings"] = (
-        "NaN"
-        if value["after_discount_savings"] != value["after_discount_savings"]
-        else "Infinity"
-        if value["after_discount_savings"] == float("inf")
-        else "-Infinity"
-        if value["after_discount_savings"] == float("-inf")
-        else value["after_discount_savings"]
-    )
-    import capo_compute_optimizer_automation.types.savings_estimation_mode
-
-    out["savingsEstimationMode"] = (
-        capo_compute_optimizer_automation.types.savings_estimation_mode.serialize_aws_json_1_0(
-            value["savings_estimation_mode"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EstimatedMonthlySavings:
     out: EstimatedMonthlySavings = {}  # type: ignore[typeddict-item]
     if data.get("currency") is not None:
@@ -84,21 +53,6 @@ def deserialize_aws_json_1_0(data: dict) -> EstimatedMonthlySavings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EstimatedMonthlySavings) -> dict:
-    out: dict = {}
-    out["currency"] = value["currency"]
-    out["beforeDiscountSavings"] = value["before_discount_savings"]
-    out["afterDiscountSavings"] = value["after_discount_savings"]
-    import capo_compute_optimizer_automation.types.savings_estimation_mode
-
-    out["savingsEstimationMode"] = (
-        capo_compute_optimizer_automation.types.savings_estimation_mode.serialize_cbor(
-            value["savings_estimation_mode"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EstimatedMonthlySavings:
     out: EstimatedMonthlySavings = {}  # type: ignore[typeddict-item]
     if data.get("currency") is not None:

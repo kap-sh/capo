@@ -28,23 +28,6 @@ class TemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateSummary) -> dict:
-    out: dict = {}
-    out["templateId"] = value["template_id"]
-    out["templateArn"] = value["template_arn"]
-    out["name"] = value["name"]
-    out["status"] = value["status"]
-    if "tag_propagation_configurations" in value:
-        import capo_connectcases.types.tag_propagation_configuration_list
-
-        out["tagPropagationConfigurations"] = (
-            capo_connectcases.types.tag_propagation_configuration_list.serialize_json(
-                value["tag_propagation_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateSummary:
     out: TemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:

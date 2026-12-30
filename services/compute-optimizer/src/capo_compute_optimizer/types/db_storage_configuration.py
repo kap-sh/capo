@@ -30,20 +30,6 @@ class DBStorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DBStorageConfiguration) -> dict:
-    out: dict = {}
-    if "storage_type" in value:
-        out["storageType"] = value["storage_type"]
-    out["allocatedStorage"] = value.get("allocated_storage", 0)
-    if "iops" in value:
-        out["iops"] = value["iops"]
-    if "max_allocated_storage" in value:
-        out["maxAllocatedStorage"] = value["max_allocated_storage"]
-    if "storage_throughput" in value:
-        out["storageThroughput"] = value["storage_throughput"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DBStorageConfiguration:
     out: DBStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:
@@ -62,20 +48,6 @@ def deserialize_aws_json_1_0(data: dict) -> DBStorageConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DBStorageConfiguration) -> dict:
-    out: dict = {}
-    if "storage_type" in value:
-        out["storageType"] = value["storage_type"]
-    out["allocatedStorage"] = value.get("allocated_storage", 0)
-    if "iops" in value:
-        out["iops"] = value["iops"]
-    if "max_allocated_storage" in value:
-        out["maxAllocatedStorage"] = value["max_allocated_storage"]
-    if "storage_throughput" in value:
-        out["storageThroughput"] = value["storage_throughput"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DBStorageConfiguration:
     out: DBStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:

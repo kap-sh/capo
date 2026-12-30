@@ -42,29 +42,6 @@ def serialize_aws_json_1_0(value: UpdatePolicyInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyInput:
-    out: UpdatePolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("policyId") is not None:
-        out["policy_id"] = data["policyId"]
-    else:
-        out["policy_id"] = ""
-    if data.get("definition") is not None:
-        import capo_verifiedpermissions.types.update_policy_definition
-
-        out["definition"] = (
-            capo_verifiedpermissions.types.update_policy_definition.deserialize_aws_json_1_0(
-                data["definition"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out
-
-
 def redact_sensitive(value: UpdatePolicyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

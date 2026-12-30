@@ -9,15 +9,6 @@ EmailInsightsList: TypeAlias = list["capo_sesv2.types.email_insights.EmailInsigh
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailInsightsList) -> list:
-    import capo_sesv2.types.email_insights
-
-    out: list = []
-    for item in value:
-        out.append(capo_sesv2.types.email_insights.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EmailInsightsList:
     import capo_sesv2.types.email_insights
 

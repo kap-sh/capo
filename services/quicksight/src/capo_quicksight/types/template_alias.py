@@ -22,17 +22,6 @@ class TemplateAlias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateAlias) -> dict:
-    out: dict = {}
-    if "alias_name" in value:
-        out["AliasName"] = value["alias_name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "template_version_number" in value:
-        out["TemplateVersionNumber"] = value["template_version_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateAlias:
     out: TemplateAlias = {}  # type: ignore[typeddict-item]
     if data.get("AliasName") is not None:

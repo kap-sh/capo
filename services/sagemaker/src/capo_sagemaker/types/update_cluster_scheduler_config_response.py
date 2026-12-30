@@ -21,15 +21,6 @@ class UpdateClusterSchedulerConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterSchedulerConfigResponse) -> dict:
-    out: dict = {}
-    if "cluster_scheduler_config_arn" in value:
-        out["ClusterSchedulerConfigArn"] = value["cluster_scheduler_config_arn"]
-    if "cluster_scheduler_config_version" in value:
-        out["ClusterSchedulerConfigVersion"] = value["cluster_scheduler_config_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateClusterSchedulerConfigResponse:
     out: UpdateClusterSchedulerConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterSchedulerConfigArn") is not None:

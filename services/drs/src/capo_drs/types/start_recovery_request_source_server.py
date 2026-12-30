@@ -25,14 +25,3 @@ def serialize_json(value: StartRecoveryRequestSourceServer) -> dict:
     if "recovery_snapshot_id" in value:
         out["recoverySnapshotID"] = value["recovery_snapshot_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StartRecoveryRequestSourceServer:
-    out: StartRecoveryRequestSourceServer = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerID") is not None:
-        out["source_server_id"] = data["sourceServerID"]
-    else:
-        out["source_server_id"] = ""
-    if data.get("recoverySnapshotID") is not None:
-        out["recovery_snapshot_id"] = data["recoverySnapshotID"]
-    return out

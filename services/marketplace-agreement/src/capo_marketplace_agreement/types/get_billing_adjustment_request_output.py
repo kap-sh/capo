@@ -44,48 +44,6 @@ class GetBillingAdjustmentRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBillingAdjustmentRequestOutput) -> dict:
-    out: dict = {}
-    out["billingAdjustmentRequestId"] = value["billing_adjustment_request_id"]
-    out["agreementId"] = value["agreement_id"]
-    import capo_marketplace_agreement.types.billing_adjustment_reason_code
-
-    out["adjustmentReasonCode"] = (
-        capo_marketplace_agreement.types.billing_adjustment_reason_code.serialize_aws_json_1_0(
-            value["adjustment_reason_code"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["originalInvoiceId"] = value["original_invoice_id"]
-    out["adjustmentAmount"] = value["adjustment_amount"]
-    out["currencyCode"] = value["currency_code"]
-    import capo_marketplace_agreement.types.billing_adjustment_status
-
-    out["status"] = (
-        capo_marketplace_agreement.types.billing_adjustment_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    import capo_marketplace_agreement.types.timestamp
-
-    out["createdAt"] = (
-        capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    import capo_marketplace_agreement.types.timestamp
-
-    out["updatedAt"] = (
-        capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetBillingAdjustmentRequestOutput:
     out: GetBillingAdjustmentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("billingAdjustmentRequestId") is not None:
@@ -170,44 +128,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetBillingAdjustmentRequestOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetBillingAdjustmentRequestOutput) -> dict:
-    out: dict = {}
-    out["billingAdjustmentRequestId"] = value["billing_adjustment_request_id"]
-    out["agreementId"] = value["agreement_id"]
-    import capo_marketplace_agreement.types.billing_adjustment_reason_code
-
-    out["adjustmentReasonCode"] = (
-        capo_marketplace_agreement.types.billing_adjustment_reason_code.serialize_cbor(
-            value["adjustment_reason_code"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["originalInvoiceId"] = value["original_invoice_id"]
-    out["adjustmentAmount"] = value["adjustment_amount"]
-    out["currencyCode"] = value["currency_code"]
-    import capo_marketplace_agreement.types.billing_adjustment_status
-
-    out["status"] = (
-        capo_marketplace_agreement.types.billing_adjustment_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    import capo_marketplace_agreement.types.timestamp
-
-    out["createdAt"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_marketplace_agreement.types.timestamp
-
-    out["updatedAt"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetBillingAdjustmentRequestOutput:
     out: GetBillingAdjustmentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("billingAdjustmentRequestId") is not None:

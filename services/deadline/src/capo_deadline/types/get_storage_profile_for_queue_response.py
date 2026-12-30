@@ -25,28 +25,6 @@ class GetStorageProfileForQueueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStorageProfileForQueueResponse) -> dict:
-    out: dict = {}
-    out["storageProfileId"] = value["storage_profile_id"]
-    out["displayName"] = value["display_name"]
-    import capo_deadline.types.storage_profile_operating_system_family
-
-    out["osFamily"] = (
-        capo_deadline.types.storage_profile_operating_system_family.serialize_json(
-            value["os_family"]
-        )
-    )
-    if "file_system_locations" in value:
-        import capo_deadline.types.file_system_locations_list
-
-        out["fileSystemLocations"] = (
-            capo_deadline.types.file_system_locations_list.serialize_json(
-                value["file_system_locations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetStorageProfileForQueueResponse:
     out: GetStorageProfileForQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageProfileId") is not None:

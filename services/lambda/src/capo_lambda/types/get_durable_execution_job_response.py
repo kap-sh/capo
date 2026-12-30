@@ -35,43 +35,6 @@ class GetDurableExecutionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDurableExecutionJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    import capo_lambda.types.durable_execution_job_status
-
-    out["JobStatus"] = capo_lambda.types.durable_execution_job_status.serialize_json(
-        value["job_status"]
-    )
-    import capo_lambda.types.durable_execution_job_type
-
-    out["JobType"] = capo_lambda.types.durable_execution_job_type.serialize_json(
-        value["job_type"]
-    )
-    import capo_lambda.types.job_timestamp
-
-    out["StartTimestamp"] = capo_lambda.types.job_timestamp.serialize_json(
-        value["start_timestamp"]
-    )
-    if "end_timestamp" in value:
-        import capo_lambda.types.job_timestamp
-
-        out["EndTimestamp"] = capo_lambda.types.job_timestamp.serialize_json(
-            value["end_timestamp"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "stop_durable_executions_by_function_details" in value:
-        import capo_lambda.types.stop_durable_executions_by_function_details
-
-        out["StopDurableExecutionsByFunctionDetails"] = (
-            capo_lambda.types.stop_durable_executions_by_function_details.serialize_json(
-                value["stop_durable_executions_by_function_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDurableExecutionJobResponse:
     out: GetDurableExecutionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

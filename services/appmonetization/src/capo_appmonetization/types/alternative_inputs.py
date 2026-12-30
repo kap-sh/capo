@@ -53,35 +53,6 @@ def serialize_json(value: AlternativeInputs) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AlternativeInputs:
-    out: AlternativeInputs = {}  # type: ignore[typeddict-item]
-    if data.get("comparablesOptIn") is not None:
-        import capo_appmonetization.types.comparables_opt_in
-
-        out["comparables_opt_in"] = (
-            capo_appmonetization.types.comparables_opt_in.deserialize_json(
-                data["comparablesOptIn"]
-            )
-        )
-    if data.get("comparables") is not None:
-        import capo_appmonetization.types.comparable_list
-
-        out["comparables"] = (
-            capo_appmonetization.types.comparable_list.deserialize_json(
-                data["comparables"]
-            )
-        )
-    if data.get("outsideOptions") is not None:
-        import capo_appmonetization.types.outside_option_list
-
-        out["outside_options"] = (
-            capo_appmonetization.types.outside_option_list.deserialize_json(
-                data["outsideOptions"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AlternativeInputs) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comparables" in value:

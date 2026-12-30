@@ -17,12 +17,3 @@ class DeleteElasticsearchDomainRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteElasticsearchDomainRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteElasticsearchDomainRequest:
-    out: DeleteElasticsearchDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

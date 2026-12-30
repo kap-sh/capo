@@ -14,13 +14,6 @@ class UpdateRecommenderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRecommenderResponse) -> dict:
-    out: dict = {}
-    if "recommender_arn" in value:
-        out["recommenderArn"] = value["recommender_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateRecommenderResponse:
     out: UpdateRecommenderResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommenderArn") is not None:

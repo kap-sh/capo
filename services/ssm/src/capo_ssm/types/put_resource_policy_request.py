@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: PutResourcePolicyRequest) -> dict:
     if "policy_hash" in value:
         out["PolicyHash"] = value["policy_hash"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyRequest:
-    out: PutResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    else:
-        out["policy"] = ""
-    if data.get("PolicyId") is not None:
-        out["policy_id"] = data["PolicyId"]
-    if data.get("PolicyHash") is not None:
-        out["policy_hash"] = data["PolicyHash"]
-    return out

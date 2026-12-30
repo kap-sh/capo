@@ -38,30 +38,6 @@ class GetSegmentSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentSnapshotResponse) -> dict:
-    out: dict = {}
-    out["SnapshotId"] = value["snapshot_id"]
-    import capo_customer_profiles.types.segment_snapshot_status
-
-    out["Status"] = capo_customer_profiles.types.segment_snapshot_status.serialize_json(
-        value["status"]
-    )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    import capo_customer_profiles.types.data_format
-
-    out["DataFormat"] = capo_customer_profiles.types.data_format.serialize_json(
-        value["data_format"]
-    )
-    if "encryption_key" in value:
-        out["EncryptionKey"] = value["encryption_key"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "destination_uri" in value:
-        out["DestinationUri"] = value["destination_uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSegmentSnapshotResponse:
     out: GetSegmentSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:

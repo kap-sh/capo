@@ -17,23 +17,6 @@ class ListPerformanceAnalysisReportRecommendationsResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListPerformanceAnalysisReportRecommendationsResponse,
-) -> dict:
-    out: dict = {}
-    if "recommendations" in value:
-        import capo_pi.types.recommendation_list
-
-        out["Recommendations"] = (
-            capo_pi.types.recommendation_list.serialize_aws_json_1_1(
-                value["recommendations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListPerformanceAnalysisReportRecommendationsResponse:
@@ -52,19 +35,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPerformanceAnalysisReportRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "recommendations" in value:
-        import capo_pi.types.recommendation_list
-
-        out["Recommendations"] = capo_pi.types.recommendation_list.serialize_cbor(
-            value["recommendations"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(
     data: dict,
 ) -> ListPerformanceAnalysisReportRecommendationsResponse:

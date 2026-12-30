@@ -14,12 +14,6 @@ class SpanReasoningValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanReasoningValue) -> dict:
-    out: dict = {}
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpanReasoningValue:
     out: SpanReasoningValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

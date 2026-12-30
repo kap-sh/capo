@@ -27,21 +27,6 @@ class UnquarantineRegisteredWorkloadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnquarantineRegisteredWorkloadResponse) -> dict:
-    out: dict = {}
-    out["registryArn"] = value["registry_arn"]
-    out["recordArn"] = value["record_arn"]
-    out["recordId"] = value["record_id"]
-    import capo_agent_registry_control.types.quarantine_status
-
-    out["quarantineStatus"] = (
-        capo_agent_registry_control.types.quarantine_status.serialize_json(
-            value["quarantine_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UnquarantineRegisteredWorkloadResponse:
     out: UnquarantineRegisteredWorkloadResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:

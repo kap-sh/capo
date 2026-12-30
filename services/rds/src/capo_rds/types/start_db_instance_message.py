@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_capacity_reservation_identifier
     import capo_rds.types.string
@@ -36,18 +34,3 @@ def serialize_query(
                 str(value["db_capacity_reservation_identifier"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> StartDBInstanceMessage:
-    out: StartDBInstanceMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_db_capacity_reservation_identifier = el.find(
-        "DBCapacityReservationIdentifier"
-    )
-    if child_db_capacity_reservation_identifier is not None:
-        out["db_capacity_reservation_identifier"] = str(
-            child_db_capacity_reservation_identifier.text or ""
-        )
-    return out

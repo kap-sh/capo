@@ -21,18 +21,6 @@ class ZipUpload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZipUpload) -> dict:
-    out: dict = {}
-    out["Digest"] = value["digest"]
-    out["UploadUrl"] = value["upload_url"]
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["UrlExpiresAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["url_expires_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ZipUpload:
     out: ZipUpload = {}  # type: ignore[typeddict-item]
     if data.get("Digest") is not None:

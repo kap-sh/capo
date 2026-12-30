@@ -29,35 +29,6 @@ class AccessBudgetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessBudgetDetails) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["startTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["start_time"]
-    )
-    if "end_time" in value:
-        import capo_cleanrooms.types._prelude.timestamp
-
-        out["endTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-            value["end_time"]
-        )
-    out["remainingBudget"] = value["remaining_budget"]
-    out["budget"] = value["budget"]
-    import capo_cleanrooms.types.access_budget_type
-
-    out["budgetType"] = capo_cleanrooms.types.access_budget_type.serialize_json(
-        value["budget_type"]
-    )
-    if "auto_refresh" in value:
-        import capo_cleanrooms.types.auto_refresh_mode
-
-        out["autoRefresh"] = capo_cleanrooms.types.auto_refresh_mode.serialize_json(
-            value["auto_refresh"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessBudgetDetails:
     out: AccessBudgetDetails = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

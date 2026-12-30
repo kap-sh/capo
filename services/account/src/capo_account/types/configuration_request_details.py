@@ -41,37 +41,6 @@ class ConfigurationRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationRequestDetails) -> dict:
-    out: dict = {}
-    if "current_team_session_arn" in value:
-        out["CurrentTeamSessionArn"] = value["current_team_session_arn"]
-    if "new_team_session_arn" in value:
-        out["NewTeamSessionArn"] = value["new_team_session_arn"]
-    if "operation" in value:
-        out["Operation"] = value["operation"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "requested_team_arn" in value:
-        out["RequestedTeamArn"] = value["requested_team_arn"]
-    if "requested_protected_actions_version" in value:
-        out["RequestedProtectedActionsVersion"] = value[
-            "requested_protected_actions_version"
-        ]
-    if "started_at" in value:
-        import capo_account.types.iso_timestamp
-
-        out["StartedAt"] = capo_account.types.iso_timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "completed_at" in value:
-        import capo_account.types.iso_timestamp
-
-        out["CompletedAt"] = capo_account.types.iso_timestamp.serialize_json(
-            value["completed_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationRequestDetails:
     out: ConfigurationRequestDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentTeamSessionArn") is not None:

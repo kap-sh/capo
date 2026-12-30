@@ -20,18 +20,6 @@ class BatchDeleteFeaturedResultsSetError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteFeaturedResultsSetError) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_kendra.types.error_code
-
-    out["ErrorCode"] = capo_kendra.types.error_code.serialize_aws_json_1_1(
-        value["error_code"]
-    )
-    out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteFeaturedResultsSetError:
     out: BatchDeleteFeaturedResultsSetError = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

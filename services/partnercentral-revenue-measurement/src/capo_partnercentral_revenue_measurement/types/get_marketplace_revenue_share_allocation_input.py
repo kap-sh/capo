@@ -48,36 +48,3 @@ def serialize_cbor(value: GetMarketplaceRevenueShareAllocationInput) -> dict:
             "marketplace_revenue_share_revision"
         ]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareAllocationInput:
-    out: GetMarketplaceRevenueShareAllocationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_revenue_measurement.types.catalog_name
-
-        out["catalog"] = (
-            capo_partnercentral_revenue_measurement.types.catalog_name.deserialize_cbor(
-                data["Catalog"]
-            )
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName", ""
-        )
-    if data.get("MarketplaceRevenueShareIdentifier") is not None:
-        out["marketplace_revenue_share_identifier"] = data[
-            "MarketplaceRevenueShareIdentifier"
-        ]
-    if data.get("MarketplaceRevenueShareAllocationId") is not None:
-        out["marketplace_revenue_share_allocation_id"] = data[
-            "MarketplaceRevenueShareAllocationId"
-        ]
-    else:
-        out["marketplace_revenue_share_allocation_id"] = ""
-    if data.get("MarketplaceRevenueShareRevision") is not None:
-        out["marketplace_revenue_share_revision"] = data[
-            "MarketplaceRevenueShareRevision"
-        ]
-    return out

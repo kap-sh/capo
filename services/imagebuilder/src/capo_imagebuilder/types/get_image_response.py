@@ -22,25 +22,6 @@ class GetImageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImageResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "image" in value:
-        import capo_imagebuilder.types.image
-
-        out["image"] = capo_imagebuilder.types.image.serialize_json(value["image"])
-    if "latest_version_references" in value:
-        import capo_imagebuilder.types.latest_version_references
-
-        out["latestVersionReferences"] = (
-            capo_imagebuilder.types.latest_version_references.serialize_json(
-                value["latest_version_references"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetImageResponse:
     out: GetImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

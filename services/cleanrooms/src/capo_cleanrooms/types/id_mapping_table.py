@@ -57,54 +57,6 @@ class IdMappingTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingTable) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_cleanrooms.types.id_mapping_table_input_reference_config
-
-    out["inputReferenceConfig"] = (
-        capo_cleanrooms.types.id_mapping_table_input_reference_config.serialize_json(
-            value["input_reference_config"]
-        )
-    )
-    out["membershipId"] = value["membership_id"]
-    out["membershipArn"] = value["membership_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["collaborationArn"] = value["collaboration_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["name"] = value["name"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    import capo_cleanrooms.types.id_mapping_table_input_reference_properties
-
-    out["inputReferenceProperties"] = (
-        capo_cleanrooms.types.id_mapping_table_input_reference_properties.serialize_json(
-            value["input_reference_properties"]
-        )
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "child_resources" in value:
-        import capo_cleanrooms.types.child_resource_list
-
-        out["childResources"] = (
-            capo_cleanrooms.types.child_resource_list.serialize_json(
-                value["child_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IdMappingTable:
     out: IdMappingTable = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

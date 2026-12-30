@@ -17,13 +17,6 @@ class WorkflowExecutionAlreadyStartedFault_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionAlreadyStartedFault_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionAlreadyStartedFault_:
     out: WorkflowExecutionAlreadyStartedFault_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

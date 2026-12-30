@@ -30,30 +30,3 @@ def serialize_json(value: SharePrincipal) -> dict:
 
     out["Role"] = capo_workdocs.types.role_type.serialize_json(value["role"])
     return out
-
-
-def deserialize_json(data: dict) -> SharePrincipal:
-    out: SharePrincipal = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Type") is not None:
-        import capo_workdocs.types.principal_type
-
-        out["type"] = capo_workdocs.types.principal_type.deserialize_json(data["Type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_workdocs.types.principal_type.PrincipalType", ""
-        )
-    if data.get("Role") is not None:
-        import capo_workdocs.types.role_type
-
-        out["role"] = capo_workdocs.types.role_type.deserialize_json(data["Role"])
-    else:
-        import typing
-
-        out["role"] = typing.cast("capo_workdocs.types.role_type.RoleType", "")
-    return out

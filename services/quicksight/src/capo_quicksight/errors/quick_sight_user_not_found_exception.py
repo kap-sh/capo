@@ -18,15 +18,6 @@ class QuickSightUserNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickSightUserNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> QuickSightUserNotFoundException_:
     out: QuickSightUserNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

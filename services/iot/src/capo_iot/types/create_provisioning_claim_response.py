@@ -23,23 +23,6 @@ class CreateProvisioningClaimResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisioningClaimResponse) -> dict:
-    out: dict = {}
-    if "certificate_id" in value:
-        out["certificateId"] = value["certificate_id"]
-    if "certificate_pem" in value:
-        out["certificatePem"] = value["certificate_pem"]
-    if "key_pair" in value:
-        import capo_iot.types.key_pair
-
-        out["keyPair"] = capo_iot.types.key_pair.serialize_json(value["key_pair"])
-    if "expiration" in value:
-        import capo_iot.types.date_type
-
-        out["expiration"] = capo_iot.types.date_type.serialize_json(value["expiration"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProvisioningClaimResponse:
     out: CreateProvisioningClaimResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateId") is not None:

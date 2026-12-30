@@ -23,20 +23,6 @@ class ResourceSyncEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceSyncEvent) -> dict:
-    out: dict = {}
-    out["Event"] = value["event"]
-    if "external_id" in value:
-        out["ExternalId"] = value["external_id"]
-    import capo_codeconnections.types.timestamp
-
-    out["Time"] = capo_codeconnections.types.timestamp.serialize_aws_json_1_0(
-        value["time"]
-    )
-    out["Type"] = value["type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
     out: ResourceSyncEvent = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
@@ -63,18 +49,6 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceSyncEvent) -> dict:
-    out: dict = {}
-    out["Event"] = value["event"]
-    if "external_id" in value:
-        out["ExternalId"] = value["external_id"]
-    import capo_codeconnections.types.timestamp
-
-    out["Time"] = capo_codeconnections.types.timestamp.serialize_cbor(value["time"])
-    out["Type"] = value["type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceSyncEvent:
     out: ResourceSyncEvent = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:

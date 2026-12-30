@@ -16,17 +16,6 @@ class SendBulkTemplatedEmailResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SendBulkTemplatedEmailResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_ses.types.bulk_email_destination_status_list
-
-    capo_ses.types.bulk_email_destination_status_list.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-
-
 def deserialize_query(el: Element) -> SendBulkTemplatedEmailResponse:
     out: SendBulkTemplatedEmailResponse = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

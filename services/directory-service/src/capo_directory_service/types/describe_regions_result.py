@@ -19,21 +19,6 @@ class DescribeRegionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRegionsResult) -> dict:
-    out: dict = {}
-    if "regions_description" in value:
-        import capo_directory_service.types.regions_description
-
-        out["RegionsDescription"] = (
-            capo_directory_service.types.regions_description.serialize_aws_json_1_1(
-                value["regions_description"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeRegionsResult:
     out: DescribeRegionsResult = {}  # type: ignore[typeddict-item]
     if data.get("RegionsDescription") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRegionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeRegionsResult) -> dict:
-    out: dict = {}
-    if "regions_description" in value:
-        import capo_directory_service.types.regions_description
-
-        out["RegionsDescription"] = (
-            capo_directory_service.types.regions_description.serialize_cbor(
-                value["regions_description"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeRegionsResult:
     out: DescribeRegionsResult = {}  # type: ignore[typeddict-item]
     if data.get("RegionsDescription") is not None:

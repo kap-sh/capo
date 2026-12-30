@@ -13,17 +13,6 @@ class IntegerSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerSetting) -> dict:
-    out: dict = {}
-    if "default" in value:
-        out["default"] = value["default"]
-    if "min" in value:
-        out["min"] = value["min"]
-    if "max" in value:
-        out["max"] = value["max"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntegerSetting:
     out: IntegerSetting = {}  # type: ignore[typeddict-item]
     if data.get("default") is not None:

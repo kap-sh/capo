@@ -17,19 +17,6 @@ class QDataKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QDataKey) -> dict:
-    out: dict = {}
-    if "q_data_key_arn" in value:
-        out["QDataKeyArn"] = value["q_data_key_arn"]
-    if "q_data_key_type" in value:
-        import capo_quicksight.types.q_data_key_type
-
-        out["QDataKeyType"] = capo_quicksight.types.q_data_key_type.serialize_json(
-            value["q_data_key_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QDataKey:
     out: QDataKey = {}  # type: ignore[typeddict-item]
     if data.get("QDataKeyArn") is not None:

@@ -33,30 +33,6 @@ class DryRunResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DryRunResult) -> dict:
-    out: dict = {}
-    out["totalMatchedLogGroups"] = value.get("total_matched_log_groups", 0)
-    out["increasedRetentionLogGroupCount"] = value.get(
-        "increased_retention_log_group_count", 0
-    )
-    out["decreasedRetentionLogGroupCount"] = value.get(
-        "decreased_retention_log_group_count", 0
-    )
-    out["unchangedRetentionLogGroupCount"] = value.get(
-        "unchanged_retention_log_group_count", 0
-    )
-    out["failedAnalysisCount"] = value.get("failed_analysis_count", 0)
-    if "top_log_groups_impacted" in value:
-        import capo_cloudwatch_logs.types.log_group_impacts
-
-        out["topLogGroupsImpacted"] = (
-            capo_cloudwatch_logs.types.log_group_impacts.serialize_aws_json_1_1(
-                value["top_log_groups_impacted"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DryRunResult:
     out: DryRunResult = {}  # type: ignore[typeddict-item]
     if data.get("totalMatchedLogGroups") is not None:

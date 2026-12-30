@@ -16,13 +16,6 @@ class CreateProcessingJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProcessingJobResponse) -> dict:
-    out: dict = {}
-    if "processing_job_arn" in value:
-        out["ProcessingJobArn"] = value["processing_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateProcessingJobResponse:
     out: CreateProcessingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcessingJobArn") is not None:

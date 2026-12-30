@@ -14,13 +14,6 @@ class CopyImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyImageResponse) -> dict:
-    out: dict = {}
-    if "destination_image_name" in value:
-        out["DestinationImageName"] = value["destination_image_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CopyImageResponse:
     out: CopyImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("DestinationImageName") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CopyImageResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CopyImageResponse) -> dict:
-    out: dict = {}
-    if "destination_image_name" in value:
-        out["DestinationImageName"] = value["destination_image_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CopyImageResponse:
     out: CopyImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("DestinationImageName") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteStoredQueryRequest) -> dict:
     out: dict = {}
     out["QueryName"] = value["query_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteStoredQueryRequest:
-    out: DeleteStoredQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryName") is not None:
-        out["query_name"] = data["QueryName"]
-    else:
-        out["query_name"] = ""
-    return out

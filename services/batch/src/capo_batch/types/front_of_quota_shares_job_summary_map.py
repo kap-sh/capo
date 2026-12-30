@@ -13,17 +13,6 @@ FrontOfQuotaSharesJobSummaryMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FrontOfQuotaSharesJobSummaryMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_batch.types.front_of_quota_share_job_summary_list
-
-        out[key] = (
-            capo_batch.types.front_of_quota_share_job_summary_list.serialize_json(value)
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FrontOfQuotaSharesJobSummaryMap:
     out: FrontOfQuotaSharesJobSummaryMap = {}
     for key, value in data.items():

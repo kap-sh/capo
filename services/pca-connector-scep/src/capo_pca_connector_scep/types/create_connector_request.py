@@ -50,28 +50,3 @@ def serialize_json(value: CreateConnectorRequest) -> dict:
 
         out["Tags"] = capo_pca_connector_scep.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateConnectorRequest:
-    out: CreateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("MobileDeviceManagement") is not None:
-        import capo_pca_connector_scep.types.mobile_device_management
-
-        out["mobile_device_management"] = (
-            capo_pca_connector_scep.types.mobile_device_management.deserialize_json(
-                data["MobileDeviceManagement"]
-            )
-        )
-    if data.get("VpcEndpointId") is not None:
-        out["vpc_endpoint_id"] = data["VpcEndpointId"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_pca_connector_scep.types.tags
-
-        out["tags"] = capo_pca_connector_scep.types.tags.deserialize_json(data["Tags"])
-    return out

@@ -17,12 +17,3 @@ class GetDataflowEndpointGroupRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataflowEndpointGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataflowEndpointGroupRequest:
-    out: GetDataflowEndpointGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("dataflowEndpointGroupId") is not None:
-        out["dataflow_endpoint_group_id"] = data["dataflowEndpointGroupId"]
-    else:
-        out["dataflow_endpoint_group_id"] = ""
-    return out

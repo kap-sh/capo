@@ -16,17 +16,6 @@ class AnalyzeAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzeAccessResponse) -> dict:
-    out: dict = {}
-    if "access_decision" in value:
-        import capo_lakeformation.types.access_decision
-
-        out["AccessDecision"] = capo_lakeformation.types.access_decision.serialize_json(
-            value["access_decision"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyzeAccessResponse:
     out: AnalyzeAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessDecision") is not None:

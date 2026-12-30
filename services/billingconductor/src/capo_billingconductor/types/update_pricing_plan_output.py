@@ -28,19 +28,6 @@ class UpdatePricingPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePricingPlanOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["Size"] = value.get("size", 0)
-    out["LastModifiedTime"] = value.get("last_modified_time", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePricingPlanOutput:
     out: UpdatePricingPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

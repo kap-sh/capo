@@ -29,29 +29,6 @@ class GetSubscriptionDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSubscriptionDefinitionResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_timestamp" in value:
-        out["CreationTimestamp"] = value["creation_timestamp"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "last_updated_timestamp" in value:
-        out["LastUpdatedTimestamp"] = value["last_updated_timestamp"]
-    if "latest_version" in value:
-        out["LatestVersion"] = value["latest_version"]
-    if "latest_version_arn" in value:
-        out["LatestVersionArn"] = value["latest_version_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "tags" in value:
-        import capo_greengrass.types.tags
-
-        out["tags"] = capo_greengrass.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSubscriptionDefinitionResponse:
     out: GetSubscriptionDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

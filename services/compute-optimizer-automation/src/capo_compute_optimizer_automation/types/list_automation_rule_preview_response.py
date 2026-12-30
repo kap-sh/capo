@@ -21,21 +21,6 @@ class ListAutomationRulePreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutomationRulePreviewResponse) -> dict:
-    out: dict = {}
-    if "preview_results" in value:
-        import capo_compute_optimizer_automation.types.preview_results
-
-        out["previewResults"] = (
-            capo_compute_optimizer_automation.types.preview_results.serialize_aws_json_1_0(
-                value["preview_results"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulePreviewResponse:
     out: ListAutomationRulePreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("previewResults") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulePreviewResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAutomationRulePreviewResponse) -> dict:
-    out: dict = {}
-    if "preview_results" in value:
-        import capo_compute_optimizer_automation.types.preview_results
-
-        out["previewResults"] = (
-            capo_compute_optimizer_automation.types.preview_results.serialize_cbor(
-                value["preview_results"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAutomationRulePreviewResponse:
     out: ListAutomationRulePreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("previewResults") is not None:

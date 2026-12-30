@@ -17,13 +17,6 @@ class InvalidEC2TagCombinationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidEC2TagCombinationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidEC2TagCombinationException_:
     out: InvalidEC2TagCombinationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -32,13 +25,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidEC2TagCombinationException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidEC2TagCombinationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidEC2TagCombinationException_:
     out: InvalidEC2TagCombinationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -26,12 +26,3 @@ def serialize_aws_json_1_0(value: ListVpcIngressConnectionsFilter) -> dict:
     if "vpc_endpoint_id" in value:
         out["VpcEndpointId"] = value["vpc_endpoint_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListVpcIngressConnectionsFilter:
-    out: ListVpcIngressConnectionsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceArn") is not None:
-        out["service_arn"] = data["ServiceArn"]
-    if data.get("VpcEndpointId") is not None:
-        out["vpc_endpoint_id"] = data["VpcEndpointId"]
-    return out

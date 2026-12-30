@@ -20,16 +20,3 @@ class GetSamplingOperationResultInput(TypedDict, closed=True):
 def serialize_json(value: GetSamplingOperationResultInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSamplingOperationResultInput:
-    out: GetSamplingOperationResultInput = {}  # type: ignore[typeddict-item]
-    if data.get("trainingSessionName") is not None:
-        out["training_session_name"] = data["trainingSessionName"]
-    else:
-        out["training_session_name"] = ""
-    if data.get("operationId") is not None:
-        out["operation_id"] = data["operationId"]
-    else:
-        out["operation_id"] = ""
-    return out

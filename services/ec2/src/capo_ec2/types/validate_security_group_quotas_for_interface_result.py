@@ -16,16 +16,6 @@ class ValidateSecurityGroupQuotasForInterfaceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ValidateSecurityGroupQuotasForInterfaceResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "valid" in value:
-        pairs.append((f"{key_prefix}Valid", "true" if value["valid"] else "false"))
-
-
 def deserialize_ec2_query(el: Element) -> ValidateSecurityGroupQuotasForInterfaceResult:
     out: ValidateSecurityGroupQuotasForInterfaceResult = {}  # type: ignore[typeddict-item]
     child_valid = el.find("valid")

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteRetentionPolicyRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRetentionPolicyRequest:
-    out: DeleteRetentionPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    else:
-        out["log_group_name"] = ""
-    return out

@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: UpdateCostAllocationTagsStatusRequest) -> dict
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCostAllocationTagsStatusRequest:
-    out: UpdateCostAllocationTagsStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CostAllocationTagsStatus") is not None:
-        import capo_cost_explorer.types.cost_allocation_tag_status_list
-
-        out["cost_allocation_tags_status"] = (
-            capo_cost_explorer.types.cost_allocation_tag_status_list.deserialize_aws_json_1_1(
-                data["CostAllocationTagsStatus"]
-            )
-        )
-    else:
-        out["cost_allocation_tags_status"] = []
-    return out

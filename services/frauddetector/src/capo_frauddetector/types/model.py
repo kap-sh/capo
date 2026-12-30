@@ -31,31 +31,6 @@ class Model(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Model) -> dict:
-    out: dict = {}
-    if "model_id" in value:
-        out["modelId"] = value["model_id"]
-    if "model_type" in value:
-        import capo_frauddetector.types.model_type_enum
-
-        out["modelType"] = (
-            capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
-                value["model_type"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "event_type_name" in value:
-        out["eventTypeName"] = value["event_type_name"]
-    if "created_time" in value:
-        out["createdTime"] = value["created_time"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Model:
     out: Model = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:

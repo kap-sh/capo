@@ -14,13 +14,6 @@ class TrafficDistributionGroupUserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficDistributionGroupUserSummary) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrafficDistributionGroupUserSummary:
     out: TrafficDistributionGroupUserSummary = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:

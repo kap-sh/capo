@@ -16,19 +16,6 @@ class ListVoiceConnectorTerminationCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVoiceConnectorTerminationCredentialsResponse) -> dict:
-    out: dict = {}
-    if "usernames" in value:
-        import capo_chime_sdk_voice.types.sensitive_string_list
-
-        out["Usernames"] = (
-            capo_chime_sdk_voice.types.sensitive_string_list.serialize_json(
-                value["usernames"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListVoiceConnectorTerminationCredentialsResponse:
     out: ListVoiceConnectorTerminationCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Usernames") is not None:

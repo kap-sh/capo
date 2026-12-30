@@ -19,21 +19,6 @@ class ListNotifyCountriesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListNotifyCountriesResult) -> dict:
-    out: dict = {}
-    if "notify_countries" in value:
-        import capo_pinpoint_sms_voice_v2.types.notify_country_information_list
-
-        out["NotifyCountries"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_country_information_list.serialize_aws_json_1_0(
-                value["notify_countries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListNotifyCountriesResult:
     out: ListNotifyCountriesResult = {}  # type: ignore[typeddict-item]
     if data.get("NotifyCountries") is not None:

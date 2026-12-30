@@ -22,17 +22,6 @@ def serialize_json(value: GetMapStyleDescriptorRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetMapStyleDescriptorRequest:
-    out: GetMapStyleDescriptorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MapName") is not None:
-        out["map_name"] = data["MapName"]
-    else:
-        out["map_name"] = ""
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: GetMapStyleDescriptorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:

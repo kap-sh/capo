@@ -4,8 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-from capo_iam.errors import DeserializationError, SerializationError
+from capo_iam.errors import SerializationError
 from capo_iam.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -62,28 +61,3 @@ def serialize_query(
         )
     else:
         raise SerializationError("PolicyIdentifier: no variant present")
-
-
-def deserialize_query(el: Element) -> PolicyIdentifier:
-    for child in el:
-        if child.tag == "PolicyType":
-            import capo_iam.types.policy_identifier_policy_type
-
-            return {
-                "PolicyType": capo_iam.types.policy_identifier_policy_type.deserialize_query(
-                    child
-                )
-            }
-        elif child.tag == "PolicyArn":
-            return {"PolicyArn": str(child.text or "")}
-        elif child.tag == "InlinePolicyIdentifier":
-            import capo_iam.types.inline_policy_identifier_type
-
-            return {
-                "InlinePolicyIdentifier": capo_iam.types.inline_policy_identifier_type.deserialize_query(
-                    child
-                )
-            }
-        else:
-            return {"$unknown": {"name": child.tag}}
-    raise DeserializationError("PolicyIdentifier: no recognized variant element")

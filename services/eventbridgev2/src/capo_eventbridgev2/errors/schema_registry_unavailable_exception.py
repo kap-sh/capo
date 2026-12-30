@@ -11,13 +11,6 @@ class SchemaRegistryUnavailableException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SchemaRegistryUnavailableException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SchemaRegistryUnavailableException_:
     out: SchemaRegistryUnavailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

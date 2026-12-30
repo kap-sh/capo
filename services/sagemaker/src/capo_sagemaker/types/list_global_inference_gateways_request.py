@@ -41,20 +41,3 @@ def serialize_aws_json_1_1(value: ListGlobalInferenceGatewaysRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListGlobalInferenceGatewaysRequest:
-    out: ListGlobalInferenceGatewaysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_sagemaker.types.global_inference_gateway_filters
-
-        out["filters"] = (
-            capo_sagemaker.types.global_inference_gateway_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

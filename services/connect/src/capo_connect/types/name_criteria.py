@@ -32,33 +32,6 @@ def serialize_json(value: NameCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NameCriteria:
-    out: NameCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("SearchText") is not None:
-        import capo_connect.types.search_text_list
-
-        out["search_text"] = capo_connect.types.search_text_list.deserialize_json(
-            data["SearchText"]
-        )
-    else:
-        out["search_text"] = []
-    if data.get("MatchType") is not None:
-        import capo_connect.types.search_contacts_match_type
-
-        out["match_type"] = (
-            capo_connect.types.search_contacts_match_type.deserialize_json(
-                data["MatchType"]
-            )
-        )
-    else:
-        import typing
-
-        out["match_type"] = typing.cast(
-            "capo_connect.types.search_contacts_match_type.SearchContactsMatchType", ""
-        )
-    return out
-
-
 def redact_sensitive(value: NameCriteria) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_text" in value:

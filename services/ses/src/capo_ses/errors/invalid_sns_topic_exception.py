@@ -20,16 +20,6 @@ class InvalidSnsTopicException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InvalidSnsTopicException_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "topic" in value:
-        pairs.append((f"{key_prefix}Topic", str(value["topic"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> InvalidSnsTopicException_:
     out: InvalidSnsTopicException_ = {}  # type: ignore[typeddict-item]
     child_topic = el.find("Topic")

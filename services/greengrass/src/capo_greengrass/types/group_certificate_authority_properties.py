@@ -20,15 +20,6 @@ class GroupCertificateAuthorityProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupCertificateAuthorityProperties) -> dict:
-    out: dict = {}
-    if "group_certificate_authority_arn" in value:
-        out["GroupCertificateAuthorityArn"] = value["group_certificate_authority_arn"]
-    if "group_certificate_authority_id" in value:
-        out["GroupCertificateAuthorityId"] = value["group_certificate_authority_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupCertificateAuthorityProperties:
     out: GroupCertificateAuthorityProperties = {}  # type: ignore[typeddict-item]
     if data.get("GroupCertificateAuthorityArn") is not None:

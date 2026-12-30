@@ -34,42 +34,6 @@ class ValidationExecutedProof(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationExecutedProof) -> dict:
-    out: dict = {}
-    import capo_continuum.types.validation_proof_code
-
-    out["code"] = capo_continuum.types.validation_proof_code.serialize_json(
-        value["code"]
-    )
-    if "output" in value:
-        import capo_continuum.types.validation_proof_output
-
-        out["output"] = capo_continuum.types.validation_proof_output.serialize_json(
-            value["output"]
-        )
-    if "observed_effect" in value:
-        import capo_continuum.types.exploit_effect
-
-        out["observedEffect"] = capo_continuum.types.exploit_effect.serialize_json(
-            value["observed_effect"]
-        )
-    if "setting" in value:
-        import capo_continuum.types.validation_proof_setting
-
-        out["setting"] = capo_continuum.types.validation_proof_setting.serialize_json(
-            value["setting"]
-        )
-    if "result_materials" in value:
-        import capo_continuum.types.validation_proof_result_materials
-
-        out["resultMaterials"] = (
-            capo_continuum.types.validation_proof_result_materials.serialize_json(
-                value["result_materials"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationExecutedProof:
     out: ValidationExecutedProof = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

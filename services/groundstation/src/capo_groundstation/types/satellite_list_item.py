@@ -30,32 +30,6 @@ class SatelliteListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SatelliteListItem) -> dict:
-    out: dict = {}
-    if "satellite_id" in value:
-        out["satelliteId"] = value["satellite_id"]
-    if "satellite_arn" in value:
-        out["satelliteArn"] = value["satellite_arn"]
-    out["noradSatelliteID"] = value.get("norad_satellite_id", 0)
-    if "ground_stations" in value:
-        import capo_groundstation.types.ground_station_id_list
-
-        out["groundStations"] = (
-            capo_groundstation.types.ground_station_id_list.serialize_json(
-                value["ground_stations"]
-            )
-        )
-    if "current_ephemeris" in value:
-        import capo_groundstation.types.ephemeris_meta_data
-
-        out["currentEphemeris"] = (
-            capo_groundstation.types.ephemeris_meta_data.serialize_json(
-                value["current_ephemeris"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SatelliteListItem:
     out: SatelliteListItem = {}  # type: ignore[typeddict-item]
     if data.get("satelliteId") is not None:

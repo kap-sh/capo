@@ -35,18 +35,3 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationID") is not None:
-        out["application_id"] = data["applicationID"]
-    else:
-        out["application_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

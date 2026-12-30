@@ -26,18 +26,3 @@ def serialize_json(value: RevokeSignatureRequest) -> dict:
         out["jobOwner"] = value["job_owner"]
     out["reason"] = value["reason"]
     return out
-
-
-def deserialize_json(data: dict) -> RevokeSignatureRequest:
-    out: RevokeSignatureRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("jobOwner") is not None:
-        out["job_owner"] = data["jobOwner"]
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    else:
-        out["reason"] = ""
-    return out

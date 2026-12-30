@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: CertificateFilterStatementList) -> list:
             capo_acm.types.certificate_filter_statement.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CertificateFilterStatementList:
-    import capo_acm.types.certificate_filter_statement
-
-    out: CertificateFilterStatementList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_acm.types.certificate_filter_statement.deserialize_aws_json_1_1(item)
-        )
-    return out

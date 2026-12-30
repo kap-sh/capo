@@ -18,12 +18,3 @@ def serialize_json(value: Contact) -> dict:
     out: dict = {}
     out["contactArn"] = value["contact_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> Contact:
-    out: Contact = {}  # type: ignore[typeddict-item]
-    if data.get("contactArn") is not None:
-        out["contact_arn"] = data["contactArn"]
-    else:
-        out["contact_arn"] = ""
-    return out

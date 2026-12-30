@@ -17,19 +17,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Resource) -> dict:
-    out: dict = {}
-    if "details" in value:
-        import capo_ecr_public.types.resource_details
-
-        out["details"] = capo_ecr_public.types.resource_details.serialize_aws_json_1_1(
-            value["details"]
-        )
-    if "type" in value:
-        out["type"] = value["type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("details") is not None:

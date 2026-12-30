@@ -19,14 +19,6 @@ class ActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionDefinition) -> dict:
-    out: dict = {}
-    out["actionDefinitionId"] = value["action_definition_id"]
-    out["actionName"] = value["action_name"]
-    out["actionType"] = value["action_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActionDefinition:
     out: ActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("actionDefinitionId") is not None:

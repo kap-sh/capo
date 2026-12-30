@@ -19,15 +19,6 @@ class UpdateHybridADResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateHybridADResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "assessment_id" in value:
-        out["AssessmentId"] = value["assessment_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateHybridADResult:
     out: UpdateHybridADResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateHybridADResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateHybridADResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "assessment_id" in value:
-        out["AssessmentId"] = value["assessment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateHybridADResult:
     out: UpdateHybridADResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

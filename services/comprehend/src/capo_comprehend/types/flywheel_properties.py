@@ -54,63 +54,6 @@ class FlywheelProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlywheelProperties) -> dict:
-    out: dict = {}
-    if "flywheel_arn" in value:
-        out["FlywheelArn"] = value["flywheel_arn"]
-    if "active_model_arn" in value:
-        out["ActiveModelArn"] = value["active_model_arn"]
-    if "data_access_role_arn" in value:
-        out["DataAccessRoleArn"] = value["data_access_role_arn"]
-    if "task_config" in value:
-        import capo_comprehend.types.task_config
-
-        out["TaskConfig"] = capo_comprehend.types.task_config.serialize_aws_json_1_1(
-            value["task_config"]
-        )
-    if "data_lake_s3_uri" in value:
-        out["DataLakeS3Uri"] = value["data_lake_s3_uri"]
-    if "data_security_config" in value:
-        import capo_comprehend.types.data_security_config
-
-        out["DataSecurityConfig"] = (
-            capo_comprehend.types.data_security_config.serialize_aws_json_1_1(
-                value["data_security_config"]
-            )
-        )
-    if "status" in value:
-        import capo_comprehend.types.flywheel_status
-
-        out["Status"] = capo_comprehend.types.flywheel_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "model_type" in value:
-        import capo_comprehend.types.model_type
-
-        out["ModelType"] = capo_comprehend.types.model_type.serialize_aws_json_1_1(
-            value["model_type"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["CreationTime"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "latest_flywheel_iteration" in value:
-        out["LatestFlywheelIteration"] = value["latest_flywheel_iteration"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlywheelProperties:
     out: FlywheelProperties = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:
@@ -169,61 +112,6 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FlywheelProperties) -> dict:
-    out: dict = {}
-    if "flywheel_arn" in value:
-        out["FlywheelArn"] = value["flywheel_arn"]
-    if "active_model_arn" in value:
-        out["ActiveModelArn"] = value["active_model_arn"]
-    if "data_access_role_arn" in value:
-        out["DataAccessRoleArn"] = value["data_access_role_arn"]
-    if "task_config" in value:
-        import capo_comprehend.types.task_config
-
-        out["TaskConfig"] = capo_comprehend.types.task_config.serialize_cbor(
-            value["task_config"]
-        )
-    if "data_lake_s3_uri" in value:
-        out["DataLakeS3Uri"] = value["data_lake_s3_uri"]
-    if "data_security_config" in value:
-        import capo_comprehend.types.data_security_config
-
-        out["DataSecurityConfig"] = (
-            capo_comprehend.types.data_security_config.serialize_cbor(
-                value["data_security_config"]
-            )
-        )
-    if "status" in value:
-        import capo_comprehend.types.flywheel_status
-
-        out["Status"] = capo_comprehend.types.flywheel_status.serialize_cbor(
-            value["status"]
-        )
-    if "model_type" in value:
-        import capo_comprehend.types.model_type
-
-        out["ModelType"] = capo_comprehend.types.model_type.serialize_cbor(
-            value["model_type"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["CreationTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["LastModifiedTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["last_modified_time"]
-        )
-    if "latest_flywheel_iteration" in value:
-        out["LatestFlywheelIteration"] = value["latest_flywheel_iteration"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FlywheelProperties:
     out: FlywheelProperties = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:

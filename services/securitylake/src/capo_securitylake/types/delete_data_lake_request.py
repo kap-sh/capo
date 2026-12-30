@@ -22,16 +22,3 @@ def serialize_json(value: DeleteDataLakeRequest) -> dict:
         value["regions"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDataLakeRequest:
-    out: DeleteDataLakeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("regions") is not None:
-        import capo_securitylake.types.region_list
-
-        out["regions"] = capo_securitylake.types.region_list.deserialize_json(
-            data["regions"]
-        )
-    else:
-        out["regions"] = []
-    return out

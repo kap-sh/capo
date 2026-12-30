@@ -32,37 +32,6 @@ class StopReplicationBackfillResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopReplicationBackfillResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "replication_backfill_id" in value:
-        out["replicationBackfillId"] = value["replication_backfill_id"]
-    if "destination" in value:
-        import capo_ecr.types.replication_destination
-
-        out["destination"] = (
-            capo_ecr.types.replication_destination.serialize_aws_json_1_1(
-                value["destination"]
-            )
-        )
-    if "status" in value:
-        import capo_ecr.types.replication_backfill_status
-
-        out["status"] = (
-            capo_ecr.types.replication_backfill_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "started_at" in value:
-        import capo_ecr.types.date
-
-        out["startedAt"] = capo_ecr.types.date.serialize_aws_json_1_1(
-            value["started_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopReplicationBackfillResponse:
     out: StopReplicationBackfillResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

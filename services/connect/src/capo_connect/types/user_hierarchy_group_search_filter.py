@@ -27,16 +27,3 @@ def serialize_json(value: UserHierarchyGroupSearchFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UserHierarchyGroupSearchFilter:
-    out: UserHierarchyGroupSearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeFilter") is not None:
-        import capo_connect.types.control_plane_attribute_filter
-
-        out["attribute_filter"] = (
-            capo_connect.types.control_plane_attribute_filter.deserialize_json(
-                data["AttributeFilter"]
-            )
-        )
-    return out

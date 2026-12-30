@@ -45,37 +45,6 @@ class GetRunCacheResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRunCacheResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "cache_behavior" in value:
-        out["cacheBehavior"] = value["cache_behavior"]
-    if "cache_bucket_owner_id" in value:
-        out["cacheBucketOwnerId"] = value["cache_bucket_owner_id"]
-    if "cache_s3_uri" in value:
-        out["cacheS3Uri"] = value["cache_s3_uri"]
-    if "creation_time" in value:
-        import capo_omics.types.run_cache_timestamp
-
-        out["creationTime"] = capo_omics.types.run_cache_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetRunCacheResponse:
     out: GetRunCacheResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

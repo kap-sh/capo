@@ -19,17 +19,6 @@ class BrokerSoftwareInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerSoftwareInfo) -> dict:
-    out: dict = {}
-    if "configuration_arn" in value:
-        out["configurationArn"] = value["configuration_arn"]
-    if "configuration_revision" in value:
-        out["configurationRevision"] = value["configuration_revision"]
-    if "kafka_version" in value:
-        out["kafkaVersion"] = value["kafka_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> BrokerSoftwareInfo:
     out: BrokerSoftwareInfo = {}  # type: ignore[typeddict-item]
     if data.get("configurationArn") is not None:

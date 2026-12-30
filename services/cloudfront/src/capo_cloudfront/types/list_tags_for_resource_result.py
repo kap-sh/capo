@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -17,13 +17,6 @@ class ListTagsForResourceResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListTagsForResourceResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_cloudfront.types.tags
-
-    capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
-
-
 def deserialize_xml(el: Element) -> ListTagsForResourceResult:
     out: ListTagsForResourceResult = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")

@@ -16,20 +16,6 @@ class ReplicationStatusType(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicationStatusType) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography.types.key_replication_state
-
-    out["Status"] = (
-        capo_payment_cryptography.types.key_replication_state.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReplicationStatusType:
     out: ReplicationStatusType = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

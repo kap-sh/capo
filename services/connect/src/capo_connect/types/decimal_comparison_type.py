@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#DecimalComparisonType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DecimalComparisonType: TypeAlias = Literal[
     "GREATER_OR_EQUAL",
@@ -16,7 +16,3 @@ DecimalComparisonType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DecimalComparisonType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DecimalComparisonType:
-    return cast(DecimalComparisonType, data)

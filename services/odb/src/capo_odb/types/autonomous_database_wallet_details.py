@@ -25,33 +25,6 @@ class AutonomousDatabaseWalletDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutonomousDatabaseWalletDetails) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_odb.types.autonomous_database_wallet_status
-
-        out["status"] = (
-            capo_odb.types.autonomous_database_wallet_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "time_rotated" in value:
-        import capo_odb._protocol.serialize
-
-        out["timeRotated"] = capo_odb._protocol.serialize.fmt_date_time(
-            value["time_rotated"]
-        )
-    if "password_source_summary" in value:
-        import capo_odb.types.wallet_password_source_summary
-
-        out["passwordSourceSummary"] = (
-            capo_odb.types.wallet_password_source_summary.serialize_aws_json_1_0(
-                value["password_source_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseWalletDetails:
     out: AutonomousDatabaseWalletDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

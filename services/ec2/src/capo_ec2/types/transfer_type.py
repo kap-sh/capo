@@ -11,18 +11,8 @@ TransferType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: TransferType) -> str:
-    return value
-
-
 def from_ec2_query_text(text: str) -> TransferType:
     return cast(TransferType, text)
-
-
-def serialize_ec2_query(
-    value: TransferType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
 
 
 def deserialize_ec2_query(el: Element) -> TransferType:

@@ -31,26 +31,3 @@ def serialize_json(value: UpdateZonalAutoshiftConfigurationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateZonalAutoshiftConfigurationRequest:
-    out: UpdateZonalAutoshiftConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceIdentifier") is not None:
-        out["resource_identifier"] = data["resourceIdentifier"]
-    else:
-        out["resource_identifier"] = ""
-    if data.get("zonalAutoshiftStatus") is not None:
-        import capo_arc_zonal_shift.types.zonal_autoshift_status
-
-        out["zonal_autoshift_status"] = (
-            capo_arc_zonal_shift.types.zonal_autoshift_status.deserialize_json(
-                data["zonalAutoshiftStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["zonal_autoshift_status"] = typing.cast(
-            "capo_arc_zonal_shift.types.zonal_autoshift_status.ZonalAutoshiftStatus", ""
-        )
-    return out

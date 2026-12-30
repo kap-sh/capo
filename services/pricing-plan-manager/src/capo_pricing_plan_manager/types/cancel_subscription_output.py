@@ -18,16 +18,6 @@ class CancelSubscriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSubscriptionOutput) -> dict:
-    out: dict = {}
-    import capo_pricing_plan_manager.types.subscription
-
-    out["subscription"] = capo_pricing_plan_manager.types.subscription.serialize_json(
-        value["subscription"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelSubscriptionOutput:
     out: CancelSubscriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("subscription") is not None:

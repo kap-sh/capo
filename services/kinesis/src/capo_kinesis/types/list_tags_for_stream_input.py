@@ -41,18 +41,3 @@ def serialize_aws_json_1_1(value: ListTagsForStreamInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForStreamInput:
-    out: ListTagsForStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("ExclusiveStartTagKey") is not None:
-        out["exclusive_start_tag_key"] = data["ExclusiveStartTagKey"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: StopEngagementRequest) -> dict:
     if "reason" in value:
         out["Reason"] = value["reason"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopEngagementRequest:
-    out: StopEngagementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EngagementId") is not None:
-        out["engagement_id"] = data["EngagementId"]
-    else:
-        out["engagement_id"] = ""
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    return out

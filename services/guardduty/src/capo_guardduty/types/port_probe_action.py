@@ -19,21 +19,6 @@ class PortProbeAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortProbeAction) -> dict:
-    out: dict = {}
-    if "blocked" in value:
-        out["blocked"] = value["blocked"]
-    if "port_probe_details" in value:
-        import capo_guardduty.types.port_probe_details
-
-        out["portProbeDetails"] = (
-            capo_guardduty.types.port_probe_details.serialize_json(
-                value["port_probe_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PortProbeAction:
     out: PortProbeAction = {}  # type: ignore[typeddict-item]
     if data.get("blocked") is not None:

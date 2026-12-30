@@ -30,18 +30,3 @@ def serialize_json(value: CreateChallengeRequest) -> dict:
 
         out["Tags"] = capo_pca_connector_scep.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateChallengeRequest:
-    out: CreateChallengeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorArn") is not None:
-        out["connector_arn"] = data["ConnectorArn"]
-    else:
-        out["connector_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_pca_connector_scep.types.tags
-
-        out["tags"] = capo_pca_connector_scep.types.tags.deserialize_json(data["Tags"])
-    return out

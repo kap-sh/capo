@@ -26,18 +26,3 @@ def serialize_json(
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreatePolicyInformationProviderConfigurations:
-    out: CreatePolicyInformationProviderConfigurations = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_bedrock_agentcore_control.types.create_policy_information_provider_configuration
-
-        out[key] = (
-            capo_bedrock_agentcore_control.types.create_policy_information_provider_configuration.deserialize_json(
-                value
-            )
-        )
-    return out

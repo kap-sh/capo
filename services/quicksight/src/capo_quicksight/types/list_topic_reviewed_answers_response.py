@@ -28,23 +28,6 @@ class ListTopicReviewedAnswersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTopicReviewedAnswersResponse) -> dict:
-    out: dict = {}
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "topic_arn" in value:
-        out["TopicArn"] = value["topic_arn"]
-    if "answers" in value:
-        import capo_quicksight.types.topic_reviewed_answers
-
-        out["Answers"] = capo_quicksight.types.topic_reviewed_answers.serialize_json(
-            value["answers"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTopicReviewedAnswersResponse:
     out: ListTopicReviewedAnswersResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:

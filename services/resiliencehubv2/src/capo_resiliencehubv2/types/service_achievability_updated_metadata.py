@@ -17,23 +17,6 @@ class ServiceAchievabilityUpdatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceAchievabilityUpdatedMetadata) -> dict:
-    out: dict = {}
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "availability_slo" in value:
-        out["availabilitySlo"] = value["availability_slo"]
-    if "multi_az_rto_rpo" in value:
-        out["multiAzRtoRpo"] = value["multi_az_rto_rpo"]
-    if "multi_region_rto_rpo" in value:
-        out["multiRegionRtoRpo"] = value["multi_region_rto_rpo"]
-    if "data_recovery_time_between_backups" in value:
-        out["dataRecoveryTimeBetweenBackups"] = value[
-            "data_recovery_time_between_backups"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceAchievabilityUpdatedMetadata:
     out: ServiceAchievabilityUpdatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:

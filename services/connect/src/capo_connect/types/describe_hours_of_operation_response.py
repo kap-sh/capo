@@ -16,17 +16,6 @@ class DescribeHoursOfOperationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeHoursOfOperationResponse) -> dict:
-    out: dict = {}
-    if "hours_of_operation" in value:
-        import capo_connect.types.hours_of_operation
-
-        out["HoursOfOperation"] = capo_connect.types.hours_of_operation.serialize_json(
-            value["hours_of_operation"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeHoursOfOperationResponse:
     out: DescribeHoursOfOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperation") is not None:

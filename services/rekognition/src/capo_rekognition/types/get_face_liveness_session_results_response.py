@@ -35,63 +35,6 @@ class GetFaceLivenessSessionResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFaceLivenessSessionResultsResponse) -> dict:
-    out: dict = {}
-    out["SessionId"] = value["session_id"]
-    import capo_rekognition.types.liveness_session_status
-
-    out["Status"] = (
-        capo_rekognition.types.liveness_session_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "reference_image" in value:
-        import capo_rekognition.types.audit_image
-
-        out["ReferenceImage"] = (
-            capo_rekognition.types.audit_image.serialize_aws_json_1_1(
-                value["reference_image"]
-            )
-        )
-    if "audit_images" in value:
-        import capo_rekognition.types.audit_images
-
-        out["AuditImages"] = capo_rekognition.types.audit_images.serialize_aws_json_1_1(
-            value["audit_images"]
-        )
-    if "challenge" in value:
-        import capo_rekognition.types.challenge
-
-        out["Challenge"] = capo_rekognition.types.challenge.serialize_aws_json_1_1(
-            value["challenge"]
-        )
-    if "feedback" in value:
-        import capo_rekognition.types.feedback_list
-
-        out["Feedback"] = capo_rekognition.types.feedback_list.serialize_aws_json_1_1(
-            value["feedback"]
-        )
-    if "metadata" in value:
-        import capo_rekognition.types.session_metadata
-
-        out["Metadata"] = (
-            capo_rekognition.types.session_metadata.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetFaceLivenessSessionResultsResponse:
     out: GetFaceLivenessSessionResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

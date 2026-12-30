@@ -12,9 +12,5 @@ DefenseTactic: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefenseTactic) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DefenseTactic:
     return cast(DefenseTactic, data)

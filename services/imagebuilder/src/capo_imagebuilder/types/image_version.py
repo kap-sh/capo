@@ -41,45 +41,6 @@ class ImageVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageVersion) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_imagebuilder.types.image_type
-
-        out["type"] = capo_imagebuilder.types.image_type.serialize_json(value["type"])
-    if "version" in value:
-        out["version"] = value["version"]
-    if "platform" in value:
-        import capo_imagebuilder.types.platform
-
-        out["platform"] = capo_imagebuilder.types.platform.serialize_json(
-            value["platform"]
-        )
-    if "os_version" in value:
-        out["osVersion"] = value["os_version"]
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "date_created" in value:
-        out["dateCreated"] = value["date_created"]
-    if "build_type" in value:
-        import capo_imagebuilder.types.build_type
-
-        out["buildType"] = capo_imagebuilder.types.build_type.serialize_json(
-            value["build_type"]
-        )
-    if "image_source" in value:
-        import capo_imagebuilder.types.image_source
-
-        out["imageSource"] = capo_imagebuilder.types.image_source.serialize_json(
-            value["image_source"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImageVersion:
     out: ImageVersion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

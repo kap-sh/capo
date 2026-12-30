@@ -29,22 +29,3 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
 
         out["tags"] = capo_account_access.types.tags_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identitySource") is not None:
-        import capo_account_access.types.identity_source
-
-        out["identity_source"] = (
-            capo_account_access.types.identity_source.deserialize_json(
-                data["identitySource"]
-            )
-        )
-    else:
-        out["identity_source"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_account_access.types.tags_map
-
-        out["tags"] = capo_account_access.types.tags_map.deserialize_json(data["tags"])
-    return out

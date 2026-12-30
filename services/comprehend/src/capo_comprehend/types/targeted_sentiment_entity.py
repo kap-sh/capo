@@ -19,25 +19,6 @@ class TargetedSentimentEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetedSentimentEntity) -> dict:
-    out: dict = {}
-    if "descriptive_mention_index" in value:
-        import capo_comprehend.types.list_of_descriptive_mention_indices
-
-        out["DescriptiveMentionIndex"] = (
-            capo_comprehend.types.list_of_descriptive_mention_indices.serialize_aws_json_1_1(
-                value["descriptive_mention_index"]
-            )
-        )
-    if "mentions" in value:
-        import capo_comprehend.types.list_of_mentions
-
-        out["Mentions"] = capo_comprehend.types.list_of_mentions.serialize_aws_json_1_1(
-            value["mentions"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentEntity:
     out: TargetedSentimentEntity = {}  # type: ignore[typeddict-item]
     if data.get("DescriptiveMentionIndex") is not None:
@@ -60,25 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetedSentimentEntity) -> dict:
-    out: dict = {}
-    if "descriptive_mention_index" in value:
-        import capo_comprehend.types.list_of_descriptive_mention_indices
-
-        out["DescriptiveMentionIndex"] = (
-            capo_comprehend.types.list_of_descriptive_mention_indices.serialize_cbor(
-                value["descriptive_mention_index"]
-            )
-        )
-    if "mentions" in value:
-        import capo_comprehend.types.list_of_mentions
-
-        out["Mentions"] = capo_comprehend.types.list_of_mentions.serialize_cbor(
-            value["mentions"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TargetedSentimentEntity:
     out: TargetedSentimentEntity = {}  # type: ignore[typeddict-item]
     if data.get("DescriptiveMentionIndex") is not None:

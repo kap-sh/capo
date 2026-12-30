@@ -18,14 +18,3 @@ def serialize_json(value: EksContainerOverrideList) -> list:
     for item in value:
         out.append(capo_batch.types.eks_container_override.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EksContainerOverrideList:
-    import capo_batch.types.eks_container_override
-
-    out: EksContainerOverrideList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_batch.types.eks_container_override.deserialize_json(item))
-    return out

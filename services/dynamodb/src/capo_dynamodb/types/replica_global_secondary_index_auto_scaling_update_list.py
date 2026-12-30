@@ -24,20 +24,3 @@ def serialize_aws_json_1_0(
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: list,
-) -> ReplicaGlobalSecondaryIndexAutoScalingUpdateList:
-    import capo_dynamodb.types.replica_global_secondary_index_auto_scaling_update
-
-    out: ReplicaGlobalSecondaryIndexAutoScalingUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_dynamodb.types.replica_global_secondary_index_auto_scaling_update.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

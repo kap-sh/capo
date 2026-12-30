@@ -19,21 +19,6 @@ class QueueTransition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueTransition) -> dict:
-    out: dict = {}
-    if "destination_queue" in value:
-        out["destinationQueue"] = value["destination_queue"]
-    if "source_queue" in value:
-        out["sourceQueue"] = value["source_queue"]
-    if "timestamp" in value:
-        import capo_mediaconvert.types.__timestamp_unix
-
-        out["timestamp"] = capo_mediaconvert.types.__timestamp_unix.serialize_json(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueueTransition:
     out: QueueTransition = {}  # type: ignore[typeddict-item]
     if data.get("destinationQueue") is not None:

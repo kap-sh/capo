@@ -18,19 +18,6 @@ class GetMetricWidgetImageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMetricWidgetImageOutput) -> dict:
-    out: dict = {}
-    if "metric_widget_image" in value:
-        import capo_cloudwatch.types.metric_widget_image
-
-        out["MetricWidgetImage"] = (
-            capo_cloudwatch.types.metric_widget_image.serialize_aws_json_1_0(
-                value["metric_widget_image"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetMetricWidgetImageOutput:
     out: GetMetricWidgetImageOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricWidgetImage") is not None:
@@ -45,18 +32,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetMetricWidgetImageOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetMetricWidgetImageOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric_widget_image" in value:
-        import capo_cloudwatch.types.metric_widget_image
-
-        capo_cloudwatch.types.metric_widget_image.serialize_query(
-            value["metric_widget_image"], pairs, f"{key_prefix}MetricWidgetImage"
-        )
-
-
 def deserialize_query(el: Element) -> GetMetricWidgetImageOutput:
     out: GetMetricWidgetImageOutput = {}  # type: ignore[typeddict-item]
     child_metric_widget_image = el.find("MetricWidgetImage")
@@ -72,19 +47,6 @@ def deserialize_query(el: Element) -> GetMetricWidgetImageOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetMetricWidgetImageOutput) -> dict:
-    out: dict = {}
-    if "metric_widget_image" in value:
-        import capo_cloudwatch.types.metric_widget_image
-
-        out["MetricWidgetImage"] = (
-            capo_cloudwatch.types.metric_widget_image.serialize_cbor(
-                value["metric_widget_image"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetMetricWidgetImageOutput:
     out: GetMetricWidgetImageOutput = {}  # type: ignore[typeddict-item]
     if data.get("MetricWidgetImage") is not None:

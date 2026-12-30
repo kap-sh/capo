@@ -21,27 +21,6 @@ class UserJourneyChanges(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserJourneyChanges) -> dict:
-    out: dict = {}
-    if "journey_description" in value:
-        import capo_resiliencehubv2.types.string_change
-
-        out["journeyDescription"] = (
-            capo_resiliencehubv2.types.string_change.serialize_json(
-                value["journey_description"]
-            )
-        )
-    if "associated_services" in value:
-        import capo_resiliencehubv2.types.service_reference_changes
-
-        out["associatedServices"] = (
-            capo_resiliencehubv2.types.service_reference_changes.serialize_json(
-                value["associated_services"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserJourneyChanges:
     out: UserJourneyChanges = {}  # type: ignore[typeddict-item]
     if data.get("journeyDescription") is not None:

@@ -39,43 +39,6 @@ class GetExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExportResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "resource_type" in value:
-        import capo_lex_model_building_service.types.resource_type
-
-        out["resourceType"] = (
-            capo_lex_model_building_service.types.resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "export_type" in value:
-        import capo_lex_model_building_service.types.export_type
-
-        out["exportType"] = (
-            capo_lex_model_building_service.types.export_type.serialize_json(
-                value["export_type"]
-            )
-        )
-    if "export_status" in value:
-        import capo_lex_model_building_service.types.export_status
-
-        out["exportStatus"] = (
-            capo_lex_model_building_service.types.export_status.serialize_json(
-                value["export_status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "url" in value:
-        out["url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetExportResponse:
     out: GetExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

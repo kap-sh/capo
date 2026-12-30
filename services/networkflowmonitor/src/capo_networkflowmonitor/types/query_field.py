@@ -11,13 +11,6 @@ class QueryField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryField) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryField:
     out: QueryField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

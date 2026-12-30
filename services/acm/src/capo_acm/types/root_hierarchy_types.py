@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: RootHierarchyTypes) -> list:
     for item in value:
         out.append(capo_acm.types.root_hierarchy_type.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> RootHierarchyTypes:
-    import capo_acm.types.root_hierarchy_type
-
-    out: RootHierarchyTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_acm.types.root_hierarchy_type.deserialize_aws_json_1_1(item))
-    return out

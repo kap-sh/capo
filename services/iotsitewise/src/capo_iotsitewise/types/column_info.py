@@ -17,17 +17,6 @@ class ColumnInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnInfo) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_iotsitewise.types.column_type
-
-        out["type"] = capo_iotsitewise.types.column_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> ColumnInfo:
     out: ColumnInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

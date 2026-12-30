@@ -20,25 +20,6 @@ class AwsSoftwareRevenue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsSoftwareRevenue) -> dict:
-    out: dict = {}
-    if "value" in value:
-        import capo_partnercentral_selling.types.monetary_value
-
-        out["Value"] = (
-            capo_partnercentral_selling.types.monetary_value.serialize_aws_json_1_0(
-                value["value"]
-            )
-        )
-    if "discount" in value:
-        out["Discount"] = value["discount"]
-    if "effective_date" in value:
-        out["EffectiveDate"] = value["effective_date"]
-    if "expiration_date" in value:
-        out["ExpirationDate"] = value["expiration_date"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsSoftwareRevenue:
     out: AwsSoftwareRevenue = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

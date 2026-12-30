@@ -20,23 +20,6 @@ class DocumentAcl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAcl) -> dict:
-    out: dict = {}
-    if "allowlist" in value:
-        import capo_qbusiness.types.document_acl_membership
-
-        out["allowlist"] = capo_qbusiness.types.document_acl_membership.serialize_json(
-            value["allowlist"]
-        )
-    if "deny_list" in value:
-        import capo_qbusiness.types.document_acl_membership
-
-        out["denyList"] = capo_qbusiness.types.document_acl_membership.serialize_json(
-            value["deny_list"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentAcl:
     out: DocumentAcl = {}  # type: ignore[typeddict-item]
     if data.get("allowlist") is not None:

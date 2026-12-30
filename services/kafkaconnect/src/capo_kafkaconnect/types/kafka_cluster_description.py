@@ -16,19 +16,6 @@ class KafkaClusterDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterDescription) -> dict:
-    out: dict = {}
-    if "apache_kafka_cluster" in value:
-        import capo_kafkaconnect.types.apache_kafka_cluster_description
-
-        out["apacheKafkaCluster"] = (
-            capo_kafkaconnect.types.apache_kafka_cluster_description.serialize_json(
-                value["apache_kafka_cluster"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KafkaClusterDescription:
     out: KafkaClusterDescription = {}  # type: ignore[typeddict-item]
     if data.get("apacheKafkaCluster") is not None:

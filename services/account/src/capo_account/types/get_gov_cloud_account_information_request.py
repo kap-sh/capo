@@ -19,10 +19,3 @@ def serialize_json(value: GetGovCloudAccountInformationRequest) -> dict:
     if "standard_account_id" in value:
         out["StandardAccountId"] = value["standard_account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetGovCloudAccountInformationRequest:
-    out: GetGovCloudAccountInformationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StandardAccountId") is not None:
-        out["standard_account_id"] = data["StandardAccountId"]
-    return out

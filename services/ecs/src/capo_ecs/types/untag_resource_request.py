@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: UntagResourceRequest) -> dict:
 
     out["tagKeys"] = capo_ecs.types.tag_keys.serialize_aws_json_1_1(value["tag_keys"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UntagResourceRequest:
-    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("tagKeys") is not None:
-        import capo_ecs.types.tag_keys
-
-        out["tag_keys"] = capo_ecs.types.tag_keys.deserialize_aws_json_1_1(
-            data["tagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out

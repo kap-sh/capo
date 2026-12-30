@@ -28,22 +28,3 @@ def serialize_json(value: ConversationLogsRequest) -> dict:
     )
     out["iamRoleArn"] = value["iam_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ConversationLogsRequest:
-    out: ConversationLogsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logSettings") is not None:
-        import capo_lex_model_building_service.types.log_settings_request_list
-
-        out["log_settings"] = (
-            capo_lex_model_building_service.types.log_settings_request_list.deserialize_json(
-                data["logSettings"]
-            )
-        )
-    else:
-        out["log_settings"] = []
-    if data.get("iamRoleArn") is not None:
-        out["iam_role_arn"] = data["iamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
-    return out

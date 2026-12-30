@@ -18,18 +18,6 @@ class GetSendStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetSendStatisticsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "send_data_points" in value:
-        import capo_ses.types.send_data_point_list
-
-        capo_ses.types.send_data_point_list.serialize_query(
-            value["send_data_points"], pairs, f"{key_prefix}SendDataPoints"
-        )
-
-
 def deserialize_query(el: Element) -> GetSendStatisticsResponse:
     out: GetSendStatisticsResponse = {}  # type: ignore[typeddict-item]
     child_send_data_points = el.find("SendDataPoints")

@@ -52,26 +52,3 @@ def serialize_aws_json_1_1(value: PutPermissionRequest) -> dict:
     if "policy" in value:
         out["Policy"] = value["policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutPermissionRequest:
-    out: PutPermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    if data.get("Action") is not None:
-        out["action"] = data["Action"]
-    if data.get("Principal") is not None:
-        out["principal"] = data["Principal"]
-    if data.get("StatementId") is not None:
-        out["statement_id"] = data["StatementId"]
-    if data.get("Condition") is not None:
-        import capo_cloudwatch_events.types.condition
-
-        out["condition"] = (
-            capo_cloudwatch_events.types.condition.deserialize_aws_json_1_1(
-                data["Condition"]
-            )
-        )
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    return out

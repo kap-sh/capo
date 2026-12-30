@@ -11,15 +11,6 @@ SubmissionRequirementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmissionRequirementList) -> list:
-    import capo_abuse_signal.types.submission_requirement
-
-    out: list = []
-    for item in value:
-        out.append(capo_abuse_signal.types.submission_requirement.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SubmissionRequirementList:
     import capo_abuse_signal.types.submission_requirement
 

@@ -41,25 +41,6 @@ def serialize_aws_json_1_0(value: CreateResourceInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateResourceInput:
-    out: CreateResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    else:
-        out["type_name"] = ""
-    if data.get("TypeVersionId") is not None:
-        out["type_version_id"] = data["TypeVersionId"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("DesiredState") is not None:
-        out["desired_state"] = data["DesiredState"]
-    else:
-        out["desired_state"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateResourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "desired_state" in value:

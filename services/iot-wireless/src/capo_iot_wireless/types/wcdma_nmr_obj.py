@@ -36,24 +36,3 @@ def serialize_json(value: WcdmaNmrObj) -> dict:
     if "path_loss" in value:
         out["PathLoss"] = value["path_loss"]
     return out
-
-
-def deserialize_json(data: dict) -> WcdmaNmrObj:
-    out: WcdmaNmrObj = {}  # type: ignore[typeddict-item]
-    if data.get("Uarfcndl") is not None:
-        out["uarfcndl"] = data["Uarfcndl"]
-    else:
-        out["uarfcndl"] = 0
-    if data.get("Psc") is not None:
-        out["psc"] = data["Psc"]
-    else:
-        out["psc"] = 0
-    if data.get("UtranCid") is not None:
-        out["utran_cid"] = data["UtranCid"]
-    else:
-        out["utran_cid"] = 0
-    if data.get("Rscp") is not None:
-        out["rscp"] = data["Rscp"]
-    if data.get("PathLoss") is not None:
-        out["path_loss"] = data["PathLoss"]
-    return out

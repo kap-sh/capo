@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_voice_id.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_voice_id.types.description
     import capo_voice_id.types.domain_id
@@ -38,33 +36,6 @@ def serialize_aws_json_1_0(value: UpdateDomainRequest) -> dict:
             value["server_side_encryption_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateDomainRequest:
-    out: UpdateDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ServerSideEncryptionConfiguration") is not None:
-        import capo_voice_id.types.server_side_encryption_configuration
-
-        out["server_side_encryption_configuration"] = (
-            capo_voice_id.types.server_side_encryption_configuration.deserialize_aws_json_1_0(
-                data["ServerSideEncryptionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateDomainRequest.server_side_encryption_configuration required"
-        )
     return out
 
 

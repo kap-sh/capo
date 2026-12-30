@@ -11,17 +11,6 @@ DataIntegrationFlowExecutionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowExecutionList) -> list:
-    import capo_supplychain.types.data_integration_flow_execution
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_supplychain.types.data_integration_flow_execution.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DataIntegrationFlowExecutionList:
     import capo_supplychain.types.data_integration_flow_execution
 

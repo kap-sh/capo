@@ -14,13 +14,6 @@ class TagResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceOutput) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TagResourceOutput:
     out: TagResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_0(data: dict) -> TagResourceOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourceOutput) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TagResourceOutput:
     out: TagResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

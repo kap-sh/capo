@@ -16,19 +16,6 @@ class BatchDeleteAgentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteAgentsResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_application_discovery_service.types.batch_delete_agent_errors
-
-        out["errors"] = (
-            capo_application_discovery_service.types.batch_delete_agent_errors.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteAgentsResponse:
     out: BatchDeleteAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:

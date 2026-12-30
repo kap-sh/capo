@@ -15,9 +15,5 @@ def serialize_aws_json_1_0(value: OpportunitySearchFilterValues) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> OpportunitySearchFilterValues:
-    return [item for item in data if item is not None]
-
-
 def redact_sensitive(value: OpportunitySearchFilterValues) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

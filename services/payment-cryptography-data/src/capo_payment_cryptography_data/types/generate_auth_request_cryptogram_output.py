@@ -22,14 +22,6 @@ class GenerateAuthRequestCryptogramOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateAuthRequestCryptogramOutput) -> dict:
-    out: dict = {}
-    out["KeyArn"] = value["key_arn"]
-    out["KeyCheckValue"] = value["key_check_value"]
-    out["AuthRequestCryptogram"] = value["auth_request_cryptogram"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerateAuthRequestCryptogramOutput:
     out: GenerateAuthRequestCryptogramOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:

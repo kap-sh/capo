@@ -11,15 +11,6 @@ ListCommentsItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCommentsItems) -> list:
-    import capo_security_ir.types.list_comments_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_security_ir.types.list_comments_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListCommentsItems:
     import capo_security_ir.types.list_comments_item
 

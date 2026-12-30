@@ -24,22 +24,6 @@ class DescribeFleetInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeFleetInstancesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "active_instances" in value:
-        import capo_ec2.types.active_instance_set
-
-        capo_ec2.types.active_instance_set.serialize_ec2_query(
-            value["active_instances"], pairs, f"{key_prefix}ActiveInstanceSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "fleet_id" in value:
-        pairs.append((f"{key_prefix}FleetId", str(value["fleet_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeFleetInstancesResult:
     out: DescribeFleetInstancesResult = {}  # type: ignore[typeddict-item]
     child_active_instances = el.find("activeInstanceSet")

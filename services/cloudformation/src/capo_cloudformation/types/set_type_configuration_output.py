@@ -18,14 +18,6 @@ class SetTypeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SetTypeConfigurationOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "configuration_arn" in value:
-        pairs.append((f"{key_prefix}ConfigurationArn", str(value["configuration_arn"])))
-
-
 def deserialize_query(el: Element) -> SetTypeConfigurationOutput:
     out: SetTypeConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_configuration_arn = el.find("ConfigurationArn")

@@ -47,32 +47,3 @@ def serialize_aws_json_1_1(value: GetContainerLogRequest) -> dict:
     if "page_token" in value:
         out["pageToken"] = value["page_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetContainerLogRequest:
-    out: GetContainerLogRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("containerName") is not None:
-        out["container_name"] = data["containerName"]
-    else:
-        out["container_name"] = ""
-    if data.get("startTime") is not None:
-        import capo_lightsail.types.iso_date
-
-        out["start_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
-            data["startTime"]
-        )
-    if data.get("endTime") is not None:
-        import capo_lightsail.types.iso_date
-
-        out["end_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
-            data["endTime"]
-        )
-    if data.get("filterPattern") is not None:
-        out["filter_pattern"] = data["filterPattern"]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    return out

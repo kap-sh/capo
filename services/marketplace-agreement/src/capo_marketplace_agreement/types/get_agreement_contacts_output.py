@@ -16,19 +16,6 @@ class GetAgreementContactsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAgreementContactsOutput) -> dict:
-    out: dict = {}
-    if "acceptor_contact" in value:
-        import capo_marketplace_agreement.types.acceptor_contact
-
-        out["acceptorContact"] = (
-            capo_marketplace_agreement.types.acceptor_contact.serialize_aws_json_1_0(
-                value["acceptor_contact"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAgreementContactsOutput:
     out: GetAgreementContactsOutput = {}  # type: ignore[typeddict-item]
     if data.get("acceptorContact") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetAgreementContactsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgreementContactsOutput) -> dict:
-    out: dict = {}
-    if "acceptor_contact" in value:
-        import capo_marketplace_agreement.types.acceptor_contact
-
-        out["acceptorContact"] = (
-            capo_marketplace_agreement.types.acceptor_contact.serialize_cbor(
-                value["acceptor_contact"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAgreementContactsOutput:
     out: GetAgreementContactsOutput = {}  # type: ignore[typeddict-item]
     if data.get("acceptorContact") is not None:

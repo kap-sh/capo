@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteHostKeyRequest) -> dict:
     out["ServerId"] = value["server_id"]
     out["HostKeyId"] = value["host_key_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteHostKeyRequest:
-    out: DeleteHostKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServerId") is not None:
-        out["server_id"] = data["ServerId"]
-    else:
-        out["server_id"] = ""
-    if data.get("HostKeyId") is not None:
-        out["host_key_id"] = data["HostKeyId"]
-    else:
-        out["host_key_id"] = ""
-    return out

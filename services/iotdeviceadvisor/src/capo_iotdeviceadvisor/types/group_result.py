@@ -20,21 +20,6 @@ class GroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupResult) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    if "tests" in value:
-        import capo_iotdeviceadvisor.types.test_case_runs
-
-        out["tests"] = capo_iotdeviceadvisor.types.test_case_runs.serialize_json(
-            value["tests"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GroupResult:
     out: GroupResult = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:

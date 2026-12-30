@@ -24,29 +24,6 @@ class CheckDomainTransferabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckDomainTransferabilityResponse) -> dict:
-    out: dict = {}
-    if "transferability" in value:
-        import capo_route_53_domains.types.domain_transferability
-
-        out["Transferability"] = (
-            capo_route_53_domains.types.domain_transferability.serialize_aws_json_1_1(
-                value["transferability"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["Price"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_aws_json_1_1(
-                value["price"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CheckDomainTransferabilityResponse:
     out: CheckDomainTransferabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Transferability") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> CheckDomainTransferabilityResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CheckDomainTransferabilityResponse) -> dict:
-    out: dict = {}
-    if "transferability" in value:
-        import capo_route_53_domains.types.domain_transferability
-
-        out["Transferability"] = (
-            capo_route_53_domains.types.domain_transferability.serialize_cbor(
-                value["transferability"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["Price"] = capo_route_53_domains.types.price_with_currency.serialize_cbor(
-            value["price"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CheckDomainTransferabilityResponse:
     out: CheckDomainTransferabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Transferability") is not None:

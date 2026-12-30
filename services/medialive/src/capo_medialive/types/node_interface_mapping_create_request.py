@@ -36,20 +36,3 @@ def serialize_json(value: NodeInterfaceMappingCreateRequest) -> dict:
     if "physical_interface_name" in value:
         out["physicalInterfaceName"] = value["physical_interface_name"]
     return out
-
-
-def deserialize_json(data: dict) -> NodeInterfaceMappingCreateRequest:
-    out: NodeInterfaceMappingCreateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logicalInterfaceName") is not None:
-        out["logical_interface_name"] = data["logicalInterfaceName"]
-    if data.get("networkInterfaceMode") is not None:
-        import capo_medialive.types.network_interface_mode
-
-        out["network_interface_mode"] = (
-            capo_medialive.types.network_interface_mode.deserialize_json(
-                data["networkInterfaceMode"]
-            )
-        )
-    if data.get("physicalInterfaceName") is not None:
-        out["physical_interface_name"] = data["physicalInterfaceName"]
-    return out

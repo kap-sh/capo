@@ -27,41 +27,6 @@ class UpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSummary) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_acm.types.update_status
-
-        out["Status"] = capo_acm.types.update_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "type" in value:
-        import capo_acm.types.update_type
-
-        out["Type"] = capo_acm.types.update_type.serialize_aws_json_1_1(value["type"])
-    if "domain_validation_method_update_summary" in value:
-        import capo_acm.types.domain_validation_method_update_summary
-
-        out["DomainValidationMethodUpdateSummary"] = (
-            capo_acm.types.domain_validation_method_update_summary.serialize_aws_json_1_1(
-                value["domain_validation_method_update_summary"]
-            )
-        )
-    if "requested_at" in value:
-        import capo_acm.types.t_stamp
-
-        out["RequestedAt"] = capo_acm.types.t_stamp.serialize_aws_json_1_1(
-            value["requested_at"]
-        )
-    if "updated_at" in value:
-        import capo_acm.types.t_stamp
-
-        out["UpdatedAt"] = capo_acm.types.t_stamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateSummary:
     out: UpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

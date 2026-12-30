@@ -46,24 +46,3 @@ def serialize_json(value: CreateGeofenceCollectionRequest) -> dict:
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateGeofenceCollectionRequest:
-    out: CreateGeofenceCollectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionName") is not None:
-        out["collection_name"] = data["CollectionName"]
-    else:
-        out["collection_name"] = ""
-    if data.get("PricingPlan") is not None:
-        out["pricing_plan"] = data["PricingPlan"]
-    if data.get("PricingPlanDataSource") is not None:
-        out["pricing_plan_data_source"] = data["PricingPlanDataSource"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_location.types.tag_map
-
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    return out

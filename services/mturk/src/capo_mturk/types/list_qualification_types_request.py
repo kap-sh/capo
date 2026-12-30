@@ -36,20 +36,3 @@ def serialize_aws_json_1_1(value: ListQualificationTypesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListQualificationTypesRequest:
-    out: ListQualificationTypesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Query") is not None:
-        out["query"] = data["Query"]
-    if data.get("MustBeRequestable") is not None:
-        out["must_be_requestable"] = data["MustBeRequestable"]
-    else:
-        out["must_be_requestable"] = False
-    if data.get("MustBeOwnedByCaller") is not None:
-        out["must_be_owned_by_caller"] = data["MustBeOwnedByCaller"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

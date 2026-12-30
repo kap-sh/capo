@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ip_address
@@ -95,61 +93,3 @@ def serialize_ec2_query(
         capo_ec2.types.path_request_filter.serialize_ec2_query(
             value["filter_at_destination"], pairs, f"{key_prefix}FilterAtDestination"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateNetworkInsightsPathRequest:
-    out: CreateNetworkInsightsPathRequest = {}  # type: ignore[typeddict-item]
-    child_source_ip = el.find("SourceIp")
-    if child_source_ip is not None:
-        out["source_ip"] = str(child_source_ip.text or "")
-    child_destination_ip = el.find("DestinationIp")
-    if child_destination_ip is not None:
-        out["destination_ip"] = str(child_destination_ip.text or "")
-    child_source = el.find("Source")
-    if child_source is not None:
-        out["source"] = str(child_source.text or "")
-    child_destination = el.find("Destination")
-    if child_destination is not None:
-        out["destination"] = str(child_destination.text or "")
-    child_protocol = el.find("Protocol")
-    if child_protocol is not None:
-        import capo_ec2.types.protocol
-
-        out["protocol"] = capo_ec2.types.protocol.deserialize_ec2_query(child_protocol)
-    child_destination_port = el.find("DestinationPort")
-    if child_destination_port is not None:
-        out["destination_port"] = int(child_destination_port.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_filter_at_source = el.find("FilterAtSource")
-    if child_filter_at_source is not None:
-        import capo_ec2.types.path_request_filter
-
-        out["filter_at_source"] = (
-            capo_ec2.types.path_request_filter.deserialize_ec2_query(
-                child_filter_at_source
-            )
-        )
-    child_filter_at_destination = el.find("FilterAtDestination")
-    if child_filter_at_destination is not None:
-        import capo_ec2.types.path_request_filter
-
-        out["filter_at_destination"] = (
-            capo_ec2.types.path_request_filter.deserialize_ec2_query(
-                child_filter_at_destination
-            )
-        )
-    return out

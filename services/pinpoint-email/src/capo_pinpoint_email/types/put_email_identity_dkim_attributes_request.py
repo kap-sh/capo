@@ -22,14 +22,3 @@ def serialize_json(value: PutEmailIdentityDkimAttributesRequest) -> dict:
     if "signing_enabled" in value:
         out["SigningEnabled"] = value["signing_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> PutEmailIdentityDkimAttributesRequest:
-    out: PutEmailIdentityDkimAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailIdentity") is not None:
-        out["email_identity"] = data["EmailIdentity"]
-    else:
-        out["email_identity"] = ""
-    if data.get("SigningEnabled") is not None:
-        out["signing_enabled"] = data["SigningEnabled"]
-    return out

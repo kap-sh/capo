@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.authentication_configuration
     import capo_firehose.types.msk_cluster_arn
@@ -46,39 +44,6 @@ def serialize_aws_json_1_1(value: MSKSourceConfiguration) -> dict:
         out["ReadFromTimestamp"] = (
             capo_firehose.types.read_from_timestamp.serialize_aws_json_1_1(
                 value["read_from_timestamp"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MSKSourceConfiguration:
-    out: MSKSourceConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("MSKClusterARN") is not None:
-        out["msk_cluster_arn"] = data["MSKClusterARN"]
-    else:
-        out["msk_cluster_arn"] = ""
-    if data.get("TopicName") is not None:
-        out["topic_name"] = data["TopicName"]
-    else:
-        out["topic_name"] = ""
-    if data.get("AuthenticationConfiguration") is not None:
-        import capo_firehose.types.authentication_configuration
-
-        out["authentication_configuration"] = (
-            capo_firehose.types.authentication_configuration.deserialize_aws_json_1_1(
-                data["AuthenticationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "MSKSourceConfiguration.authentication_configuration required"
-        )
-    if data.get("ReadFromTimestamp") is not None:
-        import capo_firehose.types.read_from_timestamp
-
-        out["read_from_timestamp"] = (
-            capo_firehose.types.read_from_timestamp.deserialize_aws_json_1_1(
-                data["ReadFromTimestamp"]
             )
         )
     return out

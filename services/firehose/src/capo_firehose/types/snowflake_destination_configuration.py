@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.cloud_watch_logging_options
     import capo_firehose.types.processing_configuration
@@ -192,125 +190,6 @@ def serialize_aws_json_1_1(value: SnowflakeDestinationConfiguration) -> dict:
         out["BufferingHints"] = (
             capo_firehose.types.snowflake_buffering_hints.serialize_aws_json_1_1(
                 value["buffering_hints"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationConfiguration:
-    out: SnowflakeDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("AccountUrl") is not None:
-        out["account_url"] = data["AccountUrl"]
-    else:
-        out["account_url"] = ""
-    if data.get("PrivateKey") is not None:
-        out["private_key"] = data["PrivateKey"]
-    if data.get("KeyPassphrase") is not None:
-        out["key_passphrase"] = data["KeyPassphrase"]
-    if data.get("User") is not None:
-        out["user"] = data["User"]
-    if data.get("Database") is not None:
-        out["database"] = data["Database"]
-    else:
-        out["database"] = ""
-    if data.get("Schema") is not None:
-        out["schema"] = data["Schema"]
-    else:
-        out["schema"] = ""
-    if data.get("Table") is not None:
-        out["table"] = data["Table"]
-    else:
-        out["table"] = ""
-    if data.get("SnowflakeRoleConfiguration") is not None:
-        import capo_firehose.types.snowflake_role_configuration
-
-        out["snowflake_role_configuration"] = (
-            capo_firehose.types.snowflake_role_configuration.deserialize_aws_json_1_1(
-                data["SnowflakeRoleConfiguration"]
-            )
-        )
-    if data.get("DataLoadingOption") is not None:
-        import capo_firehose.types.snowflake_data_loading_option
-
-        out["data_loading_option"] = (
-            capo_firehose.types.snowflake_data_loading_option.deserialize_aws_json_1_1(
-                data["DataLoadingOption"]
-            )
-        )
-    if data.get("MetaDataColumnName") is not None:
-        out["meta_data_column_name"] = data["MetaDataColumnName"]
-    if data.get("ContentColumnName") is not None:
-        out["content_column_name"] = data["ContentColumnName"]
-    if data.get("SnowflakeVpcConfiguration") is not None:
-        import capo_firehose.types.snowflake_vpc_configuration
-
-        out["snowflake_vpc_configuration"] = (
-            capo_firehose.types.snowflake_vpc_configuration.deserialize_aws_json_1_1(
-                data["SnowflakeVpcConfiguration"]
-            )
-        )
-    if data.get("CloudWatchLoggingOptions") is not None:
-        import capo_firehose.types.cloud_watch_logging_options
-
-        out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
-                data["CloudWatchLoggingOptions"]
-            )
-        )
-    if data.get("ProcessingConfiguration") is not None:
-        import capo_firehose.types.processing_configuration
-
-        out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
-                data["ProcessingConfiguration"]
-            )
-        )
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    else:
-        out["role_arn"] = ""
-    if data.get("RetryOptions") is not None:
-        import capo_firehose.types.snowflake_retry_options
-
-        out["retry_options"] = (
-            capo_firehose.types.snowflake_retry_options.deserialize_aws_json_1_1(
-                data["RetryOptions"]
-            )
-        )
-    if data.get("S3BackupMode") is not None:
-        import capo_firehose.types.snowflake_s3_backup_mode
-
-        out["s3_backup_mode"] = (
-            capo_firehose.types.snowflake_s3_backup_mode.deserialize_aws_json_1_1(
-                data["S3BackupMode"]
-            )
-        )
-    if data.get("S3Configuration") is not None:
-        import capo_firehose.types.s3_destination_configuration
-
-        out["s3_configuration"] = (
-            capo_firehose.types.s3_destination_configuration.deserialize_aws_json_1_1(
-                data["S3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SnowflakeDestinationConfiguration.s3_configuration required"
-        )
-    if data.get("SecretsManagerConfiguration") is not None:
-        import capo_firehose.types.secrets_manager_configuration
-
-        out["secrets_manager_configuration"] = (
-            capo_firehose.types.secrets_manager_configuration.deserialize_aws_json_1_1(
-                data["SecretsManagerConfiguration"]
-            )
-        )
-    if data.get("BufferingHints") is not None:
-        import capo_firehose.types.snowflake_buffering_hints
-
-        out["buffering_hints"] = (
-            capo_firehose.types.snowflake_buffering_hints.deserialize_aws_json_1_1(
-                data["BufferingHints"]
             )
         )
     return out

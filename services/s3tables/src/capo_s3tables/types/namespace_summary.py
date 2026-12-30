@@ -29,27 +29,6 @@ class NamespaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamespaceSummary) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.namespace_list
-
-    out["namespace"] = capo_s3tables.types.namespace_list.serialize_json(
-        value["namespace"]
-    )
-    import capo_s3tables._protocol.serialize
-
-    out["createdAt"] = capo_s3tables._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    if "namespace_id" in value:
-        out["namespaceId"] = value["namespace_id"]
-    if "table_bucket_id" in value:
-        out["tableBucketId"] = value["table_bucket_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> NamespaceSummary:
     out: NamespaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:

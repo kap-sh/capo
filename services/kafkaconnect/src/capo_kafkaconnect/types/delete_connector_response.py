@@ -19,15 +19,6 @@ class DeleteConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConnectorResponse) -> dict:
-    out: dict = {}
-    if "connector_arn" in value:
-        out["connectorArn"] = value["connector_arn"]
-    if "connector_state" in value:
-        out["connectorState"] = value["connector_state"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteConnectorResponse:
     out: DeleteConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorArn") is not None:

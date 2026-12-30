@@ -29,20 +29,3 @@ def serialize_json(value: UpdateApnsVoipChannelRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateApnsVoipChannelRequest:
-    out: UpdateApnsVoipChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("APNSVoipChannelRequest") is not None:
-        import capo_pinpoint.types.apns_voip_channel_request
-
-        out["apns_voip_channel_request"] = (
-            capo_pinpoint.types.apns_voip_channel_request.deserialize_json(
-                data["APNSVoipChannelRequest"]
-            )
-        )
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    return out

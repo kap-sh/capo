@@ -47,39 +47,6 @@ class ModelCopyJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelCopyJobSummary) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    import capo_bedrock.types.model_copy_job_status
-
-    out["status"] = capo_bedrock.types.model_copy_job_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock.types.timestamp
-
-    out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    out["targetModelArn"] = value["target_model_arn"]
-    if "target_model_name" in value:
-        out["targetModelName"] = value["target_model_name"]
-    out["sourceAccountId"] = value["source_account_id"]
-    out["sourceModelArn"] = value["source_model_arn"]
-    if "target_model_kms_key_arn" in value:
-        out["targetModelKmsKeyArn"] = value["target_model_kms_key_arn"]
-    if "target_model_tags" in value:
-        import capo_bedrock.types.tag_list
-
-        out["targetModelTags"] = capo_bedrock.types.tag_list.serialize_json(
-            value["target_model_tags"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "source_model_name" in value:
-        out["sourceModelName"] = value["source_model_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelCopyJobSummary:
     out: ModelCopyJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

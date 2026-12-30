@@ -29,43 +29,6 @@ class GetParallelDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetParallelDataResponse) -> dict:
-    out: dict = {}
-    if "parallel_data_properties" in value:
-        import capo_translate.types.parallel_data_properties
-
-        out["ParallelDataProperties"] = (
-            capo_translate.types.parallel_data_properties.serialize_aws_json_1_1(
-                value["parallel_data_properties"]
-            )
-        )
-    if "data_location" in value:
-        import capo_translate.types.parallel_data_data_location
-
-        out["DataLocation"] = (
-            capo_translate.types.parallel_data_data_location.serialize_aws_json_1_1(
-                value["data_location"]
-            )
-        )
-    if "auxiliary_data_location" in value:
-        import capo_translate.types.parallel_data_data_location
-
-        out["AuxiliaryDataLocation"] = (
-            capo_translate.types.parallel_data_data_location.serialize_aws_json_1_1(
-                value["auxiliary_data_location"]
-            )
-        )
-    if "latest_update_attempt_auxiliary_data_location" in value:
-        import capo_translate.types.parallel_data_data_location
-
-        out["LatestUpdateAttemptAuxiliaryDataLocation"] = (
-            capo_translate.types.parallel_data_data_location.serialize_aws_json_1_1(
-                value["latest_update_attempt_auxiliary_data_location"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetParallelDataResponse:
     out: GetParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParallelDataProperties") is not None:
@@ -104,43 +67,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetParallelDataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetParallelDataResponse) -> dict:
-    out: dict = {}
-    if "parallel_data_properties" in value:
-        import capo_translate.types.parallel_data_properties
-
-        out["ParallelDataProperties"] = (
-            capo_translate.types.parallel_data_properties.serialize_cbor(
-                value["parallel_data_properties"]
-            )
-        )
-    if "data_location" in value:
-        import capo_translate.types.parallel_data_data_location
-
-        out["DataLocation"] = (
-            capo_translate.types.parallel_data_data_location.serialize_cbor(
-                value["data_location"]
-            )
-        )
-    if "auxiliary_data_location" in value:
-        import capo_translate.types.parallel_data_data_location
-
-        out["AuxiliaryDataLocation"] = (
-            capo_translate.types.parallel_data_data_location.serialize_cbor(
-                value["auxiliary_data_location"]
-            )
-        )
-    if "latest_update_attempt_auxiliary_data_location" in value:
-        import capo_translate.types.parallel_data_data_location
-
-        out["LatestUpdateAttemptAuxiliaryDataLocation"] = (
-            capo_translate.types.parallel_data_data_location.serialize_cbor(
-                value["latest_update_attempt_auxiliary_data_location"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetParallelDataResponse:
     out: GetParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParallelDataProperties") is not None:

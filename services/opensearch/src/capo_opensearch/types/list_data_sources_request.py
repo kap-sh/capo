@@ -17,12 +17,3 @@ class ListDataSourcesRequest(TypedDict, closed=True):
 def serialize_json(value: ListDataSourcesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDataSourcesRequest:
-    out: ListDataSourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

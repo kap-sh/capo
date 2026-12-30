@@ -23,18 +23,3 @@ def serialize_json(value: DeleteTagsRequest) -> dict:
 
     out["TagKeys"] = capo_efs.types.tag_keys.serialize_json(value["tag_keys"])
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTagsRequest:
-    out: DeleteTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_efs.types.tag_keys
-
-        out["tag_keys"] = capo_efs.types.tag_keys.deserialize_json(data["TagKeys"])
-    else:
-        out["tag_keys"] = []
-    return out

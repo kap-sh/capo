@@ -29,17 +29,6 @@ def serialize_json(value: CryptogramVerificationArpcMethod2) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CryptogramVerificationArpcMethod2:
-    out: CryptogramVerificationArpcMethod2 = {}  # type: ignore[typeddict-item]
-    if data.get("CardStatusUpdate") is not None:
-        out["card_status_update"] = data["CardStatusUpdate"]
-    else:
-        out["card_status_update"] = ""
-    if data.get("ProprietaryAuthenticationData") is not None:
-        out["proprietary_authentication_data"] = data["ProprietaryAuthenticationData"]
-    return out
-
-
 def redact_sensitive(value: CryptogramVerificationArpcMethod2) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "proprietary_authentication_data" in value:

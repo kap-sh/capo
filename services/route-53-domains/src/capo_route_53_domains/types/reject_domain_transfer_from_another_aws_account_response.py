@@ -14,15 +14,6 @@ class RejectDomainTransferFromAnotherAwsAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: RejectDomainTransferFromAnotherAwsAccountResponse,
-) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> RejectDomainTransferFromAnotherAwsAccountResponse:
@@ -33,13 +24,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RejectDomainTransferFromAnotherAwsAccountResponse) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RejectDomainTransferFromAnotherAwsAccountResponse:
     out: RejectDomainTransferFromAnotherAwsAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:

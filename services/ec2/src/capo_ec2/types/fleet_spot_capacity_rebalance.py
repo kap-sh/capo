@@ -21,20 +21,6 @@ class FleetSpotCapacityRebalance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FleetSpotCapacityRebalance, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "replacement_strategy" in value:
-        import capo_ec2.types.fleet_replacement_strategy
-
-        capo_ec2.types.fleet_replacement_strategy.serialize_ec2_query(
-            value["replacement_strategy"], pairs, f"{key_prefix}ReplacementStrategy"
-        )
-    if "termination_delay" in value:
-        pairs.append((f"{key_prefix}TerminationDelay", str(value["termination_delay"])))
-
-
 def deserialize_ec2_query(el: Element) -> FleetSpotCapacityRebalance:
     out: FleetSpotCapacityRebalance = {}  # type: ignore[typeddict-item]
     child_replacement_strategy = el.find("replacementStrategy")

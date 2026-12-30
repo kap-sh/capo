@@ -9,9 +9,5 @@ TaskIdList: TypeAlias = list["capo_iot.types.task_id.TaskId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskIdList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> TaskIdList:
     return [item for item in data if item is not None]

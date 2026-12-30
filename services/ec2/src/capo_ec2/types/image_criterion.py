@@ -44,60 +44,6 @@ class ImageCriterion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ImageCriterion, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "image_providers" in value:
-        import capo_ec2.types.image_provider_list
-
-        capo_ec2.types.image_provider_list.serialize_ec2_query(
-            value["image_providers"], pairs, f"{key_prefix}ImageProviderSet"
-        )
-    if "marketplace_product_codes" in value:
-        import capo_ec2.types.marketplace_product_code_list
-
-        capo_ec2.types.marketplace_product_code_list.serialize_ec2_query(
-            value["marketplace_product_codes"],
-            pairs,
-            f"{key_prefix}MarketplaceProductCodeSet",
-        )
-    if "image_names" in value:
-        import capo_ec2.types.image_name_list
-
-        capo_ec2.types.image_name_list.serialize_ec2_query(
-            value["image_names"], pairs, f"{key_prefix}ImageNameSet"
-        )
-    if "deprecation_time_condition" in value:
-        import capo_ec2.types.deprecation_time_condition
-
-        capo_ec2.types.deprecation_time_condition.serialize_ec2_query(
-            value["deprecation_time_condition"],
-            pairs,
-            f"{key_prefix}DeprecationTimeCondition",
-        )
-    if "creation_date_condition" in value:
-        import capo_ec2.types.creation_date_condition
-
-        capo_ec2.types.creation_date_condition.serialize_ec2_query(
-            value["creation_date_condition"],
-            pairs,
-            f"{key_prefix}CreationDateCondition",
-        )
-    if "image_watermarks" in value:
-        import capo_ec2.types.image_watermark_filter_response_list
-
-        capo_ec2.types.image_watermark_filter_response_list.serialize_ec2_query(
-            value["image_watermarks"], pairs, f"{key_prefix}ImageWatermarkSet"
-        )
-    if "scan_result_condition" in value:
-        import capo_ec2.types.scan_result_condition
-
-        capo_ec2.types.scan_result_condition.serialize_ec2_query(
-            value["scan_result_condition"], pairs, f"{key_prefix}ScanResultCondition"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ImageCriterion:
     out: ImageCriterion = {}  # type: ignore[typeddict-item]
     child_image_providers = el.find("imageProviderSet")

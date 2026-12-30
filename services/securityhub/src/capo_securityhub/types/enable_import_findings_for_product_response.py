@@ -16,13 +16,6 @@ class EnableImportFindingsForProductResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableImportFindingsForProductResponse) -> dict:
-    out: dict = {}
-    if "product_subscription_arn" in value:
-        out["ProductSubscriptionArn"] = value["product_subscription_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnableImportFindingsForProductResponse:
     out: EnableImportFindingsForProductResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProductSubscriptionArn") is not None:

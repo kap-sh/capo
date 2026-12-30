@@ -11,15 +11,6 @@ AppMonitorSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppMonitorSummaryList) -> list:
-    import capo_rum.types.app_monitor_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_rum.types.app_monitor_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AppMonitorSummaryList:
     import capo_rum.types.app_monitor_summary
 

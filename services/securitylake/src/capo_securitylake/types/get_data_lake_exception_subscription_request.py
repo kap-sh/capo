@@ -11,8 +11,3 @@ class GetDataLakeExceptionSubscriptionRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataLakeExceptionSubscriptionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataLakeExceptionSubscriptionRequest:
-    out: GetDataLakeExceptionSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    return out

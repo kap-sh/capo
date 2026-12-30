@@ -37,22 +37,3 @@ def serialize_aws_json_1_1(value: DescribeReplicationTaskAssessmentRunsMessage) 
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeReplicationTaskAssessmentRunsMessage:
-    out: DescribeReplicationTaskAssessmentRunsMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_database_migration_service.types.filter_list
-
-        out["filters"] = (
-            capo_database_migration_service.types.filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

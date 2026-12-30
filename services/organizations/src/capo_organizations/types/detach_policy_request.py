@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DetachPolicyRequest) -> dict:
     out["PolicyId"] = value["policy_id"]
     out["TargetId"] = value["target_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetachPolicyRequest:
-    out: DetachPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PolicyId") is not None:
-        out["policy_id"] = data["PolicyId"]
-    else:
-        out["policy_id"] = ""
-    if data.get("TargetId") is not None:
-        out["target_id"] = data["TargetId"]
-    else:
-        out["target_id"] = ""
-    return out

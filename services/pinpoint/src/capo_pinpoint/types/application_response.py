@@ -23,23 +23,6 @@ class ApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "tags" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationResponse:
     out: ApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

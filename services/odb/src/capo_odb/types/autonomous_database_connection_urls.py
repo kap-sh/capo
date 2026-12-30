@@ -25,31 +25,6 @@ class AutonomousDatabaseConnectionUrls(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutonomousDatabaseConnectionUrls) -> dict:
-    out: dict = {}
-    if "apex_url" in value:
-        out["apexUrl"] = value["apex_url"]
-    if "database_transforms_url" in value:
-        out["databaseTransformsUrl"] = value["database_transforms_url"]
-    if "graph_studio_url" in value:
-        out["graphStudioUrl"] = value["graph_studio_url"]
-    if "machine_learning_notebook_url" in value:
-        out["machineLearningNotebookUrl"] = value["machine_learning_notebook_url"]
-    if "machine_learning_user_management_url" in value:
-        out["machineLearningUserManagementUrl"] = value[
-            "machine_learning_user_management_url"
-        ]
-    if "mongo_db_url" in value:
-        out["mongoDbUrl"] = value["mongo_db_url"]
-    if "ords_url" in value:
-        out["ordsUrl"] = value["ords_url"]
-    if "spatial_studio_url" in value:
-        out["spatialStudioUrl"] = value["spatial_studio_url"]
-    if "sql_dev_web_url" in value:
-        out["sqlDevWebUrl"] = value["sql_dev_web_url"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseConnectionUrls:
     out: AutonomousDatabaseConnectionUrls = {}  # type: ignore[typeddict-item]
     if data.get("apexUrl") is not None:

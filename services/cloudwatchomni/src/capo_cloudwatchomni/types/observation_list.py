@@ -9,15 +9,6 @@ ObservationList: TypeAlias = list["capo_cloudwatchomni.types.observation.Observa
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObservationList) -> list:
-    import capo_cloudwatchomni.types.observation
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.observation.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ObservationList:
     import capo_cloudwatchomni.types.observation
 

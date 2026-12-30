@@ -28,18 +28,3 @@ def serialize_aws_json_1_1(value: DeregisterDevicesRequest) -> dict:
             value["device_names"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeregisterDevicesRequest:
-    out: DeregisterDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceFleetName") is not None:
-        out["device_fleet_name"] = data["DeviceFleetName"]
-    if data.get("DeviceNames") is not None:
-        import capo_sagemaker.types.device_names
-
-        out["device_names"] = (
-            capo_sagemaker.types.device_names.deserialize_aws_json_1_1(
-                data["DeviceNames"]
-            )
-        )
-    return out

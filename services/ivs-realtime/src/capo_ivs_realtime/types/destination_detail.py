@@ -14,15 +14,6 @@ class DestinationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationDetail) -> dict:
-    out: dict = {}
-    if "s3" in value:
-        import capo_ivs_realtime.types.s3_detail
-
-        out["s3"] = capo_ivs_realtime.types.s3_detail.serialize_json(value["s3"])
-    return out
-
-
 def deserialize_json(data: dict) -> DestinationDetail:
     out: DestinationDetail = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:

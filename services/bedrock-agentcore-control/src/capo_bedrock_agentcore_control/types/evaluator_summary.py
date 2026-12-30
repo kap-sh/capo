@@ -52,62 +52,6 @@ class EvaluatorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorSummary) -> dict:
-    out: dict = {}
-    out["evaluatorArn"] = value["evaluator_arn"]
-    out["evaluatorId"] = value["evaluator_id"]
-    out["evaluatorName"] = value["evaluator_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.evaluator_type
-
-    out["evaluatorType"] = (
-        capo_bedrock_agentcore_control.types.evaluator_type.serialize_json(
-            value["evaluator_type"]
-        )
-    )
-    if "provider" in value:
-        import capo_bedrock_agentcore_control.types.provider
-
-        out["provider"] = capo_bedrock_agentcore_control.types.provider.serialize_json(
-            value["provider"]
-        )
-    if "level" in value:
-        import capo_bedrock_agentcore_control.types.evaluator_level
-
-        out["level"] = (
-            capo_bedrock_agentcore_control.types.evaluator_level.serialize_json(
-                value["level"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.evaluator_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.evaluator_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    if "locked_for_modification" in value:
-        out["lockedForModification"] = value["locked_for_modification"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluatorSummary:
     out: EvaluatorSummary = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorArn") is not None:

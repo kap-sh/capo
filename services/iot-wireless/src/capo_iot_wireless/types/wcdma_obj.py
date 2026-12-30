@@ -59,38 +59,3 @@ def serialize_json(value: WcdmaObj) -> dict:
             value["wcdma_nmr"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> WcdmaObj:
-    out: WcdmaObj = {}  # type: ignore[typeddict-item]
-    if data.get("Mcc") is not None:
-        out["mcc"] = data["Mcc"]
-    else:
-        out["mcc"] = 0
-    if data.get("Mnc") is not None:
-        out["mnc"] = data["Mnc"]
-    else:
-        out["mnc"] = 0
-    if data.get("Lac") is not None:
-        out["lac"] = data["Lac"]
-    if data.get("UtranCid") is not None:
-        out["utran_cid"] = data["UtranCid"]
-    else:
-        out["utran_cid"] = 0
-    if data.get("WcdmaLocalId") is not None:
-        import capo_iot_wireless.types.wcdma_local_id
-
-        out["wcdma_local_id"] = capo_iot_wireless.types.wcdma_local_id.deserialize_json(
-            data["WcdmaLocalId"]
-        )
-    if data.get("Rscp") is not None:
-        out["rscp"] = data["Rscp"]
-    if data.get("PathLoss") is not None:
-        out["path_loss"] = data["PathLoss"]
-    if data.get("WcdmaNmr") is not None:
-        import capo_iot_wireless.types.wcdma_nmr_list
-
-        out["wcdma_nmr"] = capo_iot_wireless.types.wcdma_nmr_list.deserialize_json(
-            data["WcdmaNmr"]
-        )
-    return out

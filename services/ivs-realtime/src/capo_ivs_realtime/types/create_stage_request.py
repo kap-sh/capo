@@ -52,30 +52,3 @@ def serialize_json(value: CreateStageRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateStageRequest:
-    out: CreateStageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("participantTokenConfigurations") is not None:
-        import capo_ivs_realtime.types.participant_token_configurations
-
-        out["participant_token_configurations"] = (
-            capo_ivs_realtime.types.participant_token_configurations.deserialize_json(
-                data["participantTokenConfigurations"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
-    if data.get("autoParticipantRecordingConfiguration") is not None:
-        import capo_ivs_realtime.types.auto_participant_recording_configuration
-
-        out["auto_participant_recording_configuration"] = (
-            capo_ivs_realtime.types.auto_participant_recording_configuration.deserialize_json(
-                data["autoParticipantRecordingConfiguration"]
-            )
-        )
-    return out

@@ -11,17 +11,6 @@ CompositionRelationship: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositionRelationship) -> list:
-    import capo_iotsitewise.types.composition_relationship_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iotsitewise.types.composition_relationship_item.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CompositionRelationship:
     import capo_iotsitewise.types.composition_relationship_item
 

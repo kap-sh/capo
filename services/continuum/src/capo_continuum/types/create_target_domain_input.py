@@ -36,31 +36,3 @@ def serialize_json(value: CreateTargetDomainInput) -> dict:
 
         out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateTargetDomainInput:
-    out: CreateTargetDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("targetDomainName") is not None:
-        out["target_domain_name"] = data["targetDomainName"]
-    else:
-        out["target_domain_name"] = ""
-    if data.get("verificationMethod") is not None:
-        import capo_continuum.types.domain_verification_method
-
-        out["verification_method"] = (
-            capo_continuum.types.domain_verification_method.deserialize_json(
-                data["verificationMethod"]
-            )
-        )
-    else:
-        import typing
-
-        out["verification_method"] = typing.cast(
-            "capo_continuum.types.domain_verification_method.DomainVerificationMethod",
-            "",
-        )
-    if data.get("tags") is not None:
-        import capo_continuum.types.tag_map
-
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
-    return out

@@ -18,18 +18,6 @@ class DeleteFirewallPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteFirewallPolicyResponse) -> dict:
-    out: dict = {}
-    import capo_network_firewall.types.firewall_policy_response
-
-    out["FirewallPolicyResponse"] = (
-        capo_network_firewall.types.firewall_policy_response.serialize_aws_json_1_0(
-            value["firewall_policy_response"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteFirewallPolicyResponse:
     out: DeleteFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicyResponse") is not None:
@@ -48,18 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteFirewallPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteFirewallPolicyResponse) -> dict:
-    out: dict = {}
-    import capo_network_firewall.types.firewall_policy_response
-
-    out["FirewallPolicyResponse"] = (
-        capo_network_firewall.types.firewall_policy_response.serialize_cbor(
-            value["firewall_policy_response"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteFirewallPolicyResponse:
     out: DeleteFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallPolicyResponse") is not None:

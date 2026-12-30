@@ -40,53 +40,6 @@ class ClusterAutoPatchConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterAutoPatchConfigDetails) -> dict:
-    out: dict = {}
-    if "patching_strategy" in value:
-        import capo_sagemaker.types.cluster_patching_strategy
-
-        out["PatchingStrategy"] = (
-            capo_sagemaker.types.cluster_patching_strategy.serialize_aws_json_1_1(
-                value["patching_strategy"]
-            )
-        )
-    if "current_patch_schedule" in value:
-        import capo_sagemaker.types.cluster_patch_schedule_details
-
-        out["CurrentPatchSchedule"] = (
-            capo_sagemaker.types.cluster_patch_schedule_details.serialize_aws_json_1_1(
-                value["current_patch_schedule"]
-            )
-        )
-    if "desired_patch_schedule" in value:
-        import capo_sagemaker.types.cluster_patch_schedule_details
-
-        out["DesiredPatchSchedule"] = (
-            capo_sagemaker.types.cluster_patch_schedule_details.serialize_aws_json_1_1(
-                value["desired_patch_schedule"]
-            )
-        )
-    if "deployment_config" in value:
-        import capo_sagemaker.types.deployment_configuration
-
-        out["DeploymentConfig"] = (
-            capo_sagemaker.types.deployment_configuration.serialize_aws_json_1_1(
-                value["deployment_config"]
-            )
-        )
-    if "idle_wait_window_in_seconds" in value:
-        out["IdleWaitWindowInSeconds"] = value["idle_wait_window_in_seconds"]
-    if "drain_policy" in value:
-        import capo_sagemaker.types.cluster_drain_policy
-
-        out["DrainPolicy"] = (
-            capo_sagemaker.types.cluster_drain_policy.serialize_aws_json_1_1(
-                value["drain_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterAutoPatchConfigDetails:
     out: ClusterAutoPatchConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("PatchingStrategy") is not None:

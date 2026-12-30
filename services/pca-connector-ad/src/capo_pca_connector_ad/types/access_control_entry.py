@@ -33,39 +33,6 @@ class AccessControlEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlEntry) -> dict:
-    out: dict = {}
-    if "group_display_name" in value:
-        out["GroupDisplayName"] = value["group_display_name"]
-    if "group_security_identifier" in value:
-        out["GroupSecurityIdentifier"] = value["group_security_identifier"]
-    if "access_rights" in value:
-        import capo_pca_connector_ad.types.access_rights
-
-        out["AccessRights"] = capo_pca_connector_ad.types.access_rights.serialize_json(
-            value["access_rights"]
-        )
-    if "template_arn" in value:
-        out["TemplateArn"] = value["template_arn"]
-    if "created_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccessControlEntry:
     out: AccessControlEntry = {}  # type: ignore[typeddict-item]
     if data.get("GroupDisplayName") is not None:

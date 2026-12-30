@@ -49,51 +49,6 @@ class GetFuotaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFuotaTaskResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "status" in value:
-        import capo_iot_wireless.types.fuota_task_status
-
-        out["Status"] = capo_iot_wireless.types.fuota_task_status.serialize_json(
-            value["status"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "lo_ra_wan" in value:
-        import capo_iot_wireless.types.lo_ra_wan_fuota_task_get_info
-
-        out["LoRaWAN"] = (
-            capo_iot_wireless.types.lo_ra_wan_fuota_task_get_info.serialize_json(
-                value["lo_ra_wan"]
-            )
-        )
-    if "firmware_update_image" in value:
-        out["FirmwareUpdateImage"] = value["firmware_update_image"]
-    if "firmware_update_role" in value:
-        out["FirmwareUpdateRole"] = value["firmware_update_role"]
-    if "created_at" in value:
-        import capo_iot_wireless.types.created_at
-
-        out["CreatedAt"] = capo_iot_wireless.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "redundancy_percent" in value:
-        out["RedundancyPercent"] = value["redundancy_percent"]
-    if "fragment_size_bytes" in value:
-        out["FragmentSizeBytes"] = value["fragment_size_bytes"]
-    if "fragment_interval_ms" in value:
-        out["FragmentIntervalMS"] = value["fragment_interval_ms"]
-    if "descriptor" in value:
-        out["Descriptor"] = value["descriptor"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFuotaTaskResponse:
     out: GetFuotaTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

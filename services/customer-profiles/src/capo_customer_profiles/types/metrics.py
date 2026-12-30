@@ -13,23 +13,6 @@ Metrics: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: Metrics) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_customer_profiles.types.training_metric_name
-
-        out[capo_customer_profiles.types.training_metric_name.serialize_json(key)] = (
-            "NaN"
-            if value != value
-            else "Infinity"
-            if value == float("inf")
-            else "-Infinity"
-            if value == float("-inf")
-            else value
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Metrics:
     out: Metrics = {}
     for key, value in data.items():

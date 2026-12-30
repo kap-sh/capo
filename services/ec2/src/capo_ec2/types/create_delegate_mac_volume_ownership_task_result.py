@@ -18,20 +18,6 @@ class CreateDelegateMacVolumeOwnershipTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateDelegateMacVolumeOwnershipTaskResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "mac_modification_task" in value:
-        import capo_ec2.types.mac_modification_task
-
-        capo_ec2.types.mac_modification_task.serialize_ec2_query(
-            value["mac_modification_task"], pairs, f"{key_prefix}MacModificationTask"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateDelegateMacVolumeOwnershipTaskResult:
     out: CreateDelegateMacVolumeOwnershipTaskResult = {}  # type: ignore[typeddict-item]
     child_mac_modification_task = el.find("macModificationTask")

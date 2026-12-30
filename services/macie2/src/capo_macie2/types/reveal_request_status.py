@@ -11,9 +11,5 @@ RevealRequestStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevealRequestStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RevealRequestStatus:
     return cast(RevealRequestStatus, data)

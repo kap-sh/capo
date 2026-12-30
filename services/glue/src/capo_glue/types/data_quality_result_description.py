@@ -34,39 +34,6 @@ class DataQualityResultDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityResultDescription) -> dict:
-    out: dict = {}
-    if "result_id" in value:
-        out["ResultId"] = value["result_id"]
-    if "evaluation_run_mode" in value:
-        import capo_glue.types.data_quality_evaluation_run_mode
-
-        out["EvaluationRunMode"] = (
-            capo_glue.types.data_quality_evaluation_run_mode.serialize_aws_json_1_1(
-                value["evaluation_run_mode"]
-            )
-        )
-    if "data_quality_evaluation_config" in value:
-        out["DataQualityEvaluationConfig"] = value["data_quality_evaluation_config"]
-    if "data_source" in value:
-        import capo_glue.types.data_source
-
-        out["DataSource"] = capo_glue.types.data_source.serialize_aws_json_1_1(
-            value["data_source"]
-        )
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "job_run_id" in value:
-        out["JobRunId"] = value["job_run_id"]
-    if "started_on" in value:
-        import capo_glue.types.timestamp
-
-        out["StartedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["started_on"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataQualityResultDescription:
     out: DataQualityResultDescription = {}  # type: ignore[typeddict-item]
     if data.get("ResultId") is not None:

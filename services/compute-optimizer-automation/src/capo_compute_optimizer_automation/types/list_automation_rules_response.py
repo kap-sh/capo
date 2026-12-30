@@ -21,21 +21,6 @@ class ListAutomationRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutomationRulesResponse) -> dict:
-    out: dict = {}
-    if "automation_rules" in value:
-        import capo_compute_optimizer_automation.types.automation_rules
-
-        out["automationRules"] = (
-            capo_compute_optimizer_automation.types.automation_rules.serialize_aws_json_1_0(
-                value["automation_rules"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulesResponse:
     out: ListAutomationRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationRules") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAutomationRulesResponse) -> dict:
-    out: dict = {}
-    if "automation_rules" in value:
-        import capo_compute_optimizer_automation.types.automation_rules
-
-        out["automationRules"] = (
-            capo_compute_optimizer_automation.types.automation_rules.serialize_cbor(
-                value["automation_rules"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAutomationRulesResponse:
     out: ListAutomationRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationRules") is not None:

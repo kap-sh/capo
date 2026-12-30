@@ -37,28 +37,3 @@ def serialize_json(value: SendDataToWirelessDeviceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SendDataToWirelessDeviceRequest:
-    out: SendDataToWirelessDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("TransmitMode") is not None:
-        out["transmit_mode"] = data["TransmitMode"]
-    else:
-        out["transmit_mode"] = 0
-    if data.get("PayloadData") is not None:
-        out["payload_data"] = data["PayloadData"]
-    else:
-        out["payload_data"] = ""
-    if data.get("WirelessMetadata") is not None:
-        import capo_iot_wireless.types.wireless_metadata
-
-        out["wireless_metadata"] = (
-            capo_iot_wireless.types.wireless_metadata.deserialize_json(
-                data["WirelessMetadata"]
-            )
-        )
-    return out

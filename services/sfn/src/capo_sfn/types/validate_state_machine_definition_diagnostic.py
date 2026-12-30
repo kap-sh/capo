@@ -25,22 +25,6 @@ class ValidateStateMachineDefinitionDiagnostic(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidateStateMachineDefinitionDiagnostic) -> dict:
-    out: dict = {}
-    import capo_sfn.types.validate_state_machine_definition_severity
-
-    out["severity"] = (
-        capo_sfn.types.validate_state_machine_definition_severity.serialize_aws_json_1_0(
-            value["severity"]
-        )
-    )
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    if "location" in value:
-        out["location"] = value["location"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ValidateStateMachineDefinitionDiagnostic:
     out: ValidateStateMachineDefinitionDiagnostic = {}  # type: ignore[typeddict-item]
     if data.get("severity") is not None:

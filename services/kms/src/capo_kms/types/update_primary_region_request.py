@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdatePrimaryRegionRequest) -> dict:
     out["KeyId"] = value["key_id"]
     out["PrimaryRegion"] = value["primary_region"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdatePrimaryRegionRequest:
-    out: UpdatePrimaryRegionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("PrimaryRegion") is not None:
-        out["primary_region"] = data["PrimaryRegion"]
-    else:
-        out["primary_region"] = ""
-    return out

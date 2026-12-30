@@ -56,32 +56,3 @@ def serialize_json(value: TelemetryRecord) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TelemetryRecord:
-    out: TelemetryRecord = {}  # type: ignore[typeddict-item]
-    if data.get("Timestamp") is not None:
-        import capo_xray.types.timestamp
-
-        out["timestamp"] = capo_xray.types.timestamp.deserialize_json(data["Timestamp"])
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("SegmentsReceivedCount") is not None:
-        out["segments_received_count"] = data["SegmentsReceivedCount"]
-    if data.get("SegmentsSentCount") is not None:
-        out["segments_sent_count"] = data["SegmentsSentCount"]
-    if data.get("SegmentsSpilloverCount") is not None:
-        out["segments_spillover_count"] = data["SegmentsSpilloverCount"]
-    if data.get("SegmentsRejectedCount") is not None:
-        out["segments_rejected_count"] = data["SegmentsRejectedCount"]
-    if data.get("BackendConnectionErrors") is not None:
-        import capo_xray.types.backend_connection_errors
-
-        out["backend_connection_errors"] = (
-            capo_xray.types.backend_connection_errors.deserialize_json(
-                data["BackendConnectionErrors"]
-            )
-        )
-    return out

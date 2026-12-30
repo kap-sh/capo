@@ -23,17 +23,6 @@ class MaintenanceStartTime(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MaintenanceStartTime) -> dict:
-    out: dict = {}
-    if "day_of_month" in value:
-        out["DayOfMonth"] = value["day_of_month"]
-    if "day_of_week" in value:
-        out["DayOfWeek"] = value["day_of_week"]
-    out["HourOfDay"] = value["hour_of_day"]
-    out["MinuteOfHour"] = value["minute_of_hour"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MaintenanceStartTime:
     out: MaintenanceStartTime = {}  # type: ignore[typeddict-item]
     if data.get("DayOfMonth") is not None:
@@ -52,17 +41,6 @@ def deserialize_aws_json_1_0(data: dict) -> MaintenanceStartTime:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MaintenanceStartTime) -> dict:
-    out: dict = {}
-    if "day_of_month" in value:
-        out["DayOfMonth"] = value["day_of_month"]
-    if "day_of_week" in value:
-        out["DayOfWeek"] = value["day_of_week"]
-    out["HourOfDay"] = value["hour_of_day"]
-    out["MinuteOfHour"] = value["minute_of_hour"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MaintenanceStartTime:
     out: MaintenanceStartTime = {}  # type: ignore[typeddict-item]
     if data.get("DayOfMonth") is not None:

@@ -55,35 +55,6 @@ def serialize_json(value: ModifyMemoryStrategies) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ModifyMemoryStrategies:
-    out: ModifyMemoryStrategies = {}  # type: ignore[typeddict-item]
-    if data.get("addMemoryStrategies") is not None:
-        import capo_bedrock_agentcore_control.types.memory_strategy_input_list
-
-        out["add_memory_strategies"] = (
-            capo_bedrock_agentcore_control.types.memory_strategy_input_list.deserialize_json(
-                data["addMemoryStrategies"]
-            )
-        )
-    if data.get("modifyMemoryStrategies") is not None:
-        import capo_bedrock_agentcore_control.types.modify_memory_strategies_list
-
-        out["modify_memory_strategies"] = (
-            capo_bedrock_agentcore_control.types.modify_memory_strategies_list.deserialize_json(
-                data["modifyMemoryStrategies"]
-            )
-        )
-    if data.get("deleteMemoryStrategies") is not None:
-        import capo_bedrock_agentcore_control.types.delete_memory_strategies_list
-
-        out["delete_memory_strategies"] = (
-            capo_bedrock_agentcore_control.types.delete_memory_strategies_list.deserialize_json(
-                data["deleteMemoryStrategies"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ModifyMemoryStrategies) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "add_memory_strategies" in value:

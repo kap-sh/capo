@@ -11,7 +11,3 @@ DeleteCategoryInputList: TypeAlias = list["capo_qapps.types.uuid.UUID"]
 # --- restJson1 ser/de ---
 def serialize_json(value: DeleteCategoryInputList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> DeleteCategoryInputList:
-    return [item for item in data if item is not None]

@@ -24,29 +24,6 @@ class Node(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Node) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "create_time" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["CreateTime"] = capo_memorydb.types.t_stamp.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    if "endpoint" in value:
-        import capo_memorydb.types.endpoint
-
-        out["Endpoint"] = capo_memorydb.types.endpoint.serialize_aws_json_1_1(
-            value["endpoint"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> Node:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Node) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "create_time" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["CreateTime"] = capo_memorydb.types.t_stamp.serialize_cbor(
-            value["create_time"]
-        )
-    if "endpoint" in value:
-        import capo_memorydb.types.endpoint
-
-        out["Endpoint"] = capo_memorydb.types.endpoint.serialize_cbor(value["endpoint"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

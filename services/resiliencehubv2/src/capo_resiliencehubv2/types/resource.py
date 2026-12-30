@@ -31,26 +31,6 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
-    out: dict = {}
-    out["identifier"] = value["identifier"]
-    if "aws_region" in value:
-        out["awsRegion"] = value["aws_region"]
-    if "aws_account_id" in value:
-        out["awsAccountId"] = value["aws_account_id"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "availability_zone_id" in value:
-        out["availabilityZoneId"] = value["availability_zone_id"]
-    if "availability_zone_name" in value:
-        out["availabilityZoneName"] = value["availability_zone_name"]
-    if "containment_parent_id" in value:
-        out["containmentParentId"] = value["containment_parent_id"]
-    if "logical_resource_group_id" in value:
-        out["logicalResourceGroupId"] = value["logical_resource_group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

@@ -27,28 +27,3 @@ def serialize_json(value: UpdateRoleCustomPermissionRequest) -> dict:
     out: dict = {}
     out["CustomPermissionsName"] = value["custom_permissions_name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRoleCustomPermissionRequest:
-    out: UpdateRoleCustomPermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CustomPermissionsName") is not None:
-        out["custom_permissions_name"] = data["CustomPermissionsName"]
-    else:
-        out["custom_permissions_name"] = ""
-    if data.get("Role") is not None:
-        import capo_quicksight.types.role
-
-        out["role"] = capo_quicksight.types.role.deserialize_json(data["Role"])
-    else:
-        import typing
-
-        out["role"] = typing.cast("capo_quicksight.types.role.Role", "")
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    else:
-        out["namespace"] = ""
-    return out

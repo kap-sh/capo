@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_apprunner.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_apprunner.types.app_runner_resource_arn
     import capo_apprunner.types.encryption_configuration
@@ -110,73 +108,6 @@ def serialize_aws_json_1_0(value: CreateServiceRequest) -> dict:
         out["ObservabilityConfiguration"] = (
             capo_apprunner.types.service_observability_configuration.serialize_aws_json_1_0(
                 value["observability_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateServiceRequest:
-    out: CreateServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceName") is not None:
-        out["service_name"] = data["ServiceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("SourceConfiguration") is not None:
-        import capo_apprunner.types.source_configuration
-
-        out["source_configuration"] = (
-            capo_apprunner.types.source_configuration.deserialize_aws_json_1_0(
-                data["SourceConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateServiceRequest.source_configuration required")
-    if data.get("InstanceConfiguration") is not None:
-        import capo_apprunner.types.instance_configuration
-
-        out["instance_configuration"] = (
-            capo_apprunner.types.instance_configuration.deserialize_aws_json_1_0(
-                data["InstanceConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_apprunner.types.tag_list
-
-        out["tags"] = capo_apprunner.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_apprunner.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_apprunner.types.encryption_configuration.deserialize_aws_json_1_0(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("HealthCheckConfiguration") is not None:
-        import capo_apprunner.types.health_check_configuration
-
-        out["health_check_configuration"] = (
-            capo_apprunner.types.health_check_configuration.deserialize_aws_json_1_0(
-                data["HealthCheckConfiguration"]
-            )
-        )
-    if data.get("AutoScalingConfigurationArn") is not None:
-        out["auto_scaling_configuration_arn"] = data["AutoScalingConfigurationArn"]
-    if data.get("NetworkConfiguration") is not None:
-        import capo_apprunner.types.network_configuration
-
-        out["network_configuration"] = (
-            capo_apprunner.types.network_configuration.deserialize_aws_json_1_0(
-                data["NetworkConfiguration"]
-            )
-        )
-    if data.get("ObservabilityConfiguration") is not None:
-        import capo_apprunner.types.service_observability_configuration
-
-        out["observability_configuration"] = (
-            capo_apprunner.types.service_observability_configuration.deserialize_aws_json_1_0(
-                data["ObservabilityConfiguration"]
             )
         )
     return out

@@ -22,14 +22,3 @@ def serialize_json(value: UpdateSolNetworkServiceData) -> dict:
     if "additional_params_for_ns" in value:
         out["additionalParamsForNs"] = value["additional_params_for_ns"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSolNetworkServiceData:
-    out: UpdateSolNetworkServiceData = {}  # type: ignore[typeddict-item]
-    if data.get("nsdInfoId") is not None:
-        out["nsd_info_id"] = data["nsdInfoId"]
-    else:
-        out["nsd_info_id"] = ""
-    if data.get("additionalParamsForNs") is not None:
-        out["additional_params_for_ns"] = data["additionalParamsForNs"]
-    return out

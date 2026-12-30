@@ -25,14 +25,3 @@ def serialize_json(value: IsolineAvoidanceZoneCategory) -> dict:
             value["category"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> IsolineAvoidanceZoneCategory:
-    out: IsolineAvoidanceZoneCategory = {}  # type: ignore[typeddict-item]
-    if data.get("Category") is not None:
-        import capo_geo_routes.types.isoline_zone_category
-
-        out["category"] = capo_geo_routes.types.isoline_zone_category.deserialize_json(
-            data["Category"]
-        )
-    return out

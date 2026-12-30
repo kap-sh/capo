@@ -26,25 +26,6 @@ class ListImageScanFindingAggregationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImageScanFindingAggregationsResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "aggregation_type" in value:
-        out["aggregationType"] = value["aggregation_type"]
-    if "responses" in value:
-        import capo_imagebuilder.types.image_scan_finding_aggregations_list
-
-        out["responses"] = (
-            capo_imagebuilder.types.image_scan_finding_aggregations_list.serialize_json(
-                value["responses"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListImageScanFindingAggregationsResponse:
     out: ListImageScanFindingAggregationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

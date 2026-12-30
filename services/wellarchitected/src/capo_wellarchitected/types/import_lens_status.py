@@ -10,9 +10,5 @@ ImportLensStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportLensStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ImportLensStatus:
     return cast(ImportLensStatus, data)

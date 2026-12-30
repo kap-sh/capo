@@ -19,21 +19,6 @@ class GetUserDefinedFunctionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUserDefinedFunctionsResponse) -> dict:
-    out: dict = {}
-    if "user_defined_functions" in value:
-        import capo_glue.types.user_defined_function_list
-
-        out["UserDefinedFunctions"] = (
-            capo_glue.types.user_defined_function_list.serialize_aws_json_1_1(
-                value["user_defined_functions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetUserDefinedFunctionsResponse:
     out: GetUserDefinedFunctionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserDefinedFunctions") is not None:

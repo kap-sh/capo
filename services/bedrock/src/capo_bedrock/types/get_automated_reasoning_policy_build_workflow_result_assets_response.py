@@ -26,23 +26,6 @@ class GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse,
-) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    out["buildWorkflowId"] = value["build_workflow_id"]
-    if "build_workflow_assets" in value:
-        import capo_bedrock.types.automated_reasoning_policy_build_result_assets
-
-        out["buildWorkflowAssets"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_result_assets.serialize_json(
-                value["build_workflow_assets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse:

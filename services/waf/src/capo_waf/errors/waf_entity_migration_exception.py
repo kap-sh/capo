@@ -22,23 +22,6 @@ class WAFEntityMigrationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WAFEntityMigrationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "migration_error_type" in value:
-        import capo_waf.types.migration_error_type
-
-        out["MigrationErrorType"] = (
-            capo_waf.types.migration_error_type.serialize_aws_json_1_1(
-                value["migration_error_type"]
-            )
-        )
-    if "migration_error_reason" in value:
-        out["MigrationErrorReason"] = value["migration_error_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WAFEntityMigrationException_:
     out: WAFEntityMigrationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

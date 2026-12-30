@@ -23,16 +23,6 @@ class RetainedMessageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetainedMessageSummary) -> dict:
-    out: dict = {}
-    if "topic" in value:
-        out["topic"] = value["topic"]
-    out["payloadSize"] = value.get("payload_size", 0)
-    out["qos"] = value.get("qos", 0)
-    out["lastModifiedTime"] = value.get("last_modified_time", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> RetainedMessageSummary:
     out: RetainedMessageSummary = {}  # type: ignore[typeddict-item]
     if data.get("topic") is not None:

@@ -34,22 +34,3 @@ def serialize_json(value: CreateDedicatedIpPoolRequest) -> dict:
             value["scaling_mode"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateDedicatedIpPoolRequest:
-    out: CreateDedicatedIpPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolName") is not None:
-        out["pool_name"] = data["PoolName"]
-    else:
-        out["pool_name"] = ""
-    if data.get("Tags") is not None:
-        import capo_sesv2.types.tag_list
-
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ScalingMode") is not None:
-        import capo_sesv2.types.scaling_mode
-
-        out["scaling_mode"] = capo_sesv2.types.scaling_mode.deserialize_json(
-            data["ScalingMode"]
-        )
-    return out

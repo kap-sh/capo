@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.data_table_id
     import capo_connect.types.data_table_lock_version
@@ -44,47 +42,4 @@ def serialize_json(value: UpdateDataTablePrimaryValuesRequest) -> dict:
     out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
         value["lock_version"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateDataTablePrimaryValuesRequest:
-    out: UpdateDataTablePrimaryValuesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("DataTableId") is not None:
-        out["data_table_id"] = data["DataTableId"]
-    else:
-        out["data_table_id"] = ""
-    if data.get("PrimaryValues") is not None:
-        import capo_connect.types.primary_values_set
-
-        out["primary_values"] = capo_connect.types.primary_values_set.deserialize_json(
-            data["PrimaryValues"]
-        )
-    else:
-        out["primary_values"] = []
-    if data.get("NewPrimaryValues") is not None:
-        import capo_connect.types.primary_values_set
-
-        out["new_primary_values"] = (
-            capo_connect.types.primary_values_set.deserialize_json(
-                data["NewPrimaryValues"]
-            )
-        )
-    else:
-        out["new_primary_values"] = []
-    if data.get("LockVersion") is not None:
-        import capo_connect.types.data_table_lock_version
-
-        out["lock_version"] = (
-            capo_connect.types.data_table_lock_version.deserialize_json(
-                data["LockVersion"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateDataTablePrimaryValuesRequest.lock_version required"
-        )
     return out

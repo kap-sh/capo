@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ecs#ContainerInstanceField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ContainerInstanceField: TypeAlias = Literal[
     "TAGS",
@@ -11,7 +11,3 @@ ContainerInstanceField: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ContainerInstanceField) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ContainerInstanceField:
-    return cast(ContainerInstanceField, data)

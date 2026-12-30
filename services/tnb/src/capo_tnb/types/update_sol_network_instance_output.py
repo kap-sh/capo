@@ -17,17 +17,6 @@ class UpdateSolNetworkInstanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSolNetworkInstanceOutput) -> dict:
-    out: dict = {}
-    if "ns_lcm_op_occ_id" in value:
-        out["nsLcmOpOccId"] = value["ns_lcm_op_occ_id"]
-    if "tags" in value:
-        import capo_tnb.types.tag_map
-
-        out["tags"] = capo_tnb.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSolNetworkInstanceOutput:
     out: UpdateSolNetworkInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("nsLcmOpOccId") is not None:

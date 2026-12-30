@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.auto_deployment
     import capo_cloudformation.types.call_as
@@ -170,98 +168,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}StackSetOutputBucket", str(value["stack_set_output_bucket"]))
         )
-
-
-def deserialize_query(el: Element) -> CreateStackSetInput:
-    out: CreateStackSetInput = {}  # type: ignore[typeddict-item]
-    child_stack_set_name = el.find("StackSetName")
-    if child_stack_set_name is not None:
-        out["stack_set_name"] = str(child_stack_set_name.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_template_body = el.find("TemplateBody")
-    if child_template_body is not None:
-        out["template_body"] = str(child_template_body.text or "")
-    child_template_url = el.find("TemplateURL")
-    if child_template_url is not None:
-        out["template_url"] = str(child_template_url.text or "")
-    child_stack_id = el.find("StackId")
-    if child_stack_id is not None:
-        out["stack_id"] = str(child_stack_id.text or "")
-    child_parameters = el.find("Parameters")
-    if child_parameters is not None:
-        import capo_cloudformation.types.parameters
-
-        out["parameters"] = capo_cloudformation.types.parameters.deserialize_query(
-            child_parameters
-        )
-    child_capabilities = el.find("Capabilities")
-    if child_capabilities is not None:
-        import capo_cloudformation.types.capabilities
-
-        out["capabilities"] = capo_cloudformation.types.capabilities.deserialize_query(
-            child_capabilities
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudformation.types.tags
-
-        out["tags"] = capo_cloudformation.types.tags.deserialize_query(child_tags)
-    child_administration_role_arn = el.find("AdministrationRoleARN")
-    if child_administration_role_arn is not None:
-        out["administration_role_arn"] = str(child_administration_role_arn.text or "")
-    child_execution_role_name = el.find("ExecutionRoleName")
-    if child_execution_role_name is not None:
-        out["execution_role_name"] = str(child_execution_role_name.text or "")
-    child_permission_model = el.find("PermissionModel")
-    if child_permission_model is not None:
-        import capo_cloudformation.types.permission_models
-
-        out["permission_model"] = (
-            capo_cloudformation.types.permission_models.deserialize_query(
-                child_permission_model
-            )
-        )
-    child_auto_deployment = el.find("AutoDeployment")
-    if child_auto_deployment is not None:
-        import capo_cloudformation.types.auto_deployment
-
-        out["auto_deployment"] = (
-            capo_cloudformation.types.auto_deployment.deserialize_query(
-                child_auto_deployment
-            )
-        )
-    child_call_as = el.find("CallAs")
-    if child_call_as is not None:
-        import capo_cloudformation.types.call_as
-
-        out["call_as"] = capo_cloudformation.types.call_as.deserialize_query(
-            child_call_as
-        )
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    child_managed_execution = el.find("ManagedExecution")
-    if child_managed_execution is not None:
-        import capo_cloudformation.types.managed_execution
-
-        out["managed_execution"] = (
-            capo_cloudformation.types.managed_execution.deserialize_query(
-                child_managed_execution
-            )
-        )
-    child_execution_role_template_body = el.find("ExecutionRoleTemplateBody")
-    if child_execution_role_template_body is not None:
-        out["execution_role_template_body"] = str(
-            child_execution_role_template_body.text or ""
-        )
-    child_execution_role_template_url = el.find("ExecutionRoleTemplateUrl")
-    if child_execution_role_template_url is not None:
-        out["execution_role_template_url"] = str(
-            child_execution_role_template_url.text or ""
-        )
-    child_stack_set_output_bucket = el.find("StackSetOutputBucket")
-    if child_stack_set_output_bucket is not None:
-        out["stack_set_output_bucket"] = str(child_stack_set_output_bucket.text or "")
-    return out

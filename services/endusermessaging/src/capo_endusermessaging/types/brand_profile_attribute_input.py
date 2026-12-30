@@ -64,44 +64,6 @@ def serialize_json(value: BrandProfileAttributeInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BrandProfileAttributeInput:
-    out: BrandProfileAttributeInput = {}  # type: ignore[typeddict-item]
-    if data.get("attributeName") is not None:
-        out["attribute_name"] = data["attributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("attributeType") is not None:
-        import capo_endusermessaging.types.brand_profile_attribute_type
-
-        out["attribute_type"] = (
-            capo_endusermessaging.types.brand_profile_attribute_type.deserialize_json(
-                data["attributeType"]
-            )
-        )
-    else:
-        import typing
-
-        out["attribute_type"] = typing.cast(
-            "capo_endusermessaging.types.brand_profile_attribute_type.BrandProfileAttributeType",
-            "",
-        )
-    if data.get("attributeValue") is not None:
-        out["attribute_value"] = data["attributeValue"]
-    if data.get("attachmentBody") is not None:
-        import capo_endusermessaging.types.attachment_body
-
-        out["attachment_body"] = (
-            capo_endusermessaging.types.attachment_body.deserialize_json(
-                data["attachmentBody"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("category") is not None:
-        out["category"] = data["category"]
-    return out
-
-
 def redact_sensitive(value: BrandProfileAttributeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_name" in value:

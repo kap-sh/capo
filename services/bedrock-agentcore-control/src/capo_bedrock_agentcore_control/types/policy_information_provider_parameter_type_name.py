@@ -14,9 +14,5 @@ PolicyInformationProviderParameterTypeName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyInformationProviderParameterTypeName) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PolicyInformationProviderParameterTypeName:
     return cast(PolicyInformationProviderParameterTypeName, data)

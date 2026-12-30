@@ -14,17 +14,6 @@ class UpdateMemoryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMemoryOutput) -> dict:
-    out: dict = {}
-    if "memory" in value:
-        import capo_bedrock_agentcore_control.types.memory
-
-        out["memory"] = capo_bedrock_agentcore_control.types.memory.serialize_json(
-            value["memory"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateMemoryOutput:
     out: UpdateMemoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.acm#TimeType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TimeType: TypeAlias = Literal[
     "MINUTES",
@@ -12,7 +12,3 @@ TimeType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: TimeType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> TimeType:
-    return cast(TimeType, data)

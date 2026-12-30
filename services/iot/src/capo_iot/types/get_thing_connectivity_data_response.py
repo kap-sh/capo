@@ -55,43 +55,6 @@ class GetThingConnectivityDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetThingConnectivityDataResponse) -> dict:
-    out: dict = {}
-    if "thing_name" in value:
-        out["thingName"] = value["thing_name"]
-    if "connected" in value:
-        out["connected"] = value["connected"]
-    if "timestamp" in value:
-        import capo_iot.types.timestamp
-
-        out["timestamp"] = capo_iot.types.timestamp.serialize_json(value["timestamp"])
-    if "disconnect_reason" in value:
-        import capo_iot.types.disconnect_reason_value
-
-        out["disconnectReason"] = capo_iot.types.disconnect_reason_value.serialize_json(
-            value["disconnect_reason"]
-        )
-    if "source_ip" in value:
-        out["sourceIp"] = value["source_ip"]
-    if "source_port" in value:
-        out["sourcePort"] = value["source_port"]
-    if "target_ip" in value:
-        out["targetIp"] = value["target_ip"]
-    if "target_port" in value:
-        out["targetPort"] = value["target_port"]
-    if "vpc_endpoint_id" in value:
-        out["vpcEndpointId"] = value["vpc_endpoint_id"]
-    if "keep_alive_duration" in value:
-        out["keepAliveDuration"] = value["keep_alive_duration"]
-    if "clean_session" in value:
-        out["cleanSession"] = value["clean_session"]
-    if "session_expiry" in value:
-        out["sessionExpiry"] = value["session_expiry"]
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetThingConnectivityDataResponse:
     out: GetThingConnectivityDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingName") is not None:

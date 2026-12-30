@@ -21,21 +21,6 @@ class BrokerTypeUpgradeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerTypeUpgradeInfo) -> dict:
-    out: dict = {}
-    if "topic_reassignment_mode" in value:
-        import capo_kafka.types.topic_reassignment_mode
-
-        out["topicReassignmentMode"] = (
-            capo_kafka.types.topic_reassignment_mode.serialize_json(
-                value["topic_reassignment_mode"]
-            )
-        )
-    if "topic_reassignment_operation_arn" in value:
-        out["topicReassignmentOperationArn"] = value["topic_reassignment_operation_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> BrokerTypeUpgradeInfo:
     out: BrokerTypeUpgradeInfo = {}  # type: ignore[typeddict-item]
     if data.get("topicReassignmentMode") is not None:

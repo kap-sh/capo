@@ -26,23 +26,6 @@ class EdgeModelStat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgeModelStat) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_version" in value:
-        out["ModelVersion"] = value["model_version"]
-    if "offline_device_count" in value:
-        out["OfflineDeviceCount"] = value["offline_device_count"]
-    if "connected_device_count" in value:
-        out["ConnectedDeviceCount"] = value["connected_device_count"]
-    if "active_device_count" in value:
-        out["ActiveDeviceCount"] = value["active_device_count"]
-    if "sampling_device_count" in value:
-        out["SamplingDeviceCount"] = value["sampling_device_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EdgeModelStat:
     out: EdgeModelStat = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

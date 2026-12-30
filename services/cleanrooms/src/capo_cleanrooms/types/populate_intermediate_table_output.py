@@ -20,20 +20,6 @@ class PopulateIntermediateTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PopulateIntermediateTableOutput) -> dict:
-    out: dict = {}
-    out["analysisId"] = value["analysis_id"]
-    import capo_cleanrooms.types.populate_intermediate_table_analysis_type
-
-    out["analysisType"] = (
-        capo_cleanrooms.types.populate_intermediate_table_analysis_type.serialize_json(
-            value["analysis_type"]
-        )
-    )
-    out["versionId"] = value["version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PopulateIntermediateTableOutput:
     out: PopulateIntermediateTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisId") is not None:

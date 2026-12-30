@@ -17,19 +17,6 @@ class DeleteReplicatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteReplicatorResponse) -> dict:
-    out: dict = {}
-    if "replicator_arn" in value:
-        out["replicatorArn"] = value["replicator_arn"]
-    if "replicator_state" in value:
-        import capo_kafka.types.replicator_state
-
-        out["replicatorState"] = capo_kafka.types.replicator_state.serialize_json(
-            value["replicator_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteReplicatorResponse:
     out: DeleteReplicatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("replicatorArn") is not None:

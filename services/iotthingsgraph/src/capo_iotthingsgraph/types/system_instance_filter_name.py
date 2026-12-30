@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotthingsgraph#SystemInstanceFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SystemInstanceFilterName: TypeAlias = Literal[
     "SYSTEM_TEMPLATE_ID",
@@ -12,7 +12,3 @@ SystemInstanceFilterName: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: SystemInstanceFilterName) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> SystemInstanceFilterName:
-    return cast(SystemInstanceFilterName, data)

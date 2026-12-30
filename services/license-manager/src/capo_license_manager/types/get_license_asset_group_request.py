@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetLicenseAssetGroupRequest) -> dict:
     out: dict = {}
     out["LicenseAssetGroupArn"] = value["license_asset_group_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetLicenseAssetGroupRequest:
-    out: GetLicenseAssetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseAssetGroupArn") is not None:
-        out["license_asset_group_arn"] = data["LicenseAssetGroupArn"]
-    else:
-        out["license_asset_group_arn"] = ""
-    return out

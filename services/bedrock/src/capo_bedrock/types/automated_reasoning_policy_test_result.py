@@ -42,53 +42,6 @@ class AutomatedReasoningPolicyTestResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyTestResult) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_test_case
-
-    out["testCase"] = (
-        capo_bedrock.types.automated_reasoning_policy_test_case.serialize_json(
-            value["test_case"]
-        )
-    )
-    out["policyArn"] = value["policy_arn"]
-    import capo_bedrock.types.automated_reasoning_policy_test_run_status
-
-    out["testRunStatus"] = (
-        capo_bedrock.types.automated_reasoning_policy_test_run_status.serialize_json(
-            value["test_run_status"]
-        )
-    )
-    if "test_findings" in value:
-        import capo_bedrock.types.automated_reasoning_check_finding_list
-
-        out["testFindings"] = (
-            capo_bedrock.types.automated_reasoning_check_finding_list.serialize_json(
-                value["test_findings"]
-            )
-        )
-    if "test_run_result" in value:
-        import capo_bedrock.types.automated_reasoning_policy_test_run_result
-
-        out["testRunResult"] = (
-            capo_bedrock.types.automated_reasoning_policy_test_run_result.serialize_json(
-                value["test_run_result"]
-            )
-        )
-    if "aggregated_test_findings_result" in value:
-        import capo_bedrock.types.automated_reasoning_check_result
-
-        out["aggregatedTestFindingsResult"] = (
-            capo_bedrock.types.automated_reasoning_check_result.serialize_json(
-                value["aggregated_test_findings_result"]
-            )
-        )
-    import capo_bedrock.types.timestamp
-
-    out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(value["updated_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyTestResult:
     out: AutomatedReasoningPolicyTestResult = {}  # type: ignore[typeddict-item]
     if data.get("testCase") is not None:

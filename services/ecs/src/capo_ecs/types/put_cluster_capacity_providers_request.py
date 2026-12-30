@@ -38,30 +38,3 @@ def serialize_aws_json_1_1(value: PutClusterCapacityProvidersRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutClusterCapacityProvidersRequest:
-    out: PutClusterCapacityProvidersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    else:
-        out["cluster"] = ""
-    if data.get("capacityProviders") is not None:
-        import capo_ecs.types.string_list
-
-        out["capacity_providers"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["capacityProviders"]
-        )
-    else:
-        out["capacity_providers"] = []
-    if data.get("defaultCapacityProviderStrategy") is not None:
-        import capo_ecs.types.capacity_provider_strategy
-
-        out["default_capacity_provider_strategy"] = (
-            capo_ecs.types.capacity_provider_strategy.deserialize_aws_json_1_1(
-                data["defaultCapacityProviderStrategy"]
-            )
-        )
-    else:
-        out["default_capacity_provider_strategy"] = []
-    return out

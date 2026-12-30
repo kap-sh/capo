@@ -23,14 +23,3 @@ def serialize_json(value: BatchGetAccountStatusRequest) -> dict:
             value["account_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetAccountStatusRequest:
-    out: BatchGetAccountStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_inspector2.types.account_id_set
-
-        out["account_ids"] = capo_inspector2.types.account_id_set.deserialize_json(
-            data["accountIds"]
-        )
-    return out

@@ -25,18 +25,3 @@ def serialize_json(value: ListCodeSecurityScanConfigurationAssociationsRequest) 
     out: dict = {}
     out["scanConfigurationArn"] = value["scan_configuration_arn"]
     return out
-
-
-def deserialize_json(
-    data: dict,
-) -> ListCodeSecurityScanConfigurationAssociationsRequest:
-    out: ListCodeSecurityScanConfigurationAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanConfigurationArn") is not None:
-        out["scan_configuration_arn"] = data["scanConfigurationArn"]
-    else:
-        out["scan_configuration_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

@@ -11,19 +11,6 @@ CollaborationPrivacyBudgetSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationPrivacyBudgetSummaryList) -> list:
-    import capo_cleanrooms.types.collaboration_privacy_budget_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanrooms.types.collaboration_privacy_budget_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CollaborationPrivacyBudgetSummaryList:
     import capo_cleanrooms.types.collaboration_privacy_budget_summary
 

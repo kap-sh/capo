@@ -11,15 +11,6 @@ ChatSessionSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChatSessionSummaryList) -> list:
-    import capo_assurance.types.chat_session_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.chat_session_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ChatSessionSummaryList:
     import capo_assurance.types.chat_session_summary
 

@@ -17,20 +17,6 @@ class ListEvaluationFormVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEvaluationFormVersionsResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.evaluation_form_version_summary_list
-
-    out["EvaluationFormVersionSummaryList"] = (
-        capo_connect.types.evaluation_form_version_summary_list.serialize_json(
-            value["evaluation_form_version_summary_list"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEvaluationFormVersionsResponse:
     out: ListEvaluationFormVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormVersionSummaryList") is not None:

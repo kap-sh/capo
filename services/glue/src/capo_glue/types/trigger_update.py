@@ -60,34 +60,3 @@ def serialize_aws_json_1_1(value: TriggerUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TriggerUpdate:
-    out: TriggerUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Schedule") is not None:
-        out["schedule"] = data["Schedule"]
-    if data.get("Actions") is not None:
-        import capo_glue.types.action_list
-
-        out["actions"] = capo_glue.types.action_list.deserialize_aws_json_1_1(
-            data["Actions"]
-        )
-    if data.get("Predicate") is not None:
-        import capo_glue.types.predicate
-
-        out["predicate"] = capo_glue.types.predicate.deserialize_aws_json_1_1(
-            data["Predicate"]
-        )
-    if data.get("EventBatchingCondition") is not None:
-        import capo_glue.types.event_batching_condition
-
-        out["event_batching_condition"] = (
-            capo_glue.types.event_batching_condition.deserialize_aws_json_1_1(
-                data["EventBatchingCondition"]
-            )
-        )
-    return out

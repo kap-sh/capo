@@ -22,27 +22,6 @@ class DescribeDocumentPermissionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDocumentPermissionResponse) -> dict:
-    out: dict = {}
-    if "account_ids" in value:
-        import capo_ssm.types.account_id_list
-
-        out["AccountIds"] = capo_ssm.types.account_id_list.serialize_aws_json_1_1(
-            value["account_ids"]
-        )
-    if "account_sharing_info_list" in value:
-        import capo_ssm.types.account_sharing_info_list
-
-        out["AccountSharingInfoList"] = (
-            capo_ssm.types.account_sharing_info_list.serialize_aws_json_1_1(
-                value["account_sharing_info_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDocumentPermissionResponse:
     out: DescribeDocumentPermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountIds") is not None:

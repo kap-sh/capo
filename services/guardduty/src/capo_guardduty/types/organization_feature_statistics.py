@@ -22,25 +22,6 @@ class OrganizationFeatureStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationFeatureStatistics) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_guardduty.types.org_feature
-
-        out["name"] = capo_guardduty.types.org_feature.serialize_json(value["name"])
-    if "enabled_accounts_count" in value:
-        out["enabledAccountsCount"] = value["enabled_accounts_count"]
-    if "additional_configuration" in value:
-        import capo_guardduty.types.organization_feature_statistics_additional_configurations
-
-        out["additionalConfiguration"] = (
-            capo_guardduty.types.organization_feature_statistics_additional_configurations.serialize_json(
-                value["additional_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationFeatureStatistics:
     out: OrganizationFeatureStatistics = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

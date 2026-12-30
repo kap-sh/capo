@@ -22,18 +22,3 @@ def serialize_json(value: __listOfHlsManifestCreateOrUpdateParameters) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfHlsManifestCreateOrUpdateParameters:
-    import capo_mediapackage.types.hls_manifest_create_or_update_parameters
-
-    out: __listOfHlsManifestCreateOrUpdateParameters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mediapackage.types.hls_manifest_create_or_update_parameters.deserialize_json(
-                item
-            )
-        )
-    return out

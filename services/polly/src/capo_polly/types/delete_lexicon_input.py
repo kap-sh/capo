@@ -17,12 +17,3 @@ class DeleteLexiconInput(TypedDict, closed=True):
 def serialize_json(value: DeleteLexiconInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteLexiconInput:
-    out: DeleteLexiconInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

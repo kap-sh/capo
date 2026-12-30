@@ -26,20 +26,3 @@ def serialize_json(value: BitbucketDataCenterIntegrationInput) -> dict:
     out["code"] = value["code"]
     out["state"] = value["state"]
     return out
-
-
-def deserialize_json(data: dict) -> BitbucketDataCenterIntegrationInput:
-    out: BitbucketDataCenterIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("targetUrl") is not None:
-        out["target_url"] = data["targetUrl"]
-    else:
-        out["target_url"] = ""
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    if data.get("state") is not None:
-        out["state"] = data["state"]
-    else:
-        out["state"] = ""
-    return out

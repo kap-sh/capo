@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cognito_identity_provider.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.limit_definition_type
 
@@ -27,21 +25,4 @@ def serialize_aws_json_1_1(value: GetProvisionedLimitRequest) -> dict:
             value["limit_definition"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetProvisionedLimitRequest:
-    out: GetProvisionedLimitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LimitDefinition") is not None:
-        import capo_cognito_identity_provider.types.limit_definition_type
-
-        out["limit_definition"] = (
-            capo_cognito_identity_provider.types.limit_definition_type.deserialize_aws_json_1_1(
-                data["LimitDefinition"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetProvisionedLimitRequest.limit_definition required"
-        )
     return out

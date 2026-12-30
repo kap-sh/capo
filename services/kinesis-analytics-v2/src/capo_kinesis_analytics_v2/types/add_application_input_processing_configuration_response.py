@@ -29,27 +29,6 @@ class AddApplicationInputProcessingConfigurationResponse(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: AddApplicationInputProcessingConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationARN"] = value["application_arn"]
-    if "application_version_id" in value:
-        out["ApplicationVersionId"] = value["application_version_id"]
-    if "input_id" in value:
-        out["InputId"] = value["input_id"]
-    if "input_processing_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.input_processing_configuration_description
-
-        out["InputProcessingConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.input_processing_configuration_description.serialize_aws_json_1_1(
-                value["input_processing_configuration_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> AddApplicationInputProcessingConfigurationResponse:

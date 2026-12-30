@@ -21,11 +21,6 @@ def serialize_json(value: GetCurrentUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetCurrentUserRequest:
-    out: GetCurrentUserRequest = {}  # type: ignore[typeddict-item]
-    return out
-
-
 def redact_sensitive(value: GetCurrentUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

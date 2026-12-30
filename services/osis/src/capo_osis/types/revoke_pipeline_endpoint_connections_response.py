@@ -14,13 +14,6 @@ class RevokePipelineEndpointConnectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokePipelineEndpointConnectionsResponse) -> dict:
-    out: dict = {}
-    if "pipeline_arn" in value:
-        out["PipelineArn"] = value["pipeline_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RevokePipelineEndpointConnectionsResponse:
     out: RevokePipelineEndpointConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineArn") is not None:

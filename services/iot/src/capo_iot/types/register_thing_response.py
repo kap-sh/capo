@@ -17,19 +17,6 @@ class RegisterThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterThingResponse) -> dict:
-    out: dict = {}
-    if "certificate_pem" in value:
-        out["certificatePem"] = value["certificate_pem"]
-    if "resource_arns" in value:
-        import capo_iot.types.resource_arns
-
-        out["resourceArns"] = capo_iot.types.resource_arns.serialize_json(
-            value["resource_arns"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterThingResponse:
     out: RegisterThingResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificatePem") is not None:

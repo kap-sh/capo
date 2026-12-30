@@ -20,15 +20,6 @@ def serialize_aws_json_1_1(value: PostLineageEventRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PostLineageEventRequest:
-    out: PostLineageEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Event") is not None:
-        out["event"] = data["Event"]
-    else:
-        out["event"] = ""
-    return out
-
-
 def redact_sensitive(value: PostLineageEventRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event" in value:

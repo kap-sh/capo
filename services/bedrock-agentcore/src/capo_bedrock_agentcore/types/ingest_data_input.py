@@ -73,59 +73,6 @@ def serialize_json(value: IngestDataInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IngestDataInput:
-    out: IngestDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("source") is not None:
-        import capo_bedrock_agentcore.types.content_source
-
-        out["source"] = capo_bedrock_agentcore.types.content_source.deserialize_json(
-            data["source"]
-        )
-    else:
-        out["source"] = {"$unknown": {"name": ""}}
-    if data.get("contentTimestamp") is not None:
-        import capo_bedrock_agentcore.types._prelude.timestamp
-
-        out["content_timestamp"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
-                data["contentTimestamp"]
-            )
-        )
-    else:
-        import datetime
-
-        out["content_timestamp"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    else:
-        out["actor_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("extractionConfig") is not None:
-        import capo_bedrock_agentcore.types.extraction_config
-
-        out["extraction_config"] = (
-            capo_bedrock_agentcore.types.extraction_config.deserialize_json(
-                data["extractionConfig"]
-            )
-        )
-    if data.get("metadata") is not None:
-        import capo_bedrock_agentcore.types.metadata_map
-
-        out["metadata"] = capo_bedrock_agentcore.types.metadata_map.deserialize_json(
-            data["metadata"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: IngestDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:

@@ -24,14 +24,3 @@ class DeleteFunctionUrlConfigRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFunctionUrlConfigRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFunctionUrlConfigRequest:
-    out: DeleteFunctionUrlConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Qualifier") is not None:
-        out["qualifier"] = data["Qualifier"]
-    return out

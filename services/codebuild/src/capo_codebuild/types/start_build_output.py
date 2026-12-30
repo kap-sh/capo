@@ -14,15 +14,6 @@ class StartBuildOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartBuildOutput) -> dict:
-    out: dict = {}
-    if "build" in value:
-        import capo_codebuild.types.build
-
-        out["build"] = capo_codebuild.types.build.serialize_aws_json_1_1(value["build"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartBuildOutput:
     out: StartBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("build") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartBuildOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartBuildOutput) -> dict:
-    out: dict = {}
-    if "build" in value:
-        import capo_codebuild.types.build
-
-        out["build"] = capo_codebuild.types.build.serialize_cbor(value["build"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartBuildOutput:
     out: StartBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("build") is not None:

@@ -16,19 +16,6 @@ class GetAssistantAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssistantAssociationResponse) -> dict:
-    out: dict = {}
-    if "assistant_association" in value:
-        import capo_qconnect.types.assistant_association_data
-
-        out["assistantAssociation"] = (
-            capo_qconnect.types.assistant_association_data.serialize_json(
-                value["assistant_association"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssistantAssociationResponse:
     out: GetAssistantAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("assistantAssociation") is not None:

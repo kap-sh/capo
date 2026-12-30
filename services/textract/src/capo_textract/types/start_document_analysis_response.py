@@ -14,13 +14,6 @@ class StartDocumentAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDocumentAnalysisResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartDocumentAnalysisResponse:
     out: StartDocumentAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartDocumentAnalysisResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartDocumentAnalysisResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartDocumentAnalysisResponse:
     out: StartDocumentAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mediatailor.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mediatailor.types.__list_of_segment_delivery_configuration
     import capo_mediatailor.types.__map_of__string
@@ -73,56 +71,5 @@ def serialize_json(value: CreateSourceLocationRequest) -> dict:
 
         out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateSourceLocationRequest:
-    out: CreateSourceLocationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessConfiguration") is not None:
-        import capo_mediatailor.types.access_configuration
-
-        out["access_configuration"] = (
-            capo_mediatailor.types.access_configuration.deserialize_json(
-                data["AccessConfiguration"]
-            )
-        )
-    if data.get("DefaultSegmentDeliveryConfiguration") is not None:
-        import capo_mediatailor.types.default_segment_delivery_configuration
-
-        out["default_segment_delivery_configuration"] = (
-            capo_mediatailor.types.default_segment_delivery_configuration.deserialize_json(
-                data["DefaultSegmentDeliveryConfiguration"]
-            )
-        )
-    if data.get("HttpConfiguration") is not None:
-        import capo_mediatailor.types.http_configuration
-
-        out["http_configuration"] = (
-            capo_mediatailor.types.http_configuration.deserialize_json(
-                data["HttpConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateSourceLocationRequest.http_configuration required"
-        )
-    if data.get("SegmentDeliveryConfigurations") is not None:
-        import capo_mediatailor.types.__list_of_segment_delivery_configuration
-
-        out["segment_delivery_configurations"] = (
-            capo_mediatailor.types.__list_of_segment_delivery_configuration.deserialize_json(
-                data["SegmentDeliveryConfigurations"]
-            )
-        )
-    if data.get("SourceLocationName") is not None:
-        out["source_location_name"] = data["SourceLocationName"]
-    else:
-        out["source_location_name"] = ""
-    if data.get("tags") is not None:
-        import capo_mediatailor.types.__map_of__string
-
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
-            data["tags"]
         )
     return out

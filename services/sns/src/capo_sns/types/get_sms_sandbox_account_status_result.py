@@ -16,18 +16,6 @@ class GetSMSSandboxAccountStatusResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetSMSSandboxAccountStatusResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}IsInSandbox",
-            "true" if value.get("is_in_sandbox", False) else "false",
-        )
-    )
-
-
 def deserialize_query(el: Element) -> GetSMSSandboxAccountStatusResult:
     out: GetSMSSandboxAccountStatusResult = {}  # type: ignore[typeddict-item]
     child_is_in_sandbox = el.find("IsInSandbox")

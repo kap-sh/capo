@@ -17,12 +17,3 @@ class GetFindingAggregatorRequest(TypedDict, closed=True):
 def serialize_json(value: GetFindingAggregatorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetFindingAggregatorRequest:
-    out: GetFindingAggregatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FindingAggregatorArn") is not None:
-        out["finding_aggregator_arn"] = data["FindingAggregatorArn"]
-    else:
-        out["finding_aggregator_arn"] = ""
-    return out

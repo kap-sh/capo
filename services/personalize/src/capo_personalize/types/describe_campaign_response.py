@@ -14,17 +14,6 @@ class DescribeCampaignResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCampaignResponse) -> dict:
-    out: dict = {}
-    if "campaign" in value:
-        import capo_personalize.types.campaign
-
-        out["campaign"] = capo_personalize.types.campaign.serialize_aws_json_1_1(
-            value["campaign"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCampaignResponse:
     out: DescribeCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("campaign") is not None:

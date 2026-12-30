@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iot_managed_integrations.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_managed_integrations.types.managed_thing_id
     import capo_iot_managed_integrations.types.runtime_log_configurations
@@ -30,25 +28,4 @@ def serialize_json(value: PutRuntimeLogConfigurationRequest) -> dict:
             value["runtime_log_configurations"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutRuntimeLogConfigurationRequest:
-    out: PutRuntimeLogConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ManagedThingId") is not None:
-        out["managed_thing_id"] = data["ManagedThingId"]
-    else:
-        out["managed_thing_id"] = ""
-    if data.get("RuntimeLogConfigurations") is not None:
-        import capo_iot_managed_integrations.types.runtime_log_configurations
-
-        out["runtime_log_configurations"] = (
-            capo_iot_managed_integrations.types.runtime_log_configurations.deserialize_json(
-                data["RuntimeLogConfigurations"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutRuntimeLogConfigurationRequest.runtime_log_configurations required"
-        )
     return out

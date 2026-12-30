@@ -23,12 +23,3 @@ def serialize_json(value: CreateResourceShareRequest) -> dict:
     if "support_case_id" in value:
         out["supportCaseId"] = value["support_case_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateResourceShareRequest:
-    out: CreateResourceShareRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    if data.get("supportCaseId") is not None:
-        out["support_case_id"] = data["supportCaseId"]
-    return out

@@ -38,45 +38,6 @@ class Theme(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Theme) -> dict:
-    out: dict = {}
-    if "stack_name" in value:
-        out["StackName"] = value["stack_name"]
-    if "state" in value:
-        import capo_appstream.types.theme_state
-
-        out["State"] = capo_appstream.types.theme_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "theme_title_text" in value:
-        out["ThemeTitleText"] = value["theme_title_text"]
-    if "theme_styling" in value:
-        import capo_appstream.types.theme_styling
-
-        out["ThemeStyling"] = capo_appstream.types.theme_styling.serialize_aws_json_1_1(
-            value["theme_styling"]
-        )
-    if "theme_footer_links" in value:
-        import capo_appstream.types.theme_footer_links
-
-        out["ThemeFooterLinks"] = (
-            capo_appstream.types.theme_footer_links.serialize_aws_json_1_1(
-                value["theme_footer_links"]
-            )
-        )
-    if "theme_organization_logo_url" in value:
-        out["ThemeOrganizationLogoURL"] = value["theme_organization_logo_url"]
-    if "theme_favicon_url" in value:
-        out["ThemeFaviconURL"] = value["theme_favicon_url"]
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_aws_json_1_1(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Theme:
     out: Theme = {}  # type: ignore[typeddict-item]
     if data.get("StackName") is not None:
@@ -119,43 +80,6 @@ def deserialize_aws_json_1_1(data: dict) -> Theme:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Theme) -> dict:
-    out: dict = {}
-    if "stack_name" in value:
-        out["StackName"] = value["stack_name"]
-    if "state" in value:
-        import capo_appstream.types.theme_state
-
-        out["State"] = capo_appstream.types.theme_state.serialize_cbor(value["state"])
-    if "theme_title_text" in value:
-        out["ThemeTitleText"] = value["theme_title_text"]
-    if "theme_styling" in value:
-        import capo_appstream.types.theme_styling
-
-        out["ThemeStyling"] = capo_appstream.types.theme_styling.serialize_cbor(
-            value["theme_styling"]
-        )
-    if "theme_footer_links" in value:
-        import capo_appstream.types.theme_footer_links
-
-        out["ThemeFooterLinks"] = (
-            capo_appstream.types.theme_footer_links.serialize_cbor(
-                value["theme_footer_links"]
-            )
-        )
-    if "theme_organization_logo_url" in value:
-        out["ThemeOrganizationLogoURL"] = value["theme_organization_logo_url"]
-    if "theme_favicon_url" in value:
-        out["ThemeFaviconURL"] = value["theme_favicon_url"]
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Theme:
     out: Theme = {}  # type: ignore[typeddict-item]
     if data.get("StackName") is not None:

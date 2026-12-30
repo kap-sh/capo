@@ -18,14 +18,6 @@ class PutFileOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutFileOutput) -> dict:
-    out: dict = {}
-    out["commitId"] = value["commit_id"]
-    out["blobId"] = value["blob_id"]
-    out["treeId"] = value["tree_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutFileOutput:
     out: PutFileOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

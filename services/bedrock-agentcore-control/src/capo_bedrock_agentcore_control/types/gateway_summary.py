@@ -45,50 +45,6 @@ class GatewaySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewaySummary) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore_control.types.gateway_status
-
-    out["status"] = capo_bedrock_agentcore_control.types.gateway_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.authorizer_type
-
-    out["authorizerType"] = (
-        capo_bedrock_agentcore_control.types.authorizer_type.serialize_json(
-            value["authorizer_type"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.gateway_protocol_type
-
-    out["protocolType"] = (
-        capo_bedrock_agentcore_control.types.gateway_protocol_type.serialize_json(
-            value.get("protocol_type", "MCP")
-        )
-    )
-    if "workload_identity_template_arn" in value:
-        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GatewaySummary:
     out: GatewaySummary = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

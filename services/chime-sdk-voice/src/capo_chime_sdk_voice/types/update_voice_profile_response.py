@@ -14,17 +14,6 @@ class UpdateVoiceProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVoiceProfileResponse) -> dict:
-    out: dict = {}
-    if "voice_profile" in value:
-        import capo_chime_sdk_voice.types.voice_profile
-
-        out["VoiceProfile"] = capo_chime_sdk_voice.types.voice_profile.serialize_json(
-            value["voice_profile"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateVoiceProfileResponse:
     out: UpdateVoiceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("VoiceProfile") is not None:

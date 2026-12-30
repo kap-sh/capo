@@ -21,17 +21,6 @@ class CreateDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentResponse) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "iot_job_id" in value:
-        out["iotJobId"] = value["iot_job_id"]
-    if "iot_job_arn" in value:
-        out["iotJobArn"] = value["iot_job_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDeploymentResponse:
     out: CreateDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

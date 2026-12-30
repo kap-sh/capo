@@ -41,22 +41,3 @@ def serialize_aws_json_1_1(value: CreateGlossaryTermRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateGlossaryTermRequest:
-    out: CreateGlossaryTermRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlossaryIdentifier") is not None:
-        out["glossary_identifier"] = data["GlossaryIdentifier"]
-    else:
-        out["glossary_identifier"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ShortDescription") is not None:
-        out["short_description"] = data["ShortDescription"]
-    if data.get("LongDescription") is not None:
-        out["long_description"] = data["LongDescription"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

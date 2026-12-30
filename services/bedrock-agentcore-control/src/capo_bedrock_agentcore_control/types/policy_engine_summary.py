@@ -37,37 +37,6 @@ class PolicyEngineSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyEngineSummary) -> dict:
-    out: dict = {}
-    out["policyEngineId"] = value["policy_engine_id"]
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    out["policyEngineArn"] = value["policy_engine_arn"]
-    import capo_bedrock_agentcore_control.types.policy_engine_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.policy_engine_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "encryption_key_arn" in value:
-        out["encryptionKeyArn"] = value["encryption_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyEngineSummary:
     out: PolicyEngineSummary = {}  # type: ignore[typeddict-item]
     if data.get("policyEngineId") is not None:

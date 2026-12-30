@@ -31,22 +31,3 @@ def serialize_json(value: AssociateTargetsWithJobRequest) -> dict:
     if "comment" in value:
         out["comment"] = value["comment"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateTargetsWithJobRequest:
-    out: AssociateTargetsWithJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("targets") is not None:
-        import capo_iot.types.job_targets
-
-        out["targets"] = capo_iot.types.job_targets.deserialize_json(data["targets"])
-    else:
-        out["targets"] = []
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    if data.get("namespaceId") is not None:
-        out["namespace_id"] = data["namespaceId"]
-    return out

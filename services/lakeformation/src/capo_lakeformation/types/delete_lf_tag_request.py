@@ -25,14 +25,3 @@ def serialize_json(value: DeleteLFTagRequest) -> dict:
         out["CatalogId"] = value["catalog_id"]
     out["TagKey"] = value["tag_key"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteLFTagRequest:
-    out: DeleteLFTagRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("TagKey") is not None:
-        out["tag_key"] = data["TagKey"]
-    else:
-        out["tag_key"] = ""
-    return out

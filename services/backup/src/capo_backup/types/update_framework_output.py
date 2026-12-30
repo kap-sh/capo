@@ -20,21 +20,6 @@ class UpdateFrameworkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFrameworkOutput) -> dict:
-    out: dict = {}
-    if "framework_name" in value:
-        out["FrameworkName"] = value["framework_name"]
-    if "framework_arn" in value:
-        out["FrameworkArn"] = value["framework_arn"]
-    if "creation_time" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationTime"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateFrameworkOutput:
     out: UpdateFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("FrameworkName") is not None:

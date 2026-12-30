@@ -42,36 +42,3 @@ def serialize_xml(
         )
     if "role" in value:
         SubElement(el, "Role").text = str(value["role"])
-
-
-def deserialize_xml(el: Element) -> AnnotationTableConfigurationUpdates:
-    out: AnnotationTableConfigurationUpdates = {}  # type: ignore[typeddict-item]
-    child_configuration_state = el.find("ConfigurationState")
-    if child_configuration_state is not None:
-        import capo_s3.types.annotation_configuration_state
-
-        out["configuration_state"] = (
-            capo_s3.types.annotation_configuration_state.deserialize_xml(
-                child_configuration_state
-            )
-        )
-    else:
-        import typing
-
-        out["configuration_state"] = typing.cast(
-            "capo_s3.types.annotation_configuration_state.AnnotationConfigurationState",
-            "",
-        )
-    child_encryption_configuration = el.find("EncryptionConfiguration")
-    if child_encryption_configuration is not None:
-        import capo_s3.types.metadata_table_encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_s3.types.metadata_table_encryption_configuration.deserialize_xml(
-                child_encryption_configuration
-            )
-        )
-    child_role = el.find("Role")
-    if child_role is not None:
-        out["role"] = str(child_role.text or "")
-    return out

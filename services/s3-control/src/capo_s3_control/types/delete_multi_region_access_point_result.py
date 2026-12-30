@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.async_request_token_arn
@@ -18,14 +18,6 @@ class DeleteMultiRegionAccessPointResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: DeleteMultiRegionAccessPointResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "request_token_arn" in value:
-        SubElement(el, "RequestTokenARN").text = str(value["request_token_arn"])
-
-
 def deserialize_xml(el: Element) -> DeleteMultiRegionAccessPointResult:
     out: DeleteMultiRegionAccessPointResult = {}  # type: ignore[typeddict-item]
     child_request_token_arn = el.find("RequestTokenARN")

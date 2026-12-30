@@ -31,43 +31,6 @@ class OpportunitySearchRelatedEntityIdentifiers(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunitySearchRelatedEntityIdentifiers) -> dict:
-    out: dict = {}
-    if "aws_marketplace_offers" in value:
-        import capo_partnercentral_selling.types.aws_marketplace_offer_identifiers
-
-        out["AwsMarketplaceOffers"] = (
-            capo_partnercentral_selling.types.aws_marketplace_offer_identifiers.serialize_aws_json_1_0(
-                value["aws_marketplace_offers"]
-            )
-        )
-    if "aws_marketplace_offer_sets" in value:
-        import capo_partnercentral_selling.types.aws_marketplace_offer_set_identifiers
-
-        out["AwsMarketplaceOfferSets"] = (
-            capo_partnercentral_selling.types.aws_marketplace_offer_set_identifiers.serialize_aws_json_1_0(
-                value["aws_marketplace_offer_sets"]
-            )
-        )
-    if "aws_marketplace_solutions" in value:
-        import capo_partnercentral_selling.types.aws_marketplace_solution_identifiers
-
-        out["AwsMarketplaceSolutions"] = (
-            capo_partnercentral_selling.types.aws_marketplace_solution_identifiers.serialize_aws_json_1_0(
-                value["aws_marketplace_solutions"]
-            )
-        )
-    if "solutions" in value:
-        import capo_partnercentral_selling.types.solution_identifiers
-
-        out["Solutions"] = (
-            capo_partnercentral_selling.types.solution_identifiers.serialize_aws_json_1_0(
-                value["solutions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchRelatedEntityIdentifiers:
     out: OpportunitySearchRelatedEntityIdentifiers = {}  # type: ignore[typeddict-item]
     if data.get("AwsMarketplaceOffers") is not None:

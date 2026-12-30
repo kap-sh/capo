@@ -30,26 +30,3 @@ def serialize_json(value: CreateRLSPolicyRequest) -> dict:
     )
     out["FilterExpression"] = value["filter_expression"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRLSPolicyRequest:
-    out: CreateRLSPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("AttachmentColumns") is not None:
-        import capo_lakeformation.types.column_list
-
-        out["attachment_columns"] = (
-            capo_lakeformation.types.column_list.deserialize_json(
-                data["AttachmentColumns"]
-            )
-        )
-    else:
-        out["attachment_columns"] = []
-    if data.get("FilterExpression") is not None:
-        out["filter_expression"] = data["FilterExpression"]
-    else:
-        out["filter_expression"] = ""
-    return out

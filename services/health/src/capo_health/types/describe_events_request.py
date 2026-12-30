@@ -42,23 +42,6 @@ def serialize_aws_json_1_1(value: DescribeEventsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventsRequest:
-    out: DescribeEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filter") is not None:
-        import capo_health.types.event_filter
-
-        out["filter"] = capo_health.types.event_filter.deserialize_aws_json_1_1(
-            data["filter"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeEventsRequest) -> dict:
     out: dict = {}
@@ -72,19 +55,4 @@ def serialize_cbor(value: DescribeEventsRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "locale" in value:
         out["locale"] = value["locale"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeEventsRequest:
-    out: DescribeEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filter") is not None:
-        import capo_health.types.event_filter
-
-        out["filter"] = capo_health.types.event_filter.deserialize_cbor(data["filter"])
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
     return out

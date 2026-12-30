@@ -44,58 +44,6 @@ class GetContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContactResponse) -> dict:
-    out: dict = {}
-    if "contact_list_name" in value:
-        out["ContactListName"] = value["contact_list_name"]
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    if "topic_preferences" in value:
-        import capo_sesv2.types.topic_preference_list
-
-        out["TopicPreferences"] = capo_sesv2.types.topic_preference_list.serialize_json(
-            value["topic_preferences"]
-        )
-    if "topic_default_preferences" in value:
-        import capo_sesv2.types.topic_preference_list
-
-        out["TopicDefaultPreferences"] = (
-            capo_sesv2.types.topic_preference_list.serialize_json(
-                value["topic_default_preferences"]
-            )
-        )
-    out["UnsubscribeAll"] = value.get("unsubscribe_all", False)
-    if "attributes_data" in value:
-        out["AttributesData"] = value["attributes_data"]
-    if "created_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CreatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "last_updated_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastUpdatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_updated_timestamp"]
-        )
-    if "contact_expiry_time" in value:
-        import capo_sesv2.types.timestamp
-
-        out["ContactExpiryTime"] = capo_sesv2.types.timestamp.serialize_json(
-            value["contact_expiry_time"]
-        )
-    if "default_subscription_status" in value:
-        import capo_sesv2.types.default_contact_subscription_status
-
-        out["DefaultSubscriptionStatus"] = (
-            capo_sesv2.types.default_contact_subscription_status.serialize_json(
-                value["default_subscription_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetContactResponse:
     out: GetContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactListName") is not None:

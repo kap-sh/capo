@@ -16,19 +16,6 @@ class AutomatedReasoningCheckTranslationOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckTranslationOption) -> dict:
-    out: dict = {}
-    if "translations" in value:
-        import capo_bedrock.types.automated_reasoning_check_translation_list
-
-        out["translations"] = (
-            capo_bedrock.types.automated_reasoning_check_translation_list.serialize_json(
-                value["translations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningCheckTranslationOption:
     out: AutomatedReasoningCheckTranslationOption = {}  # type: ignore[typeddict-item]
     if data.get("translations") is not None:

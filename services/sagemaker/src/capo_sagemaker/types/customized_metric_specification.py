@@ -19,21 +19,6 @@ class CustomizedMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomizedMetricSpecification) -> dict:
-    out: dict = {}
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    if "namespace" in value:
-        out["Namespace"] = value["namespace"]
-    if "statistic" in value:
-        import capo_sagemaker.types.statistic
-
-        out["Statistic"] = capo_sagemaker.types.statistic.serialize_aws_json_1_1(
-            value["statistic"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomizedMetricSpecification:
     out: CustomizedMetricSpecification = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:

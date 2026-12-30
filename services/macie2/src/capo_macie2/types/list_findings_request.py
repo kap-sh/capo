@@ -42,24 +42,3 @@ def serialize_json(value: ListFindingsRequest) -> dict:
             value["sort_criteria"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListFindingsRequest:
-    out: ListFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("findingCriteria") is not None:
-        import capo_macie2.types.finding_criteria
-
-        out["finding_criteria"] = capo_macie2.types.finding_criteria.deserialize_json(
-            data["findingCriteria"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sortCriteria") is not None:
-        import capo_macie2.types.sort_criteria
-
-        out["sort_criteria"] = capo_macie2.types.sort_criteria.deserialize_json(
-            data["sortCriteria"]
-        )
-    return out

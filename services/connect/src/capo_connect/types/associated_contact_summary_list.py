@@ -11,15 +11,6 @@ AssociatedContactSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedContactSummaryList) -> list:
-    import capo_connect.types.associated_contact_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.associated_contact_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AssociatedContactSummaryList:
     import capo_connect.types.associated_contact_summary
 

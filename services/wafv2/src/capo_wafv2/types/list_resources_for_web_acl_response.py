@@ -14,17 +14,6 @@ class ListResourcesForWebACLResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourcesForWebACLResponse) -> dict:
-    out: dict = {}
-    if "resource_arns" in value:
-        import capo_wafv2.types.resource_arns
-
-        out["ResourceArns"] = capo_wafv2.types.resource_arns.serialize_aws_json_1_1(
-            value["resource_arns"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourcesForWebACLResponse:
     out: ListResourcesForWebACLResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArns") is not None:

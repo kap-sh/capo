@@ -41,57 +41,6 @@ class Operation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Operation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "owner_account" in value:
-        out["OwnerAccount"] = value["owner_account"]
-    if "type" in value:
-        import capo_servicediscovery.types.operation_type
-
-        out["Type"] = capo_servicediscovery.types.operation_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_servicediscovery.types.operation_status
-
-        out["Status"] = (
-            capo_servicediscovery.types.operation_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "create_date" in value:
-        import capo_servicediscovery.types.timestamp
-
-        out["CreateDate"] = (
-            capo_servicediscovery.types.timestamp.serialize_aws_json_1_1(
-                value["create_date"]
-            )
-        )
-    if "update_date" in value:
-        import capo_servicediscovery.types.timestamp
-
-        out["UpdateDate"] = (
-            capo_servicediscovery.types.timestamp.serialize_aws_json_1_1(
-                value["update_date"]
-            )
-        )
-    if "targets" in value:
-        import capo_servicediscovery.types.operation_targets_map
-
-        out["Targets"] = (
-            capo_servicediscovery.types.operation_targets_map.serialize_aws_json_1_1(
-                value["targets"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -146,51 +95,6 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Operation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "owner_account" in value:
-        out["OwnerAccount"] = value["owner_account"]
-    if "type" in value:
-        import capo_servicediscovery.types.operation_type
-
-        out["Type"] = capo_servicediscovery.types.operation_type.serialize_cbor(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_servicediscovery.types.operation_status
-
-        out["Status"] = capo_servicediscovery.types.operation_status.serialize_cbor(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "create_date" in value:
-        import capo_servicediscovery.types.timestamp
-
-        out["CreateDate"] = capo_servicediscovery.types.timestamp.serialize_cbor(
-            value["create_date"]
-        )
-    if "update_date" in value:
-        import capo_servicediscovery.types.timestamp
-
-        out["UpdateDate"] = capo_servicediscovery.types.timestamp.serialize_cbor(
-            value["update_date"]
-        )
-    if "targets" in value:
-        import capo_servicediscovery.types.operation_targets_map
-
-        out["Targets"] = (
-            capo_servicediscovery.types.operation_targets_map.serialize_cbor(
-                value["targets"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.kms_key_id_or_arn
@@ -84,41 +82,3 @@ def serialize_query(
         capo_rds.types.tag_specification_list.serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
-
-
-def deserialize_query(el: Element) -> MemberClusterProvisioningConfiguration:
-    out: MemberClusterProvisioningConfiguration = {}  # type: ignore[typeddict-item]
-    child_copy_tags_to_snapshot = el.find("CopyTagsToSnapshot")
-    if child_copy_tags_to_snapshot is not None:
-        out["copy_tags_to_snapshot"] = (
-            child_copy_tags_to_snapshot.text or ""
-        ).lower() == "true"
-    child_db_subnet_group_name = el.find("DBSubnetGroupName")
-    if child_db_subnet_group_name is not None:
-        out["db_subnet_group_name"] = str(child_db_subnet_group_name.text or "")
-    child_deletion_protection = el.find("DeletionProtection")
-    if child_deletion_protection is not None:
-        out["deletion_protection"] = (
-            child_deletion_protection.text or ""
-        ).lower() == "true"
-    child_engine_lifecycle_support = el.find("EngineLifecycleSupport")
-    if child_engine_lifecycle_support is not None:
-        out["engine_lifecycle_support"] = str(child_engine_lifecycle_support.text or "")
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    child_tag_specifications = el.find("TagSpecifications")
-    if child_tag_specifications is not None:
-        import capo_rds.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_rds.types.tag_specification_list.deserialize_query(
-                child_tag_specifications
-            )
-        )
-    return out

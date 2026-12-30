@@ -19,21 +19,6 @@ class ListConnectorDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectorDestinationsResponse) -> dict:
-    out: dict = {}
-    if "connector_destination_list" in value:
-        import capo_iot_managed_integrations.types.connector_destination_list_definition
-
-        out["ConnectorDestinationList"] = (
-            capo_iot_managed_integrations.types.connector_destination_list_definition.serialize_json(
-                value["connector_destination_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConnectorDestinationsResponse:
     out: ListConnectorDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorDestinationList") is not None:

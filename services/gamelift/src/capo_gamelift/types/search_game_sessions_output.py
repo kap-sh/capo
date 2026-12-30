@@ -19,21 +19,6 @@ class SearchGameSessionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchGameSessionsOutput) -> dict:
-    out: dict = {}
-    if "game_sessions" in value:
-        import capo_gamelift.types.game_session_list
-
-        out["GameSessions"] = (
-            capo_gamelift.types.game_session_list.serialize_aws_json_1_1(
-                value["game_sessions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchGameSessionsOutput:
     out: SearchGameSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessions") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> SearchGameSessionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchGameSessionsOutput) -> dict:
-    out: dict = {}
-    if "game_sessions" in value:
-        import capo_gamelift.types.game_session_list
-
-        out["GameSessions"] = capo_gamelift.types.game_session_list.serialize_cbor(
-            value["game_sessions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SearchGameSessionsOutput:
     out: SearchGameSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessions") is not None:

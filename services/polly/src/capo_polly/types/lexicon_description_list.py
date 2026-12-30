@@ -11,15 +11,6 @@ LexiconDescriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexiconDescriptionList) -> list:
-    import capo_polly.types.lexicon_description
-
-    out: list = []
-    for item in value:
-        out.append(capo_polly.types.lexicon_description.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LexiconDescriptionList:
     import capo_polly.types.lexicon_description
 

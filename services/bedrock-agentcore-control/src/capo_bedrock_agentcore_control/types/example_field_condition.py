@@ -27,16 +27,3 @@ def serialize_json(value: ExampleFieldCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ExampleFieldCondition:
-    out: ExampleFieldCondition = {}  # type: ignore[typeddict-item]
-    if data.get("anyOf") is not None:
-        import capo_bedrock_agentcore_control.types.example_field_list
-
-        out["any_of"] = (
-            capo_bedrock_agentcore_control.types.example_field_list.deserialize_json(
-                data["anyOf"]
-            )
-        )
-    return out

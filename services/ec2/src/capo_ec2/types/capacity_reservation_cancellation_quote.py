@@ -48,64 +48,6 @@ class CapacityReservationCancellationQuote(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationCancellationQuote,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_reservation_cancellation_quote_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityReservationCancellationQuoteId",
-                str(value["capacity_reservation_cancellation_quote_id"]),
-            )
-        )
-    if "capacity_reservation_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CapacityReservationId",
-                str(value["capacity_reservation_id"]),
-            )
-        )
-    if "create_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["create_time"], pairs, f"{key_prefix}CreateTime"
-        )
-    if "expiration_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["expiration_time"], pairs, f"{key_prefix}ExpirationTime"
-        )
-    if "quote_state" in value:
-        import capo_ec2.types.capacity_reservation_cancellation_quote_state
-
-        capo_ec2.types.capacity_reservation_cancellation_quote_state.serialize_ec2_query(
-            value["quote_state"], pairs, f"{key_prefix}QuoteState"
-        )
-    if "current_configuration" in value:
-        import capo_ec2.types.capacity_reservation_configuration
-
-        capo_ec2.types.capacity_reservation_configuration.serialize_ec2_query(
-            value["current_configuration"], pairs, f"{key_prefix}CurrentConfiguration"
-        )
-    if "cancellation_terms" in value:
-        import capo_ec2.types.cancellation_terms_set
-
-        capo_ec2.types.cancellation_terms_set.serialize_ec2_query(
-            value["cancellation_terms"], pairs, f"{key_prefix}CancellationTermSet"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationCancellationQuote:
     out: CapacityReservationCancellationQuote = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_cancellation_quote_id = el.find(

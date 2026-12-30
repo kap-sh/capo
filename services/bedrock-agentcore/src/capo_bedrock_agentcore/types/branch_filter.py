@@ -21,16 +21,3 @@ def serialize_json(value: BranchFilter) -> dict:
     out["name"] = value["name"]
     out["includeParentBranches"] = value.get("include_parent_branches", True)
     return out
-
-
-def deserialize_json(data: dict) -> BranchFilter:
-    out: BranchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("includeParentBranches") is not None:
-        out["include_parent_branches"] = data["includeParentBranches"]
-    else:
-        out["include_parent_branches"] = True
-    return out

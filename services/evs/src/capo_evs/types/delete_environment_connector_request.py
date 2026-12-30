@@ -27,18 +27,3 @@ def serialize_aws_json_1_0(value: DeleteEnvironmentConnectorRequest) -> dict:
     out["environmentId"] = value["environment_id"]
     out["connectorId"] = value["connector_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteEnvironmentConnectorRequest:
-    out: DeleteEnvironmentConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("connectorId") is not None:
-        out["connector_id"] = data["connectorId"]
-    else:
-        out["connector_id"] = ""
-    return out

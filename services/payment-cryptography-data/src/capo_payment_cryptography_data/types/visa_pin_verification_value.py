@@ -24,19 +24,6 @@ def serialize_json(value: VisaPinVerificationValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VisaPinVerificationValue:
-    out: VisaPinVerificationValue = {}  # type: ignore[typeddict-item]
-    if data.get("EncryptedPinBlock") is not None:
-        out["encrypted_pin_block"] = data["EncryptedPinBlock"]
-    else:
-        out["encrypted_pin_block"] = ""
-    if data.get("PinVerificationKeyIndex") is not None:
-        out["pin_verification_key_index"] = data["PinVerificationKeyIndex"]
-    else:
-        out["pin_verification_key_index"] = 0
-    return out
-
-
 def redact_sensitive(value: VisaPinVerificationValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encrypted_pin_block" in value:

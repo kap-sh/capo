@@ -13,57 +13,11 @@ LoadAverage: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LoadAverage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append(
-            (
-                f"{prefix}.member.{n}",
-                (
-                    "NaN"
-                    if item != item
-                    else "Infinity"
-                    if item == float("inf")
-                    else "-Infinity"
-                    if item == float("-inf")
-                    else str(item)
-                ),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> LoadAverage:
     out: LoadAverage = []
     for child in el.findall("member"):
         out.append(float(child.text or ""))
     return out
-
-
-def serialize_query_flat(
-    value: LoadAverage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append(
-            (
-                f"{prefix}.{n}",
-                (
-                    "NaN"
-                    if item != item
-                    else "Infinity"
-                    if item == float("inf")
-                    else "-Infinity"
-                    if item == float("-inf")
-                    else str(item)
-                ),
-            )
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> LoadAverage:

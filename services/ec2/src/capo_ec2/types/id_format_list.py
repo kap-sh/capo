@@ -11,17 +11,6 @@ IdFormatList: TypeAlias = list["capo_ec2.types.id_format.IdFormat"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IdFormatList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.id_format
-
-        capo_ec2.types.id_format.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> IdFormatList:
     import capo_ec2.types.id_format
 

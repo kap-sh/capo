@@ -24,17 +24,6 @@ class RegistryCatalogData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegistryCatalogData) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "logo_url" in value:
-        out["logoUrl"] = value["logo_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegistryCatalogData:
     out: RegistryCatalogData = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

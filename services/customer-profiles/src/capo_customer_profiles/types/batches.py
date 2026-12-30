@@ -16,14 +16,3 @@ def serialize_json(value: Batches) -> list:
     for item in value:
         out.append(capo_customer_profiles.types.batch.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> Batches:
-    import capo_customer_profiles.types.batch
-
-    out: Batches = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_customer_profiles.types.batch.deserialize_json(item))
-    return out

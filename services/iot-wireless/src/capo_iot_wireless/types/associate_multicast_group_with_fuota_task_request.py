@@ -19,16 +19,3 @@ def serialize_json(value: AssociateMulticastGroupWithFuotaTaskRequest) -> dict:
     out: dict = {}
     out["MulticastGroupId"] = value["multicast_group_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateMulticastGroupWithFuotaTaskRequest:
-    out: AssociateMulticastGroupWithFuotaTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("MulticastGroupId") is not None:
-        out["multicast_group_id"] = data["MulticastGroupId"]
-    else:
-        out["multicast_group_id"] = ""
-    return out

@@ -22,18 +22,3 @@ def serialize_json(value: DefaultEnvironmentsConfiguration) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> DefaultEnvironmentsConfiguration:
-    import capo_amplifygen3.types.default_environment_configuration
-
-    out: DefaultEnvironmentsConfiguration = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_amplifygen3.types.default_environment_configuration.deserialize_json(
-                item
-            )
-        )
-    return out

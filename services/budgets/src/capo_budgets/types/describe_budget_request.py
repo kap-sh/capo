@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: DescribeBudgetRequest) -> dict:
     if "show_filter_expression" in value:
         out["ShowFilterExpression"] = value["show_filter_expression"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetRequest:
-    out: DescribeBudgetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    if data.get("ShowFilterExpression") is not None:
-        out["show_filter_expression"] = data["ShowFilterExpression"]
-    return out

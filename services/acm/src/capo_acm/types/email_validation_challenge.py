@@ -19,21 +19,6 @@ class EmailValidationChallenge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmailValidationChallenge) -> dict:
-    out: dict = {}
-    if "validation_emails" in value:
-        import capo_acm.types.validation_email_list
-
-        out["ValidationEmails"] = (
-            capo_acm.types.validation_email_list.serialize_aws_json_1_1(
-                value["validation_emails"]
-            )
-        )
-    if "validation_domain" in value:
-        out["ValidationDomain"] = value["validation_domain"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EmailValidationChallenge:
     out: EmailValidationChallenge = {}  # type: ignore[typeddict-item]
     if data.get("ValidationEmails") is not None:

@@ -9,13 +9,6 @@ class DomainUnitUserProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainUnitUserProperties) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainUnitUserProperties:
     out: DomainUnitUserProperties = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

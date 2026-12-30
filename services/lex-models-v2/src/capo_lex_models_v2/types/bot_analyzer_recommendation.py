@@ -24,23 +24,6 @@ class BotAnalyzerRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotAnalyzerRecommendation) -> dict:
-    out: dict = {}
-    import capo_lex_models_v2.types.issue_location
-
-    out["issueLocation"] = capo_lex_models_v2.types.issue_location.serialize_json(
-        value["issue_location"]
-    )
-    import capo_lex_models_v2.types.priority
-
-    out["priority"] = capo_lex_models_v2.types.priority.serialize_json(
-        value["priority"]
-    )
-    out["issueDescription"] = value["issue_description"]
-    out["proposedFix"] = value["proposed_fix"]
-    return out
-
-
 def deserialize_json(data: dict) -> BotAnalyzerRecommendation:
     out: BotAnalyzerRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("issueLocation") is not None:

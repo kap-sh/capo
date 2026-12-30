@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geoplaces#SuggestAdditionalFeature``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SuggestAdditionalFeature: TypeAlias = Literal[
     "Core",
@@ -14,7 +14,3 @@ SuggestAdditionalFeature: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SuggestAdditionalFeature) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SuggestAdditionalFeature:
-    return cast(SuggestAdditionalFeature, data)

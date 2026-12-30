@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_catalog.errors import DeserializationError, SerializationError
+from capo_marketplace_catalog.errors import DeserializationError
 from capo_marketplace_catalog.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -23,23 +23,6 @@ ControlSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlSummary) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ControlSummary: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ListingRecommendations" in value:
-        import capo_marketplace_catalog.types.listing_recommendations
-
-        return {
-            "ListingRecommendations": capo_marketplace_catalog.types.listing_recommendations.serialize_json(
-                value["ListingRecommendations"]
-            )
-        }
-    else:
-        raise SerializationError("ControlSummary: no variant present")
-
-
 def deserialize_json(data: dict) -> ControlSummary:
     if data.get("ListingRecommendations") is not None:
         import capo_marketplace_catalog.types.listing_recommendations

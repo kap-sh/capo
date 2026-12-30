@@ -19,21 +19,6 @@ class ListDelegatedAdminAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDelegatedAdminAccountsResponse) -> dict:
-    out: dict = {}
-    if "delegated_admin_accounts" in value:
-        import capo_inspector2.types.delegated_admin_account_list
-
-        out["delegatedAdminAccounts"] = (
-            capo_inspector2.types.delegated_admin_account_list.serialize_json(
-                value["delegated_admin_accounts"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDelegatedAdminAccountsResponse:
     out: ListDelegatedAdminAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("delegatedAdminAccounts") is not None:

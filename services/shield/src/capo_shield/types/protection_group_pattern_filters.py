@@ -22,19 +22,6 @@ def serialize_aws_json_1_1(value: ProtectionGroupPatternFilters) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ProtectionGroupPatternFilters:
-    import capo_shield.types.protection_group_pattern
-
-    out: ProtectionGroupPatternFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_shield.types.protection_group_pattern.deserialize_aws_json_1_1(item)
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ProtectionGroupPatternFilters) -> list:
     import capo_shield.types.protection_group_pattern
@@ -42,15 +29,4 @@ def serialize_cbor(value: ProtectionGroupPatternFilters) -> list:
     out: list = []
     for item in value:
         out.append(capo_shield.types.protection_group_pattern.serialize_cbor(item))
-    return out
-
-
-def deserialize_cbor(data: list) -> ProtectionGroupPatternFilters:
-    import capo_shield.types.protection_group_pattern
-
-    out: ProtectionGroupPatternFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_shield.types.protection_group_pattern.deserialize_cbor(item))
     return out

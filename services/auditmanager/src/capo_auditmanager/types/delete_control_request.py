@@ -17,12 +17,3 @@ class DeleteControlRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteControlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteControlRequest:
-    out: DeleteControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("controlId") is not None:
-        out["control_id"] = data["controlId"]
-    else:
-        out["control_id"] = ""
-    return out

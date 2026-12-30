@@ -20,16 +20,3 @@ def serialize_json(value: AwsConfigConnectorArnFilterList) -> list:
             capo_inspector2.types.aws_config_connector_arn_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AwsConfigConnectorArnFilterList:
-    import capo_inspector2.types.aws_config_connector_arn_filter
-
-    out: AwsConfigConnectorArnFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_inspector2.types.aws_config_connector_arn_filter.deserialize_json(item)
-        )
-    return out

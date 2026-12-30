@@ -18,18 +18,6 @@ class DescribeLifecycleHooksAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeLifecycleHooksAnswer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "lifecycle_hooks" in value:
-        import capo_auto_scaling.types.lifecycle_hooks
-
-        capo_auto_scaling.types.lifecycle_hooks.serialize_query(
-            value["lifecycle_hooks"], pairs, f"{key_prefix}LifecycleHooks"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeLifecycleHooksAnswer:
     out: DescribeLifecycleHooksAnswer = {}  # type: ignore[typeddict-item]
     child_lifecycle_hooks = el.find("LifecycleHooks")

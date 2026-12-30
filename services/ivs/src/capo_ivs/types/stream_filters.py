@@ -19,10 +19,3 @@ def serialize_json(value: StreamFilters) -> dict:
     if "health" in value:
         out["health"] = value["health"]
     return out
-
-
-def deserialize_json(data: dict) -> StreamFilters:
-    out: StreamFilters = {}  # type: ignore[typeddict-item]
-    if data.get("health") is not None:
-        out["health"] = data["health"]
-    return out

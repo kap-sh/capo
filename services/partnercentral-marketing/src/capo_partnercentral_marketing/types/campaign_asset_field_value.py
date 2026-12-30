@@ -21,26 +21,6 @@ class CampaignAssetFieldValue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetFieldValue) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.campaign_asset_template_field
-
-    out["Field"] = (
-        capo_partnercentral_marketing.types.campaign_asset_template_field.serialize_cbor(
-            value["field"]
-        )
-    )
-    if "value" in value:
-        import capo_partnercentral_marketing.types.template_field_value
-
-        out["Value"] = (
-            capo_partnercentral_marketing.types.template_field_value.serialize_cbor(
-                value["value"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CampaignAssetFieldValue:
     out: CampaignAssetFieldValue = {}  # type: ignore[typeddict-item]
     if data.get("Field") is not None:

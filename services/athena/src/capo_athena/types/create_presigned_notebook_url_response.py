@@ -20,14 +20,6 @@ class CreatePresignedNotebookUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePresignedNotebookUrlResponse) -> dict:
-    out: dict = {}
-    out["NotebookUrl"] = value["notebook_url"]
-    out["AuthToken"] = value["auth_token"]
-    out["AuthTokenExpirationTime"] = value["auth_token_expiration_time"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePresignedNotebookUrlResponse:
     out: CreatePresignedNotebookUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("NotebookUrl") is not None:

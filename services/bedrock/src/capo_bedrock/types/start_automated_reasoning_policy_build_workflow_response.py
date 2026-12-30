@@ -19,13 +19,6 @@ class StartAutomatedReasoningPolicyBuildWorkflowResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAutomatedReasoningPolicyBuildWorkflowResponse) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    out["buildWorkflowId"] = value["build_workflow_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartAutomatedReasoningPolicyBuildWorkflowResponse:
     out: StartAutomatedReasoningPolicyBuildWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

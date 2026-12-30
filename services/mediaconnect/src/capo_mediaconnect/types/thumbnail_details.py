@@ -26,31 +26,6 @@ class ThumbnailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThumbnailDetails) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "thumbnail" in value:
-        out["thumbnail"] = value["thumbnail"]
-    if "thumbnail_messages" in value:
-        import capo_mediaconnect.types.__list_of_message_detail
-
-        out["thumbnailMessages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.serialize_json(
-                value["thumbnail_messages"]
-            )
-        )
-    if "timecode" in value:
-        out["timecode"] = value["timecode"]
-    if "timestamp" in value:
-        import capo_mediaconnect._protocol.serialize
-
-        out["timestamp"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ThumbnailDetails:
     out: ThumbnailDetails = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

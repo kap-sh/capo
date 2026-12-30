@@ -37,51 +37,6 @@ class DescribeFlowSourceMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFlowSourceMetadataResponse) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "messages" in value:
-        import capo_mediaconnect.types.__list_of_message_detail
-
-        out["messages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.serialize_json(
-                value["messages"]
-            )
-        )
-    if "timestamp" in value:
-        import capo_mediaconnect._protocol.serialize
-
-        out["timestamp"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-            value["timestamp"]
-        )
-    if "transport_media_info" in value:
-        import capo_mediaconnect.types.transport_media_info
-
-        out["transportMediaInfo"] = (
-            capo_mediaconnect.types.transport_media_info.serialize_json(
-                value["transport_media_info"]
-            )
-        )
-    if "ndi_info" in value:
-        import capo_mediaconnect.types.ndi_source_metadata_info
-
-        out["ndiInfo"] = (
-            capo_mediaconnect.types.ndi_source_metadata_info.serialize_json(
-                value["ndi_info"]
-            )
-        )
-    if "rtmp_info" in value:
-        import capo_mediaconnect.types.rtmp_source_metadata_info
-
-        out["rtmpInfo"] = (
-            capo_mediaconnect.types.rtmp_source_metadata_info.serialize_json(
-                value["rtmp_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeFlowSourceMetadataResponse:
     out: DescribeFlowSourceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

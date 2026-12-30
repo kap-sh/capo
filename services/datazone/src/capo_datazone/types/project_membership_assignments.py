@@ -20,16 +20,3 @@ def serialize_json(value: ProjectMembershipAssignments) -> list:
             capo_datazone.types.project_membership_assignment.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ProjectMembershipAssignments:
-    import capo_datazone.types.project_membership_assignment
-
-    out: ProjectMembershipAssignments = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_datazone.types.project_membership_assignment.deserialize_json(item)
-        )
-    return out

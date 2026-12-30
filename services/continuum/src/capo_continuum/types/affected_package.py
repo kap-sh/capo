@@ -22,18 +22,6 @@ class AffectedPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AffectedPackage) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "fixed_in_version" in value:
-        out["fixedInVersion"] = value["fixed_in_version"]
-    if "package_manager" in value:
-        out["packageManager"] = value["package_manager"]
-    return out
-
-
 def deserialize_json(data: dict) -> AffectedPackage:
     out: AffectedPackage = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -27,23 +27,6 @@ class Detector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Detector) -> dict:
-    out: dict = {}
-    if "detector_id" in value:
-        out["detectorId"] = value["detector_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "event_type_name" in value:
-        out["eventTypeName"] = value["event_type_name"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "created_time" in value:
-        out["createdTime"] = value["created_time"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Detector:
     out: Detector = {}  # type: ignore[typeddict-item]
     if data.get("detectorId") is not None:

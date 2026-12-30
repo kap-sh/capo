@@ -22,23 +22,6 @@ class DescribeSettingsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSettingsResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "setting_entries" in value:
-        import capo_directory_service.types.setting_entries
-
-        out["SettingEntries"] = (
-            capo_directory_service.types.setting_entries.serialize_aws_json_1_1(
-                value["setting_entries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSettingsResult:
     out: DescribeSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSettingsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSettingsResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "setting_entries" in value:
-        import capo_directory_service.types.setting_entries
-
-        out["SettingEntries"] = (
-            capo_directory_service.types.setting_entries.serialize_cbor(
-                value["setting_entries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeSettingsResult:
     out: DescribeSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

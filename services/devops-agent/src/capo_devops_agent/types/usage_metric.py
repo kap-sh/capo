@@ -11,21 +11,6 @@ class UsageMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageMetric) -> dict:
-    out: dict = {}
-    out["limit"] = value["limit"]
-    out["usage"] = (
-        "NaN"
-        if value["usage"] != value["usage"]
-        else "Infinity"
-        if value["usage"] == float("inf")
-        else "-Infinity"
-        if value["usage"] == float("-inf")
-        else value["usage"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UsageMetric:
     out: UsageMetric = {}  # type: ignore[typeddict-item]
     if data.get("limit") is not None:

@@ -45,61 +45,6 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobSummary) -> dict:
-    out: dict = {}
-    if "bucket_criteria" in value:
-        import capo_macie2.types.s3_bucket_criteria_for_job
-
-        out["bucketCriteria"] = (
-            capo_macie2.types.s3_bucket_criteria_for_job.serialize_json(
-                value["bucket_criteria"]
-            )
-        )
-    if "bucket_definitions" in value:
-        import capo_macie2.types.__list_of_s3_bucket_definition_for_job
-
-        out["bucketDefinitions"] = (
-            capo_macie2.types.__list_of_s3_bucket_definition_for_job.serialize_json(
-                value["bucket_definitions"]
-            )
-        )
-    if "created_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["createdAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["created_at"]
-        )
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "job_status" in value:
-        import capo_macie2.types.job_status
-
-        out["jobStatus"] = capo_macie2.types.job_status.serialize_json(
-            value["job_status"]
-        )
-    if "job_type" in value:
-        import capo_macie2.types.job_type
-
-        out["jobType"] = capo_macie2.types.job_type.serialize_json(value["job_type"])
-    if "last_run_error_status" in value:
-        import capo_macie2.types.last_run_error_status
-
-        out["lastRunErrorStatus"] = (
-            capo_macie2.types.last_run_error_status.serialize_json(
-                value["last_run_error_status"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "user_paused_details" in value:
-        import capo_macie2.types.user_paused_details
-
-        out["userPausedDetails"] = capo_macie2.types.user_paused_details.serialize_json(
-            value["user_paused_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("bucketCriteria") is not None:

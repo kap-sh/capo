@@ -17,12 +17,3 @@ class DeletePlaceIndexRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePlaceIndexRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePlaceIndexRequest:
-    out: DeletePlaceIndexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    return out

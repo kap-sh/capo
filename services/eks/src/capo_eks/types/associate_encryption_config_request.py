@@ -29,24 +29,3 @@ def serialize_json(value: AssociateEncryptionConfigRequest) -> dict:
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateEncryptionConfigRequest:
-    out: AssociateEncryptionConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("encryptionConfig") is not None:
-        import capo_eks.types.encryption_config_list
-
-        out["encryption_config"] = (
-            capo_eks.types.encryption_config_list.deserialize_json(
-                data["encryptionConfig"]
-            )
-        )
-    else:
-        out["encryption_config"] = []
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out

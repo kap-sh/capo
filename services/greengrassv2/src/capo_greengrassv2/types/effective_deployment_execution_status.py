@@ -15,9 +15,5 @@ EffectiveDeploymentExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EffectiveDeploymentExecutionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EffectiveDeploymentExecutionStatus:
     return cast(EffectiveDeploymentExecutionStatus, data)

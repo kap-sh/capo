@@ -17,19 +17,6 @@ class ListInsightsDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInsightsDataResponse) -> dict:
-    out: dict = {}
-    if "events" in value:
-        import capo_cloudtrail.types.events_list
-
-        out["Events"] = capo_cloudtrail.types.events_list.serialize_aws_json_1_1(
-            value["events"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInsightsDataResponse:
     out: ListInsightsDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:

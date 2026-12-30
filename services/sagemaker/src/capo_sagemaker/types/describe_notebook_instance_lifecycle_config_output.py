@@ -38,51 +38,6 @@ class DescribeNotebookInstanceLifecycleConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeNotebookInstanceLifecycleConfigOutput,
-) -> dict:
-    out: dict = {}
-    if "notebook_instance_lifecycle_config_arn" in value:
-        out["NotebookInstanceLifecycleConfigArn"] = value[
-            "notebook_instance_lifecycle_config_arn"
-        ]
-    if "notebook_instance_lifecycle_config_name" in value:
-        out["NotebookInstanceLifecycleConfigName"] = value[
-            "notebook_instance_lifecycle_config_name"
-        ]
-    if "on_create" in value:
-        import capo_sagemaker.types.notebook_instance_lifecycle_config_list
-
-        out["OnCreate"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_list.serialize_aws_json_1_1(
-                value["on_create"]
-            )
-        )
-    if "on_start" in value:
-        import capo_sagemaker.types.notebook_instance_lifecycle_config_list
-
-        out["OnStart"] = (
-            capo_sagemaker.types.notebook_instance_lifecycle_config_list.serialize_aws_json_1_1(
-                value["on_start"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeNotebookInstanceLifecycleConfigOutput:

@@ -26,27 +26,6 @@ class ScannedResource(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ScannedResource, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_type" in value:
-        pairs.append((f"{key_prefix}ResourceType", str(value["resource_type"])))
-    if "resource_identifier" in value:
-        import capo_cloudformation.types.jazz_resource_identifier_properties
-
-        capo_cloudformation.types.jazz_resource_identifier_properties.serialize_query(
-            value["resource_identifier"], pairs, f"{key_prefix}ResourceIdentifier"
-        )
-    if "managed_by_stack" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ManagedByStack",
-                "true" if value["managed_by_stack"] else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> ScannedResource:
     out: ScannedResource = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("ResourceType")

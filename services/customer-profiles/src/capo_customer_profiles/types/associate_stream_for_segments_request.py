@@ -29,20 +29,3 @@ def serialize_json(value: AssociateStreamForSegmentsRequest) -> dict:
     out["DestinationArn"] = value["destination_arn"]
     out["DestinationRoleArn"] = value["destination_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateStreamForSegmentsRequest:
-    out: AssociateStreamForSegmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("DestinationArn") is not None:
-        out["destination_arn"] = data["DestinationArn"]
-    else:
-        out["destination_arn"] = ""
-    if data.get("DestinationRoleArn") is not None:
-        out["destination_role_arn"] = data["DestinationRoleArn"]
-    else:
-        out["destination_role_arn"] = ""
-    return out

@@ -39,33 +39,6 @@ def serialize_json(value: CreateMessageTemplateAttachmentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMessageTemplateAttachmentRequest:
-    out: CreateMessageTemplateAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("messageTemplateId") is not None:
-        out["message_template_id"] = data["messageTemplateId"]
-    else:
-        out["message_template_id"] = ""
-    if data.get("contentDisposition") is not None:
-        out["content_disposition"] = data["contentDisposition"]
-    else:
-        out["content_disposition"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    else:
-        out["body"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateMessageTemplateAttachmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

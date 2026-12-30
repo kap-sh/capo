@@ -23,21 +23,6 @@ class TableWarmThroughputDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TableWarmThroughputDescription) -> dict:
-    out: dict = {}
-    if "read_units_per_second" in value:
-        out["ReadUnitsPerSecond"] = value["read_units_per_second"]
-    if "write_units_per_second" in value:
-        out["WriteUnitsPerSecond"] = value["write_units_per_second"]
-    if "status" in value:
-        import capo_dynamodb.types.table_status
-
-        out["Status"] = capo_dynamodb.types.table_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TableWarmThroughputDescription:
     out: TableWarmThroughputDescription = {}  # type: ignore[typeddict-item]
     if data.get("ReadUnitsPerSecond") is not None:

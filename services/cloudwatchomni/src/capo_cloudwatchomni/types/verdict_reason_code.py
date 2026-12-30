@@ -24,9 +24,5 @@ VerdictReasonCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VerdictReasonCode) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> VerdictReasonCode:
     return cast(VerdictReasonCode, data)

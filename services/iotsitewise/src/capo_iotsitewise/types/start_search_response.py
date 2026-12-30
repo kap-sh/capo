@@ -23,18 +23,6 @@ class StartSearchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSearchResponse) -> dict:
-    out: dict = {}
-    out["searchId"] = value["search_id"]
-    out["workspaceName"] = value["workspace_name"]
-    import capo_iotsitewise.types.search_status
-
-    out["status"] = capo_iotsitewise.types.search_status.serialize_json(value["status"])
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartSearchResponse:
     out: StartSearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("searchId") is not None:

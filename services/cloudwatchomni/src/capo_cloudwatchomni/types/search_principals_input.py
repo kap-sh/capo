@@ -32,20 +32,3 @@ def serialize_cbor(value: SearchPrincipalsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> SearchPrincipalsInput:
-    out: SearchPrincipalsInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("searchQuery") is not None:
-        out["search_query"] = data["searchQuery"]
-    else:
-        out["search_query"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

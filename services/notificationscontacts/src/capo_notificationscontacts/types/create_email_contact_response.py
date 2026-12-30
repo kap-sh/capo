@@ -14,12 +14,6 @@ class CreateEmailContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEmailContactResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEmailContactResponse:
     out: CreateEmailContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -21,23 +21,6 @@ class BatchDeleteClusterNodesError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteClusterNodesError) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_sagemaker.types.batch_delete_cluster_nodes_error_code
-
-        out["Code"] = (
-            capo_sagemaker.types.batch_delete_cluster_nodes_error_code.serialize_aws_json_1_1(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodesError:
     out: BatchDeleteClusterNodesError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

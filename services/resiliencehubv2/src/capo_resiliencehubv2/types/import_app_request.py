@@ -53,35 +53,6 @@ def serialize_json(value: ImportAppRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImportAppRequest:
-    out: ImportAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("v1AppArn") is not None:
-        out["v1_app_arn"] = data["v1AppArn"]
-    else:
-        out["v1_app_arn"] = ""
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("skipManuallyAddedResources") is not None:
-        out["skip_manually_added_resources"] = data["skipManuallyAddedResources"]
-    if data.get("associatedSystems") is not None:
-        import capo_resiliencehubv2.types.associated_system_list
-
-        out["associated_systems"] = (
-            capo_resiliencehubv2.types.associated_system_list.deserialize_json(
-                data["associatedSystems"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_resiliencehubv2.types.tag_map
-
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: ImportAppRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

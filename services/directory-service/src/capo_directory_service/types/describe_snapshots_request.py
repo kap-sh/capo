@@ -42,25 +42,6 @@ def serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotsRequest:
-    out: DescribeSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    if data.get("SnapshotIds") is not None:
-        import capo_directory_service.types.snapshot_ids
-
-        out["snapshot_ids"] = (
-            capo_directory_service.types.snapshot_ids.deserialize_aws_json_1_1(
-                data["SnapshotIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeSnapshotsRequest) -> dict:
     out: dict = {}
@@ -76,23 +57,4 @@ def serialize_cbor(value: DescribeSnapshotsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "limit" in value:
         out["Limit"] = value["limit"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeSnapshotsRequest:
-    out: DescribeSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    if data.get("SnapshotIds") is not None:
-        import capo_directory_service.types.snapshot_ids
-
-        out["snapshot_ids"] = (
-            capo_directory_service.types.snapshot_ids.deserialize_cbor(
-                data["SnapshotIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
     return out

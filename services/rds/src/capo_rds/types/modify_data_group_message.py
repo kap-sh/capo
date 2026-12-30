@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.data_group_endpoint_name
@@ -48,17 +46,3 @@ def serialize_query(
                 str(value["data_group_endpoint_name"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyDataGroupMessage:
-    out: ModifyDataGroupMessage = {}  # type: ignore[typeddict-item]
-    child_data_group_identifier = el.find("DataGroupIdentifier")
-    if child_data_group_identifier is not None:
-        out["data_group_identifier"] = str(child_data_group_identifier.text or "")
-    child_enable_endpoint = el.find("EnableEndpoint")
-    if child_enable_endpoint is not None:
-        out["enable_endpoint"] = (child_enable_endpoint.text or "").lower() == "true"
-    child_data_group_endpoint_name = el.find("DataGroupEndpointName")
-    if child_data_group_endpoint_name is not None:
-        out["data_group_endpoint_name"] = str(child_data_group_endpoint_name.text or "")
-    return out

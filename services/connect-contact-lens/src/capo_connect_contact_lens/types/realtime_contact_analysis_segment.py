@@ -32,47 +32,6 @@ class RealtimeContactAnalysisSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealtimeContactAnalysisSegment) -> dict:
-    out: dict = {}
-    if "transcript" in value:
-        import capo_connect_contact_lens.types.transcript
-
-        out["Transcript"] = capo_connect_contact_lens.types.transcript.serialize_json(
-            value["transcript"]
-        )
-    if "categories" in value:
-        import capo_connect_contact_lens.types.categories
-
-        out["Categories"] = capo_connect_contact_lens.types.categories.serialize_json(
-            value["categories"]
-        )
-    if "post_contact_summary" in value:
-        import capo_connect_contact_lens.types.post_contact_summary
-
-        out["PostContactSummary"] = (
-            capo_connect_contact_lens.types.post_contact_summary.serialize_json(
-                value["post_contact_summary"]
-            )
-        )
-    if "extracted_information" in value:
-        import capo_connect_contact_lens.types.extracted_information
-
-        out["ExtractedInformation"] = (
-            capo_connect_contact_lens.types.extracted_information.serialize_json(
-                value["extracted_information"]
-            )
-        )
-    if "automated_interaction_summary" in value:
-        import capo_connect_contact_lens.types.automated_interaction_summary
-
-        out["AutomatedInteractionSummary"] = (
-            capo_connect_contact_lens.types.automated_interaction_summary.serialize_json(
-                value["automated_interaction_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
     out: RealtimeContactAnalysisSegment = {}  # type: ignore[typeddict-item]
     if data.get("Transcript") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteSpaceRequest) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteSpaceRequest:
-    out: DeleteSpaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    return out

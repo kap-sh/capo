@@ -17,12 +17,3 @@ class DeleteResourceProviderInput(TypedDict, closed=True):
 def serialize_json(value: DeleteResourceProviderInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResourceProviderInput:
-    out: DeleteResourceProviderInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

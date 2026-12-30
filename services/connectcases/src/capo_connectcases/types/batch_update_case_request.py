@@ -68,47 +68,6 @@ def serialize_json(value: BatchUpdateCaseRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchUpdateCaseRequest:
-    out: BatchUpdateCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("cases") is not None:
-        import capo_connectcases.types.batch_update_case_identifier_list
-
-        out["cases"] = (
-            capo_connectcases.types.batch_update_case_identifier_list.deserialize_json(
-                data["cases"]
-            )
-        )
-    else:
-        out["cases"] = []
-    if data.get("fields") is not None:
-        import capo_connectcases.types.field_value_input_list
-
-        out["fields"] = capo_connectcases.types.field_value_input_list.deserialize_json(
-            data["fields"]
-        )
-    else:
-        out["fields"] = []
-    if data.get("performedBy") is not None:
-        import capo_connectcases.types.user_union
-
-        out["performed_by"] = capo_connectcases.types.user_union.deserialize_json(
-            data["performedBy"]
-        )
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("customerId") is not None:
-        out["customer_id"] = data["customerId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: BatchUpdateCaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "performed_by" in value:

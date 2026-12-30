@@ -16,19 +16,6 @@ class DescribeUserHierarchyStructureResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeUserHierarchyStructureResponse) -> dict:
-    out: dict = {}
-    if "hierarchy_structure" in value:
-        import capo_connect.types.hierarchy_structure
-
-        out["HierarchyStructure"] = (
-            capo_connect.types.hierarchy_structure.serialize_json(
-                value["hierarchy_structure"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeUserHierarchyStructureResponse:
     out: DescribeUserHierarchyStructureResponse = {}  # type: ignore[typeddict-item]
     if data.get("HierarchyStructure") is not None:

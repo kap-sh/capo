@@ -11,14 +11,6 @@ class CertificateAssociationStatusReason(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CertificateAssociationStatusReason) -> dict:
-    out: dict = {}
-    out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CertificateAssociationStatusReason:
     out: CertificateAssociationStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

@@ -17,15 +17,6 @@ class AssetBundleImportJobWarning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobWarning) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetBundleImportJobWarning:
     out: AssetBundleImportJobWarning = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

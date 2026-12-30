@@ -17,19 +17,6 @@ class ListTargetsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTargetsResult) -> dict:
-    out: dict = {}
-    if "targets" in value:
-        import capo_codestar_notifications.types.targets_batch
-
-        out["Targets"] = capo_codestar_notifications.types.targets_batch.serialize_json(
-            value["targets"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTargetsResult:
     out: ListTargetsResult = {}  # type: ignore[typeddict-item]
     if data.get("Targets") is not None:

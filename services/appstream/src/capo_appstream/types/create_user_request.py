@@ -58,33 +58,6 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    if data.get("MessageAction") is not None:
-        import capo_appstream.types.message_action
-
-        out["message_action"] = (
-            capo_appstream.types.message_action.deserialize_aws_json_1_1(
-                data["MessageAction"]
-            )
-        )
-    if data.get("FirstName") is not None:
-        out["first_name"] = data["FirstName"]
-    if data.get("LastName") is not None:
-        out["last_name"] = data["LastName"]
-    if data.get("AuthenticationType") is not None:
-        import capo_appstream.types.authentication_type
-
-        out["authentication_type"] = (
-            capo_appstream.types.authentication_type.deserialize_aws_json_1_1(
-                data["AuthenticationType"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateUserRequest) -> dict:
     out: dict = {}
@@ -106,31 +79,6 @@ def serialize_cbor(value: CreateUserRequest) -> dict:
         out["AuthenticationType"] = (
             capo_appstream.types.authentication_type.serialize_cbor(
                 value["authentication_type"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    if data.get("MessageAction") is not None:
-        import capo_appstream.types.message_action
-
-        out["message_action"] = capo_appstream.types.message_action.deserialize_cbor(
-            data["MessageAction"]
-        )
-    if data.get("FirstName") is not None:
-        out["first_name"] = data["FirstName"]
-    if data.get("LastName") is not None:
-        out["last_name"] = data["LastName"]
-    if data.get("AuthenticationType") is not None:
-        import capo_appstream.types.authentication_type
-
-        out["authentication_type"] = (
-            capo_appstream.types.authentication_type.deserialize_cbor(
-                data["AuthenticationType"]
             )
         )
     return out

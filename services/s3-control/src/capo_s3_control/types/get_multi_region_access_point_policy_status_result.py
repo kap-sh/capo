@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.policy_status
@@ -15,18 +15,6 @@ class GetMultiRegionAccessPointPolicyStatusResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetMultiRegionAccessPointPolicyStatusResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "established" in value:
-        import capo_s3_control.types.policy_status
-
-        capo_s3_control.types.policy_status.serialize_xml(
-            value["established"], el, "Established"
-        )
-
-
 def deserialize_xml(el: Element) -> GetMultiRegionAccessPointPolicyStatusResult:
     out: GetMultiRegionAccessPointPolicyStatusResult = {}  # type: ignore[typeddict-item]
     child_established = el.find("Established")

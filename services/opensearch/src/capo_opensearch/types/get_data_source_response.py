@@ -27,27 +27,6 @@ class GetDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataSourceResponse) -> dict:
-    out: dict = {}
-    if "data_source_type" in value:
-        import capo_opensearch.types.data_source_type
-
-        out["DataSourceType"] = capo_opensearch.types.data_source_type.serialize_json(
-            value["data_source_type"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_opensearch.types.data_source_status
-
-        out["Status"] = capo_opensearch.types.data_source_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataSourceResponse:
     out: GetDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceType") is not None:

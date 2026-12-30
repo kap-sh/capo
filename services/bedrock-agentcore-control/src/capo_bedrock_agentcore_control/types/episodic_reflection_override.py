@@ -30,37 +30,6 @@ class EpisodicReflectionOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EpisodicReflectionOverride) -> dict:
-    out: dict = {}
-    out["appendToPrompt"] = value["append_to_prompt"]
-    out["modelId"] = value["model_id"]
-    if "namespaces" in value:
-        import capo_bedrock_agentcore_control.types.namespaces_list
-
-        out["namespaces"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.serialize_json(
-                value["namespaces"]
-            )
-        )
-    if "namespace_templates" in value:
-        import capo_bedrock_agentcore_control.types.namespaces_list
-
-        out["namespaceTemplates"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.serialize_json(
-                value["namespace_templates"]
-            )
-        )
-    if "memory_record_schema" in value:
-        import capo_bedrock_agentcore_control.types.memory_record_schema
-
-        out["memoryRecordSchema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.serialize_json(
-                value["memory_record_schema"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EpisodicReflectionOverride:
     out: EpisodicReflectionOverride = {}  # type: ignore[typeddict-item]
     if data.get("appendToPrompt") is not None:

@@ -17,22 +17,6 @@ class GetProfileResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetProfileResult) -> dict:
-    out: dict = {}
-    import capo_lightsail.types.profile_type
-
-    out["profileType"] = capo_lightsail.types.profile_type.serialize_aws_json_1_1(
-        value["profile_type"]
-    )
-    if "partner" in value:
-        import capo_lightsail.types.partner_info
-
-        out["partner"] = capo_lightsail.types.partner_info.serialize_aws_json_1_1(
-            value["partner"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetProfileResult:
     out: GetProfileResult = {}  # type: ignore[typeddict-item]
     if data.get("profileType") is not None:

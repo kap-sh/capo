@@ -39,47 +39,6 @@ class LensSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LensSummary) -> dict:
-    out: dict = {}
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "lens_alias" in value:
-        out["LensAlias"] = value["lens_alias"]
-    if "lens_name" in value:
-        out["LensName"] = value["lens_name"]
-    if "lens_type" in value:
-        import capo_wellarchitected.types.lens_type
-
-        out["LensType"] = capo_wellarchitected.types.lens_type.serialize_json(
-            value["lens_type"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "lens_version" in value:
-        out["LensVersion"] = value["lens_version"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "lens_status" in value:
-        import capo_wellarchitected.types.lens_status
-
-        out["LensStatus"] = capo_wellarchitected.types.lens_status.serialize_json(
-            value["lens_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LensSummary:
     out: LensSummary = {}  # type: ignore[typeddict-item]
     if data.get("LensArn") is not None:

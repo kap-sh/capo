@@ -26,18 +26,3 @@ def serialize_json(value: BatchDescribeEntitiesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDescribeEntitiesRequest:
-    out: BatchDescribeEntitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EntityRequestList") is not None:
-        import capo_marketplace_catalog.types.entity_request_list
-
-        out["entity_request_list"] = (
-            capo_marketplace_catalog.types.entity_request_list.deserialize_json(
-                data["EntityRequestList"]
-            )
-        )
-    else:
-        out["entity_request_list"] = []
-    return out

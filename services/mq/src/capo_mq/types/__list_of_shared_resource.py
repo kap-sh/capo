@@ -9,15 +9,6 @@ __listOfSharedResource: TypeAlias = list["capo_mq.types.shared_resource.SharedRe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSharedResource) -> list:
-    import capo_mq.types.shared_resource
-
-    out: list = []
-    for item in value:
-        out.append(capo_mq.types.shared_resource.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfSharedResource:
     import capo_mq.types.shared_resource
 

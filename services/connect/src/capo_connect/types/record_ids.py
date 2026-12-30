@@ -11,7 +11,3 @@ RecordIds: TypeAlias = list["capo_connect.types.data_table_id.DataTableId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: RecordIds) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> RecordIds:
-    return [item for item in data if item is not None]

@@ -17,13 +17,6 @@ class AssociatedCollector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedCollector) -> dict:
-    out: dict = {}
-    out["collectorId"] = value["collector_id"]
-    out["collectorArn"] = value["collector_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedCollector:
     out: AssociatedCollector = {}  # type: ignore[typeddict-item]
     if data.get("collectorId") is not None:

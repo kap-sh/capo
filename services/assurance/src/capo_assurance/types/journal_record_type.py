@@ -15,9 +15,5 @@ JournalRecordType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JournalRecordType) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> JournalRecordType:
     return cast(JournalRecordType, data)

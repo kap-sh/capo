@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_managedblockchain.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_managedblockchain.types.client_request_token_string
     import capo_managedblockchain.types.member_configuration
@@ -37,33 +35,6 @@ def serialize_json(value: CreateMemberInput) -> dict:
             value["member_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateMemberInput:
-    out: CreateMemberInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    if data.get("InvitationId") is not None:
-        out["invitation_id"] = data["InvitationId"]
-    else:
-        out["invitation_id"] = ""
-    if data.get("NetworkId") is not None:
-        out["network_id"] = data["NetworkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("MemberConfiguration") is not None:
-        import capo_managedblockchain.types.member_configuration
-
-        out["member_configuration"] = (
-            capo_managedblockchain.types.member_configuration.deserialize_json(
-                data["MemberConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateMemberInput.member_configuration required")
     return out
 
 

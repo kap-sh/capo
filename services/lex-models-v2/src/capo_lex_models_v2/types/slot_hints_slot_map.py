@@ -13,15 +13,6 @@ SlotHintsSlotMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SlotHintsSlotMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_lex_models_v2.types.runtime_hint_details
-
-        out[key] = capo_lex_models_v2.types.runtime_hint_details.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> SlotHintsSlotMap:
     out: SlotHintsSlotMap = {}
     for key, value in data.items():

@@ -11,9 +11,5 @@ BillScenarioStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillScenarioStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> BillScenarioStatus:
     return cast(BillScenarioStatus, data)

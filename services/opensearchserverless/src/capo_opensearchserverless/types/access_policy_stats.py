@@ -9,13 +9,6 @@ class AccessPolicyStats(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccessPolicyStats) -> dict:
-    out: dict = {}
-    if "data_policy_count" in value:
-        out["DataPolicyCount"] = value["data_policy_count"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccessPolicyStats:
     out: AccessPolicyStats = {}  # type: ignore[typeddict-item]
     if data.get("DataPolicyCount") is not None:

@@ -20,12 +20,3 @@ def serialize_json(value: DeleteLaunchConfigurationTemplateRequest) -> dict:
     out: dict = {}
     out["launchConfigurationTemplateID"] = value["launch_configuration_template_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteLaunchConfigurationTemplateRequest:
-    out: DeleteLaunchConfigurationTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("launchConfigurationTemplateID") is not None:
-        out["launch_configuration_template_id"] = data["launchConfigurationTemplateID"]
-    else:
-        out["launch_configuration_template_id"] = ""
-    return out

@@ -40,30 +40,3 @@ def serialize_json(value: TimeSeriesDataPointFormInput) -> dict:
     if "content" in value:
         out["content"] = value["content"]
     return out
-
-
-def deserialize_json(data: dict) -> TimeSeriesDataPointFormInput:
-    out: TimeSeriesDataPointFormInput = {}  # type: ignore[typeddict-item]
-    if data.get("formName") is not None:
-        out["form_name"] = data["formName"]
-    else:
-        out["form_name"] = ""
-    if data.get("typeIdentifier") is not None:
-        out["type_identifier"] = data["typeIdentifier"]
-    else:
-        out["type_identifier"] = ""
-    if data.get("typeRevision") is not None:
-        out["type_revision"] = data["typeRevision"]
-    if data.get("timestamp") is not None:
-        import capo_datazone.types._prelude.timestamp
-
-        out["timestamp"] = capo_datazone.types._prelude.timestamp.deserialize_json(
-            data["timestamp"]
-        )
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    return out

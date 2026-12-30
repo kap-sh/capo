@@ -29,38 +29,6 @@ class ContractSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContractSummary) -> dict:
-    out: dict = {}
-    out["contractArn"] = value["contract_arn"]
-    import capo_billing.types.interval
-
-    out["contractTerm"] = capo_billing.types.interval.serialize_aws_json_1_0(
-        value["contract_term"]
-    )
-    if "contract_type" in value:
-        import capo_billing.types.contract_type
-
-        out["contractType"] = capo_billing.types.contract_type.serialize_aws_json_1_0(
-            value["contract_type"]
-        )
-    import capo_billing.types.association_status
-
-    out["associationStatus"] = (
-        capo_billing.types.association_status.serialize_aws_json_1_0(
-            value["association_status"]
-        )
-    )
-    if "last_updated_at" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ContractSummary:
     out: ContractSummary = {}  # type: ignore[typeddict-item]
     if data.get("contractArn") is not None:

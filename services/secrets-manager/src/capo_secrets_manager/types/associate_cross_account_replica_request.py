@@ -44,26 +44,3 @@ def serialize_aws_json_1_1(value: AssociateCrossAccountReplicaRequest) -> dict:
     if "replication_role_arn" in value:
         out["ReplicationRoleARN"] = value["replication_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateCrossAccountReplicaRequest:
-    out: AssociateCrossAccountReplicaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("CrossAccountReplicaARN") is not None:
-        out["cross_account_replica_arn"] = data["CrossAccountReplicaARN"]
-    else:
-        out["cross_account_replica_arn"] = ""
-    if data.get("ReplicaRestriction") is not None:
-        import capo_secrets_manager.types.replica_restriction_type
-
-        out["replica_restriction"] = (
-            capo_secrets_manager.types.replica_restriction_type.deserialize_aws_json_1_1(
-                data["ReplicaRestriction"]
-            )
-        )
-    if data.get("ReplicationRoleARN") is not None:
-        out["replication_role_arn"] = data["ReplicationRoleARN"]
-    return out

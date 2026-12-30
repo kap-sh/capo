@@ -28,41 +28,6 @@ class GetSamplingTargetsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSamplingTargetsResult) -> dict:
-    out: dict = {}
-    if "sampling_target_documents" in value:
-        import capo_xray.types.sampling_target_document_list
-
-        out["SamplingTargetDocuments"] = (
-            capo_xray.types.sampling_target_document_list.serialize_json(
-                value["sampling_target_documents"]
-            )
-        )
-    if "last_rule_modification" in value:
-        import capo_xray.types.timestamp
-
-        out["LastRuleModification"] = capo_xray.types.timestamp.serialize_json(
-            value["last_rule_modification"]
-        )
-    if "unprocessed_statistics" in value:
-        import capo_xray.types.unprocessed_statistics_list
-
-        out["UnprocessedStatistics"] = (
-            capo_xray.types.unprocessed_statistics_list.serialize_json(
-                value["unprocessed_statistics"]
-            )
-        )
-    if "unprocessed_boost_statistics" in value:
-        import capo_xray.types.unprocessed_statistics_list
-
-        out["UnprocessedBoostStatistics"] = (
-            capo_xray.types.unprocessed_statistics_list.serialize_json(
-                value["unprocessed_boost_statistics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSamplingTargetsResult:
     out: GetSamplingTargetsResult = {}  # type: ignore[typeddict-item]
     if data.get("SamplingTargetDocuments") is not None:

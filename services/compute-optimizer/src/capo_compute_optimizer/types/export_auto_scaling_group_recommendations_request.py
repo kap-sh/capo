@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_compute_optimizer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_compute_optimizer.types.account_ids
     import capo_compute_optimizer.types.exportable_auto_scaling_group_fields
@@ -94,65 +92,6 @@ def serialize_aws_json_1_0(value: ExportAutoScalingGroupRecommendationsRequest) 
     return out
 
 
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> ExportAutoScalingGroupRecommendationsRequest:
-    out: ExportAutoScalingGroupRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_compute_optimizer.types.account_ids
-
-        out["account_ids"] = (
-            capo_compute_optimizer.types.account_ids.deserialize_aws_json_1_0(
-                data["accountIds"]
-            )
-        )
-    if data.get("filters") is not None:
-        import capo_compute_optimizer.types.filters
-
-        out["filters"] = capo_compute_optimizer.types.filters.deserialize_aws_json_1_0(
-            data["filters"]
-        )
-    if data.get("fieldsToExport") is not None:
-        import capo_compute_optimizer.types.exportable_auto_scaling_group_fields
-
-        out["fields_to_export"] = (
-            capo_compute_optimizer.types.exportable_auto_scaling_group_fields.deserialize_aws_json_1_0(
-                data["fieldsToExport"]
-            )
-        )
-    if data.get("s3DestinationConfig") is not None:
-        import capo_compute_optimizer.types.s3_destination_config
-
-        out["s3_destination_config"] = (
-            capo_compute_optimizer.types.s3_destination_config.deserialize_aws_json_1_0(
-                data["s3DestinationConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ExportAutoScalingGroupRecommendationsRequest.s3_destination_config required"
-        )
-    if data.get("fileFormat") is not None:
-        import capo_compute_optimizer.types.file_format
-
-        out["file_format"] = (
-            capo_compute_optimizer.types.file_format.deserialize_aws_json_1_0(
-                data["fileFormat"]
-            )
-        )
-    if data.get("includeMemberAccounts") is not None:
-        out["include_member_accounts"] = data["includeMemberAccounts"]
-    if data.get("recommendationPreferences") is not None:
-        import capo_compute_optimizer.types.recommendation_preferences
-
-        out["recommendation_preferences"] = (
-            capo_compute_optimizer.types.recommendation_preferences.deserialize_aws_json_1_0(
-                data["recommendationPreferences"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ExportAutoScalingGroupRecommendationsRequest) -> dict:
     out: dict = {}
@@ -197,59 +136,6 @@ def serialize_cbor(value: ExportAutoScalingGroupRecommendationsRequest) -> dict:
         out["recommendationPreferences"] = (
             capo_compute_optimizer.types.recommendation_preferences.serialize_cbor(
                 value["recommendation_preferences"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ExportAutoScalingGroupRecommendationsRequest:
-    out: ExportAutoScalingGroupRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_compute_optimizer.types.account_ids
-
-        out["account_ids"] = capo_compute_optimizer.types.account_ids.deserialize_cbor(
-            data["accountIds"]
-        )
-    if data.get("filters") is not None:
-        import capo_compute_optimizer.types.filters
-
-        out["filters"] = capo_compute_optimizer.types.filters.deserialize_cbor(
-            data["filters"]
-        )
-    if data.get("fieldsToExport") is not None:
-        import capo_compute_optimizer.types.exportable_auto_scaling_group_fields
-
-        out["fields_to_export"] = (
-            capo_compute_optimizer.types.exportable_auto_scaling_group_fields.deserialize_cbor(
-                data["fieldsToExport"]
-            )
-        )
-    if data.get("s3DestinationConfig") is not None:
-        import capo_compute_optimizer.types.s3_destination_config
-
-        out["s3_destination_config"] = (
-            capo_compute_optimizer.types.s3_destination_config.deserialize_cbor(
-                data["s3DestinationConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ExportAutoScalingGroupRecommendationsRequest.s3_destination_config required"
-        )
-    if data.get("fileFormat") is not None:
-        import capo_compute_optimizer.types.file_format
-
-        out["file_format"] = capo_compute_optimizer.types.file_format.deserialize_cbor(
-            data["fileFormat"]
-        )
-    if data.get("includeMemberAccounts") is not None:
-        out["include_member_accounts"] = data["includeMemberAccounts"]
-    if data.get("recommendationPreferences") is not None:
-        import capo_compute_optimizer.types.recommendation_preferences
-
-        out["recommendation_preferences"] = (
-            capo_compute_optimizer.types.recommendation_preferences.deserialize_cbor(
-                data["recommendationPreferences"]
             )
         )
     return out

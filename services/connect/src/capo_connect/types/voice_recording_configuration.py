@@ -40,24 +40,3 @@ def serialize_json(value: VoiceRecordingConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> VoiceRecordingConfiguration:
-    out: VoiceRecordingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceRecordingTrack") is not None:
-        import capo_connect.types.voice_recording_track
-
-        out["voice_recording_track"] = (
-            capo_connect.types.voice_recording_track.deserialize_json(
-                data["VoiceRecordingTrack"]
-            )
-        )
-    if data.get("IvrRecordingTrack") is not None:
-        import capo_connect.types.ivr_recording_track
-
-        out["ivr_recording_track"] = (
-            capo_connect.types.ivr_recording_track.deserialize_json(
-                data["IvrRecordingTrack"]
-            )
-        )
-    return out

@@ -16,19 +16,6 @@ class PredictorBaseline(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictorBaseline) -> dict:
-    out: dict = {}
-    if "baseline_metrics" in value:
-        import capo_forecast.types.baseline_metrics
-
-        out["BaselineMetrics"] = (
-            capo_forecast.types.baseline_metrics.serialize_aws_json_1_1(
-                value["baseline_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PredictorBaseline:
     out: PredictorBaseline = {}  # type: ignore[typeddict-item]
     if data.get("BaselineMetrics") is not None:

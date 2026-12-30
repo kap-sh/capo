@@ -28,22 +28,6 @@ class RecoveryPlanExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanExecutionSummary) -> dict:
-    out: dict = {}
-    out["recoveryPlanExecutionArn"] = value["recovery_plan_execution_arn"]
-    out["recoveryPlanArn"] = value["recovery_plan_arn"]
-    out["mode"] = value["mode"]
-    out["status"] = value["status"]
-    out["startedAt"] = value["started_at"]
-    if "error_detail" in value:
-        import capo_drs.types.error_detail
-
-        out["errorDetail"] = capo_drs.types.error_detail.serialize_json(
-            value["error_detail"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryPlanExecutionSummary:
     out: RecoveryPlanExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanExecutionArn") is not None:

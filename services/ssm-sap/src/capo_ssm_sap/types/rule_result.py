@@ -24,29 +24,6 @@ class RuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleResult) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_ssm_sap.types.rule_result_status
-
-        out["Status"] = capo_ssm_sap.types.rule_result_status.serialize_json(
-            value["status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "metadata" in value:
-        import capo_ssm_sap.types.rule_result_metadata
-
-        out["Metadata"] = capo_ssm_sap.types.rule_result_metadata.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RuleResult:
     out: RuleResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

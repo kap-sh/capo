@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.creation_timestamp
@@ -40,40 +40,6 @@ class MultiRegionAccessPointReport(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: MultiRegionAccessPointReport, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "name" in value:
-        SubElement(el, "Name").text = str(value["name"])
-    if "alias" in value:
-        SubElement(el, "Alias").text = str(value["alias"])
-    if "created_at" in value:
-        import capo_s3_control.types.creation_timestamp
-
-        capo_s3_control.types.creation_timestamp.serialize_xml(
-            value["created_at"], el, "CreatedAt"
-        )
-    if "public_access_block" in value:
-        import capo_s3_control.types.public_access_block_configuration
-
-        capo_s3_control.types.public_access_block_configuration.serialize_xml(
-            value["public_access_block"], el, "PublicAccessBlock"
-        )
-    if "status" in value:
-        import capo_s3_control.types.multi_region_access_point_status
-
-        capo_s3_control.types.multi_region_access_point_status.serialize_xml(
-            value["status"], el, "Status"
-        )
-    if "regions" in value:
-        import capo_s3_control.types.region_report_list
-
-        capo_s3_control.types.region_report_list.serialize_xml(
-            value["regions"], el, "Regions"
-        )
-
-
 def deserialize_xml(el: Element) -> MultiRegionAccessPointReport:
     out: MultiRegionAccessPointReport = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

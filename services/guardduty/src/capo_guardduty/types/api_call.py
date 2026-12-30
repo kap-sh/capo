@@ -20,19 +20,6 @@ class ApiCall(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiCall) -> dict:
-    out: dict = {}
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "service" in value:
-        out["service"] = value["service"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiCall:
     out: ApiCall = {}  # type: ignore[typeddict-item]
     if data.get("operation") is not None:

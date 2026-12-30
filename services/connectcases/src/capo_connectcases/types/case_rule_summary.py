@@ -28,17 +28,6 @@ class CaseRuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseRuleSummary) -> dict:
-    out: dict = {}
-    out["caseRuleId"] = value["case_rule_id"]
-    out["name"] = value["name"]
-    out["caseRuleArn"] = value["case_rule_arn"]
-    out["ruleType"] = value["rule_type"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> CaseRuleSummary:
     out: CaseRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("caseRuleId") is not None:

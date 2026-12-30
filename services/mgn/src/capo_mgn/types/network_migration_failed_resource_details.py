@@ -22,17 +22,6 @@ class NetworkMigrationFailedResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationFailedResourceDetails) -> dict:
-    out: dict = {}
-    if "logical_id" in value:
-        out["logicalID"] = value["logical_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationFailedResourceDetails:
     out: NetworkMigrationFailedResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("logicalID") is not None:

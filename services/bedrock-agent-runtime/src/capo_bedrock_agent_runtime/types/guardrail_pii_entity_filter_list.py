@@ -11,19 +11,6 @@ GuardrailPiiEntityFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailPiiEntityFilterList) -> list:
-    import capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailPiiEntityFilterList:
     import capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter
 

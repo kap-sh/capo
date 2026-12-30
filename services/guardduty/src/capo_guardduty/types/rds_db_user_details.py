@@ -22,21 +22,6 @@ class RdsDbUserDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsDbUserDetails) -> dict:
-    out: dict = {}
-    if "user" in value:
-        out["user"] = value["user"]
-    if "application" in value:
-        out["application"] = value["application"]
-    if "database" in value:
-        out["database"] = value["database"]
-    if "ssl" in value:
-        out["ssl"] = value["ssl"]
-    if "auth_method" in value:
-        out["authMethod"] = value["auth_method"]
-    return out
-
-
 def deserialize_json(data: dict) -> RdsDbUserDetails:
     out: RdsDbUserDetails = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:

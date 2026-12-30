@@ -14,17 +14,6 @@ class AppInstanceAdminSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceAdminSummary) -> dict:
-    out: dict = {}
-    if "admin" in value:
-        import capo_chime_sdk_identity.types.identity
-
-        out["Admin"] = capo_chime_sdk_identity.types.identity.serialize_json(
-            value["admin"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppInstanceAdminSummary:
     out: AppInstanceAdminSummary = {}  # type: ignore[typeddict-item]
     if data.get("Admin") is not None:

@@ -14,12 +14,6 @@ class TestEventPatternResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestEventPatternResponse) -> dict:
-    out: dict = {}
-    out["Result"] = value.get("result", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestEventPatternResponse:
     out: TestEventPatternResponse = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:

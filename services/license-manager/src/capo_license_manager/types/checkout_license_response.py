@@ -38,39 +38,6 @@ class CheckoutLicenseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckoutLicenseResponse) -> dict:
-    out: dict = {}
-    if "checkout_type" in value:
-        import capo_license_manager.types.checkout_type
-
-        out["CheckoutType"] = (
-            capo_license_manager.types.checkout_type.serialize_aws_json_1_1(
-                value["checkout_type"]
-            )
-        )
-    if "license_consumption_token" in value:
-        out["LicenseConsumptionToken"] = value["license_consumption_token"]
-    if "entitlements_allowed" in value:
-        import capo_license_manager.types.entitlement_data_list
-
-        out["EntitlementsAllowed"] = (
-            capo_license_manager.types.entitlement_data_list.serialize_aws_json_1_1(
-                value["entitlements_allowed"]
-            )
-        )
-    if "signed_token" in value:
-        out["SignedToken"] = value["signed_token"]
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "issued_at" in value:
-        out["IssuedAt"] = value["issued_at"]
-    if "expiration" in value:
-        out["Expiration"] = value["expiration"]
-    if "license_arn" in value:
-        out["LicenseArn"] = value["license_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CheckoutLicenseResponse:
     out: CheckoutLicenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("CheckoutType") is not None:

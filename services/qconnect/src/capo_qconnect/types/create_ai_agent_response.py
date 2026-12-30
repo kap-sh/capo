@@ -14,17 +14,6 @@ class CreateAIAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAIAgentResponse) -> dict:
-    out: dict = {}
-    if "ai_agent" in value:
-        import capo_qconnect.types.ai_agent_data
-
-        out["aiAgent"] = capo_qconnect.types.ai_agent_data.serialize_json(
-            value["ai_agent"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAIAgentResponse:
     out: CreateAIAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiAgent") is not None:

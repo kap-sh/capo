@@ -17,18 +17,6 @@ class FaceDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FaceDetection) -> dict:
-    out: dict = {}
-    out["Timestamp"] = value.get("timestamp", 0)
-    if "face" in value:
-        import capo_rekognition.types.face_detail
-
-        out["Face"] = capo_rekognition.types.face_detail.serialize_aws_json_1_1(
-            value["face"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FaceDetection:
     out: FaceDetection = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

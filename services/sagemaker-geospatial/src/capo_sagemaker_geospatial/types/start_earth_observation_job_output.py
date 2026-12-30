@@ -43,40 +43,6 @@ class StartEarthObservationJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartEarthObservationJobOutput) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    import capo_sagemaker_geospatial._protocol.serialize
-
-    out["CreationTime"] = capo_sagemaker_geospatial._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    out["DurationInSeconds"] = value["duration_in_seconds"]
-    out["Status"] = value["status"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "input_config" in value:
-        import capo_sagemaker_geospatial.types.input_config_output
-
-        out["InputConfig"] = (
-            capo_sagemaker_geospatial.types.input_config_output.serialize_json(
-                value["input_config"]
-            )
-        )
-    import capo_sagemaker_geospatial.types.job_config_input
-
-    out["JobConfig"] = capo_sagemaker_geospatial.types.job_config_input.serialize_json(
-        value["job_config"]
-    )
-    out["ExecutionRoleArn"] = value["execution_role_arn"]
-    if "tags" in value:
-        import capo_sagemaker_geospatial.types.tags
-
-        out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> StartEarthObservationJobOutput:
     out: StartEarthObservationJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -17,14 +17,6 @@ class PiiOutputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PiiOutputDataConfig) -> dict:
-    out: dict = {}
-    out["S3Uri"] = value["s3_uri"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PiiOutputDataConfig:
     out: PiiOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
@@ -37,14 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> PiiOutputDataConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PiiOutputDataConfig) -> dict:
-    out: dict = {}
-    out["S3Uri"] = value["s3_uri"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PiiOutputDataConfig:
     out: PiiOutputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:

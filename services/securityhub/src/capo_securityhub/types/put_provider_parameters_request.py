@@ -62,37 +62,6 @@ def serialize_json(value: PutProviderParametersRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutProviderParametersRequest:
-    out: PutProviderParametersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MessageId") is not None:
-        out["message_id"] = data["MessageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("CustomerAccountId") is not None:
-        out["customer_account_id"] = data["CustomerAccountId"]
-    if data.get("ProvisioningStatus") is not None:
-        import capo_securityhub.types.provisioning_status
-
-        out["provisioning_status"] = (
-            capo_securityhub.types.provisioning_status.deserialize_json(
-                data["ProvisioningStatus"]
-            )
-        )
-    if data.get("FailedReason") is not None:
-        out["failed_reason"] = data["FailedReason"]
-    if data.get("ProviderParameters") is not None:
-        import capo_securityhub.types.provider_parameter_list
-
-        out["provider_parameters"] = (
-            capo_securityhub.types.provider_parameter_list.deserialize_json(
-                data["ProviderParameters"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: PutProviderParametersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_parameters" in value:

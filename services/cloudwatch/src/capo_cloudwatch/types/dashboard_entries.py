@@ -13,15 +13,6 @@ DashboardEntries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DashboardEntries) -> list:
-    import capo_cloudwatch.types.dashboard_entry
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.dashboard_entry.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> DashboardEntries:
     import capo_cloudwatch.types.dashboard_entry
 
@@ -34,20 +25,6 @@ def deserialize_aws_json_1_0(data: list) -> DashboardEntries:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DashboardEntries, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudwatch.types.dashboard_entry
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.dashboard_entry.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DashboardEntries:
     import capo_cloudwatch.types.dashboard_entry
 
@@ -55,20 +32,6 @@ def deserialize_query(el: Element) -> DashboardEntries:
     for child in el.findall("member"):
         out.append(capo_cloudwatch.types.dashboard_entry.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: DashboardEntries, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudwatch.types.dashboard_entry
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.dashboard_entry.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DashboardEntries:
@@ -81,15 +44,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> DashboardEntries:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DashboardEntries) -> list:
-    import capo_cloudwatch.types.dashboard_entry
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.dashboard_entry.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DashboardEntries:
     import capo_cloudwatch.types.dashboard_entry
 

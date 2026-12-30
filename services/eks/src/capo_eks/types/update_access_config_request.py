@@ -25,16 +25,3 @@ def serialize_json(value: UpdateAccessConfigRequest) -> dict:
             value["authentication_mode"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccessConfigRequest:
-    out: UpdateAccessConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("authenticationMode") is not None:
-        import capo_eks.types.authentication_mode
-
-        out["authentication_mode"] = (
-            capo_eks.types.authentication_mode.deserialize_json(
-                data["authenticationMode"]
-            )
-        )
-    return out

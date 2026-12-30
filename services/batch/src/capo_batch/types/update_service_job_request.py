@@ -24,12 +24,3 @@ def serialize_json(value: UpdateServiceJobRequest) -> dict:
     if "scheduling_priority" in value:
         out["schedulingPriority"] = value["scheduling_priority"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateServiceJobRequest:
-    out: UpdateServiceJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    if data.get("schedulingPriority") is not None:
-        out["scheduling_priority"] = data["schedulingPriority"]
-    return out

@@ -11,9 +11,5 @@ GenerationErrorSessionIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationErrorSessionIdList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> GenerationErrorSessionIdList:
     return [item for item in data if item is not None]

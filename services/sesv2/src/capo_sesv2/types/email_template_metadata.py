@@ -17,19 +17,6 @@ class EmailTemplateMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailTemplateMetadata) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "created_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CreatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EmailTemplateMetadata:
     out: EmailTemplateMetadata = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:

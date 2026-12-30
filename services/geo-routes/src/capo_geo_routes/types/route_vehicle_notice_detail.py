@@ -19,21 +19,6 @@ class RouteVehicleNoticeDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteVehicleNoticeDetail) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "violated_constraints" in value:
-        import capo_geo_routes.types.route_violated_constraints
-
-        out["ViolatedConstraints"] = (
-            capo_geo_routes.types.route_violated_constraints.serialize_json(
-                value["violated_constraints"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteVehicleNoticeDetail:
     out: RouteVehicleNoticeDetail = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

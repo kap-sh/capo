@@ -17,13 +17,6 @@ class InvalidLoadBalancerInfoException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidLoadBalancerInfoException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidLoadBalancerInfoException_:
     out: InvalidLoadBalancerInfoException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -32,13 +25,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidLoadBalancerInfoException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidLoadBalancerInfoException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidLoadBalancerInfoException_:
     out: InvalidLoadBalancerInfoException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

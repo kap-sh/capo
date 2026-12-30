@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: ConfigRuleComplianceFilters) -> dict:
     if "aws_region" in value:
         out["AwsRegion"] = value["aws_region"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ConfigRuleComplianceFilters:
-    out: ConfigRuleComplianceFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleName") is not None:
-        out["config_rule_name"] = data["ConfigRuleName"]
-    if data.get("ComplianceType") is not None:
-        import capo_config_service.types.compliance_type
-
-        out["compliance_type"] = (
-            capo_config_service.types.compliance_type.deserialize_aws_json_1_1(
-                data["ComplianceType"]
-            )
-        )
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("AwsRegion") is not None:
-        out["aws_region"] = data["AwsRegion"]
-    return out

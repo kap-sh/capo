@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.fsx#UpdatableSnapmirrorRelationshipState``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UpdatableSnapmirrorRelationshipState: TypeAlias = Literal[
     "SNAPMIRRORED",
@@ -12,7 +12,3 @@ UpdatableSnapmirrorRelationshipState: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: UpdatableSnapmirrorRelationshipState) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> UpdatableSnapmirrorRelationshipState:
-    return cast(UpdatableSnapmirrorRelationshipState, data)

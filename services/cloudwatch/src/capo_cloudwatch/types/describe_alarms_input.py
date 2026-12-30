@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.action_prefix
     import capo_cloudwatch.types.alarm_name
@@ -76,41 +74,6 @@ def serialize_aws_json_1_0(value: DescribeAlarmsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmsInput:
-    out: DescribeAlarmsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AlarmNames") is not None:
-        import capo_cloudwatch.types.alarm_names
-
-        out["alarm_names"] = capo_cloudwatch.types.alarm_names.deserialize_aws_json_1_0(
-            data["AlarmNames"]
-        )
-    if data.get("AlarmNamePrefix") is not None:
-        out["alarm_name_prefix"] = data["AlarmNamePrefix"]
-    if data.get("AlarmTypes") is not None:
-        import capo_cloudwatch.types.alarm_types
-
-        out["alarm_types"] = capo_cloudwatch.types.alarm_types.deserialize_aws_json_1_0(
-            data["AlarmTypes"]
-        )
-    if data.get("ChildrenOfAlarmName") is not None:
-        out["children_of_alarm_name"] = data["ChildrenOfAlarmName"]
-    if data.get("ParentsOfAlarmName") is not None:
-        out["parents_of_alarm_name"] = data["ParentsOfAlarmName"]
-    if data.get("StateValue") is not None:
-        import capo_cloudwatch.types.state_value
-
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_aws_json_1_0(
-            data["StateValue"]
-        )
-    if data.get("ActionPrefix") is not None:
-        out["action_prefix"] = data["ActionPrefix"]
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: DescribeAlarmsInput, pairs: list[tuple[str, str]], prefix: str
@@ -152,50 +115,6 @@ def serialize_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
 
 
-def deserialize_query(el: Element) -> DescribeAlarmsInput:
-    out: DescribeAlarmsInput = {}  # type: ignore[typeddict-item]
-    child_alarm_names = el.find("AlarmNames")
-    if child_alarm_names is not None:
-        import capo_cloudwatch.types.alarm_names
-
-        out["alarm_names"] = capo_cloudwatch.types.alarm_names.deserialize_query(
-            child_alarm_names
-        )
-    child_alarm_name_prefix = el.find("AlarmNamePrefix")
-    if child_alarm_name_prefix is not None:
-        out["alarm_name_prefix"] = str(child_alarm_name_prefix.text or "")
-    child_alarm_types = el.find("AlarmTypes")
-    if child_alarm_types is not None:
-        import capo_cloudwatch.types.alarm_types
-
-        out["alarm_types"] = capo_cloudwatch.types.alarm_types.deserialize_query(
-            child_alarm_types
-        )
-    child_children_of_alarm_name = el.find("ChildrenOfAlarmName")
-    if child_children_of_alarm_name is not None:
-        out["children_of_alarm_name"] = str(child_children_of_alarm_name.text or "")
-    child_parents_of_alarm_name = el.find("ParentsOfAlarmName")
-    if child_parents_of_alarm_name is not None:
-        out["parents_of_alarm_name"] = str(child_parents_of_alarm_name.text or "")
-    child_state_value = el.find("StateValue")
-    if child_state_value is not None:
-        import capo_cloudwatch.types.state_value
-
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_query(
-            child_state_value
-        )
-    child_action_prefix = el.find("ActionPrefix")
-    if child_action_prefix is not None:
-        out["action_prefix"] = str(child_action_prefix.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeAlarmsInput) -> dict:
     out: dict = {}
@@ -229,39 +148,4 @@ def serialize_cbor(value: DescribeAlarmsInput) -> dict:
         out["MaxRecords"] = value["max_records"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeAlarmsInput:
-    out: DescribeAlarmsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AlarmNames") is not None:
-        import capo_cloudwatch.types.alarm_names
-
-        out["alarm_names"] = capo_cloudwatch.types.alarm_names.deserialize_cbor(
-            data["AlarmNames"]
-        )
-    if data.get("AlarmNamePrefix") is not None:
-        out["alarm_name_prefix"] = data["AlarmNamePrefix"]
-    if data.get("AlarmTypes") is not None:
-        import capo_cloudwatch.types.alarm_types
-
-        out["alarm_types"] = capo_cloudwatch.types.alarm_types.deserialize_cbor(
-            data["AlarmTypes"]
-        )
-    if data.get("ChildrenOfAlarmName") is not None:
-        out["children_of_alarm_name"] = data["ChildrenOfAlarmName"]
-    if data.get("ParentsOfAlarmName") is not None:
-        out["parents_of_alarm_name"] = data["ParentsOfAlarmName"]
-    if data.get("StateValue") is not None:
-        import capo_cloudwatch.types.state_value
-
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_cbor(
-            data["StateValue"]
-        )
-    if data.get("ActionPrefix") is not None:
-        out["action_prefix"] = data["ActionPrefix"]
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

@@ -16,14 +16,3 @@ def serialize_aws_json_1_0(value: SearchVectorList) -> list:
     for item in value:
         out.append(capo_dynamodb.types.attribute_value.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> SearchVectorList:
-    import capo_dynamodb.types.attribute_value
-
-    out: SearchVectorList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_dynamodb.types.attribute_value.deserialize_aws_json_1_0(item))
-    return out

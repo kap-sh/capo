@@ -19,21 +19,6 @@ class ExpressGatewayServiceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressGatewayServiceStatus) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        import capo_ecs.types.express_gateway_service_status_code
-
-        out["statusCode"] = (
-            capo_ecs.types.express_gateway_service_status_code.serialize_aws_json_1_1(
-                value["status_code"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceStatus:
     out: ExpressGatewayServiceStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

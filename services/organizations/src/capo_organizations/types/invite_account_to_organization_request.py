@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_organizations.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_organizations.types.handshake_notes
     import capo_organizations.types.handshake_party
@@ -36,29 +34,6 @@ def serialize_aws_json_1_1(value: InviteAccountToOrganizationRequest) -> dict:
 
         out["Tags"] = capo_organizations.types.tags.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InviteAccountToOrganizationRequest:
-    out: InviteAccountToOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Target") is not None:
-        import capo_organizations.types.handshake_party
-
-        out["target"] = (
-            capo_organizations.types.handshake_party.deserialize_aws_json_1_1(
-                data["Target"]
-            )
-        )
-    else:
-        raise DeserializationError("InviteAccountToOrganizationRequest.target required")
-    if data.get("Notes") is not None:
-        out["notes"] = data["Notes"]
-    if data.get("Tags") is not None:
-        import capo_organizations.types.tags
-
-        out["tags"] = capo_organizations.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
         )
     return out
 

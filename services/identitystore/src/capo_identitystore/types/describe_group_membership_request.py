@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DescribeGroupMembershipRequest) -> dict:
     out["IdentityStoreId"] = value["identity_store_id"]
     out["MembershipId"] = value["membership_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeGroupMembershipRequest:
-    out: DescribeGroupMembershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("MembershipId") is not None:
-        out["membership_id"] = data["MembershipId"]
-    else:
-        out["membership_id"] = ""
-    return out

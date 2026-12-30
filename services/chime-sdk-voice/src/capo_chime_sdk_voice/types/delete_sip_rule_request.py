@@ -17,12 +17,3 @@ class DeleteSipRuleRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSipRuleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSipRuleRequest:
-    out: DeleteSipRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SipRuleId") is not None:
-        out["sip_rule_id"] = data["SipRuleId"]
-    else:
-        out["sip_rule_id"] = ""
-    return out

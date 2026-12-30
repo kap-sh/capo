@@ -16,19 +16,6 @@ class DescribeServiceActionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeServiceActionOutput) -> dict:
-    out: dict = {}
-    if "service_action_detail" in value:
-        import capo_service_catalog.types.service_action_detail
-
-        out["ServiceActionDetail"] = (
-            capo_service_catalog.types.service_action_detail.serialize_aws_json_1_1(
-                value["service_action_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeServiceActionOutput:
     out: DescribeServiceActionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionDetail") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeServiceActionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeServiceActionOutput) -> dict:
-    out: dict = {}
-    if "service_action_detail" in value:
-        import capo_service_catalog.types.service_action_detail
-
-        out["ServiceActionDetail"] = (
-            capo_service_catalog.types.service_action_detail.serialize_cbor(
-                value["service_action_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeServiceActionOutput:
     out: DescribeServiceActionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ServiceActionDetail") is not None:

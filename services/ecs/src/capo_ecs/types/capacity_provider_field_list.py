@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: CapacityProviderFieldList) -> list:
     for item in value:
         out.append(capo_ecs.types.capacity_provider_field.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CapacityProviderFieldList:
-    import capo_ecs.types.capacity_provider_field
-
-    out: CapacityProviderFieldList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ecs.types.capacity_provider_field.deserialize_aws_json_1_1(item)
-        )
-    return out

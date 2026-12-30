@@ -46,45 +46,6 @@ class InstanceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "identity_management_type" in value:
-        import capo_connect.types.directory_type
-
-        out["IdentityManagementType"] = (
-            capo_connect.types.directory_type.serialize_json(
-                value["identity_management_type"]
-            )
-        )
-    if "instance_alias" in value:
-        out["InstanceAlias"] = value["instance_alias"]
-    if "created_time" in value:
-        import capo_connect.types.timestamp
-
-        out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "service_role" in value:
-        out["ServiceRole"] = value["service_role"]
-    if "instance_status" in value:
-        import capo_connect.types.instance_status
-
-        out["InstanceStatus"] = capo_connect.types.instance_status.serialize_json(
-            value["instance_status"]
-        )
-    if "inbound_calls_enabled" in value:
-        out["InboundCallsEnabled"] = value["inbound_calls_enabled"]
-    if "outbound_calls_enabled" in value:
-        out["OutboundCallsEnabled"] = value["outbound_calls_enabled"]
-    if "instance_access_url" in value:
-        out["InstanceAccessUrl"] = value["instance_access_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

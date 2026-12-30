@@ -18,16 +18,6 @@ class BundleTaskError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: BundleTaskError, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        pairs.append((f"{key_prefix}Code", str(value["code"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_ec2_query(el: Element) -> BundleTaskError:
     out: BundleTaskError = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")

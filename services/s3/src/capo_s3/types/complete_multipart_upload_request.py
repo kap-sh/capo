@@ -103,35 +103,6 @@ def serialize_xml(
         )
 
 
-def deserialize_xml(el: Element) -> CompleteMultipartUploadRequest:
-    out: CompleteMultipartUploadRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_key = el.find("Key")
-    if child_key is not None:
-        out["key"] = str(child_key.text or "")
-    else:
-        out["key"] = ""
-    child_multipart_upload = el.find("CompleteMultipartUpload")
-    if child_multipart_upload is not None:
-        import capo_s3.types.completed_multipart_upload
-
-        out["multipart_upload"] = (
-            capo_s3.types.completed_multipart_upload.deserialize_xml(
-                child_multipart_upload
-            )
-        )
-    child_upload_id = el.find("UploadId")
-    if child_upload_id is not None:
-        out["upload_id"] = str(child_upload_id.text or "")
-    else:
-        out["upload_id"] = ""
-    return out
-
-
 def redact_sensitive(value: CompleteMultipartUploadRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sse_customer_key" in value:

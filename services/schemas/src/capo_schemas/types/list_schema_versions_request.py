@@ -23,20 +23,3 @@ class ListSchemaVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListSchemaVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListSchemaVersionsRequest:
-    out: ListSchemaVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    if data.get("SchemaName") is not None:
-        out["schema_name"] = data["SchemaName"]
-    else:
-        out["schema_name"] = ""
-    return out

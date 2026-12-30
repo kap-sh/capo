@@ -16,13 +16,6 @@ class TlsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsConfig) -> dict:
-    out: dict = {}
-    if "server_name_to_verify" in value:
-        out["serverNameToVerify"] = value["server_name_to_verify"]
-    return out
-
-
 def deserialize_json(data: dict) -> TlsConfig:
     out: TlsConfig = {}  # type: ignore[typeddict-item]
     if data.get("serverNameToVerify") is not None:

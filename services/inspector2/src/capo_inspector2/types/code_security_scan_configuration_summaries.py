@@ -11,19 +11,6 @@ CodeSecurityScanConfigurationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSecurityScanConfigurationSummaries) -> list:
-    import capo_inspector2.types.code_security_scan_configuration_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_inspector2.types.code_security_scan_configuration_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CodeSecurityScanConfigurationSummaries:
     import capo_inspector2.types.code_security_scan_configuration_summary
 

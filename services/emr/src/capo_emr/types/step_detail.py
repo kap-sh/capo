@@ -19,25 +19,6 @@ class StepDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepDetail) -> dict:
-    out: dict = {}
-    if "step_config" in value:
-        import capo_emr.types.step_config
-
-        out["StepConfig"] = capo_emr.types.step_config.serialize_aws_json_1_1(
-            value["step_config"]
-        )
-    if "execution_status_detail" in value:
-        import capo_emr.types.step_execution_status_detail
-
-        out["ExecutionStatusDetail"] = (
-            capo_emr.types.step_execution_status_detail.serialize_aws_json_1_1(
-                value["execution_status_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StepDetail:
     out: StepDetail = {}  # type: ignore[typeddict-item]
     if data.get("StepConfig") is not None:

@@ -16,16 +16,6 @@ class UpdateDataLakeDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataLakeDatasetResponse) -> dict:
-    out: dict = {}
-    import capo_supplychain.types.data_lake_dataset
-
-    out["dataset"] = capo_supplychain.types.data_lake_dataset.serialize_json(
-        value["dataset"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDataLakeDatasetResponse:
     out: UpdateDataLakeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataset") is not None:

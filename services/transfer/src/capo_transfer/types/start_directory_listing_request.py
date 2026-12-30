@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: StartDirectoryListingRequest) -> dict:
         out["MaxItems"] = value["max_items"]
     out["OutputDirectoryPath"] = value["output_directory_path"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartDirectoryListingRequest:
-    out: StartDirectoryListingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorId") is not None:
-        out["connector_id"] = data["ConnectorId"]
-    else:
-        out["connector_id"] = ""
-    if data.get("RemoteDirectoryPath") is not None:
-        out["remote_directory_path"] = data["RemoteDirectoryPath"]
-    else:
-        out["remote_directory_path"] = ""
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    if data.get("OutputDirectoryPath") is not None:
-        out["output_directory_path"] = data["OutputDirectoryPath"]
-    else:
-        out["output_directory_path"] = ""
-    return out

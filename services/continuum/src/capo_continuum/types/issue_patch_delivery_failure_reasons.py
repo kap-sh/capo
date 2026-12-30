@@ -11,15 +11,6 @@ IssuePatchDeliveryFailureReasons: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssuePatchDeliveryFailureReasons) -> list:
-    import capo_continuum.types.delivery_reason
-
-    out: list = []
-    for item in value:
-        out.append(capo_continuum.types.delivery_reason.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IssuePatchDeliveryFailureReasons:
     import capo_continuum.types.delivery_reason
 

@@ -44,30 +44,3 @@ def serialize_aws_json_1_0(value: CreateDashboardRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateDashboardRequest:
-    out: CreateDashboardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("widgets") is not None:
-        import capo_bcm_dashboards.types.widget_list
-
-        out["widgets"] = capo_bcm_dashboards.types.widget_list.deserialize_aws_json_1_0(
-            data["widgets"]
-        )
-    else:
-        out["widgets"] = []
-    if data.get("resourceTags") is not None:
-        import capo_bcm_dashboards.types.resource_tag_list
-
-        out["resource_tags"] = (
-            capo_bcm_dashboards.types.resource_tag_list.deserialize_aws_json_1_0(
-                data["resourceTags"]
-            )
-        )
-    return out

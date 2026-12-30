@@ -19,17 +19,6 @@ class HighestSeverityThreatDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HighestSeverityThreatDetails) -> dict:
-    out: dict = {}
-    if "severity" in value:
-        out["severity"] = value["severity"]
-    if "threat_name" in value:
-        out["threatName"] = value["threat_name"]
-    if "count" in value:
-        out["count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> HighestSeverityThreatDetails:
     out: HighestSeverityThreatDetails = {}  # type: ignore[typeddict-item]
     if data.get("severity") is not None:

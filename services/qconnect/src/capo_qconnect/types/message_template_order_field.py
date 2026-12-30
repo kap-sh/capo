@@ -23,14 +23,3 @@ def serialize_json(value: MessageTemplateOrderField) -> dict:
     if "order" in value:
         out["order"] = value["order"]
     return out
-
-
-def deserialize_json(data: dict) -> MessageTemplateOrderField:
-    out: MessageTemplateOrderField = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("order") is not None:
-        out["order"] = data["order"]
-    return out

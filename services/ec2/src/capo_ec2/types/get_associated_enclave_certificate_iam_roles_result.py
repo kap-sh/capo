@@ -18,20 +18,6 @@ class GetAssociatedEnclaveCertificateIamRolesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetAssociatedEnclaveCertificateIamRolesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "associated_roles" in value:
-        import capo_ec2.types.associated_roles_list
-
-        capo_ec2.types.associated_roles_list.serialize_ec2_query(
-            value["associated_roles"], pairs, f"{key_prefix}AssociatedRoleSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetAssociatedEnclaveCertificateIamRolesResult:
     out: GetAssociatedEnclaveCertificateIamRolesResult = {}  # type: ignore[typeddict-item]
     child_associated_roles = el.find("associatedRoleSet")

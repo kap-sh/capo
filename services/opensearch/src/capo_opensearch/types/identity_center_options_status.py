@@ -19,19 +19,6 @@ class IdentityCenterOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterOptionsStatus) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.identity_center_options
-
-    out["Options"] = capo_opensearch.types.identity_center_options.serialize_json(
-        value["options"]
-    )
-    import capo_opensearch.types.option_status
-
-    out["Status"] = capo_opensearch.types.option_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> IdentityCenterOptionsStatus:
     out: IdentityCenterOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:

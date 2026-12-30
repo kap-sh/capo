@@ -18,18 +18,6 @@ class UpdateDomainForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDomainForOrganizationOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.organization_domain
-
-    out["organizationDomain"] = (
-        capo_cloudwatchomni.types.organization_domain.serialize_cbor(
-            value["organization_domain"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateDomainForOrganizationOutput:
     out: UpdateDomainForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("organizationDomain") is not None:

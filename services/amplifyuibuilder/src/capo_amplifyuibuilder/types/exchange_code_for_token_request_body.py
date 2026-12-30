@@ -29,21 +29,6 @@ def serialize_json(value: ExchangeCodeForTokenRequestBody) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExchangeCodeForTokenRequestBody:
-    out: ExchangeCodeForTokenRequestBody = {}  # type: ignore[typeddict-item]
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    if data.get("redirectUri") is not None:
-        out["redirect_uri"] = data["redirectUri"]
-    else:
-        out["redirect_uri"] = ""
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    return out
-
-
 def redact_sensitive(value: ExchangeCodeForTokenRequestBody) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:

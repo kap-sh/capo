@@ -34,45 +34,6 @@ class InputSecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSecurityGroup) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "inputs" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["inputs"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["inputs"]
-        )
-    if "state" in value:
-        import capo_medialive.types.input_security_group_state
-
-        out["state"] = capo_medialive.types.input_security_group_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
-    if "whitelist_rules" in value:
-        import capo_medialive.types.__list_of_input_whitelist_rule
-
-        out["whitelistRules"] = (
-            capo_medialive.types.__list_of_input_whitelist_rule.serialize_json(
-                value["whitelist_rules"]
-            )
-        )
-    if "channels" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["channels"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["channels"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InputSecurityGroup:
     out: InputSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -22,22 +22,3 @@ def serialize_aws_json_1_1(value: DeleteContactMethodRequest) -> dict:
         value["protocol"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteContactMethodRequest:
-    out: DeleteContactMethodRequest = {}  # type: ignore[typeddict-item]
-    if data.get("protocol") is not None:
-        import capo_lightsail.types.contact_protocol
-
-        out["protocol"] = (
-            capo_lightsail.types.contact_protocol.deserialize_aws_json_1_1(
-                data["protocol"]
-            )
-        )
-    else:
-        import typing
-
-        out["protocol"] = typing.cast(
-            "capo_lightsail.types.contact_protocol.ContactProtocol", ""
-        )
-    return out

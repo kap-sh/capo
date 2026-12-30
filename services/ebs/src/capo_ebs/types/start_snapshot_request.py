@@ -57,31 +57,6 @@ def serialize_json(value: StartSnapshotRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartSnapshotRequest:
-    out: StartSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeSize") is not None:
-        out["volume_size"] = data["VolumeSize"]
-    else:
-        out["volume_size"] = 0
-    if data.get("ParentSnapshotId") is not None:
-        out["parent_snapshot_id"] = data["ParentSnapshotId"]
-    if data.get("Tags") is not None:
-        import capo_ebs.types.tags
-
-        out["tags"] = capo_ebs.types.tags.deserialize_json(data["Tags"])
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Encrypted") is not None:
-        out["encrypted"] = data["Encrypted"]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("Timeout") is not None:
-        out["timeout"] = data["Timeout"]
-    return out
-
-
 def redact_sensitive(value: StartSnapshotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_arn" in value:

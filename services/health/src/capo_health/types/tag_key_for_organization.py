@@ -24,35 +24,9 @@ def serialize_aws_json_1_1(value: TagKeyForOrganization) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TagKeyForOrganization:
-    out: TagKeyForOrganization = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("enabledForEventBridge") is not None:
-        out["enabled_for_event_bridge"] = data["enabledForEventBridge"]
-    else:
-        out["enabled_for_event_bridge"] = False
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TagKeyForOrganization) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["enabledForEventBridge"] = value.get("enabled_for_event_bridge", False)
-    return out
-
-
-def deserialize_cbor(data: dict) -> TagKeyForOrganization:
-    out: TagKeyForOrganization = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("enabledForEventBridge") is not None:
-        out["enabled_for_event_bridge"] = data["enabledForEventBridge"]
-    else:
-        out["enabled_for_event_bridge"] = False
     return out

@@ -11,15 +11,6 @@ __listOfServiceOverride: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfServiceOverride) -> list:
-    import capo_mediaconvert.types.service_override
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediaconvert.types.service_override.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfServiceOverride:
     import capo_mediaconvert.types.service_override
 

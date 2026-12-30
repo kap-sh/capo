@@ -9,9 +9,5 @@ AIPromptTypeList: TypeAlias = list["capo_qconnect.types.ai_prompt_type.AIPromptT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIPromptTypeList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> AIPromptTypeList:
     return [item for item in data if item is not None]

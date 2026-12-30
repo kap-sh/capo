@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.capacity_reservation_instance_platform
@@ -82,39 +80,3 @@ def serialize_ec2_query(
         )
     if "priority" in value:
         pairs.append((f"{key_prefix}Priority", str(value["priority"])))
-
-
-def deserialize_ec2_query(el: Element) -> ReservationFleetInstanceSpecification:
-    out: ReservationFleetInstanceSpecification = {}  # type: ignore[typeddict-item]
-    child_instance_type = el.find("InstanceType")
-    if child_instance_type is not None:
-        import capo_ec2.types.instance_type
-
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
-            child_instance_type
-        )
-    child_instance_platform = el.find("InstancePlatform")
-    if child_instance_platform is not None:
-        import capo_ec2.types.capacity_reservation_instance_platform
-
-        out["instance_platform"] = (
-            capo_ec2.types.capacity_reservation_instance_platform.deserialize_ec2_query(
-                child_instance_platform
-            )
-        )
-    child_weight = el.find("Weight")
-    if child_weight is not None:
-        out["weight"] = float(child_weight.text or "")
-    child_availability_zone = el.find("AvailabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    child_ebs_optimized = el.find("EbsOptimized")
-    if child_ebs_optimized is not None:
-        out["ebs_optimized"] = (child_ebs_optimized.text or "").lower() == "true"
-    child_priority = el.find("Priority")
-    if child_priority is not None:
-        out["priority"] = int(child_priority.text or "")
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.idc_display_name_string
     import capo_redshift.types.qev2_idc_application_name
@@ -50,24 +48,3 @@ def serialize_query(
         capo_redshift.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateQev2IdcApplicationMessage:
-    out: CreateQev2IdcApplicationMessage = {}  # type: ignore[typeddict-item]
-    child_idc_instance_arn = el.find("IdcInstanceArn")
-    if child_idc_instance_arn is not None:
-        out["idc_instance_arn"] = str(child_idc_instance_arn.text or "")
-    child_qev2_idc_application_name = el.find("Qev2IdcApplicationName")
-    if child_qev2_idc_application_name is not None:
-        out["qev2_idc_application_name"] = str(
-            child_qev2_idc_application_name.text or ""
-        )
-    child_idc_display_name = el.find("IdcDisplayName")
-    if child_idc_display_name is not None:
-        out["idc_display_name"] = str(child_idc_display_name.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_redshift.types.tag_list
-
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
-    return out

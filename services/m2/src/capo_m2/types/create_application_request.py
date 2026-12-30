@@ -54,36 +54,3 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("engineType") is not None:
-        out["engine_type"] = data["engineType"]
-    else:
-        out["engine_type"] = ""
-    if data.get("definition") is not None:
-        import capo_m2.types.definition
-
-        out["definition"] = capo_m2.types.definition.deserialize_json(
-            data["definition"]
-        )
-    else:
-        out["definition"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_m2.types.tag_map
-
-        out["tags"] = capo_m2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    return out

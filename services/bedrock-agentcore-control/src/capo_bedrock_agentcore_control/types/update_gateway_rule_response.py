@@ -50,59 +50,6 @@ class UpdateGatewayRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayRuleResponse) -> dict:
-    out: dict = {}
-    out["ruleId"] = value["rule_id"]
-    out["gatewayArn"] = value["gateway_arn"]
-    out["priority"] = value["priority"]
-    if "conditions" in value:
-        import capo_bedrock_agentcore_control.types.conditions
-
-        out["conditions"] = (
-            capo_bedrock_agentcore_control.types.conditions.serialize_json(
-                value["conditions"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.actions
-
-    out["actions"] = capo_bedrock_agentcore_control.types.actions.serialize_json(
-        value["actions"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.gateway_rule_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.gateway_rule_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "system" in value:
-        import capo_bedrock_agentcore_control.types.system_managed_block
-
-        out["system"] = (
-            capo_bedrock_agentcore_control.types.system_managed_block.serialize_json(
-                value["system"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_bedrock_agentcore_control.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateGatewayRuleResponse:
     out: UpdateGatewayRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:

@@ -30,24 +30,3 @@ def serialize_aws_json_1_1(value: CreateSubnetGroupRequest) -> dict:
         value["subnet_ids"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSubnetGroupRequest:
-    out: CreateSubnetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubnetGroupName") is not None:
-        out["subnet_group_name"] = data["SubnetGroupName"]
-    else:
-        out["subnet_group_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SubnetIds") is not None:
-        import capo_dax.types.subnet_identifier_list
-
-        out["subnet_ids"] = (
-            capo_dax.types.subnet_identifier_list.deserialize_aws_json_1_1(
-                data["SubnetIds"]
-            )
-        )
-    else:
-        out["subnet_ids"] = []
-    return out

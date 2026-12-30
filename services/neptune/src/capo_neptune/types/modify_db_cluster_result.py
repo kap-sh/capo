@@ -15,18 +15,6 @@ class ModifyDBClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyDBClusterResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster" in value:
-        import capo_neptune.types.db_cluster
-
-        capo_neptune.types.db_cluster.serialize_query(
-            value["db_cluster"], pairs, f"{key_prefix}DBCluster"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyDBClusterResult:
     out: ModifyDBClusterResult = {}  # type: ignore[typeddict-item]
     child_db_cluster = el.find("DBCluster")

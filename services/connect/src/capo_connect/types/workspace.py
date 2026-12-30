@@ -43,39 +43,6 @@ class Workspace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Workspace) -> dict:
-    out: dict = {}
-    if "visibility" in value:
-        import capo_connect.types.visibility
-
-        out["Visibility"] = capo_connect.types.visibility.serialize_json(
-            value["visibility"]
-        )
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "theme" in value:
-        import capo_connect.types.workspace_theme
-
-        out["Theme"] = capo_connect.types.workspace_theme.serialize_json(value["theme"])
-    if "title" in value:
-        out["Title"] = value["title"]
-    import capo_connect.types.timestamp
-
-    out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Workspace:
     out: Workspace = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:

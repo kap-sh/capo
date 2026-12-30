@@ -27,19 +27,6 @@ class RegistryAlias(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegistryAlias) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_ecr_public.types.registry_alias_status
-
-    out["status"] = capo_ecr_public.types.registry_alias_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    out["primaryRegistryAlias"] = value.get("primary_registry_alias", False)
-    out["defaultRegistryAlias"] = value.get("default_registry_alias", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegistryAlias:
     out: RegistryAlias = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

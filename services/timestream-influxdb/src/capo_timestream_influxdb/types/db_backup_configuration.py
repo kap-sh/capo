@@ -40,33 +40,3 @@ def serialize_aws_json_1_0(value: DbBackupConfiguration) -> dict:
     if "custom_schedule" in value:
         out["customSchedule"] = value["custom_schedule"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DbBackupConfiguration:
-    out: DbBackupConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_timestream_influxdb.types.automated_db_backup_type
-
-        out["type"] = (
-            capo_timestream_influxdb.types.automated_db_backup_type.deserialize_aws_json_1_0(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_timestream_influxdb.types.automated_db_backup_type.AutomatedDbBackupType",
-            "",
-        )
-    if data.get("retentionDays") is not None:
-        out["retention_days"] = data["retentionDays"]
-    else:
-        out["retention_days"] = 0
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("customSchedule") is not None:
-        out["custom_schedule"] = data["customSchedule"]
-    return out

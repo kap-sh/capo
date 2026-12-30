@@ -55,59 +55,6 @@ class NotebookInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookInstanceSummary) -> dict:
-    out: dict = {}
-    if "notebook_instance_name" in value:
-        out["NotebookInstanceName"] = value["notebook_instance_name"]
-    if "notebook_instance_arn" in value:
-        out["NotebookInstanceArn"] = value["notebook_instance_arn"]
-    if "notebook_instance_status" in value:
-        import capo_sagemaker.types.notebook_instance_status
-
-        out["NotebookInstanceStatus"] = (
-            capo_sagemaker.types.notebook_instance_status.serialize_aws_json_1_1(
-                value["notebook_instance_status"]
-            )
-        )
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "instance_type" in value:
-        import capo_sagemaker.types.instance_type
-
-        out["InstanceType"] = capo_sagemaker.types.instance_type.serialize_aws_json_1_1(
-            value["instance_type"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "notebook_instance_lifecycle_config_name" in value:
-        out["NotebookInstanceLifecycleConfigName"] = value[
-            "notebook_instance_lifecycle_config_name"
-        ]
-    if "default_code_repository" in value:
-        out["DefaultCodeRepository"] = value["default_code_repository"]
-    if "additional_code_repositories" in value:
-        import capo_sagemaker.types.additional_code_repository_names_or_urls
-
-        out["AdditionalCodeRepositories"] = (
-            capo_sagemaker.types.additional_code_repository_names_or_urls.serialize_aws_json_1_1(
-                value["additional_code_repositories"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceSummary:
     out: NotebookInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceName") is not None:

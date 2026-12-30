@@ -9,9 +9,5 @@ RecommendedFeatureStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendedFeatureStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RecommendedFeatureStatus:
     return cast(RecommendedFeatureStatus, data)

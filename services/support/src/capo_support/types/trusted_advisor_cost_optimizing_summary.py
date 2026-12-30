@@ -16,31 +16,6 @@ class TrustedAdvisorCostOptimizingSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedAdvisorCostOptimizingSummary) -> dict:
-    out: dict = {}
-    out["estimatedMonthlySavings"] = (
-        "NaN"
-        if value.get("estimated_monthly_savings", 0)
-        != value.get("estimated_monthly_savings", 0)
-        else "Infinity"
-        if value.get("estimated_monthly_savings", 0) == float("inf")
-        else "-Infinity"
-        if value.get("estimated_monthly_savings", 0) == float("-inf")
-        else value.get("estimated_monthly_savings", 0)
-    )
-    out["estimatedPercentMonthlySavings"] = (
-        "NaN"
-        if value.get("estimated_percent_monthly_savings", 0)
-        != value.get("estimated_percent_monthly_savings", 0)
-        else "Infinity"
-        if value.get("estimated_percent_monthly_savings", 0) == float("inf")
-        else "-Infinity"
-        if value.get("estimated_percent_monthly_savings", 0) == float("-inf")
-        else value.get("estimated_percent_monthly_savings", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCostOptimizingSummary:
     out: TrustedAdvisorCostOptimizingSummary = {}  # type: ignore[typeddict-item]
     if data.get("estimatedMonthlySavings") is not None:

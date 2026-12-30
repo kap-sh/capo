@@ -16,18 +16,6 @@ class DeployAsApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeployAsApplicationConfigurationDescription) -> dict:
-    out: dict = {}
-    import capo_kinesis_analytics_v2.types.s3_content_base_location_description
-
-    out["S3ContentLocationDescription"] = (
-        capo_kinesis_analytics_v2.types.s3_content_base_location_description.serialize_aws_json_1_1(
-            value["s3_content_location_description"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeployAsApplicationConfigurationDescription:
     out: DeployAsApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("S3ContentLocationDescription") is not None:

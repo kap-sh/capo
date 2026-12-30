@@ -11,19 +11,6 @@ EnvironmentSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentSummaries) -> list:
-    import capo_migration_hub_refactor_spaces.types.environment_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_migration_hub_refactor_spaces.types.environment_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EnvironmentSummaries:
     import capo_migration_hub_refactor_spaces.types.environment_summary
 

@@ -58,67 +58,6 @@ class DescribeBotVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBotVersionResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_name" in value:
-        out["botName"] = value["bot_name"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "data_privacy" in value:
-        import capo_lex_models_v2.types.data_privacy
-
-        out["dataPrivacy"] = capo_lex_models_v2.types.data_privacy.serialize_json(
-            value["data_privacy"]
-        )
-    if "idle_session_ttl_in_seconds" in value:
-        out["idleSessionTTLInSeconds"] = value["idle_session_ttl_in_seconds"]
-    if "bot_status" in value:
-        import capo_lex_models_v2.types.bot_status
-
-        out["botStatus"] = capo_lex_models_v2.types.bot_status.serialize_json(
-            value["bot_status"]
-        )
-    if "failure_reasons" in value:
-        import capo_lex_models_v2.types.failure_reasons
-
-        out["failureReasons"] = capo_lex_models_v2.types.failure_reasons.serialize_json(
-            value["failure_reasons"]
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "parent_bot_networks" in value:
-        import capo_lex_models_v2.types.parent_bot_networks
-
-        out["parentBotNetworks"] = (
-            capo_lex_models_v2.types.parent_bot_networks.serialize_json(
-                value["parent_bot_networks"]
-            )
-        )
-    if "bot_type" in value:
-        import capo_lex_models_v2.types.bot_type
-
-        out["botType"] = capo_lex_models_v2.types.bot_type.serialize_json(
-            value["bot_type"]
-        )
-    if "bot_members" in value:
-        import capo_lex_models_v2.types.bot_members
-
-        out["botMembers"] = capo_lex_models_v2.types.bot_members.serialize_json(
-            value["bot_members"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeBotVersionResponse:
     out: DescribeBotVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

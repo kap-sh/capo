@@ -44,27 +44,6 @@ def serialize_json(value: UpdateDeviceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDeviceRequest:
-    out: UpdateDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("desiredSoftwareSetId") is not None:
-        out["desired_software_set_id"] = data["desiredSoftwareSetId"]
-    if data.get("softwareSetUpdateSchedule") is not None:
-        import capo_workspaces_thin_client.types.software_set_update_schedule
-
-        out["software_set_update_schedule"] = (
-            capo_workspaces_thin_client.types.software_set_update_schedule.deserialize_json(
-                data["softwareSetUpdateSchedule"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateDeviceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

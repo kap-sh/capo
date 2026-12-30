@@ -26,35 +26,6 @@ class AttackSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttackSummary) -> dict:
-    out: dict = {}
-    if "attack_id" in value:
-        out["AttackId"] = value["attack_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "start_time" in value:
-        import capo_shield.types.attack_timestamp
-
-        out["StartTime"] = capo_shield.types.attack_timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_shield.types.attack_timestamp
-
-        out["EndTime"] = capo_shield.types.attack_timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "attack_vectors" in value:
-        import capo_shield.types.attack_vector_description_list
-
-        out["AttackVectors"] = (
-            capo_shield.types.attack_vector_description_list.serialize_aws_json_1_1(
-                value["attack_vectors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttackSummary:
     out: AttackSummary = {}  # type: ignore[typeddict-item]
     if data.get("AttackId") is not None:
@@ -85,35 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> AttackSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttackSummary) -> dict:
-    out: dict = {}
-    if "attack_id" in value:
-        out["AttackId"] = value["attack_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "start_time" in value:
-        import capo_shield.types.attack_timestamp
-
-        out["StartTime"] = capo_shield.types.attack_timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_shield.types.attack_timestamp
-
-        out["EndTime"] = capo_shield.types.attack_timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    if "attack_vectors" in value:
-        import capo_shield.types.attack_vector_description_list
-
-        out["AttackVectors"] = (
-            capo_shield.types.attack_vector_description_list.serialize_cbor(
-                value["attack_vectors"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AttackSummary:
     out: AttackSummary = {}  # type: ignore[typeddict-item]
     if data.get("AttackId") is not None:

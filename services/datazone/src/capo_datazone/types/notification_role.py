@@ -12,9 +12,5 @@ NotificationRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationRole) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NotificationRole:
     return cast(NotificationRole, data)

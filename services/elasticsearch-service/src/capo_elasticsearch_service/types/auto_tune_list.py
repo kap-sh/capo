@@ -9,15 +9,6 @@ AutoTuneList: TypeAlias = list["capo_elasticsearch_service.types.auto_tune.AutoT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneList) -> list:
-    import capo_elasticsearch_service.types.auto_tune
-
-    out: list = []
-    for item in value:
-        out.append(capo_elasticsearch_service.types.auto_tune.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AutoTuneList:
     import capo_elasticsearch_service.types.auto_tune
 

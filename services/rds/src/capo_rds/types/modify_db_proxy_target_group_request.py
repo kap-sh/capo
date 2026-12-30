@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.connection_pool_configuration
     import capo_rds.types.db_proxy_name
@@ -45,29 +43,6 @@ def serialize_query(
         )
     if "new_name" in value:
         pairs.append((f"{key_prefix}NewName", str(value["new_name"])))
-
-
-def deserialize_query(el: Element) -> ModifyDBProxyTargetGroupRequest:
-    out: ModifyDBProxyTargetGroupRequest = {}  # type: ignore[typeddict-item]
-    child_target_group_name = el.find("TargetGroupName")
-    if child_target_group_name is not None:
-        out["target_group_name"] = str(child_target_group_name.text or "")
-    child_db_proxy_name = el.find("DBProxyName")
-    if child_db_proxy_name is not None:
-        out["db_proxy_name"] = str(child_db_proxy_name.text or "")
-    child_connection_pool_config = el.find("ConnectionPoolConfig")
-    if child_connection_pool_config is not None:
-        import capo_rds.types.connection_pool_configuration
-
-        out["connection_pool_config"] = (
-            capo_rds.types.connection_pool_configuration.deserialize_query(
-                child_connection_pool_config
-            )
-        )
-    child_new_name = el.find("NewName")
-    if child_new_name is not None:
-        out["new_name"] = str(child_new_name.text or "")
-    return out
 
 
 def redact_sensitive(value: ModifyDBProxyTargetGroupRequest) -> dict[str, Any]:

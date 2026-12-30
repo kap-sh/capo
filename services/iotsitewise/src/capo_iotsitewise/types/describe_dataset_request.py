@@ -23,16 +23,3 @@ class DescribeDatasetRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeDatasetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDatasetRequest:
-    out: DescribeDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    if data.get("datasetVersion") is not None:
-        out["dataset_version"] = data["datasetVersion"]
-    return out

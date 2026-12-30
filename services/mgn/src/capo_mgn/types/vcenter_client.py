@@ -34,33 +34,6 @@ class VcenterClient(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VcenterClient) -> dict:
-    out: dict = {}
-    if "vcenter_client_id" in value:
-        out["vcenterClientID"] = value["vcenter_client_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "hostname" in value:
-        out["hostname"] = value["hostname"]
-    if "vcenter_uuid" in value:
-        out["vcenterUUID"] = value["vcenter_uuid"]
-    if "datacenter_name" in value:
-        out["datacenterName"] = value["datacenter_name"]
-    if "last_seen_datetime" in value:
-        out["lastSeenDatetime"] = value["last_seen_datetime"]
-    if "source_server_tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["sourceServerTags"] = capo_mgn.types.tags_map.serialize_json(
-            value["source_server_tags"]
-        )
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> VcenterClient:
     out: VcenterClient = {}  # type: ignore[typeddict-item]
     if data.get("vcenterClientID") is not None:

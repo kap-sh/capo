@@ -19,21 +19,6 @@ class ListAlarmsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAlarmsResponse) -> dict:
-    out: dict = {}
-    if "alarm_summaries" in value:
-        import capo_iot_events_data.types.alarm_summaries
-
-        out["alarmSummaries"] = (
-            capo_iot_events_data.types.alarm_summaries.serialize_json(
-                value["alarm_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAlarmsResponse:
     out: ListAlarmsResponse = {}  # type: ignore[typeddict-item]
     if data.get("alarmSummaries") is not None:

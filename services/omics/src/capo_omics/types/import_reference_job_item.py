@@ -29,26 +29,6 @@ class ImportReferenceJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportReferenceJobItem) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["referenceStoreId"] = value["reference_store_id"]
-    out["roleArn"] = value["role_arn"]
-    out["status"] = value["status"]
-    import capo_omics._protocol.serialize
-
-    out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    if "completion_time" in value:
-        import capo_omics._protocol.serialize
-
-        out["completionTime"] = capo_omics._protocol.serialize.fmt_date_time(
-            value["completion_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportReferenceJobItem:
     out: ImportReferenceJobItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

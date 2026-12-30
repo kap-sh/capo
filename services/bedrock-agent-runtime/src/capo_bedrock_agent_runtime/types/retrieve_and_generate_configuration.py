@@ -52,42 +52,6 @@ def serialize_json(value: RetrieveAndGenerateConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RetrieveAndGenerateConfiguration:
-    out: RetrieveAndGenerateConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agent_runtime.types.retrieve_and_generate_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.retrieve_and_generate_type.deserialize_json(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.retrieve_and_generate_type.RetrieveAndGenerateType",
-            "",
-        )
-    if data.get("knowledgeBaseConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.knowledge_base_retrieve_and_generate_configuration
-
-        out["knowledge_base_configuration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieve_and_generate_configuration.deserialize_json(
-                data["knowledgeBaseConfiguration"]
-            )
-        )
-    if data.get("externalSourcesConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.external_sources_retrieve_and_generate_configuration
-
-        out["external_sources_configuration"] = (
-            capo_bedrock_agent_runtime.types.external_sources_retrieve_and_generate_configuration.deserialize_json(
-                data["externalSourcesConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RetrieveAndGenerateConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_configuration" in value:

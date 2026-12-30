@@ -32,25 +32,6 @@ def serialize_cbor(value: ExecuteSqlRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ExecuteSqlRequest:
-    out: ExecuteSqlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    else:
-        out["connection_id"] = ""
-    if data.get("query") is not None:
-        import capo_context.types.sql_data_query
-
-        out["query"] = capo_context.types.sql_data_query.deserialize_cbor(data["query"])
-    else:
-        out["query"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: ExecuteSqlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:

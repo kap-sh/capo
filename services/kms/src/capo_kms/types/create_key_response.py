@@ -14,17 +14,6 @@ class CreateKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateKeyResponse) -> dict:
-    out: dict = {}
-    if "key_metadata" in value:
-        import capo_kms.types.key_metadata
-
-        out["KeyMetadata"] = capo_kms.types.key_metadata.serialize_aws_json_1_1(
-            value["key_metadata"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateKeyResponse:
     out: CreateKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyMetadata") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_sesv2.errors import DeserializationError, SerializationError
+from capo_sesv2.errors import SerializationError
 from capo_sesv2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -93,58 +93,6 @@ def serialize_json(value: ContactAttributeExpression) -> dict:
         }
     else:
         raise SerializationError("ContactAttributeExpression: no variant present")
-
-
-def deserialize_json(data: dict) -> ContactAttributeExpression:
-    if data.get("StringExpression") is not None:
-        import capo_sesv2.types.contact_attribute_string_expression
-
-        return {
-            "StringExpression": capo_sesv2.types.contact_attribute_string_expression.deserialize_json(
-                data["StringExpression"]
-            )
-        }
-    elif data.get("NumberExpression") is not None:
-        import capo_sesv2.types.contact_attribute_number_expression
-
-        return {
-            "NumberExpression": capo_sesv2.types.contact_attribute_number_expression.deserialize_json(
-                data["NumberExpression"]
-            )
-        }
-    elif data.get("BooleanExpression") is not None:
-        import capo_sesv2.types.contact_attribute_boolean_expression
-
-        return {
-            "BooleanExpression": capo_sesv2.types.contact_attribute_boolean_expression.deserialize_json(
-                data["BooleanExpression"]
-            )
-        }
-    elif data.get("DateExpression") is not None:
-        import capo_sesv2.types.contact_attribute_date_expression
-
-        return {
-            "DateExpression": capo_sesv2.types.contact_attribute_date_expression.deserialize_json(
-                data["DateExpression"]
-            )
-        }
-    elif data.get("ExistenceExpression") is not None:
-        import capo_sesv2.types.contact_attribute_existence_expression
-
-        return {
-            "ExistenceExpression": capo_sesv2.types.contact_attribute_existence_expression.deserialize_json(
-                data["ExistenceExpression"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "ContactAttributeExpression: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: ContactAttributeExpression) -> dict[str, Any]:

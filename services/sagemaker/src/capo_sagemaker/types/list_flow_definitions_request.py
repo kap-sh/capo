@@ -54,34 +54,3 @@ def serialize_aws_json_1_1(value: ListFlowDefinitionsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListFlowDefinitionsRequest:
-    out: ListFlowDefinitionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CreationTimeAfter") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["creation_time_after"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-                data["CreationTimeAfter"]
-            )
-        )
-    if data.get("CreationTimeBefore") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["creation_time_before"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-                data["CreationTimeBefore"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_sagemaker.types.sort_order
-
-        out["sort_order"] = capo_sagemaker.types.sort_order.deserialize_aws_json_1_1(
-            data["SortOrder"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

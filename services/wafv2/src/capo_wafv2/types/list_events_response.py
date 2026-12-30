@@ -17,18 +17,6 @@ class ListEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEventsResponse) -> dict:
-    out: dict = {}
-    import capo_wafv2.types.event_detail_summary_list
-
-    out["Events"] = capo_wafv2.types.event_detail_summary_list.serialize_aws_json_1_1(
-        value["events"]
-    )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEventsResponse:
     out: ListEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:

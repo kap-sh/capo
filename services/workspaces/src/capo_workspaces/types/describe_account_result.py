@@ -29,33 +29,6 @@ class DescribeAccountResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountResult) -> dict:
-    out: dict = {}
-    if "dedicated_tenancy_support" in value:
-        import capo_workspaces.types.dedicated_tenancy_support_result_enum
-
-        out["DedicatedTenancySupport"] = (
-            capo_workspaces.types.dedicated_tenancy_support_result_enum.serialize_aws_json_1_1(
-                value["dedicated_tenancy_support"]
-            )
-        )
-    if "dedicated_tenancy_management_cidr_range" in value:
-        out["DedicatedTenancyManagementCidrRange"] = value[
-            "dedicated_tenancy_management_cidr_range"
-        ]
-    if "dedicated_tenancy_account_type" in value:
-        import capo_workspaces.types.dedicated_tenancy_account_type
-
-        out["DedicatedTenancyAccountType"] = (
-            capo_workspaces.types.dedicated_tenancy_account_type.serialize_aws_json_1_1(
-                value["dedicated_tenancy_account_type"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAccountResult:
     out: DescribeAccountResult = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedTenancySupport") is not None:
@@ -84,33 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAccountResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAccountResult) -> dict:
-    out: dict = {}
-    if "dedicated_tenancy_support" in value:
-        import capo_workspaces.types.dedicated_tenancy_support_result_enum
-
-        out["DedicatedTenancySupport"] = (
-            capo_workspaces.types.dedicated_tenancy_support_result_enum.serialize_cbor(
-                value["dedicated_tenancy_support"]
-            )
-        )
-    if "dedicated_tenancy_management_cidr_range" in value:
-        out["DedicatedTenancyManagementCidrRange"] = value[
-            "dedicated_tenancy_management_cidr_range"
-        ]
-    if "dedicated_tenancy_account_type" in value:
-        import capo_workspaces.types.dedicated_tenancy_account_type
-
-        out["DedicatedTenancyAccountType"] = (
-            capo_workspaces.types.dedicated_tenancy_account_type.serialize_cbor(
-                value["dedicated_tenancy_account_type"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAccountResult:
     out: DescribeAccountResult = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedTenancySupport") is not None:

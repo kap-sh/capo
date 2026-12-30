@@ -11,19 +11,6 @@ CampaignAssetLayoutOptionList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetLayoutOptionList) -> list:
-    import capo_partnercentral_marketing.types.campaign_asset_layout_option
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_marketing.types.campaign_asset_layout_option.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> CampaignAssetLayoutOptionList:
     import capo_partnercentral_marketing.types.campaign_asset_layout_option
 

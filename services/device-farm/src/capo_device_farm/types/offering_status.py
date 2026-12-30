@@ -25,33 +25,6 @@ class OfferingStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OfferingStatus) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_device_farm.types.offering_transaction_type
-
-        out["type"] = (
-            capo_device_farm.types.offering_transaction_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "offering" in value:
-        import capo_device_farm.types.offering
-
-        out["offering"] = capo_device_farm.types.offering.serialize_aws_json_1_1(
-            value["offering"]
-        )
-    if "quantity" in value:
-        out["quantity"] = value["quantity"]
-    if "effective_on" in value:
-        import capo_device_farm.types.date_time
-
-        out["effectiveOn"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["effective_on"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OfferingStatus:
     out: OfferingStatus = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

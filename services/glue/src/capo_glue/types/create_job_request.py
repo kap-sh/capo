@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.code_gen_configuration_nodes
     import capo_glue.types.connections_list
@@ -211,125 +209,6 @@ def serialize_aws_json_1_1(value: CreateJobRequest) -> dict:
         )
     if "maintenance_window" in value:
         out["MaintenanceWindow"] = value["maintenance_window"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateJobRequest:
-    out: CreateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("JobMode") is not None:
-        import capo_glue.types.job_mode
-
-        out["job_mode"] = capo_glue.types.job_mode.deserialize_aws_json_1_1(
-            data["JobMode"]
-        )
-    if data.get("JobRunQueuingEnabled") is not None:
-        out["job_run_queuing_enabled"] = data["JobRunQueuingEnabled"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LogUri") is not None:
-        out["log_uri"] = data["LogUri"]
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("ExecutionProperty") is not None:
-        import capo_glue.types.execution_property
-
-        out["execution_property"] = (
-            capo_glue.types.execution_property.deserialize_aws_json_1_1(
-                data["ExecutionProperty"]
-            )
-        )
-    if data.get("Command") is not None:
-        import capo_glue.types.job_command
-
-        out["command"] = capo_glue.types.job_command.deserialize_aws_json_1_1(
-            data["Command"]
-        )
-    else:
-        raise DeserializationError("CreateJobRequest.command required")
-    if data.get("DefaultArguments") is not None:
-        import capo_glue.types.generic_map
-
-        out["default_arguments"] = capo_glue.types.generic_map.deserialize_aws_json_1_1(
-            data["DefaultArguments"]
-        )
-    if data.get("NonOverridableArguments") is not None:
-        import capo_glue.types.generic_map
-
-        out["non_overridable_arguments"] = (
-            capo_glue.types.generic_map.deserialize_aws_json_1_1(
-                data["NonOverridableArguments"]
-            )
-        )
-    if data.get("Connections") is not None:
-        import capo_glue.types.connections_list
-
-        out["connections"] = capo_glue.types.connections_list.deserialize_aws_json_1_1(
-            data["Connections"]
-        )
-    if data.get("MaxRetries") is not None:
-        out["max_retries"] = data["MaxRetries"]
-    if data.get("AllocatedCapacity") is not None:
-        out["allocated_capacity"] = data["AllocatedCapacity"]
-    if data.get("Timeout") is not None:
-        out["timeout"] = data["Timeout"]
-    if data.get("MaxCapacity") is not None:
-        out["max_capacity"] = float(data["MaxCapacity"])
-    if data.get("SecurityConfiguration") is not None:
-        out["security_configuration"] = data["SecurityConfiguration"]
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("NotificationProperty") is not None:
-        import capo_glue.types.notification_property
-
-        out["notification_property"] = (
-            capo_glue.types.notification_property.deserialize_aws_json_1_1(
-                data["NotificationProperty"]
-            )
-        )
-    if data.get("GlueVersion") is not None:
-        out["glue_version"] = data["GlueVersion"]
-    if data.get("NumberOfWorkers") is not None:
-        out["number_of_workers"] = data["NumberOfWorkers"]
-    if data.get("WorkerType") is not None:
-        import capo_glue.types.worker_type
-
-        out["worker_type"] = capo_glue.types.worker_type.deserialize_aws_json_1_1(
-            data["WorkerType"]
-        )
-    if data.get("CodeGenConfigurationNodes") is not None:
-        import capo_glue.types.code_gen_configuration_nodes
-
-        out["code_gen_configuration_nodes"] = (
-            capo_glue.types.code_gen_configuration_nodes.deserialize_aws_json_1_1(
-                data["CodeGenConfigurationNodes"]
-            )
-        )
-    if data.get("ExecutionClass") is not None:
-        import capo_glue.types.execution_class
-
-        out["execution_class"] = (
-            capo_glue.types.execution_class.deserialize_aws_json_1_1(
-                data["ExecutionClass"]
-            )
-        )
-    if data.get("SourceControlDetails") is not None:
-        import capo_glue.types.source_control_details
-
-        out["source_control_details"] = (
-            capo_glue.types.source_control_details.deserialize_aws_json_1_1(
-                data["SourceControlDetails"]
-            )
-        )
-    if data.get("MaintenanceWindow") is not None:
-        out["maintenance_window"] = data["MaintenanceWindow"]
     return out
 
 

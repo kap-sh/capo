@@ -33,41 +33,6 @@ class AppComponentCompliance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppComponentCompliance) -> dict:
-    out: dict = {}
-    if "cost" in value:
-        import capo_resiliencehub.types.cost
-
-        out["cost"] = capo_resiliencehub.types.cost.serialize_json(value["cost"])
-    if "app_component_name" in value:
-        out["appComponentName"] = value["app_component_name"]
-    if "compliance" in value:
-        import capo_resiliencehub.types.assessment_compliance
-
-        out["compliance"] = (
-            capo_resiliencehub.types.assessment_compliance.serialize_json(
-                value["compliance"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "status" in value:
-        import capo_resiliencehub.types.compliance_status
-
-        out["status"] = capo_resiliencehub.types.compliance_status.serialize_json(
-            value["status"]
-        )
-    if "resiliency_score" in value:
-        import capo_resiliencehub.types.resiliency_score
-
-        out["resiliencyScore"] = (
-            capo_resiliencehub.types.resiliency_score.serialize_json(
-                value["resiliency_score"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppComponentCompliance:
     out: AppComponentCompliance = {}  # type: ignore[typeddict-item]
     if data.get("cost") is not None:

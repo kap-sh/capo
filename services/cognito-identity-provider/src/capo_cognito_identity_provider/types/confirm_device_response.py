@@ -16,12 +16,6 @@ class ConfirmDeviceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmDeviceResponse) -> dict:
-    out: dict = {}
-    out["UserConfirmationNecessary"] = value.get("user_confirmation_necessary", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfirmDeviceResponse:
     out: ConfirmDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserConfirmationNecessary") is not None:

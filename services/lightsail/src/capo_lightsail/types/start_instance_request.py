@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: StartInstanceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartInstanceRequest:
-    out: StartInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    else:
-        out["instance_name"] = ""
-    if data.get("attributeUpdates") is not None:
-        import capo_lightsail.types.instance_attribute_updates
-
-        out["attribute_updates"] = (
-            capo_lightsail.types.instance_attribute_updates.deserialize_aws_json_1_1(
-                data["attributeUpdates"]
-            )
-        )
-    return out

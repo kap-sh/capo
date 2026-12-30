@@ -11,15 +11,6 @@ __listOfTopicPartitionInfo: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfTopicPartitionInfo) -> list:
-    import capo_kafka.types.topic_partition_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_kafka.types.topic_partition_info.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfTopicPartitionInfo:
     import capo_kafka.types.topic_partition_info
 

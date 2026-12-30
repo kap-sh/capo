@@ -8,11 +8,6 @@ class DeleteAccessProfileOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAccessProfileOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteAccessProfileOutput:
     out: DeleteAccessProfileOutput = {}  # type: ignore[typeddict-item]
     return out

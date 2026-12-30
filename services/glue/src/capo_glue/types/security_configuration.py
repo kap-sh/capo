@@ -22,29 +22,6 @@ class SecurityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityConfiguration) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_time_stamp" in value:
-        import capo_glue.types.timestamp_value
-
-        out["CreatedTimeStamp"] = (
-            capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-                value["created_time_stamp"]
-            )
-        )
-    if "encryption_configuration" in value:
-        import capo_glue.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_glue.types.encryption_configuration.serialize_aws_json_1_1(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecurityConfiguration:
     out: SecurityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

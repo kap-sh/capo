@@ -22,16 +22,3 @@ def serialize_cbor(value: RevokePermissionSetInput) -> dict:
     out["environmentArn"] = value["environment_arn"]
     out["assignmentId"] = value["assignment_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> RevokePermissionSetInput:
-    out: RevokePermissionSetInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("assignmentId") is not None:
-        out["assignment_id"] = data["assignmentId"]
-    else:
-        out["assignment_id"] = ""
-    return out

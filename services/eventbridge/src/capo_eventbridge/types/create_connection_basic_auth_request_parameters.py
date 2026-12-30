@@ -24,19 +24,6 @@ def serialize_aws_json_1_1(value: CreateConnectionBasicAuthRequestParameters) ->
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectionBasicAuthRequestParameters:
-    out: CreateConnectionBasicAuthRequestParameters = {}  # type: ignore[typeddict-item]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    return out
-
-
 def redact_sensitive(
     value: CreateConnectionBasicAuthRequestParameters,
 ) -> dict[str, Any]:

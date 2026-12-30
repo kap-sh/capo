@@ -18,16 +18,6 @@ class ReferenceLink(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReferenceLink, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "text" in value:
-        pairs.append((f"{key_prefix}Text", str(value["text"])))
-    if "link" in value:
-        pairs.append((f"{key_prefix}Link", str(value["link"])))
-
-
 def deserialize_query(el: Element) -> ReferenceLink:
     out: ReferenceLink = {}  # type: ignore[typeddict-item]
     child_text = el.find("Text")

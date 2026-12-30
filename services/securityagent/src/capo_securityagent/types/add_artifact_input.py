@@ -36,38 +36,3 @@ def serialize_json(value: AddArtifactInput) -> dict:
     )
     out["fileName"] = value["file_name"]
     return out
-
-
-def deserialize_json(data: dict) -> AddArtifactInput:
-    out: AddArtifactInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("artifactContent") is not None:
-        import capo_securityagent.types._prelude.blob
-
-        out["artifact_content"] = (
-            capo_securityagent.types._prelude.blob.deserialize_json(
-                data["artifactContent"]
-            )
-        )
-    else:
-        out["artifact_content"] = b""
-    if data.get("artifactType") is not None:
-        import capo_securityagent.types.artifact_type
-
-        out["artifact_type"] = capo_securityagent.types.artifact_type.deserialize_json(
-            data["artifactType"]
-        )
-    else:
-        import typing
-
-        out["artifact_type"] = typing.cast(
-            "capo_securityagent.types.artifact_type.ArtifactType", ""
-        )
-    if data.get("fileName") is not None:
-        out["file_name"] = data["fileName"]
-    else:
-        out["file_name"] = ""
-    return out

@@ -21,25 +21,6 @@ class Tiering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tiering) -> dict:
-    out: dict = {}
-    if "free_tier" in value:
-        import capo_billingconductor.types.free_tier_config
-
-        out["FreeTier"] = capo_billingconductor.types.free_tier_config.serialize_json(
-            value["free_tier"]
-        )
-    if "custom_tiers" in value:
-        import capo_billingconductor.types.custom_tiers_list
-
-        out["CustomTiers"] = (
-            capo_billingconductor.types.custom_tiers_list.serialize_json(
-                value["custom_tiers"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Tiering:
     out: Tiering = {}  # type: ignore[typeddict-item]
     if data.get("FreeTier") is not None:

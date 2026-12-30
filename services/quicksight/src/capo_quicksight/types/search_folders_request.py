@@ -35,26 +35,3 @@ def serialize_json(value: SearchFoldersRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchFoldersRequest:
-    out: SearchFoldersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("Filters") is not None:
-        import capo_quicksight.types.folder_search_filter_list
-
-        out["filters"] = (
-            capo_quicksight.types.folder_search_filter_list.deserialize_json(
-                data["Filters"]
-            )
-        )
-    else:
-        out["filters"] = []
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

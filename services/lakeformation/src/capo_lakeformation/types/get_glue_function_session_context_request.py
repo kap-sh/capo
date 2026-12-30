@@ -33,20 +33,3 @@ def serialize_json(value: GetGlueFunctionSessionContextRequest) -> dict:
     if "duration_seconds" in value:
         out["DurationSeconds"] = value["duration_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> GetGlueFunctionSessionContextRequest:
-    out: GetGlueFunctionSessionContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserDefinedFunctionArns") is not None:
-        import capo_lakeformation.types.resource_arn_list
-
-        out["user_defined_function_arns"] = (
-            capo_lakeformation.types.resource_arn_list.deserialize_json(
-                data["UserDefinedFunctionArns"]
-            )
-        )
-    else:
-        out["user_defined_function_arns"] = []
-    if data.get("DurationSeconds") is not None:
-        out["duration_seconds"] = data["DurationSeconds"]
-    return out

@@ -25,26 +25,6 @@ class StepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepDetails) -> dict:
-    out: dict = {}
-    out["Attempt"] = value.get("attempt", 0)
-    if "next_attempt_timestamp" in value:
-        import capo_lambda.types.execution_timestamp
-
-        out["NextAttemptTimestamp"] = (
-            capo_lambda.types.execution_timestamp.serialize_json(
-                value["next_attempt_timestamp"]
-            )
-        )
-    if "result" in value:
-        out["Result"] = value["result"]
-    if "error" in value:
-        import capo_lambda.types.error_object
-
-        out["Error"] = capo_lambda.types.error_object.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> StepDetails:
     out: StepDetails = {}  # type: ignore[typeddict-item]
     if data.get("Attempt") is not None:

@@ -17,18 +17,6 @@ class GetDevicePositionHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDevicePositionHistoryResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.device_position_list
-
-    out["DevicePositions"] = capo_location.types.device_position_list.serialize_json(
-        value["device_positions"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDevicePositionHistoryResponse:
     out: GetDevicePositionHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("DevicePositions") is not None:

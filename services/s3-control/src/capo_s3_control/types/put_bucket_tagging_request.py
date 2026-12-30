@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_s3_control._protocol.xml import Element, SubElement
-from capo_s3_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3_control.types.account_id
@@ -28,20 +27,3 @@ def serialize_xml(value: PutBucketTaggingRequest, parent: Element, tag: str) -> 
     import capo_s3_control.types.tagging
 
     capo_s3_control.types.tagging.serialize_xml(value["tagging"], el, "Tagging")
-
-
-def deserialize_xml(el: Element) -> PutBucketTaggingRequest:
-    out: PutBucketTaggingRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_tagging = el.find("Tagging")
-    if child_tagging is not None:
-        import capo_s3_control.types.tagging
-
-        out["tagging"] = capo_s3_control.types.tagging.deserialize_xml(child_tagging)
-    else:
-        raise DeserializationError("PutBucketTaggingRequest.tagging required")
-    return out

@@ -20,18 +20,3 @@ def serialize_aws_json_1_1(value: InclusionAnnotationList) -> list:
             capo_glue.types.datapoint_inclusion_annotation.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> InclusionAnnotationList:
-    import capo_glue.types.datapoint_inclusion_annotation
-
-    out: InclusionAnnotationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_glue.types.datapoint_inclusion_annotation.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

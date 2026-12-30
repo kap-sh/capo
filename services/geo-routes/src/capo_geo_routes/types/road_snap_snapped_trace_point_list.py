@@ -11,17 +11,6 @@ RoadSnapSnappedTracePointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoadSnapSnappedTracePointList) -> list:
-    import capo_geo_routes.types.road_snap_snapped_trace_point
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_geo_routes.types.road_snap_snapped_trace_point.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RoadSnapSnappedTracePointList:
     import capo_geo_routes.types.road_snap_snapped_trace_point
 

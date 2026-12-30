@@ -10,9 +10,5 @@ IsDefinedInJob: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsDefinedInJob) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IsDefinedInJob:
     return cast(IsDefinedInJob, data)

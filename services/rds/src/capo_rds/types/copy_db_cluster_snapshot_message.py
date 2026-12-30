@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.sensitive_string
@@ -60,39 +58,6 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CopyDBClusterSnapshotMessage:
-    out: CopyDBClusterSnapshotMessage = {}  # type: ignore[typeddict-item]
-    child_source_db_cluster_snapshot_identifier = el.find(
-        "SourceDBClusterSnapshotIdentifier"
-    )
-    if child_source_db_cluster_snapshot_identifier is not None:
-        out["source_db_cluster_snapshot_identifier"] = str(
-            child_source_db_cluster_snapshot_identifier.text or ""
-        )
-    child_target_db_cluster_snapshot_identifier = el.find(
-        "TargetDBClusterSnapshotIdentifier"
-    )
-    if child_target_db_cluster_snapshot_identifier is not None:
-        out["target_db_cluster_snapshot_identifier"] = str(
-            child_target_db_cluster_snapshot_identifier.text or ""
-        )
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_pre_signed_url = el.find("PreSignedUrl")
-    if child_pre_signed_url is not None:
-        out["pre_signed_url"] = str(child_pre_signed_url.text or "")
-    child_copy_tags = el.find("CopyTags")
-    if child_copy_tags is not None:
-        out["copy_tags"] = (child_copy_tags.text or "").lower() == "true"
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out
 
 
 def redact_sensitive(value: CopyDBClusterSnapshotMessage) -> dict[str, Any]:

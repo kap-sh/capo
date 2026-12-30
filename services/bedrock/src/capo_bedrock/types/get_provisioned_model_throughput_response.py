@@ -52,49 +52,6 @@ class GetProvisionedModelThroughputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProvisionedModelThroughputResponse) -> dict:
-    out: dict = {}
-    out["modelUnits"] = value["model_units"]
-    out["desiredModelUnits"] = value["desired_model_units"]
-    out["provisionedModelName"] = value["provisioned_model_name"]
-    out["provisionedModelArn"] = value["provisioned_model_arn"]
-    out["modelArn"] = value["model_arn"]
-    out["desiredModelArn"] = value["desired_model_arn"]
-    out["foundationModelArn"] = value["foundation_model_arn"]
-    import capo_bedrock.types.provisioned_model_status
-
-    out["status"] = capo_bedrock.types.provisioned_model_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock.types.timestamp
-
-    out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    import capo_bedrock.types.timestamp
-
-    out["lastModifiedTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "commitment_duration" in value:
-        import capo_bedrock.types.commitment_duration
-
-        out["commitmentDuration"] = (
-            capo_bedrock.types.commitment_duration.serialize_json(
-                value["commitment_duration"]
-            )
-        )
-    if "commitment_expiration_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["commitmentExpirationTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["commitment_expiration_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetProvisionedModelThroughputResponse:
     out: GetProvisionedModelThroughputResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelUnits") is not None:

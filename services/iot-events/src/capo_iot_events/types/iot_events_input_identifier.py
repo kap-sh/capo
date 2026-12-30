@@ -18,12 +18,3 @@ def serialize_json(value: IotEventsInputIdentifier) -> dict:
     out: dict = {}
     out["inputName"] = value["input_name"]
     return out
-
-
-def deserialize_json(data: dict) -> IotEventsInputIdentifier:
-    out: IotEventsInputIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("inputName") is not None:
-        out["input_name"] = data["inputName"]
-    else:
-        out["input_name"] = ""
-    return out

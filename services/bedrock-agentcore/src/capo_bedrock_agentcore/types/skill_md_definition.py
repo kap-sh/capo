@@ -16,13 +16,6 @@ class SkillMdDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SkillMdDefinition) -> dict:
-    out: dict = {}
-    if "inline_content" in value:
-        out["inlineContent"] = value["inline_content"]
-    return out
-
-
 def deserialize_json(data: dict) -> SkillMdDefinition:
     out: SkillMdDefinition = {}  # type: ignore[typeddict-item]
     if data.get("inlineContent") is not None:

@@ -27,27 +27,6 @@ class CreateCodeInterpreterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeInterpreterResponse) -> dict:
-    out: dict = {}
-    out["codeInterpreterId"] = value["code_interpreter_id"]
-    out["codeInterpreterArn"] = value["code_interpreter_arn"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.code_interpreter_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.code_interpreter_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCodeInterpreterResponse:
     out: CreateCodeInterpreterResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterId") is not None:

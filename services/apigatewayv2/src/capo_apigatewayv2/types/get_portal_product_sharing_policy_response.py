@@ -21,15 +21,6 @@ class GetPortalProductSharingPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPortalProductSharingPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy_document" in value:
-        out["policyDocument"] = value["policy_document"]
-    if "portal_product_id" in value:
-        out["portalProductId"] = value["portal_product_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPortalProductSharingPolicyResponse:
     out: GetPortalProductSharingPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyDocument") is not None:

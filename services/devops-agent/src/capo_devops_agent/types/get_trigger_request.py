@@ -22,16 +22,3 @@ class GetTriggerRequest(TypedDict, closed=True):
 def serialize_json(value: GetTriggerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTriggerRequest:
-    out: GetTriggerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("triggerId") is not None:
-        out["trigger_id"] = data["triggerId"]
-    else:
-        out["trigger_id"] = ""
-    return out

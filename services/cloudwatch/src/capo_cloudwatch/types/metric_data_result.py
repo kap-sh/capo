@@ -33,41 +33,6 @@ class MetricDataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricDataResult) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "timestamps" in value:
-        import capo_cloudwatch.types.timestamps
-
-        out["Timestamps"] = capo_cloudwatch.types.timestamps.serialize_aws_json_1_0(
-            value["timestamps"]
-        )
-    if "values" in value:
-        import capo_cloudwatch.types.datapoint_values
-
-        out["Values"] = capo_cloudwatch.types.datapoint_values.serialize_aws_json_1_0(
-            value["values"]
-        )
-    if "status_code" in value:
-        import capo_cloudwatch.types.status_code
-
-        out["StatusCode"] = capo_cloudwatch.types.status_code.serialize_aws_json_1_0(
-            value["status_code"]
-        )
-    if "messages" in value:
-        import capo_cloudwatch.types.metric_data_result_messages
-
-        out["Messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.serialize_aws_json_1_0(
-                value["messages"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MetricDataResult:
     out: MetricDataResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -104,40 +69,6 @@ def deserialize_aws_json_1_0(data: dict) -> MetricDataResult:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MetricDataResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "id" in value:
-        pairs.append((f"{key_prefix}Id", str(value["id"])))
-    if "label" in value:
-        pairs.append((f"{key_prefix}Label", str(value["label"])))
-    if "timestamps" in value:
-        import capo_cloudwatch.types.timestamps
-
-        capo_cloudwatch.types.timestamps.serialize_query(
-            value["timestamps"], pairs, f"{key_prefix}Timestamps"
-        )
-    if "values" in value:
-        import capo_cloudwatch.types.datapoint_values
-
-        capo_cloudwatch.types.datapoint_values.serialize_query(
-            value["values"], pairs, f"{key_prefix}Values"
-        )
-    if "status_code" in value:
-        import capo_cloudwatch.types.status_code
-
-        capo_cloudwatch.types.status_code.serialize_query(
-            value["status_code"], pairs, f"{key_prefix}StatusCode"
-        )
-    if "messages" in value:
-        import capo_cloudwatch.types.metric_data_result_messages
-
-        capo_cloudwatch.types.metric_data_result_messages.serialize_query(
-            value["messages"], pairs, f"{key_prefix}Messages"
-        )
-
-
 def deserialize_query(el: Element) -> MetricDataResult:
     out: MetricDataResult = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
@@ -180,41 +111,6 @@ def deserialize_query(el: Element) -> MetricDataResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricDataResult) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "timestamps" in value:
-        import capo_cloudwatch.types.timestamps
-
-        out["Timestamps"] = capo_cloudwatch.types.timestamps.serialize_cbor(
-            value["timestamps"]
-        )
-    if "values" in value:
-        import capo_cloudwatch.types.datapoint_values
-
-        out["Values"] = capo_cloudwatch.types.datapoint_values.serialize_cbor(
-            value["values"]
-        )
-    if "status_code" in value:
-        import capo_cloudwatch.types.status_code
-
-        out["StatusCode"] = capo_cloudwatch.types.status_code.serialize_cbor(
-            value["status_code"]
-        )
-    if "messages" in value:
-        import capo_cloudwatch.types.metric_data_result_messages
-
-        out["Messages"] = (
-            capo_cloudwatch.types.metric_data_result_messages.serialize_cbor(
-                value["messages"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MetricDataResult:
     out: MetricDataResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

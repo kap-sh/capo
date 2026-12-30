@@ -33,43 +33,6 @@ class GetContactListResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContactListResponse) -> dict:
-    out: dict = {}
-    if "contact_list_name" in value:
-        out["ContactListName"] = value["contact_list_name"]
-    if "topics" in value:
-        import capo_sesv2.types.topics
-
-        out["Topics"] = capo_sesv2.types.topics.serialize_json(value["topics"])
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CreatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "last_updated_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastUpdatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_updated_timestamp"]
-        )
-    if "tags" in value:
-        import capo_sesv2.types.tag_list
-
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
-    if "attributes_schema_details" in value:
-        import capo_sesv2.types.contact_attributes_schema_details_map
-
-        out["AttributesSchemaDetails"] = (
-            capo_sesv2.types.contact_attributes_schema_details_map.serialize_json(
-                value["attributes_schema_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetContactListResponse:
     out: GetContactListResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactListName") is not None:

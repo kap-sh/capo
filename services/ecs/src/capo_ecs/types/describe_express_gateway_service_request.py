@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: DescribeExpressGatewayServiceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeExpressGatewayServiceRequest:
-    out: DescribeExpressGatewayServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("include") is not None:
-        import capo_ecs.types.express_gateway_service_include_list
-
-        out["include"] = (
-            capo_ecs.types.express_gateway_service_include_list.deserialize_aws_json_1_1(
-                data["include"]
-            )
-        )
-    return out

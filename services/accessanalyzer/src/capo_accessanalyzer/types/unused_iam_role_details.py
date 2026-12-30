@@ -14,17 +14,6 @@ class UnusedIamRoleDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnusedIamRoleDetails) -> dict:
-    out: dict = {}
-    if "last_accessed" in value:
-        import capo_accessanalyzer.types.timestamp
-
-        out["lastAccessed"] = capo_accessanalyzer.types.timestamp.serialize_json(
-            value["last_accessed"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UnusedIamRoleDetails:
     out: UnusedIamRoleDetails = {}  # type: ignore[typeddict-item]
     if data.get("lastAccessed") is not None:

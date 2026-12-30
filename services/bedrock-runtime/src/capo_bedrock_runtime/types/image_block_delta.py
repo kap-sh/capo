@@ -17,23 +17,6 @@ class ImageBlockDelta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageBlockDelta) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_bedrock_runtime.types.image_source
-
-        out["source"] = capo_bedrock_runtime.types.image_source.serialize_json(
-            value["source"]
-        )
-    if "error" in value:
-        import capo_bedrock_runtime.types.error_block
-
-        out["error"] = capo_bedrock_runtime.types.error_block.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImageBlockDelta:
     out: ImageBlockDelta = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

@@ -37,47 +37,6 @@ class GetBenefitOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBenefitOutput) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "catalog" in value:
-        out["Catalog"] = value["catalog"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "programs" in value:
-        import capo_partnercentral_benefits.types.programs
-
-        out["Programs"] = (
-            capo_partnercentral_benefits.types.programs.serialize_aws_json_1_0(
-                value["programs"]
-            )
-        )
-    if "fulfillment_types" in value:
-        import capo_partnercentral_benefits.types.fulfillment_types
-
-        out["FulfillmentTypes"] = (
-            capo_partnercentral_benefits.types.fulfillment_types.serialize_aws_json_1_0(
-                value["fulfillment_types"]
-            )
-        )
-    if "benefit_request_schema" in value:
-        out["BenefitRequestSchema"] = value["benefit_request_schema"]
-    if "status" in value:
-        import capo_partnercentral_benefits.types.benefit_status
-
-        out["Status"] = (
-            capo_partnercentral_benefits.types.benefit_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetBenefitOutput:
     out: GetBenefitOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

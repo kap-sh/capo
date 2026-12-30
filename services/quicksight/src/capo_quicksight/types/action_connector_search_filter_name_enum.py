@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#ActionConnectorSearchFilterNameEnum``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ActionConnectorSearchFilterNameEnum: TypeAlias = Literal[
     "ACTION_CONNECTOR_NAME",
@@ -16,7 +16,3 @@ ActionConnectorSearchFilterNameEnum: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ActionConnectorSearchFilterNameEnum) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ActionConnectorSearchFilterNameEnum:
-    return cast(ActionConnectorSearchFilterNameEnum, data)

@@ -11,15 +11,6 @@ __listOfMatchingResource: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMatchingResource) -> list:
-    import capo_macie2.types.matching_resource
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.matching_resource.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfMatchingResource:
     import capo_macie2.types.matching_resource
 

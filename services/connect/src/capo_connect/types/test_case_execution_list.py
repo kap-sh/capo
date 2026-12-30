@@ -11,15 +11,6 @@ TestCaseExecutionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseExecutionList) -> list:
-    import capo_connect.types.test_case_execution
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.test_case_execution.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TestCaseExecutionList:
     import capo_connect.types.test_case_execution
 

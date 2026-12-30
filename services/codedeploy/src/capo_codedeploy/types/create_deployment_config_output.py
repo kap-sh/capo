@@ -16,13 +16,6 @@ class CreateDeploymentConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDeploymentConfigOutput) -> dict:
-    out: dict = {}
-    if "deployment_config_id" in value:
-        out["deploymentConfigId"] = value["deployment_config_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDeploymentConfigOutput:
     out: CreateDeploymentConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentConfigId") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDeploymentConfigOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDeploymentConfigOutput) -> dict:
-    out: dict = {}
-    if "deployment_config_id" in value:
-        out["deploymentConfigId"] = value["deployment_config_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateDeploymentConfigOutput:
     out: CreateDeploymentConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentConfigId") is not None:

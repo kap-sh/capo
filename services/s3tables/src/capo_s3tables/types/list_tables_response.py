@@ -17,18 +17,6 @@ class ListTablesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTablesResponse) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.table_summary_list
-
-    out["tables"] = capo_s3tables.types.table_summary_list.serialize_json(
-        value["tables"]
-    )
-    if "continuation_token" in value:
-        out["continuationToken"] = value["continuation_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTablesResponse:
     out: ListTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("tables") is not None:

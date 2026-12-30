@@ -48,51 +48,6 @@ class DeleteIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteIntegrationResponse) -> dict:
-    out: dict = {}
-    out["SourceArn"] = value["source_arn"]
-    out["TargetArn"] = value["target_arn"]
-    out["IntegrationName"] = value["integration_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["IntegrationArn"] = value["integration_arn"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "additional_encryption_context" in value:
-        import capo_glue.types.integration_additional_encryption_context_map
-
-        out["AdditionalEncryptionContext"] = (
-            capo_glue.types.integration_additional_encryption_context_map.serialize_aws_json_1_1(
-                value["additional_encryption_context"]
-            )
-        )
-    if "tags" in value:
-        import capo_glue.types.integration_tags_list
-
-        out["Tags"] = capo_glue.types.integration_tags_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    import capo_glue.types.integration_status
-
-    out["Status"] = capo_glue.types.integration_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    import capo_glue.types.integration_timestamp
-
-    out["CreateTime"] = capo_glue.types.integration_timestamp.serialize_aws_json_1_1(
-        value["create_time"]
-    )
-    if "errors" in value:
-        import capo_glue.types.integration_error_list
-
-        out["Errors"] = capo_glue.types.integration_error_list.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    if "data_filter" in value:
-        out["DataFilter"] = value["data_filter"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationResponse:
     out: DeleteIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:

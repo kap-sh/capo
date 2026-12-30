@@ -38,33 +38,3 @@ def serialize_xml(
         capo_s3.types.metadata_table_encryption_configuration.serialize_xml(
             value["encryption_configuration"], el, "EncryptionConfiguration"
         )
-
-
-def deserialize_xml(el: Element) -> InventoryTableConfigurationUpdates:
-    out: InventoryTableConfigurationUpdates = {}  # type: ignore[typeddict-item]
-    child_configuration_state = el.find("ConfigurationState")
-    if child_configuration_state is not None:
-        import capo_s3.types.inventory_configuration_state
-
-        out["configuration_state"] = (
-            capo_s3.types.inventory_configuration_state.deserialize_xml(
-                child_configuration_state
-            )
-        )
-    else:
-        import typing
-
-        out["configuration_state"] = typing.cast(
-            "capo_s3.types.inventory_configuration_state.InventoryConfigurationState",
-            "",
-        )
-    child_encryption_configuration = el.find("EncryptionConfiguration")
-    if child_encryption_configuration is not None:
-        import capo_s3.types.metadata_table_encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_s3.types.metadata_table_encryption_configuration.deserialize_xml(
-                child_encryption_configuration
-            )
-        )
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.bytes_processed
@@ -22,16 +22,6 @@ class Stats(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Stats, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "bytes_scanned" in value:
-        SubElement(el, "BytesScanned").text = str(value["bytes_scanned"])
-    if "bytes_processed" in value:
-        SubElement(el, "BytesProcessed").text = str(value["bytes_processed"])
-    if "bytes_returned" in value:
-        SubElement(el, "BytesReturned").text = str(value["bytes_returned"])
-
-
 def deserialize_xml(el: Element) -> Stats:
     out: Stats = {}  # type: ignore[typeddict-item]
     child_bytes_scanned = el.find("BytesScanned")

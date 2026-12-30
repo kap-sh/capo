@@ -13,19 +13,6 @@ AllowedPrincipalSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AllowedPrincipalSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.allowed_principal
-
-        capo_ec2.types.allowed_principal.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AllowedPrincipalSet:
     import capo_ec2.types.allowed_principal
 

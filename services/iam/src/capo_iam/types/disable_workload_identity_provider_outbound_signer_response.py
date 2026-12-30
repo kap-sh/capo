@@ -10,14 +10,6 @@ class DisableWorkloadIdentityProviderOutboundSignerResponse(TypedDict, closed=Tr
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DisableWorkloadIdentityProviderOutboundSignerResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    pass
-
-
 def deserialize_query(
     el: Element,
 ) -> DisableWorkloadIdentityProviderOutboundSignerResponse:

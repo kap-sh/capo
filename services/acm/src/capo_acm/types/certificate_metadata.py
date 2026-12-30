@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import DeserializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -23,23 +23,6 @@ CertificateMetadata: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"CertificateMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "AcmCertificateMetadata" in value:
-        import capo_acm.types.acm_certificate_metadata
-
-        return {
-            "AcmCertificateMetadata": capo_acm.types.acm_certificate_metadata.serialize_aws_json_1_1(
-                value["AcmCertificateMetadata"]
-            )
-        }
-    else:
-        raise SerializationError("CertificateMetadata: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> CertificateMetadata:
     if data.get("AcmCertificateMetadata") is not None:
         import capo_acm.types.acm_certificate_metadata

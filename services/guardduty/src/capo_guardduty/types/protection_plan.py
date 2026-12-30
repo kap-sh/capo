@@ -19,25 +19,6 @@ class ProtectionPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectionPlan) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_guardduty.types.investigation_detector_feature
-
-        out["name"] = (
-            capo_guardduty.types.investigation_detector_feature.serialize_json(
-                value["name"]
-            )
-        )
-    if "status" in value:
-        import capo_guardduty.types.feature_status
-
-        out["status"] = capo_guardduty.types.feature_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectionPlan:
     out: ProtectionPlan = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

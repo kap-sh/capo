@@ -37,26 +37,3 @@ def serialize_json(value: AssociateMergedGraphqlApiRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AssociateMergedGraphqlApiRequest:
-    out: AssociateMergedGraphqlApiRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceApiIdentifier") is not None:
-        out["source_api_identifier"] = data["sourceApiIdentifier"]
-    else:
-        out["source_api_identifier"] = ""
-    if data.get("mergedApiIdentifier") is not None:
-        out["merged_api_identifier"] = data["mergedApiIdentifier"]
-    else:
-        out["merged_api_identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("sourceApiAssociationConfig") is not None:
-        import capo_appsync.types.source_api_association_config
-
-        out["source_api_association_config"] = (
-            capo_appsync.types.source_api_association_config.deserialize_json(
-                data["sourceApiAssociationConfig"]
-            )
-        )
-    return out

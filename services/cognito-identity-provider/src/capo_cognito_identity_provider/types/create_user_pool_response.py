@@ -16,19 +16,6 @@ class CreateUserPoolResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserPoolResponse) -> dict:
-    out: dict = {}
-    if "user_pool" in value:
-        import capo_cognito_identity_provider.types.user_pool_type
-
-        out["UserPool"] = (
-            capo_cognito_identity_provider.types.user_pool_type.serialize_aws_json_1_1(
-                value["user_pool"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateUserPoolResponse:
     out: CreateUserPoolResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPool") is not None:

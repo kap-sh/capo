@@ -26,27 +26,6 @@ class SyntaxToken(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyntaxToken) -> dict:
-    out: dict = {}
-    if "token_id" in value:
-        out["TokenId"] = value["token_id"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "part_of_speech" in value:
-        import capo_comprehend.types.part_of_speech_tag
-
-        out["PartOfSpeech"] = (
-            capo_comprehend.types.part_of_speech_tag.serialize_aws_json_1_1(
-                value["part_of_speech"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SyntaxToken:
     out: SyntaxToken = {}  # type: ignore[typeddict-item]
     if data.get("TokenId") is not None:
@@ -69,25 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> SyntaxToken:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyntaxToken) -> dict:
-    out: dict = {}
-    if "token_id" in value:
-        out["TokenId"] = value["token_id"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "part_of_speech" in value:
-        import capo_comprehend.types.part_of_speech_tag
-
-        out["PartOfSpeech"] = capo_comprehend.types.part_of_speech_tag.serialize_cbor(
-            value["part_of_speech"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SyntaxToken:
     out: SyntaxToken = {}  # type: ignore[typeddict-item]
     if data.get("TokenId") is not None:

@@ -36,24 +36,3 @@ def serialize_json(value: UpdateClusterKafkaVersionRequest) -> dict:
     if "target_kafka_version" in value:
         out["targetKafkaVersion"] = value["target_kafka_version"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateClusterKafkaVersionRequest:
-    out: UpdateClusterKafkaVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("configurationInfo") is not None:
-        import capo_kafka.types.configuration_info
-
-        out["configuration_info"] = (
-            capo_kafka.types.configuration_info.deserialize_json(
-                data["configurationInfo"]
-            )
-        )
-    if data.get("currentVersion") is not None:
-        out["current_version"] = data["currentVersion"]
-    if data.get("targetKafkaVersion") is not None:
-        out["target_kafka_version"] = data["targetKafkaVersion"]
-    return out

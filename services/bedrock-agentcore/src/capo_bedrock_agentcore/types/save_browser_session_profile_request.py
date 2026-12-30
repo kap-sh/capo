@@ -35,22 +35,3 @@ def serialize_json(value: SaveBrowserSessionProfileRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> SaveBrowserSessionProfileRequest:
-    out: SaveBrowserSessionProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileIdentifier") is not None:
-        out["profile_identifier"] = data["profileIdentifier"]
-    else:
-        out["profile_identifier"] = ""
-    if data.get("browserIdentifier") is not None:
-        out["browser_identifier"] = data["browserIdentifier"]
-    else:
-        out["browser_identifier"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

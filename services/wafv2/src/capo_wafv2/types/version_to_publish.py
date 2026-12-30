@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: VersionToPublish) -> dict:
     if "forecasted_lifetime" in value:
         out["ForecastedLifetime"] = value["forecasted_lifetime"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> VersionToPublish:
-    out: VersionToPublish = {}  # type: ignore[typeddict-item]
-    if data.get("AssociatedRuleGroupArn") is not None:
-        out["associated_rule_group_arn"] = data["AssociatedRuleGroupArn"]
-    if data.get("ForecastedLifetime") is not None:
-        out["forecasted_lifetime"] = data["ForecastedLifetime"]
-    return out

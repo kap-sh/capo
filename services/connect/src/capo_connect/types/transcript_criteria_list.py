@@ -20,17 +20,6 @@ def serialize_json(value: TranscriptCriteriaList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> TranscriptCriteriaList:
-    import capo_connect.types.transcript_criteria
-
-    out: TranscriptCriteriaList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.transcript_criteria.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: TranscriptCriteriaList) -> list[Any]:
     import capo_connect.types.transcript_criteria
 

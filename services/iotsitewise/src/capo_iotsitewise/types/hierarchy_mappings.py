@@ -11,15 +11,6 @@ HierarchyMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyMappings) -> list:
-    import capo_iotsitewise.types.hierarchy_mapping
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotsitewise.types.hierarchy_mapping.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> HierarchyMappings:
     import capo_iotsitewise.types.hierarchy_mapping
 

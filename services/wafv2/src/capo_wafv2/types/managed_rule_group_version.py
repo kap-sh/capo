@@ -17,19 +17,6 @@ class ManagedRuleGroupVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedRuleGroupVersion) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "last_update_timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["LastUpdateTimestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["last_update_timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupVersion:
     out: ManagedRuleGroupVersion = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

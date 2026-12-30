@@ -17,21 +17,6 @@ class CreateCampaignResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCampaignResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_connectcampaignsv2.types.tag_map
-
-        out["tags"] = capo_connectcampaignsv2.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCampaignResponse:
     out: CreateCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

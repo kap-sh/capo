@@ -16,19 +16,6 @@ class GetSignalingChannelEndpointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSignalingChannelEndpointOutput) -> dict:
-    out: dict = {}
-    if "resource_endpoint_list" in value:
-        import capo_kinesis_video.types.resource_endpoint_list
-
-        out["ResourceEndpointList"] = (
-            capo_kinesis_video.types.resource_endpoint_list.serialize_json(
-                value["resource_endpoint_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSignalingChannelEndpointOutput:
     out: GetSignalingChannelEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceEndpointList") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: CustomVocabularyEntryId) -> dict:
     out: dict = {}
     out["itemId"] = value["item_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CustomVocabularyEntryId:
-    out: CustomVocabularyEntryId = {}  # type: ignore[typeddict-item]
-    if data.get("itemId") is not None:
-        out["item_id"] = data["itemId"]
-    else:
-        out["item_id"] = ""
-    return out

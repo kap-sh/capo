@@ -51,33 +51,6 @@ def serialize_aws_json_1_1(value: CreateBlueprintRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateBlueprintRequest:
-    out: CreateBlueprintRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("BlueprintName") is not None:
-        out["blueprint_name"] = data["BlueprintName"]
-    else:
-        out["blueprint_name"] = ""
-    if data.get("Schema") is not None:
-        out["schema"] = data["Schema"]
-    else:
-        out["schema"] = ""
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_textract.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_textract.types.tag_map
-
-        out["tags"] = capo_textract.types.tag_map.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateBlueprintRequest) -> dict:
     out: dict = {}
@@ -97,31 +70,4 @@ def serialize_cbor(value: CreateBlueprintRequest) -> dict:
         import capo_textract.types.tag_map
 
         out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateBlueprintRequest:
-    out: CreateBlueprintRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("BlueprintName") is not None:
-        out["blueprint_name"] = data["BlueprintName"]
-    else:
-        out["blueprint_name"] = ""
-    if data.get("Schema") is not None:
-        out["schema"] = data["Schema"]
-    else:
-        out["schema"] = ""
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_textract.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_textract.types.encryption_configuration.deserialize_cbor(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_textract.types.tag_map
-
-        out["tags"] = capo_textract.types.tag_map.deserialize_cbor(data["Tags"])
     return out

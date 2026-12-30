@@ -14,12 +14,6 @@ class PutTraceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutTraceResponse) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutTraceResponse:
     out: PutTraceResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

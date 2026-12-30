@@ -27,16 +27,3 @@ def serialize_json(value: RulesSearchFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RulesSearchFilter:
-    out: RulesSearchFilter = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeFilter") is not None:
-        import capo_connect.types.rule_attribute_filter
-
-        out["attribute_filter"] = (
-            capo_connect.types.rule_attribute_filter.deserialize_json(
-                data["AttributeFilter"]
-            )
-        )
-    return out

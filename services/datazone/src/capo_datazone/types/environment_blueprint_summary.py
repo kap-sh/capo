@@ -38,43 +38,6 @@ class EnvironmentBlueprintSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentBlueprintSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["provider"] = value["provider"]
-    import capo_datazone.types.provisioning_properties
-
-    out["provisioningProperties"] = (
-        capo_datazone.types.provisioning_properties.serialize_json(
-            value["provisioning_properties"]
-        )
-    )
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["updatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    if "blueprint_category" in value:
-        import capo_datazone.types.blueprint_category
-
-        out["blueprintCategory"] = (
-            capo_datazone.types.blueprint_category.serialize_json(
-                value["blueprint_category"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentBlueprintSummary:
     out: EnvironmentBlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -22,22 +22,6 @@ class ClusterCredentials(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterCredentials, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_user" in value:
-        pairs.append((f"{key_prefix}DbUser", str(value["db_user"])))
-    if "db_password" in value:
-        pairs.append((f"{key_prefix}DbPassword", str(value["db_password"])))
-    if "expiration" in value:
-        import capo_redshift.types.t_stamp
-
-        capo_redshift.types.t_stamp.serialize_query(
-            value["expiration"], pairs, f"{key_prefix}Expiration"
-        )
-
-
 def deserialize_query(el: Element) -> ClusterCredentials:
     out: ClusterCredentials = {}  # type: ignore[typeddict-item]
     child_db_user = el.find("DbUser")

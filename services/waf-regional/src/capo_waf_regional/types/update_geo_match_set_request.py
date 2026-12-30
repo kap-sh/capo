@@ -32,26 +32,3 @@ def serialize_aws_json_1_1(value: UpdateGeoMatchSetRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateGeoMatchSetRequest:
-    out: UpdateGeoMatchSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GeoMatchSetId") is not None:
-        out["geo_match_set_id"] = data["GeoMatchSetId"]
-    else:
-        out["geo_match_set_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Updates") is not None:
-        import capo_waf_regional.types.geo_match_set_updates
-
-        out["updates"] = (
-            capo_waf_regional.types.geo_match_set_updates.deserialize_aws_json_1_1(
-                data["Updates"]
-            )
-        )
-    else:
-        out["updates"] = []
-    return out

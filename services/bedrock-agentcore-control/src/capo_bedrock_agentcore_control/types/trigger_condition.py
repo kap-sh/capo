@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
 
@@ -43,39 +42,6 @@ TriggerCondition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerCondition) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"TriggerCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "messageBasedTrigger" in value:
-        import capo_bedrock_agentcore_control.types.message_based_trigger
-
-        return {
-            "messageBasedTrigger": capo_bedrock_agentcore_control.types.message_based_trigger.serialize_json(
-                value["messageBasedTrigger"]
-            )
-        }
-    elif "tokenBasedTrigger" in value:
-        import capo_bedrock_agentcore_control.types.token_based_trigger
-
-        return {
-            "tokenBasedTrigger": capo_bedrock_agentcore_control.types.token_based_trigger.serialize_json(
-                value["tokenBasedTrigger"]
-            )
-        }
-    elif "timeBasedTrigger" in value:
-        import capo_bedrock_agentcore_control.types.time_based_trigger
-
-        return {
-            "timeBasedTrigger": capo_bedrock_agentcore_control.types.time_based_trigger.serialize_json(
-                value["timeBasedTrigger"]
-            )
-        }
-    else:
-        raise SerializationError("TriggerCondition: no variant present")
-
-
 def deserialize_json(data: dict) -> TriggerCondition:
     if data.get("messageBasedTrigger") is not None:
         import capo_bedrock_agentcore_control.types.message_based_trigger

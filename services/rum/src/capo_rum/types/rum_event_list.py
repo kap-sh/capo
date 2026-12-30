@@ -16,14 +16,3 @@ def serialize_json(value: RumEventList) -> list:
     for item in value:
         out.append(capo_rum.types.rum_event.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RumEventList:
-    import capo_rum.types.rum_event
-
-    out: RumEventList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_rum.types.rum_event.deserialize_json(item))
-    return out

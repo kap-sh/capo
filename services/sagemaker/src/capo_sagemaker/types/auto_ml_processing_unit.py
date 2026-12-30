@@ -9,9 +9,5 @@ AutoMLProcessingUnit: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLProcessingUnit) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> AutoMLProcessingUnit:
     return cast(AutoMLProcessingUnit, data)

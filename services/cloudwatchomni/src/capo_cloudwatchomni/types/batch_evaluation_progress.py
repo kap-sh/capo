@@ -19,23 +19,6 @@ class BatchEvaluationProgress(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchEvaluationProgress) -> dict:
-    out: dict = {}
-    if "batch_evaluation_arn" in value:
-        out["batchEvaluationArn"] = value["batch_evaluation_arn"]
-    if "total_sessions" in value:
-        out["totalSessions"] = value["total_sessions"]
-    if "sessions_completed" in value:
-        out["sessionsCompleted"] = value["sessions_completed"]
-    if "sessions_in_progress" in value:
-        out["sessionsInProgress"] = value["sessions_in_progress"]
-    if "sessions_failed" in value:
-        out["sessionsFailed"] = value["sessions_failed"]
-    if "sessions_ignored" in value:
-        out["sessionsIgnored"] = value["sessions_ignored"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchEvaluationProgress:
     out: BatchEvaluationProgress = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationArn") is not None:

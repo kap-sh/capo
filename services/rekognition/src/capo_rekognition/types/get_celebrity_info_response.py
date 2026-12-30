@@ -20,23 +20,6 @@ class GetCelebrityInfoResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCelebrityInfoResponse) -> dict:
-    out: dict = {}
-    if "urls" in value:
-        import capo_rekognition.types.urls
-
-        out["Urls"] = capo_rekognition.types.urls.serialize_aws_json_1_1(value["urls"])
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "known_gender" in value:
-        import capo_rekognition.types.known_gender
-
-        out["KnownGender"] = capo_rekognition.types.known_gender.serialize_aws_json_1_1(
-            value["known_gender"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCelebrityInfoResponse:
     out: GetCelebrityInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("Urls") is not None:

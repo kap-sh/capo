@@ -13,7 +13,3 @@ ApplicationStateSet: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ApplicationStateSet) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ApplicationStateSet:
-    return [item for item in data if item is not None]

@@ -19,15 +19,6 @@ class MessageData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageData) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MessageData:
     out: MessageData = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
@@ -38,16 +29,6 @@ def deserialize_aws_json_1_0(data: dict) -> MessageData:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MessageData, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        pairs.append((f"{key_prefix}Code", str(value["code"])))
-    if "value" in value:
-        pairs.append((f"{key_prefix}Value", str(value["value"])))
-
-
 def deserialize_query(el: Element) -> MessageData:
     out: MessageData = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")
@@ -60,15 +41,6 @@ def deserialize_query(el: Element) -> MessageData:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MessageData) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MessageData:
     out: MessageData = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

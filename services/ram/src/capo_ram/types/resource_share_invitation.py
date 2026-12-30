@@ -37,43 +37,6 @@ class ResourceShareInvitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceShareInvitation) -> dict:
-    out: dict = {}
-    if "resource_share_invitation_arn" in value:
-        out["resourceShareInvitationArn"] = value["resource_share_invitation_arn"]
-    if "resource_share_name" in value:
-        out["resourceShareName"] = value["resource_share_name"]
-    if "resource_share_arn" in value:
-        out["resourceShareArn"] = value["resource_share_arn"]
-    if "sender_account_id" in value:
-        out["senderAccountId"] = value["sender_account_id"]
-    if "receiver_account_id" in value:
-        out["receiverAccountId"] = value["receiver_account_id"]
-    if "invitation_timestamp" in value:
-        import capo_ram.types.date_time
-
-        out["invitationTimestamp"] = capo_ram.types.date_time.serialize_json(
-            value["invitation_timestamp"]
-        )
-    if "status" in value:
-        import capo_ram.types.resource_share_invitation_status
-
-        out["status"] = capo_ram.types.resource_share_invitation_status.serialize_json(
-            value["status"]
-        )
-    if "resource_share_associations" in value:
-        import capo_ram.types.resource_share_association_list
-
-        out["resourceShareAssociations"] = (
-            capo_ram.types.resource_share_association_list.serialize_json(
-                value["resource_share_associations"]
-            )
-        )
-    if "receiver_arn" in value:
-        out["receiverArn"] = value["receiver_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceShareInvitation:
     out: ResourceShareInvitation = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareInvitationArn") is not None:

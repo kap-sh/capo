@@ -34,39 +34,6 @@ class CertificateInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateInfo) -> dict:
-    out: dict = {}
-    if "certificate_id" in value:
-        out["CertificateId"] = value["certificate_id"]
-    if "common_name" in value:
-        out["CommonName"] = value["common_name"]
-    if "state" in value:
-        import capo_directory_service.types.certificate_state
-
-        out["State"] = (
-            capo_directory_service.types.certificate_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "expiry_date_time" in value:
-        import capo_directory_service.types.certificate_expiry_date_time
-
-        out["ExpiryDateTime"] = (
-            capo_directory_service.types.certificate_expiry_date_time.serialize_aws_json_1_1(
-                value["expiry_date_time"]
-            )
-        )
-    if "type" in value:
-        import capo_directory_service.types.certificate_type
-
-        out["Type"] = (
-            capo_directory_service.types.certificate_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CertificateInfo:
     out: CertificateInfo = {}  # type: ignore[typeddict-item]
     if data.get("CertificateId") is not None:
@@ -101,35 +68,6 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CertificateInfo) -> dict:
-    out: dict = {}
-    if "certificate_id" in value:
-        out["CertificateId"] = value["certificate_id"]
-    if "common_name" in value:
-        out["CommonName"] = value["common_name"]
-    if "state" in value:
-        import capo_directory_service.types.certificate_state
-
-        out["State"] = capo_directory_service.types.certificate_state.serialize_cbor(
-            value["state"]
-        )
-    if "expiry_date_time" in value:
-        import capo_directory_service.types.certificate_expiry_date_time
-
-        out["ExpiryDateTime"] = (
-            capo_directory_service.types.certificate_expiry_date_time.serialize_cbor(
-                value["expiry_date_time"]
-            )
-        )
-    if "type" in value:
-        import capo_directory_service.types.certificate_type
-
-        out["Type"] = capo_directory_service.types.certificate_type.serialize_cbor(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CertificateInfo:
     out: CertificateInfo = {}  # type: ignore[typeddict-item]
     if data.get("CertificateId") is not None:

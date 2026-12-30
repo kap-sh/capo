@@ -19,25 +19,6 @@ class RelationalDatabaseHardware(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelationalDatabaseHardware) -> dict:
-    out: dict = {}
-    if "cpu_count" in value:
-        out["cpuCount"] = value["cpu_count"]
-    if "disk_size_in_gb" in value:
-        out["diskSizeInGb"] = value["disk_size_in_gb"]
-    if "ram_size_in_gb" in value:
-        out["ramSizeInGb"] = (
-            "NaN"
-            if value["ram_size_in_gb"] != value["ram_size_in_gb"]
-            else "Infinity"
-            if value["ram_size_in_gb"] == float("inf")
-            else "-Infinity"
-            if value["ram_size_in_gb"] == float("-inf")
-            else value["ram_size_in_gb"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseHardware:
     out: RelationalDatabaseHardware = {}  # type: ignore[typeddict-item]
     if data.get("cpuCount") is not None:

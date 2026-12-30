@@ -25,22 +25,3 @@ def serialize_aws_json_1_0(value: RestoreAutonomousDatabaseInput) -> dict:
 
     out["timestamp"] = capo_odb._protocol.serialize.fmt_date_time(value["timestamp"])
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RestoreAutonomousDatabaseInput:
-    out: RestoreAutonomousDatabaseInput = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    if data.get("timestamp") is not None:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromisoformat(
-            data["timestamp"].replace("Z", "+00:00")
-        )
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    return out

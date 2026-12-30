@@ -11,8 +11,3 @@ class GetAccountPreferencesRequest(TypedDict, closed=True):
 def serialize_json(value: GetAccountPreferencesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccountPreferencesRequest:
-    out: GetAccountPreferencesRequest = {}  # type: ignore[typeddict-item]
-    return out

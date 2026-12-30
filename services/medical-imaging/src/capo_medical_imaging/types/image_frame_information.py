@@ -18,12 +18,3 @@ def serialize_json(value: ImageFrameInformation) -> dict:
     out: dict = {}
     out["imageFrameId"] = value["image_frame_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ImageFrameInformation:
-    out: ImageFrameInformation = {}  # type: ignore[typeddict-item]
-    if data.get("imageFrameId") is not None:
-        out["image_frame_id"] = data["imageFrameId"]
-    else:
-        out["image_frame_id"] = ""
-    return out

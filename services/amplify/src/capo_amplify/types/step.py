@@ -46,39 +46,6 @@ class Step(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Step) -> dict:
-    out: dict = {}
-    out["stepName"] = value["step_name"]
-    import capo_amplify.types.start_time
-
-    out["startTime"] = capo_amplify.types.start_time.serialize_json(value["start_time"])
-    import capo_amplify.types.job_status
-
-    out["status"] = capo_amplify.types.job_status.serialize_json(value["status"])
-    import capo_amplify.types.end_time
-
-    out["endTime"] = capo_amplify.types.end_time.serialize_json(value["end_time"])
-    if "log_url" in value:
-        out["logUrl"] = value["log_url"]
-    if "artifacts_url" in value:
-        out["artifactsUrl"] = value["artifacts_url"]
-    if "test_artifacts_url" in value:
-        out["testArtifactsUrl"] = value["test_artifacts_url"]
-    if "test_config_url" in value:
-        out["testConfigUrl"] = value["test_config_url"]
-    if "screenshots" in value:
-        import capo_amplify.types.screenshots
-
-        out["screenshots"] = capo_amplify.types.screenshots.serialize_json(
-            value["screenshots"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "context" in value:
-        out["context"] = value["context"]
-    return out
-
-
 def deserialize_json(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("stepName") is not None:

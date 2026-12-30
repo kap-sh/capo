@@ -24,16 +24,6 @@ class RecoveryPlanSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanSummary) -> dict:
-    out: dict = {}
-    out["recoveryPlanArn"] = value["recovery_plan_arn"]
-    out["name"] = value["name"]
-    out["status"] = value["status"]
-    out["createdAt"] = value["created_at"]
-    out["updatedAt"] = value["updated_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryPlanSummary:
     out: RecoveryPlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanArn") is not None:

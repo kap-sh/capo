@@ -37,30 +37,3 @@ def serialize_json(value: UpdateDataCatalogInput) -> dict:
             value["parameters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDataCatalogInput:
-    out: UpdateDataCatalogInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Type") is not None:
-        import capo_athena.types.data_catalog_type
-
-        out["type"] = capo_athena.types.data_catalog_type.deserialize_json(data["Type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_athena.types.data_catalog_type.DataCatalogType", ""
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Parameters") is not None:
-        import capo_athena.types.parameters_map
-
-        out["parameters"] = capo_athena.types.parameters_map.deserialize_json(
-            data["Parameters"]
-        )
-    return out

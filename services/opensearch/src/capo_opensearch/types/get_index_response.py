@@ -14,12 +14,6 @@ class GetIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIndexResponse) -> dict:
-    out: dict = {}
-    out["IndexSchema"] = value["index_schema"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetIndexResponse:
     out: GetIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexSchema") is not None:

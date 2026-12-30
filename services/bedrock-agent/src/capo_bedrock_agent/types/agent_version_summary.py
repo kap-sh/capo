@@ -33,38 +33,6 @@ class AgentVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentVersionSummary) -> dict:
-    out: dict = {}
-    out["agentName"] = value["agent_name"]
-    import capo_bedrock_agent.types.agent_status
-
-    out["agentStatus"] = capo_bedrock_agent.types.agent_status.serialize_json(
-        value["agent_status"]
-    )
-    out["agentVersion"] = value["agent_version"]
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "guardrail_configuration" in value:
-        import capo_bedrock_agent.types.guardrail_configuration
-
-        out["guardrailConfiguration"] = (
-            capo_bedrock_agent.types.guardrail_configuration.serialize_json(
-                value["guardrail_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentVersionSummary:
     out: AgentVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentName") is not None:

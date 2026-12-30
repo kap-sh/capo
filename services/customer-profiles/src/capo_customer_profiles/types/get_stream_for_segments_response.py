@@ -44,47 +44,6 @@ class GetStreamForSegmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStreamForSegmentsResponse) -> dict:
-    out: dict = {}
-    if "associated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["AssociatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["associated_at"]
-        )
-    if "associated_segments" in value:
-        import capo_customer_profiles.types.associated_segments_list
-
-        out["AssociatedSegments"] = (
-            capo_customer_profiles.types.associated_segments_list.serialize_json(
-                value["associated_segments"]
-            )
-        )
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "destination_arn" in value:
-        out["DestinationArn"] = value["destination_arn"]
-    if "destination_role_arn" in value:
-        out["DestinationRoleArn"] = value["destination_role_arn"]
-    if "state" in value:
-        import capo_customer_profiles.types.event_subscription_state
-
-        out["State"] = (
-            capo_customer_profiles.types.event_subscription_state.serialize_json(
-                value["state"]
-            )
-        )
-    if "disassociated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["DisassociatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["disassociated_at"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetStreamForSegmentsResponse:
     out: GetStreamForSegmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedAt") is not None:

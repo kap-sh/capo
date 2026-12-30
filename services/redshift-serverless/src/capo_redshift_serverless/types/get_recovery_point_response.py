@@ -16,19 +16,6 @@ class GetRecoveryPointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRecoveryPointResponse) -> dict:
-    out: dict = {}
-    if "recovery_point" in value:
-        import capo_redshift_serverless.types.recovery_point
-
-        out["recoveryPoint"] = (
-            capo_redshift_serverless.types.recovery_point.serialize_aws_json_1_1(
-                value["recovery_point"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRecoveryPointResponse:
     out: GetRecoveryPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPoint") is not None:

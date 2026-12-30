@@ -60,32 +60,3 @@ def serialize_cbor(value: PutIntelligenceConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> PutIntelligenceConfigurationInput:
-    out: PutIntelligenceConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("intelligenceEnabled") is not None:
-        out["intelligence_enabled"] = data["intelligenceEnabled"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("removeKmsKey") is not None:
-        out["remove_kms_key"] = data["removeKmsKey"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("notificationTargets") is not None:
-        import capo_cloudwatchomni.types.intelligence_notification_target_list
-
-        out["notification_targets"] = (
-            capo_cloudwatchomni.types.intelligence_notification_target_list.deserialize_cbor(
-                data["notificationTargets"]
-            )
-        )
-    if data.get("autoInvestigations") is not None:
-        import capo_cloudwatchomni.types.auto_investigation_entry_list
-
-        out["auto_investigations"] = (
-            capo_cloudwatchomni.types.auto_investigation_entry_list.deserialize_cbor(
-                data["autoInvestigations"]
-            )
-        )
-    return out

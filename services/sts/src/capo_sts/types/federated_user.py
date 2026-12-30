@@ -19,14 +19,6 @@ class FederatedUser(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: FederatedUser, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}FederatedUserId", str(value["federated_user_id"])))
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-
-
 def deserialize_query(el: Element) -> FederatedUser:
     out: FederatedUser = {}  # type: ignore[typeddict-item]
     child_federated_user_id = el.find("FederatedUserId")

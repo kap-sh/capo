@@ -24,14 +24,3 @@ def serialize_json(value: PutConfigurationSetSendingOptionsRequest) -> dict:
     if "sending_enabled" in value:
         out["SendingEnabled"] = value["sending_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> PutConfigurationSetSendingOptionsRequest:
-    out: PutConfigurationSetSendingOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("SendingEnabled") is not None:
-        out["sending_enabled"] = data["SendingEnabled"]
-    return out

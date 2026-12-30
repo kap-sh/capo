@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sso_admin.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sso_admin.types.instance_arn
     import capo_sso_admin.types.permission_set_arn
@@ -35,31 +33,4 @@ def serialize_aws_json_1_1(value: PutPermissionsBoundaryToPermissionSetRequest) 
             value["permissions_boundary"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> PutPermissionsBoundaryToPermissionSetRequest:
-    out: PutPermissionsBoundaryToPermissionSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("PermissionSetArn") is not None:
-        out["permission_set_arn"] = data["PermissionSetArn"]
-    else:
-        out["permission_set_arn"] = ""
-    if data.get("PermissionsBoundary") is not None:
-        import capo_sso_admin.types.permissions_boundary
-
-        out["permissions_boundary"] = (
-            capo_sso_admin.types.permissions_boundary.deserialize_aws_json_1_1(
-                data["PermissionsBoundary"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutPermissionsBoundaryToPermissionSetRequest.permissions_boundary required"
-        )
     return out

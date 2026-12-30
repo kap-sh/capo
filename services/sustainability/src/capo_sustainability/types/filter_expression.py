@@ -25,16 +25,3 @@ def serialize_json(value: FilterExpression) -> dict:
             value["dimensions"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> FilterExpression:
-    out: FilterExpression = {}  # type: ignore[typeddict-item]
-    if data.get("Dimensions") is not None:
-        import capo_sustainability.types.dimension_list_map
-
-        out["dimensions"] = (
-            capo_sustainability.types.dimension_list_map.deserialize_json(
-                data["Dimensions"]
-            )
-        )
-    return out

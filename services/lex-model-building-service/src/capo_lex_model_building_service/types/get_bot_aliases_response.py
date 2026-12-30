@@ -21,21 +21,6 @@ class GetBotAliasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBotAliasesResponse) -> dict:
-    out: dict = {}
-    if "bot_aliases" in value:
-        import capo_lex_model_building_service.types.bot_alias_metadata_list
-
-        out["BotAliases"] = (
-            capo_lex_model_building_service.types.bot_alias_metadata_list.serialize_json(
-                value["bot_aliases"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBotAliasesResponse:
     out: GetBotAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("BotAliases") is not None:

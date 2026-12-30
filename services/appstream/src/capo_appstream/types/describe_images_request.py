@@ -55,33 +55,6 @@ def serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeImagesRequest:
-    out: DescribeImagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_appstream.types.string_list
-
-        out["names"] = capo_appstream.types.string_list.deserialize_aws_json_1_1(
-            data["Names"]
-        )
-    if data.get("Arns") is not None:
-        import capo_appstream.types.arn_list
-
-        out["arns"] = capo_appstream.types.arn_list.deserialize_aws_json_1_1(
-            data["Arns"]
-        )
-    if data.get("Type") is not None:
-        import capo_appstream.types.visibility_type
-
-        out["type"] = capo_appstream.types.visibility_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeImagesRequest) -> dict:
     out: dict = {}
@@ -101,27 +74,4 @@ def serialize_cbor(value: DescribeImagesRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeImagesRequest:
-    out: DescribeImagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_appstream.types.string_list
-
-        out["names"] = capo_appstream.types.string_list.deserialize_cbor(data["Names"])
-    if data.get("Arns") is not None:
-        import capo_appstream.types.arn_list
-
-        out["arns"] = capo_appstream.types.arn_list.deserialize_cbor(data["Arns"])
-    if data.get("Type") is not None:
-        import capo_appstream.types.visibility_type
-
-        out["type"] = capo_appstream.types.visibility_type.deserialize_cbor(
-            data["Type"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

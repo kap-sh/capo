@@ -27,15 +27,6 @@ def serialize_json(value: DescribeRootFoldersRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DescribeRootFoldersRequest:
-    out: DescribeRootFoldersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out
-
-
 def redact_sensitive(value: DescribeRootFoldersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

@@ -22,31 +22,6 @@ class AggregatedVariablesImpactExplanation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregatedVariablesImpactExplanation) -> dict:
-    out: dict = {}
-    if "event_variable_names" in value:
-        import capo_frauddetector.types.list_of_strings
-
-        out["eventVariableNames"] = (
-            capo_frauddetector.types.list_of_strings.serialize_aws_json_1_1(
-                value["event_variable_names"]
-            )
-        )
-    if "relative_impact" in value:
-        out["relativeImpact"] = value["relative_impact"]
-    if "log_odds_impact" in value:
-        out["logOddsImpact"] = (
-            "NaN"
-            if value["log_odds_impact"] != value["log_odds_impact"]
-            else "Infinity"
-            if value["log_odds_impact"] == float("inf")
-            else "-Infinity"
-            if value["log_odds_impact"] == float("-inf")
-            else value["log_odds_impact"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregatedVariablesImpactExplanation:
     out: AggregatedVariablesImpactExplanation = {}  # type: ignore[typeddict-item]
     if data.get("eventVariableNames") is not None:

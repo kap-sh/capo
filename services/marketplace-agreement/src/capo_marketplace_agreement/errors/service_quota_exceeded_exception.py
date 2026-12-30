@@ -38,23 +38,6 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "quota_code" in value:
-        out["quotaCode"] = value["quota_code"]
-    if "service_code" in value:
-        out["serviceCode"] = value["service_code"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
@@ -73,23 +56,6 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceQuotaExceededException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "quota_code" in value:
-        out["quotaCode"] = value["quota_code"]
-    if "service_code" in value:
-        out["serviceCode"] = value["service_code"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

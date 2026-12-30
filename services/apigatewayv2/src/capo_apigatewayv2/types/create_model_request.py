@@ -45,20 +45,3 @@ def serialize_json(value: CreateModelRequest) -> dict:
     if "schema" in value:
         out["schema"] = value["schema"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateModelRequest:
-    out: CreateModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiId") is not None:
-        out["api_id"] = data["ApiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("contentType") is not None:
-        out["content_type"] = data["contentType"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("schema") is not None:
-        out["schema"] = data["schema"]
-    return out

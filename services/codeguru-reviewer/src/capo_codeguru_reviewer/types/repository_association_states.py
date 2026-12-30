@@ -22,18 +22,3 @@ def serialize_json(value: RepositoryAssociationStates) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> RepositoryAssociationStates:
-    import capo_codeguru_reviewer.types.repository_association_state
-
-    out: RepositoryAssociationStates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_codeguru_reviewer.types.repository_association_state.deserialize_json(
-                item
-            )
-        )
-    return out

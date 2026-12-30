@@ -11,15 +11,6 @@ __listOfVersionInformation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfVersionInformation) -> list:
-    import capo_greengrass.types.version_information
-
-    out: list = []
-    for item in value:
-        out.append(capo_greengrass.types.version_information.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfVersionInformation:
     import capo_greengrass.types.version_information
 

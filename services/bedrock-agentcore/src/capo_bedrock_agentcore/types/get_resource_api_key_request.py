@@ -26,21 +26,6 @@ def serialize_json(value: GetResourceApiKeyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetResourceApiKeyRequest:
-    out: GetResourceApiKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workloadIdentityToken") is not None:
-        out["workload_identity_token"] = data["workloadIdentityToken"]
-    else:
-        out["workload_identity_token"] = ""
-    if data.get("resourceCredentialProviderName") is not None:
-        out["resource_credential_provider_name"] = data[
-            "resourceCredentialProviderName"
-        ]
-    else:
-        out["resource_credential_provider_name"] = ""
-    return out
-
-
 def redact_sensitive(value: GetResourceApiKeyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workload_identity_token" in value:

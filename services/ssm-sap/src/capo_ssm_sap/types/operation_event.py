@@ -27,31 +27,6 @@ class OperationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationEvent) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "resource" in value:
-        import capo_ssm_sap.types.resource
-
-        out["Resource"] = capo_ssm_sap.types.resource.serialize_json(value["resource"])
-    if "status" in value:
-        import capo_ssm_sap.types.operation_event_status
-
-        out["Status"] = capo_ssm_sap.types.operation_event_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "timestamp" in value:
-        import capo_ssm_sap.types._prelude.timestamp
-
-        out["Timestamp"] = capo_ssm_sap.types._prelude.timestamp.serialize_json(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OperationEvent:
     out: OperationEvent = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

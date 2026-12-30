@@ -11,9 +11,5 @@ LifecycleExecutionResourceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleExecutionResourceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LifecycleExecutionResourceStatus:
     return cast(LifecycleExecutionResourceStatus, data)

@@ -20,14 +20,6 @@ class TableSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TableSummary) -> dict:
-    out: dict = {}
-    out["keyspaceName"] = value["keyspace_name"]
-    out["tableName"] = value["table_name"]
-    out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TableSummary:
     out: TableSummary = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
@@ -46,14 +38,6 @@ def deserialize_aws_json_1_0(data: dict) -> TableSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TableSummary) -> dict:
-    out: dict = {}
-    out["keyspaceName"] = value["keyspace_name"]
-    out["tableName"] = value["table_name"]
-    out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TableSummary:
     out: TableSummary = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:

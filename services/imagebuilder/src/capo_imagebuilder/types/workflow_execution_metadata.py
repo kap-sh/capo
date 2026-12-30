@@ -56,43 +56,6 @@ class WorkflowExecutionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowExecutionMetadata) -> dict:
-    out: dict = {}
-    if "workflow_build_version_arn" in value:
-        out["workflowBuildVersionArn"] = value["workflow_build_version_arn"]
-    if "workflow_execution_id" in value:
-        out["workflowExecutionId"] = value["workflow_execution_id"]
-    if "type" in value:
-        import capo_imagebuilder.types.workflow_type
-
-        out["type"] = capo_imagebuilder.types.workflow_type.serialize_json(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_imagebuilder.types.workflow_execution_status
-
-        out["status"] = (
-            capo_imagebuilder.types.workflow_execution_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    out["totalStepCount"] = value.get("total_step_count", 0)
-    out["totalStepsSucceeded"] = value.get("total_steps_succeeded", 0)
-    out["totalStepsFailed"] = value.get("total_steps_failed", 0)
-    out["totalStepsSkipped"] = value.get("total_steps_skipped", 0)
-    if "start_time" in value:
-        out["startTime"] = value["start_time"]
-    if "end_time" in value:
-        out["endTime"] = value["end_time"]
-    if "parallel_group" in value:
-        out["parallelGroup"] = value["parallel_group"]
-    if "retried" in value:
-        out["retried"] = value["retried"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowExecutionMetadata:
     out: WorkflowExecutionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("workflowBuildVersionArn") is not None:

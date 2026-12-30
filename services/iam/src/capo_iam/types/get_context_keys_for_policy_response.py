@@ -18,18 +18,6 @@ class GetContextKeysForPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetContextKeysForPolicyResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "context_key_names" in value:
-        import capo_iam.types.context_key_names_result_list_type
-
-        capo_iam.types.context_key_names_result_list_type.serialize_query(
-            value["context_key_names"], pairs, f"{key_prefix}ContextKeyNames"
-        )
-
-
 def deserialize_query(el: Element) -> GetContextKeysForPolicyResponse:
     out: GetContextKeysForPolicyResponse = {}  # type: ignore[typeddict-item]
     child_context_key_names = el.find("ContextKeyNames")

@@ -11,15 +11,6 @@ TrainedModelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelList) -> list:
-    import capo_cleanroomsml.types.trained_model_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_cleanroomsml.types.trained_model_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TrainedModelList:
     import capo_cleanroomsml.types.trained_model_summary
 

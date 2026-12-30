@@ -66,49 +66,6 @@ def serialize_json(value: StartRecommendationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartRecommendationRequest:
-    out: StartRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("type") is not None:
-        import capo_bedrock_agentcore.types.recommendation_type
-
-        out["type"] = capo_bedrock_agentcore.types.recommendation_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agentcore.types.recommendation_type.RecommendationType", ""
-        )
-    if data.get("recommendationConfig") is not None:
-        import capo_bedrock_agentcore.types.recommendation_config
-
-        out["recommendation_config"] = (
-            capo_bedrock_agentcore.types.recommendation_config.deserialize_json(
-                data["recommendationConfig"]
-            )
-        )
-    else:
-        out["recommendation_config"] = {"$unknown": {"name": ""}}
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: StartRecommendationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendation_config" in value:

@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: DeleteRepositoryLinkInput) -> dict:
     out: dict = {}
     out["RepositoryLinkId"] = value["repository_link_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteRepositoryLinkInput:
-    out: DeleteRepositoryLinkInput = {}  # type: ignore[typeddict-item]
-    if data.get("RepositoryLinkId") is not None:
-        out["repository_link_id"] = data["RepositoryLinkId"]
-    else:
-        out["repository_link_id"] = ""
-    return out

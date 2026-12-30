@@ -24,26 +24,6 @@ class PolicyPrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyPrincipal) -> dict:
-    out: dict = {}
-    out["PrincipalArn"] = value["principal_arn"]
-    if "principal_type" in value:
-        import capo_quicksight.types.principal_type
-
-        out["PrincipalType"] = capo_quicksight.types.principal_type.serialize_json(
-            value["principal_type"]
-        )
-    if "updated_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "revision" in value:
-        out["Revision"] = value["revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyPrincipal:
     out: PolicyPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalArn") is not None:

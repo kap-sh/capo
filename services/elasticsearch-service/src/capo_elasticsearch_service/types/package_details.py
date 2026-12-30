@@ -50,57 +50,6 @@ class PackageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageDetails) -> dict:
-    out: dict = {}
-    if "package_id" in value:
-        out["PackageID"] = value["package_id"]
-    if "package_name" in value:
-        out["PackageName"] = value["package_name"]
-    if "package_type" in value:
-        import capo_elasticsearch_service.types.package_type
-
-        out["PackageType"] = (
-            capo_elasticsearch_service.types.package_type.serialize_json(
-                value["package_type"]
-            )
-        )
-    if "package_description" in value:
-        out["PackageDescription"] = value["package_description"]
-    if "package_status" in value:
-        import capo_elasticsearch_service.types.package_status
-
-        out["PackageStatus"] = (
-            capo_elasticsearch_service.types.package_status.serialize_json(
-                value["package_status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_elasticsearch_service.types.created_at
-
-        out["CreatedAt"] = capo_elasticsearch_service.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_elasticsearch_service.types.last_updated
-
-        out["LastUpdatedAt"] = (
-            capo_elasticsearch_service.types.last_updated.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    if "available_package_version" in value:
-        out["AvailablePackageVersion"] = value["available_package_version"]
-    if "error_details" in value:
-        import capo_elasticsearch_service.types.error_details
-
-        out["ErrorDetails"] = (
-            capo_elasticsearch_service.types.error_details.serialize_json(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageDetails:
     out: PackageDetails = {}  # type: ignore[typeddict-item]
     if data.get("PackageID") is not None:

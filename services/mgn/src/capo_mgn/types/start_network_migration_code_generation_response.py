@@ -14,13 +14,6 @@ class StartNetworkMigrationCodeGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNetworkMigrationCodeGenerationResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartNetworkMigrationCodeGenerationResponse:
     out: StartNetworkMigrationCodeGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:

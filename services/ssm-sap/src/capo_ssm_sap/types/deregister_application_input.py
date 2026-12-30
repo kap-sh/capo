@@ -18,12 +18,3 @@ def serialize_json(value: DeregisterApplicationInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterApplicationInput:
-    out: DeregisterApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    return out

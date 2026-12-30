@@ -21,21 +21,6 @@ class DescribeAlarmHistoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAlarmHistoryOutput) -> dict:
-    out: dict = {}
-    if "alarm_history_items" in value:
-        import capo_cloudwatch.types.alarm_history_items
-
-        out["AlarmHistoryItems"] = (
-            capo_cloudwatch.types.alarm_history_items.serialize_aws_json_1_0(
-                value["alarm_history_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmHistoryOutput:
     out: DescribeAlarmHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmHistoryItems") is not None:
@@ -52,20 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmHistoryOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeAlarmHistoryOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "alarm_history_items" in value:
-        import capo_cloudwatch.types.alarm_history_items
-
-        capo_cloudwatch.types.alarm_history_items.serialize_query(
-            value["alarm_history_items"], pairs, f"{key_prefix}AlarmHistoryItems"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeAlarmHistoryOutput:
     out: DescribeAlarmHistoryOutput = {}  # type: ignore[typeddict-item]
     child_alarm_history_items = el.find("AlarmHistoryItems")
@@ -84,21 +55,6 @@ def deserialize_query(el: Element) -> DescribeAlarmHistoryOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAlarmHistoryOutput) -> dict:
-    out: dict = {}
-    if "alarm_history_items" in value:
-        import capo_cloudwatch.types.alarm_history_items
-
-        out["AlarmHistoryItems"] = (
-            capo_cloudwatch.types.alarm_history_items.serialize_cbor(
-                value["alarm_history_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAlarmHistoryOutput:
     out: DescribeAlarmHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmHistoryItems") is not None:

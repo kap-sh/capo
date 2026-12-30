@@ -104,63 +104,6 @@ def serialize_aws_json_1_1(value: AdminCreateUserRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminCreateUserRequest:
-    out: AdminCreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("UserAttributes") is not None:
-        import capo_cognito_identity_provider.types.attribute_list_type
-
-        out["user_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.deserialize_aws_json_1_1(
-                data["UserAttributes"]
-            )
-        )
-    if data.get("ValidationData") is not None:
-        import capo_cognito_identity_provider.types.attribute_list_type
-
-        out["validation_data"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.deserialize_aws_json_1_1(
-                data["ValidationData"]
-            )
-        )
-    if data.get("TemporaryPassword") is not None:
-        out["temporary_password"] = data["TemporaryPassword"]
-    if data.get("ForceAliasCreation") is not None:
-        out["force_alias_creation"] = data["ForceAliasCreation"]
-    if data.get("MessageAction") is not None:
-        import capo_cognito_identity_provider.types.message_action_type
-
-        out["message_action"] = (
-            capo_cognito_identity_provider.types.message_action_type.deserialize_aws_json_1_1(
-                data["MessageAction"]
-            )
-        )
-    if data.get("DesiredDeliveryMediums") is not None:
-        import capo_cognito_identity_provider.types.delivery_medium_list_type
-
-        out["desired_delivery_mediums"] = (
-            capo_cognito_identity_provider.types.delivery_medium_list_type.deserialize_aws_json_1_1(
-                data["DesiredDeliveryMediums"]
-            )
-        )
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AdminCreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

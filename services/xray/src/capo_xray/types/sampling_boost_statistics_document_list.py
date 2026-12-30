@@ -20,16 +20,3 @@ def serialize_json(value: SamplingBoostStatisticsDocumentList) -> list:
             capo_xray.types.sampling_boost_statistics_document.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SamplingBoostStatisticsDocumentList:
-    import capo_xray.types.sampling_boost_statistics_document
-
-    out: SamplingBoostStatisticsDocumentList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_xray.types.sampling_boost_statistics_document.deserialize_json(item)
-        )
-    return out

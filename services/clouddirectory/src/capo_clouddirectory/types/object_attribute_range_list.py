@@ -20,16 +20,3 @@ def serialize_json(value: ObjectAttributeRangeList) -> list:
             capo_clouddirectory.types.object_attribute_range.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ObjectAttributeRangeList:
-    import capo_clouddirectory.types.object_attribute_range
-
-    out: ObjectAttributeRangeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_clouddirectory.types.object_attribute_range.deserialize_json(item)
-        )
-    return out

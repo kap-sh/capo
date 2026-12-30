@@ -16,19 +16,6 @@ class DeleteLicenseServerEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLicenseServerEndpointResponse) -> dict:
-    out: dict = {}
-    if "license_server_endpoint" in value:
-        import capo_license_manager_user_subscriptions.types.license_server_endpoint
-
-        out["LicenseServerEndpoint"] = (
-            capo_license_manager_user_subscriptions.types.license_server_endpoint.serialize_json(
-                value["license_server_endpoint"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteLicenseServerEndpointResponse:
     out: DeleteLicenseServerEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseServerEndpoint") is not None:

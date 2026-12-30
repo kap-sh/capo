@@ -28,24 +28,3 @@ class ListLensSharesInput(TypedDict, closed=True):
 def serialize_json(value: ListLensSharesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListLensSharesInput:
-    out: ListLensSharesInput = {}  # type: ignore[typeddict-item]
-    if data.get("LensAlias") is not None:
-        out["lens_alias"] = data["LensAlias"]
-    else:
-        out["lens_alias"] = ""
-    if data.get("SharedWithPrefix") is not None:
-        out["shared_with_prefix"] = data["SharedWithPrefix"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Status") is not None:
-        import capo_wellarchitected.types.share_status
-
-        out["status"] = capo_wellarchitected.types.share_status.deserialize_json(
-            data["Status"]
-        )
-    return out

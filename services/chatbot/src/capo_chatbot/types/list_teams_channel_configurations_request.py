@@ -29,14 +29,3 @@ def serialize_json(value: ListTeamsChannelConfigurationsRequest) -> dict:
     if "team_id" in value:
         out["TeamId"] = value["team_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTeamsChannelConfigurationsRequest:
-    out: ListTeamsChannelConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("TeamId") is not None:
-        out["team_id"] = data["TeamId"]
-    return out

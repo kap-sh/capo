@@ -22,22 +22,6 @@ class ExecutionSummaryCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionSummaryCluster) -> dict:
-    out: dict = {}
-    out["clusterId"] = value["cluster_id"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    out["affectedSessionCount"] = value["affected_session_count"]
-    import capo_bedrock_agentcore.types.execution_summary_affected_session_list
-
-    out["affectedSessions"] = (
-        capo_bedrock_agentcore.types.execution_summary_affected_session_list.serialize_json(
-            value["affected_sessions"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionSummaryCluster:
     out: ExecutionSummaryCluster = {}  # type: ignore[typeddict-item]
     if data.get("clusterId") is not None:

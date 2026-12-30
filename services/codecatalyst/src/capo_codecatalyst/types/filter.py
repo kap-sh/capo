@@ -27,22 +27,3 @@ def serialize_json(value: Filter) -> dict:
     if "comparison_operator" in value:
         out["comparisonOperator"] = value["comparison_operator"]
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("values") is not None:
-        import capo_codecatalyst.types.string_list
-
-        out["values"] = capo_codecatalyst.types.string_list.deserialize_json(
-            data["values"]
-        )
-    else:
-        out["values"] = []
-    if data.get("comparisonOperator") is not None:
-        out["comparison_operator"] = data["comparisonOperator"]
-    return out

@@ -35,20 +35,3 @@ def serialize_json(value: EmailContent) -> dict:
 
         out["Template"] = capo_sesv2.types.template.serialize_json(value["template"])
     return out
-
-
-def deserialize_json(data: dict) -> EmailContent:
-    out: EmailContent = {}  # type: ignore[typeddict-item]
-    if data.get("Simple") is not None:
-        import capo_sesv2.types.message
-
-        out["simple"] = capo_sesv2.types.message.deserialize_json(data["Simple"])
-    if data.get("Raw") is not None:
-        import capo_sesv2.types.raw_message
-
-        out["raw"] = capo_sesv2.types.raw_message.deserialize_json(data["Raw"])
-    if data.get("Template") is not None:
-        import capo_sesv2.types.template
-
-        out["template"] = capo_sesv2.types.template.deserialize_json(data["Template"])
-    return out

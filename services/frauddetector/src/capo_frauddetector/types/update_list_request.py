@@ -50,35 +50,6 @@ def serialize_aws_json_1_1(value: UpdateListRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateListRequest:
-    out: UpdateListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("elements") is not None:
-        import capo_frauddetector.types.elements_list
-
-        out["elements"] = (
-            capo_frauddetector.types.elements_list.deserialize_aws_json_1_1(
-                data["elements"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("updateMode") is not None:
-        import capo_frauddetector.types.list_update_mode
-
-        out["update_mode"] = (
-            capo_frauddetector.types.list_update_mode.deserialize_aws_json_1_1(
-                data["updateMode"]
-            )
-        )
-    if data.get("variableType") is not None:
-        out["variable_type"] = data["variableType"]
-    return out
-
-
 def redact_sensitive(value: UpdateListRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "elements" in value:

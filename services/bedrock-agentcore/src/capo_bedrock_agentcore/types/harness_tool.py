@@ -42,33 +42,6 @@ def serialize_json(value: HarnessTool) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessTool:
-    out: HarnessTool = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agentcore.types.harness_tool_type
-
-        out["type"] = capo_bedrock_agentcore.types.harness_tool_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agentcore.types.harness_tool_type.HarnessToolType", ""
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("config") is not None:
-        import capo_bedrock_agentcore.types.harness_tool_configuration
-
-        out["config"] = (
-            capo_bedrock_agentcore.types.harness_tool_configuration.deserialize_json(
-                data["config"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: HarnessTool) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "config" in value:

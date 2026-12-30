@@ -23,24 +23,6 @@ class AgenticRetrieveTraceEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveTraceEvent) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_context.types._prelude.timestamp
-
-    out["occurredAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["occurred_at"]
-    )
-    import capo_context.types.agentic_retrieve_trace_event_attributes
-
-    out["attributes"] = (
-        capo_context.types.agentic_retrieve_trace_event_attributes.serialize_cbor(
-            value["attributes"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEvent:
     out: AgenticRetrieveTraceEvent = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

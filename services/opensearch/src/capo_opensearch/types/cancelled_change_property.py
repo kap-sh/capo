@@ -18,17 +18,6 @@ class CancelledChangeProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelledChangeProperty) -> dict:
-    out: dict = {}
-    if "property_name" in value:
-        out["PropertyName"] = value["property_name"]
-    if "cancelled_value" in value:
-        out["CancelledValue"] = value["cancelled_value"]
-    if "active_value" in value:
-        out["ActiveValue"] = value["active_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> CancelledChangeProperty:
     out: CancelledChangeProperty = {}  # type: ignore[typeddict-item]
     if data.get("PropertyName") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis.types.data_freshness_in_seconds
     import capo_kinesis.types.dead_letter_queue_s3_configuration
@@ -44,33 +42,4 @@ def serialize_aws_json_1_1(value: S3TablesDestinationConfiguration) -> dict:
             value["s3_tables_configuration_list"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> S3TablesDestinationConfiguration:
-    out: S3TablesDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("DataFreshnessInSeconds") is not None:
-        out["data_freshness_in_seconds"] = data["DataFreshnessInSeconds"]
-    if data.get("DeadLetterQueueS3Configuration") is not None:
-        import capo_kinesis.types.dead_letter_queue_s3_configuration
-
-        out["dead_letter_queue_s3_configuration"] = (
-            capo_kinesis.types.dead_letter_queue_s3_configuration.deserialize_aws_json_1_1(
-                data["DeadLetterQueueS3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "S3TablesDestinationConfiguration.dead_letter_queue_s3_configuration required"
-        )
-    if data.get("S3TablesConfigurationList") is not None:
-        import capo_kinesis.types.s3_tables_configuration_list
-
-        out["s3_tables_configuration_list"] = (
-            capo_kinesis.types.s3_tables_configuration_list.deserialize_aws_json_1_1(
-                data["S3TablesConfigurationList"]
-            )
-        )
-    else:
-        out["s3_tables_configuration_list"] = []
     return out

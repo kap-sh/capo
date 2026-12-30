@@ -18,21 +18,6 @@ class DescribeDataRepositoryTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDataRepositoryTasksResponse) -> dict:
-    out: dict = {}
-    if "data_repository_tasks" in value:
-        import capo_fsx.types.data_repository_tasks
-
-        out["DataRepositoryTasks"] = (
-            capo_fsx.types.data_repository_tasks.serialize_aws_json_1_1(
-                value["data_repository_tasks"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDataRepositoryTasksResponse:
     out: DescribeDataRepositoryTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataRepositoryTasks") is not None:

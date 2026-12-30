@@ -17,20 +17,6 @@ class ListResourcePoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourcePoliciesResponse) -> dict:
-    out: dict = {}
-    import capo_secrets_manager.types.resource_policy_summary_list_type
-
-    out["ResourcePolicies"] = (
-        capo_secrets_manager.types.resource_policy_summary_list_type.serialize_aws_json_1_1(
-            value["resource_policies"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourcePoliciesResponse:
     out: ListResourcePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicies") is not None:

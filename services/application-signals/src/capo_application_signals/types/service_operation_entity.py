@@ -31,18 +31,3 @@ def serialize_json(value: ServiceOperationEntity) -> dict:
     if "metric_type" in value:
         out["MetricType"] = value["metric_type"]
     return out
-
-
-def deserialize_json(data: dict) -> ServiceOperationEntity:
-    out: ServiceOperationEntity = {}  # type: ignore[typeddict-item]
-    if data.get("Service") is not None:
-        import capo_application_signals.types.service_entity
-
-        out["service"] = capo_application_signals.types.service_entity.deserialize_json(
-            data["Service"]
-        )
-    if data.get("Operation") is not None:
-        out["operation"] = data["Operation"]
-    if data.get("MetricType") is not None:
-        out["metric_type"] = data["MetricType"]
-    return out

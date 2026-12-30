@@ -35,30 +35,3 @@ def serialize_aws_json_1_0(value: StrategySelector) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StrategySelector:
-    out: StrategySelector = {}  # type: ignore[typeddict-item]
-    if data.get("memoryType") is not None:
-        import capo_opensearchmemory.types.memory_type
-
-        out["memory_type"] = (
-            capo_opensearchmemory.types.memory_type.deserialize_aws_json_1_0(
-                data["memoryType"]
-            )
-        )
-    else:
-        import typing
-
-        out["memory_type"] = typing.cast(
-            "capo_opensearchmemory.types.memory_type.MemoryType", ""
-        )
-    if data.get("memoryStrategyNames") is not None:
-        import capo_opensearchmemory.types.strategy_name_list
-
-        out["memory_strategy_names"] = (
-            capo_opensearchmemory.types.strategy_name_list.deserialize_aws_json_1_0(
-                data["memoryStrategyNames"]
-            )
-        )
-    return out

@@ -9,12 +9,6 @@ class GetSignedBluinsightsUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSignedBluinsightsUrlResponse) -> dict:
-    out: dict = {}
-    out["signedBiUrl"] = value["signed_bi_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSignedBluinsightsUrlResponse:
     out: GetSignedBluinsightsUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("signedBiUrl") is not None:

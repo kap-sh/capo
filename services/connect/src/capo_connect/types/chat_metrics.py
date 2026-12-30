@@ -25,31 +25,6 @@ class ChatMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatMetrics) -> dict:
-    out: dict = {}
-    if "chat_contact_metrics" in value:
-        import capo_connect.types.chat_contact_metrics
-
-        out["ChatContactMetrics"] = (
-            capo_connect.types.chat_contact_metrics.serialize_json(
-                value["chat_contact_metrics"]
-            )
-        )
-    if "agent_metrics" in value:
-        import capo_connect.types.participant_metrics
-
-        out["AgentMetrics"] = capo_connect.types.participant_metrics.serialize_json(
-            value["agent_metrics"]
-        )
-    if "customer_metrics" in value:
-        import capo_connect.types.participant_metrics
-
-        out["CustomerMetrics"] = capo_connect.types.participant_metrics.serialize_json(
-            value["customer_metrics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChatMetrics:
     out: ChatMetrics = {}  # type: ignore[typeddict-item]
     if data.get("ChatContactMetrics") is not None:

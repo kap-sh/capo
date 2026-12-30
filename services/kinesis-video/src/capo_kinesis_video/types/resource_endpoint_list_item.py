@@ -19,19 +19,6 @@ class ResourceEndpointListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceEndpointListItem) -> dict:
-    out: dict = {}
-    if "protocol" in value:
-        import capo_kinesis_video.types.channel_protocol
-
-        out["Protocol"] = capo_kinesis_video.types.channel_protocol.serialize_json(
-            value["protocol"]
-        )
-    if "resource_endpoint" in value:
-        out["ResourceEndpoint"] = value["resource_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceEndpointListItem:
     out: ResourceEndpointListItem = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:

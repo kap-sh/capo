@@ -30,25 +30,6 @@ def serialize_json(value: CancelTimeOffRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CancelTimeOffRequest:
-    out: CancelTimeOffRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("TimeOffId") is not None:
-        out["time_off_id"] = data["TimeOffId"]
-    else:
-        out["time_off_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out
-
-
 def redact_sensitive(value: CancelTimeOffRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

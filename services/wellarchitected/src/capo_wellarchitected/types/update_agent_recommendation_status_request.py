@@ -36,31 +36,6 @@ def serialize_json(value: UpdateAgentRecommendationStatusRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAgentRecommendationStatusRequest:
-    out: UpdateAgentRecommendationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recommendationArn") is not None:
-        out["recommendation_arn"] = data["recommendationArn"]
-    else:
-        out["recommendation_arn"] = ""
-    if data.get("status") is not None:
-        import capo_wellarchitected.types.recommendation_status
-
-        out["status"] = (
-            capo_wellarchitected.types.recommendation_status.deserialize_json(
-                data["status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_wellarchitected.types.recommendation_status.RecommendationStatus", ""
-        )
-    if data.get("updateReason") is not None:
-        out["update_reason"] = data["updateReason"]
-    return out
-
-
 def redact_sensitive(value: UpdateAgentRecommendationStatusRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_reason" in value:

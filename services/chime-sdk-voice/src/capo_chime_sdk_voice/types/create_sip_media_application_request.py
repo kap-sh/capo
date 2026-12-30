@@ -43,33 +43,6 @@ def serialize_json(value: CreateSipMediaApplicationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSipMediaApplicationRequest:
-    out: CreateSipMediaApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsRegion") is not None:
-        out["aws_region"] = data["AwsRegion"]
-    else:
-        out["aws_region"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Endpoints") is not None:
-        import capo_chime_sdk_voice.types.sip_media_application_endpoint_list
-
-        out["endpoints"] = (
-            capo_chime_sdk_voice.types.sip_media_application_endpoint_list.deserialize_json(
-                data["Endpoints"]
-            )
-        )
-    else:
-        out["endpoints"] = []
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_voice.types.tag_list
-
-        out["tags"] = capo_chime_sdk_voice.types.tag_list.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateSipMediaApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:

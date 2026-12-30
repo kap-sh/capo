@@ -30,28 +30,3 @@ def serialize_cbor(value: EvidenceFilter) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> EvidenceFilter:
-    out: EvidenceFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_assurance.types.evidence_filter_name
-
-        out["name"] = capo_assurance.types.evidence_filter_name.deserialize_cbor(
-            data["name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_assurance.types.evidence_filter_name.EvidenceFilterName", ""
-        )
-    if data.get("values") is not None:
-        import capo_assurance.types.filter_value_list
-
-        out["values"] = capo_assurance.types.filter_value_list.deserialize_cbor(
-            data["values"]
-        )
-    else:
-        out["values"] = []
-    return out

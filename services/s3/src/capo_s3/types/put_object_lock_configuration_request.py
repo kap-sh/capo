@@ -47,22 +47,3 @@ def serialize_xml(
         capo_s3.types.object_lock_configuration.serialize_xml(
             value["object_lock_configuration"], el, "ObjectLockConfiguration"
         )
-
-
-def deserialize_xml(el: Element) -> PutObjectLockConfigurationRequest:
-    out: PutObjectLockConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_object_lock_configuration = el.find("ObjectLockConfiguration")
-    if child_object_lock_configuration is not None:
-        import capo_s3.types.object_lock_configuration
-
-        out["object_lock_configuration"] = (
-            capo_s3.types.object_lock_configuration.deserialize_xml(
-                child_object_lock_configuration
-            )
-        )
-    return out

@@ -23,23 +23,6 @@ class ServiceLimitExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLimitExceededException_) -> dict:
-    out: dict = {}
-    if "limit_name" in value:
-        out["LimitName"] = value["limit_name"]
-    out["LimitValue"] = (
-        "NaN"
-        if value.get("limit_value", 0) != value.get("limit_value", 0)
-        else "Infinity"
-        if value.get("limit_value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("limit_value", 0) == float("-inf")
-        else value.get("limit_value", 0)
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceLimitExceededException_:
     out: ServiceLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("LimitName") is not None:

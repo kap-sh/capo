@@ -17,15 +17,6 @@ class PutResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyResponse:
     out: PutResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> PutResourcePolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutResourcePolicyResponse:
     out: PutResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

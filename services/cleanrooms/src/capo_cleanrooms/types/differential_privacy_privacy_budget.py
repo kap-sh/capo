@@ -17,19 +17,6 @@ class DifferentialPrivacyPrivacyBudget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DifferentialPrivacyPrivacyBudget) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.differential_privacy_privacy_budget_aggregation_list
-
-    out["aggregations"] = (
-        capo_cleanrooms.types.differential_privacy_privacy_budget_aggregation_list.serialize_json(
-            value["aggregations"]
-        )
-    )
-    out["epsilon"] = value["epsilon"]
-    return out
-
-
 def deserialize_json(data: dict) -> DifferentialPrivacyPrivacyBudget:
     out: DifferentialPrivacyPrivacyBudget = {}  # type: ignore[typeddict-item]
     if data.get("aggregations") is not None:

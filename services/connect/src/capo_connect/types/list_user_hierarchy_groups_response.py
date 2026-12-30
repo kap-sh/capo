@@ -19,21 +19,6 @@ class ListUserHierarchyGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUserHierarchyGroupsResponse) -> dict:
-    out: dict = {}
-    if "user_hierarchy_group_summary_list" in value:
-        import capo_connect.types.hierarchy_group_summary_list
-
-        out["UserHierarchyGroupSummaryList"] = (
-            capo_connect.types.hierarchy_group_summary_list.serialize_json(
-                value["user_hierarchy_group_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListUserHierarchyGroupsResponse:
     out: ListUserHierarchyGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserHierarchyGroupSummaryList") is not None:

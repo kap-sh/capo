@@ -9,15 +9,6 @@ ProfileList: TypeAlias = list["capo_customer_profiles.types.profile.Profile"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileList) -> list:
-    import capo_customer_profiles.types.profile
-
-    out: list = []
-    for item in value:
-        out.append(capo_customer_profiles.types.profile.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ProfileList:
     import capo_customer_profiles.types.profile
 

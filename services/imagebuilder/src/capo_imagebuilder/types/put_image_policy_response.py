@@ -19,15 +19,6 @@ class PutImagePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutImagePolicyResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "image_arn" in value:
-        out["imageArn"] = value["image_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutImagePolicyResponse:
     out: PutImagePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

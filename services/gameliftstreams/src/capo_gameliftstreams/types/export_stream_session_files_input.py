@@ -23,20 +23,3 @@ def serialize_json(value: ExportStreamSessionFilesInput) -> dict:
     out: dict = {}
     out["OutputUri"] = value["output_uri"]
     return out
-
-
-def deserialize_json(data: dict) -> ExportStreamSessionFilesInput:
-    out: ExportStreamSessionFilesInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("StreamSessionIdentifier") is not None:
-        out["stream_session_identifier"] = data["StreamSessionIdentifier"]
-    else:
-        out["stream_session_identifier"] = ""
-    if data.get("OutputUri") is not None:
-        out["output_uri"] = data["OutputUri"]
-    else:
-        out["output_uri"] = ""
-    return out

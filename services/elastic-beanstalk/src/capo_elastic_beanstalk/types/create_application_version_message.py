@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.application_name
     import capo_elastic_beanstalk.types.application_version_proccess
@@ -102,70 +100,3 @@ def serialize_query(
         capo_elastic_beanstalk.types.image_configuration.serialize_query(
             value["image_configuration"], pairs, f"{key_prefix}ImageConfiguration"
         )
-
-
-def deserialize_query(el: Element) -> CreateApplicationVersionMessage:
-    out: CreateApplicationVersionMessage = {}  # type: ignore[typeddict-item]
-    child_application_name = el.find("ApplicationName")
-    if child_application_name is not None:
-        out["application_name"] = str(child_application_name.text or "")
-    else:
-        out["application_name"] = ""
-    child_version_label = el.find("VersionLabel")
-    if child_version_label is not None:
-        out["version_label"] = str(child_version_label.text or "")
-    else:
-        out["version_label"] = ""
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_source_build_information = el.find("SourceBuildInformation")
-    if child_source_build_information is not None:
-        import capo_elastic_beanstalk.types.source_build_information
-
-        out["source_build_information"] = (
-            capo_elastic_beanstalk.types.source_build_information.deserialize_query(
-                child_source_build_information
-            )
-        )
-    child_source_bundle = el.find("SourceBundle")
-    if child_source_bundle is not None:
-        import capo_elastic_beanstalk.types.s3_location
-
-        out["source_bundle"] = (
-            capo_elastic_beanstalk.types.s3_location.deserialize_query(
-                child_source_bundle
-            )
-        )
-    child_build_configuration = el.find("BuildConfiguration")
-    if child_build_configuration is not None:
-        import capo_elastic_beanstalk.types.build_configuration
-
-        out["build_configuration"] = (
-            capo_elastic_beanstalk.types.build_configuration.deserialize_query(
-                child_build_configuration
-            )
-        )
-    child_auto_create_application = el.find("AutoCreateApplication")
-    if child_auto_create_application is not None:
-        out["auto_create_application"] = (
-            child_auto_create_application.text or ""
-        ).lower() == "true"
-    child_process = el.find("Process")
-    if child_process is not None:
-        out["process"] = (child_process.text or "").lower() == "true"
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_elastic_beanstalk.types.tags
-
-        out["tags"] = capo_elastic_beanstalk.types.tags.deserialize_query(child_tags)
-    child_image_configuration = el.find("ImageConfiguration")
-    if child_image_configuration is not None:
-        import capo_elastic_beanstalk.types.image_configuration
-
-        out["image_configuration"] = (
-            capo_elastic_beanstalk.types.image_configuration.deserialize_query(
-                child_image_configuration
-            )
-        )
-    return out

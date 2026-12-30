@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.registry_type
     import capo_cloudformation.types.type_name
@@ -38,21 +36,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}TypeName", str(value["type_name"])))
     if "policy_document" in value:
         pairs.append((f"{key_prefix}PolicyDocument", str(value["policy_document"])))
-
-
-def deserialize_query(el: Element) -> PutTypePolicyInput:
-    out: PutTypePolicyInput = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_cloudformation.types.registry_type
-
-        out["type"] = capo_cloudformation.types.registry_type.deserialize_query(
-            child_type
-        )
-    child_type_name = el.find("TypeName")
-    if child_type_name is not None:
-        out["type_name"] = str(child_type_name.text or "")
-    child_policy_document = el.find("PolicyDocument")
-    if child_policy_document is not None:
-        out["policy_document"] = str(child_policy_document.text or "")
-    return out

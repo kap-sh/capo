@@ -39,42 +39,6 @@ class ActionConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionConnectorSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["ActionConnectorId"] = value["action_connector_id"]
-    import capo_quicksight.types.action_connector_type
-
-    out["Type"] = capo_quicksight.types.action_connector_type.serialize_json(
-        value["type"]
-    )
-    out["Name"] = value["name"]
-    if "created_time" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["created_time"]
-        )
-    import capo_quicksight.types._prelude.timestamp
-
-    out["LastUpdatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    if "status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["Status"] = capo_quicksight.types.resource_status.serialize_json(
-            value["status"]
-        )
-    if "error" in value:
-        import capo_quicksight.types.action_connector_error
-
-        out["Error"] = capo_quicksight.types.action_connector_error.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActionConnectorSummary:
     out: ActionConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

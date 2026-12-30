@@ -44,25 +44,6 @@ def serialize_json(value: IntegrationEnvironmentVariableInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IntegrationEnvironmentVariableInput:
-    out: IntegrationEnvironmentVariableInput = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("KeyOverride") is not None:
-        out["key_override"] = data["KeyOverride"]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    if data.get("Type") is not None:
-        import capo_amplifygen3.types.environment_variable_type
-
-        out["type"] = capo_amplifygen3.types.environment_variable_type.deserialize_json(
-            data["Type"]
-        )
-    return out
-
-
 def redact_sensitive(value: IntegrationEnvironmentVariableInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

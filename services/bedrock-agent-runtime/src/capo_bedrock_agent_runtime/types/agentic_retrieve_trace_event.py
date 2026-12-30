@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agent_runtime._protocol.eventstream import Message
 from capo_bedrock_agent_runtime.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -22,20 +22,6 @@ class AgenticRetrieveTraceEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveTraceEvent) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["timestamp"] = value["timestamp"]
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_trace_event_attributes
-
-    out["attributes"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_trace_event_attributes.serialize_json(
-            value["attributes"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveTraceEvent:
     out: AgenticRetrieveTraceEvent = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -57,17 +43,6 @@ def deserialize_json(data: dict) -> AgenticRetrieveTraceEvent:
     else:
         raise DeserializationError("AgenticRetrieveTraceEvent.attributes required")
     return out
-
-
-def serialize_event_json(value: AgenticRetrieveTraceEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "traceEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> AgenticRetrieveTraceEvent:

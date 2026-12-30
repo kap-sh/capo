@@ -20,18 +20,3 @@ def serialize_json(value: GuardrailContentQualifierList) -> list:
             capo_bedrock_runtime.types.guardrail_content_qualifier.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> GuardrailContentQualifierList:
-    import capo_bedrock_runtime.types.guardrail_content_qualifier
-
-    out: GuardrailContentQualifierList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_runtime.types.guardrail_content_qualifier.deserialize_json(
-                item
-            )
-        )
-    return out

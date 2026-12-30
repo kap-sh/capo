@@ -39,34 +39,3 @@ def serialize_xml(
     capo_cloudfront.types.field_list.serialize_xml(value["fields"], el, "Fields")
     SubElement(el, "Name").text = str(value["name"])
     SubElement(el, "SamplingRate").text = str(value["sampling_rate"])
-
-
-def deserialize_xml(el: Element) -> CreateRealtimeLogConfigRequest:
-    out: CreateRealtimeLogConfigRequest = {}  # type: ignore[typeddict-item]
-    child_end_points = el.find("EndPoints")
-    if child_end_points is not None:
-        import capo_cloudfront.types.end_point_list
-
-        out["end_points"] = capo_cloudfront.types.end_point_list.deserialize_xml(
-            child_end_points
-        )
-    else:
-        out["end_points"] = []
-    child_fields = el.find("Fields")
-    if child_fields is not None:
-        import capo_cloudfront.types.field_list
-
-        out["fields"] = capo_cloudfront.types.field_list.deserialize_xml(child_fields)
-    else:
-        out["fields"] = []
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_sampling_rate = el.find("SamplingRate")
-    if child_sampling_rate is not None:
-        out["sampling_rate"] = int(child_sampling_rate.text or "")
-    else:
-        out["sampling_rate"] = 0
-    return out

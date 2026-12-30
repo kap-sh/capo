@@ -19,21 +19,6 @@ class ListStudioSessionMappingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStudioSessionMappingsOutput) -> dict:
-    out: dict = {}
-    if "session_mappings" in value:
-        import capo_emr.types.session_mapping_summary_list
-
-        out["SessionMappings"] = (
-            capo_emr.types.session_mapping_summary_list.serialize_aws_json_1_1(
-                value["session_mappings"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListStudioSessionMappingsOutput:
     out: ListStudioSessionMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("SessionMappings") is not None:

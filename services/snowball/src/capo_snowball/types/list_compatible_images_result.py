@@ -19,21 +19,6 @@ class ListCompatibleImagesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCompatibleImagesResult) -> dict:
-    out: dict = {}
-    if "compatible_images" in value:
-        import capo_snowball.types.compatible_image_list
-
-        out["CompatibleImages"] = (
-            capo_snowball.types.compatible_image_list.serialize_aws_json_1_1(
-                value["compatible_images"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCompatibleImagesResult:
     out: ListCompatibleImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("CompatibleImages") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListCompatibleImagesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCompatibleImagesResult) -> dict:
-    out: dict = {}
-    if "compatible_images" in value:
-        import capo_snowball.types.compatible_image_list
-
-        out["CompatibleImages"] = (
-            capo_snowball.types.compatible_image_list.serialize_cbor(
-                value["compatible_images"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListCompatibleImagesResult:
     out: ListCompatibleImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("CompatibleImages") is not None:

@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: PatchOrchestratorFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PatchOrchestratorFilter:
-    out: PatchOrchestratorFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    if data.get("Values") is not None:
-        import capo_ssm.types.patch_orchestrator_filter_values
-
-        out["values"] = (
-            capo_ssm.types.patch_orchestrator_filter_values.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    return out

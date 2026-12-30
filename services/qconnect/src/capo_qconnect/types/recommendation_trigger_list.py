@@ -11,15 +11,6 @@ RecommendationTriggerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationTriggerList) -> list:
-    import capo_qconnect.types.recommendation_trigger
-
-    out: list = []
-    for item in value:
-        out.append(capo_qconnect.types.recommendation_trigger.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RecommendationTriggerList:
     import capo_qconnect.types.recommendation_trigger
 

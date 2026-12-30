@@ -44,67 +44,6 @@ class GroupingRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingRecommendation) -> dict:
-    out: dict = {}
-    out["groupingRecommendationId"] = value["grouping_recommendation_id"]
-    import capo_resiliencehub.types.grouping_app_component
-
-    out["groupingAppComponent"] = (
-        capo_resiliencehub.types.grouping_app_component.serialize_json(
-            value["grouping_app_component"]
-        )
-    )
-    import capo_resiliencehub.types.grouping_resource_list
-
-    out["resources"] = capo_resiliencehub.types.grouping_resource_list.serialize_json(
-        value["resources"]
-    )
-    out["score"] = (
-        "NaN"
-        if value.get("score", 0) != value.get("score", 0)
-        else "Infinity"
-        if value.get("score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("score", 0) == float("-inf")
-        else value.get("score", 0)
-    )
-    import capo_resiliencehub.types.string255_list
-
-    out["recommendationReasons"] = (
-        capo_resiliencehub.types.string255_list.serialize_json(
-            value["recommendation_reasons"]
-        )
-    )
-    import capo_resiliencehub.types.grouping_recommendation_status_type
-
-    out["status"] = (
-        capo_resiliencehub.types.grouping_recommendation_status_type.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_resiliencehub.types.grouping_recommendation_confidence_level
-
-    out["confidenceLevel"] = (
-        capo_resiliencehub.types.grouping_recommendation_confidence_level.serialize_json(
-            value["confidence_level"]
-        )
-    )
-    import capo_resiliencehub.types.time_stamp
-
-    out["creationTime"] = capo_resiliencehub.types.time_stamp.serialize_json(
-        value["creation_time"]
-    )
-    if "rejection_reason" in value:
-        import capo_resiliencehub.types.grouping_recommendation_rejection_reason
-
-        out["rejectionReason"] = (
-            capo_resiliencehub.types.grouping_recommendation_rejection_reason.serialize_json(
-                value["rejection_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GroupingRecommendation:
     out: GroupingRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("groupingRecommendationId") is not None:

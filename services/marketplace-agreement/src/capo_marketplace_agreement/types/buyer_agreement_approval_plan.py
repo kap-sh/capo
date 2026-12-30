@@ -27,29 +27,6 @@ class BuyerAgreementApprovalPlan(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BuyerAgreementApprovalPlan) -> dict:
-    out: dict = {}
-    out["planReference"] = value["plan_reference"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_marketplace_agreement.types.buyer_agreement_approval_plan_levels
-
-    out["levels"] = (
-        capo_marketplace_agreement.types.buyer_agreement_approval_plan_levels.serialize_aws_json_1_0(
-            value["levels"]
-        )
-    )
-    if "policy_source" in value:
-        import capo_marketplace_agreement.types.buyer_agreement_approval_policy_source
-
-        out["policySource"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_policy_source.serialize_aws_json_1_0(
-                value["policy_source"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlan:
     out: BuyerAgreementApprovalPlan = {}  # type: ignore[typeddict-item]
     if data.get("planReference") is not None:
@@ -80,29 +57,6 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlan:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuyerAgreementApprovalPlan) -> dict:
-    out: dict = {}
-    out["planReference"] = value["plan_reference"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_marketplace_agreement.types.buyer_agreement_approval_plan_levels
-
-    out["levels"] = (
-        capo_marketplace_agreement.types.buyer_agreement_approval_plan_levels.serialize_cbor(
-            value["levels"]
-        )
-    )
-    if "policy_source" in value:
-        import capo_marketplace_agreement.types.buyer_agreement_approval_policy_source
-
-        out["policySource"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_policy_source.serialize_cbor(
-                value["policy_source"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlan:
     out: BuyerAgreementApprovalPlan = {}  # type: ignore[typeddict-item]
     if data.get("planReference") is not None:

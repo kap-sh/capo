@@ -50,42 +50,6 @@ class GetEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEntityResponse) -> dict:
-    out: dict = {}
-    out["entityId"] = value["entity_id"]
-    out["entityName"] = value["entity_name"]
-    out["arn"] = value["arn"]
-    import capo_iottwinmaker.types.status
-
-    out["status"] = capo_iottwinmaker.types.status.serialize_json(value["status"])
-    out["workspaceId"] = value["workspace_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "components" in value:
-        import capo_iottwinmaker.types.components_map
-
-        out["components"] = capo_iottwinmaker.types.components_map.serialize_json(
-            value["components"]
-        )
-    out["parentEntityId"] = value["parent_entity_id"]
-    out["hasChildEntities"] = value["has_child_entities"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    if "sync_source" in value:
-        out["syncSource"] = value["sync_source"]
-    if "are_all_components_returned" in value:
-        out["areAllComponentsReturned"] = value["are_all_components_returned"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEntityResponse:
     out: GetEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:

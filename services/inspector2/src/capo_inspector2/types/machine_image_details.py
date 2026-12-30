@@ -48,36 +48,6 @@ class MachineImageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MachineImageDetails) -> dict:
-    out: dict = {}
-    out["machineImageId"] = value["machine_image_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "owner_account_id" in value:
-        out["ownerAccountId"] = value["owner_account_id"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "architecture" in value:
-        out["architecture"] = value["architecture"]
-    if "creation_date" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["creationDate"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "state" in value:
-        out["state"] = value["state"]
-    if "is_public" in value:
-        out["isPublic"] = value["is_public"]
-    if "root_device_type" in value:
-        out["rootDeviceType"] = value["root_device_type"]
-    if "virtualization_type" in value:
-        out["virtualizationType"] = value["virtualization_type"]
-    if "source_resource_id" in value:
-        out["sourceResourceId"] = value["source_resource_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MachineImageDetails:
     out: MachineImageDetails = {}  # type: ignore[typeddict-item]
     if data.get("machineImageId") is not None:

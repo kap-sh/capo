@@ -14,13 +14,6 @@ class SessionStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionStatistics) -> dict:
-    out: dict = {}
-    if "dpu_execution_in_millis" in value:
-        out["DpuExecutionInMillis"] = value["dpu_execution_in_millis"]
-    return out
-
-
 def deserialize_json(data: dict) -> SessionStatistics:
     out: SessionStatistics = {}  # type: ignore[typeddict-item]
     if data.get("DpuExecutionInMillis") is not None:

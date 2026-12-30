@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.integer_optional
     import capo_redshift.types.string
@@ -34,16 +32,3 @@ def serialize_query(
         )
     if "node_count" in value:
         pairs.append((f"{key_prefix}NodeCount", str(value["node_count"])))
-
-
-def deserialize_query(el: Element) -> PurchaseReservedNodeOfferingMessage:
-    out: PurchaseReservedNodeOfferingMessage = {}  # type: ignore[typeddict-item]
-    child_reserved_node_offering_id = el.find("ReservedNodeOfferingId")
-    if child_reserved_node_offering_id is not None:
-        out["reserved_node_offering_id"] = str(
-            child_reserved_node_offering_id.text or ""
-        )
-    child_node_count = el.find("NodeCount")
-    if child_node_count is not None:
-        out["node_count"] = int(child_node_count.text or "")
-    return out

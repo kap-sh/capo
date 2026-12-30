@@ -58,38 +58,3 @@ def serialize_json(value: DataTableValue) -> dict:
     if "last_modified_region" in value:
         out["LastModifiedRegion"] = value["last_modified_region"]
     return out
-
-
-def deserialize_json(data: dict) -> DataTableValue:
-    out: DataTableValue = {}  # type: ignore[typeddict-item]
-    if data.get("PrimaryValues") is not None:
-        import capo_connect.types.primary_values_set
-
-        out["primary_values"] = capo_connect.types.primary_values_set.deserialize_json(
-            data["PrimaryValues"]
-        )
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("LockVersion") is not None:
-        import capo_connect.types.data_table_lock_version
-
-        out["lock_version"] = (
-            capo_connect.types.data_table_lock_version.deserialize_json(
-                data["LockVersion"]
-            )
-        )
-    if data.get("LastModifiedTime") is not None:
-        import capo_connect.types.timestamp
-
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
-            data["LastModifiedTime"]
-        )
-    if data.get("LastModifiedRegion") is not None:
-        out["last_modified_region"] = data["LastModifiedRegion"]
-    return out

@@ -25,20 +25,6 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: Credentials, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}AccessKeyId", str(value["access_key_id"])))
-    pairs.append((f"{key_prefix}SecretAccessKey", str(value["secret_access_key"])))
-    pairs.append((f"{key_prefix}SessionToken", str(value["session_token"])))
-    import capo_sts.types.date_type
-
-    capo_sts.types.date_type.serialize_query(
-        value["expiration"], pairs, f"{key_prefix}Expiration"
-    )
-
-
 def deserialize_query(el: Element) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     child_access_key_id = el.find("AccessKeyId")

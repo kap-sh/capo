@@ -51,34 +51,3 @@ def serialize_json(value: UpdateCustomDetectionRuleOrgConfigurationRequest) -> d
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCustomDetectionRuleOrgConfigurationRequest:
-    out: UpdateCustomDetectionRuleOrgConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleId") is not None:
-        out["rule_id"] = data["RuleId"]
-    else:
-        out["rule_id"] = ""
-    if data.get("mode") is not None:
-        import capo_guardduty.types.association_mode
-
-        out["mode"] = capo_guardduty.types.association_mode.deserialize_json(
-            data["mode"]
-        )
-    if data.get("includeAccountIds") is not None:
-        import capo_guardduty.types.detection_rule_account_ids
-
-        out["include_account_ids"] = (
-            capo_guardduty.types.detection_rule_account_ids.deserialize_json(
-                data["includeAccountIds"]
-            )
-        )
-    if data.get("excludeAccountIds") is not None:
-        import capo_guardduty.types.detection_rule_account_ids
-
-        out["exclude_account_ids"] = (
-            capo_guardduty.types.detection_rule_account_ids.deserialize_json(
-                data["excludeAccountIds"]
-            )
-        )
-    return out

@@ -9,15 +9,6 @@ VmEntitlementList: TypeAlias = list["capo_evs.types.vm_entitlement.VmEntitlement
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VmEntitlementList) -> list:
-    import capo_evs.types.vm_entitlement
-
-    out: list = []
-    for item in value:
-        out.append(capo_evs.types.vm_entitlement.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> VmEntitlementList:
     import capo_evs.types.vm_entitlement
 

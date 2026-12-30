@@ -30,20 +30,3 @@ def serialize_json(value: RegisterAccountAssociationRequest) -> dict:
     out["AccountAssociationId"] = value["account_association_id"]
     out["DeviceDiscoveryId"] = value["device_discovery_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterAccountAssociationRequest:
-    out: RegisterAccountAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ManagedThingId") is not None:
-        out["managed_thing_id"] = data["ManagedThingId"]
-    else:
-        out["managed_thing_id"] = ""
-    if data.get("AccountAssociationId") is not None:
-        out["account_association_id"] = data["AccountAssociationId"]
-    else:
-        out["account_association_id"] = ""
-    if data.get("DeviceDiscoveryId") is not None:
-        out["device_discovery_id"] = data["DeviceDiscoveryId"]
-    else:
-        out["device_discovery_id"] = ""
-    return out

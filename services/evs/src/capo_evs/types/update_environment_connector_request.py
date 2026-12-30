@@ -37,22 +37,3 @@ def serialize_aws_json_1_0(value: UpdateEnvironmentConnectorRequest) -> dict:
     if "secret_identifier" in value:
         out["secretIdentifier"] = value["secret_identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateEnvironmentConnectorRequest:
-    out: UpdateEnvironmentConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("connectorId") is not None:
-        out["connector_id"] = data["connectorId"]
-    else:
-        out["connector_id"] = ""
-    if data.get("applianceFqdn") is not None:
-        out["appliance_fqdn"] = data["applianceFqdn"]
-    if data.get("secretIdentifier") is not None:
-        out["secret_identifier"] = data["secretIdentifier"]
-    return out

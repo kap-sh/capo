@@ -26,29 +26,6 @@ class GetScopeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetScopeOutput) -> dict:
-    out: dict = {}
-    out["scopeId"] = value["scope_id"]
-    import capo_networkflowmonitor.types.scope_status
-
-    out["status"] = capo_networkflowmonitor.types.scope_status.serialize_json(
-        value["status"]
-    )
-    out["scopeArn"] = value["scope_arn"]
-    import capo_networkflowmonitor.types.target_resource_list
-
-    out["targets"] = capo_networkflowmonitor.types.target_resource_list.serialize_json(
-        value["targets"]
-    )
-    if "tags" in value:
-        import capo_networkflowmonitor.types.tag_map
-
-        out["tags"] = capo_networkflowmonitor.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetScopeOutput:
     out: GetScopeOutput = {}  # type: ignore[typeddict-item]
     if data.get("scopeId") is not None:

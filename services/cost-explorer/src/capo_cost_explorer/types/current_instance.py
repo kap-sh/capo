@@ -49,57 +49,6 @@ class CurrentInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CurrentInstance) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "instance_name" in value:
-        out["InstanceName"] = value["instance_name"]
-    if "tags" in value:
-        import capo_cost_explorer.types.tag_values_list
-
-        out["Tags"] = capo_cost_explorer.types.tag_values_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "resource_details" in value:
-        import capo_cost_explorer.types.resource_details
-
-        out["ResourceDetails"] = (
-            capo_cost_explorer.types.resource_details.serialize_aws_json_1_1(
-                value["resource_details"]
-            )
-        )
-    if "resource_utilization" in value:
-        import capo_cost_explorer.types.resource_utilization
-
-        out["ResourceUtilization"] = (
-            capo_cost_explorer.types.resource_utilization.serialize_aws_json_1_1(
-                value["resource_utilization"]
-            )
-        )
-    if "reservation_covered_hours_in_lookback_period" in value:
-        out["ReservationCoveredHoursInLookbackPeriod"] = value[
-            "reservation_covered_hours_in_lookback_period"
-        ]
-    if "savings_plans_covered_hours_in_lookback_period" in value:
-        out["SavingsPlansCoveredHoursInLookbackPeriod"] = value[
-            "savings_plans_covered_hours_in_lookback_period"
-        ]
-    if "on_demand_hours_in_lookback_period" in value:
-        out["OnDemandHoursInLookbackPeriod"] = value[
-            "on_demand_hours_in_lookback_period"
-        ]
-    if "total_running_hours_in_lookback_period" in value:
-        out["TotalRunningHoursInLookbackPeriod"] = value[
-            "total_running_hours_in_lookback_period"
-        ]
-    if "monthly_cost" in value:
-        out["MonthlyCost"] = value["monthly_cost"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CurrentInstance:
     out: CurrentInstance = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

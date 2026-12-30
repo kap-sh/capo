@@ -18,21 +18,6 @@ class GetResourceExplorerSetupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceExplorerSetupOutput) -> dict:
-    out: dict = {}
-    if "regions" in value:
-        import capo_resource_explorer_2.types.region_status_list
-
-        out["Regions"] = (
-            capo_resource_explorer_2.types.region_status_list.serialize_json(
-                value["regions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourceExplorerSetupOutput:
     out: GetResourceExplorerSetupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:

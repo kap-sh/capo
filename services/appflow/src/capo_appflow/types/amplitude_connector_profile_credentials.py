@@ -24,19 +24,6 @@ def serialize_json(value: AmplitudeConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AmplitudeConnectorProfileCredentials:
-    out: AmplitudeConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("apiKey") is not None:
-        out["api_key"] = data["apiKey"]
-    else:
-        out["api_key"] = ""
-    if data.get("secretKey") is not None:
-        out["secret_key"] = data["secretKey"]
-    else:
-        out["secret_key"] = ""
-    return out
-
-
 def redact_sensitive(value: AmplitudeConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:

@@ -17,19 +17,6 @@ class ListDataViewsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataViewsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "data_views" in value:
-        import capo_finspace_data.types.data_view_list
-
-        out["dataViews"] = capo_finspace_data.types.data_view_list.serialize_json(
-            value["data_views"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataViewsResponse:
     out: ListDataViewsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

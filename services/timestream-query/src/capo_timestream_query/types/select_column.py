@@ -24,25 +24,6 @@ class SelectColumn(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SelectColumn) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_timestream_query.types.type
-
-        out["Type"] = capo_timestream_query.types.type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "aliased" in value:
-        out["Aliased"] = value["aliased"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SelectColumn:
     out: SelectColumn = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -18,16 +18,3 @@ def serialize_json(value: DataTableValueIdentifierList) -> list:
     for item in value:
         out.append(capo_connect.types.data_table_value_identifier.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DataTableValueIdentifierList:
-    import capo_connect.types.data_table_value_identifier
-
-    out: DataTableValueIdentifierList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.data_table_value_identifier.deserialize_json(item)
-        )
-    return out

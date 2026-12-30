@@ -53,49 +53,6 @@ class GetAnnotationImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAnnotationImportResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["destinationName"] = value["destination_name"]
-    out["versionName"] = value["version_name"]
-    out["roleArn"] = value["role_arn"]
-    out["status"] = value["status"]
-    out["statusMessage"] = value["status_message"]
-    import capo_omics.types.creation_time
-
-    out["creationTime"] = capo_omics.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_omics.types.update_time
-
-    out["updateTime"] = capo_omics.types.update_time.serialize_json(
-        value["update_time"]
-    )
-    import capo_omics.types.completion_time
-
-    out["completionTime"] = capo_omics.types.completion_time.serialize_json(
-        value["completion_time"]
-    )
-    import capo_omics.types.annotation_import_item_details
-
-    out["items"] = capo_omics.types.annotation_import_item_details.serialize_json(
-        value["items"]
-    )
-    out["runLeftNormalization"] = value.get("run_left_normalization", False)
-    import capo_omics.types.format_options
-
-    out["formatOptions"] = capo_omics.types.format_options.serialize_json(
-        value["format_options"]
-    )
-    if "annotation_fields" in value:
-        import capo_omics.types.annotation_field_map
-
-        out["annotationFields"] = capo_omics.types.annotation_field_map.serialize_json(
-            value["annotation_fields"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAnnotationImportResponse:
     out: GetAnnotationImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

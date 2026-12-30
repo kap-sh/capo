@@ -56,31 +56,6 @@ def serialize_json(value: CostInputs) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CostInputs:
-    out: CostInputs = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        import capo_appmonetization.types.cost_source
-
-        out["source"] = capo_appmonetization.types.cost_source.deserialize_json(
-            data["source"]
-        )
-    if data.get("unknown") is not None:
-        import capo_appmonetization.types.unknown_cost_list
-
-        out["unknown"] = capo_appmonetization.types.unknown_cost_list.deserialize_json(
-            data["unknown"]
-        )
-    if data.get("fixedMonthlyCost") is not None:
-        out["fixed_monthly_cost"] = float(data["fixedMonthlyCost"])
-    if data.get("margins") is not None:
-        import capo_appmonetization.types.margin_list
-
-        out["margins"] = capo_appmonetization.types.margin_list.deserialize_json(
-            data["margins"]
-        )
-    return out
-
-
 def redact_sensitive(value: CostInputs) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "unknown" in value:

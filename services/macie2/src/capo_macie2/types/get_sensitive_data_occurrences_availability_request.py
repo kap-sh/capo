@@ -17,12 +17,3 @@ class GetSensitiveDataOccurrencesAvailabilityRequest(TypedDict, closed=True):
 def serialize_json(value: GetSensitiveDataOccurrencesAvailabilityRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSensitiveDataOccurrencesAvailabilityRequest:
-    out: GetSensitiveDataOccurrencesAvailabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("findingId") is not None:
-        out["finding_id"] = data["findingId"]
-    else:
-        out["finding_id"] = ""
-    return out

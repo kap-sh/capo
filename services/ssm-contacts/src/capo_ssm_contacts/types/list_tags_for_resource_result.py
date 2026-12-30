@@ -14,17 +14,6 @@ class ListTagsForResourceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForResourceResult) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_ssm_contacts.types.tags_list
-
-        out["Tags"] = capo_ssm_contacts.types.tags_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResult:
     out: ListTagsForResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

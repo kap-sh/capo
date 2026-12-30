@@ -17,12 +17,3 @@ class RegisterServerlessDataRetentionPortfolioRequest(TypedDict, closed=True):
 def serialize_json(value: RegisterServerlessDataRetentionPortfolioRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RegisterServerlessDataRetentionPortfolioRequest:
-    out: RegisterServerlessDataRetentionPortfolioRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    return out

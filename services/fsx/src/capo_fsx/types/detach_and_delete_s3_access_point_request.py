@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: DetachAndDeleteS3AccessPointRequest) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetachAndDeleteS3AccessPointRequest:
-    out: DetachAndDeleteS3AccessPointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

@@ -24,14 +24,3 @@ def serialize_json(value: StartProviderDeploymentRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartProviderDeploymentRequest:
-    out: StartProviderDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeploymentId") is not None:
-        out["deployment_id"] = data["DeploymentId"]
-    else:
-        out["deployment_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

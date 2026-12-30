@@ -16,19 +16,6 @@ class DescribePHIDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePHIDetectionJobResponse) -> dict:
-    out: dict = {}
-    if "comprehend_medical_async_job_properties" in value:
-        import capo_comprehendmedical.types.comprehend_medical_async_job_properties
-
-        out["ComprehendMedicalAsyncJobProperties"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties.serialize_aws_json_1_1(
-                value["comprehend_medical_async_job_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePHIDetectionJobResponse:
     out: DescribePHIDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComprehendMedicalAsyncJobProperties") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePHIDetectionJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribePHIDetectionJobResponse) -> dict:
-    out: dict = {}
-    if "comprehend_medical_async_job_properties" in value:
-        import capo_comprehendmedical.types.comprehend_medical_async_job_properties
-
-        out["ComprehendMedicalAsyncJobProperties"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties.serialize_cbor(
-                value["comprehend_medical_async_job_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribePHIDetectionJobResponse:
     out: DescribePHIDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComprehendMedicalAsyncJobProperties") is not None:

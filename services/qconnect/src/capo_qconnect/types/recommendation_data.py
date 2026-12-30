@@ -29,33 +29,6 @@ class RecommendationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationData) -> dict:
-    out: dict = {}
-    out["recommendationId"] = value["recommendation_id"]
-    if "document" in value:
-        import capo_qconnect.types.document
-
-        out["document"] = capo_qconnect.types.document.serialize_json(value["document"])
-    out["relevanceScore"] = (
-        "NaN"
-        if value.get("relevance_score", 0) != value.get("relevance_score", 0)
-        else "Infinity"
-        if value.get("relevance_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("relevance_score", 0) == float("-inf")
-        else value.get("relevance_score", 0)
-    )
-    if "relevance_level" in value:
-        out["relevanceLevel"] = value["relevance_level"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "data" in value:
-        import capo_qconnect.types.data_summary
-
-        out["data"] = capo_qconnect.types.data_summary.serialize_json(value["data"])
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationData:
     out: RecommendationData = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:

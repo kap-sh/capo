@@ -16,17 +16,6 @@ class ArtifactConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactConfigOutput) -> dict:
-    out: dict = {}
-    if "s3_encryption" in value:
-        import capo_synthetics.types.s3_encryption_config
-
-        out["S3Encryption"] = capo_synthetics.types.s3_encryption_config.serialize_json(
-            value["s3_encryption"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ArtifactConfigOutput:
     out: ArtifactConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("S3Encryption") is not None:

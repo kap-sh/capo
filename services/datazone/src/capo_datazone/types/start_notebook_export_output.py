@@ -35,33 +35,6 @@ class StartNotebookExportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNotebookExportOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["domainId"] = value["domain_id"]
-    out["owningProjectId"] = value["owning_project_id"]
-    out["notebookId"] = value["notebook_id"]
-    import capo_datazone.types.file_format
-
-    out["fileFormat"] = capo_datazone.types.file_format.serialize_json(
-        value["file_format"]
-    )
-    import capo_datazone.types.notebook_export_status
-
-    out["status"] = capo_datazone.types.notebook_export_status.serialize_json(
-        value["status"]
-    )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartNotebookExportOutput:
     out: StartNotebookExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

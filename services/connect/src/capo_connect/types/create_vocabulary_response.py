@@ -20,16 +20,6 @@ class CreateVocabularyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVocabularyResponse) -> dict:
-    out: dict = {}
-    out["VocabularyArn"] = value["vocabulary_arn"]
-    out["VocabularyId"] = value["vocabulary_id"]
-    import capo_connect.types.vocabulary_state
-
-    out["State"] = capo_connect.types.vocabulary_state.serialize_json(value["state"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateVocabularyResponse:
     out: CreateVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyArn") is not None:

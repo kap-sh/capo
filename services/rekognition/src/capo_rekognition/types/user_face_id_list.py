@@ -11,7 +11,3 @@ UserFaceIdList: TypeAlias = list["capo_rekognition.types.face_id.FaceId"]
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: UserFaceIdList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> UserFaceIdList:
-    return [item for item in data if item is not None]

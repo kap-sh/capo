@@ -31,20 +31,3 @@ def serialize_aws_json_1_0(value: KmsEncryptionSettings) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> KmsEncryptionSettings:
-    out: KmsEncryptionSettings = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("encryptionContext") is not None:
-        import capo_verifiedpermissions.types.encryption_context
-
-        out["encryption_context"] = (
-            capo_verifiedpermissions.types.encryption_context.deserialize_aws_json_1_0(
-                data["encryptionContext"]
-            )
-        )
-    return out

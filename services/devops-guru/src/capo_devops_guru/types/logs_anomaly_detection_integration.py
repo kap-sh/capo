@@ -14,17 +14,6 @@ class LogsAnomalyDetectionIntegration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogsAnomalyDetectionIntegration) -> dict:
-    out: dict = {}
-    if "opt_in_status" in value:
-        import capo_devops_guru.types.opt_in_status
-
-        out["OptInStatus"] = capo_devops_guru.types.opt_in_status.serialize_json(
-            value["opt_in_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LogsAnomalyDetectionIntegration:
     out: LogsAnomalyDetectionIntegration = {}  # type: ignore[typeddict-item]
     if data.get("OptInStatus") is not None:

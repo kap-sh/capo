@@ -27,18 +27,3 @@ def serialize_aws_json_1_0(value: DeleteQueueRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteQueueRequest:
-    out: DeleteQueueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterIdentifier") is not None:
-        out["cluster_identifier"] = data["clusterIdentifier"]
-    else:
-        out["cluster_identifier"] = ""
-    if data.get("queueIdentifier") is not None:
-        out["queue_identifier"] = data["queueIdentifier"]
-    else:
-        out["queue_identifier"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

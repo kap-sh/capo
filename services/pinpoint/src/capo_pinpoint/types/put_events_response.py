@@ -13,17 +13,6 @@ class PutEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEventsResponse) -> dict:
-    out: dict = {}
-    if "events_response" in value:
-        import capo_pinpoint.types.events_response
-
-        out["EventsResponse"] = capo_pinpoint.types.events_response.serialize_json(
-            value["events_response"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutEventsResponse:
     out: PutEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventsResponse") is not None:

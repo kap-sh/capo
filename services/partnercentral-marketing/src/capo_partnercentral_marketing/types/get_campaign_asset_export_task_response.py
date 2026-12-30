@@ -32,41 +32,6 @@ class GetCampaignAssetExportTaskResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCampaignAssetExportTaskResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_partnercentral_marketing.types.campaign_asset_export_task_status
-
-    out["Status"] = (
-        capo_partnercentral_marketing.types.campaign_asset_export_task_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "created_at" in value:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["CreatedAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "download_url" in value:
-        out["DownloadUrl"] = value["download_url"]
-    if "expires_at" in value:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["ExpiresAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-            value["expires_at"]
-        )
-    if "failure_reason" in value:
-        import capo_partnercentral_marketing.types.campaign_asset_export_failure_reason
-
-        out["FailureReason"] = (
-            capo_partnercentral_marketing.types.campaign_asset_export_failure_reason.serialize_cbor(
-                value["failure_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetCampaignAssetExportTaskResponse:
     out: GetCampaignAssetExportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

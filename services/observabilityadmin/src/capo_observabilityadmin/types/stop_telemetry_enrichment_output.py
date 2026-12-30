@@ -16,19 +16,6 @@ class StopTelemetryEnrichmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopTelemetryEnrichmentOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_observabilityadmin.types.telemetry_enrichment_status
-
-        out["Status"] = (
-            capo_observabilityadmin.types.telemetry_enrichment_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StopTelemetryEnrichmentOutput:
     out: StopTelemetryEnrichmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

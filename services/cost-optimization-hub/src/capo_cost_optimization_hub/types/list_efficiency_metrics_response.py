@@ -18,21 +18,6 @@ class ListEfficiencyMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEfficiencyMetricsResponse) -> dict:
-    out: dict = {}
-    if "efficiency_metrics_by_group" in value:
-        import capo_cost_optimization_hub.types.efficiency_metrics_by_group_list
-
-        out["efficiencyMetricsByGroup"] = (
-            capo_cost_optimization_hub.types.efficiency_metrics_by_group_list.serialize_aws_json_1_0(
-                value["efficiency_metrics_by_group"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListEfficiencyMetricsResponse:
     out: ListEfficiencyMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("efficiencyMetricsByGroup") is not None:

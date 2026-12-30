@@ -37,35 +37,6 @@ class JobLogEventData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobLogEventData) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "conversion_server_id" in value:
-        out["conversionServerID"] = value["conversion_server_id"]
-    if "target_instance_id" in value:
-        out["targetInstanceID"] = value["target_instance_id"]
-    if "raw_error" in value:
-        out["rawError"] = value["raw_error"]
-    if "conversion_properties" in value:
-        import capo_drs.types.conversion_properties
-
-        out["conversionProperties"] = (
-            capo_drs.types.conversion_properties.serialize_json(
-                value["conversion_properties"]
-            )
-        )
-    if "event_resource_data" in value:
-        import capo_drs.types.event_resource_data
-
-        out["eventResourceData"] = capo_drs.types.event_resource_data.serialize_json(
-            value["event_resource_data"]
-        )
-    out["attemptCount"] = value.get("attempt_count", 0)
-    out["maxAttemptsCount"] = value.get("max_attempts_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> JobLogEventData:
     out: JobLogEventData = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

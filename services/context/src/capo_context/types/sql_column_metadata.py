@@ -29,23 +29,6 @@ class SqlColumnMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlColumnMetadata) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_context.types.sql_type
-
-    out["type"] = capo_context.types.sql_type.serialize_cbor(value["type"])
-    out["typeName"] = value["type_name"]
-    out["nullable"] = value["nullable"]
-    if "precision" in value:
-        out["precision"] = value["precision"]
-    if "scale" in value:
-        out["scale"] = value["scale"]
-    if "time_zone" in value:
-        out["timeZone"] = value["time_zone"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SqlColumnMetadata:
     out: SqlColumnMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

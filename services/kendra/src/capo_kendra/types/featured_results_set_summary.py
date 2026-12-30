@@ -31,27 +31,6 @@ class FeaturedResultsSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturedResultsSetSummary) -> dict:
-    out: dict = {}
-    if "featured_results_set_id" in value:
-        out["FeaturedResultsSetId"] = value["featured_results_set_id"]
-    if "featured_results_set_name" in value:
-        out["FeaturedResultsSetName"] = value["featured_results_set_name"]
-    if "status" in value:
-        import capo_kendra.types.featured_results_set_status
-
-        out["Status"] = (
-            capo_kendra.types.featured_results_set_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        out["LastUpdatedTimestamp"] = value["last_updated_timestamp"]
-    if "creation_timestamp" in value:
-        out["CreationTimestamp"] = value["creation_timestamp"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsSetSummary:
     out: FeaturedResultsSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("FeaturedResultsSetId") is not None:

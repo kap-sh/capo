@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.dashboard_names
 
@@ -29,19 +27,6 @@ def serialize_aws_json_1_0(value: DeleteDashboardsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeleteDashboardsInput:
-    out: DeleteDashboardsInput = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardNames") is not None:
-        import capo_cloudwatch.types.dashboard_names
-
-        out["dashboard_names"] = (
-            capo_cloudwatch.types.dashboard_names.deserialize_aws_json_1_0(
-                data["DashboardNames"]
-            )
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: DeleteDashboardsInput, pairs: list[tuple[str, str]], prefix: str
@@ -55,20 +40,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> DeleteDashboardsInput:
-    out: DeleteDashboardsInput = {}  # type: ignore[typeddict-item]
-    child_dashboard_names = el.find("DashboardNames")
-    if child_dashboard_names is not None:
-        import capo_cloudwatch.types.dashboard_names
-
-        out["dashboard_names"] = (
-            capo_cloudwatch.types.dashboard_names.deserialize_query(
-                child_dashboard_names
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteDashboardsInput) -> dict:
     out: dict = {}
@@ -77,16 +48,5 @@ def serialize_cbor(value: DeleteDashboardsInput) -> dict:
 
         out["DashboardNames"] = capo_cloudwatch.types.dashboard_names.serialize_cbor(
             value["dashboard_names"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteDashboardsInput:
-    out: DeleteDashboardsInput = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardNames") is not None:
-        import capo_cloudwatch.types.dashboard_names
-
-        out["dashboard_names"] = capo_cloudwatch.types.dashboard_names.deserialize_cbor(
-            data["DashboardNames"]
         )
     return out

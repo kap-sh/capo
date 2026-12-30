@@ -16,19 +16,6 @@ class GetTemplateGroupAccessControlEntryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemplateGroupAccessControlEntryResponse) -> dict:
-    out: dict = {}
-    if "access_control_entry" in value:
-        import capo_pca_connector_ad.types.access_control_entry
-
-        out["AccessControlEntry"] = (
-            capo_pca_connector_ad.types.access_control_entry.serialize_json(
-                value["access_control_entry"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTemplateGroupAccessControlEntryResponse:
     out: GetTemplateGroupAccessControlEntryResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessControlEntry") is not None:

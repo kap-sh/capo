@@ -22,30 +22,6 @@ class IsAuthorizedOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IsAuthorizedOutput) -> dict:
-    out: dict = {}
-    import capo_verifiedpermissions.types.decision
-
-    out["decision"] = capo_verifiedpermissions.types.decision.serialize_aws_json_1_0(
-        value["decision"]
-    )
-    import capo_verifiedpermissions.types.determining_policy_list
-
-    out["determiningPolicies"] = (
-        capo_verifiedpermissions.types.determining_policy_list.serialize_aws_json_1_0(
-            value["determining_policies"]
-        )
-    )
-    import capo_verifiedpermissions.types.evaluation_error_list
-
-    out["errors"] = (
-        capo_verifiedpermissions.types.evaluation_error_list.serialize_aws_json_1_0(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IsAuthorizedOutput:
     out: IsAuthorizedOutput = {}  # type: ignore[typeddict-item]
     if data.get("decision") is not None:

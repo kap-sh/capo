@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemaker_geospatial.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sagemaker_geospatial.types.execution_role_arn
     import capo_sagemaker_geospatial.types.kms_key
@@ -60,49 +58,4 @@ def serialize_json(value: StartVectorEnrichmentJobInput) -> dict:
         import capo_sagemaker_geospatial.types.tags
 
         out["Tags"] = capo_sagemaker_geospatial.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> StartVectorEnrichmentJobInput:
-    out: StartVectorEnrichmentJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("InputConfig") is not None:
-        import capo_sagemaker_geospatial.types.vector_enrichment_job_input_config
-
-        out["input_config"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.deserialize_json(
-                data["InputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartVectorEnrichmentJobInput.input_config required"
-        )
-    if data.get("JobConfig") is not None:
-        import capo_sagemaker_geospatial.types.vector_enrichment_job_config
-
-        out["job_config"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_config.deserialize_json(
-                data["JobConfig"]
-            )
-        )
-    else:
-        out["job_config"] = {"$unknown": {"name": ""}}
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_sagemaker_geospatial.types.tags
-
-        out["tags"] = capo_sagemaker_geospatial.types.tags.deserialize_json(
-            data["Tags"]
-        )
     return out

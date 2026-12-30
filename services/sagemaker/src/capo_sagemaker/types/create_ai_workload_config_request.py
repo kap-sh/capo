@@ -56,32 +56,3 @@ def serialize_aws_json_1_1(value: CreateAIWorkloadConfigRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAIWorkloadConfigRequest:
-    out: CreateAIWorkloadConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AIWorkloadConfigName") is not None:
-        out["ai_workload_config_name"] = data["AIWorkloadConfigName"]
-    if data.get("DatasetConfig") is not None:
-        import capo_sagemaker.types.ai_dataset_config
-
-        out["dataset_config"] = (
-            capo_sagemaker.types.ai_dataset_config.deserialize_aws_json_1_1(
-                data["DatasetConfig"]
-            )
-        )
-    if data.get("AIWorkloadConfigs") is not None:
-        import capo_sagemaker.types.ai_workload_configs
-
-        out["ai_workload_configs"] = (
-            capo_sagemaker.types.ai_workload_configs.deserialize_aws_json_1_1(
-                data["AIWorkloadConfigs"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

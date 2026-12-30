@@ -17,12 +17,3 @@ class DeleteRecoveryGroupRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRecoveryGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRecoveryGroupRequest:
-    out: DeleteRecoveryGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RecoveryGroupName") is not None:
-        out["recovery_group_name"] = data["RecoveryGroupName"]
-    else:
-        out["recovery_group_name"] = ""
-    return out

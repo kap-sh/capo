@@ -57,61 +57,6 @@ class RelationalDatabaseSnapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelationalDatabaseSnapshot) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "support_code" in value:
-        out["supportCode"] = value["support_code"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "tags" in value:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "engine" in value:
-        out["engine"] = value["engine"]
-    if "engine_version" in value:
-        out["engineVersion"] = value["engine_version"]
-    if "size_in_gb" in value:
-        out["sizeInGb"] = value["size_in_gb"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "from_relational_database_name" in value:
-        out["fromRelationalDatabaseName"] = value["from_relational_database_name"]
-    if "from_relational_database_arn" in value:
-        out["fromRelationalDatabaseArn"] = value["from_relational_database_arn"]
-    if "from_relational_database_bundle_id" in value:
-        out["fromRelationalDatabaseBundleId"] = value[
-            "from_relational_database_bundle_id"
-        ]
-    if "from_relational_database_blueprint_id" in value:
-        out["fromRelationalDatabaseBlueprintId"] = value[
-            "from_relational_database_blueprint_id"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseSnapshot:
     out: RelationalDatabaseSnapshot = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

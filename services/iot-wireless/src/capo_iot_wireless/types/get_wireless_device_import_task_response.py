@@ -58,57 +58,6 @@ class GetWirelessDeviceImportTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWirelessDeviceImportTaskResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "destination_name" in value:
-        out["DestinationName"] = value["destination_name"]
-    if "positioning" in value:
-        import capo_iot_wireless.types.positioning_config_status
-
-        out["Positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.serialize_json(
-                value["positioning"]
-            )
-        )
-    if "sidewalk" in value:
-        import capo_iot_wireless.types.sidewalk_get_start_import_info
-
-        out["Sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_get_start_import_info.serialize_json(
-                value["sidewalk"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_iot_wireless.types.creation_time
-
-        out["CreationTime"] = capo_iot_wireless.types.creation_time.serialize_json(
-            value["creation_time"]
-        )
-    if "status" in value:
-        import capo_iot_wireless.types.import_task_status
-
-        out["Status"] = capo_iot_wireless.types.import_task_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "initialized_imported_device_count" in value:
-        out["InitializedImportedDeviceCount"] = value[
-            "initialized_imported_device_count"
-        ]
-    if "pending_imported_device_count" in value:
-        out["PendingImportedDeviceCount"] = value["pending_imported_device_count"]
-    if "onboarded_imported_device_count" in value:
-        out["OnboardedImportedDeviceCount"] = value["onboarded_imported_device_count"]
-    if "failed_imported_device_count" in value:
-        out["FailedImportedDeviceCount"] = value["failed_imported_device_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWirelessDeviceImportTaskResponse:
     out: GetWirelessDeviceImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

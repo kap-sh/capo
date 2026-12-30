@@ -20,17 +20,6 @@ class ResourcePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcePolicy) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "document" in value:
-        out["document"] = value["document"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourcePolicy:
     out: ResourcePolicy = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

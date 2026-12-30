@@ -63,35 +63,6 @@ def serialize_json(value: CreateAccountAssociationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAccountAssociationRequest:
-    out: CreateAccountAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ConnectorDestinationId") is not None:
-        out["connector_destination_id"] = data["ConnectorDestinationId"]
-    else:
-        out["connector_destination_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("GeneralAuthorization") is not None:
-        import capo_iot_managed_integrations.types.general_authorization_name
-
-        out["general_authorization"] = (
-            capo_iot_managed_integrations.types.general_authorization_name.deserialize_json(
-                data["GeneralAuthorization"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateAccountAssociationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

@@ -36,44 +36,6 @@ class GetDataSetDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataSetDetailsResponse) -> dict:
-    out: dict = {}
-    out["dataSetName"] = value["data_set_name"]
-    if "data_set_org" in value:
-        import capo_m2.types.dataset_detail_org_attributes
-
-        out["dataSetOrg"] = capo_m2.types.dataset_detail_org_attributes.serialize_json(
-            value["data_set_org"]
-        )
-    if "record_length" in value:
-        out["recordLength"] = value["record_length"]
-    if "location" in value:
-        out["location"] = value["location"]
-    if "blocksize" in value:
-        out["blocksize"] = value["blocksize"]
-    if "creation_time" in value:
-        import capo_m2.types.timestamp
-
-        out["creationTime"] = capo_m2.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_m2.types.timestamp
-
-        out["lastUpdatedTime"] = capo_m2.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "last_referenced_time" in value:
-        import capo_m2.types.timestamp
-
-        out["lastReferencedTime"] = capo_m2.types.timestamp.serialize_json(
-            value["last_referenced_time"]
-        )
-    if "file_size" in value:
-        out["fileSize"] = value["file_size"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataSetDetailsResponse:
     out: GetDataSetDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSetName") is not None:

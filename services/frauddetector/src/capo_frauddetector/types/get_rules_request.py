@@ -41,20 +41,3 @@ def serialize_aws_json_1_1(value: GetRulesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRulesRequest:
-    out: GetRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ruleId") is not None:
-        out["rule_id"] = data["ruleId"]
-    if data.get("detectorId") is not None:
-        out["detector_id"] = data["detectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("ruleVersion") is not None:
-        out["rule_version"] = data["ruleVersion"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

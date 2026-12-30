@@ -32,33 +32,6 @@ class AppliedGuardrailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppliedGuardrailDetails) -> dict:
-    out: dict = {}
-    if "guardrail_id" in value:
-        out["guardrailId"] = value["guardrail_id"]
-    if "guardrail_version" in value:
-        out["guardrailVersion"] = value["guardrail_version"]
-    if "guardrail_arn" in value:
-        out["guardrailArn"] = value["guardrail_arn"]
-    if "guardrail_origin" in value:
-        import capo_bedrock_runtime.types.guardrail_origin_list
-
-        out["guardrailOrigin"] = (
-            capo_bedrock_runtime.types.guardrail_origin_list.serialize_json(
-                value["guardrail_origin"]
-            )
-        )
-    if "guardrail_ownership" in value:
-        import capo_bedrock_runtime.types.guardrail_ownership
-
-        out["guardrailOwnership"] = (
-            capo_bedrock_runtime.types.guardrail_ownership.serialize_json(
-                value["guardrail_ownership"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppliedGuardrailDetails:
     out: AppliedGuardrailDetails = {}  # type: ignore[typeddict-item]
     if data.get("guardrailId") is not None:

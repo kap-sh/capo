@@ -19,27 +19,6 @@ class GetPipelineOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPipelineOutput) -> dict:
-    out: dict = {}
-    if "pipeline" in value:
-        import capo_codepipeline.types.pipeline_declaration
-
-        out["pipeline"] = (
-            capo_codepipeline.types.pipeline_declaration.serialize_aws_json_1_1(
-                value["pipeline"]
-            )
-        )
-    if "metadata" in value:
-        import capo_codepipeline.types.pipeline_metadata
-
-        out["metadata"] = (
-            capo_codepipeline.types.pipeline_metadata.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPipelineOutput:
     out: GetPipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipeline") is not None:
@@ -62,23 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetPipelineOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPipelineOutput) -> dict:
-    out: dict = {}
-    if "pipeline" in value:
-        import capo_codepipeline.types.pipeline_declaration
-
-        out["pipeline"] = capo_codepipeline.types.pipeline_declaration.serialize_cbor(
-            value["pipeline"]
-        )
-    if "metadata" in value:
-        import capo_codepipeline.types.pipeline_metadata
-
-        out["metadata"] = capo_codepipeline.types.pipeline_metadata.serialize_cbor(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPipelineOutput:
     out: GetPipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipeline") is not None:

@@ -54,36 +54,3 @@ def serialize_json(value: CreatePresetRequest) -> dict:
             value["thumbnails"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreatePresetRequest:
-    out: CreatePresetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Container") is not None:
-        out["container"] = data["Container"]
-    else:
-        out["container"] = ""
-    if data.get("Video") is not None:
-        import capo_elastic_transcoder.types.video_parameters
-
-        out["video"] = capo_elastic_transcoder.types.video_parameters.deserialize_json(
-            data["Video"]
-        )
-    if data.get("Audio") is not None:
-        import capo_elastic_transcoder.types.audio_parameters
-
-        out["audio"] = capo_elastic_transcoder.types.audio_parameters.deserialize_json(
-            data["Audio"]
-        )
-    if data.get("Thumbnails") is not None:
-        import capo_elastic_transcoder.types.thumbnails
-
-        out["thumbnails"] = capo_elastic_transcoder.types.thumbnails.deserialize_json(
-            data["Thumbnails"]
-        )
-    return out

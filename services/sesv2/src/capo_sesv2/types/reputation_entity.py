@@ -41,47 +41,6 @@ class ReputationEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReputationEntity) -> dict:
-    out: dict = {}
-    if "reputation_entity_reference" in value:
-        out["ReputationEntityReference"] = value["reputation_entity_reference"]
-    if "reputation_entity_type" in value:
-        import capo_sesv2.types.reputation_entity_type
-
-        out["ReputationEntityType"] = (
-            capo_sesv2.types.reputation_entity_type.serialize_json(
-                value["reputation_entity_type"]
-            )
-        )
-    if "reputation_management_policy" in value:
-        out["ReputationManagementPolicy"] = value["reputation_management_policy"]
-    if "customer_managed_status" in value:
-        import capo_sesv2.types.status_record
-
-        out["CustomerManagedStatus"] = capo_sesv2.types.status_record.serialize_json(
-            value["customer_managed_status"]
-        )
-    if "aws_ses_managed_status" in value:
-        import capo_sesv2.types.status_record
-
-        out["AwsSesManagedStatus"] = capo_sesv2.types.status_record.serialize_json(
-            value["aws_ses_managed_status"]
-        )
-    if "sending_status_aggregate" in value:
-        import capo_sesv2.types.sending_status
-
-        out["SendingStatusAggregate"] = capo_sesv2.types.sending_status.serialize_json(
-            value["sending_status_aggregate"]
-        )
-    if "reputation_impact" in value:
-        import capo_sesv2.types.recommendation_impact
-
-        out["ReputationImpact"] = capo_sesv2.types.recommendation_impact.serialize_json(
-            value["reputation_impact"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReputationEntity:
     out: ReputationEntity = {}  # type: ignore[typeddict-item]
     if data.get("ReputationEntityReference") is not None:

@@ -30,25 +30,6 @@ class DescribeThemePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeThemePermissionsResponse) -> dict:
-    out: dict = {}
-    if "theme_id" in value:
-        out["ThemeId"] = value["theme_id"]
-    if "theme_arn" in value:
-        out["ThemeArn"] = value["theme_arn"]
-    if "permissions" in value:
-        import capo_quicksight.types.update_resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.update_resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeThemePermissionsResponse:
     out: DescribeThemePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ThemeId") is not None:

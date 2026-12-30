@@ -19,21 +19,6 @@ class ListFlowAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFlowAssociationsResponse) -> dict:
-    out: dict = {}
-    if "flow_association_summary_list" in value:
-        import capo_connect.types.flow_association_summary_list
-
-        out["FlowAssociationSummaryList"] = (
-            capo_connect.types.flow_association_summary_list.serialize_json(
-                value["flow_association_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFlowAssociationsResponse:
     out: ListFlowAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlowAssociationSummaryList") is not None:

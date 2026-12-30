@@ -25,16 +25,3 @@ def serialize_json(value: UpdateActionTargetRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateActionTargetRequest:
-    out: UpdateActionTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ActionTargetArn") is not None:
-        out["action_target_arn"] = data["ActionTargetArn"]
-    else:
-        out["action_target_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

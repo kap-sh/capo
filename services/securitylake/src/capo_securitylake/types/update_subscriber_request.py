@@ -51,32 +51,3 @@ def serialize_json(value: UpdateSubscriberRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSubscriberRequest:
-    out: UpdateSubscriberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("subscriberId") is not None:
-        out["subscriber_id"] = data["subscriberId"]
-    else:
-        out["subscriber_id"] = ""
-    if data.get("subscriberIdentity") is not None:
-        import capo_securitylake.types.aws_identity
-
-        out["subscriber_identity"] = (
-            capo_securitylake.types.aws_identity.deserialize_json(
-                data["subscriberIdentity"]
-            )
-        )
-    if data.get("subscriberName") is not None:
-        out["subscriber_name"] = data["subscriberName"]
-    if data.get("subscriberDescription") is not None:
-        out["subscriber_description"] = data["subscriberDescription"]
-    if data.get("sources") is not None:
-        import capo_securitylake.types.log_source_resource_list
-
-        out["sources"] = (
-            capo_securitylake.types.log_source_resource_list.deserialize_json(
-                data["sources"]
-            )
-        )
-    return out

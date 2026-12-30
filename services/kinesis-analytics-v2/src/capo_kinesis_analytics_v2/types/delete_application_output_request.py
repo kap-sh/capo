@@ -28,20 +28,3 @@ def serialize_aws_json_1_1(value: DeleteApplicationOutputRequest) -> dict:
     out["CurrentApplicationVersionId"] = value["current_application_version_id"]
     out["OutputId"] = value["output_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteApplicationOutputRequest:
-    out: DeleteApplicationOutputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("CurrentApplicationVersionId") is not None:
-        out["current_application_version_id"] = data["CurrentApplicationVersionId"]
-    else:
-        out["current_application_version_id"] = 0
-    if data.get("OutputId") is not None:
-        out["output_id"] = data["OutputId"]
-    else:
-        out["output_id"] = ""
-    return out

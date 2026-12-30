@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connecthealth.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connecthealth.types.dataset_id
     import capo_connecthealth.types.domain_id
@@ -70,51 +68,6 @@ def serialize_json(value: StartMedicalCodingJobRequest) -> dict:
         out["datasetId"] = value["dataset_id"]
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartMedicalCodingJobRequest:
-    out: StartMedicalCodingJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    else:
-        out["text"] = ""
-    if data.get("patientContext") is not None:
-        import capo_connecthealth.types.medical_codes_patient_context
-
-        out["patient_context"] = (
-            capo_connecthealth.types.medical_codes_patient_context.deserialize_json(
-                data["patientContext"]
-            )
-        )
-    if data.get("encounterContext") is not None:
-        import capo_connecthealth.types.medical_codes_encounter_context
-
-        out["encounter_context"] = (
-            capo_connecthealth.types.medical_codes_encounter_context.deserialize_json(
-                data["encounterContext"]
-            )
-        )
-    if data.get("outputDataConfig") is not None:
-        import capo_connecthealth.types.medical_coding_output_data_config
-
-        out["output_data_config"] = (
-            capo_connecthealth.types.medical_coding_output_data_config.deserialize_json(
-                data["outputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartMedicalCodingJobRequest.output_data_config required"
-        )
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

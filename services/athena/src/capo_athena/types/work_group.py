@@ -35,34 +35,6 @@ class WorkGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkGroup) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "state" in value:
-        import capo_athena.types.work_group_state
-
-        out["State"] = capo_athena.types.work_group_state.serialize_json(value["state"])
-    if "configuration" in value:
-        import capo_athena.types.work_group_configuration
-
-        out["Configuration"] = (
-            capo_athena.types.work_group_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "creation_time" in value:
-        import capo_athena.types.date
-
-        out["CreationTime"] = capo_athena.types.date.serialize_json(
-            value["creation_time"]
-        )
-    if "identity_center_application_arn" in value:
-        out["IdentityCenterApplicationArn"] = value["identity_center_application_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkGroup:
     out: WorkGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

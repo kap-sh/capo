@@ -14,9 +14,5 @@ InventoryAggregate: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryAggregate) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> InventoryAggregate:
     return cast(InventoryAggregate, data)

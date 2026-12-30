@@ -52,57 +52,6 @@ class RecordingInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingInfo) -> dict:
-    out: dict = {}
-    if "storage_type" in value:
-        import capo_connect.types.storage_type
-
-        out["StorageType"] = capo_connect.types.storage_type.serialize_json(
-            value["storage_type"]
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "media_stream_type" in value:
-        import capo_connect.types.media_stream_type
-
-        out["MediaStreamType"] = capo_connect.types.media_stream_type.serialize_json(
-            value["media_stream_type"]
-        )
-    if "participant_type" in value:
-        import capo_connect.types.participant_type
-
-        out["ParticipantType"] = capo_connect.types.participant_type.serialize_json(
-            value["participant_type"]
-        )
-    if "fragment_start_number" in value:
-        out["FragmentStartNumber"] = value["fragment_start_number"]
-    if "fragment_stop_number" in value:
-        out["FragmentStopNumber"] = value["fragment_stop_number"]
-    if "start_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["StartTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["start_timestamp"]
-        )
-    if "stop_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["StopTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["stop_timestamp"]
-        )
-    if "status" in value:
-        import capo_connect.types.recording_status
-
-        out["Status"] = capo_connect.types.recording_status.serialize_json(
-            value["status"]
-        )
-    if "deletion_reason" in value:
-        out["DeletionReason"] = value["deletion_reason"]
-    if "unprocessed_transcript_location" in value:
-        out["UnprocessedTranscriptLocation"] = value["unprocessed_transcript_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecordingInfo:
     out: RecordingInfo = {}  # type: ignore[typeddict-item]
     if data.get("StorageType") is not None:

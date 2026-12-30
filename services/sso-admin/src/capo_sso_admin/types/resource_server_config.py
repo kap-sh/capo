@@ -16,19 +16,6 @@ class ResourceServerConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceServerConfig) -> dict:
-    out: dict = {}
-    if "scopes" in value:
-        import capo_sso_admin.types.resource_server_scopes
-
-        out["Scopes"] = (
-            capo_sso_admin.types.resource_server_scopes.serialize_aws_json_1_1(
-                value["scopes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceServerConfig:
     out: ResourceServerConfig = {}  # type: ignore[typeddict-item]
     if data.get("Scopes") is not None:

@@ -75,49 +75,6 @@ def serialize_json(value: CreateRecommendationTemplateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRecommendationTemplateRequest:
-    out: CreateRecommendationTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recommendationIds") is not None:
-        import capo_resiliencehub.types.recommendation_id_list
-
-        out["recommendation_ids"] = (
-            capo_resiliencehub.types.recommendation_id_list.deserialize_json(
-                data["recommendationIds"]
-            )
-        )
-    if data.get("format") is not None:
-        import capo_resiliencehub.types.template_format
-
-        out["format"] = capo_resiliencehub.types.template_format.deserialize_json(
-            data["format"]
-        )
-    if data.get("recommendationTypes") is not None:
-        import capo_resiliencehub.types.render_recommendation_type_list
-
-        out["recommendation_types"] = (
-            capo_resiliencehub.types.render_recommendation_type_list.deserialize_json(
-                data["recommendationTypes"]
-            )
-        )
-    if data.get("assessmentArn") is not None:
-        out["assessment_arn"] = data["assessmentArn"]
-    else:
-        out["assessment_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_resiliencehub.types.tag_map
-
-        out["tags"] = capo_resiliencehub.types.tag_map.deserialize_json(data["tags"])
-    if data.get("bucketName") is not None:
-        out["bucket_name"] = data["bucketName"]
-    return out
-
-
 def redact_sensitive(value: CreateRecommendationTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

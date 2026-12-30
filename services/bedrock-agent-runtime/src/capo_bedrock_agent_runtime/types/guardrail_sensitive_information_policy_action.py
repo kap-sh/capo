@@ -9,9 +9,5 @@ GuardrailSensitiveInformationPolicyAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailSensitiveInformationPolicyAction) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GuardrailSensitiveInformationPolicyAction:
     return cast(GuardrailSensitiveInformationPolicyAction, data)

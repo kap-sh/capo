@@ -20,51 +20,6 @@ class FlywheelModelEvaluationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlywheelModelEvaluationMetrics) -> dict:
-    out: dict = {}
-    if "average_f1_score" in value:
-        out["AverageF1Score"] = (
-            "NaN"
-            if value["average_f1_score"] != value["average_f1_score"]
-            else "Infinity"
-            if value["average_f1_score"] == float("inf")
-            else "-Infinity"
-            if value["average_f1_score"] == float("-inf")
-            else value["average_f1_score"]
-        )
-    if "average_precision" in value:
-        out["AveragePrecision"] = (
-            "NaN"
-            if value["average_precision"] != value["average_precision"]
-            else "Infinity"
-            if value["average_precision"] == float("inf")
-            else "-Infinity"
-            if value["average_precision"] == float("-inf")
-            else value["average_precision"]
-        )
-    if "average_recall" in value:
-        out["AverageRecall"] = (
-            "NaN"
-            if value["average_recall"] != value["average_recall"]
-            else "Infinity"
-            if value["average_recall"] == float("inf")
-            else "-Infinity"
-            if value["average_recall"] == float("-inf")
-            else value["average_recall"]
-        )
-    if "average_accuracy" in value:
-        out["AverageAccuracy"] = (
-            "NaN"
-            if value["average_accuracy"] != value["average_accuracy"]
-            else "Infinity"
-            if value["average_accuracy"] == float("inf")
-            else "-Infinity"
-            if value["average_accuracy"] == float("-inf")
-            else value["average_accuracy"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlywheelModelEvaluationMetrics:
     out: FlywheelModelEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("AverageF1Score") is not None:
@@ -79,19 +34,6 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelModelEvaluationMetrics:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FlywheelModelEvaluationMetrics) -> dict:
-    out: dict = {}
-    if "average_f1_score" in value:
-        out["AverageF1Score"] = value["average_f1_score"]
-    if "average_precision" in value:
-        out["AveragePrecision"] = value["average_precision"]
-    if "average_recall" in value:
-        out["AverageRecall"] = value["average_recall"]
-    if "average_accuracy" in value:
-        out["AverageAccuracy"] = value["average_accuracy"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FlywheelModelEvaluationMetrics:
     out: FlywheelModelEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("AverageF1Score") is not None:

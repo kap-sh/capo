@@ -32,55 +32,6 @@ class ComparedFace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComparedFace) -> dict:
-    out: dict = {}
-    if "bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "landmarks" in value:
-        import capo_rekognition.types.landmarks
-
-        out["Landmarks"] = capo_rekognition.types.landmarks.serialize_aws_json_1_1(
-            value["landmarks"]
-        )
-    if "pose" in value:
-        import capo_rekognition.types.pose
-
-        out["Pose"] = capo_rekognition.types.pose.serialize_aws_json_1_1(value["pose"])
-    if "quality" in value:
-        import capo_rekognition.types.image_quality
-
-        out["Quality"] = capo_rekognition.types.image_quality.serialize_aws_json_1_1(
-            value["quality"]
-        )
-    if "emotions" in value:
-        import capo_rekognition.types.emotions
-
-        out["Emotions"] = capo_rekognition.types.emotions.serialize_aws_json_1_1(
-            value["emotions"]
-        )
-    if "smile" in value:
-        import capo_rekognition.types.smile
-
-        out["Smile"] = capo_rekognition.types.smile.serialize_aws_json_1_1(
-            value["smile"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComparedFace:
     out: ComparedFace = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:

@@ -20,17 +20,6 @@ class DescribeGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGroupResponse) -> dict:
-    out: dict = {}
-    if "group" in value:
-        import capo_quicksight.types.group
-
-        out["Group"] = capo_quicksight.types.group.serialize_json(value["group"])
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGroupResponse:
     out: DescribeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:

@@ -35,29 +35,6 @@ class SchemaListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaListItem) -> dict:
-    out: dict = {}
-    if "registry_name" in value:
-        out["RegistryName"] = value["registry_name"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "schema_arn" in value:
-        out["SchemaArn"] = value["schema_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "schema_status" in value:
-        import capo_glue.types.schema_status
-
-        out["SchemaStatus"] = capo_glue.types.schema_status.serialize_aws_json_1_1(
-            value["schema_status"]
-        )
-    if "created_time" in value:
-        out["CreatedTime"] = value["created_time"]
-    if "updated_time" in value:
-        out["UpdatedTime"] = value["updated_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SchemaListItem:
     out: SchemaListItem = {}  # type: ignore[typeddict-item]
     if data.get("RegistryName") is not None:

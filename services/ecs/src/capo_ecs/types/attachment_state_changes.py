@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: AttachmentStateChanges) -> list:
     for item in value:
         out.append(capo_ecs.types.attachment_state_change.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> AttachmentStateChanges:
-    import capo_ecs.types.attachment_state_change
-
-    out: AttachmentStateChanges = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ecs.types.attachment_state_change.deserialize_aws_json_1_1(item)
-        )
-    return out

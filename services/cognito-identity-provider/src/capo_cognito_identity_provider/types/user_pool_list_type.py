@@ -11,19 +11,6 @@ UserPoolListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolListType) -> list:
-    import capo_cognito_identity_provider.types.user_pool_description_type
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cognito_identity_provider.types.user_pool_description_type.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> UserPoolListType:
     import capo_cognito_identity_provider.types.user_pool_description_type
 

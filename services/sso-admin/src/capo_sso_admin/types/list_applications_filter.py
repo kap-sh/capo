@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: ListApplicationsFilter) -> dict:
     if "application_provider" in value:
         out["ApplicationProvider"] = value["application_provider"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationsFilter:
-    out: ListApplicationsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationAccount") is not None:
-        out["application_account"] = data["ApplicationAccount"]
-    if data.get("ApplicationProvider") is not None:
-        out["application_provider"] = data["ApplicationProvider"]
-    return out

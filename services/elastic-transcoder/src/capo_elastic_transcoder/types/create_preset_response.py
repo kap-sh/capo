@@ -17,19 +17,6 @@ class CreatePresetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePresetResponse) -> dict:
-    out: dict = {}
-    if "preset" in value:
-        import capo_elastic_transcoder.types.preset
-
-        out["Preset"] = capo_elastic_transcoder.types.preset.serialize_json(
-            value["preset"]
-        )
-    if "warning" in value:
-        out["Warning"] = value["warning"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePresetResponse:
     out: CreatePresetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Preset") is not None:

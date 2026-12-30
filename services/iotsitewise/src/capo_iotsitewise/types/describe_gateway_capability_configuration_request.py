@@ -22,16 +22,3 @@ class DescribeGatewayCapabilityConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeGatewayCapabilityConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeGatewayCapabilityConfigurationRequest:
-    out: DescribeGatewayCapabilityConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("capabilityNamespace") is not None:
-        out["capability_namespace"] = data["capabilityNamespace"]
-    else:
-        out["capability_namespace"] = ""
-    return out

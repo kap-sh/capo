@@ -22,17 +22,6 @@ class PutLifecyclePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutLifecyclePolicyResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "lifecycle_policy_text" in value:
-        out["lifecyclePolicyText"] = value["lifecycle_policy_text"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutLifecyclePolicyResponse:
     out: PutLifecyclePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

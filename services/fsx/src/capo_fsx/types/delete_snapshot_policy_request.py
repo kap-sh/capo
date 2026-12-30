@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: DeleteSnapshotPolicyRequest) -> dict:
     if "snapshot_policy_id" in value:
         out["SnapshotPolicyId"] = value["snapshot_policy_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotPolicyRequest:
-    out: DeleteSnapshotPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("SnapshotPolicyId") is not None:
-        out["snapshot_policy_id"] = data["SnapshotPolicyId"]
-    return out

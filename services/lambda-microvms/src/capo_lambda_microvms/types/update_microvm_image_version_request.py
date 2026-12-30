@@ -32,31 +32,3 @@ def serialize_json(value: UpdateMicrovmImageVersionRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMicrovmImageVersionRequest:
-    out: UpdateMicrovmImageVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("imageIdentifier") is not None:
-        out["image_identifier"] = data["imageIdentifier"]
-    else:
-        out["image_identifier"] = ""
-    if data.get("imageVersion") is not None:
-        out["image_version"] = data["imageVersion"]
-    else:
-        out["image_version"] = ""
-    if data.get("status") is not None:
-        import capo_lambda_microvms.types.microvm_image_version_status
-
-        out["status"] = (
-            capo_lambda_microvms.types.microvm_image_version_status.deserialize_json(
-                data["status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_lambda_microvms.types.microvm_image_version_status.MicrovmImageVersionStatus",
-            "",
-        )
-    return out

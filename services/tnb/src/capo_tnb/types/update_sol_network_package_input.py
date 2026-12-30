@@ -25,26 +25,3 @@ def serialize_json(value: UpdateSolNetworkPackageInput) -> dict:
         value["nsd_operational_state"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSolNetworkPackageInput:
-    out: UpdateSolNetworkPackageInput = {}  # type: ignore[typeddict-item]
-    if data.get("nsdInfoId") is not None:
-        out["nsd_info_id"] = data["nsdInfoId"]
-    else:
-        out["nsd_info_id"] = ""
-    if data.get("nsdOperationalState") is not None:
-        import capo_tnb.types.nsd_operational_state
-
-        out["nsd_operational_state"] = (
-            capo_tnb.types.nsd_operational_state.deserialize_json(
-                data["nsdOperationalState"]
-            )
-        )
-    else:
-        import typing
-
-        out["nsd_operational_state"] = typing.cast(
-            "capo_tnb.types.nsd_operational_state.NsdOperationalState", ""
-        )
-    return out

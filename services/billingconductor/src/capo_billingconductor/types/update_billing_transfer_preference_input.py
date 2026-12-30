@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_billingconductor.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_billingconductor.types.auto_transfer_billing_group_creation_preference
     import capo_billingconductor.types.client_token
@@ -32,25 +30,4 @@ def serialize_json(value: UpdateBillingTransferPreferenceInput) -> dict:
             value["auto_billing_transfer_billing_group_creation"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateBillingTransferPreferenceInput:
-    out: UpdateBillingTransferPreferenceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResponsibilityTransferArn") is not None:
-        out["responsibility_transfer_arn"] = data["ResponsibilityTransferArn"]
-    else:
-        out["responsibility_transfer_arn"] = ""
-    if data.get("AutoBillingTransferBillingGroupCreation") is not None:
-        import capo_billingconductor.types.auto_transfer_billing_group_creation_preference
-
-        out["auto_billing_transfer_billing_group_creation"] = (
-            capo_billingconductor.types.auto_transfer_billing_group_creation_preference.deserialize_json(
-                data["AutoBillingTransferBillingGroupCreation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateBillingTransferPreferenceInput.auto_billing_transfer_billing_group_creation required"
-        )
     return out

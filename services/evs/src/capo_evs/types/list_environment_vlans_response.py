@@ -17,19 +17,6 @@ class ListEnvironmentVlansResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentVlansResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "environment_vlans" in value:
-        import capo_evs.types.vlan_list
-
-        out["environmentVlans"] = capo_evs.types.vlan_list.serialize_aws_json_1_0(
-            value["environment_vlans"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentVlansResponse:
     out: ListEnvironmentVlansResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

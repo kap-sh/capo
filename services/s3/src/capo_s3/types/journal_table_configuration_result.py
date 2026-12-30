@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -28,25 +28,6 @@ class JournalTableConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: JournalTableConfigurationResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "TableStatus").text = str(value["table_status"])
-    if "error" in value:
-        import capo_s3.types.error_details
-
-        capo_s3.types.error_details.serialize_xml(value["error"], el, "Error")
-    SubElement(el, "TableName").text = str(value["table_name"])
-    if "table_arn" in value:
-        SubElement(el, "TableArn").text = str(value["table_arn"])
-    import capo_s3.types.record_expiration
-
-    capo_s3.types.record_expiration.serialize_xml(
-        value["record_expiration"], el, "RecordExpiration"
-    )
-
-
 def deserialize_xml(el: Element) -> JournalTableConfigurationResult:
     out: JournalTableConfigurationResult = {}  # type: ignore[typeddict-item]
     child_table_status = el.find("TableStatus")

@@ -46,26 +46,3 @@ def serialize_json(value: BlockedPhrasesConfigurationUpdate) -> dict:
     if "system_message_override" in value:
         out["systemMessageOverride"] = value["system_message_override"]
     return out
-
-
-def deserialize_json(data: dict) -> BlockedPhrasesConfigurationUpdate:
-    out: BlockedPhrasesConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("blockedPhrasesToCreateOrUpdate") is not None:
-        import capo_qbusiness.types.blocked_phrases
-
-        out["blocked_phrases_to_create_or_update"] = (
-            capo_qbusiness.types.blocked_phrases.deserialize_json(
-                data["blockedPhrasesToCreateOrUpdate"]
-            )
-        )
-    if data.get("blockedPhrasesToDelete") is not None:
-        import capo_qbusiness.types.blocked_phrases
-
-        out["blocked_phrases_to_delete"] = (
-            capo_qbusiness.types.blocked_phrases.deserialize_json(
-                data["blockedPhrasesToDelete"]
-            )
-        )
-    if data.get("systemMessageOverride") is not None:
-        out["system_message_override"] = data["systemMessageOverride"]
-    return out

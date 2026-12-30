@@ -19,23 +19,6 @@ class CancelSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelSubscriptionResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.subscription
-
-    out["subscription"] = capo_appmonetization.types.subscription.serialize_json(
-        value["subscription"]
-    )
-    import capo_appmonetization.types.timestamp
-
-    out["cancellationEffectiveAt"] = (
-        capo_appmonetization.types.timestamp.serialize_json(
-            value["cancellation_effective_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelSubscriptionResponse:
     out: CancelSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscription") is not None:

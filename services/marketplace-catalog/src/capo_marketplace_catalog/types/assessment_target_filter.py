@@ -34,20 +34,3 @@ def serialize_json(value: AssessmentTargetFilter) -> dict:
             value["entity_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AssessmentTargetFilter:
-    out: AssessmentTargetFilter = {}  # type: ignore[typeddict-item]
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    if data.get("ChangeSetId") is not None:
-        out["change_set_id"] = data["ChangeSetId"]
-    if data.get("EntityIds") is not None:
-        import capo_marketplace_catalog.types.entity_id_list
-
-        out["entity_ids"] = (
-            capo_marketplace_catalog.types.entity_id_list.deserialize_json(
-                data["EntityIds"]
-            )
-        )
-    return out

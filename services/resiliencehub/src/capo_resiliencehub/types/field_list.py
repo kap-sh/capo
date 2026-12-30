@@ -16,14 +16,3 @@ def serialize_json(value: FieldList) -> list:
     for item in value:
         out.append(capo_resiliencehub.types.field.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FieldList:
-    import capo_resiliencehub.types.field
-
-    out: FieldList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_resiliencehub.types.field.deserialize_json(item))
-    return out

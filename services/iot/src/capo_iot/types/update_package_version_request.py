@@ -64,43 +64,6 @@ def serialize_json(value: UpdatePackageVersionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePackageVersionRequest:
-    out: UpdatePackageVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("packageName") is not None:
-        out["package_name"] = data["packageName"]
-    else:
-        out["package_name"] = ""
-    if data.get("versionName") is not None:
-        out["version_name"] = data["versionName"]
-    else:
-        out["version_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("attributes") is not None:
-        import capo_iot.types.resource_attributes
-
-        out["attributes"] = capo_iot.types.resource_attributes.deserialize_json(
-            data["attributes"]
-        )
-    if data.get("artifact") is not None:
-        import capo_iot.types.package_version_artifact
-
-        out["artifact"] = capo_iot.types.package_version_artifact.deserialize_json(
-            data["artifact"]
-        )
-    if data.get("action") is not None:
-        import capo_iot.types.package_version_action
-
-        out["action"] = capo_iot.types.package_version_action.deserialize_json(
-            data["action"]
-        )
-    if data.get("recipe") is not None:
-        out["recipe"] = data["recipe"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdatePackageVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

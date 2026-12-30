@@ -23,27 +23,6 @@ class Actor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Actor) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "user" in value:
-        import capo_guardduty.types.user
-
-        out["user"] = capo_guardduty.types.user.serialize_json(value["user"])
-    if "session" in value:
-        import capo_guardduty.types.session
-
-        out["session"] = capo_guardduty.types.session.serialize_json(value["session"])
-    if "process" in value:
-        import capo_guardduty.types.actor_process
-
-        out["process"] = capo_guardduty.types.actor_process.serialize_json(
-            value["process"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Actor:
     out: Actor = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

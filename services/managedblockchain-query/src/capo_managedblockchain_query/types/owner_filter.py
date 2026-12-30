@@ -18,12 +18,3 @@ def serialize_json(value: OwnerFilter) -> dict:
     out: dict = {}
     out["address"] = value["address"]
     return out
-
-
-def deserialize_json(data: dict) -> OwnerFilter:
-    out: OwnerFilter = {}  # type: ignore[typeddict-item]
-    if data.get("address") is not None:
-        out["address"] = data["address"]
-    else:
-        out["address"] = ""
-    return out

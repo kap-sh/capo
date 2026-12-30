@@ -25,25 +25,6 @@ class GetAccountInformationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountInformationResponse) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "account_name" in value:
-        out["AccountName"] = value["account_name"]
-    if "account_created_date" in value:
-        import capo_account.types.account_created_date
-
-        out["AccountCreatedDate"] = (
-            capo_account.types.account_created_date.serialize_json(
-                value["account_created_date"]
-            )
-        )
-    if "account_state" in value:
-        out["AccountState"] = value["account_state"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountInformationResponse:
     out: GetAccountInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

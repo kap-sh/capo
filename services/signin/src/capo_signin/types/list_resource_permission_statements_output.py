@@ -19,20 +19,6 @@ class ListResourcePermissionStatementsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcePermissionStatementsOutput) -> dict:
-    out: dict = {}
-    import capo_signin.types.permission_statement_summaries
-
-    out["permissionStatements"] = (
-        capo_signin.types.permission_statement_summaries.serialize_json(
-            value["permission_statements"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourcePermissionStatementsOutput:
     out: ListResourcePermissionStatementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("permissionStatements") is not None:

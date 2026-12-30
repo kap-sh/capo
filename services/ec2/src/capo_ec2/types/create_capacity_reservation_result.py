@@ -18,18 +18,6 @@ class CreateCapacityReservationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateCapacityReservationResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_reservation" in value:
-        import capo_ec2.types.capacity_reservation
-
-        capo_ec2.types.capacity_reservation.serialize_ec2_query(
-            value["capacity_reservation"], pairs, f"{key_prefix}CapacityReservation"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateCapacityReservationResult:
     out: CreateCapacityReservationResult = {}  # type: ignore[typeddict-item]
     child_capacity_reservation = el.find("capacityReservation")

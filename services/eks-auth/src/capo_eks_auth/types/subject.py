@@ -11,13 +11,6 @@ class Subject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Subject) -> dict:
-    out: dict = {}
-    out["namespace"] = value["namespace"]
-    out["serviceAccount"] = value["service_account"]
-    return out
-
-
 def deserialize_json(data: dict) -> Subject:
     out: Subject = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:

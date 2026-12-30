@@ -14,18 +14,6 @@ class AutomatedReasoningPolicyBuildResultAssetManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildResultAssetManifest) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_list
-
-    out["entries"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_list.serialize_json(
-            value["entries"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssetManifest:
     out: AutomatedReasoningPolicyBuildResultAssetManifest = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:

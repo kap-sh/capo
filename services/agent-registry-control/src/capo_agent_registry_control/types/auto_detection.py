@@ -23,27 +23,6 @@ class AutoDetection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoDetection) -> dict:
-    out: dict = {}
-    import capo_agent_registry_control.types.auto_detection_configuration
-
-    out["configuration"] = (
-        capo_agent_registry_control.types.auto_detection_configuration.serialize_json(
-            value["configuration"]
-        )
-    )
-    import capo_agent_registry_control.types.auto_detection_status
-
-    out["status"] = (
-        capo_agent_registry_control.types.auto_detection_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutoDetection:
     out: AutoDetection = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

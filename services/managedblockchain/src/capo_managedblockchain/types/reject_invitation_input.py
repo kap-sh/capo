@@ -17,12 +17,3 @@ class RejectInvitationInput(TypedDict, closed=True):
 def serialize_json(value: RejectInvitationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RejectInvitationInput:
-    out: RejectInvitationInput = {}  # type: ignore[typeddict-item]
-    if data.get("InvitationId") is not None:
-        out["invitation_id"] = data["InvitationId"]
-    else:
-        out["invitation_id"] = ""
-    return out

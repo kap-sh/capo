@@ -20,15 +20,6 @@ class TrustedAdvisorResourcesSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedAdvisorResourcesSummary) -> dict:
-    out: dict = {}
-    out["resourcesProcessed"] = value.get("resources_processed", 0)
-    out["resourcesFlagged"] = value.get("resources_flagged", 0)
-    out["resourcesIgnored"] = value.get("resources_ignored", 0)
-    out["resourcesSuppressed"] = value.get("resources_suppressed", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorResourcesSummary:
     out: TrustedAdvisorResourcesSummary = {}  # type: ignore[typeddict-item]
     if data.get("resourcesProcessed") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: InitiationMethodList) -> list:
     for item in value:
         out.append(capo_connect.types.contact_initiation_method.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> InitiationMethodList:
-    import capo_connect.types.contact_initiation_method
-
-    out: InitiationMethodList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.contact_initiation_method.deserialize_json(item))
-    return out

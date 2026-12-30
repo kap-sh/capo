@@ -36,51 +36,6 @@ class TestExecutionResultItems(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestExecutionResultItems) -> dict:
-    out: dict = {}
-    if "overall_test_results" in value:
-        import capo_lex_models_v2.types.overall_test_results
-
-        out["overallTestResults"] = (
-            capo_lex_models_v2.types.overall_test_results.serialize_json(
-                value["overall_test_results"]
-            )
-        )
-    if "conversation_level_test_results" in value:
-        import capo_lex_models_v2.types.conversation_level_test_results
-
-        out["conversationLevelTestResults"] = (
-            capo_lex_models_v2.types.conversation_level_test_results.serialize_json(
-                value["conversation_level_test_results"]
-            )
-        )
-    if "intent_classification_test_results" in value:
-        import capo_lex_models_v2.types.intent_classification_test_results
-
-        out["intentClassificationTestResults"] = (
-            capo_lex_models_v2.types.intent_classification_test_results.serialize_json(
-                value["intent_classification_test_results"]
-            )
-        )
-    if "intent_level_slot_resolution_test_results" in value:
-        import capo_lex_models_v2.types.intent_level_slot_resolution_test_results
-
-        out["intentLevelSlotResolutionTestResults"] = (
-            capo_lex_models_v2.types.intent_level_slot_resolution_test_results.serialize_json(
-                value["intent_level_slot_resolution_test_results"]
-            )
-        )
-    if "utterance_level_test_results" in value:
-        import capo_lex_models_v2.types.utterance_level_test_results
-
-        out["utteranceLevelTestResults"] = (
-            capo_lex_models_v2.types.utterance_level_test_results.serialize_json(
-                value["utterance_level_test_results"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestExecutionResultItems:
     out: TestExecutionResultItems = {}  # type: ignore[typeddict-item]
     if data.get("overallTestResults") is not None:

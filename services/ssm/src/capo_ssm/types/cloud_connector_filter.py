@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: CloudConnectorFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CloudConnectorFilter:
-    out: CloudConnectorFilter = {}  # type: ignore[typeddict-item]
-    if data.get("FilterKey") is not None:
-        import capo_ssm.types.cloud_connector_filter_key
-
-        out["filter_key"] = (
-            capo_ssm.types.cloud_connector_filter_key.deserialize_aws_json_1_1(
-                data["FilterKey"]
-            )
-        )
-    if data.get("FilterValues") is not None:
-        import capo_ssm.types.cloud_connector_filter_values
-
-        out["filter_values"] = (
-            capo_ssm.types.cloud_connector_filter_values.deserialize_aws_json_1_1(
-                data["FilterValues"]
-            )
-        )
-    return out

@@ -21,15 +21,6 @@ class RegisterOpentdfConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterOpentdfConfigResponse) -> dict:
-    out: dict = {}
-    out["clientId"] = value["client_id"]
-    out["domain"] = value["domain"]
-    out["clientSecret"] = value["client_secret"]
-    out["provider"] = value["provider"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterOpentdfConfigResponse:
     out: RegisterOpentdfConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientId") is not None:

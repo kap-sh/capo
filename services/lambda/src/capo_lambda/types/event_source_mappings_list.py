@@ -11,17 +11,6 @@ EventSourceMappingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSourceMappingsList) -> list:
-    import capo_lambda.types.event_source_mapping_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lambda.types.event_source_mapping_configuration.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EventSourceMappingsList:
     import capo_lambda.types.event_source_mapping_configuration
 

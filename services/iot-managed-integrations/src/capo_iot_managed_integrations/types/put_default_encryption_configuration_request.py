@@ -33,24 +33,3 @@ def serialize_json(value: PutDefaultEncryptionConfigurationRequest) -> dict:
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> PutDefaultEncryptionConfigurationRequest:
-    out: PutDefaultEncryptionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("encryptionType") is not None:
-        import capo_iot_managed_integrations.types.encryption_type
-
-        out["encryption_type"] = (
-            capo_iot_managed_integrations.types.encryption_type.deserialize_json(
-                data["encryptionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["encryption_type"] = typing.cast(
-            "capo_iot_managed_integrations.types.encryption_type.EncryptionType", ""
-        )
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    return out

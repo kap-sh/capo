@@ -11,15 +11,6 @@ RelevanceMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelevanceMetrics) -> list:
-    import capo_cleanroomsml.types.relevance_metric
-
-    out: list = []
-    for item in value:
-        out.append(capo_cleanroomsml.types.relevance_metric.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RelevanceMetrics:
     import capo_cleanroomsml.types.relevance_metric
 

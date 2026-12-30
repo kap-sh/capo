@@ -18,15 +18,6 @@ class HybridJobQueueInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HybridJobQueueInfo) -> dict:
-    out: dict = {}
-    out["queue"] = value["queue"]
-    out["position"] = value["position"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> HybridJobQueueInfo:
     out: HybridJobQueueInfo = {}  # type: ignore[typeddict-item]
     if data.get("queue") is not None:

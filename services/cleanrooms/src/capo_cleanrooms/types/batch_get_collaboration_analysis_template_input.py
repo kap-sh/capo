@@ -31,22 +31,3 @@ def serialize_json(value: BatchGetCollaborationAnalysisTemplateInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetCollaborationAnalysisTemplateInput:
-    out: BatchGetCollaborationAnalysisTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("collaborationIdentifier") is not None:
-        out["collaboration_identifier"] = data["collaborationIdentifier"]
-    else:
-        out["collaboration_identifier"] = ""
-    if data.get("analysisTemplateArns") is not None:
-        import capo_cleanrooms.types.analysis_template_arn_list
-
-        out["analysis_template_arns"] = (
-            capo_cleanrooms.types.analysis_template_arn_list.deserialize_json(
-                data["analysisTemplateArns"]
-            )
-        )
-    else:
-        out["analysis_template_arns"] = []
-    return out

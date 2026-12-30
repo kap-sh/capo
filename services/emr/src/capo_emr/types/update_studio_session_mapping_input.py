@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: UpdateStudioSessionMappingInput) -> dict:
     if "session_policy_arn" in value:
         out["SessionPolicyArn"] = value["session_policy_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateStudioSessionMappingInput:
-    out: UpdateStudioSessionMappingInput = {}  # type: ignore[typeddict-item]
-    if data.get("StudioId") is not None:
-        out["studio_id"] = data["StudioId"]
-    if data.get("IdentityId") is not None:
-        out["identity_id"] = data["IdentityId"]
-    if data.get("IdentityName") is not None:
-        out["identity_name"] = data["IdentityName"]
-    if data.get("IdentityType") is not None:
-        import capo_emr.types.identity_type
-
-        out["identity_type"] = capo_emr.types.identity_type.deserialize_aws_json_1_1(
-            data["IdentityType"]
-        )
-    if data.get("SessionPolicyArn") is not None:
-        out["session_policy_arn"] = data["SessionPolicyArn"]
-    return out

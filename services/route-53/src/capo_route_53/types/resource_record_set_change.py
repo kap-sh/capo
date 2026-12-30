@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -35,33 +35,6 @@ class ResourceRecordSetChange(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ResourceRecordSetChange, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "ChangeId").text = str(value["change_id"])
-    import capo_route_53.types.change_history_operation
-
-    capo_route_53.types.change_history_operation.serialize_xml(
-        value["operation"], el, "Operation"
-    )
-    import capo_route_53.types.time_stamp
-
-    capo_route_53.types.time_stamp.serialize_xml(
-        value["submitted_at"], el, "SubmittedAt"
-    )
-    if "submitted_by" in value:
-        SubElement(el, "SubmittedBy").text = str(value["submitted_by"])
-    if "request_id" in value:
-        SubElement(el, "RequestId").text = str(value["request_id"])
-    import capo_route_53.types.change_action
-
-    capo_route_53.types.change_action.serialize_xml(value["action"], el, "Action")
-    import capo_route_53.types.resource_record_set
-
-    capo_route_53.types.resource_record_set.serialize_xml(
-        value["resource_record_set"], el, "ResourceRecordSet"
-    )
-
-
 def deserialize_xml(el: Element) -> ResourceRecordSetChange:
     out: ResourceRecordSetChange = {}  # type: ignore[typeddict-item]
     child_change_id = el.find("ChangeId")

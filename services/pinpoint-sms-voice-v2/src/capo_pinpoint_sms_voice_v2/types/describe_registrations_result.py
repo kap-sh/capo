@@ -17,20 +17,6 @@ class DescribeRegistrationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRegistrationsResult) -> dict:
-    out: dict = {}
-    import capo_pinpoint_sms_voice_v2.types.registration_information_list
-
-    out["Registrations"] = (
-        capo_pinpoint_sms_voice_v2.types.registration_information_list.serialize_aws_json_1_0(
-            value["registrations"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeRegistrationsResult:
     out: DescribeRegistrationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Registrations") is not None:

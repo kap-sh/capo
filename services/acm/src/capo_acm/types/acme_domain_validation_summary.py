@@ -46,59 +46,6 @@ class AcmeDomainValidationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmeDomainValidationSummary) -> dict:
-    out: dict = {}
-    if "acme_domain_validation_arn" in value:
-        out["AcmeDomainValidationArn"] = value["acme_domain_validation_arn"]
-    if "acme_endpoint_arn" in value:
-        out["AcmeEndpointArn"] = value["acme_endpoint_arn"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "prevalidation_type" in value:
-        import capo_acm.types.prevalidation_type
-
-        out["PrevalidationType"] = (
-            capo_acm.types.prevalidation_type.serialize_aws_json_1_1(
-                value["prevalidation_type"]
-            )
-        )
-    if "prevalidation_details" in value:
-        import capo_acm.types.prevalidation_details
-
-        out["PrevalidationDetails"] = (
-            capo_acm.types.prevalidation_details.serialize_aws_json_1_1(
-                value["prevalidation_details"]
-            )
-        )
-    if "status" in value:
-        import capo_acm.types.acme_domain_validation_status
-
-        out["Status"] = (
-            capo_acm.types.acme_domain_validation_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "failure_details" in value:
-        import capo_acm.types.failure_details
-
-        out["FailureDetails"] = capo_acm.types.failure_details.serialize_aws_json_1_1(
-            value["failure_details"]
-        )
-    if "created_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcmeDomainValidationSummary:
     out: AcmeDomainValidationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AcmeDomainValidationArn") is not None:

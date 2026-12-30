@@ -46,26 +46,3 @@ def serialize_aws_json_1_1(value: ListServiceQuotasRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListServiceQuotasRequest:
-    out: ListServiceQuotasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("QuotaCode") is not None:
-        out["quota_code"] = data["QuotaCode"]
-    if data.get("QuotaAppliedAtLevel") is not None:
-        import capo_service_quotas.types.applied_level_enum
-
-        out["quota_applied_at_level"] = (
-            capo_service_quotas.types.applied_level_enum.deserialize_aws_json_1_1(
-                data["QuotaAppliedAtLevel"]
-            )
-        )
-    return out

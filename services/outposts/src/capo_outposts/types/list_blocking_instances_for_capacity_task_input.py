@@ -24,20 +24,3 @@ class ListBlockingInstancesForCapacityTaskInput(TypedDict, closed=True):
 def serialize_json(value: ListBlockingInstancesForCapacityTaskInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListBlockingInstancesForCapacityTaskInput:
-    out: ListBlockingInstancesForCapacityTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("OutpostIdentifier") is not None:
-        out["outpost_identifier"] = data["OutpostIdentifier"]
-    else:
-        out["outpost_identifier"] = ""
-    if data.get("CapacityTaskId") is not None:
-        out["capacity_task_id"] = data["CapacityTaskId"]
-    else:
-        out["capacity_task_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

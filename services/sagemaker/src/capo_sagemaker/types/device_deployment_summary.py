@@ -49,45 +49,6 @@ class DeviceDeploymentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceDeploymentSummary) -> dict:
-    out: dict = {}
-    if "edge_deployment_plan_arn" in value:
-        out["EdgeDeploymentPlanArn"] = value["edge_deployment_plan_arn"]
-    if "edge_deployment_plan_name" in value:
-        out["EdgeDeploymentPlanName"] = value["edge_deployment_plan_name"]
-    if "stage_name" in value:
-        out["StageName"] = value["stage_name"]
-    if "deployed_stage_name" in value:
-        out["DeployedStageName"] = value["deployed_stage_name"]
-    if "device_fleet_name" in value:
-        out["DeviceFleetName"] = value["device_fleet_name"]
-    if "device_name" in value:
-        out["DeviceName"] = value["device_name"]
-    if "device_arn" in value:
-        out["DeviceArn"] = value["device_arn"]
-    if "device_deployment_status" in value:
-        import capo_sagemaker.types.device_deployment_status
-
-        out["DeviceDeploymentStatus"] = (
-            capo_sagemaker.types.device_deployment_status.serialize_aws_json_1_1(
-                value["device_deployment_status"]
-            )
-        )
-    if "device_deployment_status_message" in value:
-        out["DeviceDeploymentStatusMessage"] = value["device_deployment_status_message"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "deployment_start_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["DeploymentStartTime"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-                value["deployment_start_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeviceDeploymentSummary:
     out: DeviceDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("EdgeDeploymentPlanArn") is not None:

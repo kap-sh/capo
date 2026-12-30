@@ -26,17 +26,6 @@ class RulesPackage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RulesPackage) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["version"] = value["version"]
-    out["provider"] = value["provider"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RulesPackage:
     out: RulesPackage = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

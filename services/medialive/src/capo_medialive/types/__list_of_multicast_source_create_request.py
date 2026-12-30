@@ -20,16 +20,3 @@ def serialize_json(value: __listOfMulticastSourceCreateRequest) -> list:
             capo_medialive.types.multicast_source_create_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfMulticastSourceCreateRequest:
-    import capo_medialive.types.multicast_source_create_request
-
-    out: __listOfMulticastSourceCreateRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_medialive.types.multicast_source_create_request.deserialize_json(item)
-        )
-    return out

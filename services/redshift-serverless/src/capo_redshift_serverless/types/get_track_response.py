@@ -16,19 +16,6 @@ class GetTrackResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTrackResponse) -> dict:
-    out: dict = {}
-    if "track" in value:
-        import capo_redshift_serverless.types.serverless_track
-
-        out["track"] = (
-            capo_redshift_serverless.types.serverless_track.serialize_aws_json_1_1(
-                value["track"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTrackResponse:
     out: GetTrackResponse = {}  # type: ignore[typeddict-item]
     if data.get("track") is not None:

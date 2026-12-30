@@ -13,7 +13,3 @@ DescribeSourceServersRequestApplicationIDs: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: DescribeSourceServersRequestApplicationIDs) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> DescribeSourceServersRequestApplicationIDs:
-    return [item for item in data if item is not None]

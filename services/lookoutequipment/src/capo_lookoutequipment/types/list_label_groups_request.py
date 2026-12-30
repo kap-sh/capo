@@ -31,14 +31,3 @@ def serialize_aws_json_1_0(value: ListLabelGroupsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListLabelGroupsRequest:
-    out: ListLabelGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LabelGroupNameBeginsWith") is not None:
-        out["label_group_name_begins_with"] = data["LabelGroupNameBeginsWith"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

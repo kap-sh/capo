@@ -11,19 +11,6 @@ AccountEnforcedGuardrailsOutputConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountEnforcedGuardrailsOutputConfiguration) -> list:
-    import capo_bedrock.types.account_enforced_guardrail_output_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock.types.account_enforced_guardrail_output_configuration.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AccountEnforcedGuardrailsOutputConfiguration:
     import capo_bedrock.types.account_enforced_guardrail_output_configuration
 

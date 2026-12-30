@@ -46,66 +46,6 @@ class ClusterVersionInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterVersionInformation) -> dict:
-    out: dict = {}
-    if "cluster_version" in value:
-        out["clusterVersion"] = value["cluster_version"]
-    if "cluster_type" in value:
-        out["clusterType"] = value["cluster_type"]
-    if "default_platform_version" in value:
-        out["defaultPlatformVersion"] = value["default_platform_version"]
-    out["defaultVersion"] = value.get("default_version", False)
-    if "release_date" in value:
-        import capo_eks.types.timestamp
-
-        out["releaseDate"] = capo_eks.types.timestamp.serialize_json(
-            value["release_date"]
-        )
-    if "end_of_standard_support_date" in value:
-        import capo_eks.types.timestamp
-
-        out["endOfStandardSupportDate"] = capo_eks.types.timestamp.serialize_json(
-            value["end_of_standard_support_date"]
-        )
-    if "end_of_extended_support_date" in value:
-        import capo_eks.types.timestamp
-
-        out["endOfExtendedSupportDate"] = capo_eks.types.timestamp.serialize_json(
-            value["end_of_extended_support_date"]
-        )
-    if "status" in value:
-        import capo_eks.types.cluster_version_status
-
-        out["status"] = capo_eks.types.cluster_version_status.serialize_json(
-            value["status"]
-        )
-    if "version_status" in value:
-        import capo_eks.types.version_status
-
-        out["versionStatus"] = capo_eks.types.version_status.serialize_json(
-            value["version_status"]
-        )
-    if "kubernetes_patch_version" in value:
-        out["kubernetesPatchVersion"] = value["kubernetes_patch_version"]
-    if "control_plane_scaling_tiers" in value:
-        import capo_eks.types.control_plane_scaling_tier_list
-
-        out["controlPlaneScalingTiers"] = (
-            capo_eks.types.control_plane_scaling_tier_list.serialize_json(
-                value["control_plane_scaling_tiers"]
-            )
-        )
-    if "control_plane_component_config" in value:
-        import capo_eks.types.control_plane_config_info
-
-        out["controlPlaneComponentConfig"] = (
-            capo_eks.types.control_plane_config_info.serialize_json(
-                value["control_plane_component_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterVersionInformation:
     out: ClusterVersionInformation = {}  # type: ignore[typeddict-item]
     if data.get("clusterVersion") is not None:

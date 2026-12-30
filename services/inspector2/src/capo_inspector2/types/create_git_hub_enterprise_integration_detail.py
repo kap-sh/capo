@@ -33,23 +33,6 @@ def serialize_json(value: CreateGitHubEnterpriseIntegrationDetail) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateGitHubEnterpriseIntegrationDetail:
-    out: CreateGitHubEnterpriseIntegrationDetail = {}  # type: ignore[typeddict-item]
-    if data.get("instanceUrl") is not None:
-        out["instance_url"] = data["instanceUrl"]
-    else:
-        out["instance_url"] = ""
-    if data.get("vpcConfiguration") is not None:
-        import capo_inspector2.types.code_security_integration_vpc_configuration
-
-        out["vpc_configuration"] = (
-            capo_inspector2.types.code_security_integration_vpc_configuration.deserialize_json(
-                data["vpcConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateGitHubEnterpriseIntegrationDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_url" in value:

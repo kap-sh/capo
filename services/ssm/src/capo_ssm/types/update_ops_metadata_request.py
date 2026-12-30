@@ -40,28 +40,3 @@ def serialize_aws_json_1_1(value: UpdateOpsMetadataRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateOpsMetadataRequest:
-    out: UpdateOpsMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OpsMetadataArn") is not None:
-        out["ops_metadata_arn"] = data["OpsMetadataArn"]
-    else:
-        out["ops_metadata_arn"] = ""
-    if data.get("MetadataToUpdate") is not None:
-        import capo_ssm.types.metadata_map
-
-        out["metadata_to_update"] = (
-            capo_ssm.types.metadata_map.deserialize_aws_json_1_1(
-                data["MetadataToUpdate"]
-            )
-        )
-    if data.get("KeysToDelete") is not None:
-        import capo_ssm.types.metadata_keys_to_delete_list
-
-        out["keys_to_delete"] = (
-            capo_ssm.types.metadata_keys_to_delete_list.deserialize_aws_json_1_1(
-                data["KeysToDelete"]
-            )
-        )
-    return out

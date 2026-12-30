@@ -54,24 +54,3 @@ def serialize_aws_json_1_0(value: AutoScalingSettingsUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingSettingsUpdate:
-    out: AutoScalingSettingsUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("MinimumUnits") is not None:
-        out["minimum_units"] = data["MinimumUnits"]
-    if data.get("MaximumUnits") is not None:
-        out["maximum_units"] = data["MaximumUnits"]
-    if data.get("AutoScalingDisabled") is not None:
-        out["auto_scaling_disabled"] = data["AutoScalingDisabled"]
-    if data.get("AutoScalingRoleArn") is not None:
-        out["auto_scaling_role_arn"] = data["AutoScalingRoleArn"]
-    if data.get("ScalingPolicyUpdate") is not None:
-        import capo_dynamodb.types.auto_scaling_policy_update
-
-        out["scaling_policy_update"] = (
-            capo_dynamodb.types.auto_scaling_policy_update.deserialize_aws_json_1_0(
-                data["ScalingPolicyUpdate"]
-            )
-        )
-    return out

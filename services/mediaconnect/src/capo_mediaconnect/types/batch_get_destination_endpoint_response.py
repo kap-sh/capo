@@ -19,25 +19,6 @@ class BatchGetDestinationEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetDestinationEndpointResponse) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.destination_endpoint_list
-
-    out["destinationEndpoints"] = (
-        capo_mediaconnect.types.destination_endpoint_list.serialize_json(
-            value["destination_endpoints"]
-        )
-    )
-    import capo_mediaconnect.types.batch_get_destination_endpoint_error_list
-
-    out["errors"] = (
-        capo_mediaconnect.types.batch_get_destination_endpoint_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetDestinationEndpointResponse:
     out: BatchGetDestinationEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationEndpoints") is not None:

@@ -53,35 +53,6 @@ def serialize_json(value: StartSearchRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartSearchRequest:
-    out: StartSearchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("queryStatement") is not None:
-        out["query_statement"] = data["queryStatement"]
-    else:
-        out["query_statement"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("searchType") is not None:
-        import capo_iotsitewise.types.search_type
-
-        out["search_type"] = capo_iotsitewise.types.search_type.deserialize_json(
-            data["searchType"]
-        )
-    if data.get("searchFilters") is not None:
-        import capo_iotsitewise.types.search_filters
-
-        out["search_filters"] = capo_iotsitewise.types.search_filters.deserialize_json(
-            data["searchFilters"]
-        )
-    if data.get("groupId") is not None:
-        out["group_id"] = data["groupId"]
-    return out
-
-
 def redact_sensitive(value: StartSearchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_statement" in value:

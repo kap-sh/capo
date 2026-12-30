@@ -17,23 +17,6 @@ class Observations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Observations) -> dict:
-    out: dict = {}
-    if "text" in value:
-        import capo_guardduty.types.observation_texts
-
-        out["text"] = capo_guardduty.types.observation_texts.serialize_json(
-            value["text"]
-        )
-    if "number" in value:
-        import capo_guardduty.types.observation_numbers
-
-        out["number"] = capo_guardduty.types.observation_numbers.serialize_json(
-            value["number"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Observations:
     out: Observations = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:

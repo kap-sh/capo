@@ -29,28 +29,6 @@ class OrganizationalReportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationalReportSummary) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    out["organizationId"] = value["organization_id"]
-    if "label" in value:
-        out["label"] = value["label"]
-    import capo_wellarchitected.types.organizational_report_state
-
-    out["state"] = (
-        capo_wellarchitected.types.organizational_report_state.serialize_json(
-            value["state"]
-        )
-    )
-    import capo_wellarchitected._protocol.serialize
-
-    out["createdAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationalReportSummary:
     out: OrganizationalReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

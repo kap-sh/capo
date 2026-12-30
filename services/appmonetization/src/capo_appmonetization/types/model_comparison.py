@@ -27,41 +27,6 @@ class ModelComparison(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelComparison) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.pricing_model
-
-    out["pricingModel"] = capo_appmonetization.types.pricing_model.serialize_json(
-        value["pricing_model"]
-    )
-    out["monthlyProfit"] = value["monthly_profit"]
-    import capo_appmonetization.types.price
-
-    out["monthlyRevenue"] = capo_appmonetization.types.price.serialize_json(
-        value["monthly_revenue"]
-    )
-    if "margin" in value:
-        out["margin"] = (
-            "NaN"
-            if value["margin"] != value["margin"]
-            else "Infinity"
-            if value["margin"] == float("inf")
-            else "-Infinity"
-            if value["margin"] == float("-inf")
-            else value["margin"]
-        )
-    out["paidShare"] = (
-        "NaN"
-        if value["paid_share"] != value["paid_share"]
-        else "Infinity"
-        if value["paid_share"] == float("inf")
-        else "-Infinity"
-        if value["paid_share"] == float("-inf")
-        else value["paid_share"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ModelComparison:
     out: ModelComparison = {}  # type: ignore[typeddict-item]
     if data.get("pricingModel") is not None:

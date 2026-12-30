@@ -43,45 +43,6 @@ class InstanceMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceMetadata) -> dict:
-    out: dict = {}
-    if "instance_arn" in value:
-        out["InstanceArn"] = value["instance_arn"]
-    if "identity_store_id" in value:
-        out["IdentityStoreId"] = value["identity_store_id"]
-    if "identity_store_arn" in value:
-        out["IdentityStoreArn"] = value["identity_store_arn"]
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_date" in value:
-        import capo_sso_admin.types.date
-
-        out["CreatedDate"] = capo_sso_admin.types.date.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    if "status" in value:
-        import capo_sso_admin.types.instance_status
-
-        out["Status"] = capo_sso_admin.types.instance_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "primary_region" in value:
-        out["PrimaryRegion"] = value["primary_region"]
-    if "regions" in value:
-        import capo_sso_admin.types.region_metadata_list
-
-        out["Regions"] = (
-            capo_sso_admin.types.region_metadata_list.serialize_aws_json_1_1(
-                value["regions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceMetadata:
     out: InstanceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:

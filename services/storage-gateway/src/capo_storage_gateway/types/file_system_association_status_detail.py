@@ -16,13 +16,6 @@ class FileSystemAssociationStatusDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemAssociationStatusDetail) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationStatusDetail:
     out: FileSystemAssociationStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

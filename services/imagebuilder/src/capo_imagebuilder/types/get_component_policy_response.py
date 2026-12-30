@@ -19,15 +19,6 @@ class GetComponentPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetComponentPolicyResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "policy" in value:
-        out["policy"] = value["policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetComponentPolicyResponse:
     out: GetComponentPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

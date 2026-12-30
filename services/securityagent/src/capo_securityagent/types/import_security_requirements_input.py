@@ -26,23 +26,6 @@ def serialize_json(value: ImportSecurityRequirementsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImportSecurityRequirementsInput:
-    out: ImportSecurityRequirementsInput = {}  # type: ignore[typeddict-item]
-    if data.get("packId") is not None:
-        out["pack_id"] = data["packId"]
-    else:
-        out["pack_id"] = ""
-    if data.get("input") is not None:
-        import capo_securityagent.types.import_source
-
-        out["input"] = capo_securityagent.types.import_source.deserialize_json(
-            data["input"]
-        )
-    else:
-        out["input"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: ImportSecurityRequirementsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:

@@ -22,16 +22,3 @@ def serialize_json(input_to_serialize: ListRecommendationsFilter) -> dict:
             value
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListRecommendationsFilter:
-    out: ListRecommendationsFilter = {}
-    for key, value in data.items():
-        import capo_sesv2.types.list_recommendations_filter_key
-
-        if value is None:
-            continue
-        out[capo_sesv2.types.list_recommendations_filter_key.deserialize_json(key)] = (
-            value
-        )
-    return out

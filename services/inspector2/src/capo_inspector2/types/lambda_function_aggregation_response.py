@@ -32,38 +32,6 @@ class LambdaFunctionAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaFunctionAggregationResponse) -> dict:
-    out: dict = {}
-    out["resourceId"] = value["resource_id"]
-    if "function_name" in value:
-        out["functionName"] = value["function_name"]
-    if "runtime" in value:
-        out["runtime"] = value["runtime"]
-    if "lambda_tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["lambdaTags"] = capo_inspector2.types.tag_map.serialize_json(
-            value["lambda_tags"]
-        )
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    if "last_modified_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["lastModifiedAt"] = (
-            capo_inspector2.types.date_time_timestamp.serialize_json(
-                value["last_modified_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LambdaFunctionAggregationResponse:
     out: LambdaFunctionAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

@@ -25,33 +25,6 @@ class Index(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Index) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "index_id" in value:
-        out["indexId"] = value["index_id"]
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "status" in value:
-        import capo_qbusiness.types.index_status
-
-        out["status"] = capo_qbusiness.types.index_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Index:
     out: Index = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

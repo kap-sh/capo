@@ -41,34 +41,3 @@ def serialize_aws_json_1_1(value: CreateBatchImportJobRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateBatchImportJobRequest:
-    out: CreateBatchImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("inputPath") is not None:
-        out["input_path"] = data["inputPath"]
-    else:
-        out["input_path"] = ""
-    if data.get("outputPath") is not None:
-        out["output_path"] = data["outputPath"]
-    else:
-        out["output_path"] = ""
-    if data.get("eventTypeName") is not None:
-        out["event_type_name"] = data["eventTypeName"]
-    else:
-        out["event_type_name"] = ""
-    if data.get("iamRoleArn") is not None:
-        out["iam_role_arn"] = data["iamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

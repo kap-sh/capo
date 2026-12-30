@@ -24,23 +24,6 @@ class EventStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventStream) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "destination_stream_arn" in value:
-        out["DestinationStreamArn"] = value["destination_stream_arn"]
-    if "external_id" in value:
-        out["ExternalId"] = value["external_id"]
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "last_updated_by" in value:
-        out["LastUpdatedBy"] = value["last_updated_by"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventStream:
     out: EventStream = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

@@ -16,13 +16,6 @@ class SummaryDimension(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SummaryDimension) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SummaryDimension:
     out: SummaryDimension = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
@@ -37,13 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> SummaryDimension:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SummaryDimension) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SummaryDimension:
     out: SummaryDimension = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

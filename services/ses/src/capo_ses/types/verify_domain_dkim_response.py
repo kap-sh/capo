@@ -16,17 +16,6 @@ class VerifyDomainDkimResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: VerifyDomainDkimResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_ses.types.verification_token_list
-
-    capo_ses.types.verification_token_list.serialize_query(
-        value["dkim_tokens"], pairs, f"{key_prefix}DkimTokens"
-    )
-
-
 def deserialize_query(el: Element) -> VerifyDomainDkimResponse:
     out: VerifyDomainDkimResponse = {}  # type: ignore[typeddict-item]
     child_dkim_tokens = el.find("DkimTokens")

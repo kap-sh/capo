@@ -22,22 +22,3 @@ def serialize_aws_json_1_1(value: ZeppelinMonitoringConfiguration) -> dict:
         value["log_level"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ZeppelinMonitoringConfiguration:
-    out: ZeppelinMonitoringConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("LogLevel") is not None:
-        import capo_kinesis_analytics_v2.types.log_level
-
-        out["log_level"] = (
-            capo_kinesis_analytics_v2.types.log_level.deserialize_aws_json_1_1(
-                data["LogLevel"]
-            )
-        )
-    else:
-        import typing
-
-        out["log_level"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.log_level.LogLevel", ""
-        )
-    return out

@@ -42,27 +42,6 @@ def serialize_json(value: WaypointOptimizationTravelModeOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationTravelModeOptions:
-    out: WaypointOptimizationTravelModeOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Pedestrian") is not None:
-        import capo_geo_routes.types.waypoint_optimization_pedestrian_options
-
-        out["pedestrian"] = (
-            capo_geo_routes.types.waypoint_optimization_pedestrian_options.deserialize_json(
-                data["Pedestrian"]
-            )
-        )
-    if data.get("Truck") is not None:
-        import capo_geo_routes.types.waypoint_optimization_truck_options
-
-        out["truck"] = (
-            capo_geo_routes.types.waypoint_optimization_truck_options.deserialize_json(
-                data["Truck"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationTravelModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pedestrian" in value:

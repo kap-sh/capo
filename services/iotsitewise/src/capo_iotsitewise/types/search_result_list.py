@@ -9,15 +9,6 @@ SearchResultList: TypeAlias = list["capo_iotsitewise.types.search_result.SearchR
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResultList) -> list:
-    import capo_iotsitewise.types.search_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotsitewise.types.search_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SearchResultList:
     import capo_iotsitewise.types.search_result
 

@@ -43,57 +43,6 @@ class RotationsListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RotationsListEntry) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "key_material_id" in value:
-        out["KeyMaterialId"] = value["key_material_id"]
-    if "key_material_description" in value:
-        out["KeyMaterialDescription"] = value["key_material_description"]
-    if "import_state" in value:
-        import capo_kms.types.import_state
-
-        out["ImportState"] = capo_kms.types.import_state.serialize_aws_json_1_1(
-            value["import_state"]
-        )
-    if "key_material_state" in value:
-        import capo_kms.types.key_material_state
-
-        out["KeyMaterialState"] = (
-            capo_kms.types.key_material_state.serialize_aws_json_1_1(
-                value["key_material_state"]
-            )
-        )
-    if "expiration_model" in value:
-        import capo_kms.types.expiration_model_type
-
-        out["ExpirationModel"] = (
-            capo_kms.types.expiration_model_type.serialize_aws_json_1_1(
-                value["expiration_model"]
-            )
-        )
-    if "valid_to" in value:
-        import capo_kms.types.date_type
-
-        out["ValidTo"] = capo_kms.types.date_type.serialize_aws_json_1_1(
-            value["valid_to"]
-        )
-    if "rotation_date" in value:
-        import capo_kms.types.date_type
-
-        out["RotationDate"] = capo_kms.types.date_type.serialize_aws_json_1_1(
-            value["rotation_date"]
-        )
-    if "rotation_type" in value:
-        import capo_kms.types.rotation_type
-
-        out["RotationType"] = capo_kms.types.rotation_type.serialize_aws_json_1_1(
-            value["rotation_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RotationsListEntry:
     out: RotationsListEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

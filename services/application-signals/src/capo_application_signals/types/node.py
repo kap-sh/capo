@@ -26,34 +26,6 @@ class Node(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Node) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.attributes
-
-    out["KeyAttributes"] = capo_application_signals.types.attributes.serialize_json(
-        value["key_attributes"]
-    )
-    out["Name"] = value["name"]
-    out["NodeId"] = value["node_id"]
-    if "operation" in value:
-        out["Operation"] = value["operation"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "duration" in value:
-        out["Duration"] = (
-            "NaN"
-            if value["duration"] != value["duration"]
-            else "Infinity"
-            if value["duration"] == float("inf")
-            else "-Infinity"
-            if value["duration"] == float("-inf")
-            else value["duration"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:

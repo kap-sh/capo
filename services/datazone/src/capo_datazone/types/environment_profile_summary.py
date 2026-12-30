@@ -45,36 +45,6 @@ class EnvironmentProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentProfileSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["domainId"] = value["domain_id"]
-    if "aws_account_id" in value:
-        out["awsAccountId"] = value["aws_account_id"]
-    if "aws_account_region" in value:
-        out["awsAccountRegion"] = value["aws_account_region"]
-    out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["updatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["environmentBlueprintId"] = value["environment_blueprint_id"]
-    if "project_id" in value:
-        out["projectId"] = value["project_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentProfileSummary:
     out: EnvironmentProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -19,15 +19,6 @@ class PurchaseReservedInstanceOfferingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseReservedInstanceOfferingResponse) -> dict:
-    out: dict = {}
-    if "reserved_instance_id" in value:
-        out["ReservedInstanceId"] = value["reserved_instance_id"]
-    if "reservation_name" in value:
-        out["ReservationName"] = value["reservation_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> PurchaseReservedInstanceOfferingResponse:
     out: PurchaseReservedInstanceOfferingResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReservedInstanceId") is not None:

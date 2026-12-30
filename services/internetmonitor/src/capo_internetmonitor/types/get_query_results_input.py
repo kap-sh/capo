@@ -26,20 +26,3 @@ class GetQueryResultsInput(TypedDict, closed=True):
 def serialize_json(value: GetQueryResultsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetQueryResultsInput:
-    out: GetQueryResultsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MonitorName") is not None:
-        out["monitor_name"] = data["MonitorName"]
-    else:
-        out["monitor_name"] = ""
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    else:
-        out["query_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

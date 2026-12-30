@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.add_ipam_operating_region_set
     import capo_ec2.types.add_ipam_organizational_unit_exclusion_set
@@ -89,57 +87,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}RemoveOrganizationalUnitExclusion",
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyIpamResourceDiscoveryRequest:
-    out: ModifyIpamResourceDiscoveryRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_resource_discovery_id = el.find("IpamResourceDiscoveryId")
-    if child_ipam_resource_discovery_id is not None:
-        out["ipam_resource_discovery_id"] = str(
-            child_ipam_resource_discovery_id.text or ""
-        )
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_add_operating_regions = el.find("AddOperatingRegion")
-    if child_add_operating_regions is not None:
-        import capo_ec2.types.add_ipam_operating_region_set
-
-        out["add_operating_regions"] = (
-            capo_ec2.types.add_ipam_operating_region_set.deserialize_ec2_query(
-                child_add_operating_regions
-            )
-        )
-    child_remove_operating_regions = el.find("RemoveOperatingRegion")
-    if child_remove_operating_regions is not None:
-        import capo_ec2.types.remove_ipam_operating_region_set
-
-        out["remove_operating_regions"] = (
-            capo_ec2.types.remove_ipam_operating_region_set.deserialize_ec2_query(
-                child_remove_operating_regions
-            )
-        )
-    child_add_organizational_unit_exclusions = el.find("AddOrganizationalUnitExclusion")
-    if child_add_organizational_unit_exclusions is not None:
-        import capo_ec2.types.add_ipam_organizational_unit_exclusion_set
-
-        out["add_organizational_unit_exclusions"] = (
-            capo_ec2.types.add_ipam_organizational_unit_exclusion_set.deserialize_ec2_query(
-                child_add_organizational_unit_exclusions
-            )
-        )
-    child_remove_organizational_unit_exclusions = el.find(
-        "RemoveOrganizationalUnitExclusion"
-    )
-    if child_remove_organizational_unit_exclusions is not None:
-        import capo_ec2.types.remove_ipam_organizational_unit_exclusion_set
-
-        out["remove_organizational_unit_exclusions"] = (
-            capo_ec2.types.remove_ipam_organizational_unit_exclusion_set.deserialize_ec2_query(
-                child_remove_organizational_unit_exclusions
-            )
-        )
-    return out

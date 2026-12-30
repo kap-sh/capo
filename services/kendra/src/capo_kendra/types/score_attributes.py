@@ -14,19 +14,6 @@ class ScoreAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScoreAttributes) -> dict:
-    out: dict = {}
-    if "score_confidence" in value:
-        import capo_kendra.types.score_confidence
-
-        out["ScoreConfidence"] = (
-            capo_kendra.types.score_confidence.serialize_aws_json_1_1(
-                value["score_confidence"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScoreAttributes:
     out: ScoreAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ScoreConfidence") is not None:

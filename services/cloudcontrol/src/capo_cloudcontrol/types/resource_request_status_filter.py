@@ -36,22 +36,3 @@ def serialize_aws_json_1_0(value: ResourceRequestStatusFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ResourceRequestStatusFilter:
-    out: ResourceRequestStatusFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Operations") is not None:
-        import capo_cloudcontrol.types.operations
-
-        out["operations"] = capo_cloudcontrol.types.operations.deserialize_aws_json_1_0(
-            data["Operations"]
-        )
-    if data.get("OperationStatuses") is not None:
-        import capo_cloudcontrol.types.operation_statuses
-
-        out["operation_statuses"] = (
-            capo_cloudcontrol.types.operation_statuses.deserialize_aws_json_1_0(
-                data["OperationStatuses"]
-            )
-        )
-    return out

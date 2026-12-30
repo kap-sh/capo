@@ -36,26 +36,6 @@ class ImportReferenceSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportReferenceSourceItem) -> dict:
-    out: dict = {}
-    if "source_file" in value:
-        out["sourceFile"] = value["source_file"]
-    out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    if "reference_id" in value:
-        out["referenceId"] = value["reference_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportReferenceSourceItem:
     out: ImportReferenceSourceItem = {}  # type: ignore[typeddict-item]
     if data.get("sourceFile") is not None:

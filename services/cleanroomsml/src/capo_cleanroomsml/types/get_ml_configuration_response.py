@@ -27,29 +27,6 @@ class GetMLConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMLConfigurationResponse) -> dict:
-    out: dict = {}
-    out["membershipIdentifier"] = value["membership_identifier"]
-    import capo_cleanroomsml.types.ml_output_configuration
-
-    out["defaultOutputLocation"] = (
-        capo_cleanroomsml.types.ml_output_configuration.serialize_json(
-            value["default_output_location"]
-        )
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMLConfigurationResponse:
     out: GetMLConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("membershipIdentifier") is not None:

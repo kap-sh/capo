@@ -30,34 +30,6 @@ class ListKeysResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKeysResponseEntry) -> dict:
-    out: dict = {}
-    out["KeyName"] = value["key_name"]
-    import capo_location.types.timestamp
-
-    out["ExpireTime"] = capo_location.types.timestamp.serialize_json(
-        value["expire_time"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_location.types.api_key_restrictions
-
-    out["Restrictions"] = capo_location.types.api_key_restrictions.serialize_json(
-        value["restrictions"]
-    )
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListKeysResponseEntry:
     out: ListKeysResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyName") is not None:

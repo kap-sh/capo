@@ -18,17 +18,6 @@ class EC2UnexpectedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EC2UnexpectedException_) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "ec2_error_code" in value:
-        out["EC2ErrorCode"] = value["ec2_error_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> EC2UnexpectedException_:
     out: EC2UnexpectedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

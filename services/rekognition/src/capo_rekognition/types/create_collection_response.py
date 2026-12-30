@@ -19,17 +19,6 @@ class CreateCollectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCollectionResponse) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["StatusCode"] = value["status_code"]
-    if "collection_arn" in value:
-        out["CollectionArn"] = value["collection_arn"]
-    if "face_model_version" in value:
-        out["FaceModelVersion"] = value["face_model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCollectionResponse:
     out: CreateCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:

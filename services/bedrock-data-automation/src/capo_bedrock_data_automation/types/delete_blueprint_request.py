@@ -22,14 +22,3 @@ class DeleteBlueprintRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteBlueprintRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBlueprintRequest:
-    out: DeleteBlueprintRequest = {}  # type: ignore[typeddict-item]
-    if data.get("blueprintArn") is not None:
-        out["blueprint_arn"] = data["blueprintArn"]
-    else:
-        out["blueprint_arn"] = ""
-    if data.get("blueprintVersion") is not None:
-        out["blueprint_version"] = data["blueprintVersion"]
-    return out

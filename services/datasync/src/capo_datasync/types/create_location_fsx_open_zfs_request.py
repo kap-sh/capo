@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_datasync.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_datasync.types.ec2_security_group_arn_list
     import capo_datasync.types.fsx_filesystem_arn
@@ -58,41 +56,6 @@ def serialize_aws_json_1_1(value: CreateLocationFsxOpenZfsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateLocationFsxOpenZfsRequest:
-    out: CreateLocationFsxOpenZfsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FsxFilesystemArn") is not None:
-        out["fsx_filesystem_arn"] = data["FsxFilesystemArn"]
-    else:
-        out["fsx_filesystem_arn"] = ""
-    if data.get("Protocol") is not None:
-        import capo_datasync.types.fsx_protocol
-
-        out["protocol"] = capo_datasync.types.fsx_protocol.deserialize_aws_json_1_1(
-            data["Protocol"]
-        )
-    else:
-        raise DeserializationError("CreateLocationFsxOpenZfsRequest.protocol required")
-    if data.get("SecurityGroupArns") is not None:
-        import capo_datasync.types.ec2_security_group_arn_list
-
-        out["security_group_arns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.deserialize_aws_json_1_1(
-                data["SecurityGroupArns"]
-            )
-        )
-    else:
-        out["security_group_arns"] = []
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
-    if data.get("Tags") is not None:
-        import capo_datasync.types.input_tag_list
-
-        out["tags"] = capo_datasync.types.input_tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateLocationFsxOpenZfsRequest) -> dict:
     out: dict = {}
@@ -113,39 +76,6 @@ def serialize_cbor(value: CreateLocationFsxOpenZfsRequest) -> dict:
         import capo_datasync.types.input_tag_list
 
         out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateLocationFsxOpenZfsRequest:
-    out: CreateLocationFsxOpenZfsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FsxFilesystemArn") is not None:
-        out["fsx_filesystem_arn"] = data["FsxFilesystemArn"]
-    else:
-        out["fsx_filesystem_arn"] = ""
-    if data.get("Protocol") is not None:
-        import capo_datasync.types.fsx_protocol
-
-        out["protocol"] = capo_datasync.types.fsx_protocol.deserialize_cbor(
-            data["Protocol"]
-        )
-    else:
-        raise DeserializationError("CreateLocationFsxOpenZfsRequest.protocol required")
-    if data.get("SecurityGroupArns") is not None:
-        import capo_datasync.types.ec2_security_group_arn_list
-
-        out["security_group_arns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.deserialize_cbor(
-                data["SecurityGroupArns"]
-            )
-        )
-    else:
-        out["security_group_arns"] = []
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
-    if data.get("Tags") is not None:
-        import capo_datasync.types.input_tag_list
-
-        out["tags"] = capo_datasync.types.input_tag_list.deserialize_cbor(data["Tags"])
     return out
 
 

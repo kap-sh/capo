@@ -22,22 +22,6 @@ class SearchAnalyticsDashboardsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAnalyticsDashboardsResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.analytics_dashboard_definition_list
-
-    out["Dashboards"] = (
-        capo_connect.types.analytics_dashboard_definition_list.serialize_json(
-            value["dashboards"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchAnalyticsDashboardsResponse:
     out: SearchAnalyticsDashboardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dashboards") is not None:

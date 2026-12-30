@@ -21,20 +21,3 @@ class DeleteRouteSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRouteSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRouteSettingsRequest:
-    out: DeleteRouteSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiId") is not None:
-        out["api_id"] = data["ApiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("RouteKey") is not None:
-        out["route_key"] = data["RouteKey"]
-    else:
-        out["route_key"] = ""
-    if data.get("StageName") is not None:
-        out["stage_name"] = data["StageName"]
-    else:
-        out["stage_name"] = ""
-    return out

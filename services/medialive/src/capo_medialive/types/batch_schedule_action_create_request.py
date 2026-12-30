@@ -27,16 +27,3 @@ def serialize_json(value: BatchScheduleActionCreateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchScheduleActionCreateRequest:
-    out: BatchScheduleActionCreateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scheduleActions") is not None:
-        import capo_medialive.types.__list_of_schedule_action
-
-        out["schedule_actions"] = (
-            capo_medialive.types.__list_of_schedule_action.deserialize_json(
-                data["scheduleActions"]
-            )
-        )
-    return out

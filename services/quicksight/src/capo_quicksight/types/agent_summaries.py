@@ -9,15 +9,6 @@ AgentSummaries: TypeAlias = list["capo_quicksight.types.agent_summary.AgentSumma
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSummaries) -> list:
-    import capo_quicksight.types.agent_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_quicksight.types.agent_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AgentSummaries:
     import capo_quicksight.types.agent_summary
 

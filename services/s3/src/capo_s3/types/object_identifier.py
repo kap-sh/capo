@@ -43,29 +43,3 @@ def serialize_xml(value: ObjectIdentifier, parent: Element, tag: str) -> None:
         )
     if "size" in value:
         SubElement(el, "Size").text = str(value["size"])
-
-
-def deserialize_xml(el: Element) -> ObjectIdentifier:
-    out: ObjectIdentifier = {}  # type: ignore[typeddict-item]
-    child_key = el.find("Key")
-    if child_key is not None:
-        out["key"] = str(child_key.text or "")
-    else:
-        out["key"] = ""
-    child_version_id = el.find("VersionId")
-    if child_version_id is not None:
-        out["version_id"] = str(child_version_id.text or "")
-    child_e_tag = el.find("ETag")
-    if child_e_tag is not None:
-        out["e_tag"] = str(child_e_tag.text or "")
-    child_last_modified_time = el.find("LastModifiedTime")
-    if child_last_modified_time is not None:
-        import capo_s3.types.last_modified_time
-
-        out["last_modified_time"] = capo_s3.types.last_modified_time.deserialize_xml(
-            child_last_modified_time
-        )
-    child_size = el.find("Size")
-    if child_size is not None:
-        out["size"] = int(child_size.text or "")
-    return out

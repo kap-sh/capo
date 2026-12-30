@@ -34,30 +34,3 @@ def serialize_cbor(value: GetCampaignAssetExportTaskRequest) -> dict:
         "campaign_asset_export_task_identifier"
     ]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetCampaignAssetExportTaskRequest:
-    out: GetCampaignAssetExportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_marketing.types.catalog
-
-        out["catalog"] = capo_partnercentral_marketing.types.catalog.deserialize_cbor(
-            data["Catalog"]
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_marketing.types.catalog.Catalog", ""
-        )
-    if data.get("CampaignIdentifier") is not None:
-        out["campaign_identifier"] = data["CampaignIdentifier"]
-    else:
-        out["campaign_identifier"] = ""
-    if data.get("CampaignAssetExportTaskIdentifier") is not None:
-        out["campaign_asset_export_task_identifier"] = data[
-            "CampaignAssetExportTaskIdentifier"
-        ]
-    else:
-        out["campaign_asset_export_task_identifier"] = ""
-    return out

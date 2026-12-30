@@ -46,50 +46,6 @@ class PromptRouterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptRouterSummary) -> dict:
-    out: dict = {}
-    out["promptRouterName"] = value["prompt_router_name"]
-    import capo_bedrock.types.routing_criteria
-
-    out["routingCriteria"] = capo_bedrock.types.routing_criteria.serialize_json(
-        value["routing_criteria"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    out["promptRouterArn"] = value["prompt_router_arn"]
-    import capo_bedrock.types.prompt_router_target_models
-
-    out["models"] = capo_bedrock.types.prompt_router_target_models.serialize_json(
-        value["models"]
-    )
-    import capo_bedrock.types.prompt_router_target_model
-
-    out["fallbackModel"] = capo_bedrock.types.prompt_router_target_model.serialize_json(
-        value["fallback_model"]
-    )
-    import capo_bedrock.types.prompt_router_status
-
-    out["status"] = capo_bedrock.types.prompt_router_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock.types.prompt_router_type
-
-    out["type"] = capo_bedrock.types.prompt_router_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> PromptRouterSummary:
     out: PromptRouterSummary = {}  # type: ignore[typeddict-item]
     if data.get("promptRouterName") is not None:

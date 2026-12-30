@@ -39,22 +39,3 @@ def serialize_json(value: ExtractionJobFilterInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ExtractionJobFilterInput:
-    out: ExtractionJobFilterInput = {}  # type: ignore[typeddict-item]
-    if data.get("strategyId") is not None:
-        out["strategy_id"] = data["strategyId"]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    if data.get("status") is not None:
-        import capo_bedrock_agentcore.types.extraction_job_status
-
-        out["status"] = (
-            capo_bedrock_agentcore.types.extraction_job_status.deserialize_json(
-                data["status"]
-            )
-        )
-    return out

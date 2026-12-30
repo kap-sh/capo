@@ -16,17 +16,6 @@ class Ec2Vpc(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2Vpc) -> dict:
-    out: dict = {}
-    if "ec2_instance_uids" in value:
-        import capo_guardduty.types.ec2_instance_uids
-
-        out["ec2InstanceUids"] = capo_guardduty.types.ec2_instance_uids.serialize_json(
-            value["ec2_instance_uids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Ec2Vpc:
     out: Ec2Vpc = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceUids") is not None:

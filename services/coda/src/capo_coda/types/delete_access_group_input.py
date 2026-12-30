@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: DeleteAccessGroupInput) -> dict:
         out["ClientToken"] = value["client_token"]
     out["AccessGroupArn"] = value["access_group_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteAccessGroupInput:
-    out: DeleteAccessGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AccessGroupArn") is not None:
-        out["access_group_arn"] = data["AccessGroupArn"]
-    else:
-        out["access_group_arn"] = ""
-    return out

@@ -38,39 +38,6 @@ class IpamRoutingPolicyRegistration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamRoutingPolicyRegistration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cidr" in value:
-        pairs.append((f"{key_prefix}Cidr", str(value["cidr"])))
-    if "asns" in value:
-        import capo_ec2.types.asn_list
-
-        capo_ec2.types.asn_list.serialize_ec2_query(
-            value["asns"], pairs, f"{key_prefix}AsnSet"
-        )
-    if "permit_more_specific_announcements" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PermitMoreSpecificAnnouncements",
-                "true" if value["permit_more_specific_announcements"] else "false",
-            )
-        )
-    if "max_length" in value:
-        pairs.append((f"{key_prefix}MaxLength", str(value["max_length"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "latest_delta_id" in value:
-        pairs.append((f"{key_prefix}LatestDeltaId", str(value["latest_delta_id"])))
-    if "state" in value:
-        import capo_ec2.types.ipam_routing_policy_registration_state
-
-        capo_ec2.types.ipam_routing_policy_registration_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistration:
     out: IpamRoutingPolicyRegistration = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")

@@ -22,25 +22,6 @@ class Countermeasure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Countermeasure) -> dict:
-    out: dict = {}
-    if "defense_tactic" in value:
-        import capo_guardduty.types.defense_tactic
-
-        out["defenseTactic"] = capo_guardduty.types.defense_tactic.serialize_json(
-            value["defense_tactic"]
-        )
-    if "actions" in value:
-        import capo_guardduty.types.countermeasure_actions
-
-        out["actions"] = capo_guardduty.types.countermeasure_actions.serialize_json(
-            value["actions"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> Countermeasure:
     out: Countermeasure = {}  # type: ignore[typeddict-item]
     if data.get("defenseTactic") is not None:

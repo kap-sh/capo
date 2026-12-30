@@ -20,19 +20,6 @@ def serialize_json(value: RecommenderFilters) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RecommenderFilters:
-    import capo_customer_profiles.types.recommender_filter
-
-    out: RecommenderFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_customer_profiles.types.recommender_filter.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RecommenderFilters) -> list[Any]:
     import capo_customer_profiles.types.recommender_filter
 

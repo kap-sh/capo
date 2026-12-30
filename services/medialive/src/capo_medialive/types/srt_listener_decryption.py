@@ -17,19 +17,6 @@ class SrtListenerDecryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtListenerDecryption) -> dict:
-    out: dict = {}
-    if "algorithm" in value:
-        import capo_medialive.types.algorithm
-
-        out["algorithm"] = capo_medialive.types.algorithm.serialize_json(
-            value["algorithm"]
-        )
-    if "passphrase_secret_arn" in value:
-        out["passphraseSecretArn"] = value["passphrase_secret_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SrtListenerDecryption:
     out: SrtListenerDecryption = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:

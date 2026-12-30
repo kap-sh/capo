@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_healthlake.errors import DeserializationError, SerializationError
+from capo_healthlake.errors import SerializationError
 from capo_healthlake.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -82,50 +82,6 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileSource) -> dict
     else:
         raise SerializationError(
             "CreateDataTransformationProfileSource: no variant present"
-        )
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateDataTransformationProfileSource:
-    if data.get("StarterProfile") is not None:
-        import capo_healthlake.types.starter_profile_source
-
-        return {
-            "StarterProfile": capo_healthlake.types.starter_profile_source.deserialize_aws_json_1_0(
-                data["StarterProfile"]
-            )
-        }
-    elif data.get("ExistingVersionedProfileId") is not None:
-        import capo_healthlake.types.existing_versioned_profile_source
-
-        return {
-            "ExistingVersionedProfileId": capo_healthlake.types.existing_versioned_profile_source.deserialize_aws_json_1_0(
-                data["ExistingVersionedProfileId"]
-            )
-        }
-    elif data.get("ProfileMapping") is not None:
-        import capo_healthlake.types.profile_mapping_source
-
-        return {
-            "ProfileMapping": capo_healthlake.types.profile_mapping_source.deserialize_aws_json_1_0(
-                data["ProfileMapping"]
-            )
-        }
-    elif data.get("SampleData") is not None:
-        import capo_healthlake.types.sample_data_source
-
-        return {
-            "SampleData": capo_healthlake.types.sample_data_source.deserialize_aws_json_1_0(
-                data["SampleData"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "CreateDataTransformationProfileSource: no recognized variant key"
         )
 
 

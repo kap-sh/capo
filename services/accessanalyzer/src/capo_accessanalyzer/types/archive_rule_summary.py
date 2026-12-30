@@ -22,27 +22,6 @@ class ArchiveRuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveRuleSummary) -> dict:
-    out: dict = {}
-    out["ruleName"] = value["rule_name"]
-    import capo_accessanalyzer.types.filter_criteria_map
-
-    out["filter"] = capo_accessanalyzer.types.filter_criteria_map.serialize_json(
-        value["filter"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["createdAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["updatedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ArchiveRuleSummary:
     out: ArchiveRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("ruleName") is not None:

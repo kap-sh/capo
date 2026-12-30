@@ -7,9 +7,5 @@ IdentifierType: TypeAlias = Literal["DOMAIN",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentifierType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IdentifierType:
     return cast(IdentifierType, data)

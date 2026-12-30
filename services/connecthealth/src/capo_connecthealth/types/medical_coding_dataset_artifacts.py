@@ -14,13 +14,6 @@ class MedicalCodingDatasetArtifacts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalCodingDatasetArtifacts) -> dict:
-    out: dict = {}
-    if "evaluation_s3_uri" in value:
-        out["evaluationS3Uri"] = value["evaluation_s3_uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalCodingDatasetArtifacts:
     out: MedicalCodingDatasetArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("evaluationS3Uri") is not None:

@@ -63,64 +63,6 @@ class CreateSubscriptionRequestOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionRequestOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["createdBy"] = value["created_by"]
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["domainId"] = value["domain_id"]
-    import capo_datazone.types.subscription_request_status
-
-    out["status"] = capo_datazone.types.subscription_request_status.serialize_json(
-        value["status"]
-    )
-    import capo_datazone.types.created_at
-
-    out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    import capo_datazone.types.updated_at
-
-    out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-        value["updated_at"]
-    )
-    out["requestReason"] = value["request_reason"]
-    import capo_datazone.types.subscribed_principals
-
-    out["subscribedPrincipals"] = (
-        capo_datazone.types.subscribed_principals.serialize_json(
-            value["subscribed_principals"]
-        )
-    )
-    import capo_datazone.types.subscribed_listings
-
-    out["subscribedListings"] = capo_datazone.types.subscribed_listings.serialize_json(
-        value["subscribed_listings"]
-    )
-    if "reviewer_id" in value:
-        out["reviewerId"] = value["reviewer_id"]
-    if "decision_comment" in value:
-        out["decisionComment"] = value["decision_comment"]
-    if "existing_subscription_id" in value:
-        out["existingSubscriptionId"] = value["existing_subscription_id"]
-    if "metadata_forms" in value:
-        import capo_datazone.types.metadata_forms
-
-        out["metadataForms"] = capo_datazone.types.metadata_forms.serialize_json(
-            value["metadata_forms"]
-        )
-    if "default_subscribed_location" in value:
-        import capo_datazone.types.subscribed_location
-
-        out["defaultSubscribedLocation"] = (
-            capo_datazone.types.subscribed_location.serialize_json(
-                value["default_subscribed_location"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
     out: CreateSubscriptionRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

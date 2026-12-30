@@ -19,21 +19,6 @@ class ReplicationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationStatus) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "status" in value:
-        import capo_gameliftstreams.types.replication_status_type
-
-        out["Status"] = (
-            capo_gameliftstreams.types.replication_status_type.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationStatus:
     out: ReplicationStatus = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:

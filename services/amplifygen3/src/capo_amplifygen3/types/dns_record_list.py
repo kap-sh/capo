@@ -9,15 +9,6 @@ DnsRecordList: TypeAlias = list["capo_amplifygen3.types.dns_record.DnsRecord"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsRecordList) -> list:
-    import capo_amplifygen3.types.dns_record
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplifygen3.types.dns_record.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DnsRecordList:
     import capo_amplifygen3.types.dns_record
 

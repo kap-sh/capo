@@ -10,9 +10,5 @@ TagPropagationFailureReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagPropagationFailureReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TagPropagationFailureReason:
     return cast(TagPropagationFailureReason, data)

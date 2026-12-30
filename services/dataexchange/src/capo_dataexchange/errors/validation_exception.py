@@ -22,14 +22,6 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    if "exception_cause" in value:
-        out["ExceptionCause"] = value["exception_cause"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

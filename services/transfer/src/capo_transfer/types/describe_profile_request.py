@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeProfileRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeProfileRequest:
-    out: DescribeProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    return out

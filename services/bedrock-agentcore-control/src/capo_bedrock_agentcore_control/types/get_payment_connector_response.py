@@ -52,68 +52,6 @@ class GetPaymentConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPaymentConnectorResponse) -> dict:
-    out: dict = {}
-    out["paymentConnectorId"] = value["payment_connector_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.payment_connector_type
-
-    out["type"] = (
-        capo_bedrock_agentcore_control.types.payment_connector_type.serialize_json(
-            value["type"]
-        )
-    )
-    if "provision_mode" in value:
-        import capo_bedrock_agentcore_control.types.payment_connector_provision_mode
-
-        out["provisionMode"] = (
-            capo_bedrock_agentcore_control.types.payment_connector_provision_mode.serialize_json(
-                value["provision_mode"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.credentials_provider_configurations
-
-    out["credentialProviderConfigurations"] = (
-        capo_bedrock_agentcore_control.types.credentials_provider_configurations.serialize_json(
-            value["credential_provider_configurations"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.payment_connector_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.payment_connector_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "authorization_url" in value:
-        out["authorizationUrl"] = value["authorization_url"]
-    if "credentials_updated_at" in value:
-        import capo_bedrock_agentcore_control.types.date_timestamp
-
-        out["credentialsUpdatedAt"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-                value["credentials_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPaymentConnectorResponse:
     out: GetPaymentConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentConnectorId") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: RetryDataReplicationRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RetryDataReplicationRequest:
-    out: RetryDataReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerID") is not None:
-        out["source_server_id"] = data["sourceServerID"]
-    else:
-        out["source_server_id"] = ""
-    return out

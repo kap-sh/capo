@@ -24,29 +24,6 @@ class UnableToDetectSchemaException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnableToDetectSchemaException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "raw_input_records" in value:
-        import capo_kinesis_analytics.types.raw_input_records
-
-        out["RawInputRecords"] = (
-            capo_kinesis_analytics.types.raw_input_records.serialize_aws_json_1_1(
-                value["raw_input_records"]
-            )
-        )
-    if "processed_input_records" in value:
-        import capo_kinesis_analytics.types.processed_input_records
-
-        out["ProcessedInputRecords"] = (
-            capo_kinesis_analytics.types.processed_input_records.serialize_aws_json_1_1(
-                value["processed_input_records"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnableToDetectSchemaException_:
     out: UnableToDetectSchemaException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

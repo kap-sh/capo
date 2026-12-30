@@ -11,17 +11,6 @@ DeleteThreatModelFailureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteThreatModelFailureList) -> list:
-    import capo_securityagent.types.delete_threat_model_failure
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_securityagent.types.delete_threat_model_failure.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DeleteThreatModelFailureList:
     import capo_securityagent.types.delete_threat_model_failure
 

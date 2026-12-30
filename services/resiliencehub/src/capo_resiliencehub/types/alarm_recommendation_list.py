@@ -11,15 +11,6 @@ AlarmRecommendationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmRecommendationList) -> list:
-    import capo_resiliencehub.types.alarm_recommendation
-
-    out: list = []
-    for item in value:
-        out.append(capo_resiliencehub.types.alarm_recommendation.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AlarmRecommendationList:
     import capo_resiliencehub.types.alarm_recommendation
 

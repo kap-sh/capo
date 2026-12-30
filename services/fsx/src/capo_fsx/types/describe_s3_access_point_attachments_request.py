@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: DescribeS3AccessPointAttachmentsRequest) -> di
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeS3AccessPointAttachmentsRequest:
-    out: DescribeS3AccessPointAttachmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_fsx.types.s3_access_point_attachment_names
-
-        out["names"] = (
-            capo_fsx.types.s3_access_point_attachment_names.deserialize_aws_json_1_1(
-                data["Names"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_fsx.types.s3_access_point_attachments_filters
-
-        out["filters"] = (
-            capo_fsx.types.s3_access_point_attachments_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

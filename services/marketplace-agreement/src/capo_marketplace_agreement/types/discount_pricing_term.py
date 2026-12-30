@@ -22,22 +22,6 @@ class DiscountPricingTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DiscountPricingTerm) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "discounts" in value:
-        import capo_marketplace_agreement.types.discount_rule_list
-
-        out["discounts"] = (
-            capo_marketplace_agreement.types.discount_rule_list.serialize_aws_json_1_0(
-                value["discounts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DiscountPricingTerm:
     out: DiscountPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -58,22 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> DiscountPricingTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscountPricingTerm) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "discounts" in value:
-        import capo_marketplace_agreement.types.discount_rule_list
-
-        out["discounts"] = (
-            capo_marketplace_agreement.types.discount_rule_list.serialize_cbor(
-                value["discounts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DiscountPricingTerm:
     out: DiscountPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

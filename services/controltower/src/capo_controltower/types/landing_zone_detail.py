@@ -37,39 +37,6 @@ class LandingZoneDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LandingZoneDetail) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    if "remediation_types" in value:
-        import capo_controltower.types.remediation_types
-
-        out["remediationTypes"] = (
-            capo_controltower.types.remediation_types.serialize_json(
-                value["remediation_types"]
-            )
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        import capo_controltower.types.landing_zone_status
-
-        out["status"] = capo_controltower.types.landing_zone_status.serialize_json(
-            value["status"]
-        )
-    if "latest_available_version" in value:
-        out["latestAvailableVersion"] = value["latest_available_version"]
-    if "drift_status" in value:
-        import capo_controltower.types.landing_zone_drift_status_summary
-
-        out["driftStatus"] = (
-            capo_controltower.types.landing_zone_drift_status_summary.serialize_json(
-                value["drift_status"]
-            )
-        )
-    out["manifest"] = value["manifest"]
-    return out
-
-
 def deserialize_json(data: dict) -> LandingZoneDetail:
     out: LandingZoneDetail = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

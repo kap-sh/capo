@@ -16,13 +16,6 @@ class CacheHitResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CacheHitResult) -> dict:
-    out: dict = {}
-    if "source_pipeline_execution_arn" in value:
-        out["SourcePipelineExecutionArn"] = value["source_pipeline_execution_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CacheHitResult:
     out: CacheHitResult = {}  # type: ignore[typeddict-item]
     if data.get("SourcePipelineExecutionArn") is not None:

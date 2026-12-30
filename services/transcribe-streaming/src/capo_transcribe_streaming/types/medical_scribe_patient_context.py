@@ -25,17 +25,6 @@ def serialize_json(value: MedicalScribePatientContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MedicalScribePatientContext:
-    out: MedicalScribePatientContext = {}  # type: ignore[typeddict-item]
-    if data.get("Pronouns") is not None:
-        import capo_transcribe_streaming.types.pronouns
-
-        out["pronouns"] = capo_transcribe_streaming.types.pronouns.deserialize_json(
-            data["Pronouns"]
-        )
-    return out
-
-
 def redact_sensitive(value: MedicalScribePatientContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pronouns" in value:

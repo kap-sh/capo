@@ -20,22 +20,6 @@ class ListListingAttributesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListListingAttributesOutput) -> dict:
-    out: dict = {}
-    if "locale" in value:
-        out["locale"] = value["locale"]
-    import capo_marketplace_discovery.types.listing_attribute_results_list
-
-    out["listingAttributes"] = (
-        capo_marketplace_discovery.types.listing_attribute_results_list.serialize_json(
-            value["listing_attributes"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListListingAttributesOutput:
     out: ListListingAttributesOutput = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:

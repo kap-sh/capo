@@ -19,12 +19,3 @@ class GetCalculationExecutionCodeRequest(TypedDict, closed=True):
 def serialize_json(value: GetCalculationExecutionCodeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCalculationExecutionCodeRequest:
-    out: GetCalculationExecutionCodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalculationExecutionId") is not None:
-        out["calculation_execution_id"] = data["CalculationExecutionId"]
-    else:
-        out["calculation_execution_id"] = ""
-    return out

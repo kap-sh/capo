@@ -44,22 +44,3 @@ def serialize_json(value: ListTransactionsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTransactionsRequest:
-    out: ListTransactionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("StatusFilter") is not None:
-        import capo_lakeformation.types.transaction_status_filter
-
-        out["status_filter"] = (
-            capo_lakeformation.types.transaction_status_filter.deserialize_json(
-                data["StatusFilter"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

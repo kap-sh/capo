@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: CloudWatchLoggingOption) -> dict:
     out["LogStreamARN"] = value["log_stream_arn"]
     out["RoleARN"] = value["role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchLoggingOption:
-    out: CloudWatchLoggingOption = {}  # type: ignore[typeddict-item]
-    if data.get("LogStreamARN") is not None:
-        out["log_stream_arn"] = data["LogStreamARN"]
-    else:
-        out["log_stream_arn"] = ""
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    else:
-        out["role_arn"] = ""
-    return out

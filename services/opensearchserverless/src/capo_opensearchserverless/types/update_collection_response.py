@@ -16,19 +16,6 @@ class UpdateCollectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCollectionResponse) -> dict:
-    out: dict = {}
-    if "update_collection_detail" in value:
-        import capo_opensearchserverless.types.update_collection_detail
-
-        out["updateCollectionDetail"] = (
-            capo_opensearchserverless.types.update_collection_detail.serialize_aws_json_1_0(
-                value["update_collection_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateCollectionResponse:
     out: UpdateCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("updateCollectionDetail") is not None:

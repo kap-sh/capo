@@ -16,18 +16,6 @@ class DataSourceErrorMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceErrorMessage) -> dict:
-    out: dict = {}
-    import capo_datazone.types.data_source_error_type
-
-    out["errorType"] = capo_datazone.types.data_source_error_type.serialize_json(
-        value["error_type"]
-    )
-    if "error_detail" in value:
-        out["errorDetail"] = value["error_detail"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceErrorMessage:
     out: DataSourceErrorMessage = {}  # type: ignore[typeddict-item]
     if data.get("errorType") is not None:

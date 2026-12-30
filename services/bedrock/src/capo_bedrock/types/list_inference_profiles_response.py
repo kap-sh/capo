@@ -19,21 +19,6 @@ class ListInferenceProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInferenceProfilesResponse) -> dict:
-    out: dict = {}
-    if "inference_profile_summaries" in value:
-        import capo_bedrock.types.inference_profile_summaries
-
-        out["inferenceProfileSummaries"] = (
-            capo_bedrock.types.inference_profile_summaries.serialize_json(
-                value["inference_profile_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInferenceProfilesResponse:
     out: ListInferenceProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("inferenceProfileSummaries") is not None:

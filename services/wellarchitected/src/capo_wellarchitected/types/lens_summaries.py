@@ -9,15 +9,6 @@ LensSummaries: TypeAlias = list["capo_wellarchitected.types.lens_summary.LensSum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LensSummaries) -> list:
-    import capo_wellarchitected.types.lens_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.lens_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LensSummaries:
     import capo_wellarchitected.types.lens_summary
 

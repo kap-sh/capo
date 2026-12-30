@@ -14,15 +14,6 @@ class PlaceGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaceGeometry) -> dict:
-    out: dict = {}
-    if "point" in value:
-        import capo_location.types.position
-
-        out["Point"] = capo_location.types.position.serialize_json(value["point"])
-    return out
-
-
 def deserialize_json(data: dict) -> PlaceGeometry:
     out: PlaceGeometry = {}  # type: ignore[typeddict-item]
     if data.get("Point") is not None:

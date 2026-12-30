@@ -47,55 +47,6 @@ class MonitoringExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringExecutionSummary) -> dict:
-    out: dict = {}
-    if "monitoring_schedule_name" in value:
-        out["MonitoringScheduleName"] = value["monitoring_schedule_name"]
-    if "scheduled_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["ScheduledTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["scheduled_time"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "monitoring_execution_status" in value:
-        import capo_sagemaker.types.execution_status
-
-        out["MonitoringExecutionStatus"] = (
-            capo_sagemaker.types.execution_status.serialize_aws_json_1_1(
-                value["monitoring_execution_status"]
-            )
-        )
-    if "processing_job_arn" in value:
-        out["ProcessingJobArn"] = value["processing_job_arn"]
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "monitoring_job_definition_name" in value:
-        out["MonitoringJobDefinitionName"] = value["monitoring_job_definition_name"]
-    if "monitoring_type" in value:
-        import capo_sagemaker.types.monitoring_type
-
-        out["MonitoringType"] = (
-            capo_sagemaker.types.monitoring_type.serialize_aws_json_1_1(
-                value["monitoring_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonitoringExecutionSummary:
     out: MonitoringExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringScheduleName") is not None:

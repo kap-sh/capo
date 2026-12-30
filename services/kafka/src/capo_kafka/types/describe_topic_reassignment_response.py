@@ -56,61 +56,6 @@ class DescribeTopicReassignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTopicReassignmentResponse) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "completed_topics" in value:
-        out["completedTopics"] = value["completed_topics"]
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "error_info" in value:
-        import capo_kafka.types.error_info
-
-        out["errorInfo"] = capo_kafka.types.error_info.serialize_json(
-            value["error_info"]
-        )
-    if "last_update_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["lastUpdateTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["last_update_time"]
-        )
-    if "migrated_partitions" in value:
-        out["migratedPartitions"] = value["migrated_partitions"]
-    if "status" in value:
-        import capo_kafka.types.topic_reassignment_status
-
-        out["status"] = capo_kafka.types.topic_reassignment_status.serialize_json(
-            value["status"]
-        )
-    if "target_instance_type" in value:
-        out["targetInstanceType"] = value["target_instance_type"]
-    if "topic_reassignment_operation_arn" in value:
-        out["topicReassignmentOperationArn"] = value["topic_reassignment_operation_arn"]
-    if "topics_to_exclude" in value:
-        import capo_kafka.types.__list_of__string
-
-        out["topicsToExclude"] = capo_kafka.types.__list_of__string.serialize_json(
-            value["topics_to_exclude"]
-        )
-    if "topics_to_include" in value:
-        import capo_kafka.types.__list_of__string
-
-        out["topicsToInclude"] = capo_kafka.types.__list_of__string.serialize_json(
-            value["topics_to_include"]
-        )
-    if "total_partitions" in value:
-        out["totalPartitions"] = value["total_partitions"]
-    if "total_topics" in value:
-        out["totalTopics"] = value["total_topics"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTopicReassignmentResponse:
     out: DescribeTopicReassignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:

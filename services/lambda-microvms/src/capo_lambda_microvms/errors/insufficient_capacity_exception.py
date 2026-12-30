@@ -11,12 +11,6 @@ class InsufficientCapacityException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsufficientCapacityException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InsufficientCapacityException_:
     out: InsufficientCapacityException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

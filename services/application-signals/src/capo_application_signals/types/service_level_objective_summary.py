@@ -54,69 +54,6 @@ class ServiceLevelObjectiveSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelObjectiveSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    if "key_attributes" in value:
-        import capo_application_signals.types.attributes
-
-        out["KeyAttributes"] = capo_application_signals.types.attributes.serialize_json(
-            value["key_attributes"]
-        )
-    if "operation_name" in value:
-        out["OperationName"] = value["operation_name"]
-    if "dependency_config" in value:
-        import capo_application_signals.types.dependency_config
-
-        out["DependencyConfig"] = (
-            capo_application_signals.types.dependency_config.serialize_json(
-                value["dependency_config"]
-            )
-        )
-    if "created_time" in value:
-        import capo_application_signals.types._prelude.timestamp
-
-        out["CreatedTime"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
-                value["created_time"]
-            )
-        )
-    if "evaluation_type" in value:
-        import capo_application_signals.types.evaluation_type
-
-        out["EvaluationType"] = (
-            capo_application_signals.types.evaluation_type.serialize_json(
-                value["evaluation_type"]
-            )
-        )
-    if "metric_source_type" in value:
-        import capo_application_signals.types.metric_source_type
-
-        out["MetricSourceType"] = (
-            capo_application_signals.types.metric_source_type.serialize_json(
-                value["metric_source_type"]
-            )
-        )
-    if "metric_source" in value:
-        import capo_application_signals.types.metric_source
-
-        out["MetricSource"] = (
-            capo_application_signals.types.metric_source.serialize_json(
-                value["metric_source"]
-            )
-        )
-    if "composite_sli_config" in value:
-        import capo_application_signals.types.composite_sli_config
-
-        out["CompositeSliConfig"] = (
-            capo_application_signals.types.composite_sli_config.serialize_json(
-                value["composite_sli_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
     out: ServiceLevelObjectiveSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

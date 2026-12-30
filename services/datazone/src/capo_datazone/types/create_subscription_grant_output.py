@@ -59,65 +59,6 @@ class CreateSubscriptionGrantOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionGrantOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["createdBy"] = value["created_by"]
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["domainId"] = value["domain_id"]
-    import capo_datazone.types.created_at
-
-    out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    import capo_datazone.types.updated_at
-
-    out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-        value["updated_at"]
-    )
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    out["subscriptionTargetId"] = value["subscription_target_id"]
-    import capo_datazone.types.granted_entity
-
-    out["grantedEntity"] = capo_datazone.types.granted_entity.serialize_json(
-        value["granted_entity"]
-    )
-    import capo_datazone.types.subscription_grant_overall_status
-
-    out["status"] = (
-        capo_datazone.types.subscription_grant_overall_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "assets" in value:
-        import capo_datazone.types.subscribed_assets
-
-        out["assets"] = capo_datazone.types.subscribed_assets.serialize_json(
-            value["assets"]
-        )
-    if "subscribed_principal" in value:
-        import capo_datazone.types.subscribed_principal
-
-        out["subscribedPrincipal"] = (
-            capo_datazone.types.subscribed_principal.serialize_json(
-                value["subscribed_principal"]
-            )
-        )
-    if "subscribed_location" in value:
-        import capo_datazone.types.subscribed_location
-
-        out["subscribedLocation"] = (
-            capo_datazone.types.subscribed_location.serialize_json(
-                value["subscribed_location"]
-            )
-        )
-    if "subscription_id" in value:
-        out["subscriptionId"] = value["subscription_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSubscriptionGrantOutput:
     out: CreateSubscriptionGrantOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

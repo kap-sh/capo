@@ -20,16 +20,3 @@ def serialize_json(value: CommonAttributeOrConditionList) -> list:
             capo_connect.types.common_attribute_and_condition.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> CommonAttributeOrConditionList:
-    import capo_connect.types.common_attribute_and_condition
-
-    out: CommonAttributeOrConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.common_attribute_and_condition.deserialize_json(item)
-        )
-    return out

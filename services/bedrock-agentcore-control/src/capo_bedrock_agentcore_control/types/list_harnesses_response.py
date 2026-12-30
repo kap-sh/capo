@@ -17,20 +17,6 @@ class ListHarnessesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHarnessesResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.harness_summaries
-
-    out["harnesses"] = (
-        capo_bedrock_agentcore_control.types.harness_summaries.serialize_json(
-            value["harnesses"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListHarnessesResponse:
     out: ListHarnessesResponse = {}  # type: ignore[typeddict-item]
     if data.get("harnesses") is not None:

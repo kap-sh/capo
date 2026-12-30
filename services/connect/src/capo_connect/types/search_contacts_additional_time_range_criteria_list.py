@@ -22,18 +22,3 @@ def serialize_json(value: SearchContactsAdditionalTimeRangeCriteriaList) -> list
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> SearchContactsAdditionalTimeRangeCriteriaList:
-    import capo_connect.types.search_contacts_additional_time_range_criteria
-
-    out: SearchContactsAdditionalTimeRangeCriteriaList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.search_contacts_additional_time_range_criteria.deserialize_json(
-                item
-            )
-        )
-    return out

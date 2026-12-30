@@ -17,19 +17,6 @@ class DescribeDomainAutoTunesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainAutoTunesResponse) -> dict:
-    out: dict = {}
-    if "auto_tunes" in value:
-        import capo_opensearch.types.auto_tune_list
-
-        out["AutoTunes"] = capo_opensearch.types.auto_tune_list.serialize_json(
-            value["auto_tunes"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDomainAutoTunesResponse:
     out: DescribeDomainAutoTunesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoTunes") is not None:

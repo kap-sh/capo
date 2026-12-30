@@ -17,21 +17,6 @@ class DescribeLookupTablesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLookupTablesResponse) -> dict:
-    out: dict = {}
-    if "lookup_tables" in value:
-        import capo_cloudwatch_logs.types.lookup_tables
-
-        out["lookupTables"] = (
-            capo_cloudwatch_logs.types.lookup_tables.serialize_aws_json_1_1(
-                value["lookup_tables"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLookupTablesResponse:
     out: DescribeLookupTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("lookupTables") is not None:

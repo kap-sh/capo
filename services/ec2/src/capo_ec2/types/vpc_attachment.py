@@ -19,20 +19,6 @@ class VpcAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcAttachment, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "state" in value:
-        import capo_ec2.types.attachment_status
-
-        capo_ec2.types.attachment_status.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpcAttachment:
     out: VpcAttachment = {}  # type: ignore[typeddict-item]
     child_vpc_id = el.find("vpcId")

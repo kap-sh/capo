@@ -29,44 +29,6 @@ class ListRecommendationSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRecommendationSummariesResponse) -> dict:
-    out: dict = {}
-    if "estimated_total_deduped_savings" in value:
-        out["estimatedTotalDedupedSavings"] = (
-            "NaN"
-            if value["estimated_total_deduped_savings"]
-            != value["estimated_total_deduped_savings"]
-            else "Infinity"
-            if value["estimated_total_deduped_savings"] == float("inf")
-            else "-Infinity"
-            if value["estimated_total_deduped_savings"] == float("-inf")
-            else value["estimated_total_deduped_savings"]
-        )
-    if "items" in value:
-        import capo_cost_optimization_hub.types.recommendation_summaries_list
-
-        out["items"] = (
-            capo_cost_optimization_hub.types.recommendation_summaries_list.serialize_aws_json_1_0(
-                value["items"]
-            )
-        )
-    if "group_by" in value:
-        out["groupBy"] = value["group_by"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "metrics" in value:
-        import capo_cost_optimization_hub.types.summary_metrics_result
-
-        out["metrics"] = (
-            capo_cost_optimization_hub.types.summary_metrics_result.serialize_aws_json_1_0(
-                value["metrics"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRecommendationSummariesResponse:
     out: ListRecommendationSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("estimatedTotalDedupedSavings") is not None:

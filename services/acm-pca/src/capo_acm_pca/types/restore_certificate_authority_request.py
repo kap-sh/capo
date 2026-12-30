@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: RestoreCertificateAuthorityRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RestoreCertificateAuthorityRequest:
-    out: RestoreCertificateAuthorityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RestoreCertificateAuthorityRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> RestoreCertificateAuthorityRequest:
-    out: RestoreCertificateAuthorityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
     return out

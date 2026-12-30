@@ -22,16 +22,6 @@ class NewGeolocationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewGeolocationDetail) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    out["IsNewForEntireAccount"] = value.get("is_new_for_entire_account", False)
-    return out
-
-
 def deserialize_json(data: dict) -> NewGeolocationDetail:
     out: NewGeolocationDetail = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:

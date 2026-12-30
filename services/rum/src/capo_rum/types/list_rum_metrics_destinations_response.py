@@ -18,21 +18,6 @@ class ListRumMetricsDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRumMetricsDestinationsResponse) -> dict:
-    out: dict = {}
-    if "destinations" in value:
-        import capo_rum.types.metric_destination_summary_list
-
-        out["Destinations"] = (
-            capo_rum.types.metric_destination_summary_list.serialize_json(
-                value["destinations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRumMetricsDestinationsResponse:
     out: ListRumMetricsDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Destinations") is not None:

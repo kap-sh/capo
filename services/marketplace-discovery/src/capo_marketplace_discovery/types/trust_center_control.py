@@ -19,21 +19,6 @@ class TrustCenterControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustCenterControl) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_marketplace_discovery.types.trust_center_control_domain_list
-
-    out["domains"] = (
-        capo_marketplace_discovery.types.trust_center_control_domain_list.serialize_json(
-            value["domains"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TrustCenterControl:
     out: TrustCenterControl = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

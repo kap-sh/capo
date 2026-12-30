@@ -19,21 +19,6 @@ class PreferenceEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreferenceEntry) -> dict:
-    out: dict = {}
-    import capo_wellarchitected.types.preference_key
-
-    out["key"] = capo_wellarchitected.types.preference_key.serialize_json(value["key"])
-    import capo_wellarchitected.types.preference_status
-
-    out["status"] = capo_wellarchitected.types.preference_status.serialize_json(
-        value["status"]
-    )
-    if "detail" in value:
-        out["detail"] = value["detail"]
-    return out
-
-
 def deserialize_json(data: dict) -> PreferenceEntry:
     out: PreferenceEntry = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

@@ -20,15 +20,6 @@ class InventoryData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryData) -> dict:
-    out: dict = {}
-    if "number_of_databases" in value:
-        out["NumberOfDatabases"] = value["number_of_databases"]
-    if "number_of_schemas" in value:
-        out["NumberOfSchemas"] = value["number_of_schemas"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryData:
     out: InventoryData = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfDatabases") is not None:

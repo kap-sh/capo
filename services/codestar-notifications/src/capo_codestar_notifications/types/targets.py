@@ -18,17 +18,6 @@ def serialize_json(value: Targets) -> list:
     return out
 
 
-def deserialize_json(data: list) -> Targets:
-    import capo_codestar_notifications.types.target
-
-    out: Targets = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_codestar_notifications.types.target.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: Targets) -> list[Any]:
     import capo_codestar_notifications.types.target
 

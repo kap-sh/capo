@@ -32,39 +32,6 @@ class MSKSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MSKSourceDescription) -> dict:
-    out: dict = {}
-    if "msk_cluster_arn" in value:
-        out["MSKClusterARN"] = value["msk_cluster_arn"]
-    if "topic_name" in value:
-        out["TopicName"] = value["topic_name"]
-    if "authentication_configuration" in value:
-        import capo_firehose.types.authentication_configuration
-
-        out["AuthenticationConfiguration"] = (
-            capo_firehose.types.authentication_configuration.serialize_aws_json_1_1(
-                value["authentication_configuration"]
-            )
-        )
-    if "delivery_start_timestamp" in value:
-        import capo_firehose.types.delivery_start_timestamp
-
-        out["DeliveryStartTimestamp"] = (
-            capo_firehose.types.delivery_start_timestamp.serialize_aws_json_1_1(
-                value["delivery_start_timestamp"]
-            )
-        )
-    if "read_from_timestamp" in value:
-        import capo_firehose.types.read_from_timestamp
-
-        out["ReadFromTimestamp"] = (
-            capo_firehose.types.read_from_timestamp.serialize_aws_json_1_1(
-                value["read_from_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MSKSourceDescription:
     out: MSKSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("MSKClusterARN") is not None:

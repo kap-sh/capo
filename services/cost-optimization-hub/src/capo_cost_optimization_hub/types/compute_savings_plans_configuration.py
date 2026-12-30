@@ -15,19 +15,6 @@ class ComputeSavingsPlansConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ComputeSavingsPlansConfiguration) -> dict:
-    out: dict = {}
-    if "account_scope" in value:
-        out["accountScope"] = value["account_scope"]
-    if "term" in value:
-        out["term"] = value["term"]
-    if "payment_option" in value:
-        out["paymentOption"] = value["payment_option"]
-    if "hourly_commitment" in value:
-        out["hourlyCommitment"] = value["hourly_commitment"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ComputeSavingsPlansConfiguration:
     out: ComputeSavingsPlansConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountScope") is not None:

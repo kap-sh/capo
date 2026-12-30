@@ -14,13 +14,6 @@ class CreateLocationFsxOpenZfsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationFsxOpenZfsResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLocationFsxOpenZfsResponse:
     out: CreateLocationFsxOpenZfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLocationFsxOpenZfsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationFsxOpenZfsResponse) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateLocationFsxOpenZfsResponse:
     out: CreateLocationFsxOpenZfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:

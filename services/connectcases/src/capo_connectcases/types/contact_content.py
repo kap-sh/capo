@@ -22,20 +22,6 @@ class ContactContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactContent) -> dict:
-    out: dict = {}
-    out["contactArn"] = value["contact_arn"]
-    out["channel"] = value["channel"]
-    import capo_connectcases.types.connected_to_system_time
-
-    out["connectedToSystemTime"] = (
-        capo_connectcases.types.connected_to_system_time.serialize_json(
-            value["connected_to_system_time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ContactContent:
     out: ContactContent = {}  # type: ignore[typeddict-item]
     if data.get("contactArn") is not None:

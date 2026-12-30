@@ -18,17 +18,6 @@ class AppDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppDefinition) -> dict:
-    out: dict = {}
-    out["appDefinitionVersion"] = value["app_definition_version"]
-    import capo_qapps.types.card_model_list
-
-    out["cards"] = capo_qapps.types.card_model_list.serialize_json(value["cards"])
-    if "can_edit" in value:
-        out["canEdit"] = value["can_edit"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppDefinition:
     out: AppDefinition = {}  # type: ignore[typeddict-item]
     if data.get("appDefinitionVersion") is not None:

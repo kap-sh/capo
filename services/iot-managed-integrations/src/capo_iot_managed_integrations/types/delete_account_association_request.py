@@ -17,12 +17,3 @@ class DeleteAccountAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAccountAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAccountAssociationRequest:
-    out: DeleteAccountAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountAssociationId") is not None:
-        out["account_association_id"] = data["AccountAssociationId"]
-    else:
-        out["account_association_id"] = ""
-    return out

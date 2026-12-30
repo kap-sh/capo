@@ -11,15 +11,6 @@ UnprocessedEndTimeMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: UnprocessedEndTimeMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_codeguruprofiler.types.list_of_timestamps
-
-        out[key] = capo_codeguruprofiler.types.list_of_timestamps.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedEndTimeMap:
     out: UnprocessedEndTimeMap = {}
     for key, value in data.items():

@@ -11,15 +11,6 @@ class SuggestedFix(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuggestedFix) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "code" in value:
-        out["code"] = value["code"]
-    return out
-
-
 def deserialize_json(data: dict) -> SuggestedFix:
     out: SuggestedFix = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

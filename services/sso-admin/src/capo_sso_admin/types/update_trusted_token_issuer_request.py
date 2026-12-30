@@ -40,22 +40,3 @@ def serialize_aws_json_1_1(value: UpdateTrustedTokenIssuerRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateTrustedTokenIssuerRequest:
-    out: UpdateTrustedTokenIssuerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrustedTokenIssuerArn") is not None:
-        out["trusted_token_issuer_arn"] = data["TrustedTokenIssuerArn"]
-    else:
-        out["trusted_token_issuer_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("TrustedTokenIssuerConfiguration") is not None:
-        import capo_sso_admin.types.trusted_token_issuer_update_configuration
-
-        out["trusted_token_issuer_configuration"] = (
-            capo_sso_admin.types.trusted_token_issuer_update_configuration.deserialize_aws_json_1_1(
-                data["TrustedTokenIssuerConfiguration"]
-            )
-        )
-    return out

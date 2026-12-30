@@ -19,14 +19,6 @@ class FreeTrialInfoError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeTrialInfoError) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FreeTrialInfoError:
     out: FreeTrialInfoError = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

@@ -91,57 +91,6 @@ def serialize_aws_json_1_0(value: UpdateServiceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateServiceRequest:
-    out: UpdateServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceArn") is not None:
-        out["service_arn"] = data["ServiceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("SourceConfiguration") is not None:
-        import capo_apprunner.types.source_configuration
-
-        out["source_configuration"] = (
-            capo_apprunner.types.source_configuration.deserialize_aws_json_1_0(
-                data["SourceConfiguration"]
-            )
-        )
-    if data.get("InstanceConfiguration") is not None:
-        import capo_apprunner.types.instance_configuration
-
-        out["instance_configuration"] = (
-            capo_apprunner.types.instance_configuration.deserialize_aws_json_1_0(
-                data["InstanceConfiguration"]
-            )
-        )
-    if data.get("AutoScalingConfigurationArn") is not None:
-        out["auto_scaling_configuration_arn"] = data["AutoScalingConfigurationArn"]
-    if data.get("HealthCheckConfiguration") is not None:
-        import capo_apprunner.types.health_check_configuration
-
-        out["health_check_configuration"] = (
-            capo_apprunner.types.health_check_configuration.deserialize_aws_json_1_0(
-                data["HealthCheckConfiguration"]
-            )
-        )
-    if data.get("NetworkConfiguration") is not None:
-        import capo_apprunner.types.network_configuration
-
-        out["network_configuration"] = (
-            capo_apprunner.types.network_configuration.deserialize_aws_json_1_0(
-                data["NetworkConfiguration"]
-            )
-        )
-    if data.get("ObservabilityConfiguration") is not None:
-        import capo_apprunner.types.service_observability_configuration
-
-        out["observability_configuration"] = (
-            capo_apprunner.types.service_observability_configuration.deserialize_aws_json_1_0(
-                data["ObservabilityConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateServiceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_configuration" in value:

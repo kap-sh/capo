@@ -9,13 +9,6 @@ class AutonomousDatabaseCharacterSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutonomousDatabaseCharacterSetSummary) -> dict:
-    out: dict = {}
-    if "character_set" in value:
-        out["characterSet"] = value["character_set"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseCharacterSetSummary:
     out: AutonomousDatabaseCharacterSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("characterSet") is not None:

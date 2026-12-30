@@ -46,57 +46,6 @@ class Domain(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Domain) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "domain_status" in value:
-        out["DomainStatus"] = value["domain_status"]
-    if "server_side_encryption_configuration" in value:
-        import capo_voice_id.types.server_side_encryption_configuration
-
-        out["ServerSideEncryptionConfiguration"] = (
-            capo_voice_id.types.server_side_encryption_configuration.serialize_aws_json_1_0(
-                value["server_side_encryption_configuration"]
-            )
-        )
-    if "created_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["CreatedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["UpdatedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    if "server_side_encryption_update_details" in value:
-        import capo_voice_id.types.server_side_encryption_update_details
-
-        out["ServerSideEncryptionUpdateDetails"] = (
-            capo_voice_id.types.server_side_encryption_update_details.serialize_aws_json_1_0(
-                value["server_side_encryption_update_details"]
-            )
-        )
-    if "watchlist_details" in value:
-        import capo_voice_id.types.watchlist_details
-
-        out["WatchlistDetails"] = (
-            capo_voice_id.types.watchlist_details.serialize_aws_json_1_0(
-                value["watchlist_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Domain:
     out: Domain = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

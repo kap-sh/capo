@@ -24,26 +24,6 @@ class EphemerisMetaData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisMetaData) -> dict:
-    out: dict = {}
-    import capo_groundstation.types.ephemeris_source
-
-    out["source"] = capo_groundstation.types.ephemeris_source.serialize_json(
-        value["source"]
-    )
-    if "ephemeris_id" in value:
-        out["ephemerisId"] = value["ephemeris_id"]
-    if "epoch" in value:
-        import capo_groundstation.types._prelude.timestamp
-
-        out["epoch"] = capo_groundstation.types._prelude.timestamp.serialize_json(
-            value["epoch"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> EphemerisMetaData:
     out: EphemerisMetaData = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:

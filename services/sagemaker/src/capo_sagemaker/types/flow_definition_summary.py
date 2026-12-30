@@ -32,31 +32,6 @@ class FlowDefinitionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlowDefinitionSummary) -> dict:
-    out: dict = {}
-    if "flow_definition_name" in value:
-        out["FlowDefinitionName"] = value["flow_definition_name"]
-    if "flow_definition_arn" in value:
-        out["FlowDefinitionArn"] = value["flow_definition_arn"]
-    if "flow_definition_status" in value:
-        import capo_sagemaker.types.flow_definition_status
-
-        out["FlowDefinitionStatus"] = (
-            capo_sagemaker.types.flow_definition_status.serialize_aws_json_1_1(
-                value["flow_definition_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlowDefinitionSummary:
     out: FlowDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("FlowDefinitionName") is not None:

@@ -35,22 +35,3 @@ def serialize_json(value: UpdateCoreNetworkEndpointInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCoreNetworkEndpointInput:
-    out: UpdateCoreNetworkEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("coreNetworkEndpointId") is not None:
-        out["core_network_endpoint_id"] = data["coreNetworkEndpointId"]
-    else:
-        out["core_network_endpoint_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("updateIpAddresses") is not None:
-        import capo_route53globalresolver.types.update_ip_address_list
-
-        out["update_ip_addresses"] = (
-            capo_route53globalresolver.types.update_ip_address_list.deserialize_json(
-                data["updateIpAddresses"]
-            )
-        )
-    return out

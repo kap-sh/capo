@@ -18,12 +18,3 @@ def serialize_json(value: AgenticRetrieveBedrockRerankingModelConfiguration) -> 
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AgenticRetrieveBedrockRerankingModelConfiguration:
-    out: AgenticRetrieveBedrockRerankingModelConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("modelArn") is not None:
-        out["model_arn"] = data["modelArn"]
-    else:
-        out["model_arn"] = ""
-    return out

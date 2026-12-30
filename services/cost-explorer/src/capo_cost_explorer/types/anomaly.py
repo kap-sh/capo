@@ -45,43 +45,6 @@ class Anomaly(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Anomaly) -> dict:
-    out: dict = {}
-    out["AnomalyId"] = value["anomaly_id"]
-    if "anomaly_start_date" in value:
-        out["AnomalyStartDate"] = value["anomaly_start_date"]
-    if "anomaly_end_date" in value:
-        out["AnomalyEndDate"] = value["anomaly_end_date"]
-    if "dimension_value" in value:
-        out["DimensionValue"] = value["dimension_value"]
-    if "root_causes" in value:
-        import capo_cost_explorer.types.root_causes
-
-        out["RootCauses"] = capo_cost_explorer.types.root_causes.serialize_aws_json_1_1(
-            value["root_causes"]
-        )
-    import capo_cost_explorer.types.anomaly_score
-
-    out["AnomalyScore"] = capo_cost_explorer.types.anomaly_score.serialize_aws_json_1_1(
-        value["anomaly_score"]
-    )
-    import capo_cost_explorer.types.impact
-
-    out["Impact"] = capo_cost_explorer.types.impact.serialize_aws_json_1_1(
-        value["impact"]
-    )
-    out["MonitorArn"] = value["monitor_arn"]
-    if "feedback" in value:
-        import capo_cost_explorer.types.anomaly_feedback_type
-
-        out["Feedback"] = (
-            capo_cost_explorer.types.anomaly_feedback_type.serialize_aws_json_1_1(
-                value["feedback"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Anomaly:
     out: Anomaly = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyId") is not None:

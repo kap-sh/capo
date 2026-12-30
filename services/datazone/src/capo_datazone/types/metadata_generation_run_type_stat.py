@@ -21,23 +21,6 @@ class MetadataGenerationRunTypeStat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataGenerationRunTypeStat) -> dict:
-    out: dict = {}
-    import capo_datazone.types.metadata_generation_run_type
-
-    out["type"] = capo_datazone.types.metadata_generation_run_type.serialize_json(
-        value["type"]
-    )
-    import capo_datazone.types.metadata_generation_run_status
-
-    out["status"] = capo_datazone.types.metadata_generation_run_status.serialize_json(
-        value["status"]
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetadataGenerationRunTypeStat:
     out: MetadataGenerationRunTypeStat = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

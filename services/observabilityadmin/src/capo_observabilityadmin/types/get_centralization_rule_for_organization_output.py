@@ -54,69 +54,6 @@ class GetCentralizationRuleForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCentralizationRuleForOrganizationOutput) -> dict:
-    out: dict = {}
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    if "rule_arn" in value:
-        out["RuleArn"] = value["rule_arn"]
-    if "creator_account_id" in value:
-        out["CreatorAccountId"] = value["creator_account_id"]
-    if "created_time_stamp" in value:
-        out["CreatedTimeStamp"] = value["created_time_stamp"]
-    if "created_region" in value:
-        out["CreatedRegion"] = value["created_region"]
-    if "last_update_time_stamp" in value:
-        out["LastUpdateTimeStamp"] = value["last_update_time_stamp"]
-    if "rule_health" in value:
-        import capo_observabilityadmin.types.rule_health
-
-        out["RuleHealth"] = capo_observabilityadmin.types.rule_health.serialize_json(
-            value["rule_health"]
-        )
-    if "failure_reason" in value:
-        import capo_observabilityadmin.types.centralization_failure_reason
-
-        out["FailureReason"] = (
-            capo_observabilityadmin.types.centralization_failure_reason.serialize_json(
-                value["failure_reason"]
-            )
-        )
-    if "tag_propagation_status" in value:
-        import capo_observabilityadmin.types.tag_propagation_status
-
-        out["TagPropagationStatus"] = (
-            capo_observabilityadmin.types.tag_propagation_status.serialize_json(
-                value["tag_propagation_status"]
-            )
-        )
-    if "tag_propagation_failure_reason" in value:
-        import capo_observabilityadmin.types.tag_propagation_failure_reason
-
-        out["TagPropagationFailureReason"] = (
-            capo_observabilityadmin.types.tag_propagation_failure_reason.serialize_json(
-                value["tag_propagation_failure_reason"]
-            )
-        )
-    if "context_graph_status" in value:
-        import capo_observabilityadmin.types.context_graph_status
-
-        out["ContextGraphStatus"] = (
-            capo_observabilityadmin.types.context_graph_status.serialize_json(
-                value["context_graph_status"]
-            )
-        )
-    if "centralization_rule" in value:
-        import capo_observabilityadmin.types.centralization_rule
-
-        out["CentralizationRule"] = (
-            capo_observabilityadmin.types.centralization_rule.serialize_json(
-                value["centralization_rule"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCentralizationRuleForOrganizationOutput:
     out: GetCentralizationRuleForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:

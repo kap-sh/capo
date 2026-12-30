@@ -13,21 +13,6 @@ SecondaryInterfacePrivateIpAddressSpecificationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecondaryInterfacePrivateIpAddressSpecificationList,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.secondary_interface_private_ip_address_specification
-
-        capo_ec2.types.secondary_interface_private_ip_address_specification.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> SecondaryInterfacePrivateIpAddressSpecificationList:

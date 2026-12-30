@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.fsx#SnapshotFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SnapshotFilterName: TypeAlias = Literal[
     "file-system-id",
@@ -11,7 +11,3 @@ SnapshotFilterName: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: SnapshotFilterName) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> SnapshotFilterName:
-    return cast(SnapshotFilterName, data)

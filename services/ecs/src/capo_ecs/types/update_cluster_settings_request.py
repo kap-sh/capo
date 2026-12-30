@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: UpdateClusterSettingsRequest) -> dict:
         value["settings"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateClusterSettingsRequest:
-    out: UpdateClusterSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    else:
-        out["cluster"] = ""
-    if data.get("settings") is not None:
-        import capo_ecs.types.cluster_settings
-
-        out["settings"] = capo_ecs.types.cluster_settings.deserialize_aws_json_1_1(
-            data["settings"]
-        )
-    else:
-        out["settings"] = []
-    return out

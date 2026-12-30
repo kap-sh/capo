@@ -38,51 +38,6 @@ class ConverseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConverseResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.converse_output
-
-    out["output"] = capo_bedrock_runtime.types.converse_output.serialize_json(
-        value["output"]
-    )
-    import capo_bedrock_runtime.types.stop_reason
-
-    out["stopReason"] = capo_bedrock_runtime.types.stop_reason.serialize_json(
-        value["stop_reason"]
-    )
-    import capo_bedrock_runtime.types.token_usage
-
-    out["usage"] = capo_bedrock_runtime.types.token_usage.serialize_json(value["usage"])
-    import capo_bedrock_runtime.types.converse_metrics
-
-    out["metrics"] = capo_bedrock_runtime.types.converse_metrics.serialize_json(
-        value["metrics"]
-    )
-    if "additional_model_response_fields" in value:
-        out["additionalModelResponseFields"] = value["additional_model_response_fields"]
-    if "trace" in value:
-        import capo_bedrock_runtime.types.converse_trace
-
-        out["trace"] = capo_bedrock_runtime.types.converse_trace.serialize_json(
-            value["trace"]
-        )
-    if "performance_config" in value:
-        import capo_bedrock_runtime.types.performance_configuration
-
-        out["performanceConfig"] = (
-            capo_bedrock_runtime.types.performance_configuration.serialize_json(
-                value["performance_config"]
-            )
-        )
-    if "service_tier" in value:
-        import capo_bedrock_runtime.types.service_tier
-
-        out["serviceTier"] = capo_bedrock_runtime.types.service_tier.serialize_json(
-            value["service_tier"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConverseResponse:
     out: ConverseResponse = {}  # type: ignore[typeddict-item]
     if data.get("output") is not None:

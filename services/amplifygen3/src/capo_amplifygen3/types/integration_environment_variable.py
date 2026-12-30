@@ -28,22 +28,6 @@ class IntegrationEnvironmentVariable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationEnvironmentVariable) -> dict:
-    out: dict = {}
-    out["Key"] = value["key"]
-    if "key_override" in value:
-        out["KeyOverride"] = value["key_override"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "type" in value:
-        import capo_amplifygen3.types.environment_variable_type
-
-        out["Type"] = capo_amplifygen3.types.environment_variable_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntegrationEnvironmentVariable:
     out: IntegrationEnvironmentVariable = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

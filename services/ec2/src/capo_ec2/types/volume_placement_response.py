@@ -19,16 +19,6 @@ class VolumePlacementResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VolumePlacementResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_id" in value:
-        pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-    if "partition_number" in value:
-        pairs.append((f"{key_prefix}PartitionNumber", str(value["partition_number"])))
-
-
 def deserialize_ec2_query(el: Element) -> VolumePlacementResponse:
     out: VolumePlacementResponse = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")

@@ -21,35 +21,6 @@ class ArchiveDistribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveDistribution) -> dict:
-    out: dict = {}
-    if "archived_count" in value:
-        out["archivedCount"] = value["archived_count"]
-    if "unarchived_count" in value:
-        out["unarchivedCount"] = value["unarchived_count"]
-    if "archived_percentage" in value:
-        out["archivedPercentage"] = (
-            "NaN"
-            if value["archived_percentage"] != value["archived_percentage"]
-            else "Infinity"
-            if value["archived_percentage"] == float("inf")
-            else "-Infinity"
-            if value["archived_percentage"] == float("-inf")
-            else value["archived_percentage"]
-        )
-    if "unarchived_percentage" in value:
-        out["unarchivedPercentage"] = (
-            "NaN"
-            if value["unarchived_percentage"] != value["unarchived_percentage"]
-            else "Infinity"
-            if value["unarchived_percentage"] == float("inf")
-            else "-Infinity"
-            if value["unarchived_percentage"] == float("-inf")
-            else value["unarchived_percentage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ArchiveDistribution:
     out: ArchiveDistribution = {}  # type: ignore[typeddict-item]
     if data.get("archivedCount") is not None:

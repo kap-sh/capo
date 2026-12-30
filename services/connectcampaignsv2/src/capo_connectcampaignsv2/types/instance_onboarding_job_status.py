@@ -19,15 +19,6 @@ class InstanceOnboardingJobStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceOnboardingJobStatus) -> dict:
-    out: dict = {}
-    out["connectInstanceId"] = value["connect_instance_id"]
-    out["status"] = value["status"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceOnboardingJobStatus:
     out: InstanceOnboardingJobStatus = {}  # type: ignore[typeddict-item]
     if data.get("connectInstanceId") is not None:

@@ -35,18 +35,3 @@ def serialize_json(value: ListApiInventoryItemsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListApiInventoryItemsRequest:
-    out: ListApiInventoryItemsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_apiportal.types.api_inventory_filters
-
-        out["filters"] = capo_apiportal.types.api_inventory_filters.deserialize_json(
-            data["filters"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

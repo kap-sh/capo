@@ -21,20 +21,6 @@ class AssociateNatGatewayAddressResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AssociateNatGatewayAddressResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "nat_gateway_id" in value:
-        pairs.append((f"{key_prefix}NatGatewayId", str(value["nat_gateway_id"])))
-    if "nat_gateway_addresses" in value:
-        import capo_ec2.types.nat_gateway_address_list
-
-        capo_ec2.types.nat_gateway_address_list.serialize_ec2_query(
-            value["nat_gateway_addresses"], pairs, f"{key_prefix}NatGatewayAddressSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AssociateNatGatewayAddressResult:
     out: AssociateNatGatewayAddressResult = {}  # type: ignore[typeddict-item]
     child_nat_gateway_id = el.find("natGatewayId")

@@ -17,17 +17,6 @@ class ListTagsOfResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTagsOfResourceOutput) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_dynamodb.types.tag_list
-
-        out["Tags"] = capo_dynamodb.types.tag_list.serialize_aws_json_1_0(value["tags"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTagsOfResourceOutput:
     out: ListTagsOfResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

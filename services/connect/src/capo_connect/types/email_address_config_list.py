@@ -18,14 +18,3 @@ def serialize_json(value: EmailAddressConfigList) -> list:
     for item in value:
         out.append(capo_connect.types.email_address_config.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EmailAddressConfigList:
-    import capo_connect.types.email_address_config
-
-    out: EmailAddressConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.email_address_config.deserialize_json(item))
-    return out

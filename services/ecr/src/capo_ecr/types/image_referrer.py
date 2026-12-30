@@ -29,28 +29,6 @@ class ImageReferrer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageReferrer) -> dict:
-    out: dict = {}
-    out["digest"] = value["digest"]
-    out["mediaType"] = value["media_type"]
-    if "artifact_type" in value:
-        out["artifactType"] = value["artifact_type"]
-    out["size"] = value["size"]
-    if "annotations" in value:
-        import capo_ecr.types.annotations
-
-        out["annotations"] = capo_ecr.types.annotations.serialize_aws_json_1_1(
-            value["annotations"]
-        )
-    if "artifact_status" in value:
-        import capo_ecr.types.artifact_status
-
-        out["artifactStatus"] = capo_ecr.types.artifact_status.serialize_aws_json_1_1(
-            value["artifact_status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageReferrer:
     out: ImageReferrer = {}  # type: ignore[typeddict-item]
     if data.get("digest") is not None:

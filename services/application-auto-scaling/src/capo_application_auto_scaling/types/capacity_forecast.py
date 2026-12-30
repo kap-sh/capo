@@ -17,25 +17,6 @@ class CapacityForecast(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityForecast) -> dict:
-    out: dict = {}
-    import capo_application_auto_scaling.types.predictive_scaling_forecast_timestamps
-
-    out["Timestamps"] = (
-        capo_application_auto_scaling.types.predictive_scaling_forecast_timestamps.serialize_aws_json_1_1(
-            value["timestamps"]
-        )
-    )
-    import capo_application_auto_scaling.types.predictive_scaling_forecast_values
-
-    out["Values"] = (
-        capo_application_auto_scaling.types.predictive_scaling_forecast_values.serialize_aws_json_1_1(
-            value["values"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CapacityForecast:
     out: CapacityForecast = {}  # type: ignore[typeddict-item]
     if data.get("Timestamps") is not None:

@@ -33,38 +33,6 @@ class ImportResourcesToDraftAppVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportResourcesToDraftAppVersionResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    out["appVersion"] = value["app_version"]
-    if "source_arns" in value:
-        import capo_resiliencehub.types.arn_list
-
-        out["sourceArns"] = capo_resiliencehub.types.arn_list.serialize_json(
-            value["source_arns"]
-        )
-    import capo_resiliencehub.types.resource_import_status_type
-
-    out["status"] = capo_resiliencehub.types.resource_import_status_type.serialize_json(
-        value["status"]
-    )
-    if "terraform_sources" in value:
-        import capo_resiliencehub.types.terraform_source_list
-
-        out["terraformSources"] = (
-            capo_resiliencehub.types.terraform_source_list.serialize_json(
-                value["terraform_sources"]
-            )
-        )
-    if "eks_sources" in value:
-        import capo_resiliencehub.types.eks_source_list
-
-        out["eksSources"] = capo_resiliencehub.types.eks_source_list.serialize_json(
-            value["eks_sources"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportResourcesToDraftAppVersionResponse:
     out: ImportResourcesToDraftAppVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

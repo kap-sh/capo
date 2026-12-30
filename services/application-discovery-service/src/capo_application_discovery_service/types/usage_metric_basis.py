@@ -36,12 +36,3 @@ def serialize_aws_json_1_1(value: UsageMetricBasis) -> dict:
             else value["percentage_adjust"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UsageMetricBasis:
-    out: UsageMetricBasis = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("percentageAdjust") is not None:
-        out["percentage_adjust"] = float(data["percentageAdjust"])
-    return out

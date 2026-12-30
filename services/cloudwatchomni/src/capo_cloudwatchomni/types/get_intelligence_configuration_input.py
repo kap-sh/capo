@@ -11,8 +11,3 @@ class GetIntelligenceConfigurationInput(TypedDict, closed=True):
 def serialize_cbor(value: GetIntelligenceConfigurationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_cbor(data: dict) -> GetIntelligenceConfigurationInput:
-    out: GetIntelligenceConfigurationInput = {}  # type: ignore[typeddict-item]
-    return out

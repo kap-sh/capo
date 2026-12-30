@@ -21,21 +21,6 @@ class ListContainerGroupDefinitionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContainerGroupDefinitionsOutput) -> dict:
-    out: dict = {}
-    if "container_group_definitions" in value:
-        import capo_gamelift.types.container_group_definition_list
-
-        out["ContainerGroupDefinitions"] = (
-            capo_gamelift.types.container_group_definition_list.serialize_aws_json_1_1(
-                value["container_group_definitions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListContainerGroupDefinitionsOutput:
     out: ListContainerGroupDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerGroupDefinitions") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListContainerGroupDefinitionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListContainerGroupDefinitionsOutput) -> dict:
-    out: dict = {}
-    if "container_group_definitions" in value:
-        import capo_gamelift.types.container_group_definition_list
-
-        out["ContainerGroupDefinitions"] = (
-            capo_gamelift.types.container_group_definition_list.serialize_cbor(
-                value["container_group_definitions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListContainerGroupDefinitionsOutput:
     out: ListContainerGroupDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerGroupDefinitions") is not None:

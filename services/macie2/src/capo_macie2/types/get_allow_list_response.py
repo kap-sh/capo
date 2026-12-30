@@ -45,47 +45,6 @@ class GetAllowListResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAllowListResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["createdAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["created_at"]
-        )
-    if "criteria" in value:
-        import capo_macie2.types.allow_list_criteria
-
-        out["criteria"] = capo_macie2.types.allow_list_criteria.serialize_json(
-            value["criteria"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        import capo_macie2.types.allow_list_status
-
-        out["status"] = capo_macie2.types.allow_list_status.serialize_json(
-            value["status"]
-        )
-    if "tags" in value:
-        import capo_macie2.types.tag_map
-
-        out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
-    if "updated_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["updatedAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAllowListResponse:
     out: GetAllowListResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

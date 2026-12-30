@@ -19,21 +19,6 @@ class ListAvailableResourceMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAvailableResourceMetricsResponse) -> dict:
-    out: dict = {}
-    if "metrics" in value:
-        import capo_pi.types.response_resource_metric_list
-
-        out["Metrics"] = (
-            capo_pi.types.response_resource_metric_list.serialize_aws_json_1_1(
-                value["metrics"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceMetricsResponse:
     out: ListAvailableResourceMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceMetricsResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAvailableResourceMetricsResponse) -> dict:
-    out: dict = {}
-    if "metrics" in value:
-        import capo_pi.types.response_resource_metric_list
-
-        out["Metrics"] = capo_pi.types.response_resource_metric_list.serialize_cbor(
-            value["metrics"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAvailableResourceMetricsResponse:
     out: ListAvailableResourceMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:

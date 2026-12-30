@@ -5,7 +5,7 @@ import json
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connecthealth._protocol.eventstream import HeaderValue, Message
+from capo_connecthealth._protocol.eventstream import Message
 from capo_connecthealth.errors import ServiceError
 
 
@@ -14,13 +14,6 @@ class InternalServerException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalServerException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InternalServerException_:
     out: InternalServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -55,17 +48,6 @@ class InternalServerException(ServiceError):
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalServerException":
         return cls(deserialize_json(data), message, response=response)
-
-
-def serialize_event_json(value: InternalServerException_) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "internalFailureException",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> InternalServerException_:

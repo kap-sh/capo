@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: CreateDomainRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDomainRequest:
-    out: CreateDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

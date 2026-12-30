@@ -29,14 +29,3 @@ def serialize_json(value: GetApplicationInput) -> dict:
     if "app_registry_arn" in value:
         out["AppRegistryArn"] = value["app_registry_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetApplicationInput:
-    out: GetApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    if data.get("AppRegistryArn") is not None:
-        out["app_registry_arn"] = data["AppRegistryArn"]
-    return out

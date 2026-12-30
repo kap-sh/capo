@@ -23,15 +23,6 @@ class NetworkInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInfo) -> dict:
-    out: dict = {}
-    out["interfaceName"] = value["interface_name"]
-    out["ipAddress"] = value["ip_address"]
-    out["macAddress"] = value["mac_address"]
-    out["netMask"] = value["net_mask"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkInfo:
     out: NetworkInfo = {}  # type: ignore[typeddict-item]
     if data.get("interfaceName") is not None:

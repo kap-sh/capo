@@ -57,66 +57,6 @@ class GetMedicalCodingJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMedicalCodingJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["jobArn"] = value["job_arn"]
-    import capo_connecthealth.types.job_status
-
-    out["jobStatus"] = capo_connecthealth.types.job_status.serialize_json(
-        value["job_status"]
-    )
-    if "creation_time" in value:
-        import capo_connecthealth._protocol.serialize
-
-        out["creationTime"] = capo_connecthealth._protocol.serialize.fmt_date_time(
-            value["creation_time"]
-        )
-    if "updated_time" in value:
-        import capo_connecthealth._protocol.serialize
-
-        out["updatedTime"] = capo_connecthealth._protocol.serialize.fmt_date_time(
-            value["updated_time"]
-        )
-    out["text"] = value["text"]
-    if "patient_context" in value:
-        import capo_connecthealth.types.medical_codes_patient_context
-
-        out["patientContext"] = (
-            capo_connecthealth.types.medical_codes_patient_context.serialize_json(
-                value["patient_context"]
-            )
-        )
-    if "encounter_context" in value:
-        import capo_connecthealth.types.medical_codes_encounter_context
-
-        out["encounterContext"] = (
-            capo_connecthealth.types.medical_codes_encounter_context.serialize_json(
-                value["encounter_context"]
-            )
-        )
-    import capo_connecthealth.types.medical_coding_output_data_config
-
-    out["outputDataConfig"] = (
-        capo_connecthealth.types.medical_coding_output_data_config.serialize_json(
-            value["output_data_config"]
-        )
-    )
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    if "medical_coding_output" in value:
-        import capo_connecthealth.types.medical_coding_output
-
-        out["medicalCodingOutput"] = (
-            capo_connecthealth.types.medical_coding_output.serialize_json(
-                value["medical_coding_output"]
-            )
-        )
-    if "status_details" in value:
-        out["statusDetails"] = value["status_details"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetMedicalCodingJobResponse:
     out: GetMedicalCodingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

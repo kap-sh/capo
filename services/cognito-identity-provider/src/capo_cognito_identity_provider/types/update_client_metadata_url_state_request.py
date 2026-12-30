@@ -40,35 +40,3 @@ def serialize_aws_json_1_1(value: UpdateClientMetadataURLStateRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateClientMetadataURLStateRequest:
-    out: UpdateClientMetadataURLStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("CIMDPolicyId") is not None:
-        out["cimd_policy_id"] = data["CIMDPolicyId"]
-    else:
-        out["cimd_policy_id"] = ""
-    if data.get("URL") is not None:
-        out["url"] = data["URL"]
-    else:
-        out["url"] = ""
-    if data.get("Action") is not None:
-        import capo_cognito_identity_provider.types.cimd_cache_action_type
-
-        out["action"] = (
-            capo_cognito_identity_provider.types.cimd_cache_action_type.deserialize_aws_json_1_1(
-                data["Action"]
-            )
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_cognito_identity_provider.types.cimd_cache_action_type.CIMDCacheActionType",
-            "",
-        )
-    return out

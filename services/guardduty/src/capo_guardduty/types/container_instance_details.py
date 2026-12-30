@@ -16,15 +16,6 @@ class ContainerInstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerInstanceDetails) -> dict:
-    out: dict = {}
-    if "covered_container_instances" in value:
-        out["coveredContainerInstances"] = value["covered_container_instances"]
-    if "compatible_container_instances" in value:
-        out["compatibleContainerInstances"] = value["compatible_container_instances"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerInstanceDetails:
     out: ContainerInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("coveredContainerInstances") is not None:

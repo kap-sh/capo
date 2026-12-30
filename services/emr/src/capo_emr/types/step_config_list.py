@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: StepConfigList) -> list:
     for item in value:
         out.append(capo_emr.types.step_config.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> StepConfigList:
-    import capo_emr.types.step_config
-
-    out: StepConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_emr.types.step_config.deserialize_aws_json_1_1(item))
-    return out

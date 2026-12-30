@@ -53,69 +53,6 @@ class InstanceGroupDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGroupDetail) -> dict:
-    out: dict = {}
-    if "instance_group_id" in value:
-        out["InstanceGroupId"] = value["instance_group_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "market" in value:
-        import capo_emr.types.market_type
-
-        out["Market"] = capo_emr.types.market_type.serialize_aws_json_1_1(
-            value["market"]
-        )
-    if "instance_role" in value:
-        import capo_emr.types.instance_role_type
-
-        out["InstanceRole"] = capo_emr.types.instance_role_type.serialize_aws_json_1_1(
-            value["instance_role"]
-        )
-    if "bid_price" in value:
-        out["BidPrice"] = value["bid_price"]
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "instance_request_count" in value:
-        out["InstanceRequestCount"] = value["instance_request_count"]
-    if "instance_running_count" in value:
-        out["InstanceRunningCount"] = value["instance_running_count"]
-    if "state" in value:
-        import capo_emr.types.instance_group_state
-
-        out["State"] = capo_emr.types.instance_group_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "last_state_change_reason" in value:
-        out["LastStateChangeReason"] = value["last_state_change_reason"]
-    if "creation_date_time" in value:
-        import capo_emr.types.date
-
-        out["CreationDateTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "start_date_time" in value:
-        import capo_emr.types.date
-
-        out["StartDateTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["start_date_time"]
-        )
-    if "ready_date_time" in value:
-        import capo_emr.types.date
-
-        out["ReadyDateTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["ready_date_time"]
-        )
-    if "end_date_time" in value:
-        import capo_emr.types.date
-
-        out["EndDateTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["end_date_time"]
-        )
-    if "custom_ami_id" in value:
-        out["CustomAmiId"] = value["custom_ami_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceGroupDetail:
     out: InstanceGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroupId") is not None:

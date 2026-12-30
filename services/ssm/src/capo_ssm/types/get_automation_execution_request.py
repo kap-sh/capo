@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: GetAutomationExecutionRequest) -> dict:
     out: dict = {}
     out["AutomationExecutionId"] = value["automation_execution_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAutomationExecutionRequest:
-    out: GetAutomationExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutomationExecutionId") is not None:
-        out["automation_execution_id"] = data["AutomationExecutionId"]
-    else:
-        out["automation_execution_id"] = ""
-    return out

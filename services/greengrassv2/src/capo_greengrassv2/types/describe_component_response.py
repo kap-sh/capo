@@ -50,45 +50,6 @@ class DescribeComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeComponentResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "component_name" in value:
-        out["componentName"] = value["component_name"]
-    if "component_version" in value:
-        out["componentVersion"] = value["component_version"]
-    if "creation_timestamp" in value:
-        import capo_greengrassv2.types.timestamp
-
-        out["creationTimestamp"] = capo_greengrassv2.types.timestamp.serialize_json(
-            value["creation_timestamp"]
-        )
-    if "publisher" in value:
-        out["publisher"] = value["publisher"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_greengrassv2.types.cloud_component_status
-
-        out["status"] = capo_greengrassv2.types.cloud_component_status.serialize_json(
-            value["status"]
-        )
-    if "platforms" in value:
-        import capo_greengrassv2.types.component_platform_list
-
-        out["platforms"] = (
-            capo_greengrassv2.types.component_platform_list.serialize_json(
-                value["platforms"]
-            )
-        )
-    if "tags" in value:
-        import capo_greengrassv2.types.tag_map
-
-        out["tags"] = capo_greengrassv2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeComponentResponse:
     out: DescribeComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

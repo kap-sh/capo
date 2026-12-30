@@ -61,35 +61,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeAffectedEntitiesForOrganizationRequest:
-    out: DescribeAffectedEntitiesForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("organizationEntityFilters") is not None:
-        import capo_health.types.organization_entity_filters_list
-
-        out["organization_entity_filters"] = (
-            capo_health.types.organization_entity_filters_list.deserialize_aws_json_1_1(
-                data["organizationEntityFilters"]
-            )
-        )
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("organizationEntityAccountFilters") is not None:
-        import capo_health.types.organization_entity_account_filters_list
-
-        out["organization_entity_account_filters"] = (
-            capo_health.types.organization_entity_account_filters_list.deserialize_aws_json_1_1(
-                data["organizationEntityAccountFilters"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeAffectedEntitiesForOrganizationRequest) -> dict:
     out: dict = {}
@@ -113,33 +84,6 @@ def serialize_cbor(value: DescribeAffectedEntitiesForOrganizationRequest) -> dic
         out["organizationEntityAccountFilters"] = (
             capo_health.types.organization_entity_account_filters_list.serialize_cbor(
                 value["organization_entity_account_filters"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeAffectedEntitiesForOrganizationRequest:
-    out: DescribeAffectedEntitiesForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("organizationEntityFilters") is not None:
-        import capo_health.types.organization_entity_filters_list
-
-        out["organization_entity_filters"] = (
-            capo_health.types.organization_entity_filters_list.deserialize_cbor(
-                data["organizationEntityFilters"]
-            )
-        )
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("organizationEntityAccountFilters") is not None:
-        import capo_health.types.organization_entity_account_filters_list
-
-        out["organization_entity_account_filters"] = (
-            capo_health.types.organization_entity_account_filters_list.deserialize_cbor(
-                data["organizationEntityAccountFilters"]
             )
         )
     return out

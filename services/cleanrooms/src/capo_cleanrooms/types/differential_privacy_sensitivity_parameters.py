@@ -23,40 +23,6 @@ class DifferentialPrivacySensitivityParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DifferentialPrivacySensitivityParameters) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.differential_privacy_aggregation_type
-
-    out["aggregationType"] = (
-        capo_cleanrooms.types.differential_privacy_aggregation_type.serialize_json(
-            value["aggregation_type"]
-        )
-    )
-    out["aggregationExpression"] = value["aggregation_expression"]
-    out["userContributionLimit"] = value["user_contribution_limit"]
-    if "min_column_value" in value:
-        out["minColumnValue"] = (
-            "NaN"
-            if value["min_column_value"] != value["min_column_value"]
-            else "Infinity"
-            if value["min_column_value"] == float("inf")
-            else "-Infinity"
-            if value["min_column_value"] == float("-inf")
-            else value["min_column_value"]
-        )
-    if "max_column_value" in value:
-        out["maxColumnValue"] = (
-            "NaN"
-            if value["max_column_value"] != value["max_column_value"]
-            else "Infinity"
-            if value["max_column_value"] == float("inf")
-            else "-Infinity"
-            if value["max_column_value"] == float("-inf")
-            else value["max_column_value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DifferentialPrivacySensitivityParameters:
     out: DifferentialPrivacySensitivityParameters = {}  # type: ignore[typeddict-item]
     if data.get("aggregationType") is not None:

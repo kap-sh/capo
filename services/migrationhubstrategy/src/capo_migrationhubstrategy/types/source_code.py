@@ -40,16 +40,3 @@ def serialize_json(value: SourceCode) -> dict:
     if "project_name" in value:
         out["projectName"] = value["project_name"]
     return out
-
-
-def deserialize_json(data: dict) -> SourceCode:
-    out: SourceCode = {}  # type: ignore[typeddict-item]
-    if data.get("versionControl") is not None:
-        out["version_control"] = data["versionControl"]
-    if data.get("sourceVersion") is not None:
-        out["source_version"] = data["sourceVersion"]
-    if data.get("location") is not None:
-        out["location"] = data["location"]
-    if data.get("projectName") is not None:
-        out["project_name"] = data["projectName"]
-    return out

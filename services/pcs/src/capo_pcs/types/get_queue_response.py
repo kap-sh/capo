@@ -13,15 +13,6 @@ class GetQueueResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetQueueResponse) -> dict:
-    out: dict = {}
-    if "queue" in value:
-        import capo_pcs.types.queue
-
-        out["queue"] = capo_pcs.types.queue.serialize_aws_json_1_0(value["queue"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetQueueResponse:
     out: GetQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("queue") is not None:

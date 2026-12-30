@@ -30,44 +30,6 @@ class GetEnrollmentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnrollmentConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_compute_optimizer_automation.types.enrollment_status
-
-    out["status"] = (
-        capo_compute_optimizer_automation.types.enrollment_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "organization_rule_mode" in value:
-        import capo_compute_optimizer_automation.types.organization_rule_mode
-
-        out["organizationRuleMode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.serialize_aws_json_1_0(
-                value["organization_rule_mode"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_compute_optimizer_automation.types._prelude.timestamp
-
-        out["lastUpdatedTimestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "organization_enrollment_configuration_status" in value:
-        import capo_compute_optimizer_automation.types.organization_enrollment_configuration_status
-
-        out["organizationEnrollmentConfigurationStatus"] = (
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration_status.serialize_aws_json_1_0(
-                value["organization_enrollment_configuration_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationResponse:
     out: GetEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
@@ -115,44 +77,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEnrollmentConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_compute_optimizer_automation.types.enrollment_status
-
-    out["status"] = (
-        capo_compute_optimizer_automation.types.enrollment_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "organization_rule_mode" in value:
-        import capo_compute_optimizer_automation.types.organization_rule_mode
-
-        out["organizationRuleMode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.serialize_cbor(
-                value["organization_rule_mode"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_compute_optimizer_automation.types._prelude.timestamp
-
-        out["lastUpdatedTimestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.serialize_cbor(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "organization_enrollment_configuration_status" in value:
-        import capo_compute_optimizer_automation.types.organization_enrollment_configuration_status
-
-        out["organizationEnrollmentConfigurationStatus"] = (
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration_status.serialize_cbor(
-                value["organization_enrollment_configuration_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEnrollmentConfigurationResponse:
     out: GetEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

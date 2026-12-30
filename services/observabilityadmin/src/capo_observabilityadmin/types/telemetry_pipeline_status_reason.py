@@ -9,13 +9,6 @@ class TelemetryPipelineStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryPipelineStatusReason) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> TelemetryPipelineStatusReason:
     out: TelemetryPipelineStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

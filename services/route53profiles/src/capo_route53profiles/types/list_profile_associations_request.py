@@ -25,16 +25,3 @@ class ListProfileAssociationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListProfileAssociationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListProfileAssociationsRequest:
-    out: ListProfileAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

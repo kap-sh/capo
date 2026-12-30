@@ -19,10 +19,3 @@ def serialize_json(value: QueueInfoInput) -> dict:
     if "id" in value:
         out["Id"] = value["id"]
     return out
-
-
-def deserialize_json(data: dict) -> QueueInfoInput:
-    out: QueueInfoInput = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    return out

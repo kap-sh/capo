@@ -31,26 +31,3 @@ def serialize_json(value: AggregateStatus) -> dict:
             value["signature_map"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AggregateStatus:
-    out: AggregateStatus = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        import capo_groundstation.types.agent_status
-
-        out["status"] = capo_groundstation.types.agent_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_groundstation.types.agent_status.AgentStatus", ""
-        )
-    if data.get("signatureMap") is not None:
-        import capo_groundstation.types.signature_map
-
-        out["signature_map"] = capo_groundstation.types.signature_map.deserialize_json(
-            data["signatureMap"]
-        )
-    return out

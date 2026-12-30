@@ -30,37 +30,6 @@ class FeatureTransformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeatureTransformation) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "feature_transformation_arn" in value:
-        out["featureTransformationArn"] = value["feature_transformation_arn"]
-    if "default_parameters" in value:
-        import capo_personalize.types.featurization_parameters
-
-        out["defaultParameters"] = (
-            capo_personalize.types.featurization_parameters.serialize_aws_json_1_1(
-                value["default_parameters"]
-            )
-        )
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FeatureTransformation:
     out: FeatureTransformation = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -32,17 +32,6 @@ def serialize_aws_json_1_1(value: UpdateBuildInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateBuildInput:
-    out: UpdateBuildInput = {}  # type: ignore[typeddict-item]
-    if data.get("BuildId") is not None:
-        out["build_id"] = data["BuildId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateBuildInput) -> dict:
     out: dict = {}
@@ -52,15 +41,4 @@ def serialize_cbor(value: UpdateBuildInput) -> dict:
         out["Name"] = value["name"]
     if "version" in value:
         out["Version"] = value["version"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateBuildInput:
-    out: UpdateBuildInput = {}  # type: ignore[typeddict-item]
-    if data.get("BuildId") is not None:
-        out["build_id"] = data["BuildId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
     return out

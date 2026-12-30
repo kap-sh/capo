@@ -19,15 +19,6 @@ class MLflowConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MLflowConfiguration) -> dict:
-    out: dict = {}
-    if "mlflow_resource_arn" in value:
-        out["MlflowResourceArn"] = value["mlflow_resource_arn"]
-    if "mlflow_experiment_name" in value:
-        out["MlflowExperimentName"] = value["mlflow_experiment_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MLflowConfiguration:
     out: MLflowConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MlflowResourceArn") is not None:

@@ -64,47 +64,6 @@ def serialize_json(value: CreateDataAccessorRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateDataAccessorRequest:
-    out: CreateDataAccessorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("principal") is not None:
-        out["principal"] = data["principal"]
-    else:
-        out["principal"] = ""
-    if data.get("actionConfigurations") is not None:
-        import capo_qbusiness.types.action_configuration_list
-
-        out["action_configurations"] = (
-            capo_qbusiness.types.action_configuration_list.deserialize_json(
-                data["actionConfigurations"]
-            )
-        )
-    else:
-        out["action_configurations"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("authenticationDetail") is not None:
-        import capo_qbusiness.types.data_accessor_authentication_detail
-
-        out["authentication_detail"] = (
-            capo_qbusiness.types.data_accessor_authentication_detail.deserialize_json(
-                data["authenticationDetail"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_qbusiness.types.tags
-
-        out["tags"] = capo_qbusiness.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateDataAccessorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:

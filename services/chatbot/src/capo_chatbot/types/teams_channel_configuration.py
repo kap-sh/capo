@@ -65,47 +65,6 @@ class TeamsChannelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeamsChannelConfiguration) -> dict:
-    out: dict = {}
-    out["ChannelId"] = value["channel_id"]
-    if "channel_name" in value:
-        out["ChannelName"] = value["channel_name"]
-    out["TeamId"] = value["team_id"]
-    if "team_name" in value:
-        out["TeamName"] = value["team_name"]
-    out["TenantId"] = value["tenant_id"]
-    out["ChatConfigurationArn"] = value["chat_configuration_arn"]
-    out["IamRoleArn"] = value["iam_role_arn"]
-    import capo_chatbot.types.sns_topic_arn_list
-
-    out["SnsTopicArns"] = capo_chatbot.types.sns_topic_arn_list.serialize_json(
-        value["sns_topic_arns"]
-    )
-    if "configuration_name" in value:
-        out["ConfigurationName"] = value["configuration_name"]
-    if "logging_level" in value:
-        out["LoggingLevel"] = value["logging_level"]
-    if "guardrail_policy_arns" in value:
-        import capo_chatbot.types.guardrail_policy_arn_list
-
-        out["GuardrailPolicyArns"] = (
-            capo_chatbot.types.guardrail_policy_arn_list.serialize_json(
-                value["guardrail_policy_arns"]
-            )
-        )
-    if "user_authorization_required" in value:
-        out["UserAuthorizationRequired"] = value["user_authorization_required"]
-    if "tags" in value:
-        import capo_chatbot.types.tags
-
-        out["Tags"] = capo_chatbot.types.tags.serialize_json(value["tags"])
-    if "state" in value:
-        out["State"] = value["state"]
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> TeamsChannelConfiguration:
     out: TeamsChannelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ChannelId") is not None:

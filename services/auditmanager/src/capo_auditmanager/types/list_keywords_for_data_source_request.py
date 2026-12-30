@@ -23,24 +23,3 @@ class ListKeywordsForDataSourceRequest(TypedDict, closed=True):
 def serialize_json(value: ListKeywordsForDataSourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListKeywordsForDataSourceRequest:
-    out: ListKeywordsForDataSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        import capo_auditmanager.types.data_source_type
-
-        out["source"] = capo_auditmanager.types.data_source_type.deserialize_json(
-            data["source"]
-        )
-    else:
-        import typing
-
-        out["source"] = typing.cast(
-            "capo_auditmanager.types.data_source_type.DataSourceType", ""
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

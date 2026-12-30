@@ -29,18 +29,3 @@ def serialize_json(value: DataTableValueIdentifier) -> dict:
         )
     out["AttributeName"] = value["attribute_name"]
     return out
-
-
-def deserialize_json(data: dict) -> DataTableValueIdentifier:
-    out: DataTableValueIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("PrimaryValues") is not None:
-        import capo_connect.types.primary_values_set
-
-        out["primary_values"] = capo_connect.types.primary_values_set.deserialize_json(
-            data["PrimaryValues"]
-        )
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    return out

@@ -31,31 +31,6 @@ class ExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportJobSummary) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    import capo_iotsitewise.types.dataset_export_job_status
-
-    out["status"] = capo_iotsitewise.types.dataset_export_job_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["startedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "completed_at" in value:
-        import capo_iotsitewise.types._prelude.timestamp
-
-        out["completedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-            value["completed_at"]
-        )
-    out["destinationS3Uri"] = value["destination_s3_uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportJobSummary:
     out: ExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

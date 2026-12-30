@@ -24,27 +24,6 @@ class UpdatePackageScopeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageScopeResponse) -> dict:
-    out: dict = {}
-    if "package_id" in value:
-        out["PackageID"] = value["package_id"]
-    if "operation" in value:
-        import capo_opensearch.types.package_scope_operation_enum
-
-        out["Operation"] = (
-            capo_opensearch.types.package_scope_operation_enum.serialize_json(
-                value["operation"]
-            )
-        )
-    if "package_user_list" in value:
-        import capo_opensearch.types.package_user_list
-
-        out["PackageUserList"] = capo_opensearch.types.package_user_list.serialize_json(
-            value["package_user_list"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePackageScopeResponse:
     out: UpdatePackageScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageID") is not None:

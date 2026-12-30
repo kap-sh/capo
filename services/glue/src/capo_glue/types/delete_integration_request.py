@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteIntegrationRequest) -> dict:
     out: dict = {}
     out["IntegrationIdentifier"] = value["integration_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteIntegrationRequest:
-    out: DeleteIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IntegrationIdentifier") is not None:
-        out["integration_identifier"] = data["IntegrationIdentifier"]
-    else:
-        out["integration_identifier"] = ""
-    return out

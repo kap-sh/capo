@@ -14,19 +14,6 @@ class RegisterContainerImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterContainerImageResult) -> dict:
-    out: dict = {}
-    if "container_image" in value:
-        import capo_lightsail.types.container_image
-
-        out["containerImage"] = (
-            capo_lightsail.types.container_image.serialize_aws_json_1_1(
-                value["container_image"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterContainerImageResult:
     out: RegisterContainerImageResult = {}  # type: ignore[typeddict-item]
     if data.get("containerImage") is not None:

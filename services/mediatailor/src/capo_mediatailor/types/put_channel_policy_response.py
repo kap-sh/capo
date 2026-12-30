@@ -8,11 +8,6 @@ class PutChannelPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutChannelPolicyResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutChannelPolicyResponse:
     out: PutChannelPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

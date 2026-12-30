@@ -11,17 +11,6 @@ BatchLoadTaskList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchLoadTaskList) -> list:
-    import capo_timestream_write.types.batch_load_task
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_timestream_write.types.batch_load_task.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> BatchLoadTaskList:
     import capo_timestream_write.types.batch_load_task
 

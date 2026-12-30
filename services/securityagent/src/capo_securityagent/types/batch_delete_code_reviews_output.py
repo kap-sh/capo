@@ -21,25 +21,6 @@ class BatchDeleteCodeReviewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteCodeReviewsOutput) -> dict:
-    out: dict = {}
-    if "deleted" in value:
-        import capo_securityagent.types.code_review_id_list
-
-        out["deleted"] = capo_securityagent.types.code_review_id_list.serialize_json(
-            value["deleted"]
-        )
-    if "failed" in value:
-        import capo_securityagent.types.delete_code_review_failure_list
-
-        out["failed"] = (
-            capo_securityagent.types.delete_code_review_failure_list.serialize_json(
-                value["failed"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteCodeReviewsOutput:
     out: BatchDeleteCodeReviewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deleted") is not None:

@@ -14,12 +14,6 @@ class DeterminingPolicyItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeterminingPolicyItem) -> dict:
-    out: dict = {}
-    out["policyId"] = value["policy_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeterminingPolicyItem:
     out: DeterminingPolicyItem = {}  # type: ignore[typeddict-item]
     if data.get("policyId") is not None:

@@ -14,12 +14,6 @@ class UpdateAnomalySubscriptionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAnomalySubscriptionResponse) -> dict:
-    out: dict = {}
-    out["SubscriptionArn"] = value["subscription_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateAnomalySubscriptionResponse:
     out: UpdateAnomalySubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionArn") is not None:

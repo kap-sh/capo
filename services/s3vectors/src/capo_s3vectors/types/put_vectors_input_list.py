@@ -18,14 +18,3 @@ def serialize_json(value: PutVectorsInputList) -> list:
     for item in value:
         out.append(capo_s3vectors.types.put_input_vector.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> PutVectorsInputList:
-    import capo_s3vectors.types.put_input_vector
-
-    out: PutVectorsInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_s3vectors.types.put_input_vector.deserialize_json(item))
-    return out

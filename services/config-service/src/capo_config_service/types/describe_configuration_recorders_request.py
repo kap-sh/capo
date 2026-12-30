@@ -41,20 +41,3 @@ def serialize_aws_json_1_1(value: DescribeConfigurationRecordersRequest) -> dict
     if "arn" in value:
         out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationRecordersRequest:
-    out: DescribeConfigurationRecordersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationRecorderNames") is not None:
-        import capo_config_service.types.configuration_recorder_name_list
-
-        out["configuration_recorder_names"] = (
-            capo_config_service.types.configuration_recorder_name_list.deserialize_aws_json_1_1(
-                data["ConfigurationRecorderNames"]
-            )
-        )
-    if data.get("ServicePrincipal") is not None:
-        out["service_principal"] = data["ServicePrincipal"]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    return out

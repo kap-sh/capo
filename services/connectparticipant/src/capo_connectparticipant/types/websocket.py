@@ -21,15 +21,6 @@ class Websocket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Websocket) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "connection_expiry" in value:
-        out["ConnectionExpiry"] = value["connection_expiry"]
-    return out
-
-
 def deserialize_json(data: dict) -> Websocket:
     out: Websocket = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

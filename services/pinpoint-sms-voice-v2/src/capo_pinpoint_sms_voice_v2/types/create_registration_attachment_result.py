@@ -27,27 +27,6 @@ class CreateRegistrationAttachmentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRegistrationAttachmentResult) -> dict:
-    out: dict = {}
-    out["RegistrationAttachmentArn"] = value["registration_attachment_arn"]
-    out["RegistrationAttachmentId"] = value["registration_attachment_id"]
-    out["AttachmentStatus"] = value["attachment_status"]
-    if "tags" in value:
-        import capo_pinpoint_sms_voice_v2.types.tag_list
-
-        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateRegistrationAttachmentResult:
     out: CreateRegistrationAttachmentResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationAttachmentArn") is not None:

@@ -11,15 +11,6 @@ OntologyInductionSummaries: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyInductionSummaries) -> list:
-    import capo_context.types.ontology_induction_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.ontology_induction_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> OntologyInductionSummaries:
     import capo_context.types.ontology_induction_summary
 

@@ -18,14 +18,6 @@ class BatchDeleteKnowledgeBaseFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteKnowledgeBaseFailure) -> dict:
-    out: dict = {}
-    out["KnowledgeBaseId"] = value["knowledge_base_id"]
-    out["ErrorCode"] = value["error_code"]
-    out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteKnowledgeBaseFailure:
     out: BatchDeleteKnowledgeBaseFailure = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseId") is not None:

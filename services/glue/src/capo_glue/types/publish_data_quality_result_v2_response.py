@@ -14,12 +14,6 @@ class PublishDataQualityResultV2Response(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublishDataQualityResultV2Response) -> dict:
-    out: dict = {}
-    out["ResultId"] = value["result_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PublishDataQualityResultV2Response:
     out: PublishDataQualityResultV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ResultId") is not None:

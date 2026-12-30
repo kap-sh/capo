@@ -35,33 +35,6 @@ class CreateIAMPolicyAssignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIAMPolicyAssignmentResponse) -> dict:
-    out: dict = {}
-    if "assignment_name" in value:
-        out["AssignmentName"] = value["assignment_name"]
-    if "assignment_id" in value:
-        out["AssignmentId"] = value["assignment_id"]
-    if "assignment_status" in value:
-        import capo_quicksight.types.assignment_status
-
-        out["AssignmentStatus"] = (
-            capo_quicksight.types.assignment_status.serialize_json(
-                value["assignment_status"]
-            )
-        )
-    if "policy_arn" in value:
-        out["PolicyArn"] = value["policy_arn"]
-    if "identities" in value:
-        import capo_quicksight.types.identity_map
-
-        out["Identities"] = capo_quicksight.types.identity_map.serialize_json(
-            value["identities"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIAMPolicyAssignmentResponse:
     out: CreateIAMPolicyAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssignmentName") is not None:

@@ -11,15 +11,6 @@ DiscoveredEndpointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveredEndpointList) -> list:
-    import capo_securityagent.types.discovered_endpoint
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityagent.types.discovered_endpoint.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DiscoveredEndpointList:
     import capo_securityagent.types.discovered_endpoint
 

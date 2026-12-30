@@ -27,16 +27,3 @@ def serialize_json(value: KubeSchedulerConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> KubeSchedulerConfigRequest:
-    out: KubeSchedulerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nodeResourcesFit") is not None:
-        import capo_eks.types.node_resources_fit_config
-
-        out["node_resources_fit"] = (
-            capo_eks.types.node_resources_fit_config.deserialize_json(
-                data["nodeResourcesFit"]
-            )
-        )
-    return out

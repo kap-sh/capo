@@ -28,22 +28,6 @@ class DecisionTaskScheduledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DecisionTaskScheduledEventAttributes) -> dict:
-    out: dict = {}
-    import capo_swf.types.task_list
-
-    out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
-        value["task_list"]
-    )
-    if "task_priority" in value:
-        out["taskPriority"] = value["task_priority"]
-    if "start_to_close_timeout" in value:
-        out["startToCloseTimeout"] = value["start_to_close_timeout"]
-    if "schedule_to_start_timeout" in value:
-        out["scheduleToStartTimeout"] = value["schedule_to_start_timeout"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DecisionTaskScheduledEventAttributes:
     out: DecisionTaskScheduledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("taskList") is not None:

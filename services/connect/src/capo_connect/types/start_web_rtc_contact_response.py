@@ -25,23 +25,6 @@ class StartWebRTCContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartWebRTCContactResponse) -> dict:
-    out: dict = {}
-    if "connection_data" in value:
-        import capo_connect.types.connection_data
-
-        out["ConnectionData"] = capo_connect.types.connection_data.serialize_json(
-            value["connection_data"]
-        )
-    if "contact_id" in value:
-        out["ContactId"] = value["contact_id"]
-    if "participant_id" in value:
-        out["ParticipantId"] = value["participant_id"]
-    if "participant_token" in value:
-        out["ParticipantToken"] = value["participant_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartWebRTCContactResponse:
     out: StartWebRTCContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionData") is not None:

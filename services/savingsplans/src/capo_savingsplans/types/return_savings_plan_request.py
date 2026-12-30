@@ -23,14 +23,3 @@ def serialize_json(value: ReturnSavingsPlanRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ReturnSavingsPlanRequest:
-    out: ReturnSavingsPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("savingsPlanId") is not None:
-        out["savings_plan_id"] = data["savingsPlanId"]
-    else:
-        out["savings_plan_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

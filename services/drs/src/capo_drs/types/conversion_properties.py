@@ -37,39 +37,6 @@ class ConversionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversionProperties) -> dict:
-    out: dict = {}
-    if "volume_to_conversion_map" in value:
-        import capo_drs.types.volume_to_conversion_map
-
-        out["volumeToConversionMap"] = (
-            capo_drs.types.volume_to_conversion_map.serialize_json(
-                value["volume_to_conversion_map"]
-            )
-        )
-    if "root_volume_name" in value:
-        out["rootVolumeName"] = value["root_volume_name"]
-    if "force_uefi" in value:
-        out["forceUefi"] = value["force_uefi"]
-    if "data_timestamp" in value:
-        out["dataTimestamp"] = value["data_timestamp"]
-    if "volume_to_volume_size" in value:
-        import capo_drs.types.volume_to_size_map
-
-        out["volumeToVolumeSize"] = capo_drs.types.volume_to_size_map.serialize_json(
-            value["volume_to_volume_size"]
-        )
-    if "volume_to_product_codes" in value:
-        import capo_drs.types.volume_to_product_codes
-
-        out["volumeToProductCodes"] = (
-            capo_drs.types.volume_to_product_codes.serialize_json(
-                value["volume_to_product_codes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConversionProperties:
     out: ConversionProperties = {}  # type: ignore[typeddict-item]
     if data.get("volumeToConversionMap") is not None:

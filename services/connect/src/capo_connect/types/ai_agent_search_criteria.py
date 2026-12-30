@@ -40,20 +40,3 @@ def serialize_json(value: AiAgentSearchCriteria) -> dict:
             value["ai_use_case"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AiAgentSearchCriteria:
-    out: AiAgentSearchCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("VersionNumber") is not None:
-        out["version_number"] = data["VersionNumber"]
-    if data.get("AiAgentEscalated") is not None:
-        out["ai_agent_escalated"] = data["AiAgentEscalated"]
-    if data.get("AiUseCase") is not None:
-        import capo_connect.types.ai_use_case
-
-        out["ai_use_case"] = capo_connect.types.ai_use_case.deserialize_json(
-            data["AiUseCase"]
-        )
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workdocs#ContentCategoryType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ContentCategoryType: TypeAlias = Literal[
     "IMAGE",
@@ -18,7 +18,3 @@ ContentCategoryType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ContentCategoryType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ContentCategoryType:
-    return cast(ContentCategoryType, data)

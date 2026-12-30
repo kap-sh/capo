@@ -20,16 +20,3 @@ class GetThreatIntelSetRequest(TypedDict, closed=True):
 def serialize_json(value: GetThreatIntelSetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetThreatIntelSetRequest:
-    out: GetThreatIntelSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("ThreatIntelSetId") is not None:
-        out["threat_intel_set_id"] = data["ThreatIntelSetId"]
-    else:
-        out["threat_intel_set_id"] = ""
-    return out

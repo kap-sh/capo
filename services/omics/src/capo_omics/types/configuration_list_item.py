@@ -30,25 +30,6 @@ class ConfigurationListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationListItem) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_time" in value:
-        import capo_omics.types.configuration_timestamp
-
-        out["creationTime"] = capo_omics.types.configuration_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationListItem:
     out: ConfigurationListItem = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

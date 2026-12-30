@@ -50,29 +50,6 @@ def serialize_cbor(value: UpdateExperimentInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateExperimentInput:
-    out: UpdateExperimentInput = {}  # type: ignore[typeddict-item]
-    if data.get("experimentId") is not None:
-        out["experiment_id"] = data["experimentId"]
-    else:
-        out["experiment_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("experimentConfig") is not None:
-        import capo_cloudwatchomni.types.experiment_config
-
-        out["experiment_config"] = (
-            capo_cloudwatchomni.types.experiment_config.deserialize_cbor(
-                data["experimentConfig"]
-            )
-        )
-    if data.get("baselineRunId") is not None:
-        out["baseline_run_id"] = data["baselineRunId"]
-    return out
-
-
 def redact_sensitive(value: UpdateExperimentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -19,25 +19,6 @@ class BatchDescribeEntitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDescribeEntitiesResponse) -> dict:
-    out: dict = {}
-    if "entity_details" in value:
-        import capo_marketplace_catalog.types.entity_details
-
-        out["EntityDetails"] = (
-            capo_marketplace_catalog.types.entity_details.serialize_json(
-                value["entity_details"]
-            )
-        )
-    if "errors" in value:
-        import capo_marketplace_catalog.types.errors
-
-        out["Errors"] = capo_marketplace_catalog.types.errors.serialize_json(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDescribeEntitiesResponse:
     out: BatchDescribeEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityDetails") is not None:

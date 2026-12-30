@@ -13,9 +13,5 @@ ReplicatorState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicatorState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReplicatorState:
     return cast(ReplicatorState, data)

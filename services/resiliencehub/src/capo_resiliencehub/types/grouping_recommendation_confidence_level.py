@@ -9,9 +9,5 @@ GroupingRecommendationConfidenceLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingRecommendationConfidenceLevel) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GroupingRecommendationConfidenceLevel:
     return cast(GroupingRecommendationConfidenceLevel, data)

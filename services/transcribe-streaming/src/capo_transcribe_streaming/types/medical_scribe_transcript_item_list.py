@@ -11,19 +11,6 @@ MedicalScribeTranscriptItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeTranscriptItemList) -> list:
-    import capo_transcribe_streaming.types.medical_scribe_transcript_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_transcribe_streaming.types.medical_scribe_transcript_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> MedicalScribeTranscriptItemList:
     import capo_transcribe_streaming.types.medical_scribe_transcript_item
 

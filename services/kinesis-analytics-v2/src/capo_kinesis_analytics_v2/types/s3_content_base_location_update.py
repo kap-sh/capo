@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: S3ContentBaseLocationUpdate) -> dict:
     if "base_path_update" in value:
         out["BasePathUpdate"] = value["base_path_update"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> S3ContentBaseLocationUpdate:
-    out: S3ContentBaseLocationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("BucketARNUpdate") is not None:
-        out["bucket_arn_update"] = data["BucketARNUpdate"]
-    if data.get("BasePathUpdate") is not None:
-        out["base_path_update"] = data["BasePathUpdate"]
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteAnomalySubscriptionRequest) -> dict:
     out: dict = {}
     out["SubscriptionArn"] = value["subscription_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAnomalySubscriptionRequest:
-    out: DeleteAnomalySubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriptionArn") is not None:
-        out["subscription_arn"] = data["SubscriptionArn"]
-    else:
-        out["subscription_arn"] = ""
-    return out

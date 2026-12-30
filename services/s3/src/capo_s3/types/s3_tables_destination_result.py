@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.s3_tables_arn
@@ -25,14 +25,6 @@ class S3TablesDestinationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3TablesDestinationResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "TableBucketArn").text = str(value["table_bucket_arn"])
-    SubElement(el, "TableName").text = str(value["table_name"])
-    SubElement(el, "TableArn").text = str(value["table_arn"])
-    SubElement(el, "TableNamespace").text = str(value["table_namespace"])
-
-
 def deserialize_xml(el: Element) -> S3TablesDestinationResult:
     out: S3TablesDestinationResult = {}  # type: ignore[typeddict-item]
     child_table_bucket_arn = el.find("TableBucketArn")

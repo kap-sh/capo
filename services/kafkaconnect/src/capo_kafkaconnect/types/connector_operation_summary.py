@@ -33,31 +33,6 @@ class ConnectorOperationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorOperationSummary) -> dict:
-    out: dict = {}
-    if "connector_operation_arn" in value:
-        out["connectorOperationArn"] = value["connector_operation_arn"]
-    if "connector_operation_type" in value:
-        out["connectorOperationType"] = value["connector_operation_type"]
-    if "connector_operation_state" in value:
-        out["connectorOperationState"] = value["connector_operation_state"]
-    if "creation_time" in value:
-        import capo_kafkaconnect.types.__timestamp_iso8601
-
-        out["creationTime"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "end_time" in value:
-        import capo_kafkaconnect.types.__timestamp_iso8601
-
-        out["endTime"] = capo_kafkaconnect.types.__timestamp_iso8601.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorOperationSummary:
     out: ConnectorOperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("connectorOperationArn") is not None:

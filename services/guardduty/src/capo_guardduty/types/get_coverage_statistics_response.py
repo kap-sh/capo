@@ -16,19 +16,6 @@ class GetCoverageStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCoverageStatisticsResponse) -> dict:
-    out: dict = {}
-    if "coverage_statistics" in value:
-        import capo_guardduty.types.coverage_statistics
-
-        out["coverageStatistics"] = (
-            capo_guardduty.types.coverage_statistics.serialize_json(
-                value["coverage_statistics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCoverageStatisticsResponse:
     out: GetCoverageStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("coverageStatistics") is not None:

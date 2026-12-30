@@ -21,27 +21,6 @@ class BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput,
-) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.repository_name_list
-
-    out["disassociatedRepositoryNames"] = (
-        capo_codecommit.types.repository_name_list.serialize_aws_json_1_1(
-            value["disassociated_repository_names"]
-        )
-    )
-    import capo_codecommit.types.batch_disassociate_approval_rule_template_from_repositories_errors_list
-
-    out["errors"] = (
-        capo_codecommit.types.batch_disassociate_approval_rule_template_from_repositories_errors_list.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput:

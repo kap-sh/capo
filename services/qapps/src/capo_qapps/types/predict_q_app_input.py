@@ -28,14 +28,3 @@ def serialize_json(value: PredictQAppInput) -> dict:
             value["options"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> PredictQAppInput:
-    out: PredictQAppInput = {}  # type: ignore[typeddict-item]
-    if data.get("options") is not None:
-        import capo_qapps.types.predict_q_app_input_options
-
-        out["options"] = capo_qapps.types.predict_q_app_input_options.deserialize_json(
-            data["options"]
-        )
-    return out

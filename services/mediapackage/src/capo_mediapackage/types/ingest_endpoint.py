@@ -21,19 +21,6 @@ class IngestEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestEndpoint) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "password" in value:
-        out["password"] = value["password"]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "username" in value:
-        out["username"] = value["username"]
-    return out
-
-
 def deserialize_json(data: dict) -> IngestEndpoint:
     out: IngestEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

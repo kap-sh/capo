@@ -26,24 +26,3 @@ def serialize_json(value: CreateWorkspaceServiceAccountTokenRequest) -> dict:
     out["name"] = value["name"]
     out["secondsToLive"] = value["seconds_to_live"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateWorkspaceServiceAccountTokenRequest:
-    out: CreateWorkspaceServiceAccountTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("secondsToLive") is not None:
-        out["seconds_to_live"] = data["secondsToLive"]
-    else:
-        out["seconds_to_live"] = 0
-    if data.get("serviceAccountId") is not None:
-        out["service_account_id"] = data["serviceAccountId"]
-    else:
-        out["service_account_id"] = ""
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    return out

@@ -55,65 +55,6 @@ class ComputeQuotaSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeQuotaSummary) -> dict:
-    out: dict = {}
-    if "compute_quota_arn" in value:
-        out["ComputeQuotaArn"] = value["compute_quota_arn"]
-    if "compute_quota_id" in value:
-        out["ComputeQuotaId"] = value["compute_quota_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "compute_quota_version" in value:
-        out["ComputeQuotaVersion"] = value["compute_quota_version"]
-    if "status" in value:
-        import capo_sagemaker.types.scheduler_resource_status
-
-        out["Status"] = (
-            capo_sagemaker.types.scheduler_resource_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "compute_quota_config" in value:
-        import capo_sagemaker.types.compute_quota_config
-
-        out["ComputeQuotaConfig"] = (
-            capo_sagemaker.types.compute_quota_config.serialize_aws_json_1_1(
-                value["compute_quota_config"]
-            )
-        )
-    if "compute_quota_target" in value:
-        import capo_sagemaker.types.compute_quota_target
-
-        out["ComputeQuotaTarget"] = (
-            capo_sagemaker.types.compute_quota_target.serialize_aws_json_1_1(
-                value["compute_quota_target"]
-            )
-        )
-    if "activation_state" in value:
-        import capo_sagemaker.types.activation_state
-
-        out["ActivationState"] = (
-            capo_sagemaker.types.activation_state.serialize_aws_json_1_1(
-                value["activation_state"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComputeQuotaSummary:
     out: ComputeQuotaSummary = {}  # type: ignore[typeddict-item]
     if data.get("ComputeQuotaArn") is not None:

@@ -25,24 +25,6 @@ class SecurityRequirementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityRequirementSummary) -> dict:
-    out: dict = {}
-    out["packId"] = value["pack_id"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    import capo_securityagent._protocol.serialize
-
-    out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_securityagent._protocol.serialize
-
-    out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityRequirementSummary:
     out: SecurityRequirementSummary = {}  # type: ignore[typeddict-item]
     if data.get("packId") is not None:

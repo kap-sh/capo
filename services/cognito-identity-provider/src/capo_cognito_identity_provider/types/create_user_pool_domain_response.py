@@ -26,23 +26,6 @@ class CreateUserPoolDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserPoolDomainResponse) -> dict:
-    out: dict = {}
-    if "managed_login_version" in value:
-        out["ManagedLoginVersion"] = value["managed_login_version"]
-    if "cloud_front_domain" in value:
-        out["CloudFrontDomain"] = value["cloud_front_domain"]
-    if "routing" in value:
-        import capo_cognito_identity_provider.types.routing_type
-
-        out["Routing"] = (
-            capo_cognito_identity_provider.types.routing_type.serialize_aws_json_1_1(
-                value["routing"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateUserPoolDomainResponse:
     out: CreateUserPoolDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedLoginVersion") is not None:

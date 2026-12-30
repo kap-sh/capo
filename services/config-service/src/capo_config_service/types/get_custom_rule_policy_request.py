@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: GetCustomRulePolicyRequest) -> dict:
     if "config_rule_name" in value:
         out["ConfigRuleName"] = value["config_rule_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCustomRulePolicyRequest:
-    out: GetCustomRulePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleName") is not None:
-        out["config_rule_name"] = data["ConfigRuleName"]
-    return out

@@ -18,14 +18,3 @@ def serialize_json(value: ControlInputList) -> list:
     for item in value:
         out.append(capo_marketplace_catalog.types.control_input.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ControlInputList:
-    import capo_marketplace_catalog.types.control_input
-
-    out: ControlInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_marketplace_catalog.types.control_input.deserialize_json(item))
-    return out

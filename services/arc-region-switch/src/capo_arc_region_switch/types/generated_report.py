@@ -20,27 +20,6 @@ class GeneratedReport(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GeneratedReport) -> dict:
-    out: dict = {}
-    if "report_generation_time" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["reportGenerationTime"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["report_generation_time"]
-            )
-        )
-    if "report_output" in value:
-        import capo_arc_region_switch.types.report_output
-
-        out["reportOutput"] = (
-            capo_arc_region_switch.types.report_output.serialize_aws_json_1_0(
-                value["report_output"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GeneratedReport:
     out: GeneratedReport = {}  # type: ignore[typeddict-item]
     if data.get("reportGenerationTime") is not None:
@@ -63,25 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> GeneratedReport:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GeneratedReport) -> dict:
-    out: dict = {}
-    if "report_generation_time" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["reportGenerationTime"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-                value["report_generation_time"]
-            )
-        )
-    if "report_output" in value:
-        import capo_arc_region_switch.types.report_output
-
-        out["reportOutput"] = capo_arc_region_switch.types.report_output.serialize_cbor(
-            value["report_output"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GeneratedReport:
     out: GeneratedReport = {}  # type: ignore[typeddict-item]
     if data.get("reportGenerationTime") is not None:

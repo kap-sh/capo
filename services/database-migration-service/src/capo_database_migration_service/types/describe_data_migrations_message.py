@@ -50,24 +50,3 @@ def serialize_aws_json_1_1(value: DescribeDataMigrationsMessage) -> dict:
     if "without_statistics" in value:
         out["WithoutStatistics"] = value["without_statistics"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDataMigrationsMessage:
-    out: DescribeDataMigrationsMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_database_migration_service.types.filter_list
-
-        out["filters"] = (
-            capo_database_migration_service.types.filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("WithoutSettings") is not None:
-        out["without_settings"] = data["WithoutSettings"]
-    if data.get("WithoutStatistics") is not None:
-        out["without_statistics"] = data["WithoutStatistics"]
-    return out

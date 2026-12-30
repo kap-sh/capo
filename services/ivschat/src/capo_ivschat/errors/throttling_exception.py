@@ -25,15 +25,6 @@ class ThrottlingException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThrottlingException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    out["resourceId"] = value["resource_id"]
-    out["resourceType"] = value["resource_type"]
-    out["limit"] = value.get("limit", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> ThrottlingException_:
     out: ThrottlingException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -17,12 +17,3 @@ def serialize_json(input_to_serialize: ComponentVersionRequirementMap) -> dict:
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
-
-
-def deserialize_json(data: dict) -> ComponentVersionRequirementMap:
-    out: ComponentVersionRequirementMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out

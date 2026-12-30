@@ -20,23 +20,6 @@ class NetworkFirewallMissingExpectedRoutesViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: NetworkFirewallMissingExpectedRoutesViolation,
-) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "expected_routes" in value:
-        import capo_fms.types.expected_routes
-
-        out["ExpectedRoutes"] = capo_fms.types.expected_routes.serialize_aws_json_1_1(
-            value["expected_routes"]
-        )
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> NetworkFirewallMissingExpectedRoutesViolation:
@@ -57,21 +40,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkFirewallMissingExpectedRoutesViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "expected_routes" in value:
-        import capo_fms.types.expected_routes
-
-        out["ExpectedRoutes"] = capo_fms.types.expected_routes.serialize_cbor(
-            value["expected_routes"]
-        )
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> NetworkFirewallMissingExpectedRoutesViolation:
     out: NetworkFirewallMissingExpectedRoutesViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:

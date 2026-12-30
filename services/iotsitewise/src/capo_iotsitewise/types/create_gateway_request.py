@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.gateway_name
     import capo_iotsitewise.types.gateway_platform
@@ -41,29 +39,4 @@ def serialize_json(value: CreateGatewayRequest) -> dict:
         import capo_iotsitewise.types.tag_map
 
         out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateGatewayRequest:
-    out: CreateGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayName") is not None:
-        out["gateway_name"] = data["gatewayName"]
-    else:
-        out["gateway_name"] = ""
-    if data.get("gatewayPlatform") is not None:
-        import capo_iotsitewise.types.gateway_platform
-
-        out["gateway_platform"] = (
-            capo_iotsitewise.types.gateway_platform.deserialize_json(
-                data["gatewayPlatform"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateGatewayRequest.gateway_platform required")
-    if data.get("gatewayVersion") is not None:
-        out["gateway_version"] = data["gatewayVersion"]
-    if data.get("tags") is not None:
-        import capo_iotsitewise.types.tag_map
-
-        out["tags"] = capo_iotsitewise.types.tag_map.deserialize_json(data["tags"])
     return out

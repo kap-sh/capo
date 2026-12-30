@@ -25,37 +25,6 @@ class QueryExecutionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryExecutionStatus) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_athena.types.query_execution_state
-
-        out["State"] = capo_athena.types.query_execution_state.serialize_json(
-            value["state"]
-        )
-    if "state_change_reason" in value:
-        out["StateChangeReason"] = value["state_change_reason"]
-    if "submission_date_time" in value:
-        import capo_athena.types.date
-
-        out["SubmissionDateTime"] = capo_athena.types.date.serialize_json(
-            value["submission_date_time"]
-        )
-    if "completion_date_time" in value:
-        import capo_athena.types.date
-
-        out["CompletionDateTime"] = capo_athena.types.date.serialize_json(
-            value["completion_date_time"]
-        )
-    if "athena_error" in value:
-        import capo_athena.types.athena_error
-
-        out["AthenaError"] = capo_athena.types.athena_error.serialize_json(
-            value["athena_error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryExecutionStatus:
     out: QueryExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

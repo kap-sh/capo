@@ -20,16 +20,3 @@ def serialize_json(value: PrimaryAttributeValueFilters) -> list:
             capo_connect.types.primary_attribute_value_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> PrimaryAttributeValueFilters:
-    import capo_connect.types.primary_attribute_value_filter
-
-    out: PrimaryAttributeValueFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.primary_attribute_value_filter.deserialize_json(item)
-        )
-    return out

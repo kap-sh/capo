@@ -19,19 +19,6 @@ class DescribeServiceAccessPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeServiceAccessPoliciesResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.access_policies_status
-
-    capo_cloudsearch.types.access_policies_status.serialize_query(
-        value["access_policies"], pairs, f"{key_prefix}AccessPolicies"
-    )
-
-
 def deserialize_query(el: Element) -> DescribeServiceAccessPoliciesResponse:
     out: DescribeServiceAccessPoliciesResponse = {}  # type: ignore[typeddict-item]
     child_access_policies = el.find("AccessPolicies")

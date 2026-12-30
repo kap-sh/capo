@@ -14,13 +14,6 @@ class OIDC(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OIDC) -> dict:
-    out: dict = {}
-    if "issuer" in value:
-        out["issuer"] = value["issuer"]
-    return out
-
-
 def deserialize_json(data: dict) -> OIDC:
     out: OIDC = {}  # type: ignore[typeddict-item]
     if data.get("issuer") is not None:

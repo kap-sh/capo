@@ -15,16 +15,6 @@ class CopyClusterSnapshotOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyClusterSnapshotOutput) -> dict:
-    out: dict = {}
-    import capo_docdb_elastic.types.cluster_snapshot
-
-    out["snapshot"] = capo_docdb_elastic.types.cluster_snapshot.serialize_json(
-        value["snapshot"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CopyClusterSnapshotOutput:
     out: CopyClusterSnapshotOutput = {}  # type: ignore[typeddict-item]
     if data.get("snapshot") is not None:

@@ -16,17 +16,6 @@ class GetTaxRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTaxRegistrationResponse) -> dict:
-    out: dict = {}
-    if "tax_registration" in value:
-        import capo_taxsettings.types.tax_registration
-
-        out["taxRegistration"] = capo_taxsettings.types.tax_registration.serialize_json(
-            value["tax_registration"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTaxRegistrationResponse:
     out: GetTaxRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("taxRegistration") is not None:

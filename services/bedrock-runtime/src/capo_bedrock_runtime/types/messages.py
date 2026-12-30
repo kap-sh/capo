@@ -18,17 +18,6 @@ def serialize_json(value: Messages) -> list:
     return out
 
 
-def deserialize_json(data: list) -> Messages:
-    import capo_bedrock_runtime.types.message
-
-    out: Messages = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_bedrock_runtime.types.message.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: Messages) -> list[Any]:
     import capo_bedrock_runtime.types.message
 

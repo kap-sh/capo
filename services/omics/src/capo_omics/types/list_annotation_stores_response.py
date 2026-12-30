@@ -18,21 +18,6 @@ class ListAnnotationStoresResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnnotationStoresResponse) -> dict:
-    out: dict = {}
-    if "annotation_stores" in value:
-        import capo_omics.types.annotation_store_items
-
-        out["annotationStores"] = (
-            capo_omics.types.annotation_store_items.serialize_json(
-                value["annotation_stores"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAnnotationStoresResponse:
     out: ListAnnotationStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("annotationStores") is not None:

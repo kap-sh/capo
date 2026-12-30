@@ -40,41 +40,6 @@ class ImportFileEnrichment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportFileEnrichment) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    if "created_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["createdAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "ended_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["endedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_details" in value:
-        out["statusDetails"] = value["status_details"]
-    if "checksum" in value:
-        import capo_mgn.types.checksum
-
-        out["checksum"] = capo_mgn.types.checksum.serialize_json(value["checksum"])
-    if "s3_bucket_target" in value:
-        import capo_mgn.types.enrichment_target_s3_configuration
-
-        out["s3BucketTarget"] = (
-            capo_mgn.types.enrichment_target_s3_configuration.serialize_json(
-                value["s3_bucket_target"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportFileEnrichment:
     out: ImportFileEnrichment = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:

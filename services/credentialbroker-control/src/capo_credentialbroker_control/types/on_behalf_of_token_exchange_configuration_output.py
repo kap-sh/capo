@@ -24,34 +24,6 @@ class OnBehalfOfTokenExchangeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnBehalfOfTokenExchangeConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_credentialbroker_control.types.subject_token_source_configuration
-
-    out["subjectTokenSource"] = (
-        capo_credentialbroker_control.types.subject_token_source_configuration.serialize_json(
-            value["subject_token_source"]
-        )
-    )
-    if "token_exchange_actor_configuration" in value:
-        import capo_credentialbroker_control.types.token_exchange_actor_configuration_output
-
-        out["tokenExchangeActorConfiguration"] = (
-            capo_credentialbroker_control.types.token_exchange_actor_configuration_output.serialize_json(
-                value["token_exchange_actor_configuration"]
-            )
-        )
-    if "token_exchange_requester_configuration" in value:
-        import capo_credentialbroker_control.types.token_exchange_requester_configuration_output
-
-        out["tokenExchangeRequesterConfiguration"] = (
-            capo_credentialbroker_control.types.token_exchange_requester_configuration_output.serialize_json(
-                value["token_exchange_requester_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigurationOutput:
     out: OnBehalfOfTokenExchangeConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("subjectTokenSource") is not None:

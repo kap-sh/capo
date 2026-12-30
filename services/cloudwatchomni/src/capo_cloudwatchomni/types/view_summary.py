@@ -24,27 +24,6 @@ class ViewSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ViewSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_cloudwatchomni.types.view_type
-
-    out["type"] = capo_cloudwatchomni.types.view_type.serialize_cbor(value["type"])
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ViewSummary:
     out: ViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

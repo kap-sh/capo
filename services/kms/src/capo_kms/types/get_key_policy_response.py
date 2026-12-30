@@ -17,15 +17,6 @@ class GetKeyPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetKeyPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetKeyPolicyResponse:
     out: GetKeyPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:

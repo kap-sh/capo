@@ -11,15 +11,6 @@ TranslationNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslationNameList) -> list:
-    import capo_geo_places.types.translation_name
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_places.types.translation_name.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TranslationNameList:
     import capo_geo_places.types.translation_name
 

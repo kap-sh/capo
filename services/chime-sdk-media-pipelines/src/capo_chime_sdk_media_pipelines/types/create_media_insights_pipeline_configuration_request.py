@@ -65,47 +65,6 @@ def serialize_json(value: CreateMediaInsightsPipelineConfigurationRequest) -> di
     return out
 
 
-def deserialize_json(data: dict) -> CreateMediaInsightsPipelineConfigurationRequest:
-    out: CreateMediaInsightsPipelineConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MediaInsightsPipelineConfigurationName") is not None:
-        out["media_insights_pipeline_configuration_name"] = data[
-            "MediaInsightsPipelineConfigurationName"
-        ]
-    else:
-        out["media_insights_pipeline_configuration_name"] = ""
-    if data.get("ResourceAccessRoleArn") is not None:
-        out["resource_access_role_arn"] = data["ResourceAccessRoleArn"]
-    else:
-        out["resource_access_role_arn"] = ""
-    if data.get("RealTimeAlertConfiguration") is not None:
-        import capo_chime_sdk_media_pipelines.types.real_time_alert_configuration
-
-        out["real_time_alert_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.deserialize_json(
-                data["RealTimeAlertConfiguration"]
-            )
-        )
-    if data.get("Elements") is not None:
-        import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements
-
-        out["elements"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.deserialize_json(
-                data["Elements"]
-            )
-        )
-    else:
-        out["elements"] = []
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_media_pipelines.types.tag_list
-
-        out["tags"] = capo_chime_sdk_media_pipelines.types.tag_list.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out
-
-
 def redact_sensitive(
     value: CreateMediaInsightsPipelineConfigurationRequest,
 ) -> dict[str, Any]:

@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: DescribeSpaceRequest) -> dict:
     if "space_name" in value:
         out["SpaceName"] = value["space_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSpaceRequest:
-    out: DescribeSpaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    if data.get("SpaceName") is not None:
-        out["space_name"] = data["SpaceName"]
-    return out

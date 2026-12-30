@@ -43,22 +43,3 @@ def serialize_aws_json_1_1(value: DescribeCommunicationsRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeCommunicationsRequest:
-    out: DescribeCommunicationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("beforeTime") is not None:
-        out["before_time"] = data["beforeTime"]
-    if data.get("afterTime") is not None:
-        out["after_time"] = data["afterTime"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

@@ -19,17 +19,6 @@ class AccountBalance(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountBalance) -> dict:
-    out: dict = {}
-    import capo_payments.types.currency_amount
-
-    out["amount"] = capo_payments.types.currency_amount.serialize_aws_json_1_0(
-        value["amount"]
-    )
-    out["merchantOfRecord"] = value["merchant_of_record"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccountBalance:
     out: AccountBalance = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:

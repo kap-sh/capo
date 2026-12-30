@@ -50,35 +50,6 @@ def serialize_aws_json_1_1(value: CreateComputerRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateComputerRequest:
-    out: CreateComputerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("ComputerName") is not None:
-        out["computer_name"] = data["ComputerName"]
-    else:
-        out["computer_name"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    if data.get("OrganizationalUnitDistinguishedName") is not None:
-        out["organizational_unit_distinguished_name"] = data[
-            "OrganizationalUnitDistinguishedName"
-        ]
-    if data.get("ComputerAttributes") is not None:
-        import capo_directory_service.types.attributes
-
-        out["computer_attributes"] = (
-            capo_directory_service.types.attributes.deserialize_aws_json_1_1(
-                data["ComputerAttributes"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateComputerRequest) -> dict:
     out: dict = {}
@@ -95,35 +66,6 @@ def serialize_cbor(value: CreateComputerRequest) -> dict:
         out["ComputerAttributes"] = (
             capo_directory_service.types.attributes.serialize_cbor(
                 value["computer_attributes"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateComputerRequest:
-    out: CreateComputerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("ComputerName") is not None:
-        out["computer_name"] = data["ComputerName"]
-    else:
-        out["computer_name"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    if data.get("OrganizationalUnitDistinguishedName") is not None:
-        out["organizational_unit_distinguished_name"] = data[
-            "OrganizationalUnitDistinguishedName"
-        ]
-    if data.get("ComputerAttributes") is not None:
-        import capo_directory_service.types.attributes
-
-        out["computer_attributes"] = (
-            capo_directory_service.types.attributes.deserialize_cbor(
-                data["ComputerAttributes"]
             )
         )
     return out

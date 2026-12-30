@@ -17,17 +17,6 @@ class ListRunCachesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRunCachesResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_omics.types.run_cache_list
-
-        out["items"] = capo_omics.types.run_cache_list.serialize_json(value["items"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRunCachesResponse:
     out: ListRunCachesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

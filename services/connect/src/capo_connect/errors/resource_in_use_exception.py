@@ -22,21 +22,6 @@ class ResourceInUseException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceInUseException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "resource_type" in value:
-        import capo_connect.types.resource_type
-
-        out["ResourceType"] = capo_connect.types.resource_type.serialize_json(
-            value["resource_type"]
-        )
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceInUseException_:
     out: ResourceInUseException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

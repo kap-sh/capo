@@ -22,18 +22,3 @@ def serialize_json(value: CompleteReadSetUploadPartList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> CompleteReadSetUploadPartList:
-    import capo_omics.types.complete_read_set_upload_part_list_item
-
-    out: CompleteReadSetUploadPartList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_omics.types.complete_read_set_upload_part_list_item.deserialize_json(
-                item
-            )
-        )
-    return out

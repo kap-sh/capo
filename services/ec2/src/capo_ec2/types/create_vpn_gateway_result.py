@@ -16,18 +16,6 @@ class CreateVpnGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateVpnGatewayResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpn_gateway" in value:
-        import capo_ec2.types.vpn_gateway
-
-        capo_ec2.types.vpn_gateway.serialize_ec2_query(
-            value["vpn_gateway"], pairs, f"{key_prefix}VpnGateway"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateVpnGatewayResult:
     out: CreateVpnGatewayResult = {}  # type: ignore[typeddict-item]
     child_vpn_gateway = el.find("vpnGateway")

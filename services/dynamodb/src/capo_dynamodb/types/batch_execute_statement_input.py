@@ -36,26 +36,3 @@ def serialize_aws_json_1_0(value: BatchExecuteStatementInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchExecuteStatementInput:
-    out: BatchExecuteStatementInput = {}  # type: ignore[typeddict-item]
-    if data.get("Statements") is not None:
-        import capo_dynamodb.types.parti_ql_batch_request
-
-        out["statements"] = (
-            capo_dynamodb.types.parti_ql_batch_request.deserialize_aws_json_1_0(
-                data["Statements"]
-            )
-        )
-    else:
-        out["statements"] = []
-    if data.get("ReturnConsumedCapacity") is not None:
-        import capo_dynamodb.types.return_consumed_capacity
-
-        out["return_consumed_capacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.deserialize_aws_json_1_0(
-                data["ReturnConsumedCapacity"]
-            )
-        )
-    return out

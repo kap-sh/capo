@@ -11,15 +11,6 @@ TermTemplateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TermTemplateList) -> list:
-    import capo_marketplace_discovery.types.term_template
-
-    out: list = []
-    for item in value:
-        out.append(capo_marketplace_discovery.types.term_template.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TermTemplateList:
     import capo_marketplace_discovery.types.term_template
 

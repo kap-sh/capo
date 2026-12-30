@@ -42,51 +42,6 @@ class Association(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Association) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    import capo_devops_agent._protocol.serialize
-
-    out["createdAt"] = capo_devops_agent._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_devops_agent._protocol.serialize
-
-    out["updatedAt"] = capo_devops_agent._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    if "status" in value:
-        import capo_devops_agent.types.validation_status
-
-        out["status"] = capo_devops_agent.types.validation_status.serialize_json(
-            value["status"]
-        )
-    out["associationId"] = value["association_id"]
-    out["serviceId"] = value["service_id"]
-    import capo_devops_agent.types.service_configuration
-
-    out["configuration"] = capo_devops_agent.types.service_configuration.serialize_json(
-        value["configuration"]
-    )
-    if "capabilities" in value:
-        import capo_devops_agent.types.association_capabilities
-
-        out["capabilities"] = (
-            capo_devops_agent.types.association_capabilities.serialize_json(
-                value["capabilities"]
-            )
-        )
-    if "notification_policy" in value:
-        import capo_devops_agent.types.notification_policy
-
-        out["notificationPolicy"] = (
-            capo_devops_agent.types.notification_policy.serialize_json(
-                value["notification_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Association:
     out: Association = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

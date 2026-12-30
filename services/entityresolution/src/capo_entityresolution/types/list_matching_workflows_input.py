@@ -19,12 +19,3 @@ class ListMatchingWorkflowsInput(TypedDict, closed=True):
 def serialize_json(value: ListMatchingWorkflowsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMatchingWorkflowsInput:
-    out: ListMatchingWorkflowsInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

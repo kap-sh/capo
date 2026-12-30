@@ -10,9 +10,5 @@ ConnectionStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ConnectionStatus:
     return cast(ConnectionStatus, data)

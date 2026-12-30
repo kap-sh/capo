@@ -25,14 +25,3 @@ def serialize_aws_json_1_0(value: DeleteAutoScalingConfigurationRequest) -> dict
     if "delete_all_revisions" in value:
         out["DeleteAllRevisions"] = value["delete_all_revisions"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteAutoScalingConfigurationRequest:
-    out: DeleteAutoScalingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoScalingConfigurationArn") is not None:
-        out["auto_scaling_configuration_arn"] = data["AutoScalingConfigurationArn"]
-    else:
-        out["auto_scaling_configuration_arn"] = ""
-    if data.get("DeleteAllRevisions") is not None:
-        out["delete_all_revisions"] = data["DeleteAllRevisions"]
-    return out

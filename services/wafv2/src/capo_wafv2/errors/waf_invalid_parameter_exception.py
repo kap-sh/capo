@@ -29,25 +29,6 @@ class WAFInvalidParameterException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WAFInvalidParameterException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "field" in value:
-        import capo_wafv2.types.parameter_exception_field
-
-        out["Field"] = (
-            capo_wafv2.types.parameter_exception_field.serialize_aws_json_1_1(
-                value["field"]
-            )
-        )
-    if "parameter" in value:
-        out["Parameter"] = value["parameter"]
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WAFInvalidParameterException_:
     out: WAFInvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

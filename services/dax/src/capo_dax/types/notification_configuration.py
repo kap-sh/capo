@@ -16,15 +16,6 @@ class NotificationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotificationConfiguration) -> dict:
-    out: dict = {}
-    if "topic_arn" in value:
-        out["TopicArn"] = value["topic_arn"]
-    if "topic_status" in value:
-        out["TopicStatus"] = value["topic_status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NotificationConfiguration:
     out: NotificationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TopicArn") is not None:

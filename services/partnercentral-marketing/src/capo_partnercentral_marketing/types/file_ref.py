@@ -22,16 +22,3 @@ def serialize_cbor(value: FileRef) -> dict:
     out["S3Uri"] = value["s3_uri"]
     out["VersionId"] = value["version_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> FileRef:
-    out: FileRef = {}  # type: ignore[typeddict-item]
-    if data.get("S3Uri") is not None:
-        out["s3_uri"] = data["S3Uri"]
-    else:
-        out["s3_uri"] = ""
-    if data.get("VersionId") is not None:
-        out["version_id"] = data["VersionId"]
-    else:
-        out["version_id"] = ""
-    return out

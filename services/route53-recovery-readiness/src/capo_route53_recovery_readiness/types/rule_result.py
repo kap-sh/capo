@@ -27,37 +27,6 @@ class RuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleResult) -> dict:
-    out: dict = {}
-    if "last_checked_timestamp" in value:
-        import capo_route53_recovery_readiness.types.readiness_check_timestamp
-
-        out["lastCheckedTimestamp"] = (
-            capo_route53_recovery_readiness.types.readiness_check_timestamp.serialize_json(
-                value["last_checked_timestamp"]
-            )
-        )
-    if "messages" in value:
-        import capo_route53_recovery_readiness.types.__list_of_message
-
-        out["messages"] = (
-            capo_route53_recovery_readiness.types.__list_of_message.serialize_json(
-                value["messages"]
-            )
-        )
-    if "readiness" in value:
-        import capo_route53_recovery_readiness.types.readiness
-
-        out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.serialize_json(
-                value["readiness"]
-            )
-        )
-    if "rule_id" in value:
-        out["ruleId"] = value["rule_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RuleResult:
     out: RuleResult = {}  # type: ignore[typeddict-item]
     if data.get("lastCheckedTimestamp") is not None:

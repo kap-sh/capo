@@ -36,47 +36,6 @@ class DescribeVpcConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeVpcConnectionResponse) -> dict:
-    out: dict = {}
-    if "vpc_connection_arn" in value:
-        out["vpcConnectionArn"] = value["vpc_connection_arn"]
-    if "target_cluster_arn" in value:
-        out["targetClusterArn"] = value["target_cluster_arn"]
-    if "state" in value:
-        import capo_kafka.types.vpc_connection_state
-
-        out["state"] = capo_kafka.types.vpc_connection_state.serialize_json(
-            value["state"]
-        )
-    if "authentication" in value:
-        out["authentication"] = value["authentication"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "subnets" in value:
-        import capo_kafka.types.__list_of__string
-
-        out["subnets"] = capo_kafka.types.__list_of__string.serialize_json(
-            value["subnets"]
-        )
-    if "security_groups" in value:
-        import capo_kafka.types.__list_of__string
-
-        out["securityGroups"] = capo_kafka.types.__list_of__string.serialize_json(
-            value["security_groups"]
-        )
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "tags" in value:
-        import capo_kafka.types.__map_of__string
-
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeVpcConnectionResponse:
     out: DescribeVpcConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcConnectionArn") is not None:

@@ -32,22 +32,3 @@ def serialize_json(value: ListIndexesForMembersInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListIndexesForMembersInput:
-    out: ListIndexesForMembersInput = {}  # type: ignore[typeddict-item]
-    if data.get("AccountIdList") is not None:
-        import capo_resource_explorer_2.types.account_id_list
-
-        out["account_id_list"] = (
-            capo_resource_explorer_2.types.account_id_list.deserialize_json(
-                data["AccountIdList"]
-            )
-        )
-    else:
-        out["account_id_list"] = []
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

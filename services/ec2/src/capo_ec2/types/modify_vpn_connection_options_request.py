@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -69,35 +67,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyVpnConnectionOptionsRequest:
-    out: ModifyVpnConnectionOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_vpn_connection_id = el.find("VpnConnectionId")
-    if child_vpn_connection_id is not None:
-        out["vpn_connection_id"] = str(child_vpn_connection_id.text or "")
-    child_local_ipv4_network_cidr = el.find("LocalIpv4NetworkCidr")
-    if child_local_ipv4_network_cidr is not None:
-        out["local_ipv4_network_cidr"] = str(child_local_ipv4_network_cidr.text or "")
-    child_remote_ipv4_network_cidr = el.find("RemoteIpv4NetworkCidr")
-    if child_remote_ipv4_network_cidr is not None:
-        out["remote_ipv4_network_cidr"] = str(child_remote_ipv4_network_cidr.text or "")
-    child_local_ipv6_network_cidr = el.find("LocalIpv6NetworkCidr")
-    if child_local_ipv6_network_cidr is not None:
-        out["local_ipv6_network_cidr"] = str(child_local_ipv6_network_cidr.text or "")
-    child_remote_ipv6_network_cidr = el.find("RemoteIpv6NetworkCidr")
-    if child_remote_ipv6_network_cidr is not None:
-        out["remote_ipv6_network_cidr"] = str(child_remote_ipv6_network_cidr.text or "")
-    child_tunnel_bandwidth = el.find("TunnelBandwidth")
-    if child_tunnel_bandwidth is not None:
-        import capo_ec2.types.vpn_tunnel_bandwidth
-
-        out["tunnel_bandwidth"] = (
-            capo_ec2.types.vpn_tunnel_bandwidth.deserialize_ec2_query(
-                child_tunnel_bandwidth
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

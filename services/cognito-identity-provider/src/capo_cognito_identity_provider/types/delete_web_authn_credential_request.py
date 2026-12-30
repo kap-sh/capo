@@ -24,19 +24,6 @@ def serialize_aws_json_1_1(value: DeleteWebAuthnCredentialRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteWebAuthnCredentialRequest:
-    out: DeleteWebAuthnCredentialRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("CredentialId") is not None:
-        out["credential_id"] = data["CredentialId"]
-    else:
-        out["credential_id"] = ""
-    return out
-
-
 def redact_sensitive(value: DeleteWebAuthnCredentialRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

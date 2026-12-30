@@ -55,34 +55,3 @@ def serialize_aws_json_1_0(
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> ListBusinessSupportSubscriptionHistoryRequest:
-    out: ListBusinessSupportSubscriptionHistoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("billingMonth") is not None:
-        out["billing_month"] = data["billingMonth"]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    if data.get("startDate") is not None:
-        import capo_billing.types._prelude.timestamp
-
-        out["start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["startDate"]
-            )
-        )
-    if data.get("endDate") is not None:
-        import capo_billing.types._prelude.timestamp
-
-        out["end_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["endDate"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

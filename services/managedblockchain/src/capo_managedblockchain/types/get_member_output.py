@@ -14,17 +14,6 @@ class GetMemberOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMemberOutput) -> dict:
-    out: dict = {}
-    if "member" in value:
-        import capo_managedblockchain.types.member
-
-        out["Member"] = capo_managedblockchain.types.member.serialize_json(
-            value["member"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMemberOutput:
     out: GetMemberOutput = {}  # type: ignore[typeddict-item]
     if data.get("Member") is not None:

@@ -33,27 +33,6 @@ class ReplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationConfigurationDescription) -> dict:
-    out: dict = {}
-    out["SourceFileSystemId"] = value["source_file_system_id"]
-    out["SourceFileSystemRegion"] = value["source_file_system_region"]
-    out["SourceFileSystemArn"] = value["source_file_system_arn"]
-    out["OriginalSourceFileSystemArn"] = value["original_source_file_system_arn"]
-    import capo_efs.types.timestamp
-
-    out["CreationTime"] = capo_efs.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    import capo_efs.types.destinations
-
-    out["Destinations"] = capo_efs.types.destinations.serialize_json(
-        value["destinations"]
-    )
-    if "source_file_system_owner_id" in value:
-        out["SourceFileSystemOwnerId"] = value["source_file_system_owner_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationConfigurationDescription:
     out: ReplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("SourceFileSystemId") is not None:

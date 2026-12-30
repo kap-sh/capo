@@ -24,28 +24,6 @@ class AutoScalingTargetTrackingScalingPolicyConfigurationDescription(
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: AutoScalingTargetTrackingScalingPolicyConfigurationDescription,
-) -> dict:
-    out: dict = {}
-    if "disable_scale_in" in value:
-        out["DisableScaleIn"] = value["disable_scale_in"]
-    if "scale_in_cooldown" in value:
-        out["ScaleInCooldown"] = value["scale_in_cooldown"]
-    if "scale_out_cooldown" in value:
-        out["ScaleOutCooldown"] = value["scale_out_cooldown"]
-    out["TargetValue"] = (
-        "NaN"
-        if value["target_value"] != value["target_value"]
-        else "Infinity"
-        if value["target_value"] == float("inf")
-        else "-Infinity"
-        if value["target_value"] == float("-inf")
-        else value["target_value"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> AutoScalingTargetTrackingScalingPolicyConfigurationDescription:

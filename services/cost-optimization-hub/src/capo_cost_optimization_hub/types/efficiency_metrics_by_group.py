@@ -20,23 +20,6 @@ class EfficiencyMetricsByGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EfficiencyMetricsByGroup) -> dict:
-    out: dict = {}
-    if "metrics_by_time" in value:
-        import capo_cost_optimization_hub.types.metrics_by_time_list
-
-        out["metricsByTime"] = (
-            capo_cost_optimization_hub.types.metrics_by_time_list.serialize_aws_json_1_0(
-                value["metrics_by_time"]
-            )
-        )
-    if "group" in value:
-        out["group"] = value["group"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EfficiencyMetricsByGroup:
     out: EfficiencyMetricsByGroup = {}  # type: ignore[typeddict-item]
     if data.get("metricsByTime") is not None:

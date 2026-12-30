@@ -34,16 +34,3 @@ def serialize_json(value: DeleteDataCellsFilterRequest) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDataCellsFilterRequest:
-    out: DeleteDataCellsFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TableCatalogId") is not None:
-        out["table_catalog_id"] = data["TableCatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

@@ -16,19 +16,6 @@ class SynchronizeGatewayTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynchronizeGatewayTargetsResponse) -> dict:
-    out: dict = {}
-    if "targets" in value:
-        import capo_bedrock_agentcore_control.types.gateway_target_list
-
-        out["targets"] = (
-            capo_bedrock_agentcore_control.types.gateway_target_list.serialize_json(
-                value["targets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SynchronizeGatewayTargetsResponse:
     out: SynchronizeGatewayTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("targets") is not None:

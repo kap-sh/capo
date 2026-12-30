@@ -31,33 +31,6 @@ class DetachClusterNodeVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetachClusterNodeVolumeResponse) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    if "attach_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["AttachTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["attach_time"]
-        )
-    if "status" in value:
-        import capo_sagemaker.types.volume_attachment_status
-
-        out["Status"] = (
-            capo_sagemaker.types.volume_attachment_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "device_name" in value:
-        out["DeviceName"] = value["device_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetachClusterNodeVolumeResponse:
     out: DetachClusterNodeVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:

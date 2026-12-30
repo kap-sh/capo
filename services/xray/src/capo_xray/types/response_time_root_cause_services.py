@@ -11,17 +11,6 @@ ResponseTimeRootCauseServices: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseTimeRootCauseServices) -> list:
-    import capo_xray.types.response_time_root_cause_service
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_xray.types.response_time_root_cause_service.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ResponseTimeRootCauseServices:
     import capo_xray.types.response_time_root_cause_service
 

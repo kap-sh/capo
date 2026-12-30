@@ -11,7 +11,3 @@ TableAliasList: TypeAlias = list["capo_cleanrooms.types.table_alias.TableAlias"]
 # --- restJson1 ser/de ---
 def serialize_json(value: TableAliasList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> TableAliasList:
-    return [item for item in data if item is not None]

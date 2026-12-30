@@ -36,26 +36,3 @@ def serialize_json(value: CreateScopeInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateScopeInput:
-    out: CreateScopeInput = {}  # type: ignore[typeddict-item]
-    if data.get("targets") is not None:
-        import capo_networkflowmonitor.types.target_resource_list
-
-        out["targets"] = (
-            capo_networkflowmonitor.types.target_resource_list.deserialize_json(
-                data["targets"]
-            )
-        )
-    else:
-        out["targets"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_networkflowmonitor.types.tag_map
-
-        out["tags"] = capo_networkflowmonitor.types.tag_map.deserialize_json(
-            data["tags"]
-        )
-    return out

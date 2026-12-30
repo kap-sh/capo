@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
     import capo_redshift.types.vpc_security_group_id_list
@@ -47,29 +45,3 @@ def serialize_query(
         capo_redshift.types.vpc_security_group_id_list.serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
-
-
-def deserialize_query(el: Element) -> CreateEndpointAccessMessage:
-    out: CreateEndpointAccessMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_resource_owner = el.find("ResourceOwner")
-    if child_resource_owner is not None:
-        out["resource_owner"] = str(child_resource_owner.text or "")
-    child_endpoint_name = el.find("EndpointName")
-    if child_endpoint_name is not None:
-        out["endpoint_name"] = str(child_endpoint_name.text or "")
-    child_subnet_group_name = el.find("SubnetGroupName")
-    if child_subnet_group_name is not None:
-        out["subnet_group_name"] = str(child_subnet_group_name.text or "")
-    child_vpc_security_group_ids = el.find("VpcSecurityGroupIds")
-    if child_vpc_security_group_ids is not None:
-        import capo_redshift.types.vpc_security_group_id_list
-
-        out["vpc_security_group_ids"] = (
-            capo_redshift.types.vpc_security_group_id_list.deserialize_query(
-                child_vpc_security_group_ids
-            )
-        )
-    return out

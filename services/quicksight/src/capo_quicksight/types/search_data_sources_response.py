@@ -24,23 +24,6 @@ class SearchDataSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchDataSourcesResponse) -> dict:
-    out: dict = {}
-    if "data_source_summaries" in value:
-        import capo_quicksight.types.data_source_summary_list
-
-        out["DataSourceSummaries"] = (
-            capo_quicksight.types.data_source_summary_list.serialize_json(
-                value["data_source_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchDataSourcesResponse:
     out: SearchDataSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceSummaries") is not None:

@@ -24,19 +24,6 @@ def serialize_aws_json_1_1(value: SetSMBGuestPasswordInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SetSMBGuestPasswordInput:
-    out: SetSMBGuestPasswordInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    return out
-
-
 def redact_sensitive(value: SetSMBGuestPasswordInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

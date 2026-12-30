@@ -13,21 +13,6 @@ ElasticGpuSpecificationResponseList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ElasticGpuSpecificationResponseList,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.elastic_gpu_specification_response
-
-        capo_ec2.types.elastic_gpu_specification_response.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ElasticGpuSpecificationResponseList:
     import capo_ec2.types.elastic_gpu_specification_response
 

@@ -26,33 +26,6 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Certificate) -> dict:
-    out: dict = {}
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    if "certificate_id" in value:
-        out["certificateId"] = value["certificate_id"]
-    if "status" in value:
-        import capo_iot.types.certificate_status
-
-        out["status"] = capo_iot.types.certificate_status.serialize_json(
-            value["status"]
-        )
-    if "certificate_mode" in value:
-        import capo_iot.types.certificate_mode
-
-        out["certificateMode"] = capo_iot.types.certificate_mode.serialize_json(
-            value["certificate_mode"]
-        )
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:

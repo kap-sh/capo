@@ -8,11 +8,6 @@ class PutFileSystemPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFileSystemPolicyResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutFileSystemPolicyResponse:
     out: PutFileSystemPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -25,16 +25,3 @@ def serialize_json(value: CreateSampleFindingsRequest) -> dict:
             value["finding_types"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateSampleFindingsRequest:
-    out: CreateSampleFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("findingTypes") is not None:
-        import capo_macie2.types.__list_of_finding_type
-
-        out["finding_types"] = (
-            capo_macie2.types.__list_of_finding_type.deserialize_json(
-                data["findingTypes"]
-            )
-        )
-    return out

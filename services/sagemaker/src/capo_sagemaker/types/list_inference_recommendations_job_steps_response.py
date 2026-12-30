@@ -19,21 +19,6 @@ class ListInferenceRecommendationsJobStepsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInferenceRecommendationsJobStepsResponse) -> dict:
-    out: dict = {}
-    if "steps" in value:
-        import capo_sagemaker.types.inference_recommendations_job_steps
-
-        out["Steps"] = (
-            capo_sagemaker.types.inference_recommendations_job_steps.serialize_aws_json_1_1(
-                value["steps"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListInferenceRecommendationsJobStepsResponse:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean
     import capo_rds.types.filter_list
@@ -80,39 +78,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DbClusterResourceId", str(value["db_cluster_resource_id"]))
         )
-
-
-def deserialize_query(el: Element) -> DescribeDBClusterSnapshotsMessage:
-    out: DescribeDBClusterSnapshotsMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_db_cluster_snapshot_identifier = el.find("DBClusterSnapshotIdentifier")
-    if child_db_cluster_snapshot_identifier is not None:
-        out["db_cluster_snapshot_identifier"] = str(
-            child_db_cluster_snapshot_identifier.text or ""
-        )
-    child_snapshot_type = el.find("SnapshotType")
-    if child_snapshot_type is not None:
-        out["snapshot_type"] = str(child_snapshot_type.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_include_shared = el.find("IncludeShared")
-    if child_include_shared is not None:
-        out["include_shared"] = (child_include_shared.text or "").lower() == "true"
-    child_include_public = el.find("IncludePublic")
-    if child_include_public is not None:
-        out["include_public"] = (child_include_public.text or "").lower() == "true"
-    child_db_cluster_resource_id = el.find("DbClusterResourceId")
-    if child_db_cluster_resource_id is not None:
-        out["db_cluster_resource_id"] = str(child_db_cluster_resource_id.text or "")
-    return out

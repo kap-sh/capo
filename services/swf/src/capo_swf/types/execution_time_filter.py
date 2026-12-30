@@ -30,26 +30,3 @@ def serialize_aws_json_1_0(value: ExecutionTimeFilter) -> dict:
             value["latest_date"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ExecutionTimeFilter:
-    out: ExecutionTimeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("oldestDate") is not None:
-        import capo_swf.types.timestamp
-
-        out["oldest_date"] = capo_swf.types.timestamp.deserialize_aws_json_1_0(
-            data["oldestDate"]
-        )
-    else:
-        import datetime
-
-        out["oldest_date"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("latestDate") is not None:
-        import capo_swf.types.timestamp
-
-        out["latest_date"] = capo_swf.types.timestamp.deserialize_aws_json_1_0(
-            data["latestDate"]
-        )
-    return out

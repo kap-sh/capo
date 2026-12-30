@@ -42,16 +42,3 @@ def serialize_aws_json_1_1(value: UpdateMonitoringAlertRequest) -> dict:
     if "evaluation_period" in value:
         out["EvaluationPeriod"] = value["evaluation_period"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateMonitoringAlertRequest:
-    out: UpdateMonitoringAlertRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MonitoringScheduleName") is not None:
-        out["monitoring_schedule_name"] = data["MonitoringScheduleName"]
-    if data.get("MonitoringAlertName") is not None:
-        out["monitoring_alert_name"] = data["MonitoringAlertName"]
-    if data.get("DatapointsToAlert") is not None:
-        out["datapoints_to_alert"] = data["DatapointsToAlert"]
-    if data.get("EvaluationPeriod") is not None:
-        out["evaluation_period"] = data["EvaluationPeriod"]
-    return out

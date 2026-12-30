@@ -13,9 +13,5 @@ TelemetryPipelineStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryPipelineStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TelemetryPipelineStatus:
     return cast(TelemetryPipelineStatus, data)

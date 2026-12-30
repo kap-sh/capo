@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.georoutes#RouteMatrixTruckType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RouteMatrixTruckType: TypeAlias = Literal[
     "LightTruck",
@@ -12,7 +12,3 @@ RouteMatrixTruckType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RouteMatrixTruckType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RouteMatrixTruckType:
-    return cast(RouteMatrixTruckType, data)

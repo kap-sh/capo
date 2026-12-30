@@ -20,19 +20,6 @@ class ValidationError_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationError_) -> dict:
-    out: dict = {}
-    if "reasons" in value:
-        import capo_wickr.types.error_detail_list
-
-        out["reasons"] = capo_wickr.types.error_detail_list.serialize_json(
-            value["reasons"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationError_:
     out: ValidationError_ = {}  # type: ignore[typeddict-item]
     if data.get("reasons") is not None:

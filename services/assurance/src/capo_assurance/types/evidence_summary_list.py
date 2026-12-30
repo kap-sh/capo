@@ -11,15 +11,6 @@ EvidenceSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvidenceSummaryList) -> list:
-    import capo_assurance.types.evidence_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.evidence_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> EvidenceSummaryList:
     import capo_assurance.types.evidence_summary
 

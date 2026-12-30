@@ -16,13 +16,6 @@ class CreateVectorBucketOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVectorBucketOutput) -> dict:
-    out: dict = {}
-    if "vector_bucket_arn" in value:
-        out["vectorBucketArn"] = value["vector_bucket_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateVectorBucketOutput:
     out: CreateVectorBucketOutput = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucketArn") is not None:

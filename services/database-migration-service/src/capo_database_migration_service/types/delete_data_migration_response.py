@@ -16,19 +16,6 @@ class DeleteDataMigrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataMigrationResponse) -> dict:
-    out: dict = {}
-    if "data_migration" in value:
-        import capo_database_migration_service.types.data_migration
-
-        out["DataMigration"] = (
-            capo_database_migration_service.types.data_migration.serialize_aws_json_1_1(
-                value["data_migration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteDataMigrationResponse:
     out: DeleteDataMigrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataMigration") is not None:

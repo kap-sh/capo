@@ -17,19 +17,6 @@ class CreateIPSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIPSetResponse) -> dict:
-    out: dict = {}
-    if "ip_set" in value:
-        import capo_waf_regional.types.ip_set
-
-        out["IPSet"] = capo_waf_regional.types.ip_set.serialize_aws_json_1_1(
-            value["ip_set"]
-        )
-    if "change_token" in value:
-        out["ChangeToken"] = value["change_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateIPSetResponse:
     out: CreateIPSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("IPSet") is not None:

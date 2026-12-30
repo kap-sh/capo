@@ -17,16 +17,6 @@ class GetDurableExecutionStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDurableExecutionStateResponse) -> dict:
-    out: dict = {}
-    import capo_lambda.types.operations
-
-    out["Operations"] = capo_lambda.types.operations.serialize_json(value["operations"])
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDurableExecutionStateResponse:
     out: GetDurableExecutionStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Operations") is not None:

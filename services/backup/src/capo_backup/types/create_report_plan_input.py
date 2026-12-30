@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_backup.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_backup.types.report_delivery_channel
     import capo_backup.types.report_plan_description
@@ -60,43 +58,4 @@ def serialize_json(value: CreateReportPlanInput) -> dict:
         )
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateReportPlanInput:
-    out: CreateReportPlanInput = {}  # type: ignore[typeddict-item]
-    if data.get("ReportPlanName") is not None:
-        out["report_plan_name"] = data["ReportPlanName"]
-    else:
-        out["report_plan_name"] = ""
-    if data.get("ReportPlanDescription") is not None:
-        out["report_plan_description"] = data["ReportPlanDescription"]
-    if data.get("ReportDeliveryChannel") is not None:
-        import capo_backup.types.report_delivery_channel
-
-        out["report_delivery_channel"] = (
-            capo_backup.types.report_delivery_channel.deserialize_json(
-                data["ReportDeliveryChannel"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateReportPlanInput.report_delivery_channel required"
-        )
-    if data.get("ReportSetting") is not None:
-        import capo_backup.types.report_setting
-
-        out["report_setting"] = capo_backup.types.report_setting.deserialize_json(
-            data["ReportSetting"]
-        )
-    else:
-        raise DeserializationError("CreateReportPlanInput.report_setting required")
-    if data.get("ReportPlanTags") is not None:
-        import capo_backup.types.string_map
-
-        out["report_plan_tags"] = capo_backup.types.string_map.deserialize_json(
-            data["ReportPlanTags"]
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
     return out

@@ -17,13 +17,6 @@ class UnfulfilledNodeInputFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnfulfilledNodeInputFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["node"] = value["node"]
-    out["input"] = value["input"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnfulfilledNodeInputFlowValidationDetails:
     out: UnfulfilledNodeInputFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:

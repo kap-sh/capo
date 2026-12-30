@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.customerprofiles#ServiceNowConnectorOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ServiceNowConnectorOperator: TypeAlias = Literal[
     "PROJECTION",
@@ -30,7 +30,3 @@ ServiceNowConnectorOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ServiceNowConnectorOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ServiceNowConnectorOperator:
-    return cast(ServiceNowConnectorOperator, data)

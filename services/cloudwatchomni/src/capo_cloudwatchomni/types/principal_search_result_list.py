@@ -11,17 +11,6 @@ PrincipalSearchResultList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PrincipalSearchResultList) -> list:
-    import capo_cloudwatchomni.types.principal_search_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatchomni.types.principal_search_result.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> PrincipalSearchResultList:
     import capo_cloudwatchomni.types.principal_search_result
 

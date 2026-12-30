@@ -29,37 +29,6 @@ class GetAccuracyMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccuracyMetricsResponse) -> dict:
-    out: dict = {}
-    if "predictor_evaluation_results" in value:
-        import capo_forecast.types.predictor_evaluation_results
-
-        out["PredictorEvaluationResults"] = (
-            capo_forecast.types.predictor_evaluation_results.serialize_aws_json_1_1(
-                value["predictor_evaluation_results"]
-            )
-        )
-    if "is_auto_predictor" in value:
-        out["IsAutoPredictor"] = value["is_auto_predictor"]
-    if "auto_ml_override_strategy" in value:
-        import capo_forecast.types.auto_ml_override_strategy
-
-        out["AutoMLOverrideStrategy"] = (
-            capo_forecast.types.auto_ml_override_strategy.serialize_aws_json_1_1(
-                value["auto_ml_override_strategy"]
-            )
-        )
-    if "optimization_metric" in value:
-        import capo_forecast.types.optimization_metric
-
-        out["OptimizationMetric"] = (
-            capo_forecast.types.optimization_metric.serialize_aws_json_1_1(
-                value["optimization_metric"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAccuracyMetricsResponse:
     out: GetAccuracyMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorEvaluationResults") is not None:

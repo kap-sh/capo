@@ -18,14 +18,3 @@ def serialize_json(value: FilterConditionList) -> list:
     for item in value:
         out.append(capo_lakeformation.types.filter_condition.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FilterConditionList:
-    import capo_lakeformation.types.filter_condition
-
-    out: FilterConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lakeformation.types.filter_condition.deserialize_json(item))
-    return out

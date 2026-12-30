@@ -14,13 +14,6 @@ class GetJobManifestResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobManifestResult) -> dict:
-    out: dict = {}
-    if "manifest_uri" in value:
-        out["ManifestURI"] = value["manifest_uri"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetJobManifestResult:
     out: GetJobManifestResult = {}  # type: ignore[typeddict-item]
     if data.get("ManifestURI") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetJobManifestResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetJobManifestResult) -> dict:
-    out: dict = {}
-    if "manifest_uri" in value:
-        out["ManifestURI"] = value["manifest_uri"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetJobManifestResult:
     out: GetJobManifestResult = {}  # type: ignore[typeddict-item]
     if data.get("ManifestURI") is not None:

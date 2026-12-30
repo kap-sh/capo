@@ -24,17 +24,6 @@ def serialize_json(value: GetThingConnectivityDataRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetThingConnectivityDataRequest:
-    out: GetThingConnectivityDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    else:
-        out["thing_name"] = ""
-    if data.get("includeSocketInformation") is not None:
-        out["include_socket_information"] = data["includeSocketInformation"]
-    return out
-
-
 def redact_sensitive(value: GetThingConnectivityDataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "thing_name" in value:

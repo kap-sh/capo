@@ -18,20 +18,6 @@ class ListOdbPeeringConnectionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListOdbPeeringConnectionsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.odb_peering_connection_list
-
-    out["odbPeeringConnections"] = (
-        capo_odb.types.odb_peering_connection_list.serialize_aws_json_1_0(
-            value["odb_peering_connections"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListOdbPeeringConnectionsOutput:
     out: ListOdbPeeringConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

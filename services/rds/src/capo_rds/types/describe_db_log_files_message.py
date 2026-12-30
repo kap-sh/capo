@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.filter_list
     import capo_rds.types.integer_optional
@@ -55,31 +53,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeDBLogFilesMessage:
-    out: DescribeDBLogFilesMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_filename_contains = el.find("FilenameContains")
-    if child_filename_contains is not None:
-        out["filename_contains"] = str(child_filename_contains.text or "")
-    child_file_last_written = el.find("FileLastWritten")
-    if child_file_last_written is not None:
-        out["file_last_written"] = int(child_file_last_written.text or "")
-    child_file_size = el.find("FileSize")
-    if child_file_size is not None:
-        out["file_size"] = int(child_file_size.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

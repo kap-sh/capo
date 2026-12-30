@@ -19,10 +19,3 @@ def serialize_json(value: CalculationConfiguration) -> dict:
     if "code_block" in value:
         out["CodeBlock"] = value["code_block"]
     return out
-
-
-def deserialize_json(data: dict) -> CalculationConfiguration:
-    out: CalculationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("CodeBlock") is not None:
-        out["code_block"] = data["CodeBlock"]
-    return out

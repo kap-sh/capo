@@ -14,17 +14,6 @@ class BaseKpiResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaseKpiResult) -> dict:
-    out: dict = {}
-    if "rows" in value:
-        import capo_pinpoint.types.list_of_result_row
-
-        out["Rows"] = capo_pinpoint.types.list_of_result_row.serialize_json(
-            value["rows"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BaseKpiResult:
     out: BaseKpiResult = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:

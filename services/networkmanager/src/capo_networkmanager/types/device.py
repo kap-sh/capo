@@ -57,57 +57,6 @@ class Device(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Device) -> dict:
-    out: dict = {}
-    if "device_id" in value:
-        out["DeviceId"] = value["device_id"]
-    if "device_arn" in value:
-        out["DeviceArn"] = value["device_arn"]
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "aws_location" in value:
-        import capo_networkmanager.types.aws_location
-
-        out["AWSLocation"] = capo_networkmanager.types.aws_location.serialize_json(
-            value["aws_location"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "vendor" in value:
-        out["Vendor"] = value["vendor"]
-    if "model" in value:
-        out["Model"] = value["model"]
-    if "serial_number" in value:
-        out["SerialNumber"] = value["serial_number"]
-    if "location" in value:
-        import capo_networkmanager.types.location
-
-        out["Location"] = capo_networkmanager.types.location.serialize_json(
-            value["location"]
-        )
-    if "site_id" in value:
-        out["SiteId"] = value["site_id"]
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "state" in value:
-        import capo_networkmanager.types.device_state
-
-        out["State"] = capo_networkmanager.types.device_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Device:
     out: Device = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:

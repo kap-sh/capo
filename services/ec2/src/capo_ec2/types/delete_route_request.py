@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.prefix_list_resource_id
@@ -55,27 +53,3 @@ def serialize_ec2_query(
                 str(value["destination_ipv6_cidr_block"]),
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> DeleteRouteRequest:
-    out: DeleteRouteRequest = {}  # type: ignore[typeddict-item]
-    child_destination_prefix_list_id = el.find("DestinationPrefixListId")
-    if child_destination_prefix_list_id is not None:
-        out["destination_prefix_list_id"] = str(
-            child_destination_prefix_list_id.text or ""
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_route_table_id = el.find("routeTableId")
-    if child_route_table_id is not None:
-        out["route_table_id"] = str(child_route_table_id.text or "")
-    child_destination_cidr_block = el.find("destinationCidrBlock")
-    if child_destination_cidr_block is not None:
-        out["destination_cidr_block"] = str(child_destination_cidr_block.text or "")
-    child_destination_ipv6_cidr_block = el.find("destinationIpv6CidrBlock")
-    if child_destination_ipv6_cidr_block is not None:
-        out["destination_ipv6_cidr_block"] = str(
-            child_destination_ipv6_cidr_block.text or ""
-        )
-    return out

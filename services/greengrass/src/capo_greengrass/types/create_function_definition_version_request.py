@@ -41,26 +41,3 @@ def serialize_json(value: CreateFunctionDefinitionVersionRequest) -> dict:
             value["functions"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateFunctionDefinitionVersionRequest:
-    out: CreateFunctionDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DefaultConfig") is not None:
-        import capo_greengrass.types.function_default_config
-
-        out["default_config"] = (
-            capo_greengrass.types.function_default_config.deserialize_json(
-                data["DefaultConfig"]
-            )
-        )
-    if data.get("FunctionDefinitionId") is not None:
-        out["function_definition_id"] = data["FunctionDefinitionId"]
-    else:
-        out["function_definition_id"] = ""
-    if data.get("Functions") is not None:
-        import capo_greengrass.types.__list_of_function
-
-        out["functions"] = capo_greengrass.types.__list_of_function.deserialize_json(
-            data["Functions"]
-        )
-    return out

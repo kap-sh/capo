@@ -40,16 +40,3 @@ def serialize_json(value: CreateRoutingControlRequest) -> dict:
     if "routing_control_name" in value:
         out["RoutingControlName"] = value["routing_control_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRoutingControlRequest:
-    out: CreateRoutingControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    if data.get("ControlPanelArn") is not None:
-        out["control_panel_arn"] = data["ControlPanelArn"]
-    if data.get("RoutingControlName") is not None:
-        out["routing_control_name"] = data["RoutingControlName"]
-    return out

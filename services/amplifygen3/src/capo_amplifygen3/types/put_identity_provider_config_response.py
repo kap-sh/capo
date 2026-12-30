@@ -16,18 +16,6 @@ class PutIdentityProviderConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutIdentityProviderConfigResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.identity_provider_status
-
-    out["Status"] = capo_amplifygen3.types.identity_provider_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutIdentityProviderConfigResponse:
     out: PutIdentityProviderConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

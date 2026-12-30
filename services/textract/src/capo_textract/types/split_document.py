@@ -17,19 +17,6 @@ class SplitDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SplitDocument) -> dict:
-    out: dict = {}
-    if "index" in value:
-        out["Index"] = value["index"]
-    if "pages" in value:
-        import capo_textract.types.page_list
-
-        out["Pages"] = capo_textract.types.page_list.serialize_aws_json_1_1(
-            value["pages"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SplitDocument:
     out: SplitDocument = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> SplitDocument:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SplitDocument) -> dict:
-    out: dict = {}
-    if "index" in value:
-        out["Index"] = value["index"]
-    if "pages" in value:
-        import capo_textract.types.page_list
-
-        out["Pages"] = capo_textract.types.page_list.serialize_cbor(value["pages"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> SplitDocument:
     out: SplitDocument = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:

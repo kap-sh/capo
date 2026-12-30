@@ -47,30 +47,3 @@ def serialize_json(value: StartImportFileTaskRequest) -> dict:
     if "s3bucket_for_report_data" in value:
         out["s3bucketForReportData"] = value["s3bucket_for_report_data"]
     return out
-
-
-def deserialize_json(data: dict) -> StartImportFileTaskRequest:
-    out: StartImportFileTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("S3Bucket") is not None:
-        out["s3_bucket"] = data["S3Bucket"]
-    else:
-        out["s3_bucket"] = ""
-    if data.get("s3key") is not None:
-        out["s3key"] = data["s3key"]
-    else:
-        out["s3key"] = ""
-    if data.get("dataSourceType") is not None:
-        out["data_source_type"] = data["dataSourceType"]
-    if data.get("groupId") is not None:
-        import capo_migrationhubstrategy.types.group_ids
-
-        out["group_id"] = capo_migrationhubstrategy.types.group_ids.deserialize_json(
-            data["groupId"]
-        )
-    if data.get("s3bucketForReportData") is not None:
-        out["s3bucket_for_report_data"] = data["s3bucketForReportData"]
-    return out

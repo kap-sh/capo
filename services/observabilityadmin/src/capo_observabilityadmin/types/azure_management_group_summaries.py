@@ -11,19 +11,6 @@ AzureManagementGroupSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureManagementGroupSummaries) -> list:
-    import capo_observabilityadmin.types.azure_management_group_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_observabilityadmin.types.azure_management_group_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AzureManagementGroupSummaries:
     import capo_observabilityadmin.types.azure_management_group_summary
 

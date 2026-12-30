@@ -20,14 +20,3 @@ def serialize_json(value: DeleteReplicationConfigurationTemplateRequest) -> dict
         "replication_configuration_template_id"
     ]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteReplicationConfigurationTemplateRequest:
-    out: DeleteReplicationConfigurationTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("replicationConfigurationTemplateID") is not None:
-        out["replication_configuration_template_id"] = data[
-            "replicationConfigurationTemplateID"
-        ]
-    else:
-        out["replication_configuration_template_id"] = ""
-    return out

@@ -24,16 +24,6 @@ class SupportedAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SupportedAssociation) -> dict:
-    out: dict = {}
-    out["ResourceType"] = value["resource_type"]
-    if "iso_country_code" in value:
-        out["IsoCountryCode"] = value["iso_country_code"]
-    out["AssociationBehavior"] = value["association_behavior"]
-    out["DisassociationBehavior"] = value["disassociation_behavior"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SupportedAssociation:
     out: SupportedAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

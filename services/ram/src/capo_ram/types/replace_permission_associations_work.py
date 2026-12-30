@@ -39,51 +39,6 @@ class ReplacePermissionAssociationsWork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplacePermissionAssociationsWork) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "from_permission_arn" in value:
-        out["fromPermissionArn"] = value["from_permission_arn"]
-    if "from_permission_version" in value:
-        out["fromPermissionVersion"] = value["from_permission_version"]
-    if "to_permission_arn" in value:
-        out["toPermissionArn"] = value["to_permission_arn"]
-    if "to_permission_version" in value:
-        out["toPermissionVersion"] = value["to_permission_version"]
-    if "permission_template_parameters" in value:
-        import capo_ram.types.permission_template_parameter_list
-
-        out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_template_parameter_list.serialize_json(
-                value["permission_template_parameters"]
-            )
-        )
-    if "status" in value:
-        import capo_ram.types.replace_permission_associations_work_status
-
-        out["status"] = (
-            capo_ram.types.replace_permission_associations_work_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "creation_time" in value:
-        import capo_ram.types.date_time
-
-        out["creationTime"] = capo_ram.types.date_time.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_ram.types.date_time
-
-        out["lastUpdatedTime"] = capo_ram.types.date_time.serialize_json(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReplacePermissionAssociationsWork:
     out: ReplacePermissionAssociationsWork = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -17,15 +17,6 @@ class CreateQuickConnectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuickConnectResponse) -> dict:
-    out: dict = {}
-    if "quick_connect_arn" in value:
-        out["QuickConnectARN"] = value["quick_connect_arn"]
-    if "quick_connect_id" in value:
-        out["QuickConnectId"] = value["quick_connect_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateQuickConnectResponse:
     out: CreateQuickConnectResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuickConnectARN") is not None:

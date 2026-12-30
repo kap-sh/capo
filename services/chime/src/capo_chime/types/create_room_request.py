@@ -30,21 +30,6 @@ def serialize_json(value: CreateRoomRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRoomRequest:
-    out: CreateRoomRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out
-
-
 def redact_sensitive(value: CreateRoomRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

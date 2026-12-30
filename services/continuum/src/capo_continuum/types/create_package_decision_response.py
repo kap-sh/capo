@@ -28,31 +28,6 @@ class CreatePackageDecisionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageDecisionResponse) -> dict:
-    out: dict = {}
-    out["decisionId"] = value["decision_id"]
-    out["canonicalPurl"] = value["canonical_purl"]
-    import capo_continuum.types.package_action
-
-    out["evaluatedAction"] = capo_continuum.types.package_action.serialize_json(
-        value["evaluated_action"]
-    )
-    import capo_continuum.types.package_action
-
-    out["enforcementAction"] = capo_continuum.types.package_action.serialize_json(
-        value["enforcement_action"]
-    )
-    import capo_continuum.types.enforcement_mode
-
-    out["enforcementMode"] = capo_continuum.types.enforcement_mode.serialize_json(
-        value["enforcement_mode"]
-    )
-    import capo_continuum.types.decision_reason
-
-    out["reason"] = capo_continuum.types.decision_reason.serialize_json(value["reason"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePackageDecisionResponse:
     out: CreatePackageDecisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("decisionId") is not None:

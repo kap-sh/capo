@@ -11,8 +11,3 @@ class GetMpaConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetMpaConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMpaConfigurationRequest:
-    out: GetMpaConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -47,35 +47,6 @@ def serialize_aws_json_1_1(value: CreateRecommenderRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateRecommenderRequest:
-    out: CreateRecommenderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("datasetGroupArn") is not None:
-        out["dataset_group_arn"] = data["datasetGroupArn"]
-    else:
-        out["dataset_group_arn"] = ""
-    if data.get("recipeArn") is not None:
-        out["recipe_arn"] = data["recipeArn"]
-    else:
-        out["recipe_arn"] = ""
-    if data.get("recommenderConfig") is not None:
-        import capo_personalize.types.recommender_config
-
-        out["recommender_config"] = (
-            capo_personalize.types.recommender_config.deserialize_aws_json_1_1(
-                data["recommenderConfig"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateRecommenderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

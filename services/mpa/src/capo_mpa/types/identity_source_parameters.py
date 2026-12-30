@@ -25,16 +25,3 @@ def serialize_json(value: IdentitySourceParameters) -> dict:
             value["iam_identity_center"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> IdentitySourceParameters:
-    out: IdentitySourceParameters = {}  # type: ignore[typeddict-item]
-    if data.get("IamIdentityCenter") is not None:
-        import capo_mpa.types.iam_identity_center
-
-        out["iam_identity_center"] = (
-            capo_mpa.types.iam_identity_center.deserialize_json(
-                data["IamIdentityCenter"]
-            )
-        )
-    return out

@@ -22,18 +22,3 @@ class CancelTrainedModelRequest(TypedDict, closed=True):
 def serialize_json(value: CancelTrainedModelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> CancelTrainedModelRequest:
-    out: CancelTrainedModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("trainedModelArn") is not None:
-        out["trained_model_arn"] = data["trainedModelArn"]
-    else:
-        out["trained_model_arn"] = ""
-    if data.get("versionIdentifier") is not None:
-        out["version_identifier"] = data["versionIdentifier"]
-    return out

@@ -20,21 +20,6 @@ class CreateSinkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSinkOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "tags" in value:
-        import capo_oam.types.tag_map_output
-
-        out["Tags"] = capo_oam.types.tag_map_output.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSinkOutput:
     out: CreateSinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

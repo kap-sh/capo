@@ -41,45 +41,6 @@ class RepositoryDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryDescription) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "administrator_account" in value:
-        out["administratorAccount"] = value["administrator_account"]
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "domain_owner" in value:
-        out["domainOwner"] = value["domain_owner"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "upstreams" in value:
-        import capo_codeartifact.types.upstream_repository_info_list
-
-        out["upstreams"] = (
-            capo_codeartifact.types.upstream_repository_info_list.serialize_json(
-                value["upstreams"]
-            )
-        )
-    if "external_connections" in value:
-        import capo_codeartifact.types.repository_external_connection_info_list
-
-        out["externalConnections"] = (
-            capo_codeartifact.types.repository_external_connection_info_list.serialize_json(
-                value["external_connections"]
-            )
-        )
-    if "created_time" in value:
-        import capo_codeartifact.types.timestamp
-
-        out["createdTime"] = capo_codeartifact.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RepositoryDescription:
     out: RepositoryDescription = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

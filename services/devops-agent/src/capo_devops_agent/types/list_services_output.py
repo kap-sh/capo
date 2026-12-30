@@ -16,18 +16,6 @@ class ListServicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServicesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_devops_agent.types.registered_services_list
-
-    out["services"] = capo_devops_agent.types.registered_services_list.serialize_json(
-        value["services"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListServicesOutput:
     out: ListServicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -36,28 +36,3 @@ def serialize_aws_json_1_1(
     if "overwrite" in value:
         out["Overwrite"] = value["overwrite"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> RegisterDefaultHostManagementConfigurationRequest:
-    out: RegisterDefaultHostManagementConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PermissionModel") is not None:
-        import capo_ssm.types.dhmc_permission_model
-
-        out["permission_model"] = (
-            capo_ssm.types.dhmc_permission_model.deserialize_aws_json_1_1(
-                data["PermissionModel"]
-            )
-        )
-    else:
-        import typing
-
-        out["permission_model"] = typing.cast(
-            "capo_ssm.types.dhmc_permission_model.DHMCPermissionModel", ""
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Overwrite") is not None:
-        out["overwrite"] = data["Overwrite"]
-    return out

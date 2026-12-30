@@ -21,35 +21,6 @@ class NetworkGeoLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkGeoLocation) -> dict:
-    out: dict = {}
-    if "city" in value:
-        out["city"] = value["city"]
-    if "country" in value:
-        out["country"] = value["country"]
-    if "latitude" in value:
-        out["lat"] = (
-            "NaN"
-            if value["latitude"] != value["latitude"]
-            else "Infinity"
-            if value["latitude"] == float("inf")
-            else "-Infinity"
-            if value["latitude"] == float("-inf")
-            else value["latitude"]
-        )
-    if "longitude" in value:
-        out["lon"] = (
-            "NaN"
-            if value["longitude"] != value["longitude"]
-            else "Infinity"
-            if value["longitude"] == float("inf")
-            else "-Infinity"
-            if value["longitude"] == float("-inf")
-            else value["longitude"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkGeoLocation:
     out: NetworkGeoLocation = {}  # type: ignore[typeddict-item]
     if data.get("city") is not None:

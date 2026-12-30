@@ -39,20 +39,3 @@ def serialize_json(value: DescribeReplicationConfigurationTemplatesRequest) -> d
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeReplicationConfigurationTemplatesRequest:
-    out: DescribeReplicationConfigurationTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("replicationConfigurationTemplateIDs") is not None:
-        import capo_drs.types.replication_configuration_template_i_ds
-
-        out["replication_configuration_template_i_ds"] = (
-            capo_drs.types.replication_configuration_template_i_ds.deserialize_json(
-                data["replicationConfigurationTemplateIDs"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -17,15 +17,6 @@ class DisassociateResourceSharePermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateResourceSharePermissionResponse) -> dict:
-    out: dict = {}
-    if "return_value" in value:
-        out["returnValue"] = value["return_value"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateResourceSharePermissionResponse:
     out: DisassociateResourceSharePermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("returnValue") is not None:

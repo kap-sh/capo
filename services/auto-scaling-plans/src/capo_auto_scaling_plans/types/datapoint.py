@@ -17,29 +17,6 @@ class Datapoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Datapoint) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_auto_scaling_plans.types.timestamp_type
-
-        out["Timestamp"] = (
-            capo_auto_scaling_plans.types.timestamp_type.serialize_aws_json_1_1(
-                value["timestamp"]
-            )
-        )
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Datapoint:
     out: Datapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

@@ -34,18 +34,3 @@ def serialize_json(value: OfferNameFilter) -> dict:
     if "wild_card_value" in value:
         out["WildCardValue"] = value["wild_card_value"]
     return out
-
-
-def deserialize_json(data: dict) -> OfferNameFilter:
-    out: OfferNameFilter = {}  # type: ignore[typeddict-item]
-    if data.get("ValueList") is not None:
-        import capo_marketplace_catalog.types.offer_name_filter_value_list
-
-        out["value_list"] = (
-            capo_marketplace_catalog.types.offer_name_filter_value_list.deserialize_json(
-                data["ValueList"]
-            )
-        )
-    if data.get("WildCardValue") is not None:
-        out["wild_card_value"] = data["WildCardValue"]
-    return out

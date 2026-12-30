@@ -23,14 +23,3 @@ def serialize_json(value: BatchGetMemberEc2DeepInspectionStatusRequest) -> dict:
             value["account_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetMemberEc2DeepInspectionStatusRequest:
-    out: BatchGetMemberEc2DeepInspectionStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_inspector2.types.account_id_set
-
-        out["account_ids"] = capo_inspector2.types.account_id_set.deserialize_json(
-            data["accountIds"]
-        )
-    return out

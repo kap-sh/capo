@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,21 +36,3 @@ def serialize_json(value: AgentInvocationConfig) -> dict:
         }
     else:
         raise SerializationError("AgentInvocationConfig: no variant present")
-
-
-def deserialize_json(data: dict) -> AgentInvocationConfig:
-    if data.get("agentCoreRuntime") is not None:
-        import capo_bedrock_agentcore.types.agent_core_runtime_invocation
-
-        return {
-            "agentCoreRuntime": capo_bedrock_agentcore.types.agent_core_runtime_invocation.deserialize_json(
-                data["agentCoreRuntime"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("AgentInvocationConfig: no recognized variant key")

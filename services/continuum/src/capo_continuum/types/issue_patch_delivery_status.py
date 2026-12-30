@@ -12,9 +12,5 @@ IssuePatchDeliveryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssuePatchDeliveryStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IssuePatchDeliveryStatus:
     return cast(IssuePatchDeliveryStatus, data)

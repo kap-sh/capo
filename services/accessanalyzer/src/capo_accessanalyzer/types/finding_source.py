@@ -19,18 +19,6 @@ class FindingSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingSource) -> dict:
-    out: dict = {}
-    out["type"] = value["type"]
-    if "detail" in value:
-        import capo_accessanalyzer.types.finding_source_detail
-
-        out["detail"] = capo_accessanalyzer.types.finding_source_detail.serialize_json(
-            value["detail"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingSource:
     out: FindingSource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

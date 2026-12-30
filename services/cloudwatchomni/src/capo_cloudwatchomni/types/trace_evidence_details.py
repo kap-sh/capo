@@ -18,21 +18,6 @@ class TraceEvidenceDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceEvidenceDetails) -> dict:
-    out: dict = {}
-    if "error_count" in value:
-        out["errorCount"] = value["error_count"]
-    if "alarmed_tools" in value:
-        import capo_cloudwatchomni.types.tool_name_list
-
-        out["alarmedTools"] = capo_cloudwatchomni.types.tool_name_list.serialize_cbor(
-            value["alarmed_tools"]
-        )
-    if "alarmed_tools_omitted" in value:
-        out["alarmedToolsOmitted"] = value["alarmed_tools_omitted"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TraceEvidenceDetails:
     out: TraceEvidenceDetails = {}  # type: ignore[typeddict-item]
     if data.get("errorCount") is not None:

@@ -34,40 +34,6 @@ class AutomatedReasoningPolicyVariableReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyVariableReport) -> dict:
-    out: dict = {}
-    out["policyVariable"] = value["policy_variable"]
-    if "grounding_statements" in value:
-        import capo_bedrock.types.automated_reasoning_policy_statement_reference_list
-
-        out["groundingStatements"] = (
-            capo_bedrock.types.automated_reasoning_policy_statement_reference_list.serialize_json(
-                value["grounding_statements"]
-            )
-        )
-    if "grounding_justifications" in value:
-        import capo_bedrock.types.automated_reasoning_policy_justification_list
-
-        out["groundingJustifications"] = (
-            capo_bedrock.types.automated_reasoning_policy_justification_list.serialize_json(
-                value["grounding_justifications"]
-            )
-        )
-    if "accuracy_score" in value:
-        out["accuracyScore"] = (
-            "NaN"
-            if value["accuracy_score"] != value["accuracy_score"]
-            else "Infinity"
-            if value["accuracy_score"] == float("inf")
-            else "-Infinity"
-            if value["accuracy_score"] == float("-inf")
-            else value["accuracy_score"]
-        )
-    if "accuracy_justification" in value:
-        out["accuracyJustification"] = value["accuracy_justification"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyVariableReport:
     out: AutomatedReasoningPolicyVariableReport = {}  # type: ignore[typeddict-item]
     if data.get("policyVariable") is not None:

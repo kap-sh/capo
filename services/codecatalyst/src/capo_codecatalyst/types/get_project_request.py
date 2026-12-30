@@ -19,16 +19,3 @@ class GetProjectRequest(TypedDict, closed=True):
 def serialize_json(value: GetProjectRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProjectRequest:
-    out: GetProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spaceName") is not None:
-        out["space_name"] = data["spaceName"]
-    else:
-        out["space_name"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

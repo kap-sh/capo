@@ -22,23 +22,6 @@ class ThreatDetectedByName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatDetectedByName) -> dict:
-    out: dict = {}
-    if "item_count" in value:
-        out["itemCount"] = value["item_count"]
-    if "unique_threat_name_count" in value:
-        out["uniqueThreatNameCount"] = value["unique_threat_name_count"]
-    if "shortened" in value:
-        out["shortened"] = value["shortened"]
-    if "threat_names" in value:
-        import capo_guardduty.types.scan_threat_names
-
-        out["threatNames"] = capo_guardduty.types.scan_threat_names.serialize_json(
-            value["threat_names"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ThreatDetectedByName:
     out: ThreatDetectedByName = {}  # type: ignore[typeddict-item]
     if data.get("itemCount") is not None:

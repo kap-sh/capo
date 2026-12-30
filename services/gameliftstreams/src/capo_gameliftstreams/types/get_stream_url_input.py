@@ -19,16 +19,3 @@ class GetStreamUrlInput(TypedDict, closed=True):
 def serialize_json(value: GetStreamUrlInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetStreamUrlInput:
-    out: GetStreamUrlInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("StreamUrlIdentifier") is not None:
-        out["stream_url_identifier"] = data["StreamUrlIdentifier"]
-    else:
-        out["stream_url_identifier"] = ""
-    return out

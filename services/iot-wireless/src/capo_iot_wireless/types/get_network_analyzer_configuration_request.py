@@ -16,12 +16,3 @@ class GetNetworkAnalyzerConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetNetworkAnalyzerConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetNetworkAnalyzerConfigurationRequest:
-    out: GetNetworkAnalyzerConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationName") is not None:
-        out["configuration_name"] = data["ConfigurationName"]
-    else:
-        out["configuration_name"] = ""
-    return out

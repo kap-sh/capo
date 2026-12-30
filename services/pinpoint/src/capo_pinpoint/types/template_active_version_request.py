@@ -19,10 +19,3 @@ def serialize_json(value: TemplateActiveVersionRequest) -> dict:
     if "version" in value:
         out["Version"] = value["version"]
     return out
-
-
-def deserialize_json(data: dict) -> TemplateActiveVersionRequest:
-    out: TemplateActiveVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    return out

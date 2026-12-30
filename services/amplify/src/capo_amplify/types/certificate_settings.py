@@ -27,20 +27,3 @@ def serialize_json(value: CertificateSettings) -> dict:
     if "custom_certificate_arn" in value:
         out["customCertificateArn"] = value["custom_certificate_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> CertificateSettings:
-    out: CertificateSettings = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_amplify.types.certificate_type
-
-        out["type"] = capo_amplify.types.certificate_type.deserialize_json(data["type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_amplify.types.certificate_type.CertificateType", ""
-        )
-    if data.get("customCertificateArn") is not None:
-        out["custom_certificate_arn"] = data["customCertificateArn"]
-    return out

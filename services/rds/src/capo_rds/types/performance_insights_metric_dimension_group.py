@@ -22,24 +22,6 @@ class PerformanceInsightsMetricDimensionGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PerformanceInsightsMetricDimensionGroup,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dimensions" in value:
-        import capo_rds.types.string_list
-
-        capo_rds.types.string_list.serialize_query(
-            value["dimensions"], pairs, f"{key_prefix}Dimensions"
-        )
-    if "group" in value:
-        pairs.append((f"{key_prefix}Group", str(value["group"])))
-    if "limit" in value:
-        pairs.append((f"{key_prefix}Limit", str(value["limit"])))
-
-
 def deserialize_query(el: Element) -> PerformanceInsightsMetricDimensionGroup:
     out: PerformanceInsightsMetricDimensionGroup = {}  # type: ignore[typeddict-item]
     child_dimensions = el.find("Dimensions")

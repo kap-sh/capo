@@ -19,21 +19,6 @@ class Asset(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Asset) -> dict:
-    out: dict = {}
-    if "asset_arn" in value:
-        out["AssetArn"] = value["asset_arn"]
-    if "latest_asset_discovery_time" in value:
-        import capo_license_manager.types.date_time
-
-        out["LatestAssetDiscoveryTime"] = (
-            capo_license_manager.types.date_time.serialize_aws_json_1_1(
-                value["latest_asset_discovery_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Asset:
     out: Asset = {}  # type: ignore[typeddict-item]
     if data.get("AssetArn") is not None:

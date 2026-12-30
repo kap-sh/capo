@@ -17,18 +17,6 @@ class ListControlResourcesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListControlResourcesOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.discovered_resource_list
-
-    out["resources"] = capo_assurance.types.discovered_resource_list.serialize_cbor(
-        value["resources"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListControlResourcesOutput:
     out: ListControlResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:

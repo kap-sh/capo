@@ -19,21 +19,6 @@ class ListResourceTenantsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceTenantsResponse) -> dict:
-    out: dict = {}
-    if "resource_tenants" in value:
-        import capo_sesv2.types.resource_tenant_metadata_list
-
-        out["ResourceTenants"] = (
-            capo_sesv2.types.resource_tenant_metadata_list.serialize_json(
-                value["resource_tenants"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourceTenantsResponse:
     out: ListResourceTenantsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceTenants") is not None:

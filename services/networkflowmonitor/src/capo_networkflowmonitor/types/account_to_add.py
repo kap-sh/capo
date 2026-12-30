@@ -22,20 +22,6 @@ class AccountToAdd(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountToAdd) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["region"] = value["region"]
-    import capo_networkflowmonitor.types.org_membership_status
-
-    out["membership"] = (
-        capo_networkflowmonitor.types.org_membership_status.serialize_json(
-            value["membership"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountToAdd:
     out: AccountToAdd = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

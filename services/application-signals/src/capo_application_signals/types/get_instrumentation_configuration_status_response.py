@@ -30,41 +30,6 @@ class GetInstrumentationConfigurationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInstrumentationConfigurationStatusResponse) -> dict:
-    out: dict = {}
-    out["Service"] = value["service"]
-    out["Environment"] = value["environment"]
-    import capo_application_signals.types.dynamic_instrumentation_signal_type
-
-    out["SignalType"] = (
-        capo_application_signals.types.dynamic_instrumentation_signal_type.serialize_json(
-            value["signal_type"]
-        )
-    )
-    import capo_application_signals.types.location
-
-    out["Location"] = capo_application_signals.types.location.serialize_json(
-        value["location"]
-    )
-    import capo_application_signals.types.instrumentation_configuration_status
-
-    out["Status"] = (
-        capo_application_signals.types.instrumentation_configuration_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_application_signals.types.instrumentation_status_event_list
-
-    out["Events"] = (
-        capo_application_signals.types.instrumentation_status_event_list.serialize_json(
-            value["events"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetInstrumentationConfigurationStatusResponse:
     out: GetInstrumentationConfigurationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

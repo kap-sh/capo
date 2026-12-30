@@ -27,23 +27,6 @@ def serialize_json(value: ByteContentDoc) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ByteContentDoc:
-    out: ByteContentDoc = {}  # type: ignore[typeddict-item]
-    if data.get("mimeType") is not None:
-        out["mime_type"] = data["mimeType"]
-    else:
-        out["mime_type"] = ""
-    if data.get("data") is not None:
-        import capo_bedrock_agent.types.byte_content_blob
-
-        out["data"] = capo_bedrock_agent.types.byte_content_blob.deserialize_json(
-            data["data"]
-        )
-    else:
-        out["data"] = b""
-    return out
-
-
 def redact_sensitive(value: ByteContentDoc) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:

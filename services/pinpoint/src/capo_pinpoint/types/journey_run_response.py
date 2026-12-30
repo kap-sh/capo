@@ -21,23 +21,6 @@ class JourneyRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyRunResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        out["CreationTime"] = value["creation_time"]
-    if "last_update_time" in value:
-        out["LastUpdateTime"] = value["last_update_time"]
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "status" in value:
-        import capo_pinpoint.types.journey_run_status
-
-        out["Status"] = capo_pinpoint.types.journey_run_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JourneyRunResponse:
     out: JourneyRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

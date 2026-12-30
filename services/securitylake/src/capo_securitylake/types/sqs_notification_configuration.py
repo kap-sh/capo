@@ -11,8 +11,3 @@ class SqsNotificationConfiguration(TypedDict, closed=True):
 def serialize_json(value: SqsNotificationConfiguration) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> SqsNotificationConfiguration:
-    out: SqsNotificationConfiguration = {}  # type: ignore[typeddict-item]
-    return out

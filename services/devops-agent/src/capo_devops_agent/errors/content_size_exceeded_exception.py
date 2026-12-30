@@ -11,12 +11,6 @@ class ContentSizeExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentSizeExceededException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContentSizeExceededException_:
     out: ContentSizeExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

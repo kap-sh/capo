@@ -21,21 +21,6 @@ class ListUserAccessLoggingSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUserAccessLoggingSettingsResponse) -> dict:
-    out: dict = {}
-    if "user_access_logging_settings" in value:
-        import capo_workspaces_web.types.user_access_logging_settings_list
-
-        out["userAccessLoggingSettings"] = (
-            capo_workspaces_web.types.user_access_logging_settings_list.serialize_json(
-                value["user_access_logging_settings"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListUserAccessLoggingSettingsResponse:
     out: ListUserAccessLoggingSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userAccessLoggingSettings") is not None:

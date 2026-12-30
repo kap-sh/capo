@@ -34,41 +34,6 @@ class InvestigationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationDetail) -> dict:
-    out: dict = {}
-    if "investigation_id" in value:
-        out["InvestigationId"] = value["investigation_id"]
-    if "severity" in value:
-        import capo_detective.types.severity
-
-        out["Severity"] = capo_detective.types.severity.serialize_json(
-            value["severity"]
-        )
-    if "status" in value:
-        import capo_detective.types.status
-
-        out["Status"] = capo_detective.types.status.serialize_json(value["status"])
-    if "state" in value:
-        import capo_detective.types.state
-
-        out["State"] = capo_detective.types.state.serialize_json(value["state"])
-    if "created_time" in value:
-        import capo_detective.types.timestamp
-
-        out["CreatedTime"] = capo_detective.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "entity_arn" in value:
-        out["EntityArn"] = value["entity_arn"]
-    if "entity_type" in value:
-        import capo_detective.types.entity_type
-
-        out["EntityType"] = capo_detective.types.entity_type.serialize_json(
-            value["entity_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationDetail:
     out: InvestigationDetail = {}  # type: ignore[typeddict-item]
     if data.get("InvestigationId") is not None:

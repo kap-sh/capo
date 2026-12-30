@@ -39,20 +39,3 @@ def serialize_json(value: ListStreamsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListStreamsInput:
-    out: ListStreamsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("StreamNameCondition") is not None:
-        import capo_kinesis_video.types.stream_name_condition
-
-        out["stream_name_condition"] = (
-            capo_kinesis_video.types.stream_name_condition.deserialize_json(
-                data["StreamNameCondition"]
-            )
-        )
-    return out

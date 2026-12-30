@@ -43,30 +43,3 @@ def serialize_aws_json_1_1(value: UpdateShardCountInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateShardCountInput:
-    out: UpdateShardCountInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("TargetShardCount") is not None:
-        out["target_shard_count"] = data["TargetShardCount"]
-    else:
-        out["target_shard_count"] = 0
-    if data.get("ScalingType") is not None:
-        import capo_kinesis.types.scaling_type
-
-        out["scaling_type"] = capo_kinesis.types.scaling_type.deserialize_aws_json_1_1(
-            data["ScalingType"]
-        )
-    else:
-        import typing
-
-        out["scaling_type"] = typing.cast(
-            "capo_kinesis.types.scaling_type.ScalingType", ""
-        )
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

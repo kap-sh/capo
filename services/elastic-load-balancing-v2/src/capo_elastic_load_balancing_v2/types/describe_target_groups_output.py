@@ -21,20 +21,6 @@ class DescribeTargetGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeTargetGroupsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "target_groups" in value:
-        import capo_elastic_load_balancing_v2.types.target_groups
-
-        capo_elastic_load_balancing_v2.types.target_groups.serialize_query(
-            value["target_groups"], pairs, f"{key_prefix}TargetGroups"
-        )
-    if "next_marker" in value:
-        pairs.append((f"{key_prefix}NextMarker", str(value["next_marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeTargetGroupsOutput:
     out: DescribeTargetGroupsOutput = {}  # type: ignore[typeddict-item]
     child_target_groups = el.find("TargetGroups")

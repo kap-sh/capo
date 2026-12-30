@@ -11,15 +11,6 @@ class CategoryWithFindingNum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryWithFindingNum) -> dict:
-    out: dict = {}
-    if "category_name" in value:
-        out["categoryName"] = value["category_name"]
-    if "finding_number" in value:
-        out["findingNumber"] = value["finding_number"]
-    return out
-
-
 def deserialize_json(data: dict) -> CategoryWithFindingNum:
     out: CategoryWithFindingNum = {}  # type: ignore[typeddict-item]
     if data.get("categoryName") is not None:

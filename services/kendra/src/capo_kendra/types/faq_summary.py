@@ -31,41 +31,6 @@ class FaqSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FaqSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_kendra.types.faq_status
-
-        out["Status"] = capo_kendra.types.faq_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["CreatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["UpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "file_format" in value:
-        import capo_kendra.types.faq_file_format
-
-        out["FileFormat"] = capo_kendra.types.faq_file_format.serialize_aws_json_1_1(
-            value["file_format"]
-        )
-    if "language_code" in value:
-        out["LanguageCode"] = value["language_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FaqSummary:
     out: FaqSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

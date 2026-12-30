@@ -11,15 +11,6 @@ ScheduleActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleActionList) -> list:
-    import capo_elementalinference.types.schedule_action
-
-    out: list = []
-    for item in value:
-        out.append(capo_elementalinference.types.schedule_action.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ScheduleActionList:
     import capo_elementalinference.types.schedule_action
 

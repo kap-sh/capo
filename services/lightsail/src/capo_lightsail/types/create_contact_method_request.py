@@ -35,32 +35,3 @@ def serialize_aws_json_1_1(value: CreateContactMethodRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateContactMethodRequest:
-    out: CreateContactMethodRequest = {}  # type: ignore[typeddict-item]
-    if data.get("protocol") is not None:
-        import capo_lightsail.types.contact_protocol
-
-        out["protocol"] = (
-            capo_lightsail.types.contact_protocol.deserialize_aws_json_1_1(
-                data["protocol"]
-            )
-        )
-    else:
-        import typing
-
-        out["protocol"] = typing.cast(
-            "capo_lightsail.types.contact_protocol.ContactProtocol", ""
-        )
-    if data.get("contactEndpoint") is not None:
-        out["contact_endpoint"] = data["contactEndpoint"]
-    else:
-        out["contact_endpoint"] = ""
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

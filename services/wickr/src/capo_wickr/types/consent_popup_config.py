@@ -30,18 +30,3 @@ def serialize_json(value: ConsentPopupConfig) -> dict:
     if "close_button_label" in value:
         out["closeButtonLabel"] = value["close_button_label"]
     return out
-
-
-def deserialize_json(data: dict) -> ConsentPopupConfig:
-    out: ConsentPopupConfig = {}  # type: ignore[typeddict-item]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("header") is not None:
-        out["header"] = data["header"]
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    if data.get("closeButtonLabel") is not None:
-        out["close_button_label"] = data["closeButtonLabel"]
-    return out

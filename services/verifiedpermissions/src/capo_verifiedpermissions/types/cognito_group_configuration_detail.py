@@ -16,13 +16,6 @@ class CognitoGroupConfigurationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CognitoGroupConfigurationDetail) -> dict:
-    out: dict = {}
-    if "group_entity_type" in value:
-        out["groupEntityType"] = value["group_entity_type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CognitoGroupConfigurationDetail:
     out: CognitoGroupConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("groupEntityType") is not None:

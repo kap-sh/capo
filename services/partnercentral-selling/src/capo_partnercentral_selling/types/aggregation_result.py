@@ -19,26 +19,6 @@ class AggregationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AggregationResult) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.aggregatable_field_list
-
-    out["GroupBy"] = (
-        capo_partnercentral_selling.types.aggregatable_field_list.serialize_aws_json_1_0(
-            value["group_by"]
-        )
-    )
-    import capo_partnercentral_selling.types.bucket_list
-
-    out["Buckets"] = (
-        capo_partnercentral_selling.types.bucket_list.serialize_aws_json_1_0(
-            value["buckets"]
-        )
-    )
-    out["OtherCount"] = value["other_count"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AggregationResult:
     out: AggregationResult = {}  # type: ignore[typeddict-item]
     if data.get("GroupBy") is not None:

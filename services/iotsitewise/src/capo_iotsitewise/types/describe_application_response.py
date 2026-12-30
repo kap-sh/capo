@@ -42,34 +42,6 @@ class DescribeApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeApplicationResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["dnsSubdomain"] = value["dns_subdomain"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["id"] = value["id"]
-    out["idcApplicationArn"] = value["idc_application_arn"]
-    out["name"] = value["name"]
-    import capo_iotsitewise.types.application_status
-
-    out["status"] = capo_iotsitewise.types.application_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["updatedAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    out["workspaceName"] = value["workspace_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeApplicationResponse:
     out: DescribeApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

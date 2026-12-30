@@ -24,27 +24,6 @@ class AgentCollaboratorOutputPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCollaboratorOutputPayload) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.payload_type
-
-        out["type"] = capo_bedrock_agent_runtime.types.payload_type.serialize_json(
-            value["type"]
-        )
-    if "text" in value:
-        out["text"] = value["text"]
-    if "return_control_payload" in value:
-        import capo_bedrock_agent_runtime.types.return_control_payload
-
-        out["returnControlPayload"] = (
-            capo_bedrock_agent_runtime.types.return_control_payload.serialize_json(
-                value["return_control_payload"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentCollaboratorOutputPayload:
     out: AgentCollaboratorOutputPayload = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

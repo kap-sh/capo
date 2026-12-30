@@ -21,27 +21,6 @@ class BatchGetAggregateResourceConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAggregateResourceConfigResponse) -> dict:
-    out: dict = {}
-    if "base_configuration_items" in value:
-        import capo_config_service.types.base_configuration_items
-
-        out["BaseConfigurationItems"] = (
-            capo_config_service.types.base_configuration_items.serialize_aws_json_1_1(
-                value["base_configuration_items"]
-            )
-        )
-    if "unprocessed_resource_identifiers" in value:
-        import capo_config_service.types.unprocessed_resource_identifier_list
-
-        out["UnprocessedResourceIdentifiers"] = (
-            capo_config_service.types.unprocessed_resource_identifier_list.serialize_aws_json_1_1(
-                value["unprocessed_resource_identifiers"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetAggregateResourceConfigResponse:
     out: BatchGetAggregateResourceConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("BaseConfigurationItems") is not None:

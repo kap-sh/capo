@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cloudwatchomni#CaseExecutionStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """The outcome of running a case or turn against the target, before scoring."""
 CaseExecutionStatus: TypeAlias = Literal[
@@ -14,7 +14,3 @@ CaseExecutionStatus: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CaseExecutionStatus) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> CaseExecutionStatus:
-    return cast(CaseExecutionStatus, data)

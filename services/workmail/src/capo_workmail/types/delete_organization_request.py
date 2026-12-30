@@ -41,24 +41,3 @@ def serialize_aws_json_1_1(value: DeleteOrganizationRequest) -> dict:
             "delete_identity_center_application"
         ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteOrganizationRequest:
-    out: DeleteOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("DeleteDirectory") is not None:
-        out["delete_directory"] = data["DeleteDirectory"]
-    else:
-        out["delete_directory"] = False
-    if data.get("ForceDelete") is not None:
-        out["force_delete"] = data["ForceDelete"]
-    if data.get("DeleteIdentityCenterApplication") is not None:
-        out["delete_identity_center_application"] = data[
-            "DeleteIdentityCenterApplication"
-        ]
-    return out

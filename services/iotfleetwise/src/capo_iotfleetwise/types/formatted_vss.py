@@ -4,7 +4,7 @@ from typing import TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_iotfleetwise.errors import DeserializationError, SerializationError
+from capo_iotfleetwise.errors import SerializationError
 from capo_iotfleetwise.types._unknown import UnknownUnionMember
 
 
@@ -25,15 +25,3 @@ def serialize_aws_json_1_0(value: FormattedVss) -> dict:
         return {"vssJson": value["vssJson"]}
     else:
         raise SerializationError("FormattedVss: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> FormattedVss:
-    if data.get("vssJson") is not None:
-        return {"vssJson": data["vssJson"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("FormattedVss: no recognized variant key")

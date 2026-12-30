@@ -40,44 +40,6 @@ class CustomerAccountBulkJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerAccountBulkJobSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    import capo_partnercentral_selling.types.bulk_job_status
-
-    out["Status"] = (
-        capo_partnercentral_selling.types.bulk_job_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "file_name" in value:
-        out["FileName"] = value["file_name"]
-    out["TotalRecords"] = value["total_records"]
-    out["ProcessedRecords"] = value["processed_records"]
-    out["SuccessCount"] = value["success_count"]
-    out["FailureCount"] = value["failure_count"]
-    out["DeletedCount"] = value.get("deleted_count", 0)
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    import capo_partnercentral_selling.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    if "completed_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["CompletedAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["completed_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CustomerAccountBulkJobSummary:
     out: CustomerAccountBulkJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.auto_accept_shared_attachments_value
     import capo_ec2.types.default_route_table_association_value
@@ -118,83 +116,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}TransitGatewayCidrBlocks",
         )
-
-
-def deserialize_ec2_query(el: Element) -> TransitGatewayRequestOptions:
-    out: TransitGatewayRequestOptions = {}  # type: ignore[typeddict-item]
-    child_amazon_side_asn = el.find("AmazonSideAsn")
-    if child_amazon_side_asn is not None:
-        out["amazon_side_asn"] = int(child_amazon_side_asn.text or "")
-    child_auto_accept_shared_attachments = el.find("AutoAcceptSharedAttachments")
-    if child_auto_accept_shared_attachments is not None:
-        import capo_ec2.types.auto_accept_shared_attachments_value
-
-        out["auto_accept_shared_attachments"] = (
-            capo_ec2.types.auto_accept_shared_attachments_value.deserialize_ec2_query(
-                child_auto_accept_shared_attachments
-            )
-        )
-    child_default_route_table_association = el.find("DefaultRouteTableAssociation")
-    if child_default_route_table_association is not None:
-        import capo_ec2.types.default_route_table_association_value
-
-        out["default_route_table_association"] = (
-            capo_ec2.types.default_route_table_association_value.deserialize_ec2_query(
-                child_default_route_table_association
-            )
-        )
-    child_default_route_table_propagation = el.find("DefaultRouteTablePropagation")
-    if child_default_route_table_propagation is not None:
-        import capo_ec2.types.default_route_table_propagation_value
-
-        out["default_route_table_propagation"] = (
-            capo_ec2.types.default_route_table_propagation_value.deserialize_ec2_query(
-                child_default_route_table_propagation
-            )
-        )
-    child_vpn_ecmp_support = el.find("VpnEcmpSupport")
-    if child_vpn_ecmp_support is not None:
-        import capo_ec2.types.vpn_ecmp_support_value
-
-        out["vpn_ecmp_support"] = (
-            capo_ec2.types.vpn_ecmp_support_value.deserialize_ec2_query(
-                child_vpn_ecmp_support
-            )
-        )
-    child_dns_support = el.find("DnsSupport")
-    if child_dns_support is not None:
-        import capo_ec2.types.dns_support_value
-
-        out["dns_support"] = capo_ec2.types.dns_support_value.deserialize_ec2_query(
-            child_dns_support
-        )
-    child_security_group_referencing_support = el.find(
-        "SecurityGroupReferencingSupport"
-    )
-    if child_security_group_referencing_support is not None:
-        import capo_ec2.types.security_group_referencing_support_value
-
-        out["security_group_referencing_support"] = (
-            capo_ec2.types.security_group_referencing_support_value.deserialize_ec2_query(
-                child_security_group_referencing_support
-            )
-        )
-    child_multicast_support = el.find("MulticastSupport")
-    if child_multicast_support is not None:
-        import capo_ec2.types.multicast_support_value
-
-        out["multicast_support"] = (
-            capo_ec2.types.multicast_support_value.deserialize_ec2_query(
-                child_multicast_support
-            )
-        )
-    child_transit_gateway_cidr_blocks = el.find("TransitGatewayCidrBlocks")
-    if child_transit_gateway_cidr_blocks is not None:
-        import capo_ec2.types.transit_gateway_cidr_block_string_list
-
-        out["transit_gateway_cidr_blocks"] = (
-            capo_ec2.types.transit_gateway_cidr_block_string_list.deserialize_ec2_query(
-                child_transit_gateway_cidr_blocks
-            )
-        )
-    return out

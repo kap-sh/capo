@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: ListIdentitiesInput) -> dict:
     if "hide_disabled" in value:
         out["HideDisabled"] = value["hide_disabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListIdentitiesInput:
-    out: ListIdentitiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    else:
-        out["max_results"] = 0
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("HideDisabled") is not None:
-        out["hide_disabled"] = data["HideDisabled"]
-    return out

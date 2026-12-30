@@ -17,20 +17,6 @@ class ListFlowExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFlowExecutionsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.flow_execution_summaries
-
-    out["flowExecutionSummaries"] = (
-        capo_bedrock_agent_runtime.types.flow_execution_summaries.serialize_json(
-            value["flow_execution_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFlowExecutionsResponse:
     out: ListFlowExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowExecutionSummaries") is not None:

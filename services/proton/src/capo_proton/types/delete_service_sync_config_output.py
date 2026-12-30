@@ -16,19 +16,6 @@ class DeleteServiceSyncConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteServiceSyncConfigOutput) -> dict:
-    out: dict = {}
-    if "service_sync_config" in value:
-        import capo_proton.types.service_sync_config
-
-        out["serviceSyncConfig"] = (
-            capo_proton.types.service_sync_config.serialize_aws_json_1_0(
-                value["service_sync_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteServiceSyncConfigOutput:
     out: DeleteServiceSyncConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceSyncConfig") is not None:

@@ -13,9 +13,5 @@ BrowserStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BrowserStatus:
     return cast(BrowserStatus, data)

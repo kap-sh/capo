@@ -42,65 +42,6 @@ class Assignment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Assignment) -> dict:
-    out: dict = {}
-    if "assignment_id" in value:
-        out["AssignmentId"] = value["assignment_id"]
-    if "worker_id" in value:
-        out["WorkerId"] = value["worker_id"]
-    if "hit_id" in value:
-        out["HITId"] = value["hit_id"]
-    if "assignment_status" in value:
-        import capo_mturk.types.assignment_status
-
-        out["AssignmentStatus"] = (
-            capo_mturk.types.assignment_status.serialize_aws_json_1_1(
-                value["assignment_status"]
-            )
-        )
-    if "auto_approval_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["AutoApprovalTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["auto_approval_time"]
-        )
-    if "accept_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["AcceptTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["accept_time"]
-        )
-    if "submit_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["SubmitTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["submit_time"]
-        )
-    if "approval_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["ApprovalTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["approval_time"]
-        )
-    if "rejection_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["RejectionTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["rejection_time"]
-        )
-    if "deadline" in value:
-        import capo_mturk.types.timestamp
-
-        out["Deadline"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["deadline"]
-        )
-    if "answer" in value:
-        out["Answer"] = value["answer"]
-    if "requester_feedback" in value:
-        out["RequesterFeedback"] = value["requester_feedback"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Assignment:
     out: Assignment = {}  # type: ignore[typeddict-item]
     if data.get("AssignmentId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#GroupSearchType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 GroupSearchType: TypeAlias = Literal[
     "SSO_GROUP",
@@ -12,7 +12,3 @@ GroupSearchType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GroupSearchType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GroupSearchType:
-    return cast(GroupSearchType, data)

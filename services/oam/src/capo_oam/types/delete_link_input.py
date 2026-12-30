@@ -18,12 +18,3 @@ def serialize_json(value: DeleteLinkInput) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteLinkInput:
-    out: DeleteLinkInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

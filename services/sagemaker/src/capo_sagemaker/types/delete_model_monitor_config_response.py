@@ -8,11 +8,6 @@ class DeleteModelMonitorConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteModelMonitorConfigResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteModelMonitorConfigResponse:
     out: DeleteModelMonitorConfigResponse = {}  # type: ignore[typeddict-item]
     return out

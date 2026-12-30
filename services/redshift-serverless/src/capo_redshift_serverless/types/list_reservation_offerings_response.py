@@ -19,20 +19,6 @@ class ListReservationOfferingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReservationOfferingsResponse) -> dict:
-    out: dict = {}
-    import capo_redshift_serverless.types.reservation_offerings_list
-
-    out["reservationOfferingsList"] = (
-        capo_redshift_serverless.types.reservation_offerings_list.serialize_aws_json_1_1(
-            value["reservation_offerings_list"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListReservationOfferingsResponse:
     out: ListReservationOfferingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("reservationOfferingsList") is not None:

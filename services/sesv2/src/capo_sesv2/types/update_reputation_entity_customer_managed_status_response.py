@@ -8,11 +8,6 @@ class UpdateReputationEntityCustomerManagedStatusResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReputationEntityCustomerManagedStatusResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateReputationEntityCustomerManagedStatusResponse:
     out: UpdateReputationEntityCustomerManagedStatusResponse = {}  # type: ignore[typeddict-item]
     return out

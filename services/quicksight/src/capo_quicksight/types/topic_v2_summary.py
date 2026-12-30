@@ -20,17 +20,6 @@ class TopicV2Summary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicV2Summary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> TopicV2Summary:
     out: TopicV2Summary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -26,14 +26,3 @@ def serialize_json(value: ListImageScanFindingAggregationsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListImageScanFindingAggregationsRequest:
-    out: ListImageScanFindingAggregationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filter") is not None:
-        import capo_imagebuilder.types.filter
-
-        out["filter"] = capo_imagebuilder.types.filter.deserialize_json(data["filter"])
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

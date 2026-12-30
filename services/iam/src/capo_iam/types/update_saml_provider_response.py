@@ -16,14 +16,6 @@ class UpdateSAMLProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UpdateSAMLProviderResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "saml_provider_arn" in value:
-        pairs.append((f"{key_prefix}SAMLProviderArn", str(value["saml_provider_arn"])))
-
-
 def deserialize_query(el: Element) -> UpdateSAMLProviderResponse:
     out: UpdateSAMLProviderResponse = {}  # type: ignore[typeddict-item]
     child_saml_provider_arn = el.find("SAMLProviderArn")

@@ -21,23 +21,6 @@ class RouteStationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteStationDetails) -> dict:
-    out: dict = {}
-    if "accessibility" in value:
-        import capo_geo_routes.types.route_accessibility_availability_details
-
-        out["Accessibility"] = (
-            capo_geo_routes.types.route_accessibility_availability_details.serialize_json(
-                value["accessibility"]
-            )
-        )
-    if "platform_name" in value:
-        out["PlatformName"] = value["platform_name"]
-    if "short_name" in value:
-        out["ShortName"] = value["short_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteStationDetails:
     out: RouteStationDetails = {}  # type: ignore[typeddict-item]
     if data.get("Accessibility") is not None:

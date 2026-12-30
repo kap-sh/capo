@@ -22,23 +22,6 @@ class GetRecoveryPointRestoreMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecoveryPointRestoreMetadataOutput) -> dict:
-    out: dict = {}
-    if "backup_vault_arn" in value:
-        out["BackupVaultArn"] = value["backup_vault_arn"]
-    if "recovery_point_arn" in value:
-        out["RecoveryPointArn"] = value["recovery_point_arn"]
-    if "restore_metadata" in value:
-        import capo_backup.types.metadata
-
-        out["RestoreMetadata"] = capo_backup.types.metadata.serialize_json(
-            value["restore_metadata"]
-        )
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecoveryPointRestoreMetadataOutput:
     out: GetRecoveryPointRestoreMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultArn") is not None:

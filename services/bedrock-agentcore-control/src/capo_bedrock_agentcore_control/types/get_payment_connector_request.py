@@ -24,16 +24,3 @@ class GetPaymentConnectorRequest(TypedDict, closed=True):
 def serialize_json(value: GetPaymentConnectorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPaymentConnectorRequest:
-    out: GetPaymentConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerId") is not None:
-        out["payment_manager_id"] = data["paymentManagerId"]
-    else:
-        out["payment_manager_id"] = ""
-    if data.get("paymentConnectorId") is not None:
-        out["payment_connector_id"] = data["paymentConnectorId"]
-    else:
-        out["payment_connector_id"] = ""
-    return out

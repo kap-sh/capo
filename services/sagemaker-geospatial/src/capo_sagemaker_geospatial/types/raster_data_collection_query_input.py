@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemaker_geospatial.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sagemaker_geospatial.types.area_of_interest
     import capo_sagemaker_geospatial.types.data_collection_arn
@@ -57,43 +55,6 @@ def serialize_json(value: RasterDataCollectionQueryInput) -> dict:
         out["PropertyFilters"] = (
             capo_sagemaker_geospatial.types.property_filters.serialize_json(
                 value["property_filters"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> RasterDataCollectionQueryInput:
-    out: RasterDataCollectionQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("RasterDataCollectionArn") is not None:
-        out["raster_data_collection_arn"] = data["RasterDataCollectionArn"]
-    else:
-        out["raster_data_collection_arn"] = ""
-    if data.get("TimeRangeFilter") is not None:
-        import capo_sagemaker_geospatial.types.time_range_filter_input
-
-        out["time_range_filter"] = (
-            capo_sagemaker_geospatial.types.time_range_filter_input.deserialize_json(
-                data["TimeRangeFilter"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RasterDataCollectionQueryInput.time_range_filter required"
-        )
-    if data.get("AreaOfInterest") is not None:
-        import capo_sagemaker_geospatial.types.area_of_interest
-
-        out["area_of_interest"] = (
-            capo_sagemaker_geospatial.types.area_of_interest.deserialize_json(
-                data["AreaOfInterest"]
-            )
-        )
-    if data.get("PropertyFilters") is not None:
-        import capo_sagemaker_geospatial.types.property_filters
-
-        out["property_filters"] = (
-            capo_sagemaker_geospatial.types.property_filters.deserialize_json(
-                data["PropertyFilters"]
             )
         )
     return out

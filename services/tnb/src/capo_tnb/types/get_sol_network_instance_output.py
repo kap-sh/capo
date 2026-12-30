@@ -41,36 +41,6 @@ class GetSolNetworkInstanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolNetworkInstanceOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["nsInstanceName"] = value["ns_instance_name"]
-    out["nsInstanceDescription"] = value["ns_instance_description"]
-    out["nsdId"] = value["nsd_id"]
-    out["nsdInfoId"] = value["nsd_info_id"]
-    if "ns_state" in value:
-        import capo_tnb.types.ns_state
-
-        out["nsState"] = capo_tnb.types.ns_state.serialize_json(value["ns_state"])
-    if "lcm_op_info" in value:
-        import capo_tnb.types.lcm_operation_info
-
-        out["lcmOpInfo"] = capo_tnb.types.lcm_operation_info.serialize_json(
-            value["lcm_op_info"]
-        )
-    import capo_tnb.types.get_sol_network_instance_metadata
-
-    out["metadata"] = capo_tnb.types.get_sol_network_instance_metadata.serialize_json(
-        value["metadata"]
-    )
-    if "tags" in value:
-        import capo_tnb.types.tag_map
-
-        out["tags"] = capo_tnb.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolNetworkInstanceOutput:
     out: GetSolNetworkInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

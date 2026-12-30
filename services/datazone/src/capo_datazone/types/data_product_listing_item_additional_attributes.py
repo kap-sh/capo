@@ -17,19 +17,6 @@ class DataProductListingItemAdditionalAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductListingItemAdditionalAttributes) -> dict:
-    out: dict = {}
-    if "forms" in value:
-        out["forms"] = value["forms"]
-    if "match_rationale" in value:
-        import capo_datazone.types.match_rationale
-
-        out["matchRationale"] = capo_datazone.types.match_rationale.serialize_json(
-            value["match_rationale"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataProductListingItemAdditionalAttributes:
     out: DataProductListingItemAdditionalAttributes = {}  # type: ignore[typeddict-item]
     if data.get("forms") is not None:

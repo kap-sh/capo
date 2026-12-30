@@ -17,14 +17,6 @@ class IdcConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdcConfigOutput) -> dict:
-    out: dict = {}
-    out["InstanceArn"] = value["instance_arn"]
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IdcConfigOutput:
     out: IdcConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:

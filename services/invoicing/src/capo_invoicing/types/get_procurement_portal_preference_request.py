@@ -18,14 +18,3 @@ def serialize_aws_json_1_0(value: GetProcurementPortalPreferenceRequest) -> dict
     out: dict = {}
     out["ProcurementPortalPreferenceArn"] = value["procurement_portal_preference_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetProcurementPortalPreferenceRequest:
-    out: GetProcurementPortalPreferenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProcurementPortalPreferenceArn") is not None:
-        out["procurement_portal_preference_arn"] = data[
-            "ProcurementPortalPreferenceArn"
-        ]
-    else:
-        out["procurement_portal_preference_arn"] = ""
-    return out

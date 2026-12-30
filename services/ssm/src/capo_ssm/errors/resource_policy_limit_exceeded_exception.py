@@ -19,16 +19,6 @@ class ResourcePolicyLimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourcePolicyLimitExceededException_) -> dict:
-    out: dict = {}
-    out["Limit"] = value.get("limit", 0)
-    if "limit_type" in value:
-        out["LimitType"] = value["limit_type"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourcePolicyLimitExceededException_:
     out: ResourcePolicyLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Limit") is not None:

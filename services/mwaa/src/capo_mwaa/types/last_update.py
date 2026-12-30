@@ -28,27 +28,6 @@ class LastUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LastUpdate) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "created_at" in value:
-        import capo_mwaa.types.update_created_at
-
-        out["CreatedAt"] = capo_mwaa.types.update_created_at.serialize_json(
-            value["created_at"]
-        )
-    if "error" in value:
-        import capo_mwaa.types.update_error
-
-        out["Error"] = capo_mwaa.types.update_error.serialize_json(value["error"])
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "worker_replacement_strategy" in value:
-        out["WorkerReplacementStrategy"] = value["worker_replacement_strategy"]
-    return out
-
-
 def deserialize_json(data: dict) -> LastUpdate:
     out: LastUpdate = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

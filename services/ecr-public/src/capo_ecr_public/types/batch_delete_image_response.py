@@ -19,27 +19,6 @@ class BatchDeleteImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteImageResponse) -> dict:
-    out: dict = {}
-    if "image_ids" in value:
-        import capo_ecr_public.types.image_identifier_list
-
-        out["imageIds"] = (
-            capo_ecr_public.types.image_identifier_list.serialize_aws_json_1_1(
-                value["image_ids"]
-            )
-        )
-    if "failures" in value:
-        import capo_ecr_public.types.image_failure_list
-
-        out["failures"] = (
-            capo_ecr_public.types.image_failure_list.serialize_aws_json_1_1(
-                value["failures"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteImageResponse:
     out: BatchDeleteImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageIds") is not None:

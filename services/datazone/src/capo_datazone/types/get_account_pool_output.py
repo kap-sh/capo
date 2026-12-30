@@ -46,49 +46,6 @@ class GetAccountPoolOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountPoolOutput) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "resolution_strategy" in value:
-        import capo_datazone.types.resolution_strategy
-
-        out["resolutionStrategy"] = (
-            capo_datazone.types.resolution_strategy.serialize_json(
-                value["resolution_strategy"]
-            )
-        )
-    import capo_datazone.types.account_source
-
-    out["accountSource"] = capo_datazone.types.account_source.serialize_json(
-        value["account_source"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["lastUpdatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["last_updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "domain_unit_id" in value:
-        out["domainUnitId"] = value["domain_unit_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountPoolOutput:
     out: GetAccountPoolOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

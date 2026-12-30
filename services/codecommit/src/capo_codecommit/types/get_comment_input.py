@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetCommentInput) -> dict:
     out: dict = {}
     out["commentId"] = value["comment_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCommentInput:
-    out: GetCommentInput = {}  # type: ignore[typeddict-item]
-    if data.get("commentId") is not None:
-        out["comment_id"] = data["commentId"]
-    else:
-        out["comment_id"] = ""
-    return out

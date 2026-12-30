@@ -26,24 +26,6 @@ class DescribeTypeRegistrationOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeTypeRegistrationOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "progress_status" in value:
-        import capo_cloudformation.types.registration_status
-
-        capo_cloudformation.types.registration_status.serialize_query(
-            value["progress_status"], pairs, f"{key_prefix}ProgressStatus"
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "type_arn" in value:
-        pairs.append((f"{key_prefix}TypeArn", str(value["type_arn"])))
-    if "type_version_arn" in value:
-        pairs.append((f"{key_prefix}TypeVersionArn", str(value["type_version_arn"])))
-
-
 def deserialize_query(el: Element) -> DescribeTypeRegistrationOutput:
     out: DescribeTypeRegistrationOutput = {}  # type: ignore[typeddict-item]
     child_progress_status = el.find("ProgressStatus")

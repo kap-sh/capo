@@ -11,15 +11,6 @@ BatchFailures: TypeAlias = list["capo_cloudwatch.types.partial_failure.PartialFa
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchFailures) -> list:
-    import capo_cloudwatch.types.partial_failure
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.partial_failure.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> BatchFailures:
     import capo_cloudwatch.types.partial_failure
 
@@ -32,20 +23,6 @@ def deserialize_aws_json_1_0(data: list) -> BatchFailures:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BatchFailures, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudwatch.types.partial_failure
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.partial_failure.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> BatchFailures:
     import capo_cloudwatch.types.partial_failure
 
@@ -53,20 +30,6 @@ def deserialize_query(el: Element) -> BatchFailures:
     for child in el.findall("member"):
         out.append(capo_cloudwatch.types.partial_failure.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: BatchFailures, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudwatch.types.partial_failure
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.partial_failure.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> BatchFailures:
@@ -79,15 +42,6 @@ def deserialize_query_flat(parent: Element, tag: str) -> BatchFailures:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchFailures) -> list:
-    import capo_cloudwatch.types.partial_failure
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatch.types.partial_failure.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> BatchFailures:
     import capo_cloudwatch.types.partial_failure
 

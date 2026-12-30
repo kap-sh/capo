@@ -41,26 +41,3 @@ def serialize_json(value: ListAccessPreviewFindingsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAccessPreviewFindingsRequest:
-    out: ListAccessPreviewFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accessPreviewId") is not None:
-        out["access_preview_id"] = data["accessPreviewId"]
-    else:
-        out["access_preview_id"] = ""
-    if data.get("analyzerArn") is not None:
-        out["analyzer_arn"] = data["analyzerArn"]
-    else:
-        out["analyzer_arn"] = ""
-    if data.get("filter") is not None:
-        import capo_accessanalyzer.types.filter_criteria_map
-
-        out["filter"] = capo_accessanalyzer.types.filter_criteria_map.deserialize_json(
-            data["filter"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

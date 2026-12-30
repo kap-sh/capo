@@ -23,20 +23,3 @@ def serialize_json(value: PermissionInput) -> dict:
     out["action"] = capo_qapps.types.action.serialize_json(value["action"])
     out["principal"] = value["principal"]
     return out
-
-
-def deserialize_json(data: dict) -> PermissionInput:
-    out: PermissionInput = {}  # type: ignore[typeddict-item]
-    if data.get("action") is not None:
-        import capo_qapps.types.action
-
-        out["action"] = capo_qapps.types.action.deserialize_json(data["action"])
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_qapps.types.action.Action", "")
-    if data.get("principal") is not None:
-        out["principal"] = data["principal"]
-    else:
-        out["principal"] = ""
-    return out

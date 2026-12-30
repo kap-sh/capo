@@ -15,19 +15,6 @@ class BusinessSupportDiscount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessSupportDiscount) -> dict:
-    out: dict = {}
-    if "discount_amount" in value:
-        out["discountAmount"] = value["discount_amount"]
-    if "discount_percentage" in value:
-        out["discountPercentage"] = value["discount_percentage"]
-    if "discount_type" in value:
-        out["discountType"] = value["discount_type"]
-    if "discount_source" in value:
-        out["discountSource"] = value["discount_source"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessSupportDiscount:
     out: BusinessSupportDiscount = {}  # type: ignore[typeddict-item]
     if data.get("discountAmount") is not None:

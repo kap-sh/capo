@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptography#KeyMaterialType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 KeyMaterialType: TypeAlias = Literal[
     "TR34_KEY_BLOCK",
@@ -14,7 +14,3 @@ KeyMaterialType: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: KeyMaterialType) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> KeyMaterialType:
-    return cast(KeyMaterialType, data)

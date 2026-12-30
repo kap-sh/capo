@@ -82,51 +82,6 @@ def serialize_json(value: RouteTravelModeOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteTravelModeOptions:
-    out: RouteTravelModeOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Car") is not None:
-        import capo_geo_routes.types.route_car_options
-
-        out["car"] = capo_geo_routes.types.route_car_options.deserialize_json(
-            data["Car"]
-        )
-    if data.get("Pedestrian") is not None:
-        import capo_geo_routes.types.route_pedestrian_options
-
-        out["pedestrian"] = (
-            capo_geo_routes.types.route_pedestrian_options.deserialize_json(
-                data["Pedestrian"]
-            )
-        )
-    if data.get("Scooter") is not None:
-        import capo_geo_routes.types.route_scooter_options
-
-        out["scooter"] = capo_geo_routes.types.route_scooter_options.deserialize_json(
-            data["Scooter"]
-        )
-    if data.get("Truck") is not None:
-        import capo_geo_routes.types.route_truck_options
-
-        out["truck"] = capo_geo_routes.types.route_truck_options.deserialize_json(
-            data["Truck"]
-        )
-    if data.get("Intermodal") is not None:
-        import capo_geo_routes.types.route_intermodal_options
-
-        out["intermodal"] = (
-            capo_geo_routes.types.route_intermodal_options.deserialize_json(
-                data["Intermodal"]
-            )
-        )
-    if data.get("Transit") is not None:
-        import capo_geo_routes.types.route_transit_options
-
-        out["transit"] = capo_geo_routes.types.route_transit_options.deserialize_json(
-            data["Transit"]
-        )
-    return out
-
-
 def redact_sensitive(value: RouteTravelModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "car" in value:

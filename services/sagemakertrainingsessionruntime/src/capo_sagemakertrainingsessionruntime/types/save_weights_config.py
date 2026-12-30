@@ -18,12 +18,3 @@ def serialize_json(value: SaveWeightsConfig) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> SaveWeightsConfig:
-    out: SaveWeightsConfig = {}  # type: ignore[typeddict-item]
-    if data.get("mergeWeights") is not None:
-        out["merge_weights"] = data["mergeWeights"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

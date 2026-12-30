@@ -51,33 +51,6 @@ def serialize_json(value: StartRecoveryPlanExecutionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartRecoveryPlanExecutionRequest:
-    out: StartRecoveryPlanExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPlanArn") is not None:
-        out["recovery_plan_arn"] = data["recoveryPlanArn"]
-    else:
-        out["recovery_plan_arn"] = ""
-    if data.get("mode") is not None:
-        out["mode"] = data["mode"]
-    else:
-        out["mode"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("sourceServers") is not None:
-        import capo_drs.types.recovery_plan_execution_source_server_list
-
-        out["source_servers"] = (
-            capo_drs.types.recovery_plan_execution_source_server_list.deserialize_json(
-                data["sourceServers"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: StartRecoveryPlanExecutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

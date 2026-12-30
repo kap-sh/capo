@@ -39,20 +39,3 @@ def serialize_json(value: CustomLineItemPercentageChargeDetails) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CustomLineItemPercentageChargeDetails:
-    out: CustomLineItemPercentageChargeDetails = {}  # type: ignore[typeddict-item]
-    if data.get("PercentageValue") is not None:
-        out["percentage_value"] = float(data["PercentageValue"])
-    else:
-        out["percentage_value"] = 0.0
-    if data.get("AssociatedValues") is not None:
-        import capo_billingconductor.types.custom_line_item_associations_list
-
-        out["associated_values"] = (
-            capo_billingconductor.types.custom_line_item_associations_list.deserialize_json(
-                data["AssociatedValues"]
-            )
-        )
-    return out

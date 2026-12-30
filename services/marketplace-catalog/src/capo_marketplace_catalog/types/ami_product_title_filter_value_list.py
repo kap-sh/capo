@@ -13,7 +13,3 @@ AmiProductTitleFilterValueList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: AmiProductTitleFilterValueList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> AmiProductTitleFilterValueList:
-    return [item for item in data if item is not None]

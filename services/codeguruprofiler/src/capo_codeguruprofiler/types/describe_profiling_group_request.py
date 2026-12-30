@@ -19,12 +19,3 @@ class DescribeProfilingGroupRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeProfilingGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeProfilingGroupRequest:
-    out: DescribeProfilingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profilingGroupName") is not None:
-        out["profiling_group_name"] = data["profilingGroupName"]
-    else:
-        out["profiling_group_name"] = ""
-    return out

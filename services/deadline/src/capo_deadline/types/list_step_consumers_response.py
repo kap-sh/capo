@@ -17,18 +17,6 @@ class ListStepConsumersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStepConsumersResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.step_consumers
-
-    out["consumers"] = capo_deadline.types.step_consumers.serialize_json(
-        value["consumers"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListStepConsumersResponse:
     out: ListStepConsumersResponse = {}  # type: ignore[typeddict-item]
     if data.get("consumers") is not None:

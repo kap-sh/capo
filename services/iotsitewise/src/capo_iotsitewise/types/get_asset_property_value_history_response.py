@@ -19,20 +19,6 @@ class GetAssetPropertyValueHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssetPropertyValueHistoryResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.asset_property_value_history
-
-    out["assetPropertyValueHistory"] = (
-        capo_iotsitewise.types.asset_property_value_history.serialize_json(
-            value["asset_property_value_history"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssetPropertyValueHistoryResponse:
     out: GetAssetPropertyValueHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetPropertyValueHistory") is not None:

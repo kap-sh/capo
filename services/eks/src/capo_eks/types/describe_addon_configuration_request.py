@@ -19,16 +19,3 @@ class DescribeAddonConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeAddonConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAddonConfigurationRequest:
-    out: DescribeAddonConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("addonName") is not None:
-        out["addon_name"] = data["addonName"]
-    else:
-        out["addon_name"] = ""
-    if data.get("addonVersion") is not None:
-        out["addon_version"] = data["addonVersion"]
-    else:
-        out["addon_version"] = ""
-    return out

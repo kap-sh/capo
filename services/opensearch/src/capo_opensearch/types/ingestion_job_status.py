@@ -16,9 +16,5 @@ IngestionJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionJobStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IngestionJobStatus:
     return cast(IngestionJobStatus, data)

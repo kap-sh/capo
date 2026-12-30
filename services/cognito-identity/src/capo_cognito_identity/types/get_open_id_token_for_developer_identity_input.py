@@ -53,35 +53,6 @@ def serialize_aws_json_1_1(value: GetOpenIdTokenForDeveloperIdentityInput) -> di
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetOpenIdTokenForDeveloperIdentityInput:
-    out: GetOpenIdTokenForDeveloperIdentityInput = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("IdentityId") is not None:
-        out["identity_id"] = data["IdentityId"]
-    if data.get("Logins") is not None:
-        import capo_cognito_identity.types.logins_map
-
-        out["logins"] = capo_cognito_identity.types.logins_map.deserialize_aws_json_1_1(
-            data["Logins"]
-        )
-    else:
-        out["logins"] = {}
-    if data.get("PrincipalTags") is not None:
-        import capo_cognito_identity.types.principal_tags
-
-        out["principal_tags"] = (
-            capo_cognito_identity.types.principal_tags.deserialize_aws_json_1_1(
-                data["PrincipalTags"]
-            )
-        )
-    if data.get("TokenDuration") is not None:
-        out["token_duration"] = data["TokenDuration"]
-    return out
-
-
 def redact_sensitive(value: GetOpenIdTokenForDeveloperIdentityInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logins" in value:

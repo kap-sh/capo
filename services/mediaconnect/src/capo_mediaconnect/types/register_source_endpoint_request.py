@@ -46,30 +46,3 @@ def serialize_json(value: RegisterSourceEndpointRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterSourceEndpointRequest:
-    out: RegisterSourceEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("regionName") is not None:
-        out["region_name"] = data["regionName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("configuration") is not None:
-        import capo_mediaconnect.types.source_endpoint_configuration
-
-        out["configuration"] = (
-            capo_mediaconnect.types.source_endpoint_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_mediaconnect.types.__map_of_string
-
-        out["tags"] = capo_mediaconnect.types.__map_of_string.deserialize_json(
-            data["tags"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

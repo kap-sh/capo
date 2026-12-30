@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lambda_web.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lambda_web.types.build_config
     import capo_lambda_web.types.description
@@ -41,31 +39,6 @@ def serialize_json(value: RevisionConfig) -> dict:
     out["serviceConfig"] = capo_lambda_web.types.service_config.serialize_json(
         value["service_config"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> RevisionConfig:
-    out: RevisionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("buildConfig") is not None:
-        import capo_lambda_web.types.build_config
-
-        out["build_config"] = capo_lambda_web.types.build_config.deserialize_json(
-            data["buildConfig"]
-        )
-    else:
-        raise DeserializationError("RevisionConfig.build_config required")
-    if data.get("serviceConfig") is not None:
-        import capo_lambda_web.types.service_config
-
-        out["service_config"] = capo_lambda_web.types.service_config.deserialize_json(
-            data["serviceConfig"]
-        )
-    else:
-        raise DeserializationError("RevisionConfig.service_config required")
     return out
 
 

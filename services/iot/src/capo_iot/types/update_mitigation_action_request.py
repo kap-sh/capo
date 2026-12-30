@@ -33,20 +33,3 @@ def serialize_json(value: UpdateMitigationActionRequest) -> dict:
             value["action_params"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMitigationActionRequest:
-    out: UpdateMitigationActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("actionName") is not None:
-        out["action_name"] = data["actionName"]
-    else:
-        out["action_name"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("actionParams") is not None:
-        import capo_iot.types.mitigation_action_params
-
-        out["action_params"] = capo_iot.types.mitigation_action_params.deserialize_json(
-            data["actionParams"]
-        )
-    return out

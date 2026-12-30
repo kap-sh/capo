@@ -28,14 +28,3 @@ def serialize_json(value: SdiSourceMappingUpdateRequest) -> dict:
     if "sdi_source" in value:
         out["sdiSource"] = value["sdi_source"]
     return out
-
-
-def deserialize_json(data: dict) -> SdiSourceMappingUpdateRequest:
-    out: SdiSourceMappingUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cardNumber") is not None:
-        out["card_number"] = data["cardNumber"]
-    if data.get("channelNumber") is not None:
-        out["channel_number"] = data["channelNumber"]
-    if data.get("sdiSource") is not None:
-        out["sdi_source"] = data["sdiSource"]
-    return out

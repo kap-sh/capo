@@ -11,19 +11,6 @@ CredentialProviderPoolSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialProviderPoolSummaries) -> list:
-    import capo_credentialbroker_control.types.credential_provider_pool_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_credentialbroker_control.types.credential_provider_pool_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CredentialProviderPoolSummaries:
     import capo_credentialbroker_control.types.credential_provider_pool_summary
 

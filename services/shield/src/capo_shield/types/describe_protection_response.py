@@ -14,17 +14,6 @@ class DescribeProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProtectionResponse) -> dict:
-    out: dict = {}
-    if "protection" in value:
-        import capo_shield.types.protection
-
-        out["Protection"] = capo_shield.types.protection.serialize_aws_json_1_1(
-            value["protection"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeProtectionResponse:
     out: DescribeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Protection") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProtectionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeProtectionResponse) -> dict:
-    out: dict = {}
-    if "protection" in value:
-        import capo_shield.types.protection
-
-        out["Protection"] = capo_shield.types.protection.serialize_cbor(
-            value["protection"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeProtectionResponse:
     out: DescribeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Protection") is not None:

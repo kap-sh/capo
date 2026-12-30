@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetGeoMatchSetRequest) -> dict:
     out: dict = {}
     out["GeoMatchSetId"] = value["geo_match_set_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetGeoMatchSetRequest:
-    out: GetGeoMatchSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GeoMatchSetId") is not None:
-        out["geo_match_set_id"] = data["GeoMatchSetId"]
-    else:
-        out["geo_match_set_id"] = ""
-    return out

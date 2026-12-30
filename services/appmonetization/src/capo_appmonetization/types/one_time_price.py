@@ -30,28 +30,6 @@ class OneTimePrice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OneTimePrice) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    out["appId"] = value["app_id"]
-    out["oneTimePriceId"] = value["one_time_price_id"]
-    import capo_appmonetization.types.one_time_price_definition
-
-    out["definition"] = (
-        capo_appmonetization.types.one_time_price_definition.serialize_json(
-            value["definition"]
-        )
-    )
-    if "stage" in value:
-        import capo_appmonetization.types.plan_stage
-
-        out["stage"] = capo_appmonetization.types.plan_stage.serialize_json(
-            value["stage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OneTimePrice:
     out: OneTimePrice = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

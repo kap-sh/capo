@@ -19,17 +19,6 @@ class EventDetailsErrorItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventDetailsErrorItem) -> dict:
-    out: dict = {}
-    if "event_arn" in value:
-        out["eventArn"] = value["event_arn"]
-    if "error_name" in value:
-        out["errorName"] = value["error_name"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventDetailsErrorItem:
     out: EventDetailsErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("eventArn") is not None:
@@ -42,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> EventDetailsErrorItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventDetailsErrorItem) -> dict:
-    out: dict = {}
-    if "event_arn" in value:
-        out["eventArn"] = value["event_arn"]
-    if "error_name" in value:
-        out["errorName"] = value["error_name"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EventDetailsErrorItem:
     out: EventDetailsErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("eventArn") is not None:

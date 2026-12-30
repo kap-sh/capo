@@ -27,39 +27,6 @@ class RestoreAccessBackupVaultListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreAccessBackupVaultListMember) -> dict:
-    out: dict = {}
-    if "restore_access_backup_vault_arn" in value:
-        out["RestoreAccessBackupVaultArn"] = value["restore_access_backup_vault_arn"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "approval_date" in value:
-        import capo_backup.types.timestamp
-
-        out["ApprovalDate"] = capo_backup.types.timestamp.serialize_json(
-            value["approval_date"]
-        )
-    if "vault_state" in value:
-        import capo_backup.types.vault_state
-
-        out["VaultState"] = capo_backup.types.vault_state.serialize_json(
-            value["vault_state"]
-        )
-    if "latest_revoke_request" in value:
-        import capo_backup.types.latest_revoke_request
-
-        out["LatestRevokeRequest"] = (
-            capo_backup.types.latest_revoke_request.serialize_json(
-                value["latest_revoke_request"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RestoreAccessBackupVaultListMember:
     out: RestoreAccessBackupVaultListMember = {}  # type: ignore[typeddict-item]
     if data.get("RestoreAccessBackupVaultArn") is not None:

@@ -21,24 +21,6 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSummary) -> dict:
-    out: dict = {}
-    out["applicationArn"] = value["application_arn"]
-    if "tenant_id" in value:
-        out["tenantId"] = value["tenant_id"]
-    import capo_account_access.types.date_time
-
-    out["createdAt"] = capo_account_access.types.date_time.serialize_json(
-        value["created_at"]
-    )
-    import capo_account_access.types.date_time
-
-    out["updatedAt"] = capo_account_access.types.date_time.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:

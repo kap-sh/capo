@@ -24,22 +24,6 @@ class FailureInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailureInfo) -> dict:
-    out: dict = {}
-    out["StatusCode"] = value.get("status_code", 0)
-    if "error_code" in value:
-        import capo_resource_groups_tagging_api.types.error_code
-
-        out["ErrorCode"] = (
-            capo_resource_groups_tagging_api.types.error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailureInfo:
     out: FailureInfo = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:
@@ -60,22 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> FailureInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FailureInfo) -> dict:
-    out: dict = {}
-    out["StatusCode"] = value.get("status_code", 0)
-    if "error_code" in value:
-        import capo_resource_groups_tagging_api.types.error_code
-
-        out["ErrorCode"] = (
-            capo_resource_groups_tagging_api.types.error_code.serialize_cbor(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FailureInfo:
     out: FailureInfo = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:

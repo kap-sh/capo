@@ -50,28 +50,3 @@ def serialize_json(value: CreateVpcLinkRequest) -> dict:
 
         out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateVpcLinkRequest:
-    out: CreateVpcLinkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("securityGroupIds") is not None:
-        import capo_apigatewayv2.types.security_group_id_list
-
-        out["security_group_ids"] = (
-            capo_apigatewayv2.types.security_group_id_list.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    if data.get("subnetIds") is not None:
-        import capo_apigatewayv2.types.subnet_id_list
-
-        out["subnet_ids"] = capo_apigatewayv2.types.subnet_id_list.deserialize_json(
-            data["subnetIds"]
-        )
-    if data.get("tags") is not None:
-        import capo_apigatewayv2.types.tags
-
-        out["tags"] = capo_apigatewayv2.types.tags.deserialize_json(data["tags"])
-    return out

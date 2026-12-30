@@ -39,66 +39,6 @@ class JobReportMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobReportMetrics) -> dict:
-    out: dict = {}
-    if "jobs_total" in value:
-        out["jobsTotal"] = value["jobs_total"]
-    if "jobs_passed" in value:
-        out["jobsPassed"] = value["jobs_passed"]
-    if "jobs_failed" in value:
-        out["jobsFailed"] = value["jobs_failed"]
-    if "jobs_skipped" in value:
-        out["jobsSkipped"] = value["jobs_skipped"]
-    if "jobs_errored" in value:
-        out["jobsErrored"] = value["jobs_errored"]
-    if "jobs_stopped" in value:
-        out["jobsStopped"] = value["jobs_stopped"]
-    if "jobs_passed_percentage" in value:
-        out["jobsPassedPercentage"] = (
-            "NaN"
-            if value["jobs_passed_percentage"] != value["jobs_passed_percentage"]
-            else "Infinity"
-            if value["jobs_passed_percentage"] == float("inf")
-            else "-Infinity"
-            if value["jobs_passed_percentage"] == float("-inf")
-            else value["jobs_passed_percentage"]
-        )
-    if "total_job_execution_duration_seconds" in value:
-        out["totalJobExecutionDurationSeconds"] = (
-            "NaN"
-            if value["total_job_execution_duration_seconds"]
-            != value["total_job_execution_duration_seconds"]
-            else "Infinity"
-            if value["total_job_execution_duration_seconds"] == float("inf")
-            else "-Infinity"
-            if value["total_job_execution_duration_seconds"] == float("-inf")
-            else value["total_job_execution_duration_seconds"]
-        )
-    if "average_job_execution_duration_seconds" in value:
-        out["averageJobExecutionDurationSeconds"] = (
-            "NaN"
-            if value["average_job_execution_duration_seconds"]
-            != value["average_job_execution_duration_seconds"]
-            else "Infinity"
-            if value["average_job_execution_duration_seconds"] == float("inf")
-            else "-Infinity"
-            if value["average_job_execution_duration_seconds"] == float("-inf")
-            else value["average_job_execution_duration_seconds"]
-        )
-    if "median_job_execution_duration_seconds" in value:
-        out["medianJobExecutionDurationSeconds"] = (
-            "NaN"
-            if value["median_job_execution_duration_seconds"]
-            != value["median_job_execution_duration_seconds"]
-            else "Infinity"
-            if value["median_job_execution_duration_seconds"] == float("inf")
-            else "-Infinity"
-            if value["median_job_execution_duration_seconds"] == float("-inf")
-            else value["median_job_execution_duration_seconds"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> JobReportMetrics:
     out: JobReportMetrics = {}  # type: ignore[typeddict-item]
     if data.get("jobsTotal") is not None:

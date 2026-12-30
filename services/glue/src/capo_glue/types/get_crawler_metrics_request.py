@@ -35,20 +35,3 @@ def serialize_aws_json_1_1(value: GetCrawlerMetricsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCrawlerMetricsRequest:
-    out: GetCrawlerMetricsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CrawlerNameList") is not None:
-        import capo_glue.types.crawler_name_list
-
-        out["crawler_name_list"] = (
-            capo_glue.types.crawler_name_list.deserialize_aws_json_1_1(
-                data["CrawlerNameList"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

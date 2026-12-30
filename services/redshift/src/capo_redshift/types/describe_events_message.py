@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.integer_optional
     import capo_redshift.types.source_type
@@ -61,39 +59,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeEventsMessage:
-    out: DescribeEventsMessage = {}  # type: ignore[typeddict-item]
-    child_source_identifier = el.find("SourceIdentifier")
-    if child_source_identifier is not None:
-        out["source_identifier"] = str(child_source_identifier.text or "")
-    child_source_type = el.find("SourceType")
-    if child_source_type is not None:
-        import capo_redshift.types.source_type
-
-        out["source_type"] = capo_redshift.types.source_type.deserialize_query(
-            child_source_type
-        )
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_redshift.types.t_stamp
-
-        out["start_time"] = capo_redshift.types.t_stamp.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_redshift.types.t_stamp
-
-        out["end_time"] = capo_redshift.types.t_stamp.deserialize_query(child_end_time)
-    child_duration = el.find("Duration")
-    if child_duration is not None:
-        out["duration"] = int(child_duration.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

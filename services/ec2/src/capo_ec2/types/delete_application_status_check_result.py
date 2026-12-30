@@ -18,20 +18,6 @@ class DeleteApplicationStatusCheckResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteApplicationStatusCheckResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "application_status_check" in value:
-        import capo_ec2.types.application_status_check_response_object
-
-        capo_ec2.types.application_status_check_response_object.serialize_ec2_query(
-            value["application_status_check"],
-            pairs,
-            f"{key_prefix}ApplicationStatusCheck",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteApplicationStatusCheckResult:
     out: DeleteApplicationStatusCheckResult = {}  # type: ignore[typeddict-item]
     child_application_status_check = el.find("applicationStatusCheck")

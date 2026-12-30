@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_discovery.errors import DeserializationError, SerializationError
+from capo_marketplace_discovery.errors import DeserializationError
 from capo_marketplace_discovery.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,39 +36,6 @@ PrincipalOfferTerm: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalOfferTerm) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PrincipalOfferTerm: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "discountPricingTerm" in value:
-        import capo_marketplace_discovery.types.discount_pricing_term
-
-        return {
-            "discountPricingTerm": capo_marketplace_discovery.types.discount_pricing_term.serialize_json(
-                value["discountPricingTerm"]
-            )
-        }
-    elif "validityTerm" in value:
-        import capo_marketplace_discovery.types.validity_term
-
-        return {
-            "validityTerm": capo_marketplace_discovery.types.validity_term.serialize_json(
-                value["validityTerm"]
-            )
-        }
-    elif "legalTerm" in value:
-        import capo_marketplace_discovery.types.legal_term
-
-        return {
-            "legalTerm": capo_marketplace_discovery.types.legal_term.serialize_json(
-                value["legalTerm"]
-            )
-        }
-    else:
-        raise SerializationError("PrincipalOfferTerm: no variant present")
-
-
 def deserialize_json(data: dict) -> PrincipalOfferTerm:
     if data.get("discountPricingTerm") is not None:
         import capo_marketplace_discovery.types.discount_pricing_term

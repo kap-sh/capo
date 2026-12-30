@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.annotation_configuration_state
@@ -32,29 +32,6 @@ class AnnotationTableConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: AnnotationTableConfigurationResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_s3.types.annotation_configuration_state
-
-    capo_s3.types.annotation_configuration_state.serialize_xml(
-        value["configuration_state"], el, "ConfigurationState"
-    )
-    if "table_status" in value:
-        SubElement(el, "TableStatus").text = str(value["table_status"])
-    if "error" in value:
-        import capo_s3.types.error_details
-
-        capo_s3.types.error_details.serialize_xml(value["error"], el, "Error")
-    if "table_name" in value:
-        SubElement(el, "TableName").text = str(value["table_name"])
-    if "table_arn" in value:
-        SubElement(el, "TableArn").text = str(value["table_arn"])
-    if "role" in value:
-        SubElement(el, "Role").text = str(value["role"])
-
-
 def deserialize_xml(el: Element) -> AnnotationTableConfigurationResult:
     out: AnnotationTableConfigurationResult = {}  # type: ignore[typeddict-item]
     child_configuration_state = el.find("ConfigurationState")

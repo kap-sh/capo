@@ -9,15 +9,6 @@ SystemEventList: TypeAlias = list["capo_resiliencehubv2.types.system_event.Syste
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemEventList) -> list:
-    import capo_resiliencehubv2.types.system_event
-
-    out: list = []
-    for item in value:
-        out.append(capo_resiliencehubv2.types.system_event.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SystemEventList:
     import capo_resiliencehubv2.types.system_event
 

@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: FailoverAutonomousDatabaseInput) -> dict:
     if "peer_db_arn" in value:
         out["peerDbArn"] = value["peer_db_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> FailoverAutonomousDatabaseInput:
-    out: FailoverAutonomousDatabaseInput = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    if data.get("peerDbArn") is not None:
-        out["peer_db_arn"] = data["peerDbArn"]
-    return out

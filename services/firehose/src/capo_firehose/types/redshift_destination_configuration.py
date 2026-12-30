@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.cloud_watch_logging_options
     import capo_firehose.types.cluster_jdbcurl
@@ -128,93 +126,6 @@ def serialize_aws_json_1_1(value: RedshiftDestinationConfiguration) -> dict:
         out["SecretsManagerConfiguration"] = (
             capo_firehose.types.secrets_manager_configuration.serialize_aws_json_1_1(
                 value["secrets_manager_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RedshiftDestinationConfiguration:
-    out: RedshiftDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    else:
-        out["role_arn"] = ""
-    if data.get("ClusterJDBCURL") is not None:
-        out["cluster_jdbcurl"] = data["ClusterJDBCURL"]
-    else:
-        out["cluster_jdbcurl"] = ""
-    if data.get("CopyCommand") is not None:
-        import capo_firehose.types.copy_command
-
-        out["copy_command"] = capo_firehose.types.copy_command.deserialize_aws_json_1_1(
-            data["CopyCommand"]
-        )
-    else:
-        raise DeserializationError(
-            "RedshiftDestinationConfiguration.copy_command required"
-        )
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    if data.get("RetryOptions") is not None:
-        import capo_firehose.types.redshift_retry_options
-
-        out["retry_options"] = (
-            capo_firehose.types.redshift_retry_options.deserialize_aws_json_1_1(
-                data["RetryOptions"]
-            )
-        )
-    if data.get("S3Configuration") is not None:
-        import capo_firehose.types.s3_destination_configuration
-
-        out["s3_configuration"] = (
-            capo_firehose.types.s3_destination_configuration.deserialize_aws_json_1_1(
-                data["S3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RedshiftDestinationConfiguration.s3_configuration required"
-        )
-    if data.get("ProcessingConfiguration") is not None:
-        import capo_firehose.types.processing_configuration
-
-        out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
-                data["ProcessingConfiguration"]
-            )
-        )
-    if data.get("S3BackupMode") is not None:
-        import capo_firehose.types.redshift_s3_backup_mode
-
-        out["s3_backup_mode"] = (
-            capo_firehose.types.redshift_s3_backup_mode.deserialize_aws_json_1_1(
-                data["S3BackupMode"]
-            )
-        )
-    if data.get("S3BackupConfiguration") is not None:
-        import capo_firehose.types.s3_destination_configuration
-
-        out["s3_backup_configuration"] = (
-            capo_firehose.types.s3_destination_configuration.deserialize_aws_json_1_1(
-                data["S3BackupConfiguration"]
-            )
-        )
-    if data.get("CloudWatchLoggingOptions") is not None:
-        import capo_firehose.types.cloud_watch_logging_options
-
-        out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
-                data["CloudWatchLoggingOptions"]
-            )
-        )
-    if data.get("SecretsManagerConfiguration") is not None:
-        import capo_firehose.types.secrets_manager_configuration
-
-        out["secrets_manager_configuration"] = (
-            capo_firehose.types.secrets_manager_configuration.deserialize_aws_json_1_1(
-                data["SecretsManagerConfiguration"]
             )
         )
     return out

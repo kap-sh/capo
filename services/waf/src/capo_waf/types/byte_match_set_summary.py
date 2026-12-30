@@ -17,13 +17,6 @@ class ByteMatchSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ByteMatchSetSummary) -> dict:
-    out: dict = {}
-    out["ByteMatchSetId"] = value["byte_match_set_id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ByteMatchSetSummary:
     out: ByteMatchSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("ByteMatchSetId") is not None:

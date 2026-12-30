@@ -11,19 +11,6 @@ CoreNetworkEndpointDnsIpItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkEndpointDnsIpItems) -> list:
-    import capo_route53globalresolver.types.core_network_endpoint_dns_ip_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53globalresolver.types.core_network_endpoint_dns_ip_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CoreNetworkEndpointDnsIpItems:
     import capo_route53globalresolver.types.core_network_endpoint_dns_ip_item
 

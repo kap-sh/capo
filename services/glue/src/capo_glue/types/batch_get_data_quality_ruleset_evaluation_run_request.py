@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> BatchGetDataQualityRulesetEvaluationRunRequest:
-    out: BatchGetDataQualityRulesetEvaluationRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RunIds") is not None:
-        import capo_glue.types.data_quality_ruleset_evaluation_run_id_list
-
-        out["run_ids"] = (
-            capo_glue.types.data_quality_ruleset_evaluation_run_id_list.deserialize_aws_json_1_1(
-                data["RunIds"]
-            )
-        )
-    else:
-        out["run_ids"] = []
-    return out

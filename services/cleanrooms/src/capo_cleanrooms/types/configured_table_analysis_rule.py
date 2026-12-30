@@ -31,37 +31,6 @@ class ConfiguredTableAnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfiguredTableAnalysisRule) -> dict:
-    out: dict = {}
-    out["configuredTableId"] = value["configured_table_id"]
-    out["configuredTableArn"] = value["configured_table_arn"]
-    import capo_cleanrooms.types.configured_table_analysis_rule_policy
-
-    out["policy"] = (
-        capo_cleanrooms.types.configured_table_analysis_rule_policy.serialize_json(
-            value["policy"]
-        )
-    )
-    import capo_cleanrooms.types.configured_table_analysis_rule_type
-
-    out["type"] = (
-        capo_cleanrooms.types.configured_table_analysis_rule_type.serialize_json(
-            value["type"]
-        )
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfiguredTableAnalysisRule:
     out: ConfiguredTableAnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("configuredTableId") is not None:

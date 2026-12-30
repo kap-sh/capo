@@ -19,18 +19,6 @@ class LaunchTemplateElasticInferenceAcceleratorResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LaunchTemplateElasticInferenceAcceleratorResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "type" in value:
-        pairs.append((f"{key_prefix}Type", str(value["type"])))
-    if "count" in value:
-        pairs.append((f"{key_prefix}Count", str(value["count"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> LaunchTemplateElasticInferenceAcceleratorResponse:

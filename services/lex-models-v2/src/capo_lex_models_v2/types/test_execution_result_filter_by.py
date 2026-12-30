@@ -39,30 +39,3 @@ def serialize_json(value: TestExecutionResultFilterBy) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TestExecutionResultFilterBy:
-    out: TestExecutionResultFilterBy = {}  # type: ignore[typeddict-item]
-    if data.get("resultTypeFilter") is not None:
-        import capo_lex_models_v2.types.test_result_type_filter
-
-        out["result_type_filter"] = (
-            capo_lex_models_v2.types.test_result_type_filter.deserialize_json(
-                data["resultTypeFilter"]
-            )
-        )
-    else:
-        import typing
-
-        out["result_type_filter"] = typing.cast(
-            "capo_lex_models_v2.types.test_result_type_filter.TestResultTypeFilter", ""
-        )
-    if data.get("conversationLevelTestResultsFilterBy") is not None:
-        import capo_lex_models_v2.types.conversation_level_test_results_filter_by
-
-        out["conversation_level_test_results_filter_by"] = (
-            capo_lex_models_v2.types.conversation_level_test_results_filter_by.deserialize_json(
-                data["conversationLevelTestResultsFilterBy"]
-            )
-        )
-    return out

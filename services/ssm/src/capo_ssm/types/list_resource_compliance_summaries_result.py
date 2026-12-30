@@ -19,21 +19,6 @@ class ListResourceComplianceSummariesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceComplianceSummariesResult) -> dict:
-    out: dict = {}
-    if "resource_compliance_summary_items" in value:
-        import capo_ssm.types.resource_compliance_summary_item_list
-
-        out["ResourceComplianceSummaryItems"] = (
-            capo_ssm.types.resource_compliance_summary_item_list.serialize_aws_json_1_1(
-                value["resource_compliance_summary_items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourceComplianceSummariesResult:
     out: ListResourceComplianceSummariesResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceComplianceSummaryItems") is not None:

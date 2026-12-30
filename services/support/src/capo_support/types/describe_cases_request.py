@@ -72,32 +72,3 @@ def serialize_aws_json_1_1(value: DescribeCasesRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeCasesRequest:
-    out: DescribeCasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseIdList") is not None:
-        import capo_support.types.case_id_list
-
-        out["case_id_list"] = capo_support.types.case_id_list.deserialize_aws_json_1_1(
-            data["caseIdList"]
-        )
-    if data.get("displayId") is not None:
-        out["display_id"] = data["displayId"]
-    if data.get("afterTime") is not None:
-        out["after_time"] = data["afterTime"]
-    if data.get("beforeTime") is not None:
-        out["before_time"] = data["beforeTime"]
-    if data.get("includeResolvedCases") is not None:
-        out["include_resolved_cases"] = data["includeResolvedCases"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("language") is not None:
-        out["language"] = data["language"]
-    if data.get("includeCommunications") is not None:
-        out["include_communications"] = data["includeCommunications"]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

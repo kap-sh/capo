@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#SearchContactsTimeRangeType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SearchContactsTimeRangeType: TypeAlias = Literal[
     "INITIATION_TIMESTAMP",
@@ -14,7 +14,3 @@ SearchContactsTimeRangeType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SearchContactsTimeRangeType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SearchContactsTimeRangeType:
-    return cast(SearchContactsTimeRangeType, data)

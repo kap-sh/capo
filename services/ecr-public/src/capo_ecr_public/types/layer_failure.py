@@ -26,23 +26,6 @@ class LayerFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LayerFailure) -> dict:
-    out: dict = {}
-    if "layer_digest" in value:
-        out["layerDigest"] = value["layer_digest"]
-    if "failure_code" in value:
-        import capo_ecr_public.types.layer_failure_code
-
-        out["failureCode"] = (
-            capo_ecr_public.types.layer_failure_code.serialize_aws_json_1_1(
-                value["failure_code"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LayerFailure:
     out: LayerFailure = {}  # type: ignore[typeddict-item]
     if data.get("layerDigest") is not None:

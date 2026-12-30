@@ -38,39 +38,6 @@ class PortalSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["startUrl"] = value["start_url"]
-    if "creation_date" in value:
-        import capo_iotsitewise.types.timestamp
-
-        out["creationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "last_update_date" in value:
-        import capo_iotsitewise.types.timestamp
-
-        out["lastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-            value["last_update_date"]
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    import capo_iotsitewise.types.portal_status
-
-    out["status"] = capo_iotsitewise.types.portal_status.serialize_json(value["status"])
-    if "portal_type" in value:
-        import capo_iotsitewise.types.portal_type
-
-        out["portalType"] = capo_iotsitewise.types.portal_type.serialize_json(
-            value["portal_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PortalSummary:
     out: PortalSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

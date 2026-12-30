@@ -30,26 +30,3 @@ def serialize_aws_json_1_1(value: InitiatePointInTimeRecoveryRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InitiatePointInTimeRecoveryRequest:
-    out: InitiatePointInTimeRecoveryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("RestoreTimestamp") is not None:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["restore_timestamp"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
-                data["RestoreTimestamp"]
-            )
-        )
-    else:
-        import datetime
-
-        out["restore_timestamp"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

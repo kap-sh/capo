@@ -32,33 +32,6 @@ class PipelineEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineEndpoint) -> dict:
-    out: dict = {}
-    if "pipeline_arn" in value:
-        out["PipelineArn"] = value["pipeline_arn"]
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "status" in value:
-        import capo_osis.types.pipeline_endpoint_status
-
-        out["Status"] = capo_osis.types.pipeline_endpoint_status.serialize_json(
-            value["status"]
-        )
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "vpc_options" in value:
-        import capo_osis.types.pipeline_endpoint_vpc_options
-
-        out["VpcOptions"] = (
-            capo_osis.types.pipeline_endpoint_vpc_options.serialize_json(
-                value["vpc_options"]
-            )
-        )
-    if "ingest_endpoint_url" in value:
-        out["IngestEndpointUrl"] = value["ingest_endpoint_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineEndpoint:
     out: PipelineEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("PipelineArn") is not None:

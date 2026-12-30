@@ -16,13 +16,6 @@ class BatchSizeLimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchSizeLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchSizeLimitExceededException_:
     out: BatchSizeLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchSizeLimitExceededException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchSizeLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchSizeLimitExceededException_:
     out: BatchSizeLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

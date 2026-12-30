@@ -30,26 +30,3 @@ def serialize_json(value: ReportInstrumentationConfigurationStatusRequest) -> di
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ReportInstrumentationConfigurationStatusRequest:
-    out: ReportInstrumentationConfigurationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Service") is not None:
-        out["service"] = data["Service"]
-    else:
-        out["service"] = ""
-    if data.get("Environment") is not None:
-        out["environment"] = data["Environment"]
-    else:
-        out["environment"] = ""
-    if data.get("Configurations") is not None:
-        import capo_application_signals.types.instrumentation_configuration_status_list
-
-        out["configurations"] = (
-            capo_application_signals.types.instrumentation_configuration_status_list.deserialize_json(
-                data["Configurations"]
-            )
-        )
-    else:
-        out["configurations"] = []
-    return out

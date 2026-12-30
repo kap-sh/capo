@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_inspector2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_inspector2.types.cis_scan_name
     import capo_inspector2.types.cis_security_level
@@ -48,47 +46,4 @@ def serialize_json(value: CreateCisScanConfigurationRequest) -> dict:
         import capo_inspector2.types.cis_tag_map
 
         out["tags"] = capo_inspector2.types.cis_tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCisScanConfigurationRequest:
-    out: CreateCisScanConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanName") is not None:
-        out["scan_name"] = data["scanName"]
-    else:
-        out["scan_name"] = ""
-    if data.get("securityLevel") is not None:
-        import capo_inspector2.types.cis_security_level
-
-        out["security_level"] = (
-            capo_inspector2.types.cis_security_level.deserialize_json(
-                data["securityLevel"]
-            )
-        )
-    else:
-        import typing
-
-        out["security_level"] = typing.cast(
-            "capo_inspector2.types.cis_security_level.CisSecurityLevel", ""
-        )
-    if data.get("schedule") is not None:
-        import capo_inspector2.types.schedule
-
-        out["schedule"] = capo_inspector2.types.schedule.deserialize_json(
-            data["schedule"]
-        )
-    else:
-        out["schedule"] = {"$unknown": {"name": ""}}
-    if data.get("targets") is not None:
-        import capo_inspector2.types.create_cis_targets
-
-        out["targets"] = capo_inspector2.types.create_cis_targets.deserialize_json(
-            data["targets"]
-        )
-    else:
-        raise DeserializationError("CreateCisScanConfigurationRequest.targets required")
-    if data.get("tags") is not None:
-        import capo_inspector2.types.cis_tag_map
-
-        out["tags"] = capo_inspector2.types.cis_tag_map.deserialize_json(data["tags"])
     return out

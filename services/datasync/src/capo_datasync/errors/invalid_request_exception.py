@@ -18,17 +18,6 @@ class InvalidRequestException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidRequestException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "datasync_error_code" in value:
-        out["datasyncErrorCode"] = value["datasync_error_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -41,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidRequestException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "datasync_error_code" in value:
-        out["datasyncErrorCode"] = value["datasync_error_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

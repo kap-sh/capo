@@ -16,12 +16,6 @@ class KmsInvalidStateException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsInvalidStateException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> KmsInvalidStateException_:
     out: KmsInvalidStateException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

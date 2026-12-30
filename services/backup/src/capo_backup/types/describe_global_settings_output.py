@@ -17,23 +17,6 @@ class DescribeGlobalSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGlobalSettingsOutput) -> dict:
-    out: dict = {}
-    if "global_settings" in value:
-        import capo_backup.types.global_settings
-
-        out["GlobalSettings"] = capo_backup.types.global_settings.serialize_json(
-            value["global_settings"]
-        )
-    if "last_update_time" in value:
-        import capo_backup.types.timestamp
-
-        out["LastUpdateTime"] = capo_backup.types.timestamp.serialize_json(
-            value["last_update_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGlobalSettingsOutput:
     out: DescribeGlobalSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GlobalSettings") is not None:

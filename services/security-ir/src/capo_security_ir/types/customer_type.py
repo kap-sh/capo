@@ -9,9 +9,5 @@ CustomerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CustomerType:
     return cast(CustomerType, data)

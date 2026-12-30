@@ -36,45 +36,6 @@ class DescribeForecastExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeForecastExportJobResponse) -> dict:
-    out: dict = {}
-    if "forecast_export_job_arn" in value:
-        out["ForecastExportJobArn"] = value["forecast_export_job_arn"]
-    if "forecast_export_job_name" in value:
-        out["ForecastExportJobName"] = value["forecast_export_job_name"]
-    if "forecast_arn" in value:
-        out["ForecastArn"] = value["forecast_arn"]
-    if "destination" in value:
-        import capo_forecast.types.data_destination
-
-        out["Destination"] = (
-            capo_forecast.types.data_destination.serialize_aws_json_1_1(
-                value["destination"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    if "format" in value:
-        out["Format"] = value["format"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeForecastExportJobResponse:
     out: DescribeForecastExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ForecastExportJobArn") is not None:

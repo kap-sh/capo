@@ -11,9 +11,5 @@ ContextStoreAssociationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextStoreAssociationState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ContextStoreAssociationState:
     return cast(ContextStoreAssociationState, data)

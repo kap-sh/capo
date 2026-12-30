@@ -27,20 +27,3 @@ def serialize_json(value: AddNotificationChannelsRequest) -> dict:
         value["channels"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AddNotificationChannelsRequest:
-    out: AddNotificationChannelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profilingGroupName") is not None:
-        out["profiling_group_name"] = data["profilingGroupName"]
-    else:
-        out["profiling_group_name"] = ""
-    if data.get("channels") is not None:
-        import capo_codeguruprofiler.types.channels
-
-        out["channels"] = capo_codeguruprofiler.types.channels.deserialize_json(
-            data["channels"]
-        )
-    else:
-        out["channels"] = []
-    return out

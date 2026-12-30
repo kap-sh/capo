@@ -21,21 +21,6 @@ class StartSearchJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSearchJobOutput) -> dict:
-    out: dict = {}
-    if "search_job_arn" in value:
-        out["SearchJobArn"] = value["search_job_arn"]
-    if "creation_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["CreationTime"] = capo_backupsearch.types._prelude.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "search_job_identifier" in value:
-        out["SearchJobIdentifier"] = value["search_job_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartSearchJobOutput:
     out: StartSearchJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("SearchJobArn") is not None:

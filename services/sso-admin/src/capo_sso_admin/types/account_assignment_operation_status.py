@@ -40,47 +40,6 @@ class AccountAssignmentOperationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountAssignmentOperationStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sso_admin.types.status_values
-
-        out["Status"] = capo_sso_admin.types.status_values.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "target_id" in value:
-        out["TargetId"] = value["target_id"]
-    if "target_type" in value:
-        import capo_sso_admin.types.target_type
-
-        out["TargetType"] = capo_sso_admin.types.target_type.serialize_aws_json_1_1(
-            value["target_type"]
-        )
-    if "permission_set_arn" in value:
-        out["PermissionSetArn"] = value["permission_set_arn"]
-    if "principal_type" in value:
-        import capo_sso_admin.types.principal_type
-
-        out["PrincipalType"] = (
-            capo_sso_admin.types.principal_type.serialize_aws_json_1_1(
-                value["principal_type"]
-            )
-        )
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "created_date" in value:
-        import capo_sso_admin.types.date
-
-        out["CreatedDate"] = capo_sso_admin.types.date.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountAssignmentOperationStatus:
     out: AccountAssignmentOperationStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

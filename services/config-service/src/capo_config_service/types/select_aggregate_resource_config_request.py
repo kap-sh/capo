@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: SelectAggregateResourceConfigRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SelectAggregateResourceConfigRequest:
-    out: SelectAggregateResourceConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Expression") is not None:
-        out["expression"] = data["Expression"]
-    else:
-        out["expression"] = ""
-    if data.get("ConfigurationAggregatorName") is not None:
-        out["configuration_aggregator_name"] = data["ConfigurationAggregatorName"]
-    else:
-        out["configuration_aggregator_name"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

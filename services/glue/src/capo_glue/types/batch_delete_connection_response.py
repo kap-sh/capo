@@ -17,23 +17,6 @@ class BatchDeleteConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteConnectionResponse) -> dict:
-    out: dict = {}
-    if "succeeded" in value:
-        import capo_glue.types.name_string_list
-
-        out["Succeeded"] = capo_glue.types.name_string_list.serialize_aws_json_1_1(
-            value["succeeded"]
-        )
-    if "errors" in value:
-        import capo_glue.types.error_by_name
-
-        out["Errors"] = capo_glue.types.error_by_name.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteConnectionResponse:
     out: BatchDeleteConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Succeeded") is not None:

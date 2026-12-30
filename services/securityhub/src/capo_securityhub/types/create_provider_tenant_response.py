@@ -48,53 +48,6 @@ class CreateProviderTenantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProviderTenantResponse) -> dict:
-    out: dict = {}
-    if "tenant_id" in value:
-        out["TenantId"] = value["tenant_id"]
-    if "tenant_arn" in value:
-        out["TenantArn"] = value["tenant_arn"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "tenant_data" in value:
-        import capo_securityhub.types.tenant_data_list
-
-        out["TenantData"] = capo_securityhub.types.tenant_data_list.serialize_json(
-            value["tenant_data"]
-        )
-    if "encryption_key_type" in value:
-        import capo_securityhub.types.encryption_key_type
-
-        out["EncryptionKeyType"] = (
-            capo_securityhub.types.encryption_key_type.serialize_json(
-                value["encryption_key_type"]
-            )
-        )
-    if "kms_encryption_key_arn" in value:
-        out["KmsEncryptionKeyArn"] = value["kms_encryption_key_arn"]
-    if "tenant_status" in value:
-        import capo_securityhub.types.tenant_status
-
-        out["TenantStatus"] = capo_securityhub.types.tenant_status.serialize_json(
-            value["tenant_status"]
-        )
-    if "tenant_status_reason" in value:
-        out["TenantStatusReason"] = value["tenant_status_reason"]
-    if "created_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["CreatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProviderTenantResponse:
     out: CreateProviderTenantResponse = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:

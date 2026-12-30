@@ -17,12 +17,3 @@ class PurchaseProvisionedCapacityInput(TypedDict, closed=True):
 def serialize_json(value: PurchaseProvisionedCapacityInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> PurchaseProvisionedCapacityInput:
-    out: PurchaseProvisionedCapacityInput = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    return out

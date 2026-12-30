@@ -21,27 +21,6 @@ class AttachmentEnaSrdSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AttachmentEnaSrdSpecification, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ena_srd_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EnaSrdEnabled",
-                "true" if value["ena_srd_enabled"] else "false",
-            )
-        )
-    if "ena_srd_udp_specification" in value:
-        import capo_ec2.types.attachment_ena_srd_udp_specification
-
-        capo_ec2.types.attachment_ena_srd_udp_specification.serialize_ec2_query(
-            value["ena_srd_udp_specification"],
-            pairs,
-            f"{key_prefix}EnaSrdUdpSpecification",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AttachmentEnaSrdSpecification:
     out: AttachmentEnaSrdSpecification = {}  # type: ignore[typeddict-item]
     child_ena_srd_enabled = el.find("enaSrdEnabled")

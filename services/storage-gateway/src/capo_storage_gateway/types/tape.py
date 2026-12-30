@@ -47,58 +47,6 @@ class Tape(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Tape) -> dict:
-    out: dict = {}
-    if "tape_arn" in value:
-        out["TapeARN"] = value["tape_arn"]
-    if "tape_barcode" in value:
-        out["TapeBarcode"] = value["tape_barcode"]
-    if "tape_created_date" in value:
-        import capo_storage_gateway.types.time
-
-        out["TapeCreatedDate"] = capo_storage_gateway.types.time.serialize_aws_json_1_1(
-            value["tape_created_date"]
-        )
-    if "tape_size_in_bytes" in value:
-        out["TapeSizeInBytes"] = value["tape_size_in_bytes"]
-    if "tape_status" in value:
-        out["TapeStatus"] = value["tape_status"]
-    if "vtl_device" in value:
-        out["VTLDevice"] = value["vtl_device"]
-    if "progress" in value:
-        out["Progress"] = (
-            "NaN"
-            if value["progress"] != value["progress"]
-            else "Infinity"
-            if value["progress"] == float("inf")
-            else "-Infinity"
-            if value["progress"] == float("-inf")
-            else value["progress"]
-        )
-    if "tape_used_in_bytes" in value:
-        out["TapeUsedInBytes"] = value["tape_used_in_bytes"]
-    if "kms_key" in value:
-        out["KMSKey"] = value["kms_key"]
-    if "pool_id" in value:
-        out["PoolId"] = value["pool_id"]
-    out["Worm"] = value.get("worm", False)
-    if "retention_start_date" in value:
-        import capo_storage_gateway.types.time
-
-        out["RetentionStartDate"] = (
-            capo_storage_gateway.types.time.serialize_aws_json_1_1(
-                value["retention_start_date"]
-            )
-        )
-    if "pool_entry_date" in value:
-        import capo_storage_gateway.types.time
-
-        out["PoolEntryDate"] = capo_storage_gateway.types.time.serialize_aws_json_1_1(
-            value["pool_entry_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Tape:
     out: Tape = {}  # type: ignore[typeddict-item]
     if data.get("TapeARN") is not None:

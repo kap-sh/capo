@@ -17,13 +17,6 @@ class InvalidS3BucketNameException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidS3BucketNameException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidS3BucketNameException_:
     out: InvalidS3BucketNameException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -42,28 +42,3 @@ def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostInput) -> dict:
         else value["amount"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostInput:
-    out: GetUsageLinesEstimatedCostInput = {}  # type: ignore[typeddict-item]
-    if data.get("serviceCode") is not None:
-        out["service_code"] = data["serviceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("usageType") is not None:
-        out["usage_type"] = data["usageType"]
-    else:
-        out["usage_type"] = ""
-    if data.get("operation") is not None:
-        out["operation"] = data["operation"]
-    else:
-        out["operation"] = ""
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("amount") is not None:
-        out["amount"] = float(data["amount"])
-    else:
-        out["amount"] = 0.0
-    return out

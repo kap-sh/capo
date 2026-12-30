@@ -17,15 +17,6 @@ class InvalidSignal(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvalidSignal) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvalidSignal:
     out: InvalidSignal = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

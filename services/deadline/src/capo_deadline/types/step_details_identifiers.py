@@ -22,16 +22,3 @@ def serialize_json(value: StepDetailsIdentifiers) -> dict:
     out["jobId"] = value["job_id"]
     out["stepId"] = value["step_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StepDetailsIdentifiers:
-    out: StepDetailsIdentifiers = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("stepId") is not None:
-        out["step_id"] = data["stepId"]
-    else:
-        out["step_id"] = ""
-    return out

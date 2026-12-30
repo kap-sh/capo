@@ -18,22 +18,6 @@ class GetNetworkInsightsAccessScopeContentResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetNetworkInsightsAccessScopeContentResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_insights_access_scope_content" in value:
-        import capo_ec2.types.network_insights_access_scope_content
-
-        capo_ec2.types.network_insights_access_scope_content.serialize_ec2_query(
-            value["network_insights_access_scope_content"],
-            pairs,
-            f"{key_prefix}NetworkInsightsAccessScopeContent",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetNetworkInsightsAccessScopeContentResult:
     out: GetNetworkInsightsAccessScopeContentResult = {}  # type: ignore[typeddict-item]
     child_network_insights_access_scope_content = el.find(

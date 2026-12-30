@@ -23,29 +23,6 @@ class CodeInterpreterInvocationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeInterpreterInvocationOutput) -> dict:
-    out: dict = {}
-    if "execution_output" in value:
-        out["executionOutput"] = value["execution_output"]
-    if "execution_error" in value:
-        out["executionError"] = value["execution_error"]
-    if "files" in value:
-        import capo_bedrock_agent_runtime.types.files
-
-        out["files"] = capo_bedrock_agent_runtime.types.files.serialize_json(
-            value["files"]
-        )
-    if "execution_timeout" in value:
-        out["executionTimeout"] = value["execution_timeout"]
-    if "metadata" in value:
-        import capo_bedrock_agent_runtime.types.metadata
-
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeInterpreterInvocationOutput:
     out: CodeInterpreterInvocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionOutput") is not None:

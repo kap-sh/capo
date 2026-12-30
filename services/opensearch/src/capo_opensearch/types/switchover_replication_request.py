@@ -20,16 +20,3 @@ def serialize_json(value: SwitchoverReplicationRequest) -> dict:
     out: dict = {}
     out["PeerDomainArn"] = value["peer_domain_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> SwitchoverReplicationRequest:
-    out: SwitchoverReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("PeerDomainArn") is not None:
-        out["peer_domain_arn"] = data["PeerDomainArn"]
-    else:
-        out["peer_domain_arn"] = ""
-    return out

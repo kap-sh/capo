@@ -28,20 +28,3 @@ def serialize_cbor(value: TagResourceRequest) -> dict:
         value["tags"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_partnercentral_marketing.types.tag_list
-
-        out["tags"] = capo_partnercentral_marketing.types.tag_list.deserialize_cbor(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = []
-    return out

@@ -19,14 +19,6 @@ class VerificationException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: VerificationException_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Message", str(value["message"])))
-    pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> VerificationException_:
     out: VerificationException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")

@@ -124,69 +124,6 @@ def serialize_json(value: CreateJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateJobRequest:
-    out: CreateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("queueId") is not None:
-        out["queue_id"] = data["queueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("template") is not None:
-        out["template"] = data["template"]
-    if data.get("templateType") is not None:
-        import capo_deadline.types.job_template_type
-
-        out["template_type"] = capo_deadline.types.job_template_type.deserialize_json(
-            data["templateType"]
-        )
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    else:
-        out["priority"] = 0
-    if data.get("parameters") is not None:
-        import capo_deadline.types.job_parameters
-
-        out["parameters"] = capo_deadline.types.job_parameters.deserialize_json(
-            data["parameters"]
-        )
-    if data.get("attachments") is not None:
-        import capo_deadline.types.attachments
-
-        out["attachments"] = capo_deadline.types.attachments.deserialize_json(
-            data["attachments"]
-        )
-    if data.get("storageProfileId") is not None:
-        out["storage_profile_id"] = data["storageProfileId"]
-    if data.get("targetTaskRunStatus") is not None:
-        import capo_deadline.types.create_job_target_task_run_status
-
-        out["target_task_run_status"] = (
-            capo_deadline.types.create_job_target_task_run_status.deserialize_json(
-                data["targetTaskRunStatus"]
-            )
-        )
-    if data.get("maxFailedTasksCount") is not None:
-        out["max_failed_tasks_count"] = data["maxFailedTasksCount"]
-    if data.get("maxRetriesPerTask") is not None:
-        out["max_retries_per_task"] = data["maxRetriesPerTask"]
-    if data.get("maxWorkerCount") is not None:
-        out["max_worker_count"] = data["maxWorkerCount"]
-    if data.get("sourceJobId") is not None:
-        out["source_job_id"] = data["sourceJobId"]
-    if data.get("nameOverride") is not None:
-        out["name_override"] = data["nameOverride"]
-    if data.get("descriptionOverride") is not None:
-        out["description_override"] = data["descriptionOverride"]
-    if data.get("tags") is not None:
-        import capo_deadline.types.tags
-
-        out["tags"] = capo_deadline.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template" in value:

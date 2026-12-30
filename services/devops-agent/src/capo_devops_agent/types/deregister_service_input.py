@@ -17,12 +17,3 @@ class DeregisterServiceInput(TypedDict, closed=True):
 def serialize_json(value: DeregisterServiceInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterServiceInput:
-    out: DeregisterServiceInput = {}  # type: ignore[typeddict-item]
-    if data.get("serviceId") is not None:
-        out["service_id"] = data["serviceId"]
-    else:
-        out["service_id"] = ""
-    return out

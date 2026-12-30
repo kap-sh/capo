@@ -19,21 +19,6 @@ class DescribeScalingPlanResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeScalingPlanResourcesResponse) -> dict:
-    out: dict = {}
-    if "scaling_plan_resources" in value:
-        import capo_auto_scaling_plans.types.scaling_plan_resources
-
-        out["ScalingPlanResources"] = (
-            capo_auto_scaling_plans.types.scaling_plan_resources.serialize_aws_json_1_1(
-                value["scaling_plan_resources"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeScalingPlanResourcesResponse:
     out: DescribeScalingPlanResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPlanResources") is not None:

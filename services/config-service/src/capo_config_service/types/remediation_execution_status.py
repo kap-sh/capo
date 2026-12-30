@@ -28,47 +28,6 @@ class RemediationExecutionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationExecutionStatus) -> dict:
-    out: dict = {}
-    if "resource_key" in value:
-        import capo_config_service.types.resource_key
-
-        out["ResourceKey"] = (
-            capo_config_service.types.resource_key.serialize_aws_json_1_1(
-                value["resource_key"]
-            )
-        )
-    if "state" in value:
-        import capo_config_service.types.remediation_execution_state
-
-        out["State"] = (
-            capo_config_service.types.remediation_execution_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "step_details" in value:
-        import capo_config_service.types.remediation_execution_steps
-
-        out["StepDetails"] = (
-            capo_config_service.types.remediation_execution_steps.serialize_aws_json_1_1(
-                value["step_details"]
-            )
-        )
-    if "invocation_time" in value:
-        import capo_config_service.types.date
-
-        out["InvocationTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["invocation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_config_service.types.date
-
-        out["LastUpdatedTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RemediationExecutionStatus:
     out: RemediationExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("ResourceKey") is not None:

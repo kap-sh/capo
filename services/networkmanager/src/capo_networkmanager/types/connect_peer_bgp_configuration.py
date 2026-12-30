@@ -21,19 +21,6 @@ class ConnectPeerBgpConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectPeerBgpConfiguration) -> dict:
-    out: dict = {}
-    if "core_network_asn" in value:
-        out["CoreNetworkAsn"] = value["core_network_asn"]
-    if "peer_asn" in value:
-        out["PeerAsn"] = value["peer_asn"]
-    if "core_network_address" in value:
-        out["CoreNetworkAddress"] = value["core_network_address"]
-    if "peer_address" in value:
-        out["PeerAddress"] = value["peer_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectPeerBgpConfiguration:
     out: ConnectPeerBgpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkAsn") is not None:

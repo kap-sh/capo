@@ -24,20 +24,3 @@ def serialize_json(value: TagResourceRequest) -> dict:
 
     out["Tags"] = capo_codestar_notifications.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_codestar_notifications.types.tags
-
-        out["tags"] = capo_codestar_notifications.types.tags.deserialize_json(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = {}
-    return out

@@ -49,28 +49,3 @@ def serialize_json(value: StartCommandExecutionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartCommandExecutionRequest:
-    out: StartCommandExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("targetArn") is not None:
-        out["target_arn"] = data["targetArn"]
-    else:
-        out["target_arn"] = ""
-    if data.get("commandArn") is not None:
-        out["command_arn"] = data["commandArn"]
-    else:
-        out["command_arn"] = ""
-    if data.get("parameters") is not None:
-        import capo_iot_jobs_data_plane.types.command_execution_parameter_map
-
-        out["parameters"] = (
-            capo_iot_jobs_data_plane.types.command_execution_parameter_map.deserialize_json(
-                data["parameters"]
-            )
-        )
-    if data.get("executionTimeoutSeconds") is not None:
-        out["execution_timeout_seconds"] = data["executionTimeoutSeconds"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

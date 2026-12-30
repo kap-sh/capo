@@ -22,17 +22,6 @@ class AppInstanceUserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceUserSummary) -> dict:
-    out: dict = {}
-    if "app_instance_user_arn" in value:
-        out["AppInstanceUserArn"] = value["app_instance_user_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "metadata" in value:
-        out["Metadata"] = value["metadata"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppInstanceUserSummary:
     out: AppInstanceUserSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.double_optional
@@ -93,35 +91,3 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateDBShardGroupMessage:
-    out: CreateDBShardGroupMessage = {}  # type: ignore[typeddict-item]
-    child_db_shard_group_identifier = el.find("DBShardGroupIdentifier")
-    if child_db_shard_group_identifier is not None:
-        out["db_shard_group_identifier"] = str(
-            child_db_shard_group_identifier.text or ""
-        )
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_compute_redundancy = el.find("ComputeRedundancy")
-    if child_compute_redundancy is not None:
-        out["compute_redundancy"] = int(child_compute_redundancy.text or "")
-    child_max_acu = el.find("MaxACU")
-    if child_max_acu is not None:
-        out["max_acu"] = float(child_max_acu.text or "")
-    child_min_acu = el.find("MinACU")
-    if child_min_acu is not None:
-        out["min_acu"] = float(child_min_acu.text or "")
-    child_publicly_accessible = el.find("PubliclyAccessible")
-    if child_publicly_accessible is not None:
-        out["publicly_accessible"] = (
-            child_publicly_accessible.text or ""
-        ).lower() == "true"
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out

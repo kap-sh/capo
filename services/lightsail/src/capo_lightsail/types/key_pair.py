@@ -35,43 +35,6 @@ class KeyPair(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeyPair) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "support_code" in value:
-        out["supportCode"] = value["support_code"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "tags" in value:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "fingerprint" in value:
-        out["fingerprint"] = value["fingerprint"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> KeyPair:
     out: KeyPair = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

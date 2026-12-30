@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_backup.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_backup.types.integer
     import capo_backup.types.restore_testing_recovery_point_selection
@@ -39,35 +37,4 @@ def serialize_json(value: RestoreTestingPlanForCreate) -> dict:
     if "schedule_expression_timezone" in value:
         out["ScheduleExpressionTimezone"] = value["schedule_expression_timezone"]
     out["StartWindowHours"] = value.get("start_window_hours", 0)
-    return out
-
-
-def deserialize_json(data: dict) -> RestoreTestingPlanForCreate:
-    out: RestoreTestingPlanForCreate = {}  # type: ignore[typeddict-item]
-    if data.get("RecoveryPointSelection") is not None:
-        import capo_backup.types.restore_testing_recovery_point_selection
-
-        out["recovery_point_selection"] = (
-            capo_backup.types.restore_testing_recovery_point_selection.deserialize_json(
-                data["RecoveryPointSelection"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RestoreTestingPlanForCreate.recovery_point_selection required"
-        )
-    if data.get("RestoreTestingPlanName") is not None:
-        out["restore_testing_plan_name"] = data["RestoreTestingPlanName"]
-    else:
-        out["restore_testing_plan_name"] = ""
-    if data.get("ScheduleExpression") is not None:
-        out["schedule_expression"] = data["ScheduleExpression"]
-    else:
-        out["schedule_expression"] = ""
-    if data.get("ScheduleExpressionTimezone") is not None:
-        out["schedule_expression_timezone"] = data["ScheduleExpressionTimezone"]
-    if data.get("StartWindowHours") is not None:
-        out["start_window_hours"] = data["StartWindowHours"]
-    else:
-        out["start_window_hours"] = 0
     return out

@@ -33,28 +33,6 @@ class DataTableEvaluatedValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableEvaluatedValue) -> dict:
-    out: dict = {}
-    out["RecordId"] = value["record_id"]
-    import capo_connect.types.primary_values_set
-
-    out["PrimaryValues"] = capo_connect.types.primary_values_set.serialize_json(
-        value["primary_values"]
-    )
-    out["AttributeName"] = value["attribute_name"]
-    import capo_connect.types.data_table_attribute_value_type
-
-    out["ValueType"] = (
-        capo_connect.types.data_table_attribute_value_type.serialize_json(
-            value["value_type"]
-        )
-    )
-    out["Found"] = value.get("found", False)
-    out["Error"] = value.get("error", False)
-    out["EvaluatedValue"] = value["evaluated_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataTableEvaluatedValue:
     out: DataTableEvaluatedValue = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:

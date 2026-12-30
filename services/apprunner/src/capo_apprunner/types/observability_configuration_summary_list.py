@@ -11,19 +11,6 @@ ObservabilityConfigurationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ObservabilityConfigurationSummaryList) -> list:
-    import capo_apprunner.types.observability_configuration_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_apprunner.types.observability_configuration_summary.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ObservabilityConfigurationSummaryList:
     import capo_apprunner.types.observability_configuration_summary
 

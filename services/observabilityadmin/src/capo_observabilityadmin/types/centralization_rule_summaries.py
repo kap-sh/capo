@@ -11,19 +11,6 @@ CentralizationRuleSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CentralizationRuleSummaries) -> list:
-    import capo_observabilityadmin.types.centralization_rule_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_observabilityadmin.types.centralization_rule_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CentralizationRuleSummaries:
     import capo_observabilityadmin.types.centralization_rule_summary
 

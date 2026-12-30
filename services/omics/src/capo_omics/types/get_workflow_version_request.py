@@ -29,26 +29,3 @@ class GetWorkflowVersionRequest(TypedDict, closed=True):
 def serialize_json(value: GetWorkflowVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWorkflowVersionRequest:
-    out: GetWorkflowVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("versionName") is not None:
-        out["version_name"] = data["versionName"]
-    else:
-        out["version_name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    if data.get("export") is not None:
-        import capo_omics.types.workflow_export_list
-
-        out["export"] = capo_omics.types.workflow_export_list.deserialize_json(
-            data["export"]
-        )
-    if data.get("workflowOwnerId") is not None:
-        out["workflow_owner_id"] = data["workflowOwnerId"]
-    return out

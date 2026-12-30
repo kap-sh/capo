@@ -55,67 +55,6 @@ class ClusterNodeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterNodeSummary) -> dict:
-    out: dict = {}
-    if "instance_group_name" in value:
-        out["InstanceGroupName"] = value["instance_group_name"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "node_logical_id" in value:
-        out["NodeLogicalId"] = value["node_logical_id"]
-    if "instance_type" in value:
-        import capo_sagemaker.types.cluster_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.cluster_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "launch_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LaunchTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["launch_time"]
-        )
-    if "last_software_update_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastSoftwareUpdateTime"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-                value["last_software_update_time"]
-            )
-        )
-    if "instance_status" in value:
-        import capo_sagemaker.types.cluster_instance_status_details
-
-        out["InstanceStatus"] = (
-            capo_sagemaker.types.cluster_instance_status_details.serialize_aws_json_1_1(
-                value["instance_status"]
-            )
-        )
-    if "ultra_server_info" in value:
-        import capo_sagemaker.types.ultra_server_info
-
-        out["UltraServerInfo"] = (
-            capo_sagemaker.types.ultra_server_info.serialize_aws_json_1_1(
-                value["ultra_server_info"]
-            )
-        )
-    if "private_dns_hostname" in value:
-        out["PrivateDnsHostname"] = value["private_dns_hostname"]
-    if "current_image_release_version" in value:
-        out["CurrentImageReleaseVersion"] = value["current_image_release_version"]
-    if "image_version_status" in value:
-        import capo_sagemaker.types.cluster_image_version_status
-
-        out["ImageVersionStatus"] = (
-            capo_sagemaker.types.cluster_image_version_status.serialize_aws_json_1_1(
-                value["image_version_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterNodeSummary:
     out: ClusterNodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroupName") is not None:

@@ -30,25 +30,6 @@ class ListBusinessSupportAccountChargesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBusinessSupportAccountChargesResponse) -> dict:
-    out: dict = {}
-    out["billingMonth"] = value["billing_month"]
-    out["isEstimated"] = value["is_estimated"]
-    out["totalSupportCharge"] = value["total_support_charge"]
-    out["totalSupportEligibleSpend"] = value["total_support_eligible_spend"]
-    out["accountCount"] = value["account_count"]
-    import capo_billing.types.business_support_account_charge_list
-
-    out["accountCharges"] = (
-        capo_billing.types.business_support_account_charge_list.serialize_aws_json_1_0(
-            value["account_charges"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListBusinessSupportAccountChargesResponse:
     out: ListBusinessSupportAccountChargesResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingMonth") is not None:

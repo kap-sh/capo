@@ -18,14 +18,3 @@ def serialize_json(value: ListTaskPropertiesOverride) -> list:
     for item in value:
         out.append(capo_batch.types.task_properties_override.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ListTaskPropertiesOverride:
-    import capo_batch.types.task_properties_override
-
-    out: ListTaskPropertiesOverride = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_batch.types.task_properties_override.deserialize_json(item))
-    return out

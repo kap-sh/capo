@@ -11,15 +11,6 @@ UsageTopAccountsResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageTopAccountsResultList) -> list:
-    import capo_guardduty.types.usage_top_accounts_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.usage_top_accounts_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UsageTopAccountsResultList:
     import capo_guardduty.types.usage_top_accounts_result
 

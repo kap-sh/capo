@@ -11,17 +11,6 @@ __listOfRuleResult: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfRuleResult) -> list:
-    import capo_route53_recovery_readiness.types.rule_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53_recovery_readiness.types.rule_result.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfRuleResult:
     import capo_route53_recovery_readiness.types.rule_result
 

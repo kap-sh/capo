@@ -19,21 +19,6 @@ class DescribeComplianceByResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeComplianceByResourceResponse) -> dict:
-    out: dict = {}
-    if "compliance_by_resources" in value:
-        import capo_config_service.types.compliance_by_resources
-
-        out["ComplianceByResources"] = (
-            capo_config_service.types.compliance_by_resources.serialize_aws_json_1_1(
-                value["compliance_by_resources"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeComplianceByResourceResponse:
     out: DescribeComplianceByResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceByResources") is not None:

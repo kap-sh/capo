@@ -22,18 +22,3 @@ def serialize_json(value: ConfigurationDefinitionsInputList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> ConfigurationDefinitionsInputList:
-    import capo_ssm_quicksetup.types.configuration_definition_input
-
-    out: ConfigurationDefinitionsInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ssm_quicksetup.types.configuration_definition_input.deserialize_json(
-                item
-            )
-        )
-    return out

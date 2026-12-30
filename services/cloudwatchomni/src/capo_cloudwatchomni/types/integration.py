@@ -48,63 +48,6 @@ class Integration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Integration) -> dict:
-    out: dict = {}
-    out["integrationId"] = value["integration_id"]
-    if "integration_arn" in value:
-        out["integrationArn"] = value["integration_arn"]
-    import capo_cloudwatchomni.types.integration_type
-
-    out["integrationType"] = capo_cloudwatchomni.types.integration_type.serialize_cbor(
-        value["integration_type"]
-    )
-    out["name"] = value["name"]
-    import capo_cloudwatchomni.types.integration_status
-
-    out["status"] = capo_cloudwatchomni.types.integration_status.serialize_cbor(
-        value["status"]
-    )
-    if "auth_type" in value:
-        import capo_cloudwatchomni.types.auth_type
-
-        out["authType"] = capo_cloudwatchomni.types.auth_type.serialize_cbor(
-            value["auth_type"]
-        )
-    if "credential_arn" in value:
-        out["credentialArn"] = value["credential_arn"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "integration_attributes" in value:
-        import capo_cloudwatchomni.types.string_map
-
-        out["integrationAttributes"] = (
-            capo_cloudwatchomni.types.string_map.serialize_cbor(
-                value["integration_attributes"]
-            )
-        )
-    if "authorization_url" in value:
-        out["authorizationUrl"] = value["authorization_url"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "created_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    if "scope" in value:
-        import capo_cloudwatchomni.types.scope
-
-        out["scope"] = capo_cloudwatchomni.types.scope.serialize_cbor(value["scope"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:

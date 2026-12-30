@@ -20,16 +20,3 @@ def serialize_json(value: FilterList) -> list:
             capo_license_manager_linux_subscriptions.types.filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> FilterList:
-    import capo_license_manager_linux_subscriptions.types.filter
-
-    out: FilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_license_manager_linux_subscriptions.types.filter.deserialize_json(item)
-        )
-    return out

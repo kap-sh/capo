@@ -13,12 +13,3 @@ def serialize_json(value: UserContext) -> dict:
     out: dict = {}
     out["userId"] = value["user_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UserContext:
-    out: UserContext = {}  # type: ignore[typeddict-item]
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    return out

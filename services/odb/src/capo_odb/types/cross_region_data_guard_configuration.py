@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: CrossRegionDataGuardConfiguration) -> dict:
     out: dict = {}
     out["sourceAutonomousDatabaseArn"] = value["source_autonomous_database_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CrossRegionDataGuardConfiguration:
-    out: CrossRegionDataGuardConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("sourceAutonomousDatabaseArn") is not None:
-        out["source_autonomous_database_arn"] = data["sourceAutonomousDatabaseArn"]
-    else:
-        out["source_autonomous_database_arn"] = ""
-    return out

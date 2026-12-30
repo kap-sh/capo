@@ -87,55 +87,6 @@ def serialize_aws_json_1_1(value: ListOperationsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListOperationsRequest:
-    out: ListOperationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubmittedSince") is not None:
-        import capo_route_53_domains.types.timestamp
-
-        out["submitted_since"] = (
-            capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
-                data["SubmittedSince"]
-            )
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    if data.get("Status") is not None:
-        import capo_route_53_domains.types.operation_status_list
-
-        out["status"] = (
-            capo_route_53_domains.types.operation_status_list.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_route_53_domains.types.operation_type_list
-
-        out["type"] = (
-            capo_route_53_domains.types.operation_type_list.deserialize_aws_json_1_1(
-                data["Type"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_route_53_domains.types.list_operations_sort_attribute_name
-
-        out["sort_by"] = (
-            capo_route_53_domains.types.list_operations_sort_attribute_name.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_route_53_domains.types.sort_order
-
-        out["sort_order"] = (
-            capo_route_53_domains.types.sort_order.deserialize_aws_json_1_1(
-                data["SortOrder"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListOperationsRequest) -> dict:
     out: dict = {}
@@ -176,48 +127,5 @@ def serialize_cbor(value: ListOperationsRequest) -> dict:
 
         out["SortOrder"] = capo_route_53_domains.types.sort_order.serialize_cbor(
             value["sort_order"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListOperationsRequest:
-    out: ListOperationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubmittedSince") is not None:
-        import capo_route_53_domains.types.timestamp
-
-        out["submitted_since"] = capo_route_53_domains.types.timestamp.deserialize_cbor(
-            data["SubmittedSince"]
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    if data.get("Status") is not None:
-        import capo_route_53_domains.types.operation_status_list
-
-        out["status"] = (
-            capo_route_53_domains.types.operation_status_list.deserialize_cbor(
-                data["Status"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_route_53_domains.types.operation_type_list
-
-        out["type"] = capo_route_53_domains.types.operation_type_list.deserialize_cbor(
-            data["Type"]
-        )
-    if data.get("SortBy") is not None:
-        import capo_route_53_domains.types.list_operations_sort_attribute_name
-
-        out["sort_by"] = (
-            capo_route_53_domains.types.list_operations_sort_attribute_name.deserialize_cbor(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_route_53_domains.types.sort_order
-
-        out["sort_order"] = capo_route_53_domains.types.sort_order.deserialize_cbor(
-            data["SortOrder"]
         )
     return out

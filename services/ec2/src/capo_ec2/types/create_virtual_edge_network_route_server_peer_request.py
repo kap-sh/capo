@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.long
@@ -88,55 +86,3 @@ def serialize_ec2_query(
         capo_ec2.types.virtual_edge_network_route_server_peer_endpoint.serialize_ec2_query(
             value["route_server_endpoint"], pairs, f"{key_prefix}RouteServerEndpoint"
         )
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> CreateVirtualEdgeNetworkRouteServerPeerRequest:
-    out: CreateVirtualEdgeNetworkRouteServerPeerRequest = {}  # type: ignore[typeddict-item]
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_amazon_side_asn = el.find("AmazonSideAsn")
-    if child_amazon_side_asn is not None:
-        out["amazon_side_asn"] = int(child_amazon_side_asn.text or "")
-    child_bgp_options = el.find("BgpOptions")
-    if child_bgp_options is not None:
-        import capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options_request
-
-        out["bgp_options"] = (
-            capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options_request.deserialize_ec2_query(
-                child_bgp_options
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipv4_peer_address_range = el.find("Ipv4PeerAddressRange")
-    if child_ipv4_peer_address_range is not None:
-        out["ipv4_peer_address_range"] = str(child_ipv4_peer_address_range.text or "")
-    child_ipv6_peer_address_range = el.find("Ipv6PeerAddressRange")
-    if child_ipv6_peer_address_range is not None:
-        out["ipv6_peer_address_range"] = str(child_ipv6_peer_address_range.text or "")
-    child_secondary_subnet_id = el.find("SecondarySubnetId")
-    if child_secondary_subnet_id is not None:
-        out["secondary_subnet_id"] = str(child_secondary_subnet_id.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_route_server_endpoint = el.find("RouteServerEndpoint")
-    if child_route_server_endpoint is not None:
-        import capo_ec2.types.virtual_edge_network_route_server_peer_endpoint
-
-        out["route_server_endpoint"] = (
-            capo_ec2.types.virtual_edge_network_route_server_peer_endpoint.deserialize_ec2_query(
-                child_route_server_endpoint
-            )
-        )
-    return out

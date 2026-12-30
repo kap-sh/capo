@@ -19,19 +19,6 @@ class MonitorErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorErrorDetails) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_iotsitewise.types.monitor_error_code
-
-        out["code"] = capo_iotsitewise.types.monitor_error_code.serialize_json(
-            value["code"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> MonitorErrorDetails:
     out: MonitorErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

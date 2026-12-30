@@ -22,27 +22,6 @@ class GetAutoSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAutoSnapshotsResult) -> dict:
-    out: dict = {}
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "auto_snapshots" in value:
-        import capo_lightsail.types.auto_snapshot_details_list
-
-        out["autoSnapshots"] = (
-            capo_lightsail.types.auto_snapshot_details_list.serialize_aws_json_1_1(
-                value["auto_snapshots"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAutoSnapshotsResult:
     out: GetAutoSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:

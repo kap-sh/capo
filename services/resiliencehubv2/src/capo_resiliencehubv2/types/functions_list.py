@@ -9,9 +9,5 @@ FunctionsList: TypeAlias = list["capo_resiliencehubv2.types.entity_id.EntityId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionsList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> FunctionsList:
     return [item for item in data if item is not None]

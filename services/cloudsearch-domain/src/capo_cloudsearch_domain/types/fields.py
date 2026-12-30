@@ -13,15 +13,6 @@ Fields: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: Fields) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_cloudsearch_domain.types.field_value
-
-        out[key] = capo_cloudsearch_domain.types.field_value.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> Fields:
     out: Fields = {}
     for key, value in data.items():

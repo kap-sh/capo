@@ -24,25 +24,6 @@ class ListAvailableManagedRuleGroupVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListAvailableManagedRuleGroupVersionsResponse,
-) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "versions" in value:
-        import capo_wafv2.types.managed_rule_group_versions
-
-        out["Versions"] = (
-            capo_wafv2.types.managed_rule_group_versions.serialize_aws_json_1_1(
-                value["versions"]
-            )
-        )
-    if "current_default_version" in value:
-        out["CurrentDefaultVersion"] = value["current_default_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListAvailableManagedRuleGroupVersionsResponse:

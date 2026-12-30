@@ -46,29 +46,3 @@ def serialize_xml(
         capo_cloudfront.types.viewer_fallback.serialize_xml(
             value["viewer_fallback"], el, "ViewerFallback"
         )
-
-
-def deserialize_xml(el: Element) -> UpdateConnectionGroupRequest:
-    out: UpdateConnectionGroupRequest = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    child_ipv6_enabled = el.find("Ipv6Enabled")
-    if child_ipv6_enabled is not None:
-        out["ipv6_enabled"] = (child_ipv6_enabled.text or "").lower() == "true"
-    child_anycast_ip_list_id = el.find("AnycastIpListId")
-    if child_anycast_ip_list_id is not None:
-        out["anycast_ip_list_id"] = str(child_anycast_ip_list_id.text or "")
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    child_viewer_fallback = el.find("ViewerFallback")
-    if child_viewer_fallback is not None:
-        import capo_cloudfront.types.viewer_fallback
-
-        out["viewer_fallback"] = capo_cloudfront.types.viewer_fallback.deserialize_xml(
-            child_viewer_fallback
-        )
-    return out

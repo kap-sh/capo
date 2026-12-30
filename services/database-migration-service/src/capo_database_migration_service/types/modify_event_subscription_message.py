@@ -46,26 +46,3 @@ def serialize_aws_json_1_1(value: ModifyEventSubscriptionMessage) -> dict:
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ModifyEventSubscriptionMessage:
-    out: ModifyEventSubscriptionMessage = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriptionName") is not None:
-        out["subscription_name"] = data["SubscriptionName"]
-    else:
-        out["subscription_name"] = ""
-    if data.get("SnsTopicArn") is not None:
-        out["sns_topic_arn"] = data["SnsTopicArn"]
-    if data.get("SourceType") is not None:
-        out["source_type"] = data["SourceType"]
-    if data.get("EventCategories") is not None:
-        import capo_database_migration_service.types.event_categories_list
-
-        out["event_categories"] = (
-            capo_database_migration_service.types.event_categories_list.deserialize_aws_json_1_1(
-                data["EventCategories"]
-            )
-        )
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    return out

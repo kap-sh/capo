@@ -36,28 +36,3 @@ def serialize_aws_json_1_1(value: BatchCreatePartitionRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchCreatePartitionRequest:
-    out: BatchCreatePartitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("PartitionInputList") is not None:
-        import capo_glue.types.partition_input_list
-
-        out["partition_input_list"] = (
-            capo_glue.types.partition_input_list.deserialize_aws_json_1_1(
-                data["PartitionInputList"]
-            )
-        )
-    else:
-        out["partition_input_list"] = []
-    return out

@@ -17,12 +17,3 @@ class DescribeUserHierarchyStructureRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeUserHierarchyStructureRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeUserHierarchyStructureRequest:
-    out: DescribeUserHierarchyStructureRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    return out

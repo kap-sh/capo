@@ -27,20 +27,3 @@ class ListAggregateResourceSynchronizationStatusesInput(TypedDict, closed=True):
 def serialize_json(value: ListAggregateResourceSynchronizationStatusesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAggregateResourceSynchronizationStatusesInput:
-    out: ListAggregateResourceSynchronizationStatusesInput = {}  # type: ignore[typeddict-item]
-    if data.get("synchronizationStatus") is not None:
-        import capo_network_security_manager.types.synchronization_status
-
-        out["synchronization_status"] = (
-            capo_network_security_manager.types.synchronization_status.deserialize_json(
-                data["synchronizationStatus"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -31,30 +31,6 @@ class CostAllocationTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostAllocationTag) -> dict:
-    out: dict = {}
-    out["TagKey"] = value["tag_key"]
-    import capo_cost_explorer.types.cost_allocation_tag_type
-
-    out["Type"] = (
-        capo_cost_explorer.types.cost_allocation_tag_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    )
-    import capo_cost_explorer.types.cost_allocation_tag_status
-
-    out["Status"] = (
-        capo_cost_explorer.types.cost_allocation_tag_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    if "last_updated_date" in value:
-        out["LastUpdatedDate"] = value["last_updated_date"]
-    if "last_used_date" in value:
-        out["LastUsedDate"] = value["last_used_date"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CostAllocationTag:
     out: CostAllocationTag = {}  # type: ignore[typeddict-item]
     if data.get("TagKey") is not None:

@@ -27,17 +27,6 @@ def serialize_aws_json_1_1(value: ListUserSessionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListUserSessionsRequest:
-    out: ListUserSessionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 def redact_sensitive(value: ListUserSessionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

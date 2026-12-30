@@ -16,13 +16,6 @@ class DetectionRuleEksRequirements(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectionRuleEksRequirements) -> dict:
-    out: dict = {}
-    if "min_agent_version" in value:
-        out["minAgentVersion"] = value["min_agent_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> DetectionRuleEksRequirements:
     out: DetectionRuleEksRequirements = {}  # type: ignore[typeddict-item]
     if data.get("minAgentVersion") is not None:

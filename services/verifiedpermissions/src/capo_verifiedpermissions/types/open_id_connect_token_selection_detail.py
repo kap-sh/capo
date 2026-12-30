@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError, SerializationError
+from capo_verifiedpermissions.errors import DeserializationError
 from capo_verifiedpermissions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,33 +28,6 @@ OpenIdConnectTokenSelectionDetail: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenIdConnectTokenSelectionDetail) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"OpenIdConnectTokenSelectionDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "accessTokenOnly" in value:
-        import capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail
-
-        return {
-            "accessTokenOnly": capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail.serialize_aws_json_1_0(
-                value["accessTokenOnly"]
-            )
-        }
-    elif "identityTokenOnly" in value:
-        import capo_verifiedpermissions.types.open_id_connect_identity_token_configuration_detail
-
-        return {
-            "identityTokenOnly": capo_verifiedpermissions.types.open_id_connect_identity_token_configuration_detail.serialize_aws_json_1_0(
-                value["identityTokenOnly"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "OpenIdConnectTokenSelectionDetail: no variant present"
-        )
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpenIdConnectTokenSelectionDetail:
     if data.get("accessTokenOnly") is not None:
         import capo_verifiedpermissions.types.open_id_connect_access_token_configuration_detail

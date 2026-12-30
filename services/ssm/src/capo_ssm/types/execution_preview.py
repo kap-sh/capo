@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_ssm.errors import DeserializationError, SerializationError
+from capo_ssm.errors import DeserializationError
 from capo_ssm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ ExecutionPreview: TypeAlias = ExecutionPreviewAutomationMember | UnknownUnionMem
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionPreview) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ExecutionPreview: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Automation" in value:
-        import capo_ssm.types.automation_execution_preview
-
-        return {
-            "Automation": capo_ssm.types.automation_execution_preview.serialize_aws_json_1_1(
-                value["Automation"]
-            )
-        }
-    else:
-        raise SerializationError("ExecutionPreview: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecutionPreview:
     if data.get("Automation") is not None:
         import capo_ssm.types.automation_execution_preview

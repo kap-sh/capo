@@ -28,41 +28,6 @@ class EventSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventSource) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "creation_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["CreationTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["creation_time"]
-            )
-        )
-    if "expiration_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["ExpirationTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["expiration_time"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        import capo_cloudwatch_events.types.event_source_state
-
-        out["State"] = (
-            capo_cloudwatch_events.types.event_source_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventSource:
     out: EventSource = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

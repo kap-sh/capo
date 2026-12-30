@@ -22,29 +22,6 @@ class ConditionExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConditionExecution) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_codepipeline.types.condition_execution_status
-
-        out["status"] = (
-            capo_codepipeline.types.condition_execution_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    if "last_status_change" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["lastStatusChange"] = (
-            capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-                value["last_status_change"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConditionExecution:
     out: ConditionExecution = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
@@ -69,27 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> ConditionExecution:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConditionExecution) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_codepipeline.types.condition_execution_status
-
-        out["status"] = (
-            capo_codepipeline.types.condition_execution_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    if "last_status_change" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["lastStatusChange"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["last_status_change"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConditionExecution:
     out: ConditionExecution = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -51,32 +51,3 @@ def serialize_aws_json_1_1(value: MonitoringConfigurationUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MonitoringConfigurationUpdate:
-    out: MonitoringConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationTypeUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.configuration_type
-
-        out["configuration_type_update"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.deserialize_aws_json_1_1(
-                data["ConfigurationTypeUpdate"]
-            )
-        )
-    if data.get("MetricsLevelUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.metrics_level
-
-        out["metrics_level_update"] = (
-            capo_kinesis_analytics_v2.types.metrics_level.deserialize_aws_json_1_1(
-                data["MetricsLevelUpdate"]
-            )
-        )
-    if data.get("LogLevelUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.log_level
-
-        out["log_level_update"] = (
-            capo_kinesis_analytics_v2.types.log_level.deserialize_aws_json_1_1(
-                data["LogLevelUpdate"]
-            )
-        )
-    return out

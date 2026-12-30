@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: DisassociateCrossAccountReplicaRequest) -> dic
     out["SecretId"] = value["secret_id"]
     out["CrossAccountReplicaARN"] = value["cross_account_replica_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateCrossAccountReplicaRequest:
-    out: DisassociateCrossAccountReplicaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("CrossAccountReplicaARN") is not None:
-        out["cross_account_replica_arn"] = data["CrossAccountReplicaARN"]
-    else:
-        out["cross_account_replica_arn"] = ""
-    return out

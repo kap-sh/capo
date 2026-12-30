@@ -32,33 +32,6 @@ class TestAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestAction) -> dict:
-    out: dict = {}
-    out["actionId"] = value["action_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["resourceType"] = value["resource_type"]
-    if "action_name" in value:
-        out["actionName"] = value["action_name"]
-    if "parameters" in value:
-        import capo_resiliencehubv2.types.test_template_action_parameters
-
-        out["parameters"] = (
-            capo_resiliencehubv2.types.test_template_action_parameters.serialize_json(
-                value["parameters"]
-            )
-        )
-    if "start_after" in value:
-        import capo_resiliencehubv2.types.test_template_action_start_after_list
-
-        out["startAfter"] = (
-            capo_resiliencehubv2.types.test_template_action_start_after_list.serialize_json(
-                value["start_after"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestAction:
     out: TestAction = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:

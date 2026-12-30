@@ -16,19 +16,6 @@ class RelatedObservations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelatedObservations) -> dict:
-    out: dict = {}
-    if "observation_list" in value:
-        import capo_application_insights.types.observation_list
-
-        out["ObservationList"] = (
-            capo_application_insights.types.observation_list.serialize_aws_json_1_1(
-                value["observation_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelatedObservations:
     out: RelatedObservations = {}  # type: ignore[typeddict-item]
     if data.get("ObservationList") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> RelatedObservations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RelatedObservations) -> dict:
-    out: dict = {}
-    if "observation_list" in value:
-        import capo_application_insights.types.observation_list
-
-        out["ObservationList"] = (
-            capo_application_insights.types.observation_list.serialize_cbor(
-                value["observation_list"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RelatedObservations:
     out: RelatedObservations = {}  # type: ignore[typeddict-item]
     if data.get("ObservationList") is not None:

@@ -18,27 +18,6 @@ class EncodingParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncodingParameters) -> dict:
-    out: dict = {}
-    if "compression_factor" in value:
-        out["compressionFactor"] = (
-            "NaN"
-            if value["compression_factor"] != value["compression_factor"]
-            else "Infinity"
-            if value["compression_factor"] == float("inf")
-            else "-Infinity"
-            if value["compression_factor"] == float("-inf")
-            else value["compression_factor"]
-        )
-    if "encoder_profile" in value:
-        import capo_mediaconnect.types.encoder_profile
-
-        out["encoderProfile"] = capo_mediaconnect.types.encoder_profile.serialize_json(
-            value["encoder_profile"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EncodingParameters:
     out: EncodingParameters = {}  # type: ignore[typeddict-item]
     if data.get("compressionFactor") is not None:

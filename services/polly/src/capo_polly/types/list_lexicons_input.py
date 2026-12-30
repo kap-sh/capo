@@ -17,10 +17,3 @@ class ListLexiconsInput(TypedDict, closed=True):
 def serialize_json(value: ListLexiconsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListLexiconsInput:
-    out: ListLexiconsInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

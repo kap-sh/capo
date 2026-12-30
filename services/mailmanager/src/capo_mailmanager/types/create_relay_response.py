@@ -14,12 +14,6 @@ class CreateRelayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRelayResponse) -> dict:
-    out: dict = {}
-    out["RelayId"] = value["relay_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateRelayResponse:
     out: CreateRelayResponse = {}  # type: ignore[typeddict-item]
     if data.get("RelayId") is not None:
@@ -30,12 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRelayResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateRelayResponse) -> dict:
-    out: dict = {}
-    out["RelayId"] = value["relay_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateRelayResponse:
     out: CreateRelayResponse = {}  # type: ignore[typeddict-item]
     if data.get("RelayId") is not None:

@@ -42,34 +42,3 @@ def serialize_json(value: RecordPatch) -> dict:
             value["device_last_modified_date"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RecordPatch:
-    out: RecordPatch = {}  # type: ignore[typeddict-item]
-    if data.get("Op") is not None:
-        import capo_cognito_sync.types.operation
-
-        out["op"] = capo_cognito_sync.types.operation.deserialize_json(data["Op"])
-    else:
-        import typing
-
-        out["op"] = typing.cast("capo_cognito_sync.types.operation.Operation", "")
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    if data.get("SyncCount") is not None:
-        out["sync_count"] = data["SyncCount"]
-    else:
-        out["sync_count"] = 0
-    if data.get("DeviceLastModifiedDate") is not None:
-        import capo_cognito_sync.types.date
-
-        out["device_last_modified_date"] = (
-            capo_cognito_sync.types.date.deserialize_json(
-                data["DeviceLastModifiedDate"]
-            )
-        )
-    return out

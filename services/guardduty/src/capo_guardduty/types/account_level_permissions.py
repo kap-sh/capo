@@ -16,19 +16,6 @@ class AccountLevelPermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountLevelPermissions) -> dict:
-    out: dict = {}
-    if "block_public_access" in value:
-        import capo_guardduty.types.block_public_access
-
-        out["blockPublicAccess"] = (
-            capo_guardduty.types.block_public_access.serialize_json(
-                value["block_public_access"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountLevelPermissions:
     out: AccountLevelPermissions = {}  # type: ignore[typeddict-item]
     if data.get("blockPublicAccess") is not None:

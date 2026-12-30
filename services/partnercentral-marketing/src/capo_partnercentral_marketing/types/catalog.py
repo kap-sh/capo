@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.partnercentralmarketing#Catalog``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Catalog shape."""
 Catalog: TypeAlias = Literal[
@@ -12,7 +12,3 @@ Catalog: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Catalog) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> Catalog:
-    return cast(Catalog, data)

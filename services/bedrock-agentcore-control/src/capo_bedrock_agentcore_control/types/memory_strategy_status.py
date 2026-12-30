@@ -11,9 +11,5 @@ MemoryStrategyStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryStrategyStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MemoryStrategyStatus:
     return cast(MemoryStrategyStatus, data)

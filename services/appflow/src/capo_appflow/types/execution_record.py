@@ -34,55 +34,6 @@ class ExecutionRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionRecord) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "execution_status" in value:
-        import capo_appflow.types.execution_status
-
-        out["executionStatus"] = capo_appflow.types.execution_status.serialize_json(
-            value["execution_status"]
-        )
-    if "execution_result" in value:
-        import capo_appflow.types.execution_result
-
-        out["executionResult"] = capo_appflow.types.execution_result.serialize_json(
-            value["execution_result"]
-        )
-    if "started_at" in value:
-        import capo_appflow.types.date
-
-        out["startedAt"] = capo_appflow.types.date.serialize_json(value["started_at"])
-    if "last_updated_at" in value:
-        import capo_appflow.types.date
-
-        out["lastUpdatedAt"] = capo_appflow.types.date.serialize_json(
-            value["last_updated_at"]
-        )
-    if "data_pull_start_time" in value:
-        import capo_appflow.types.date
-
-        out["dataPullStartTime"] = capo_appflow.types.date.serialize_json(
-            value["data_pull_start_time"]
-        )
-    if "data_pull_end_time" in value:
-        import capo_appflow.types.date
-
-        out["dataPullEndTime"] = capo_appflow.types.date.serialize_json(
-            value["data_pull_end_time"]
-        )
-    if "metadata_catalog_details" in value:
-        import capo_appflow.types.metadata_catalog_details
-
-        out["metadataCatalogDetails"] = (
-            capo_appflow.types.metadata_catalog_details.serialize_json(
-                value["metadata_catalog_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionRecord:
     out: ExecutionRecord = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

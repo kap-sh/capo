@@ -74,57 +74,6 @@ def serialize_cbor(value: PutTraceRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PutTraceRequest:
-    out: PutTraceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("format") is not None:
-        import capo_context.types.trace_format
-
-        out["format"] = capo_context.types.trace_format.deserialize_cbor(data["format"])
-    else:
-        import typing
-
-        out["format"] = typing.cast("capo_context.types.trace_format.TraceFormat", "")
-    if data.get("traceDocuments") is not None:
-        import capo_context.types.trace_document_list
-
-        out["trace_documents"] = (
-            capo_context.types.trace_document_list.deserialize_cbor(
-                data["traceDocuments"]
-            )
-        )
-    else:
-        out["trace_documents"] = []
-    if data.get("agentContextArns") is not None:
-        import capo_context.types.agent_context_only_arn_list
-
-        out["agent_context_arns"] = (
-            capo_context.types.agent_context_only_arn_list.deserialize_cbor(
-                data["agentContextArns"]
-            )
-        )
-    else:
-        out["agent_context_arns"] = []
-    if data.get("traceMetadata") is not None:
-        import capo_context.types.trace_metadata
-
-        out["trace_metadata"] = capo_context.types.trace_metadata.deserialize_cbor(
-            data["traceMetadata"]
-        )
-    if data.get("accessControlConfig") is not None:
-        import capo_context.types.access_control_config
-
-        out["access_control_config"] = (
-            capo_context.types.access_control_config.deserialize_cbor(
-                data["accessControlConfig"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: PutTraceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trace_documents" in value:

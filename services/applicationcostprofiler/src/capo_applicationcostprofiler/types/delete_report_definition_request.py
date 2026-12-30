@@ -17,12 +17,3 @@ class DeleteReportDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteReportDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteReportDefinitionRequest:
-    out: DeleteReportDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("reportId") is not None:
-        out["report_id"] = data["reportId"]
-    else:
-        out["report_id"] = ""
-    return out

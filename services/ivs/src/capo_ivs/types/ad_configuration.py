@@ -28,33 +28,6 @@ class AdConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdConfiguration) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_ivs.types.media_tailor_playback_configurations_list
-
-    out["mediaTailorPlaybackConfigurations"] = (
-        capo_ivs.types.media_tailor_playback_configurations_list.serialize_json(
-            value["media_tailor_playback_configurations"]
-        )
-    )
-    if "post_roll_configuration" in value:
-        import capo_ivs.types.post_roll_configuration
-
-        out["postRollConfiguration"] = (
-            capo_ivs.types.post_roll_configuration.serialize_json(
-                value["post_roll_configuration"]
-            )
-        )
-    if "tags" in value:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> AdConfiguration:
     out: AdConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

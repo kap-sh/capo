@@ -14,17 +14,6 @@ class OptOutSpeakerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OptOutSpeakerResponse) -> dict:
-    out: dict = {}
-    if "speaker" in value:
-        import capo_voice_id.types.speaker
-
-        out["Speaker"] = capo_voice_id.types.speaker.serialize_aws_json_1_0(
-            value["speaker"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OptOutSpeakerResponse:
     out: OptOutSpeakerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Speaker") is not None:

@@ -45,55 +45,6 @@ class GetOpenIDConnectProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetOpenIDConnectProviderResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "url" in value:
-        pairs.append((f"{key_prefix}Url", str(value["url"])))
-    if "client_id_list" in value:
-        import capo_iam.types.client_id_list_type
-
-        capo_iam.types.client_id_list_type.serialize_query(
-            value["client_id_list"], pairs, f"{key_prefix}ClientIDList"
-        )
-    if "thumbprint_list" in value:
-        import capo_iam.types.thumbprint_list_type
-
-        capo_iam.types.thumbprint_list_type.serialize_query(
-            value["thumbprint_list"], pairs, f"{key_prefix}ThumbprintList"
-        )
-    if "create_date" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["create_date"], pairs, f"{key_prefix}CreateDate"
-        )
-    if "tags" in value:
-        import capo_iam.types.tag_list_type
-
-        capo_iam.types.tag_list_type.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-    if "context_provider" in value:
-        import capo_iam.types.context_provider
-
-        capo_iam.types.context_provider.serialize_query(
-            value["context_provider"], pairs, f"{key_prefix}ContextProvider"
-        )
-    if "identity_center_instance_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IdentityCenterInstanceArn",
-                str(value["identity_center_instance_arn"]),
-            )
-        )
-    if "identity_store_arn" in value:
-        pairs.append(
-            (f"{key_prefix}IdentityStoreArn", str(value["identity_store_arn"]))
-        )
-
-
 def deserialize_query(el: Element) -> GetOpenIDConnectProviderResponse:
     out: GetOpenIDConnectProviderResponse = {}  # type: ignore[typeddict-item]
     child_url = el.find("Url")

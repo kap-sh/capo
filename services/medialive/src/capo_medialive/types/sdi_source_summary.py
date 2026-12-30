@@ -29,37 +29,6 @@ class SdiSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SdiSourceSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "inputs" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["inputs"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["inputs"]
-        )
-    if "mode" in value:
-        import capo_medialive.types.sdi_source_mode
-
-        out["mode"] = capo_medialive.types.sdi_source_mode.serialize_json(value["mode"])
-    if "name" in value:
-        out["name"] = value["name"]
-    if "state" in value:
-        import capo_medialive.types.sdi_source_state
-
-        out["state"] = capo_medialive.types.sdi_source_state.serialize_json(
-            value["state"]
-        )
-    if "type" in value:
-        import capo_medialive.types.sdi_source_type
-
-        out["type"] = capo_medialive.types.sdi_source_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> SdiSourceSummary:
     out: SdiSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

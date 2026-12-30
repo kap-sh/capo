@@ -56,53 +56,6 @@ def serialize_aws_json_1_1(value: VerifyMacRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VerifyMacRequest:
-    out: VerifyMacRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Message") is not None:
-        import capo_kms.types.plaintext_type
-
-        out["message"] = capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
-            data["Message"]
-        )
-    else:
-        out["message"] = b""
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("MacAlgorithm") is not None:
-        import capo_kms.types.mac_algorithm_spec
-
-        out["mac_algorithm"] = (
-            capo_kms.types.mac_algorithm_spec.deserialize_aws_json_1_1(
-                data["MacAlgorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["mac_algorithm"] = typing.cast(
-            "capo_kms.types.mac_algorithm_spec.MacAlgorithmSpec", ""
-        )
-    if data.get("Mac") is not None:
-        import capo_kms.types.ciphertext_type
-
-        out["mac"] = capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
-            data["Mac"]
-        )
-    else:
-        out["mac"] = b""
-    if data.get("GrantTokens") is not None:
-        import capo_kms.types.grant_token_list
-
-        out["grant_tokens"] = capo_kms.types.grant_token_list.deserialize_aws_json_1_1(
-            data["GrantTokens"]
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out
-
-
 def redact_sensitive(value: VerifyMacRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:

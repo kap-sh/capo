@@ -21,25 +21,6 @@ class InvestigationFeedback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationFeedback) -> dict:
-    out: dict = {}
-    if "usefulness" in value:
-        import capo_security_ir.types.usefulness_rating
-
-        out["usefulness"] = capo_security_ir.types.usefulness_rating.serialize_json(
-            value["usefulness"]
-        )
-    if "comment" in value:
-        out["comment"] = value["comment"]
-    if "submitted_at" in value:
-        import capo_security_ir.types._prelude.timestamp
-
-        out["submittedAt"] = capo_security_ir.types._prelude.timestamp.serialize_json(
-            value["submitted_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationFeedback:
     out: InvestigationFeedback = {}  # type: ignore[typeddict-item]
     if data.get("usefulness") is not None:

@@ -12,9 +12,5 @@ ObjectTypeEnum: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectTypeEnum) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ObjectTypeEnum:
     return cast(ObjectTypeEnum, data)

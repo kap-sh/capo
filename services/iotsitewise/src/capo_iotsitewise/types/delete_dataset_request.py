@@ -23,16 +23,3 @@ class DeleteDatasetRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDatasetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDatasetRequest:
-    out: DeleteDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -46,39 +46,6 @@ def serialize_json(value: InlineContent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InlineContent:
-    out: InlineContent = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agent.types.inline_content_type
-
-        out["type"] = capo_bedrock_agent.types.inline_content_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent.types.inline_content_type.InlineContentType", ""
-        )
-    if data.get("byteContent") is not None:
-        import capo_bedrock_agent.types.byte_content_doc
-
-        out["byte_content"] = (
-            capo_bedrock_agent.types.byte_content_doc.deserialize_json(
-                data["byteContent"]
-            )
-        )
-    if data.get("textContent") is not None:
-        import capo_bedrock_agent.types.text_content_doc
-
-        out["text_content"] = (
-            capo_bedrock_agent.types.text_content_doc.deserialize_json(
-                data["textContent"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: InlineContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "byte_content" in value:

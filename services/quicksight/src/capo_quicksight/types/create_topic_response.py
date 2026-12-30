@@ -25,19 +25,6 @@ class CreateTopicResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTopicResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "topic_id" in value:
-        out["TopicId"] = value["topic_id"]
-    if "refresh_arn" in value:
-        out["RefreshArn"] = value["refresh_arn"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTopicResponse:
     out: CreateTopicResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

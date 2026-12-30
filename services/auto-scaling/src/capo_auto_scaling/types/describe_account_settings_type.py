@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.ascii_string_max_len255
     import capo_auto_scaling.types.max_records
@@ -34,17 +32,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "max_records" in value:
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
-
-
-def deserialize_query(el: Element) -> DescribeAccountSettingsType:
-    out: DescribeAccountSettingsType = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    return out

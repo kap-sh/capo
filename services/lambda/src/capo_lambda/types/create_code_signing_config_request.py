@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lambda.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lambda.types.allowed_publishers
     import capo_lambda.types.code_signing_policies
@@ -48,35 +46,4 @@ def serialize_json(value: CreateCodeSigningConfigRequest) -> dict:
         import capo_lambda.types.tags
 
         out["Tags"] = capo_lambda.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCodeSigningConfigRequest:
-    out: CreateCodeSigningConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AllowedPublishers") is not None:
-        import capo_lambda.types.allowed_publishers
-
-        out["allowed_publishers"] = (
-            capo_lambda.types.allowed_publishers.deserialize_json(
-                data["AllowedPublishers"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCodeSigningConfigRequest.allowed_publishers required"
-        )
-    if data.get("CodeSigningPolicies") is not None:
-        import capo_lambda.types.code_signing_policies
-
-        out["code_signing_policies"] = (
-            capo_lambda.types.code_signing_policies.deserialize_json(
-                data["CodeSigningPolicies"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_lambda.types.tags
-
-        out["tags"] = capo_lambda.types.tags.deserialize_json(data["Tags"])
     return out

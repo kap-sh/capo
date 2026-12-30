@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: ContainerServiceDeploymentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceDeploymentRequest:
-    out: ContainerServiceDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("containers") is not None:
-        import capo_lightsail.types.container_map
-
-        out["containers"] = capo_lightsail.types.container_map.deserialize_aws_json_1_1(
-            data["containers"]
-        )
-    if data.get("publicEndpoint") is not None:
-        import capo_lightsail.types.endpoint_request
-
-        out["public_endpoint"] = (
-            capo_lightsail.types.endpoint_request.deserialize_aws_json_1_1(
-                data["publicEndpoint"]
-            )
-        )
-    return out

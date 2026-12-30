@@ -23,16 +23,3 @@ class ListSharedEndpointsRequest(TypedDict, closed=True):
 def serialize_json(value: ListSharedEndpointsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListSharedEndpointsRequest:
-    out: ListSharedEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("OutpostId") is not None:
-        out["outpost_id"] = data["OutpostId"]
-    else:
-        out["outpost_id"] = ""
-    return out

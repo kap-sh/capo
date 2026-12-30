@@ -28,33 +28,6 @@ class OpsItemEventSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsItemEventSummary) -> dict:
-    out: dict = {}
-    if "ops_item_id" in value:
-        out["OpsItemId"] = value["ops_item_id"]
-    if "event_id" in value:
-        out["EventId"] = value["event_id"]
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "detail_type" in value:
-        out["DetailType"] = value["detail_type"]
-    if "detail" in value:
-        out["Detail"] = value["detail"]
-    if "created_by" in value:
-        import capo_ssm.types.ops_item_identity
-
-        out["CreatedBy"] = capo_ssm.types.ops_item_identity.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    if "created_time" in value:
-        import capo_ssm.types.date_time
-
-        out["CreatedTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["created_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpsItemEventSummary:
     out: OpsItemEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("OpsItemId") is not None:

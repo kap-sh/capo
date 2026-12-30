@@ -16,14 +16,6 @@ class GetSystemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSystemResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.system
-
-    out["system"] = capo_resiliencehubv2.types.system.serialize_json(value["system"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSystemResponse:
     out: GetSystemResponse = {}  # type: ignore[typeddict-item]
     if data.get("system") is not None:

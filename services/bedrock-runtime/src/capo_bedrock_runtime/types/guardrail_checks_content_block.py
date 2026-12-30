@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_runtime.errors import SerializationError
 from capo_bedrock_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,20 +30,6 @@ def serialize_json(value: GuardrailChecksContentBlock) -> dict:
         return {"text": value["text"]}
     else:
         raise SerializationError("GuardrailChecksContentBlock: no variant present")
-
-
-def deserialize_json(data: dict) -> GuardrailChecksContentBlock:
-    if data.get("text") is not None:
-        return {"text": data["text"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "GuardrailChecksContentBlock: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: GuardrailChecksContentBlock) -> dict[str, Any]:

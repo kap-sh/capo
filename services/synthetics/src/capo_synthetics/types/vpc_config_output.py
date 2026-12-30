@@ -27,29 +27,6 @@ class VpcConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfigOutput) -> dict:
-    out: dict = {}
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_ids" in value:
-        import capo_synthetics.types.subnet_ids
-
-        out["SubnetIds"] = capo_synthetics.types.subnet_ids.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_synthetics.types.security_group_ids
-
-        out["SecurityGroupIds"] = (
-            capo_synthetics.types.security_group_ids.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "ipv6_allowed_for_dual_stack" in value:
-        out["Ipv6AllowedForDualStack"] = value["ipv6_allowed_for_dual_stack"]
-    return out
-
-
 def deserialize_json(data: dict) -> VpcConfigOutput:
     out: VpcConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:

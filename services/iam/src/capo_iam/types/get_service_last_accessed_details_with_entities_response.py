@@ -33,48 +33,6 @@ class GetServiceLastAccessedDetailsWithEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetServiceLastAccessedDetailsWithEntitiesResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.job_status_type
-
-    capo_iam.types.job_status_type.serialize_query(
-        value["job_status"], pairs, f"{key_prefix}JobStatus"
-    )
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["job_creation_date"], pairs, f"{key_prefix}JobCreationDate"
-    )
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["job_completion_date"], pairs, f"{key_prefix}JobCompletionDate"
-    )
-    import capo_iam.types.entity_details_list_type
-
-    capo_iam.types.entity_details_list_type.serialize_query(
-        value["entity_details_list"], pairs, f"{key_prefix}EntityDetailsList"
-    )
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "error" in value:
-        import capo_iam.types.error_details
-
-        capo_iam.types.error_details.serialize_query(
-            value["error"], pairs, f"{key_prefix}Error"
-        )
-
-
 def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsWithEntitiesResponse:
     out: GetServiceLastAccessedDetailsWithEntitiesResponse = {}  # type: ignore[typeddict-item]
     child_job_status = el.find("JobStatus")

@@ -33,22 +33,3 @@ def serialize_aws_json_1_1(
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> GetRelationalDatabaseMasterUserPasswordRequest:
-    out: GetRelationalDatabaseMasterUserPasswordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("relationalDatabaseName") is not None:
-        out["relational_database_name"] = data["relationalDatabaseName"]
-    else:
-        out["relational_database_name"] = ""
-    if data.get("passwordVersion") is not None:
-        import capo_lightsail.types.relational_database_password_version
-
-        out["password_version"] = (
-            capo_lightsail.types.relational_database_password_version.deserialize_aws_json_1_1(
-                data["passwordVersion"]
-            )
-        )
-    return out

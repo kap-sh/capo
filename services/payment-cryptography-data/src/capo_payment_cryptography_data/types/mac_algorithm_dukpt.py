@@ -43,34 +43,3 @@ def serialize_json(value: MacAlgorithmDukpt) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> MacAlgorithmDukpt:
-    out: MacAlgorithmDukpt = {}  # type: ignore[typeddict-item]
-    if data.get("KeySerialNumber") is not None:
-        out["key_serial_number"] = data["KeySerialNumber"]
-    else:
-        out["key_serial_number"] = ""
-    if data.get("DukptKeyVariant") is not None:
-        import capo_payment_cryptography_data.types.dukpt_key_variant
-
-        out["dukpt_key_variant"] = (
-            capo_payment_cryptography_data.types.dukpt_key_variant.deserialize_json(
-                data["DukptKeyVariant"]
-            )
-        )
-    else:
-        import typing
-
-        out["dukpt_key_variant"] = typing.cast(
-            "capo_payment_cryptography_data.types.dukpt_key_variant.DukptKeyVariant", ""
-        )
-    if data.get("DukptDerivationType") is not None:
-        import capo_payment_cryptography_data.types.dukpt_derivation_type
-
-        out["dukpt_derivation_type"] = (
-            capo_payment_cryptography_data.types.dukpt_derivation_type.deserialize_json(
-                data["DukptDerivationType"]
-            )
-        )
-    return out

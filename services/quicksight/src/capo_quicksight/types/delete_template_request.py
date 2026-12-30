@@ -25,18 +25,3 @@ class DeleteTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTemplateRequest:
-    out: DeleteTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("TemplateId") is not None:
-        out["template_id"] = data["TemplateId"]
-    else:
-        out["template_id"] = ""
-    if data.get("VersionNumber") is not None:
-        out["version_number"] = data["VersionNumber"]
-    return out

@@ -16,19 +16,6 @@ class GetLifecycleExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLifecycleExecutionResponse) -> dict:
-    out: dict = {}
-    if "lifecycle_execution" in value:
-        import capo_imagebuilder.types.lifecycle_execution
-
-        out["lifecycleExecution"] = (
-            capo_imagebuilder.types.lifecycle_execution.serialize_json(
-                value["lifecycle_execution"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLifecycleExecutionResponse:
     out: GetLifecycleExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleExecution") is not None:

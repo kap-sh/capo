@@ -19,25 +19,6 @@ class CreateDistributionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDistributionResult) -> dict:
-    out: dict = {}
-    if "distribution" in value:
-        import capo_lightsail.types.lightsail_distribution
-
-        out["distribution"] = (
-            capo_lightsail.types.lightsail_distribution.serialize_aws_json_1_1(
-                value["distribution"]
-            )
-        )
-    if "operation" in value:
-        import capo_lightsail.types.operation
-
-        out["operation"] = capo_lightsail.types.operation.serialize_aws_json_1_1(
-            value["operation"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDistributionResult:
     out: CreateDistributionResult = {}  # type: ignore[typeddict-item]
     if data.get("distribution") is not None:

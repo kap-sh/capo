@@ -17,13 +17,6 @@ class IdentityStore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityStore) -> dict:
-    out: dict = {}
-    out["IdentityStoreId"] = value["identity_store_id"]
-    out["IdentityStoreArn"] = value["identity_store_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IdentityStore:
     out: IdentityStore = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:

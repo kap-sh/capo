@@ -58,60 +58,6 @@ def serialize_json(value: GenerateMacEmvPinChangeInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GenerateMacEmvPinChangeInput:
-    out: GenerateMacEmvPinChangeInput = {}  # type: ignore[typeddict-item]
-    if data.get("NewPinPekIdentifier") is not None:
-        out["new_pin_pek_identifier"] = data["NewPinPekIdentifier"]
-    else:
-        out["new_pin_pek_identifier"] = ""
-    if data.get("NewEncryptedPinBlock") is not None:
-        out["new_encrypted_pin_block"] = data["NewEncryptedPinBlock"]
-    else:
-        out["new_encrypted_pin_block"] = ""
-    if data.get("PinBlockFormat") is not None:
-        import capo_payment_cryptography_data.types.pin_block_format_for_emv_pin_change
-
-        out["pin_block_format"] = (
-            capo_payment_cryptography_data.types.pin_block_format_for_emv_pin_change.deserialize_json(
-                data["PinBlockFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["pin_block_format"] = typing.cast(
-            "capo_payment_cryptography_data.types.pin_block_format_for_emv_pin_change.PinBlockFormatForEmvPinChange",
-            "",
-        )
-    if data.get("SecureMessagingIntegrityKeyIdentifier") is not None:
-        out["secure_messaging_integrity_key_identifier"] = data[
-            "SecureMessagingIntegrityKeyIdentifier"
-        ]
-    else:
-        out["secure_messaging_integrity_key_identifier"] = ""
-    if data.get("SecureMessagingConfidentialityKeyIdentifier") is not None:
-        out["secure_messaging_confidentiality_key_identifier"] = data[
-            "SecureMessagingConfidentialityKeyIdentifier"
-        ]
-    else:
-        out["secure_messaging_confidentiality_key_identifier"] = ""
-    if data.get("MessageData") is not None:
-        out["message_data"] = data["MessageData"]
-    else:
-        out["message_data"] = ""
-    if data.get("DerivationMethodAttributes") is not None:
-        import capo_payment_cryptography_data.types.derivation_method_attributes
-
-        out["derivation_method_attributes"] = (
-            capo_payment_cryptography_data.types.derivation_method_attributes.deserialize_json(
-                data["DerivationMethodAttributes"]
-            )
-        )
-    else:
-        out["derivation_method_attributes"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: GenerateMacEmvPinChangeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "new_encrypted_pin_block" in value:

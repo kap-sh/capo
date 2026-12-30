@@ -20,18 +20,6 @@ class TaskHistoryEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskHistoryEntry) -> dict:
-    out: dict = {}
-    out["comment"] = value["comment"]
-    out["modifiedBy"] = value["modified_by"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TaskHistoryEntry:
     out: TaskHistoryEntry = {}  # type: ignore[typeddict-item]
     if data.get("comment") is not None:

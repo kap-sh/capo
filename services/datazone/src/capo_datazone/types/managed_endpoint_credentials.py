@@ -11,15 +11,6 @@ class ManagedEndpointCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedEndpointCredentials) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "token" in value:
-        out["token"] = value["token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedEndpointCredentials:
     out: ManagedEndpointCredentials = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

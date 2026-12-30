@@ -17,15 +17,6 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Location) -> dict:
-    out: dict = {}
-    if "bucket" in value:
-        out["bucket"] = value["bucket"]
-    if "key" in value:
-        out["key"] = value["key"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> S3Location:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3Location) -> dict:
-    out: dict = {}
-    if "bucket" in value:
-        out["bucket"] = value["bucket"]
-    if "key" in value:
-        out["key"] = value["key"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:

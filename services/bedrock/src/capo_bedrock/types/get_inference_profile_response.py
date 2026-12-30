@@ -43,43 +43,6 @@ class GetInferenceProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInferenceProfileResponse) -> dict:
-    out: dict = {}
-    out["inferenceProfileName"] = value["inference_profile_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    out["inferenceProfileArn"] = value["inference_profile_arn"]
-    import capo_bedrock.types.inference_profile_models
-
-    out["models"] = capo_bedrock.types.inference_profile_models.serialize_json(
-        value["models"]
-    )
-    out["inferenceProfileId"] = value["inference_profile_id"]
-    import capo_bedrock.types.inference_profile_status
-
-    out["status"] = capo_bedrock.types.inference_profile_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock.types.inference_profile_type
-
-    out["type"] = capo_bedrock.types.inference_profile_type.serialize_json(
-        value["type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetInferenceProfileResponse:
     out: GetInferenceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("inferenceProfileName") is not None:

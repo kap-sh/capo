@@ -40,51 +40,6 @@ class GetManagedResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedResourceResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_arc_zonal_shift.types.applied_weights
-
-    out["appliedWeights"] = capo_arc_zonal_shift.types.applied_weights.serialize_json(
-        value["applied_weights"]
-    )
-    import capo_arc_zonal_shift.types.zonal_shifts_in_resource
-
-    out["zonalShifts"] = (
-        capo_arc_zonal_shift.types.zonal_shifts_in_resource.serialize_json(
-            value["zonal_shifts"]
-        )
-    )
-    if "autoshifts" in value:
-        import capo_arc_zonal_shift.types.autoshifts_in_resource
-
-        out["autoshifts"] = (
-            capo_arc_zonal_shift.types.autoshifts_in_resource.serialize_json(
-                value["autoshifts"]
-            )
-        )
-    if "practice_run_configuration" in value:
-        import capo_arc_zonal_shift.types.practice_run_configuration
-
-        out["practiceRunConfiguration"] = (
-            capo_arc_zonal_shift.types.practice_run_configuration.serialize_json(
-                value["practice_run_configuration"]
-            )
-        )
-    if "zonal_autoshift_status" in value:
-        import capo_arc_zonal_shift.types.zonal_autoshift_status
-
-        out["zonalAutoshiftStatus"] = (
-            capo_arc_zonal_shift.types.zonal_autoshift_status.serialize_json(
-                value["zonal_autoshift_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedResourceResponse:
     out: GetManagedResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -45,38 +45,3 @@ def serialize_aws_json_1_0(value: UpdateConnectionPreferencesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateConnectionPreferencesRequest:
-    out: UpdateConnectionPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Revision") is not None:
-        out["revision"] = data["Revision"]
-    else:
-        out["revision"] = 0
-    if data.get("AccessType") is not None:
-        import capo_partnercentral_account.types.access_type
-
-        out["access_type"] = (
-            capo_partnercentral_account.types.access_type.deserialize_aws_json_1_0(
-                data["AccessType"]
-            )
-        )
-    else:
-        import typing
-
-        out["access_type"] = typing.cast(
-            "capo_partnercentral_account.types.access_type.AccessType", ""
-        )
-    if data.get("ExcludedParticipantIdentifiers") is not None:
-        import capo_partnercentral_account.types.participant_identifier_list
-
-        out["excluded_participant_identifiers"] = (
-            capo_partnercentral_account.types.participant_identifier_list.deserialize_aws_json_1_0(
-                data["ExcludedParticipantIdentifiers"]
-            )
-        )
-    return out

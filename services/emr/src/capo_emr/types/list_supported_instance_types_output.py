@@ -19,21 +19,6 @@ class ListSupportedInstanceTypesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSupportedInstanceTypesOutput) -> dict:
-    out: dict = {}
-    if "supported_instance_types" in value:
-        import capo_emr.types.supported_instance_types_list
-
-        out["SupportedInstanceTypes"] = (
-            capo_emr.types.supported_instance_types_list.serialize_aws_json_1_1(
-                value["supported_instance_types"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSupportedInstanceTypesOutput:
     out: ListSupportedInstanceTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("SupportedInstanceTypes") is not None:

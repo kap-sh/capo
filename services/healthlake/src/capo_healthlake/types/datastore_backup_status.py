@@ -33,51 +33,6 @@ class DatastoreBackupStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatastoreBackupStatus) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_healthlake.types.backup_configuration
-
-        out["Configuration"] = (
-            capo_healthlake.types.backup_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    if "backup_enabled_at" in value:
-        import capo_healthlake.types.health_lake_timestamp
-
-        out["BackupEnabledAt"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
-                value["backup_enabled_at"]
-            )
-        )
-    if "earliest_restore_point" in value:
-        import capo_healthlake.types.health_lake_timestamp
-
-        out["EarliestRestorePoint"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
-                value["earliest_restore_point"]
-            )
-        )
-    if "latest_restore_point" in value:
-        import capo_healthlake.types.health_lake_timestamp
-
-        out["LatestRestorePoint"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
-                value["latest_restore_point"]
-            )
-        )
-    if "scheduled_permanent_deletion_time" in value:
-        import capo_healthlake.types.health_lake_timestamp
-
-        out["ScheduledPermanentDeletionTime"] = (
-            capo_healthlake.types.health_lake_timestamp.serialize_aws_json_1_0(
-                value["scheduled_permanent_deletion_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DatastoreBackupStatus:
     out: DatastoreBackupStatus = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:

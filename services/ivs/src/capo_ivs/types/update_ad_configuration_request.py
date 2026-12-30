@@ -49,30 +49,3 @@ def serialize_json(value: UpdateAdConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAdConfigurationRequest:
-    out: UpdateAdConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("mediaTailorPlaybackConfigurations") is not None:
-        import capo_ivs.types.media_tailor_playback_configurations_list
-
-        out["media_tailor_playback_configurations"] = (
-            capo_ivs.types.media_tailor_playback_configurations_list.deserialize_json(
-                data["mediaTailorPlaybackConfigurations"]
-            )
-        )
-    if data.get("postRollConfiguration") is not None:
-        import capo_ivs.types.post_roll_configuration
-
-        out["post_roll_configuration"] = (
-            capo_ivs.types.post_roll_configuration.deserialize_json(
-                data["postRollConfiguration"]
-            )
-        )
-    return out

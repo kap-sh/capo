@@ -17,20 +17,6 @@ class PurchaseReservedDBInstancesOfferingResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PurchaseReservedDBInstancesOfferingResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reserved_db_instance" in value:
-        import capo_rds.types.reserved_db_instance
-
-        capo_rds.types.reserved_db_instance.serialize_query(
-            value["reserved_db_instance"], pairs, f"{key_prefix}ReservedDBInstance"
-        )
-
-
 def deserialize_query(el: Element) -> PurchaseReservedDBInstancesOfferingResult:
     out: PurchaseReservedDBInstancesOfferingResult = {}  # type: ignore[typeddict-item]
     child_reserved_db_instance = el.find("ReservedDBInstance")

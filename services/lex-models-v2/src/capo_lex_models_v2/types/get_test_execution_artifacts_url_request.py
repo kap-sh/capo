@@ -17,12 +17,3 @@ class GetTestExecutionArtifactsUrlRequest(TypedDict, closed=True):
 def serialize_json(value: GetTestExecutionArtifactsUrlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTestExecutionArtifactsUrlRequest:
-    out: GetTestExecutionArtifactsUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testExecutionId") is not None:
-        out["test_execution_id"] = data["testExecutionId"]
-    else:
-        out["test_execution_id"] = ""
-    return out

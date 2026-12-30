@@ -32,30 +32,3 @@ def serialize_aws_json_1_0(value: AssociateIamRoleToResourceInput) -> dict:
     )
     out["resourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AssociateIamRoleToResourceInput:
-    out: AssociateIamRoleToResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("iamRoleArn") is not None:
-        out["iam_role_arn"] = data["iamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
-    if data.get("awsIntegration") is not None:
-        import capo_odb.types.supported_aws_integration
-
-        out["aws_integration"] = (
-            capo_odb.types.supported_aws_integration.deserialize_aws_json_1_0(
-                data["awsIntegration"]
-            )
-        )
-    else:
-        import typing
-
-        out["aws_integration"] = typing.cast(
-            "capo_odb.types.supported_aws_integration.SupportedAwsIntegration", ""
-        )
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out

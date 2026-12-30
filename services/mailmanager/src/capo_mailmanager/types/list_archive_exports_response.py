@@ -17,21 +17,6 @@ class ListArchiveExportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListArchiveExportsResponse) -> dict:
-    out: dict = {}
-    if "exports" in value:
-        import capo_mailmanager.types.export_summary_list
-
-        out["Exports"] = (
-            capo_mailmanager.types.export_summary_list.serialize_aws_json_1_0(
-                value["exports"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListArchiveExportsResponse:
     out: ListArchiveExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Exports") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListArchiveExportsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListArchiveExportsResponse) -> dict:
-    out: dict = {}
-    if "exports" in value:
-        import capo_mailmanager.types.export_summary_list
-
-        out["Exports"] = capo_mailmanager.types.export_summary_list.serialize_cbor(
-            value["exports"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListArchiveExportsResponse:
     out: ListArchiveExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Exports") is not None:

@@ -21,20 +21,6 @@ class DescribeInstanceSqlHaStatesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeInstanceSqlHaStatesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instances" in value:
-        import capo_ec2.types.registered_instance_list
-
-        capo_ec2.types.registered_instance_list.serialize_ec2_query(
-            value["instances"], pairs, f"{key_prefix}InstanceSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeInstanceSqlHaStatesResult:
     out: DescribeInstanceSqlHaStatesResult = {}  # type: ignore[typeddict-item]
     child_instances = el.find("instanceSet")

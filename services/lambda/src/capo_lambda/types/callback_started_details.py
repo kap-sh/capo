@@ -19,16 +19,6 @@ class CallbackStartedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallbackStartedDetails) -> dict:
-    out: dict = {}
-    out["CallbackId"] = value["callback_id"]
-    if "heartbeat_timeout" in value:
-        out["HeartbeatTimeout"] = value["heartbeat_timeout"]
-    if "timeout" in value:
-        out["Timeout"] = value["timeout"]
-    return out
-
-
 def deserialize_json(data: dict) -> CallbackStartedDetails:
     out: CallbackStartedDetails = {}  # type: ignore[typeddict-item]
     if data.get("CallbackId") is not None:

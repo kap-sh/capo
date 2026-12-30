@@ -42,35 +42,6 @@ class InvoiceUnit(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoiceUnit) -> dict:
-    out: dict = {}
-    if "invoice_unit_arn" in value:
-        out["InvoiceUnitArn"] = value["invoice_unit_arn"]
-    if "invoice_receiver" in value:
-        out["InvoiceReceiver"] = value["invoice_receiver"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "tax_inheritance_disabled" in value:
-        out["TaxInheritanceDisabled"] = value["tax_inheritance_disabled"]
-    if "rule" in value:
-        import capo_invoicing.types.invoice_unit_rule
-
-        out["Rule"] = capo_invoicing.types.invoice_unit_rule.serialize_aws_json_1_0(
-            value["rule"]
-        )
-    if "last_modified" in value:
-        import capo_invoicing.types.last_modified_timestamp
-
-        out["LastModified"] = (
-            capo_invoicing.types.last_modified_timestamp.serialize_aws_json_1_0(
-                value["last_modified"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvoiceUnit:
     out: InvoiceUnit = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceUnitArn") is not None:

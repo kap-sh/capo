@@ -12,9 +12,5 @@ ImageConfigurationStep: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageConfigurationStep) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ImageConfigurationStep:
     return cast(ImageConfigurationStep, data)

@@ -11,20 +11,6 @@ AccessDetails: TypeAlias = list["capo_iam.types.access_detail.AccessDetail"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AccessDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_iam.types.access_detail
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.access_detail.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AccessDetails:
     import capo_iam.types.access_detail
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> AccessDetails:
     for child in el.findall("member"):
         out.append(capo_iam.types.access_detail.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: AccessDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_iam.types.access_detail
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.access_detail.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> AccessDetails:

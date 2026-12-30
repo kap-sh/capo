@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.platform_branch_max_records
     import capo_elastic_beanstalk.types.search_filters
@@ -38,21 +36,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_query(el: Element) -> ListPlatformBranchesRequest:
-    out: ListPlatformBranchesRequest = {}  # type: ignore[typeddict-item]
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_elastic_beanstalk.types.search_filters
-
-        out["filters"] = capo_elastic_beanstalk.types.search_filters.deserialize_query(
-            child_filters
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

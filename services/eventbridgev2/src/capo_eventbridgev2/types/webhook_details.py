@@ -19,15 +19,6 @@ class WebhookDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookDetails) -> dict:
-    out: dict = {}
-    if "webhook_url" in value:
-        out["WebhookUrl"] = value["webhook_url"]
-    if "secret_arn" in value:
-        out["SecretArn"] = value["secret_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> WebhookDetails:
     out: WebhookDetails = {}  # type: ignore[typeddict-item]
     if data.get("WebhookUrl") is not None:

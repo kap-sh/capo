@@ -22,18 +22,3 @@ def serialize_json(value: StartNetworkMigrationMappingUpdateConstructs) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> StartNetworkMigrationMappingUpdateConstructs:
-    import capo_mgn.types.start_network_migration_mapping_update_construct
-
-    out: StartNetworkMigrationMappingUpdateConstructs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mgn.types.start_network_migration_mapping_update_construct.deserialize_json(
-                item
-            )
-        )
-    return out

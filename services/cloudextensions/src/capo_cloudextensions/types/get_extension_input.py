@@ -22,14 +22,3 @@ class GetExtensionInput(TypedDict, closed=True):
 def serialize_json(value: GetExtensionInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetExtensionInput:
-    out: GetExtensionInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("extensionVersion") is not None:
-        out["extension_version"] = data["extensionVersion"]
-    return out

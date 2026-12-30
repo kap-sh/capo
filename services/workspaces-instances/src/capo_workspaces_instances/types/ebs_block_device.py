@@ -57,29 +57,6 @@ def serialize_aws_json_1_0(value: EbsBlockDevice) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EbsBlockDevice:
-    out: EbsBlockDevice = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeType") is not None:
-        import capo_workspaces_instances.types.volume_type_enum
-
-        out["volume_type"] = (
-            capo_workspaces_instances.types.volume_type_enum.deserialize_aws_json_1_0(
-                data["VolumeType"]
-            )
-        )
-    if data.get("Encrypted") is not None:
-        out["encrypted"] = data["Encrypted"]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("Iops") is not None:
-        out["iops"] = data["Iops"]
-    if data.get("Throughput") is not None:
-        out["throughput"] = data["Throughput"]
-    if data.get("VolumeSize") is not None:
-        out["volume_size"] = data["VolumeSize"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EbsBlockDevice) -> dict:
     out: dict = {}
@@ -101,29 +78,6 @@ def serialize_cbor(value: EbsBlockDevice) -> dict:
         out["Throughput"] = value["throughput"]
     if "volume_size" in value:
         out["VolumeSize"] = value["volume_size"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> EbsBlockDevice:
-    out: EbsBlockDevice = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeType") is not None:
-        import capo_workspaces_instances.types.volume_type_enum
-
-        out["volume_type"] = (
-            capo_workspaces_instances.types.volume_type_enum.deserialize_cbor(
-                data["VolumeType"]
-            )
-        )
-    if data.get("Encrypted") is not None:
-        out["encrypted"] = data["Encrypted"]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("Iops") is not None:
-        out["iops"] = data["Iops"]
-    if data.get("Throughput") is not None:
-        out["throughput"] = data["Throughput"]
-    if data.get("VolumeSize") is not None:
-        out["volume_size"] = data["VolumeSize"]
     return out
 
 

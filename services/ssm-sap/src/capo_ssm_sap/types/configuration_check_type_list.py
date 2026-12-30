@@ -18,14 +18,3 @@ def serialize_json(value: ConfigurationCheckTypeList) -> list:
     for item in value:
         out.append(capo_ssm_sap.types.configuration_check_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ConfigurationCheckTypeList:
-    import capo_ssm_sap.types.configuration_check_type
-
-    out: ConfigurationCheckTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_ssm_sap.types.configuration_check_type.deserialize_json(item))
-    return out

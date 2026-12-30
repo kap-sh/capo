@@ -34,40 +34,6 @@ class OptionGroupOptionSetting(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: OptionGroupOptionSetting, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "setting_name" in value:
-        pairs.append((f"{key_prefix}SettingName", str(value["setting_name"])))
-    if "setting_description" in value:
-        pairs.append(
-            (f"{key_prefix}SettingDescription", str(value["setting_description"]))
-        )
-    if "default_value" in value:
-        pairs.append((f"{key_prefix}DefaultValue", str(value["default_value"])))
-    if "apply_type" in value:
-        pairs.append((f"{key_prefix}ApplyType", str(value["apply_type"])))
-    if "allowed_values" in value:
-        pairs.append((f"{key_prefix}AllowedValues", str(value["allowed_values"])))
-    if "is_modifiable" in value:
-        pairs.append(
-            (f"{key_prefix}IsModifiable", "true" if value["is_modifiable"] else "false")
-        )
-    if "is_required" in value:
-        pairs.append(
-            (f"{key_prefix}IsRequired", "true" if value["is_required"] else "false")
-        )
-    if "minimum_engine_version_per_allowed_value" in value:
-        import capo_rds.types.minimum_engine_version_per_allowed_value_list
-
-        capo_rds.types.minimum_engine_version_per_allowed_value_list.serialize_query(
-            value["minimum_engine_version_per_allowed_value"],
-            pairs,
-            f"{key_prefix}MinimumEngineVersionPerAllowedValue",
-        )
-
-
 def deserialize_query(el: Element) -> OptionGroupOptionSetting:
     out: OptionGroupOptionSetting = {}  # type: ignore[typeddict-item]
     child_setting_name = el.find("SettingName")

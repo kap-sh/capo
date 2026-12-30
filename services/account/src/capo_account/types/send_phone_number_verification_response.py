@@ -16,13 +16,6 @@ class SendPhoneNumberVerificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendPhoneNumberVerificationResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendPhoneNumberVerificationResponse:
     out: SendPhoneNumberVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

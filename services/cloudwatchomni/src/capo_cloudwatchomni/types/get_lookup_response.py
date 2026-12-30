@@ -38,34 +38,6 @@ class GetLookupResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetLookupResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cloudwatchomni.types.lookup_column_list
-
-    out["columns"] = capo_cloudwatchomni.types.lookup_column_list.serialize_cbor(
-        value["columns"]
-    )
-    out["rowCount"] = value["row_count"]
-    out["sizeBytes"] = value["size_bytes"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetLookupResponse:
     out: GetLookupResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -36,27 +36,6 @@ class SystemPromptRecommendationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemPromptRecommendationResult) -> dict:
-    out: dict = {}
-    if "recommended_system_prompt" in value:
-        out["recommendedSystemPrompt"] = value["recommended_system_prompt"]
-    if "configuration_bundle" in value:
-        import capo_bedrock_agentcore.types.recommendation_result_configuration_bundle
-
-        out["configurationBundle"] = (
-            capo_bedrock_agentcore.types.recommendation_result_configuration_bundle.serialize_json(
-                value["configuration_bundle"]
-            )
-        )
-    if "explanation" in value:
-        out["explanation"] = value["explanation"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> SystemPromptRecommendationResult:
     out: SystemPromptRecommendationResult = {}  # type: ignore[typeddict-item]
     if data.get("recommendedSystemPrompt") is not None:

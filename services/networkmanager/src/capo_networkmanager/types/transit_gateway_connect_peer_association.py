@@ -32,27 +32,6 @@ class TransitGatewayConnectPeerAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitGatewayConnectPeerAssociation) -> dict:
-    out: dict = {}
-    if "transit_gateway_connect_peer_arn" in value:
-        out["TransitGatewayConnectPeerArn"] = value["transit_gateway_connect_peer_arn"]
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "device_id" in value:
-        out["DeviceId"] = value["device_id"]
-    if "link_id" in value:
-        out["LinkId"] = value["link_id"]
-    if "state" in value:
-        import capo_networkmanager.types.transit_gateway_connect_peer_association_state
-
-        out["State"] = (
-            capo_networkmanager.types.transit_gateway_connect_peer_association_state.serialize_json(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TransitGatewayConnectPeerAssociation:
     out: TransitGatewayConnectPeerAssociation = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayConnectPeerArn") is not None:

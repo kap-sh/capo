@@ -9,15 +9,6 @@ EntityList: TypeAlias = list["capo_comprehendmedical.types.entity.Entity"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityList) -> list:
-    import capo_comprehendmedical.types.entity
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehendmedical.types.entity.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EntityList:
     import capo_comprehendmedical.types.entity
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> EntityList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityList) -> list:
-    import capo_comprehendmedical.types.entity
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehendmedical.types.entity.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> EntityList:
     import capo_comprehendmedical.types.entity
 

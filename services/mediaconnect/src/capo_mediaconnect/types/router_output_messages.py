@@ -11,15 +11,6 @@ RouterOutputMessages: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterOutputMessages) -> list:
-    import capo_mediaconnect.types.router_output_message
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediaconnect.types.router_output_message.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RouterOutputMessages:
     import capo_mediaconnect.types.router_output_message
 

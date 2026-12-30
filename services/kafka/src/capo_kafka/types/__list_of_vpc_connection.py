@@ -9,15 +9,6 @@ __listOfVpcConnection: TypeAlias = list["capo_kafka.types.vpc_connection.VpcConn
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfVpcConnection) -> list:
-    import capo_kafka.types.vpc_connection
-
-    out: list = []
-    for item in value:
-        out.append(capo_kafka.types.vpc_connection.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfVpcConnection:
     import capo_kafka.types.vpc_connection
 

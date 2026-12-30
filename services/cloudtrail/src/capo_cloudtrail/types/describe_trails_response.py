@@ -14,17 +14,6 @@ class DescribeTrailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTrailsResponse) -> dict:
-    out: dict = {}
-    if "trail_list" in value:
-        import capo_cloudtrail.types.trail_list
-
-        out["trailList"] = capo_cloudtrail.types.trail_list.serialize_aws_json_1_1(
-            value["trail_list"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTrailsResponse:
     out: DescribeTrailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("trailList") is not None:

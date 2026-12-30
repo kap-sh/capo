@@ -18,20 +18,6 @@ class BlockPublicAccessStates(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: BlockPublicAccessStates, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "internet_gateway_block_mode" in value:
-        import capo_ec2.types.block_public_access_mode
-
-        capo_ec2.types.block_public_access_mode.serialize_ec2_query(
-            value["internet_gateway_block_mode"],
-            pairs,
-            f"{key_prefix}InternetGatewayBlockMode",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> BlockPublicAccessStates:
     out: BlockPublicAccessStates = {}  # type: ignore[typeddict-item]
     child_internet_gateway_block_mode = el.find("internetGatewayBlockMode")

@@ -17,17 +17,6 @@ class GetLoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLoggingOptionsResponse) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "log_level" in value:
-        import capo_iot.types.log_level
-
-        out["logLevel"] = capo_iot.types.log_level.serialize_json(value["log_level"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetLoggingOptionsResponse:
     out: GetLoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:

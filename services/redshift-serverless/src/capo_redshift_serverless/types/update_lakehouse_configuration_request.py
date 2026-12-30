@@ -47,22 +47,3 @@ def serialize_aws_json_1_1(value: UpdateLakehouseConfigurationRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateLakehouseConfigurationRequest:
-    out: UpdateLakehouseConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("lakehouseRegistration") is not None:
-        out["lakehouse_registration"] = data["lakehouseRegistration"]
-    if data.get("catalogName") is not None:
-        out["catalog_name"] = data["catalogName"]
-    if data.get("lakehouseIdcRegistration") is not None:
-        out["lakehouse_idc_registration"] = data["lakehouseIdcRegistration"]
-    if data.get("lakehouseIdcApplicationArn") is not None:
-        out["lakehouse_idc_application_arn"] = data["lakehouseIdcApplicationArn"]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

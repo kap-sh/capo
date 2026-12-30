@@ -20,23 +20,6 @@ class GetSolNetworkPackageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolNetworkPackageMetadata) -> dict:
-    out: dict = {}
-    if "nsd" in value:
-        import capo_tnb.types.network_artifact_meta
-
-        out["nsd"] = capo_tnb.types.network_artifact_meta.serialize_json(value["nsd"])
-    import capo_tnb._protocol.serialize
-
-    out["createdAt"] = capo_tnb._protocol.serialize.fmt_date_time(value["created_at"])
-    import capo_tnb._protocol.serialize
-
-    out["lastModified"] = capo_tnb._protocol.serialize.fmt_date_time(
-        value["last_modified"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolNetworkPackageMetadata:
     out: GetSolNetworkPackageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("nsd") is not None:

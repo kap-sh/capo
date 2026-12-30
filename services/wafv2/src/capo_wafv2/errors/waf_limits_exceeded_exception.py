@@ -19,15 +19,6 @@ class WAFLimitsExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WAFLimitsExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "source_type" in value:
-        out["SourceType"] = value["source_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WAFLimitsExceededException_:
     out: WAFLimitsExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

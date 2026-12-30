@@ -49,36 +49,3 @@ def serialize_json(value: SearchRelevantContentRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchRelevantContentRequest:
-    out: SearchRelevantContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("queryText") is not None:
-        out["query_text"] = data["queryText"]
-    else:
-        out["query_text"] = ""
-    if data.get("contentSource") is not None:
-        import capo_qbusiness.types.content_source
-
-        out["content_source"] = capo_qbusiness.types.content_source.deserialize_json(
-            data["contentSource"]
-        )
-    else:
-        out["content_source"] = {"$unknown": {"name": ""}}
-    if data.get("attributeFilter") is not None:
-        import capo_qbusiness.types.attribute_filter
-
-        out["attribute_filter"] = (
-            capo_qbusiness.types.attribute_filter.deserialize_json(
-                data["attributeFilter"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -17,21 +17,6 @@ class InvestigationAccountAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationAccountAnalysis) -> dict:
-    out: dict = {}
-    if "trend" in value:
-        import capo_guardduty.types.trend
-
-        out["trend"] = capo_guardduty.types.trend.serialize_json(value["trend"])
-    if "baseline" in value:
-        import capo_guardduty.types.baseline
-
-        out["baseline"] = capo_guardduty.types.baseline.serialize_json(
-            value["baseline"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationAccountAnalysis:
     out: InvestigationAccountAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("trend") is not None:

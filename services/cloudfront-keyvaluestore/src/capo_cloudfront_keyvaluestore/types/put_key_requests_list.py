@@ -24,21 +24,6 @@ def serialize_json(value: PutKeyRequestsList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> PutKeyRequestsList:
-    import capo_cloudfront_keyvaluestore.types.put_key_request_list_item
-
-    out: PutKeyRequestsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudfront_keyvaluestore.types.put_key_request_list_item.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: PutKeyRequestsList) -> list[Any]:
     import capo_cloudfront_keyvaluestore.types.put_key_request_list_item
 

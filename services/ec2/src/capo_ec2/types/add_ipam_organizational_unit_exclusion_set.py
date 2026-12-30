@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.add_ipam_organizational_unit_exclusion
 
@@ -26,31 +24,3 @@ def serialize_ec2_query(
         capo_ec2.types.add_ipam_organizational_unit_exclusion.serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_ec2_query(el: Element) -> AddIpamOrganizationalUnitExclusionSet:
-    import capo_ec2.types.add_ipam_organizational_unit_exclusion
-
-    out: AddIpamOrganizationalUnitExclusionSet = []
-    for child in el.findall("member"):
-        out.append(
-            capo_ec2.types.add_ipam_organizational_unit_exclusion.deserialize_ec2_query(
-                child
-            )
-        )
-    return out
-
-
-def deserialize_ec2_query_flat(
-    parent: Element, tag: str
-) -> AddIpamOrganizationalUnitExclusionSet:
-    import capo_ec2.types.add_ipam_organizational_unit_exclusion
-
-    out: AddIpamOrganizationalUnitExclusionSet = []
-    for child in parent.findall(tag):
-        out.append(
-            capo_ec2.types.add_ipam_organizational_unit_exclusion.deserialize_ec2_query(
-                child
-            )
-        )
-    return out

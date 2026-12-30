@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.block_device_mapping_list
     import capo_ec2.types.boolean
@@ -145,103 +143,6 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
     if "user_data" in value:
         pairs.append((f"{key_prefix}UserData", str(value["user_data"])))
-
-
-def deserialize_ec2_query(el: Element) -> RequestSpotLaunchSpecification:
-    out: RequestSpotLaunchSpecification = {}  # type: ignore[typeddict-item]
-    child_security_group_ids = el.find("SecurityGroupId")
-    if child_security_group_ids is not None:
-        import capo_ec2.types.request_spot_launch_specification_security_group_id_list
-
-        out["security_group_ids"] = (
-            capo_ec2.types.request_spot_launch_specification_security_group_id_list.deserialize_ec2_query(
-                child_security_group_ids
-            )
-        )
-    child_security_groups = el.find("SecurityGroup")
-    if child_security_groups is not None:
-        import capo_ec2.types.request_spot_launch_specification_security_group_list
-
-        out["security_groups"] = (
-            capo_ec2.types.request_spot_launch_specification_security_group_list.deserialize_ec2_query(
-                child_security_groups
-            )
-        )
-    child_addressing_type = el.find("addressingType")
-    if child_addressing_type is not None:
-        out["addressing_type"] = str(child_addressing_type.text or "")
-    child_block_device_mappings = el.find("blockDeviceMapping")
-    if child_block_device_mappings is not None:
-        import capo_ec2.types.block_device_mapping_list
-
-        out["block_device_mappings"] = (
-            capo_ec2.types.block_device_mapping_list.deserialize_ec2_query(
-                child_block_device_mappings
-            )
-        )
-    child_ebs_optimized = el.find("ebsOptimized")
-    if child_ebs_optimized is not None:
-        out["ebs_optimized"] = (child_ebs_optimized.text or "").lower() == "true"
-    child_iam_instance_profile = el.find("iamInstanceProfile")
-    if child_iam_instance_profile is not None:
-        import capo_ec2.types.iam_instance_profile_specification
-
-        out["iam_instance_profile"] = (
-            capo_ec2.types.iam_instance_profile_specification.deserialize_ec2_query(
-                child_iam_instance_profile
-            )
-        )
-    child_image_id = el.find("imageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_instance_type = el.find("instanceType")
-    if child_instance_type is not None:
-        import capo_ec2.types.instance_type
-
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
-            child_instance_type
-        )
-    child_kernel_id = el.find("kernelId")
-    if child_kernel_id is not None:
-        out["kernel_id"] = str(child_kernel_id.text or "")
-    child_key_name = el.find("keyName")
-    if child_key_name is not None:
-        out["key_name"] = str(child_key_name.text or "")
-    child_monitoring = el.find("monitoring")
-    if child_monitoring is not None:
-        import capo_ec2.types.run_instances_monitoring_enabled
-
-        out["monitoring"] = (
-            capo_ec2.types.run_instances_monitoring_enabled.deserialize_ec2_query(
-                child_monitoring
-            )
-        )
-    child_network_interfaces = el.find("NetworkInterface")
-    if child_network_interfaces is not None:
-        import capo_ec2.types.instance_network_interface_specification_list
-
-        out["network_interfaces"] = (
-            capo_ec2.types.instance_network_interface_specification_list.deserialize_ec2_query(
-                child_network_interfaces
-            )
-        )
-    child_placement = el.find("placement")
-    if child_placement is not None:
-        import capo_ec2.types.spot_placement
-
-        out["placement"] = capo_ec2.types.spot_placement.deserialize_ec2_query(
-            child_placement
-        )
-    child_ramdisk_id = el.find("ramdiskId")
-    if child_ramdisk_id is not None:
-        out["ramdisk_id"] = str(child_ramdisk_id.text or "")
-    child_subnet_id = el.find("subnetId")
-    if child_subnet_id is not None:
-        out["subnet_id"] = str(child_subnet_id.text or "")
-    child_user_data = el.find("userData")
-    if child_user_data is not None:
-        out["user_data"] = str(child_user_data.text or "")
-    return out
 
 
 def redact_sensitive(value: RequestSpotLaunchSpecification) -> dict[str, Any]:

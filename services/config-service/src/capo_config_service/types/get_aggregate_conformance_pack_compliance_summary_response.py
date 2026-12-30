@@ -24,25 +24,6 @@ class GetAggregateConformancePackComplianceSummaryResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetAggregateConformancePackComplianceSummaryResponse,
-) -> dict:
-    out: dict = {}
-    if "aggregate_conformance_pack_compliance_summaries" in value:
-        import capo_config_service.types.aggregate_conformance_pack_compliance_summary_list
-
-        out["AggregateConformancePackComplianceSummaries"] = (
-            capo_config_service.types.aggregate_conformance_pack_compliance_summary_list.serialize_aws_json_1_1(
-                value["aggregate_conformance_pack_compliance_summaries"]
-            )
-        )
-    if "group_by_key" in value:
-        out["GroupByKey"] = value["group_by_key"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetAggregateConformancePackComplianceSummaryResponse:

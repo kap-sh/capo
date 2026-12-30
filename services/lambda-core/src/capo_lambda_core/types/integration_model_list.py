@@ -11,15 +11,6 @@ IntegrationModelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationModelList) -> list:
-    import capo_lambda_core.types.integration_model
-
-    out: list = []
-    for item in value:
-        out.append(capo_lambda_core.types.integration_model.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IntegrationModelList:
     import capo_lambda_core.types.integration_model
 

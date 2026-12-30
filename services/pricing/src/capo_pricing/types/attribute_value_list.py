@@ -11,15 +11,6 @@ AttributeValueList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeValueList) -> list:
-    import capo_pricing.types.attribute_value
-
-    out: list = []
-    for item in value:
-        out.append(capo_pricing.types.attribute_value.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AttributeValueList:
     import capo_pricing.types.attribute_value
 

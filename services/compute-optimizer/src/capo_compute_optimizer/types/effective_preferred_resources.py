@@ -11,19 +11,6 @@ EffectivePreferredResources: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EffectivePreferredResources) -> list:
-    import capo_compute_optimizer.types.effective_preferred_resource
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer.types.effective_preferred_resource.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> EffectivePreferredResources:
     import capo_compute_optimizer.types.effective_preferred_resource
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> EffectivePreferredResources:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EffectivePreferredResources) -> list:
-    import capo_compute_optimizer.types.effective_preferred_resource
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer.types.effective_preferred_resource.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> EffectivePreferredResources:
     import capo_compute_optimizer.types.effective_preferred_resource
 

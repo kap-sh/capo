@@ -24,23 +24,6 @@ class MskDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MskDetails) -> dict:
-    out: dict = {}
-    if "connectivity_state" in value:
-        import capo_eventbridgev2.types.connectivity_state
-
-        out["ConnectivityState"] = (
-            capo_eventbridgev2.types.connectivity_state.serialize_cbor(
-                value["connectivity_state"]
-            )
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "vpc_connection_arn" in value:
-        out["VpcConnectionArn"] = value["vpc_connection_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MskDetails:
     out: MskDetails = {}  # type: ignore[typeddict-item]
     if data.get("ConnectivityState") is not None:

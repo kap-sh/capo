@@ -17,19 +17,6 @@ class RegisterApplicationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterApplicationOutput) -> dict:
-    out: dict = {}
-    if "application" in value:
-        import capo_ssm_sap.types.application
-
-        out["Application"] = capo_ssm_sap.types.application.serialize_json(
-            value["application"]
-        )
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterApplicationOutput:
     out: RegisterApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Application") is not None:

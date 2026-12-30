@@ -50,62 +50,6 @@ class CampaignTemplateSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignTemplateSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    if "industry" in value:
-        import capo_partnercentral_marketing.types.industry
-
-        out["Industry"] = capo_partnercentral_marketing.types.industry.serialize_cbor(
-            value["industry"]
-        )
-    if "use_case" in value:
-        out["UseCase"] = value["use_case"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "language_code" in value:
-        import capo_partnercentral_marketing.types.asset_language
-
-        out["LanguageCode"] = (
-            capo_partnercentral_marketing.types.asset_language.serialize_cbor(
-                value["language_code"]
-            )
-        )
-    import capo_partnercentral_marketing.types.campaign_template_collection
-
-    out["Collection"] = (
-        capo_partnercentral_marketing.types.campaign_template_collection.serialize_cbor(
-            value["collection"]
-        )
-    )
-    if "aws_services" in value:
-        import capo_partnercentral_marketing.types.aws_services_list
-
-        out["AwsServices"] = (
-            capo_partnercentral_marketing.types.aws_services_list.serialize_cbor(
-                value["aws_services"]
-            )
-        )
-    if "customer_segments" in value:
-        import capo_partnercentral_marketing.types.customer_segment_list
-
-        out["CustomerSegments"] = (
-            capo_partnercentral_marketing.types.customer_segment_list.serialize_cbor(
-                value["customer_segments"]
-            )
-        )
-    if "themes" in value:
-        import capo_partnercentral_marketing.types.theme_list
-
-        out["Themes"] = capo_partnercentral_marketing.types.theme_list.serialize_cbor(
-            value["themes"]
-        )
-    if "thumbnail_url" in value:
-        out["ThumbnailUrl"] = value["thumbnail_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CampaignTemplateSummary:
     out: CampaignTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

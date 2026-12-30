@@ -19,10 +19,3 @@ def serialize_json(value: ScanEc2InstanceWithFindings) -> dict:
     if "ebs_volumes" in value:
         out["ebsVolumes"] = value["ebs_volumes"]
     return out
-
-
-def deserialize_json(data: dict) -> ScanEc2InstanceWithFindings:
-    out: ScanEc2InstanceWithFindings = {}  # type: ignore[typeddict-item]
-    if data.get("ebsVolumes") is not None:
-        out["ebs_volumes"] = data["ebsVolumes"]
-    return out

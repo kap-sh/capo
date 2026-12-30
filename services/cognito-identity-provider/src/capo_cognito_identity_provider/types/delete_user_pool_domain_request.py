@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: DeleteUserPoolDomainRequest) -> dict:
     out["Domain"] = value["domain"]
     out["UserPoolId"] = value["user_pool_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteUserPoolDomainRequest:
-    out: DeleteUserPoolDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    else:
-        out["domain"] = ""
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    return out

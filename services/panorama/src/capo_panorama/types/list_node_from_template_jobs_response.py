@@ -19,20 +19,6 @@ class ListNodeFromTemplateJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNodeFromTemplateJobsResponse) -> dict:
-    out: dict = {}
-    import capo_panorama.types.node_from_template_job_list
-
-    out["NodeFromTemplateJobs"] = (
-        capo_panorama.types.node_from_template_job_list.serialize_json(
-            value["node_from_template_jobs"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListNodeFromTemplateJobsResponse:
     out: ListNodeFromTemplateJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NodeFromTemplateJobs") is not None:

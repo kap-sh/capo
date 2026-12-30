@@ -14,13 +14,6 @@ class CreatePresignedMlflowAppUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePresignedMlflowAppUrlResponse) -> dict:
-    out: dict = {}
-    if "authorized_url" in value:
-        out["AuthorizedUrl"] = value["authorized_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePresignedMlflowAppUrlResponse:
     out: CreatePresignedMlflowAppUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedUrl") is not None:

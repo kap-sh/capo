@@ -17,19 +17,6 @@ class ThemeError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThemeError) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_quicksight.types.theme_error_type
-
-        out["Type"] = capo_quicksight.types.theme_error_type.serialize_json(
-            value["type"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ThemeError:
     out: ThemeError = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

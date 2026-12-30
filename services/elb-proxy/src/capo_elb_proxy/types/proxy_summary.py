@@ -31,35 +31,6 @@ class ProxySummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxySummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_elb_proxy.types.proxy_type
-
-        out["type"] = capo_elb_proxy.types.proxy_type.serialize_cbor(value["type"])
-    if "dns_name" in value:
-        out["dnsName"] = value["dns_name"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "status" in value:
-        import capo_elb_proxy.types.proxy_status
-
-        out["status"] = capo_elb_proxy.types.proxy_status.serialize_cbor(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_elb_proxy.types._prelude.timestamp
-
-        out["createdAt"] = capo_elb_proxy.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProxySummary:
     out: ProxySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

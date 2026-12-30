@@ -22,14 +22,3 @@ class DeletePromptRequest(TypedDict, closed=True):
 def serialize_json(value: DeletePromptRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePromptRequest:
-    out: DeletePromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("promptIdentifier") is not None:
-        out["prompt_identifier"] = data["promptIdentifier"]
-    else:
-        out["prompt_identifier"] = ""
-    if data.get("promptVersion") is not None:
-        out["prompt_version"] = data["promptVersion"]
-    return out

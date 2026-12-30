@@ -25,32 +25,6 @@ class MaintenanceDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MaintenanceDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "pending_maintenance" in value:
-        pairs.append(
-            (f"{key_prefix}PendingMaintenance", str(value["pending_maintenance"]))
-        )
-    if "maintenance_auto_applied_after" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["maintenance_auto_applied_after"],
-            pairs,
-            f"{key_prefix}MaintenanceAutoAppliedAfter",
-        )
-    if "last_maintenance_applied" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["last_maintenance_applied"],
-            pairs,
-            f"{key_prefix}LastMaintenanceApplied",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MaintenanceDetails:
     out: MaintenanceDetails = {}  # type: ignore[typeddict-item]
     child_pending_maintenance = el.find("pendingMaintenance")

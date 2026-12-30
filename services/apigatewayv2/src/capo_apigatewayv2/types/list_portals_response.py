@@ -21,19 +21,6 @@ class ListPortalsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPortalsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_apigatewayv2.types.__list_of_portal_summary
-
-        out["items"] = capo_apigatewayv2.types.__list_of_portal_summary.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPortalsResponse:
     out: ListPortalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

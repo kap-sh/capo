@@ -49,36 +49,3 @@ def serialize_json(value: CreateCustomVerificationEmailTemplateRequest) -> dict:
     out["SuccessRedirectionURL"] = value["success_redirection_url"]
     out["FailureRedirectionURL"] = value["failure_redirection_url"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateCustomVerificationEmailTemplateRequest:
-    out: CreateCustomVerificationEmailTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("FromEmailAddress") is not None:
-        out["from_email_address"] = data["FromEmailAddress"]
-    else:
-        out["from_email_address"] = ""
-    if data.get("TemplateSubject") is not None:
-        out["template_subject"] = data["TemplateSubject"]
-    else:
-        out["template_subject"] = ""
-    if data.get("TemplateContent") is not None:
-        out["template_content"] = data["TemplateContent"]
-    else:
-        out["template_content"] = ""
-    if data.get("Tags") is not None:
-        import capo_sesv2.types.tag_list
-
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("SuccessRedirectionURL") is not None:
-        out["success_redirection_url"] = data["SuccessRedirectionURL"]
-    else:
-        out["success_redirection_url"] = ""
-    if data.get("FailureRedirectionURL") is not None:
-        out["failure_redirection_url"] = data["FailureRedirectionURL"]
-    else:
-        out["failure_redirection_url"] = ""
-    return out

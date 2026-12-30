@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock.errors import DeserializationError, SerializationError
+from capo_bedrock.errors import DeserializationError
 from capo_bedrock.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -70,87 +70,6 @@ AutomatedReasoningPolicyMutation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyMutation) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AutomatedReasoningPolicyMutation: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "addType" in value:
-        import capo_bedrock.types.automated_reasoning_policy_add_type_mutation
-
-        return {
-            "addType": capo_bedrock.types.automated_reasoning_policy_add_type_mutation.serialize_json(
-                value["addType"]
-            )
-        }
-    elif "updateType" in value:
-        import capo_bedrock.types.automated_reasoning_policy_update_type_mutation
-
-        return {
-            "updateType": capo_bedrock.types.automated_reasoning_policy_update_type_mutation.serialize_json(
-                value["updateType"]
-            )
-        }
-    elif "deleteType" in value:
-        import capo_bedrock.types.automated_reasoning_policy_delete_type_mutation
-
-        return {
-            "deleteType": capo_bedrock.types.automated_reasoning_policy_delete_type_mutation.serialize_json(
-                value["deleteType"]
-            )
-        }
-    elif "addVariable" in value:
-        import capo_bedrock.types.automated_reasoning_policy_add_variable_mutation
-
-        return {
-            "addVariable": capo_bedrock.types.automated_reasoning_policy_add_variable_mutation.serialize_json(
-                value["addVariable"]
-            )
-        }
-    elif "updateVariable" in value:
-        import capo_bedrock.types.automated_reasoning_policy_update_variable_mutation
-
-        return {
-            "updateVariable": capo_bedrock.types.automated_reasoning_policy_update_variable_mutation.serialize_json(
-                value["updateVariable"]
-            )
-        }
-    elif "deleteVariable" in value:
-        import capo_bedrock.types.automated_reasoning_policy_delete_variable_mutation
-
-        return {
-            "deleteVariable": capo_bedrock.types.automated_reasoning_policy_delete_variable_mutation.serialize_json(
-                value["deleteVariable"]
-            )
-        }
-    elif "addRule" in value:
-        import capo_bedrock.types.automated_reasoning_policy_add_rule_mutation
-
-        return {
-            "addRule": capo_bedrock.types.automated_reasoning_policy_add_rule_mutation.serialize_json(
-                value["addRule"]
-            )
-        }
-    elif "updateRule" in value:
-        import capo_bedrock.types.automated_reasoning_policy_update_rule_mutation
-
-        return {
-            "updateRule": capo_bedrock.types.automated_reasoning_policy_update_rule_mutation.serialize_json(
-                value["updateRule"]
-            )
-        }
-    elif "deleteRule" in value:
-        import capo_bedrock.types.automated_reasoning_policy_delete_rule_mutation
-
-        return {
-            "deleteRule": capo_bedrock.types.automated_reasoning_policy_delete_rule_mutation.serialize_json(
-                value["deleteRule"]
-            )
-        }
-    else:
-        raise SerializationError("AutomatedReasoningPolicyMutation: no variant present")
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyMutation:
     if data.get("addType") is not None:
         import capo_bedrock.types.automated_reasoning_policy_add_type_mutation

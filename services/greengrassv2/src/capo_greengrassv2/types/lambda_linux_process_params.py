@@ -40,24 +40,3 @@ def serialize_json(value: LambdaLinuxProcessParams) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> LambdaLinuxProcessParams:
-    out: LambdaLinuxProcessParams = {}  # type: ignore[typeddict-item]
-    if data.get("isolationMode") is not None:
-        import capo_greengrassv2.types.lambda_isolation_mode
-
-        out["isolation_mode"] = (
-            capo_greengrassv2.types.lambda_isolation_mode.deserialize_json(
-                data["isolationMode"]
-            )
-        )
-    if data.get("containerParams") is not None:
-        import capo_greengrassv2.types.lambda_container_params
-
-        out["container_params"] = (
-            capo_greengrassv2.types.lambda_container_params.deserialize_json(
-                data["containerParams"]
-            )
-        )
-    return out

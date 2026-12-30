@@ -42,50 +42,6 @@ class UsageLimit(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UsageLimit, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "usage_limit_id" in value:
-        pairs.append((f"{key_prefix}UsageLimitId", str(value["usage_limit_id"])))
-    if "cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}ClusterIdentifier", str(value["cluster_identifier"]))
-        )
-    if "feature_type" in value:
-        import capo_redshift.types.usage_limit_feature_type
-
-        capo_redshift.types.usage_limit_feature_type.serialize_query(
-            value["feature_type"], pairs, f"{key_prefix}FeatureType"
-        )
-    if "limit_type" in value:
-        import capo_redshift.types.usage_limit_limit_type
-
-        capo_redshift.types.usage_limit_limit_type.serialize_query(
-            value["limit_type"], pairs, f"{key_prefix}LimitType"
-        )
-    if "amount" in value:
-        pairs.append((f"{key_prefix}Amount", str(value["amount"])))
-    if "period" in value:
-        import capo_redshift.types.usage_limit_period
-
-        capo_redshift.types.usage_limit_period.serialize_query(
-            value["period"], pairs, f"{key_prefix}Period"
-        )
-    if "breach_action" in value:
-        import capo_redshift.types.usage_limit_breach_action
-
-        capo_redshift.types.usage_limit_breach_action.serialize_query(
-            value["breach_action"], pairs, f"{key_prefix}BreachAction"
-        )
-    if "tags" in value:
-        import capo_redshift.types.tag_list
-
-        capo_redshift.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> UsageLimit:
     out: UsageLimit = {}  # type: ignore[typeddict-item]
     child_usage_limit_id = el.find("UsageLimitId")

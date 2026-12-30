@@ -38,43 +38,6 @@ class CampaignSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignSummary) -> dict:
-    out: dict = {}
-    out["CampaignId"] = value["campaign_id"]
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    import capo_partnercentral_marketing.types.campaign_state
-
-    out["State"] = capo_partnercentral_marketing.types.campaign_state.serialize_cbor(
-        value["state"]
-    )
-    if "language" in value:
-        import capo_partnercentral_marketing.types.asset_language
-
-        out["Language"] = (
-            capo_partnercentral_marketing.types.asset_language.serialize_cbor(
-                value["language"]
-            )
-        )
-    if "start_on" in value:
-        out["StartOn"] = value["start_on"]
-    if "end_on" in value:
-        out["EndOn"] = value["end_on"]
-    if "created_at" in value:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["CreatedAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["UpdatedAt"] = capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CampaignSummary:
     out: CampaignSummary = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:

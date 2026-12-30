@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.client_request_token
     import capo_cloudformation.types.force_rollback
@@ -59,29 +57,3 @@ def serialize_query(
                 "true" if value["force_rollback"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ContinueUpdateRollbackInput:
-    out: ContinueUpdateRollbackInput = {}  # type: ignore[typeddict-item]
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_role_arn = el.find("RoleARN")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    child_resources_to_skip = el.find("ResourcesToSkip")
-    if child_resources_to_skip is not None:
-        import capo_cloudformation.types.resources_to_skip
-
-        out["resources_to_skip"] = (
-            capo_cloudformation.types.resources_to_skip.deserialize_query(
-                child_resources_to_skip
-            )
-        )
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    child_force_rollback = el.find("ForceRollback")
-    if child_force_rollback is not None:
-        out["force_rollback"] = (child_force_rollback.text or "").lower() == "true"
-    return out

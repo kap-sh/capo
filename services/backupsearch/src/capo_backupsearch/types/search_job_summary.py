@@ -35,47 +35,6 @@ class SearchJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchJobSummary) -> dict:
-    out: dict = {}
-    if "search_job_identifier" in value:
-        out["SearchJobIdentifier"] = value["search_job_identifier"]
-    if "search_job_arn" in value:
-        out["SearchJobArn"] = value["search_job_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_backupsearch.types.search_job_state
-
-        out["Status"] = capo_backupsearch.types.search_job_state.serialize_json(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["CreationTime"] = capo_backupsearch.types._prelude.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "completion_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["CompletionTime"] = (
-            capo_backupsearch.types._prelude.timestamp.serialize_json(
-                value["completion_time"]
-            )
-        )
-    if "search_scope_summary" in value:
-        import capo_backupsearch.types.search_scope_summary
-
-        out["SearchScopeSummary"] = (
-            capo_backupsearch.types.search_scope_summary.serialize_json(
-                value["search_scope_summary"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchJobSummary:
     out: SearchJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("SearchJobIdentifier") is not None:

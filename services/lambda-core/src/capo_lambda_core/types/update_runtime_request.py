@@ -44,24 +44,3 @@ def serialize_json(value: UpdateRuntimeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRuntimeRequest:
-    out: UpdateRuntimeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuntimeName") is not None:
-        out["runtime_name"] = data["RuntimeName"]
-    else:
-        out["runtime_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LicenseInfo") is not None:
-        out["license_info"] = data["LicenseInfo"]
-    if data.get("ReleaseLifecycle") is not None:
-        import capo_lambda_core.types.runtime_release_lifecycle
-
-        out["release_lifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.deserialize_json(
-                data["ReleaseLifecycle"]
-            )
-        )
-    return out

@@ -31,27 +31,6 @@ class SSHPublicKey(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SSHPublicKey, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}UserName", str(value["user_name"])))
-    pairs.append((f"{key_prefix}SSHPublicKeyId", str(value["ssh_public_key_id"])))
-    pairs.append((f"{key_prefix}Fingerprint", str(value["fingerprint"])))
-    pairs.append((f"{key_prefix}SSHPublicKeyBody", str(value["ssh_public_key_body"])))
-    import capo_iam.types.status_type
-
-    capo_iam.types.status_type.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-    if "upload_date" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["upload_date"], pairs, f"{key_prefix}UploadDate"
-        )
-
-
 def deserialize_query(el: Element) -> SSHPublicKey:
     out: SSHPublicKey = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")

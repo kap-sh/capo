@@ -25,19 +25,3 @@ def serialize_xml(
     value: ListVPCAssociationAuthorizationsRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> ListVPCAssociationAuthorizationsRequest:
-    out: ListVPCAssociationAuthorizationsRequest = {}  # type: ignore[typeddict-item]
-    child_hosted_zone_id = el.find("HostedZoneId")
-    if child_hosted_zone_id is not None:
-        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
-    else:
-        out["hosted_zone_id"] = ""
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    return out

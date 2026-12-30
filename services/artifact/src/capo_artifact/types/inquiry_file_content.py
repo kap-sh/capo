@@ -28,22 +28,3 @@ def serialize_json(value: InquiryFileContent) -> dict:
 
     out["content"] = capo_artifact.types._prelude.blob.serialize_json(value["content"])
     return out
-
-
-def deserialize_json(data: dict) -> InquiryFileContent:
-    out: InquiryFileContent = {}  # type: ignore[typeddict-item]
-    if data.get("fileSections") is not None:
-        import capo_artifact.types.file_section_list
-
-        out["file_sections"] = capo_artifact.types.file_section_list.deserialize_json(
-            data["fileSections"]
-        )
-    if data.get("content") is not None:
-        import capo_artifact.types._prelude.blob
-
-        out["content"] = capo_artifact.types._prelude.blob.deserialize_json(
-            data["content"]
-        )
-    else:
-        out["content"] = b""
-    return out

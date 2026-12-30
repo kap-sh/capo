@@ -14,13 +14,6 @@ class GetWhatsAppMessageTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWhatsAppMessageTemplateOutput) -> dict:
-    out: dict = {}
-    if "template" in value:
-        out["template"] = value["template"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWhatsAppMessageTemplateOutput:
     out: GetWhatsAppMessageTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("template") is not None:

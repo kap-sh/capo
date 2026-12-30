@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securitylake#HttpMethod``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 HttpMethod: TypeAlias = Literal[
     "POST",
@@ -11,7 +11,3 @@ HttpMethod: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: HttpMethod) -> str:
     return value
-
-
-def deserialize_json(data: str) -> HttpMethod:
-    return cast(HttpMethod, data)

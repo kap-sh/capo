@@ -38,35 +38,6 @@ class APNSVoipChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APNSVoipChannelResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "default_authentication_method" in value:
-        out["DefaultAuthenticationMethod"] = value["default_authentication_method"]
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "has_credential" in value:
-        out["HasCredential"] = value["has_credential"]
-    if "has_token_key" in value:
-        out["HasTokenKey"] = value["has_token_key"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "is_archived" in value:
-        out["IsArchived"] = value["is_archived"]
-    if "last_modified_by" in value:
-        out["LastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "platform" in value:
-        out["Platform"] = value["platform"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> APNSVoipChannelResponse:
     out: APNSVoipChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

@@ -19,20 +19,6 @@ class ListInvocationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvocationsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.invocation_summaries
-
-    out["invocationSummaries"] = (
-        capo_bedrock_agent_runtime.types.invocation_summaries.serialize_json(
-            value["invocation_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInvocationsResponse:
     out: ListInvocationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationSummaries") is not None:

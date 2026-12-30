@@ -43,23 +43,6 @@ def serialize_json(value: PushNotificationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PushNotificationConfiguration:
-    out: PushNotificationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Title") is not None:
-        out["title"] = data["Title"]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    if data.get("Type") is not None:
-        import capo_chime_sdk_messaging.types.push_notification_type
-
-        out["type"] = (
-            capo_chime_sdk_messaging.types.push_notification_type.deserialize_json(
-                data["Type"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: PushNotificationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:

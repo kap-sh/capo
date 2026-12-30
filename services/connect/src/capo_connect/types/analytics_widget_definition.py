@@ -72,68 +72,6 @@ class AnalyticsWidgetDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsWidgetDefinition) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_connect.types.analytics_widget_status
-
-    out["Status"] = capo_connect.types.analytics_widget_status.serialize_json(
-        value["status"]
-    )
-    import capo_connect.types.analytics_widget_type
-
-    out["Type"] = capo_connect.types.analytics_widget_type.serialize_json(value["type"])
-    if "category" in value:
-        out["Category"] = value["category"]
-    out["Presentation"] = value["presentation"]
-    import capo_connect.types.analytics_widget_metric_configuration
-
-    out["MetricConfiguration"] = (
-        capo_connect.types.analytics_widget_metric_configuration.serialize_json(
-            value["metric_configuration"]
-        )
-    )
-    if "created_time" in value:
-        import capo_connect.types.timestamp
-
-        out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "created_user" in value:
-        import capo_connect.types.created_by_info
-
-        out["CreatedUser"] = capo_connect.types.created_by_info.serialize_json(
-            value["created_user"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_user" in value:
-        import capo_connect.types.created_by_info
-
-        out["LastModifiedUser"] = capo_connect.types.created_by_info.serialize_json(
-            value["last_modified_user"]
-        )
-    if "template_type" in value:
-        out["TemplateType"] = value["template_type"]
-    if "template_version" in value:
-        out["TemplateVersion"] = value["template_version"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
     out: AnalyticsWidgetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

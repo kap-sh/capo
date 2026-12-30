@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_cluster_group_resource_id
 
@@ -30,15 +28,3 @@ def serialize_query(
             str(value["db_cluster_group_resource_id"]),
         )
     )
-
-
-def deserialize_query(el: Element) -> DeleteDBClusterGroupAutomatedBackupMessage:
-    out: DeleteDBClusterGroupAutomatedBackupMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_group_resource_id = el.find("DBClusterGroupResourceId")
-    if child_db_cluster_group_resource_id is not None:
-        out["db_cluster_group_resource_id"] = str(
-            child_db_cluster_group_resource_id.text or ""
-        )
-    else:
-        out["db_cluster_group_resource_id"] = ""
-    return out

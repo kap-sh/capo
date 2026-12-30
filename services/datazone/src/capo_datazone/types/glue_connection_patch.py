@@ -46,29 +46,6 @@ def serialize_json(value: GlueConnectionPatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GlueConnectionPatch:
-    out: GlueConnectionPatch = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("connectionProperties") is not None:
-        import capo_datazone.types.connection_properties
-
-        out["connection_properties"] = (
-            capo_datazone.types.connection_properties.deserialize_json(
-                data["connectionProperties"]
-            )
-        )
-    if data.get("authenticationConfiguration") is not None:
-        import capo_datazone.types.authentication_configuration_patch
-
-        out["authentication_configuration"] = (
-            capo_datazone.types.authentication_configuration_patch.deserialize_json(
-                data["authenticationConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GlueConnectionPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_configuration" in value:

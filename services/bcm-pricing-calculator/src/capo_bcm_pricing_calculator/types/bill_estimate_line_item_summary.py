@@ -66,68 +66,6 @@ class BillEstimateLineItemSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillEstimateLineItemSummary) -> dict:
-    out: dict = {}
-    out["serviceCode"] = value["service_code"]
-    out["usageType"] = value["usage_type"]
-    out["operation"] = value["operation"]
-    if "location" in value:
-        out["location"] = value["location"]
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "line_item_id" in value:
-        out["lineItemId"] = value["line_item_id"]
-    if "line_item_type" in value:
-        out["lineItemType"] = value["line_item_type"]
-    if "payer_account_id" in value:
-        out["payerAccountId"] = value["payer_account_id"]
-    if "usage_account_id" in value:
-        out["usageAccountId"] = value["usage_account_id"]
-    if "estimated_usage_quantity" in value:
-        import capo_bcm_pricing_calculator.types.usage_quantity_result
-
-        out["estimatedUsageQuantity"] = (
-            capo_bcm_pricing_calculator.types.usage_quantity_result.serialize_aws_json_1_0(
-                value["estimated_usage_quantity"]
-            )
-        )
-    if "estimated_cost" in value:
-        import capo_bcm_pricing_calculator.types.cost_amount
-
-        out["estimatedCost"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.serialize_aws_json_1_0(
-                value["estimated_cost"]
-            )
-        )
-    if "historical_usage_quantity" in value:
-        import capo_bcm_pricing_calculator.types.usage_quantity_result
-
-        out["historicalUsageQuantity"] = (
-            capo_bcm_pricing_calculator.types.usage_quantity_result.serialize_aws_json_1_0(
-                value["historical_usage_quantity"]
-            )
-        )
-    if "historical_cost" in value:
-        import capo_bcm_pricing_calculator.types.cost_amount
-
-        out["historicalCost"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.serialize_aws_json_1_0(
-                value["historical_cost"]
-            )
-        )
-    if "savings_plan_arns" in value:
-        import capo_bcm_pricing_calculator.types.savings_plan_arns
-
-        out["savingsPlanArns"] = (
-            capo_bcm_pricing_calculator.types.savings_plan_arns.serialize_aws_json_1_0(
-                value["savings_plan_arns"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillEstimateLineItemSummary:
     out: BillEstimateLineItemSummary = {}  # type: ignore[typeddict-item]
     if data.get("serviceCode") is not None:

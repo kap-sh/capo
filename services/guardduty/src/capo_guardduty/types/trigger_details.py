@@ -21,21 +21,6 @@ class TriggerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerDetails) -> dict:
-    out: dict = {}
-    if "guard_duty_finding_id" in value:
-        out["guardDutyFindingId"] = value["guard_duty_finding_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "trigger_type" in value:
-        import capo_guardduty.types.trigger_type
-
-        out["triggerType"] = capo_guardduty.types.trigger_type.serialize_json(
-            value["trigger_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TriggerDetails:
     out: TriggerDetails = {}  # type: ignore[typeddict-item]
     if data.get("guardDutyFindingId") is not None:

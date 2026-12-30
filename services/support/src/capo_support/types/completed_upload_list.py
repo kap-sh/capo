@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: CompletedUploadList) -> list:
     for item in value:
         out.append(capo_support.types.completed_upload.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CompletedUploadList:
-    import capo_support.types.completed_upload
-
-    out: CompletedUploadList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_support.types.completed_upload.deserialize_aws_json_1_1(item))
-    return out

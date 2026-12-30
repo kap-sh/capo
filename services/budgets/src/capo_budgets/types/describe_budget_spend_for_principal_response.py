@@ -21,20 +21,6 @@ class DescribeBudgetSpendForPrincipalResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetSpendForPrincipalResponse) -> dict:
-    out: dict = {}
-    import capo_budgets.types.per_budget_spend_item_list
-
-    out["SpendByBudget"] = (
-        capo_budgets.types.per_budget_spend_item_list.serialize_aws_json_1_1(
-            value["spend_by_budget"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendForPrincipalResponse:
     out: DescribeBudgetSpendForPrincipalResponse = {}  # type: ignore[typeddict-item]
     if data.get("SpendByBudget") is not None:

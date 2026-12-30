@@ -27,22 +27,3 @@ def serialize_aws_json_1_1(value: UpdateAutomaticTapeCreationPolicyInput) -> dic
     )
     out["GatewayARN"] = value["gateway_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAutomaticTapeCreationPolicyInput:
-    out: UpdateAutomaticTapeCreationPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("AutomaticTapeCreationRules") is not None:
-        import capo_storage_gateway.types.automatic_tape_creation_rules
-
-        out["automatic_tape_creation_rules"] = (
-            capo_storage_gateway.types.automatic_tape_creation_rules.deserialize_aws_json_1_1(
-                data["AutomaticTapeCreationRules"]
-            )
-        )
-    else:
-        out["automatic_tape_creation_rules"] = []
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    return out

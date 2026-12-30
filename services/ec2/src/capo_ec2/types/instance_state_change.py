@@ -21,26 +21,6 @@ class InstanceStateChange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceStateChange, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "current_state" in value:
-        import capo_ec2.types.instance_state
-
-        capo_ec2.types.instance_state.serialize_ec2_query(
-            value["current_state"], pairs, f"{key_prefix}CurrentState"
-        )
-    if "previous_state" in value:
-        import capo_ec2.types.instance_state
-
-        capo_ec2.types.instance_state.serialize_ec2_query(
-            value["previous_state"], pairs, f"{key_prefix}PreviousState"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceStateChange:
     out: InstanceStateChange = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

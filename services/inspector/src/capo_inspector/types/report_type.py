@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.inspector#ReportType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReportType: TypeAlias = Literal[
     "FINDING",
@@ -11,7 +11,3 @@ ReportType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ReportType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ReportType:
-    return cast(ReportType, data)

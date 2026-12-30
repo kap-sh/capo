@@ -31,41 +31,6 @@ class ValidDBInstanceModificationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ValidDBInstanceModificationsMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "storage" in value:
-        import capo_rds.types.valid_storage_options_list
-
-        capo_rds.types.valid_storage_options_list.serialize_query(
-            value["storage"], pairs, f"{key_prefix}Storage"
-        )
-    if "valid_processor_features" in value:
-        import capo_rds.types.available_processor_feature_list
-
-        capo_rds.types.available_processor_feature_list.serialize_query(
-            value["valid_processor_features"],
-            pairs,
-            f"{key_prefix}ValidProcessorFeatures",
-        )
-    if "supports_dedicated_log_volume" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SupportsDedicatedLogVolume",
-                "true" if value["supports_dedicated_log_volume"] else "false",
-            )
-        )
-    if "additional_storage" in value:
-        import capo_rds.types.valid_additional_storage_options
-
-        capo_rds.types.valid_additional_storage_options.serialize_query(
-            value["additional_storage"], pairs, f"{key_prefix}AdditionalStorage"
-        )
-
-
 def deserialize_query(el: Element) -> ValidDBInstanceModificationsMessage:
     out: ValidDBInstanceModificationsMessage = {}  # type: ignore[typeddict-item]
     child_storage = el.find("Storage")

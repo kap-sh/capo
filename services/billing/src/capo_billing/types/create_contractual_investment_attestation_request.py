@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_billing.errors import DeserializationError
-
 if TYPE_CHECKING:
     import datetime
 
@@ -82,71 +80,6 @@ def serialize_aws_json_1_0(
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> CreateContractualInvestmentAttestationRequest:
-    out: CreateContractualInvestmentAttestationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("contractArn") is not None:
-        out["contract_arn"] = data["contractArn"]
-    else:
-        out["contract_arn"] = ""
-    if data.get("investmentSummaryId") is not None:
-        out["investment_summary_id"] = data["investmentSummaryId"]
-    else:
-        out["investment_summary_id"] = ""
-    if data.get("investmentId") is not None:
-        out["investment_id"] = data["investmentId"]
-    else:
-        out["investment_id"] = ""
-    if data.get("contractDocumentId") is not None:
-        out["contract_document_id"] = data["contractDocumentId"]
-    else:
-        out["contract_document_id"] = ""
-    if data.get("approverDetails") is not None:
-        import capo_billing.types.approver_details
-
-        out["approver_details"] = (
-            capo_billing.types.approver_details.deserialize_aws_json_1_0(
-                data["approverDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateContractualInvestmentAttestationRequest.approver_details required"
-        )
-    if data.get("investmentDisbursedAt") is not None:
-        import capo_billing.types._prelude.timestamp
-
-        out["investment_disbursed_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["investmentDisbursedAt"]
-            )
-        )
-    if data.get("attestationDetails") is not None:
-        import capo_billing.types.attestation_details
-
-        out["attestation_details"] = (
-            capo_billing.types.attestation_details.deserialize_aws_json_1_0(
-                data["attestationDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateContractualInvestmentAttestationRequest.attestation_details required"
-        )
-    if data.get("additionalRecipients") is not None:
-        import capo_billing.types.additional_recipients
-
-        out["additional_recipients"] = (
-            capo_billing.types.additional_recipients.deserialize_aws_json_1_0(
-                data["additionalRecipients"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

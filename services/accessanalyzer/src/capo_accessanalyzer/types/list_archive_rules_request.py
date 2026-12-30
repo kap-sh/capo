@@ -22,16 +22,3 @@ class ListArchiveRulesRequest(TypedDict, closed=True):
 def serialize_json(value: ListArchiveRulesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListArchiveRulesRequest:
-    out: ListArchiveRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerName") is not None:
-        out["analyzer_name"] = data["analyzerName"]
-    else:
-        out["analyzer_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

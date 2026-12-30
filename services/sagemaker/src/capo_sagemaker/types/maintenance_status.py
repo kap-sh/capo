@@ -10,9 +10,5 @@ MaintenanceStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> MaintenanceStatus:
     return cast(MaintenanceStatus, data)

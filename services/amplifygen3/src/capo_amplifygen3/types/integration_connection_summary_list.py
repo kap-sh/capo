@@ -11,17 +11,6 @@ IntegrationConnectionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationConnectionSummaryList) -> list:
-    import capo_amplifygen3.types.integration_connection_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_amplifygen3.types.integration_connection_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> IntegrationConnectionSummaryList:
     import capo_amplifygen3.types.integration_connection_summary
 

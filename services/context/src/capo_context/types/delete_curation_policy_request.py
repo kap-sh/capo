@@ -18,12 +18,3 @@ def serialize_cbor(value: DeleteCurationPolicyRequest) -> dict:
     out: dict = {}
     out["curationPolicyId"] = value["curation_policy_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteCurationPolicyRequest:
-    out: DeleteCurationPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("curationPolicyId") is not None:
-        out["curation_policy_id"] = data["curationPolicyId"]
-    else:
-        out["curation_policy_id"] = ""
-    return out

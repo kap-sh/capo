@@ -13,42 +13,6 @@ class EstimatedDiscounts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EstimatedDiscounts) -> dict:
-    out: dict = {}
-    if "savings_plans_discount" in value:
-        out["savingsPlansDiscount"] = (
-            "NaN"
-            if value["savings_plans_discount"] != value["savings_plans_discount"]
-            else "Infinity"
-            if value["savings_plans_discount"] == float("inf")
-            else "-Infinity"
-            if value["savings_plans_discount"] == float("-inf")
-            else value["savings_plans_discount"]
-        )
-    if "reserved_instances_discount" in value:
-        out["reservedInstancesDiscount"] = (
-            "NaN"
-            if value["reserved_instances_discount"]
-            != value["reserved_instances_discount"]
-            else "Infinity"
-            if value["reserved_instances_discount"] == float("inf")
-            else "-Infinity"
-            if value["reserved_instances_discount"] == float("-inf")
-            else value["reserved_instances_discount"]
-        )
-    if "other_discount" in value:
-        out["otherDiscount"] = (
-            "NaN"
-            if value["other_discount"] != value["other_discount"]
-            else "Infinity"
-            if value["other_discount"] == float("inf")
-            else "-Infinity"
-            if value["other_discount"] == float("-inf")
-            else value["other_discount"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EstimatedDiscounts:
     out: EstimatedDiscounts = {}  # type: ignore[typeddict-item]
     if data.get("savingsPlansDiscount") is not None:

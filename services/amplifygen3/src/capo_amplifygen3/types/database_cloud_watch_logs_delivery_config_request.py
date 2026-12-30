@@ -31,25 +31,3 @@ def serialize_json(value: DatabaseCloudWatchLogsDeliveryConfigRequest) -> dict:
     if "sampling_rate" in value:
         out["SamplingRate"] = value["sampling_rate"]
     return out
-
-
-def deserialize_json(data: dict) -> DatabaseCloudWatchLogsDeliveryConfigRequest:
-    out: DatabaseCloudWatchLogsDeliveryConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_amplifygen3.types.database_cloud_watch_logs_delivery_status
-
-        out["status"] = (
-            capo_amplifygen3.types.database_cloud_watch_logs_delivery_status.deserialize_json(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_amplifygen3.types.database_cloud_watch_logs_delivery_status.DatabaseCloudWatchLogsDeliveryStatus",
-            "",
-        )
-    if data.get("SamplingRate") is not None:
-        out["sampling_rate"] = data["SamplingRate"]
-    return out

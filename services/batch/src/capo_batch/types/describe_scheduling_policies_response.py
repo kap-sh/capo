@@ -16,19 +16,6 @@ class DescribeSchedulingPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSchedulingPoliciesResponse) -> dict:
-    out: dict = {}
-    if "scheduling_policies" in value:
-        import capo_batch.types.scheduling_policy_detail_list
-
-        out["schedulingPolicies"] = (
-            capo_batch.types.scheduling_policy_detail_list.serialize_json(
-                value["scheduling_policies"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSchedulingPoliciesResponse:
     out: DescribeSchedulingPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("schedulingPolicies") is not None:

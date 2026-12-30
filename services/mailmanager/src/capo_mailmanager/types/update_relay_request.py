@@ -48,29 +48,6 @@ def serialize_aws_json_1_0(value: UpdateRelayRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateRelayRequest:
-    out: UpdateRelayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RelayId") is not None:
-        out["relay_id"] = data["RelayId"]
-    else:
-        out["relay_id"] = ""
-    if data.get("RelayName") is not None:
-        out["relay_name"] = data["RelayName"]
-    if data.get("ServerName") is not None:
-        out["server_name"] = data["ServerName"]
-    if data.get("ServerPort") is not None:
-        out["server_port"] = data["ServerPort"]
-    if data.get("Authentication") is not None:
-        import capo_mailmanager.types.relay_authentication
-
-        out["authentication"] = (
-            capo_mailmanager.types.relay_authentication.deserialize_aws_json_1_0(
-                data["Authentication"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateRelayRequest) -> dict:
     out: dict = {}
@@ -87,29 +64,6 @@ def serialize_cbor(value: UpdateRelayRequest) -> dict:
         out["Authentication"] = (
             capo_mailmanager.types.relay_authentication.serialize_cbor(
                 value["authentication"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateRelayRequest:
-    out: UpdateRelayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RelayId") is not None:
-        out["relay_id"] = data["RelayId"]
-    else:
-        out["relay_id"] = ""
-    if data.get("RelayName") is not None:
-        out["relay_name"] = data["RelayName"]
-    if data.get("ServerName") is not None:
-        out["server_name"] = data["ServerName"]
-    if data.get("ServerPort") is not None:
-        out["server_port"] = data["ServerPort"]
-    if data.get("Authentication") is not None:
-        import capo_mailmanager.types.relay_authentication
-
-        out["authentication"] = (
-            capo_mailmanager.types.relay_authentication.deserialize_cbor(
-                data["Authentication"]
             )
         )
     return out

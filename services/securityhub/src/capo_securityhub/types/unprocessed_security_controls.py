@@ -11,17 +11,6 @@ UnprocessedSecurityControls: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedSecurityControls) -> list:
-    import capo_securityhub.types.unprocessed_security_control
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_securityhub.types.unprocessed_security_control.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> UnprocessedSecurityControls:
     import capo_securityhub.types.unprocessed_security_control
 

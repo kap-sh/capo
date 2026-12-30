@@ -11,9 +11,5 @@ CodeScanStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeScanStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CodeScanStatus:
     return cast(CodeScanStatus, data)

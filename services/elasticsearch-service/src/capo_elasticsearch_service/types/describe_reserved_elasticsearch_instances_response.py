@@ -19,21 +19,6 @@ class DescribeReservedElasticsearchInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReservedElasticsearchInstancesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "reserved_elasticsearch_instances" in value:
-        import capo_elasticsearch_service.types.reserved_elasticsearch_instance_list
-
-        out["ReservedElasticsearchInstances"] = (
-            capo_elasticsearch_service.types.reserved_elasticsearch_instance_list.serialize_json(
-                value["reserved_elasticsearch_instances"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeReservedElasticsearchInstancesResponse:
     out: DescribeReservedElasticsearchInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

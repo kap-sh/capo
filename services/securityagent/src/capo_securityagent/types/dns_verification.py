@@ -20,21 +20,6 @@ class DnsVerification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsVerification) -> dict:
-    out: dict = {}
-    if "token" in value:
-        out["token"] = value["token"]
-    if "dns_record_name" in value:
-        out["dnsRecordName"] = value["dns_record_name"]
-    if "dns_record_type" in value:
-        import capo_securityagent.types.dns_record_type
-
-        out["dnsRecordType"] = capo_securityagent.types.dns_record_type.serialize_json(
-            value["dns_record_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DnsVerification:
     out: DnsVerification = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:

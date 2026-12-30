@@ -33,39 +33,6 @@ class PolicyComplianceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyComplianceStatus) -> dict:
-    out: dict = {}
-    if "policy_owner" in value:
-        out["PolicyOwner"] = value["policy_owner"]
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    if "member_account" in value:
-        out["MemberAccount"] = value["member_account"]
-    if "evaluation_results" in value:
-        import capo_fms.types.evaluation_results
-
-        out["EvaluationResults"] = (
-            capo_fms.types.evaluation_results.serialize_aws_json_1_1(
-                value["evaluation_results"]
-            )
-        )
-    if "last_updated" in value:
-        import capo_fms.types.time_stamp
-
-        out["LastUpdated"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
-            value["last_updated"]
-        )
-    if "issue_info_map" in value:
-        import capo_fms.types.issue_info_map
-
-        out["IssueInfoMap"] = capo_fms.types.issue_info_map.serialize_aws_json_1_1(
-            value["issue_info_map"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PolicyComplianceStatus:
     out: PolicyComplianceStatus = {}  # type: ignore[typeddict-item]
     if data.get("PolicyOwner") is not None:
@@ -100,37 +67,6 @@ def deserialize_aws_json_1_1(data: dict) -> PolicyComplianceStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyComplianceStatus) -> dict:
-    out: dict = {}
-    if "policy_owner" in value:
-        out["PolicyOwner"] = value["policy_owner"]
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    if "member_account" in value:
-        out["MemberAccount"] = value["member_account"]
-    if "evaluation_results" in value:
-        import capo_fms.types.evaluation_results
-
-        out["EvaluationResults"] = capo_fms.types.evaluation_results.serialize_cbor(
-            value["evaluation_results"]
-        )
-    if "last_updated" in value:
-        import capo_fms.types.time_stamp
-
-        out["LastUpdated"] = capo_fms.types.time_stamp.serialize_cbor(
-            value["last_updated"]
-        )
-    if "issue_info_map" in value:
-        import capo_fms.types.issue_info_map
-
-        out["IssueInfoMap"] = capo_fms.types.issue_info_map.serialize_cbor(
-            value["issue_info_map"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PolicyComplianceStatus:
     out: PolicyComplianceStatus = {}  # type: ignore[typeddict-item]
     if data.get("PolicyOwner") is not None:

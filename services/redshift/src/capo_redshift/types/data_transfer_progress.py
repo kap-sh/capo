@@ -35,55 +35,6 @@ class DataTransferProgress(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DataTransferProgress, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "current_rate_in_mega_bytes_per_second" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CurrentRateInMegaBytesPerSecond",
-                (
-                    "NaN"
-                    if value["current_rate_in_mega_bytes_per_second"]
-                    != value["current_rate_in_mega_bytes_per_second"]
-                    else "Infinity"
-                    if value["current_rate_in_mega_bytes_per_second"] == float("inf")
-                    else "-Infinity"
-                    if value["current_rate_in_mega_bytes_per_second"] == float("-inf")
-                    else str(value["current_rate_in_mega_bytes_per_second"])
-                ),
-            )
-        )
-    if "total_data_in_mega_bytes" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TotalDataInMegaBytes",
-                str(value["total_data_in_mega_bytes"]),
-            )
-        )
-    if "data_transferred_in_mega_bytes" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DataTransferredInMegaBytes",
-                str(value["data_transferred_in_mega_bytes"]),
-            )
-        )
-    if "estimated_time_to_completion_in_seconds" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EstimatedTimeToCompletionInSeconds",
-                str(value["estimated_time_to_completion_in_seconds"]),
-            )
-        )
-    if "elapsed_time_in_seconds" in value:
-        pairs.append(
-            (f"{key_prefix}ElapsedTimeInSeconds", str(value["elapsed_time_in_seconds"]))
-        )
-
-
 def deserialize_query(el: Element) -> DataTransferProgress:
     out: DataTransferProgress = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

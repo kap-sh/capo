@@ -28,28 +28,6 @@ class RepositorySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositorySummary) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.git_provider
-
-    out["Provider"] = capo_amplifygen3.types.git_provider.serialize_json(
-        value["provider"]
-    )
-    out["Owner"] = value["owner"]
-    out["Name"] = value["name"]
-    out["DefaultBranch"] = value["default_branch"]
-    out["RepositoryPath"] = value["repository_path"]
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "clone_url" in value:
-        out["CloneUrl"] = value["clone_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RepositorySummary:
     out: RepositorySummary = {}  # type: ignore[typeddict-item]
     if data.get("Provider") is not None:

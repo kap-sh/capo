@@ -16,13 +16,6 @@ class DeregisterSourceEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterSourceEndpointResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeregisterSourceEndpointResponse:
     out: DeregisterSourceEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -17,15 +17,6 @@ class BranchInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BranchInfo) -> dict:
-    out: dict = {}
-    if "branch_name" in value:
-        out["branchName"] = value["branch_name"]
-    if "commit_id" in value:
-        out["commitId"] = value["commit_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BranchInfo:
     out: BranchInfo = {}  # type: ignore[typeddict-item]
     if data.get("branchName") is not None:

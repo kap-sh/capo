@@ -86,51 +86,6 @@ def serialize_aws_json_1_1(value: SearchProductsAsAdminInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SearchProductsAsAdminInput:
-    out: SearchProductsAsAdminInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    if data.get("Filters") is not None:
-        import capo_service_catalog.types.product_view_filters
-
-        out["filters"] = (
-            capo_service_catalog.types.product_view_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_service_catalog.types.product_view_sort_by
-
-        out["sort_by"] = (
-            capo_service_catalog.types.product_view_sort_by.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_service_catalog.types.sort_order
-
-        out["sort_order"] = (
-            capo_service_catalog.types.sort_order.deserialize_aws_json_1_1(
-                data["SortOrder"]
-            )
-        )
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("ProductSource") is not None:
-        import capo_service_catalog.types.product_source
-
-        out["product_source"] = (
-            capo_service_catalog.types.product_source.deserialize_aws_json_1_1(
-                data["ProductSource"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SearchProductsAsAdminInput) -> dict:
     out: dict = {}
@@ -165,48 +120,5 @@ def serialize_cbor(value: SearchProductsAsAdminInput) -> dict:
 
         out["ProductSource"] = capo_service_catalog.types.product_source.serialize_cbor(
             value["product_source"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> SearchProductsAsAdminInput:
-    out: SearchProductsAsAdminInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    if data.get("Filters") is not None:
-        import capo_service_catalog.types.product_view_filters
-
-        out["filters"] = (
-            capo_service_catalog.types.product_view_filters.deserialize_cbor(
-                data["Filters"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_service_catalog.types.product_view_sort_by
-
-        out["sort_by"] = (
-            capo_service_catalog.types.product_view_sort_by.deserialize_cbor(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_service_catalog.types.sort_order
-
-        out["sort_order"] = capo_service_catalog.types.sort_order.deserialize_cbor(
-            data["SortOrder"]
-        )
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("ProductSource") is not None:
-        import capo_service_catalog.types.product_source
-
-        out["product_source"] = (
-            capo_service_catalog.types.product_source.deserialize_cbor(
-                data["ProductSource"]
-            )
         )
     return out

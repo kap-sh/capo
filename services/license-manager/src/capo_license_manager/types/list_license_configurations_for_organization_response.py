@@ -19,23 +19,6 @@ class ListLicenseConfigurationsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListLicenseConfigurationsForOrganizationResponse,
-) -> dict:
-    out: dict = {}
-    if "license_configurations" in value:
-        import capo_license_manager.types.license_configurations
-
-        out["LicenseConfigurations"] = (
-            capo_license_manager.types.license_configurations.serialize_aws_json_1_1(
-                value["license_configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListLicenseConfigurationsForOrganizationResponse:

@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: SeverityList) -> list:
     for item in value:
         out.append(capo_inspector.types.severity.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> SeverityList:
-    import capo_inspector.types.severity
-
-    out: SeverityList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_inspector.types.severity.deserialize_aws_json_1_1(item))
-    return out

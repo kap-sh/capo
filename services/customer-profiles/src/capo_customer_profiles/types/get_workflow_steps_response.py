@@ -27,27 +27,6 @@ class GetWorkflowStepsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkflowStepsResponse) -> dict:
-    out: dict = {}
-    if "workflow_id" in value:
-        out["WorkflowId"] = value["workflow_id"]
-    if "workflow_type" in value:
-        import capo_customer_profiles.types.workflow_type
-
-        out["WorkflowType"] = capo_customer_profiles.types.workflow_type.serialize_json(
-            value["workflow_type"]
-        )
-    if "items" in value:
-        import capo_customer_profiles.types.workflow_steps_list
-
-        out["Items"] = capo_customer_profiles.types.workflow_steps_list.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkflowStepsResponse:
     out: GetWorkflowStepsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowId") is not None:

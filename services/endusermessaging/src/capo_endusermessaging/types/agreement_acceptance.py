@@ -48,48 +48,6 @@ class AgreementAcceptance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgreementAcceptance) -> dict:
-    out: dict = {}
-    out["acceptanceId"] = value["acceptance_id"]
-    out["acceptanceArn"] = value["acceptance_arn"]
-    out["accountId"] = value["account_id"]
-    if "home_region" in value:
-        out["homeRegion"] = value["home_region"]
-    import capo_endusermessaging.types.acceptance_status
-
-    out["acceptanceStatus"] = (
-        capo_endusermessaging.types.acceptance_status.serialize_json(
-            value["acceptance_status"]
-        )
-    )
-    out["agreementName"] = value["agreement_name"]
-    out["acceptedAgreementVersion"] = value["accepted_agreement_version"]
-    if "agreement" in value:
-        import capo_endusermessaging.types.agreement
-
-        out["agreement"] = capo_endusermessaging.types.agreement.serialize_json(
-            value["agreement"]
-        )
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["createdAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_endusermessaging.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_endusermessaging.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    if "tags" in value:
-        import capo_endusermessaging.types.tag_list
-
-        out["tags"] = capo_endusermessaging.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> AgreementAcceptance:
     out: AgreementAcceptance = {}  # type: ignore[typeddict-item]
     if data.get("acceptanceId") is not None:

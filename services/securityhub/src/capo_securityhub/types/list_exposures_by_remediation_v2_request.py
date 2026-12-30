@@ -31,14 +31,3 @@ def serialize_json(value: ListExposuresByRemediationV2Request) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListExposuresByRemediationV2Request:
-    out: ListExposuresByRemediationV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("TargetUid") is not None:
-        out["target_uid"] = data["TargetUid"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

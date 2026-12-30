@@ -17,20 +17,6 @@ class ListTrustedAccessProgramsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrustedAccessProgramsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.trusted_access_program_summaries
-
-    out["programSummaries"] = (
-        capo_bedrock.types.trusted_access_program_summaries.serialize_json(
-            value["program_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTrustedAccessProgramsResponse:
     out: ListTrustedAccessProgramsResponse = {}  # type: ignore[typeddict-item]
     if data.get("programSummaries") is not None:

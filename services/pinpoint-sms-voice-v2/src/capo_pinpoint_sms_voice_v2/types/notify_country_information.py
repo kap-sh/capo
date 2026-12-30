@@ -29,37 +29,6 @@ class NotifyCountryInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NotifyCountryInformation) -> dict:
-    out: dict = {}
-    out["IsoCountryCode"] = value["iso_country_code"]
-    out["CountryName"] = value["country_name"]
-    import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
-
-    out["SupportedChannels"] = (
-        capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.serialize_aws_json_1_0(
-            value["supported_channels"]
-        )
-    )
-    import capo_pinpoint_sms_voice_v2.types.notify_use_case_list
-
-    out["SupportedUseCases"] = (
-        capo_pinpoint_sms_voice_v2.types.notify_use_case_list.serialize_aws_json_1_0(
-            value["supported_use_cases"]
-        )
-    )
-    import capo_pinpoint_sms_voice_v2.types.notify_tier_list
-
-    out["SupportedTiers"] = (
-        capo_pinpoint_sms_voice_v2.types.notify_tier_list.serialize_aws_json_1_0(
-            value["supported_tiers"]
-        )
-    )
-    out["CustomerOwnedIdentityRequired"] = value.get(
-        "customer_owned_identity_required", False
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> NotifyCountryInformation:
     out: NotifyCountryInformation = {}  # type: ignore[typeddict-item]
     if data.get("IsoCountryCode") is not None:

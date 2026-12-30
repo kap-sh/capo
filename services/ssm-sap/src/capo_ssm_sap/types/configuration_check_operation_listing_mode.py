@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssmsap#ConfigurationCheckOperationListingMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ConfigurationCheckOperationListingMode: TypeAlias = Literal[
     "ALL_OPERATIONS",
@@ -11,7 +11,3 @@ ConfigurationCheckOperationListingMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ConfigurationCheckOperationListingMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ConfigurationCheckOperationListingMode:
-    return cast(ConfigurationCheckOperationListingMode, data)

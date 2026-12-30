@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteAccessRequest) -> dict:
     out["ServerId"] = value["server_id"]
     out["ExternalId"] = value["external_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAccessRequest:
-    out: DeleteAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServerId") is not None:
-        out["server_id"] = data["ServerId"]
-    else:
-        out["server_id"] = ""
-    if data.get("ExternalId") is not None:
-        out["external_id"] = data["ExternalId"]
-    else:
-        out["external_id"] = ""
-    return out

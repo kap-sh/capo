@@ -18,12 +18,3 @@ def serialize_json(value: StartApplicationRefreshInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StartApplicationRefreshInput:
-    out: StartApplicationRefreshInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    return out

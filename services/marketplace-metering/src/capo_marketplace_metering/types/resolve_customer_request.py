@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: ResolveCustomerRequest) -> dict:
     out: dict = {}
     out["RegistrationToken"] = value["registration_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResolveCustomerRequest:
-    out: ResolveCustomerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistrationToken") is not None:
-        out["registration_token"] = data["RegistrationToken"]
-    else:
-        out["registration_token"] = ""
-    return out

@@ -32,27 +32,6 @@ class VirtualGatewayRef(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayRef) -> dict:
-    out: dict = {}
-    out["meshName"] = value["mesh_name"]
-    out["virtualGatewayName"] = value["virtual_gateway_name"]
-    out["meshOwner"] = value["mesh_owner"]
-    out["resourceOwner"] = value["resource_owner"]
-    out["arn"] = value["arn"]
-    out["version"] = value["version"]
-    import capo_app_mesh.types._prelude.timestamp
-
-    out["createdAt"] = capo_app_mesh.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_app_mesh.types._prelude.timestamp
-
-    out["lastUpdatedAt"] = capo_app_mesh.types._prelude.timestamp.serialize_json(
-        value["last_updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> VirtualGatewayRef:
     out: VirtualGatewayRef = {}  # type: ignore[typeddict-item]
     if data.get("meshName") is not None:

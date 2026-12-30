@@ -32,20 +32,3 @@ def serialize_json(value: UpdateSessionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSessionRequest:
-    out: UpdateSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionMetadata") is not None:
-        import capo_bedrock_agent_runtime.types.session_metadata_map
-
-        out["session_metadata"] = (
-            capo_bedrock_agent_runtime.types.session_metadata_map.deserialize_json(
-                data["sessionMetadata"]
-            )
-        )
-    if data.get("sessionIdentifier") is not None:
-        out["session_identifier"] = data["sessionIdentifier"]
-    else:
-        out["session_identifier"] = ""
-    return out

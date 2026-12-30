@@ -15,18 +15,6 @@ class DBRecommendationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBRecommendationMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_recommendation" in value:
-        import capo_rds.types.db_recommendation
-
-        capo_rds.types.db_recommendation.serialize_query(
-            value["db_recommendation"], pairs, f"{key_prefix}DBRecommendation"
-        )
-
-
 def deserialize_query(el: Element) -> DBRecommendationMessage:
     out: DBRecommendationMessage = {}  # type: ignore[typeddict-item]
     child_db_recommendation = el.find("DBRecommendation")

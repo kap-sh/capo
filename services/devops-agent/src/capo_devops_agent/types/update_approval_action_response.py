@@ -21,23 +21,6 @@ class UpdateApprovalActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApprovalActionResponse) -> dict:
-    out: dict = {}
-    out["approvalId"] = value["approval_id"]
-    import capo_devops_agent.types.approval_status
-
-    out["status"] = capo_devops_agent.types.approval_status.serialize_json(
-        value["status"]
-    )
-    if "expires_at" in value:
-        import capo_devops_agent.types._prelude.timestamp
-
-        out["expiresAt"] = capo_devops_agent.types._prelude.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateApprovalActionResponse:
     out: UpdateApprovalActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("approvalId") is not None:

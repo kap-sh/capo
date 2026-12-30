@@ -14,12 +14,6 @@ class AssociationListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationListing) -> dict:
-    out: dict = {}
-    out["Resource"] = value["resource"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociationListing:
     out: AssociationListing = {}  # type: ignore[typeddict-item]
     if data.get("Resource") is not None:

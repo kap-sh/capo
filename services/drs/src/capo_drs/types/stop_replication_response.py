@@ -14,17 +14,6 @@ class StopReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopReplicationResponse) -> dict:
-    out: dict = {}
-    if "source_server" in value:
-        import capo_drs.types.source_server
-
-        out["sourceServer"] = capo_drs.types.source_server.serialize_json(
-            value["source_server"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StopReplicationResponse:
     out: StopReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceServer") is not None:

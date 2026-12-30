@@ -35,47 +35,6 @@ class DirectoryRegistrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectoryRegistrationSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "status" in value:
-        import capo_pca_connector_ad.types.directory_registration_status
-
-        out["Status"] = (
-            capo_pca_connector_ad.types.directory_registration_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        import capo_pca_connector_ad.types.directory_registration_status_reason
-
-        out["StatusReason"] = (
-            capo_pca_connector_ad.types.directory_registration_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    if "created_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DirectoryRegistrationSummary:
     out: DirectoryRegistrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

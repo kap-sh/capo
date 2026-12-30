@@ -45,49 +45,6 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Instance) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "operating_system" in value:
-        import capo_gamelift.types.operating_system
-
-        out["OperatingSystem"] = (
-            capo_gamelift.types.operating_system.serialize_aws_json_1_1(
-                value["operating_system"]
-            )
-        )
-    if "type" in value:
-        import capo_gamelift.types.ec2_instance_type
-
-        out["Type"] = capo_gamelift.types.ec2_instance_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_gamelift.types.instance_status
-
-        out["Status"] = capo_gamelift.types.instance_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -132,47 +89,6 @@ def deserialize_aws_json_1_1(data: dict) -> Instance:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Instance) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "operating_system" in value:
-        import capo_gamelift.types.operating_system
-
-        out["OperatingSystem"] = capo_gamelift.types.operating_system.serialize_cbor(
-            value["operating_system"]
-        )
-    if "type" in value:
-        import capo_gamelift.types.ec2_instance_type
-
-        out["Type"] = capo_gamelift.types.ec2_instance_type.serialize_cbor(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_gamelift.types.instance_status
-
-        out["Status"] = capo_gamelift.types.instance_status.serialize_cbor(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

@@ -44,27 +44,6 @@ def serialize_json(value: CreateOAuth2TokenRequestBody) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateOAuth2TokenRequestBody:
-    out: CreateOAuth2TokenRequestBody = {}  # type: ignore[typeddict-item]
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("grantType") is not None:
-        out["grant_type"] = data["grantType"]
-    else:
-        out["grant_type"] = ""
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    if data.get("redirectUri") is not None:
-        out["redirect_uri"] = data["redirectUri"]
-    if data.get("codeVerifier") is not None:
-        out["code_verifier"] = data["codeVerifier"]
-    if data.get("refreshToken") is not None:
-        out["refresh_token"] = data["refreshToken"]
-    return out
-
-
 def redact_sensitive(value: CreateOAuth2TokenRequestBody) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "refresh_token" in value:

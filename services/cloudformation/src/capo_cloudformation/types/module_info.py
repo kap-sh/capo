@@ -23,18 +23,6 @@ class ModuleInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModuleInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "type_hierarchy" in value:
-        pairs.append((f"{key_prefix}TypeHierarchy", str(value["type_hierarchy"])))
-    if "logical_id_hierarchy" in value:
-        pairs.append(
-            (f"{key_prefix}LogicalIdHierarchy", str(value["logical_id_hierarchy"]))
-        )
-
-
 def deserialize_query(el: Element) -> ModuleInfo:
     out: ModuleInfo = {}  # type: ignore[typeddict-item]
     child_type_hierarchy = el.find("TypeHierarchy")

@@ -11,17 +11,6 @@ SucceededTopicReviewedAnswers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SucceededTopicReviewedAnswers) -> list:
-    import capo_quicksight.types.succeeded_topic_reviewed_answer
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_quicksight.types.succeeded_topic_reviewed_answer.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> SucceededTopicReviewedAnswers:
     import capo_quicksight.types.succeeded_topic_reviewed_answer
 

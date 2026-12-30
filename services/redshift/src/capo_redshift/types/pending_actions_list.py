@@ -11,31 +11,11 @@ PendingActionsList: TypeAlias = list["capo_redshift.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PendingActionsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append((f"{prefix}.member.{n}", str(item)))
-
-
 def deserialize_query(el: Element) -> PendingActionsList:
     out: PendingActionsList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
-
-
-def serialize_query_flat(
-    value: PendingActionsList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        pairs.append((f"{prefix}.{n}", str(item)))
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> PendingActionsList:

@@ -26,15 +26,6 @@ def serialize_aws_json_1_1(value: UpdateWorkspaceBundleRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateWorkspaceBundleRequest:
-    out: UpdateWorkspaceBundleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BundleId") is not None:
-        out["bundle_id"] = data["BundleId"]
-    if data.get("ImageId") is not None:
-        out["image_id"] = data["ImageId"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateWorkspaceBundleRequest) -> dict:
     out: dict = {}
@@ -42,13 +33,4 @@ def serialize_cbor(value: UpdateWorkspaceBundleRequest) -> dict:
         out["BundleId"] = value["bundle_id"]
     if "image_id" in value:
         out["ImageId"] = value["image_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateWorkspaceBundleRequest:
-    out: UpdateWorkspaceBundleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BundleId") is not None:
-        out["bundle_id"] = data["BundleId"]
-    if data.get("ImageId") is not None:
-        out["image_id"] = data["ImageId"]
     return out

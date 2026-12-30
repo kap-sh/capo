@@ -28,16 +28,3 @@ class ListEventSourceMappingsRequest(TypedDict, closed=True):
 def serialize_json(value: ListEventSourceMappingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListEventSourceMappingsRequest:
-    out: ListEventSourceMappingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventSourceArn") is not None:
-        out["event_source_arn"] = data["EventSourceArn"]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    return out

@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: PrivateCaOcspConfiguration) -> dict:
     if "ocsp_custom_cname" in value:
         out["OcspCustomCname"] = value["ocsp_custom_cname"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PrivateCaOcspConfiguration:
-    out: PrivateCaOcspConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("OcspCustomCname") is not None:
-        out["ocsp_custom_cname"] = data["OcspCustomCname"]
-    return out

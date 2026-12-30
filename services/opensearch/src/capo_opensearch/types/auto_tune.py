@@ -19,23 +19,6 @@ class AutoTune(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTune) -> dict:
-    out: dict = {}
-    if "auto_tune_type" in value:
-        import capo_opensearch.types.auto_tune_type
-
-        out["AutoTuneType"] = capo_opensearch.types.auto_tune_type.serialize_json(
-            value["auto_tune_type"]
-        )
-    if "auto_tune_details" in value:
-        import capo_opensearch.types.auto_tune_details
-
-        out["AutoTuneDetails"] = capo_opensearch.types.auto_tune_details.serialize_json(
-            value["auto_tune_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutoTune:
     out: AutoTune = {}  # type: ignore[typeddict-item]
     if data.get("AutoTuneType") is not None:

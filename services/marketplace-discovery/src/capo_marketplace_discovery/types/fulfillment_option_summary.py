@@ -19,19 +19,6 @@ class FulfillmentOptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FulfillmentOptionSummary) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.fulfillment_option_type
-
-    out["fulfillmentOptionType"] = (
-        capo_marketplace_discovery.types.fulfillment_option_type.serialize_json(
-            value["fulfillment_option_type"]
-        )
-    )
-    out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> FulfillmentOptionSummary:
     out: FulfillmentOptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionType") is not None:

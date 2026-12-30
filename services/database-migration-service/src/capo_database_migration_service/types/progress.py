@@ -27,32 +27,6 @@ class Progress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Progress) -> dict:
-    out: dict = {}
-    if "progress_percent" in value:
-        out["ProgressPercent"] = (
-            "NaN"
-            if value["progress_percent"] != value["progress_percent"]
-            else "Infinity"
-            if value["progress_percent"] == float("inf")
-            else "-Infinity"
-            if value["progress_percent"] == float("-inf")
-            else value["progress_percent"]
-        )
-    out["TotalObjects"] = value.get("total_objects", 0)
-    if "progress_step" in value:
-        out["ProgressStep"] = value["progress_step"]
-    if "processed_object" in value:
-        import capo_database_migration_service.types.processed_object
-
-        out["ProcessedObject"] = (
-            capo_database_migration_service.types.processed_object.serialize_aws_json_1_1(
-                value["processed_object"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Progress:
     out: Progress = {}  # type: ignore[typeddict-item]
     if data.get("ProgressPercent") is not None:

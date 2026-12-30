@@ -17,14 +17,6 @@ class GdgDetailAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GdgDetailAttributes) -> dict:
-    out: dict = {}
-    out["limit"] = value.get("limit", 0)
-    if "roll_disposition" in value:
-        out["rollDisposition"] = value["roll_disposition"]
-    return out
-
-
 def deserialize_json(data: dict) -> GdgDetailAttributes:
     out: GdgDetailAttributes = {}  # type: ignore[typeddict-item]
     if data.get("limit") is not None:

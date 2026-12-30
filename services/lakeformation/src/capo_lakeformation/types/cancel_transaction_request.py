@@ -18,12 +18,3 @@ def serialize_json(value: CancelTransactionRequest) -> dict:
     out: dict = {}
     out["TransactionId"] = value["transaction_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelTransactionRequest:
-    out: CancelTransactionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    else:
-        out["transaction_id"] = ""
-    return out

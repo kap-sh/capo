@@ -14,17 +14,6 @@ class UpdateTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateTableResponse) -> dict:
-    out: dict = {}
-    if "table" in value:
-        import capo_timestream_write.types.table
-
-        out["Table"] = capo_timestream_write.types.table.serialize_aws_json_1_0(
-            value["table"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateTableResponse:
     out: UpdateTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:

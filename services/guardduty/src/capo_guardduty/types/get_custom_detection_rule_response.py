@@ -14,15 +14,6 @@ class GetCustomDetectionRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCustomDetectionRuleResponse) -> dict:
-    out: dict = {}
-    if "rule" in value:
-        import capo_guardduty.types.rule_detail
-
-        out["rule"] = capo_guardduty.types.rule_detail.serialize_json(value["rule"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetCustomDetectionRuleResponse:
     out: GetCustomDetectionRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("rule") is not None:

@@ -23,29 +23,6 @@ class EbsVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EbsVolumeConfiguration) -> dict:
-    out: dict = {}
-    if "storage" in value:
-        import capo_cost_optimization_hub.types.storage_configuration
-
-        out["storage"] = (
-            capo_cost_optimization_hub.types.storage_configuration.serialize_aws_json_1_0(
-                value["storage"]
-            )
-        )
-    if "performance" in value:
-        import capo_cost_optimization_hub.types.block_storage_performance_configuration
-
-        out["performance"] = (
-            capo_cost_optimization_hub.types.block_storage_performance_configuration.serialize_aws_json_1_0(
-                value["performance"]
-            )
-        )
-    if "attachment_state" in value:
-        out["attachmentState"] = value["attachment_state"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EbsVolumeConfiguration:
     out: EbsVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storage") is not None:

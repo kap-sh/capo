@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: SetUnhealthyNodeReplacementInput) -> dict:
     if "unhealthy_node_replacement" in value:
         out["UnhealthyNodeReplacement"] = value["unhealthy_node_replacement"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetUnhealthyNodeReplacementInput:
-    out: SetUnhealthyNodeReplacementInput = {}  # type: ignore[typeddict-item]
-    if data.get("JobFlowIds") is not None:
-        import capo_emr.types.xml_string_list
-
-        out["job_flow_ids"] = capo_emr.types.xml_string_list.deserialize_aws_json_1_1(
-            data["JobFlowIds"]
-        )
-    if data.get("UnhealthyNodeReplacement") is not None:
-        out["unhealthy_node_replacement"] = data["UnhealthyNodeReplacement"]
-    return out

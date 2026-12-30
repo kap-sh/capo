@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_wireless.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_wireless.types.client_request_token
     import capo_iot_wireless.types.description
@@ -49,27 +47,4 @@ def serialize_json(value: CreateWirelessGatewayRequest) -> dict:
         out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateWirelessGatewayRequest:
-    out: CreateWirelessGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LoRaWAN") is not None:
-        import capo_iot_wireless.types.lo_ra_wan_gateway
-
-        out["lo_ra_wan"] = capo_iot_wireless.types.lo_ra_wan_gateway.deserialize_json(
-            data["LoRaWAN"]
-        )
-    else:
-        raise DeserializationError("CreateWirelessGatewayRequest.lo_ra_wan required")
-    if data.get("Tags") is not None:
-        import capo_iot_wireless.types.tag_list
-
-        out["tags"] = capo_iot_wireless.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
     return out

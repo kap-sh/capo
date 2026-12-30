@@ -20,18 +20,3 @@ def serialize_json(value: ContactFlowAttributeOrConditionList) -> list:
             capo_connect.types.contact_flow_attribute_and_condition.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ContactFlowAttributeOrConditionList:
-    import capo_connect.types.contact_flow_attribute_and_condition
-
-    out: ContactFlowAttributeOrConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.contact_flow_attribute_and_condition.deserialize_json(
-                item
-            )
-        )
-    return out

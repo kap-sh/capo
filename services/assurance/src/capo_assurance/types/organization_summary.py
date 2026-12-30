@@ -30,33 +30,6 @@ class OrganizationSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationSummary) -> dict:
-    out: dict = {}
-    if "total_accounts" in value:
-        out["totalAccounts"] = value["total_accounts"]
-    if "evaluated_accounts" in value:
-        out["evaluatedAccounts"] = value["evaluated_accounts"]
-    if "passed_count" in value:
-        out["passedCount"] = value["passed_count"]
-    if "failed_count" in value:
-        out["failedCount"] = value["failed_count"]
-    if "partially_passed_count" in value:
-        out["partiallyPassedCount"] = value["partially_passed_count"]
-    if "not_applicable_count" in value:
-        out["notApplicableCount"] = value["not_applicable_count"]
-    if "failed_run_count" in value:
-        out["failedRunCount"] = value["failed_run_count"]
-    if "lowest_scoring_accounts" in value:
-        import capo_assurance.types.account_outcome_list
-
-        out["lowestScoringAccounts"] = (
-            capo_assurance.types.account_outcome_list.serialize_cbor(
-                value["lowest_scoring_accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationSummary:
     out: OrganizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("totalAccounts") is not None:

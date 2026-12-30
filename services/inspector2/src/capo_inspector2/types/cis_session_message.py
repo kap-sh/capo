@@ -34,34 +34,3 @@ def serialize_json(value: CisSessionMessage) -> dict:
         value["cis_rule_details"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CisSessionMessage:
-    out: CisSessionMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ruleId") is not None:
-        out["rule_id"] = data["ruleId"]
-    else:
-        out["rule_id"] = ""
-    if data.get("status") is not None:
-        import capo_inspector2.types.cis_rule_status
-
-        out["status"] = capo_inspector2.types.cis_rule_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_inspector2.types.cis_rule_status.CisRuleStatus", ""
-        )
-    if data.get("cisRuleDetails") is not None:
-        import capo_inspector2.types.cis_rule_details
-
-        out["cis_rule_details"] = (
-            capo_inspector2.types.cis_rule_details.deserialize_json(
-                data["cisRuleDetails"]
-            )
-        )
-    else:
-        out["cis_rule_details"] = b""
-    return out

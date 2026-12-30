@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: SplitPortion) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SplitPortion:
-    out: SplitPortion = {}  # type: ignore[typeddict-item]
-    if data.get("amount") is not None:
-        out["amount"] = data["amount"]
-    else:
-        out["amount"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

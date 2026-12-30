@@ -22,25 +22,6 @@ class GetFindingsTrendsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsTrendsV2Response) -> dict:
-    out: dict = {}
-    if "granularity" in value:
-        import capo_securityhub.types.granularity_field
-
-        out["Granularity"] = capo_securityhub.types.granularity_field.serialize_json(
-            value["granularity"]
-        )
-    if "trends_metrics" in value:
-        import capo_securityhub.types.trends_metrics
-
-        out["TrendsMetrics"] = capo_securityhub.types.trends_metrics.serialize_json(
-            value["trends_metrics"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingsTrendsV2Response:
     out: GetFindingsTrendsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Granularity") is not None:

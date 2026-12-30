@@ -17,18 +17,6 @@ class ListJobRunAttemptsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobRunAttemptsResponse) -> dict:
-    out: dict = {}
-    import capo_emr_serverless.types.job_run_attempts
-
-    out["jobRunAttempts"] = capo_emr_serverless.types.job_run_attempts.serialize_json(
-        value["job_run_attempts"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListJobRunAttemptsResponse:
     out: ListJobRunAttemptsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobRunAttempts") is not None:

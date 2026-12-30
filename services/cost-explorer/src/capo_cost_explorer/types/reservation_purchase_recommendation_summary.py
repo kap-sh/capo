@@ -22,21 +22,6 @@ class ReservationPurchaseRecommendationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservationPurchaseRecommendationSummary) -> dict:
-    out: dict = {}
-    if "total_estimated_monthly_savings_amount" in value:
-        out["TotalEstimatedMonthlySavingsAmount"] = value[
-            "total_estimated_monthly_savings_amount"
-        ]
-    if "total_estimated_monthly_savings_percentage" in value:
-        out["TotalEstimatedMonthlySavingsPercentage"] = value[
-            "total_estimated_monthly_savings_percentage"
-        ]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationSummary:
     out: ReservationPurchaseRecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalEstimatedMonthlySavingsAmount") is not None:

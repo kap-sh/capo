@@ -36,47 +36,6 @@ class CreateEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "routing_config" in value:
-        import capo_eventbridge.types.routing_config
-
-        out["RoutingConfig"] = (
-            capo_eventbridge.types.routing_config.serialize_aws_json_1_1(
-                value["routing_config"]
-            )
-        )
-    if "replication_config" in value:
-        import capo_eventbridge.types.replication_config
-
-        out["ReplicationConfig"] = (
-            capo_eventbridge.types.replication_config.serialize_aws_json_1_1(
-                value["replication_config"]
-            )
-        )
-    if "event_buses" in value:
-        import capo_eventbridge.types.endpoint_event_bus_list
-
-        out["EventBuses"] = (
-            capo_eventbridge.types.endpoint_event_bus_list.serialize_aws_json_1_1(
-                value["event_buses"]
-            )
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "state" in value:
-        import capo_eventbridge.types.endpoint_state
-
-        out["State"] = capo_eventbridge.types.endpoint_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
     out: CreateEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

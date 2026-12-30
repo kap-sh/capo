@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ipam_netmask_length
@@ -108,60 +106,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}RemoveAllocationResourceTag",
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyIpamPoolRequest:
-    out: ModifyIpamPoolRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_pool_id = el.find("IpamPoolId")
-    if child_ipam_pool_id is not None:
-        out["ipam_pool_id"] = str(child_ipam_pool_id.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_auto_import = el.find("AutoImport")
-    if child_auto_import is not None:
-        out["auto_import"] = (child_auto_import.text or "").lower() == "true"
-    child_allocation_min_netmask_length = el.find("AllocationMinNetmaskLength")
-    if child_allocation_min_netmask_length is not None:
-        out["allocation_min_netmask_length"] = int(
-            child_allocation_min_netmask_length.text or ""
-        )
-    child_allocation_max_netmask_length = el.find("AllocationMaxNetmaskLength")
-    if child_allocation_max_netmask_length is not None:
-        out["allocation_max_netmask_length"] = int(
-            child_allocation_max_netmask_length.text or ""
-        )
-    child_allocation_default_netmask_length = el.find("AllocationDefaultNetmaskLength")
-    if child_allocation_default_netmask_length is not None:
-        out["allocation_default_netmask_length"] = int(
-            child_allocation_default_netmask_length.text or ""
-        )
-    child_clear_allocation_default_netmask_length = el.find(
-        "ClearAllocationDefaultNetmaskLength"
-    )
-    if child_clear_allocation_default_netmask_length is not None:
-        out["clear_allocation_default_netmask_length"] = (
-            child_clear_allocation_default_netmask_length.text or ""
-        ).lower() == "true"
-    child_add_allocation_resource_tags = el.find("AddAllocationResourceTag")
-    if child_add_allocation_resource_tags is not None:
-        import capo_ec2.types.request_ipam_resource_tag_list
-
-        out["add_allocation_resource_tags"] = (
-            capo_ec2.types.request_ipam_resource_tag_list.deserialize_ec2_query(
-                child_add_allocation_resource_tags
-            )
-        )
-    child_remove_allocation_resource_tags = el.find("RemoveAllocationResourceTag")
-    if child_remove_allocation_resource_tags is not None:
-        import capo_ec2.types.request_ipam_resource_tag_list
-
-        out["remove_allocation_resource_tags"] = (
-            capo_ec2.types.request_ipam_resource_tag_list.deserialize_ec2_query(
-                child_remove_allocation_resource_tags
-            )
-        )
-    return out

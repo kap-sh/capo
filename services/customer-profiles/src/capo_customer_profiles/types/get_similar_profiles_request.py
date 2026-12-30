@@ -38,36 +38,3 @@ def serialize_json(value: GetSimilarProfilesRequest) -> dict:
     out["SearchKey"] = value["search_key"]
     out["SearchValue"] = value["search_value"]
     return out
-
-
-def deserialize_json(data: dict) -> GetSimilarProfilesRequest:
-    out: GetSimilarProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("MatchType") is not None:
-        import capo_customer_profiles.types.match_type
-
-        out["match_type"] = capo_customer_profiles.types.match_type.deserialize_json(
-            data["MatchType"]
-        )
-    else:
-        import typing
-
-        out["match_type"] = typing.cast(
-            "capo_customer_profiles.types.match_type.MatchType", ""
-        )
-    if data.get("SearchKey") is not None:
-        out["search_key"] = data["SearchKey"]
-    else:
-        out["search_key"] = ""
-    if data.get("SearchValue") is not None:
-        out["search_value"] = data["SearchValue"]
-    else:
-        out["search_value"] = ""
-    return out

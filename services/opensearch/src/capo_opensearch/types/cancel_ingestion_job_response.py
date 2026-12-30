@@ -27,23 +27,6 @@ class CancelIngestionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelIngestionJobResponse) -> dict:
-    out: dict = {}
-    if "ingestion_job_id" in value:
-        out["IngestionJobId"] = value["ingestion_job_id"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "ingestion_job_name" in value:
-        out["IngestionJobName"] = value["ingestion_job_name"]
-    if "status" in value:
-        import capo_opensearch.types.ingestion_job_status
-
-        out["Status"] = capo_opensearch.types.ingestion_job_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelIngestionJobResponse:
     out: CancelIngestionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngestionJobId") is not None:

@@ -11,15 +11,6 @@ SigningAlgorithmSpecList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SigningAlgorithmSpecList) -> list:
-    import capo_kms.types.signing_algorithm_spec
-
-    out: list = []
-    for item in value:
-        out.append(capo_kms.types.signing_algorithm_spec.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SigningAlgorithmSpecList:
     import capo_kms.types.signing_algorithm_spec
 

@@ -17,12 +17,3 @@ class GetResponsePlanInput(TypedDict, closed=True):
 def serialize_json(value: GetResponsePlanInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetResponsePlanInput:
-    out: GetResponsePlanInput = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    return out

@@ -23,14 +23,3 @@ def serialize_json(value: DeleteAppAssessmentRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAppAssessmentRequest:
-    out: DeleteAppAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentArn") is not None:
-        out["assessment_arn"] = data["assessmentArn"]
-    else:
-        out["assessment_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

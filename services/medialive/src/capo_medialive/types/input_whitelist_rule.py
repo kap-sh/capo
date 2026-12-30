@@ -14,13 +14,6 @@ class InputWhitelistRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputWhitelistRule) -> dict:
-    out: dict = {}
-    if "cidr" in value:
-        out["cidr"] = value["cidr"]
-    return out
-
-
 def deserialize_json(data: dict) -> InputWhitelistRule:
     out: InputWhitelistRule = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:

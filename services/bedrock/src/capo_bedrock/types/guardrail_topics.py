@@ -9,15 +9,6 @@ GuardrailTopics: TypeAlias = list["capo_bedrock.types.guardrail_topic.GuardrailT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTopics) -> list:
-    import capo_bedrock.types.guardrail_topic
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock.types.guardrail_topic.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailTopics:
     import capo_bedrock.types.guardrail_topic
 

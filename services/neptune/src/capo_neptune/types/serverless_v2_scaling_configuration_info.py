@@ -18,44 +18,6 @@ class ServerlessV2ScalingConfigurationInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ServerlessV2ScalingConfigurationInfo,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "min_capacity" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MinCapacity",
-                (
-                    "NaN"
-                    if value["min_capacity"] != value["min_capacity"]
-                    else "Infinity"
-                    if value["min_capacity"] == float("inf")
-                    else "-Infinity"
-                    if value["min_capacity"] == float("-inf")
-                    else str(value["min_capacity"])
-                ),
-            )
-        )
-    if "max_capacity" in value:
-        pairs.append(
-            (
-                f"{key_prefix}MaxCapacity",
-                (
-                    "NaN"
-                    if value["max_capacity"] != value["max_capacity"]
-                    else "Infinity"
-                    if value["max_capacity"] == float("inf")
-                    else "-Infinity"
-                    if value["max_capacity"] == float("-inf")
-                    else str(value["max_capacity"])
-                ),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> ServerlessV2ScalingConfigurationInfo:
     out: ServerlessV2ScalingConfigurationInfo = {}  # type: ignore[typeddict-item]
     child_min_capacity = el.find("MinCapacity")

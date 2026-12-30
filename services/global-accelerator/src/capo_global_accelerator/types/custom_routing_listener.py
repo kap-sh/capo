@@ -19,21 +19,6 @@ class CustomRoutingListener(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomRoutingListener) -> dict:
-    out: dict = {}
-    if "listener_arn" in value:
-        out["ListenerArn"] = value["listener_arn"]
-    if "port_ranges" in value:
-        import capo_global_accelerator.types.port_ranges
-
-        out["PortRanges"] = (
-            capo_global_accelerator.types.port_ranges.serialize_aws_json_1_1(
-                value["port_ranges"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomRoutingListener:
     out: CustomRoutingListener = {}  # type: ignore[typeddict-item]
     if data.get("ListenerArn") is not None:

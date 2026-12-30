@@ -39,22 +39,3 @@ def serialize_aws_json_1_1(value: UpdatePermissionSetRequest) -> dict:
     if "relay_state" in value:
         out["RelayState"] = value["relay_state"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdatePermissionSetRequest:
-    out: UpdatePermissionSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("PermissionSetArn") is not None:
-        out["permission_set_arn"] = data["PermissionSetArn"]
-    else:
-        out["permission_set_arn"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SessionDuration") is not None:
-        out["session_duration"] = data["SessionDuration"]
-    if data.get("RelayState") is not None:
-        out["relay_state"] = data["RelayState"]
-    return out

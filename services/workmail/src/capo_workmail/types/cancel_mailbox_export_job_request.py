@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: CancelMailboxExportJobRequest) -> dict:
     out["JobId"] = value["job_id"]
     out["OrganizationId"] = value["organization_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelMailboxExportJobRequest:
-    out: CancelMailboxExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    return out

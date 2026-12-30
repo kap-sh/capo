@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.action_connector_description
     import capo_quicksight.types.action_connector_name
@@ -47,39 +45,6 @@ def serialize_json(value: UpdateActionConnectorRequest) -> dict:
         out["Description"] = value["description"]
     if "vpc_connection_arn" in value:
         out["VpcConnectionArn"] = value["vpc_connection_arn"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateActionConnectorRequest:
-    out: UpdateActionConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("ActionConnectorId") is not None:
-        out["action_connector_id"] = data["ActionConnectorId"]
-    else:
-        out["action_connector_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("AuthenticationConfig") is not None:
-        import capo_quicksight.types.auth_config
-
-        out["authentication_config"] = (
-            capo_quicksight.types.auth_config.deserialize_json(
-                data["AuthenticationConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateActionConnectorRequest.authentication_config required"
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("VpcConnectionArn") is not None:
-        out["vpc_connection_arn"] = data["VpcConnectionArn"]
     return out
 
 

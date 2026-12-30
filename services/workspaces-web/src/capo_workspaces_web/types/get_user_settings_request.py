@@ -17,12 +17,3 @@ class GetUserSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: GetUserSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetUserSettingsRequest:
-    out: GetUserSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userSettingsArn") is not None:
-        out["user_settings_arn"] = data["userSettingsArn"]
-    else:
-        out["user_settings_arn"] = ""
-    return out

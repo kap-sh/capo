@@ -33,33 +33,6 @@ class WorkGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkGroupSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        import capo_athena.types.work_group_state
-
-        out["State"] = capo_athena.types.work_group_state.serialize_json(value["state"])
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "creation_time" in value:
-        import capo_athena.types.date
-
-        out["CreationTime"] = capo_athena.types.date.serialize_json(
-            value["creation_time"]
-        )
-    if "engine_version" in value:
-        import capo_athena.types.engine_version
-
-        out["EngineVersion"] = capo_athena.types.engine_version.serialize_json(
-            value["engine_version"]
-        )
-    if "identity_center_application_arn" in value:
-        out["IdentityCenterApplicationArn"] = value["identity_center_application_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkGroupSummary:
     out: WorkGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

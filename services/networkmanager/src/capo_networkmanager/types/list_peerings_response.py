@@ -17,19 +17,6 @@ class ListPeeringsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPeeringsResponse) -> dict:
-    out: dict = {}
-    if "peerings" in value:
-        import capo_networkmanager.types.peering_list
-
-        out["Peerings"] = capo_networkmanager.types.peering_list.serialize_json(
-            value["peerings"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPeeringsResponse:
     out: ListPeeringsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Peerings") is not None:

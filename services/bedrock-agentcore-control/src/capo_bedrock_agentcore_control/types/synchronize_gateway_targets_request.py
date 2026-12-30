@@ -29,22 +29,3 @@ def serialize_json(value: SynchronizeGatewayTargetsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> SynchronizeGatewayTargetsRequest:
-    out: SynchronizeGatewayTargetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayIdentifier") is not None:
-        out["gateway_identifier"] = data["gatewayIdentifier"]
-    else:
-        out["gateway_identifier"] = ""
-    if data.get("targetIdList") is not None:
-        import capo_bedrock_agentcore_control.types.target_id_list
-
-        out["target_id_list"] = (
-            capo_bedrock_agentcore_control.types.target_id_list.deserialize_json(
-                data["targetIdList"]
-            )
-        )
-    else:
-        out["target_id_list"] = []
-    return out

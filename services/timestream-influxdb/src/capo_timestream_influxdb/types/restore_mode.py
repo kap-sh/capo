@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.timestreaminfluxdb#RestoreMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RestoreMode: TypeAlias = Literal[
     "NEW_RESOURCE",
@@ -11,7 +11,3 @@ RestoreMode: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: RestoreMode) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> RestoreMode:
-    return cast(RestoreMode, data)

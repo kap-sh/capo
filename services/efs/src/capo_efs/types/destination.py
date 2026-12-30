@@ -32,28 +32,6 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
-    out: dict = {}
-    import capo_efs.types.replication_status
-
-    out["Status"] = capo_efs.types.replication_status.serialize_json(value["status"])
-    out["FileSystemId"] = value["file_system_id"]
-    out["Region"] = value["region"]
-    if "last_replicated_timestamp" in value:
-        import capo_efs.types.timestamp
-
-        out["LastReplicatedTimestamp"] = capo_efs.types.timestamp.serialize_json(
-            value["last_replicated_timestamp"]
-        )
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -50,35 +50,6 @@ def serialize_aws_json_1_1(value: GetClientTokenRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetClientTokenRequest:
-    out: GetClientTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("Secret") is not None:
-        out["secret"] = data["Secret"]
-    else:
-        out["secret"] = ""
-    if data.get("Scopes") is not None:
-        import capo_cognito_identity_provider.types.scope_list_type
-
-        out["scopes"] = (
-            capo_cognito_identity_provider.types.scope_list_type.deserialize_aws_json_1_1(
-                data["Scopes"]
-            )
-        )
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GetClientTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

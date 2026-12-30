@@ -20,16 +20,3 @@ class GetLimitRequest(TypedDict, closed=True):
 def serialize_json(value: GetLimitRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLimitRequest:
-    out: GetLimitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("limitId") is not None:
-        out["limit_id"] = data["limitId"]
-    else:
-        out["limit_id"] = ""
-    return out

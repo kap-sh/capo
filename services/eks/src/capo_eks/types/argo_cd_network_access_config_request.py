@@ -21,12 +21,3 @@ def serialize_json(value: ArgoCdNetworkAccessConfigRequest) -> dict:
 
         out["vpceIds"] = capo_eks.types.string_list.serialize_json(value["vpce_ids"])
     return out
-
-
-def deserialize_json(data: dict) -> ArgoCdNetworkAccessConfigRequest:
-    out: ArgoCdNetworkAccessConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vpceIds") is not None:
-        import capo_eks.types.string_list
-
-        out["vpce_ids"] = capo_eks.types.string_list.deserialize_json(data["vpceIds"])
-    return out

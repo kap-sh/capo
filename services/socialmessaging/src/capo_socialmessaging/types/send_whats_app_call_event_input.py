@@ -37,29 +37,6 @@ def serialize_json(value: SendWhatsAppCallEventInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendWhatsAppCallEventInput:
-    out: SendWhatsAppCallEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("originationPhoneNumberId") is not None:
-        out["origination_phone_number_id"] = data["originationPhoneNumberId"]
-    else:
-        out["origination_phone_number_id"] = ""
-    if data.get("metaApiVersion") is not None:
-        out["meta_api_version"] = data["metaApiVersion"]
-    else:
-        out["meta_api_version"] = ""
-    if data.get("callEvent") is not None:
-        import capo_socialmessaging.types.whats_app_call_event_blob
-
-        out["call_event"] = (
-            capo_socialmessaging.types.whats_app_call_event_blob.deserialize_json(
-                data["callEvent"]
-            )
-        )
-    else:
-        out["call_event"] = b""
-    return out
-
-
 def redact_sensitive(value: SendWhatsAppCallEventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "call_event" in value:

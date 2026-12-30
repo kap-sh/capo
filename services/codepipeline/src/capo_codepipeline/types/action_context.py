@@ -19,15 +19,6 @@ class ActionContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionContext) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "action_execution_id" in value:
-        out["actionExecutionId"] = value["action_execution_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionContext:
     out: ActionContext = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> ActionContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionContext) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "action_execution_id" in value:
-        out["actionExecutionId"] = value["action_execution_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActionContext:
     out: ActionContext = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: GetInstancesRequest) -> dict:
     if "include_health_status" in value:
         out["includeHealthStatus"] = value["include_health_status"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetInstancesRequest:
-    out: GetInstancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    if data.get("includeHealthStatus") is not None:
-        out["include_health_status"] = data["includeHealthStatus"]
-    return out

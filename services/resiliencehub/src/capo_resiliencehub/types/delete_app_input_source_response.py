@@ -19,21 +19,6 @@ class DeleteAppInputSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAppInputSourceResponse) -> dict:
-    out: dict = {}
-    if "app_arn" in value:
-        out["appArn"] = value["app_arn"]
-    if "app_input_source" in value:
-        import capo_resiliencehub.types.app_input_source
-
-        out["appInputSource"] = (
-            capo_resiliencehub.types.app_input_source.serialize_json(
-                value["app_input_source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAppInputSourceResponse:
     out: DeleteAppInputSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

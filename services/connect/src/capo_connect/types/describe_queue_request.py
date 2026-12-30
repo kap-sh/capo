@@ -20,16 +20,3 @@ class DescribeQueueRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeQueueRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeQueueRequest:
-    out: DescribeQueueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("QueueId") is not None:
-        out["queue_id"] = data["QueueId"]
-    else:
-        out["queue_id"] = ""
-    return out

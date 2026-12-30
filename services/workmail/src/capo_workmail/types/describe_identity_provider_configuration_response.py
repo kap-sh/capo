@@ -26,37 +26,6 @@ class DescribeIdentityProviderConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeIdentityProviderConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "authentication_mode" in value:
-        import capo_workmail.types.identity_provider_authentication_mode
-
-        out["AuthenticationMode"] = (
-            capo_workmail.types.identity_provider_authentication_mode.serialize_aws_json_1_1(
-                value["authentication_mode"]
-            )
-        )
-    if "identity_center_configuration" in value:
-        import capo_workmail.types.identity_center_configuration
-
-        out["IdentityCenterConfiguration"] = (
-            capo_workmail.types.identity_center_configuration.serialize_aws_json_1_1(
-                value["identity_center_configuration"]
-            )
-        )
-    if "personal_access_token_configuration" in value:
-        import capo_workmail.types.personal_access_token_configuration
-
-        out["PersonalAccessTokenConfiguration"] = (
-            capo_workmail.types.personal_access_token_configuration.serialize_aws_json_1_1(
-                value["personal_access_token_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeIdentityProviderConfigurationResponse:

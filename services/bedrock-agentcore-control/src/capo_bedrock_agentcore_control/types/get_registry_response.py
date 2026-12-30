@@ -50,61 +50,6 @@ class GetRegistryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRegistryResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["registryId"] = value["registry_id"]
-    out["registryArn"] = value["registry_arn"]
-    if "authorizer_type" in value:
-        import capo_bedrock_agentcore_control.types.registry_authorizer_type
-
-        out["authorizerType"] = (
-            capo_bedrock_agentcore_control.types.registry_authorizer_type.serialize_json(
-                value["authorizer_type"]
-            )
-        )
-    if "authorizer_configuration" in value:
-        import capo_bedrock_agentcore_control.types.authorizer_configuration
-
-        out["authorizerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.serialize_json(
-                value["authorizer_configuration"]
-            )
-        )
-    if "approval_configuration" in value:
-        import capo_bedrock_agentcore_control.types.approval_configuration
-
-        out["approvalConfiguration"] = (
-            capo_bedrock_agentcore_control.types.approval_configuration.serialize_json(
-                value["approval_configuration"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.registry_status
-
-    out["status"] = capo_bedrock_agentcore_control.types.registry_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRegistryResponse:
     out: GetRegistryResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

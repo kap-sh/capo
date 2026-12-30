@@ -12,9 +12,5 @@ TrustedAccessProgramScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedAccessProgramScope) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TrustedAccessProgramScope:
     return cast(TrustedAccessProgramScope, data)

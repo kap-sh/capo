@@ -15,18 +15,6 @@ RegionalStatusDetails: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    input_to_serialize: RegionalStatusDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.regional_status_detail
-
-    for n, (key, value) in enumerate(input_to_serialize.items(), 1):
-        pairs.append((f"{prefix}.entry.{n}.key", str(key)))
-        capo_cloudformation.types.regional_status_detail.serialize_query(
-            value, pairs, f"{prefix}.entry.{n}.value"
-        )
-
-
 def deserialize_query(el: Element) -> RegionalStatusDetails:
     out: RegionalStatusDetails = {}
     for entry in el.findall("entry"):
@@ -42,18 +30,6 @@ def deserialize_query(el: Element) -> RegionalStatusDetails:
         )
         out[key] = value
     return out
-
-
-def serialize_query_flat(
-    input_to_serialize: RegionalStatusDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.regional_status_detail
-
-    for n, (key, value) in enumerate(input_to_serialize.items(), 1):
-        pairs.append((f"{prefix}.{n}.key", str(key)))
-        capo_cloudformation.types.regional_status_detail.serialize_query(
-            value, pairs, f"{prefix}.{n}.value"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> RegionalStatusDetails:

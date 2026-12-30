@@ -22,13 +22,3 @@ def serialize_xml(value: JSONInput, parent: Element, tag: str) -> None:
         import capo_s3.types.json_type
 
         capo_s3.types.json_type.serialize_xml(value["type"], el, "Type")
-
-
-def deserialize_xml(el: Element) -> JSONInput:
-    out: JSONInput = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_s3.types.json_type
-
-        out["type"] = capo_s3.types.json_type.deserialize_xml(child_type)
-    return out

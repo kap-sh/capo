@@ -17,20 +17,6 @@ class SwitchoverBlueGreenDeploymentResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SwitchoverBlueGreenDeploymentResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "blue_green_deployment" in value:
-        import capo_rds.types.blue_green_deployment
-
-        capo_rds.types.blue_green_deployment.serialize_query(
-            value["blue_green_deployment"], pairs, f"{key_prefix}BlueGreenDeployment"
-        )
-
-
 def deserialize_query(el: Element) -> SwitchoverBlueGreenDeploymentResponse:
     out: SwitchoverBlueGreenDeploymentResponse = {}  # type: ignore[typeddict-item]
     child_blue_green_deployment = el.find("BlueGreenDeployment")

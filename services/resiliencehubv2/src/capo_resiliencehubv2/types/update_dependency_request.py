@@ -38,26 +38,3 @@ def serialize_json(value: UpdateDependencyRequest) -> dict:
     if "comment" in value:
         out["comment"] = value["comment"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDependencyRequest:
-    out: UpdateDependencyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("dependencyId") is not None:
-        out["dependency_id"] = data["dependencyId"]
-    else:
-        out["dependency_id"] = ""
-    if data.get("criticality") is not None:
-        import capo_resiliencehubv2.types.dependency_criticality
-
-        out["criticality"] = (
-            capo_resiliencehubv2.types.dependency_criticality.deserialize_json(
-                data["criticality"]
-            )
-        )
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    return out

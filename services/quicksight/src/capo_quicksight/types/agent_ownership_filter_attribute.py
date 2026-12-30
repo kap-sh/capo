@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#AgentOwnershipFilterAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AgentOwnershipFilterAttribute: TypeAlias = Literal[
     "DIRECT_QUICKSIGHT_OWNER",
@@ -13,7 +13,3 @@ AgentOwnershipFilterAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AgentOwnershipFilterAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AgentOwnershipFilterAttribute:
-    return cast(AgentOwnershipFilterAttribute, data)

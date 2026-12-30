@@ -32,43 +32,6 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Metadata) -> dict:
-    out: dict = {}
-    if "metrics" in value:
-        import capo_cloudwatchomni.types.metric_metadata_list
-
-        out["metrics"] = capo_cloudwatchomni.types.metric_metadata_list.serialize_cbor(
-            value["metrics"]
-        )
-    if "semantics" in value:
-        import capo_cloudwatchomni.types.node_semantics
-
-        out["semantics"] = capo_cloudwatchomni.types.node_semantics.serialize_cbor(
-            value["semantics"]
-        )
-    if "logs" in value:
-        import capo_cloudwatchomni.types.log_metadata_list
-
-        out["logs"] = capo_cloudwatchomni.types.log_metadata_list.serialize_cbor(
-            value["logs"]
-        )
-    if "traces" in value:
-        import capo_cloudwatchomni.types.trace_metadata_list
-
-        out["traces"] = capo_cloudwatchomni.types.trace_metadata_list.serialize_cbor(
-            value["traces"]
-        )
-    if "profiles" in value:
-        import capo_cloudwatchomni.types.profile_metadata_list
-
-        out["profiles"] = (
-            capo_cloudwatchomni.types.profile_metadata_list.serialize_cbor(
-                value["profiles"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("metrics") is not None:

@@ -15,13 +15,6 @@ class DataSubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSubscriptionSummary) -> dict:
-    out: dict = {}
-    out["dataSubscriptionIdentifier"] = value["data_subscription_identifier"]
-    out["datasetIdentifier"] = value["dataset_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataSubscriptionSummary:
     out: DataSubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptionIdentifier") is not None:

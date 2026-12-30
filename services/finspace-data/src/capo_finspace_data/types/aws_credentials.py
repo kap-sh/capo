@@ -25,18 +25,6 @@ class AwsCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCredentials) -> dict:
-    out: dict = {}
-    if "access_key_id" in value:
-        out["accessKeyId"] = value["access_key_id"]
-    if "secret_access_key" in value:
-        out["secretAccessKey"] = value["secret_access_key"]
-    if "session_token" in value:
-        out["sessionToken"] = value["session_token"]
-    out["expiration"] = value.get("expiration", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> AwsCredentials:
     out: AwsCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:

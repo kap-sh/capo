@@ -16,16 +16,6 @@ class GetConnectorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorOutput) -> dict:
-    out: dict = {}
-    import capo_observabilityadmin.types.connector
-
-    out["Connector"] = capo_observabilityadmin.types.connector.serialize_json(
-        value["connector"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectorOutput:
     out: GetConnectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("Connector") is not None:

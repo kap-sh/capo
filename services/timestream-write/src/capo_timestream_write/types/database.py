@@ -30,32 +30,6 @@ class Database(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Database) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    out["TableCount"] = value.get("table_count", 0)
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "creation_time" in value:
-        import capo_timestream_write.types.date
-
-        out["CreationTime"] = capo_timestream_write.types.date.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_timestream_write.types.date
-
-        out["LastUpdatedTime"] = (
-            capo_timestream_write.types.date.serialize_aws_json_1_0(
-                value["last_updated_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Database:
     out: Database = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

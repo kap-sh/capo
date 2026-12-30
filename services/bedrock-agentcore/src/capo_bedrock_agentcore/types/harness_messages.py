@@ -20,17 +20,6 @@ def serialize_json(value: HarnessMessages) -> list:
     return out
 
 
-def deserialize_json(data: list) -> HarnessMessages:
-    import capo_bedrock_agentcore.types.harness_message
-
-    out: HarnessMessages = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_bedrock_agentcore.types.harness_message.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: HarnessMessages) -> list[Any]:
     import capo_bedrock_agentcore.types.harness_message
 

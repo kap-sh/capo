@@ -11,15 +11,6 @@ __listOfPortalProductSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfPortalProductSummary) -> list:
-    import capo_apigatewayv2.types.portal_product_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_apigatewayv2.types.portal_product_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfPortalProductSummary:
     import capo_apigatewayv2.types.portal_product_summary
 

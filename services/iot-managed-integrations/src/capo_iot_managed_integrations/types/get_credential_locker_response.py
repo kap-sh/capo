@@ -34,31 +34,6 @@ class GetCredentialLockerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCredentialLockerResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_at" in value:
-        import capo_iot_managed_integrations.types.credential_locker_created_at
-
-        out["CreatedAt"] = (
-            capo_iot_managed_integrations.types.credential_locker_created_at.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "tags" in value:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCredentialLockerResponse:
     out: GetCredentialLockerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

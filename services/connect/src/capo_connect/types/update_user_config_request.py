@@ -87,59 +87,6 @@ def serialize_json(value: UpdateUserConfigRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateUserConfigRequest:
-    out: UpdateUserConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoAcceptConfigs") is not None:
-        import capo_connect.types.auto_accept_configs
-
-        out["auto_accept_configs"] = (
-            capo_connect.types.auto_accept_configs.deserialize_json(
-                data["AutoAcceptConfigs"]
-            )
-        )
-    if data.get("AfterContactWorkConfigs") is not None:
-        import capo_connect.types.after_contact_work_configs
-
-        out["after_contact_work_configs"] = (
-            capo_connect.types.after_contact_work_configs.deserialize_json(
-                data["AfterContactWorkConfigs"]
-            )
-        )
-    if data.get("PhoneNumberConfigs") is not None:
-        import capo_connect.types.phone_number_configs
-
-        out["phone_number_configs"] = (
-            capo_connect.types.phone_number_configs.deserialize_json(
-                data["PhoneNumberConfigs"]
-            )
-        )
-    if data.get("PersistentConnectionConfigs") is not None:
-        import capo_connect.types.persistent_connection_configs
-
-        out["persistent_connection_configs"] = (
-            capo_connect.types.persistent_connection_configs.deserialize_json(
-                data["PersistentConnectionConfigs"]
-            )
-        )
-    if data.get("VoiceEnhancementConfigs") is not None:
-        import capo_connect.types.voice_enhancement_configs
-
-        out["voice_enhancement_configs"] = (
-            capo_connect.types.voice_enhancement_configs.deserialize_json(
-                data["VoiceEnhancementConfigs"]
-            )
-        )
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateUserConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number_configs" in value:

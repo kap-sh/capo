@@ -20,32 +20,6 @@ class AutomatedReasoningPolicyBuildLogEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildLogEntry) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_annotation
-
-    out["annotation"] = (
-        capo_bedrock.types.automated_reasoning_policy_annotation.serialize_json(
-            value["annotation"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_annotation_status
-
-    out["status"] = (
-        capo_bedrock.types.automated_reasoning_policy_annotation_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_build_step_list
-
-    out["buildSteps"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_step_list.serialize_json(
-            value["build_steps"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLogEntry:
     out: AutomatedReasoningPolicyBuildLogEntry = {}  # type: ignore[typeddict-item]
     if data.get("annotation") is not None:

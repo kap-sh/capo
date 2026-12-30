@@ -29,21 +29,6 @@ class DeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentSummary) -> dict:
-    out: dict = {}
-    out["deploymentId"] = value["deployment_id"]
-    out["applicationId"] = value["application_id"]
-    out["environmentId"] = value["environment_id"]
-    out["applicationVersion"] = value["application_version"]
-    out["status"] = value["status"]
-    import capo_m2.types.timestamp
-
-    out["creationTime"] = capo_m2.types.timestamp.serialize_json(value["creation_time"])
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentSummary:
     out: DeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

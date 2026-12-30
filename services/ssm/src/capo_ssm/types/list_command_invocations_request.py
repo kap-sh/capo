@@ -48,24 +48,3 @@ def serialize_aws_json_1_1(value: ListCommandInvocationsRequest) -> dict:
     if "details" in value:
         out["Details"] = value["details"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListCommandInvocationsRequest:
-    out: ListCommandInvocationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CommandId") is not None:
-        out["command_id"] = data["CommandId"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filters") is not None:
-        import capo_ssm.types.command_filter_list
-
-        out["filters"] = capo_ssm.types.command_filter_list.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("Details") is not None:
-        out["details"] = data["Details"]
-    return out

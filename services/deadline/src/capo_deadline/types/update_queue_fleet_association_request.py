@@ -33,35 +33,3 @@ def serialize_json(value: UpdateQueueFleetAssociationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateQueueFleetAssociationRequest:
-    out: UpdateQueueFleetAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("queueId") is not None:
-        out["queue_id"] = data["queueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("fleetId") is not None:
-        out["fleet_id"] = data["fleetId"]
-    else:
-        out["fleet_id"] = ""
-    if data.get("status") is not None:
-        import capo_deadline.types.update_queue_fleet_association_status
-
-        out["status"] = (
-            capo_deadline.types.update_queue_fleet_association_status.deserialize_json(
-                data["status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_deadline.types.update_queue_fleet_association_status.UpdateQueueFleetAssociationStatus",
-            "",
-        )
-    return out

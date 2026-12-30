@@ -16,16 +16,6 @@ class GetTrustStoreRevocationContentOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetTrustStoreRevocationContentOutput,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "location" in value:
-        pairs.append((f"{key_prefix}Location", str(value["location"])))
-
-
 def deserialize_query(el: Element) -> GetTrustStoreRevocationContentOutput:
     out: GetTrustStoreRevocationContentOutput = {}  # type: ignore[typeddict-item]
     child_location = el.find("Location")

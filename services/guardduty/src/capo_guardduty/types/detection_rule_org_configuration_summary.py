@@ -32,47 +32,6 @@ class DetectionRuleOrgConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectionRuleOrgConfigurationSummary) -> dict:
-    out: dict = {}
-    if "rule_id" in value:
-        out["ruleId"] = value["rule_id"]
-    if "mode" in value:
-        import capo_guardduty.types.association_mode
-
-        out["mode"] = capo_guardduty.types.association_mode.serialize_json(
-            value["mode"]
-        )
-    if "status" in value:
-        import capo_guardduty.types.detection_rule_configuration_status
-
-        out["status"] = (
-            capo_guardduty.types.detection_rule_configuration_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["updatedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "expires_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["expiresAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DetectionRuleOrgConfigurationSummary:
     out: DetectionRuleOrgConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:

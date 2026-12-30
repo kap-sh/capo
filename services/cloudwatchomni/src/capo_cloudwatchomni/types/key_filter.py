@@ -27,18 +27,3 @@ def serialize_cbor(value: KeyFilter) -> dict:
             value["values"]
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> KeyFilter:
-    out: KeyFilter = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("values") is not None:
-        import capo_cloudwatchomni.types.key_filter_values
-
-        out["values"] = capo_cloudwatchomni.types.key_filter_values.deserialize_cbor(
-            data["values"]
-        )
-    return out

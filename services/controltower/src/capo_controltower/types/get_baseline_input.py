@@ -18,12 +18,3 @@ def serialize_json(value: GetBaselineInput) -> dict:
     out: dict = {}
     out["baselineIdentifier"] = value["baseline_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> GetBaselineInput:
-    out: GetBaselineInput = {}  # type: ignore[typeddict-item]
-    if data.get("baselineIdentifier") is not None:
-        out["baseline_identifier"] = data["baselineIdentifier"]
-    else:
-        out["baseline_identifier"] = ""
-    return out

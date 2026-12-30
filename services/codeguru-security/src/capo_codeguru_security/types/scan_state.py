@@ -10,9 +10,5 @@ ScanState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScanState:
     return cast(ScanState, data)

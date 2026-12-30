@@ -53,34 +53,3 @@ def serialize_json(value: UpdateScheduledAuditRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateScheduledAuditRequest:
-    out: UpdateScheduledAuditRequest = {}  # type: ignore[typeddict-item]
-    if data.get("frequency") is not None:
-        import capo_iot.types.audit_frequency
-
-        out["frequency"] = capo_iot.types.audit_frequency.deserialize_json(
-            data["frequency"]
-        )
-    if data.get("dayOfMonth") is not None:
-        out["day_of_month"] = data["dayOfMonth"]
-    if data.get("dayOfWeek") is not None:
-        import capo_iot.types.day_of_week
-
-        out["day_of_week"] = capo_iot.types.day_of_week.deserialize_json(
-            data["dayOfWeek"]
-        )
-    if data.get("targetCheckNames") is not None:
-        import capo_iot.types.target_audit_check_names
-
-        out["target_check_names"] = (
-            capo_iot.types.target_audit_check_names.deserialize_json(
-                data["targetCheckNames"]
-            )
-        )
-    if data.get("scheduledAuditName") is not None:
-        out["scheduled_audit_name"] = data["scheduledAuditName"]
-    else:
-        out["scheduled_audit_name"] = ""
-    return out

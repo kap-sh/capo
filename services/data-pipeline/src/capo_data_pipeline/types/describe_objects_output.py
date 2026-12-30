@@ -20,21 +20,6 @@ class DescribeObjectsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeObjectsOutput) -> dict:
-    out: dict = {}
-    import capo_data_pipeline.types.pipeline_object_list
-
-    out["pipelineObjects"] = (
-        capo_data_pipeline.types.pipeline_object_list.serialize_aws_json_1_1(
-            value["pipeline_objects"]
-        )
-    )
-    if "marker" in value:
-        out["marker"] = value["marker"]
-    out["hasMoreResults"] = value.get("has_more_results", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeObjectsOutput:
     out: DescribeObjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineObjects") is not None:

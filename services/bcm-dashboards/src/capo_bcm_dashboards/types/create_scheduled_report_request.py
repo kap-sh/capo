@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bcm_dashboards.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bcm_dashboards.types.client_token
     import capo_bcm_dashboards.types.resource_tag_list
@@ -45,31 +43,4 @@ def serialize_aws_json_1_0(value: CreateScheduledReportRequest) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateScheduledReportRequest:
-    out: CreateScheduledReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scheduledReport") is not None:
-        import capo_bcm_dashboards.types.scheduled_report_input
-
-        out["scheduled_report"] = (
-            capo_bcm_dashboards.types.scheduled_report_input.deserialize_aws_json_1_0(
-                data["scheduledReport"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateScheduledReportRequest.scheduled_report required"
-        )
-    if data.get("resourceTags") is not None:
-        import capo_bcm_dashboards.types.resource_tag_list
-
-        out["resource_tags"] = (
-            capo_bcm_dashboards.types.resource_tag_list.deserialize_aws_json_1_0(
-                data["resourceTags"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

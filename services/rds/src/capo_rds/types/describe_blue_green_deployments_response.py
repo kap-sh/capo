@@ -21,22 +21,6 @@ class DescribeBlueGreenDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeBlueGreenDeploymentsResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "blue_green_deployments" in value:
-        import capo_rds.types.blue_green_deployment_list
-
-        capo_rds.types.blue_green_deployment_list.serialize_query(
-            value["blue_green_deployments"], pairs, f"{key_prefix}BlueGreenDeployments"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeBlueGreenDeploymentsResponse:
     out: DescribeBlueGreenDeploymentsResponse = {}  # type: ignore[typeddict-item]
     child_blue_green_deployments = el.find("BlueGreenDeployments")

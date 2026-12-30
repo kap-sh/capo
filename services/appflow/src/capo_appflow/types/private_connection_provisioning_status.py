@@ -10,9 +10,5 @@ PrivateConnectionProvisioningStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateConnectionProvisioningStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PrivateConnectionProvisioningStatus:
     return cast(PrivateConnectionProvisioningStatus, data)

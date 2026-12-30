@@ -26,15 +26,6 @@ def serialize_aws_json_1_1(value: GetInstanceAccessInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessInput:
-    out: GetInstanceAccessInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetInstanceAccessInput) -> dict:
     out: dict = {}
@@ -42,13 +33,4 @@ def serialize_cbor(value: GetInstanceAccessInput) -> dict:
         out["FleetId"] = value["fleet_id"]
     if "instance_id" in value:
         out["InstanceId"] = value["instance_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetInstanceAccessInput:
-    out: GetInstanceAccessInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
     return out

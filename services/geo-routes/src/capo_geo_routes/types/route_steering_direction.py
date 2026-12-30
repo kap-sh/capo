@@ -10,9 +10,5 @@ RouteSteeringDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSteeringDirection) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteSteeringDirection:
     return cast(RouteSteeringDirection, data)

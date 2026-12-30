@@ -12,9 +12,5 @@ SellerEngagementType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SellerEngagementType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SellerEngagementType:
     return cast(SellerEngagementType, data)

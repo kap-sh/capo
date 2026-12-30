@@ -22,24 +22,6 @@ class AutoshiftInResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoshiftInResource) -> dict:
-    out: dict = {}
-    import capo_arc_zonal_shift.types.autoshift_applied_status
-
-    out["appliedStatus"] = (
-        capo_arc_zonal_shift.types.autoshift_applied_status.serialize_json(
-            value["applied_status"]
-        )
-    )
-    out["awayFrom"] = value["away_from"]
-    import capo_arc_zonal_shift.types.start_time
-
-    out["startTime"] = capo_arc_zonal_shift.types.start_time.serialize_json(
-        value["start_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutoshiftInResource:
     out: AutoshiftInResource = {}  # type: ignore[typeddict-item]
     if data.get("appliedStatus") is not None:

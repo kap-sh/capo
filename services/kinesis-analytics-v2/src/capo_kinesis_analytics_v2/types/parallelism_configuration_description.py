@@ -33,27 +33,6 @@ class ParallelismConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParallelismConfigurationDescription) -> dict:
-    out: dict = {}
-    if "configuration_type" in value:
-        import capo_kinesis_analytics_v2.types.configuration_type
-
-        out["ConfigurationType"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.serialize_aws_json_1_1(
-                value["configuration_type"]
-            )
-        )
-    if "parallelism" in value:
-        out["Parallelism"] = value["parallelism"]
-    if "parallelism_per_kpu" in value:
-        out["ParallelismPerKPU"] = value["parallelism_per_kpu"]
-    if "current_parallelism" in value:
-        out["CurrentParallelism"] = value["current_parallelism"]
-    if "auto_scaling_enabled" in value:
-        out["AutoScalingEnabled"] = value["auto_scaling_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ParallelismConfigurationDescription:
     out: ParallelismConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationType") is not None:

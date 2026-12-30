@@ -13,15 +13,6 @@ ResourceTypeStatisticsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ResourceTypeStatisticsMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_accessanalyzer.types.resource_type_details
-
-        out[key] = capo_accessanalyzer.types.resource_type_details.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceTypeStatisticsMap:
     out: ResourceTypeStatisticsMap = {}
     for key, value in data.items():

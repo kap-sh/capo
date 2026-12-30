@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_wickr.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wickr.types.network_id
     import capo_wickr.types.network_settings
@@ -26,21 +24,4 @@ def serialize_json(value: UpdateNetworkSettingsRequest) -> dict:
     out["settings"] = capo_wickr.types.network_settings.serialize_json(
         value["settings"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateNetworkSettingsRequest:
-    out: UpdateNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("settings") is not None:
-        import capo_wickr.types.network_settings
-
-        out["settings"] = capo_wickr.types.network_settings.deserialize_json(
-            data["settings"]
-        )
-    else:
-        raise DeserializationError("UpdateNetworkSettingsRequest.settings required")
     return out

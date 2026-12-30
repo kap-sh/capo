@@ -19,19 +19,6 @@ class SessionContextAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionContextAttributes) -> dict:
-    out: dict = {}
-    if "creation_date" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["creationDate"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["creation_date"]
-        )
-    if "mfa_authenticated" in value:
-        out["mfaAuthenticated"] = value["mfa_authenticated"]
-    return out
-
-
 def deserialize_json(data: dict) -> SessionContextAttributes:
     out: SessionContextAttributes = {}  # type: ignore[typeddict-item]
     if data.get("creationDate") is not None:

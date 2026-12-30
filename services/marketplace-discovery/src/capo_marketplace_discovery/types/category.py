@@ -16,13 +16,6 @@ class Category(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Category) -> dict:
-    out: dict = {}
-    out["categoryId"] = value["category_id"]
-    out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Category:
     out: Category = {}  # type: ignore[typeddict-item]
     if data.get("categoryId") is not None:

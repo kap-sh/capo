@@ -17,12 +17,3 @@ class GetClusterPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetClusterPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetClusterPolicyRequest:
-    out: GetClusterPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    return out

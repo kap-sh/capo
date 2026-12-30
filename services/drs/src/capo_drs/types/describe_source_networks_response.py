@@ -17,19 +17,6 @@ class DescribeSourceNetworksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSourceNetworksResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_drs.types.source_networks_list
-
-        out["items"] = capo_drs.types.source_networks_list.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSourceNetworksResponse:
     out: DescribeSourceNetworksResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

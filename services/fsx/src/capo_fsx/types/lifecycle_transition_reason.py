@@ -16,19 +16,6 @@ class LifecycleTransitionReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LifecycleTransitionReason) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "ontap_error" in value:
-        import capo_fsx.types.ontap_error
-
-        out["OntapError"] = capo_fsx.types.ontap_error.serialize_aws_json_1_1(
-            value["ontap_error"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LifecycleTransitionReason:
     out: LifecycleTransitionReason = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

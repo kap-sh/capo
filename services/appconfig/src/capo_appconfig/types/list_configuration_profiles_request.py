@@ -28,18 +28,3 @@ class ListConfigurationProfilesRequest(TypedDict, closed=True):
 def serialize_json(value: ListConfigurationProfilesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListConfigurationProfilesRequest:
-    out: ListConfigurationProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    return out

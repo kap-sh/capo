@@ -26,27 +26,6 @@ class ListSnapshotBlocksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSnapshotBlocksResponse) -> dict:
-    out: dict = {}
-    if "blocks" in value:
-        import capo_ebs.types.blocks
-
-        out["Blocks"] = capo_ebs.types.blocks.serialize_json(value["blocks"])
-    if "expiry_time" in value:
-        import capo_ebs.types.time_stamp
-
-        out["ExpiryTime"] = capo_ebs.types.time_stamp.serialize_json(
-            value["expiry_time"]
-        )
-    if "volume_size" in value:
-        out["VolumeSize"] = value["volume_size"]
-    if "block_size" in value:
-        out["BlockSize"] = value["block_size"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSnapshotBlocksResponse:
     out: ListSnapshotBlocksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blocks") is not None:

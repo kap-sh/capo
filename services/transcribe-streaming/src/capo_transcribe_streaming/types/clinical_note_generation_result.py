@@ -26,25 +26,6 @@ class ClinicalNoteGenerationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClinicalNoteGenerationResult) -> dict:
-    out: dict = {}
-    if "clinical_note_output_location" in value:
-        out["ClinicalNoteOutputLocation"] = value["clinical_note_output_location"]
-    if "transcript_output_location" in value:
-        out["TranscriptOutputLocation"] = value["transcript_output_location"]
-    if "status" in value:
-        import capo_transcribe_streaming.types.clinical_note_generation_status
-
-        out["Status"] = (
-            capo_transcribe_streaming.types.clinical_note_generation_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClinicalNoteGenerationResult:
     out: ClinicalNoteGenerationResult = {}  # type: ignore[typeddict-item]
     if data.get("ClinicalNoteOutputLocation") is not None:

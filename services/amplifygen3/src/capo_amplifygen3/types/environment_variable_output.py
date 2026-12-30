@@ -37,29 +37,6 @@ class EnvironmentVariableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentVariableOutput) -> dict:
-    out: dict = {}
-    out["Key"] = value["key"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    import capo_amplifygen3.types.environment_variable_type
-
-    out["Type"] = capo_amplifygen3.types.environment_variable_type.serialize_json(
-        value["type"]
-    )
-    if "comment" in value:
-        out["Comment"] = value["comment"]
-    if "source_integration_arn" in value:
-        out["SourceIntegrationArn"] = value["source_integration_arn"]
-    if "scope" in value:
-        import capo_amplifygen3.types.environment_variable_scope
-
-        out["Scope"] = capo_amplifygen3.types.environment_variable_scope.serialize_json(
-            value["scope"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentVariableOutput:
     out: EnvironmentVariableOutput = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

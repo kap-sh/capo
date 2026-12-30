@@ -23,23 +23,6 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: User) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "credential_uid" in value:
-        out["credentialUid"] = value["credential_uid"]
-    if "account" in value:
-        import capo_guardduty.types.account
-
-        out["account"] = capo_guardduty.types.account.serialize_json(value["account"])
-    return out
-
-
 def deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

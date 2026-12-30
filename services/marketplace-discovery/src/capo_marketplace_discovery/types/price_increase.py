@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_discovery.errors import DeserializationError, SerializationError
+from capo_marketplace_discovery.errors import DeserializationError
 from capo_marketplace_discovery.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ PriceIncrease: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PriceIncrease) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PriceIncrease: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "fixedPercentage" in value:
-        import capo_marketplace_discovery.types.fixed_percentage
-
-        return {
-            "fixedPercentage": capo_marketplace_discovery.types.fixed_percentage.serialize_json(
-                value["fixedPercentage"]
-            )
-        }
-    elif "percentageRange" in value:
-        import capo_marketplace_discovery.types.percentage_range
-
-        return {
-            "percentageRange": capo_marketplace_discovery.types.percentage_range.serialize_json(
-                value["percentageRange"]
-            )
-        }
-    else:
-        raise SerializationError("PriceIncrease: no variant present")
-
-
 def deserialize_json(data: dict) -> PriceIncrease:
     if data.get("fixedPercentage") is not None:
         import capo_marketplace_discovery.types.fixed_percentage

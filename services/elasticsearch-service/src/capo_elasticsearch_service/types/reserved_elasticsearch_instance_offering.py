@@ -42,62 +42,6 @@ class ReservedElasticsearchInstanceOffering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservedElasticsearchInstanceOffering) -> dict:
-    out: dict = {}
-    if "reserved_elasticsearch_instance_offering_id" in value:
-        out["ReservedElasticsearchInstanceOfferingId"] = value[
-            "reserved_elasticsearch_instance_offering_id"
-        ]
-    if "elasticsearch_instance_type" in value:
-        import capo_elasticsearch_service.types.es_partition_instance_type
-
-        out["ElasticsearchInstanceType"] = (
-            capo_elasticsearch_service.types.es_partition_instance_type.serialize_json(
-                value["elasticsearch_instance_type"]
-            )
-        )
-    out["Duration"] = value.get("duration", 0)
-    if "fixed_price" in value:
-        out["FixedPrice"] = (
-            "NaN"
-            if value["fixed_price"] != value["fixed_price"]
-            else "Infinity"
-            if value["fixed_price"] == float("inf")
-            else "-Infinity"
-            if value["fixed_price"] == float("-inf")
-            else value["fixed_price"]
-        )
-    if "usage_price" in value:
-        out["UsagePrice"] = (
-            "NaN"
-            if value["usage_price"] != value["usage_price"]
-            else "Infinity"
-            if value["usage_price"] == float("inf")
-            else "-Infinity"
-            if value["usage_price"] == float("-inf")
-            else value["usage_price"]
-        )
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    if "payment_option" in value:
-        import capo_elasticsearch_service.types.reserved_elasticsearch_instance_payment_option
-
-        out["PaymentOption"] = (
-            capo_elasticsearch_service.types.reserved_elasticsearch_instance_payment_option.serialize_json(
-                value["payment_option"]
-            )
-        )
-    if "recurring_charges" in value:
-        import capo_elasticsearch_service.types.recurring_charge_list
-
-        out["RecurringCharges"] = (
-            capo_elasticsearch_service.types.recurring_charge_list.serialize_json(
-                value["recurring_charges"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReservedElasticsearchInstanceOffering:
     out: ReservedElasticsearchInstanceOffering = {}  # type: ignore[typeddict-item]
     if data.get("ReservedElasticsearchInstanceOfferingId") is not None:

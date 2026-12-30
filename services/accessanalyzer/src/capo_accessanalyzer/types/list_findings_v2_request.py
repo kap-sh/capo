@@ -46,28 +46,3 @@ def serialize_json(value: ListFindingsV2Request) -> dict:
             value["sort"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListFindingsV2Request:
-    out: ListFindingsV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerArn") is not None:
-        out["analyzer_arn"] = data["analyzerArn"]
-    else:
-        out["analyzer_arn"] = ""
-    if data.get("filter") is not None:
-        import capo_accessanalyzer.types.filter_criteria_map
-
-        out["filter"] = capo_accessanalyzer.types.filter_criteria_map.deserialize_json(
-            data["filter"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sort") is not None:
-        import capo_accessanalyzer.types.sort_criteria
-
-        out["sort"] = capo_accessanalyzer.types.sort_criteria.deserialize_json(
-            data["sort"]
-        )
-    return out

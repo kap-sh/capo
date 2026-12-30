@@ -26,26 +26,6 @@ class ChildResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChildResource) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    import capo_cleanrooms.types.child_resource_type
-
-    out["resourceType"] = capo_cleanrooms.types.child_resource_type.serialize_json(
-        value["resource_type"]
-    )
-    out["resourceName"] = value["resource_name"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    if "resource_status" in value:
-        import capo_cleanrooms.types.resource_status
-
-        out["resourceStatus"] = capo_cleanrooms.types.resource_status.serialize_json(
-            value["resource_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChildResource:
     out: ChildResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

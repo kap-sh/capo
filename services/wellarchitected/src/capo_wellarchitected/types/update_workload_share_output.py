@@ -17,19 +17,6 @@ class UpdateWorkloadShareOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkloadShareOutput) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "workload_share" in value:
-        import capo_wellarchitected.types.workload_share
-
-        out["WorkloadShare"] = capo_wellarchitected.types.workload_share.serialize_json(
-            value["workload_share"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateWorkloadShareOutput:
     out: UpdateWorkloadShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

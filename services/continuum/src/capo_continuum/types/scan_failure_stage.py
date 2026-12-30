@@ -13,9 +13,5 @@ ScanFailureStage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanFailureStage) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScanFailureStage:
     return cast(ScanFailureStage, data)

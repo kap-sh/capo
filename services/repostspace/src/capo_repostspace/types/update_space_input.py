@@ -51,31 +51,6 @@ def serialize_json(value: UpdateSpaceInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSpaceInput:
-    out: UpdateSpaceInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tier") is not None:
-        import capo_repostspace.types.tier_level
-
-        out["tier"] = capo_repostspace.types.tier_level.deserialize_json(data["tier"])
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("supportedEmailDomains") is not None:
-        import capo_repostspace.types.supported_email_domains_parameters
-
-        out["supported_email_domains"] = (
-            capo_repostspace.types.supported_email_domains_parameters.deserialize_json(
-                data["supportedEmailDomains"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateSpaceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

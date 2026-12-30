@@ -11,17 +11,6 @@ HubContentDependencyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HubContentDependencyList) -> list:
-    import capo_sagemaker.types.hub_content_dependency
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_sagemaker.types.hub_content_dependency.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> HubContentDependencyList:
     import capo_sagemaker.types.hub_content_dependency
 

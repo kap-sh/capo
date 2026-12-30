@@ -14,16 +14,6 @@ class GetRestoreTestingInferredMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRestoreTestingInferredMetadataOutput) -> dict:
-    out: dict = {}
-    import capo_backup.types.string_map
-
-    out["InferredMetadata"] = capo_backup.types.string_map.serialize_json(
-        value["inferred_metadata"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRestoreTestingInferredMetadataOutput:
     out: GetRestoreTestingInferredMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferredMetadata") is not None:

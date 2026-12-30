@@ -17,13 +17,6 @@ class SchedulerTransitioningException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchedulerTransitioningException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SchedulerTransitioningException_:
     out: SchedulerTransitioningException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

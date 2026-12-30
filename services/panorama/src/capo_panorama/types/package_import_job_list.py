@@ -11,15 +11,6 @@ PackageImportJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageImportJobList) -> list:
-    import capo_panorama.types.package_import_job
-
-    out: list = []
-    for item in value:
-        out.append(capo_panorama.types.package_import_job.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PackageImportJobList:
     import capo_panorama.types.package_import_job
 

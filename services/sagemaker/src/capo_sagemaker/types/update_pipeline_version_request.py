@@ -53,24 +53,3 @@ def serialize_aws_json_1_1(value: UpdatePipelineVersionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdatePipelineVersionRequest:
-    out: UpdatePipelineVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineArn") is not None:
-        out["pipeline_arn"] = data["PipelineArn"]
-    if data.get("PipelineVersionId") is not None:
-        out["pipeline_version_id"] = data["PipelineVersionId"]
-    if data.get("PipelineVersionDisplayName") is not None:
-        out["pipeline_version_display_name"] = data["PipelineVersionDisplayName"]
-    if data.get("PipelineVersionDescription") is not None:
-        out["pipeline_version_description"] = data["PipelineVersionDescription"]
-    if data.get("PipelineVersionAliasOperations") is not None:
-        import capo_sagemaker.types.alias_operations
-
-        out["pipeline_version_alias_operations"] = (
-            capo_sagemaker.types.alias_operations.deserialize_aws_json_1_1(
-                data["PipelineVersionAliasOperations"]
-            )
-        )
-    return out

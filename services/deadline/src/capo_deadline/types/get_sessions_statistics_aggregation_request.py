@@ -26,20 +26,3 @@ class GetSessionsStatisticsAggregationRequest(TypedDict, closed=True):
 def serialize_json(value: GetSessionsStatisticsAggregationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSessionsStatisticsAggregationRequest:
-    out: GetSessionsStatisticsAggregationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("aggregationId") is not None:
-        out["aggregation_id"] = data["aggregationId"]
-    else:
-        out["aggregation_id"] = ""
-    return out

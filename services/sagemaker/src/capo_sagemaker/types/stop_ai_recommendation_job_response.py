@@ -16,13 +16,6 @@ class StopAIRecommendationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopAIRecommendationJobResponse) -> dict:
-    out: dict = {}
-    if "ai_recommendation_job_arn" in value:
-        out["AIRecommendationJobArn"] = value["ai_recommendation_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopAIRecommendationJobResponse:
     out: StopAIRecommendationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIRecommendationJobArn") is not None:

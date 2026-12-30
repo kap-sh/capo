@@ -19,19 +19,6 @@ class ListReferenceImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReferenceImportJobsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "import_jobs" in value:
-        import capo_omics.types.import_reference_job_list
-
-        out["importJobs"] = capo_omics.types.import_reference_job_list.serialize_json(
-            value["import_jobs"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListReferenceImportJobsResponse:
     out: ListReferenceImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

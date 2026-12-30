@@ -39,18 +39,3 @@ def serialize_aws_json_1_1(value: ListEntitiesRequest) -> dict:
     if "data_store_api_version" in value:
         out["DataStoreApiVersion"] = value["data_store_api_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListEntitiesRequest:
-    out: ListEntitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectionName") is not None:
-        out["connection_name"] = data["ConnectionName"]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("ParentEntityName") is not None:
-        out["parent_entity_name"] = data["ParentEntityName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("DataStoreApiVersion") is not None:
-        out["data_store_api_version"] = data["DataStoreApiVersion"]
-    return out

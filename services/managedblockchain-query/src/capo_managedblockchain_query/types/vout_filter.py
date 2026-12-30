@@ -13,12 +13,3 @@ def serialize_json(value: VoutFilter) -> dict:
     out: dict = {}
     out["voutSpent"] = value["vout_spent"]
     return out
-
-
-def deserialize_json(data: dict) -> VoutFilter:
-    out: VoutFilter = {}  # type: ignore[typeddict-item]
-    if data.get("voutSpent") is not None:
-        out["vout_spent"] = data["voutSpent"]
-    else:
-        out["vout_spent"] = False
-    return out

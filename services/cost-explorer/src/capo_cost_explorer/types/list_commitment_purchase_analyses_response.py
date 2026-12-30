@@ -21,21 +21,6 @@ class ListCommitmentPurchaseAnalysesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCommitmentPurchaseAnalysesResponse) -> dict:
-    out: dict = {}
-    if "analysis_summary_list" in value:
-        import capo_cost_explorer.types.analysis_summary_list
-
-        out["AnalysisSummaryList"] = (
-            capo_cost_explorer.types.analysis_summary_list.serialize_aws_json_1_1(
-                value["analysis_summary_list"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCommitmentPurchaseAnalysesResponse:
     out: ListCommitmentPurchaseAnalysesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisSummaryList") is not None:

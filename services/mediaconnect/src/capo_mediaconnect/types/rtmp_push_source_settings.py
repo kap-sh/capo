@@ -20,23 +20,6 @@ class RtmpPushSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpPushSourceSettings) -> dict:
-    out: dict = {}
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "stream_name" in value:
-        out["streamName"] = value["stream_name"]
-    if "naming_type" in value:
-        import capo_mediaconnect.types.rtmp_push_naming_type
-
-        out["namingType"] = (
-            capo_mediaconnect.types.rtmp_push_naming_type.serialize_json(
-                value["naming_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RtmpPushSourceSettings:
     out: RtmpPushSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kms#ImportType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ImportType: TypeAlias = Literal[
     "NEW_KEY_MATERIAL",
@@ -11,7 +11,3 @@ ImportType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ImportType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ImportType:
-    return cast(ImportType, data)

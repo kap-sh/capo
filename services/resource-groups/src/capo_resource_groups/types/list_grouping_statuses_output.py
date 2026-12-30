@@ -22,23 +22,6 @@ class ListGroupingStatusesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupingStatusesOutput) -> dict:
-    out: dict = {}
-    if "group" in value:
-        out["Group"] = value["group"]
-    if "grouping_statuses" in value:
-        import capo_resource_groups.types.grouping_statuses_list
-
-        out["GroupingStatuses"] = (
-            capo_resource_groups.types.grouping_statuses_list.serialize_json(
-                value["grouping_statuses"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroupingStatusesOutput:
     out: ListGroupingStatusesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:

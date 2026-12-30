@@ -46,25 +46,6 @@ def serialize_aws_json_1_1(value: ListUsersFilters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListUsersFilters:
-    out: ListUsersFilters = {}  # type: ignore[typeddict-item]
-    if data.get("UsernamePrefix") is not None:
-        out["username_prefix"] = data["UsernamePrefix"]
-    if data.get("DisplayNamePrefix") is not None:
-        out["display_name_prefix"] = data["DisplayNamePrefix"]
-    if data.get("PrimaryEmailPrefix") is not None:
-        out["primary_email_prefix"] = data["PrimaryEmailPrefix"]
-    if data.get("State") is not None:
-        import capo_workmail.types.entity_state
-
-        out["state"] = capo_workmail.types.entity_state.deserialize_aws_json_1_1(
-            data["State"]
-        )
-    if data.get("IdentityProviderUserIdPrefix") is not None:
-        out["identity_provider_user_id_prefix"] = data["IdentityProviderUserIdPrefix"]
-    return out
-
-
 def redact_sensitive(value: ListUsersFilters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name_prefix" in value:

@@ -12,9 +12,5 @@ HaArchitecture: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HaArchitecture) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> HaArchitecture:
     return cast(HaArchitecture, data)

@@ -9,15 +9,6 @@ ResourceTagList: TypeAlias = list["capo_securityhub.types.resource_tag.ResourceT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTagList) -> list:
-    import capo_securityhub.types.resource_tag
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.resource_tag.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResourceTagList:
     import capo_securityhub.types.resource_tag
 

@@ -8,13 +8,6 @@ class UpdateLakeFormationIdentityCenterConfigurationResponse(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: UpdateLakeFormationIdentityCenterConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> UpdateLakeFormationIdentityCenterConfigurationResponse:

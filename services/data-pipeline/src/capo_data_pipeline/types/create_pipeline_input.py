@@ -35,24 +35,3 @@ def serialize_aws_json_1_1(value: CreatePipelineInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePipelineInput:
-    out: CreatePipelineInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("uniqueId") is not None:
-        out["unique_id"] = data["uniqueId"]
-    else:
-        out["unique_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_data_pipeline.types.tag_list
-
-        out["tags"] = capo_data_pipeline.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

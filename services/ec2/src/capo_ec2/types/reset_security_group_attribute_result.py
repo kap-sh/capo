@@ -19,20 +19,6 @@ class ResetSecurityGroupAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ResetSecurityGroupAttributeResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_id" in value:
-        pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-    if "max_rules_update" in value:
-        import capo_ec2.types.max_rules_update
-
-        capo_ec2.types.max_rules_update.serialize_ec2_query(
-            value["max_rules_update"], pairs, f"{key_prefix}MaxRulesUpdate"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ResetSecurityGroupAttributeResult:
     out: ResetSecurityGroupAttributeResult = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")

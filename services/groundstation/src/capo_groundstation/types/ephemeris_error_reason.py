@@ -17,17 +17,6 @@ class EphemerisErrorReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisErrorReason) -> dict:
-    out: dict = {}
-    import capo_groundstation.types.ephemeris_error_code
-
-    out["errorCode"] = capo_groundstation.types.ephemeris_error_code.serialize_json(
-        value["error_code"]
-    )
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> EphemerisErrorReason:
     out: EphemerisErrorReason = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

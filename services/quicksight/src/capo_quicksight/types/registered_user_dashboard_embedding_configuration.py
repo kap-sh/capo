@@ -33,20 +33,3 @@ def serialize_json(value: RegisteredUserDashboardEmbeddingConfiguration) -> dict
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RegisteredUserDashboardEmbeddingConfiguration:
-    out: RegisteredUserDashboardEmbeddingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InitialDashboardId") is not None:
-        out["initial_dashboard_id"] = data["InitialDashboardId"]
-    else:
-        out["initial_dashboard_id"] = ""
-    if data.get("FeatureConfigurations") is not None:
-        import capo_quicksight.types.registered_user_dashboard_feature_configurations
-
-        out["feature_configurations"] = (
-            capo_quicksight.types.registered_user_dashboard_feature_configurations.deserialize_json(
-                data["FeatureConfigurations"]
-            )
-        )
-    return out

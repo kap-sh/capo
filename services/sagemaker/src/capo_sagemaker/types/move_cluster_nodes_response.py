@@ -31,43 +31,6 @@ class MoveClusterNodesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MoveClusterNodesResponse) -> dict:
-    out: dict = {}
-    if "successful" in value:
-        import capo_sagemaker.types.move_cluster_node_ids
-
-        out["Successful"] = (
-            capo_sagemaker.types.move_cluster_node_ids.serialize_aws_json_1_1(
-                value["successful"]
-            )
-        )
-    if "failed" in value:
-        import capo_sagemaker.types.move_cluster_nodes_error_list
-
-        out["Failed"] = (
-            capo_sagemaker.types.move_cluster_nodes_error_list.serialize_aws_json_1_1(
-                value["failed"]
-            )
-        )
-    if "successful_node_logical_ids" in value:
-        import capo_sagemaker.types.move_cluster_node_logical_ids
-
-        out["SuccessfulNodeLogicalIds"] = (
-            capo_sagemaker.types.move_cluster_node_logical_ids.serialize_aws_json_1_1(
-                value["successful_node_logical_ids"]
-            )
-        )
-    if "failed_node_logical_ids" in value:
-        import capo_sagemaker.types.move_cluster_node_logical_ids_error_list
-
-        out["FailedNodeLogicalIds"] = (
-            capo_sagemaker.types.move_cluster_node_logical_ids_error_list.serialize_aws_json_1_1(
-                value["failed_node_logical_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesResponse:
     out: MoveClusterNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:

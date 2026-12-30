@@ -38,23 +38,6 @@ def serialize_aws_json_1_0(value: CreateWatchlistRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateWatchlistRequest:
-    out: CreateWatchlistRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateWatchlistRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

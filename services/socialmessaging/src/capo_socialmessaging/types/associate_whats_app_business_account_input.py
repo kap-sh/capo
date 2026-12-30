@@ -42,27 +42,6 @@ def serialize_json(value: AssociateWhatsAppBusinessAccountInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssociateWhatsAppBusinessAccountInput:
-    out: AssociateWhatsAppBusinessAccountInput = {}  # type: ignore[typeddict-item]
-    if data.get("signupCallback") is not None:
-        import capo_socialmessaging.types.whats_app_signup_callback
-
-        out["signup_callback"] = (
-            capo_socialmessaging.types.whats_app_signup_callback.deserialize_json(
-                data["signupCallback"]
-            )
-        )
-    if data.get("setupFinalization") is not None:
-        import capo_socialmessaging.types.whats_app_setup_finalization
-
-        out["setup_finalization"] = (
-            capo_socialmessaging.types.whats_app_setup_finalization.deserialize_json(
-                data["setupFinalization"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AssociateWhatsAppBusinessAccountInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "setup_finalization" in value:

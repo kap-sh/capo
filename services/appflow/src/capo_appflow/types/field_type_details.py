@@ -32,39 +32,6 @@ class FieldTypeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldTypeDetails) -> dict:
-    out: dict = {}
-    out["fieldType"] = value["field_type"]
-    import capo_appflow.types.filter_operator_list
-
-    out["filterOperators"] = capo_appflow.types.filter_operator_list.serialize_json(
-        value["filter_operators"]
-    )
-    if "supported_values" in value:
-        import capo_appflow.types.supported_value_list
-
-        out["supportedValues"] = capo_appflow.types.supported_value_list.serialize_json(
-            value["supported_values"]
-        )
-    if "value_regex_pattern" in value:
-        out["valueRegexPattern"] = value["value_regex_pattern"]
-    if "supported_date_format" in value:
-        out["supportedDateFormat"] = value["supported_date_format"]
-    if "field_value_range" in value:
-        import capo_appflow.types.range
-
-        out["fieldValueRange"] = capo_appflow.types.range.serialize_json(
-            value["field_value_range"]
-        )
-    if "field_length_range" in value:
-        import capo_appflow.types.range
-
-        out["fieldLengthRange"] = capo_appflow.types.range.serialize_json(
-            value["field_length_range"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FieldTypeDetails:
     out: FieldTypeDetails = {}  # type: ignore[typeddict-item]
     if data.get("fieldType") is not None:

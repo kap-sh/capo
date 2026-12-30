@@ -28,33 +28,6 @@ class DocumentClassifierSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentClassifierSummary) -> dict:
-    out: dict = {}
-    if "document_classifier_name" in value:
-        out["DocumentClassifierName"] = value["document_classifier_name"]
-    if "number_of_versions" in value:
-        out["NumberOfVersions"] = value["number_of_versions"]
-    if "latest_version_created_at" in value:
-        import capo_comprehend.types.timestamp
-
-        out["LatestVersionCreatedAt"] = (
-            capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-                value["latest_version_created_at"]
-            )
-        )
-    if "latest_version_name" in value:
-        out["LatestVersionName"] = value["latest_version_name"]
-    if "latest_version_status" in value:
-        import capo_comprehend.types.model_status
-
-        out["LatestVersionStatus"] = (
-            capo_comprehend.types.model_status.serialize_aws_json_1_1(
-                value["latest_version_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierSummary:
     out: DocumentClassifierSummary = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierName") is not None:
@@ -83,29 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClassifierSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentClassifierSummary) -> dict:
-    out: dict = {}
-    if "document_classifier_name" in value:
-        out["DocumentClassifierName"] = value["document_classifier_name"]
-    if "number_of_versions" in value:
-        out["NumberOfVersions"] = value["number_of_versions"]
-    if "latest_version_created_at" in value:
-        import capo_comprehend.types.timestamp
-
-        out["LatestVersionCreatedAt"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["latest_version_created_at"]
-        )
-    if "latest_version_name" in value:
-        out["LatestVersionName"] = value["latest_version_name"]
-    if "latest_version_status" in value:
-        import capo_comprehend.types.model_status
-
-        out["LatestVersionStatus"] = capo_comprehend.types.model_status.serialize_cbor(
-            value["latest_version_status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DocumentClassifierSummary:
     out: DocumentClassifierSummary = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierName") is not None:

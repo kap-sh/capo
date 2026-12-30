@@ -54,51 +54,6 @@ class Association(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Association) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "association_version" in value:
-        out["AssociationVersion"] = value["association_version"]
-    if "document_version" in value:
-        out["DocumentVersion"] = value["document_version"]
-    if "targets" in value:
-        import capo_ssm.types.targets
-
-        out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
-    if "last_execution_date" in value:
-        import capo_ssm.types.date_time
-
-        out["LastExecutionDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["last_execution_date"]
-        )
-    if "overview" in value:
-        import capo_ssm.types.association_overview
-
-        out["Overview"] = capo_ssm.types.association_overview.serialize_aws_json_1_1(
-            value["overview"]
-        )
-    if "schedule_expression" in value:
-        out["ScheduleExpression"] = value["schedule_expression"]
-    if "association_name" in value:
-        out["AssociationName"] = value["association_name"]
-    if "schedule_offset" in value:
-        out["ScheduleOffset"] = value["schedule_offset"]
-    if "duration" in value:
-        out["Duration"] = value["duration"]
-    if "target_maps" in value:
-        import capo_ssm.types.target_maps
-
-        out["TargetMaps"] = capo_ssm.types.target_maps.serialize_aws_json_1_1(
-            value["target_maps"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Association:
     out: Association = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

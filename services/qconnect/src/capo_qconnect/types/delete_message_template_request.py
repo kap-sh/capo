@@ -20,16 +20,3 @@ class DeleteMessageTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteMessageTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMessageTemplateRequest:
-    out: DeleteMessageTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("messageTemplateId") is not None:
-        out["message_template_id"] = data["messageTemplateId"]
-    else:
-        out["message_template_id"] = ""
-    return out

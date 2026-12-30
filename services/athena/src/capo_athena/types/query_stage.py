@@ -35,37 +35,6 @@ class QueryStage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryStage) -> dict:
-    out: dict = {}
-    if "stage_id" in value:
-        out["StageId"] = value["stage_id"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "output_bytes" in value:
-        out["OutputBytes"] = value["output_bytes"]
-    if "output_rows" in value:
-        out["OutputRows"] = value["output_rows"]
-    if "input_bytes" in value:
-        out["InputBytes"] = value["input_bytes"]
-    if "input_rows" in value:
-        out["InputRows"] = value["input_rows"]
-    if "execution_time" in value:
-        out["ExecutionTime"] = value["execution_time"]
-    if "query_stage_plan" in value:
-        import capo_athena.types.query_stage_plan_node
-
-        out["QueryStagePlan"] = capo_athena.types.query_stage_plan_node.serialize_json(
-            value["query_stage_plan"]
-        )
-    if "sub_stages" in value:
-        import capo_athena.types.query_stages
-
-        out["SubStages"] = capo_athena.types.query_stages.serialize_json(
-            value["sub_stages"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryStage:
     out: QueryStage = {}  # type: ignore[typeddict-item]
     if data.get("StageId") is not None:

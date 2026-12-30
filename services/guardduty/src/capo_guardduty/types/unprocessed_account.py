@@ -17,15 +17,6 @@ class UnprocessedAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedAccount) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "result" in value:
-        out["result"] = value["result"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedAccount:
     out: UnprocessedAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

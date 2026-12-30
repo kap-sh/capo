@@ -37,47 +37,6 @@ class GetIdentitySourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdentitySourceResponse) -> dict:
-    out: dict = {}
-    if "identity_source_type" in value:
-        import capo_mpa.types.identity_source_type
-
-        out["IdentitySourceType"] = capo_mpa.types.identity_source_type.serialize_json(
-            value["identity_source_type"]
-        )
-    if "identity_source_parameters" in value:
-        import capo_mpa.types.identity_source_parameters_for_get
-
-        out["IdentitySourceParameters"] = (
-            capo_mpa.types.identity_source_parameters_for_get.serialize_json(
-                value["identity_source_parameters"]
-            )
-        )
-    if "identity_source_arn" in value:
-        out["IdentitySourceArn"] = value["identity_source_arn"]
-    if "creation_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["CreationTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "status" in value:
-        import capo_mpa.types.identity_source_status
-
-        out["Status"] = capo_mpa.types.identity_source_status.serialize_json(
-            value["status"]
-        )
-    if "status_code" in value:
-        import capo_mpa.types.identity_source_status_code
-
-        out["StatusCode"] = capo_mpa.types.identity_source_status_code.serialize_json(
-            value["status_code"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetIdentitySourceResponse:
     out: GetIdentitySourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentitySourceType") is not None:

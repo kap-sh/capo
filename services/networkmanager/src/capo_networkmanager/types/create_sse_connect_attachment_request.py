@@ -34,22 +34,3 @@ def serialize_json(value: CreateSseConnectAttachmentRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateSseConnectAttachmentRequest:
-    out: CreateSseConnectAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CoreNetworkId") is not None:
-        out["core_network_id"] = data["CoreNetworkId"]
-    else:
-        out["core_network_id"] = ""
-    if data.get("SseConnectArn") is not None:
-        out["sse_connect_arn"] = data["SseConnectArn"]
-    else:
-        out["sse_connect_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_networkmanager.types.tag_list
-
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

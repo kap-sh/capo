@@ -20,15 +20,6 @@ class UnprocessableContentException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessableContentException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessableContentException_:
     out: UnprocessableContentException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

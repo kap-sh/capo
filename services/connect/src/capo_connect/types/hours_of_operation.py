@@ -49,49 +49,6 @@ class HoursOfOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperation) -> dict:
-    out: dict = {}
-    if "hours_of_operation_id" in value:
-        out["HoursOfOperationId"] = value["hours_of_operation_id"]
-    if "hours_of_operation_arn" in value:
-        out["HoursOfOperationArn"] = value["hours_of_operation_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "time_zone" in value:
-        out["TimeZone"] = value["time_zone"]
-    if "config" in value:
-        import capo_connect.types.hours_of_operation_config_list
-
-        out["Config"] = (
-            capo_connect.types.hours_of_operation_config_list.serialize_json(
-                value["config"]
-            )
-        )
-    if "parent_hours_of_operations" in value:
-        import capo_connect.types.parent_hours_of_operations_list
-
-        out["ParentHoursOfOperations"] = (
-            capo_connect.types.parent_hours_of_operations_list.serialize_json(
-                value["parent_hours_of_operations"]
-            )
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> HoursOfOperation:
     out: HoursOfOperation = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperationId") is not None:

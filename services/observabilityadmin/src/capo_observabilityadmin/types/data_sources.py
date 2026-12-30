@@ -9,15 +9,6 @@ DataSources: TypeAlias = list["capo_observabilityadmin.types.data_source.DataSou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSources) -> list:
-    import capo_observabilityadmin.types.data_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_observabilityadmin.types.data_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataSources:
     import capo_observabilityadmin.types.data_source
 

@@ -17,14 +17,6 @@ class MailDomainSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MailDomainSummary) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    out["DefaultDomain"] = value.get("default_domain", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MailDomainSummary:
     out: MailDomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

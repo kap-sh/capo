@@ -16,19 +16,6 @@ class CreateEndpointAccessResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointAccessResponse) -> dict:
-    out: dict = {}
-    if "endpoint" in value:
-        import capo_redshift_serverless.types.endpoint_access
-
-        out["endpoint"] = (
-            capo_redshift_serverless.types.endpoint_access.serialize_aws_json_1_1(
-                value["endpoint"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEndpointAccessResponse:
     out: CreateEndpointAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:

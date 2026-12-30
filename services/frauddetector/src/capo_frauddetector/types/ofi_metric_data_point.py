@@ -20,51 +20,6 @@ class OFIMetricDataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OFIMetricDataPoint) -> dict:
-    out: dict = {}
-    if "fpr" in value:
-        out["fpr"] = (
-            "NaN"
-            if value["fpr"] != value["fpr"]
-            else "Infinity"
-            if value["fpr"] == float("inf")
-            else "-Infinity"
-            if value["fpr"] == float("-inf")
-            else value["fpr"]
-        )
-    if "precision" in value:
-        out["precision"] = (
-            "NaN"
-            if value["precision"] != value["precision"]
-            else "Infinity"
-            if value["precision"] == float("inf")
-            else "-Infinity"
-            if value["precision"] == float("-inf")
-            else value["precision"]
-        )
-    if "tpr" in value:
-        out["tpr"] = (
-            "NaN"
-            if value["tpr"] != value["tpr"]
-            else "Infinity"
-            if value["tpr"] == float("inf")
-            else "-Infinity"
-            if value["tpr"] == float("-inf")
-            else value["tpr"]
-        )
-    if "threshold" in value:
-        out["threshold"] = (
-            "NaN"
-            if value["threshold"] != value["threshold"]
-            else "Infinity"
-            if value["threshold"] == float("inf")
-            else "-Infinity"
-            if value["threshold"] == float("-inf")
-            else value["threshold"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OFIMetricDataPoint:
     out: OFIMetricDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("fpr") is not None:

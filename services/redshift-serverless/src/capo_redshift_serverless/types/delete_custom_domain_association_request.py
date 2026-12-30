@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: DeleteCustomDomainAssociationRequest) -> dict:
     out["workgroupName"] = value["workgroup_name"]
     out["customDomainName"] = value["custom_domain_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteCustomDomainAssociationRequest:
-    out: DeleteCustomDomainAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    else:
-        out["workgroup_name"] = ""
-    if data.get("customDomainName") is not None:
-        out["custom_domain_name"] = data["customDomainName"]
-    else:
-        out["custom_domain_name"] = ""
-    return out

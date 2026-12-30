@@ -58,22 +58,3 @@ def serialize_json(value: TextInferenceConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TextInferenceConfig:
-    out: TextInferenceConfig = {}  # type: ignore[typeddict-item]
-    if data.get("temperature") is not None:
-        out["temperature"] = float(data["temperature"])
-    if data.get("topP") is not None:
-        out["top_p"] = float(data["topP"])
-    if data.get("maxTokens") is not None:
-        out["max_tokens"] = data["maxTokens"]
-    if data.get("stopSequences") is not None:
-        import capo_bedrock_agent_runtime.types.rag_stop_sequences
-
-        out["stop_sequences"] = (
-            capo_bedrock_agent_runtime.types.rag_stop_sequences.deserialize_json(
-                data["stopSequences"]
-            )
-        )
-    return out

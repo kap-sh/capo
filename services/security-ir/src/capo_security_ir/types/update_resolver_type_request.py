@@ -25,24 +25,3 @@ def serialize_json(value: UpdateResolverTypeRequest) -> dict:
         value["resolver_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateResolverTypeRequest:
-    out: UpdateResolverTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("resolverType") is not None:
-        import capo_security_ir.types.resolver_type
-
-        out["resolver_type"] = capo_security_ir.types.resolver_type.deserialize_json(
-            data["resolverType"]
-        )
-    else:
-        import typing
-
-        out["resolver_type"] = typing.cast(
-            "capo_security_ir.types.resolver_type.ResolverType", ""
-        )
-    return out

@@ -51,26 +51,3 @@ def serialize_json(value: UpdateDestinationRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDestinationRequest:
-    out: UpdateDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DeliveryDestinationArn") is not None:
-        out["delivery_destination_arn"] = data["DeliveryDestinationArn"]
-    if data.get("DeliveryDestinationType") is not None:
-        import capo_iot_managed_integrations.types.delivery_destination_type
-
-        out["delivery_destination_type"] = (
-            capo_iot_managed_integrations.types.delivery_destination_type.deserialize_json(
-                data["DeliveryDestinationType"]
-            )
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

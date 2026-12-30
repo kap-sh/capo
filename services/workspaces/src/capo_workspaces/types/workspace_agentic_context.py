@@ -23,21 +23,6 @@ class WorkspaceAgenticContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceAgenticContext) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    import capo_workspaces.types.agentic_context_type
-
-    out["ContextType"] = (
-        capo_workspaces.types.agentic_context_type.serialize_aws_json_1_1(
-            value["context_type"]
-        )
-    )
-    out["FileName"] = value["file_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspaceAgenticContext:
     out: WorkspaceAgenticContext = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -70,19 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceAgenticContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceAgenticContext) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    import capo_workspaces.types.agentic_context_type
-
-    out["ContextType"] = capo_workspaces.types.agentic_context_type.serialize_cbor(
-        value["context_type"]
-    )
-    out["FileName"] = value["file_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspaceAgenticContext:
     out: WorkspaceAgenticContext = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

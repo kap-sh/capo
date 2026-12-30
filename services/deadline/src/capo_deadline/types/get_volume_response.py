@@ -53,53 +53,6 @@ class GetVolumeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVolumeResponse) -> dict:
-    out: dict = {}
-    out["volumeId"] = value["volume_id"]
-    out["farmId"] = value["farm_id"]
-    out["fleetId"] = value["fleet_id"]
-    import capo_deadline.types.volume_state
-
-    out["state"] = capo_deadline.types.volume_state.serialize_json(value["state"])
-    out["sizeGiB"] = value["size_gi_b"]
-    out["availabilityZoneId"] = value["availability_zone_id"]
-    if "attached_worker_id" in value:
-        out["attachedWorkerId"] = value["attached_worker_id"]
-    import capo_deadline.types.ebs_volume_type
-
-    out["volumeType"] = capo_deadline.types.ebs_volume_type.serialize_json(
-        value["volume_type"]
-    )
-    if "iops" in value:
-        out["iops"] = value["iops"]
-    if "throughput_mi_b" in value:
-        out["throughputMiB"] = value["throughput_mi_b"]
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    if "last_assigned_at" in value:
-        import capo_deadline.types.timestamp
-
-        out["lastAssignedAt"] = capo_deadline.types.timestamp.serialize_json(
-            value["last_assigned_at"]
-        )
-    if "last_released_at" in value:
-        import capo_deadline.types.timestamp
-
-        out["lastReleasedAt"] = capo_deadline.types.timestamp.serialize_json(
-            value["last_released_at"]
-        )
-    if "expires_at" in value:
-        import capo_deadline.types.timestamp
-
-        out["expiresAt"] = capo_deadline.types.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetVolumeResponse:
     out: GetVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("volumeId") is not None:

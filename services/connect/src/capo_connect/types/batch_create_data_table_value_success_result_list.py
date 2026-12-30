@@ -11,19 +11,6 @@ BatchCreateDataTableValueSuccessResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateDataTableValueSuccessResultList) -> list:
-    import capo_connect.types.batch_create_data_table_value_success_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.batch_create_data_table_value_success_result.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchCreateDataTableValueSuccessResultList:
     import capo_connect.types.batch_create_data_table_value_success_result
 

@@ -31,27 +31,6 @@ class EntitlementValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntitlementValue) -> dict:
-    out: dict = {}
-    if "integer_value" in value:
-        out["IntegerValue"] = value["integer_value"]
-    if "double_value" in value:
-        out["DoubleValue"] = (
-            "NaN"
-            if value["double_value"] != value["double_value"]
-            else "Infinity"
-            if value["double_value"] == float("inf")
-            else "-Infinity"
-            if value["double_value"] == float("-inf")
-            else value["double_value"]
-        )
-    if "boolean_value" in value:
-        out["BooleanValue"] = value["boolean_value"]
-    if "string_value" in value:
-        out["StringValue"] = value["string_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntitlementValue:
     out: EntitlementValue = {}  # type: ignore[typeddict-item]
     if data.get("IntegerValue") is not None:
@@ -66,19 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> EntitlementValue:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntitlementValue) -> dict:
-    out: dict = {}
-    if "integer_value" in value:
-        out["IntegerValue"] = value["integer_value"]
-    if "double_value" in value:
-        out["DoubleValue"] = value["double_value"]
-    if "boolean_value" in value:
-        out["BooleanValue"] = value["boolean_value"]
-    if "string_value" in value:
-        out["StringValue"] = value["string_value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EntitlementValue:
     out: EntitlementValue = {}  # type: ignore[typeddict-item]
     if data.get("IntegerValue") is not None:

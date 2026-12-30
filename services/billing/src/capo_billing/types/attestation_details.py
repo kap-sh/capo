@@ -37,26 +37,3 @@ def serialize_aws_json_1_0(value: AttestationDetails) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AttestationDetails:
-    out: AttestationDetails = {}  # type: ignore[typeddict-item]
-    if data.get("attestationValue") is not None:
-        import capo_billing.types.attestation_value
-
-        out["attestation_value"] = (
-            capo_billing.types.attestation_value.deserialize_aws_json_1_0(
-                data["attestationValue"]
-            )
-        )
-    else:
-        out["attestation_value"] = {"$unknown": {"name": ""}}
-    if data.get("investmentDistributions") is not None:
-        import capo_billing.types.investment_distributions
-
-        out["investment_distributions"] = (
-            capo_billing.types.investment_distributions.deserialize_aws_json_1_0(
-                data["investmentDistributions"]
-            )
-        )
-    return out

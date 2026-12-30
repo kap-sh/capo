@@ -23,18 +23,3 @@ def serialize_json(value: BatchDeleteReadSetRequest) -> dict:
 
     out["ids"] = capo_omics.types.read_set_id_list.serialize_json(value["ids"])
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteReadSetRequest:
-    out: BatchDeleteReadSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ids") is not None:
-        import capo_omics.types.read_set_id_list
-
-        out["ids"] = capo_omics.types.read_set_id_list.deserialize_json(data["ids"])
-    else:
-        out["ids"] = []
-    if data.get("sequenceStoreId") is not None:
-        out["sequence_store_id"] = data["sequenceStoreId"]
-    else:
-        out["sequence_store_id"] = ""
-    return out

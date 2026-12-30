@@ -70,57 +70,6 @@ def serialize_aws_json_1_1(value: GetEventPredictionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionRequest:
-    out: GetEventPredictionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectorId") is not None:
-        out["detector_id"] = data["detectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("detectorVersionId") is not None:
-        out["detector_version_id"] = data["detectorVersionId"]
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("eventTypeName") is not None:
-        out["event_type_name"] = data["eventTypeName"]
-    else:
-        out["event_type_name"] = ""
-    if data.get("entities") is not None:
-        import capo_frauddetector.types.list_of_entities
-
-        out["entities"] = (
-            capo_frauddetector.types.list_of_entities.deserialize_aws_json_1_1(
-                data["entities"]
-            )
-        )
-    else:
-        out["entities"] = []
-    if data.get("eventTimestamp") is not None:
-        out["event_timestamp"] = data["eventTimestamp"]
-    else:
-        out["event_timestamp"] = ""
-    if data.get("eventVariables") is not None:
-        import capo_frauddetector.types.event_variable_map
-
-        out["event_variables"] = (
-            capo_frauddetector.types.event_variable_map.deserialize_aws_json_1_1(
-                data["eventVariables"]
-            )
-        )
-    else:
-        out["event_variables"] = {}
-    if data.get("externalModelEndpointDataBlobs") is not None:
-        import capo_frauddetector.types.external_model_endpoint_data_blob_map
-
-        out["external_model_endpoint_data_blobs"] = (
-            capo_frauddetector.types.external_model_endpoint_data_blob_map.deserialize_aws_json_1_1(
-                data["externalModelEndpointDataBlobs"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GetEventPredictionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entities" in value:

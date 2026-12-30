@@ -34,20 +34,3 @@ def serialize_json(value: PutResourcePolicyRequest) -> dict:
     if "bypass_policy_lockout_check" in value:
         out["BypassPolicyLockoutCheck"] = value["bypass_policy_lockout_check"]
     return out
-
-
-def deserialize_json(data: dict) -> PutResourcePolicyRequest:
-    out: PutResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PolicyName") is not None:
-        out["policy_name"] = data["PolicyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("PolicyDocument") is not None:
-        out["policy_document"] = data["PolicyDocument"]
-    else:
-        out["policy_document"] = ""
-    if data.get("PolicyRevisionId") is not None:
-        out["policy_revision_id"] = data["PolicyRevisionId"]
-    if data.get("BypassPolicyLockoutCheck") is not None:
-        out["bypass_policy_lockout_check"] = data["BypassPolicyLockoutCheck"]
-    return out

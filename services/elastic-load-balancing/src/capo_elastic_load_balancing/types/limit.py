@@ -19,14 +19,6 @@ class Limit(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Limit, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "max" in value:
-        pairs.append((f"{key_prefix}Max", str(value["max"])))
-
-
 def deserialize_query(el: Element) -> Limit:
     out: Limit = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

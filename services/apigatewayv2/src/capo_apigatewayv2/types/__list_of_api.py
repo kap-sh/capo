@@ -9,15 +9,6 @@ __listOfApi: TypeAlias = list["capo_apigatewayv2.types.api.Api"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfApi) -> list:
-    import capo_apigatewayv2.types.api
-
-    out: list = []
-    for item in value:
-        out.append(capo_apigatewayv2.types.api.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfApi:
     import capo_apigatewayv2.types.api
 

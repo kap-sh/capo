@@ -26,21 +26,6 @@ def serialize_aws_json_1_1(value: BatchGetDeploymentsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetDeploymentsInput:
-    out: BatchGetDeploymentsInput = {}  # type: ignore[typeddict-item]
-    if data.get("deploymentIds") is not None:
-        import capo_codedeploy.types.deployments_list
-
-        out["deployment_ids"] = (
-            capo_codedeploy.types.deployments_list.deserialize_aws_json_1_1(
-                data["deploymentIds"]
-            )
-        )
-    else:
-        out["deployment_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchGetDeploymentsInput) -> dict:
     out: dict = {}
@@ -49,17 +34,4 @@ def serialize_cbor(value: BatchGetDeploymentsInput) -> dict:
     out["deploymentIds"] = capo_codedeploy.types.deployments_list.serialize_cbor(
         value["deployment_ids"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetDeploymentsInput:
-    out: BatchGetDeploymentsInput = {}  # type: ignore[typeddict-item]
-    if data.get("deploymentIds") is not None:
-        import capo_codedeploy.types.deployments_list
-
-        out["deployment_ids"] = capo_codedeploy.types.deployments_list.deserialize_cbor(
-            data["deploymentIds"]
-        )
-    else:
-        out["deployment_ids"] = []
     return out

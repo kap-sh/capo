@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securityhub.errors import DeserializationError, SerializationError
+from capo_securityhub.errors import SerializationError
 from capo_securityhub.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -81,45 +81,3 @@ def serialize_json(value: ProviderConfiguration) -> dict:
         }
     else:
         raise SerializationError("ProviderConfiguration: no variant present")
-
-
-def deserialize_json(data: dict) -> ProviderConfiguration:
-    if data.get("JiraCloud") is not None:
-        import capo_securityhub.types.jira_cloud_provider_configuration
-
-        return {
-            "JiraCloud": capo_securityhub.types.jira_cloud_provider_configuration.deserialize_json(
-                data["JiraCloud"]
-            )
-        }
-    elif data.get("ServiceNow") is not None:
-        import capo_securityhub.types.service_now_provider_configuration
-
-        return {
-            "ServiceNow": capo_securityhub.types.service_now_provider_configuration.deserialize_json(
-                data["ServiceNow"]
-            )
-        }
-    elif data.get("Azure") is not None:
-        import capo_securityhub.types.azure_provider_configuration
-
-        return {
-            "Azure": capo_securityhub.types.azure_provider_configuration.deserialize_json(
-                data["Azure"]
-            )
-        }
-    elif data.get("GCP") is not None:
-        import capo_securityhub.types.gcp_provider_configuration
-
-        return {
-            "GCP": capo_securityhub.types.gcp_provider_configuration.deserialize_json(
-                data["GCP"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ProviderConfiguration: no recognized variant key")

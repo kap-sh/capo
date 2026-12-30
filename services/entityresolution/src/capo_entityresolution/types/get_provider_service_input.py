@@ -22,16 +22,3 @@ class GetProviderServiceInput(TypedDict, closed=True):
 def serialize_json(value: GetProviderServiceInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProviderServiceInput:
-    out: GetProviderServiceInput = {}  # type: ignore[typeddict-item]
-    if data.get("providerName") is not None:
-        out["provider_name"] = data["providerName"]
-    else:
-        out["provider_name"] = ""
-    if data.get("providerServiceName") is not None:
-        out["provider_service_name"] = data["providerServiceName"]
-    else:
-        out["provider_service_name"] = ""
-    return out

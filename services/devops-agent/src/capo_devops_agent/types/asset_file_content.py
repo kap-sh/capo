@@ -28,22 +28,3 @@ def serialize_json(value: AssetFileContent) -> dict:
     if "metadata" in value:
         out["metadata"] = value["metadata"]
     return out
-
-
-def deserialize_json(data: dict) -> AssetFileContent:
-    out: AssetFileContent = {}  # type: ignore[typeddict-item]
-    if data.get("path") is not None:
-        out["path"] = data["path"]
-    else:
-        out["path"] = ""
-    if data.get("body") is not None:
-        import capo_devops_agent.types.asset_file_body
-
-        out["body"] = capo_devops_agent.types.asset_file_body.deserialize_json(
-            data["body"]
-        )
-    else:
-        out["body"] = {"$unknown": {"name": ""}}
-    if data.get("metadata") is not None:
-        out["metadata"] = data["metadata"]
-    return out

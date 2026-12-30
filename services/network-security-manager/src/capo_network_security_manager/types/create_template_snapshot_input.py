@@ -35,20 +35,3 @@ def serialize_json(value: CreateTemplateSnapshotInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateTemplateSnapshotInput:
-    out: CreateTemplateSnapshotInput = {}  # type: ignore[typeddict-item]
-    if data.get("templateIdentifier") is not None:
-        out["template_identifier"] = data["templateIdentifier"]
-    else:
-        out["template_identifier"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_network_security_manager.types.tag_map
-
-        out["tags"] = capo_network_security_manager.types.tag_map.deserialize_json(
-            data["tags"]
-        )
-    return out

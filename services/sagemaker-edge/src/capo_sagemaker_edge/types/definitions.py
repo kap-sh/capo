@@ -9,15 +9,6 @@ Definitions: TypeAlias = list["capo_sagemaker_edge.types.definition.Definition"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Definitions) -> list:
-    import capo_sagemaker_edge.types.definition
-
-    out: list = []
-    for item in value:
-        out.append(capo_sagemaker_edge.types.definition.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Definitions:
     import capo_sagemaker_edge.types.definition
 

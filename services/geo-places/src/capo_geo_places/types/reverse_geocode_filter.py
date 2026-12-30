@@ -27,16 +27,3 @@ def serialize_json(value: ReverseGeocodeFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ReverseGeocodeFilter:
-    out: ReverseGeocodeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("IncludePlaceTypes") is not None:
-        import capo_geo_places.types.reverse_geocode_filter_place_type_list
-
-        out["include_place_types"] = (
-            capo_geo_places.types.reverse_geocode_filter_place_type_list.deserialize_json(
-                data["IncludePlaceTypes"]
-            )
-        )
-    return out

@@ -47,39 +47,6 @@ class DescribeAppOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppOutput) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "simulation" in value:
-        out["Simulation"] = value["simulation"]
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "target_status" in value:
-        out["TargetStatus"] = value["target_status"]
-    if "launch_overrides" in value:
-        import capo_simspaceweaver.types.launch_overrides
-
-        out["LaunchOverrides"] = (
-            capo_simspaceweaver.types.launch_overrides.serialize_json(
-                value["launch_overrides"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "endpoint_info" in value:
-        import capo_simspaceweaver.types.simulation_app_endpoint_info
-
-        out["EndpointInfo"] = (
-            capo_simspaceweaver.types.simulation_app_endpoint_info.serialize_json(
-                value["endpoint_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAppOutput:
     out: DescribeAppOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

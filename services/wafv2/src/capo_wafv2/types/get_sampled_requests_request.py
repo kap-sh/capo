@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_wafv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wafv2.types.list_max_items
     import capo_wafv2.types.metric_name
@@ -41,37 +39,4 @@ def serialize_aws_json_1_1(value: GetSampledRequestsRequest) -> dict:
         value["time_window"]
     )
     out["MaxItems"] = value["max_items"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSampledRequestsRequest:
-    out: GetSampledRequestsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebAclArn") is not None:
-        out["web_acl_arn"] = data["WebAclArn"]
-    else:
-        out["web_acl_arn"] = ""
-    if data.get("RuleMetricName") is not None:
-        out["rule_metric_name"] = data["RuleMetricName"]
-    else:
-        out["rule_metric_name"] = ""
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("TimeWindow") is not None:
-        import capo_wafv2.types.time_window
-
-        out["time_window"] = capo_wafv2.types.time_window.deserialize_aws_json_1_1(
-            data["TimeWindow"]
-        )
-    else:
-        raise DeserializationError("GetSampledRequestsRequest.time_window required")
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    else:
-        out["max_items"] = 0
     return out

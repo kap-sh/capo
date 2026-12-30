@@ -29,19 +29,6 @@ class RoutingProfileQueueConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingProfileQueueConfigSummary) -> dict:
-    out: dict = {}
-    out["QueueId"] = value["queue_id"]
-    out["QueueArn"] = value["queue_arn"]
-    out["QueueName"] = value["queue_name"]
-    out["Priority"] = value["priority"]
-    out["Delay"] = value.get("delay", 0)
-    import capo_connect.types.channel
-
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
-    return out
-
-
 def deserialize_json(data: dict) -> RoutingProfileQueueConfigSummary:
     out: RoutingProfileQueueConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("QueueId") is not None:

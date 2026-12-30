@@ -11,9 +11,5 @@ ReadinessStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadinessStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReadinessStatus:
     return cast(ReadinessStatus, data)

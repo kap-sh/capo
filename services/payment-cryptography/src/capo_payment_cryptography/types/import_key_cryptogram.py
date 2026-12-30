@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_payment_cryptography.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_payment_cryptography.types.import_token_id
     import capo_payment_cryptography.types.key_attributes
@@ -48,41 +46,6 @@ def serialize_aws_json_1_0(value: ImportKeyCryptogram) -> dict:
         out["WrappingSpec"] = (
             capo_payment_cryptography.types.wrapping_key_spec.serialize_aws_json_1_0(
                 value["wrapping_spec"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ImportKeyCryptogram:
-    out: ImportKeyCryptogram = {}  # type: ignore[typeddict-item]
-    if data.get("KeyAttributes") is not None:
-        import capo_payment_cryptography.types.key_attributes
-
-        out["key_attributes"] = (
-            capo_payment_cryptography.types.key_attributes.deserialize_aws_json_1_0(
-                data["KeyAttributes"]
-            )
-        )
-    else:
-        raise DeserializationError("ImportKeyCryptogram.key_attributes required")
-    if data.get("Exportable") is not None:
-        out["exportable"] = data["Exportable"]
-    else:
-        out["exportable"] = False
-    if data.get("WrappedKeyCryptogram") is not None:
-        out["wrapped_key_cryptogram"] = data["WrappedKeyCryptogram"]
-    else:
-        out["wrapped_key_cryptogram"] = ""
-    if data.get("ImportToken") is not None:
-        out["import_token"] = data["ImportToken"]
-    else:
-        out["import_token"] = ""
-    if data.get("WrappingSpec") is not None:
-        import capo_payment_cryptography.types.wrapping_key_spec
-
-        out["wrapping_spec"] = (
-            capo_payment_cryptography.types.wrapping_key_spec.deserialize_aws_json_1_0(
-                data["WrappingSpec"]
             )
         )
     return out

@@ -18,12 +18,3 @@ def serialize_json(value: CoverageNumberFilter) -> dict:
     if "lower_inclusive" in value:
         out["lowerInclusive"] = value["lower_inclusive"]
     return out
-
-
-def deserialize_json(data: dict) -> CoverageNumberFilter:
-    out: CoverageNumberFilter = {}  # type: ignore[typeddict-item]
-    if data.get("upperInclusive") is not None:
-        out["upper_inclusive"] = data["upperInclusive"]
-    if data.get("lowerInclusive") is not None:
-        out["lower_inclusive"] = data["lowerInclusive"]
-    return out

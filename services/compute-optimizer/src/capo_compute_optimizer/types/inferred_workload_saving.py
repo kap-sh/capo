@@ -21,27 +21,6 @@ class InferredWorkloadSaving(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InferredWorkloadSaving) -> dict:
-    out: dict = {}
-    if "inferred_workload_types" in value:
-        import capo_compute_optimizer.types.inferred_workload_types
-
-        out["inferredWorkloadTypes"] = (
-            capo_compute_optimizer.types.inferred_workload_types.serialize_aws_json_1_0(
-                value["inferred_workload_types"]
-            )
-        )
-    if "estimated_monthly_savings" in value:
-        import capo_compute_optimizer.types.estimated_monthly_savings
-
-        out["estimatedMonthlySavings"] = (
-            capo_compute_optimizer.types.estimated_monthly_savings.serialize_aws_json_1_0(
-                value["estimated_monthly_savings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InferredWorkloadSaving:
     out: InferredWorkloadSaving = {}  # type: ignore[typeddict-item]
     if data.get("inferredWorkloadTypes") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_0(data: dict) -> InferredWorkloadSaving:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InferredWorkloadSaving) -> dict:
-    out: dict = {}
-    if "inferred_workload_types" in value:
-        import capo_compute_optimizer.types.inferred_workload_types
-
-        out["inferredWorkloadTypes"] = (
-            capo_compute_optimizer.types.inferred_workload_types.serialize_cbor(
-                value["inferred_workload_types"]
-            )
-        )
-    if "estimated_monthly_savings" in value:
-        import capo_compute_optimizer.types.estimated_monthly_savings
-
-        out["estimatedMonthlySavings"] = (
-            capo_compute_optimizer.types.estimated_monthly_savings.serialize_cbor(
-                value["estimated_monthly_savings"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InferredWorkloadSaving:
     out: InferredWorkloadSaving = {}  # type: ignore[typeddict-item]
     if data.get("inferredWorkloadTypes") is not None:

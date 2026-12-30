@@ -49,63 +49,6 @@ class ScheduledActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduledActionResponse) -> dict:
-    out: dict = {}
-    if "scheduled_action_name" in value:
-        out["scheduledActionName"] = value["scheduled_action_name"]
-    if "schedule" in value:
-        import capo_redshift_serverless.types.schedule
-
-        out["schedule"] = (
-            capo_redshift_serverless.types.schedule.serialize_aws_json_1_1(
-                value["schedule"]
-            )
-        )
-    if "scheduled_action_description" in value:
-        out["scheduledActionDescription"] = value["scheduled_action_description"]
-    if "next_invocations" in value:
-        import capo_redshift_serverless.types.next_invocations_list
-
-        out["nextInvocations"] = (
-            capo_redshift_serverless.types.next_invocations_list.serialize_aws_json_1_1(
-                value["next_invocations"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "start_time" in value:
-        import capo_redshift_serverless.types._prelude.timestamp
-
-        out["startTime"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    if "end_time" in value:
-        import capo_redshift_serverless.types._prelude.timestamp
-
-        out["endTime"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["end_time"]
-            )
-        )
-    if "target_action" in value:
-        import capo_redshift_serverless.types.target_action
-
-        out["targetAction"] = (
-            capo_redshift_serverless.types.target_action.serialize_aws_json_1_1(
-                value["target_action"]
-            )
-        )
-    if "namespace_name" in value:
-        out["namespaceName"] = value["namespace_name"]
-    if "scheduled_action_uuid" in value:
-        out["scheduledActionUuid"] = value["scheduled_action_uuid"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScheduledActionResponse:
     out: ScheduledActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduledActionName") is not None:

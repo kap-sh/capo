@@ -21,27 +21,9 @@ def serialize_xml(value: ObjectIdentifierList, parent: Element, tag: str) -> Non
         capo_s3.types.object_identifier.serialize_xml(item, el, "member")
 
 
-def deserialize_xml(el: Element) -> ObjectIdentifierList:
-    import capo_s3.types.object_identifier
-
-    out: ObjectIdentifierList = []
-    for child in el.findall("member"):
-        out.append(capo_s3.types.object_identifier.deserialize_xml(child))
-    return out
-
-
 def serialize_xml_flat(value: ObjectIdentifierList, parent: Element, tag: str) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_s3.types.object_identifier
 
         capo_s3.types.object_identifier.serialize_xml(item, parent, tag)
-
-
-def deserialize_xml_flat(parent: Element, tag: str) -> ObjectIdentifierList:
-    import capo_s3.types.object_identifier
-
-    out: ObjectIdentifierList = []
-    for child in parent.findall(tag):
-        out.append(capo_s3.types.object_identifier.deserialize_xml(child))
-    return out

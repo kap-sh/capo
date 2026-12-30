@@ -47,30 +47,3 @@ def serialize_json(value: UpdateNetworkRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNetworkRequest:
-    out: UpdateNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ipPools") is not None:
-        import capo_medialive.types.__list_of_ip_pool_update_request
-
-        out["ip_pools"] = (
-            capo_medialive.types.__list_of_ip_pool_update_request.deserialize_json(
-                data["ipPools"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("NetworkId") is not None:
-        out["network_id"] = data["NetworkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("routes") is not None:
-        import capo_medialive.types.__list_of_route_update_request
-
-        out["routes"] = (
-            capo_medialive.types.__list_of_route_update_request.deserialize_json(
-                data["routes"]
-            )
-        )
-    return out

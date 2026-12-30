@@ -26,25 +26,6 @@ class SourceApiAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceApiAssociationSummary) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["associationId"] = value["association_id"]
-    if "association_arn" in value:
-        out["associationArn"] = value["association_arn"]
-    if "source_api_id" in value:
-        out["sourceApiId"] = value["source_api_id"]
-    if "source_api_arn" in value:
-        out["sourceApiArn"] = value["source_api_arn"]
-    if "merged_api_id" in value:
-        out["mergedApiId"] = value["merged_api_id"]
-    if "merged_api_arn" in value:
-        out["mergedApiArn"] = value["merged_api_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> SourceApiAssociationSummary:
     out: SourceApiAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:

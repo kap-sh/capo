@@ -19,21 +19,6 @@ class ListHarvestJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHarvestJobsResponse) -> dict:
-    out: dict = {}
-    if "harvest_jobs" in value:
-        import capo_mediapackage.types.__list_of_harvest_job
-
-        out["harvestJobs"] = (
-            capo_mediapackage.types.__list_of_harvest_job.serialize_json(
-                value["harvest_jobs"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListHarvestJobsResponse:
     out: ListHarvestJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("harvestJobs") is not None:

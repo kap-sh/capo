@@ -16,19 +16,6 @@ class DescribeNFSFileSharesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeNFSFileSharesOutput) -> dict:
-    out: dict = {}
-    if "nfs_file_share_info_list" in value:
-        import capo_storage_gateway.types.nfs_file_share_info_list
-
-        out["NFSFileShareInfoList"] = (
-            capo_storage_gateway.types.nfs_file_share_info_list.serialize_aws_json_1_1(
-                value["nfs_file_share_info_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeNFSFileSharesOutput:
     out: DescribeNFSFileSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NFSFileShareInfoList") is not None:

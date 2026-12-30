@@ -77,53 +77,6 @@ def serialize_aws_json_1_0(value: CreateServiceTemplateVersionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateServiceTemplateVersionInput:
-    out: CreateServiceTemplateVersionInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("majorVersion") is not None:
-        out["major_version"] = data["majorVersion"]
-    if data.get("source") is not None:
-        import capo_proton.types.template_version_source_input
-
-        out["source"] = (
-            capo_proton.types.template_version_source_input.deserialize_aws_json_1_0(
-                data["source"]
-            )
-        )
-    else:
-        out["source"] = {"$unknown": {"name": ""}}
-    if data.get("compatibleEnvironmentTemplates") is not None:
-        import capo_proton.types.compatible_environment_template_input_list
-
-        out["compatible_environment_templates"] = (
-            capo_proton.types.compatible_environment_template_input_list.deserialize_aws_json_1_0(
-                data["compatibleEnvironmentTemplates"]
-            )
-        )
-    else:
-        out["compatible_environment_templates"] = []
-    if data.get("tags") is not None:
-        import capo_proton.types.tag_list
-
-        out["tags"] = capo_proton.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    if data.get("supportedComponentSources") is not None:
-        import capo_proton.types.service_template_supported_component_source_input_list
-
-        out["supported_component_sources"] = (
-            capo_proton.types.service_template_supported_component_source_input_list.deserialize_aws_json_1_0(
-                data["supportedComponentSources"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateServiceTemplateVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

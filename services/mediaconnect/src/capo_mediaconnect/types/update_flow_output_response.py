@@ -16,17 +16,6 @@ class UpdateFlowOutputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowOutputResponse) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "output" in value:
-        import capo_mediaconnect.types.output
-
-        out["output"] = capo_mediaconnect.types.output.serialize_json(value["output"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateFlowOutputResponse:
     out: UpdateFlowOutputResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

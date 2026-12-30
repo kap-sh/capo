@@ -16,19 +16,6 @@ class DescribeGameSessionPlacementOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGameSessionPlacementOutput) -> dict:
-    out: dict = {}
-    if "game_session_placement" in value:
-        import capo_gamelift.types.game_session_placement
-
-        out["GameSessionPlacement"] = (
-            capo_gamelift.types.game_session_placement.serialize_aws_json_1_1(
-                value["game_session_placement"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionPlacementOutput:
     out: DescribeGameSessionPlacementOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionPlacement") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionPlacementOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeGameSessionPlacementOutput) -> dict:
-    out: dict = {}
-    if "game_session_placement" in value:
-        import capo_gamelift.types.game_session_placement
-
-        out["GameSessionPlacement"] = (
-            capo_gamelift.types.game_session_placement.serialize_cbor(
-                value["game_session_placement"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeGameSessionPlacementOutput:
     out: DescribeGameSessionPlacementOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionPlacement") is not None:

@@ -29,19 +29,6 @@ def serialize_json(value: SummaryOverrideConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SummaryOverrideConfigurationInput:
-    out: SummaryOverrideConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("consolidation") is not None:
-        import capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input
-
-        out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input.deserialize_json(
-                data["consolidation"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SummaryOverrideConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "consolidation" in value:

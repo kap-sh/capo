@@ -11,9 +11,5 @@ AlarmState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AlarmState:
     return cast(AlarmState, data)

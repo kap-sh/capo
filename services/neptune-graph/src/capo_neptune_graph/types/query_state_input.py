@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.neptunegraph#QueryStateInput``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 QueryStateInput: TypeAlias = Literal[
     "ALL",
@@ -13,7 +13,3 @@ QueryStateInput: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: QueryStateInput) -> str:
     return value
-
-
-def deserialize_json(data: str) -> QueryStateInput:
-    return cast(QueryStateInput, data)

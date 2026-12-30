@@ -34,20 +34,3 @@ def serialize_aws_json_1_1(value: DescribeScalingPlanResourcesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeScalingPlanResourcesRequest:
-    out: DescribeScalingPlanResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ScalingPlanName") is not None:
-        out["scaling_plan_name"] = data["ScalingPlanName"]
-    else:
-        out["scaling_plan_name"] = ""
-    if data.get("ScalingPlanVersion") is not None:
-        out["scaling_plan_version"] = data["ScalingPlanVersion"]
-    else:
-        out["scaling_plan_version"] = 0
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

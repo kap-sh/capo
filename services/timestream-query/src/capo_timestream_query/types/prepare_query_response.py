@@ -22,26 +22,6 @@ class PrepareQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrepareQueryResponse) -> dict:
-    out: dict = {}
-    out["QueryString"] = value["query_string"]
-    import capo_timestream_query.types.select_column_list
-
-    out["Columns"] = (
-        capo_timestream_query.types.select_column_list.serialize_aws_json_1_0(
-            value["columns"]
-        )
-    )
-    import capo_timestream_query.types.parameter_mapping_list
-
-    out["Parameters"] = (
-        capo_timestream_query.types.parameter_mapping_list.serialize_aws_json_1_0(
-            value["parameters"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PrepareQueryResponse:
     out: PrepareQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryString") is not None:

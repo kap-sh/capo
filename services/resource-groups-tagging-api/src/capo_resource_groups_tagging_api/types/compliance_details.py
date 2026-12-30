@@ -29,37 +29,6 @@ class ComplianceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceDetails) -> dict:
-    out: dict = {}
-    if "noncompliant_keys" in value:
-        import capo_resource_groups_tagging_api.types.tag_key_list
-
-        out["NoncompliantKeys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.serialize_aws_json_1_1(
-                value["noncompliant_keys"]
-            )
-        )
-    if "keys_with_noncompliant_values" in value:
-        import capo_resource_groups_tagging_api.types.tag_key_list
-
-        out["KeysWithNoncompliantValues"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.serialize_aws_json_1_1(
-                value["keys_with_noncompliant_values"]
-            )
-        )
-    if "missing_tag_keys" in value:
-        import capo_resource_groups_tagging_api.types.tag_key_list
-
-        out["MissingTagKeys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.serialize_aws_json_1_1(
-                value["missing_tag_keys"]
-            )
-        )
-    if "compliance_status" in value:
-        out["ComplianceStatus"] = value["compliance_status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComplianceDetails:
     out: ComplianceDetails = {}  # type: ignore[typeddict-item]
     if data.get("NoncompliantKeys") is not None:
@@ -92,37 +61,6 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ComplianceDetails) -> dict:
-    out: dict = {}
-    if "noncompliant_keys" in value:
-        import capo_resource_groups_tagging_api.types.tag_key_list
-
-        out["NoncompliantKeys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.serialize_cbor(
-                value["noncompliant_keys"]
-            )
-        )
-    if "keys_with_noncompliant_values" in value:
-        import capo_resource_groups_tagging_api.types.tag_key_list
-
-        out["KeysWithNoncompliantValues"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.serialize_cbor(
-                value["keys_with_noncompliant_values"]
-            )
-        )
-    if "missing_tag_keys" in value:
-        import capo_resource_groups_tagging_api.types.tag_key_list
-
-        out["MissingTagKeys"] = (
-            capo_resource_groups_tagging_api.types.tag_key_list.serialize_cbor(
-                value["missing_tag_keys"]
-            )
-        )
-    if "compliance_status" in value:
-        out["ComplianceStatus"] = value["compliance_status"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ComplianceDetails:
     out: ComplianceDetails = {}  # type: ignore[typeddict-item]
     if data.get("NoncompliantKeys") is not None:

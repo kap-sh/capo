@@ -20,25 +20,6 @@ class DashboardError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardError) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_quicksight.types.dashboard_error_type
-
-        out["Type"] = capo_quicksight.types.dashboard_error_type.serialize_json(
-            value["type"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "violated_entities" in value:
-        import capo_quicksight.types.entity_list
-
-        out["ViolatedEntities"] = capo_quicksight.types.entity_list.serialize_json(
-            value["violated_entities"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DashboardError:
     out: DashboardError = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

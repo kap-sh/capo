@@ -56,34 +56,3 @@ def serialize_aws_json_1_0(value: ListAccessGroupsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListAccessGroupsInput:
-    out: ListAccessGroupsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Name") is not None:
-        import capo_coda.types.string_filter_list
-
-        out["name"] = capo_coda.types.string_filter_list.deserialize_aws_json_1_0(
-            data["Name"]
-        )
-    if data.get("CapabilityGrantArn") is not None:
-        import capo_coda.types.string_filter_list
-
-        out["capability_grant_arn"] = (
-            capo_coda.types.string_filter_list.deserialize_aws_json_1_0(
-                data["CapabilityGrantArn"]
-            )
-        )
-    if data.get("LinkedAccountArn") is not None:
-        import capo_coda.types.string_filter_list
-
-        out["linked_account_arn"] = (
-            capo_coda.types.string_filter_list.deserialize_aws_json_1_0(
-                data["LinkedAccountArn"]
-            )
-        )
-    return out

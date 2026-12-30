@@ -65,68 +65,6 @@ class GetWhatsAppFlowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWhatsAppFlowOutput) -> dict:
-    out: dict = {}
-    out["flowId"] = value["flow_id"]
-    out["flowName"] = value["flow_name"]
-    out["flowStatus"] = value["flow_status"]
-    if "categories" in value:
-        import capo_socialmessaging.types.meta_flow_category_list
-
-        out["categories"] = (
-            capo_socialmessaging.types.meta_flow_category_list.serialize_json(
-                value["categories"]
-            )
-        )
-    if "validation_errors" in value:
-        import capo_socialmessaging.types.validation_error_list
-
-        out["validationErrors"] = (
-            capo_socialmessaging.types.validation_error_list.serialize_json(
-                value["validation_errors"]
-            )
-        )
-    if "json_version" in value:
-        out["jsonVersion"] = value["json_version"]
-    if "data_api_version" in value:
-        out["dataApiVersion"] = value["data_api_version"]
-    if "endpoint_uri" in value:
-        out["endpointUri"] = value["endpoint_uri"]
-    if "preview" in value:
-        import capo_socialmessaging.types.meta_flow_preview_info
-
-        out["preview"] = (
-            capo_socialmessaging.types.meta_flow_preview_info.serialize_json(
-                value["preview"]
-            )
-        )
-    if "whats_app_business_account" in value:
-        import capo_socialmessaging.types.meta_flow_whats_app_business_account_info
-
-        out["whatsAppBusinessAccount"] = (
-            capo_socialmessaging.types.meta_flow_whats_app_business_account_info.serialize_json(
-                value["whats_app_business_account"]
-            )
-        )
-    if "application" in value:
-        import capo_socialmessaging.types.meta_flow_application_info
-
-        out["application"] = (
-            capo_socialmessaging.types.meta_flow_application_info.serialize_json(
-                value["application"]
-            )
-        )
-    if "health_status" in value:
-        import capo_socialmessaging.types.meta_flow_health_status
-
-        out["healthStatus"] = (
-            capo_socialmessaging.types.meta_flow_health_status.serialize_json(
-                value["health_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
     out: GetWhatsAppFlowOutput = {}  # type: ignore[typeddict-item]
     if data.get("flowId") is not None:

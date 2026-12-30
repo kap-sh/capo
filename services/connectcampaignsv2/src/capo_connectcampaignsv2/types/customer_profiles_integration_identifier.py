@@ -17,12 +17,3 @@ def serialize_json(value: CustomerProfilesIntegrationIdentifier) -> dict:
     out: dict = {}
     out["domainArn"] = value["domain_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> CustomerProfilesIntegrationIdentifier:
-    out: CustomerProfilesIntegrationIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("domainArn") is not None:
-        out["domain_arn"] = data["domainArn"]
-    else:
-        out["domain_arn"] = ""
-    return out

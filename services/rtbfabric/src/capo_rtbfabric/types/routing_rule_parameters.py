@@ -17,17 +17,6 @@ class RoutingRuleParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingRuleParameters) -> dict:
-    out: dict = {}
-    out["priority"] = value["priority"]
-    import capo_rtbfabric.types.rule_condition
-
-    out["conditions"] = capo_rtbfabric.types.rule_condition.serialize_json(
-        value["conditions"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RoutingRuleParameters:
     out: RoutingRuleParameters = {}  # type: ignore[typeddict-item]
     if data.get("priority") is not None:

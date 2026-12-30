@@ -46,20 +46,3 @@ def serialize_json(value: RawMetricData) -> dict:
             else value["value"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RawMetricData:
-    out: RawMetricData = {}  # type: ignore[typeddict-item]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Timestamp") is not None:
-        import capo_sagemaker_metrics.types.timestamp
-
-        out["timestamp"] = capo_sagemaker_metrics.types.timestamp.deserialize_json(
-            data["Timestamp"]
-        )
-    if data.get("Step") is not None:
-        out["step"] = data["Step"]
-    if data.get("Value") is not None:
-        out["value"] = float(data["Value"])
-    return out

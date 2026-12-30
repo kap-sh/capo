@@ -59,60 +59,6 @@ class ContainerImageAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerImageAggregationResponse) -> dict:
-    out: dict = {}
-    out["resourceId"] = value["resource_id"]
-    if "cloud_provider" in value:
-        out["cloudProvider"] = value["cloud_provider"]
-    if "cloud_account_id" in value:
-        out["cloudAccountId"] = value["cloud_account_id"]
-    if "cloud_partition" in value:
-        out["cloudPartition"] = value["cloud_partition"]
-    if "cloud_region" in value:
-        out["cloudRegion"] = value["cloud_region"]
-    if "cloud_org_id" in value:
-        out["cloudOrgId"] = value["cloud_org_id"]
-    if "image_digest" in value:
-        out["imageDigest"] = value["image_digest"]
-    if "repository" in value:
-        out["repository"] = value["repository"]
-    if "registry" in value:
-        out["registry"] = value["registry"]
-    if "architecture" in value:
-        out["architecture"] = value["architecture"]
-    if "image_tags" in value:
-        import capo_inspector2.types.string_list
-
-        out["imageTags"] = capo_inspector2.types.string_list.serialize_json(
-            value["image_tags"]
-        )
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    if "last_in_use_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["lastInUseAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["last_in_use_at"]
-        )
-    if "in_use_count" in value:
-        out["inUseCount"] = value["in_use_count"]
-    if "exploit_available_active_findings_count" in value:
-        out["exploitAvailableActiveFindingsCount"] = value[
-            "exploit_available_active_findings_count"
-        ]
-    if "fix_available_active_findings_count" in value:
-        out["fixAvailableActiveFindingsCount"] = value[
-            "fix_available_active_findings_count"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerImageAggregationResponse:
     out: ContainerImageAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

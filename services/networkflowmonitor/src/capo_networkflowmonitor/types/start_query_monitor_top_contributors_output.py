@@ -9,12 +9,6 @@ class StartQueryMonitorTopContributorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryMonitorTopContributorsOutput) -> dict:
-    out: dict = {}
-    out["queryId"] = value["query_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartQueryMonitorTopContributorsOutput:
     out: StartQueryMonitorTopContributorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("queryId") is not None:

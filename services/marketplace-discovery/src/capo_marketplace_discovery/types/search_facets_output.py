@@ -22,21 +22,6 @@ class SearchFacetsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFacetsOutput) -> dict:
-    out: dict = {}
-    out["totalResults"] = value["total_results"]
-    import capo_marketplace_discovery.types.type_to_facet_map
-
-    out["listingFacets"] = (
-        capo_marketplace_discovery.types.type_to_facet_map.serialize_json(
-            value["listing_facets"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchFacetsOutput:
     out: SearchFacetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("totalResults") is not None:

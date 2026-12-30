@@ -25,21 +25,6 @@ class CreateFHIRDatastoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateFHIRDatastoreResponse) -> dict:
-    out: dict = {}
-    out["DatastoreId"] = value["datastore_id"]
-    out["DatastoreArn"] = value["datastore_arn"]
-    import capo_healthlake.types.datastore_status
-
-    out["DatastoreStatus"] = (
-        capo_healthlake.types.datastore_status.serialize_aws_json_1_0(
-            value["datastore_status"]
-        )
-    )
-    out["DatastoreEndpoint"] = value["datastore_endpoint"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateFHIRDatastoreResponse:
     out: CreateFHIRDatastoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatastoreId") is not None:

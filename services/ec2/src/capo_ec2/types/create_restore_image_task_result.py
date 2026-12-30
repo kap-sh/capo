@@ -16,14 +16,6 @@ class CreateRestoreImageTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateRestoreImageTaskResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "image_id" in value:
-        pairs.append((f"{key_prefix}ImageId", str(value["image_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> CreateRestoreImageTaskResult:
     out: CreateRestoreImageTaskResult = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("imageId")

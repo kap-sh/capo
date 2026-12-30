@@ -37,43 +37,6 @@ class PredefinedAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredefinedAttribute) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "values" in value:
-        import capo_connect.types.predefined_attribute_values
-
-        out["Values"] = capo_connect.types.predefined_attribute_values.serialize_json(
-            value["values"]
-        )
-    if "purposes" in value:
-        import capo_connect.types.predefined_attribute_purpose_name_list
-
-        out["Purposes"] = (
-            capo_connect.types.predefined_attribute_purpose_name_list.serialize_json(
-                value["purposes"]
-            )
-        )
-    if "attribute_configuration" in value:
-        import capo_connect.types.predefined_attribute_configuration
-
-        out["AttributeConfiguration"] = (
-            capo_connect.types.predefined_attribute_configuration.serialize_json(
-                value["attribute_configuration"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> PredefinedAttribute:
     out: PredefinedAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

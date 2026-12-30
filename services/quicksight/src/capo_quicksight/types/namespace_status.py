@@ -12,9 +12,5 @@ NamespaceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamespaceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NamespaceStatus:
     return cast(NamespaceStatus, data)

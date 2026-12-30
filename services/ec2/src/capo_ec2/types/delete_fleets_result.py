@@ -23,28 +23,6 @@ class DeleteFleetsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteFleetsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "successful_fleet_deletions" in value:
-        import capo_ec2.types.delete_fleet_success_set
-
-        capo_ec2.types.delete_fleet_success_set.serialize_ec2_query(
-            value["successful_fleet_deletions"],
-            pairs,
-            f"{key_prefix}SuccessfulFleetDeletionSet",
-        )
-    if "unsuccessful_fleet_deletions" in value:
-        import capo_ec2.types.delete_fleet_error_set
-
-        capo_ec2.types.delete_fleet_error_set.serialize_ec2_query(
-            value["unsuccessful_fleet_deletions"],
-            pairs,
-            f"{key_prefix}UnsuccessfulFleetDeletionSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteFleetsResult:
     out: DeleteFleetsResult = {}  # type: ignore[typeddict-item]
     child_successful_fleet_deletions = el.find("successfulFleetDeletionSet")

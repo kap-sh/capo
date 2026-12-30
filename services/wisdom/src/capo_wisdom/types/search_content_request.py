@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_wisdom.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wisdom.types.max_results
     import capo_wisdom.types.next_token
@@ -32,25 +30,4 @@ def serialize_json(value: SearchContentRequest) -> dict:
     out["searchExpression"] = capo_wisdom.types.search_expression.serialize_json(
         value["search_expression"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> SearchContentRequest:
-    out: SearchContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("searchExpression") is not None:
-        import capo_wisdom.types.search_expression
-
-        out["search_expression"] = capo_wisdom.types.search_expression.deserialize_json(
-            data["searchExpression"]
-        )
-    else:
-        raise DeserializationError("SearchContentRequest.search_expression required")
     return out

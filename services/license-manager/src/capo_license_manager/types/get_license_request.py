@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetLicenseRequest) -> dict:
     if "version" in value:
         out["Version"] = value["version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetLicenseRequest:
-    out: GetLicenseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseArn") is not None:
-        out["license_arn"] = data["LicenseArn"]
-    else:
-        out["license_arn"] = ""
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    return out

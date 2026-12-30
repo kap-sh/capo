@@ -14,17 +14,6 @@ class DescribeTestCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTestCaseResponse) -> dict:
-    out: dict = {}
-    if "test_case" in value:
-        import capo_connect.types.test_case
-
-        out["TestCase"] = capo_connect.types.test_case.serialize_json(
-            value["test_case"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTestCaseResponse:
     out: DescribeTestCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("TestCase") is not None:

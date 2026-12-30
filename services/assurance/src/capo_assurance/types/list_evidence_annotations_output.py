@@ -17,18 +17,6 @@ class ListEvidenceAnnotationsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEvidenceAnnotationsOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.annotation_list
-
-    out["annotations"] = capo_assurance.types.annotation_list.serialize_cbor(
-        value["annotations"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListEvidenceAnnotationsOutput:
     out: ListEvidenceAnnotationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("annotations") is not None:

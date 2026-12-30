@@ -22,31 +22,6 @@ class LastDeploymentInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LastDeploymentInfo) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "status" in value:
-        import capo_codedeploy.types.deployment_status
-
-        out["status"] = capo_codedeploy.types.deployment_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "end_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["endTime"] = capo_codedeploy.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "create_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["createTime"] = capo_codedeploy.types.timestamp.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LastDeploymentInfo:
     out: LastDeploymentInfo = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
@@ -75,31 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> LastDeploymentInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LastDeploymentInfo) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "status" in value:
-        import capo_codedeploy.types.deployment_status
-
-        out["status"] = capo_codedeploy.types.deployment_status.serialize_cbor(
-            value["status"]
-        )
-    if "end_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["endTime"] = capo_codedeploy.types.timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    if "create_time" in value:
-        import capo_codedeploy.types.timestamp
-
-        out["createTime"] = capo_codedeploy.types.timestamp.serialize_cbor(
-            value["create_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LastDeploymentInfo:
     out: LastDeploymentInfo = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

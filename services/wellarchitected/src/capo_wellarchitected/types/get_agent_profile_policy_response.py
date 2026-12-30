@@ -17,13 +17,6 @@ class GetAgentProfilePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentProfilePolicyResponse) -> dict:
-    out: dict = {}
-    out["profileArn"] = value["profile_arn"]
-    out["policy"] = value["policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAgentProfilePolicyResponse:
     out: GetAgentProfilePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileArn") is not None:

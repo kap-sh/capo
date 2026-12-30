@@ -36,29 +36,6 @@ def serialize_json(value: PutEventsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutEventsRequest:
-    out: PutEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trackingId") is not None:
-        out["tracking_id"] = data["trackingId"]
-    else:
-        out["tracking_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("eventList") is not None:
-        import capo_personalize_events.types.event_list
-
-        out["event_list"] = capo_personalize_events.types.event_list.deserialize_json(
-            data["eventList"]
-        )
-    else:
-        out["event_list"] = []
-    return out
-
-
 def redact_sensitive(value: PutEventsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_id" in value:

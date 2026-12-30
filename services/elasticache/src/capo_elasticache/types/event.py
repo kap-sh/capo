@@ -24,26 +24,6 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Event, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source_identifier" in value:
-        pairs.append((f"{key_prefix}SourceIdentifier", str(value["source_identifier"])))
-    if "source_type" in value:
-        import capo_elasticache.types.source_type
-
-        capo_elasticache.types.source_type.serialize_query(
-            value["source_type"], pairs, f"{key_prefix}SourceType"
-        )
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-    if "date" in value:
-        import capo_elasticache.types.t_stamp
-
-        capo_elasticache.types.t_stamp.serialize_query(
-            value["date"], pairs, f"{key_prefix}Date"
-        )
-
-
 def deserialize_query(el: Element) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     child_source_identifier = el.find("SourceIdentifier")

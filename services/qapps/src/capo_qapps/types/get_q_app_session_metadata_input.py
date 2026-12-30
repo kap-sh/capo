@@ -20,12 +20,3 @@ class GetQAppSessionMetadataInput(TypedDict, closed=True):
 def serialize_json(value: GetQAppSessionMetadataInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetQAppSessionMetadataInput:
-    out: GetQAppSessionMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    return out

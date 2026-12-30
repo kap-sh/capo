@@ -14,15 +14,6 @@ class GetGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGroupResult) -> dict:
-    out: dict = {}
-    if "group" in value:
-        import capo_xray.types.group
-
-        out["Group"] = capo_xray.types.group.serialize_json(value["group"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetGroupResult:
     out: GetGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:

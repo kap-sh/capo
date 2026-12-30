@@ -23,19 +23,6 @@ class ESInstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ESInstanceDetails) -> dict:
-    out: dict = {}
-    if "instance_class" in value:
-        out["InstanceClass"] = value["instance_class"]
-    if "instance_size" in value:
-        out["InstanceSize"] = value["instance_size"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    out["CurrentGeneration"] = value.get("current_generation", False)
-    out["SizeFlexEligible"] = value.get("size_flex_eligible", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ESInstanceDetails:
     out: ESInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstanceClass") is not None:

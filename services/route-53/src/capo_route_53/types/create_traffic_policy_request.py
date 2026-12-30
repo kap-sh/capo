@@ -30,21 +30,3 @@ def serialize_xml(value: CreateTrafficPolicyRequest, parent: Element, tag: str) 
     SubElement(el, "Document").text = str(value["document"])
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])
-
-
-def deserialize_xml(el: Element) -> CreateTrafficPolicyRequest:
-    out: CreateTrafficPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_document = el.find("Document")
-    if child_document is not None:
-        out["document"] = str(child_document.text or "")
-    else:
-        out["document"] = ""
-    child_comment = el.find("Comment")
-    if child_comment is not None:
-        out["comment"] = str(child_comment.text or "")
-    return out

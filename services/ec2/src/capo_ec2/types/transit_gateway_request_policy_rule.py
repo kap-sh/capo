@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.string
     import capo_ec2.types.transit_gateway_request_policy_rule_meta_data
@@ -53,32 +51,3 @@ def serialize_ec2_query(
         capo_ec2.types.transit_gateway_request_policy_rule_meta_data.serialize_ec2_query(
             value["meta_data"], pairs, f"{key_prefix}MetaData"
         )
-
-
-def deserialize_ec2_query(el: Element) -> TransitGatewayRequestPolicyRule:
-    out: TransitGatewayRequestPolicyRule = {}  # type: ignore[typeddict-item]
-    child_source_cidr_block = el.find("SourceCidrBlock")
-    if child_source_cidr_block is not None:
-        out["source_cidr_block"] = str(child_source_cidr_block.text or "")
-    child_source_port_range = el.find("SourcePortRange")
-    if child_source_port_range is not None:
-        out["source_port_range"] = str(child_source_port_range.text or "")
-    child_destination_cidr_block = el.find("DestinationCidrBlock")
-    if child_destination_cidr_block is not None:
-        out["destination_cidr_block"] = str(child_destination_cidr_block.text or "")
-    child_destination_port_range = el.find("DestinationPortRange")
-    if child_destination_port_range is not None:
-        out["destination_port_range"] = str(child_destination_port_range.text or "")
-    child_protocol = el.find("Protocol")
-    if child_protocol is not None:
-        out["protocol"] = str(child_protocol.text or "")
-    child_meta_data = el.find("MetaData")
-    if child_meta_data is not None:
-        import capo_ec2.types.transit_gateway_request_policy_rule_meta_data
-
-        out["meta_data"] = (
-            capo_ec2.types.transit_gateway_request_policy_rule_meta_data.deserialize_ec2_query(
-                child_meta_data
-            )
-        )
-    return out

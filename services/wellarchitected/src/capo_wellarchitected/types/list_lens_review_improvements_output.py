@@ -28,29 +28,6 @@ class ListLensReviewImprovementsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLensReviewImprovementsOutput) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "milestone_number" in value:
-        out["MilestoneNumber"] = value["milestone_number"]
-    if "lens_alias" in value:
-        out["LensAlias"] = value["lens_alias"]
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "improvement_summaries" in value:
-        import capo_wellarchitected.types.improvement_summaries
-
-        out["ImprovementSummaries"] = (
-            capo_wellarchitected.types.improvement_summaries.serialize_json(
-                value["improvement_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLensReviewImprovementsOutput:
     out: ListLensReviewImprovementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

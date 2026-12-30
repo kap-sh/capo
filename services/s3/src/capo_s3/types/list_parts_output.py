@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.abort_date
@@ -67,58 +67,6 @@ class ListPartsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListPartsOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "bucket" in value:
-        SubElement(el, "Bucket").text = str(value["bucket"])
-    if "key" in value:
-        SubElement(el, "Key").text = str(value["key"])
-    if "upload_id" in value:
-        SubElement(el, "UploadId").text = str(value["upload_id"])
-    if "part_number_marker" in value:
-        SubElement(el, "PartNumberMarker").text = str(value["part_number_marker"])
-    if "next_part_number_marker" in value:
-        SubElement(el, "NextPartNumberMarker").text = str(
-            value["next_part_number_marker"]
-        )
-    if "max_parts" in value:
-        SubElement(el, "MaxParts").text = str(value["max_parts"])
-    if "is_truncated" in value:
-        SubElement(el, "IsTruncated").text = (
-            "true" if value["is_truncated"] else "false"
-        )
-    if "parts" in value:
-        import capo_s3.types.parts
-
-        capo_s3.types.parts.serialize_xml_flat(value["parts"], el, "Part")
-    if "initiator" in value:
-        import capo_s3.types.initiator
-
-        capo_s3.types.initiator.serialize_xml(value["initiator"], el, "Initiator")
-    if "owner" in value:
-        import capo_s3.types.owner
-
-        capo_s3.types.owner.serialize_xml(value["owner"], el, "Owner")
-    if "storage_class" in value:
-        import capo_s3.types.storage_class
-
-        capo_s3.types.storage_class.serialize_xml(
-            value["storage_class"], el, "StorageClass"
-        )
-    if "checksum_algorithm" in value:
-        import capo_s3.types.checksum_algorithm
-
-        capo_s3.types.checksum_algorithm.serialize_xml(
-            value["checksum_algorithm"], el, "ChecksumAlgorithm"
-        )
-    if "checksum_type" in value:
-        import capo_s3.types.checksum_type
-
-        capo_s3.types.checksum_type.serialize_xml(
-            value["checksum_type"], el, "ChecksumType"
-        )
-
-
 def deserialize_xml(el: Element) -> ListPartsOutput:
     out: ListPartsOutput = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")

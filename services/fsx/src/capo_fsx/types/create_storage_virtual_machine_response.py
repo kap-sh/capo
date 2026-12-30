@@ -16,19 +16,6 @@ class CreateStorageVirtualMachineResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStorageVirtualMachineResponse) -> dict:
-    out: dict = {}
-    if "storage_virtual_machine" in value:
-        import capo_fsx.types.storage_virtual_machine
-
-        out["StorageVirtualMachine"] = (
-            capo_fsx.types.storage_virtual_machine.serialize_aws_json_1_1(
-                value["storage_virtual_machine"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateStorageVirtualMachineResponse:
     out: CreateStorageVirtualMachineResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageVirtualMachine") is not None:

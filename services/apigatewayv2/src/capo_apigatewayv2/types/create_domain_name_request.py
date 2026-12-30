@@ -63,36 +63,3 @@ def serialize_json(value: CreateDomainNameRequest) -> dict:
 
         out["tags"] = capo_apigatewayv2.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDomainNameRequest:
-    out: CreateDomainNameRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    if data.get("domainNameConfigurations") is not None:
-        import capo_apigatewayv2.types.domain_name_configurations
-
-        out["domain_name_configurations"] = (
-            capo_apigatewayv2.types.domain_name_configurations.deserialize_json(
-                data["domainNameConfigurations"]
-            )
-        )
-    if data.get("mutualTlsAuthentication") is not None:
-        import capo_apigatewayv2.types.mutual_tls_authentication_input
-
-        out["mutual_tls_authentication"] = (
-            capo_apigatewayv2.types.mutual_tls_authentication_input.deserialize_json(
-                data["mutualTlsAuthentication"]
-            )
-        )
-    if data.get("routingMode") is not None:
-        import capo_apigatewayv2.types.routing_mode
-
-        out["routing_mode"] = capo_apigatewayv2.types.routing_mode.deserialize_json(
-            data["routingMode"]
-        )
-    if data.get("tags") is not None:
-        import capo_apigatewayv2.types.tags
-
-        out["tags"] = capo_apigatewayv2.types.tags.deserialize_json(data["tags"])
-    return out

@@ -14,12 +14,6 @@ class CreateEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEnvironmentOutput) -> dict:
-    out: dict = {}
-    out["environmentArn"] = value["environment_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateEnvironmentOutput:
     out: CreateEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentArn") is not None:

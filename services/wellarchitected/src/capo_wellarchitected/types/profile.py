@@ -48,47 +48,6 @@ class Profile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Profile) -> dict:
-    out: dict = {}
-    if "profile_arn" in value:
-        out["ProfileArn"] = value["profile_arn"]
-    if "profile_version" in value:
-        out["ProfileVersion"] = value["profile_version"]
-    if "profile_name" in value:
-        out["ProfileName"] = value["profile_name"]
-    if "profile_description" in value:
-        out["ProfileDescription"] = value["profile_description"]
-    if "profile_questions" in value:
-        import capo_wellarchitected.types.profile_questions
-
-        out["ProfileQuestions"] = (
-            capo_wellarchitected.types.profile_questions.serialize_json(
-                value["profile_questions"]
-            )
-        )
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "created_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "share_invitation_id" in value:
-        out["ShareInvitationId"] = value["share_invitation_id"]
-    if "tags" in value:
-        import capo_wellarchitected.types.tag_map
-
-        out["Tags"] = capo_wellarchitected.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Profile:
     out: Profile = {}  # type: ignore[typeddict-item]
     if data.get("ProfileArn") is not None:

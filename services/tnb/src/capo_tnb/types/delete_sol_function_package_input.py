@@ -17,12 +17,3 @@ class DeleteSolFunctionPackageInput(TypedDict, closed=True):
 def serialize_json(value: DeleteSolFunctionPackageInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSolFunctionPackageInput:
-    out: DeleteSolFunctionPackageInput = {}  # type: ignore[typeddict-item]
-    if data.get("vnfPkgId") is not None:
-        out["vnf_pkg_id"] = data["vnfPkgId"]
-    else:
-        out["vnf_pkg_id"] = ""
-    return out

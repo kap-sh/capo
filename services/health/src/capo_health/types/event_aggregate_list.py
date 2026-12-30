@@ -9,15 +9,6 @@ EventAggregateList: TypeAlias = list["capo_health.types.event_aggregate.EventAgg
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventAggregateList) -> list:
-    import capo_health.types.event_aggregate
-
-    out: list = []
-    for item in value:
-        out.append(capo_health.types.event_aggregate.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EventAggregateList:
     import capo_health.types.event_aggregate
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> EventAggregateList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventAggregateList) -> list:
-    import capo_health.types.event_aggregate
-
-    out: list = []
-    for item in value:
-        out.append(capo_health.types.event_aggregate.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> EventAggregateList:
     import capo_health.types.event_aggregate
 

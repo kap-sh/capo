@@ -4,9 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudsearch._protocol.xml import Element
-from capo_cloudsearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cloudsearch.types.domain_endpoint_options
     import capo_cloudsearch.types.domain_name
@@ -32,26 +29,3 @@ def serialize_query(
     capo_cloudsearch.types.domain_endpoint_options.serialize_query(
         value["domain_endpoint_options"], pairs, f"{key_prefix}DomainEndpointOptions"
     )
-
-
-def deserialize_query(el: Element) -> UpdateDomainEndpointOptionsRequest:
-    out: UpdateDomainEndpointOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_domain_name = el.find("DomainName")
-    if child_domain_name is not None:
-        out["domain_name"] = str(child_domain_name.text or "")
-    else:
-        out["domain_name"] = ""
-    child_domain_endpoint_options = el.find("DomainEndpointOptions")
-    if child_domain_endpoint_options is not None:
-        import capo_cloudsearch.types.domain_endpoint_options
-
-        out["domain_endpoint_options"] = (
-            capo_cloudsearch.types.domain_endpoint_options.deserialize_query(
-                child_domain_endpoint_options
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateDomainEndpointOptionsRequest.domain_endpoint_options required"
-        )
-    return out

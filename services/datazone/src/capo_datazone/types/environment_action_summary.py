@@ -27,22 +27,6 @@ class EnvironmentActionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentActionSummary) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["environmentId"] = value["environment_id"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_datazone.types.action_parameters
-
-    out["parameters"] = capo_datazone.types.action_parameters.serialize_json(
-        value["parameters"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnvironmentActionSummary:
     out: EnvironmentActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

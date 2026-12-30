@@ -37,49 +37,6 @@ class GetHlsManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHlsManifestConfiguration) -> dict:
-    out: dict = {}
-    out["ManifestName"] = value["manifest_name"]
-    out["Url"] = value["url"]
-    if "child_manifest_name" in value:
-        out["ChildManifestName"] = value["child_manifest_name"]
-    if "manifest_window_seconds" in value:
-        out["ManifestWindowSeconds"] = value["manifest_window_seconds"]
-    if "program_date_time_interval_seconds" in value:
-        out["ProgramDateTimeIntervalSeconds"] = value[
-            "program_date_time_interval_seconds"
-        ]
-    if "scte_hls" in value:
-        import capo_mediapackagev2.types.scte_hls
-
-        out["ScteHls"] = capo_mediapackagev2.types.scte_hls.serialize_json(
-            value["scte_hls"]
-        )
-    if "filter_configuration" in value:
-        import capo_mediapackagev2.types.filter_configuration
-
-        out["FilterConfiguration"] = (
-            capo_mediapackagev2.types.filter_configuration.serialize_json(
-                value["filter_configuration"]
-            )
-        )
-    if "start_tag" in value:
-        import capo_mediapackagev2.types.start_tag
-
-        out["StartTag"] = capo_mediapackagev2.types.start_tag.serialize_json(
-            value["start_tag"]
-        )
-    if "url_encode_child_manifest" in value:
-        out["UrlEncodeChildManifest"] = value["url_encode_child_manifest"]
-    if "uri_path_type" in value:
-        import capo_mediapackagev2.types.uri_path_type
-
-        out["UriPathType"] = capo_mediapackagev2.types.uri_path_type.serialize_json(
-            value["uri_path_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetHlsManifestConfiguration:
     out: GetHlsManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:

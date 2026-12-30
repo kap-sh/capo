@@ -18,19 +18,6 @@ class RegisteredGitLabServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredGitLabServiceDetails) -> dict:
-    out: dict = {}
-    out["targetUrl"] = value["target_url"]
-    import capo_devops_agent.types.git_lab_token_type
-
-    out["tokenType"] = capo_devops_agent.types.git_lab_token_type.serialize_json(
-        value["token_type"]
-    )
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredGitLabServiceDetails:
     out: RegisteredGitLabServiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("targetUrl") is not None:

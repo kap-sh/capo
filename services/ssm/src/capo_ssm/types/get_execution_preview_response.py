@@ -29,35 +29,6 @@ class GetExecutionPreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExecutionPreviewResponse) -> dict:
-    out: dict = {}
-    if "execution_preview_id" in value:
-        out["ExecutionPreviewId"] = value["execution_preview_id"]
-    if "ended_at" in value:
-        import capo_ssm.types.date_time
-
-        out["EndedAt"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["ended_at"]
-        )
-    if "status" in value:
-        import capo_ssm.types.execution_preview_status
-
-        out["Status"] = capo_ssm.types.execution_preview_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "execution_preview" in value:
-        import capo_ssm.types.execution_preview
-
-        out["ExecutionPreview"] = (
-            capo_ssm.types.execution_preview.serialize_aws_json_1_1(
-                value["execution_preview"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetExecutionPreviewResponse:
     out: GetExecutionPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionPreviewId") is not None:

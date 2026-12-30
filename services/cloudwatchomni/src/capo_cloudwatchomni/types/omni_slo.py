@@ -51,46 +51,6 @@ class OmniSlo(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OmniSlo) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["sloId"] = value["slo_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["accountId"] = value["account_id"]
-    out["spaceId"] = value["space_id"]
-    if "service_attributes" in value:
-        import capo_cloudwatchomni.types.slo_service_attributes
-
-        out["serviceAttributes"] = (
-            capo_cloudwatchomni.types.slo_service_attributes.serialize_cbor(
-                value["service_attributes"]
-            )
-        )
-    import capo_cloudwatchomni.types.sli
-
-    out["sli"] = capo_cloudwatchomni.types.sli.serialize_cbor(value["sli"])
-    import capo_cloudwatchomni.types.slo_objective
-
-    out["objective"] = capo_cloudwatchomni.types.slo_objective.serialize_cbor(
-        value["objective"]
-    )
-    out["revision"] = value["revision"]
-    if "state" in value:
-        import capo_cloudwatchomni.types.slo_state_info
-
-        out["state"] = capo_cloudwatchomni.types.slo_state_info.serialize_cbor(
-            value["state"]
-        )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    out["sloArn"] = value["slo_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> OmniSlo:
     out: OmniSlo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

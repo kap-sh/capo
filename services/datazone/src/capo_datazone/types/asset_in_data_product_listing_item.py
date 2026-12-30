@@ -13,17 +13,6 @@ class AssetInDataProductListingItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetInDataProductListingItem) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["entityId"] = value["entity_id"]
-    if "entity_revision" in value:
-        out["entityRevision"] = value["entity_revision"]
-    if "entity_type" in value:
-        out["entityType"] = value["entity_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetInDataProductListingItem:
     out: AssetInDataProductListingItem = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:

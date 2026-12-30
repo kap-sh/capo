@@ -30,33 +30,6 @@ class AttachedFilesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachedFilesConfiguration) -> dict:
-    out: dict = {}
-    out["InstanceId"] = value["instance_id"]
-    import capo_connect.types.attachment_scope
-
-    out["AttachmentScope"] = capo_connect.types.attachment_scope.serialize_json(
-        value["attachment_scope"]
-    )
-    if "maximum_size_limit_in_bytes" in value:
-        out["MaximumSizeLimitInBytes"] = value["maximum_size_limit_in_bytes"]
-    if "extension_configuration" in value:
-        import capo_connect.types.extension_configuration
-
-        out["ExtensionConfiguration"] = (
-            capo_connect.types.extension_configuration.serialize_json(
-                value["extension_configuration"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AttachedFilesConfiguration:
     out: AttachedFilesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:

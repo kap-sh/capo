@@ -11,19 +11,6 @@ BatchGetAssetPropertyValueSuccessEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAssetPropertyValueSuccessEntries) -> list:
-    import capo_iotsitewise.types.batch_get_asset_property_value_success_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iotsitewise.types.batch_get_asset_property_value_success_entry.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchGetAssetPropertyValueSuccessEntries:
     import capo_iotsitewise.types.batch_get_asset_property_value_success_entry
 

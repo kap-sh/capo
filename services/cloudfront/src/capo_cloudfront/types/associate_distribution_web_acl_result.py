@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.string
@@ -20,16 +20,6 @@ class AssociateDistributionWebACLResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: AssociateDistributionWebACLResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "id" in value:
-        SubElement(el, "Id").text = str(value["id"])
-    if "web_acl_arn" in value:
-        SubElement(el, "WebACLArn").text = str(value["web_acl_arn"])
-
-
 def deserialize_xml(el: Element) -> AssociateDistributionWebACLResult:
     out: AssociateDistributionWebACLResult = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

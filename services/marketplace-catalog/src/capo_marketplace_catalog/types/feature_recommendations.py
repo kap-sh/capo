@@ -14,18 +14,6 @@ class FeatureRecommendations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureRecommendations) -> dict:
-    out: dict = {}
-    import capo_marketplace_catalog.types.feature_recommendation_list
-
-    out["Recommendations"] = (
-        capo_marketplace_catalog.types.feature_recommendation_list.serialize_json(
-            value["recommendations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FeatureRecommendations:
     out: FeatureRecommendations = {}  # type: ignore[typeddict-item]
     if data.get("Recommendations") is not None:

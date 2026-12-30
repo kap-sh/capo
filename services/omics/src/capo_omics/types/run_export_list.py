@@ -11,7 +11,3 @@ RunExportList: TypeAlias = list["capo_omics.types.run_export.RunExport"]
 # --- restJson1 ser/de ---
 def serialize_json(value: RunExportList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> RunExportList:
-    return [item for item in data if item is not None]

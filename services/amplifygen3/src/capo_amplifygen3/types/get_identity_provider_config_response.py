@@ -35,37 +35,6 @@ class GetIdentityProviderConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdentityProviderConfigResponse) -> dict:
-    out: dict = {}
-    out["AppName"] = value["app_name"]
-    out["IdentityProviderName"] = value["identity_provider_name"]
-    import capo_amplifygen3.types.identity_provider_config
-
-    out["IdentityProviderConfig"] = (
-        capo_amplifygen3.types.identity_provider_config.serialize_json(
-            value["identity_provider_config"]
-        )
-    )
-    import capo_amplifygen3.types.identity_provider_status
-
-    out["Status"] = capo_amplifygen3.types.identity_provider_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIdentityProviderConfigResponse:
     out: GetIdentityProviderConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:

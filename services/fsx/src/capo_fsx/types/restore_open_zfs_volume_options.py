@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: RestoreOpenZFSVolumeOptions) -> list:
             capo_fsx.types.restore_open_zfs_volume_option.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> RestoreOpenZFSVolumeOptions:
-    import capo_fsx.types.restore_open_zfs_volume_option
-
-    out: RestoreOpenZFSVolumeOptions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_fsx.types.restore_open_zfs_volume_option.deserialize_aws_json_1_1(item)
-        )
-    return out

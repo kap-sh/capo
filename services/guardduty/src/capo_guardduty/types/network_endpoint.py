@@ -34,37 +34,6 @@ class NetworkEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkEndpoint) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "ip" in value:
-        out["ip"] = value["ip"]
-    if "domain" in value:
-        out["domain"] = value["domain"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "location" in value:
-        import capo_guardduty.types.network_geo_location
-
-        out["location"] = capo_guardduty.types.network_geo_location.serialize_json(
-            value["location"]
-        )
-    if "autonomous_system" in value:
-        import capo_guardduty.types.autonomous_system
-
-        out["autonomousSystem"] = capo_guardduty.types.autonomous_system.serialize_json(
-            value["autonomous_system"]
-        )
-    if "connection" in value:
-        import capo_guardduty.types.network_connection
-
-        out["connection"] = capo_guardduty.types.network_connection.serialize_json(
-            value["connection"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkEndpoint:
     out: NetworkEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

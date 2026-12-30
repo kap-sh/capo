@@ -22,18 +22,3 @@ class GetIdNamespaceAssociationInput(TypedDict, closed=True):
 def serialize_json(value: GetIdNamespaceAssociationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIdNamespaceAssociationInput:
-    out: GetIdNamespaceAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("idNamespaceAssociationIdentifier") is not None:
-        out["id_namespace_association_identifier"] = data[
-            "idNamespaceAssociationIdentifier"
-        ]
-    else:
-        out["id_namespace_association_identifier"] = ""
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    return out

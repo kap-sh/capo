@@ -21,16 +21,3 @@ def serialize_json(value: DetachPolicyRequest) -> dict:
     out: dict = {}
     out["target"] = value["target"]
     return out
-
-
-def deserialize_json(data: dict) -> DetachPolicyRequest:
-    out: DetachPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("target") is not None:
-        out["target"] = data["target"]
-    else:
-        out["target"] = ""
-    return out

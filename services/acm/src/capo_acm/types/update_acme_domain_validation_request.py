@@ -33,20 +33,3 @@ def serialize_aws_json_1_1(value: UpdateAcmeDomainValidationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAcmeDomainValidationRequest:
-    out: UpdateAcmeDomainValidationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcmeDomainValidationArn") is not None:
-        out["acme_domain_validation_arn"] = data["AcmeDomainValidationArn"]
-    else:
-        out["acme_domain_validation_arn"] = ""
-    if data.get("PrevalidationOptions") is not None:
-        import capo_acm.types.prevalidation_options
-
-        out["prevalidation_options"] = (
-            capo_acm.types.prevalidation_options.deserialize_aws_json_1_1(
-                data["PrevalidationOptions"]
-            )
-        )
-    return out

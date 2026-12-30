@@ -21,21 +21,6 @@ class DescribeMountTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeMountTargetsResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "mount_targets" in value:
-        import capo_efs.types.mount_target_descriptions
-
-        out["MountTargets"] = capo_efs.types.mount_target_descriptions.serialize_json(
-            value["mount_targets"]
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeMountTargetsResponse:
     out: DescribeMountTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

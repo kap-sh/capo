@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connectcampaignsv2.errors import DeserializationError, SerializationError
+from capo_connectcampaignsv2.errors import SerializationError
 from capo_connectcampaignsv2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -93,58 +93,6 @@ def serialize_json(value: ChannelSubtypeParameters) -> dict:
         }
     else:
         raise SerializationError("ChannelSubtypeParameters: no variant present")
-
-
-def deserialize_json(data: dict) -> ChannelSubtypeParameters:
-    if data.get("telephony") is not None:
-        import capo_connectcampaignsv2.types.telephony_channel_subtype_parameters
-
-        return {
-            "telephony": capo_connectcampaignsv2.types.telephony_channel_subtype_parameters.deserialize_json(
-                data["telephony"]
-            )
-        }
-    elif data.get("sms") is not None:
-        import capo_connectcampaignsv2.types.sms_channel_subtype_parameters
-
-        return {
-            "sms": capo_connectcampaignsv2.types.sms_channel_subtype_parameters.deserialize_json(
-                data["sms"]
-            )
-        }
-    elif data.get("email") is not None:
-        import capo_connectcampaignsv2.types.email_channel_subtype_parameters
-
-        return {
-            "email": capo_connectcampaignsv2.types.email_channel_subtype_parameters.deserialize_json(
-                data["email"]
-            )
-        }
-    elif data.get("whatsApp") is not None:
-        import capo_connectcampaignsv2.types.whats_app_channel_subtype_parameters
-
-        return {
-            "whatsApp": capo_connectcampaignsv2.types.whats_app_channel_subtype_parameters.deserialize_json(
-                data["whatsApp"]
-            )
-        }
-    elif data.get("task") is not None:
-        import capo_connectcampaignsv2.types.task_channel_subtype_parameters
-
-        return {
-            "task": capo_connectcampaignsv2.types.task_channel_subtype_parameters.deserialize_json(
-                data["task"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "ChannelSubtypeParameters: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: ChannelSubtypeParameters) -> dict[str, Any]:

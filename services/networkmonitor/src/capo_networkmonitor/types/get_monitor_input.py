@@ -17,12 +17,3 @@ class GetMonitorInput(TypedDict, closed=True):
 def serialize_json(value: GetMonitorInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMonitorInput:
-    out: GetMonitorInput = {}  # type: ignore[typeddict-item]
-    if data.get("monitorName") is not None:
-        out["monitor_name"] = data["monitorName"]
-    else:
-        out["monitor_name"] = ""
-    return out

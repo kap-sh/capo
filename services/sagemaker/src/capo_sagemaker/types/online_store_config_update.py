@@ -32,24 +32,3 @@ def serialize_aws_json_1_1(value: OnlineStoreConfigUpdate) -> dict:
             value["storage_type"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OnlineStoreConfigUpdate:
-    out: OnlineStoreConfigUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("TtlDuration") is not None:
-        import capo_sagemaker.types.ttl_duration
-
-        out["ttl_duration"] = (
-            capo_sagemaker.types.ttl_duration.deserialize_aws_json_1_1(
-                data["TtlDuration"]
-            )
-        )
-    if data.get("StorageType") is not None:
-        import capo_sagemaker.types.storage_type
-
-        out["storage_type"] = (
-            capo_sagemaker.types.storage_type.deserialize_aws_json_1_1(
-                data["StorageType"]
-            )
-        )
-    return out

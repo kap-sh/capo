@@ -29,33 +29,6 @@ class SearchRelatedItemsResponseItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchRelatedItemsResponseItem) -> dict:
-    out: dict = {}
-    out["relatedItemId"] = value["related_item_id"]
-    out["type"] = value["type"]
-    import capo_connectcases.types.association_time
-
-    out["associationTime"] = capo_connectcases.types.association_time.serialize_json(
-        value["association_time"]
-    )
-    import capo_connectcases.types.related_item_content
-
-    out["content"] = capo_connectcases.types.related_item_content.serialize_json(
-        value["content"]
-    )
-    if "tags" in value:
-        import capo_connectcases.types.tags
-
-        out["tags"] = capo_connectcases.types.tags.serialize_json(value["tags"])
-    if "performed_by" in value:
-        import capo_connectcases.types.user_union
-
-        out["performedBy"] = capo_connectcases.types.user_union.serialize_json(
-            value["performed_by"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchRelatedItemsResponseItem:
     out: SearchRelatedItemsResponseItem = {}  # type: ignore[typeddict-item]
     if data.get("relatedItemId") is not None:

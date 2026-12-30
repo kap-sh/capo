@@ -17,12 +17,3 @@ class GetManagedApiRequest(TypedDict, closed=True):
 def serialize_json(value: GetManagedApiRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetManagedApiRequest:
-    out: GetManagedApiRequest = {}  # type: ignore[typeddict-item]
-    if data.get("managedApiId") is not None:
-        out["managed_api_id"] = data["managedApiId"]
-    else:
-        out["managed_api_id"] = ""
-    return out

@@ -18,25 +18,6 @@ class FailoverRouterInputStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverRouterInputStreamDetails) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.failover_router_input_indexed_stream_details
-
-    out["sourceIndexZeroStreamDetails"] = (
-        capo_mediaconnect.types.failover_router_input_indexed_stream_details.serialize_json(
-            value["source_index_zero_stream_details"]
-        )
-    )
-    import capo_mediaconnect.types.failover_router_input_indexed_stream_details
-
-    out["sourceIndexOneStreamDetails"] = (
-        capo_mediaconnect.types.failover_router_input_indexed_stream_details.serialize_json(
-            value["source_index_one_stream_details"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FailoverRouterInputStreamDetails:
     out: FailoverRouterInputStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceIndexZeroStreamDetails") is not None:

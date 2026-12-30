@@ -24,18 +24,3 @@ def serialize_aws_json_1_0(value: DisableDefaultKeyReplicationRegionsInput) -> d
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DisableDefaultKeyReplicationRegionsInput:
-    out: DisableDefaultKeyReplicationRegionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationRegions") is not None:
-        import capo_payment_cryptography.types.regions
-
-        out["replication_regions"] = (
-            capo_payment_cryptography.types.regions.deserialize_aws_json_1_0(
-                data["ReplicationRegions"]
-            )
-        )
-    else:
-        out["replication_regions"] = []
-    return out

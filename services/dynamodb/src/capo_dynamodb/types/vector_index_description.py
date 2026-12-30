@@ -49,57 +49,6 @@ class VectorIndexDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VectorIndexDescription) -> dict:
-    out: dict = {}
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "search_schema" in value:
-        import capo_dynamodb.types.search_schema
-
-        out["SearchSchema"] = capo_dynamodb.types.search_schema.serialize_aws_json_1_0(
-            value["search_schema"]
-        )
-    if "projection" in value:
-        import capo_dynamodb.types.projection
-
-        out["Projection"] = capo_dynamodb.types.projection.serialize_aws_json_1_0(
-            value["projection"]
-        )
-    if "vector_attribute" in value:
-        import capo_dynamodb.types.vector_attribute_definition
-
-        out["VectorAttribute"] = (
-            capo_dynamodb.types.vector_attribute_definition.serialize_aws_json_1_0(
-                value["vector_attribute"]
-            )
-        )
-    if "dimensions" in value:
-        out["Dimensions"] = value["dimensions"]
-    if "distance_function" in value:
-        import capo_dynamodb.types.vector_distance_function
-
-        out["DistanceFunction"] = (
-            capo_dynamodb.types.vector_distance_function.serialize_aws_json_1_0(
-                value["distance_function"]
-            )
-        )
-    if "index_status" in value:
-        import capo_dynamodb.types.index_status
-
-        out["IndexStatus"] = capo_dynamodb.types.index_status.serialize_aws_json_1_0(
-            value["index_status"]
-        )
-    if "backfilling" in value:
-        out["Backfilling"] = value["backfilling"]
-    if "index_size_bytes" in value:
-        out["IndexSizeBytes"] = value["index_size_bytes"]
-    if "item_count" in value:
-        out["ItemCount"] = value["item_count"]
-    if "index_arn" in value:
-        out["IndexArn"] = value["index_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VectorIndexDescription:
     out: VectorIndexDescription = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

@@ -19,23 +19,6 @@ class ProfileQueryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileQueryResult) -> dict:
-    out: dict = {}
-    out["ProfileId"] = value["profile_id"]
-    import capo_customer_profiles.types.query_result
-
-    out["QueryResult"] = capo_customer_profiles.types.query_result.serialize_json(
-        value["query_result"]
-    )
-    if "profile" in value:
-        import capo_customer_profiles.types.profile
-
-        out["Profile"] = capo_customer_profiles.types.profile.serialize_json(
-            value["profile"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileQueryResult:
     out: ProfileQueryResult = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:

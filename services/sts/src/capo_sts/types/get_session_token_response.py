@@ -24,29 +24,6 @@ class GetSessionTokenResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetSessionTokenResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "credentials" in value:
-        import capo_sts.types.credentials
-
-        capo_sts.types.credentials.serialize_query(
-            value["credentials"], pairs, f"{key_prefix}Credentials"
-        )
-    if "session_token_utilization" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SessionTokenUtilization",
-                str(value["session_token_utilization"]),
-            )
-        )
-    if "session_token_size" in value:
-        pairs.append(
-            (f"{key_prefix}SessionTokenSize", str(value["session_token_size"]))
-        )
-
-
 def deserialize_query(el: Element) -> GetSessionTokenResponse:
     out: GetSessionTokenResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")

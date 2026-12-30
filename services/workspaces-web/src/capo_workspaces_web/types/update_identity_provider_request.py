@@ -51,29 +51,6 @@ def serialize_json(value: UpdateIdentityProviderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateIdentityProviderRequest:
-    out: UpdateIdentityProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identityProviderArn") is not None:
-        out["identity_provider_arn"] = data["identityProviderArn"]
-    else:
-        out["identity_provider_arn"] = ""
-    if data.get("identityProviderName") is not None:
-        out["identity_provider_name"] = data["identityProviderName"]
-    if data.get("identityProviderType") is not None:
-        out["identity_provider_type"] = data["identityProviderType"]
-    if data.get("identityProviderDetails") is not None:
-        import capo_workspaces_web.types.identity_provider_details
-
-        out["identity_provider_details"] = (
-            capo_workspaces_web.types.identity_provider_details.deserialize_json(
-                data["identityProviderDetails"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateIdentityProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider_name" in value:

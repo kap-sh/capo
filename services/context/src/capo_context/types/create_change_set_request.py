@@ -48,35 +48,6 @@ def serialize_cbor(value: CreateChangeSetRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CreateChangeSetRequest:
-    out: CreateChangeSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("accessControlConfig") is not None:
-        import capo_context.types.access_control_config
-
-        out["access_control_config"] = (
-            capo_context.types.access_control_config.deserialize_cbor(
-                data["accessControlConfig"]
-            )
-        )
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("operations") is not None:
-        import capo_context.types.change_set_operation_list
-
-        out["operations"] = (
-            capo_context.types.change_set_operation_list.deserialize_cbor(
-                data["operations"]
-            )
-        )
-    else:
-        out["operations"] = []
-    return out
-
-
 def redact_sensitive(value: CreateChangeSetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_control_config" in value:

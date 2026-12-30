@@ -29,39 +29,6 @@ class LoRaWANPublicGatewayMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANPublicGatewayMetadata) -> dict:
-    out: dict = {}
-    if "provider_net_id" in value:
-        out["ProviderNetId"] = value["provider_net_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "rssi" in value:
-        out["Rssi"] = (
-            "NaN"
-            if value["rssi"] != value["rssi"]
-            else "Infinity"
-            if value["rssi"] == float("inf")
-            else "-Infinity"
-            if value["rssi"] == float("-inf")
-            else value["rssi"]
-        )
-    if "snr" in value:
-        out["Snr"] = (
-            "NaN"
-            if value["snr"] != value["snr"]
-            else "Infinity"
-            if value["snr"] == float("inf")
-            else "-Infinity"
-            if value["snr"] == float("-inf")
-            else value["snr"]
-        )
-    if "rf_region" in value:
-        out["RfRegion"] = value["rf_region"]
-    if "dl_allowed" in value:
-        out["DlAllowed"] = value["dl_allowed"]
-    return out
-
-
 def deserialize_json(data: dict) -> LoRaWANPublicGatewayMetadata:
     out: LoRaWANPublicGatewayMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ProviderNetId") is not None:

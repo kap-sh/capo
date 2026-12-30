@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.certificate_authentication_request
     import capo_ec2.types.client_vpn_authentication_type
@@ -63,44 +61,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}FederatedAuthentication",
         )
-
-
-def deserialize_ec2_query(el: Element) -> ClientVpnAuthenticationRequest:
-    out: ClientVpnAuthenticationRequest = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_ec2.types.client_vpn_authentication_type
-
-        out["type"] = (
-            capo_ec2.types.client_vpn_authentication_type.deserialize_ec2_query(
-                child_type
-            )
-        )
-    child_active_directory = el.find("ActiveDirectory")
-    if child_active_directory is not None:
-        import capo_ec2.types.directory_service_authentication_request
-
-        out["active_directory"] = (
-            capo_ec2.types.directory_service_authentication_request.deserialize_ec2_query(
-                child_active_directory
-            )
-        )
-    child_mutual_authentication = el.find("MutualAuthentication")
-    if child_mutual_authentication is not None:
-        import capo_ec2.types.certificate_authentication_request
-
-        out["mutual_authentication"] = (
-            capo_ec2.types.certificate_authentication_request.deserialize_ec2_query(
-                child_mutual_authentication
-            )
-        )
-    child_federated_authentication = el.find("FederatedAuthentication")
-    if child_federated_authentication is not None:
-        import capo_ec2.types.federated_authentication_request
-
-        out["federated_authentication"] = (
-            capo_ec2.types.federated_authentication_request.deserialize_ec2_query(
-                child_federated_authentication
-            )
-        )
-    return out

@@ -16,16 +16,6 @@ class GetEmailContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEmailContactResponse) -> dict:
-    out: dict = {}
-    import capo_notificationscontacts.types.email_contact
-
-    out["emailContact"] = capo_notificationscontacts.types.email_contact.serialize_json(
-        value["email_contact"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEmailContactResponse:
     out: GetEmailContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("emailContact") is not None:

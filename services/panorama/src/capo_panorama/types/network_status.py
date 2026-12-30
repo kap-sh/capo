@@ -24,35 +24,6 @@ class NetworkStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkStatus) -> dict:
-    out: dict = {}
-    if "ethernet0_status" in value:
-        import capo_panorama.types.ethernet_status
-
-        out["Ethernet0Status"] = capo_panorama.types.ethernet_status.serialize_json(
-            value["ethernet0_status"]
-        )
-    if "ethernet1_status" in value:
-        import capo_panorama.types.ethernet_status
-
-        out["Ethernet1Status"] = capo_panorama.types.ethernet_status.serialize_json(
-            value["ethernet1_status"]
-        )
-    if "ntp_status" in value:
-        import capo_panorama.types.ntp_status
-
-        out["NtpStatus"] = capo_panorama.types.ntp_status.serialize_json(
-            value["ntp_status"]
-        )
-    if "last_updated_time" in value:
-        import capo_panorama.types.last_updated_time
-
-        out["LastUpdatedTime"] = capo_panorama.types.last_updated_time.serialize_json(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkStatus:
     out: NetworkStatus = {}  # type: ignore[typeddict-item]
     if data.get("Ethernet0Status") is not None:

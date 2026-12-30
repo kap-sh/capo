@@ -34,32 +34,6 @@ class SourceStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceStatistics) -> dict:
-    out: dict = {}
-    out["SourceName"] = value["source_name"]
-    out["Percentage"] = (
-        "NaN"
-        if value.get("percentage", 0) != value.get("percentage", 0)
-        else "Infinity"
-        if value.get("percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("percentage", 0) == float("-inf")
-        else value.get("percentage", 0)
-    )
-    out["Amount"] = value["amount"]
-    out["RequestCount"] = value.get("request_count", 0)
-    if "source_category" in value:
-        out["SourceCategory"] = value["source_category"]
-    if "intent" in value:
-        out["Intent"] = value["intent"]
-    if "organization" in value:
-        out["Organization"] = value["organization"]
-    out["Verified"] = value.get("verified", False)
-    if "group_by_value" in value:
-        out["GroupByValue"] = value["group_by_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SourceStatistics:
     out: SourceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("SourceName") is not None:

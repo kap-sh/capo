@@ -30,27 +30,6 @@ class RepresentativeFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepresentativeFinding) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "finding_id" in value:
-        out["findingId"] = value["finding_id"]
-    if "finding_count" in value:
-        out["findingCount"] = value["finding_count"]
-    if "risk_level" in value:
-        import capo_guardduty.types.risk_level
-
-        out["riskLevel"] = capo_guardduty.types.risk_level.serialize_json(
-            value["risk_level"]
-        )
-    if "risk_rationale" in value:
-        out["riskRationale"] = value["risk_rationale"]
-    return out
-
-
 def deserialize_json(data: dict) -> RepresentativeFinding:
     out: RepresentativeFinding = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

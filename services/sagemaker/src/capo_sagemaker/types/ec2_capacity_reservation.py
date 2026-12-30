@@ -23,19 +23,6 @@ class Ec2CapacityReservation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Ec2CapacityReservation) -> dict:
-    out: dict = {}
-    if "ec2_capacity_reservation_id" in value:
-        out["Ec2CapacityReservationId"] = value["ec2_capacity_reservation_id"]
-    if "total_instance_count" in value:
-        out["TotalInstanceCount"] = value["total_instance_count"]
-    if "available_instance_count" in value:
-        out["AvailableInstanceCount"] = value["available_instance_count"]
-    if "used_by_current_endpoint" in value:
-        out["UsedByCurrentEndpoint"] = value["used_by_current_endpoint"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Ec2CapacityReservation:
     out: Ec2CapacityReservation = {}  # type: ignore[typeddict-item]
     if data.get("Ec2CapacityReservationId") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sesv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sesv2.types.email_template_content
     import capo_sesv2.types.email_template_name
@@ -26,25 +24,4 @@ def serialize_json(value: UpdateEmailTemplateRequest) -> dict:
     out["TemplateContent"] = capo_sesv2.types.email_template_content.serialize_json(
         value["template_content"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateEmailTemplateRequest:
-    out: UpdateEmailTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("TemplateContent") is not None:
-        import capo_sesv2.types.email_template_content
-
-        out["template_content"] = (
-            capo_sesv2.types.email_template_content.deserialize_json(
-                data["TemplateContent"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateEmailTemplateRequest.template_content required"
-        )
     return out

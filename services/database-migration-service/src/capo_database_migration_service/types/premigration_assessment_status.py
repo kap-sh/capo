@@ -54,50 +54,6 @@ class PremigrationAssessmentStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PremigrationAssessmentStatus) -> dict:
-    out: dict = {}
-    if "premigration_assessment_run_arn" in value:
-        out["PremigrationAssessmentRunArn"] = value["premigration_assessment_run_arn"]
-    out["FailOnAssessmentFailure"] = value.get("fail_on_assessment_failure", False)
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "premigration_assessment_run_creation_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["PremigrationAssessmentRunCreationDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["premigration_assessment_run_creation_date"]
-            )
-        )
-    if "assessment_progress" in value:
-        import capo_database_migration_service.types.replication_task_assessment_run_progress
-
-        out["AssessmentProgress"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_progress.serialize_aws_json_1_1(
-                value["assessment_progress"]
-            )
-        )
-    if "last_failure_message" in value:
-        out["LastFailureMessage"] = value["last_failure_message"]
-    if "result_location_bucket" in value:
-        out["ResultLocationBucket"] = value["result_location_bucket"]
-    if "result_location_folder" in value:
-        out["ResultLocationFolder"] = value["result_location_folder"]
-    if "result_encryption_mode" in value:
-        out["ResultEncryptionMode"] = value["result_encryption_mode"]
-    if "result_kms_key_arn" in value:
-        out["ResultKmsKeyArn"] = value["result_kms_key_arn"]
-    if "result_statistic" in value:
-        import capo_database_migration_service.types.replication_task_assessment_run_result_statistic
-
-        out["ResultStatistic"] = (
-            capo_database_migration_service.types.replication_task_assessment_run_result_statistic.serialize_aws_json_1_1(
-                value["result_statistic"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PremigrationAssessmentStatus:
     out: PremigrationAssessmentStatus = {}  # type: ignore[typeddict-item]
     if data.get("PremigrationAssessmentRunArn") is not None:

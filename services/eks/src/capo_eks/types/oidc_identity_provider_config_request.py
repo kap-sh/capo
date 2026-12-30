@@ -49,34 +49,3 @@ def serialize_json(value: OidcIdentityProviderConfigRequest) -> dict:
             value["required_claims"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> OidcIdentityProviderConfigRequest:
-    out: OidcIdentityProviderConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identityProviderConfigName") is not None:
-        out["identity_provider_config_name"] = data["identityProviderConfigName"]
-    else:
-        out["identity_provider_config_name"] = ""
-    if data.get("issuerUrl") is not None:
-        out["issuer_url"] = data["issuerUrl"]
-    else:
-        out["issuer_url"] = ""
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("usernameClaim") is not None:
-        out["username_claim"] = data["usernameClaim"]
-    if data.get("usernamePrefix") is not None:
-        out["username_prefix"] = data["usernamePrefix"]
-    if data.get("groupsClaim") is not None:
-        out["groups_claim"] = data["groupsClaim"]
-    if data.get("groupsPrefix") is not None:
-        out["groups_prefix"] = data["groupsPrefix"]
-    if data.get("requiredClaims") is not None:
-        import capo_eks.types.required_claims_map
-
-        out["required_claims"] = capo_eks.types.required_claims_map.deserialize_json(
-            data["requiredClaims"]
-        )
-    return out

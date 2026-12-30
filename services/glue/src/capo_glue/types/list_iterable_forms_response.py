@@ -19,21 +19,6 @@ class ListIterableFormsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIterableFormsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_glue.types.iterable_form_list_item_list
-
-        out["Items"] = (
-            capo_glue.types.iterable_form_list_item_list.serialize_aws_json_1_1(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListIterableFormsResponse:
     out: ListIterableFormsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

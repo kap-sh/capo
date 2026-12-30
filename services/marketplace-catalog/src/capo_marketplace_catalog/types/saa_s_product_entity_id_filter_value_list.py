@@ -13,7 +13,3 @@ SaaSProductEntityIdFilterValueList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: SaaSProductEntityIdFilterValueList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> SaaSProductEntityIdFilterValueList:
-    return [item for item in data if item is not None]

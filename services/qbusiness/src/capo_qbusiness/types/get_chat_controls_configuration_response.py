@@ -42,59 +42,6 @@ class GetChatControlsConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChatControlsConfigurationResponse) -> dict:
-    out: dict = {}
-    if "response_scope" in value:
-        import capo_qbusiness.types.response_scope
-
-        out["responseScope"] = capo_qbusiness.types.response_scope.serialize_json(
-            value["response_scope"]
-        )
-    if "orchestration_configuration" in value:
-        import capo_qbusiness.types.applied_orchestration_configuration
-
-        out["orchestrationConfiguration"] = (
-            capo_qbusiness.types.applied_orchestration_configuration.serialize_json(
-                value["orchestration_configuration"]
-            )
-        )
-    if "blocked_phrases" in value:
-        import capo_qbusiness.types.blocked_phrases_configuration
-
-        out["blockedPhrases"] = (
-            capo_qbusiness.types.blocked_phrases_configuration.serialize_json(
-                value["blocked_phrases"]
-            )
-        )
-    if "topic_configurations" in value:
-        import capo_qbusiness.types.topic_configurations
-
-        out["topicConfigurations"] = (
-            capo_qbusiness.types.topic_configurations.serialize_json(
-                value["topic_configurations"]
-            )
-        )
-    if "creator_mode_configuration" in value:
-        import capo_qbusiness.types.applied_creator_mode_configuration
-
-        out["creatorModeConfiguration"] = (
-            capo_qbusiness.types.applied_creator_mode_configuration.serialize_json(
-                value["creator_mode_configuration"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "hallucination_reduction_configuration" in value:
-        import capo_qbusiness.types.hallucination_reduction_configuration
-
-        out["hallucinationReductionConfiguration"] = (
-            capo_qbusiness.types.hallucination_reduction_configuration.serialize_json(
-                value["hallucination_reduction_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetChatControlsConfigurationResponse:
     out: GetChatControlsConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("responseScope") is not None:

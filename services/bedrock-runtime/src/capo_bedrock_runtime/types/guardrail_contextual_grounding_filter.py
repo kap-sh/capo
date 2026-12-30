@@ -23,45 +23,6 @@ class GuardrailContextualGroundingFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingFilter) -> dict:
-    out: dict = {}
-    import capo_bedrock_runtime.types.guardrail_contextual_grounding_filter_type
-
-    out["type"] = (
-        capo_bedrock_runtime.types.guardrail_contextual_grounding_filter_type.serialize_json(
-            value["type"]
-        )
-    )
-    out["threshold"] = (
-        "NaN"
-        if value["threshold"] != value["threshold"]
-        else "Infinity"
-        if value["threshold"] == float("inf")
-        else "-Infinity"
-        if value["threshold"] == float("-inf")
-        else value["threshold"]
-    )
-    out["score"] = (
-        "NaN"
-        if value["score"] != value["score"]
-        else "Infinity"
-        if value["score"] == float("inf")
-        else "-Infinity"
-        if value["score"] == float("-inf")
-        else value["score"]
-    )
-    import capo_bedrock_runtime.types.guardrail_contextual_grounding_policy_action
-
-    out["action"] = (
-        capo_bedrock_runtime.types.guardrail_contextual_grounding_policy_action.serialize_json(
-            value["action"]
-        )
-    )
-    if "detected" in value:
-        out["detected"] = value["detected"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailContextualGroundingFilter:
     out: GuardrailContextualGroundingFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

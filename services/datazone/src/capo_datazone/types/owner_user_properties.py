@@ -18,12 +18,3 @@ def serialize_json(value: OwnerUserProperties) -> dict:
     out: dict = {}
     out["userIdentifier"] = value["user_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> OwnerUserProperties:
-    out: OwnerUserProperties = {}  # type: ignore[typeddict-item]
-    if data.get("userIdentifier") is not None:
-        out["user_identifier"] = data["userIdentifier"]
-    else:
-        out["user_identifier"] = ""
-    return out

@@ -21,27 +21,6 @@ class DatasourcePackageIngestDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasourcePackageIngestDetail) -> dict:
-    out: dict = {}
-    if "datasource_package_ingest_state" in value:
-        import capo_detective.types.datasource_package_ingest_state
-
-        out["DatasourcePackageIngestState"] = (
-            capo_detective.types.datasource_package_ingest_state.serialize_json(
-                value["datasource_package_ingest_state"]
-            )
-        )
-    if "last_ingest_state_change" in value:
-        import capo_detective.types.last_ingest_state_change_dates
-
-        out["LastIngestStateChange"] = (
-            capo_detective.types.last_ingest_state_change_dates.serialize_json(
-                value["last_ingest_state_change"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DatasourcePackageIngestDetail:
     out: DatasourcePackageIngestDetail = {}  # type: ignore[typeddict-item]
     if data.get("DatasourcePackageIngestState") is not None:

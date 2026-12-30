@@ -34,32 +34,6 @@ class GetEnrollmentStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEnrollmentStatusResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_compute_optimizer.types.status
-
-        out["status"] = capo_compute_optimizer.types.status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    out["memberAccountsEnrolled"] = value.get("member_accounts_enrolled", False)
-    if "last_updated_timestamp" in value:
-        import capo_compute_optimizer.types.last_updated_timestamp
-
-        out["lastUpdatedTimestamp"] = (
-            capo_compute_optimizer.types.last_updated_timestamp.serialize_aws_json_1_0(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "number_of_member_accounts_opted_in" in value:
-        out["numberOfMemberAccountsOptedIn"] = value[
-            "number_of_member_accounts_opted_in"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentStatusResponse:
     out: GetEnrollmentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
@@ -90,32 +64,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentStatusResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEnrollmentStatusResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_compute_optimizer.types.status
-
-        out["status"] = capo_compute_optimizer.types.status.serialize_cbor(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    out["memberAccountsEnrolled"] = value.get("member_accounts_enrolled", False)
-    if "last_updated_timestamp" in value:
-        import capo_compute_optimizer.types.last_updated_timestamp
-
-        out["lastUpdatedTimestamp"] = (
-            capo_compute_optimizer.types.last_updated_timestamp.serialize_cbor(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "number_of_member_accounts_opted_in" in value:
-        out["numberOfMemberAccountsOptedIn"] = value[
-            "number_of_member_accounts_opted_in"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEnrollmentStatusResponse:
     out: GetEnrollmentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

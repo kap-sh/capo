@@ -32,35 +32,3 @@ def serialize_json(value: SessionDataSortBy) -> dict:
         value["order"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SessionDataSortBy:
-    out: SessionDataSortBy = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_lex_models_v2.types.analytics_session_sort_by_name
-
-        out["name"] = (
-            capo_lex_models_v2.types.analytics_session_sort_by_name.deserialize_json(
-                data["name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_lex_models_v2.types.analytics_session_sort_by_name.AnalyticsSessionSortByName",
-            "",
-        )
-    if data.get("order") is not None:
-        import capo_lex_models_v2.types.analytics_sort_order
-
-        out["order"] = capo_lex_models_v2.types.analytics_sort_order.deserialize_json(
-            data["order"]
-        )
-    else:
-        import typing
-
-        out["order"] = typing.cast(
-            "capo_lex_models_v2.types.analytics_sort_order.AnalyticsSortOrder", ""
-        )
-    return out

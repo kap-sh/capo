@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 AcceleratedRecoveryStatus: TypeAlias = Literal[
     "ENABLING",
@@ -17,16 +17,8 @@ AcceleratedRecoveryStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: AcceleratedRecoveryStatus) -> str:
-    return value
-
-
 def from_xml_text(text: str) -> AcceleratedRecoveryStatus:
     return cast(AcceleratedRecoveryStatus, text)
-
-
-def serialize_xml(value: AcceleratedRecoveryStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
 
 
 def deserialize_xml(el: Element) -> AcceleratedRecoveryStatus:

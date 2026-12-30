@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_backup_external.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_backup_external.types.appliance_environment_type
     import capo_backup_external.types.appliance_network_configuration_for_create
@@ -60,57 +58,5 @@ def serialize_json(value: CreateApplianceInput) -> dict:
 
         out["Tags"] = capo_backup_external.types.aws_tag_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateApplianceInput:
-    out: CreateApplianceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplianceName") is not None:
-        out["appliance_name"] = data["ApplianceName"]
-    else:
-        out["appliance_name"] = ""
-    if data.get("EnvironmentType") is not None:
-        import capo_backup_external.types.appliance_environment_type
-
-        out["environment_type"] = (
-            capo_backup_external.types.appliance_environment_type.deserialize_json(
-                data["EnvironmentType"]
-            )
-        )
-    else:
-        import typing
-
-        out["environment_type"] = typing.cast(
-            "capo_backup_external.types.appliance_environment_type.ApplianceEnvironmentType",
-            "",
-        )
-    if data.get("ApplianceIamRoleArn") is not None:
-        out["appliance_iam_role_arn"] = data["ApplianceIamRoleArn"]
-    else:
-        out["appliance_iam_role_arn"] = ""
-    if data.get("NodeFaultTolerance") is not None:
-        out["node_fault_tolerance"] = data["NodeFaultTolerance"]
-    else:
-        out["node_fault_tolerance"] = 0
-    if data.get("NetworkConfiguration") is not None:
-        import capo_backup_external.types.appliance_network_configuration_for_create
-
-        out["network_configuration"] = (
-            capo_backup_external.types.appliance_network_configuration_for_create.deserialize_json(
-                data["NetworkConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateApplianceInput.network_configuration required"
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_backup_external.types.aws_tag_map
-
-        out["tags"] = capo_backup_external.types.aws_tag_map.deserialize_json(
-            data["Tags"]
         )
     return out

@@ -11,15 +11,6 @@ ThingGroupDocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingGroupDocumentList) -> list:
-    import capo_iot.types.thing_group_document
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.thing_group_document.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ThingGroupDocumentList:
     import capo_iot.types.thing_group_document
 

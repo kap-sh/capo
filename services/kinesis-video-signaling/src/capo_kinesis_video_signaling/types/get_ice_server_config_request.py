@@ -40,20 +40,3 @@ def serialize_json(value: GetIceServerConfigRequest) -> dict:
     if "username" in value:
         out["Username"] = value["username"]
     return out
-
-
-def deserialize_json(data: dict) -> GetIceServerConfigRequest:
-    out: GetIceServerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelARN") is not None:
-        out["channel_arn"] = data["ChannelARN"]
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    if data.get("Service") is not None:
-        import capo_kinesis_video_signaling.types.service
-
-        out["service"] = capo_kinesis_video_signaling.types.service.deserialize_json(
-            data["Service"]
-        )
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    return out

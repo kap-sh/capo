@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.address
     import capo_ses.types.diagnostic_code
@@ -64,45 +62,3 @@ def serialize_query(
         capo_ses.types.extension_field_list.serialize_query(
             value["extension_fields"], pairs, f"{key_prefix}ExtensionFields"
         )
-
-
-def deserialize_query(el: Element) -> RecipientDsnFields:
-    out: RecipientDsnFields = {}  # type: ignore[typeddict-item]
-    child_final_recipient = el.find("FinalRecipient")
-    if child_final_recipient is not None:
-        out["final_recipient"] = str(child_final_recipient.text or "")
-    child_action = el.find("Action")
-    if child_action is not None:
-        import capo_ses.types.dsn_action
-
-        out["action"] = capo_ses.types.dsn_action.deserialize_query(child_action)
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_ses.types.dsn_action.DsnAction", "")
-    child_remote_mta = el.find("RemoteMta")
-    if child_remote_mta is not None:
-        out["remote_mta"] = str(child_remote_mta.text or "")
-    child_status = el.find("Status")
-    if child_status is not None:
-        out["status"] = str(child_status.text or "")
-    else:
-        out["status"] = ""
-    child_diagnostic_code = el.find("DiagnosticCode")
-    if child_diagnostic_code is not None:
-        out["diagnostic_code"] = str(child_diagnostic_code.text or "")
-    child_last_attempt_date = el.find("LastAttemptDate")
-    if child_last_attempt_date is not None:
-        import capo_ses.types.last_attempt_date
-
-        out["last_attempt_date"] = capo_ses.types.last_attempt_date.deserialize_query(
-            child_last_attempt_date
-        )
-    child_extension_fields = el.find("ExtensionFields")
-    if child_extension_fields is not None:
-        import capo_ses.types.extension_field_list
-
-        out["extension_fields"] = capo_ses.types.extension_field_list.deserialize_query(
-            child_extension_fields
-        )
-    return out

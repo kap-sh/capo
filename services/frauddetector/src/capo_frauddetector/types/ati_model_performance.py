@@ -14,21 +14,6 @@ class ATIModelPerformance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ATIModelPerformance) -> dict:
-    out: dict = {}
-    if "asi" in value:
-        out["asi"] = (
-            "NaN"
-            if value["asi"] != value["asi"]
-            else "Infinity"
-            if value["asi"] == float("inf")
-            else "-Infinity"
-            if value["asi"] == float("-inf")
-            else value["asi"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ATIModelPerformance:
     out: ATIModelPerformance = {}  # type: ignore[typeddict-item]
     if data.get("asi") is not None:

@@ -18,18 +18,6 @@ class PutGroupingConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGroupingConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.grouping_configuration
-
-    out["GroupingConfiguration"] = (
-        capo_application_signals.types.grouping_configuration.serialize_json(
-            value["grouping_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PutGroupingConfigurationOutput:
     out: PutGroupingConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("GroupingConfiguration") is not None:

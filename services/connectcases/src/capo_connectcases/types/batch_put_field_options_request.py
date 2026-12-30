@@ -28,24 +28,3 @@ def serialize_json(value: BatchPutFieldOptionsRequest) -> dict:
         value["options"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchPutFieldOptionsRequest:
-    out: BatchPutFieldOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("fieldId") is not None:
-        out["field_id"] = data["fieldId"]
-    else:
-        out["field_id"] = ""
-    if data.get("options") is not None:
-        import capo_connectcases.types.field_options_list
-
-        out["options"] = capo_connectcases.types.field_options_list.deserialize_json(
-            data["options"]
-        )
-    else:
-        out["options"] = []
-    return out

@@ -14,17 +14,6 @@ class DescribeAttachmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAttachmentResponse) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_support.types.attachment
-
-        out["attachment"] = capo_support.types.attachment.serialize_aws_json_1_1(
-            value["attachment"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAttachmentResponse:
     out: DescribeAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachment") is not None:

@@ -28,27 +28,3 @@ def serialize_aws_json_1_1(value: PrivateCaCertificateAuthorityArnPredicate) -> 
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PrivateCaCertificateAuthorityArnPredicate:
-    out: PrivateCaCertificateAuthorityArnPredicate = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("Relationship") is not None:
-        import capo_acm.types.private_ca_certificate_authority_relationship
-
-        out["relationship"] = (
-            capo_acm.types.private_ca_certificate_authority_relationship.deserialize_aws_json_1_1(
-                data["Relationship"]
-            )
-        )
-    else:
-        import typing
-
-        out["relationship"] = typing.cast(
-            "capo_acm.types.private_ca_certificate_authority_relationship.PrivateCaCertificateAuthorityRelationship",
-            "",
-        )
-    return out

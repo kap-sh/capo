@@ -11,17 +11,6 @@ CaseAttachmentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseAttachmentsList) -> list:
-    import capo_security_ir.types.case_attachment_attributes
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_security_ir.types.case_attachment_attributes.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CaseAttachmentsList:
     import capo_security_ir.types.case_attachment_attributes
 

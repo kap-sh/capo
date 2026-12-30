@@ -44,46 +44,6 @@ class ConsentPortalSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsentPortalSummary) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.consent_portal_sources
-
-    out["sources"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_sources.serialize_json(
-            value["sources"]
-        )
-    )
-    out["consentPortalArn"] = value["consent_portal_arn"]
-    out["consentPortalId"] = value["consent_portal_id"]
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["name"] = value["name"]
-    if "portal_url" in value:
-        out["portalUrl"] = value["portal_url"]
-    import capo_bedrock_agentcore_control.types.consent_portal_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConsentPortalSummary:
     out: ConsentPortalSummary = {}  # type: ignore[typeddict-item]
     if data.get("sources") is not None:

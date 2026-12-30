@@ -23,29 +23,6 @@ class NetworkFirewallPolicyModifiedViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkFirewallPolicyModifiedViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "current_policy_description" in value:
-        import capo_fms.types.network_firewall_policy_description
-
-        out["CurrentPolicyDescription"] = (
-            capo_fms.types.network_firewall_policy_description.serialize_aws_json_1_1(
-                value["current_policy_description"]
-            )
-        )
-    if "expected_policy_description" in value:
-        import capo_fms.types.network_firewall_policy_description
-
-        out["ExpectedPolicyDescription"] = (
-            capo_fms.types.network_firewall_policy_description.serialize_aws_json_1_1(
-                value["expected_policy_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyModifiedViolation:
     out: NetworkFirewallPolicyModifiedViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
@@ -70,29 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyModifiedViolati
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkFirewallPolicyModifiedViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "current_policy_description" in value:
-        import capo_fms.types.network_firewall_policy_description
-
-        out["CurrentPolicyDescription"] = (
-            capo_fms.types.network_firewall_policy_description.serialize_cbor(
-                value["current_policy_description"]
-            )
-        )
-    if "expected_policy_description" in value:
-        import capo_fms.types.network_firewall_policy_description
-
-        out["ExpectedPolicyDescription"] = (
-            capo_fms.types.network_firewall_policy_description.serialize_cbor(
-                value["expected_policy_description"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> NetworkFirewallPolicyModifiedViolation:
     out: NetworkFirewallPolicyModifiedViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:

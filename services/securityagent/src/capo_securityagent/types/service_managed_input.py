@@ -94,63 +94,6 @@ def serialize_json(value: ServiceManagedInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServiceManagedInput:
-    out: ServiceManagedInput = {}  # type: ignore[typeddict-item]
-    if data.get("hostAddress") is not None:
-        out["host_address"] = data["hostAddress"]
-    else:
-        out["host_address"] = ""
-    if data.get("vpcId") is not None:
-        out["vpc_id"] = data["vpcId"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("subnetIds") is not None:
-        import capo_securityagent.types.private_connection_subnet_ids
-
-        out["subnet_ids"] = (
-            capo_securityagent.types.private_connection_subnet_ids.deserialize_json(
-                data["subnetIds"]
-            )
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("securityGroupIds") is not None:
-        import capo_securityagent.types.private_connection_security_group_ids
-
-        out["security_group_ids"] = (
-            capo_securityagent.types.private_connection_security_group_ids.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    if data.get("ipAddressType") is not None:
-        import capo_securityagent.types.ip_address_type
-
-        out["ip_address_type"] = (
-            capo_securityagent.types.ip_address_type.deserialize_json(
-                data["ipAddressType"]
-            )
-        )
-    if data.get("ipv4AddressesPerEni") is not None:
-        out["ipv4_addresses_per_eni"] = data["ipv4AddressesPerEni"]
-    if data.get("portRanges") is not None:
-        import capo_securityagent.types.port_ranges
-
-        out["port_ranges"] = capo_securityagent.types.port_ranges.deserialize_json(
-            data["portRanges"]
-        )
-    if data.get("certificate") is not None:
-        out["certificate"] = data["certificate"]
-    if data.get("dnsResolution") is not None:
-        import capo_securityagent.types.resource_config_dns_resolution
-
-        out["dns_resolution"] = (
-            capo_securityagent.types.resource_config_dns_resolution.deserialize_json(
-                data["dnsResolution"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ServiceManagedInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:

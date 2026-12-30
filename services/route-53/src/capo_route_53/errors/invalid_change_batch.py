@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -20,18 +20,6 @@ class InvalidChangeBatch_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: InvalidChangeBatch_, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "messages" in value:
-        import capo_route_53.types.error_messages
-
-        capo_route_53.types.error_messages.serialize_xml(
-            value["messages"], el, "messages"
-        )
-    if "message" in value:
-        SubElement(el, "message").text = str(value["message"])
-
-
 def deserialize_xml(el: Element) -> InvalidChangeBatch_:
     out: InvalidChangeBatch_ = {}  # type: ignore[typeddict-item]
     child_messages = el.find("messages")

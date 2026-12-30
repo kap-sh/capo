@@ -16,15 +16,6 @@ class MergeBranchesByFastForwardOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeBranchesByFastForwardOutput) -> dict:
-    out: dict = {}
-    if "commit_id" in value:
-        out["commitId"] = value["commit_id"]
-    if "tree_id" in value:
-        out["treeId"] = value["tree_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MergeBranchesByFastForwardOutput:
     out: MergeBranchesByFastForwardOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

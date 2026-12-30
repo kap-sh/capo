@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopDeliveryStreamEncryptionInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopDeliveryStreamEncryptionInput:
-    out: StopDeliveryStreamEncryptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryStreamName") is not None:
-        out["delivery_stream_name"] = data["DeliveryStreamName"]
-    else:
-        out["delivery_stream_name"] = ""
-    return out

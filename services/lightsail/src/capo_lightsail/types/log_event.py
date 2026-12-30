@@ -17,19 +17,6 @@ class LogEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogEvent) -> dict:
-    out: dict = {}
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogEvent:
     out: LogEvent = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:

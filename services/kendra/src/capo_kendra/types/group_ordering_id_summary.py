@@ -29,35 +29,6 @@ class GroupOrderingIdSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupOrderingIdSummary) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_kendra.types.principal_mapping_status
-
-        out["Status"] = (
-            capo_kendra.types.principal_mapping_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "last_updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["LastUpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_at"]
-        )
-    if "received_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["ReceivedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["received_at"]
-        )
-    if "ordering_id" in value:
-        out["OrderingId"] = value["ordering_id"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GroupOrderingIdSummary:
     out: GroupOrderingIdSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

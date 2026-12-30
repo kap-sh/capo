@@ -62,34 +62,3 @@ def serialize_aws_json_1_1(value: CreateContextRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateContextRequest:
-    out: CreateContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContextName") is not None:
-        out["context_name"] = data["ContextName"]
-    if data.get("Source") is not None:
-        import capo_sagemaker.types.context_source
-
-        out["source"] = capo_sagemaker.types.context_source.deserialize_aws_json_1_1(
-            data["Source"]
-        )
-    if data.get("ContextType") is not None:
-        out["context_type"] = data["ContextType"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Properties") is not None:
-        import capo_sagemaker.types.lineage_entity_parameters
-
-        out["properties"] = (
-            capo_sagemaker.types.lineage_entity_parameters.deserialize_aws_json_1_1(
-                data["Properties"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

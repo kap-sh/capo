@@ -14,15 +14,6 @@ class CompleteSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteSnapshotResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_ebs.types.status
-
-        out["Status"] = capo_ebs.types.status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> CompleteSnapshotResponse:
     out: CompleteSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

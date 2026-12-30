@@ -16,19 +16,6 @@ class DescribeDetectMitigationActionsTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDetectMitigationActionsTaskResponse) -> dict:
-    out: dict = {}
-    if "task_summary" in value:
-        import capo_iot.types.detect_mitigation_actions_task_summary
-
-        out["taskSummary"] = (
-            capo_iot.types.detect_mitigation_actions_task_summary.serialize_json(
-                value["task_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDetectMitigationActionsTaskResponse:
     out: DescribeDetectMitigationActionsTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskSummary") is not None:

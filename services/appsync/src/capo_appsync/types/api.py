@@ -38,42 +38,6 @@ class Api(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Api) -> dict:
-    out: dict = {}
-    if "api_id" in value:
-        out["apiId"] = value["api_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "owner_contact" in value:
-        out["ownerContact"] = value["owner_contact"]
-    if "tags" in value:
-        import capo_appsync.types.tag_map
-
-        out["tags"] = capo_appsync.types.tag_map.serialize_json(value["tags"])
-    if "dns" in value:
-        import capo_appsync.types.map_of_string_to_string
-
-        out["dns"] = capo_appsync.types.map_of_string_to_string.serialize_json(
-            value["dns"]
-        )
-    if "api_arn" in value:
-        out["apiArn"] = value["api_arn"]
-    if "created" in value:
-        import capo_appsync.types.timestamp
-
-        out["created"] = capo_appsync.types.timestamp.serialize_json(value["created"])
-    out["xrayEnabled"] = value.get("xray_enabled", False)
-    if "waf_web_acl_arn" in value:
-        out["wafWebAclArn"] = value["waf_web_acl_arn"]
-    if "event_config" in value:
-        import capo_appsync.types.event_config
-
-        out["eventConfig"] = capo_appsync.types.event_config.serialize_json(
-            value["event_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Api:
     out: Api = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:

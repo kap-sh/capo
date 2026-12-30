@@ -39,47 +39,6 @@ class RedshiftPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftPropertiesOutput) -> dict:
-    out: dict = {}
-    if "storage" in value:
-        import capo_datazone.types.redshift_storage_properties
-
-        out["storage"] = capo_datazone.types.redshift_storage_properties.serialize_json(
-            value["storage"]
-        )
-    if "credentials" in value:
-        import capo_datazone.types.redshift_credentials
-
-        out["credentials"] = capo_datazone.types.redshift_credentials.serialize_json(
-            value["credentials"]
-        )
-    if "is_provisioned_secret" in value:
-        out["isProvisionedSecret"] = value["is_provisioned_secret"]
-    if "jdbc_iam_url" in value:
-        out["jdbcIamUrl"] = value["jdbc_iam_url"]
-    if "jdbc_url" in value:
-        out["jdbcUrl"] = value["jdbc_url"]
-    if "redshift_temp_dir" in value:
-        out["redshiftTempDir"] = value["redshift_temp_dir"]
-    if "lineage_sync" in value:
-        import capo_datazone.types.redshift_lineage_sync_configuration_output
-
-        out["lineageSync"] = (
-            capo_datazone.types.redshift_lineage_sync_configuration_output.serialize_json(
-                value["lineage_sync"]
-            )
-        )
-    if "status" in value:
-        import capo_datazone.types.connection_status
-
-        out["status"] = capo_datazone.types.connection_status.serialize_json(
-            value["status"]
-        )
-    if "database_name" in value:
-        out["databaseName"] = value["database_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> RedshiftPropertiesOutput:
     out: RedshiftPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("storage") is not None:

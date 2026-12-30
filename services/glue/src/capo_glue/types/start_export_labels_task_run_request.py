@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: StartExportLabelsTaskRunRequest) -> dict:
     out["TransformId"] = value["transform_id"]
     out["OutputS3Path"] = value["output_s3_path"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartExportLabelsTaskRunRequest:
-    out: StartExportLabelsTaskRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TransformId") is not None:
-        out["transform_id"] = data["TransformId"]
-    else:
-        out["transform_id"] = ""
-    if data.get("OutputS3Path") is not None:
-        out["output_s3_path"] = data["OutputS3Path"]
-    else:
-        out["output_s3_path"] = ""
-    return out

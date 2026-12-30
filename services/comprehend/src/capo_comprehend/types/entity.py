@@ -30,41 +30,6 @@ class Entity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Entity) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "type" in value:
-        import capo_comprehend.types.entity_type
-
-        out["Type"] = capo_comprehend.types.entity_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "block_references" in value:
-        import capo_comprehend.types.list_of_block_references
-
-        out["BlockReferences"] = (
-            capo_comprehend.types.list_of_block_references.serialize_aws_json_1_1(
-                value["block_references"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
@@ -93,31 +58,6 @@ def deserialize_aws_json_1_1(data: dict) -> Entity:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Entity) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "type" in value:
-        import capo_comprehend.types.entity_type
-
-        out["Type"] = capo_comprehend.types.entity_type.serialize_cbor(value["type"])
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "block_references" in value:
-        import capo_comprehend.types.list_of_block_references
-
-        out["BlockReferences"] = (
-            capo_comprehend.types.list_of_block_references.serialize_cbor(
-                value["block_references"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:

@@ -12,13 +12,6 @@ CountBySeverity: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CountBySeverity) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = value
-    return out
-
-
 def deserialize_json(data: dict) -> CountBySeverity:
     out: CountBySeverity = {}
     for key, value in data.items():

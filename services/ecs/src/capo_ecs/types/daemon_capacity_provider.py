@@ -19,15 +19,6 @@ class DaemonCapacityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonCapacityProvider) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    out["runningCount"] = value.get("running_count", 0)
-    out["withoutDaemonCount"] = value.get("without_daemon_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonCapacityProvider:
     out: DaemonCapacityProvider = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

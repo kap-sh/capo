@@ -14,15 +14,6 @@ class CreateGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupResponse) -> dict:
-    out: dict = {}
-    if "group" in value:
-        import capo_synthetics.types.group
-
-        out["Group"] = capo_synthetics.types.group.serialize_json(value["group"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateGroupResponse:
     out: CreateGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:

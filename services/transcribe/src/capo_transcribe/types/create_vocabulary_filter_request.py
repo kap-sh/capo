@@ -73,53 +73,6 @@ def serialize_aws_json_1_1(value: CreateVocabularyFilterRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateVocabularyFilterRequest:
-    out: CreateVocabularyFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VocabularyFilterName") is not None:
-        out["vocabulary_filter_name"] = data["VocabularyFilterName"]
-    else:
-        out["vocabulary_filter_name"] = ""
-    if data.get("LanguageCode") is not None:
-        import capo_transcribe.types.language_code
-
-        out["language_code"] = (
-            capo_transcribe.types.language_code.deserialize_aws_json_1_1(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_transcribe.types.language_code.LanguageCode", ""
-        )
-    if data.get("Words") is not None:
-        import capo_transcribe.types.words
-
-        out["words"] = capo_transcribe.types.words.deserialize_aws_json_1_1(
-            data["Words"]
-        )
-    if data.get("VocabularyFilterFileUri") is not None:
-        out["vocabulary_filter_file_uri"] = data["VocabularyFilterFileUri"]
-    if data.get("Tags") is not None:
-        import capo_transcribe.types.tag_list
-
-        out["tags"] = capo_transcribe.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_transcribe.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_aws_json_1_1(
-                data["EncryptionConfiguration"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateVocabularyFilterRequest) -> dict:
     out: dict = {}
@@ -147,47 +100,6 @@ def serialize_cbor(value: CreateVocabularyFilterRequest) -> dict:
         out["EncryptionConfiguration"] = (
             capo_transcribe.types.encryption_configuration.serialize_cbor(
                 value["encryption_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateVocabularyFilterRequest:
-    out: CreateVocabularyFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VocabularyFilterName") is not None:
-        out["vocabulary_filter_name"] = data["VocabularyFilterName"]
-    else:
-        out["vocabulary_filter_name"] = ""
-    if data.get("LanguageCode") is not None:
-        import capo_transcribe.types.language_code
-
-        out["language_code"] = capo_transcribe.types.language_code.deserialize_cbor(
-            data["LanguageCode"]
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_transcribe.types.language_code.LanguageCode", ""
-        )
-    if data.get("Words") is not None:
-        import capo_transcribe.types.words
-
-        out["words"] = capo_transcribe.types.words.deserialize_cbor(data["Words"])
-    if data.get("VocabularyFilterFileUri") is not None:
-        out["vocabulary_filter_file_uri"] = data["VocabularyFilterFileUri"]
-    if data.get("Tags") is not None:
-        import capo_transcribe.types.tag_list
-
-        out["tags"] = capo_transcribe.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_transcribe.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_cbor(
-                data["EncryptionConfiguration"]
             )
         )
     return out

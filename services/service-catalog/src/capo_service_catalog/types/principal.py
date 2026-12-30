@@ -19,21 +19,6 @@ class Principal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Principal) -> dict:
-    out: dict = {}
-    if "principal_arn" in value:
-        out["PrincipalARN"] = value["principal_arn"]
-    if "principal_type" in value:
-        import capo_service_catalog.types.principal_type
-
-        out["PrincipalType"] = (
-            capo_service_catalog.types.principal_type.serialize_aws_json_1_1(
-                value["principal_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Principal:
     out: Principal = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalARN") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> Principal:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Principal) -> dict:
-    out: dict = {}
-    if "principal_arn" in value:
-        out["PrincipalARN"] = value["principal_arn"]
-    if "principal_type" in value:
-        import capo_service_catalog.types.principal_type
-
-        out["PrincipalType"] = capo_service_catalog.types.principal_type.serialize_cbor(
-            value["principal_type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Principal:
     out: Principal = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalARN") is not None:

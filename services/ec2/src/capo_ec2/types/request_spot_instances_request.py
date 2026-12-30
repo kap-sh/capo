@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.date_time
@@ -116,80 +114,6 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}BlockDurationMinutes", str(value["block_duration_minutes"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> RequestSpotInstancesRequest:
-    out: RequestSpotInstancesRequest = {}  # type: ignore[typeddict-item]
-    child_launch_specification = el.find("LaunchSpecification")
-    if child_launch_specification is not None:
-        import capo_ec2.types.request_spot_launch_specification
-
-        out["launch_specification"] = (
-            capo_ec2.types.request_spot_launch_specification.deserialize_ec2_query(
-                child_launch_specification
-            )
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_instance_interruption_behavior = el.find("InstanceInterruptionBehavior")
-    if child_instance_interruption_behavior is not None:
-        import capo_ec2.types.instance_interruption_behavior
-
-        out["instance_interruption_behavior"] = (
-            capo_ec2.types.instance_interruption_behavior.deserialize_ec2_query(
-                child_instance_interruption_behavior
-            )
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_spot_price = el.find("spotPrice")
-    if child_spot_price is not None:
-        out["spot_price"] = str(child_spot_price.text or "")
-    child_client_token = el.find("clientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_instance_count = el.find("instanceCount")
-    if child_instance_count is not None:
-        out["instance_count"] = int(child_instance_count.text or "")
-    child_type = el.find("type")
-    if child_type is not None:
-        import capo_ec2.types.spot_instance_type
-
-        out["type"] = capo_ec2.types.spot_instance_type.deserialize_ec2_query(
-            child_type
-        )
-    child_valid_from = el.find("validFrom")
-    if child_valid_from is not None:
-        import capo_ec2.types.date_time
-
-        out["valid_from"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_valid_from
-        )
-    child_valid_until = el.find("validUntil")
-    if child_valid_until is not None:
-        import capo_ec2.types.date_time
-
-        out["valid_until"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_valid_until
-        )
-    child_launch_group = el.find("launchGroup")
-    if child_launch_group is not None:
-        out["launch_group"] = str(child_launch_group.text or "")
-    child_availability_zone_group = el.find("availabilityZoneGroup")
-    if child_availability_zone_group is not None:
-        out["availability_zone_group"] = str(child_availability_zone_group.text or "")
-    child_block_duration_minutes = el.find("blockDurationMinutes")
-    if child_block_duration_minutes is not None:
-        out["block_duration_minutes"] = int(child_block_duration_minutes.text or "")
-    return out
 
 
 def redact_sensitive(value: RequestSpotInstancesRequest) -> dict[str, Any]:

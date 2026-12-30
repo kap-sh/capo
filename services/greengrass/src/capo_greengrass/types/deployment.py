@@ -23,25 +23,6 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Deployment) -> dict:
-    out: dict = {}
-    if "created_at" in value:
-        out["CreatedAt"] = value["created_at"]
-    if "deployment_arn" in value:
-        out["DeploymentArn"] = value["deployment_arn"]
-    if "deployment_id" in value:
-        out["DeploymentId"] = value["deployment_id"]
-    if "deployment_type" in value:
-        import capo_greengrass.types.deployment_type
-
-        out["DeploymentType"] = capo_greengrass.types.deployment_type.serialize_json(
-            value["deployment_type"]
-        )
-    if "group_arn" in value:
-        out["GroupArn"] = value["group_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAt") is not None:

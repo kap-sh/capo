@@ -17,21 +17,6 @@ class BatchGetJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetJobsResponse) -> dict:
-    out: dict = {}
-    if "jobs" in value:
-        import capo_glue.types.job_list
-
-        out["Jobs"] = capo_glue.types.job_list.serialize_aws_json_1_1(value["jobs"])
-    if "jobs_not_found" in value:
-        import capo_glue.types.job_name_list
-
-        out["JobsNotFound"] = capo_glue.types.job_name_list.serialize_aws_json_1_1(
-            value["jobs_not_found"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetJobsResponse:
     out: BatchGetJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Jobs") is not None:

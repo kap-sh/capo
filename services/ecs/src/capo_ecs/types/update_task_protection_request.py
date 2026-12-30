@@ -33,26 +33,3 @@ def serialize_aws_json_1_1(value: UpdateTaskProtectionRequest) -> dict:
     if "expires_in_minutes" in value:
         out["expiresInMinutes"] = value["expires_in_minutes"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateTaskProtectionRequest:
-    out: UpdateTaskProtectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    else:
-        out["cluster"] = ""
-    if data.get("tasks") is not None:
-        import capo_ecs.types.string_list
-
-        out["tasks"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["tasks"]
-        )
-    else:
-        out["tasks"] = []
-    if data.get("protectionEnabled") is not None:
-        out["protection_enabled"] = data["protectionEnabled"]
-    else:
-        out["protection_enabled"] = False
-    if data.get("expiresInMinutes") is not None:
-        out["expires_in_minutes"] = data["expiresInMinutes"]
-    return out

@@ -14,18 +14,6 @@ class IdNamespaceAssociationInputReferencePropertiesSummary(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: IdNamespaceAssociationInputReferencePropertiesSummary,
-) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.id_namespace_type
-
-    out["idNamespaceType"] = capo_cleanrooms.types.id_namespace_type.serialize_json(
-        value["id_namespace_type"]
-    )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> IdNamespaceAssociationInputReferencePropertiesSummary:

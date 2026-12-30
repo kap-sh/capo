@@ -16,18 +16,6 @@ class PutInventoryConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutInventoryConfigurationOutput) -> dict:
-    out: dict = {}
-    import capo_acm.types.inventory_configuration
-
-    out["Configuration"] = (
-        capo_acm.types.inventory_configuration.serialize_aws_json_1_1(
-            value["configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutInventoryConfigurationOutput:
     out: PutInventoryConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:

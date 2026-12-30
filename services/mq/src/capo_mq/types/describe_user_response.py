@@ -27,29 +27,6 @@ class DescribeUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeUserResponse) -> dict:
-    out: dict = {}
-    if "broker_id" in value:
-        out["brokerId"] = value["broker_id"]
-    if "console_access" in value:
-        out["consoleAccess"] = value["console_access"]
-    if "groups" in value:
-        import capo_mq.types.__list_of__string
-
-        out["groups"] = capo_mq.types.__list_of__string.serialize_json(value["groups"])
-    if "pending" in value:
-        import capo_mq.types.user_pending_changes
-
-        out["pending"] = capo_mq.types.user_pending_changes.serialize_json(
-            value["pending"]
-        )
-    if "username" in value:
-        out["username"] = value["username"]
-    if "replication_user" in value:
-        out["replicationUser"] = value["replication_user"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeUserResponse:
     out: DescribeUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("brokerId") is not None:

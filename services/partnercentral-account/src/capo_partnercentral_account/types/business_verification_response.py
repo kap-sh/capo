@@ -26,28 +26,6 @@ class BusinessVerificationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessVerificationResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.business_verification_details
-
-    out["BusinessVerificationDetails"] = (
-        capo_partnercentral_account.types.business_verification_details.serialize_aws_json_1_0(
-            value["business_verification_details"]
-        )
-    )
-    if "completion_url" in value:
-        out["CompletionUrl"] = value["completion_url"]
-    if "completion_url_expires_at" in value:
-        import capo_partnercentral_account.types.date_time
-
-        out["CompletionUrlExpiresAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-                value["completion_url_expires_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessVerificationResponse:
     out: BusinessVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("BusinessVerificationDetails") is not None:

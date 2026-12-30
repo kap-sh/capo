@@ -21,27 +21,6 @@ class DescribeFleetDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFleetDeploymentOutput) -> dict:
-    out: dict = {}
-    if "fleet_deployment" in value:
-        import capo_gamelift.types.fleet_deployment
-
-        out["FleetDeployment"] = (
-            capo_gamelift.types.fleet_deployment.serialize_aws_json_1_1(
-                value["fleet_deployment"]
-            )
-        )
-    if "locational_deployments" in value:
-        import capo_gamelift.types.locational_deployments
-
-        out["LocationalDeployments"] = (
-            capo_gamelift.types.locational_deployments.serialize_aws_json_1_1(
-                value["locational_deployments"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFleetDeploymentOutput:
     out: DescribeFleetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetDeployment") is not None:
@@ -64,25 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFleetDeploymentOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFleetDeploymentOutput) -> dict:
-    out: dict = {}
-    if "fleet_deployment" in value:
-        import capo_gamelift.types.fleet_deployment
-
-        out["FleetDeployment"] = capo_gamelift.types.fleet_deployment.serialize_cbor(
-            value["fleet_deployment"]
-        )
-    if "locational_deployments" in value:
-        import capo_gamelift.types.locational_deployments
-
-        out["LocationalDeployments"] = (
-            capo_gamelift.types.locational_deployments.serialize_cbor(
-                value["locational_deployments"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeFleetDeploymentOutput:
     out: DescribeFleetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetDeployment") is not None:

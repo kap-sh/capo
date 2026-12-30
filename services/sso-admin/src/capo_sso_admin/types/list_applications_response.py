@@ -17,21 +17,6 @@ class ListApplicationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationsResponse) -> dict:
-    out: dict = {}
-    if "applications" in value:
-        import capo_sso_admin.types.application_list
-
-        out["Applications"] = (
-            capo_sso_admin.types.application_list.serialize_aws_json_1_1(
-                value["applications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListApplicationsResponse:
     out: ListApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Applications") is not None:

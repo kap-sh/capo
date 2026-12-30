@@ -25,35 +25,6 @@ class AutomatedReasoningCheckLogicWarning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckLogicWarning) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_bedrock.types.automated_reasoning_check_logic_warning_type
-
-        out["type"] = (
-            capo_bedrock.types.automated_reasoning_check_logic_warning_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "premises" in value:
-        import capo_bedrock.types.automated_reasoning_logic_statement_list
-
-        out["premises"] = (
-            capo_bedrock.types.automated_reasoning_logic_statement_list.serialize_json(
-                value["premises"]
-            )
-        )
-    if "claims" in value:
-        import capo_bedrock.types.automated_reasoning_logic_statement_list
-
-        out["claims"] = (
-            capo_bedrock.types.automated_reasoning_logic_statement_list.serialize_json(
-                value["claims"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningCheckLogicWarning:
     out: AutomatedReasoningCheckLogicWarning = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

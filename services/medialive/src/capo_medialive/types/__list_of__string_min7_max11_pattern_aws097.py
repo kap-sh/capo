@@ -11,9 +11,5 @@ __listOf__stringMin7Max11PatternAws097: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__stringMin7Max11PatternAws097) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> __listOf__stringMin7Max11PatternAws097:
     return [item for item in data if item is not None]

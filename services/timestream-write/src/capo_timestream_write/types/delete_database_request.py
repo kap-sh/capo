@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteDatabaseRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteDatabaseRequest:
-    out: DeleteDatabaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    return out

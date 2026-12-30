@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.batch#CRUpdateAllocationStrategy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CRUpdateAllocationStrategy: TypeAlias = Literal[
     "BEST_FIT_PROGRESSIVE",
@@ -14,7 +14,3 @@ CRUpdateAllocationStrategy: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CRUpdateAllocationStrategy) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CRUpdateAllocationStrategy:
-    return cast(CRUpdateAllocationStrategy, data)

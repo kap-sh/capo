@@ -17,14 +17,3 @@ def serialize_json(value: StreamingConfigurations) -> dict:
     if "apply_guardrail_interval" in value:
         out["applyGuardrailInterval"] = value["apply_guardrail_interval"]
     return out
-
-
-def deserialize_json(data: dict) -> StreamingConfigurations:
-    out: StreamingConfigurations = {}  # type: ignore[typeddict-item]
-    if data.get("streamFinalResponse") is not None:
-        out["stream_final_response"] = data["streamFinalResponse"]
-    else:
-        out["stream_final_response"] = False
-    if data.get("applyGuardrailInterval") is not None:
-        out["apply_guardrail_interval"] = data["applyGuardrailInterval"]
-    return out

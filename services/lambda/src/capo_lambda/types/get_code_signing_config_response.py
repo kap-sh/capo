@@ -16,16 +16,6 @@ class GetCodeSigningConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeSigningConfigResponse) -> dict:
-    out: dict = {}
-    import capo_lambda.types.code_signing_config
-
-    out["CodeSigningConfig"] = capo_lambda.types.code_signing_config.serialize_json(
-        value["code_signing_config"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCodeSigningConfigResponse:
     out: GetCodeSigningConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeSigningConfig") is not None:

@@ -22,28 +22,6 @@ class ResourceContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceContent) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.resource_content_type
-
-    out["type"] = capo_bedrock_agentcore.types.resource_content_type.serialize_json(
-        value["type"]
-    )
-    if "uri" in value:
-        out["uri"] = value["uri"]
-    if "mime_type" in value:
-        out["mimeType"] = value["mime_type"]
-    if "text" in value:
-        out["text"] = value["text"]
-    if "blob" in value:
-        import capo_bedrock_agentcore.types._prelude.blob
-
-        out["blob"] = capo_bedrock_agentcore.types._prelude.blob.serialize_json(
-            value["blob"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceContent:
     out: ResourceContent = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

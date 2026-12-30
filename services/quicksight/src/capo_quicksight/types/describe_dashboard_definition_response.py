@@ -44,47 +44,6 @@ class DescribeDashboardDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDashboardDefinitionResponse) -> dict:
-    out: dict = {}
-    if "dashboard_id" in value:
-        out["DashboardId"] = value["dashboard_id"]
-    if "errors" in value:
-        import capo_quicksight.types.dashboard_error_list
-
-        out["Errors"] = capo_quicksight.types.dashboard_error_list.serialize_json(
-            value["errors"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "resource_status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["ResourceStatus"] = capo_quicksight.types.resource_status.serialize_json(
-            value["resource_status"]
-        )
-    if "theme_arn" in value:
-        out["ThemeArn"] = value["theme_arn"]
-    if "definition" in value:
-        import capo_quicksight.types.dashboard_version_definition
-
-        out["Definition"] = (
-            capo_quicksight.types.dashboard_version_definition.serialize_json(
-                value["definition"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "dashboard_publish_options" in value:
-        import capo_quicksight.types.dashboard_publish_options
-
-        out["DashboardPublishOptions"] = (
-            capo_quicksight.types.dashboard_publish_options.serialize_json(
-                value["dashboard_publish_options"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDashboardDefinitionResponse:
     out: DescribeDashboardDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardId") is not None:

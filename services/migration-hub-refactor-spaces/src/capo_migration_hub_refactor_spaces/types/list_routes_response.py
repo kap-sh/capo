@@ -21,21 +21,6 @@ class ListRoutesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRoutesResponse) -> dict:
-    out: dict = {}
-    if "route_summary_list" in value:
-        import capo_migration_hub_refactor_spaces.types.route_summaries
-
-        out["RouteSummaryList"] = (
-            capo_migration_hub_refactor_spaces.types.route_summaries.serialize_json(
-                value["route_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRoutesResponse:
     out: ListRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RouteSummaryList") is not None:

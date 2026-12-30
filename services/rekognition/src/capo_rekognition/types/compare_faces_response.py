@@ -35,51 +35,6 @@ class CompareFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompareFacesResponse) -> dict:
-    out: dict = {}
-    if "source_image_face" in value:
-        import capo_rekognition.types.compared_source_image_face
-
-        out["SourceImageFace"] = (
-            capo_rekognition.types.compared_source_image_face.serialize_aws_json_1_1(
-                value["source_image_face"]
-            )
-        )
-    if "face_matches" in value:
-        import capo_rekognition.types.compare_faces_match_list
-
-        out["FaceMatches"] = (
-            capo_rekognition.types.compare_faces_match_list.serialize_aws_json_1_1(
-                value["face_matches"]
-            )
-        )
-    if "unmatched_faces" in value:
-        import capo_rekognition.types.compare_faces_unmatch_list
-
-        out["UnmatchedFaces"] = (
-            capo_rekognition.types.compare_faces_unmatch_list.serialize_aws_json_1_1(
-                value["unmatched_faces"]
-            )
-        )
-    if "source_image_orientation_correction" in value:
-        import capo_rekognition.types.orientation_correction
-
-        out["SourceImageOrientationCorrection"] = (
-            capo_rekognition.types.orientation_correction.serialize_aws_json_1_1(
-                value["source_image_orientation_correction"]
-            )
-        )
-    if "target_image_orientation_correction" in value:
-        import capo_rekognition.types.orientation_correction
-
-        out["TargetImageOrientationCorrection"] = (
-            capo_rekognition.types.orientation_correction.serialize_aws_json_1_1(
-                value["target_image_orientation_correction"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CompareFacesResponse:
     out: CompareFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceImageFace") is not None:

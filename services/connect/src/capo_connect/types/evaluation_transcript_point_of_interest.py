@@ -21,21 +21,6 @@ class EvaluationTranscriptPointOfInterest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationTranscriptPointOfInterest) -> dict:
-    out: dict = {}
-    if "millisecond_offsets" in value:
-        import capo_connect.types.evaluation_suggested_answer_transcript_millisecond_offsets
-
-        out["MillisecondOffsets"] = (
-            capo_connect.types.evaluation_suggested_answer_transcript_millisecond_offsets.serialize_json(
-                value["millisecond_offsets"]
-            )
-        )
-    if "transcript_segment" in value:
-        out["TranscriptSegment"] = value["transcript_segment"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationTranscriptPointOfInterest:
     out: EvaluationTranscriptPointOfInterest = {}  # type: ignore[typeddict-item]
     if data.get("MillisecondOffsets") is not None:

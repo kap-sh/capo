@@ -28,24 +28,6 @@ class PeriodontalSite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeriodontalSite) -> dict:
-    out: dict = {}
-    import capo_connecthealth.types.periodontal_site_name
-
-    out["site"] = capo_connecthealth.types.periodontal_site_name.serialize_json(
-        value["site"]
-    )
-    if "probing_depth" in value:
-        out["probingDepth"] = value["probing_depth"]
-    if "recession" in value:
-        out["recession"] = value["recession"]
-    if "bleeding" in value:
-        out["bleeding"] = value["bleeding"]
-    if "suppuration" in value:
-        out["suppuration"] = value["suppuration"]
-    return out
-
-
 def deserialize_json(data: dict) -> PeriodontalSite:
     out: PeriodontalSite = {}  # type: ignore[typeddict-item]
     if data.get("site") is not None:

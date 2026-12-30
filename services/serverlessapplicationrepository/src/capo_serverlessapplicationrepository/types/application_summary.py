@@ -41,33 +41,6 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSummary) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "author" in value:
-        out["author"] = value["author"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "home_page_url" in value:
-        out["homePageUrl"] = value["home_page_url"]
-    if "labels" in value:
-        import capo_serverlessapplicationrepository.types.__list_of__string
-
-        out["labels"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
-                value["labels"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "spdx_license_id" in value:
-        out["spdxLicenseId"] = value["spdx_license_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

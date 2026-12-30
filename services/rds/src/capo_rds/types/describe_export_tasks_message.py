@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.export_source_type
     import capo_rds.types.filter_list
@@ -55,32 +53,3 @@ def serialize_query(
         capo_rds.types.export_source_type.serialize_query(
             value["source_type"], pairs, f"{key_prefix}SourceType"
         )
-
-
-def deserialize_query(el: Element) -> DescribeExportTasksMessage:
-    out: DescribeExportTasksMessage = {}  # type: ignore[typeddict-item]
-    child_export_task_identifier = el.find("ExportTaskIdentifier")
-    if child_export_task_identifier is not None:
-        out["export_task_identifier"] = str(child_export_task_identifier.text or "")
-    child_source_arn = el.find("SourceArn")
-    if child_source_arn is not None:
-        out["source_arn"] = str(child_source_arn.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_source_type = el.find("SourceType")
-    if child_source_type is not None:
-        import capo_rds.types.export_source_type
-
-        out["source_type"] = capo_rds.types.export_source_type.deserialize_query(
-            child_source_type
-        )
-    return out

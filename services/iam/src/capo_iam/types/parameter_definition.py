@@ -37,33 +37,6 @@ class ParameterDefinition(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ParameterDefinition, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Name", str(value["name"])))
-    import capo_iam.types.parameter_type_type
-
-    capo_iam.types.parameter_type_type.serialize_query(
-        value["type"], pairs, f"{key_prefix}Type"
-    )
-    if "sub_type" in value:
-        pairs.append((f"{key_prefix}SubType", str(value["sub_type"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    pairs.append(
-        (
-            f"{key_prefix}IsRequired",
-            "true" if value.get("is_required", False) else "false",
-        )
-    )
-    if "default_value" in value:
-        pairs.append((f"{key_prefix}DefaultValue", str(value["default_value"])))
-    pairs.append(
-        (f"{key_prefix}Immutable", "true" if value.get("immutable", False) else "false")
-    )
-
-
 def deserialize_query(el: Element) -> ParameterDefinition:
     out: ParameterDefinition = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

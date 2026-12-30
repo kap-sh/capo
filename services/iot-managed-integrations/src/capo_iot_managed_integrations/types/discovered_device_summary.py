@@ -52,47 +52,6 @@ class DiscoveredDeviceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveredDeviceSummary) -> dict:
-    out: dict = {}
-    if "connector_device_id" in value:
-        out["ConnectorDeviceId"] = value["connector_device_id"]
-    if "connector_device_name" in value:
-        out["ConnectorDeviceName"] = value["connector_device_name"]
-    if "device_types" in value:
-        import capo_iot_managed_integrations.types.device_type_list
-
-        out["DeviceTypes"] = (
-            capo_iot_managed_integrations.types.device_type_list.serialize_json(
-                value["device_types"]
-            )
-        )
-    if "managed_thing_id" in value:
-        out["ManagedThingId"] = value["managed_thing_id"]
-    if "modification" in value:
-        import capo_iot_managed_integrations.types.discovery_modification
-
-        out["Modification"] = (
-            capo_iot_managed_integrations.types.discovery_modification.serialize_json(
-                value["modification"]
-            )
-        )
-    if "discovered_at" in value:
-        import capo_iot_managed_integrations.types.discovered_at
-
-        out["DiscoveredAt"] = (
-            capo_iot_managed_integrations.types.discovered_at.serialize_json(
-                value["discovered_at"]
-            )
-        )
-    if "brand" in value:
-        out["Brand"] = value["brand"]
-    if "model" in value:
-        out["Model"] = value["model"]
-    if "authentication_material" in value:
-        out["AuthenticationMaterial"] = value["authentication_material"]
-    return out
-
-
 def deserialize_json(data: dict) -> DiscoveredDeviceSummary:
     out: DiscoveredDeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorDeviceId") is not None:

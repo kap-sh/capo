@@ -48,26 +48,3 @@ def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListConnectionsRequest:
-    out: ListConnectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ConnectionType") is not None:
-        out["connection_type"] = data["ConnectionType"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("OtherParticipantIdentifiers") is not None:
-        import capo_partnercentral_account.types.participant_identifier_list
-
-        out["other_participant_identifiers"] = (
-            capo_partnercentral_account.types.participant_identifier_list.deserialize_aws_json_1_0(
-                data["OtherParticipantIdentifiers"]
-            )
-        )
-    return out

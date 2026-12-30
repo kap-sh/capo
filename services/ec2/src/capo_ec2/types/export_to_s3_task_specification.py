@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.container_format
     import capo_ec2.types.disk_image_format
@@ -44,30 +42,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}S3Bucket", str(value["s3_bucket"])))
     if "s3_prefix" in value:
         pairs.append((f"{key_prefix}S3Prefix", str(value["s3_prefix"])))
-
-
-def deserialize_ec2_query(el: Element) -> ExportToS3TaskSpecification:
-    out: ExportToS3TaskSpecification = {}  # type: ignore[typeddict-item]
-    child_disk_image_format = el.find("diskImageFormat")
-    if child_disk_image_format is not None:
-        import capo_ec2.types.disk_image_format
-
-        out["disk_image_format"] = (
-            capo_ec2.types.disk_image_format.deserialize_ec2_query(
-                child_disk_image_format
-            )
-        )
-    child_container_format = el.find("containerFormat")
-    if child_container_format is not None:
-        import capo_ec2.types.container_format
-
-        out["container_format"] = capo_ec2.types.container_format.deserialize_ec2_query(
-            child_container_format
-        )
-    child_s3_bucket = el.find("s3Bucket")
-    if child_s3_bucket is not None:
-        out["s3_bucket"] = str(child_s3_bucket.text or "")
-    child_s3_prefix = el.find("s3Prefix")
-    if child_s3_prefix is not None:
-        out["s3_prefix"] = str(child_s3_prefix.text or "")
-    return out

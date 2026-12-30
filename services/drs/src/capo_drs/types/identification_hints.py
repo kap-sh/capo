@@ -21,19 +21,6 @@ class IdentificationHints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentificationHints) -> dict:
-    out: dict = {}
-    if "fqdn" in value:
-        out["fqdn"] = value["fqdn"]
-    if "hostname" in value:
-        out["hostname"] = value["hostname"]
-    if "vm_ware_uuid" in value:
-        out["vmWareUuid"] = value["vm_ware_uuid"]
-    if "aws_instance_id" in value:
-        out["awsInstanceID"] = value["aws_instance_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> IdentificationHints:
     out: IdentificationHints = {}  # type: ignore[typeddict-item]
     if data.get("fqdn") is not None:

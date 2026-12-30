@@ -19,15 +19,6 @@ class MlflowDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MlflowDetails) -> dict:
-    out: dict = {}
-    if "mlflow_experiment_id" in value:
-        out["MlflowExperimentId"] = value["mlflow_experiment_id"]
-    if "mlflow_run_id" in value:
-        out["MlflowRunId"] = value["mlflow_run_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MlflowDetails:
     out: MlflowDetails = {}  # type: ignore[typeddict-item]
     if data.get("MlflowExperimentId") is not None:

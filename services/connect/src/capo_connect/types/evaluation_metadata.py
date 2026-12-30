@@ -47,55 +47,6 @@ class EvaluationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationMetadata) -> dict:
-    out: dict = {}
-    out["ContactId"] = value["contact_id"]
-    out["EvaluatorArn"] = value["evaluator_arn"]
-    if "contact_agent_id" in value:
-        out["ContactAgentId"] = value["contact_agent_id"]
-    if "calibration_session_id" in value:
-        out["CalibrationSessionId"] = value["calibration_session_id"]
-    if "score" in value:
-        import capo_connect.types.evaluation_score
-
-        out["Score"] = capo_connect.types.evaluation_score.serialize_json(
-            value["score"]
-        )
-    if "auto_evaluation" in value:
-        import capo_connect.types.auto_evaluation_details
-
-        out["AutoEvaluation"] = (
-            capo_connect.types.auto_evaluation_details.serialize_json(
-                value["auto_evaluation"]
-            )
-        )
-    if "acknowledgement" in value:
-        import capo_connect.types.evaluation_acknowledgement
-
-        out["Acknowledgement"] = (
-            capo_connect.types.evaluation_acknowledgement.serialize_json(
-                value["acknowledgement"]
-            )
-        )
-    if "review" in value:
-        import capo_connect.types.evaluation_review_metadata
-
-        out["Review"] = capo_connect.types.evaluation_review_metadata.serialize_json(
-            value["review"]
-        )
-    if "contact_participant" in value:
-        import capo_connect.types.evaluation_contact_participant
-
-        out["ContactParticipant"] = (
-            capo_connect.types.evaluation_contact_participant.serialize_json(
-                value["contact_participant"]
-            )
-        )
-    if "sampling_job_id" in value:
-        out["SamplingJobId"] = value["sampling_job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationMetadata:
     out: EvaluationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:

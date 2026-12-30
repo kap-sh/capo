@@ -47,53 +47,6 @@ class CreateMarketplaceRevenueShareAllocationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateMarketplaceRevenueShareAllocationOutput) -> dict:
-    out: dict = {}
-    out["MarketplaceRevenueShareAllocationId"] = value[
-        "marketplace_revenue_share_allocation_id"
-    ]
-    if "marketplace_revenue_share_identifier" in value:
-        out["MarketplaceRevenueShareIdentifier"] = value[
-            "marketplace_revenue_share_identifier"
-        ]
-    out["EffectiveFrom"] = value["effective_from"]
-    if "effective_until" in value:
-        out["EffectiveUntil"] = value["effective_until"]
-    out["RevenueSharePercent"] = value["revenue_share_percent"]
-    import capo_partnercentral_revenue_measurement.types.allocation_status
-
-    out["Status"] = (
-        capo_partnercentral_revenue_measurement.types.allocation_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "created_date" in value:
-        import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-        out["CreatedDate"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-                value["created_date"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_partnercentral_revenue_measurement.types._prelude.timestamp
-
-        out["LastModifiedDate"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.serialize_cbor(
-                value["last_modified_date"]
-            )
-        )
-    if "marketplace_revenue_share_revision" in value:
-        out["MarketplaceRevenueShareRevision"] = value[
-            "marketplace_revenue_share_revision"
-        ]
-    if "marketplace_revenue_share_latest_revision" in value:
-        out["MarketplaceRevenueShareLatestRevision"] = value[
-            "marketplace_revenue_share_latest_revision"
-        ]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateMarketplaceRevenueShareAllocationOutput:
     out: CreateMarketplaceRevenueShareAllocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("MarketplaceRevenueShareAllocationId") is not None:

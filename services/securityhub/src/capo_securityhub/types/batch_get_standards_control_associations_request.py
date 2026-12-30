@@ -27,16 +27,3 @@ def serialize_json(value: BatchGetStandardsControlAssociationsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetStandardsControlAssociationsRequest:
-    out: BatchGetStandardsControlAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StandardsControlAssociationIds") is not None:
-        import capo_securityhub.types.standards_control_association_ids
-
-        out["standards_control_association_ids"] = (
-            capo_securityhub.types.standards_control_association_ids.deserialize_json(
-                data["StandardsControlAssociationIds"]
-            )
-        )
-    return out

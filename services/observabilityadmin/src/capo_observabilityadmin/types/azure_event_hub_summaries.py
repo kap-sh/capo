@@ -11,17 +11,6 @@ AzureEventHubSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureEventHubSummaries) -> list:
-    import capo_observabilityadmin.types.azure_event_hub_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_observabilityadmin.types.azure_event_hub_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AzureEventHubSummaries:
     import capo_observabilityadmin.types.azure_event_hub_summary
 

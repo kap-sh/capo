@@ -17,19 +17,6 @@ class ListEndpointsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEndpointsResult) -> dict:
-    out: dict = {}
-    if "endpoints" in value:
-        import capo_s3outposts.types.endpoints
-
-        out["Endpoints"] = capo_s3outposts.types.endpoints.serialize_json(
-            value["endpoints"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEndpointsResult:
     out: ListEndpointsResult = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:

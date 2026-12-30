@@ -17,19 +17,6 @@ class ListTagsForStreamOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForStreamOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "tags" in value:
-        import capo_kinesis_video.types.resource_tags
-
-        out["Tags"] = capo_kinesis_video.types.resource_tags.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsForStreamOutput:
     out: ListTagsForStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

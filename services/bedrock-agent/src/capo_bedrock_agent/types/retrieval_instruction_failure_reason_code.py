@@ -11,9 +11,5 @@ RetrievalInstructionFailureReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalInstructionFailureReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RetrievalInstructionFailureReasonCode:
     return cast(RetrievalInstructionFailureReasonCode, data)

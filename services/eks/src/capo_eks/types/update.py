@@ -32,39 +32,6 @@ class Update(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Update) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        import capo_eks.types.update_status
-
-        out["status"] = capo_eks.types.update_status.serialize_json(value["status"])
-    if "type" in value:
-        import capo_eks.types.update_type
-
-        out["type"] = capo_eks.types.update_type.serialize_json(value["type"])
-    if "params" in value:
-        import capo_eks.types.update_params
-
-        out["params"] = capo_eks.types.update_params.serialize_json(value["params"])
-    if "created_at" in value:
-        import capo_eks.types.timestamp
-
-        out["createdAt"] = capo_eks.types.timestamp.serialize_json(value["created_at"])
-    if "errors" in value:
-        import capo_eks.types.error_details
-
-        out["errors"] = capo_eks.types.error_details.serialize_json(value["errors"])
-    if "cancellation" in value:
-        import capo_eks.types.cancellation
-
-        out["cancellation"] = capo_eks.types.cancellation.serialize_json(
-            value["cancellation"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Update:
     out: Update = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

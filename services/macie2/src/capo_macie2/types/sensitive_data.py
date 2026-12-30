@@ -11,15 +11,6 @@ SensitiveData: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveData) -> list:
-    import capo_macie2.types.sensitive_data_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.sensitive_data_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SensitiveData:
     import capo_macie2.types.sensitive_data_item
 

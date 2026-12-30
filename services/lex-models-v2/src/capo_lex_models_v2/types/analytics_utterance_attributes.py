@@ -20,18 +20,3 @@ def serialize_json(value: AnalyticsUtteranceAttributes) -> list:
             capo_lex_models_v2.types.analytics_utterance_attribute.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AnalyticsUtteranceAttributes:
-    import capo_lex_models_v2.types.analytics_utterance_attribute
-
-    out: AnalyticsUtteranceAttributes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.analytics_utterance_attribute.deserialize_json(
-                item
-            )
-        )
-    return out

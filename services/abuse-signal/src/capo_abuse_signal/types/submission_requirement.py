@@ -13,15 +13,6 @@ class SubmissionRequirement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmissionRequirement) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    out["path"] = value["path"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> SubmissionRequirement:
     out: SubmissionRequirement = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

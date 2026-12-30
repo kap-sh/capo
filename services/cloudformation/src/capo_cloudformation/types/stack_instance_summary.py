@@ -58,54 +58,6 @@ class StackInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: StackInstanceSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_set_id" in value:
-        pairs.append((f"{key_prefix}StackSetId", str(value["stack_set_id"])))
-    if "region" in value:
-        pairs.append((f"{key_prefix}Region", str(value["region"])))
-    if "account" in value:
-        pairs.append((f"{key_prefix}Account", str(value["account"])))
-    if "stack_id" in value:
-        pairs.append((f"{key_prefix}StackId", str(value["stack_id"])))
-    if "status" in value:
-        import capo_cloudformation.types.stack_instance_status
-
-        capo_cloudformation.types.stack_instance_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "status_reason" in value:
-        pairs.append((f"{key_prefix}StatusReason", str(value["status_reason"])))
-    if "stack_instance_status" in value:
-        import capo_cloudformation.types.stack_instance_comprehensive_status
-
-        capo_cloudformation.types.stack_instance_comprehensive_status.serialize_query(
-            value["stack_instance_status"], pairs, f"{key_prefix}StackInstanceStatus"
-        )
-    if "organizational_unit_id" in value:
-        pairs.append(
-            (f"{key_prefix}OrganizationalUnitId", str(value["organizational_unit_id"]))
-        )
-    if "drift_status" in value:
-        import capo_cloudformation.types.stack_drift_status
-
-        capo_cloudformation.types.stack_drift_status.serialize_query(
-            value["drift_status"], pairs, f"{key_prefix}DriftStatus"
-        )
-    if "last_drift_check_timestamp" in value:
-        import capo_cloudformation.types.timestamp
-
-        capo_cloudformation.types.timestamp.serialize_query(
-            value["last_drift_check_timestamp"],
-            pairs,
-            f"{key_prefix}LastDriftCheckTimestamp",
-        )
-    if "last_operation_id" in value:
-        pairs.append((f"{key_prefix}LastOperationId", str(value["last_operation_id"])))
-
-
 def deserialize_query(el: Element) -> StackInstanceSummary:
     out: StackInstanceSummary = {}  # type: ignore[typeddict-item]
     child_stack_set_id = el.find("StackSetId")

@@ -9,15 +9,6 @@ ThingAttributeList: TypeAlias = list["capo_iot.types.thing_attribute.ThingAttrib
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingAttributeList) -> list:
-    import capo_iot.types.thing_attribute
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.thing_attribute.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ThingAttributeList:
     import capo_iot.types.thing_attribute
 

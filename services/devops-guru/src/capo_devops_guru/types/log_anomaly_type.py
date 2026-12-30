@@ -15,9 +15,5 @@ LogAnomalyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogAnomalyType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> LogAnomalyType:
     return cast(LogAnomalyType, data)

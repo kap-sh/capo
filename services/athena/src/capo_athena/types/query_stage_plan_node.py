@@ -24,27 +24,6 @@ class QueryStagePlanNode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryStagePlanNode) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "children" in value:
-        import capo_athena.types.query_stage_plan_nodes
-
-        out["Children"] = capo_athena.types.query_stage_plan_nodes.serialize_json(
-            value["children"]
-        )
-    if "remote_sources" in value:
-        import capo_athena.types.string_list
-
-        out["RemoteSources"] = capo_athena.types.string_list.serialize_json(
-            value["remote_sources"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryStagePlanNode:
     out: QueryStagePlanNode = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

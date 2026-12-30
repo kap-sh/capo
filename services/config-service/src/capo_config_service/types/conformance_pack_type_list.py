@@ -20,18 +20,3 @@ def serialize_aws_json_1_1(value: ConformancePackTypeList) -> list:
             capo_config_service.types.conformance_pack_type.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ConformancePackTypeList:
-    import capo_config_service.types.conformance_pack_type
-
-    out: ConformancePackTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_config_service.types.conformance_pack_type.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

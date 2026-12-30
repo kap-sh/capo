@@ -9,12 +9,6 @@ class SendWhatsAppConversionEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendWhatsAppConversionEventOutput) -> dict:
-    out: dict = {}
-    out["requestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SendWhatsAppConversionEventOutput:
     out: SendWhatsAppConversionEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

@@ -19,20 +19,6 @@ class HarnessToolResultBlockStart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessToolResultBlockStart) -> dict:
-    out: dict = {}
-    out["toolUseId"] = value["tool_use_id"]
-    if "status" in value:
-        import capo_bedrock_agentcore.types.harness_tool_use_status
-
-        out["status"] = (
-            capo_bedrock_agentcore.types.harness_tool_use_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessToolResultBlockStart:
     out: HarnessToolResultBlockStart = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:

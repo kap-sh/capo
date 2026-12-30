@@ -17,18 +17,6 @@ class GetDatabasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDatabasesResponse) -> dict:
-    out: dict = {}
-    import capo_glue.types.database_list
-
-    out["DatabaseList"] = capo_glue.types.database_list.serialize_aws_json_1_1(
-        value["database_list"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDatabasesResponse:
     out: GetDatabasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseList") is not None:

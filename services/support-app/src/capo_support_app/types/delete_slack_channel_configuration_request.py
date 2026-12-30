@@ -22,16 +22,3 @@ def serialize_json(value: DeleteSlackChannelConfigurationRequest) -> dict:
     out["teamId"] = value["team_id"]
     out["channelId"] = value["channel_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSlackChannelConfigurationRequest:
-    out: DeleteSlackChannelConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("teamId") is not None:
-        out["team_id"] = data["teamId"]
-    else:
-        out["team_id"] = ""
-    if data.get("channelId") is not None:
-        out["channel_id"] = data["channelId"]
-    else:
-        out["channel_id"] = ""
-    return out

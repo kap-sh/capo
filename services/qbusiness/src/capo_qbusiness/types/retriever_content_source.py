@@ -18,12 +18,3 @@ def serialize_json(value: RetrieverContentSource) -> dict:
     out: dict = {}
     out["retrieverId"] = value["retriever_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RetrieverContentSource:
-    out: RetrieverContentSource = {}  # type: ignore[typeddict-item]
-    if data.get("retrieverId") is not None:
-        out["retriever_id"] = data["retrieverId"]
-    else:
-        out["retriever_id"] = ""
-    return out

@@ -19,21 +19,6 @@ class WaypointOptimizationFailedConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationFailedConstraint) -> dict:
-    out: dict = {}
-    if "constraint" in value:
-        import capo_geo_routes.types.waypoint_optimization_constraint
-
-        out["Constraint"] = (
-            capo_geo_routes.types.waypoint_optimization_constraint.serialize_json(
-                value["constraint"]
-            )
-        )
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> WaypointOptimizationFailedConstraint:
     out: WaypointOptimizationFailedConstraint = {}  # type: ignore[typeddict-item]
     if data.get("Constraint") is not None:

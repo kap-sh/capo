@@ -48,66 +48,6 @@ class DBProxyEndpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBProxyEndpoint, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_proxy_endpoint_name" in value:
-        pairs.append(
-            (f"{key_prefix}DBProxyEndpointName", str(value["db_proxy_endpoint_name"]))
-        )
-    if "db_proxy_endpoint_arn" in value:
-        pairs.append(
-            (f"{key_prefix}DBProxyEndpointArn", str(value["db_proxy_endpoint_arn"]))
-        )
-    if "db_proxy_name" in value:
-        pairs.append((f"{key_prefix}DBProxyName", str(value["db_proxy_name"])))
-    if "status" in value:
-        import capo_rds.types.db_proxy_endpoint_status
-
-        capo_rds.types.db_proxy_endpoint_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "vpc_security_group_ids" in value:
-        import capo_rds.types.string_list
-
-        capo_rds.types.string_list.serialize_query(
-            value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
-        )
-    if "vpc_subnet_ids" in value:
-        import capo_rds.types.string_list
-
-        capo_rds.types.string_list.serialize_query(
-            value["vpc_subnet_ids"], pairs, f"{key_prefix}VpcSubnetIds"
-        )
-    if "endpoint" in value:
-        pairs.append((f"{key_prefix}Endpoint", str(value["endpoint"])))
-    if "created_date" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["created_date"], pairs, f"{key_prefix}CreatedDate"
-        )
-    if "target_role" in value:
-        import capo_rds.types.db_proxy_endpoint_target_role
-
-        capo_rds.types.db_proxy_endpoint_target_role.serialize_query(
-            value["target_role"], pairs, f"{key_prefix}TargetRole"
-        )
-    if "is_default" in value:
-        pairs.append(
-            (f"{key_prefix}IsDefault", "true" if value["is_default"] else "false")
-        )
-    if "endpoint_network_type" in value:
-        import capo_rds.types.endpoint_network_type
-
-        capo_rds.types.endpoint_network_type.serialize_query(
-            value["endpoint_network_type"], pairs, f"{key_prefix}EndpointNetworkType"
-        )
-
-
 def deserialize_query(el: Element) -> DBProxyEndpoint:
     out: DBProxyEndpoint = {}  # type: ignore[typeddict-item]
     child_db_proxy_endpoint_name = el.find("DBProxyEndpointName")

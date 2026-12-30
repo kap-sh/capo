@@ -31,28 +31,6 @@ class BatchGetSecurityRequirementResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSecurityRequirementResult) -> dict:
-    out: dict = {}
-    out["packId"] = value["pack_id"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    out["domain"] = value["domain"]
-    out["evaluation"] = value["evaluation"]
-    if "remediation" in value:
-        out["remediation"] = value["remediation"]
-    import capo_securityagent._protocol.serialize
-
-    out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_securityagent._protocol.serialize
-
-    out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetSecurityRequirementResult:
     out: BatchGetSecurityRequirementResult = {}  # type: ignore[typeddict-item]
     if data.get("packId") is not None:

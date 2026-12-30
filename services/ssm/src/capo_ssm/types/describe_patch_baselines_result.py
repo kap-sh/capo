@@ -19,21 +19,6 @@ class DescribePatchBaselinesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePatchBaselinesResult) -> dict:
-    out: dict = {}
-    if "baseline_identities" in value:
-        import capo_ssm.types.patch_baseline_identity_list
-
-        out["BaselineIdentities"] = (
-            capo_ssm.types.patch_baseline_identity_list.serialize_aws_json_1_1(
-                value["baseline_identities"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePatchBaselinesResult:
     out: DescribePatchBaselinesResult = {}  # type: ignore[typeddict-item]
     if data.get("BaselineIdentities") is not None:

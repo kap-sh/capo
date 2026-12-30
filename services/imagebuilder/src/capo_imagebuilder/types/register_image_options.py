@@ -26,12 +26,3 @@ def serialize_json(value: RegisterImageOptions) -> dict:
     if "uefi_data" in value:
         out["uefiData"] = value["uefi_data"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterImageOptions:
-    out: RegisterImageOptions = {}  # type: ignore[typeddict-item]
-    if data.get("secureBootEnabled") is not None:
-        out["secure_boot_enabled"] = data["secureBootEnabled"]
-    if data.get("uefiData") is not None:
-        out["uefi_data"] = data["uefiData"]
-    return out

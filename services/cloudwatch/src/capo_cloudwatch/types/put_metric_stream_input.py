@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.amazon_resource_name
     import capo_cloudwatch.types.include_linked_accounts_metrics
@@ -103,57 +101,6 @@ def serialize_aws_json_1_0(value: PutMetricStreamInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutMetricStreamInput:
-    out: PutMetricStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("IncludeFilters") is not None:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["include_filters"] = (
-            capo_cloudwatch.types.metric_stream_filters.deserialize_aws_json_1_0(
-                data["IncludeFilters"]
-            )
-        )
-    if data.get("ExcludeFilters") is not None:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["exclude_filters"] = (
-            capo_cloudwatch.types.metric_stream_filters.deserialize_aws_json_1_0(
-                data["ExcludeFilters"]
-            )
-        )
-    if data.get("FirehoseArn") is not None:
-        out["firehose_arn"] = data["FirehoseArn"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("OutputFormat") is not None:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        out["output_format"] = (
-            capo_cloudwatch.types.metric_stream_output_format.deserialize_aws_json_1_0(
-                data["OutputFormat"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("StatisticsConfigurations") is not None:
-        import capo_cloudwatch.types.metric_stream_statistics_configurations
-
-        out["statistics_configurations"] = (
-            capo_cloudwatch.types.metric_stream_statistics_configurations.deserialize_aws_json_1_0(
-                data["StatisticsConfigurations"]
-            )
-        )
-    if data.get("IncludeLinkedAccountsMetrics") is not None:
-        out["include_linked_accounts_metrics"] = data["IncludeLinkedAccountsMetrics"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: PutMetricStreamInput, pairs: list[tuple[str, str]], prefix: str
@@ -206,66 +153,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PutMetricStreamInput:
-    out: PutMetricStreamInput = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_include_filters = el.find("IncludeFilters")
-    if child_include_filters is not None:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["include_filters"] = (
-            capo_cloudwatch.types.metric_stream_filters.deserialize_query(
-                child_include_filters
-            )
-        )
-    child_exclude_filters = el.find("ExcludeFilters")
-    if child_exclude_filters is not None:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["exclude_filters"] = (
-            capo_cloudwatch.types.metric_stream_filters.deserialize_query(
-                child_exclude_filters
-            )
-        )
-    child_firehose_arn = el.find("FirehoseArn")
-    if child_firehose_arn is not None:
-        out["firehose_arn"] = str(child_firehose_arn.text or "")
-    child_role_arn = el.find("RoleArn")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    child_output_format = el.find("OutputFormat")
-    if child_output_format is not None:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        out["output_format"] = (
-            capo_cloudwatch.types.metric_stream_output_format.deserialize_query(
-                child_output_format
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
-    child_statistics_configurations = el.find("StatisticsConfigurations")
-    if child_statistics_configurations is not None:
-        import capo_cloudwatch.types.metric_stream_statistics_configurations
-
-        out["statistics_configurations"] = (
-            capo_cloudwatch.types.metric_stream_statistics_configurations.deserialize_query(
-                child_statistics_configurations
-            )
-        )
-    child_include_linked_accounts_metrics = el.find("IncludeLinkedAccountsMetrics")
-    if child_include_linked_accounts_metrics is not None:
-        out["include_linked_accounts_metrics"] = (
-            child_include_linked_accounts_metrics.text or ""
-        ).lower() == "true"
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutMetricStreamInput) -> dict:
     out: dict = {}
@@ -313,53 +200,4 @@ def serialize_cbor(value: PutMetricStreamInput) -> dict:
         )
     if "include_linked_accounts_metrics" in value:
         out["IncludeLinkedAccountsMetrics"] = value["include_linked_accounts_metrics"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutMetricStreamInput:
-    out: PutMetricStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("IncludeFilters") is not None:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["include_filters"] = (
-            capo_cloudwatch.types.metric_stream_filters.deserialize_cbor(
-                data["IncludeFilters"]
-            )
-        )
-    if data.get("ExcludeFilters") is not None:
-        import capo_cloudwatch.types.metric_stream_filters
-
-        out["exclude_filters"] = (
-            capo_cloudwatch.types.metric_stream_filters.deserialize_cbor(
-                data["ExcludeFilters"]
-            )
-        )
-    if data.get("FirehoseArn") is not None:
-        out["firehose_arn"] = data["FirehoseArn"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("OutputFormat") is not None:
-        import capo_cloudwatch.types.metric_stream_output_format
-
-        out["output_format"] = (
-            capo_cloudwatch.types.metric_stream_output_format.deserialize_cbor(
-                data["OutputFormat"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("StatisticsConfigurations") is not None:
-        import capo_cloudwatch.types.metric_stream_statistics_configurations
-
-        out["statistics_configurations"] = (
-            capo_cloudwatch.types.metric_stream_statistics_configurations.deserialize_cbor(
-                data["StatisticsConfigurations"]
-            )
-        )
-    if data.get("IncludeLinkedAccountsMetrics") is not None:
-        out["include_linked_accounts_metrics"] = data["IncludeLinkedAccountsMetrics"]
     return out

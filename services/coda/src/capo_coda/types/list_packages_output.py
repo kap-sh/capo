@@ -17,18 +17,6 @@ class ListPackagesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPackagesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_coda.types.package_summary_list
-
-    out["Packages"] = capo_coda.types.package_summary_list.serialize_aws_json_1_0(
-        value["packages"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListPackagesOutput:
     out: ListPackagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

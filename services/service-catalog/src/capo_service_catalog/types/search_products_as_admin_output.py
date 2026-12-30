@@ -19,21 +19,6 @@ class SearchProductsAsAdminOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchProductsAsAdminOutput) -> dict:
-    out: dict = {}
-    if "product_view_details" in value:
-        import capo_service_catalog.types.product_view_details
-
-        out["ProductViewDetails"] = (
-            capo_service_catalog.types.product_view_details.serialize_aws_json_1_1(
-                value["product_view_details"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SearchProductsAsAdminOutput:
     out: SearchProductsAsAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetails") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> SearchProductsAsAdminOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchProductsAsAdminOutput) -> dict:
-    out: dict = {}
-    if "product_view_details" in value:
-        import capo_service_catalog.types.product_view_details
-
-        out["ProductViewDetails"] = (
-            capo_service_catalog.types.product_view_details.serialize_cbor(
-                value["product_view_details"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SearchProductsAsAdminOutput:
     out: SearchProductsAsAdminOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewDetails") is not None:

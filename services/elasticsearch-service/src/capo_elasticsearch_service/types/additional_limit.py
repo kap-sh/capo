@@ -19,21 +19,6 @@ class AdditionalLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalLimit) -> dict:
-    out: dict = {}
-    if "limit_name" in value:
-        out["LimitName"] = value["limit_name"]
-    if "limit_values" in value:
-        import capo_elasticsearch_service.types.limit_value_list
-
-        out["LimitValues"] = (
-            capo_elasticsearch_service.types.limit_value_list.serialize_json(
-                value["limit_values"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AdditionalLimit:
     out: AdditionalLimit = {}  # type: ignore[typeddict-item]
     if data.get("LimitName") is not None:

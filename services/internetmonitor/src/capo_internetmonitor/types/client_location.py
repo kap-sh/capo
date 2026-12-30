@@ -23,37 +23,6 @@ class ClientLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientLocation) -> dict:
-    out: dict = {}
-    out["ASName"] = value["as_name"]
-    out["ASNumber"] = value["as_number"]
-    out["Country"] = value["country"]
-    if "subdivision" in value:
-        out["Subdivision"] = value["subdivision"]
-    if "metro" in value:
-        out["Metro"] = value["metro"]
-    out["City"] = value["city"]
-    out["Latitude"] = (
-        "NaN"
-        if value["latitude"] != value["latitude"]
-        else "Infinity"
-        if value["latitude"] == float("inf")
-        else "-Infinity"
-        if value["latitude"] == float("-inf")
-        else value["latitude"]
-    )
-    out["Longitude"] = (
-        "NaN"
-        if value["longitude"] != value["longitude"]
-        else "Infinity"
-        if value["longitude"] == float("inf")
-        else "-Infinity"
-        if value["longitude"] == float("-inf")
-        else value["longitude"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ClientLocation:
     out: ClientLocation = {}  # type: ignore[typeddict-item]
     if data.get("ASName") is not None:

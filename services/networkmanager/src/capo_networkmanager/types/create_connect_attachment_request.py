@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_networkmanager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_networkmanager.types.attachment_id
     import capo_networkmanager.types.client_token
@@ -84,55 +82,4 @@ def serialize_json(value: CreateConnectAttachmentRequest) -> dict:
         out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateConnectAttachmentRequest:
-    out: CreateConnectAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CoreNetworkId") is not None:
-        out["core_network_id"] = data["CoreNetworkId"]
-    else:
-        out["core_network_id"] = ""
-    if data.get("EdgeLocation") is not None:
-        out["edge_location"] = data["EdgeLocation"]
-    else:
-        out["edge_location"] = ""
-    if data.get("TransportAttachmentId") is not None:
-        out["transport_attachment_id"] = data["TransportAttachmentId"]
-    else:
-        out["transport_attachment_id"] = ""
-    if data.get("RoutingPolicyLabel") is not None:
-        out["routing_policy_label"] = data["RoutingPolicyLabel"]
-    if data.get("NatGatewaySupport") is not None:
-        import capo_networkmanager.types.nat_gateway_support_value
-
-        out["nat_gateway_support"] = (
-            capo_networkmanager.types.nat_gateway_support_value.deserialize_json(
-                data["NatGatewaySupport"]
-            )
-        )
-    if data.get("NatGatewayRules") is not None:
-        import capo_networkmanager.types.nat_rule_request_list
-
-        out["nat_gateway_rules"] = (
-            capo_networkmanager.types.nat_rule_request_list.deserialize_json(
-                data["NatGatewayRules"]
-            )
-        )
-    if data.get("Options") is not None:
-        import capo_networkmanager.types.connect_attachment_options
-
-        out["options"] = (
-            capo_networkmanager.types.connect_attachment_options.deserialize_json(
-                data["Options"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateConnectAttachmentRequest.options required")
-    if data.get("Tags") is not None:
-        import capo_networkmanager.types.tag_list
-
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

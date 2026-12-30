@@ -34,36 +34,6 @@ class Capture(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Capture) -> dict:
-    out: dict = {}
-    out["captureId"] = value["capture_id"]
-    import capo_bedrock_agentcore.types.payment_intent_amount
-
-    out["captureAmount"] = (
-        capo_bedrock_agentcore.types.payment_intent_amount.serialize_json(
-            value["capture_amount"]
-        )
-    )
-    import capo_bedrock_agentcore.types.capture_status
-
-    out["status"] = capo_bedrock_agentcore.types.capture_status.serialize_json(
-        value["status"]
-    )
-    if "partner_capture_reference" in value:
-        out["partnerCaptureReference"] = value["partner_capture_reference"]
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Capture:
     out: Capture = {}  # type: ignore[typeddict-item]
     if data.get("captureId") is not None:

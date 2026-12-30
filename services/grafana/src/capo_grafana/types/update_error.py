@@ -20,18 +20,6 @@ class UpdateError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateError) -> dict:
-    out: dict = {}
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    import capo_grafana.types.update_instruction
-
-    out["causedBy"] = capo_grafana.types.update_instruction.serialize_json(
-        value["caused_by"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateError:
     out: UpdateError = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

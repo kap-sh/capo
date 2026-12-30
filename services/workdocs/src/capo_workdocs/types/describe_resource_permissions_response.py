@@ -17,19 +17,6 @@ class DescribeResourcePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeResourcePermissionsResponse) -> dict:
-    out: dict = {}
-    if "principals" in value:
-        import capo_workdocs.types.principal_list
-
-        out["Principals"] = capo_workdocs.types.principal_list.serialize_json(
-            value["principals"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeResourcePermissionsResponse:
     out: DescribeResourcePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Principals") is not None:

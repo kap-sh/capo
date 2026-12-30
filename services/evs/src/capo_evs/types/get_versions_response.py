@@ -19,23 +19,6 @@ class GetVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetVersionsResponse) -> dict:
-    out: dict = {}
-    import capo_evs.types.vcf_version_list
-
-    out["vcfVersions"] = capo_evs.types.vcf_version_list.serialize_aws_json_1_0(
-        value["vcf_versions"]
-    )
-    import capo_evs.types.instance_type_esx_versions_list
-
-    out["instanceTypeEsxVersions"] = (
-        capo_evs.types.instance_type_esx_versions_list.serialize_aws_json_1_0(
-            value["instance_type_esx_versions"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetVersionsResponse:
     out: GetVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("vcfVersions") is not None:

@@ -34,33 +34,6 @@ class ResourceStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceStatistics) -> dict:
-    out: dict = {}
-    if "total_bytes_classified" in value:
-        out["totalBytesClassified"] = value["total_bytes_classified"]
-    if "total_detections" in value:
-        out["totalDetections"] = value["total_detections"]
-    if "total_detections_suppressed" in value:
-        out["totalDetectionsSuppressed"] = value["total_detections_suppressed"]
-    if "total_items_classified" in value:
-        out["totalItemsClassified"] = value["total_items_classified"]
-    if "total_items_sensitive" in value:
-        out["totalItemsSensitive"] = value["total_items_sensitive"]
-    if "total_items_skipped" in value:
-        out["totalItemsSkipped"] = value["total_items_skipped"]
-    if "total_items_skipped_invalid_encryption" in value:
-        out["totalItemsSkippedInvalidEncryption"] = value[
-            "total_items_skipped_invalid_encryption"
-        ]
-    if "total_items_skipped_invalid_kms" in value:
-        out["totalItemsSkippedInvalidKms"] = value["total_items_skipped_invalid_kms"]
-    if "total_items_skipped_permission_denied" in value:
-        out["totalItemsSkippedPermissionDenied"] = value[
-            "total_items_skipped_permission_denied"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceStatistics:
     out: ResourceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("totalBytesClassified") is not None:

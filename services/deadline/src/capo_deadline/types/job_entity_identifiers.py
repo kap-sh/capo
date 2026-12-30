@@ -20,16 +20,3 @@ def serialize_json(value: JobEntityIdentifiers) -> list:
             capo_deadline.types.job_entity_identifiers_union.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> JobEntityIdentifiers:
-    import capo_deadline.types.job_entity_identifiers_union
-
-    out: JobEntityIdentifiers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_deadline.types.job_entity_identifiers_union.deserialize_json(item)
-        )
-    return out

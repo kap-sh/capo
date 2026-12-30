@@ -32,47 +32,6 @@ class ExportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportSummary) -> dict:
-    out: dict = {}
-    if "export_id" in value:
-        out["exportId"] = value["export_id"]
-    if "resource_specification" in value:
-        import capo_lex_models_v2.types.export_resource_specification
-
-        out["resourceSpecification"] = (
-            capo_lex_models_v2.types.export_resource_specification.serialize_json(
-                value["resource_specification"]
-            )
-        )
-    if "file_format" in value:
-        import capo_lex_models_v2.types.import_export_file_format
-
-        out["fileFormat"] = (
-            capo_lex_models_v2.types.import_export_file_format.serialize_json(
-                value["file_format"]
-            )
-        )
-    if "export_status" in value:
-        import capo_lex_models_v2.types.export_status
-
-        out["exportStatus"] = capo_lex_models_v2.types.export_status.serialize_json(
-            value["export_status"]
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExportSummary:
     out: ExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:

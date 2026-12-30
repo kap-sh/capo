@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.glue#TaskRunSortColumnType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TaskRunSortColumnType: TypeAlias = Literal[
     "TASK_RUN_TYPE",
@@ -12,7 +12,3 @@ TaskRunSortColumnType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: TaskRunSortColumnType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> TaskRunSortColumnType:
-    return cast(TaskRunSortColumnType, data)

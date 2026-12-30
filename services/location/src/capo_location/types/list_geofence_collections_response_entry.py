@@ -27,27 +27,6 @@ class ListGeofenceCollectionsResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGeofenceCollectionsResponseEntry) -> dict:
-    out: dict = {}
-    out["CollectionName"] = value["collection_name"]
-    out["Description"] = value["description"]
-    if "pricing_plan" in value:
-        out["PricingPlan"] = value["pricing_plan"]
-    if "pricing_plan_data_source" in value:
-        out["PricingPlanDataSource"] = value["pricing_plan_data_source"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListGeofenceCollectionsResponseEntry:
     out: ListGeofenceCollectionsResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("CollectionName") is not None:

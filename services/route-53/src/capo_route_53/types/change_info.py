@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.change_status
@@ -25,21 +25,6 @@ class ChangeInfo(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ChangeInfo, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    import capo_route_53.types.change_status
-
-    capo_route_53.types.change_status.serialize_xml(value["status"], el, "Status")
-    import capo_route_53.types.time_stamp
-
-    capo_route_53.types.time_stamp.serialize_xml(
-        value["submitted_at"], el, "SubmittedAt"
-    )
-    if "comment" in value:
-        SubElement(el, "Comment").text = str(value["comment"])
-
-
 def deserialize_xml(el: Element) -> ChangeInfo:
     out: ChangeInfo = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

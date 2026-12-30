@@ -16,15 +16,6 @@ class Scheduler(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Scheduler) -> dict:
-    out: dict = {}
-    import capo_pcs.types.scheduler_type
-
-    out["type"] = capo_pcs.types.scheduler_type.serialize_aws_json_1_0(value["type"])
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Scheduler:
     out: Scheduler = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

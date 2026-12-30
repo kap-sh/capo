@@ -20,17 +20,6 @@ class PrimaryValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryValueResponse) -> dict:
-    out: dict = {}
-    if "attribute_name" in value:
-        out["AttributeName"] = value["attribute_name"]
-    if "attribute_id" in value:
-        out["AttributeId"] = value["attribute_id"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> PrimaryValueResponse:
     out: PrimaryValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:

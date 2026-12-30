@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(input_to_serialize: TemplateVariableSubstitutionMap) 
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TemplateVariableSubstitutionMap:
-    out: TemplateVariableSubstitutionMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out

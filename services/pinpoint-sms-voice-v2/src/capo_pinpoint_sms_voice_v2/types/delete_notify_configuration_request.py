@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteNotifyConfigurationRequest) -> dict:
     out: dict = {}
     out["NotifyConfigurationId"] = value["notify_configuration_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteNotifyConfigurationRequest:
-    out: DeleteNotifyConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NotifyConfigurationId") is not None:
-        out["notify_configuration_id"] = data["NotifyConfigurationId"]
-    else:
-        out["notify_configuration_id"] = ""
-    return out

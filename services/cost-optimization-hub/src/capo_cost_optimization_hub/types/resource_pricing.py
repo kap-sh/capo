@@ -22,52 +22,6 @@ class ResourcePricing(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourcePricing) -> dict:
-    out: dict = {}
-    if "estimated_cost_before_discounts" in value:
-        out["estimatedCostBeforeDiscounts"] = (
-            "NaN"
-            if value["estimated_cost_before_discounts"]
-            != value["estimated_cost_before_discounts"]
-            else "Infinity"
-            if value["estimated_cost_before_discounts"] == float("inf")
-            else "-Infinity"
-            if value["estimated_cost_before_discounts"] == float("-inf")
-            else value["estimated_cost_before_discounts"]
-        )
-    if "estimated_net_unused_amortized_commitments" in value:
-        out["estimatedNetUnusedAmortizedCommitments"] = (
-            "NaN"
-            if value["estimated_net_unused_amortized_commitments"]
-            != value["estimated_net_unused_amortized_commitments"]
-            else "Infinity"
-            if value["estimated_net_unused_amortized_commitments"] == float("inf")
-            else "-Infinity"
-            if value["estimated_net_unused_amortized_commitments"] == float("-inf")
-            else value["estimated_net_unused_amortized_commitments"]
-        )
-    if "estimated_discounts" in value:
-        import capo_cost_optimization_hub.types.estimated_discounts
-
-        out["estimatedDiscounts"] = (
-            capo_cost_optimization_hub.types.estimated_discounts.serialize_aws_json_1_0(
-                value["estimated_discounts"]
-            )
-        )
-    if "estimated_cost_after_discounts" in value:
-        out["estimatedCostAfterDiscounts"] = (
-            "NaN"
-            if value["estimated_cost_after_discounts"]
-            != value["estimated_cost_after_discounts"]
-            else "Infinity"
-            if value["estimated_cost_after_discounts"] == float("inf")
-            else "-Infinity"
-            if value["estimated_cost_after_discounts"] == float("-inf")
-            else value["estimated_cost_after_discounts"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourcePricing:
     out: ResourcePricing = {}  # type: ignore[typeddict-item]
     if data.get("estimatedCostBeforeDiscounts") is not None:

@@ -51,33 +51,6 @@ def serialize_aws_json_1_1(value: ClassifyDocumentRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClassifyDocumentRequest:
-    out: ClassifyDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    if data.get("EndpointArn") is not None:
-        out["endpoint_arn"] = data["EndpointArn"]
-    else:
-        out["endpoint_arn"] = ""
-    if data.get("Bytes") is not None:
-        import capo_comprehend.types.semi_structured_document_blob
-
-        out["bytes"] = (
-            capo_comprehend.types.semi_structured_document_blob.deserialize_aws_json_1_1(
-                data["Bytes"]
-            )
-        )
-    if data.get("DocumentReaderConfig") is not None:
-        import capo_comprehend.types.document_reader_config
-
-        out["document_reader_config"] = (
-            capo_comprehend.types.document_reader_config.deserialize_aws_json_1_1(
-                data["DocumentReaderConfig"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ClassifyDocumentRequest) -> dict:
     out: dict = {}
@@ -98,33 +71,6 @@ def serialize_cbor(value: ClassifyDocumentRequest) -> dict:
         out["DocumentReaderConfig"] = (
             capo_comprehend.types.document_reader_config.serialize_cbor(
                 value["document_reader_config"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ClassifyDocumentRequest:
-    out: ClassifyDocumentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    if data.get("EndpointArn") is not None:
-        out["endpoint_arn"] = data["EndpointArn"]
-    else:
-        out["endpoint_arn"] = ""
-    if data.get("Bytes") is not None:
-        import capo_comprehend.types.semi_structured_document_blob
-
-        out["bytes"] = (
-            capo_comprehend.types.semi_structured_document_blob.deserialize_cbor(
-                data["Bytes"]
-            )
-        )
-    if data.get("DocumentReaderConfig") is not None:
-        import capo_comprehend.types.document_reader_config
-
-        out["document_reader_config"] = (
-            capo_comprehend.types.document_reader_config.deserialize_cbor(
-                data["DocumentReaderConfig"]
             )
         )
     return out

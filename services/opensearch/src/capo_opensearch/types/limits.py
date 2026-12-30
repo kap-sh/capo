@@ -24,31 +24,6 @@ class Limits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Limits) -> dict:
-    out: dict = {}
-    if "storage_types" in value:
-        import capo_opensearch.types.storage_type_list
-
-        out["StorageTypes"] = capo_opensearch.types.storage_type_list.serialize_json(
-            value["storage_types"]
-        )
-    if "instance_limits" in value:
-        import capo_opensearch.types.instance_limits
-
-        out["InstanceLimits"] = capo_opensearch.types.instance_limits.serialize_json(
-            value["instance_limits"]
-        )
-    if "additional_limits" in value:
-        import capo_opensearch.types.additional_limit_list
-
-        out["AdditionalLimits"] = (
-            capo_opensearch.types.additional_limit_list.serialize_json(
-                value["additional_limits"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Limits:
     out: Limits = {}  # type: ignore[typeddict-item]
     if data.get("StorageTypes") is not None:

@@ -16,18 +16,6 @@ class ListRuntimeAliasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRuntimeAliasesResponse) -> dict:
-    out: dict = {}
-    import capo_lambda_core.types.runtime_alias_list
-
-    out["Items"] = capo_lambda_core.types.runtime_alias_list.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRuntimeAliasesResponse:
     out: ListRuntimeAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

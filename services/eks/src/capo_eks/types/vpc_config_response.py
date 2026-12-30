@@ -33,43 +33,6 @@ class VpcConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfigResponse) -> dict:
-    out: dict = {}
-    if "subnet_ids" in value:
-        import capo_eks.types.string_list
-
-        out["subnetIds"] = capo_eks.types.string_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_eks.types.string_list
-
-        out["securityGroupIds"] = capo_eks.types.string_list.serialize_json(
-            value["security_group_ids"]
-        )
-    if "cluster_security_group_id" in value:
-        out["clusterSecurityGroupId"] = value["cluster_security_group_id"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    out["endpointPublicAccess"] = value.get("endpoint_public_access", False)
-    out["endpointPrivateAccess"] = value.get("endpoint_private_access", False)
-    if "public_access_cidrs" in value:
-        import capo_eks.types.string_list
-
-        out["publicAccessCidrs"] = capo_eks.types.string_list.serialize_json(
-            value["public_access_cidrs"]
-        )
-    if "control_plane_egress_mode" in value:
-        import capo_eks.types.control_plane_egress_mode_type
-
-        out["controlPlaneEgressMode"] = (
-            capo_eks.types.control_plane_egress_mode_type.serialize_json(
-                value["control_plane_egress_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VpcConfigResponse:
     out: VpcConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:

@@ -38,24 +38,3 @@ def serialize_aws_json_1_1(value: RemoveTargetsRequest) -> dict:
     if "force" in value:
         out["Force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveTargetsRequest:
-    out: RemoveTargetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Rule") is not None:
-        out["rule"] = data["Rule"]
-    else:
-        out["rule"] = ""
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    if data.get("Ids") is not None:
-        import capo_eventbridge.types.target_id_list
-
-        out["ids"] = capo_eventbridge.types.target_id_list.deserialize_aws_json_1_1(
-            data["Ids"]
-        )
-    else:
-        out["ids"] = []
-    if data.get("Force") is not None:
-        out["force"] = data["Force"]
-    return out

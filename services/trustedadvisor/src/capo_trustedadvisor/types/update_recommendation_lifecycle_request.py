@@ -49,40 +49,6 @@ def serialize_json(value: UpdateRecommendationLifecycleRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateRecommendationLifecycleRequest:
-    out: UpdateRecommendationLifecycleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lifecycleStage") is not None:
-        import capo_trustedadvisor.types.update_recommendation_lifecycle_stage
-
-        out["lifecycle_stage"] = (
-            capo_trustedadvisor.types.update_recommendation_lifecycle_stage.deserialize_json(
-                data["lifecycleStage"]
-            )
-        )
-    else:
-        import typing
-
-        out["lifecycle_stage"] = typing.cast(
-            "capo_trustedadvisor.types.update_recommendation_lifecycle_stage.UpdateRecommendationLifecycleStage",
-            "",
-        )
-    if data.get("updateReason") is not None:
-        out["update_reason"] = data["updateReason"]
-    if data.get("updateReasonCode") is not None:
-        import capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code
-
-        out["update_reason_code"] = (
-            capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code.deserialize_json(
-                data["updateReasonCode"]
-            )
-        )
-    if data.get("recommendationIdentifier") is not None:
-        out["recommendation_identifier"] = data["recommendationIdentifier"]
-    else:
-        out["recommendation_identifier"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateRecommendationLifecycleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_reason" in value:

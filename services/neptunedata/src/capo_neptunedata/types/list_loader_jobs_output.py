@@ -18,17 +18,6 @@ class ListLoaderJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLoaderJobsOutput) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    import capo_neptunedata.types.loader_id_result
-
-    out["payload"] = capo_neptunedata.types.loader_id_result.serialize_json(
-        value["payload"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListLoaderJobsOutput:
     out: ListLoaderJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

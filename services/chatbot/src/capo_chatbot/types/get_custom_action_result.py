@@ -14,17 +14,6 @@ class GetCustomActionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCustomActionResult) -> dict:
-    out: dict = {}
-    if "custom_action" in value:
-        import capo_chatbot.types.custom_action
-
-        out["CustomAction"] = capo_chatbot.types.custom_action.serialize_json(
-            value["custom_action"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCustomActionResult:
     out: GetCustomActionResult = {}  # type: ignore[typeddict-item]
     if data.get("CustomAction") is not None:

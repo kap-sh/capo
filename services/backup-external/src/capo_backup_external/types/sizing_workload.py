@@ -65,34 +65,3 @@ def serialize_json(value: SizingWorkload) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> SizingWorkload:
-    out: SizingWorkload = {}  # type: ignore[typeddict-item]
-    if data.get("InitialSizeTiB") is not None:
-        out["initial_size_ti_b"] = float(data["InitialSizeTiB"])
-    else:
-        out["initial_size_ti_b"] = 0.0
-    if data.get("ChangeRatePercent") is not None:
-        out["change_rate_percent"] = float(data["ChangeRatePercent"])
-    else:
-        out["change_rate_percent"] = 0.0
-    if data.get("AnnualGrowthRatePercent") is not None:
-        out["annual_growth_rate_percent"] = float(data["AnnualGrowthRatePercent"])
-    else:
-        out["annual_growth_rate_percent"] = 0.0
-    if data.get("CompletionWindowMinutes") is not None:
-        out["completion_window_minutes"] = data["CompletionWindowMinutes"]
-    if data.get("EnableCopyToCloud") is not None:
-        out["enable_copy_to_cloud"] = data["EnableCopyToCloud"]
-    if data.get("BackupConfiguration") is not None:
-        import capo_backup_external.types.sizing_backup_configuration
-
-        out["backup_configuration"] = (
-            capo_backup_external.types.sizing_backup_configuration.deserialize_json(
-                data["BackupConfiguration"]
-            )
-        )
-    else:
-        out["backup_configuration"] = {"$unknown": {"name": ""}}
-    return out

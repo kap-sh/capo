@@ -11,17 +11,6 @@ ProfileShareSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileShareSummaries) -> list:
-    import capo_wellarchitected.types.profile_share_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.profile_share_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProfileShareSummaries:
     import capo_wellarchitected.types.profile_share_summary
 

@@ -35,53 +35,6 @@ class InvestigationResourceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationResourceData) -> dict:
-    out: dict = {}
-    if "ec2_instance" in value:
-        import capo_guardduty.types.investigation_ec2_instance
-
-        out["ec2Instance"] = (
-            capo_guardduty.types.investigation_ec2_instance.serialize_json(
-                value["ec2_instance"]
-            )
-        )
-    if "lambda_function" in value:
-        import capo_guardduty.types.lambda_function
-
-        out["lambdaFunction"] = capo_guardduty.types.lambda_function.serialize_json(
-            value["lambda_function"]
-        )
-    if "rds_db_instance" in value:
-        import capo_guardduty.types.rds_db_instance
-
-        out["rdsDbInstance"] = capo_guardduty.types.rds_db_instance.serialize_json(
-            value["rds_db_instance"]
-        )
-    if "rds_db_user" in value:
-        import capo_guardduty.types.rds_db_user
-
-        out["rdsDbUser"] = capo_guardduty.types.rds_db_user.serialize_json(
-            value["rds_db_user"]
-        )
-    if "eks_cluster" in value:
-        import capo_guardduty.types.investigation_eks_cluster
-
-        out["eksCluster"] = (
-            capo_guardduty.types.investigation_eks_cluster.serialize_json(
-                value["eks_cluster"]
-            )
-        )
-    if "ecs_cluster" in value:
-        import capo_guardduty.types.investigation_ecs_cluster
-
-        out["ecsCluster"] = (
-            capo_guardduty.types.investigation_ecs_cluster.serialize_json(
-                value["ecs_cluster"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationResourceData:
     out: InvestigationResourceData = {}  # type: ignore[typeddict-item]
     if data.get("ec2Instance") is not None:

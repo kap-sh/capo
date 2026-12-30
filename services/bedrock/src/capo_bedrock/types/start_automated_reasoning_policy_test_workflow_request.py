@@ -42,26 +42,3 @@ def serialize_json(value: StartAutomatedReasoningPolicyTestWorkflowRequest) -> d
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartAutomatedReasoningPolicyTestWorkflowRequest:
-    out: StartAutomatedReasoningPolicyTestWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("buildWorkflowId") is not None:
-        out["build_workflow_id"] = data["buildWorkflowId"]
-    else:
-        out["build_workflow_id"] = ""
-    if data.get("testCaseIds") is not None:
-        import capo_bedrock.types.automated_reasoning_policy_test_case_id_list
-
-        out["test_case_ids"] = (
-            capo_bedrock.types.automated_reasoning_policy_test_case_id_list.deserialize_json(
-                data["testCaseIds"]
-            )
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out

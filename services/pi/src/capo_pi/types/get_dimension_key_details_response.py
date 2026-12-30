@@ -16,19 +16,6 @@ class GetDimensionKeyDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDimensionKeyDetailsResponse) -> dict:
-    out: dict = {}
-    if "dimensions" in value:
-        import capo_pi.types.dimension_key_detail_list
-
-        out["Dimensions"] = (
-            capo_pi.types.dimension_key_detail_list.serialize_aws_json_1_1(
-                value["dimensions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDimensionKeyDetailsResponse:
     out: GetDimensionKeyDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetDimensionKeyDetailsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDimensionKeyDetailsResponse) -> dict:
-    out: dict = {}
-    if "dimensions" in value:
-        import capo_pi.types.dimension_key_detail_list
-
-        out["Dimensions"] = capo_pi.types.dimension_key_detail_list.serialize_cbor(
-            value["dimensions"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetDimensionKeyDetailsResponse:
     out: GetDimensionKeyDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:

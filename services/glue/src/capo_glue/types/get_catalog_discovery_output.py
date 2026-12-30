@@ -19,23 +19,6 @@ class GetCatalogDiscoveryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCatalogDiscoveryOutput) -> dict:
-    out: dict = {}
-    if "mode" in value:
-        import capo_glue.types.catalog_discovery_mode
-
-        out["Mode"] = capo_glue.types.catalog_discovery_mode.serialize_aws_json_1_1(
-            value["mode"]
-        )
-    if "errors" in value:
-        import capo_glue.types.catalog_discovery_errors
-
-        out["Errors"] = capo_glue.types.catalog_discovery_errors.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCatalogDiscoveryOutput:
     out: GetCatalogDiscoveryOutput = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:

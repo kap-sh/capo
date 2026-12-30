@@ -36,45 +36,6 @@ class AwsProductInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsProductInsights) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.currency_code
-
-    out["CurrencyCode"] = (
-        capo_partnercentral_selling.types.currency_code.serialize_aws_json_1_0(
-            value["currency_code"]
-        )
-    )
-    import capo_partnercentral_selling.types.payment_frequency
-
-    out["Frequency"] = (
-        capo_partnercentral_selling.types.payment_frequency.serialize_aws_json_1_0(
-            value["frequency"]
-        )
-    )
-    if "total_amount" in value:
-        out["TotalAmount"] = value["total_amount"]
-    if "total_optimized_amount" in value:
-        out["TotalOptimizedAmount"] = value["total_optimized_amount"]
-    if "total_potential_savings_amount" in value:
-        out["TotalPotentialSavingsAmount"] = value["total_potential_savings_amount"]
-    import capo_partnercentral_selling.types.amount_map
-
-    out["TotalAmountByCategory"] = (
-        capo_partnercentral_selling.types.amount_map.serialize_aws_json_1_0(
-            value["total_amount_by_category"]
-        )
-    )
-    import capo_partnercentral_selling.types.aws_products_list
-
-    out["AwsProducts"] = (
-        capo_partnercentral_selling.types.aws_products_list.serialize_aws_json_1_0(
-            value["aws_products"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsProductInsights:
     out: AwsProductInsights = {}  # type: ignore[typeddict-item]
     if data.get("CurrencyCode") is not None:

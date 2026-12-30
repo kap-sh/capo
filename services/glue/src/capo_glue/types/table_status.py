@@ -33,51 +33,6 @@ class TableStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableStatus) -> dict:
-    out: dict = {}
-    if "requested_by" in value:
-        out["RequestedBy"] = value["requested_by"]
-    if "updated_by" in value:
-        out["UpdatedBy"] = value["updated_by"]
-    if "request_time" in value:
-        import capo_glue.types.timestamp
-
-        out["RequestTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["request_time"]
-        )
-    if "update_time" in value:
-        import capo_glue.types.timestamp
-
-        out["UpdateTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["update_time"]
-        )
-    if "action" in value:
-        import capo_glue.types.resource_action
-
-        out["Action"] = capo_glue.types.resource_action.serialize_aws_json_1_1(
-            value["action"]
-        )
-    if "state" in value:
-        import capo_glue.types.resource_state
-
-        out["State"] = capo_glue.types.resource_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "error" in value:
-        import capo_glue.types.error_detail
-
-        out["Error"] = capo_glue.types.error_detail.serialize_aws_json_1_1(
-            value["error"]
-        )
-    if "details" in value:
-        import capo_glue.types.status_details
-
-        out["Details"] = capo_glue.types.status_details.serialize_aws_json_1_1(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableStatus:
     out: TableStatus = {}  # type: ignore[typeddict-item]
     if data.get("RequestedBy") is not None:

@@ -24,21 +24,6 @@ def serialize_aws_json_1_0(value: AgreementApprovalPlanInputs) -> list:
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> AgreementApprovalPlanInputs:
-    import capo_marketplace_agreement.types.agreement_approval_plan_input
-
-    out: AgreementApprovalPlanInputs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_agreement.types.agreement_approval_plan_input.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AgreementApprovalPlanInputs) -> list:
     import capo_marketplace_agreement.types.agreement_approval_plan_input
@@ -47,21 +32,6 @@ def serialize_cbor(value: AgreementApprovalPlanInputs) -> list:
     for item in value:
         out.append(
             capo_marketplace_agreement.types.agreement_approval_plan_input.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: list) -> AgreementApprovalPlanInputs:
-    import capo_marketplace_agreement.types.agreement_approval_plan_input
-
-    out: AgreementApprovalPlanInputs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_agreement.types.agreement_approval_plan_input.deserialize_cbor(
                 item
             )
         )

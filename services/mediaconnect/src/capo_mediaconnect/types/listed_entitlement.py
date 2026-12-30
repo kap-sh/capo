@@ -13,19 +13,6 @@ class ListedEntitlement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListedEntitlement) -> dict:
-    out: dict = {}
-    if "data_transfer_subscriber_fee_percent" in value:
-        out["dataTransferSubscriberFeePercent"] = value[
-            "data_transfer_subscriber_fee_percent"
-        ]
-    if "entitlement_arn" in value:
-        out["entitlementArn"] = value["entitlement_arn"]
-    if "entitlement_name" in value:
-        out["entitlementName"] = value["entitlement_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListedEntitlement:
     out: ListedEntitlement = {}  # type: ignore[typeddict-item]
     if data.get("dataTransferSubscriberFeePercent") is not None:

@@ -19,12 +19,3 @@ class GetProviderDeploymentRequest(TypedDict, closed=True):
 def serialize_json(value: GetProviderDeploymentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProviderDeploymentRequest:
-    out: GetProviderDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeploymentId") is not None:
-        out["deployment_id"] = data["DeploymentId"]
-    else:
-        out["deployment_id"] = ""
-    return out

@@ -35,24 +35,3 @@ def serialize_json(value: VPCOptions) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> VPCOptions:
-    out: VPCOptions = {}  # type: ignore[typeddict-item]
-    if data.get("SubnetIds") is not None:
-        import capo_elasticsearch_service.types.string_list
-
-        out["subnet_ids"] = (
-            capo_elasticsearch_service.types.string_list.deserialize_json(
-                data["SubnetIds"]
-            )
-        )
-    if data.get("SecurityGroupIds") is not None:
-        import capo_elasticsearch_service.types.string_list
-
-        out["security_group_ids"] = (
-            capo_elasticsearch_service.types.string_list.deserialize_json(
-                data["SecurityGroupIds"]
-            )
-        )
-    return out

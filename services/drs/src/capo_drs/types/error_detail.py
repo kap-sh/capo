@@ -11,13 +11,6 @@ class ErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorDetail) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    out["code"] = value["code"]
-    return out
-
-
 def deserialize_json(data: dict) -> ErrorDetail:
     out: ErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

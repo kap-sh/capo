@@ -18,14 +18,3 @@ def serialize_json(value: ListOfPortSpecification) -> list:
     for item in value:
         out.append(capo_lambda_microvms.types.port_specification.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ListOfPortSpecification:
-    import capo_lambda_microvms.types.port_specification
-
-    out: ListOfPortSpecification = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lambda_microvms.types.port_specification.deserialize_json(item))
-    return out

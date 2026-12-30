@@ -17,12 +17,3 @@ class DeleteProductRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteProductRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProductRequest:
-    out: DeleteProductRequest = {}  # type: ignore[typeddict-item]
-    if data.get("productId") is not None:
-        out["product_id"] = data["productId"]
-    else:
-        out["product_id"] = ""
-    return out

@@ -34,22 +34,3 @@ def serialize_json(value: UpdateMulticastGroupRequest) -> dict:
             value["lo_ra_wan"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMulticastGroupRequest:
-    out: UpdateMulticastGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LoRaWAN") is not None:
-        import capo_iot_wireless.types.lo_ra_wan_multicast
-
-        out["lo_ra_wan"] = capo_iot_wireless.types.lo_ra_wan_multicast.deserialize_json(
-            data["LoRaWAN"]
-        )
-    return out

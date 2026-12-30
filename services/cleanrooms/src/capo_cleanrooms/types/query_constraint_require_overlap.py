@@ -16,17 +16,6 @@ class QueryConstraintRequireOverlap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryConstraintRequireOverlap) -> dict:
-    out: dict = {}
-    if "columns" in value:
-        import capo_cleanrooms.types.analysis_rule_column_list
-
-        out["columns"] = capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
-            value["columns"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueryConstraintRequireOverlap:
     out: QueryConstraintRequireOverlap = {}  # type: ignore[typeddict-item]
     if data.get("columns") is not None:

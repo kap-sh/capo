@@ -16,18 +16,6 @@ class GetTableRecordExpirationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableRecordExpirationConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.table_record_expiration_configuration_value
-
-    out["configuration"] = (
-        capo_s3tables.types.table_record_expiration_configuration_value.serialize_json(
-            value["configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTableRecordExpirationConfigurationResponse:
     out: GetTableRecordExpirationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

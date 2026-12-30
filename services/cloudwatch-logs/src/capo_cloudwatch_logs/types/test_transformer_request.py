@@ -36,28 +36,3 @@ def serialize_aws_json_1_1(value: TestTransformerRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TestTransformerRequest:
-    out: TestTransformerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("transformerConfig") is not None:
-        import capo_cloudwatch_logs.types.processors
-
-        out["transformer_config"] = (
-            capo_cloudwatch_logs.types.processors.deserialize_aws_json_1_1(
-                data["transformerConfig"]
-            )
-        )
-    else:
-        out["transformer_config"] = []
-    if data.get("logEventMessages") is not None:
-        import capo_cloudwatch_logs.types.test_event_messages
-
-        out["log_event_messages"] = (
-            capo_cloudwatch_logs.types.test_event_messages.deserialize_aws_json_1_1(
-                data["logEventMessages"]
-            )
-        )
-    else:
-        out["log_event_messages"] = []
-    return out

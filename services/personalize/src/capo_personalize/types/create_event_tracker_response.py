@@ -17,15 +17,6 @@ class CreateEventTrackerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEventTrackerResponse) -> dict:
-    out: dict = {}
-    if "event_tracker_arn" in value:
-        out["eventTrackerArn"] = value["event_tracker_arn"]
-    if "tracking_id" in value:
-        out["trackingId"] = value["tracking_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEventTrackerResponse:
     out: CreateEventTrackerResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventTrackerArn") is not None:

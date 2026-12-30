@@ -11,17 +11,6 @@ AccessDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessDetailsList) -> list:
-    import capo_account_access_runtime.types.access_details
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_account_access_runtime.types.access_details.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AccessDetailsList:
     import capo_account_access_runtime.types.access_details
 

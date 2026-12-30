@@ -22,19 +22,6 @@ class PutRuntimeManagementConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRuntimeManagementConfigResponse) -> dict:
-    out: dict = {}
-    import capo_lambda.types.update_runtime_on
-
-    out["UpdateRuntimeOn"] = capo_lambda.types.update_runtime_on.serialize_json(
-        value["update_runtime_on"]
-    )
-    out["FunctionArn"] = value["function_arn"]
-    if "runtime_version_arn" in value:
-        out["RuntimeVersionArn"] = value["runtime_version_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutRuntimeManagementConfigResponse:
     out: PutRuntimeManagementConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateRuntimeOn") is not None:

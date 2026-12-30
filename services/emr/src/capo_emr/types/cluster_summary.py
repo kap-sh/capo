@@ -29,27 +29,6 @@ class ClusterSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_emr.types.cluster_status
-
-        out["Status"] = capo_emr.types.cluster_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "normalized_instance_hours" in value:
-        out["NormalizedInstanceHours"] = value["normalized_instance_hours"]
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "outpost_arn" in value:
-        out["OutpostArn"] = value["outpost_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterSummary:
     out: ClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

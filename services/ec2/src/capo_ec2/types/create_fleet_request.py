@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.date_time
@@ -158,114 +156,6 @@ def serialize_ec2_query(
         )
     if "context" in value:
         pairs.append((f"{key_prefix}Context", str(value["context"])))
-
-
-def deserialize_ec2_query(el: Element) -> CreateFleetRequest:
-    out: CreateFleetRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_spot_options = el.find("SpotOptions")
-    if child_spot_options is not None:
-        import capo_ec2.types.spot_options_request
-
-        out["spot_options"] = capo_ec2.types.spot_options_request.deserialize_ec2_query(
-            child_spot_options
-        )
-    child_on_demand_options = el.find("OnDemandOptions")
-    if child_on_demand_options is not None:
-        import capo_ec2.types.on_demand_options_request
-
-        out["on_demand_options"] = (
-            capo_ec2.types.on_demand_options_request.deserialize_ec2_query(
-                child_on_demand_options
-            )
-        )
-    child_reserved_capacity_options = el.find("ReservedCapacityOptions")
-    if child_reserved_capacity_options is not None:
-        import capo_ec2.types.reserved_capacity_options_request
-
-        out["reserved_capacity_options"] = (
-            capo_ec2.types.reserved_capacity_options_request.deserialize_ec2_query(
-                child_reserved_capacity_options
-            )
-        )
-    child_excess_capacity_termination_policy = el.find(
-        "ExcessCapacityTerminationPolicy"
-    )
-    if child_excess_capacity_termination_policy is not None:
-        import capo_ec2.types.fleet_excess_capacity_termination_policy
-
-        out["excess_capacity_termination_policy"] = (
-            capo_ec2.types.fleet_excess_capacity_termination_policy.deserialize_ec2_query(
-                child_excess_capacity_termination_policy
-            )
-        )
-    child_launch_template_configs = el.find("LaunchTemplateConfigs")
-    if child_launch_template_configs is not None:
-        import capo_ec2.types.fleet_launch_template_config_list_request
-
-        out["launch_template_configs"] = (
-            capo_ec2.types.fleet_launch_template_config_list_request.deserialize_ec2_query(
-                child_launch_template_configs
-            )
-        )
-    child_target_capacity_specification = el.find("TargetCapacitySpecification")
-    if child_target_capacity_specification is not None:
-        import capo_ec2.types.target_capacity_specification_request
-
-        out["target_capacity_specification"] = (
-            capo_ec2.types.target_capacity_specification_request.deserialize_ec2_query(
-                child_target_capacity_specification
-            )
-        )
-    child_terminate_instances_with_expiration = el.find(
-        "TerminateInstancesWithExpiration"
-    )
-    if child_terminate_instances_with_expiration is not None:
-        out["terminate_instances_with_expiration"] = (
-            child_terminate_instances_with_expiration.text or ""
-        ).lower() == "true"
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_ec2.types.fleet_type
-
-        out["type"] = capo_ec2.types.fleet_type.deserialize_ec2_query(child_type)
-    child_valid_from = el.find("ValidFrom")
-    if child_valid_from is not None:
-        import capo_ec2.types.date_time
-
-        out["valid_from"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_valid_from
-        )
-    child_valid_until = el.find("ValidUntil")
-    if child_valid_until is not None:
-        import capo_ec2.types.date_time
-
-        out["valid_until"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_valid_until
-        )
-    child_replace_unhealthy_instances = el.find("ReplaceUnhealthyInstances")
-    if child_replace_unhealthy_instances is not None:
-        out["replace_unhealthy_instances"] = (
-            child_replace_unhealthy_instances.text or ""
-        ).lower() == "true"
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_context = el.find("Context")
-    if child_context is not None:
-        out["context"] = str(child_context.text or "")
-    return out
 
 
 def redact_sensitive(value: CreateFleetRequest) -> dict[str, Any]:

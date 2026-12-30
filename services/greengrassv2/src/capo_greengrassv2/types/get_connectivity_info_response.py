@@ -19,21 +19,6 @@ class GetConnectivityInfoResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectivityInfoResponse) -> dict:
-    out: dict = {}
-    if "connectivity_info" in value:
-        import capo_greengrassv2.types.connectivity_info_list
-
-        out["ConnectivityInfo"] = (
-            capo_greengrassv2.types.connectivity_info_list.serialize_json(
-                value["connectivity_info"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectivityInfoResponse:
     out: GetConnectivityInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectivityInfo") is not None:

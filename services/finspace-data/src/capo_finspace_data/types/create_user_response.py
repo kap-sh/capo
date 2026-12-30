@@ -14,13 +14,6 @@ class CreateUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserResponse) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateUserResponse:
     out: CreateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

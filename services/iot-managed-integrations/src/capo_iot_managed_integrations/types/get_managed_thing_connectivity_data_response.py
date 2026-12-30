@@ -31,31 +31,6 @@ class GetManagedThingConnectivityDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedThingConnectivityDataResponse) -> dict:
-    out: dict = {}
-    if "managed_thing_id" in value:
-        out["ManagedThingId"] = value["managed_thing_id"]
-    if "connected" in value:
-        out["Connected"] = value["connected"]
-    if "timestamp" in value:
-        import capo_iot_managed_integrations.types.connectivity_timestamp
-
-        out["Timestamp"] = (
-            capo_iot_managed_integrations.types.connectivity_timestamp.serialize_json(
-                value["timestamp"]
-            )
-        )
-    if "disconnect_reason" in value:
-        import capo_iot_managed_integrations.types.disconnect_reason_value
-
-        out["DisconnectReason"] = (
-            capo_iot_managed_integrations.types.disconnect_reason_value.serialize_json(
-                value["disconnect_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedThingConnectivityDataResponse:
     out: GetManagedThingConnectivityDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedThingId") is not None:

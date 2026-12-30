@@ -14,13 +14,6 @@ class DeleteSubnetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSubnetGroupResponse) -> dict:
-    out: dict = {}
-    if "deletion_message" in value:
-        out["DeletionMessage"] = value["deletion_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteSubnetGroupResponse:
     out: DeleteSubnetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletionMessage") is not None:

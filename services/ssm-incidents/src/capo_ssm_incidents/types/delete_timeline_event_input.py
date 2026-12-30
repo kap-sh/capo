@@ -22,16 +22,3 @@ def serialize_json(value: DeleteTimelineEventInput) -> dict:
     out["incidentRecordArn"] = value["incident_record_arn"]
     out["eventId"] = value["event_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTimelineEventInput:
-    out: DeleteTimelineEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("incidentRecordArn") is not None:
-        out["incident_record_arn"] = data["incidentRecordArn"]
-    else:
-        out["incident_record_arn"] = ""
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    else:
-        out["event_id"] = ""
-    return out

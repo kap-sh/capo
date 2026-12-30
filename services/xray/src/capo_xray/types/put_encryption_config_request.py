@@ -25,18 +25,3 @@ def serialize_json(value: PutEncryptionConfigRequest) -> dict:
 
     out["Type"] = capo_xray.types.encryption_type.serialize_json(value["type"])
     return out
-
-
-def deserialize_json(data: dict) -> PutEncryptionConfigRequest:
-    out: PutEncryptionConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    if data.get("Type") is not None:
-        import capo_xray.types.encryption_type
-
-        out["type"] = capo_xray.types.encryption_type.deserialize_json(data["Type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_xray.types.encryption_type.EncryptionType", "")
-    return out

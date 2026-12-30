@@ -32,27 +32,6 @@ class ConnectPeerAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectPeerAssociation) -> dict:
-    out: dict = {}
-    if "connect_peer_id" in value:
-        out["ConnectPeerId"] = value["connect_peer_id"]
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "device_id" in value:
-        out["DeviceId"] = value["device_id"]
-    if "link_id" in value:
-        out["LinkId"] = value["link_id"]
-    if "state" in value:
-        import capo_networkmanager.types.connect_peer_association_state
-
-        out["State"] = (
-            capo_networkmanager.types.connect_peer_association_state.serialize_json(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectPeerAssociation:
     out: ConnectPeerAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ConnectPeerId") is not None:

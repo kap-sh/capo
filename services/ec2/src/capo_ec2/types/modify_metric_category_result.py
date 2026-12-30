@@ -16,18 +16,6 @@ class ModifyMetricCategoryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyMetricCategoryResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric_category" in value:
-        import capo_ec2.types.metric_category
-
-        capo_ec2.types.metric_category.serialize_ec2_query(
-            value["metric_category"], pairs, f"{key_prefix}MetricCategory"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyMetricCategoryResult:
     out: ModifyMetricCategoryResult = {}  # type: ignore[typeddict-item]
     child_metric_category = el.find("metricCategory")

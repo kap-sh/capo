@@ -19,10 +19,3 @@ def serialize_json(value: ArrayProperties) -> dict:
     if "size" in value:
         out["size"] = value["size"]
     return out
-
-
-def deserialize_json(data: dict) -> ArrayProperties:
-    out: ArrayProperties = {}  # type: ignore[typeddict-item]
-    if data.get("size") is not None:
-        out["size"] = data["size"]
-    return out

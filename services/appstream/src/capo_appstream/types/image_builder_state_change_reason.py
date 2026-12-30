@@ -19,21 +19,6 @@ class ImageBuilderStateChangeReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageBuilderStateChangeReason) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_appstream.types.image_builder_state_change_reason_code
-
-        out["Code"] = (
-            capo_appstream.types.image_builder_state_change_reason_code.serialize_aws_json_1_1(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageBuilderStateChangeReason:
     out: ImageBuilderStateChangeReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ImageBuilderStateChangeReason:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImageBuilderStateChangeReason) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_appstream.types.image_builder_state_change_reason_code
-
-        out["Code"] = (
-            capo_appstream.types.image_builder_state_change_reason_code.serialize_cbor(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ImageBuilderStateChangeReason:
     out: ImageBuilderStateChangeReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

@@ -52,26 +52,3 @@ def serialize_json(value: CreateProfileInput) -> dict:
 
         out["Tags"] = capo_wellarchitected.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateProfileInput:
-    out: CreateProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileName") is not None:
-        out["profile_name"] = data["ProfileName"]
-    if data.get("ProfileDescription") is not None:
-        out["profile_description"] = data["ProfileDescription"]
-    if data.get("ProfileQuestions") is not None:
-        import capo_wellarchitected.types.profile_question_updates
-
-        out["profile_questions"] = (
-            capo_wellarchitected.types.profile_question_updates.deserialize_json(
-                data["ProfileQuestions"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_wellarchitected.types.tag_map
-
-        out["tags"] = capo_wellarchitected.types.tag_map.deserialize_json(data["Tags"])
-    return out

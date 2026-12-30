@@ -25,23 +25,6 @@ class StartEntitiesDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartEntitiesDetectionJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "job_arn" in value:
-        out["JobArn"] = value["job_arn"]
-    if "job_status" in value:
-        import capo_comprehend.types.job_status
-
-        out["JobStatus"] = capo_comprehend.types.job_status.serialize_aws_json_1_1(
-            value["job_status"]
-        )
-    if "entity_recognizer_arn" in value:
-        out["EntityRecognizerArn"] = value["entity_recognizer_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartEntitiesDetectionJobResponse:
     out: StartEntitiesDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -60,23 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> StartEntitiesDetectionJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartEntitiesDetectionJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "job_arn" in value:
-        out["JobArn"] = value["job_arn"]
-    if "job_status" in value:
-        import capo_comprehend.types.job_status
-
-        out["JobStatus"] = capo_comprehend.types.job_status.serialize_cbor(
-            value["job_status"]
-        )
-    if "entity_recognizer_arn" in value:
-        out["EntityRecognizerArn"] = value["entity_recognizer_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartEntitiesDetectionJobResponse:
     out: StartEntitiesDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

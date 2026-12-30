@@ -29,31 +29,6 @@ class GetRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRuleSetResponse) -> dict:
-    out: dict = {}
-    out["RuleSetId"] = value["rule_set_id"]
-    out["RuleSetArn"] = value["rule_set_arn"]
-    out["RuleSetName"] = value["rule_set_name"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["CreatedDate"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["LastModificationDate"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["last_modification_date"]
-        )
-    )
-    import capo_mailmanager.types.rules
-
-    out["Rules"] = capo_mailmanager.types.rules.serialize_aws_json_1_0(value["rules"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRuleSetResponse:
     out: GetRuleSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetId") is not None:
@@ -108,29 +83,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetRuleSetResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRuleSetResponse) -> dict:
-    out: dict = {}
-    out["RuleSetId"] = value["rule_set_id"]
-    out["RuleSetArn"] = value["rule_set_arn"]
-    out["RuleSetName"] = value["rule_set_name"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["CreatedDate"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-        value["created_date"]
-    )
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["LastModificationDate"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-            value["last_modification_date"]
-        )
-    )
-    import capo_mailmanager.types.rules
-
-    out["Rules"] = capo_mailmanager.types.rules.serialize_cbor(value["rules"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetRuleSetResponse:
     out: GetRuleSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetId") is not None:

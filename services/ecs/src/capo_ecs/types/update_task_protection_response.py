@@ -17,23 +17,6 @@ class UpdateTaskProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTaskProtectionResponse) -> dict:
-    out: dict = {}
-    if "protected_tasks" in value:
-        import capo_ecs.types.protected_tasks
-
-        out["protectedTasks"] = capo_ecs.types.protected_tasks.serialize_aws_json_1_1(
-            value["protected_tasks"]
-        )
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateTaskProtectionResponse:
     out: UpdateTaskProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("protectedTasks") is not None:

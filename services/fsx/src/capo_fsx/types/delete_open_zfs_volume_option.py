@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.fsx#DeleteOpenZFSVolumeOption``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DeleteOpenZFSVolumeOption: TypeAlias = Literal["DELETE_CHILD_VOLUMES_AND_SNAPSHOTS",]
 
@@ -8,7 +8,3 @@ DeleteOpenZFSVolumeOption: TypeAlias = Literal["DELETE_CHILD_VOLUMES_AND_SNAPSHO
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DeleteOpenZFSVolumeOption) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> DeleteOpenZFSVolumeOption:
-    return cast(DeleteOpenZFSVolumeOption, data)

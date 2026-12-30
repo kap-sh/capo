@@ -23,19 +23,6 @@ class DefaultVocabulary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultVocabulary) -> dict:
-    out: dict = {}
-    out["InstanceId"] = value["instance_id"]
-    import capo_connect.types.vocabulary_language_code
-
-    out["LanguageCode"] = capo_connect.types.vocabulary_language_code.serialize_json(
-        value["language_code"]
-    )
-    out["VocabularyId"] = value["vocabulary_id"]
-    out["VocabularyName"] = value["vocabulary_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DefaultVocabulary:
     out: DefaultVocabulary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:

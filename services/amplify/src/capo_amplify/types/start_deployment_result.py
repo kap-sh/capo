@@ -16,16 +16,6 @@ class StartDeploymentResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeploymentResult) -> dict:
-    out: dict = {}
-    import capo_amplify.types.job_summary
-
-    out["jobSummary"] = capo_amplify.types.job_summary.serialize_json(
-        value["job_summary"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartDeploymentResult:
     out: StartDeploymentResult = {}  # type: ignore[typeddict-item]
     if data.get("jobSummary") is not None:

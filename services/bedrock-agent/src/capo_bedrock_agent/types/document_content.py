@@ -44,36 +44,6 @@ def serialize_json(value: DocumentContent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DocumentContent:
-    out: DocumentContent = {}  # type: ignore[typeddict-item]
-    if data.get("dataSourceType") is not None:
-        import capo_bedrock_agent.types.content_data_source_type
-
-        out["data_source_type"] = (
-            capo_bedrock_agent.types.content_data_source_type.deserialize_json(
-                data["dataSourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["data_source_type"] = typing.cast(
-            "capo_bedrock_agent.types.content_data_source_type.ContentDataSourceType",
-            "",
-        )
-    if data.get("custom") is not None:
-        import capo_bedrock_agent.types.custom_content
-
-        out["custom"] = capo_bedrock_agent.types.custom_content.deserialize_json(
-            data["custom"]
-        )
-    if data.get("s3") is not None:
-        import capo_bedrock_agent.types.s3_content
-
-        out["s3"] = capo_bedrock_agent.types.s3_content.deserialize_json(data["s3"])
-    return out
-
-
 def redact_sensitive(value: DocumentContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom" in value:

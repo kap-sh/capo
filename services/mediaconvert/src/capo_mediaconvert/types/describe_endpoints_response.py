@@ -19,19 +19,6 @@ class DescribeEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEndpointsResponse) -> dict:
-    out: dict = {}
-    if "endpoints" in value:
-        import capo_mediaconvert.types.__list_of_endpoint
-
-        out["endpoints"] = capo_mediaconvert.types.__list_of_endpoint.serialize_json(
-            value["endpoints"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeEndpointsResponse:
     out: DescribeEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpoints") is not None:

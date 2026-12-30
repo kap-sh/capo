@@ -11,9 +11,5 @@ ListingQualityTier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingQualityTier) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ListingQualityTier:
     return cast(ListingQualityTier, data)

@@ -13,20 +13,6 @@ DBClusterAutomatedBackupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterAutomatedBackupList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.db_cluster_automated_backup
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.db_cluster_automated_backup.serialize_query(
-            item, pairs, f"{prefix}.DBClusterAutomatedBackup.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterAutomatedBackupList:
     import capo_rds.types.db_cluster_automated_backup
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> DBClusterAutomatedBackupList:
     for child in el.findall("DBClusterAutomatedBackup"):
         out.append(capo_rds.types.db_cluster_automated_backup.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: DBClusterAutomatedBackupList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.db_cluster_automated_backup
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.db_cluster_automated_backup.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DBClusterAutomatedBackupList:

@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: DeleteOptOutListRequest) -> dict:
     out: dict = {}
     out["OptOutListName"] = value["opt_out_list_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteOptOutListRequest:
-    out: DeleteOptOutListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OptOutListName") is not None:
-        out["opt_out_list_name"] = data["OptOutListName"]
-    else:
-        out["opt_out_list_name"] = ""
-    return out

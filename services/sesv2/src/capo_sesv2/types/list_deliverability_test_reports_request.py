@@ -20,12 +20,3 @@ class ListDeliverabilityTestReportsRequest(TypedDict, closed=True):
 def serialize_json(value: ListDeliverabilityTestReportsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDeliverabilityTestReportsRequest:
-    out: ListDeliverabilityTestReportsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out

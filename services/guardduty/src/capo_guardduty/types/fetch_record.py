@@ -20,27 +20,6 @@ class FetchRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FetchRecord) -> dict:
-    out: dict = {}
-    if "fetch_type" in value:
-        import capo_guardduty.types.fetch_type
-
-        out["fetchType"] = capo_guardduty.types.fetch_type.serialize_json(
-            value["fetch_type"]
-        )
-    if "query" in value:
-        import capo_guardduty.types.fetch_query
-
-        out["query"] = capo_guardduty.types.fetch_query.serialize_json(value["query"])
-    if "result" in value:
-        import capo_guardduty.types.fetch_result
-
-        out["result"] = capo_guardduty.types.fetch_result.serialize_json(
-            value["result"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FetchRecord:
     out: FetchRecord = {}  # type: ignore[typeddict-item]
     if data.get("fetchType") is not None:

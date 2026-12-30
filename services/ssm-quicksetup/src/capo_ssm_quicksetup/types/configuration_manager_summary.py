@@ -27,32 +27,6 @@ class ConfigurationManagerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationManagerSummary) -> dict:
-    out: dict = {}
-    out["ManagerArn"] = value["manager_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status_summaries" in value:
-        import capo_ssm_quicksetup.types.status_summaries_list
-
-        out["StatusSummaries"] = (
-            capo_ssm_quicksetup.types.status_summaries_list.serialize_json(
-                value["status_summaries"]
-            )
-        )
-    if "configuration_definition_summaries" in value:
-        import capo_ssm_quicksetup.types.configuration_definition_summaries_list
-
-        out["ConfigurationDefinitionSummaries"] = (
-            capo_ssm_quicksetup.types.configuration_definition_summaries_list.serialize_json(
-                value["configuration_definition_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationManagerSummary:
     out: ConfigurationManagerSummary = {}  # type: ignore[typeddict-item]
     if data.get("ManagerArn") is not None:

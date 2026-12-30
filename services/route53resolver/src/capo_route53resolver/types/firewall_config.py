@@ -24,25 +24,6 @@ class FirewallConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallConfig) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "firewall_fail_open" in value:
-        import capo_route53resolver.types.firewall_fail_open_status
-
-        out["FirewallFailOpen"] = (
-            capo_route53resolver.types.firewall_fail_open_status.serialize_aws_json_1_1(
-                value["firewall_fail_open"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FirewallConfig:
     out: FirewallConfig = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

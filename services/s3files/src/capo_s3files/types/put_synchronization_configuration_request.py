@@ -41,34 +41,3 @@ def serialize_json(value: PutSynchronizationConfigurationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutSynchronizationConfigurationRequest:
-    out: PutSynchronizationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fileSystemId") is not None:
-        out["file_system_id"] = data["fileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    if data.get("latestVersionNumber") is not None:
-        out["latest_version_number"] = data["latestVersionNumber"]
-    if data.get("importDataRules") is not None:
-        import capo_s3files.types.import_data_rule_list
-
-        out["import_data_rules"] = (
-            capo_s3files.types.import_data_rule_list.deserialize_json(
-                data["importDataRules"]
-            )
-        )
-    else:
-        out["import_data_rules"] = []
-    if data.get("expirationDataRules") is not None:
-        import capo_s3files.types.expiration_data_rule_list
-
-        out["expiration_data_rules"] = (
-            capo_s3files.types.expiration_data_rule_list.deserialize_json(
-                data["expirationDataRules"]
-            )
-        )
-    else:
-        out["expiration_data_rules"] = []
-    return out

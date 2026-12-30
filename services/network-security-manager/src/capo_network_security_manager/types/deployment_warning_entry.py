@@ -18,14 +18,6 @@ class DeploymentWarningEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentWarningEntry) -> dict:
-    out: dict = {}
-    out["code"] = value["code"]
-    out["policyArn"] = value["policy_arn"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentWarningEntry:
     out: DeploymentWarningEntry = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

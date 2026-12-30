@@ -29,35 +29,6 @@ class AutonomousDatabaseConnectionStrings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutonomousDatabaseConnectionStrings) -> dict:
-    out: dict = {}
-    if "all_connection_strings" in value:
-        import capo_odb.types.database_connection_string_map
-
-        out["allConnectionStrings"] = (
-            capo_odb.types.database_connection_string_map.serialize_aws_json_1_0(
-                value["all_connection_strings"]
-            )
-        )
-    if "dedicated" in value:
-        out["dedicated"] = value["dedicated"]
-    if "high" in value:
-        out["high"] = value["high"]
-    if "medium" in value:
-        out["medium"] = value["medium"]
-    if "low" in value:
-        out["low"] = value["low"]
-    if "profiles" in value:
-        import capo_odb.types.database_connection_string_profile_list
-
-        out["profiles"] = (
-            capo_odb.types.database_connection_string_profile_list.serialize_aws_json_1_0(
-                value["profiles"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseConnectionStrings:
     out: AutonomousDatabaseConnectionStrings = {}  # type: ignore[typeddict-item]
     if data.get("allConnectionStrings") is not None:

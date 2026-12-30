@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_codepipeline.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_codepipeline.types.action_name
     import capo_codepipeline.types.action_revision
@@ -40,33 +38,6 @@ def serialize_aws_json_1_1(value: PutActionRevisionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PutActionRevisionInput:
-    out: PutActionRevisionInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineName") is not None:
-        out["pipeline_name"] = data["pipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    if data.get("stageName") is not None:
-        out["stage_name"] = data["stageName"]
-    else:
-        out["stage_name"] = ""
-    if data.get("actionName") is not None:
-        out["action_name"] = data["actionName"]
-    else:
-        out["action_name"] = ""
-    if data.get("actionRevision") is not None:
-        import capo_codepipeline.types.action_revision
-
-        out["action_revision"] = (
-            capo_codepipeline.types.action_revision.deserialize_aws_json_1_1(
-                data["actionRevision"]
-            )
-        )
-    else:
-        raise DeserializationError("PutActionRevisionInput.action_revision required")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutActionRevisionInput) -> dict:
     out: dict = {}
@@ -78,31 +49,4 @@ def serialize_cbor(value: PutActionRevisionInput) -> dict:
     out["actionRevision"] = capo_codepipeline.types.action_revision.serialize_cbor(
         value["action_revision"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutActionRevisionInput:
-    out: PutActionRevisionInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineName") is not None:
-        out["pipeline_name"] = data["pipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    if data.get("stageName") is not None:
-        out["stage_name"] = data["stageName"]
-    else:
-        out["stage_name"] = ""
-    if data.get("actionName") is not None:
-        out["action_name"] = data["actionName"]
-    else:
-        out["action_name"] = ""
-    if data.get("actionRevision") is not None:
-        import capo_codepipeline.types.action_revision
-
-        out["action_revision"] = (
-            capo_codepipeline.types.action_revision.deserialize_cbor(
-                data["actionRevision"]
-            )
-        )
-    else:
-        raise DeserializationError("PutActionRevisionInput.action_revision required")
     return out

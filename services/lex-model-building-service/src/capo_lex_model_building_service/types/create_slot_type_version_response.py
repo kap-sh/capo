@@ -56,61 +56,6 @@ class CreateSlotTypeVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSlotTypeVersionResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "enumeration_values" in value:
-        import capo_lex_model_building_service.types.enumeration_values
-
-        out["enumerationValues"] = (
-            capo_lex_model_building_service.types.enumeration_values.serialize_json(
-                value["enumeration_values"]
-            )
-        )
-    if "last_updated_date" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["lastUpdatedDate"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["last_updated_date"]
-            )
-        )
-    if "created_date" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["createdDate"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["created_date"]
-            )
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    if "checksum" in value:
-        out["checksum"] = value["checksum"]
-    if "value_selection_strategy" in value:
-        import capo_lex_model_building_service.types.slot_value_selection_strategy
-
-        out["valueSelectionStrategy"] = (
-            capo_lex_model_building_service.types.slot_value_selection_strategy.serialize_json(
-                value["value_selection_strategy"]
-            )
-        )
-    if "parent_slot_type_signature" in value:
-        out["parentSlotTypeSignature"] = value["parent_slot_type_signature"]
-    if "slot_type_configurations" in value:
-        import capo_lex_model_building_service.types.slot_type_configurations
-
-        out["slotTypeConfigurations"] = (
-            capo_lex_model_building_service.types.slot_type_configurations.serialize_json(
-                value["slot_type_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSlotTypeVersionResponse:
     out: CreateSlotTypeVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

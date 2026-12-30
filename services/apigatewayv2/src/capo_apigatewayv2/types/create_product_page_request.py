@@ -28,20 +28,3 @@ def serialize_json(value: CreateProductPageRequest) -> dict:
             value["display_content"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateProductPageRequest:
-    out: CreateProductPageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("displayContent") is not None:
-        import capo_apigatewayv2.types.display_content
-
-        out["display_content"] = (
-            capo_apigatewayv2.types.display_content.deserialize_json(
-                data["displayContent"]
-            )
-        )
-    if data.get("PortalProductId") is not None:
-        out["portal_product_id"] = data["PortalProductId"]
-    else:
-        out["portal_product_id"] = ""
-    return out

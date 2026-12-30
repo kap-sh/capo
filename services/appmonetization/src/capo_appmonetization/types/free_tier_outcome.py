@@ -31,52 +31,6 @@ class FreeTierOutcome(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeTierOutcome) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.free_tier_status
-
-    out["status"] = capo_appmonetization.types.free_tier_status.serialize_json(
-        value["status"]
-    )
-    if "status_source" in value:
-        import capo_appmonetization.types.free_tier_status_source
-
-        out["statusSource"] = (
-            capo_appmonetization.types.free_tier_status_source.serialize_json(
-                value["status_source"]
-            )
-        )
-    if "trial_days" in value:
-        out["trialDays"] = value["trial_days"]
-    if "free_users" in value:
-        out["freeUsers"] = (
-            "NaN"
-            if value["free_users"] != value["free_users"]
-            else "Infinity"
-            if value["free_users"] == float("inf")
-            else "-Infinity"
-            if value["free_users"] == float("-inf")
-            else value["free_users"]
-        )
-    if "conversion" in value:
-        out["conversion"] = (
-            "NaN"
-            if value["conversion"] != value["conversion"]
-            else "Infinity"
-            if value["conversion"] == float("inf")
-            else "-Infinity"
-            if value["conversion"] == float("-inf")
-            else value["conversion"]
-        )
-    if "monthly_cost" in value:
-        import capo_appmonetization.types.price
-
-        out["monthlyCost"] = capo_appmonetization.types.price.serialize_json(
-            value["monthly_cost"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FreeTierOutcome:
     out: FreeTierOutcome = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

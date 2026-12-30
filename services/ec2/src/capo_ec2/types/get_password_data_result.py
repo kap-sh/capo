@@ -22,22 +22,6 @@ class GetPasswordDataResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetPasswordDataResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "timestamp" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["timestamp"], pairs, f"{key_prefix}Timestamp"
-        )
-    if "password_data" in value:
-        pairs.append((f"{key_prefix}PasswordData", str(value["password_data"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetPasswordDataResult:
     out: GetPasswordDataResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

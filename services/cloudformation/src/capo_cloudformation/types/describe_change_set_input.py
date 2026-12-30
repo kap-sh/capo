@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.change_set_name_or_id
     import capo_cloudformation.types.include_property_values
@@ -46,22 +44,3 @@ def serialize_query(
                 "true" if value["include_property_values"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> DescribeChangeSetInput:
-    out: DescribeChangeSetInput = {}  # type: ignore[typeddict-item]
-    child_change_set_name = el.find("ChangeSetName")
-    if child_change_set_name is not None:
-        out["change_set_name"] = str(child_change_set_name.text or "")
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_include_property_values = el.find("IncludePropertyValues")
-    if child_include_property_values is not None:
-        out["include_property_values"] = (
-            child_include_property_values.text or ""
-        ).lower() == "true"
-    return out

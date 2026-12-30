@@ -71,43 +71,6 @@ def serialize_json(value: UpdateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateUserRequest:
-    out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("SAMAccountName") is not None:
-        out["sam_account_name"] = data["SAMAccountName"]
-    else:
-        out["sam_account_name"] = ""
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    if data.get("GivenName") is not None:
-        out["given_name"] = data["GivenName"]
-    if data.get("Surname") is not None:
-        out["surname"] = data["Surname"]
-    if data.get("OtherAttributes") is not None:
-        import capo_directory_service_data.types.attributes
-
-        out["other_attributes"] = (
-            capo_directory_service_data.types.attributes.deserialize_json(
-                data["OtherAttributes"]
-            )
-        )
-    if data.get("UpdateType") is not None:
-        import capo_directory_service_data.types.update_type
-
-        out["update_type"] = (
-            capo_directory_service_data.types.update_type.deserialize_json(
-                data["UpdateType"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:

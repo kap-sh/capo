@@ -58,36 +58,3 @@ def serialize_aws_json_1_1(value: OpsAggregator) -> dict:
             value["aggregators"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OpsAggregator:
-    out: OpsAggregator = {}  # type: ignore[typeddict-item]
-    if data.get("AggregatorType") is not None:
-        out["aggregator_type"] = data["AggregatorType"]
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    if data.get("Values") is not None:
-        import capo_ssm.types.ops_aggregator_value_map
-
-        out["values"] = (
-            capo_ssm.types.ops_aggregator_value_map.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_ssm.types.ops_filter_list
-
-        out["filters"] = capo_ssm.types.ops_filter_list.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("Aggregators") is not None:
-        import capo_ssm.types.ops_aggregator_list
-
-        out["aggregators"] = (
-            capo_ssm.types.ops_aggregator_list.deserialize_aws_json_1_1(
-                data["Aggregators"]
-            )
-        )
-    return out

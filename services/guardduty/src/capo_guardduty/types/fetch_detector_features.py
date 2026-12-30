@@ -11,19 +11,6 @@ FetchDetectorFeatures: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FetchDetectorFeatures) -> list:
-    import capo_guardduty.types.investigation_detector_feature_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_guardduty.types.investigation_detector_feature_configuration.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FetchDetectorFeatures:
     import capo_guardduty.types.investigation_detector_feature_configuration
 

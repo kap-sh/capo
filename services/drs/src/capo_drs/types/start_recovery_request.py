@@ -37,27 +37,6 @@ def serialize_json(value: StartRecoveryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartRecoveryRequest:
-    out: StartRecoveryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServers") is not None:
-        import capo_drs.types.start_recovery_request_source_servers
-
-        out["source_servers"] = (
-            capo_drs.types.start_recovery_request_source_servers.deserialize_json(
-                data["sourceServers"]
-            )
-        )
-    else:
-        out["source_servers"] = []
-    if data.get("isDrill") is not None:
-        out["is_drill"] = data["isDrill"]
-    if data.get("tags") is not None:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: StartRecoveryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

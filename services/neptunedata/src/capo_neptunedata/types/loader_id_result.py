@@ -14,17 +14,6 @@ class LoaderIdResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoaderIdResult) -> dict:
-    out: dict = {}
-    if "load_ids" in value:
-        import capo_neptunedata.types.string_list
-
-        out["loadIds"] = capo_neptunedata.types.string_list.serialize_json(
-            value["load_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LoaderIdResult:
     out: LoaderIdResult = {}  # type: ignore[typeddict-item]
     if data.get("loadIds") is not None:

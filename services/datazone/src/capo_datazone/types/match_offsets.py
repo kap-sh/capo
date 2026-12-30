@@ -9,15 +9,6 @@ MatchOffsets: TypeAlias = list["capo_datazone.types.match_offset.MatchOffset"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchOffsets) -> list:
-    import capo_datazone.types.match_offset
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.match_offset.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MatchOffsets:
     import capo_datazone.types.match_offset
 

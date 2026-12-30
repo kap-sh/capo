@@ -67,36 +67,3 @@ def serialize_json(value: UpdateIncidentRecordInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIncidentRecordInput:
-    out: UpdateIncidentRecordInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("summary") is not None:
-        out["summary"] = data["summary"]
-    if data.get("impact") is not None:
-        out["impact"] = data["impact"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("chatChannel") is not None:
-        import capo_ssm_incidents.types.chat_channel
-
-        out["chat_channel"] = capo_ssm_incidents.types.chat_channel.deserialize_json(
-            data["chatChannel"]
-        )
-    if data.get("notificationTargets") is not None:
-        import capo_ssm_incidents.types.notification_target_set
-
-        out["notification_targets"] = (
-            capo_ssm_incidents.types.notification_target_set.deserialize_json(
-                data["notificationTargets"]
-            )
-        )
-    return out

@@ -46,26 +46,3 @@ def serialize_cbor(value: ListEnabledFrameworksInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListEnabledFrameworksInput:
-    out: ListEnabledFrameworksInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    if data.get("filters") is not None:
-        import capo_assurance.types.enabled_framework_filter_list
-
-        out["filters"] = (
-            capo_assurance.types.enabled_framework_filter_list.deserialize_cbor(
-                data["filters"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

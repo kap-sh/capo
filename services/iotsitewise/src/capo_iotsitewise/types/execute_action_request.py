@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.action_payload
     import capo_iotsitewise.types.client_token
@@ -48,40 +46,5 @@ def serialize_json(value: ExecuteActionRequest) -> dict:
 
         out["resolveTo"] = capo_iotsitewise.types.resolve_to.serialize_json(
             value["resolve_to"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> ExecuteActionRequest:
-    out: ExecuteActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("targetResource") is not None:
-        import capo_iotsitewise.types.target_resource
-
-        out["target_resource"] = (
-            capo_iotsitewise.types.target_resource.deserialize_json(
-                data["targetResource"]
-            )
-        )
-    else:
-        raise DeserializationError("ExecuteActionRequest.target_resource required")
-    if data.get("actionDefinitionId") is not None:
-        out["action_definition_id"] = data["actionDefinitionId"]
-    else:
-        out["action_definition_id"] = ""
-    if data.get("actionPayload") is not None:
-        import capo_iotsitewise.types.action_payload
-
-        out["action_payload"] = capo_iotsitewise.types.action_payload.deserialize_json(
-            data["actionPayload"]
-        )
-    else:
-        raise DeserializationError("ExecuteActionRequest.action_payload required")
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("resolveTo") is not None:
-        import capo_iotsitewise.types.resolve_to
-
-        out["resolve_to"] = capo_iotsitewise.types.resolve_to.deserialize_json(
-            data["resolveTo"]
         )
     return out

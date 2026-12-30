@@ -16,12 +16,3 @@ class GetInstanceOnboardingJobStatusRequest(TypedDict, closed=True):
 def serialize_json(value: GetInstanceOnboardingJobStatusRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetInstanceOnboardingJobStatusRequest:
-    out: GetInstanceOnboardingJobStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectInstanceId") is not None:
-        out["connect_instance_id"] = data["connectInstanceId"]
-    else:
-        out["connect_instance_id"] = ""
-    return out

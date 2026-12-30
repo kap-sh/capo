@@ -55,33 +55,6 @@ def serialize_json(value: CreateInferenceProfileRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateInferenceProfileRequest:
-    out: CreateInferenceProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inferenceProfileName") is not None:
-        out["inference_profile_name"] = data["inferenceProfileName"]
-    else:
-        out["inference_profile_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("modelSource") is not None:
-        import capo_bedrock.types.inference_profile_model_source
-
-        out["model_source"] = (
-            capo_bedrock.types.inference_profile_model_source.deserialize_json(
-                data["modelSource"]
-            )
-        )
-    else:
-        out["model_source"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_bedrock.types.tag_list
-
-        out["tags"] = capo_bedrock.types.tag_list.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateInferenceProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

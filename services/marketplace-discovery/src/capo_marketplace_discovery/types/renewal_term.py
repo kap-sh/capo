@@ -38,39 +38,6 @@ class RenewalTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenewalTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    if "max_renewals" in value:
-        out["maxRenewals"] = value["max_renewals"]
-    if "lockout_period" in value:
-        out["lockoutPeriod"] = value["lockout_period"]
-    if "adjustment_deadline" in value:
-        out["adjustmentDeadline"] = value["adjustment_deadline"]
-    if "price_increase" in value:
-        import capo_marketplace_discovery.types.price_increase
-
-        out["priceIncrease"] = (
-            capo_marketplace_discovery.types.price_increase.serialize_json(
-                value["price_increase"]
-            )
-        )
-    if "term_templates" in value:
-        import capo_marketplace_discovery.types.term_template_list
-
-        out["termTemplates"] = (
-            capo_marketplace_discovery.types.term_template_list.serialize_json(
-                value["term_templates"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RenewalTerm:
     out: RenewalTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -31,28 +31,6 @@ class WebACL(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebACL) -> dict:
-    out: dict = {}
-    out["WebACLId"] = value["web_acl_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    import capo_waf_regional.types.waf_action
-
-    out["DefaultAction"] = capo_waf_regional.types.waf_action.serialize_aws_json_1_1(
-        value["default_action"]
-    )
-    import capo_waf_regional.types.activated_rules
-
-    out["Rules"] = capo_waf_regional.types.activated_rules.serialize_aws_json_1_1(
-        value["rules"]
-    )
-    if "web_acl_arn" in value:
-        out["WebACLArn"] = value["web_acl_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WebACL:
     out: WebACL = {}  # type: ignore[typeddict-item]
     if data.get("WebACLId") is not None:

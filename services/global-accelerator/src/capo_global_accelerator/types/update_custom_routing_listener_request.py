@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: UpdateCustomRoutingListenerRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCustomRoutingListenerRequest:
-    out: UpdateCustomRoutingListenerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ListenerArn") is not None:
-        out["listener_arn"] = data["ListenerArn"]
-    else:
-        out["listener_arn"] = ""
-    if data.get("PortRanges") is not None:
-        import capo_global_accelerator.types.port_ranges
-
-        out["port_ranges"] = (
-            capo_global_accelerator.types.port_ranges.deserialize_aws_json_1_1(
-                data["PortRanges"]
-            )
-        )
-    else:
-        out["port_ranges"] = []
-    return out

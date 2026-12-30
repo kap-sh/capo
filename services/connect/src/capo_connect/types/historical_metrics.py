@@ -18,14 +18,3 @@ def serialize_json(value: HistoricalMetrics) -> list:
     for item in value:
         out.append(capo_connect.types.historical_metric.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> HistoricalMetrics:
-    import capo_connect.types.historical_metric
-
-    out: HistoricalMetrics = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.historical_metric.deserialize_json(item))
-    return out

@@ -19,20 +19,6 @@ class DBParameterGroupDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBParameterGroupDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "parameters" in value:
-        import capo_rds.types.parameters_list
-
-        capo_rds.types.parameters_list.serialize_query(
-            value["parameters"], pairs, f"{key_prefix}Parameters"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DBParameterGroupDetails:
     out: DBParameterGroupDetails = {}  # type: ignore[typeddict-item]
     child_parameters = el.find("Parameters")

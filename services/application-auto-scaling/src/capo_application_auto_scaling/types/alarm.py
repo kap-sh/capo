@@ -16,13 +16,6 @@ class Alarm(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Alarm) -> dict:
-    out: dict = {}
-    out["AlarmName"] = value["alarm_name"]
-    out["AlarmARN"] = value["alarm_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Alarm:
     out: Alarm = {}  # type: ignore[typeddict-item]
     if data.get("AlarmName") is not None:

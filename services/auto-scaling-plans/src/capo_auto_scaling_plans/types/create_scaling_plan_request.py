@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_auto_scaling_plans.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_auto_scaling_plans.types.application_source
     import capo_auto_scaling_plans.types.scaling_instructions
@@ -43,35 +41,4 @@ def serialize_aws_json_1_1(value: CreateScalingPlanRequest) -> dict:
             value["scaling_instructions"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateScalingPlanRequest:
-    out: CreateScalingPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ScalingPlanName") is not None:
-        out["scaling_plan_name"] = data["ScalingPlanName"]
-    else:
-        out["scaling_plan_name"] = ""
-    if data.get("ApplicationSource") is not None:
-        import capo_auto_scaling_plans.types.application_source
-
-        out["application_source"] = (
-            capo_auto_scaling_plans.types.application_source.deserialize_aws_json_1_1(
-                data["ApplicationSource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateScalingPlanRequest.application_source required"
-        )
-    if data.get("ScalingInstructions") is not None:
-        import capo_auto_scaling_plans.types.scaling_instructions
-
-        out["scaling_instructions"] = (
-            capo_auto_scaling_plans.types.scaling_instructions.deserialize_aws_json_1_1(
-                data["ScalingInstructions"]
-            )
-        )
-    else:
-        out["scaling_instructions"] = []
     return out

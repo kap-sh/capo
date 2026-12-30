@@ -30,31 +30,6 @@ class ReplicationStatusType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationStatusType) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "status" in value:
-        import capo_secrets_manager.types.status_type
-
-        out["Status"] = capo_secrets_manager.types.status_type.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "last_accessed_date" in value:
-        import capo_secrets_manager.types.last_accessed_date_type
-
-        out["LastAccessedDate"] = (
-            capo_secrets_manager.types.last_accessed_date_type.serialize_aws_json_1_1(
-                value["last_accessed_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationStatusType:
     out: ReplicationStatusType = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

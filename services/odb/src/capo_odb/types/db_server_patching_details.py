@@ -22,25 +22,6 @@ class DbServerPatchingDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbServerPatchingDetails) -> dict:
-    out: dict = {}
-    if "estimated_patch_duration" in value:
-        out["estimatedPatchDuration"] = value["estimated_patch_duration"]
-    if "patching_status" in value:
-        import capo_odb.types.db_server_patching_status
-
-        out["patchingStatus"] = (
-            capo_odb.types.db_server_patching_status.serialize_aws_json_1_0(
-                value["patching_status"]
-            )
-        )
-    if "time_patching_ended" in value:
-        out["timePatchingEnded"] = value["time_patching_ended"]
-    if "time_patching_started" in value:
-        out["timePatchingStarted"] = value["time_patching_started"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DbServerPatchingDetails:
     out: DbServerPatchingDetails = {}  # type: ignore[typeddict-item]
     if data.get("estimatedPatchDuration") is not None:

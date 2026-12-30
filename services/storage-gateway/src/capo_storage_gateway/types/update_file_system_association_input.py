@@ -51,29 +51,6 @@ def serialize_aws_json_1_1(value: UpdateFileSystemAssociationInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateFileSystemAssociationInput:
-    out: UpdateFileSystemAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemAssociationARN") is not None:
-        out["file_system_association_arn"] = data["FileSystemAssociationARN"]
-    else:
-        out["file_system_association_arn"] = ""
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    if data.get("AuditDestinationARN") is not None:
-        out["audit_destination_arn"] = data["AuditDestinationARN"]
-    if data.get("CacheAttributes") is not None:
-        import capo_storage_gateway.types.cache_attributes
-
-        out["cache_attributes"] = (
-            capo_storage_gateway.types.cache_attributes.deserialize_aws_json_1_1(
-                data["CacheAttributes"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateFileSystemAssociationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

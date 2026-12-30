@@ -21,24 +21,6 @@ class CreateEgressOnlyInternetGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateEgressOnlyInternetGatewayResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-    if "egress_only_internet_gateway" in value:
-        import capo_ec2.types.egress_only_internet_gateway
-
-        capo_ec2.types.egress_only_internet_gateway.serialize_ec2_query(
-            value["egress_only_internet_gateway"],
-            pairs,
-            f"{key_prefix}EgressOnlyInternetGateway",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateEgressOnlyInternetGatewayResult:
     out: CreateEgressOnlyInternetGatewayResult = {}  # type: ignore[typeddict-item]
     child_client_token = el.find("clientToken")

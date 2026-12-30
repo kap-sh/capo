@@ -17,15 +17,6 @@ class MetricValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricValue) -> dict:
-    out: dict = {}
-    if "amount" in value:
-        out["Amount"] = value["amount"]
-    if "unit" in value:
-        out["Unit"] = value["unit"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricValue:
     out: MetricValue = {}  # type: ignore[typeddict-item]
     if data.get("Amount") is not None:

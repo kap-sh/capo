@@ -17,25 +17,6 @@ class BatchDetectKeyPhrasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDetectKeyPhrasesResponse) -> dict:
-    out: dict = {}
-    import capo_comprehend.types.list_of_detect_key_phrases_result
-
-    out["ResultList"] = (
-        capo_comprehend.types.list_of_detect_key_phrases_result.serialize_aws_json_1_1(
-            value["result_list"]
-        )
-    )
-    import capo_comprehend.types.batch_item_error_list
-
-    out["ErrorList"] = (
-        capo_comprehend.types.batch_item_error_list.serialize_aws_json_1_1(
-            value["error_list"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesResponse:
     out: BatchDetectKeyPhrasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:
@@ -62,23 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectKeyPhrasesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDetectKeyPhrasesResponse) -> dict:
-    out: dict = {}
-    import capo_comprehend.types.list_of_detect_key_phrases_result
-
-    out["ResultList"] = (
-        capo_comprehend.types.list_of_detect_key_phrases_result.serialize_cbor(
-            value["result_list"]
-        )
-    )
-    import capo_comprehend.types.batch_item_error_list
-
-    out["ErrorList"] = capo_comprehend.types.batch_item_error_list.serialize_cbor(
-        value["error_list"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchDetectKeyPhrasesResponse:
     out: BatchDetectKeyPhrasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:

@@ -28,22 +28,3 @@ def serialize_json(value: BatchDeleteSecurityRequirementsInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteSecurityRequirementsInput:
-    out: BatchDeleteSecurityRequirementsInput = {}  # type: ignore[typeddict-item]
-    if data.get("packId") is not None:
-        out["pack_id"] = data["packId"]
-    else:
-        out["pack_id"] = ""
-    if data.get("securityRequirementNames") is not None:
-        import capo_securityagent.types.security_requirement_name_list
-
-        out["security_requirement_names"] = (
-            capo_securityagent.types.security_requirement_name_list.deserialize_json(
-                data["securityRequirementNames"]
-            )
-        )
-    else:
-        out["security_requirement_names"] = []
-    return out

@@ -34,21 +34,6 @@ def serialize_aws_json_1_1(value: TerminateGameSessionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TerminateGameSessionInput:
-    out: TerminateGameSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("TerminationMode") is not None:
-        import capo_gamelift.types.termination_mode
-
-        out["termination_mode"] = (
-            capo_gamelift.types.termination_mode.deserialize_aws_json_1_1(
-                data["TerminationMode"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TerminateGameSessionInput) -> dict:
     out: dict = {}
@@ -59,18 +44,5 @@ def serialize_cbor(value: TerminateGameSessionInput) -> dict:
 
         out["TerminationMode"] = capo_gamelift.types.termination_mode.serialize_cbor(
             value["termination_mode"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> TerminateGameSessionInput:
-    out: TerminateGameSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("TerminationMode") is not None:
-        import capo_gamelift.types.termination_mode
-
-        out["termination_mode"] = capo_gamelift.types.termination_mode.deserialize_cbor(
-            data["TerminationMode"]
         )
     return out

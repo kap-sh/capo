@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: TagFilters) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> TagFilters:
-    import capo_application_discovery_service.types.tag_filter
-
-    out: TagFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_application_discovery_service.types.tag_filter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

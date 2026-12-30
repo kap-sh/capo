@@ -59,34 +59,3 @@ def serialize_aws_json_1_0(value: UpdateBillScenarioRequest) -> dict:
             "cost_category_group_sharing_preference_arn"
         ]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateBillScenarioRequest:
-    out: UpdateBillScenarioRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("expiresAt") is not None:
-        import capo_bcm_pricing_calculator.types._prelude.timestamp
-
-        out["expires_at"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["expiresAt"]
-            )
-        )
-    if data.get("groupSharingPreference") is not None:
-        import capo_bcm_pricing_calculator.types.group_sharing_preference_enum
-
-        out["group_sharing_preference"] = (
-            capo_bcm_pricing_calculator.types.group_sharing_preference_enum.deserialize_aws_json_1_0(
-                data["groupSharingPreference"]
-            )
-        )
-    if data.get("costCategoryGroupSharingPreferenceArn") is not None:
-        out["cost_category_group_sharing_preference_arn"] = data[
-            "costCategoryGroupSharingPreferenceArn"
-        ]
-    return out

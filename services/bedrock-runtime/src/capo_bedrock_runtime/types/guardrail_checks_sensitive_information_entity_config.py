@@ -24,23 +24,3 @@ def serialize_json(value: GuardrailChecksSensitiveInformationEntityConfig) -> di
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailChecksSensitiveInformationEntityConfig:
-    out: GuardrailChecksSensitiveInformationEntityConfig = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_type
-
-        out["type"] = (
-            capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_type.deserialize_json(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_type.GuardrailChecksSensitiveInformationEntityType",
-            "",
-        )
-    return out

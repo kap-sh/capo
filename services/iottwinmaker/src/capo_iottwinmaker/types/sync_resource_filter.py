@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_iottwinmaker.errors import DeserializationError, SerializationError
+from capo_iottwinmaker.errors import SerializationError
 from capo_iottwinmaker.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -54,21 +54,3 @@ def serialize_json(value: SyncResourceFilter) -> dict:
         return {"externalId": value["externalId"]}
     else:
         raise SerializationError("SyncResourceFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> SyncResourceFilter:
-    if data.get("state") is not None:
-        return {"state": data["state"]}
-    elif data.get("resourceType") is not None:
-        return {"resourceType": data["resourceType"]}
-    elif data.get("resourceId") is not None:
-        return {"resourceId": data["resourceId"]}
-    elif data.get("externalId") is not None:
-        return {"externalId": data["externalId"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SyncResourceFilter: no recognized variant key")

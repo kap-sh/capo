@@ -17,15 +17,6 @@ class ActionTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTarget) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionTarget:
     out: ActionTarget = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTarget) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActionTarget:
     out: ActionTarget = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:

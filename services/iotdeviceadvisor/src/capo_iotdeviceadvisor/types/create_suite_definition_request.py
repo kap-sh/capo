@@ -39,22 +39,3 @@ def serialize_json(value: CreateSuiteDefinitionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateSuiteDefinitionRequest:
-    out: CreateSuiteDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("suiteDefinitionConfiguration") is not None:
-        import capo_iotdeviceadvisor.types.suite_definition_configuration
-
-        out["suite_definition_configuration"] = (
-            capo_iotdeviceadvisor.types.suite_definition_configuration.deserialize_json(
-                data["suiteDefinitionConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_iotdeviceadvisor.types.tag_map
-
-        out["tags"] = capo_iotdeviceadvisor.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

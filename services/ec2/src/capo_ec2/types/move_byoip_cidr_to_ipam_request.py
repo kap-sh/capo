@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ipam_pool_id
@@ -36,20 +34,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}IpamPoolId", str(value["ipam_pool_id"])))
     if "ipam_pool_owner" in value:
         pairs.append((f"{key_prefix}IpamPoolOwner", str(value["ipam_pool_owner"])))
-
-
-def deserialize_ec2_query(el: Element) -> MoveByoipCidrToIpamRequest:
-    out: MoveByoipCidrToIpamRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_cidr = el.find("Cidr")
-    if child_cidr is not None:
-        out["cidr"] = str(child_cidr.text or "")
-    child_ipam_pool_id = el.find("IpamPoolId")
-    if child_ipam_pool_id is not None:
-        out["ipam_pool_id"] = str(child_ipam_pool_id.text or "")
-    child_ipam_pool_owner = el.find("IpamPoolOwner")
-    if child_ipam_pool_owner is not None:
-        out["ipam_pool_owner"] = str(child_ipam_pool_owner.text or "")
-    return out

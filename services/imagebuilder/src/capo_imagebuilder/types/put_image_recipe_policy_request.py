@@ -22,16 +22,3 @@ def serialize_json(value: PutImageRecipePolicyRequest) -> dict:
     out["imageRecipeArn"] = value["image_recipe_arn"]
     out["policy"] = value["policy"]
     return out
-
-
-def deserialize_json(data: dict) -> PutImageRecipePolicyRequest:
-    out: PutImageRecipePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("imageRecipeArn") is not None:
-        out["image_recipe_arn"] = data["imageRecipeArn"]
-    else:
-        out["image_recipe_arn"] = ""
-    if data.get("policy") is not None:
-        out["policy"] = data["policy"]
-    else:
-        out["policy"] = ""
-    return out

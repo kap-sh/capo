@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent_runtime._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agent_runtime._protocol.eventstream import Message
 from capo_bedrock_agent_runtime.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -20,13 +20,6 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -61,17 +54,6 @@ class ResourceNotFoundException(ServiceError):
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
         return cls(deserialize_json(data), message, response=response)
-
-
-def serialize_event_json(value: ResourceNotFoundException_) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "resourceNotFoundException",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> ResourceNotFoundException_:

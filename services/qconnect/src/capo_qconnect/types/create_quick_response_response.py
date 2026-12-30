@@ -16,17 +16,6 @@ class CreateQuickResponseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuickResponseResponse) -> dict:
-    out: dict = {}
-    if "quick_response" in value:
-        import capo_qconnect.types.quick_response_data
-
-        out["quickResponse"] = capo_qconnect.types.quick_response_data.serialize_json(
-            value["quick_response"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateQuickResponseResponse:
     out: CreateQuickResponseResponse = {}  # type: ignore[typeddict-item]
     if data.get("quickResponse") is not None:

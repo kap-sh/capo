@@ -29,37 +29,6 @@ class AccountDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountDetails) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "tax_registration" in value:
-        import capo_taxsettings.types.tax_registration_with_jurisdiction
-
-        out["taxRegistration"] = (
-            capo_taxsettings.types.tax_registration_with_jurisdiction.serialize_json(
-                value["tax_registration"]
-            )
-        )
-    if "tax_inheritance_details" in value:
-        import capo_taxsettings.types.tax_inheritance_details
-
-        out["taxInheritanceDetails"] = (
-            capo_taxsettings.types.tax_inheritance_details.serialize_json(
-                value["tax_inheritance_details"]
-            )
-        )
-    if "account_meta_data" in value:
-        import capo_taxsettings.types.account_meta_data
-
-        out["accountMetaData"] = (
-            capo_taxsettings.types.account_meta_data.serialize_json(
-                value["account_meta_data"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountDetails:
     out: AccountDetails = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

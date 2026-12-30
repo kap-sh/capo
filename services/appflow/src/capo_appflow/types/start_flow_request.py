@@ -23,14 +23,3 @@ def serialize_json(value: StartFlowRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartFlowRequest:
-    out: StartFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowName") is not None:
-        out["flow_name"] = data["flowName"]
-    else:
-        out["flow_name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

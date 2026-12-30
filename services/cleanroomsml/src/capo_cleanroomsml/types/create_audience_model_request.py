@@ -65,36 +65,3 @@ def serialize_json(value: CreateAudienceModelRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateAudienceModelRequest:
-    out: CreateAudienceModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trainingDataStartTime") is not None:
-        import datetime
-
-        out["training_data_start_time"] = datetime.datetime.fromisoformat(
-            data["trainingDataStartTime"].replace("Z", "+00:00")
-        )
-    if data.get("trainingDataEndTime") is not None:
-        import datetime
-
-        out["training_data_end_time"] = datetime.datetime.fromisoformat(
-            data["trainingDataEndTime"].replace("Z", "+00:00")
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("trainingDatasetArn") is not None:
-        out["training_dataset_arn"] = data["trainingDatasetArn"]
-    else:
-        out["training_dataset_arn"] = ""
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("tags") is not None:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

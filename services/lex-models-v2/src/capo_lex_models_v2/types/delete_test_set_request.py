@@ -17,12 +17,3 @@ class DeleteTestSetRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTestSetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTestSetRequest:
-    out: DeleteTestSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testSetId") is not None:
-        out["test_set_id"] = data["testSetId"]
-    else:
-        out["test_set_id"] = ""
-    return out

@@ -14,13 +14,6 @@ class DeregisterInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeregisterInstanceResponse) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeregisterInstanceResponse:
     out: DeregisterInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeregisterInstanceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeregisterInstanceResponse) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeregisterInstanceResponse:
     out: DeregisterInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:

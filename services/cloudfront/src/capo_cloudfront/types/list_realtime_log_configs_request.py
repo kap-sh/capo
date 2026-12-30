@@ -23,14 +23,3 @@ def serialize_xml(
     value: ListRealtimeLogConfigsRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> ListRealtimeLogConfigsRequest:
-    out: ListRealtimeLogConfigsRequest = {}  # type: ignore[typeddict-item]
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

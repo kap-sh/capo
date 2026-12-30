@@ -49,26 +49,3 @@ def serialize_aws_json_1_0(value: UpdateExascaleDbStorageVaultInput) -> dict:
     if "is_autoscale_enabled" in value:
         out["isAutoscaleEnabled"] = value["is_autoscale_enabled"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateExascaleDbStorageVaultInput:
-    out: UpdateExascaleDbStorageVaultInput = {}  # type: ignore[typeddict-item]
-    if data.get("exascaleDbStorageVaultId") is not None:
-        out["exascale_db_storage_vault_id"] = data["exascaleDbStorageVaultId"]
-    else:
-        out["exascale_db_storage_vault_id"] = ""
-    if data.get("additionalFlashCacheInPercent") is not None:
-        out["additional_flash_cache_in_percent"] = data["additionalFlashCacheInPercent"]
-    if data.get("autoscaleLimitInGBs") is not None:
-        out["autoscale_limit_in_g_bs"] = data["autoscaleLimitInGBs"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("highCapacityDatabaseStorageTotalSizeInGBs") is not None:
-        out["high_capacity_database_storage_total_size_in_g_bs"] = data[
-            "highCapacityDatabaseStorageTotalSizeInGBs"
-        ]
-    if data.get("isAutoscaleEnabled") is not None:
-        out["is_autoscale_enabled"] = data["isAutoscaleEnabled"]
-    return out

@@ -11,19 +11,6 @@ AzureSubscriptionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureSubscriptionSummaries) -> list:
-    import capo_observabilityadmin.types.azure_subscription_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_observabilityadmin.types.azure_subscription_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AzureSubscriptionSummaries:
     import capo_observabilityadmin.types.azure_subscription_summary
 

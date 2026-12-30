@@ -20,27 +20,6 @@ class ExecutionResults(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionResults) -> dict:
-    out: dict = {}
-    if "steps" in value:
-        import capo_transfer.types.execution_step_results
-
-        out["Steps"] = (
-            capo_transfer.types.execution_step_results.serialize_aws_json_1_1(
-                value["steps"]
-            )
-        )
-    if "on_exception_steps" in value:
-        import capo_transfer.types.execution_step_results
-
-        out["OnExceptionSteps"] = (
-            capo_transfer.types.execution_step_results.serialize_aws_json_1_1(
-                value["on_exception_steps"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecutionResults:
     out: ExecutionResults = {}  # type: ignore[typeddict-item]
     if data.get("Steps") is not None:

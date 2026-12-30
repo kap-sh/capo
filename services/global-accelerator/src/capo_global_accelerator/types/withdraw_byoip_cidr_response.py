@@ -14,19 +14,6 @@ class WithdrawByoipCidrResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WithdrawByoipCidrResponse) -> dict:
-    out: dict = {}
-    if "byoip_cidr" in value:
-        import capo_global_accelerator.types.byoip_cidr
-
-        out["ByoipCidr"] = (
-            capo_global_accelerator.types.byoip_cidr.serialize_aws_json_1_1(
-                value["byoip_cidr"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WithdrawByoipCidrResponse:
     out: WithdrawByoipCidrResponse = {}  # type: ignore[typeddict-item]
     if data.get("ByoipCidr") is not None:

@@ -18,16 +18,3 @@ def serialize_aws_json_1_0(value: VectorIndexUpdateList) -> list:
     for item in value:
         out.append(capo_dynamodb.types.vector_index_update.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> VectorIndexUpdateList:
-    import capo_dynamodb.types.vector_index_update
-
-    out: VectorIndexUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_dynamodb.types.vector_index_update.deserialize_aws_json_1_0(item)
-        )
-    return out

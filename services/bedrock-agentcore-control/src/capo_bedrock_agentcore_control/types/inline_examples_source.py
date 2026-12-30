@@ -28,21 +28,6 @@ def serialize_json(value: InlineExamplesSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InlineExamplesSource:
-    out: InlineExamplesSource = {}  # type: ignore[typeddict-item]
-    if data.get("examples") is not None:
-        import capo_bedrock_agentcore_control.types.dataset_example_list
-
-        out["examples"] = (
-            capo_bedrock_agentcore_control.types.dataset_example_list.deserialize_json(
-                data["examples"]
-            )
-        )
-    else:
-        out["examples"] = []
-    return out
-
-
 def redact_sensitive(value: InlineExamplesSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "examples" in value:

@@ -26,16 +26,3 @@ def serialize_aws_json_1_1(value: StopTaskRequest) -> dict:
     if "reason" in value:
         out["reason"] = value["reason"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopTaskRequest:
-    out: StopTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("task") is not None:
-        out["task"] = data["task"]
-    else:
-        out["task"] = ""
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_devops_guru.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_devops_guru.types.update_service_integration_config
 
@@ -25,21 +23,4 @@ def serialize_json(value: UpdateServiceIntegrationRequest) -> dict:
             value["service_integration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateServiceIntegrationRequest:
-    out: UpdateServiceIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceIntegration") is not None:
-        import capo_devops_guru.types.update_service_integration_config
-
-        out["service_integration"] = (
-            capo_devops_guru.types.update_service_integration_config.deserialize_json(
-                data["ServiceIntegration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateServiceIntegrationRequest.service_integration required"
-        )
     return out

@@ -16,15 +16,6 @@ class MigrateWorkspaceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MigrateWorkspaceResult) -> dict:
-    out: dict = {}
-    if "source_workspace_id" in value:
-        out["SourceWorkspaceId"] = value["source_workspace_id"]
-    if "target_workspace_id" in value:
-        out["TargetWorkspaceId"] = value["target_workspace_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MigrateWorkspaceResult:
     out: MigrateWorkspaceResult = {}  # type: ignore[typeddict-item]
     if data.get("SourceWorkspaceId") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> MigrateWorkspaceResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MigrateWorkspaceResult) -> dict:
-    out: dict = {}
-    if "source_workspace_id" in value:
-        out["SourceWorkspaceId"] = value["source_workspace_id"]
-    if "target_workspace_id" in value:
-        out["TargetWorkspaceId"] = value["target_workspace_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MigrateWorkspaceResult:
     out: MigrateWorkspaceResult = {}  # type: ignore[typeddict-item]
     if data.get("SourceWorkspaceId") is not None:

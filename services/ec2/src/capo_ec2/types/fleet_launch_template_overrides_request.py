@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.availability_zone_id
     import capo_ec2.types.availability_zone_name
@@ -150,82 +148,3 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> FleetLaunchTemplateOverridesRequest:
-    out: FleetLaunchTemplateOverridesRequest = {}  # type: ignore[typeddict-item]
-    child_instance_type = el.find("InstanceType")
-    if child_instance_type is not None:
-        import capo_ec2.types.instance_type
-
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
-            child_instance_type
-        )
-    child_max_price = el.find("MaxPrice")
-    if child_max_price is not None:
-        out["max_price"] = str(child_max_price.text or "")
-    child_subnet_id = el.find("SubnetId")
-    if child_subnet_id is not None:
-        out["subnet_id"] = str(child_subnet_id.text or "")
-    child_availability_zone = el.find("AvailabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_weighted_capacity = el.find("WeightedCapacity")
-    if child_weighted_capacity is not None:
-        out["weighted_capacity"] = float(child_weighted_capacity.text or "")
-    child_priority = el.find("Priority")
-    if child_priority is not None:
-        out["priority"] = float(child_priority.text or "")
-    child_placement = el.find("Placement")
-    if child_placement is not None:
-        import capo_ec2.types.placement
-
-        out["placement"] = capo_ec2.types.placement.deserialize_ec2_query(
-            child_placement
-        )
-    child_key_name = el.find("KeyName")
-    if child_key_name is not None:
-        out["key_name"] = str(child_key_name.text or "")
-    child_block_device_mappings = el.find("BlockDeviceMapping")
-    if child_block_device_mappings is not None:
-        import capo_ec2.types.fleet_block_device_mapping_request_list
-
-        out["block_device_mappings"] = (
-            capo_ec2.types.fleet_block_device_mapping_request_list.deserialize_ec2_query(
-                child_block_device_mappings
-            )
-        )
-    child_iam_instance_profile = el.find("IamInstanceProfile")
-    if child_iam_instance_profile is not None:
-        import capo_ec2.types.fleet_iam_instance_profile_specification_request
-
-        out["iam_instance_profile"] = (
-            capo_ec2.types.fleet_iam_instance_profile_specification_request.deserialize_ec2_query(
-                child_iam_instance_profile
-            )
-        )
-    child_metadata_options = el.find("MetadataOptions")
-    if child_metadata_options is not None:
-        import capo_ec2.types.fleet_instance_metadata_options_request
-
-        out["metadata_options"] = (
-            capo_ec2.types.fleet_instance_metadata_options_request.deserialize_ec2_query(
-                child_metadata_options
-            )
-        )
-    child_instance_requirements = el.find("InstanceRequirements")
-    if child_instance_requirements is not None:
-        import capo_ec2.types.instance_requirements_request
-
-        out["instance_requirements"] = (
-            capo_ec2.types.instance_requirements_request.deserialize_ec2_query(
-                child_instance_requirements
-            )
-        )
-    child_image_id = el.find("ImageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    return out

@@ -23,23 +23,6 @@ class SignPayloadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignPayloadResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "job_owner" in value:
-        out["jobOwner"] = value["job_owner"]
-    if "metadata" in value:
-        import capo_signer.types.metadata
-
-        out["metadata"] = capo_signer.types.metadata.serialize_json(value["metadata"])
-    if "signature" in value:
-        import capo_signer.types.blob
-
-        out["signature"] = capo_signer.types.blob.serialize_json(value["signature"])
-    return out
-
-
 def deserialize_json(data: dict) -> SignPayloadResponse:
     out: SignPayloadResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

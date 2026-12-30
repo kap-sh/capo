@@ -22,14 +22,3 @@ def serialize_json(value: RemoveAllBackendsRequest) -> dict:
     if "clean_amplify_app" in value:
         out["cleanAmplifyApp"] = value["clean_amplify_app"]
     return out
-
-
-def deserialize_json(data: dict) -> RemoveAllBackendsRequest:
-    out: RemoveAllBackendsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppId") is not None:
-        out["app_id"] = data["AppId"]
-    else:
-        out["app_id"] = ""
-    if data.get("cleanAmplifyApp") is not None:
-        out["clean_amplify_app"] = data["cleanAmplifyApp"]
-    return out

@@ -24,14 +24,3 @@ def serialize_json(value: PutConfigurationSetArchivingOptionsRequest) -> dict:
     if "archive_arn" in value:
         out["ArchiveArn"] = value["archive_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> PutConfigurationSetArchivingOptionsRequest:
-    out: PutConfigurationSetArchivingOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("ArchiveArn") is not None:
-        out["archive_arn"] = data["ArchiveArn"]
-    return out

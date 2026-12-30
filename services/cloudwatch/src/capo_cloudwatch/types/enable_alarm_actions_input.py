@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.alarm_names
 
@@ -27,17 +25,6 @@ def serialize_aws_json_1_0(value: EnableAlarmActionsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EnableAlarmActionsInput:
-    out: EnableAlarmActionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AlarmNames") is not None:
-        import capo_cloudwatch.types.alarm_names
-
-        out["alarm_names"] = capo_cloudwatch.types.alarm_names.deserialize_aws_json_1_0(
-            data["AlarmNames"]
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: EnableAlarmActionsInput, pairs: list[tuple[str, str]], prefix: str
@@ -51,18 +38,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> EnableAlarmActionsInput:
-    out: EnableAlarmActionsInput = {}  # type: ignore[typeddict-item]
-    child_alarm_names = el.find("AlarmNames")
-    if child_alarm_names is not None:
-        import capo_cloudwatch.types.alarm_names
-
-        out["alarm_names"] = capo_cloudwatch.types.alarm_names.deserialize_query(
-            child_alarm_names
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EnableAlarmActionsInput) -> dict:
     out: dict = {}
@@ -71,16 +46,5 @@ def serialize_cbor(value: EnableAlarmActionsInput) -> dict:
 
         out["AlarmNames"] = capo_cloudwatch.types.alarm_names.serialize_cbor(
             value["alarm_names"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> EnableAlarmActionsInput:
-    out: EnableAlarmActionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AlarmNames") is not None:
-        import capo_cloudwatch.types.alarm_names
-
-        out["alarm_names"] = capo_cloudwatch.types.alarm_names.deserialize_cbor(
-            data["AlarmNames"]
         )
     return out

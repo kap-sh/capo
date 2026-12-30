@@ -17,15 +17,6 @@ class CreateContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactResponse) -> dict:
-    out: dict = {}
-    if "contact_id" in value:
-        out["ContactId"] = value["contact_id"]
-    if "contact_arn" in value:
-        out["ContactArn"] = value["contact_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateContactResponse:
     out: CreateContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:

@@ -45,28 +45,3 @@ def serialize_json(value: UpdateDomainInput) -> dict:
     if "name" in value:
         out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDomainInput:
-    out: UpdateDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("singleSignOn") is not None:
-        import capo_datazone.types.single_sign_on
-
-        out["single_sign_on"] = capo_datazone.types.single_sign_on.deserialize_json(
-            data["singleSignOn"]
-        )
-    if data.get("domainExecutionRole") is not None:
-        out["domain_execution_role"] = data["domainExecutionRole"]
-    if data.get("serviceRole") is not None:
-        out["service_role"] = data["serviceRole"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

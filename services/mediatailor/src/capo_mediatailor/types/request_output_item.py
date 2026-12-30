@@ -47,32 +47,3 @@ def serialize_json(value: RequestOutputItem) -> dict:
     out["ManifestName"] = value["manifest_name"]
     out["SourceGroup"] = value["source_group"]
     return out
-
-
-def deserialize_json(data: dict) -> RequestOutputItem:
-    out: RequestOutputItem = {}  # type: ignore[typeddict-item]
-    if data.get("DashPlaylistSettings") is not None:
-        import capo_mediatailor.types.dash_playlist_settings
-
-        out["dash_playlist_settings"] = (
-            capo_mediatailor.types.dash_playlist_settings.deserialize_json(
-                data["DashPlaylistSettings"]
-            )
-        )
-    if data.get("HlsPlaylistSettings") is not None:
-        import capo_mediatailor.types.hls_playlist_settings
-
-        out["hls_playlist_settings"] = (
-            capo_mediatailor.types.hls_playlist_settings.deserialize_json(
-                data["HlsPlaylistSettings"]
-            )
-        )
-    if data.get("ManifestName") is not None:
-        out["manifest_name"] = data["ManifestName"]
-    else:
-        out["manifest_name"] = ""
-    if data.get("SourceGroup") is not None:
-        out["source_group"] = data["SourceGroup"]
-    else:
-        out["source_group"] = ""
-    return out

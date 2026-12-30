@@ -19,63 +19,6 @@ class Properties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Properties) -> dict:
-    out: dict = {}
-    if "eo_cloud_cover" in value:
-        out["EoCloudCover"] = (
-            "NaN"
-            if value["eo_cloud_cover"] != value["eo_cloud_cover"]
-            else "Infinity"
-            if value["eo_cloud_cover"] == float("inf")
-            else "-Infinity"
-            if value["eo_cloud_cover"] == float("-inf")
-            else value["eo_cloud_cover"]
-        )
-    if "view_off_nadir" in value:
-        out["ViewOffNadir"] = (
-            "NaN"
-            if value["view_off_nadir"] != value["view_off_nadir"]
-            else "Infinity"
-            if value["view_off_nadir"] == float("inf")
-            else "-Infinity"
-            if value["view_off_nadir"] == float("-inf")
-            else value["view_off_nadir"]
-        )
-    if "view_sun_azimuth" in value:
-        out["ViewSunAzimuth"] = (
-            "NaN"
-            if value["view_sun_azimuth"] != value["view_sun_azimuth"]
-            else "Infinity"
-            if value["view_sun_azimuth"] == float("inf")
-            else "-Infinity"
-            if value["view_sun_azimuth"] == float("-inf")
-            else value["view_sun_azimuth"]
-        )
-    if "view_sun_elevation" in value:
-        out["ViewSunElevation"] = (
-            "NaN"
-            if value["view_sun_elevation"] != value["view_sun_elevation"]
-            else "Infinity"
-            if value["view_sun_elevation"] == float("inf")
-            else "-Infinity"
-            if value["view_sun_elevation"] == float("-inf")
-            else value["view_sun_elevation"]
-        )
-    if "platform" in value:
-        out["Platform"] = value["platform"]
-    if "landsat_cloud_cover_land" in value:
-        out["LandsatCloudCoverLand"] = (
-            "NaN"
-            if value["landsat_cloud_cover_land"] != value["landsat_cloud_cover_land"]
-            else "Infinity"
-            if value["landsat_cloud_cover_land"] == float("inf")
-            else "-Infinity"
-            if value["landsat_cloud_cover_land"] == float("-inf")
-            else value["landsat_cloud_cover_land"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Properties:
     out: Properties = {}  # type: ignore[typeddict-item]
     if data.get("EoCloudCover") is not None:

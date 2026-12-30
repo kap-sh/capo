@@ -36,22 +36,3 @@ def serialize_json(value: VPCOptions) -> dict:
     if "egress_enabled" in value:
         out["EgressEnabled"] = value["egress_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> VPCOptions:
-    out: VPCOptions = {}  # type: ignore[typeddict-item]
-    if data.get("SubnetIds") is not None:
-        import capo_opensearch.types.string_list
-
-        out["subnet_ids"] = capo_opensearch.types.string_list.deserialize_json(
-            data["SubnetIds"]
-        )
-    if data.get("SecurityGroupIds") is not None:
-        import capo_opensearch.types.string_list
-
-        out["security_group_ids"] = capo_opensearch.types.string_list.deserialize_json(
-            data["SecurityGroupIds"]
-        )
-    if data.get("EgressEnabled") is not None:
-        out["egress_enabled"] = data["EgressEnabled"]
-    return out

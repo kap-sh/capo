@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: UpdateContainerAgentRequest) -> dict:
         out["cluster"] = value["cluster"]
     out["containerInstance"] = value["container_instance"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateContainerAgentRequest:
-    out: UpdateContainerAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("containerInstance") is not None:
-        out["container_instance"] = data["containerInstance"]
-    else:
-        out["container_instance"] = ""
-    return out

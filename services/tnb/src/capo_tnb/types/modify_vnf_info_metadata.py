@@ -16,13 +16,6 @@ class ModifyVnfInfoMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModifyVnfInfoMetadata) -> dict:
-    out: dict = {}
-    out["vnfInstanceId"] = value["vnf_instance_id"]
-    out["vnfConfigurableProperties"] = value["vnf_configurable_properties"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModifyVnfInfoMetadata:
     out: ModifyVnfInfoMetadata = {}  # type: ignore[typeddict-item]
     if data.get("vnfInstanceId") is not None:

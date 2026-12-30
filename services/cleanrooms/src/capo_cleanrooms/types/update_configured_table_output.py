@@ -16,16 +16,6 @@ class UpdateConfiguredTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfiguredTableOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.configured_table
-
-    out["configuredTable"] = capo_cleanrooms.types.configured_table.serialize_json(
-        value["configured_table"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConfiguredTableOutput:
     out: UpdateConfiguredTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("configuredTable") is not None:

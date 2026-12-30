@@ -22,23 +22,6 @@ class EntityRecognizerMetadataEntityTypesListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerMetadataEntityTypesListItem) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "evaluation_metrics" in value:
-        import capo_comprehend.types.entity_types_evaluation_metrics
-
-        out["EvaluationMetrics"] = (
-            capo_comprehend.types.entity_types_evaluation_metrics.serialize_aws_json_1_1(
-                value["evaluation_metrics"]
-            )
-        )
-    if "number_of_train_mentions" in value:
-        out["NumberOfTrainMentions"] = value["number_of_train_mentions"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadataEntityTypesListItem:
     out: EntityRecognizerMetadataEntityTypesListItem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadataEntityTypesL
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerMetadataEntityTypesListItem) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "evaluation_metrics" in value:
-        import capo_comprehend.types.entity_types_evaluation_metrics
-
-        out["EvaluationMetrics"] = (
-            capo_comprehend.types.entity_types_evaluation_metrics.serialize_cbor(
-                value["evaluation_metrics"]
-            )
-        )
-    if "number_of_train_mentions" in value:
-        out["NumberOfTrainMentions"] = value["number_of_train_mentions"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EntityRecognizerMetadataEntityTypesListItem:
     out: EntityRecognizerMetadataEntityTypesListItem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

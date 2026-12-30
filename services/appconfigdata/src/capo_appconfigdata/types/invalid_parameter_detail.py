@@ -16,13 +16,6 @@ class InvalidParameterDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidParameterDetail) -> dict:
-    out: dict = {}
-    if "problem" in value:
-        out["Problem"] = value["problem"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidParameterDetail:
     out: InvalidParameterDetail = {}  # type: ignore[typeddict-item]
     if data.get("Problem") is not None:

@@ -17,12 +17,3 @@ class ScalarProfileRequest(TypedDict, closed=True):
 def serialize_json(value: ScalarProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ScalarProfileRequest:
-    out: ScalarProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    else:
-        out["profile_id"] = ""
-    return out

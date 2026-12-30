@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_qconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_qconnect.types.client_token
     import capo_qconnect.types.conversation_context
@@ -88,61 +86,6 @@ def serialize_json(value: SendMessageRequest) -> dict:
         )
     if "origin_request_id" in value:
         out["originRequestId"] = value["origin_request_id"]
-    return out
-
-
-def deserialize_json(data: dict) -> SendMessageRequest:
-    out: SendMessageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("message") is not None:
-        import capo_qconnect.types.message_input
-
-        out["message"] = capo_qconnect.types.message_input.deserialize_json(
-            data["message"]
-        )
-    else:
-        raise DeserializationError("SendMessageRequest.message required")
-    if data.get("aiAgentId") is not None:
-        out["ai_agent_id"] = data["aiAgentId"]
-    if data.get("conversationContext") is not None:
-        import capo_qconnect.types.conversation_context
-
-        out["conversation_context"] = (
-            capo_qconnect.types.conversation_context.deserialize_json(
-                data["conversationContext"]
-            )
-        )
-    if data.get("configuration") is not None:
-        import capo_qconnect.types.message_configuration
-
-        out["configuration"] = (
-            capo_qconnect.types.message_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("orchestratorUseCase") is not None:
-        out["orchestrator_use_case"] = data["orchestratorUseCase"]
-    if data.get("metadata") is not None:
-        import capo_qconnect.types.message_metadata
-
-        out["metadata"] = capo_qconnect.types.message_metadata.deserialize_json(
-            data["metadata"]
-        )
-    if data.get("originRequestId") is not None:
-        out["origin_request_id"] = data["originRequestId"]
     return out
 
 

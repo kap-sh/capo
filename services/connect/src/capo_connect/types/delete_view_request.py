@@ -20,16 +20,3 @@ class DeleteViewRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteViewRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteViewRequest:
-    out: DeleteViewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ViewId") is not None:
-        out["view_id"] = data["ViewId"]
-    else:
-        out["view_id"] = ""
-    return out

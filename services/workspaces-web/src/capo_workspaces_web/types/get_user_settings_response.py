@@ -14,17 +14,6 @@ class GetUserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUserSettingsResponse) -> dict:
-    out: dict = {}
-    if "user_settings" in value:
-        import capo_workspaces_web.types.user_settings
-
-        out["userSettings"] = capo_workspaces_web.types.user_settings.serialize_json(
-            value["user_settings"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetUserSettingsResponse:
     out: GetUserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userSettings") is not None:

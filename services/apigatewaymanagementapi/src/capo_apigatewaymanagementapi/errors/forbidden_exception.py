@@ -11,11 +11,6 @@ class ForbiddenException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForbiddenException_) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> ForbiddenException_:
     out: ForbiddenException_ = {}  # type: ignore[typeddict-item]
     return out

@@ -33,27 +33,6 @@ class BackendEnvironment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendEnvironment) -> dict:
-    out: dict = {}
-    out["backendEnvironmentArn"] = value["backend_environment_arn"]
-    out["environmentName"] = value["environment_name"]
-    if "stack_name" in value:
-        out["stackName"] = value["stack_name"]
-    if "deployment_artifacts" in value:
-        out["deploymentArtifacts"] = value["deployment_artifacts"]
-    import capo_amplify.types.create_time
-
-    out["createTime"] = capo_amplify.types.create_time.serialize_json(
-        value["create_time"]
-    )
-    import capo_amplify.types.update_time
-
-    out["updateTime"] = capo_amplify.types.update_time.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BackendEnvironment:
     out: BackendEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("backendEnvironmentArn") is not None:

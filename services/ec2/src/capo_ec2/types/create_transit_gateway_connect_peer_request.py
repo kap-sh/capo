@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.inside_cidr_blocks_string_list
@@ -83,49 +81,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateTransitGatewayConnectPeerRequest:
-    out: CreateTransitGatewayConnectPeerRequest = {}  # type: ignore[typeddict-item]
-    child_transit_gateway_attachment_id = el.find("TransitGatewayAttachmentId")
-    if child_transit_gateway_attachment_id is not None:
-        out["transit_gateway_attachment_id"] = str(
-            child_transit_gateway_attachment_id.text or ""
-        )
-    child_transit_gateway_address = el.find("TransitGatewayAddress")
-    if child_transit_gateway_address is not None:
-        out["transit_gateway_address"] = str(child_transit_gateway_address.text or "")
-    child_peer_address = el.find("PeerAddress")
-    if child_peer_address is not None:
-        out["peer_address"] = str(child_peer_address.text or "")
-    child_bgp_options = el.find("BgpOptions")
-    if child_bgp_options is not None:
-        import capo_ec2.types.transit_gateway_connect_request_bgp_options
-
-        out["bgp_options"] = (
-            capo_ec2.types.transit_gateway_connect_request_bgp_options.deserialize_ec2_query(
-                child_bgp_options
-            )
-        )
-    child_inside_cidr_blocks = el.find("InsideCidrBlocks")
-    if child_inside_cidr_blocks is not None:
-        import capo_ec2.types.inside_cidr_blocks_string_list
-
-        out["inside_cidr_blocks"] = (
-            capo_ec2.types.inside_cidr_blocks_string_list.deserialize_ec2_query(
-                child_inside_cidr_blocks
-            )
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

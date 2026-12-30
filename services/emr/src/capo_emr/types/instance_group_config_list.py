@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: InstanceGroupConfigList) -> list:
     for item in value:
         out.append(capo_emr.types.instance_group_config.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> InstanceGroupConfigList:
-    import capo_emr.types.instance_group_config
-
-    out: InstanceGroupConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_emr.types.instance_group_config.deserialize_aws_json_1_1(item))
-    return out

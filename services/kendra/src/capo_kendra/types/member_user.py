@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: MemberUser) -> dict:
     out: dict = {}
     out["UserId"] = value["user_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MemberUser:
-    out: MemberUser = {}  # type: ignore[typeddict-item]
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    return out

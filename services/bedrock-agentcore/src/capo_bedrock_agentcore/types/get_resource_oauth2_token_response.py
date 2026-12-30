@@ -29,25 +29,6 @@ class GetResourceOauth2TokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceOauth2TokenResponse) -> dict:
-    out: dict = {}
-    if "authorization_url" in value:
-        out["authorizationUrl"] = value["authorization_url"]
-    if "access_token" in value:
-        out["accessToken"] = value["access_token"]
-    if "session_uri" in value:
-        out["sessionUri"] = value["session_uri"]
-    if "session_status" in value:
-        import capo_bedrock_agentcore.types.session_status
-
-        out["sessionStatus"] = (
-            capo_bedrock_agentcore.types.session_status.serialize_json(
-                value["session_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourceOauth2TokenResponse:
     out: GetResourceOauth2TokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:

@@ -23,23 +23,6 @@ class LineageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageInfo) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    if "event_status" in value:
-        import capo_datazone.types.lineage_event_processing_status
-
-        out["eventStatus"] = (
-            capo_datazone.types.lineage_event_processing_status.serialize_json(
-                value["event_status"]
-            )
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> LineageInfo:
     out: LineageInfo = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.create_multi_region_access_point_input
@@ -28,34 +28,6 @@ class AsyncRequestParameters(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AsyncRequestParameters, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "create_multi_region_access_point_request" in value:
-        import capo_s3_control.types.create_multi_region_access_point_input
-
-        capo_s3_control.types.create_multi_region_access_point_input.serialize_xml(
-            value["create_multi_region_access_point_request"],
-            el,
-            "CreateMultiRegionAccessPointRequest",
-        )
-    if "delete_multi_region_access_point_request" in value:
-        import capo_s3_control.types.delete_multi_region_access_point_input
-
-        capo_s3_control.types.delete_multi_region_access_point_input.serialize_xml(
-            value["delete_multi_region_access_point_request"],
-            el,
-            "DeleteMultiRegionAccessPointRequest",
-        )
-    if "put_multi_region_access_point_policy_request" in value:
-        import capo_s3_control.types.put_multi_region_access_point_policy_input
-
-        capo_s3_control.types.put_multi_region_access_point_policy_input.serialize_xml(
-            value["put_multi_region_access_point_policy_request"],
-            el,
-            "PutMultiRegionAccessPointPolicyRequest",
-        )
-
-
 def deserialize_xml(el: Element) -> AsyncRequestParameters:
     out: AsyncRequestParameters = {}  # type: ignore[typeddict-item]
     child_create_multi_region_access_point_request = el.find(

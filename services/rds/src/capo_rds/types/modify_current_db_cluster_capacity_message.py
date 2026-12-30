@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.integer_optional
     import capo_rds.types.string
@@ -43,20 +41,3 @@ def serialize_query(
         )
     if "timeout_action" in value:
         pairs.append((f"{key_prefix}TimeoutAction", str(value["timeout_action"])))
-
-
-def deserialize_query(el: Element) -> ModifyCurrentDBClusterCapacityMessage:
-    out: ModifyCurrentDBClusterCapacityMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_capacity = el.find("Capacity")
-    if child_capacity is not None:
-        out["capacity"] = int(child_capacity.text or "")
-    child_seconds_before_timeout = el.find("SecondsBeforeTimeout")
-    if child_seconds_before_timeout is not None:
-        out["seconds_before_timeout"] = int(child_seconds_before_timeout.text or "")
-    child_timeout_action = el.find("TimeoutAction")
-    if child_timeout_action is not None:
-        out["timeout_action"] = str(child_timeout_action.text or "")
-    return out

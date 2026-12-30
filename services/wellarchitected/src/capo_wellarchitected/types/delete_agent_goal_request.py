@@ -20,16 +20,3 @@ class DeleteAgentGoalRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAgentGoalRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAgentGoalRequest:
-    out: DeleteAgentGoalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

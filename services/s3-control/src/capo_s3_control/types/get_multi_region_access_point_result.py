@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.multi_region_access_point_report
@@ -18,18 +18,6 @@ class GetMultiRegionAccessPointResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetMultiRegionAccessPointResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "access_point" in value:
-        import capo_s3_control.types.multi_region_access_point_report
-
-        capo_s3_control.types.multi_region_access_point_report.serialize_xml(
-            value["access_point"], el, "AccessPoint"
-        )
-
-
 def deserialize_xml(el: Element) -> GetMultiRegionAccessPointResult:
     out: GetMultiRegionAccessPointResult = {}  # type: ignore[typeddict-item]
     child_access_point = el.find("AccessPoint")

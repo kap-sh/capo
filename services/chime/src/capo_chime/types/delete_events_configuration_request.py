@@ -19,16 +19,3 @@ class DeleteEventsConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteEventsConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEventsConfigurationRequest:
-    out: DeleteEventsConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BotId") is not None:
-        out["bot_id"] = data["BotId"]
-    else:
-        out["bot_id"] = ""
-    return out

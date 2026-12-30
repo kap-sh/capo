@@ -49,56 +49,6 @@ class GetOfferSetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOfferSetOutput) -> dict:
-    out: dict = {}
-    if "locale" in value:
-        out["locale"] = value["locale"]
-    out["offerSetId"] = value["offer_set_id"]
-    out["catalog"] = value["catalog"]
-    if "offer_set_name" in value:
-        out["offerSetName"] = value["offer_set_name"]
-    if "available_from_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["availableFromTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["available_from_time"]
-            )
-        )
-    if "expiration_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["expirationTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["expiration_time"]
-            )
-        )
-    if "buyer_notes" in value:
-        out["buyerNotes"] = value["buyer_notes"]
-    import capo_marketplace_discovery.types.seller_information
-
-    out["sellerOfRecord"] = (
-        capo_marketplace_discovery.types.seller_information.serialize_json(
-            value["seller_of_record"]
-        )
-    )
-    import capo_marketplace_discovery.types.purchase_option_badge_list
-
-    out["badges"] = (
-        capo_marketplace_discovery.types.purchase_option_badge_list.serialize_json(
-            value["badges"]
-        )
-    )
-    import capo_marketplace_discovery.types.offer_set_associated_entity_list
-
-    out["associatedEntities"] = (
-        capo_marketplace_discovery.types.offer_set_associated_entity_list.serialize_json(
-            value["associated_entities"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetOfferSetOutput:
     out: GetOfferSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:

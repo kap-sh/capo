@@ -11,15 +11,6 @@ EventBusSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventBusSummaryList) -> list:
-    import capo_eventbridgev2.types.event_bus_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_eventbridgev2.types.event_bus_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> EventBusSummaryList:
     import capo_eventbridgev2.types.event_bus_summary
 

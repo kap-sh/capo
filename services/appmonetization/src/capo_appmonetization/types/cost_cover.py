@@ -19,23 +19,6 @@ class CostCover(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CostCover) -> dict:
-    out: dict = {}
-    out["margin"] = (
-        "NaN"
-        if value["margin"] != value["margin"]
-        else "Infinity"
-        if value["margin"] == float("inf")
-        else "-Infinity"
-        if value["margin"] == float("-inf")
-        else value["margin"]
-    )
-    import capo_appmonetization.types.price
-
-    out["price"] = capo_appmonetization.types.price.serialize_json(value["price"])
-    return out
-
-
 def deserialize_json(data: dict) -> CostCover:
     out: CostCover = {}  # type: ignore[typeddict-item]
     if data.get("margin") is not None:

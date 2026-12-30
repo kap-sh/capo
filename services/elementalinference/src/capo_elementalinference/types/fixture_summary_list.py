@@ -11,15 +11,6 @@ FixtureSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixtureSummaryList) -> list:
-    import capo_elementalinference.types.fixture_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_elementalinference.types.fixture_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FixtureSummaryList:
     import capo_elementalinference.types.fixture_summary
 

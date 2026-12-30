@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.outposts#CatalogItemClass``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CatalogItemClass: TypeAlias = Literal[
     "RACK",
@@ -11,7 +11,3 @@ CatalogItemClass: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CatalogItemClass) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CatalogItemClass:
-    return cast(CatalogItemClass, data)

@@ -23,27 +23,6 @@ class StartCustomerAccountBulkJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartCustomerAccountBulkJobResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    import capo_partnercentral_selling.types.bulk_job_status
-
-    out["Status"] = (
-        capo_partnercentral_selling.types.bulk_job_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_partnercentral_selling.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartCustomerAccountBulkJobResponse:
     out: StartCustomerAccountBulkJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

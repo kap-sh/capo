@@ -21,19 +21,6 @@ class ServiceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "category" in value:
-        out["category"] = value["category"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceMetadata:
     out: ServiceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

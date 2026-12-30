@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeInferenceComponentInput) -> dict:
     if "inference_component_name" in value:
         out["InferenceComponentName"] = value["inference_component_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceComponentInput:
-    out: DescribeInferenceComponentInput = {}  # type: ignore[typeddict-item]
-    if data.get("InferenceComponentName") is not None:
-        out["inference_component_name"] = data["InferenceComponentName"]
-    return out

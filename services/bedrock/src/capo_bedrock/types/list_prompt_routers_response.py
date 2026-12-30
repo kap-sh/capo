@@ -19,21 +19,6 @@ class ListPromptRoutersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPromptRoutersResponse) -> dict:
-    out: dict = {}
-    if "prompt_router_summaries" in value:
-        import capo_bedrock.types.prompt_router_summaries
-
-        out["promptRouterSummaries"] = (
-            capo_bedrock.types.prompt_router_summaries.serialize_json(
-                value["prompt_router_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPromptRoutersResponse:
     out: ListPromptRoutersResponse = {}  # type: ignore[typeddict-item]
     if data.get("promptRouterSummaries") is not None:

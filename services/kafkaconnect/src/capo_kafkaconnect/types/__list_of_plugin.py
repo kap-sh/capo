@@ -16,14 +16,3 @@ def serialize_json(value: __listOfPlugin) -> list:
     for item in value:
         out.append(capo_kafkaconnect.types.plugin.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfPlugin:
-    import capo_kafkaconnect.types.plugin
-
-    out: __listOfPlugin = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_kafkaconnect.types.plugin.deserialize_json(item))
-    return out

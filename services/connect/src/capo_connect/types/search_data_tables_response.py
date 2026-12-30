@@ -22,21 +22,6 @@ class SearchDataTablesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchDataTablesResponse) -> dict:
-    out: dict = {}
-    if "data_tables" in value:
-        import capo_connect.types.data_table_list
-
-        out["DataTables"] = capo_connect.types.data_table_list.serialize_json(
-            value["data_tables"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchDataTablesResponse:
     out: SearchDataTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataTables") is not None:

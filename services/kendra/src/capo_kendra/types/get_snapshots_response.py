@@ -27,35 +27,6 @@ class GetSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSnapshotsResponse) -> dict:
-    out: dict = {}
-    if "snap_shot_time_filter" in value:
-        import capo_kendra.types.time_range
-
-        out["SnapShotTimeFilter"] = capo_kendra.types.time_range.serialize_aws_json_1_1(
-            value["snap_shot_time_filter"]
-        )
-    if "snapshots_data_header" in value:
-        import capo_kendra.types.snapshots_data_header_fields
-
-        out["SnapshotsDataHeader"] = (
-            capo_kendra.types.snapshots_data_header_fields.serialize_aws_json_1_1(
-                value["snapshots_data_header"]
-            )
-        )
-    if "snapshots_data" in value:
-        import capo_kendra.types.snapshots_data_records
-
-        out["SnapshotsData"] = (
-            capo_kendra.types.snapshots_data_records.serialize_aws_json_1_1(
-                value["snapshots_data"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSnapshotsResponse:
     out: GetSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapShotTimeFilter") is not None:

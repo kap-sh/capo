@@ -16,18 +16,6 @@ class ModifyDBProxyEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyDBProxyEndpointResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_proxy_endpoint" in value:
-        import capo_rds.types.db_proxy_endpoint
-
-        capo_rds.types.db_proxy_endpoint.serialize_query(
-            value["db_proxy_endpoint"], pairs, f"{key_prefix}DBProxyEndpoint"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyDBProxyEndpointResponse:
     out: ModifyDBProxyEndpointResponse = {}  # type: ignore[typeddict-item]
     child_db_proxy_endpoint = el.find("DBProxyEndpoint")

@@ -59,47 +59,6 @@ class DeleteNotifyConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteNotifyConfigurationResult) -> dict:
-    out: dict = {}
-    out["NotifyConfigurationArn"] = value["notify_configuration_arn"]
-    out["NotifyConfigurationId"] = value["notify_configuration_id"]
-    out["DisplayName"] = value["display_name"]
-    out["UseCase"] = value["use_case"]
-    if "default_template_id" in value:
-        out["DefaultTemplateId"] = value["default_template_id"]
-    if "pool_id" in value:
-        out["PoolId"] = value["pool_id"]
-    if "enabled_countries" in value:
-        import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
-
-        out["EnabledCountries"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.serialize_aws_json_1_0(
-                value["enabled_countries"]
-            )
-        )
-    import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
-
-    out["EnabledChannels"] = (
-        capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.serialize_aws_json_1_0(
-            value["enabled_channels"]
-        )
-    )
-    out["Tier"] = value["tier"]
-    out["TierUpgradeStatus"] = value["tier_upgrade_status"]
-    out["Status"] = value["status"]
-    if "rejection_reason" in value:
-        out["RejectionReason"] = value["rejection_reason"]
-    out["DeletionProtectionEnabled"] = value.get("deletion_protection_enabled", False)
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteNotifyConfigurationResult:
     out: DeleteNotifyConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("NotifyConfigurationArn") is not None:

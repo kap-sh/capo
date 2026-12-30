@@ -8,11 +8,6 @@ class DeleteInputSecurityGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInputSecurityGroupResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteInputSecurityGroupResponse:
     out: DeleteInputSecurityGroupResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -40,29 +40,6 @@ class SoftwareResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareResourceResult) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_provider" in value:
-        out["ResourceProvider"] = value["resource_provider"]
-    if "resource_owner_org_id" in value:
-        out["ResourceOwnerOrgId"] = value["resource_owner_org_id"]
-    if "resource_owner_account_id" in value:
-        out["ResourceOwnerAccountId"] = value["resource_owner_account_id"]
-    if "resource_cloud_partition" in value:
-        out["ResourceCloudPartition"] = value["resource_cloud_partition"]
-    if "resource_region" in value:
-        out["ResourceRegion"] = value["resource_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> SoftwareResourceResult:
     out: SoftwareResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

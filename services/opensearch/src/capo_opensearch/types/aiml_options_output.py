@@ -26,33 +26,6 @@ class AIMLOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIMLOptionsOutput) -> dict:
-    out: dict = {}
-    if "natural_language_query_generation_options" in value:
-        import capo_opensearch.types.natural_language_query_generation_options_output
-
-        out["NaturalLanguageQueryGenerationOptions"] = (
-            capo_opensearch.types.natural_language_query_generation_options_output.serialize_json(
-                value["natural_language_query_generation_options"]
-            )
-        )
-    if "s3_vectors_engine" in value:
-        import capo_opensearch.types.s3_vectors_engine
-
-        out["S3VectorsEngine"] = capo_opensearch.types.s3_vectors_engine.serialize_json(
-            value["s3_vectors_engine"]
-        )
-    if "serverless_vector_acceleration" in value:
-        import capo_opensearch.types.serverless_vector_acceleration
-
-        out["ServerlessVectorAcceleration"] = (
-            capo_opensearch.types.serverless_vector_acceleration.serialize_json(
-                value["serverless_vector_acceleration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AIMLOptionsOutput:
     out: AIMLOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NaturalLanguageQueryGenerationOptions") is not None:

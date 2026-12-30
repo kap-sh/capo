@@ -21,27 +21,6 @@ class KubernetesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesDetails) -> dict:
-    out: dict = {}
-    if "kubernetes_user_details" in value:
-        import capo_guardduty.types.kubernetes_user_details
-
-        out["kubernetesUserDetails"] = (
-            capo_guardduty.types.kubernetes_user_details.serialize_json(
-                value["kubernetes_user_details"]
-            )
-        )
-    if "kubernetes_workload_details" in value:
-        import capo_guardduty.types.kubernetes_workload_details
-
-        out["kubernetesWorkloadDetails"] = (
-            capo_guardduty.types.kubernetes_workload_details.serialize_json(
-                value["kubernetes_workload_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesDetails:
     out: KubernetesDetails = {}  # type: ignore[typeddict-item]
     if data.get("kubernetesUserDetails") is not None:

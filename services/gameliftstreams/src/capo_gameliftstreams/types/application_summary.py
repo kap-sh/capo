@@ -36,44 +36,6 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_gameliftstreams.types.application_status
-
-        out["Status"] = capo_gameliftstreams.types.application_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["LastUpdatedAt"] = (
-            capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    if "runtime_environment" in value:
-        import capo_gameliftstreams.types.runtime_environment
-
-        out["RuntimeEnvironment"] = (
-            capo_gameliftstreams.types.runtime_environment.serialize_json(
-                value["runtime_environment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

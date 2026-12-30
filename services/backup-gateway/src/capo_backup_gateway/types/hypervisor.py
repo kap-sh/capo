@@ -26,21 +26,6 @@ class Hypervisor(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Hypervisor) -> dict:
-    out: dict = {}
-    if "host" in value:
-        out["Host"] = value["host"]
-    if "hypervisor_arn" in value:
-        out["HypervisorArn"] = value["hypervisor_arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Hypervisor:
     out: Hypervisor = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
@@ -57,21 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> Hypervisor:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Hypervisor) -> dict:
-    out: dict = {}
-    if "host" in value:
-        out["Host"] = value["host"]
-    if "hypervisor_arn" in value:
-        out["HypervisorArn"] = value["hypervisor_arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Hypervisor:
     out: Hypervisor = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:

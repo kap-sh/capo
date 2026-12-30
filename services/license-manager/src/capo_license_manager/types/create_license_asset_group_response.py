@@ -16,13 +16,6 @@ class CreateLicenseAssetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLicenseAssetGroupResponse) -> dict:
-    out: dict = {}
-    out["LicenseAssetGroupArn"] = value["license_asset_group_arn"]
-    out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateLicenseAssetGroupResponse:
     out: CreateLicenseAssetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseAssetGroupArn") is not None:

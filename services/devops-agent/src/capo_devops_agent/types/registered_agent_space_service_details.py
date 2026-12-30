@@ -14,12 +14,6 @@ class RegisteredAgentSpaceServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredAgentSpaceServiceDetails) -> dict:
-    out: dict = {}
-    out["assumableRoleArn"] = value["assumable_role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredAgentSpaceServiceDetails:
     out: RegisteredAgentSpaceServiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("assumableRoleArn") is not None:

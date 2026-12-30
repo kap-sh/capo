@@ -33,37 +33,6 @@ class EventStreamSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventStreamSummary) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    out["EventStreamName"] = value["event_stream_name"]
-    out["EventStreamArn"] = value["event_stream_arn"]
-    import capo_customer_profiles.types.event_stream_state
-
-    out["State"] = capo_customer_profiles.types.event_stream_state.serialize_json(
-        value["state"]
-    )
-    if "stopped_since" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["StoppedSince"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["stopped_since"]
-        )
-    if "destination_summary" in value:
-        import capo_customer_profiles.types.destination_summary
-
-        out["DestinationSummary"] = (
-            capo_customer_profiles.types.destination_summary.serialize_json(
-                value["destination_summary"]
-            )
-        )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> EventStreamSummary:
     out: EventStreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

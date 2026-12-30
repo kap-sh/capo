@@ -18,21 +18,6 @@ class ServerlessFunctionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerlessFunctionMetadata) -> dict:
-    out: dict = {}
-    if "serverless_function_name" in value:
-        out["serverlessFunctionName"] = value["serverless_function_name"]
-    if "runtime" in value:
-        out["runtime"] = value["runtime"]
-    if "function_tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["functionTags"] = capo_inspector2.types.tag_map.serialize_json(
-            value["function_tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServerlessFunctionMetadata:
     out: ServerlessFunctionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("serverlessFunctionName") is not None:

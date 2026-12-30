@@ -17,20 +17,6 @@ class ListDeliverabilityTestReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDeliverabilityTestReportsResponse) -> dict:
-    out: dict = {}
-    import capo_pinpoint_email.types.deliverability_test_reports
-
-    out["DeliverabilityTestReports"] = (
-        capo_pinpoint_email.types.deliverability_test_reports.serialize_json(
-            value["deliverability_test_reports"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDeliverabilityTestReportsResponse:
     out: ListDeliverabilityTestReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeliverabilityTestReports") is not None:

@@ -20,12 +20,3 @@ class ListConfigurationSetsRequest(TypedDict, closed=True):
 def serialize_json(value: ListConfigurationSetsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListConfigurationSetsRequest:
-    out: ListConfigurationSetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out

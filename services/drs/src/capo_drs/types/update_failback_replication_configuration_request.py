@@ -36,22 +36,3 @@ def serialize_json(value: UpdateFailbackReplicationConfigurationRequest) -> dict
     if "internet_protocol" in value:
         out["internetProtocol"] = value["internet_protocol"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFailbackReplicationConfigurationRequest:
-    out: UpdateFailbackReplicationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryInstanceID") is not None:
-        out["recovery_instance_id"] = data["recoveryInstanceID"]
-    else:
-        out["recovery_instance_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("bandwidthThrottling") is not None:
-        out["bandwidth_throttling"] = data["bandwidthThrottling"]
-    else:
-        out["bandwidth_throttling"] = 0
-    if data.get("usePrivateIP") is not None:
-        out["use_private_ip"] = data["usePrivateIP"]
-    if data.get("internetProtocol") is not None:
-        out["internet_protocol"] = data["internetProtocol"]
-    return out

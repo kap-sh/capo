@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: ClusterInstanceRequirements) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceRequirements:
-    out: ClusterInstanceRequirements = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceTypes") is not None:
-        import capo_sagemaker.types.cluster_instance_types
-
-        out["instance_types"] = (
-            capo_sagemaker.types.cluster_instance_types.deserialize_aws_json_1_1(
-                data["InstanceTypes"]
-            )
-        )
-    return out

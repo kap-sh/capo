@@ -56,45 +56,6 @@ class HoursOfOperationOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperationOverride) -> dict:
-    out: dict = {}
-    if "hours_of_operation_override_id" in value:
-        out["HoursOfOperationOverrideId"] = value["hours_of_operation_override_id"]
-    if "hours_of_operation_id" in value:
-        out["HoursOfOperationId"] = value["hours_of_operation_id"]
-    if "hours_of_operation_arn" in value:
-        out["HoursOfOperationArn"] = value["hours_of_operation_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "config" in value:
-        import capo_connect.types.hours_of_operation_override_config_list
-
-        out["Config"] = (
-            capo_connect.types.hours_of_operation_override_config_list.serialize_json(
-                value["config"]
-            )
-        )
-    if "effective_from" in value:
-        out["EffectiveFrom"] = value["effective_from"]
-    if "effective_till" in value:
-        out["EffectiveTill"] = value["effective_till"]
-    if "recurrence_config" in value:
-        import capo_connect.types.recurrence_config
-
-        out["RecurrenceConfig"] = capo_connect.types.recurrence_config.serialize_json(
-            value["recurrence_config"]
-        )
-    if "override_type" in value:
-        import capo_connect.types.override_type
-
-        out["OverrideType"] = capo_connect.types.override_type.serialize_json(
-            value["override_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HoursOfOperationOverride:
     out: HoursOfOperationOverride = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperationOverrideId") is not None:

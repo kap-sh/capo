@@ -26,25 +26,6 @@ class Type(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Type) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "definition" in value:
-        out["definition"] = value["definition"]
-    if "format" in value:
-        import capo_appsync.types.type_definition_format
-
-        out["format"] = capo_appsync.types.type_definition_format.serialize_json(
-            value["format"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Type:
     out: Type = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

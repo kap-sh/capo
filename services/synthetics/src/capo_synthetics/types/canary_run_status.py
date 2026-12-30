@@ -27,33 +27,6 @@ class CanaryRunStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryRunStatus) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_synthetics.types.canary_run_state
-
-        out["State"] = capo_synthetics.types.canary_run_state.serialize_json(
-            value["state"]
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "state_reason_code" in value:
-        import capo_synthetics.types.canary_run_state_reason_code
-
-        out["StateReasonCode"] = (
-            capo_synthetics.types.canary_run_state_reason_code.serialize_json(
-                value["state_reason_code"]
-            )
-        )
-    if "test_result" in value:
-        import capo_synthetics.types.canary_run_test_result
-
-        out["TestResult"] = capo_synthetics.types.canary_run_test_result.serialize_json(
-            value["test_result"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CanaryRunStatus:
     out: CanaryRunStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

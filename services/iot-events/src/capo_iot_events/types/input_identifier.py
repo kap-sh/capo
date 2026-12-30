@@ -40,24 +40,3 @@ def serialize_json(value: InputIdentifier) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> InputIdentifier:
-    out: InputIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("iotEventsInputIdentifier") is not None:
-        import capo_iot_events.types.iot_events_input_identifier
-
-        out["iot_events_input_identifier"] = (
-            capo_iot_events.types.iot_events_input_identifier.deserialize_json(
-                data["iotEventsInputIdentifier"]
-            )
-        )
-    if data.get("iotSiteWiseInputIdentifier") is not None:
-        import capo_iot_events.types.iot_site_wise_input_identifier
-
-        out["iot_site_wise_input_identifier"] = (
-            capo_iot_events.types.iot_site_wise_input_identifier.deserialize_json(
-                data["iotSiteWiseInputIdentifier"]
-            )
-        )
-    return out

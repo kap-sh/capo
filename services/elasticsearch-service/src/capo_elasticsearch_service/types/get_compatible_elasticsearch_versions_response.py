@@ -16,19 +16,6 @@ class GetCompatibleElasticsearchVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCompatibleElasticsearchVersionsResponse) -> dict:
-    out: dict = {}
-    if "compatible_elasticsearch_versions" in value:
-        import capo_elasticsearch_service.types.compatible_elasticsearch_versions_list
-
-        out["CompatibleElasticsearchVersions"] = (
-            capo_elasticsearch_service.types.compatible_elasticsearch_versions_list.serialize_json(
-                value["compatible_elasticsearch_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCompatibleElasticsearchVersionsResponse:
     out: GetCompatibleElasticsearchVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CompatibleElasticsearchVersions") is not None:

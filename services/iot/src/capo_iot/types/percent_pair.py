@@ -17,29 +17,6 @@ class PercentPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PercentPair) -> dict:
-    out: dict = {}
-    out["percent"] = (
-        "NaN"
-        if value.get("percent", 0) != value.get("percent", 0)
-        else "Infinity"
-        if value.get("percent", 0) == float("inf")
-        else "-Infinity"
-        if value.get("percent", 0) == float("-inf")
-        else value.get("percent", 0)
-    )
-    out["value"] = (
-        "NaN"
-        if value.get("value", 0) != value.get("value", 0)
-        else "Infinity"
-        if value.get("value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("value", 0) == float("-inf")
-        else value.get("value", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PercentPair:
     out: PercentPair = {}  # type: ignore[typeddict-item]
     if data.get("percent") is not None:

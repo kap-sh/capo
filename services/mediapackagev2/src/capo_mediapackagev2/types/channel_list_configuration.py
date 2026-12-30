@@ -46,56 +46,6 @@ class ChannelListConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelListConfiguration) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["ChannelName"] = value["channel_name"]
-    out["ChannelGroupName"] = value["channel_group_name"]
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["ModifiedAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "input_type" in value:
-        import capo_mediapackagev2.types.input_type
-
-        out["InputType"] = capo_mediapackagev2.types.input_type.serialize_json(
-            value["input_type"]
-        )
-    if "output_locking_mode" in value:
-        import capo_mediapackagev2.types.output_locking_mode
-
-        out["OutputLockingMode"] = (
-            capo_mediapackagev2.types.output_locking_mode.serialize_json(
-                value["output_locking_mode"]
-            )
-        )
-    if "multiview_configuration" in value:
-        import capo_mediapackagev2.types.multiview_configuration
-
-        out["MultiviewConfiguration"] = (
-            capo_mediapackagev2.types.multiview_configuration.serialize_json(
-                value["multiview_configuration"]
-            )
-        )
-    if "attached_multiview_channels" in value:
-        import capo_mediapackagev2.types.attached_multiview_channel_list
-
-        out["AttachedMultiviewChannels"] = (
-            capo_mediapackagev2.types.attached_multiview_channel_list.serialize_json(
-                value["attached_multiview_channels"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelListConfiguration:
     out: ChannelListConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

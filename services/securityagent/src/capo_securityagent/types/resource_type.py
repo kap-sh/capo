@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityagent#ResourceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Type of resource.</p>"""
 ResourceType: TypeAlias = Literal[
@@ -13,7 +13,3 @@ ResourceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourceType:
-    return cast(ResourceType, data)

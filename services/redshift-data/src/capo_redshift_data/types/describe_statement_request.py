@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: DescribeStatementRequest) -> dict:
     if "wait_time_seconds" in value:
         out["WaitTimeSeconds"] = value["wait_time_seconds"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeStatementRequest:
-    out: DescribeStatementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("WaitTimeSeconds") is not None:
-        out["wait_time_seconds"] = data["WaitTimeSeconds"]
-    return out

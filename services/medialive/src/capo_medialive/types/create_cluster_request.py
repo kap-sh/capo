@@ -56,32 +56,3 @@ def serialize_json(value: CreateClusterRequest) -> dict:
 
         out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateClusterRequest:
-    out: CreateClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterType") is not None:
-        import capo_medialive.types.cluster_type
-
-        out["cluster_type"] = capo_medialive.types.cluster_type.deserialize_json(
-            data["clusterType"]
-        )
-    if data.get("instanceRoleArn") is not None:
-        out["instance_role_arn"] = data["instanceRoleArn"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("networkSettings") is not None:
-        import capo_medialive.types.cluster_network_settings_create_request
-
-        out["network_settings"] = (
-            capo_medialive.types.cluster_network_settings_create_request.deserialize_json(
-                data["networkSettings"]
-            )
-        )
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    if data.get("tags") is not None:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
-    return out

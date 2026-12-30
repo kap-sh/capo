@@ -29,24 +29,3 @@ def serialize_json(value: DeleteProfileObjectRequest) -> dict:
     out["ProfileObjectUniqueKey"] = value["profile_object_unique_key"]
     out["ObjectTypeName"] = value["object_type_name"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProfileObjectRequest:
-    out: DeleteProfileObjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("ProfileObjectUniqueKey") is not None:
-        out["profile_object_unique_key"] = data["ProfileObjectUniqueKey"]
-    else:
-        out["profile_object_unique_key"] = ""
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    else:
-        out["object_type_name"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

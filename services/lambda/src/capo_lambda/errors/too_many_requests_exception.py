@@ -21,21 +21,6 @@ class TooManyRequestsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooManyRequestsException_) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "reason" in value:
-        import capo_lambda.types.throttle_reason
-
-        out["Reason"] = capo_lambda.types.throttle_reason.serialize_json(
-            value["reason"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TooManyRequestsException_:
     out: TooManyRequestsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

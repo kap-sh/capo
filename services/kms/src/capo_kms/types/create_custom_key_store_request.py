@@ -114,57 +114,6 @@ def serialize_aws_json_1_1(value: CreateCustomKeyStoreRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomKeyStoreRequest:
-    out: CreateCustomKeyStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CustomKeyStoreName") is not None:
-        out["custom_key_store_name"] = data["CustomKeyStoreName"]
-    else:
-        out["custom_key_store_name"] = ""
-    if data.get("CloudHsmClusterId") is not None:
-        out["cloud_hsm_cluster_id"] = data["CloudHsmClusterId"]
-    if data.get("TrustAnchorCertificate") is not None:
-        out["trust_anchor_certificate"] = data["TrustAnchorCertificate"]
-    if data.get("KeyStorePassword") is not None:
-        out["key_store_password"] = data["KeyStorePassword"]
-    if data.get("CustomKeyStoreType") is not None:
-        import capo_kms.types.custom_key_store_type
-
-        out["custom_key_store_type"] = (
-            capo_kms.types.custom_key_store_type.deserialize_aws_json_1_1(
-                data["CustomKeyStoreType"]
-            )
-        )
-    if data.get("XksProxyUriEndpoint") is not None:
-        out["xks_proxy_uri_endpoint"] = data["XksProxyUriEndpoint"]
-    if data.get("XksProxyUriPath") is not None:
-        out["xks_proxy_uri_path"] = data["XksProxyUriPath"]
-    if data.get("XksProxyVpcEndpointServiceName") is not None:
-        out["xks_proxy_vpc_endpoint_service_name"] = data[
-            "XksProxyVpcEndpointServiceName"
-        ]
-    if data.get("XksProxyVpcEndpointServiceOwner") is not None:
-        out["xks_proxy_vpc_endpoint_service_owner"] = data[
-            "XksProxyVpcEndpointServiceOwner"
-        ]
-    if data.get("XksProxyAuthenticationCredential") is not None:
-        import capo_kms.types.xks_proxy_authentication_credential_type
-
-        out["xks_proxy_authentication_credential"] = (
-            capo_kms.types.xks_proxy_authentication_credential_type.deserialize_aws_json_1_1(
-                data["XksProxyAuthenticationCredential"]
-            )
-        )
-    if data.get("XksProxyConnectivity") is not None:
-        import capo_kms.types.xks_proxy_connectivity_type
-
-        out["xks_proxy_connectivity"] = (
-            capo_kms.types.xks_proxy_connectivity_type.deserialize_aws_json_1_1(
-                data["XksProxyConnectivity"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateCustomKeyStoreRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_store_password" in value:

@@ -21,38 +21,6 @@ class MinimumThroughputBillingCommitmentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MinimumThroughputBillingCommitmentOutput) -> dict:
-    out: dict = {}
-    import capo_kinesis.types.minimum_throughput_billing_commitment_output_status
-
-    out["Status"] = (
-        capo_kinesis.types.minimum_throughput_billing_commitment_output_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    if "started_at" in value:
-        import capo_kinesis.types.timestamp
-
-        out["StartedAt"] = capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_kinesis.types.timestamp
-
-        out["EndedAt"] = capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-            value["ended_at"]
-        )
-    if "earliest_allowed_end_at" in value:
-        import capo_kinesis.types.timestamp
-
-        out["EarliestAllowedEndAt"] = (
-            capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-                value["earliest_allowed_end_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MinimumThroughputBillingCommitmentOutput:
     out: MinimumThroughputBillingCommitmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

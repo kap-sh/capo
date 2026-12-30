@@ -14,13 +14,6 @@ class SnapmirrorSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorSource) -> dict:
-    out: dict = {}
-    if "path" in value:
-        out["Path"] = value["path"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapmirrorSource:
     out: SnapmirrorSource = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:

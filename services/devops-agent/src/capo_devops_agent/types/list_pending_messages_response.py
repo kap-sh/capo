@@ -22,23 +22,6 @@ class ListPendingMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPendingMessagesResponse) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["executionId"] = value["execution_id"]
-    import capo_devops_agent.types.pending_messages
-
-    out["messages"] = capo_devops_agent.types.pending_messages.serialize_json(
-        value.get("messages", [])
-    )
-    import capo_devops_agent.types._prelude.timestamp
-
-    out["createdAt"] = capo_devops_agent.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListPendingMessagesResponse:
     out: ListPendingMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

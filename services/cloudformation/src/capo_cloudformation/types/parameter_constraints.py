@@ -18,18 +18,6 @@ class ParameterConstraints(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ParameterConstraints, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "allowed_values" in value:
-        import capo_cloudformation.types.allowed_values
-
-        capo_cloudformation.types.allowed_values.serialize_query(
-            value["allowed_values"], pairs, f"{key_prefix}AllowedValues"
-        )
-
-
 def deserialize_query(el: Element) -> ParameterConstraints:
     out: ParameterConstraints = {}  # type: ignore[typeddict-item]
     child_allowed_values = el.find("AllowedValues")

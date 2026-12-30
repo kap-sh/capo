@@ -27,16 +27,3 @@ def serialize_json(value: EvaluationExpectedTrajectory) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EvaluationExpectedTrajectory:
-    out: EvaluationExpectedTrajectory = {}  # type: ignore[typeddict-item]
-    if data.get("toolNames") is not None:
-        import capo_bedrock_agentcore.types.evaluation_tool_names
-
-        out["tool_names"] = (
-            capo_bedrock_agentcore.types.evaluation_tool_names.deserialize_json(
-                data["toolNames"]
-            )
-        )
-    return out

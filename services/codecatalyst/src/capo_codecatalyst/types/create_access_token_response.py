@@ -23,19 +23,6 @@ class CreateAccessTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessTokenResponse) -> dict:
-    out: dict = {}
-    out["secret"] = value["secret"]
-    out["name"] = value["name"]
-    import capo_codecatalyst._protocol.serialize
-
-    out["expiresTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-        value["expires_time"]
-    )
-    out["accessTokenId"] = value["access_token_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccessTokenResponse:
     out: CreateAccessTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("secret") is not None:

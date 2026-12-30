@@ -28,37 +28,6 @@ class ExposureFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExposureFinding) -> dict:
-    out: dict = {}
-    if "metadata_uid" in value:
-        out["MetadataUid"] = value["metadata_uid"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "previous_severity" in value:
-        import capo_securityhub.types.exposure_severity
-
-        out["PreviousSeverity"] = (
-            capo_securityhub.types.exposure_severity.serialize_json(
-                value["previous_severity"]
-            )
-        )
-    if "projected_severity" in value:
-        import capo_securityhub.types.exposure_severity
-
-        out["ProjectedSeverity"] = (
-            capo_securityhub.types.exposure_severity.serialize_json(
-                value["projected_severity"]
-            )
-        )
-    if "impact" in value:
-        import capo_securityhub.types.exposure_impact
-
-        out["Impact"] = capo_securityhub.types.exposure_impact.serialize_json(
-            value["impact"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExposureFinding:
     out: ExposureFinding = {}  # type: ignore[typeddict-item]
     if data.get("MetadataUid") is not None:

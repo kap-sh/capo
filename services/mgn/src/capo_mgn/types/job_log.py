@@ -22,21 +22,6 @@ class JobLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobLog) -> dict:
-    out: dict = {}
-    if "log_date_time" in value:
-        out["logDateTime"] = value["log_date_time"]
-    if "event" in value:
-        out["event"] = value["event"]
-    if "event_data" in value:
-        import capo_mgn.types.job_log_event_data
-
-        out["eventData"] = capo_mgn.types.job_log_event_data.serialize_json(
-            value["event_data"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> JobLog:
     out: JobLog = {}  # type: ignore[typeddict-item]
     if data.get("logDateTime") is not None:

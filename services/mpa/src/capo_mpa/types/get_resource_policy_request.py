@@ -27,26 +27,3 @@ def serialize_json(value: GetResourcePolicyRequest) -> dict:
 
     out["PolicyType"] = capo_mpa.types.policy_type.serialize_json(value["policy_type"])
     return out
-
-
-def deserialize_json(data: dict) -> GetResourcePolicyRequest:
-    out: GetResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("PolicyName") is not None:
-        out["policy_name"] = data["PolicyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("PolicyType") is not None:
-        import capo_mpa.types.policy_type
-
-        out["policy_type"] = capo_mpa.types.policy_type.deserialize_json(
-            data["PolicyType"]
-        )
-    else:
-        import typing
-
-        out["policy_type"] = typing.cast("capo_mpa.types.policy_type.PolicyType", "")
-    return out

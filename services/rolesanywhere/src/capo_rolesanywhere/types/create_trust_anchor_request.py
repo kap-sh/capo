@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rolesanywhere.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rolesanywhere.types.alias_name
     import capo_rolesanywhere.types.notification_settings
@@ -58,39 +56,6 @@ def serialize_json(value: CreateTrustAnchorRequest) -> dict:
         )
     if "alias_name" in value:
         out["aliasName"] = value["alias_name"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateTrustAnchorRequest:
-    out: CreateTrustAnchorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("source") is not None:
-        import capo_rolesanywhere.types.source
-
-        out["source"] = capo_rolesanywhere.types.source.deserialize_json(data["source"])
-    else:
-        raise DeserializationError("CreateTrustAnchorRequest.source required")
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("crlDpRevocationEnabled") is not None:
-        out["crl_dp_revocation_enabled"] = data["crlDpRevocationEnabled"]
-    if data.get("tags") is not None:
-        import capo_rolesanywhere.types.tag_list
-
-        out["tags"] = capo_rolesanywhere.types.tag_list.deserialize_json(data["tags"])
-    if data.get("notificationSettings") is not None:
-        import capo_rolesanywhere.types.notification_settings
-
-        out["notification_settings"] = (
-            capo_rolesanywhere.types.notification_settings.deserialize_json(
-                data["notificationSettings"]
-            )
-        )
-    if data.get("aliasName") is not None:
-        out["alias_name"] = data["aliasName"]
     return out
 
 

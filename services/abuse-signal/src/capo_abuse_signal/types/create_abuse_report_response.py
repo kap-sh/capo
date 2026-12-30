@@ -17,14 +17,6 @@ class CreateAbuseReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAbuseReportResponse) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    if "correlation_id" in value:
-        out["correlationId"] = value["correlation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAbuseReportResponse:
     out: CreateAbuseReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

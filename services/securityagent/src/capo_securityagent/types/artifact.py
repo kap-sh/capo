@@ -16,15 +16,6 @@ class Artifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Artifact) -> dict:
-    out: dict = {}
-    out["contents"] = value["contents"]
-    import capo_securityagent.types.artifact_type
-
-    out["type"] = capo_securityagent.types.artifact_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> Artifact:
     out: Artifact = {}  # type: ignore[typeddict-item]
     if data.get("contents") is not None:

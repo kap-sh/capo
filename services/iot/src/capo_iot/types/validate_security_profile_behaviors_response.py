@@ -17,18 +17,6 @@ class ValidateSecurityProfileBehaviorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateSecurityProfileBehaviorsResponse) -> dict:
-    out: dict = {}
-    out["valid"] = value.get("valid", False)
-    if "validation_errors" in value:
-        import capo_iot.types.validation_errors
-
-        out["validationErrors"] = capo_iot.types.validation_errors.serialize_json(
-            value["validation_errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidateSecurityProfileBehaviorsResponse:
     out: ValidateSecurityProfileBehaviorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("valid") is not None:

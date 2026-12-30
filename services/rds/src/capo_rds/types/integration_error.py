@@ -18,16 +18,6 @@ class IntegrationError(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IntegrationError, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "error_code" in value:
-        pairs.append((f"{key_prefix}ErrorCode", str(value["error_code"])))
-    if "error_message" in value:
-        pairs.append((f"{key_prefix}ErrorMessage", str(value["error_message"])))
-
-
 def deserialize_query(el: Element) -> IntegrationError:
     out: IntegrationError = {}  # type: ignore[typeddict-item]
     child_error_code = el.find("ErrorCode")

@@ -17,19 +17,6 @@ class CreateTestGridUrlResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTestGridUrlResult) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["url"] = value["url"]
-    if "expires" in value:
-        import capo_device_farm.types.date_time
-
-        out["expires"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["expires"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateTestGridUrlResult:
     out: CreateTestGridUrlResult = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:

@@ -11,19 +11,6 @@ BatchGetTokenBalanceOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTokenBalanceOutputList) -> list:
-    import capo_managedblockchain_query.types.batch_get_token_balance_output_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_managedblockchain_query.types.batch_get_token_balance_output_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchGetTokenBalanceOutputList:
     import capo_managedblockchain_query.types.batch_get_token_balance_output_item
 

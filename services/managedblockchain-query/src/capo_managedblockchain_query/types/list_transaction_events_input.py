@@ -41,20 +41,3 @@ def serialize_json(value: ListTransactionEventsInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTransactionEventsInput:
-    out: ListTransactionEventsInput = {}  # type: ignore[typeddict-item]
-    if data.get("transactionHash") is not None:
-        out["transaction_hash"] = data["transactionHash"]
-    if data.get("transactionId") is not None:
-        out["transaction_id"] = data["transactionId"]
-    if data.get("network") is not None:
-        out["network"] = data["network"]
-    else:
-        out["network"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

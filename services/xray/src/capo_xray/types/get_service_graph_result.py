@@ -25,26 +25,6 @@ class GetServiceGraphResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceGraphResult) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_xray.types.timestamp
-
-        out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_xray.types.timestamp
-
-        out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
-    if "services" in value:
-        import capo_xray.types.service_list
-
-        out["Services"] = capo_xray.types.service_list.serialize_json(value["services"])
-    out["ContainsOldGroupVersions"] = value.get("contains_old_group_versions", False)
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceGraphResult:
     out: GetServiceGraphResult = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

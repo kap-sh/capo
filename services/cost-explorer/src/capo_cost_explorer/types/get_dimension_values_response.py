@@ -24,22 +24,6 @@ class GetDimensionValuesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDimensionValuesResponse) -> dict:
-    out: dict = {}
-    import capo_cost_explorer.types.dimension_values_with_attributes_list
-
-    out["DimensionValues"] = (
-        capo_cost_explorer.types.dimension_values_with_attributes_list.serialize_aws_json_1_1(
-            value["dimension_values"]
-        )
-    )
-    out["ReturnSize"] = value["return_size"]
-    out["TotalSize"] = value["total_size"]
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDimensionValuesResponse:
     out: GetDimensionValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DimensionValues") is not None:

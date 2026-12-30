@@ -17,19 +17,6 @@ class ListSandboxesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSandboxesOutput) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_codebuild.types.sandbox_ids
-
-        out["ids"] = capo_codebuild.types.sandbox_ids.serialize_aws_json_1_1(
-            value["ids"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSandboxesOutput:
     out: ListSandboxesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListSandboxesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSandboxesOutput) -> dict:
-    out: dict = {}
-    if "ids" in value:
-        import capo_codebuild.types.sandbox_ids
-
-        out["ids"] = capo_codebuild.types.sandbox_ids.serialize_cbor(value["ids"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSandboxesOutput:
     out: ListSandboxesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:

@@ -4,7 +4,7 @@ import json
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agentcore._protocol.eventstream import Message
 
 
 class HarnessContentBlockStopEvent(TypedDict, closed=True):
@@ -13,12 +13,6 @@ class HarnessContentBlockStopEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessContentBlockStopEvent) -> dict:
-    out: dict = {}
-    out["contentBlockIndex"] = value["content_block_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessContentBlockStopEvent:
     out: HarnessContentBlockStopEvent = {}  # type: ignore[typeddict-item]
     if data.get("contentBlockIndex") is not None:
@@ -26,17 +20,6 @@ def deserialize_json(data: dict) -> HarnessContentBlockStopEvent:
     else:
         out["content_block_index"] = 0
     return out
-
-
-def serialize_event_json(value: HarnessContentBlockStopEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "contentBlockStop",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> HarnessContentBlockStopEvent:

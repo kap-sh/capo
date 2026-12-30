@@ -42,53 +42,6 @@ class ConfigurationCheckOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationCheckOperation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "status" in value:
-        import capo_ssm_sap.types.operation_status
-
-        out["Status"] = capo_ssm_sap.types.operation_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "configuration_check_id" in value:
-        import capo_ssm_sap.types.configuration_check_type
-
-        out["ConfigurationCheckId"] = (
-            capo_ssm_sap.types.configuration_check_type.serialize_json(
-                value["configuration_check_id"]
-            )
-        )
-    if "configuration_check_name" in value:
-        out["ConfigurationCheckName"] = value["configuration_check_name"]
-    if "configuration_check_description" in value:
-        out["ConfigurationCheckDescription"] = value["configuration_check_description"]
-    if "start_time" in value:
-        import capo_ssm_sap.types._prelude.timestamp
-
-        out["StartTime"] = capo_ssm_sap.types._prelude.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ssm_sap.types._prelude.timestamp
-
-        out["EndTime"] = capo_ssm_sap.types._prelude.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "rule_status_counts" in value:
-        import capo_ssm_sap.types.rule_status_counts
-
-        out["RuleStatusCounts"] = capo_ssm_sap.types.rule_status_counts.serialize_json(
-            value["rule_status_counts"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationCheckOperation:
     out: ConfigurationCheckOperation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

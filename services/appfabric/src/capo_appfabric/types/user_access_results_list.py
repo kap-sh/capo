@@ -11,15 +11,6 @@ UserAccessResultsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAccessResultsList) -> list:
-    import capo_appfabric.types.user_access_result_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_appfabric.types.user_access_result_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UserAccessResultsList:
     import capo_appfabric.types.user_access_result_item
 

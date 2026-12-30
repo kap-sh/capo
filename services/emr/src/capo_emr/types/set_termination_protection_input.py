@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: SetTerminationProtectionInput) -> dict:
     if "termination_protected" in value:
         out["TerminationProtected"] = value["termination_protected"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetTerminationProtectionInput:
-    out: SetTerminationProtectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("JobFlowIds") is not None:
-        import capo_emr.types.xml_string_list
-
-        out["job_flow_ids"] = capo_emr.types.xml_string_list.deserialize_aws_json_1_1(
-            data["JobFlowIds"]
-        )
-    if data.get("TerminationProtected") is not None:
-        out["termination_protected"] = data["TerminationProtected"]
-    return out

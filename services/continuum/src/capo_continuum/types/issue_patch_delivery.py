@@ -37,35 +37,6 @@ class IssuePatchDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssuePatchDelivery) -> dict:
-    out: dict = {}
-    import capo_continuum.types.issue_patch_delivery_status
-
-    out["status"] = capo_continuum.types.issue_patch_delivery_status.serialize_json(
-        value["status"]
-    )
-    out["patchCount"] = value["patch_count"]
-    out["succeededCount"] = value["succeeded_count"]
-    out["failedCount"] = value["failed_count"]
-    if "failure_reasons" in value:
-        import capo_continuum.types.issue_patch_delivery_failure_reasons
-
-        out["failureReasons"] = (
-            capo_continuum.types.issue_patch_delivery_failure_reasons.serialize_json(
-                value["failure_reasons"]
-            )
-        )
-    if "skipped_reasons" in value:
-        import capo_continuum.types.issue_patch_delivery_skipped_reasons
-
-        out["skippedReasons"] = (
-            capo_continuum.types.issue_patch_delivery_skipped_reasons.serialize_json(
-                value["skipped_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IssuePatchDelivery:
     out: IssuePatchDelivery = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

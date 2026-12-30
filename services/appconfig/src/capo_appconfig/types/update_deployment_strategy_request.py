@@ -59,26 +59,3 @@ def serialize_json(value: UpdateDeploymentStrategyRequest) -> dict:
             value["growth_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDeploymentStrategyRequest:
-    out: UpdateDeploymentStrategyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeploymentStrategyId") is not None:
-        out["deployment_strategy_id"] = data["DeploymentStrategyId"]
-    else:
-        out["deployment_strategy_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DeploymentDurationInMinutes") is not None:
-        out["deployment_duration_in_minutes"] = data["DeploymentDurationInMinutes"]
-    if data.get("FinalBakeTimeInMinutes") is not None:
-        out["final_bake_time_in_minutes"] = data["FinalBakeTimeInMinutes"]
-    if data.get("GrowthFactor") is not None:
-        out["growth_factor"] = float(data["GrowthFactor"])
-    if data.get("GrowthType") is not None:
-        import capo_appconfig.types.growth_type
-
-        out["growth_type"] = capo_appconfig.types.growth_type.deserialize_json(
-            data["GrowthType"]
-        )
-    return out

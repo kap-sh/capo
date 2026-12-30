@@ -25,29 +25,6 @@ class LifeCycleForView(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LifeCycleForView) -> dict:
-    out: dict = {}
-    if "target_close_date" in value:
-        out["TargetCloseDate"] = value["target_close_date"]
-    if "review_status" in value:
-        import capo_partnercentral_selling.types.review_status
-
-        out["ReviewStatus"] = (
-            capo_partnercentral_selling.types.review_status.serialize_aws_json_1_0(
-                value["review_status"]
-            )
-        )
-    if "stage" in value:
-        import capo_partnercentral_selling.types.stage
-
-        out["Stage"] = capo_partnercentral_selling.types.stage.serialize_aws_json_1_0(
-            value["stage"]
-        )
-    if "next_steps" in value:
-        out["NextSteps"] = value["next_steps"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LifeCycleForView:
     out: LifeCycleForView = {}  # type: ignore[typeddict-item]
     if data.get("TargetCloseDate") is not None:

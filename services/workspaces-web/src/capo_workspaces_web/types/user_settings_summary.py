@@ -54,56 +54,6 @@ class UserSettingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserSettingsSummary) -> dict:
-    out: dict = {}
-    out["userSettingsArn"] = value["user_settings_arn"]
-    if "copy_allowed" in value:
-        out["copyAllowed"] = value["copy_allowed"]
-    if "paste_allowed" in value:
-        out["pasteAllowed"] = value["paste_allowed"]
-    if "download_allowed" in value:
-        out["downloadAllowed"] = value["download_allowed"]
-    if "upload_allowed" in value:
-        out["uploadAllowed"] = value["upload_allowed"]
-    if "print_allowed" in value:
-        out["printAllowed"] = value["print_allowed"]
-    if "disconnect_timeout_in_minutes" in value:
-        out["disconnectTimeoutInMinutes"] = value["disconnect_timeout_in_minutes"]
-    if "idle_disconnect_timeout_in_minutes" in value:
-        out["idleDisconnectTimeoutInMinutes"] = value[
-            "idle_disconnect_timeout_in_minutes"
-        ]
-    if "cookie_synchronization_configuration" in value:
-        import capo_workspaces_web.types.cookie_synchronization_configuration
-
-        out["cookieSynchronizationConfiguration"] = (
-            capo_workspaces_web.types.cookie_synchronization_configuration.serialize_json(
-                value["cookie_synchronization_configuration"]
-            )
-        )
-    if "deep_link_allowed" in value:
-        out["deepLinkAllowed"] = value["deep_link_allowed"]
-    if "toolbar_configuration" in value:
-        import capo_workspaces_web.types.toolbar_configuration
-
-        out["toolbarConfiguration"] = (
-            capo_workspaces_web.types.toolbar_configuration.serialize_json(
-                value["toolbar_configuration"]
-            )
-        )
-    if "branding_configuration" in value:
-        import capo_workspaces_web.types.branding_configuration
-
-        out["brandingConfiguration"] = (
-            capo_workspaces_web.types.branding_configuration.serialize_json(
-                value["branding_configuration"]
-            )
-        )
-    if "web_authn_allowed" in value:
-        out["webAuthnAllowed"] = value["web_authn_allowed"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserSettingsSummary:
     out: UserSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("userSettingsArn") is not None:

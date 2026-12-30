@@ -18,18 +18,6 @@ class DescribeDeliveryStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDeliveryStreamOutput) -> dict:
-    out: dict = {}
-    import capo_firehose.types.delivery_stream_description
-
-    out["DeliveryStreamDescription"] = (
-        capo_firehose.types.delivery_stream_description.serialize_aws_json_1_1(
-            value["delivery_stream_description"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDeliveryStreamOutput:
     out: DescribeDeliveryStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryStreamDescription") is not None:

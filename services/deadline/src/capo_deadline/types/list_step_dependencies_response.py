@@ -17,18 +17,6 @@ class ListStepDependenciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStepDependenciesResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.step_dependencies
-
-    out["dependencies"] = capo_deadline.types.step_dependencies.serialize_json(
-        value["dependencies"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListStepDependenciesResponse:
     out: ListStepDependenciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dependencies") is not None:

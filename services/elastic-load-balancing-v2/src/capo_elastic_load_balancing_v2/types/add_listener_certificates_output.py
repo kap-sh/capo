@@ -18,18 +18,6 @@ class AddListenerCertificatesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AddListenerCertificatesOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "certificates" in value:
-        import capo_elastic_load_balancing_v2.types.certificate_list
-
-        capo_elastic_load_balancing_v2.types.certificate_list.serialize_query(
-            value["certificates"], pairs, f"{key_prefix}Certificates"
-        )
-
-
 def deserialize_query(el: Element) -> AddListenerCertificatesOutput:
     out: AddListenerCertificatesOutput = {}  # type: ignore[typeddict-item]
     child_certificates = el.find("Certificates")

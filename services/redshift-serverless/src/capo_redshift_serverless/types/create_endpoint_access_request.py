@@ -50,36 +50,3 @@ def serialize_aws_json_1_1(value: CreateEndpointAccessRequest) -> dict:
     if "owner_account" in value:
         out["ownerAccount"] = value["owner_account"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateEndpointAccessRequest:
-    out: CreateEndpointAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endpointName") is not None:
-        out["endpoint_name"] = data["endpointName"]
-    else:
-        out["endpoint_name"] = ""
-    if data.get("subnetIds") is not None:
-        import capo_redshift_serverless.types.subnet_id_list
-
-        out["subnet_ids"] = (
-            capo_redshift_serverless.types.subnet_id_list.deserialize_aws_json_1_1(
-                data["subnetIds"]
-            )
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("workgroupName") is not None:
-        out["workgroup_name"] = data["workgroupName"]
-    else:
-        out["workgroup_name"] = ""
-    if data.get("vpcSecurityGroupIds") is not None:
-        import capo_redshift_serverless.types.vpc_security_group_id_list
-
-        out["vpc_security_group_ids"] = (
-            capo_redshift_serverless.types.vpc_security_group_id_list.deserialize_aws_json_1_1(
-                data["vpcSecurityGroupIds"]
-            )
-        )
-    if data.get("ownerAccount") is not None:
-        out["owner_account"] = data["ownerAccount"]
-    return out

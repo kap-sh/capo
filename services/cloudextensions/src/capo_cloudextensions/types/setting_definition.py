@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cloudextensions.errors import DeserializationError, SerializationError
+from capo_cloudextensions.errors import DeserializationError
 from capo_cloudextensions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -52,63 +52,6 @@ SettingDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SettingDefinition) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SettingDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "string" in value:
-        import capo_cloudextensions.types.string_setting
-
-        return {
-            "string": capo_cloudextensions.types.string_setting.serialize_json(
-                value["string"]
-            )
-        }
-    elif "integer" in value:
-        import capo_cloudextensions.types.integer_setting
-
-        return {
-            "integer": capo_cloudextensions.types.integer_setting.serialize_json(
-                value["integer"]
-            )
-        }
-    elif "float" in value:
-        import capo_cloudextensions.types.float_setting
-
-        return {
-            "float": capo_cloudextensions.types.float_setting.serialize_json(
-                value["float"]
-            )
-        }
-    elif "boolean" in value:
-        import capo_cloudextensions.types.boolean_setting
-
-        return {
-            "boolean": capo_cloudextensions.types.boolean_setting.serialize_json(
-                value["boolean"]
-            )
-        }
-    elif "array" in value:
-        import capo_cloudextensions.types.array_setting
-
-        return {
-            "array": capo_cloudextensions.types.array_setting.serialize_json(
-                value["array"]
-            )
-        }
-    elif "group" in value:
-        import capo_cloudextensions.types.group_setting
-
-        return {
-            "group": capo_cloudextensions.types.group_setting.serialize_json(
-                value["group"]
-            )
-        }
-    else:
-        raise SerializationError("SettingDefinition: no variant present")
-
-
 def deserialize_json(data: dict) -> SettingDefinition:
     if data.get("string") is not None:
         import capo_cloudextensions.types.string_setting

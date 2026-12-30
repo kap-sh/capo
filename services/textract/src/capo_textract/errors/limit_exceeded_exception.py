@@ -17,15 +17,6 @@ class LimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LimitExceededException_:
     out: LimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> LimitExceededException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> LimitExceededException_:
     out: LimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

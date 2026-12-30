@@ -17,19 +17,6 @@ class User(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: User) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "user_status" in value:
-        import capo_rekognition.types.user_status
-
-        out["UserStatus"] = capo_rekognition.types.user_status.serialize_aws_json_1_1(
-            value["user_status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:

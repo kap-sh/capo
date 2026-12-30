@@ -26,19 +26,6 @@ def serialize_json(value: TemplateSectionInstruction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TemplateSectionInstruction:
-    out: TemplateSectionInstruction = {}  # type: ignore[typeddict-item]
-    if data.get("sectionHeader") is not None:
-        out["section_header"] = data["sectionHeader"]
-    else:
-        out["section_header"] = ""
-    if data.get("sectionInstruction") is not None:
-        out["section_instruction"] = data["sectionInstruction"]
-    else:
-        out["section_instruction"] = ""
-    return out
-
-
 def redact_sensitive(value: TemplateSectionInstruction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "section_header" in value:

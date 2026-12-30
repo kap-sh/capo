@@ -15,15 +15,6 @@ class ProviderMarketplaceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderMarketplaceConfiguration) -> dict:
-    out: dict = {}
-    out["dataSetId"] = value["data_set_id"]
-    out["revisionId"] = value["revision_id"]
-    out["assetId"] = value["asset_id"]
-    out["listingId"] = value["listing_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProviderMarketplaceConfiguration:
     out: ProviderMarketplaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dataSetId") is not None:

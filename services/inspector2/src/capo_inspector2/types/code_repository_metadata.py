@@ -35,34 +35,6 @@ class CodeRepositoryMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeRepositoryMetadata) -> dict:
-    out: dict = {}
-    out["projectName"] = value["project_name"]
-    if "integration_arn" in value:
-        out["integrationArn"] = value["integration_arn"]
-    out["providerType"] = value["provider_type"]
-    out["providerTypeVisibility"] = value["provider_type_visibility"]
-    if "last_scanned_commit_id" in value:
-        out["lastScannedCommitId"] = value["last_scanned_commit_id"]
-    if "scan_configuration" in value:
-        import capo_inspector2.types.project_code_security_scan_configuration
-
-        out["scanConfiguration"] = (
-            capo_inspector2.types.project_code_security_scan_configuration.serialize_json(
-                value["scan_configuration"]
-            )
-        )
-    if "on_demand_scan" in value:
-        import capo_inspector2.types.code_repository_on_demand_scan
-
-        out["onDemandScan"] = (
-            capo_inspector2.types.code_repository_on_demand_scan.serialize_json(
-                value["on_demand_scan"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeRepositoryMetadata:
     out: CodeRepositoryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("projectName") is not None:

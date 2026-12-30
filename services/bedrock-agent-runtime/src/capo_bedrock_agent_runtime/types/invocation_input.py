@@ -39,53 +39,6 @@ class InvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationInput) -> dict:
-    out: dict = {}
-    if "trace_id" in value:
-        out["traceId"] = value["trace_id"]
-    if "invocation_type" in value:
-        import capo_bedrock_agent_runtime.types.invocation_type
-
-        out["invocationType"] = (
-            capo_bedrock_agent_runtime.types.invocation_type.serialize_json(
-                value["invocation_type"]
-            )
-        )
-    if "action_group_invocation_input" in value:
-        import capo_bedrock_agent_runtime.types.action_group_invocation_input
-
-        out["actionGroupInvocationInput"] = (
-            capo_bedrock_agent_runtime.types.action_group_invocation_input.serialize_json(
-                value["action_group_invocation_input"]
-            )
-        )
-    if "knowledge_base_lookup_input" in value:
-        import capo_bedrock_agent_runtime.types.knowledge_base_lookup_input
-
-        out["knowledgeBaseLookupInput"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_lookup_input.serialize_json(
-                value["knowledge_base_lookup_input"]
-            )
-        )
-    if "code_interpreter_invocation_input" in value:
-        import capo_bedrock_agent_runtime.types.code_interpreter_invocation_input
-
-        out["codeInterpreterInvocationInput"] = (
-            capo_bedrock_agent_runtime.types.code_interpreter_invocation_input.serialize_json(
-                value["code_interpreter_invocation_input"]
-            )
-        )
-    if "agent_collaborator_invocation_input" in value:
-        import capo_bedrock_agent_runtime.types.agent_collaborator_invocation_input
-
-        out["agentCollaboratorInvocationInput"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_invocation_input.serialize_json(
-                value["agent_collaborator_invocation_input"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvocationInput:
     out: InvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:

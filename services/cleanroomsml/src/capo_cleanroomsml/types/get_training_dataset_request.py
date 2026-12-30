@@ -19,12 +19,3 @@ class GetTrainingDatasetRequest(TypedDict, closed=True):
 def serialize_json(value: GetTrainingDatasetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTrainingDatasetRequest:
-    out: GetTrainingDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trainingDatasetArn") is not None:
-        out["training_dataset_arn"] = data["trainingDatasetArn"]
-    else:
-        out["training_dataset_arn"] = ""
-    return out

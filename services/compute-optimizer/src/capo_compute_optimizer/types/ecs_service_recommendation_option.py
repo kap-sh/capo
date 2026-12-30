@@ -36,47 +36,6 @@ class ECSServiceRecommendationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ECSServiceRecommendationOption) -> dict:
-    out: dict = {}
-    if "memory" in value:
-        out["memory"] = value["memory"]
-    if "cpu" in value:
-        out["cpu"] = value["cpu"]
-    if "savings_opportunity" in value:
-        import capo_compute_optimizer.types.savings_opportunity
-
-        out["savingsOpportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.serialize_aws_json_1_0(
-                value["savings_opportunity"]
-            )
-        )
-    if "savings_opportunity_after_discounts" in value:
-        import capo_compute_optimizer.types.ecs_savings_opportunity_after_discounts
-
-        out["savingsOpportunityAfterDiscounts"] = (
-            capo_compute_optimizer.types.ecs_savings_opportunity_after_discounts.serialize_aws_json_1_0(
-                value["savings_opportunity_after_discounts"]
-            )
-        )
-    if "projected_utilization_metrics" in value:
-        import capo_compute_optimizer.types.ecs_service_projected_utilization_metrics
-
-        out["projectedUtilizationMetrics"] = (
-            capo_compute_optimizer.types.ecs_service_projected_utilization_metrics.serialize_aws_json_1_0(
-                value["projected_utilization_metrics"]
-            )
-        )
-    if "container_recommendations" in value:
-        import capo_compute_optimizer.types.container_recommendations
-
-        out["containerRecommendations"] = (
-            capo_compute_optimizer.types.container_recommendations.serialize_aws_json_1_0(
-                value["container_recommendations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ECSServiceRecommendationOption:
     out: ECSServiceRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:
@@ -119,47 +78,6 @@ def deserialize_aws_json_1_0(data: dict) -> ECSServiceRecommendationOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ECSServiceRecommendationOption) -> dict:
-    out: dict = {}
-    if "memory" in value:
-        out["memory"] = value["memory"]
-    if "cpu" in value:
-        out["cpu"] = value["cpu"]
-    if "savings_opportunity" in value:
-        import capo_compute_optimizer.types.savings_opportunity
-
-        out["savingsOpportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.serialize_cbor(
-                value["savings_opportunity"]
-            )
-        )
-    if "savings_opportunity_after_discounts" in value:
-        import capo_compute_optimizer.types.ecs_savings_opportunity_after_discounts
-
-        out["savingsOpportunityAfterDiscounts"] = (
-            capo_compute_optimizer.types.ecs_savings_opportunity_after_discounts.serialize_cbor(
-                value["savings_opportunity_after_discounts"]
-            )
-        )
-    if "projected_utilization_metrics" in value:
-        import capo_compute_optimizer.types.ecs_service_projected_utilization_metrics
-
-        out["projectedUtilizationMetrics"] = (
-            capo_compute_optimizer.types.ecs_service_projected_utilization_metrics.serialize_cbor(
-                value["projected_utilization_metrics"]
-            )
-        )
-    if "container_recommendations" in value:
-        import capo_compute_optimizer.types.container_recommendations
-
-        out["containerRecommendations"] = (
-            capo_compute_optimizer.types.container_recommendations.serialize_cbor(
-                value["container_recommendations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ECSServiceRecommendationOption:
     out: ECSServiceRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:

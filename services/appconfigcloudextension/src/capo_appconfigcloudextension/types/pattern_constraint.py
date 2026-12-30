@@ -9,12 +9,6 @@ class PatternConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatternConstraint) -> dict:
-    out: dict = {}
-    out["pattern"] = value["pattern"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PatternConstraint:
     out: PatternConstraint = {}  # type: ignore[typeddict-item]
     if data.get("pattern") is not None:

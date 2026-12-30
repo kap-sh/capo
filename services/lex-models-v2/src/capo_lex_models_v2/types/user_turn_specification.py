@@ -19,25 +19,6 @@ class UserTurnSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserTurnSpecification) -> dict:
-    out: dict = {}
-    import capo_lex_models_v2.types.user_turn_input_specification
-
-    out["input"] = (
-        capo_lex_models_v2.types.user_turn_input_specification.serialize_json(
-            value["input"]
-        )
-    )
-    import capo_lex_models_v2.types.user_turn_output_specification
-
-    out["expected"] = (
-        capo_lex_models_v2.types.user_turn_output_specification.serialize_json(
-            value["expected"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UserTurnSpecification:
     out: UserTurnSpecification = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:

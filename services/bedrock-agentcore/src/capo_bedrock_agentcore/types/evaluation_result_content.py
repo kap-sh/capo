@@ -55,53 +55,6 @@ class EvaluationResultContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationResultContent) -> dict:
-    out: dict = {}
-    out["evaluatorArn"] = value["evaluator_arn"]
-    out["evaluatorId"] = value["evaluator_id"]
-    out["evaluatorName"] = value["evaluator_name"]
-    if "evaluation_dimension_name" in value:
-        out["evaluationDimensionName"] = value["evaluation_dimension_name"]
-    if "explanation" in value:
-        out["explanation"] = value["explanation"]
-    import capo_bedrock_agentcore.types.context
-
-    out["context"] = capo_bedrock_agentcore.types.context.serialize_json(
-        value["context"]
-    )
-    if "value" in value:
-        out["value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    if "label" in value:
-        out["label"] = value["label"]
-    if "token_usage" in value:
-        import capo_bedrock_agentcore.types.token_usage
-
-        out["tokenUsage"] = capo_bedrock_agentcore.types.token_usage.serialize_json(
-            value["token_usage"]
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "ignored_reference_input_fields" in value:
-        import capo_bedrock_agentcore.types.ignored_reference_input_fields
-
-        out["ignoredReferenceInputFields"] = (
-            capo_bedrock_agentcore.types.ignored_reference_input_fields.serialize_json(
-                value["ignored_reference_input_fields"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationResultContent:
     out: EvaluationResultContent = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorArn") is not None:

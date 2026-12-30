@@ -33,41 +33,6 @@ class AccessEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessEntry) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "principal_arn" in value:
-        out["principalArn"] = value["principal_arn"]
-    if "kubernetes_groups" in value:
-        import capo_eks.types.string_list
-
-        out["kubernetesGroups"] = capo_eks.types.string_list.serialize_json(
-            value["kubernetes_groups"]
-        )
-    if "access_entry_arn" in value:
-        out["accessEntryArn"] = value["access_entry_arn"]
-    if "created_at" in value:
-        import capo_eks.types.timestamp
-
-        out["createdAt"] = capo_eks.types.timestamp.serialize_json(value["created_at"])
-    if "modified_at" in value:
-        import capo_eks.types.timestamp
-
-        out["modifiedAt"] = capo_eks.types.timestamp.serialize_json(
-            value["modified_at"]
-        )
-    if "tags" in value:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
-    if "username" in value:
-        out["username"] = value["username"]
-    if "type" in value:
-        out["type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessEntry:
     out: AccessEntry = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

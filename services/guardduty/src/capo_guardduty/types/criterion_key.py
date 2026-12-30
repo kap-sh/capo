@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.guardduty#CriterionKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CriterionKey: TypeAlias = Literal[
     "EC2_INSTANCE_ARN",
@@ -16,7 +16,3 @@ CriterionKey: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CriterionKey) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CriterionKey:
-    return cast(CriterionKey, data)

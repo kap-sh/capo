@@ -42,33 +42,6 @@ def serialize_json(value: CreateUploadJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateUploadJobRequest:
-    out: CreateUploadJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("Fields") is not None:
-        import capo_customer_profiles.types.field_map
-
-        out["fields"] = capo_customer_profiles.types.field_map.deserialize_json(
-            data["Fields"]
-        )
-    else:
-        out["fields"] = {}
-    if data.get("UniqueKey") is not None:
-        out["unique_key"] = data["UniqueKey"]
-    else:
-        out["unique_key"] = ""
-    if data.get("DataExpiry") is not None:
-        out["data_expiry"] = data["DataExpiry"]
-    return out
-
-
 def redact_sensitive(value: CreateUploadJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fields" in value:

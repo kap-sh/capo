@@ -11,15 +11,6 @@ ListOfRequestValidator: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfRequestValidator) -> list:
-    import capo_api_gateway.types.request_validator
-
-    out: list = []
-    for item in value:
-        out.append(capo_api_gateway.types.request_validator.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListOfRequestValidator:
     import capo_api_gateway.types.request_validator
 

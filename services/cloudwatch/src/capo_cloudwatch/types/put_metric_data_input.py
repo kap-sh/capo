@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.entity_metric_data_list
     import capo_cloudwatch.types.metric_data
@@ -52,29 +50,6 @@ def serialize_aws_json_1_0(value: PutMetricDataInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutMetricDataInput:
-    out: PutMetricDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricData") is not None:
-        import capo_cloudwatch.types.metric_data
-
-        out["metric_data"] = capo_cloudwatch.types.metric_data.deserialize_aws_json_1_0(
-            data["MetricData"]
-        )
-    if data.get("EntityMetricData") is not None:
-        import capo_cloudwatch.types.entity_metric_data_list
-
-        out["entity_metric_data"] = (
-            capo_cloudwatch.types.entity_metric_data_list.deserialize_aws_json_1_0(
-                data["EntityMetricData"]
-            )
-        )
-    if data.get("StrictEntityValidation") is not None:
-        out["strict_entity_validation"] = data["StrictEntityValidation"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: PutMetricDataInput, pairs: list[tuple[str, str]], prefix: str
@@ -103,35 +78,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PutMetricDataInput:
-    out: PutMetricDataInput = {}  # type: ignore[typeddict-item]
-    child_namespace = el.find("Namespace")
-    if child_namespace is not None:
-        out["namespace"] = str(child_namespace.text or "")
-    child_metric_data = el.find("MetricData")
-    if child_metric_data is not None:
-        import capo_cloudwatch.types.metric_data
-
-        out["metric_data"] = capo_cloudwatch.types.metric_data.deserialize_query(
-            child_metric_data
-        )
-    child_entity_metric_data = el.find("EntityMetricData")
-    if child_entity_metric_data is not None:
-        import capo_cloudwatch.types.entity_metric_data_list
-
-        out["entity_metric_data"] = (
-            capo_cloudwatch.types.entity_metric_data_list.deserialize_query(
-                child_entity_metric_data
-            )
-        )
-    child_strict_entity_validation = el.find("StrictEntityValidation")
-    if child_strict_entity_validation is not None:
-        out["strict_entity_validation"] = (
-            child_strict_entity_validation.text or ""
-        ).lower() == "true"
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutMetricDataInput) -> dict:
     out: dict = {}
@@ -153,27 +99,4 @@ def serialize_cbor(value: PutMetricDataInput) -> dict:
         )
     if "strict_entity_validation" in value:
         out["StrictEntityValidation"] = value["strict_entity_validation"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutMetricDataInput:
-    out: PutMetricDataInput = {}  # type: ignore[typeddict-item]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricData") is not None:
-        import capo_cloudwatch.types.metric_data
-
-        out["metric_data"] = capo_cloudwatch.types.metric_data.deserialize_cbor(
-            data["MetricData"]
-        )
-    if data.get("EntityMetricData") is not None:
-        import capo_cloudwatch.types.entity_metric_data_list
-
-        out["entity_metric_data"] = (
-            capo_cloudwatch.types.entity_metric_data_list.deserialize_cbor(
-                data["EntityMetricData"]
-            )
-        )
-    if data.get("StrictEntityValidation") is not None:
-        out["strict_entity_validation"] = data["StrictEntityValidation"]
     return out

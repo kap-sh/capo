@@ -11,19 +11,6 @@ BatchCreateChannelMembershipErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateChannelMembershipErrors) -> list:
-    import capo_chime_sdk_messaging.types.batch_create_channel_membership_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_chime_sdk_messaging.types.batch_create_channel_membership_error.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchCreateChannelMembershipErrors:
     import capo_chime_sdk_messaging.types.batch_create_channel_membership_error
 

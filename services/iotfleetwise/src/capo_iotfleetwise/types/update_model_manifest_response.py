@@ -17,13 +17,6 @@ class UpdateModelManifestResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateModelManifestResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateModelManifestResponse:
     out: UpdateModelManifestResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

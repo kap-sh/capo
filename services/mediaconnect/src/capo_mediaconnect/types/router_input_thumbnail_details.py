@@ -24,32 +24,6 @@ class RouterInputThumbnailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterInputThumbnailDetails) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.router_input_messages
-
-    out["thumbnailMessages"] = (
-        capo_mediaconnect.types.router_input_messages.serialize_json(
-            value["thumbnail_messages"]
-        )
-    )
-    if "thumbnail" in value:
-        import capo_mediaconnect.types._prelude.blob
-
-        out["thumbnail"] = capo_mediaconnect.types._prelude.blob.serialize_json(
-            value["thumbnail"]
-        )
-    if "timecode" in value:
-        out["timecode"] = value["timecode"]
-    if "timestamp" in value:
-        import capo_mediaconnect._protocol.serialize
-
-        out["timestamp"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouterInputThumbnailDetails:
     out: RouterInputThumbnailDetails = {}  # type: ignore[typeddict-item]
     if data.get("thumbnailMessages") is not None:

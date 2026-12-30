@@ -34,28 +34,6 @@ class NamedQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedQuery) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["Database"] = value["database"]
-    out["QueryString"] = value["query_string"]
-    if "named_query_id" in value:
-        out["NamedQueryId"] = value["named_query_id"]
-    if "work_group" in value:
-        out["WorkGroup"] = value["work_group"]
-    if "compatibility_result" in value:
-        import capo_athena.types.named_query_compatibility_result
-
-        out["CompatibilityResult"] = (
-            capo_athena.types.named_query_compatibility_result.serialize_json(
-                value["compatibility_result"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NamedQuery:
     out: NamedQuery = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

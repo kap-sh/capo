@@ -31,37 +31,6 @@ class FlinkApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlinkApplicationConfigurationDescription) -> dict:
-    out: dict = {}
-    if "checkpoint_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.checkpoint_configuration_description
-
-        out["CheckpointConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.checkpoint_configuration_description.serialize_aws_json_1_1(
-                value["checkpoint_configuration_description"]
-            )
-        )
-    if "monitoring_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.monitoring_configuration_description
-
-        out["MonitoringConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.monitoring_configuration_description.serialize_aws_json_1_1(
-                value["monitoring_configuration_description"]
-            )
-        )
-    if "parallelism_configuration_description" in value:
-        import capo_kinesis_analytics_v2.types.parallelism_configuration_description
-
-        out["ParallelismConfigurationDescription"] = (
-            capo_kinesis_analytics_v2.types.parallelism_configuration_description.serialize_aws_json_1_1(
-                value["parallelism_configuration_description"]
-            )
-        )
-    if "job_plan_description" in value:
-        out["JobPlanDescription"] = value["job_plan_description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlinkApplicationConfigurationDescription:
     out: FlinkApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("CheckpointConfigurationDescription") is not None:

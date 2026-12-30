@@ -13,20 +13,6 @@ ReservedCacheNodesOfferingList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReservedCacheNodesOfferingList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.reserved_cache_nodes_offering
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.reserved_cache_nodes_offering.serialize_query(
-            item, pairs, f"{prefix}.ReservedCacheNodesOffering.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ReservedCacheNodesOfferingList:
     import capo_elasticache.types.reserved_cache_nodes_offering
 
@@ -38,20 +24,6 @@ def deserialize_query(el: Element) -> ReservedCacheNodesOfferingList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: ReservedCacheNodesOfferingList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.reserved_cache_nodes_offering
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.reserved_cache_nodes_offering.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ReservedCacheNodesOfferingList:

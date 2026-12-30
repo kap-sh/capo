@@ -13,12 +13,3 @@ def serialize_json(value: AppUpdateGitHubSourceRequest) -> dict:
     out: dict = {}
     out["RepositoryUrl"] = value["repository_url"]
     return out
-
-
-def deserialize_json(data: dict) -> AppUpdateGitHubSourceRequest:
-    out: AppUpdateGitHubSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RepositoryUrl") is not None:
-        out["repository_url"] = data["RepositoryUrl"]
-    else:
-        out["repository_url"] = ""
-    return out

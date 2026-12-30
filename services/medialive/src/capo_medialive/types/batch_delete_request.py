@@ -53,34 +53,3 @@ def serialize_json(value: BatchDeleteRequest) -> dict:
             value["multiplex_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteRequest:
-    out: BatchDeleteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("channelIds") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["channel_ids"] = capo_medialive.types.__list_of__string.deserialize_json(
-            data["channelIds"]
-        )
-    if data.get("inputIds") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["input_ids"] = capo_medialive.types.__list_of__string.deserialize_json(
-            data["inputIds"]
-        )
-    if data.get("inputSecurityGroupIds") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["input_security_group_ids"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
-                data["inputSecurityGroupIds"]
-            )
-        )
-    if data.get("multiplexIds") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["multiplex_ids"] = capo_medialive.types.__list_of__string.deserialize_json(
-            data["multiplexIds"]
-        )
-    return out

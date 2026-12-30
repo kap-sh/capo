@@ -39,24 +39,3 @@ def serialize_aws_json_1_1(value: GetConnectionsFilter) -> dict:
     if "connection_schema_version" in value:
         out["ConnectionSchemaVersion"] = value["connection_schema_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetConnectionsFilter:
-    out: GetConnectionsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("MatchCriteria") is not None:
-        import capo_glue.types.match_criteria
-
-        out["match_criteria"] = capo_glue.types.match_criteria.deserialize_aws_json_1_1(
-            data["MatchCriteria"]
-        )
-    if data.get("ConnectionType") is not None:
-        import capo_glue.types.connection_type
-
-        out["connection_type"] = (
-            capo_glue.types.connection_type.deserialize_aws_json_1_1(
-                data["ConnectionType"]
-            )
-        )
-    if data.get("ConnectionSchemaVersion") is not None:
-        out["connection_schema_version"] = data["ConnectionSchemaVersion"]
-    return out

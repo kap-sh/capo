@@ -42,37 +42,6 @@ class AudienceGenerationJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudienceGenerationJobSummary) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["audienceGenerationJobArn"] = value["audience_generation_job_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cleanroomsml.types.audience_generation_job_status
-
-    out["status"] = (
-        capo_cleanroomsml.types.audience_generation_job_status.serialize_json(
-            value["status"]
-        )
-    )
-    out["configuredAudienceModelArn"] = value["configured_audience_model_arn"]
-    if "collaboration_id" in value:
-        out["collaborationId"] = value["collaboration_id"]
-    if "started_by" in value:
-        out["startedBy"] = value["started_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> AudienceGenerationJobSummary:
     out: AudienceGenerationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

@@ -38,22 +38,3 @@ def serialize_json(value: PutCoreNetworkPolicyRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> PutCoreNetworkPolicyRequest:
-    out: PutCoreNetworkPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CoreNetworkId") is not None:
-        out["core_network_id"] = data["CoreNetworkId"]
-    else:
-        out["core_network_id"] = ""
-    if data.get("PolicyDocument") is not None:
-        out["policy_document"] = data["PolicyDocument"]
-    else:
-        out["policy_document"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LatestVersionId") is not None:
-        out["latest_version_id"] = data["LatestVersionId"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

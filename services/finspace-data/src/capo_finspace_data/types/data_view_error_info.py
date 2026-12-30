@@ -17,19 +17,6 @@ class DataViewErrorInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataViewErrorInfo) -> dict:
-    out: dict = {}
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_category" in value:
-        import capo_finspace_data.types.error_category
-
-        out["errorCategory"] = capo_finspace_data.types.error_category.serialize_json(
-            value["error_category"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataViewErrorInfo:
     out: DataViewErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("errorMessage") is not None:

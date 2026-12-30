@@ -13,17 +13,6 @@ class FailedToUpdateAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedToUpdateAssociation) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedToUpdateAssociation:
     out: FailedToUpdateAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

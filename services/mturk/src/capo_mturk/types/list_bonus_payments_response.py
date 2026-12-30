@@ -19,23 +19,6 @@ class ListBonusPaymentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBonusPaymentsResponse) -> dict:
-    out: dict = {}
-    if "num_results" in value:
-        out["NumResults"] = value["num_results"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "bonus_payments" in value:
-        import capo_mturk.types.bonus_payment_list
-
-        out["BonusPayments"] = (
-            capo_mturk.types.bonus_payment_list.serialize_aws_json_1_1(
-                value["bonus_payments"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListBonusPaymentsResponse:
     out: ListBonusPaymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NumResults") is not None:

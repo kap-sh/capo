@@ -16,19 +16,6 @@ class OutputGroupDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputGroupDetail) -> dict:
-    out: dict = {}
-    if "output_details" in value:
-        import capo_mediaconvert.types.__list_of_output_detail
-
-        out["outputDetails"] = (
-            capo_mediaconvert.types.__list_of_output_detail.serialize_json(
-                value["output_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OutputGroupDetail:
     out: OutputGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("outputDetails") is not None:

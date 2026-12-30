@@ -54,57 +54,6 @@ class Vm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "vm_name" in value:
-        out["vmName"] = value["vm_name"]
-    if "vm_image_reference" in value:
-        out["vmImageReference"] = value["vm_image_reference"]
-    if "ip_v4_addresses" in value:
-        import capo_inspector2.types.ip_v4_address_list
-
-        out["ipV4Addresses"] = capo_inspector2.types.ip_v4_address_list.serialize_json(
-            value["ip_v4_addresses"]
-        )
-    if "ip_v6_addresses" in value:
-        import capo_inspector2.types.ip_v6_address_list
-
-        out["ipV6Addresses"] = capo_inspector2.types.ip_v6_address_list.serialize_json(
-            value["ip_v6_addresses"]
-        )
-    if "network_id" in value:
-        out["networkId"] = value["network_id"]
-    if "subnet_ids" in value:
-        import capo_inspector2.types.cloud_subnet_id_list
-
-        out["subnetIds"] = capo_inspector2.types.cloud_subnet_id_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_inspector2.types.cloud_security_group_id_list
-
-        out["securityGroupIds"] = (
-            capo_inspector2.types.cloud_security_group_id_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "launched_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["launchedAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["launched_at"]
-        )
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "execution_role" in value:
-        out["executionRole"] = value["execution_role"]
-    if "key_name" in value:
-        out["keyName"] = value["key_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Vm:
     out: Vm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

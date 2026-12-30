@@ -42,28 +42,3 @@ def serialize_json(value: PutAssetPropertyValueEntry) -> dict:
         value["property_values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutAssetPropertyValueEntry:
-    out: PutAssetPropertyValueEntry = {}  # type: ignore[typeddict-item]
-    if data.get("entryId") is not None:
-        out["entry_id"] = data["entryId"]
-    else:
-        out["entry_id"] = ""
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    if data.get("propertyId") is not None:
-        out["property_id"] = data["propertyId"]
-    if data.get("propertyAlias") is not None:
-        out["property_alias"] = data["propertyAlias"]
-    if data.get("propertyValues") is not None:
-        import capo_iotsitewise.types.asset_property_values
-
-        out["property_values"] = (
-            capo_iotsitewise.types.asset_property_values.deserialize_json(
-                data["propertyValues"]
-            )
-        )
-    else:
-        out["property_values"] = []
-    return out

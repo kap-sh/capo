@@ -11,9 +11,5 @@ DeliveryStreamNameList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliveryStreamNameList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> DeliveryStreamNameList:
     return [item for item in data if item is not None]

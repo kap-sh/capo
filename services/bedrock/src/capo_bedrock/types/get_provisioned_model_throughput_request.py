@@ -17,12 +17,3 @@ class GetProvisionedModelThroughputRequest(TypedDict, closed=True):
 def serialize_json(value: GetProvisionedModelThroughputRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProvisionedModelThroughputRequest:
-    out: GetProvisionedModelThroughputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("provisionedModelId") is not None:
-        out["provisioned_model_id"] = data["provisionedModelId"]
-    else:
-        out["provisioned_model_id"] = ""
-    return out

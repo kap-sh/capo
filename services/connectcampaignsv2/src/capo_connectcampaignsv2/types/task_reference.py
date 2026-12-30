@@ -20,16 +20,3 @@ def serialize_json(value: TaskReference) -> dict:
     out["value"] = value["value"]
     out["type"] = value["type"]
     return out
-
-
-def deserialize_json(data: dict) -> TaskReference:
-    out: TaskReference = {}  # type: ignore[typeddict-item]
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    return out

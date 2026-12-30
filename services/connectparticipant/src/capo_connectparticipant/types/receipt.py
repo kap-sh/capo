@@ -21,17 +21,6 @@ class Receipt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Receipt) -> dict:
-    out: dict = {}
-    if "delivered_timestamp" in value:
-        out["DeliveredTimestamp"] = value["delivered_timestamp"]
-    if "read_timestamp" in value:
-        out["ReadTimestamp"] = value["read_timestamp"]
-    if "recipient_participant_id" in value:
-        out["RecipientParticipantId"] = value["recipient_participant_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Receipt:
     out: Receipt = {}  # type: ignore[typeddict-item]
     if data.get("DeliveredTimestamp") is not None:

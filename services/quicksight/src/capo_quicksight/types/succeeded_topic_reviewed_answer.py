@@ -14,13 +14,6 @@ class SucceededTopicReviewedAnswer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SucceededTopicReviewedAnswer) -> dict:
-    out: dict = {}
-    if "answer_id" in value:
-        out["AnswerId"] = value["answer_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SucceededTopicReviewedAnswer:
     out: SucceededTopicReviewedAnswer = {}  # type: ignore[typeddict-item]
     if data.get("AnswerId") is not None:

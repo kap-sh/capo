@@ -17,21 +17,6 @@ class DescribeSubnetGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSubnetGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "subnet_groups" in value:
-        import capo_memorydb.types.subnet_group_list
-
-        out["SubnetGroups"] = (
-            capo_memorydb.types.subnet_group_list.serialize_aws_json_1_1(
-                value["subnet_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSubnetGroupsResponse:
     out: DescribeSubnetGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSubnetGroupsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSubnetGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "subnet_groups" in value:
-        import capo_memorydb.types.subnet_group_list
-
-        out["SubnetGroups"] = capo_memorydb.types.subnet_group_list.serialize_cbor(
-            value["subnet_groups"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeSubnetGroupsResponse:
     out: DescribeSubnetGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

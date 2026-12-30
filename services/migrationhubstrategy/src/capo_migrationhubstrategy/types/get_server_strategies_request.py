@@ -17,12 +17,3 @@ class GetServerStrategiesRequest(TypedDict, closed=True):
 def serialize_json(value: GetServerStrategiesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetServerStrategiesRequest:
-    out: GetServerStrategiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serverId") is not None:
-        out["server_id"] = data["serverId"]
-    else:
-        out["server_id"] = ""
-    return out

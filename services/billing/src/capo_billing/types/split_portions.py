@@ -16,14 +16,3 @@ def serialize_aws_json_1_0(value: SplitPortions) -> list:
     for item in value:
         out.append(capo_billing.types.split_portion.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> SplitPortions:
-    import capo_billing.types.split_portion
-
-    out: SplitPortions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_billing.types.split_portion.deserialize_aws_json_1_0(item))
-    return out

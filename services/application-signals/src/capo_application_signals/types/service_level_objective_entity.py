@@ -18,12 +18,3 @@ def serialize_json(value: ServiceLevelObjectiveEntity) -> dict:
     if "slo_arn" in value:
         out["SloArn"] = value["slo_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ServiceLevelObjectiveEntity:
-    out: ServiceLevelObjectiveEntity = {}  # type: ignore[typeddict-item]
-    if data.get("SloName") is not None:
-        out["slo_name"] = data["SloName"]
-    if data.get("SloArn") is not None:
-        out["slo_arn"] = data["SloArn"]
-    return out

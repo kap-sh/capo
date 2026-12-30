@@ -11,19 +11,6 @@ AdminAccountSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminAccountSummaryList) -> list:
-    import capo_network_security_manager.types.admin_account_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_network_security_manager.types.admin_account_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AdminAccountSummaryList:
     import capo_network_security_manager.types.admin_account_summary
 

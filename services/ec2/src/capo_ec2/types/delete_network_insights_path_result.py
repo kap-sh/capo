@@ -18,19 +18,6 @@ class DeleteNetworkInsightsPathResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteNetworkInsightsPathResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_insights_path_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NetworkInsightsPathId",
-                str(value["network_insights_path_id"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteNetworkInsightsPathResult:
     out: DeleteNetworkInsightsPathResult = {}  # type: ignore[typeddict-item]
     child_network_insights_path_id = el.find("networkInsightsPathId")

@@ -9,9 +9,5 @@ PackageGroupAllowedRepositoryUpdateType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupAllowedRepositoryUpdateType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PackageGroupAllowedRepositoryUpdateType:
     return cast(PackageGroupAllowedRepositoryUpdateType, data)

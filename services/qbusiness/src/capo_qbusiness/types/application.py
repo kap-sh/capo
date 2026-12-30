@@ -33,47 +33,6 @@ class Application(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Application) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "status" in value:
-        import capo_qbusiness.types.application_status
-
-        out["status"] = capo_qbusiness.types.application_status.serialize_json(
-            value["status"]
-        )
-    if "identity_type" in value:
-        import capo_qbusiness.types.identity_type
-
-        out["identityType"] = capo_qbusiness.types.identity_type.serialize_json(
-            value["identity_type"]
-        )
-    if "quick_sight_configuration" in value:
-        import capo_qbusiness.types.quick_sight_configuration
-
-        out["quickSightConfiguration"] = (
-            capo_qbusiness.types.quick_sight_configuration.serialize_json(
-                value["quick_sight_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

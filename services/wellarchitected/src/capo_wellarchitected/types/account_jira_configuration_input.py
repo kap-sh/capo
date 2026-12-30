@@ -60,34 +60,3 @@ def serialize_json(value: AccountJiraConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AccountJiraConfigurationInput:
-    out: AccountJiraConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("IssueManagementStatus") is not None:
-        import capo_wellarchitected.types.account_jira_issue_management_status
-
-        out["issue_management_status"] = (
-            capo_wellarchitected.types.account_jira_issue_management_status.deserialize_json(
-                data["IssueManagementStatus"]
-            )
-        )
-    if data.get("IssueManagementType") is not None:
-        import capo_wellarchitected.types.issue_management_type
-
-        out["issue_management_type"] = (
-            capo_wellarchitected.types.issue_management_type.deserialize_json(
-                data["IssueManagementType"]
-            )
-        )
-    if data.get("JiraProjectKey") is not None:
-        out["jira_project_key"] = data["JiraProjectKey"]
-    if data.get("IntegrationStatus") is not None:
-        import capo_wellarchitected.types.integration_status_input
-
-        out["integration_status"] = (
-            capo_wellarchitected.types.integration_status_input.deserialize_json(
-                data["IntegrationStatus"]
-            )
-        )
-    return out

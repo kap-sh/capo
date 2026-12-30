@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_catalog.errors import DeserializationError, SerializationError
+from capo_marketplace_catalog.errors import DeserializationError
 from capo_marketplace_catalog.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -46,55 +46,6 @@ ContentAlternatives: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentAlternatives) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ContentAlternatives: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Text" in value:
-        import capo_marketplace_catalog.types.text_alternative_list
-
-        return {
-            "Text": capo_marketplace_catalog.types.text_alternative_list.serialize_json(
-                value["Text"]
-            )
-        }
-    elif "TextList" in value:
-        import capo_marketplace_catalog.types.text_list_alternative_list
-
-        return {
-            "TextList": capo_marketplace_catalog.types.text_list_alternative_list.serialize_json(
-                value["TextList"]
-            )
-        }
-    elif "AdditionalResources" in value:
-        import capo_marketplace_catalog.types.additional_resources_alternative_list
-
-        return {
-            "AdditionalResources": capo_marketplace_catalog.types.additional_resources_alternative_list.serialize_json(
-                value["AdditionalResources"]
-            )
-        }
-    elif "UseCases" in value:
-        import capo_marketplace_catalog.types.use_cases_alternative_list
-
-        return {
-            "UseCases": capo_marketplace_catalog.types.use_cases_alternative_list.serialize_json(
-                value["UseCases"]
-            )
-        }
-    elif "CaseStudies" in value:
-        import capo_marketplace_catalog.types.case_studies_alternative_list
-
-        return {
-            "CaseStudies": capo_marketplace_catalog.types.case_studies_alternative_list.serialize_json(
-                value["CaseStudies"]
-            )
-        }
-    else:
-        raise SerializationError("ContentAlternatives: no variant present")
-
-
 def deserialize_json(data: dict) -> ContentAlternatives:
     if data.get("Text") is not None:
         import capo_marketplace_catalog.types.text_alternative_list

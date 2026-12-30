@@ -16,14 +16,6 @@ class DescribeWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeWorkspaceResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.workspace
-
-    out["Workspace"] = capo_connect.types.workspace.serialize_json(value["workspace"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeWorkspaceResponse:
     out: DescribeWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Workspace") is not None:

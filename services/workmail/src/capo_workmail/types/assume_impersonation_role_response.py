@@ -17,15 +17,6 @@ class AssumeImpersonationRoleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssumeImpersonationRoleResponse) -> dict:
-    out: dict = {}
-    if "token" in value:
-        out["Token"] = value["token"]
-    if "expires_in" in value:
-        out["ExpiresIn"] = value["expires_in"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssumeImpersonationRoleResponse:
     out: AssumeImpersonationRoleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Token") is not None:

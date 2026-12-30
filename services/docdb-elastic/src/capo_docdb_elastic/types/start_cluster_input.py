@@ -12,12 +12,3 @@ class StartClusterInput(TypedDict, closed=True):
 def serialize_json(value: StartClusterInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StartClusterInput:
-    out: StartClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("clusterArn") is not None:
-        out["cluster_arn"] = data["clusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    return out

@@ -20,15 +20,6 @@ class Step(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Step) -> dict:
-    out: dict = {}
-    out["componentId"] = value["component_id"]
-    out["componentType"] = value["component_type"]
-    if "component_arn" in value:
-        out["componentArn"] = value["component_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("componentId") is not None:

@@ -28,25 +28,6 @@ class BatchGetRecordResultDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetRecordResultDetail) -> dict:
-    out: dict = {}
-    if "feature_group_name" in value:
-        out["FeatureGroupName"] = value["feature_group_name"]
-    if "record_identifier_value_as_string" in value:
-        out["RecordIdentifierValueAsString"] = value[
-            "record_identifier_value_as_string"
-        ]
-    if "record" in value:
-        import capo_sagemaker_featurestore_runtime.types.record
-
-        out["Record"] = capo_sagemaker_featurestore_runtime.types.record.serialize_json(
-            value["record"]
-        )
-    if "expires_at" in value:
-        out["ExpiresAt"] = value["expires_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetRecordResultDetail:
     out: BatchGetRecordResultDetail = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupName") is not None:

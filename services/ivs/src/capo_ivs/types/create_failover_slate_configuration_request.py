@@ -49,20 +49,3 @@ def serialize_json(value: CreateFailoverSlateConfigurationRequest) -> dict:
 
         out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateFailoverSlateConfigurationRequest:
-    out: CreateFailoverSlateConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("activationThresholdSeconds") is not None:
-        out["activation_threshold_seconds"] = data["activationThresholdSeconds"]
-    if data.get("minSlateDisplaySeconds") is not None:
-        out["min_slate_display_seconds"] = data["minSlateDisplaySeconds"]
-    if data.get("maxSlateDisplaySeconds") is not None:
-        out["max_slate_display_seconds"] = data["maxSlateDisplaySeconds"]
-    if data.get("tags") is not None:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
-    return out

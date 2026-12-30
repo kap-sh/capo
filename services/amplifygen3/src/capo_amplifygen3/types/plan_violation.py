@@ -29,36 +29,6 @@ class PlanViolation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanViolation) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.violation_code
-
-    out["Code"] = capo_amplifygen3.types.violation_code.serialize_json(value["code"])
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "region_limits" in value:
-        import capo_amplifygen3.types.region_limit_list
-
-        out["RegionLimits"] = capo_amplifygen3.types.region_limit_list.serialize_json(
-            value["region_limits"]
-        )
-    if "app_limits" in value:
-        import capo_amplifygen3.types.app_limit_list
-
-        out["AppLimits"] = capo_amplifygen3.types.app_limit_list.serialize_json(
-            value["app_limits"]
-        )
-    if "resources" in value:
-        import capo_amplifygen3.types.violation_resource_list
-
-        out["Resources"] = (
-            capo_amplifygen3.types.violation_resource_list.serialize_json(
-                value["resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PlanViolation:
     out: PlanViolation = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

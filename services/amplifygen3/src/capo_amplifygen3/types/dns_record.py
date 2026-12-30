@@ -21,21 +21,6 @@ class DnsRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsRecord) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.dns_record_type
-
-    out["Type"] = capo_amplifygen3.types.dns_record_type.serialize_json(value["type"])
-    out["Name"] = value["name"]
-    out["Value"] = value["value"]
-    import capo_amplifygen3.types.dns_record_purpose
-
-    out["Purpose"] = capo_amplifygen3.types.dns_record_purpose.serialize_json(
-        value["purpose"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DnsRecord:
     out: DnsRecord = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

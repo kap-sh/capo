@@ -17,20 +17,6 @@ class ListComputationModelDataBindingUsagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComputationModelDataBindingUsagesResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.computation_model_data_binding_usage_summaries
-
-    out["dataBindingUsageSummaries"] = (
-        capo_iotsitewise.types.computation_model_data_binding_usage_summaries.serialize_json(
-            value["data_binding_usage_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListComputationModelDataBindingUsagesResponse:
     out: ListComputationModelDataBindingUsagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataBindingUsageSummaries") is not None:

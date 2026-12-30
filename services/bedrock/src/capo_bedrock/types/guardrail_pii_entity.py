@@ -29,43 +29,6 @@ class GuardrailPiiEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailPiiEntity) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.guardrail_pii_entity_type
-
-    out["type"] = capo_bedrock.types.guardrail_pii_entity_type.serialize_json(
-        value["type"]
-    )
-    import capo_bedrock.types.guardrail_sensitive_information_action
-
-    out["action"] = (
-        capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
-            value["action"]
-        )
-    )
-    if "input_action" in value:
-        import capo_bedrock.types.guardrail_sensitive_information_action
-
-        out["inputAction"] = (
-            capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
-                value["input_action"]
-            )
-        )
-    if "output_action" in value:
-        import capo_bedrock.types.guardrail_sensitive_information_action
-
-        out["outputAction"] = (
-            capo_bedrock.types.guardrail_sensitive_information_action.serialize_json(
-                value["output_action"]
-            )
-        )
-    if "input_enabled" in value:
-        out["inputEnabled"] = value["input_enabled"]
-    if "output_enabled" in value:
-        out["outputEnabled"] = value["output_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailPiiEntity:
     out: GuardrailPiiEntity = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

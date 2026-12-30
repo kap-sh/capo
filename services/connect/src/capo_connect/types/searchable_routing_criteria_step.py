@@ -27,16 +27,3 @@ def serialize_json(value: SearchableRoutingCriteriaStep) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchableRoutingCriteriaStep:
-    out: SearchableRoutingCriteriaStep = {}  # type: ignore[typeddict-item]
-    if data.get("AgentCriteria") is not None:
-        import capo_connect.types.searchable_agent_criteria_step
-
-        out["agent_criteria"] = (
-            capo_connect.types.searchable_agent_criteria_step.deserialize_json(
-                data["AgentCriteria"]
-            )
-        )
-    return out

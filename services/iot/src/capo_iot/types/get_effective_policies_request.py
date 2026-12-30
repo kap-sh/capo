@@ -29,14 +29,3 @@ def serialize_json(value: GetEffectivePoliciesRequest) -> dict:
     if "cognito_identity_pool_id" in value:
         out["cognitoIdentityPoolId"] = value["cognito_identity_pool_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetEffectivePoliciesRequest:
-    out: GetEffectivePoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("principal") is not None:
-        out["principal"] = data["principal"]
-    if data.get("cognitoIdentityPoolId") is not None:
-        out["cognito_identity_pool_id"] = data["cognitoIdentityPoolId"]
-    if data.get("thingName") is not None:
-        out["thing_name"] = data["thingName"]
-    return out

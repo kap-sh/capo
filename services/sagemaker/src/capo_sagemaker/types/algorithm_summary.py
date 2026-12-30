@@ -30,31 +30,6 @@ class AlgorithmSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlgorithmSummary) -> dict:
-    out: dict = {}
-    if "algorithm_name" in value:
-        out["AlgorithmName"] = value["algorithm_name"]
-    if "algorithm_arn" in value:
-        out["AlgorithmArn"] = value["algorithm_arn"]
-    if "algorithm_description" in value:
-        out["AlgorithmDescription"] = value["algorithm_description"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "algorithm_status" in value:
-        import capo_sagemaker.types.algorithm_status
-
-        out["AlgorithmStatus"] = (
-            capo_sagemaker.types.algorithm_status.serialize_aws_json_1_1(
-                value["algorithm_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AlgorithmSummary:
     out: AlgorithmSummary = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmName") is not None:

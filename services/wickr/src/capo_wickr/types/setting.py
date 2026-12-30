@@ -18,14 +18,6 @@ class Setting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Setting) -> dict:
-    out: dict = {}
-    out["optionName"] = value["option_name"]
-    out["value"] = value["value"]
-    out["type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> Setting:
     out: Setting = {}  # type: ignore[typeddict-item]
     if data.get("optionName") is not None:

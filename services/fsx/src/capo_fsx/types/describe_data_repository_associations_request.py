@@ -42,26 +42,3 @@ def serialize_aws_json_1_1(value: DescribeDataRepositoryAssociationsRequest) -> 
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDataRepositoryAssociationsRequest:
-    out: DescribeDataRepositoryAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssociationIds") is not None:
-        import capo_fsx.types.data_repository_association_ids
-
-        out["association_ids"] = (
-            capo_fsx.types.data_repository_association_ids.deserialize_aws_json_1_1(
-                data["AssociationIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_fsx.types.filters
-
-        out["filters"] = capo_fsx.types.filters.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

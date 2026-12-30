@@ -19,15 +19,6 @@ class ObjectIdentifierAndLinkNameTuple(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectIdentifierAndLinkNameTuple) -> dict:
-    out: dict = {}
-    if "object_identifier" in value:
-        out["ObjectIdentifier"] = value["object_identifier"]
-    if "link_name" in value:
-        out["LinkName"] = value["link_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ObjectIdentifierAndLinkNameTuple:
     out: ObjectIdentifierAndLinkNameTuple = {}  # type: ignore[typeddict-item]
     if data.get("ObjectIdentifier") is not None:

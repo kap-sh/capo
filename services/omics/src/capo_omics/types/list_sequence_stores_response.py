@@ -19,18 +19,6 @@ class ListSequenceStoresResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSequenceStoresResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_omics.types.sequence_store_detail_list
-
-    out["sequenceStores"] = capo_omics.types.sequence_store_detail_list.serialize_json(
-        value["sequence_stores"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSequenceStoresResponse:
     out: ListSequenceStoresResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

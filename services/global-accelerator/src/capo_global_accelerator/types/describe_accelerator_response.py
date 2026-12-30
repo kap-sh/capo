@@ -14,19 +14,6 @@ class DescribeAcceleratorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAcceleratorResponse) -> dict:
-    out: dict = {}
-    if "accelerator" in value:
-        import capo_global_accelerator.types.accelerator
-
-        out["Accelerator"] = (
-            capo_global_accelerator.types.accelerator.serialize_aws_json_1_1(
-                value["accelerator"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAcceleratorResponse:
     out: DescribeAcceleratorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Accelerator") is not None:

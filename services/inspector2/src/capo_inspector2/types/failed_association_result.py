@@ -30,29 +30,6 @@ class FailedAssociationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedAssociationResult) -> dict:
-    out: dict = {}
-    if "scan_configuration_arn" in value:
-        out["scanConfigurationArn"] = value["scan_configuration_arn"]
-    if "resource" in value:
-        import capo_inspector2.types.code_security_resource
-
-        out["resource"] = capo_inspector2.types.code_security_resource.serialize_json(
-            value["resource"]
-        )
-    if "status_code" in value:
-        import capo_inspector2.types.association_result_status_code
-
-        out["statusCode"] = (
-            capo_inspector2.types.association_result_status_code.serialize_json(
-                value["status_code"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedAssociationResult:
     out: FailedAssociationResult = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:

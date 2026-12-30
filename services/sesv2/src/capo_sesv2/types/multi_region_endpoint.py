@@ -28,35 +28,6 @@ class MultiRegionEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiRegionEndpoint) -> dict:
-    out: dict = {}
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "status" in value:
-        import capo_sesv2.types.status
-
-        out["Status"] = capo_sesv2.types.status.serialize_json(value["status"])
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "regions" in value:
-        import capo_sesv2.types.regions
-
-        out["Regions"] = capo_sesv2.types.regions.serialize_json(value["regions"])
-    if "created_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CreatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "last_updated_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastUpdatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_updated_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MultiRegionEndpoint:
     out: MultiRegionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:

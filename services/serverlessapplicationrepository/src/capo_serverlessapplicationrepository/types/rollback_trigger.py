@@ -23,12 +23,3 @@ def serialize_json(value: RollbackTrigger) -> dict:
     if "type" in value:
         out["type"] = value["type"]
     return out
-
-
-def deserialize_json(data: dict) -> RollbackTrigger:
-    out: RollbackTrigger = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    return out

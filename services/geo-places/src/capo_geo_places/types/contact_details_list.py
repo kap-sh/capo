@@ -11,15 +11,6 @@ ContactDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactDetailsList) -> list:
-    import capo_geo_places.types.contact_details
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_places.types.contact_details.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ContactDetailsList:
     import capo_geo_places.types.contact_details
 

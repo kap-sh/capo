@@ -34,36 +34,6 @@ class StartQualificationsAssociationTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartQualificationsAssociationTaskResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    out["TaskId"] = value["task_id"]
-    import capo_partnercentral_account.types.qualifications_association_task_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.qualifications_association_task_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_partnercentral_account.types.qualifications_association_partner
-
-    out["PrimaryPartner"] = (
-        capo_partnercentral_account.types.qualifications_association_partner.serialize_aws_json_1_0(
-            value["primary_partner"]
-        )
-    )
-    import capo_partnercentral_account.types.date_time
-
-    out["StartedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["started_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartQualificationsAssociationTaskResponse:
     out: StartQualificationsAssociationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

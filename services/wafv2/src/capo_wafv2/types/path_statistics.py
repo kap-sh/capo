@@ -26,34 +26,6 @@ class PathStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PathStatistics) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_wafv2.types.filter_source
-
-        out["Source"] = capo_wafv2.types.filter_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    out["Path"] = value["path"]
-    out["RequestCount"] = value.get("request_count", 0)
-    out["Percentage"] = (
-        "NaN"
-        if value.get("percentage", 0) != value.get("percentage", 0)
-        else "Infinity"
-        if value.get("percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("percentage", 0) == float("-inf")
-        else value.get("percentage", 0)
-    )
-    if "top_bots" in value:
-        import capo_wafv2.types.bot_statistics_list
-
-        out["TopBots"] = capo_wafv2.types.bot_statistics_list.serialize_aws_json_1_1(
-            value["top_bots"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PathStatistics:
     out: PathStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:

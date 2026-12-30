@@ -14,12 +14,6 @@ class UpdateEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentResponse) -> dict:
-    out: dict = {}
-    out["environmentId"] = value["environment_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateEnvironmentResponse:
     out: UpdateEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

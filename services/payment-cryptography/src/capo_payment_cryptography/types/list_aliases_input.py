@@ -29,14 +29,3 @@ def serialize_aws_json_1_0(value: ListAliasesInput) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListAliasesInput:
-    out: ListAliasesInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyArn") is not None:
-        out["key_arn"] = data["KeyArn"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

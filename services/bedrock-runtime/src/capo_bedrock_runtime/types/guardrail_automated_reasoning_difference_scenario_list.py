@@ -11,19 +11,6 @@ GuardrailAutomatedReasoningDifferenceScenarioList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningDifferenceScenarioList) -> list:
-    import capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailAutomatedReasoningDifferenceScenarioList:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_scenario
 

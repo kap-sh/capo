@@ -27,31 +27,6 @@ class DescribePortfolioShareStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePortfolioShareStatusOutput) -> dict:
-    out: dict = {}
-    if "portfolio_share_token" in value:
-        out["PortfolioShareToken"] = value["portfolio_share_token"]
-    if "portfolio_id" in value:
-        out["PortfolioId"] = value["portfolio_id"]
-    if "organization_node_value" in value:
-        out["OrganizationNodeValue"] = value["organization_node_value"]
-    if "status" in value:
-        import capo_service_catalog.types.share_status
-
-        out["Status"] = capo_service_catalog.types.share_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "share_details" in value:
-        import capo_service_catalog.types.share_details
-
-        out["ShareDetails"] = (
-            capo_service_catalog.types.share_details.serialize_aws_json_1_1(
-                value["share_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioShareStatusOutput:
     out: DescribePortfolioShareStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioShareToken") is not None:
@@ -80,29 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioShareStatusOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribePortfolioShareStatusOutput) -> dict:
-    out: dict = {}
-    if "portfolio_share_token" in value:
-        out["PortfolioShareToken"] = value["portfolio_share_token"]
-    if "portfolio_id" in value:
-        out["PortfolioId"] = value["portfolio_id"]
-    if "organization_node_value" in value:
-        out["OrganizationNodeValue"] = value["organization_node_value"]
-    if "status" in value:
-        import capo_service_catalog.types.share_status
-
-        out["Status"] = capo_service_catalog.types.share_status.serialize_cbor(
-            value["status"]
-        )
-    if "share_details" in value:
-        import capo_service_catalog.types.share_details
-
-        out["ShareDetails"] = capo_service_catalog.types.share_details.serialize_cbor(
-            value["share_details"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribePortfolioShareStatusOutput:
     out: DescribePortfolioShareStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioShareToken") is not None:

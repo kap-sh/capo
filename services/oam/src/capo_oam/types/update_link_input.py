@@ -42,28 +42,3 @@ def serialize_json(value: UpdateLinkInput) -> dict:
     if "include_tags" in value:
         out["IncludeTags"] = value["include_tags"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLinkInput:
-    out: UpdateLinkInput = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ResourceTypes") is not None:
-        import capo_oam.types.resource_types_input
-
-        out["resource_types"] = capo_oam.types.resource_types_input.deserialize_json(
-            data["ResourceTypes"]
-        )
-    else:
-        out["resource_types"] = []
-    if data.get("LinkConfiguration") is not None:
-        import capo_oam.types.link_configuration
-
-        out["link_configuration"] = capo_oam.types.link_configuration.deserialize_json(
-            data["LinkConfiguration"]
-        )
-    if data.get("IncludeTags") is not None:
-        out["include_tags"] = data["IncludeTags"]
-    return out

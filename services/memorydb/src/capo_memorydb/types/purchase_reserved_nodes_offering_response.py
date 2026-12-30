@@ -14,17 +14,6 @@ class PurchaseReservedNodesOfferingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PurchaseReservedNodesOfferingResponse) -> dict:
-    out: dict = {}
-    if "reserved_node" in value:
-        import capo_memorydb.types.reserved_node
-
-        out["ReservedNode"] = capo_memorydb.types.reserved_node.serialize_aws_json_1_1(
-            value["reserved_node"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PurchaseReservedNodesOfferingResponse:
     out: PurchaseReservedNodesOfferingResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReservedNode") is not None:
@@ -39,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> PurchaseReservedNodesOfferingRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PurchaseReservedNodesOfferingResponse) -> dict:
-    out: dict = {}
-    if "reserved_node" in value:
-        import capo_memorydb.types.reserved_node
-
-        out["ReservedNode"] = capo_memorydb.types.reserved_node.serialize_cbor(
-            value["reserved_node"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PurchaseReservedNodesOfferingResponse:
     out: PurchaseReservedNodesOfferingResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReservedNode") is not None:

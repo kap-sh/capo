@@ -18,13 +18,6 @@ class FailedOrganizationalUnit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedOrganizationalUnit) -> dict:
-    out: dict = {}
-    out["organizationalUnitId"] = value["organizational_unit_id"]
-    out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedOrganizationalUnit:
     out: FailedOrganizationalUnit = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnitId") is not None:

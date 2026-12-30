@@ -32,43 +32,6 @@ class ManagedInstancesProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedInstancesProvider) -> dict:
-    out: dict = {}
-    if "infrastructure_role_arn" in value:
-        out["infrastructureRoleArn"] = value["infrastructure_role_arn"]
-    if "instance_launch_template" in value:
-        import capo_ecs.types.instance_launch_template
-
-        out["instanceLaunchTemplate"] = (
-            capo_ecs.types.instance_launch_template.serialize_aws_json_1_1(
-                value["instance_launch_template"]
-            )
-        )
-    if "propagate_tags" in value:
-        import capo_ecs.types.propagate_mi_tags
-
-        out["propagateTags"] = capo_ecs.types.propagate_mi_tags.serialize_aws_json_1_1(
-            value["propagate_tags"]
-        )
-    if "infrastructure_optimization" in value:
-        import capo_ecs.types.infrastructure_optimization
-
-        out["infrastructureOptimization"] = (
-            capo_ecs.types.infrastructure_optimization.serialize_aws_json_1_1(
-                value["infrastructure_optimization"]
-            )
-        )
-    if "auto_repair_configuration" in value:
-        import capo_ecs.types.auto_repair_configuration
-
-        out["autoRepairConfiguration"] = (
-            capo_ecs.types.auto_repair_configuration.serialize_aws_json_1_1(
-                value["auto_repair_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesProvider:
     out: ManagedInstancesProvider = {}  # type: ignore[typeddict-item]
     if data.get("infrastructureRoleArn") is not None:

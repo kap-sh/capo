@@ -36,35 +36,6 @@ class S3TableIntegrationSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3TableIntegrationSource) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "data_source" in value:
-        import capo_cloudwatch_logs.types.data_source
-
-        out["dataSource"] = (
-            capo_cloudwatch_logs.types.data_source.serialize_aws_json_1_1(
-                value["data_source"]
-            )
-        )
-    if "status" in value:
-        import capo_cloudwatch_logs.types.s3_table_integration_source_status
-
-        out["status"] = (
-            capo_cloudwatch_logs.types.s3_table_integration_source_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "created_time_stamp" in value:
-        out["createdTimeStamp"] = value["created_time_stamp"]
-    if "parent_source_identifier" in value:
-        out["parentSourceIdentifier"] = value["parent_source_identifier"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3TableIntegrationSource:
     out: S3TableIntegrationSource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

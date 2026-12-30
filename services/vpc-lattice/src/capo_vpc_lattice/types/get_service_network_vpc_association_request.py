@@ -17,14 +17,3 @@ class GetServiceNetworkVpcAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: GetServiceNetworkVpcAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetServiceNetworkVpcAssociationRequest:
-    out: GetServiceNetworkVpcAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceNetworkVpcAssociationIdentifier") is not None:
-        out["service_network_vpc_association_identifier"] = data[
-            "serviceNetworkVpcAssociationIdentifier"
-        ]
-    else:
-        out["service_network_vpc_association_identifier"] = ""
-    return out

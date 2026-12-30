@@ -11,15 +11,6 @@ VariantImportItemDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VariantImportItemDetails) -> list:
-    import capo_omics.types.variant_import_item_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_omics.types.variant_import_item_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> VariantImportItemDetails:
     import capo_omics.types.variant_import_item_detail
 

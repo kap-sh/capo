@@ -37,28 +37,6 @@ class ParameterDeclaration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ParameterDeclaration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "parameter_key" in value:
-        pairs.append((f"{key_prefix}ParameterKey", str(value["parameter_key"])))
-    if "default_value" in value:
-        pairs.append((f"{key_prefix}DefaultValue", str(value["default_value"])))
-    if "parameter_type" in value:
-        pairs.append((f"{key_prefix}ParameterType", str(value["parameter_type"])))
-    if "no_echo" in value:
-        pairs.append((f"{key_prefix}NoEcho", "true" if value["no_echo"] else "false"))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "parameter_constraints" in value:
-        import capo_cloudformation.types.parameter_constraints
-
-        capo_cloudformation.types.parameter_constraints.serialize_query(
-            value["parameter_constraints"], pairs, f"{key_prefix}ParameterConstraints"
-        )
-
-
 def deserialize_query(el: Element) -> ParameterDeclaration:
     out: ParameterDeclaration = {}  # type: ignore[typeddict-item]
     child_parameter_key = el.find("ParameterKey")

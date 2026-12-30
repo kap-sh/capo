@@ -49,56 +49,6 @@ class PhysicalResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhysicalResource) -> dict:
-    out: dict = {}
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    import capo_resiliencehub.types.logical_resource_id
-
-    out["logicalResourceId"] = (
-        capo_resiliencehub.types.logical_resource_id.serialize_json(
-            value["logical_resource_id"]
-        )
-    )
-    import capo_resiliencehub.types.physical_resource_id
-
-    out["physicalResourceId"] = (
-        capo_resiliencehub.types.physical_resource_id.serialize_json(
-            value["physical_resource_id"]
-        )
-    )
-    out["resourceType"] = value["resource_type"]
-    if "app_components" in value:
-        import capo_resiliencehub.types.app_component_list
-
-        out["appComponents"] = (
-            capo_resiliencehub.types.app_component_list.serialize_json(
-                value["app_components"]
-            )
-        )
-    if "additional_info" in value:
-        import capo_resiliencehub.types.additional_info_map
-
-        out["additionalInfo"] = (
-            capo_resiliencehub.types.additional_info_map.serialize_json(
-                value["additional_info"]
-            )
-        )
-    if "excluded" in value:
-        out["excluded"] = value["excluded"]
-    if "source_type" in value:
-        import capo_resiliencehub.types.resource_source_type
-
-        out["sourceType"] = (
-            capo_resiliencehub.types.resource_source_type.serialize_json(
-                value["source_type"]
-            )
-        )
-    if "parent_resource_name" in value:
-        out["parentResourceName"] = value["parent_resource_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> PhysicalResource:
     out: PhysicalResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:

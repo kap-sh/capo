@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#SpaceQuickSightSearchFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SpaceQuickSightSearchFilterName: TypeAlias = Literal[
     "SPACE_ID",
@@ -17,7 +17,3 @@ SpaceQuickSightSearchFilterName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SpaceQuickSightSearchFilterName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SpaceQuickSightSearchFilterName:
-    return cast(SpaceQuickSightSearchFilterName, data)

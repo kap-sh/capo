@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.hook_category
     import capo_cloudformation.types.hook_result_id
@@ -61,42 +59,3 @@ def serialize_query(
         capo_cloudformation.types.hook_category.serialize_query(
             value["hook_category"], pairs, f"{key_prefix}HookCategory"
         )
-
-
-def deserialize_query(el: Element) -> ListHookResultsInput:
-    out: ListHookResultsInput = {}  # type: ignore[typeddict-item]
-    child_target_type = el.find("TargetType")
-    if child_target_type is not None:
-        import capo_cloudformation.types.list_hook_results_target_type
-
-        out["target_type"] = (
-            capo_cloudformation.types.list_hook_results_target_type.deserialize_query(
-                child_target_type
-            )
-        )
-    child_target_id = el.find("TargetId")
-    if child_target_id is not None:
-        out["target_id"] = str(child_target_id.text or "")
-    child_type_arn = el.find("TypeArn")
-    if child_type_arn is not None:
-        out["type_arn"] = str(child_type_arn.text or "")
-    child_status = el.find("Status")
-    if child_status is not None:
-        import capo_cloudformation.types.hook_status
-
-        out["status"] = capo_cloudformation.types.hook_status.deserialize_query(
-            child_status
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_hook_category = el.find("HookCategory")
-    if child_hook_category is not None:
-        import capo_cloudformation.types.hook_category
-
-        out["hook_category"] = (
-            capo_cloudformation.types.hook_category.deserialize_query(
-                child_hook_category
-            )
-        )
-    return out

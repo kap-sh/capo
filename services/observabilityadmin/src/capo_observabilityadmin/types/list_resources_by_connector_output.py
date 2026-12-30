@@ -21,20 +21,6 @@ class ListResourcesByConnectorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcesByConnectorOutput) -> dict:
-    out: dict = {}
-    import capo_observabilityadmin.types.connector_query_results
-
-    out["Results"] = (
-        capo_observabilityadmin.types.connector_query_results.serialize_json(
-            value["results"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourcesByConnectorOutput:
     out: ListResourcesByConnectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

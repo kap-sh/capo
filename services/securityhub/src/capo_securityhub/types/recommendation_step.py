@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securityhub.errors import DeserializationError, SerializationError
+from capo_securityhub.errors import DeserializationError
 from capo_securityhub.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ RecommendationStep: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationStep) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"RecommendationStep: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "UnusedPermissions" in value:
-        import capo_securityhub.types.unused_permissions_recommendation_step
-
-        return {
-            "UnusedPermissions": capo_securityhub.types.unused_permissions_recommendation_step.serialize_json(
-                value["UnusedPermissions"]
-            )
-        }
-    else:
-        raise SerializationError("RecommendationStep: no variant present")
-
-
 def deserialize_json(data: dict) -> RecommendationStep:
     if data.get("UnusedPermissions") is not None:
         import capo_securityhub.types.unused_permissions_recommendation_step

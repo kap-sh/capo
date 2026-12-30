@@ -37,26 +37,3 @@ def serialize_json(value: ToolSpecification) -> dict:
     if "strict" in value:
         out["strict"] = value["strict"]
     return out
-
-
-def deserialize_json(data: dict) -> ToolSpecification:
-    out: ToolSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("inputSchema") is not None:
-        import capo_bedrock_runtime.types.tool_input_schema
-
-        out["input_schema"] = (
-            capo_bedrock_runtime.types.tool_input_schema.deserialize_json(
-                data["inputSchema"]
-            )
-        )
-    else:
-        out["input_schema"] = {"$unknown": {"name": ""}}
-    if data.get("strict") is not None:
-        out["strict"] = data["strict"]
-    return out

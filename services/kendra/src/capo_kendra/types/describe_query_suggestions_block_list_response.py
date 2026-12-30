@@ -52,53 +52,6 @@ class DescribeQuerySuggestionsBlockListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeQuerySuggestionsBlockListResponse) -> dict:
-    out: dict = {}
-    if "index_id" in value:
-        out["IndexId"] = value["index_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_kendra.types.query_suggestions_block_list_status
-
-        out["Status"] = (
-            capo_kendra.types.query_suggestions_block_list_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "created_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["CreatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["UpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "source_s3_path" in value:
-        import capo_kendra.types.s3_path
-
-        out["SourceS3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
-            value["source_s3_path"]
-        )
-    if "item_count" in value:
-        out["ItemCount"] = value["item_count"]
-    if "file_size_bytes" in value:
-        out["FileSizeBytes"] = value["file_size_bytes"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeQuerySuggestionsBlockListResponse:
     out: DescribeQuerySuggestionsBlockListResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexId") is not None:

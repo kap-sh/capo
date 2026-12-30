@@ -19,15 +19,6 @@ class CreateRoutingProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRoutingProfileResponse) -> dict:
-    out: dict = {}
-    if "routing_profile_arn" in value:
-        out["RoutingProfileArn"] = value["routing_profile_arn"]
-    if "routing_profile_id" in value:
-        out["RoutingProfileId"] = value["routing_profile_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRoutingProfileResponse:
     out: CreateRoutingProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoutingProfileArn") is not None:

@@ -39,44 +39,6 @@ class GetResponsePlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResponsePlanOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    import capo_ssm_incidents.types.incident_template
-
-    out["incidentTemplate"] = capo_ssm_incidents.types.incident_template.serialize_json(
-        value["incident_template"]
-    )
-    if "chat_channel" in value:
-        import capo_ssm_incidents.types.chat_channel
-
-        out["chatChannel"] = capo_ssm_incidents.types.chat_channel.serialize_json(
-            value["chat_channel"]
-        )
-    if "engagements" in value:
-        import capo_ssm_incidents.types.engagement_set
-
-        out["engagements"] = capo_ssm_incidents.types.engagement_set.serialize_json(
-            value["engagements"]
-        )
-    if "actions" in value:
-        import capo_ssm_incidents.types.actions_list
-
-        out["actions"] = capo_ssm_incidents.types.actions_list.serialize_json(
-            value["actions"]
-        )
-    if "integrations" in value:
-        import capo_ssm_incidents.types.integrations
-
-        out["integrations"] = capo_ssm_incidents.types.integrations.serialize_json(
-            value["integrations"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetResponsePlanOutput:
     out: GetResponsePlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -19,12 +19,3 @@ class DeleteTieringConfigurationInput(TypedDict, closed=True):
 def serialize_json(value: DeleteTieringConfigurationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTieringConfigurationInput:
-    out: DeleteTieringConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("TieringConfigurationName") is not None:
-        out["tiering_configuration_name"] = data["TieringConfigurationName"]
-    else:
-        out["tiering_configuration_name"] = ""
-    return out

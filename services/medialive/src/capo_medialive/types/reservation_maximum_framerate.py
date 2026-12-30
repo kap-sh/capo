@@ -10,9 +10,5 @@ ReservationMaximumFramerate: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservationMaximumFramerate) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReservationMaximumFramerate:
     return cast(ReservationMaximumFramerate, data)

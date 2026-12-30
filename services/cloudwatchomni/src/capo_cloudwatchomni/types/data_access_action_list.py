@@ -13,7 +13,3 @@ DataAccessActionList: TypeAlias = list[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DataAccessActionList) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> DataAccessActionList:
-    return [item for item in data if item is not None]

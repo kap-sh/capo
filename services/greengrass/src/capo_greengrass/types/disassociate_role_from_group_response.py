@@ -14,13 +14,6 @@ class DisassociateRoleFromGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateRoleFromGroupResponse) -> dict:
-    out: dict = {}
-    if "disassociated_at" in value:
-        out["DisassociatedAt"] = value["disassociated_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateRoleFromGroupResponse:
     out: DisassociateRoleFromGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("DisassociatedAt") is not None:

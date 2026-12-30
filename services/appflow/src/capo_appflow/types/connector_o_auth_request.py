@@ -31,17 +31,6 @@ def serialize_json(value: ConnectorOAuthRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorOAuthRequest:
-    out: ConnectorOAuthRequest = {}  # type: ignore[typeddict-item]
-    if data.get("authCode") is not None:
-        out["auth_code"] = data["authCode"]
-    if data.get("redirectUri") is not None:
-        out["redirect_uri"] = data["redirectUri"]
-    if data.get("codeVerifier") is not None:
-        out["code_verifier"] = data["codeVerifier"]
-    return out
-
-
 def redact_sensitive(value: ConnectorOAuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_verifier" in value:

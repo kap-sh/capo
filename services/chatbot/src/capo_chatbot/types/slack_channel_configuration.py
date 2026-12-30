@@ -65,44 +65,6 @@ class SlackChannelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackChannelConfiguration) -> dict:
-    out: dict = {}
-    out["SlackTeamName"] = value["slack_team_name"]
-    out["SlackTeamId"] = value["slack_team_id"]
-    out["SlackChannelId"] = value["slack_channel_id"]
-    out["SlackChannelName"] = value["slack_channel_name"]
-    out["ChatConfigurationArn"] = value["chat_configuration_arn"]
-    out["IamRoleArn"] = value["iam_role_arn"]
-    import capo_chatbot.types.sns_topic_arn_list
-
-    out["SnsTopicArns"] = capo_chatbot.types.sns_topic_arn_list.serialize_json(
-        value["sns_topic_arns"]
-    )
-    if "configuration_name" in value:
-        out["ConfigurationName"] = value["configuration_name"]
-    if "logging_level" in value:
-        out["LoggingLevel"] = value["logging_level"]
-    if "guardrail_policy_arns" in value:
-        import capo_chatbot.types.guardrail_policy_arn_list
-
-        out["GuardrailPolicyArns"] = (
-            capo_chatbot.types.guardrail_policy_arn_list.serialize_json(
-                value["guardrail_policy_arns"]
-            )
-        )
-    if "user_authorization_required" in value:
-        out["UserAuthorizationRequired"] = value["user_authorization_required"]
-    if "tags" in value:
-        import capo_chatbot.types.tags
-
-        out["Tags"] = capo_chatbot.types.tags.serialize_json(value["tags"])
-    if "state" in value:
-        out["State"] = value["state"]
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> SlackChannelConfiguration:
     out: SlackChannelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SlackTeamName") is not None:

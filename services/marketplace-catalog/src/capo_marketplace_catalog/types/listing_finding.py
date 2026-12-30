@@ -25,27 +25,6 @@ class ListingFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingFinding) -> dict:
-    out: dict = {}
-    out["Action"] = value["action"]
-    out["Description"] = value["description"]
-    import capo_marketplace_catalog.types.recommendation_severity
-
-    out["Severity"] = (
-        capo_marketplace_catalog.types.recommendation_severity.serialize_json(
-            value["severity"]
-        )
-    )
-    import capo_marketplace_catalog.types.listing_finding_status
-
-    out["Status"] = (
-        capo_marketplace_catalog.types.listing_finding_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListingFinding:
     out: ListingFinding = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:

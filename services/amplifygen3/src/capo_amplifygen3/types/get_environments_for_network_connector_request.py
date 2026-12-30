@@ -25,16 +25,3 @@ class GetEnvironmentsForNetworkConnectorRequest(TypedDict, closed=True):
 def serialize_json(value: GetEnvironmentsForNetworkConnectorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEnvironmentsForNetworkConnectorRequest:
-    out: GetEnvironmentsForNetworkConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NetworkConnectorName") is not None:
-        out["network_connector_name"] = data["NetworkConnectorName"]
-    else:
-        out["network_connector_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

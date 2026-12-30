@@ -31,22 +31,3 @@ def serialize_json(value: RecommenderConfig) -> dict:
             value["context"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RecommenderConfig:
-    out: RecommenderConfig = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("RecommenderName") is not None:
-        out["recommender_name"] = data["RecommenderName"]
-    else:
-        out["recommender_name"] = ""
-    if data.get("Context") is not None:
-        import capo_connect.types.recommender_context
-
-        out["context"] = capo_connect.types.recommender_context.deserialize_json(
-            data["Context"]
-        )
-    return out

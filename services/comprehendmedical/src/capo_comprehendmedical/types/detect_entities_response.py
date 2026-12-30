@@ -24,27 +24,6 @@ class DetectEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectEntitiesResponse) -> dict:
-    out: dict = {}
-    import capo_comprehendmedical.types.entity_list
-
-    out["Entities"] = capo_comprehendmedical.types.entity_list.serialize_aws_json_1_1(
-        value["entities"]
-    )
-    if "unmapped_attributes" in value:
-        import capo_comprehendmedical.types.unmapped_attribute_list
-
-        out["UnmappedAttributes"] = (
-            capo_comprehendmedical.types.unmapped_attribute_list.serialize_aws_json_1_1(
-                value["unmapped_attributes"]
-            )
-        )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    out["ModelVersion"] = value["model_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectEntitiesResponse:
     out: DetectEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
@@ -75,27 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> DetectEntitiesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectEntitiesResponse) -> dict:
-    out: dict = {}
-    import capo_comprehendmedical.types.entity_list
-
-    out["Entities"] = capo_comprehendmedical.types.entity_list.serialize_cbor(
-        value["entities"]
-    )
-    if "unmapped_attributes" in value:
-        import capo_comprehendmedical.types.unmapped_attribute_list
-
-        out["UnmappedAttributes"] = (
-            capo_comprehendmedical.types.unmapped_attribute_list.serialize_cbor(
-                value["unmapped_attributes"]
-            )
-        )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    out["ModelVersion"] = value["model_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DetectEntitiesResponse:
     out: DetectEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:

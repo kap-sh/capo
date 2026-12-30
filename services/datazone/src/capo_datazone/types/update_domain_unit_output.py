@@ -44,39 +44,6 @@ class UpdateDomainUnitOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainUnitOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["domainId"] = value["domain_id"]
-    out["name"] = value["name"]
-    import capo_datazone.types.domain_unit_owners
-
-    out["owners"] = capo_datazone.types.domain_unit_owners.serialize_json(
-        value["owners"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "parent_domain_unit_id" in value:
-        out["parentDomainUnitId"] = value["parent_domain_unit_id"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["lastUpdatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["last_updated_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "last_updated_by" in value:
-        out["lastUpdatedBy"] = value["last_updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDomainUnitOutput:
     out: UpdateDomainUnitOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

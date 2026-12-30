@@ -31,20 +31,3 @@ def serialize_json(value: CreatePolicyInformationProviderConfiguration) -> dict:
     if "url" in value:
         out["url"] = value["url"]
     return out
-
-
-def deserialize_json(data: dict) -> CreatePolicyInformationProviderConfiguration:
-    out: CreatePolicyInformationProviderConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("credentialProvider") is not None:
-        import capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider
-
-        out["credential_provider"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider.deserialize_json(
-                data["credentialProvider"]
-            )
-        )
-    else:
-        out["credential_provider"] = {"$unknown": {"name": ""}}
-    if data.get("url") is not None:
-        out["url"] = data["url"]
-    return out

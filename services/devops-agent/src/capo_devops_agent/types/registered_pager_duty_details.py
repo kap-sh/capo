@@ -14,16 +14,6 @@ class RegisteredPagerDutyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredPagerDutyDetails) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.pager_duty_scopes_list
-
-    out["scopes"] = capo_devops_agent.types.pager_duty_scopes_list.serialize_json(
-        value["scopes"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredPagerDutyDetails:
     out: RegisteredPagerDutyDetails = {}  # type: ignore[typeddict-item]
     if data.get("scopes") is not None:

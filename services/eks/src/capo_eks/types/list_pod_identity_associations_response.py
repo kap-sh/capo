@@ -19,21 +19,6 @@ class ListPodIdentityAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPodIdentityAssociationsResponse) -> dict:
-    out: dict = {}
-    if "associations" in value:
-        import capo_eks.types.pod_identity_association_summaries
-
-        out["associations"] = (
-            capo_eks.types.pod_identity_association_summaries.serialize_json(
-                value["associations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPodIdentityAssociationsResponse:
     out: ListPodIdentityAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("associations") is not None:

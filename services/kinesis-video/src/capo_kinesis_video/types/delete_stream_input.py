@@ -23,14 +23,3 @@ def serialize_json(value: DeleteStreamInput) -> dict:
     if "current_version" in value:
         out["CurrentVersion"] = value["current_version"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteStreamInput:
-    out: DeleteStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("CurrentVersion") is not None:
-        out["current_version"] = data["CurrentVersion"]
-    return out

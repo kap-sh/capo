@@ -26,16 +26,3 @@ def serialize_aws_json_1_1(value: LabelDetectionSettings) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LabelDetectionSettings:
-    out: LabelDetectionSettings = {}  # type: ignore[typeddict-item]
-    if data.get("GeneralLabels") is not None:
-        import capo_rekognition.types.general_labels_settings
-
-        out["general_labels"] = (
-            capo_rekognition.types.general_labels_settings.deserialize_aws_json_1_1(
-                data["GeneralLabels"]
-            )
-        )
-    return out

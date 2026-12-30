@@ -16,19 +16,6 @@ class BatchStartRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchStartRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "error_entries" in value:
-        import capo_database_migration_service.types.batch_start_recommendations_error_entry_list
-
-        out["ErrorEntries"] = (
-            capo_database_migration_service.types.batch_start_recommendations_error_entry_list.serialize_aws_json_1_1(
-                value["error_entries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchStartRecommendationsResponse:
     out: BatchStartRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ErrorEntries") is not None:

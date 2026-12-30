@@ -17,16 +17,6 @@ class ListContractualInvestmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListContractualInvestmentsResponse) -> dict:
-    out: dict = {}
-    import capo_billing.types.investments
-
-    out["items"] = capo_billing.types.investments.serialize_aws_json_1_0(value["items"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListContractualInvestmentsResponse:
     out: ListContractualInvestmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

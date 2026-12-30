@@ -46,22 +46,3 @@ def serialize_aws_json_1_1(value: CreateModelCardExportJobRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateModelCardExportJobRequest:
-    out: CreateModelCardExportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelCardName") is not None:
-        out["model_card_name"] = data["ModelCardName"]
-    if data.get("ModelCardVersion") is not None:
-        out["model_card_version"] = data["ModelCardVersion"]
-    if data.get("ModelCardExportJobName") is not None:
-        out["model_card_export_job_name"] = data["ModelCardExportJobName"]
-    if data.get("OutputConfig") is not None:
-        import capo_sagemaker.types.model_card_export_output_config
-
-        out["output_config"] = (
-            capo_sagemaker.types.model_card_export_output_config.deserialize_aws_json_1_1(
-                data["OutputConfig"]
-            )
-        )
-    return out

@@ -57,14 +57,3 @@ def serialize_aws_json_1_1(value: DetectionFilter) -> dict:
             else value["min_bounding_box_width"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetectionFilter:
-    out: DetectionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("MinConfidence") is not None:
-        out["min_confidence"] = float(data["MinConfidence"])
-    if data.get("MinBoundingBoxHeight") is not None:
-        out["min_bounding_box_height"] = float(data["MinBoundingBoxHeight"])
-    if data.get("MinBoundingBoxWidth") is not None:
-        out["min_bounding_box_width"] = float(data["MinBoundingBoxWidth"])
-    return out

@@ -34,20 +34,3 @@ def serialize_cbor(value: ListChangeSetOperationsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListChangeSetOperationsRequest:
-    out: ListChangeSetOperationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("changeSetId") is not None:
-        out["change_set_id"] = data["changeSetId"]
-    else:
-        out["change_set_id"] = ""
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -28,29 +28,6 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Statistics) -> dict:
-    out: dict = {}
-    if "auto_compute" in value:
-        out["autoCompute"] = value["auto_compute"]
-    if "active" in value:
-        out["active"] = value["active"]
-    if "statistics_id" in value:
-        out["statisticsId"] = value["statistics_id"]
-    if "date" in value:
-        import capo_neptunedata._protocol.serialize
-
-        out["date"] = capo_neptunedata._protocol.serialize.fmt_date_time(value["date"])
-    if "note" in value:
-        out["note"] = value["note"]
-    if "signature_info" in value:
-        import capo_neptunedata.types.statistics_summary
-
-        out["signatureInfo"] = capo_neptunedata.types.statistics_summary.serialize_json(
-            value["signature_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("autoCompute") is not None:

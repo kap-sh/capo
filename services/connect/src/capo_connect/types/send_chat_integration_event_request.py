@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.chat_event
     import capo_connect.types.destination_id
@@ -45,35 +43,6 @@ def serialize_json(value: SendChatIntegrationEventRequest) -> dict:
         out["NewSessionDetails"] = (
             capo_connect.types.new_session_details.serialize_json(
                 value["new_session_details"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> SendChatIntegrationEventRequest:
-    out: SendChatIntegrationEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceId") is not None:
-        out["source_id"] = data["SourceId"]
-    else:
-        out["source_id"] = ""
-    if data.get("DestinationId") is not None:
-        out["destination_id"] = data["DestinationId"]
-    else:
-        out["destination_id"] = ""
-    if data.get("Subtype") is not None:
-        out["subtype"] = data["Subtype"]
-    if data.get("Event") is not None:
-        import capo_connect.types.chat_event
-
-        out["event"] = capo_connect.types.chat_event.deserialize_json(data["Event"])
-    else:
-        raise DeserializationError("SendChatIntegrationEventRequest.event required")
-    if data.get("NewSessionDetails") is not None:
-        import capo_connect.types.new_session_details
-
-        out["new_session_details"] = (
-            capo_connect.types.new_session_details.deserialize_json(
-                data["NewSessionDetails"]
             )
         )
     return out

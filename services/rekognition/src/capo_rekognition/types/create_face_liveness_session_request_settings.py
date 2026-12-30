@@ -47,26 +47,3 @@ def serialize_aws_json_1_1(value: CreateFaceLivenessSessionRequestSettings) -> d
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateFaceLivenessSessionRequestSettings:
-    out: CreateFaceLivenessSessionRequestSettings = {}  # type: ignore[typeddict-item]
-    if data.get("OutputConfig") is not None:
-        import capo_rekognition.types.liveness_output_config
-
-        out["output_config"] = (
-            capo_rekognition.types.liveness_output_config.deserialize_aws_json_1_1(
-                data["OutputConfig"]
-            )
-        )
-    if data.get("AuditImagesLimit") is not None:
-        out["audit_images_limit"] = data["AuditImagesLimit"]
-    if data.get("ChallengePreferences") is not None:
-        import capo_rekognition.types.challenge_preferences
-
-        out["challenge_preferences"] = (
-            capo_rekognition.types.challenge_preferences.deserialize_aws_json_1_1(
-                data["ChallengePreferences"]
-            )
-        )
-    return out

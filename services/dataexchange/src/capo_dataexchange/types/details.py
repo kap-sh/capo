@@ -21,27 +21,6 @@ class Details(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Details) -> dict:
-    out: dict = {}
-    if "import_asset_from_signed_url_job_error_details" in value:
-        import capo_dataexchange.types.import_asset_from_signed_url_job_error_details
-
-        out["ImportAssetFromSignedUrlJobErrorDetails"] = (
-            capo_dataexchange.types.import_asset_from_signed_url_job_error_details.serialize_json(
-                value["import_asset_from_signed_url_job_error_details"]
-            )
-        )
-    if "import_assets_from_s3_job_error_details" in value:
-        import capo_dataexchange.types.list_of_asset_source_entry
-
-        out["ImportAssetsFromS3JobErrorDetails"] = (
-            capo_dataexchange.types.list_of_asset_source_entry.serialize_json(
-                value["import_assets_from_s3_job_error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Details:
     out: Details = {}  # type: ignore[typeddict-item]
     if data.get("ImportAssetFromSignedUrlJobErrorDetails") is not None:

@@ -21,23 +21,6 @@ class ListBillEstimateInputCommitmentModificationsResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ListBillEstimateInputCommitmentModificationsResponse,
-) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_bcm_pricing_calculator.types.bill_estimate_input_commitment_modification_summaries
-
-        out["items"] = (
-            capo_bcm_pricing_calculator.types.bill_estimate_input_commitment_modification_summaries.serialize_aws_json_1_0(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ListBillEstimateInputCommitmentModificationsResponse:

@@ -35,22 +35,3 @@ def serialize_json(value: ExportComplianceInquiryRequest) -> dict:
     if "include_citations" in value:
         out["includeCitations"] = value["include_citations"]
     return out
-
-
-def deserialize_json(data: dict) -> ExportComplianceInquiryRequest:
-    out: ExportComplianceInquiryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("complianceInquiryId") is not None:
-        out["compliance_inquiry_id"] = data["complianceInquiryId"]
-    else:
-        out["compliance_inquiry_id"] = ""
-    if data.get("queryIdentifiers") is not None:
-        import capo_artifact.types.query_identifiers_list
-
-        out["query_identifiers"] = (
-            capo_artifact.types.query_identifiers_list.deserialize_json(
-                data["queryIdentifiers"]
-            )
-        )
-    if data.get("includeCitations") is not None:
-        out["include_citations"] = data["includeCitations"]
-    return out

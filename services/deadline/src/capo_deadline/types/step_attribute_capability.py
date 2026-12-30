@@ -23,28 +23,6 @@ class StepAttributeCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepAttributeCapability) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "any_of" in value:
-        import capo_deadline.types.list_attribute_capability_value
-
-        out["anyOf"] = (
-            capo_deadline.types.list_attribute_capability_value.serialize_json(
-                value["any_of"]
-            )
-        )
-    if "all_of" in value:
-        import capo_deadline.types.list_attribute_capability_value
-
-        out["allOf"] = (
-            capo_deadline.types.list_attribute_capability_value.serialize_json(
-                value["all_of"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StepAttributeCapability:
     out: StepAttributeCapability = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

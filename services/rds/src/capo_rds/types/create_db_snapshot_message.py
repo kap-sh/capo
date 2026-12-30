@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
     import capo_rds.types.tag_list
@@ -38,19 +36,3 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateDBSnapshotMessage:
-    out: CreateDBSnapshotMessage = {}  # type: ignore[typeddict-item]
-    child_db_snapshot_identifier = el.find("DBSnapshotIdentifier")
-    if child_db_snapshot_identifier is not None:
-        out["db_snapshot_identifier"] = str(child_db_snapshot_identifier.text or "")
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out

@@ -55,37 +55,6 @@ def serialize_json(value: CreateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("emailAddress") is not None:
-        out["email_address"] = data["emailAddress"]
-    else:
-        out["email_address"] = ""
-    if data.get("type") is not None:
-        import capo_finspace_data.types.user_type
-
-        out["type"] = capo_finspace_data.types.user_type.deserialize_json(data["type"])
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_finspace_data.types.user_type.UserType", "")
-    if data.get("firstName") is not None:
-        out["first_name"] = data["firstName"]
-    if data.get("lastName") is not None:
-        out["last_name"] = data["lastName"]
-    if data.get("apiAccess") is not None:
-        import capo_finspace_data.types.api_access
-
-        out["api_access"] = capo_finspace_data.types.api_access.deserialize_json(
-            data["apiAccess"]
-        )
-    if data.get("apiAccessPrincipalArn") is not None:
-        out["api_access_principal_arn"] = data["apiAccessPrincipalArn"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:

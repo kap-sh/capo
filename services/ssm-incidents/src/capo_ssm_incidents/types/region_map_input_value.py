@@ -19,10 +19,3 @@ def serialize_json(value: RegionMapInputValue) -> dict:
     if "sse_kms_key_id" in value:
         out["sseKmsKeyId"] = value["sse_kms_key_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RegionMapInputValue:
-    out: RegionMapInputValue = {}  # type: ignore[typeddict-item]
-    if data.get("sseKmsKeyId") is not None:
-        out["sse_kms_key_id"] = data["sseKmsKeyId"]
-    return out

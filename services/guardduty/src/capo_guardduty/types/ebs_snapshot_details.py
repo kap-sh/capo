@@ -14,13 +14,6 @@ class EbsSnapshotDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsSnapshotDetails) -> dict:
-    out: dict = {}
-    if "snapshot_arn" in value:
-        out["snapshotArn"] = value["snapshot_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> EbsSnapshotDetails:
     out: EbsSnapshotDetails = {}  # type: ignore[typeddict-item]
     if data.get("snapshotArn") is not None:

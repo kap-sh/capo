@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_dynamodb_streams.errors import DeserializationError, SerializationError
+from capo_dynamodb_streams.errors import DeserializationError
 from capo_dynamodb_streams.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -76,71 +76,6 @@ AttributeValue: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttributeValue) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "S" in value:
-        return {"S": value["S"]}
-    elif "N" in value:
-        return {"N": value["N"]}
-    elif "B" in value:
-        import capo_dynamodb_streams.types.binary_attribute_value
-
-        return {
-            "B": capo_dynamodb_streams.types.binary_attribute_value.serialize_aws_json_1_0(
-                value["B"]
-            )
-        }
-    elif "SS" in value:
-        import capo_dynamodb_streams.types.string_set_attribute_value
-
-        return {
-            "SS": capo_dynamodb_streams.types.string_set_attribute_value.serialize_aws_json_1_0(
-                value["SS"]
-            )
-        }
-    elif "NS" in value:
-        import capo_dynamodb_streams.types.number_set_attribute_value
-
-        return {
-            "NS": capo_dynamodb_streams.types.number_set_attribute_value.serialize_aws_json_1_0(
-                value["NS"]
-            )
-        }
-    elif "BS" in value:
-        import capo_dynamodb_streams.types.binary_set_attribute_value
-
-        return {
-            "BS": capo_dynamodb_streams.types.binary_set_attribute_value.serialize_aws_json_1_0(
-                value["BS"]
-            )
-        }
-    elif "M" in value:
-        import capo_dynamodb_streams.types.map_attribute_value
-
-        return {
-            "M": capo_dynamodb_streams.types.map_attribute_value.serialize_aws_json_1_0(
-                value["M"]
-            )
-        }
-    elif "L" in value:
-        import capo_dynamodb_streams.types.list_attribute_value
-
-        return {
-            "L": capo_dynamodb_streams.types.list_attribute_value.serialize_aws_json_1_0(
-                value["L"]
-            )
-        }
-    elif "NULL" in value:
-        return {"NULL": value["NULL"]}
-    elif "BOOL" in value:
-        return {"BOOL": value["BOOL"]}
-    else:
-        raise SerializationError("AttributeValue: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
     if data.get("S") is not None:
         return {"S": data["S"]}

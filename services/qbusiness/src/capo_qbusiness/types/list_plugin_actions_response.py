@@ -17,17 +17,6 @@ class ListPluginActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPluginActionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "items" in value:
-        import capo_qbusiness.types.actions
-
-        out["items"] = capo_qbusiness.types.actions.serialize_json(value["items"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListPluginActionsResponse:
     out: ListPluginActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

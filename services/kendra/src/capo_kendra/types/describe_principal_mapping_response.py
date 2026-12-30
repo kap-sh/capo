@@ -25,25 +25,6 @@ class DescribePrincipalMappingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePrincipalMappingResponse) -> dict:
-    out: dict = {}
-    if "index_id" in value:
-        out["IndexId"] = value["index_id"]
-    if "data_source_id" in value:
-        out["DataSourceId"] = value["data_source_id"]
-    if "group_id" in value:
-        out["GroupId"] = value["group_id"]
-    if "group_ordering_id_summaries" in value:
-        import capo_kendra.types.group_ordering_id_summaries
-
-        out["GroupOrderingIdSummaries"] = (
-            capo_kendra.types.group_ordering_id_summaries.serialize_aws_json_1_1(
-                value["group_ordering_id_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePrincipalMappingResponse:
     out: DescribePrincipalMappingResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexId") is not None:

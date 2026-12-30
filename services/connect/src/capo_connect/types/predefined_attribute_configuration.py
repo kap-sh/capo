@@ -17,15 +17,6 @@ class PredefinedAttributeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredefinedAttributeConfiguration) -> dict:
-    out: dict = {}
-    out["EnableValueValidationOnAssociation"] = value.get(
-        "enable_value_validation_on_association", False
-    )
-    out["IsReadOnly"] = value.get("is_read_only", False)
-    return out
-
-
 def deserialize_json(data: dict) -> PredefinedAttributeConfiguration:
     out: PredefinedAttributeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnableValueValidationOnAssociation") is not None:

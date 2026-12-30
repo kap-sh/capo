@@ -17,14 +17,6 @@ class StartSearchResultExportJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSearchResultExportJobOutput) -> dict:
-    out: dict = {}
-    if "export_job_arn" in value:
-        out["ExportJobArn"] = value["export_job_arn"]
-    out["ExportJobIdentifier"] = value["export_job_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartSearchResultExportJobOutput:
     out: StartSearchResultExportJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobArn") is not None:

@@ -16,29 +16,6 @@ class UncertaintyRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UncertaintyRange) -> dict:
-    out: dict = {}
-    out["lowerBoundValue"] = (
-        "NaN"
-        if value["lower_bound_value"] != value["lower_bound_value"]
-        else "Infinity"
-        if value["lower_bound_value"] == float("inf")
-        else "-Infinity"
-        if value["lower_bound_value"] == float("-inf")
-        else value["lower_bound_value"]
-    )
-    out["upperBoundValue"] = (
-        "NaN"
-        if value["upper_bound_value"] != value["upper_bound_value"]
-        else "Infinity"
-        if value["upper_bound_value"] == float("inf")
-        else "-Infinity"
-        if value["upper_bound_value"] == float("-inf")
-        else value["upper_bound_value"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UncertaintyRange:
     out: UncertaintyRange = {}  # type: ignore[typeddict-item]
     if data.get("lowerBoundValue") is not None:

@@ -11,15 +11,6 @@ SpendingLimitSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpendingLimitSummaryList) -> list:
-    import capo_braket.types.spending_limit_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_braket.types.spending_limit_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SpendingLimitSummaryList:
     import capo_braket.types.spending_limit_summary
 

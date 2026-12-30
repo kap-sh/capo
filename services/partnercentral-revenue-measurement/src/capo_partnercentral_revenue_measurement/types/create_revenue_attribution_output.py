@@ -40,42 +40,6 @@ class CreateRevenueAttributionOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateRevenueAttributionOutput) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_partnercentral_revenue_measurement.types.tenancy_model
-
-    out["TenancyModel"] = (
-        capo_partnercentral_revenue_measurement.types.tenancy_model.serialize_cbor(
-            value["tenancy_model"]
-        )
-    )
-    if "marketplace_product" in value:
-        import capo_partnercentral_revenue_measurement.types.marketplace_product_summary
-
-        out["MarketplaceProduct"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_product_summary.serialize_cbor(
-                value["marketplace_product"]
-            )
-        )
-    if "revision" in value:
-        out["Revision"] = value["revision"]
-    if "context" in value:
-        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
-
-        out["Context"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.serialize_cbor(
-                value["context"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateRevenueAttributionOutput:
     out: CreateRevenueAttributionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

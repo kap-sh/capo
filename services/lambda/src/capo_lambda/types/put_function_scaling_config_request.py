@@ -35,24 +35,3 @@ def serialize_json(value: PutFunctionScalingConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutFunctionScalingConfigRequest:
-    out: PutFunctionScalingConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Qualifier") is not None:
-        out["qualifier"] = data["Qualifier"]
-    else:
-        out["qualifier"] = ""
-    if data.get("FunctionScalingConfig") is not None:
-        import capo_lambda.types.function_scaling_config
-
-        out["function_scaling_config"] = (
-            capo_lambda.types.function_scaling_config.deserialize_json(
-                data["FunctionScalingConfig"]
-            )
-        )
-    return out

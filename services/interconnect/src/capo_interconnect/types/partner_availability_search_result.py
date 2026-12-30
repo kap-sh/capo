@@ -39,56 +39,6 @@ class PartnerAvailabilitySearchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartnerAvailabilitySearchResult) -> dict:
-    out: dict = {}
-    out["partnerId"] = value["partner_id"]
-    out["partnerName"] = value["partner_name"]
-    import capo_interconnect.types.address
-
-    out["canonicalAddress"] = capo_interconnect.types.address.serialize_aws_json_1_0(
-        value["canonical_address"]
-    )
-    import capo_interconnect.types.bandwidth_list
-
-    out["availableBandwidths"] = (
-        capo_interconnect.types.bandwidth_list.serialize_aws_json_1_0(
-            value["available_bandwidths"]
-        )
-    )
-    out["status"] = value["status"]
-    if "estimated_installation_time" in value:
-        import capo_interconnect.types.estimated_installation_time
-
-        out["estimatedInstallationTime"] = (
-            capo_interconnect.types.estimated_installation_time.serialize_aws_json_1_0(
-                value["estimated_installation_time"]
-            )
-        )
-    if "port_types" in value:
-        import capo_interconnect.types.port_type_list
-
-        out["portTypes"] = (
-            capo_interconnect.types.port_type_list.serialize_aws_json_1_0(
-                value["port_types"]
-            )
-        )
-    if "sla" in value:
-        out["sla"] = (
-            "NaN"
-            if value["sla"] != value["sla"]
-            else "Infinity"
-            if value["sla"] == float("inf")
-            else "-Infinity"
-            if value["sla"] == float("-inf")
-            else value["sla"]
-        )
-    if "partner_portal" in value:
-        out["partnerPortal"] = value["partner_portal"]
-    if "more_information_uri" in value:
-        out["moreInformationUri"] = value["more_information_uri"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
     out: PartnerAvailabilitySearchResult = {}  # type: ignore[typeddict-item]
     if data.get("partnerId") is not None:
@@ -151,44 +101,6 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PartnerAvailabilitySearchResult) -> dict:
-    out: dict = {}
-    out["partnerId"] = value["partner_id"]
-    out["partnerName"] = value["partner_name"]
-    import capo_interconnect.types.address
-
-    out["canonicalAddress"] = capo_interconnect.types.address.serialize_cbor(
-        value["canonical_address"]
-    )
-    import capo_interconnect.types.bandwidth_list
-
-    out["availableBandwidths"] = capo_interconnect.types.bandwidth_list.serialize_cbor(
-        value["available_bandwidths"]
-    )
-    out["status"] = value["status"]
-    if "estimated_installation_time" in value:
-        import capo_interconnect.types.estimated_installation_time
-
-        out["estimatedInstallationTime"] = (
-            capo_interconnect.types.estimated_installation_time.serialize_cbor(
-                value["estimated_installation_time"]
-            )
-        )
-    if "port_types" in value:
-        import capo_interconnect.types.port_type_list
-
-        out["portTypes"] = capo_interconnect.types.port_type_list.serialize_cbor(
-            value["port_types"]
-        )
-    if "sla" in value:
-        out["sla"] = value["sla"]
-    if "partner_portal" in value:
-        out["partnerPortal"] = value["partner_portal"]
-    if "more_information_uri" in value:
-        out["moreInformationUri"] = value["more_information_uri"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchResult:
     out: PartnerAvailabilitySearchResult = {}  # type: ignore[typeddict-item]
     if data.get("partnerId") is not None:

@@ -9,15 +9,6 @@ AliasSummaryList: TypeAlias = list["capo_amplifygen3.types.alias_summary.AliasSu
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AliasSummaryList) -> list:
-    import capo_amplifygen3.types.alias_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_amplifygen3.types.alias_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AliasSummaryList:
     import capo_amplifygen3.types.alias_summary
 

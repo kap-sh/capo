@@ -24,29 +24,6 @@ class WorkloadDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadDataSummary) -> dict:
-    out: dict = {}
-    if "workload_name" in value:
-        out["workloadName"] = value["workload_name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "status" in value:
-        import capo_launch_wizard.types.workload_status
-
-        out["status"] = capo_launch_wizard.types.workload_status.serialize_json(
-            value["status"]
-        )
-    if "account_constraints" in value:
-        import capo_launch_wizard.types.account_constraints_list
-
-        out["accountConstraints"] = (
-            capo_launch_wizard.types.account_constraints_list.serialize_json(
-                value["account_constraints"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkloadDataSummary:
     out: WorkloadDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("workloadName") is not None:

@@ -4,7 +4,7 @@ from typing import TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_runtime.errors import DeserializationError
 from capo_bedrock_runtime.types._unknown import UnknownUnionMember
 
 
@@ -22,19 +22,6 @@ ToolResultBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolResultBlockDelta) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ToolResultBlockDelta: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "text" in value:
-        return {"text": value["text"]}
-    elif "json" in value:
-        return {"json": value["json"]}
-    else:
-        raise SerializationError("ToolResultBlockDelta: no variant present")
-
-
 def deserialize_json(data: dict) -> ToolResultBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}

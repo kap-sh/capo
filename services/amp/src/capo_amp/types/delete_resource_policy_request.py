@@ -22,16 +22,3 @@ class DeleteResourcePolicyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteResourcePolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResourcePolicyRequest:
-    out: DeleteResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    return out

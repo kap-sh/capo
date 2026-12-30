@@ -18,18 +18,6 @@ class RegisterMarketplaceModelEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterMarketplaceModelEndpointResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.marketplace_model_endpoint
-
-    out["marketplaceModelEndpoint"] = (
-        capo_bedrock.types.marketplace_model_endpoint.serialize_json(
-            value["marketplace_model_endpoint"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterMarketplaceModelEndpointResponse:
     out: RegisterMarketplaceModelEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("marketplaceModelEndpoint") is not None:

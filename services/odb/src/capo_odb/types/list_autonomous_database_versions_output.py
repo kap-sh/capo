@@ -18,20 +18,6 @@ class ListAutonomousDatabaseVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutonomousDatabaseVersionsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_odb.types.autonomous_database_version_list
-
-    out["autonomousDatabaseVersions"] = (
-        capo_odb.types.autonomous_database_version_list.serialize_aws_json_1_0(
-            value["autonomous_database_versions"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseVersionsOutput:
     out: ListAutonomousDatabaseVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

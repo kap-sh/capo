@@ -37,44 +37,6 @@ class InventoryX509Details(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryX509Details) -> dict:
-    out: dict = {}
-    out["Issuer"] = value["issuer"]
-    out["SerialNumber"] = value["serial_number"]
-    import capo_acm.types._prelude.timestamp
-
-    out["NotBefore"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-        value["not_before"]
-    )
-    import capo_acm.types._prelude.timestamp
-
-    out["NotAfter"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-        value["not_after"]
-    )
-    import capo_acm.types.subject_alternative_name_list
-
-    out["SubjectAlternativeNames"] = (
-        capo_acm.types.subject_alternative_name_list.serialize_aws_json_1_1(
-            value["subject_alternative_names"]
-        )
-    )
-    import capo_acm.types.inventory_key_algorithm
-
-    out["KeyAlgorithm"] = capo_acm.types.inventory_key_algorithm.serialize_aws_json_1_1(
-        value["key_algorithm"]
-    )
-    import capo_acm.types.issuance_type
-
-    out["IssuanceType"] = capo_acm.types.issuance_type.serialize_aws_json_1_1(
-        value["issuance_type"]
-    )
-    if "signature_algorithm" in value:
-        out["SignatureAlgorithm"] = value["signature_algorithm"]
-    if "key_size_bits" in value:
-        out["KeySizeBits"] = value["key_size_bits"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryX509Details:
     out: InventoryX509Details = {}  # type: ignore[typeddict-item]
     if data.get("Issuer") is not None:

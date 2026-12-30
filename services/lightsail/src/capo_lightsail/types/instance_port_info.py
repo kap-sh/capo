@@ -39,59 +39,6 @@ class InstancePortInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePortInfo) -> dict:
-    out: dict = {}
-    out["fromPort"] = value.get("from_port", 0)
-    out["toPort"] = value.get("to_port", 0)
-    if "protocol" in value:
-        import capo_lightsail.types.network_protocol
-
-        out["protocol"] = capo_lightsail.types.network_protocol.serialize_aws_json_1_1(
-            value["protocol"]
-        )
-    if "access_from" in value:
-        out["accessFrom"] = value["access_from"]
-    if "access_type" in value:
-        import capo_lightsail.types.port_access_type
-
-        out["accessType"] = (
-            capo_lightsail.types.port_access_type.serialize_aws_json_1_1(
-                value["access_type"]
-            )
-        )
-    if "common_name" in value:
-        out["commonName"] = value["common_name"]
-    if "access_direction" in value:
-        import capo_lightsail.types.access_direction
-
-        out["accessDirection"] = (
-            capo_lightsail.types.access_direction.serialize_aws_json_1_1(
-                value["access_direction"]
-            )
-        )
-    if "cidrs" in value:
-        import capo_lightsail.types.string_list
-
-        out["cidrs"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
-            value["cidrs"]
-        )
-    if "ipv6_cidrs" in value:
-        import capo_lightsail.types.string_list
-
-        out["ipv6Cidrs"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
-            value["ipv6_cidrs"]
-        )
-    if "cidr_list_aliases" in value:
-        import capo_lightsail.types.string_list
-
-        out["cidrListAliases"] = (
-            capo_lightsail.types.string_list.serialize_aws_json_1_1(
-                value["cidr_list_aliases"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstancePortInfo:
     out: InstancePortInfo = {}  # type: ignore[typeddict-item]
     if data.get("fromPort") is not None:

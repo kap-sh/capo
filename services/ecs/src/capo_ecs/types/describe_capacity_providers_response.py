@@ -22,27 +22,6 @@ class DescribeCapacityProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCapacityProvidersResponse) -> dict:
-    out: dict = {}
-    if "capacity_providers" in value:
-        import capo_ecs.types.capacity_providers
-
-        out["capacityProviders"] = (
-            capo_ecs.types.capacity_providers.serialize_aws_json_1_1(
-                value["capacity_providers"]
-            )
-        )
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCapacityProvidersResponse:
     out: DescribeCapacityProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviders") is not None:

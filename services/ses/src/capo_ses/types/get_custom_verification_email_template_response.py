@@ -35,38 +35,6 @@ class GetCustomVerificationEmailTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetCustomVerificationEmailTemplateResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "template_name" in value:
-        pairs.append((f"{key_prefix}TemplateName", str(value["template_name"])))
-    if "from_email_address" in value:
-        pairs.append(
-            (f"{key_prefix}FromEmailAddress", str(value["from_email_address"]))
-        )
-    if "template_subject" in value:
-        pairs.append((f"{key_prefix}TemplateSubject", str(value["template_subject"])))
-    if "template_content" in value:
-        pairs.append((f"{key_prefix}TemplateContent", str(value["template_content"])))
-    if "success_redirection_url" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SuccessRedirectionURL",
-                str(value["success_redirection_url"]),
-            )
-        )
-    if "failure_redirection_url" in value:
-        pairs.append(
-            (
-                f"{key_prefix}FailureRedirectionURL",
-                str(value["failure_redirection_url"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> GetCustomVerificationEmailTemplateResponse:
     out: GetCustomVerificationEmailTemplateResponse = {}  # type: ignore[typeddict-item]
     child_template_name = el.find("TemplateName")

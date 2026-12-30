@@ -17,20 +17,6 @@ class ListSocialConnectionsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSocialConnectionsResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.social_connection_summary_list
-
-    out["Items"] = (
-        capo_partnercentral_marketing.types.social_connection_summary_list.serialize_cbor(
-            value["items"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSocialConnectionsResponse:
     out: ListSocialConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

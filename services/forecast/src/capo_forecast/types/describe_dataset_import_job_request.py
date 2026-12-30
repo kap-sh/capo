@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeDatasetImportJobRequest) -> dict:
     out: dict = {}
     out["DatasetImportJobArn"] = value["dataset_import_job_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobRequest:
-    out: DescribeDatasetImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetImportJobArn") is not None:
-        out["dataset_import_job_arn"] = data["DatasetImportJobArn"]
-    else:
-        out["dataset_import_job_arn"] = ""
-    return out

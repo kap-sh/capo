@@ -12,9 +12,5 @@ IssueSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueSeverity) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IssueSeverity:
     return cast(IssueSeverity, data)

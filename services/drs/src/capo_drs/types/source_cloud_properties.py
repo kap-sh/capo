@@ -25,19 +25,6 @@ class SourceCloudProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceCloudProperties) -> dict:
-    out: dict = {}
-    if "origin_account_id" in value:
-        out["originAccountID"] = value["origin_account_id"]
-    if "origin_region" in value:
-        out["originRegion"] = value["origin_region"]
-    if "origin_availability_zone" in value:
-        out["originAvailabilityZone"] = value["origin_availability_zone"]
-    if "source_outpost_arn" in value:
-        out["sourceOutpostArn"] = value["source_outpost_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SourceCloudProperties:
     out: SourceCloudProperties = {}  # type: ignore[typeddict-item]
     if data.get("originAccountID") is not None:

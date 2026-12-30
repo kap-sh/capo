@@ -16,13 +16,6 @@ class OnBehalfOfDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OnBehalfOfDetails) -> dict:
-    out: dict = {}
-    if "subject" in value:
-        out["Subject"] = value["subject"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OnBehalfOfDetails:
     out: OnBehalfOfDetails = {}  # type: ignore[typeddict-item]
     if data.get("Subject") is not None:

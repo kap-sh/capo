@@ -9,15 +9,6 @@ ColumnInfoList: TypeAlias = list["capo_timestream_query.types.column_info.Column
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ColumnInfoList) -> list:
-    import capo_timestream_query.types.column_info
-
-    out: list = []
-    for item in value:
-        out.append(capo_timestream_query.types.column_info.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ColumnInfoList:
     import capo_timestream_query.types.column_info
 

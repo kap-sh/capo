@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_channel.errors import DeserializationError, SerializationError
+from capo_partnercentral_channel.errors import SerializationError
 from capo_partnercentral_channel.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -38,24 +38,6 @@ def serialize_aws_json_1_0(value: ChannelContractPayload) -> dict:
         }
     else:
         raise SerializationError("ChannelContractPayload: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> ChannelContractPayload:
-    if data.get("managedServicesAttestationPayload") is not None:
-        import capo_partnercentral_channel.types.managed_services_attestation_payload
-
-        return {
-            "managedServicesAttestationPayload": capo_partnercentral_channel.types.managed_services_attestation_payload.deserialize_aws_json_1_0(
-                data["managedServicesAttestationPayload"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ChannelContractPayload: no recognized variant key")
 
 
 def redact_sensitive(value: ChannelContractPayload) -> dict[str, Any]:

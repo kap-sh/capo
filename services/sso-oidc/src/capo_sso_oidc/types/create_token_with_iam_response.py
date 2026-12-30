@@ -37,34 +37,6 @@ class CreateTokenWithIAMResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTokenWithIAMResponse) -> dict:
-    out: dict = {}
-    if "access_token" in value:
-        out["accessToken"] = value["access_token"]
-    if "token_type" in value:
-        out["tokenType"] = value["token_type"]
-    out["expiresIn"] = value.get("expires_in", 0)
-    if "refresh_token" in value:
-        out["refreshToken"] = value["refresh_token"]
-    if "id_token" in value:
-        out["idToken"] = value["id_token"]
-    if "issued_token_type" in value:
-        out["issuedTokenType"] = value["issued_token_type"]
-    if "scope" in value:
-        import capo_sso_oidc.types.scopes
-
-        out["scope"] = capo_sso_oidc.types.scopes.serialize_json(value["scope"])
-    if "aws_additional_details" in value:
-        import capo_sso_oidc.types.aws_additional_details
-
-        out["awsAdditionalDetails"] = (
-            capo_sso_oidc.types.aws_additional_details.serialize_json(
-                value["aws_additional_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTokenWithIAMResponse:
     out: CreateTokenWithIAMResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:

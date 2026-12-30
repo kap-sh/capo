@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeMlflowTrackingServerRequest) -> dict:
     if "tracking_server_name" in value:
         out["TrackingServerName"] = value["tracking_server_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeMlflowTrackingServerRequest:
-    out: DescribeMlflowTrackingServerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrackingServerName") is not None:
-        out["tracking_server_name"] = data["TrackingServerName"]
-    return out

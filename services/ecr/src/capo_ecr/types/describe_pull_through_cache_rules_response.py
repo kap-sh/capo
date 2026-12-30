@@ -19,21 +19,6 @@ class DescribePullThroughCacheRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePullThroughCacheRulesResponse) -> dict:
-    out: dict = {}
-    if "pull_through_cache_rules" in value:
-        import capo_ecr.types.pull_through_cache_rule_list
-
-        out["pullThroughCacheRules"] = (
-            capo_ecr.types.pull_through_cache_rule_list.serialize_aws_json_1_1(
-                value["pull_through_cache_rules"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePullThroughCacheRulesResponse:
     out: DescribePullThroughCacheRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("pullThroughCacheRules") is not None:

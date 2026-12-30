@@ -22,20 +22,3 @@ class GetSegmentSnapshotRequest(TypedDict, closed=True):
 def serialize_json(value: GetSegmentSnapshotRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSegmentSnapshotRequest:
-    out: GetSegmentSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("SegmentDefinitionName") is not None:
-        out["segment_definition_name"] = data["SegmentDefinitionName"]
-    else:
-        out["segment_definition_name"] = ""
-    if data.get("SnapshotId") is not None:
-        out["snapshot_id"] = data["SnapshotId"]
-    else:
-        out["snapshot_id"] = ""
-    return out

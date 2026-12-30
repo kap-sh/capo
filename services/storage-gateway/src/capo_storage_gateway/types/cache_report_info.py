@@ -57,65 +57,6 @@ class CacheReportInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CacheReportInfo) -> dict:
-    out: dict = {}
-    if "cache_report_arn" in value:
-        out["CacheReportARN"] = value["cache_report_arn"]
-    if "cache_report_status" in value:
-        import capo_storage_gateway.types.cache_report_status
-
-        out["CacheReportStatus"] = (
-            capo_storage_gateway.types.cache_report_status.serialize_aws_json_1_1(
-                value["cache_report_status"]
-            )
-        )
-    if "report_completion_percent" in value:
-        out["ReportCompletionPercent"] = value["report_completion_percent"]
-    if "end_time" in value:
-        import capo_storage_gateway.types.time
-
-        out["EndTime"] = capo_storage_gateway.types.time.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "role" in value:
-        out["Role"] = value["role"]
-    if "file_share_arn" in value:
-        out["FileShareARN"] = value["file_share_arn"]
-    if "location_arn" in value:
-        out["LocationARN"] = value["location_arn"]
-    if "start_time" in value:
-        import capo_storage_gateway.types.time
-
-        out["StartTime"] = capo_storage_gateway.types.time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "inclusion_filters" in value:
-        import capo_storage_gateway.types.cache_report_filter_list
-
-        out["InclusionFilters"] = (
-            capo_storage_gateway.types.cache_report_filter_list.serialize_aws_json_1_1(
-                value["inclusion_filters"]
-            )
-        )
-    if "exclusion_filters" in value:
-        import capo_storage_gateway.types.cache_report_filter_list
-
-        out["ExclusionFilters"] = (
-            capo_storage_gateway.types.cache_report_filter_list.serialize_aws_json_1_1(
-                value["exclusion_filters"]
-            )
-        )
-    if "report_name" in value:
-        out["ReportName"] = value["report_name"]
-    if "tags" in value:
-        import capo_storage_gateway.types.tags
-
-        out["Tags"] = capo_storage_gateway.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CacheReportInfo:
     out: CacheReportInfo = {}  # type: ignore[typeddict-item]
     if data.get("CacheReportARN") is not None:

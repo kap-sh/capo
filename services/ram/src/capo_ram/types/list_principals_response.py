@@ -17,19 +17,6 @@ class ListPrincipalsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPrincipalsResponse) -> dict:
-    out: dict = {}
-    if "principals" in value:
-        import capo_ram.types.principal_list
-
-        out["principals"] = capo_ram.types.principal_list.serialize_json(
-            value["principals"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPrincipalsResponse:
     out: ListPrincipalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("principals") is not None:

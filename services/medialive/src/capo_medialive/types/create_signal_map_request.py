@@ -71,36 +71,3 @@ def serialize_json(value: CreateSignalMapRequest) -> dict:
     if "request_id" in value:
         out["requestId"] = value["request_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateSignalMapRequest:
-    out: CreateSignalMapRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cloudWatchAlarmTemplateGroupIdentifiers") is not None:
-        import capo_medialive.types.__list_of__string_pattern_s
-
-        out["cloud_watch_alarm_template_group_identifiers"] = (
-            capo_medialive.types.__list_of__string_pattern_s.deserialize_json(
-                data["cloudWatchAlarmTemplateGroupIdentifiers"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("discoveryEntryPointArn") is not None:
-        out["discovery_entry_point_arn"] = data["discoveryEntryPointArn"]
-    if data.get("eventBridgeRuleTemplateGroupIdentifiers") is not None:
-        import capo_medialive.types.__list_of__string_pattern_s
-
-        out["event_bridge_rule_template_group_identifiers"] = (
-            capo_medialive.types.__list_of__string_pattern_s.deserialize_json(
-                data["eventBridgeRuleTemplateGroupIdentifiers"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("tags") is not None:
-        import capo_medialive.types.tag_map
-
-        out["tags"] = capo_medialive.types.tag_map.deserialize_json(data["tags"])
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    return out

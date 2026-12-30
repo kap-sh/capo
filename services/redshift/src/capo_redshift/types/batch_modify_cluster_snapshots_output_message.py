@@ -23,26 +23,6 @@ class BatchModifyClusterSnapshotsOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BatchModifyClusterSnapshotsOutputMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resources" in value:
-        import capo_redshift.types.snapshot_identifier_list
-
-        capo_redshift.types.snapshot_identifier_list.serialize_query(
-            value["resources"], pairs, f"{key_prefix}Resources"
-        )
-    if "errors" in value:
-        import capo_redshift.types.batch_snapshot_operation_errors
-
-        capo_redshift.types.batch_snapshot_operation_errors.serialize_query(
-            value["errors"], pairs, f"{key_prefix}Errors"
-        )
-
-
 def deserialize_query(el: Element) -> BatchModifyClusterSnapshotsOutputMessage:
     out: BatchModifyClusterSnapshotsOutputMessage = {}  # type: ignore[typeddict-item]
     child_resources = el.find("Resources")

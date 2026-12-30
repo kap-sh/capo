@@ -24,19 +24,6 @@ def serialize_json(value: DatadogConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DatadogConnectorProfileCredentials:
-    out: DatadogConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("apiKey") is not None:
-        out["api_key"] = data["apiKey"]
-    else:
-        out["api_key"] = ""
-    if data.get("applicationKey") is not None:
-        out["application_key"] = data["applicationKey"]
-    else:
-        out["application_key"] = ""
-    return out
-
-
 def redact_sensitive(value: DatadogConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:

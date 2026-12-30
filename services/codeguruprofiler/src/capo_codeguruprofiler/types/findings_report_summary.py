@@ -23,29 +23,6 @@ class FindingsReportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsReportSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "profiling_group_name" in value:
-        out["profilingGroupName"] = value["profiling_group_name"]
-    if "profile_start_time" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["profileStartTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-            value["profile_start_time"]
-        )
-    if "profile_end_time" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["profileEndTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-            value["profile_end_time"]
-        )
-    if "total_number_of_findings" in value:
-        out["totalNumberOfFindings"] = value["total_number_of_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingsReportSummary:
     out: FindingsReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

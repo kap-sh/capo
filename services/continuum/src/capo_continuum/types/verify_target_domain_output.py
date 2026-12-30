@@ -31,41 +31,6 @@ class VerifyTargetDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyTargetDomainOutput) -> dict:
-    out: dict = {}
-    if "target_domain_id" in value:
-        out["targetDomainId"] = value["target_domain_id"]
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "created_at" in value:
-        import capo_continuum._protocol.serialize
-
-        out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_continuum._protocol.serialize
-
-        out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    if "verified_at" in value:
-        import capo_continuum._protocol.serialize
-
-        out["verifiedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-            value["verified_at"]
-        )
-    if "status" in value:
-        import capo_continuum.types.target_domain_status
-
-        out["status"] = capo_continuum.types.target_domain_status.serialize_json(
-            value["status"]
-        )
-    if "verification_status_reason" in value:
-        out["verificationStatusReason"] = value["verification_status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> VerifyTargetDomainOutput:
     out: VerifyTargetDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetDomainId") is not None:

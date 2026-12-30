@@ -64,36 +64,3 @@ def serialize_json(value: UpdatePaymentConnectorRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePaymentConnectorRequest:
-    out: UpdatePaymentConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerId") is not None:
-        out["payment_manager_id"] = data["paymentManagerId"]
-    else:
-        out["payment_manager_id"] = ""
-    if data.get("paymentConnectorId") is not None:
-        out["payment_connector_id"] = data["paymentConnectorId"]
-    else:
-        out["payment_connector_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("type") is not None:
-        import capo_bedrock_agentcore_control.types.payment_connector_type
-
-        out["type"] = (
-            capo_bedrock_agentcore_control.types.payment_connector_type.deserialize_json(
-                data["type"]
-            )
-        )
-    if data.get("credentialProviderConfigurations") is not None:
-        import capo_bedrock_agentcore_control.types.credentials_provider_configurations
-
-        out["credential_provider_configurations"] = (
-            capo_bedrock_agentcore_control.types.credentials_provider_configurations.deserialize_json(
-                data["credentialProviderConfigurations"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

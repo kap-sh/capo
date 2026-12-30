@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: DescribeModelVersionRequest) -> dict:
     out["ModelName"] = value["model_name"]
     out["ModelVersion"] = value["model_version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeModelVersionRequest:
-    out: DescribeModelVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    else:
-        out["model_name"] = ""
-    if data.get("ModelVersion") is not None:
-        out["model_version"] = data["ModelVersion"]
-    else:
-        out["model_version"] = 0
-    return out

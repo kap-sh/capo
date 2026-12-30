@@ -17,15 +17,6 @@ class CreateContactFlowAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactFlowAliasResponse) -> dict:
-    out: dict = {}
-    if "contact_flow_arn" in value:
-        out["ContactFlowArn"] = value["contact_flow_arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateContactFlowAliasResponse:
     out: CreateContactFlowAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactFlowArn") is not None:

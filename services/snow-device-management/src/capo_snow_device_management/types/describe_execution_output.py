@@ -35,35 +35,6 @@ class DescribeExecutionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeExecutionOutput) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "managed_device_id" in value:
-        out["managedDeviceId"] = value["managed_device_id"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "started_at" in value:
-        import capo_snow_device_management.types._prelude.timestamp
-
-        out["startedAt"] = (
-            capo_snow_device_management.types._prelude.timestamp.serialize_json(
-                value["started_at"]
-            )
-        )
-    if "last_updated_at" in value:
-        import capo_snow_device_management.types._prelude.timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_snow_device_management.types._prelude.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeExecutionOutput:
     out: DescribeExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

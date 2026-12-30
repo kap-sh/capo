@@ -11,17 +11,6 @@ CalculatedAttributeValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculatedAttributeValueList) -> list:
-    import capo_customer_profiles.types.calculated_attribute_value
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_customer_profiles.types.calculated_attribute_value.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CalculatedAttributeValueList:
     import capo_customer_profiles.types.calculated_attribute_value
 

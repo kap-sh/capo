@@ -56,47 +56,6 @@ class BatchPrediction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchPrediction) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "status" in value:
-        import capo_frauddetector.types.async_job_status
-
-        out["status"] = (
-            capo_frauddetector.types.async_job_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "start_time" in value:
-        out["startTime"] = value["start_time"]
-    if "completion_time" in value:
-        out["completionTime"] = value["completion_time"]
-    if "last_heartbeat_time" in value:
-        out["lastHeartbeatTime"] = value["last_heartbeat_time"]
-    if "input_path" in value:
-        out["inputPath"] = value["input_path"]
-    if "output_path" in value:
-        out["outputPath"] = value["output_path"]
-    if "event_type_name" in value:
-        out["eventTypeName"] = value["event_type_name"]
-    if "detector_name" in value:
-        out["detectorName"] = value["detector_name"]
-    if "detector_version" in value:
-        out["detectorVersion"] = value["detector_version"]
-    if "iam_role_arn" in value:
-        out["iamRoleArn"] = value["iam_role_arn"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "processed_records_count" in value:
-        out["processedRecordsCount"] = value["processed_records_count"]
-    if "total_records_count" in value:
-        out["totalRecordsCount"] = value["total_records_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchPrediction:
     out: BatchPrediction = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

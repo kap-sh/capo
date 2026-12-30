@@ -38,49 +38,6 @@ class EcsTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsTaskDetails) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "definition_arn" in value:
-        out["definitionArn"] = value["definition_arn"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "task_created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["task_created_at"]
-        )
-    if "started_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["startedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "started_by" in value:
-        out["startedBy"] = value["started_by"]
-    if "tags" in value:
-        import capo_guardduty.types.tags
-
-        out["tags"] = capo_guardduty.types.tags.serialize_json(value["tags"])
-    if "volumes" in value:
-        import capo_guardduty.types.volumes
-
-        out["volumes"] = capo_guardduty.types.volumes.serialize_json(value["volumes"])
-    if "containers" in value:
-        import capo_guardduty.types.containers
-
-        out["containers"] = capo_guardduty.types.containers.serialize_json(
-            value["containers"]
-        )
-    if "group" in value:
-        out["group"] = value["group"]
-    if "launch_type" in value:
-        out["launchType"] = value["launch_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> EcsTaskDetails:
     out: EcsTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

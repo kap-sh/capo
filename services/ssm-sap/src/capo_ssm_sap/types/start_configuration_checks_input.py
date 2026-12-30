@@ -31,20 +31,3 @@ def serialize_json(value: StartConfigurationChecksInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartConfigurationChecksInput:
-    out: StartConfigurationChecksInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("ConfigurationCheckIds") is not None:
-        import capo_ssm_sap.types.configuration_check_type_list
-
-        out["configuration_check_ids"] = (
-            capo_ssm_sap.types.configuration_check_type_list.deserialize_json(
-                data["ConfigurationCheckIds"]
-            )
-        )
-    return out

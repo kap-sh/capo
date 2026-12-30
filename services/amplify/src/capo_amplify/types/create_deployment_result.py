@@ -20,19 +20,6 @@ class CreateDeploymentResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentResult) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    import capo_amplify.types.file_upload_urls
-
-    out["fileUploadUrls"] = capo_amplify.types.file_upload_urls.serialize_json(
-        value["file_upload_urls"]
-    )
-    out["zipUploadUrl"] = value["zip_upload_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDeploymentResult:
     out: CreateDeploymentResult = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

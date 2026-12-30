@@ -44,53 +44,6 @@ class Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Instance) -> dict:
-    out: dict = {}
-    if "ami_id" in value:
-        out["AmiId"] = value["ami_id"]
-    if "instance_id" in value:
-        out["InstanceID"] = value["instance_id"]
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "account_id" in value:
-        out["AccountID"] = value["account_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "usage_operation" in value:
-        out["UsageOperation"] = value["usage_operation"]
-    if "product_code" in value:
-        import capo_license_manager_linux_subscriptions.types.product_code_list
-
-        out["ProductCode"] = (
-            capo_license_manager_linux_subscriptions.types.product_code_list.serialize_json(
-                value["product_code"]
-            )
-        )
-    if "last_updated_time" in value:
-        out["LastUpdatedTime"] = value["last_updated_time"]
-    if "subscription_name" in value:
-        out["SubscriptionName"] = value["subscription_name"]
-    if "os_version" in value:
-        out["OsVersion"] = value["os_version"]
-    if "subscription_provider_create_time" in value:
-        out["SubscriptionProviderCreateTime"] = value[
-            "subscription_provider_create_time"
-        ]
-    if "subscription_provider_update_time" in value:
-        out["SubscriptionProviderUpdateTime"] = value[
-            "subscription_provider_update_time"
-        ]
-    if "dual_subscription" in value:
-        out["DualSubscription"] = value["dual_subscription"]
-    if "registered_with_subscription_provider" in value:
-        out["RegisteredWithSubscriptionProvider"] = value[
-            "registered_with_subscription_provider"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("AmiId") is not None:

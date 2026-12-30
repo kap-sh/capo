@@ -53,28 +53,3 @@ def serialize_json(value: CreateClusterRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateClusterRequest:
-    out: CreateClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    if data.get("Tags") is not None:
-        import capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s
-
-        out["tags"] = (
-            capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s.deserialize_json(
-                data["Tags"]
-            )
-        )
-    if data.get("NetworkType") is not None:
-        import capo_route53_recovery_control_config.types.network_type
-
-        out["network_type"] = (
-            capo_route53_recovery_control_config.types.network_type.deserialize_json(
-                data["NetworkType"]
-            )
-        )
-    return out

@@ -18,15 +18,6 @@ class CreateTicketV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTicketV2Response) -> dict:
-    out: dict = {}
-    if "ticket_id" in value:
-        out["TicketId"] = value["ticket_id"]
-    if "ticket_src_url" in value:
-        out["TicketSrcUrl"] = value["ticket_src_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTicketV2Response:
     out: CreateTicketV2Response = {}  # type: ignore[typeddict-item]
     if data.get("TicketId") is not None:

@@ -25,25 +25,6 @@ class Receipt(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Receipt) -> dict:
-    out: dict = {}
-    if "contact_channel_arn" in value:
-        out["ContactChannelArn"] = value["contact_channel_arn"]
-    import capo_ssm_contacts.types.receipt_type
-
-    out["ReceiptType"] = capo_ssm_contacts.types.receipt_type.serialize_aws_json_1_1(
-        value["receipt_type"]
-    )
-    if "receipt_info" in value:
-        out["ReceiptInfo"] = value["receipt_info"]
-    import capo_ssm_contacts.types.date_time
-
-    out["ReceiptTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
-        value["receipt_time"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Receipt:
     out: Receipt = {}  # type: ignore[typeddict-item]
     if data.get("ContactChannelArn") is not None:

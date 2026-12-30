@@ -13,19 +13,6 @@ MetricDimensionResultSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MetricDimensionResultSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.capacity_manager_dimension
-
-        capo_ec2.types.capacity_manager_dimension.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MetricDimensionResultSet:
     import capo_ec2.types.capacity_manager_dimension
 

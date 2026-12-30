@@ -33,29 +33,6 @@ class RouteTransitIncident(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitIncident) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_geo_routes.types.route_transit_incident_effect
-
-    out["Effect"] = capo_geo_routes.types.route_transit_incident_effect.serialize_json(
-        value["effect"]
-    )
-    if "end_time" in value:
-        out["EndTime"] = value["end_time"]
-    if "start_time" in value:
-        out["StartTime"] = value["start_time"]
-    import capo_geo_routes.types.route_transit_incident_type
-
-    out["Type"] = capo_geo_routes.types.route_transit_incident_type.serialize_json(
-        value["type"]
-    )
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransitIncident:
     out: RouteTransitIncident = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

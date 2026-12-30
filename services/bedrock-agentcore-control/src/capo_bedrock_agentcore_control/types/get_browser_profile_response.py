@@ -51,49 +51,6 @@ class GetBrowserProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBrowserProfileResponse) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["profileArn"] = value["profile_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.browser_profile_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.browser_profile_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    if "last_saved_at" in value:
-        import capo_bedrock_agentcore_control.types.date_timestamp
-
-        out["lastSavedAt"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-                value["last_saved_at"]
-            )
-        )
-    if "last_saved_browser_session_id" in value:
-        out["lastSavedBrowserSessionId"] = value["last_saved_browser_session_id"]
-    if "last_saved_browser_id" in value:
-        out["lastSavedBrowserId"] = value["last_saved_browser_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBrowserProfileResponse:
     out: GetBrowserProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

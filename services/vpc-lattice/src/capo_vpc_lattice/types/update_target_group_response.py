@@ -29,27 +29,6 @@ class UpdateTargetGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTargetGroupResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "config" in value:
-        import capo_vpc_lattice.types.target_group_config
-
-        out["config"] = capo_vpc_lattice.types.target_group_config.serialize_json(
-            value["config"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateTargetGroupResponse:
     out: UpdateTargetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

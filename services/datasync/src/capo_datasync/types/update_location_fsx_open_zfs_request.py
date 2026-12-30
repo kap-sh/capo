@@ -33,23 +33,6 @@ def serialize_aws_json_1_1(value: UpdateLocationFsxOpenZfsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateLocationFsxOpenZfsRequest:
-    out: UpdateLocationFsxOpenZfsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LocationArn") is not None:
-        out["location_arn"] = data["LocationArn"]
-    else:
-        out["location_arn"] = ""
-    if data.get("Protocol") is not None:
-        import capo_datasync.types.fsx_protocol
-
-        out["protocol"] = capo_datasync.types.fsx_protocol.deserialize_aws_json_1_1(
-            data["Protocol"]
-        )
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateLocationFsxOpenZfsRequest) -> dict:
     out: dict = {}
@@ -62,23 +45,6 @@ def serialize_cbor(value: UpdateLocationFsxOpenZfsRequest) -> dict:
         )
     if "subdirectory" in value:
         out["Subdirectory"] = value["subdirectory"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateLocationFsxOpenZfsRequest:
-    out: UpdateLocationFsxOpenZfsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LocationArn") is not None:
-        out["location_arn"] = data["LocationArn"]
-    else:
-        out["location_arn"] = ""
-    if data.get("Protocol") is not None:
-        import capo_datasync.types.fsx_protocol
-
-        out["protocol"] = capo_datasync.types.fsx_protocol.deserialize_cbor(
-            data["Protocol"]
-        )
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
     return out
 
 

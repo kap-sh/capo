@@ -22,23 +22,6 @@ class CancelStepsInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelStepsInfo) -> dict:
-    out: dict = {}
-    if "step_id" in value:
-        out["StepId"] = value["step_id"]
-    if "status" in value:
-        import capo_emr.types.cancel_steps_request_status
-
-        out["Status"] = (
-            capo_emr.types.cancel_steps_request_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelStepsInfo:
     out: CancelStepsInfo = {}  # type: ignore[typeddict-item]
     if data.get("StepId") is not None:

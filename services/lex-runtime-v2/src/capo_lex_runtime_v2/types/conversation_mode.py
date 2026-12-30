@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lexruntimev2#ConversationMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ConversationMode: TypeAlias = Literal[
     "AUDIO",
@@ -11,7 +11,3 @@ ConversationMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ConversationMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ConversationMode:
-    return cast(ConversationMode, data)

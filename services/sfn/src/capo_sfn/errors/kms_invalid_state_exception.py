@@ -19,19 +19,6 @@ class KmsInvalidStateException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KmsInvalidStateException_) -> dict:
-    out: dict = {}
-    if "kms_key_state" in value:
-        import capo_sfn.types.kms_key_state
-
-        out["kmsKeyState"] = capo_sfn.types.kms_key_state.serialize_aws_json_1_0(
-            value["kms_key_state"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> KmsInvalidStateException_:
     out: KmsInvalidStateException_ = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyState") is not None:

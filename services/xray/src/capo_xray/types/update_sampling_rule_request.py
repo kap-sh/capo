@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_xray.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_xray.types.sampling_rule_update
 
@@ -23,21 +21,4 @@ def serialize_json(value: UpdateSamplingRuleRequest) -> dict:
     out["SamplingRuleUpdate"] = capo_xray.types.sampling_rule_update.serialize_json(
         value["sampling_rule_update"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateSamplingRuleRequest:
-    out: UpdateSamplingRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SamplingRuleUpdate") is not None:
-        import capo_xray.types.sampling_rule_update
-
-        out["sampling_rule_update"] = (
-            capo_xray.types.sampling_rule_update.deserialize_json(
-                data["SamplingRuleUpdate"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateSamplingRuleRequest.sampling_rule_update required"
-        )
     return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.databasemigrationservice#ReloadOptionValue``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReloadOptionValue: TypeAlias = Literal[
     "data-reload",
@@ -11,7 +11,3 @@ ReloadOptionValue: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ReloadOptionValue) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ReloadOptionValue:
-    return cast(ReloadOptionValue, data)

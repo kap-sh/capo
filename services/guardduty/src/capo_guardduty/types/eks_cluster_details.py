@@ -26,29 +26,6 @@ class EksClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksClusterDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "tags" in value:
-        import capo_guardduty.types.tags
-
-        out["tags"] = capo_guardduty.types.tags.serialize_json(value["tags"])
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EksClusterDetails:
     out: EksClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

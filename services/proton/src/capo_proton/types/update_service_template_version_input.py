@@ -65,43 +65,6 @@ def serialize_aws_json_1_0(value: UpdateServiceTemplateVersionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateServiceTemplateVersionInput:
-    out: UpdateServiceTemplateVersionInput = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("majorVersion") is not None:
-        out["major_version"] = data["majorVersion"]
-    else:
-        out["major_version"] = ""
-    if data.get("minorVersion") is not None:
-        out["minor_version"] = data["minorVersion"]
-    else:
-        out["minor_version"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("compatibleEnvironmentTemplates") is not None:
-        import capo_proton.types.compatible_environment_template_input_list
-
-        out["compatible_environment_templates"] = (
-            capo_proton.types.compatible_environment_template_input_list.deserialize_aws_json_1_0(
-                data["compatibleEnvironmentTemplates"]
-            )
-        )
-    if data.get("supportedComponentSources") is not None:
-        import capo_proton.types.service_template_supported_component_source_input_list
-
-        out["supported_component_sources"] = (
-            capo_proton.types.service_template_supported_component_source_input_list.deserialize_aws_json_1_0(
-                data["supportedComponentSources"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateServiceTemplateVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

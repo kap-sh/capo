@@ -11,15 +11,6 @@ __listOfValidationError: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfValidationError) -> list:
-    import capo_medialive.types.validation_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_medialive.types.validation_error.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfValidationError:
     import capo_medialive.types.validation_error
 

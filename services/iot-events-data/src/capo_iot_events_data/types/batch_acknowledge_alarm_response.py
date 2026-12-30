@@ -16,19 +16,6 @@ class BatchAcknowledgeAlarmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchAcknowledgeAlarmResponse) -> dict:
-    out: dict = {}
-    if "error_entries" in value:
-        import capo_iot_events_data.types.batch_alarm_action_error_entries
-
-        out["errorEntries"] = (
-            capo_iot_events_data.types.batch_alarm_action_error_entries.serialize_json(
-                value["error_entries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchAcknowledgeAlarmResponse:
     out: BatchAcknowledgeAlarmResponse = {}  # type: ignore[typeddict-item]
     if data.get("errorEntries") is not None:

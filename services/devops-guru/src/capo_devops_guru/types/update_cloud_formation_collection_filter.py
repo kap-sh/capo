@@ -25,14 +25,3 @@ def serialize_json(value: UpdateCloudFormationCollectionFilter) -> dict:
             value["stack_names"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCloudFormationCollectionFilter:
-    out: UpdateCloudFormationCollectionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("StackNames") is not None:
-        import capo_devops_guru.types.update_stack_names
-
-        out["stack_names"] = capo_devops_guru.types.update_stack_names.deserialize_json(
-            data["StackNames"]
-        )
-    return out

@@ -18,12 +18,3 @@ def serialize_json(value: StopEarthObservationJobInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_json(data: dict) -> StopEarthObservationJobInput:
-    out: StopEarthObservationJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

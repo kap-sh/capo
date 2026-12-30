@@ -24,27 +24,6 @@ class TaskScheduleDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskScheduleDetails) -> dict:
-    out: dict = {}
-    if "status_update_time" in value:
-        import capo_datasync.types.time
-
-        out["StatusUpdateTime"] = capo_datasync.types.time.serialize_aws_json_1_1(
-            value["status_update_time"]
-        )
-    if "disabled_reason" in value:
-        out["DisabledReason"] = value["disabled_reason"]
-    if "disabled_by" in value:
-        import capo_datasync.types.schedule_disabled_by
-
-        out["DisabledBy"] = (
-            capo_datasync.types.schedule_disabled_by.serialize_aws_json_1_1(
-                value["disabled_by"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TaskScheduleDetails:
     out: TaskScheduleDetails = {}  # type: ignore[typeddict-item]
     if data.get("StatusUpdateTime") is not None:
@@ -67,25 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> TaskScheduleDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskScheduleDetails) -> dict:
-    out: dict = {}
-    if "status_update_time" in value:
-        import capo_datasync.types.time
-
-        out["StatusUpdateTime"] = capo_datasync.types.time.serialize_cbor(
-            value["status_update_time"]
-        )
-    if "disabled_reason" in value:
-        out["DisabledReason"] = value["disabled_reason"]
-    if "disabled_by" in value:
-        import capo_datasync.types.schedule_disabled_by
-
-        out["DisabledBy"] = capo_datasync.types.schedule_disabled_by.serialize_cbor(
-            value["disabled_by"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TaskScheduleDetails:
     out: TaskScheduleDetails = {}  # type: ignore[typeddict-item]
     if data.get("StatusUpdateTime") is not None:

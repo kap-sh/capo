@@ -9,9 +9,5 @@ DependencyConsumerResolutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyConsumerResolutionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DependencyConsumerResolutionStatus:
     return cast(DependencyConsumerResolutionStatus, data)

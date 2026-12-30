@@ -31,26 +31,3 @@ def serialize_json(value: ReferenceInput) -> dict:
     out["referenceUrl"] = value["reference_url"]
     out["associationId"] = value["association_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ReferenceInput:
-    out: ReferenceInput = {}  # type: ignore[typeddict-item]
-    if data.get("system") is not None:
-        out["system"] = data["system"]
-    else:
-        out["system"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("referenceId") is not None:
-        out["reference_id"] = data["referenceId"]
-    else:
-        out["reference_id"] = ""
-    if data.get("referenceUrl") is not None:
-        out["reference_url"] = data["referenceUrl"]
-    else:
-        out["reference_url"] = ""
-    if data.get("associationId") is not None:
-        out["association_id"] = data["associationId"]
-    else:
-        out["association_id"] = ""
-    return out

@@ -34,19 +34,6 @@ def serialize_json(value: PutResourcePolicyInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutResourcePolicyInput:
-    out: PutResourcePolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("policy") is not None:
-        out["policy"] = data["policy"]
-    if data.get("expectedRevisionId") is not None:
-        out["expected_revision_id"] = data["expectedRevisionId"]
-    return out
-
-
 def redact_sensitive(value: PutResourcePolicyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy" in value:

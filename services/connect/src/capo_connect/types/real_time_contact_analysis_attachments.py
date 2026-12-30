@@ -11,19 +11,6 @@ RealTimeContactAnalysisAttachments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisAttachments) -> list:
-    import capo_connect.types.real_time_contact_analysis_attachment
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.real_time_contact_analysis_attachment.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RealTimeContactAnalysisAttachments:
     import capo_connect.types.real_time_contact_analysis_attachment
 

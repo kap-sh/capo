@@ -12,9 +12,5 @@ EndpointState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EndpointState:
     return cast(EndpointState, data)

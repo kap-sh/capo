@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeCustomRoutingAcceleratorAttributesRequest:
-    out: DescribeCustomRoutingAcceleratorAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcceleratorArn") is not None:
-        out["accelerator_arn"] = data["AcceleratorArn"]
-    else:
-        out["accelerator_arn"] = ""
-    return out

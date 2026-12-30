@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: EbsBlockDeviceConfig) -> dict:
     if "volumes_per_instance" in value:
         out["VolumesPerInstance"] = value["volumes_per_instance"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EbsBlockDeviceConfig:
-    out: EbsBlockDeviceConfig = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeSpecification") is not None:
-        import capo_emr.types.volume_specification
-
-        out["volume_specification"] = (
-            capo_emr.types.volume_specification.deserialize_aws_json_1_1(
-                data["VolumeSpecification"]
-            )
-        )
-    if data.get("VolumesPerInstance") is not None:
-        out["volumes_per_instance"] = data["VolumesPerInstance"]
-    return out

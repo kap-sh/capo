@@ -28,43 +28,6 @@ class GetSolNetworkOperationTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolNetworkOperationTaskDetails) -> dict:
-    out: dict = {}
-    if "task_name" in value:
-        out["taskName"] = value["task_name"]
-    if "task_context" in value:
-        import capo_tnb.types.string_map
-
-        out["taskContext"] = capo_tnb.types.string_map.serialize_json(
-            value["task_context"]
-        )
-    if "task_error_details" in value:
-        import capo_tnb.types.error_info
-
-        out["taskErrorDetails"] = capo_tnb.types.error_info.serialize_json(
-            value["task_error_details"]
-        )
-    if "task_status" in value:
-        import capo_tnb.types.task_status
-
-        out["taskStatus"] = capo_tnb.types.task_status.serialize_json(
-            value["task_status"]
-        )
-    if "task_start_time" in value:
-        import capo_tnb._protocol.serialize
-
-        out["taskStartTime"] = capo_tnb._protocol.serialize.fmt_date_time(
-            value["task_start_time"]
-        )
-    if "task_end_time" in value:
-        import capo_tnb._protocol.serialize
-
-        out["taskEndTime"] = capo_tnb._protocol.serialize.fmt_date_time(
-            value["task_end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolNetworkOperationTaskDetails:
     out: GetSolNetworkOperationTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("taskName") is not None:

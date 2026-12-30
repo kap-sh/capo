@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: ResumeBatchLoadTaskRequest) -> dict:
     out: dict = {}
     out["TaskId"] = value["task_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ResumeBatchLoadTaskRequest:
-    out: ResumeBatchLoadTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TaskId") is not None:
-        out["task_id"] = data["TaskId"]
-    else:
-        out["task_id"] = ""
-    return out

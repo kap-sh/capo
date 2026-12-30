@@ -52,28 +52,3 @@ def serialize_json(value: ListThirdPartyTelemetryEnrichmentsInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListThirdPartyTelemetryEnrichmentsInput:
-    out: ListThirdPartyTelemetryEnrichmentsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_observabilityadmin.types.third_party_telemetry_enrichment_status
-
-        out["status"] = (
-            capo_observabilityadmin.types.third_party_telemetry_enrichment_status.deserialize_json(
-                data["Status"]
-            )
-        )
-    if data.get("TelemetrySource") is not None:
-        import capo_observabilityadmin.types.third_party_telemetry_source
-
-        out["telemetry_source"] = (
-            capo_observabilityadmin.types.third_party_telemetry_source.deserialize_json(
-                data["TelemetrySource"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

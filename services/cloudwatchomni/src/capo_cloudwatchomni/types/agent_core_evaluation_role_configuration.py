@@ -11,8 +11,3 @@ class AgentCoreEvaluationRoleConfiguration(TypedDict, closed=True):
 def serialize_cbor(value: AgentCoreEvaluationRoleConfiguration) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_cbor(data: dict) -> AgentCoreEvaluationRoleConfiguration:
-    out: AgentCoreEvaluationRoleConfiguration = {}  # type: ignore[typeddict-item]
-    return out

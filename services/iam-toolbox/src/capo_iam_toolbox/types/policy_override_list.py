@@ -18,14 +18,3 @@ def serialize_json(value: PolicyOverrideList) -> list:
     for item in value:
         out.append(capo_iam_toolbox.types.policy_override.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> PolicyOverrideList:
-    import capo_iam_toolbox.types.policy_override
-
-    out: PolicyOverrideList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iam_toolbox.types.policy_override.deserialize_json(item))
-    return out

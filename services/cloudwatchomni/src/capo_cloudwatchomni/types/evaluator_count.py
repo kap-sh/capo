@@ -16,13 +16,6 @@ class EvaluatorCount(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvaluatorCount) -> dict:
-    out: dict = {}
-    out["evaluatorId"] = value["evaluator_id"]
-    out["count"] = value["count"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EvaluatorCount:
     out: EvaluatorCount = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:

@@ -18,16 +18,3 @@ def serialize_json(value: EksAnywhereSubscriptionStatusValues) -> list:
     for item in value:
         out.append(capo_eks.types.eks_anywhere_subscription_status.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EksAnywhereSubscriptionStatusValues:
-    import capo_eks.types.eks_anywhere_subscription_status
-
-    out: EksAnywhereSubscriptionStatusValues = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_eks.types.eks_anywhere_subscription_status.deserialize_json(item)
-        )
-    return out

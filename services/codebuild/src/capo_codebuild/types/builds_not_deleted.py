@@ -11,15 +11,6 @@ BuildsNotDeleted: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BuildsNotDeleted) -> list:
-    import capo_codebuild.types.build_not_deleted
-
-    out: list = []
-    for item in value:
-        out.append(capo_codebuild.types.build_not_deleted.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> BuildsNotDeleted:
     import capo_codebuild.types.build_not_deleted
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> BuildsNotDeleted:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuildsNotDeleted) -> list:
-    import capo_codebuild.types.build_not_deleted
-
-    out: list = []
-    for item in value:
-        out.append(capo_codebuild.types.build_not_deleted.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> BuildsNotDeleted:
     import capo_codebuild.types.build_not_deleted
 

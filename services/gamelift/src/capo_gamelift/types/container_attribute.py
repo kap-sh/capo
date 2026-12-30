@@ -21,15 +21,6 @@ class ContainerAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerAttribute) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["ContainerName"] = value["container_name"]
-    if "container_runtime_id" in value:
-        out["ContainerRuntimeId"] = value["container_runtime_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerAttribute:
     out: ContainerAttribute = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
@@ -40,15 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerAttribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerAttribute) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["ContainerName"] = value["container_name"]
-    if "container_runtime_id" in value:
-        out["ContainerRuntimeId"] = value["container_runtime_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ContainerAttribute:
     out: ContainerAttribute = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:

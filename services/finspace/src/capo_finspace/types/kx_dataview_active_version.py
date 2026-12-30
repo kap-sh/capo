@@ -30,37 +30,6 @@ class KxDataviewActiveVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxDataviewActiveVersion) -> dict:
-    out: dict = {}
-    if "changeset_id" in value:
-        out["changesetId"] = value["changeset_id"]
-    if "segment_configurations" in value:
-        import capo_finspace.types.kx_dataview_segment_configuration_list
-
-        out["segmentConfigurations"] = (
-            capo_finspace.types.kx_dataview_segment_configuration_list.serialize_json(
-                value["segment_configurations"]
-            )
-        )
-    if "attached_clusters" in value:
-        import capo_finspace.types.attached_cluster_list
-
-        out["attachedClusters"] = (
-            capo_finspace.types.attached_cluster_list.serialize_json(
-                value["attached_clusters"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "version_id" in value:
-        out["versionId"] = value["version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> KxDataviewActiveVersion:
     out: KxDataviewActiveVersion = {}  # type: ignore[typeddict-item]
     if data.get("changesetId") is not None:

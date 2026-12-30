@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(input_to_serialize: AttributeUpdates) -> dict:
             value
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AttributeUpdates:
-    out: AttributeUpdates = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_dynamodb.types.attribute_value_update
-
-        out[key] = capo_dynamodb.types.attribute_value_update.deserialize_aws_json_1_0(
-            value
-        )
-    return out

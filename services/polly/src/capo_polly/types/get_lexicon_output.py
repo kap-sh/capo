@@ -19,21 +19,6 @@ class GetLexiconOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLexiconOutput) -> dict:
-    out: dict = {}
-    if "lexicon" in value:
-        import capo_polly.types.lexicon
-
-        out["Lexicon"] = capo_polly.types.lexicon.serialize_json(value["lexicon"])
-    if "lexicon_attributes" in value:
-        import capo_polly.types.lexicon_attributes
-
-        out["LexiconAttributes"] = capo_polly.types.lexicon_attributes.serialize_json(
-            value["lexicon_attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLexiconOutput:
     out: GetLexiconOutput = {}  # type: ignore[typeddict-item]
     if data.get("Lexicon") is not None:

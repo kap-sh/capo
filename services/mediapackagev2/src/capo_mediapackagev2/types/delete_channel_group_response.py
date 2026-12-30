@@ -8,11 +8,6 @@ class DeleteChannelGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteChannelGroupResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteChannelGroupResponse:
     out: DeleteChannelGroupResponse = {}  # type: ignore[typeddict-item]
     return out

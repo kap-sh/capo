@@ -17,12 +17,3 @@ class GetFileSystemPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetFileSystemPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetFileSystemPolicyRequest:
-    out: GetFileSystemPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fileSystemId") is not None:
-        out["file_system_id"] = data["fileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    return out

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdatePullRequestTitleInput) -> dict:
     out["pullRequestId"] = value["pull_request_id"]
     out["title"] = value["title"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdatePullRequestTitleInput:
-    out: UpdatePullRequestTitleInput = {}  # type: ignore[typeddict-item]
-    if data.get("pullRequestId") is not None:
-        out["pull_request_id"] = data["pullRequestId"]
-    else:
-        out["pull_request_id"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    else:
-        out["title"] = ""
-    return out

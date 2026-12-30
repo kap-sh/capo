@@ -19,21 +19,6 @@ class DescribeDocumentVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDocumentVersionsResponse) -> dict:
-    out: dict = {}
-    if "document_versions" in value:
-        import capo_workdocs.types.document_version_metadata_list
-
-        out["DocumentVersions"] = (
-            capo_workdocs.types.document_version_metadata_list.serialize_json(
-                value["document_versions"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDocumentVersionsResponse:
     out: DescribeDocumentVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentVersions") is not None:

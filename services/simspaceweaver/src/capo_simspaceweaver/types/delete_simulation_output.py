@@ -8,11 +8,6 @@ class DeleteSimulationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSimulationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSimulationOutput:
     out: DeleteSimulationOutput = {}  # type: ignore[typeddict-item]
     return out

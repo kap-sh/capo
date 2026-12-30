@@ -33,32 +33,6 @@ class CodeSecurityIntegrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSecurityIntegrationSummary) -> dict:
-    out: dict = {}
-    out["integrationArn"] = value["integration_arn"]
-    out["name"] = value["name"]
-    import capo_inspector2.types.integration_type
-
-    out["type"] = capo_inspector2.types.integration_type.serialize_json(value["type"])
-    import capo_inspector2.types.integration_status
-
-    out["status"] = capo_inspector2.types.integration_status.serialize_json(
-        value["status"]
-    )
-    out["statusReason"] = value["status_reason"]
-    import capo_inspector2.types._prelude.timestamp
-
-    out["createdOn"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-        value["created_on"]
-    )
-    import capo_inspector2.types._prelude.timestamp
-
-    out["lastUpdateOn"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-        value["last_update_on"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeSecurityIntegrationSummary:
     out: CodeSecurityIntegrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:

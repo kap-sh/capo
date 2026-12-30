@@ -40,31 +40,6 @@ def serialize_json(value: GenerateMatchIdInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GenerateMatchIdInput:
-    out: GenerateMatchIdInput = {}  # type: ignore[typeddict-item]
-    if data.get("workflowName") is not None:
-        out["workflow_name"] = data["workflowName"]
-    else:
-        out["workflow_name"] = ""
-    if data.get("records") is not None:
-        import capo_entityresolution.types.record_list
-
-        out["records"] = capo_entityresolution.types.record_list.deserialize_json(
-            data["records"]
-        )
-    else:
-        out["records"] = []
-    if data.get("processingType") is not None:
-        import capo_entityresolution.types.processing_type
-
-        out["processing_type"] = (
-            capo_entityresolution.types.processing_type.deserialize_json(
-                data["processingType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GenerateMatchIdInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "records" in value:

@@ -13,9 +13,5 @@ StreamProcessorStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessorStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> StreamProcessorStatus:
     return cast(StreamProcessorStatus, data)

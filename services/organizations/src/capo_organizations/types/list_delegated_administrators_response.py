@@ -19,21 +19,6 @@ class ListDelegatedAdministratorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDelegatedAdministratorsResponse) -> dict:
-    out: dict = {}
-    if "delegated_administrators" in value:
-        import capo_organizations.types.delegated_administrators
-
-        out["DelegatedAdministrators"] = (
-            capo_organizations.types.delegated_administrators.serialize_aws_json_1_1(
-                value["delegated_administrators"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDelegatedAdministratorsResponse:
     out: ListDelegatedAdministratorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DelegatedAdministrators") is not None:

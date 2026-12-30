@@ -30,22 +30,3 @@ def serialize_json(value: UpdateDatasourcePackagesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDatasourcePackagesRequest:
-    out: UpdateDatasourcePackagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("DatasourcePackages") is not None:
-        import capo_detective.types.datasource_package_list
-
-        out["datasource_packages"] = (
-            capo_detective.types.datasource_package_list.deserialize_json(
-                data["DatasourcePackages"]
-            )
-        )
-    else:
-        out["datasource_packages"] = []
-    return out

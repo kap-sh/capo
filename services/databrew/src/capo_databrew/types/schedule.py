@@ -40,44 +40,6 @@ class Schedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Schedule) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "create_date" in value:
-        import capo_databrew.types.date
-
-        out["CreateDate"] = capo_databrew.types.date.serialize_json(
-            value["create_date"]
-        )
-    if "job_names" in value:
-        import capo_databrew.types.job_name_list
-
-        out["JobNames"] = capo_databrew.types.job_name_list.serialize_json(
-            value["job_names"]
-        )
-    if "last_modified_by" in value:
-        out["LastModifiedBy"] = value["last_modified_by"]
-    if "last_modified_date" in value:
-        import capo_databrew.types.date
-
-        out["LastModifiedDate"] = capo_databrew.types.date.serialize_json(
-            value["last_modified_date"]
-        )
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "cron_expression" in value:
-        out["CronExpression"] = value["cron_expression"]
-    if "tags" in value:
-        import capo_databrew.types.tag_map
-
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

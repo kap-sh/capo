@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: ConnectorFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ConnectorFilter:
-    out: ConnectorFilter = {}  # type: ignore[typeddict-item]
-    if data.get("filterName") is not None:
-        import capo_config_service.types.connector_filter_name
-
-        out["filter_name"] = (
-            capo_config_service.types.connector_filter_name.deserialize_aws_json_1_1(
-                data["filterName"]
-            )
-        )
-    if data.get("filterValues") is not None:
-        import capo_config_service.types.filter_value_list
-
-        out["filter_values"] = (
-            capo_config_service.types.filter_value_list.deserialize_aws_json_1_1(
-                data["filterValues"]
-            )
-        )
-    return out

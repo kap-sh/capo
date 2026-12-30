@@ -22,19 +22,6 @@ class CreateDataTableAttributeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataTableAttributeResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "attribute_id" in value:
-        out["AttributeId"] = value["attribute_id"]
-    import capo_connect.types.data_table_lock_version
-
-    out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
-        value["lock_version"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataTableAttributeResponse:
     out: CreateDataTableAttributeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

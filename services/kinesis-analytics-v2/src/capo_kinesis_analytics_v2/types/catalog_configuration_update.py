@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.glue_data_catalog_configuration_update
 
@@ -25,21 +23,4 @@ def serialize_aws_json_1_1(value: CatalogConfigurationUpdate) -> dict:
             value["glue_data_catalog_configuration_update"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CatalogConfigurationUpdate:
-    out: CatalogConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("GlueDataCatalogConfigurationUpdate") is not None:
-        import capo_kinesis_analytics_v2.types.glue_data_catalog_configuration_update
-
-        out["glue_data_catalog_configuration_update"] = (
-            capo_kinesis_analytics_v2.types.glue_data_catalog_configuration_update.deserialize_aws_json_1_1(
-                data["GlueDataCatalogConfigurationUpdate"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CatalogConfigurationUpdate.glue_data_catalog_configuration_update required"
-        )
     return out

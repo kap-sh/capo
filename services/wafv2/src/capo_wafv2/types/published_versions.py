@@ -13,17 +13,6 @@ PublishedVersions: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: PublishedVersions) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_wafv2.types.managed_rule_set_version
-
-        out[key] = capo_wafv2.types.managed_rule_set_version.serialize_aws_json_1_1(
-            value
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PublishedVersions:
     out: PublishedVersions = {}
     for key, value in data.items():

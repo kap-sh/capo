@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmediapipelines#MediaPipelineStatusUpdate``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MediaPipelineStatusUpdate: TypeAlias = Literal[
     "Pause",
@@ -11,7 +11,3 @@ MediaPipelineStatusUpdate: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MediaPipelineStatusUpdate) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MediaPipelineStatusUpdate:
-    return cast(MediaPipelineStatusUpdate, data)

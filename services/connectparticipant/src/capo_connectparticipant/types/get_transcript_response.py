@@ -22,21 +22,6 @@ class GetTranscriptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTranscriptResponse) -> dict:
-    out: dict = {}
-    if "initial_contact_id" in value:
-        out["InitialContactId"] = value["initial_contact_id"]
-    if "transcript" in value:
-        import capo_connectparticipant.types.transcript
-
-        out["Transcript"] = capo_connectparticipant.types.transcript.serialize_json(
-            value["transcript"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTranscriptResponse:
     out: GetTranscriptResponse = {}  # type: ignore[typeddict-item]
     if data.get("InitialContactId") is not None:

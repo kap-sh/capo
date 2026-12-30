@@ -52,37 +52,6 @@ def serialize_json(value: OnBehalfOfTokenExchangeConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigurationInput:
-    out: OnBehalfOfTokenExchangeConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("subjectTokenSource") is not None:
-        import capo_credentialbroker_control.types.subject_token_source_configuration
-
-        out["subject_token_source"] = (
-            capo_credentialbroker_control.types.subject_token_source_configuration.deserialize_json(
-                data["subjectTokenSource"]
-            )
-        )
-    else:
-        out["subject_token_source"] = {"$unknown": {"name": ""}}
-    if data.get("tokenExchangeActorConfiguration") is not None:
-        import capo_credentialbroker_control.types.token_exchange_actor_configuration_input
-
-        out["token_exchange_actor_configuration"] = (
-            capo_credentialbroker_control.types.token_exchange_actor_configuration_input.deserialize_json(
-                data["tokenExchangeActorConfiguration"]
-            )
-        )
-    if data.get("tokenExchangeRequesterConfiguration") is not None:
-        import capo_credentialbroker_control.types.token_exchange_requester_configuration_input
-
-        out["token_exchange_requester_configuration"] = (
-            capo_credentialbroker_control.types.token_exchange_requester_configuration_input.deserialize_json(
-                data["tokenExchangeRequesterConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: OnBehalfOfTokenExchangeConfigurationInput,
 ) -> dict[str, Any]:

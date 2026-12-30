@@ -11,15 +11,6 @@ class HttpVerification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpVerification) -> dict:
-    out: dict = {}
-    if "token" in value:
-        out["token"] = value["token"]
-    if "route_path" in value:
-        out["routePath"] = value["route_path"]
-    return out
-
-
 def deserialize_json(data: dict) -> HttpVerification:
     out: HttpVerification = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:

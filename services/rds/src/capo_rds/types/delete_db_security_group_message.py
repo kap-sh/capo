@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
 
@@ -24,11 +22,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DBSecurityGroupName", str(value["db_security_group_name"]))
         )
-
-
-def deserialize_query(el: Element) -> DeleteDBSecurityGroupMessage:
-    out: DeleteDBSecurityGroupMessage = {}  # type: ignore[typeddict-item]
-    child_db_security_group_name = el.find("DBSecurityGroupName")
-    if child_db_security_group_name is not None:
-        out["db_security_group_name"] = str(child_db_security_group_name.text or "")
-    return out

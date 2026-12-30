@@ -53,32 +53,3 @@ def serialize_aws_json_1_0(value: UpdatePreferencesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdatePreferencesRequest:
-    out: UpdatePreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("savingsEstimationMode") is not None:
-        import capo_cost_optimization_hub.types.savings_estimation_mode
-
-        out["savings_estimation_mode"] = (
-            capo_cost_optimization_hub.types.savings_estimation_mode.deserialize_aws_json_1_0(
-                data["savingsEstimationMode"]
-            )
-        )
-    if data.get("memberAccountDiscountVisibility") is not None:
-        import capo_cost_optimization_hub.types.member_account_discount_visibility
-
-        out["member_account_discount_visibility"] = (
-            capo_cost_optimization_hub.types.member_account_discount_visibility.deserialize_aws_json_1_0(
-                data["memberAccountDiscountVisibility"]
-            )
-        )
-    if data.get("preferredCommitment") is not None:
-        import capo_cost_optimization_hub.types.preferred_commitment
-
-        out["preferred_commitment"] = (
-            capo_cost_optimization_hub.types.preferred_commitment.deserialize_aws_json_1_0(
-                data["preferredCommitment"]
-            )
-        )
-    return out

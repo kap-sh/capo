@@ -39,41 +39,6 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cluster) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "cluster_endpoints" in value:
-        import capo_route53_recovery_control_config.types.__list_of_cluster_endpoint
-
-        out["ClusterEndpoints"] = (
-            capo_route53_recovery_control_config.types.__list_of_cluster_endpoint.serialize_json(
-                value["cluster_endpoints"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_route53_recovery_control_config.types.status
-
-        out["Status"] = (
-            capo_route53_recovery_control_config.types.status.serialize_json(
-                value["status"]
-            )
-        )
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "network_type" in value:
-        import capo_route53_recovery_control_config.types.network_type
-
-        out["NetworkType"] = (
-            capo_route53_recovery_control_config.types.network_type.serialize_json(
-                value["network_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:

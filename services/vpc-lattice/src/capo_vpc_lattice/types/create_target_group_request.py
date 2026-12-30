@@ -43,28 +43,3 @@ def serialize_json(value: CreateTargetGroupRequest) -> dict:
 
         out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateTargetGroupRequest:
-    out: CreateTargetGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("config") is not None:
-        import capo_vpc_lattice.types.target_group_config
-
-        out["config"] = capo_vpc_lattice.types.target_group_config.deserialize_json(
-            data["config"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_vpc_lattice.types.tag_map
-
-        out["tags"] = capo_vpc_lattice.types.tag_map.deserialize_json(data["tags"])
-    return out

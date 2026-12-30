@@ -22,14 +22,3 @@ class DeleteProviderTenantRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteProviderTenantRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProviderTenantRequest:
-    out: DeleteProviderTenantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TenantId") is not None:
-        out["tenant_id"] = data["TenantId"]
-    else:
-        out["tenant_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

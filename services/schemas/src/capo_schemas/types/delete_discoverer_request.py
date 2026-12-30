@@ -17,12 +17,3 @@ class DeleteDiscovererRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDiscovererRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDiscovererRequest:
-    out: DeleteDiscovererRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DiscovererId") is not None:
-        out["discoverer_id"] = data["DiscovererId"]
-    else:
-        out["discoverer_id"] = ""
-    return out

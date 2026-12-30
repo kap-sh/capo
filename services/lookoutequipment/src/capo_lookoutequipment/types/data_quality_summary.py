@@ -38,46 +38,6 @@ class DataQualitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataQualitySummary) -> dict:
-    out: dict = {}
-    import capo_lookoutequipment.types.insufficient_sensor_data
-
-    out["InsufficientSensorData"] = (
-        capo_lookoutequipment.types.insufficient_sensor_data.serialize_aws_json_1_0(
-            value["insufficient_sensor_data"]
-        )
-    )
-    import capo_lookoutequipment.types.missing_sensor_data
-
-    out["MissingSensorData"] = (
-        capo_lookoutequipment.types.missing_sensor_data.serialize_aws_json_1_0(
-            value["missing_sensor_data"]
-        )
-    )
-    import capo_lookoutequipment.types.invalid_sensor_data
-
-    out["InvalidSensorData"] = (
-        capo_lookoutequipment.types.invalid_sensor_data.serialize_aws_json_1_0(
-            value["invalid_sensor_data"]
-        )
-    )
-    import capo_lookoutequipment.types.unsupported_timestamps
-
-    out["UnsupportedTimestamps"] = (
-        capo_lookoutequipment.types.unsupported_timestamps.serialize_aws_json_1_0(
-            value["unsupported_timestamps"]
-        )
-    )
-    import capo_lookoutequipment.types.duplicate_timestamps
-
-    out["DuplicateTimestamps"] = (
-        capo_lookoutequipment.types.duplicate_timestamps.serialize_aws_json_1_0(
-            value["duplicate_timestamps"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DataQualitySummary:
     out: DataQualitySummary = {}  # type: ignore[typeddict-item]
     if data.get("InsufficientSensorData") is not None:

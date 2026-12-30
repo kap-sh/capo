@@ -28,22 +28,3 @@ def serialize_json(value: InitiateJobInput) -> dict:
             value["job_parameters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> InitiateJobInput:
-    out: InitiateJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("vaultName") is not None:
-        out["vault_name"] = data["vaultName"]
-    else:
-        out["vault_name"] = ""
-    if data.get("jobParameters") is not None:
-        import capo_glacier.types.job_parameters
-
-        out["job_parameters"] = capo_glacier.types.job_parameters.deserialize_json(
-            data["jobParameters"]
-        )
-    return out

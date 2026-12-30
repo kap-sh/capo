@@ -54,36 +54,3 @@ def serialize_aws_json_1_1(value: UpdateInstanceMetadataOptionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateInstanceMetadataOptionsRequest:
-    out: UpdateInstanceMetadataOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    else:
-        out["instance_name"] = ""
-    if data.get("httpTokens") is not None:
-        import capo_lightsail.types.http_tokens
-
-        out["http_tokens"] = capo_lightsail.types.http_tokens.deserialize_aws_json_1_1(
-            data["httpTokens"]
-        )
-    if data.get("httpEndpoint") is not None:
-        import capo_lightsail.types.http_endpoint
-
-        out["http_endpoint"] = (
-            capo_lightsail.types.http_endpoint.deserialize_aws_json_1_1(
-                data["httpEndpoint"]
-            )
-        )
-    if data.get("httpPutResponseHopLimit") is not None:
-        out["http_put_response_hop_limit"] = data["httpPutResponseHopLimit"]
-    if data.get("httpProtocolIpv6") is not None:
-        import capo_lightsail.types.http_protocol_ipv6
-
-        out["http_protocol_ipv6"] = (
-            capo_lightsail.types.http_protocol_ipv6.deserialize_aws_json_1_1(
-                data["httpProtocolIpv6"]
-            )
-        )
-    return out

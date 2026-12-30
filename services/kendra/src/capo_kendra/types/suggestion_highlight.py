@@ -16,15 +16,6 @@ class SuggestionHighlight(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SuggestionHighlight) -> dict:
-    out: dict = {}
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SuggestionHighlight:
     out: SuggestionHighlight = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffset") is not None:

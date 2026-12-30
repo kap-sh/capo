@@ -39,58 +39,6 @@ class Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Result) -> dict:
-    out: dict = {}
-    if "result_id" in value:
-        out["ResultId"] = value["result_id"]
-    out["StartTime"] = (
-        "NaN"
-        if value.get("start_time", 0) != value.get("start_time", 0)
-        else "Infinity"
-        if value.get("start_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("start_time", 0) == float("-inf")
-        else value.get("start_time", 0)
-    )
-    out["EndTime"] = (
-        "NaN"
-        if value.get("end_time", 0) != value.get("end_time", 0)
-        else "Infinity"
-        if value.get("end_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("end_time", 0) == float("-inf")
-        else value.get("end_time", 0)
-    )
-    out["IsPartial"] = value.get("is_partial", False)
-    if "alternatives" in value:
-        import capo_transcribe_streaming.types.alternative_list
-
-        out["Alternatives"] = (
-            capo_transcribe_streaming.types.alternative_list.serialize_json(
-                value["alternatives"]
-            )
-        )
-    if "channel_id" in value:
-        out["ChannelId"] = value["channel_id"]
-    if "language_code" in value:
-        import capo_transcribe_streaming.types.language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe_streaming.types.language_code.serialize_json(
-                value["language_code"]
-            )
-        )
-    if "language_identification" in value:
-        import capo_transcribe_streaming.types.language_identification
-
-        out["LanguageIdentification"] = (
-            capo_transcribe_streaming.types.language_identification.serialize_json(
-                value["language_identification"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Result:
     out: Result = {}  # type: ignore[typeddict-item]
     if data.get("ResultId") is not None:

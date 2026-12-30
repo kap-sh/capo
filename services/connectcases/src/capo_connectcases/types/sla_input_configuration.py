@@ -51,35 +51,6 @@ def serialize_json(value: SlaInputConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SlaInputConfiguration:
-    out: SlaInputConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("fieldId") is not None:
-        out["field_id"] = data["fieldId"]
-    if data.get("fieldName") is not None:
-        out["field_name"] = data["fieldName"]
-    if data.get("targetFieldValues") is not None:
-        import capo_connectcases.types.sla_field_value_union_list
-
-        out["target_field_values"] = (
-            capo_connectcases.types.sla_field_value_union_list.deserialize_json(
-                data["targetFieldValues"]
-            )
-        )
-    if data.get("targetSlaMinutes") is not None:
-        out["target_sla_minutes"] = data["targetSlaMinutes"]
-    else:
-        out["target_sla_minutes"] = 0
-    return out
-
-
 def redact_sensitive(value: SlaInputConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

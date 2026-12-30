@@ -27,39 +27,6 @@ class Member(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Member) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_workmail.types.member_type
-
-        out["Type"] = capo_workmail.types.member_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "state" in value:
-        import capo_workmail.types.entity_state
-
-        out["State"] = capo_workmail.types.entity_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "enabled_date" in value:
-        import capo_workmail.types.timestamp
-
-        out["EnabledDate"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["enabled_date"]
-        )
-    if "disabled_date" in value:
-        import capo_workmail.types.timestamp
-
-        out["DisabledDate"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["disabled_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -17,25 +17,6 @@ class BatchGetDiscoverableRegistryRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetDiscoverableRegistryRecordResponse) -> dict:
-    out: dict = {}
-    import capo_agent_registry.types.registry_record_summary_list
-
-    out["registryRecords"] = (
-        capo_agent_registry.types.registry_record_summary_list.serialize_json(
-            value["registry_records"]
-        )
-    )
-    import capo_agent_registry.types.batch_get_discoverable_registry_record_error_list
-
-    out["errors"] = (
-        capo_agent_registry.types.batch_get_discoverable_registry_record_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetDiscoverableRegistryRecordResponse:
     out: BatchGetDiscoverableRegistryRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryRecords") is not None:

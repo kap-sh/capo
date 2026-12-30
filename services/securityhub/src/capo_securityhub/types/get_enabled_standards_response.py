@@ -19,21 +19,6 @@ class GetEnabledStandardsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnabledStandardsResponse) -> dict:
-    out: dict = {}
-    if "standards_subscriptions" in value:
-        import capo_securityhub.types.standards_subscriptions
-
-        out["StandardsSubscriptions"] = (
-            capo_securityhub.types.standards_subscriptions.serialize_json(
-                value["standards_subscriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEnabledStandardsResponse:
     out: GetEnabledStandardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("StandardsSubscriptions") is not None:

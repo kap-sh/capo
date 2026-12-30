@@ -28,45 +28,6 @@ class FinalAutoMLJobObjectiveMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FinalAutoMLJobObjectiveMetric) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_sagemaker.types.auto_ml_job_objective_type
-
-        out["Type"] = (
-            capo_sagemaker.types.auto_ml_job_objective_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "metric_name" in value:
-        import capo_sagemaker.types.auto_ml_metric_enum
-
-        out["MetricName"] = (
-            capo_sagemaker.types.auto_ml_metric_enum.serialize_aws_json_1_1(
-                value["metric_name"]
-            )
-        )
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    if "standard_metric_name" in value:
-        import capo_sagemaker.types.auto_ml_metric_enum
-
-        out["StandardMetricName"] = (
-            capo_sagemaker.types.auto_ml_metric_enum.serialize_aws_json_1_1(
-                value["standard_metric_name"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FinalAutoMLJobObjectiveMetric:
     out: FinalAutoMLJobObjectiveMetric = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

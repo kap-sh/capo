@@ -68,43 +68,6 @@ def serialize_json(value: OAuthCredentialProviderConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationInput:
-    out: OAuthCredentialProviderConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("allowedGrantTypes") is not None:
-        import capo_credentialbroker_control.types.allowed_grant_types
-
-        out["allowed_grant_types"] = (
-            capo_credentialbroker_control.types.allowed_grant_types.deserialize_json(
-                data["allowedGrantTypes"]
-            )
-        )
-    if data.get("vendorConfigurationInput") is not None:
-        import capo_credentialbroker_control.types.o_auth_vendor_configuration_input
-
-        out["vendor_configuration_input"] = (
-            capo_credentialbroker_control.types.o_auth_vendor_configuration_input.deserialize_json(
-                data["vendorConfigurationInput"]
-            )
-        )
-    if data.get("allowedSessionBindingUrls") is not None:
-        import capo_credentialbroker_control.types.allowed_session_binding_urls
-
-        out["allowed_session_binding_urls"] = (
-            capo_credentialbroker_control.types.allowed_session_binding_urls.deserialize_json(
-                data["allowedSessionBindingUrls"]
-            )
-        )
-    if data.get("providerEncryptionConfiguration") is not None:
-        import capo_credentialbroker_control.types.provider_encryption_configuration
-
-        out["provider_encryption_configuration"] = (
-            capo_credentialbroker_control.types.provider_encryption_configuration.deserialize_json(
-                data["providerEncryptionConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: OAuthCredentialProviderConfigurationInput,
 ) -> dict[str, Any]:

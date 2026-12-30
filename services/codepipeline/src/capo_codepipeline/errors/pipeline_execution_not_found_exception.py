@@ -17,13 +17,6 @@ class PipelineExecutionNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineExecutionNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionNotFoundException_:
     out: PipelineExecutionNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -32,13 +25,6 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionNotFoundException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineExecutionNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PipelineExecutionNotFoundException_:
     out: PipelineExecutionNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

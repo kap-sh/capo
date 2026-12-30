@@ -11,17 +11,6 @@ ProviderServiceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderServiceList) -> list:
-    import capo_entityresolution.types.provider_service_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_entityresolution.types.provider_service_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProviderServiceList:
     import capo_entityresolution.types.provider_service_summary
 

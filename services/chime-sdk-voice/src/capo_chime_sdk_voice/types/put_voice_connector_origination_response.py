@@ -14,17 +14,6 @@ class PutVoiceConnectorOriginationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVoiceConnectorOriginationResponse) -> dict:
-    out: dict = {}
-    if "origination" in value:
-        import capo_chime_sdk_voice.types.origination
-
-        out["Origination"] = capo_chime_sdk_voice.types.origination.serialize_json(
-            value["origination"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutVoiceConnectorOriginationResponse:
     out: PutVoiceConnectorOriginationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Origination") is not None:

@@ -34,22 +34,3 @@ def serialize_json(value: UpdateConnectorRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConnectorRequest:
-    out: UpdateConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorId") is not None:
-        out["connector_id"] = data["ConnectorId"]
-    else:
-        out["connector_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Provider") is not None:
-        import capo_securityhub.types.cspm_provider_update_configuration
-
-        out["provider"] = (
-            capo_securityhub.types.cspm_provider_update_configuration.deserialize_json(
-                data["Provider"]
-            )
-        )
-    return out

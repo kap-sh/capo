@@ -26,23 +26,6 @@ class GetManagedThingCapabilitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedThingCapabilitiesResponse) -> dict:
-    out: dict = {}
-    if "managed_thing_id" in value:
-        out["ManagedThingId"] = value["managed_thing_id"]
-    if "capabilities" in value:
-        out["Capabilities"] = value["capabilities"]
-    if "capability_report" in value:
-        import capo_iot_managed_integrations.types.capability_report
-
-        out["CapabilityReport"] = (
-            capo_iot_managed_integrations.types.capability_report.serialize_json(
-                value["capability_report"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetManagedThingCapabilitiesResponse:
     out: GetManagedThingCapabilitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedThingId") is not None:

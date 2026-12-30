@@ -34,38 +34,6 @@ class CapacityReservation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityReservation) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    import capo_athena.types.capacity_reservation_status
-
-    out["Status"] = capo_athena.types.capacity_reservation_status.serialize_json(
-        value["status"]
-    )
-    out["TargetDpus"] = value["target_dpus"]
-    out["AllocatedDpus"] = value["allocated_dpus"]
-    if "last_allocation" in value:
-        import capo_athena.types.capacity_allocation
-
-        out["LastAllocation"] = capo_athena.types.capacity_allocation.serialize_json(
-            value["last_allocation"]
-        )
-    if "last_successful_allocation_time" in value:
-        import capo_athena.types.timestamp
-
-        out["LastSuccessfulAllocationTime"] = (
-            capo_athena.types.timestamp.serialize_json(
-                value["last_successful_allocation_time"]
-            )
-        )
-    import capo_athena.types.timestamp
-
-    out["CreationTime"] = capo_athena.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CapacityReservation:
     out: CapacityReservation = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -17,14 +17,6 @@ class CreateTrainedModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTrainedModelResponse) -> dict:
-    out: dict = {}
-    out["trainedModelArn"] = value["trained_model_arn"]
-    if "version_identifier" in value:
-        out["versionIdentifier"] = value["version_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTrainedModelResponse:
     out: CreateTrainedModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("trainedModelArn") is not None:

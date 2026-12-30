@@ -40,26 +40,3 @@ def serialize_json(value: UpdateFindingsRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFindingsRequest:
-    out: UpdateFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerArn") is not None:
-        out["analyzer_arn"] = data["analyzerArn"]
-    else:
-        out["analyzer_arn"] = ""
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    else:
-        out["status"] = ""
-    if data.get("ids") is not None:
-        import capo_accessanalyzer.types.finding_id_list
-
-        out["ids"] = capo_accessanalyzer.types.finding_id_list.deserialize_json(
-            data["ids"]
-        )
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

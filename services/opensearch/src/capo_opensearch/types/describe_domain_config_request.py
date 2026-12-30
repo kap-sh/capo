@@ -17,12 +17,3 @@ class DescribeDomainConfigRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeDomainConfigRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeDomainConfigRequest:
-    out: DescribeDomainConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetMaintenanceWindowRequest) -> dict:
     out: dict = {}
     out["WindowId"] = value["window_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowRequest:
-    out: GetMaintenanceWindowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WindowId") is not None:
-        out["window_id"] = data["WindowId"]
-    else:
-        out["window_id"] = ""
-    return out

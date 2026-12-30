@@ -48,30 +48,3 @@ def serialize_json(value: UpdateStorageRequest) -> dict:
     if "volume_size_gb" in value:
         out["volumeSizeGB"] = value["volume_size_gb"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateStorageRequest:
-    out: UpdateStorageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("currentVersion") is not None:
-        out["current_version"] = data["currentVersion"]
-    if data.get("provisionedThroughput") is not None:
-        import capo_kafka.types.provisioned_throughput
-
-        out["provisioned_throughput"] = (
-            capo_kafka.types.provisioned_throughput.deserialize_json(
-                data["provisionedThroughput"]
-            )
-        )
-    if data.get("storageMode") is not None:
-        import capo_kafka.types.storage_mode
-
-        out["storage_mode"] = capo_kafka.types.storage_mode.deserialize_json(
-            data["storageMode"]
-        )
-    if data.get("volumeSizeGB") is not None:
-        out["volume_size_gb"] = data["volumeSizeGB"]
-    return out

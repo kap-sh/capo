@@ -48,32 +48,3 @@ def serialize_json(value: CreateConfiguredAudienceModelAssociationInput) -> dict
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateConfiguredAudienceModelAssociationInput:
-    out: CreateConfiguredAudienceModelAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("configuredAudienceModelArn") is not None:
-        out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]
-    else:
-        out["configured_audience_model_arn"] = ""
-    if data.get("configuredAudienceModelAssociationName") is not None:
-        out["configured_audience_model_association_name"] = data[
-            "configuredAudienceModelAssociationName"
-        ]
-    else:
-        out["configured_audience_model_association_name"] = ""
-    if data.get("manageResourcePolicies") is not None:
-        out["manage_resource_policies"] = data["manageResourcePolicies"]
-    else:
-        out["manage_resource_policies"] = False
-    if data.get("tags") is not None:
-        import capo_cleanrooms.types.tag_map
-
-        out["tags"] = capo_cleanrooms.types.tag_map.deserialize_json(data["tags"])
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

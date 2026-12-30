@@ -32,50 +32,6 @@ class ManagedApiEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedApiEventSummary) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    if "event_type" in value:
-        import capo_apiportal.types.event_type
-
-        out["eventType"] = capo_apiportal.types.event_type.serialize_json(
-            value["event_type"]
-        )
-    if "status" in value:
-        import capo_apiportal.types.event_status
-
-        out["status"] = capo_apiportal.types.event_status.serialize_json(
-            value["status"]
-        )
-    if "waf_api_security_event_detail" in value:
-        import capo_apiportal.types.waf_api_security_event_detail
-
-        out["wafApiSecurityEventDetail"] = (
-            capo_apiportal.types.waf_api_security_event_detail.serialize_json(
-                value["waf_api_security_event_detail"]
-            )
-        )
-    if "started_at" in value:
-        import capo_apiportal.types._prelude.timestamp
-
-        out["startedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_apiportal.types._prelude.timestamp
-
-        out["endedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "updated_at" in value:
-        import capo_apiportal.types._prelude.timestamp
-
-        out["updatedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedApiEventSummary:
     out: ManagedApiEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

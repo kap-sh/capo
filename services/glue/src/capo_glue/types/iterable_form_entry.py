@@ -16,13 +16,6 @@ class IterableFormEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IterableFormEntry) -> dict:
-    out: dict = {}
-    if "form_type_id" in value:
-        out["FormTypeId"] = value["form_type_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IterableFormEntry:
     out: IterableFormEntry = {}  # type: ignore[typeddict-item]
     if data.get("FormTypeId") is not None:

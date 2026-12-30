@@ -24,23 +24,6 @@ class RdsDbInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsDbInstance) -> dict:
-    out: dict = {}
-    if "db_instance_identifier" in value:
-        out["dbInstanceIdentifier"] = value["db_instance_identifier"]
-    if "db_cluster_identifier" in value:
-        out["dbClusterIdentifier"] = value["db_cluster_identifier"]
-    if "db_instance_arn" in value:
-        out["dbInstanceArn"] = value["db_instance_arn"]
-    if "dbi_resource_id" in value:
-        out["dbiResourceId"] = value["dbi_resource_id"]
-    if "engine" in value:
-        out["engine"] = value["engine"]
-    if "engine_version" in value:
-        out["engineVersion"] = value["engine_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> RdsDbInstance:
     out: RdsDbInstance = {}  # type: ignore[typeddict-item]
     if data.get("dbInstanceIdentifier") is not None:

@@ -54,59 +54,6 @@ class FlywheelIterationProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlywheelIterationProperties) -> dict:
-    out: dict = {}
-    if "flywheel_arn" in value:
-        out["FlywheelArn"] = value["flywheel_arn"]
-    if "flywheel_iteration_id" in value:
-        out["FlywheelIterationId"] = value["flywheel_iteration_id"]
-    if "creation_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["CreationTime"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "end_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["EndTime"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "status" in value:
-        import capo_comprehend.types.flywheel_iteration_status
-
-        out["Status"] = (
-            capo_comprehend.types.flywheel_iteration_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "evaluated_model_arn" in value:
-        out["EvaluatedModelArn"] = value["evaluated_model_arn"]
-    if "evaluated_model_metrics" in value:
-        import capo_comprehend.types.flywheel_model_evaluation_metrics
-
-        out["EvaluatedModelMetrics"] = (
-            capo_comprehend.types.flywheel_model_evaluation_metrics.serialize_aws_json_1_1(
-                value["evaluated_model_metrics"]
-            )
-        )
-    if "trained_model_arn" in value:
-        out["TrainedModelArn"] = value["trained_model_arn"]
-    if "trained_model_metrics" in value:
-        import capo_comprehend.types.flywheel_model_evaluation_metrics
-
-        out["TrainedModelMetrics"] = (
-            capo_comprehend.types.flywheel_model_evaluation_metrics.serialize_aws_json_1_1(
-                value["trained_model_metrics"]
-            )
-        )
-    if "evaluation_manifest_s3_prefix" in value:
-        out["EvaluationManifestS3Prefix"] = value["evaluation_manifest_s3_prefix"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlywheelIterationProperties:
     out: FlywheelIterationProperties = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:
@@ -161,57 +108,6 @@ def deserialize_aws_json_1_1(data: dict) -> FlywheelIterationProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FlywheelIterationProperties) -> dict:
-    out: dict = {}
-    if "flywheel_arn" in value:
-        out["FlywheelArn"] = value["flywheel_arn"]
-    if "flywheel_iteration_id" in value:
-        out["FlywheelIterationId"] = value["flywheel_iteration_id"]
-    if "creation_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["CreationTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "end_time" in value:
-        import capo_comprehend.types.timestamp
-
-        out["EndTime"] = capo_comprehend.types.timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    if "status" in value:
-        import capo_comprehend.types.flywheel_iteration_status
-
-        out["Status"] = capo_comprehend.types.flywheel_iteration_status.serialize_cbor(
-            value["status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "evaluated_model_arn" in value:
-        out["EvaluatedModelArn"] = value["evaluated_model_arn"]
-    if "evaluated_model_metrics" in value:
-        import capo_comprehend.types.flywheel_model_evaluation_metrics
-
-        out["EvaluatedModelMetrics"] = (
-            capo_comprehend.types.flywheel_model_evaluation_metrics.serialize_cbor(
-                value["evaluated_model_metrics"]
-            )
-        )
-    if "trained_model_arn" in value:
-        out["TrainedModelArn"] = value["trained_model_arn"]
-    if "trained_model_metrics" in value:
-        import capo_comprehend.types.flywheel_model_evaluation_metrics
-
-        out["TrainedModelMetrics"] = (
-            capo_comprehend.types.flywheel_model_evaluation_metrics.serialize_cbor(
-                value["trained_model_metrics"]
-            )
-        )
-    if "evaluation_manifest_s3_prefix" in value:
-        out["EvaluationManifestS3Prefix"] = value["evaluation_manifest_s3_prefix"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FlywheelIterationProperties:
     out: FlywheelIterationProperties = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelArn") is not None:

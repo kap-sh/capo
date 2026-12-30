@@ -34,16 +34,3 @@ def serialize_aws_json_1_1(value: ResourceFilters) -> dict:
     if "region" in value:
         out["Region"] = value["region"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResourceFilters:
-    out: ResourceFilters = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    if data.get("ResourceName") is not None:
-        out["resource_name"] = data["ResourceName"]
-    if data.get("Region") is not None:
-        out["region"] = data["Region"]
-    return out

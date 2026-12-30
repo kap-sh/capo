@@ -16,13 +16,6 @@ class CreateInferenceRouterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInferenceRouterOutput) -> dict:
-    out: dict = {}
-    if "inference_router_arn" in value:
-        out["InferenceRouterArn"] = value["inference_router_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateInferenceRouterOutput:
     out: CreateInferenceRouterOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceRouterArn") is not None:

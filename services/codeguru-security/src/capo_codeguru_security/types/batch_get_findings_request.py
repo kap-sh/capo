@@ -26,18 +26,3 @@ def serialize_json(value: BatchGetFindingsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetFindingsRequest:
-    out: BatchGetFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("findingIdentifiers") is not None:
-        import capo_codeguru_security.types.finding_identifiers
-
-        out["finding_identifiers"] = (
-            capo_codeguru_security.types.finding_identifiers.deserialize_json(
-                data["findingIdentifiers"]
-            )
-        )
-    else:
-        out["finding_identifiers"] = []
-    return out

@@ -88,57 +88,6 @@ def serialize_aws_json_1_1(value: CreateLocationFsxWindowsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateLocationFsxWindowsRequest:
-    out: CreateLocationFsxWindowsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
-    if data.get("FsxFilesystemArn") is not None:
-        out["fsx_filesystem_arn"] = data["FsxFilesystemArn"]
-    else:
-        out["fsx_filesystem_arn"] = ""
-    if data.get("SecurityGroupArns") is not None:
-        import capo_datasync.types.ec2_security_group_arn_list
-
-        out["security_group_arns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.deserialize_aws_json_1_1(
-                data["SecurityGroupArns"]
-            )
-        )
-    else:
-        out["security_group_arns"] = []
-    if data.get("Tags") is not None:
-        import capo_datasync.types.input_tag_list
-
-        out["tags"] = capo_datasync.types.input_tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("User") is not None:
-        out["user"] = data["User"]
-    else:
-        out["user"] = ""
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    if data.get("CmkSecretConfig") is not None:
-        import capo_datasync.types.cmk_secret_config
-
-        out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_aws_json_1_1(
-                data["CmkSecretConfig"]
-            )
-        )
-    if data.get("CustomSecretConfig") is not None:
-        import capo_datasync.types.custom_secret_config
-
-        out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_aws_json_1_1(
-                data["CustomSecretConfig"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateLocationFsxWindowsRequest) -> dict:
     out: dict = {}
@@ -173,55 +122,6 @@ def serialize_cbor(value: CreateLocationFsxWindowsRequest) -> dict:
         out["CustomSecretConfig"] = (
             capo_datasync.types.custom_secret_config.serialize_cbor(
                 value["custom_secret_config"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateLocationFsxWindowsRequest:
-    out: CreateLocationFsxWindowsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
-    if data.get("FsxFilesystemArn") is not None:
-        out["fsx_filesystem_arn"] = data["FsxFilesystemArn"]
-    else:
-        out["fsx_filesystem_arn"] = ""
-    if data.get("SecurityGroupArns") is not None:
-        import capo_datasync.types.ec2_security_group_arn_list
-
-        out["security_group_arns"] = (
-            capo_datasync.types.ec2_security_group_arn_list.deserialize_cbor(
-                data["SecurityGroupArns"]
-            )
-        )
-    else:
-        out["security_group_arns"] = []
-    if data.get("Tags") is not None:
-        import capo_datasync.types.input_tag_list
-
-        out["tags"] = capo_datasync.types.input_tag_list.deserialize_cbor(data["Tags"])
-    if data.get("User") is not None:
-        out["user"] = data["User"]
-    else:
-        out["user"] = ""
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    if data.get("CmkSecretConfig") is not None:
-        import capo_datasync.types.cmk_secret_config
-
-        out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_cbor(
-                data["CmkSecretConfig"]
-            )
-        )
-    if data.get("CustomSecretConfig") is not None:
-        import capo_datasync.types.custom_secret_config
-
-        out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_cbor(
-                data["CustomSecretConfig"]
             )
         )
     return out

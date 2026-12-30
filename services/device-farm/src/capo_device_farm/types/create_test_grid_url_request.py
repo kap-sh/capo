@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: CreateTestGridUrlRequest) -> dict:
     out["projectArn"] = value["project_arn"]
     out["expiresInSeconds"] = value["expires_in_seconds"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateTestGridUrlRequest:
-    out: CreateTestGridUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectArn") is not None:
-        out["project_arn"] = data["projectArn"]
-    else:
-        out["project_arn"] = ""
-    if data.get("expiresInSeconds") is not None:
-        out["expires_in_seconds"] = data["expiresInSeconds"]
-    else:
-        out["expires_in_seconds"] = 0
-    return out

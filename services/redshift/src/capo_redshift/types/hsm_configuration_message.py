@@ -21,20 +21,6 @@ class HsmConfigurationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: HsmConfigurationMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "hsm_configurations" in value:
-        import capo_redshift.types.hsm_configuration_list
-
-        capo_redshift.types.hsm_configuration_list.serialize_query(
-            value["hsm_configurations"], pairs, f"{key_prefix}HsmConfigurations"
-        )
-
-
 def deserialize_query(el: Element) -> HsmConfigurationMessage:
     out: HsmConfigurationMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

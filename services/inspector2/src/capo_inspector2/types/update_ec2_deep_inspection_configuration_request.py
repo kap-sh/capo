@@ -27,16 +27,3 @@ def serialize_json(value: UpdateEc2DeepInspectionConfigurationRequest) -> dict:
             value["package_paths"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEc2DeepInspectionConfigurationRequest:
-    out: UpdateEc2DeepInspectionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("activateDeepInspection") is not None:
-        out["activate_deep_inspection"] = data["activateDeepInspection"]
-    if data.get("packagePaths") is not None:
-        import capo_inspector2.types.path_list
-
-        out["package_paths"] = capo_inspector2.types.path_list.deserialize_json(
-            data["packagePaths"]
-        )
-    return out

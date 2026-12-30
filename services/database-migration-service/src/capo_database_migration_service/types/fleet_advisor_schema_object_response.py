@@ -29,21 +29,6 @@ class FleetAdvisorSchemaObjectResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetAdvisorSchemaObjectResponse) -> dict:
-    out: dict = {}
-    if "schema_id" in value:
-        out["SchemaId"] = value["schema_id"]
-    if "object_type" in value:
-        out["ObjectType"] = value["object_type"]
-    if "number_of_objects" in value:
-        out["NumberOfObjects"] = value["number_of_objects"]
-    if "code_line_count" in value:
-        out["CodeLineCount"] = value["code_line_count"]
-    if "code_size" in value:
-        out["CodeSize"] = value["code_size"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FleetAdvisorSchemaObjectResponse:
     out: FleetAdvisorSchemaObjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaId") is not None:

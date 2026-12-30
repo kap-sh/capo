@@ -18,12 +18,3 @@ def serialize_json(value: ZipUploadRequest) -> dict:
     out: dict = {}
     out["Digest"] = value["digest"]
     return out
-
-
-def deserialize_json(data: dict) -> ZipUploadRequest:
-    out: ZipUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Digest") is not None:
-        out["digest"] = data["Digest"]
-    else:
-        out["digest"] = ""
-    return out

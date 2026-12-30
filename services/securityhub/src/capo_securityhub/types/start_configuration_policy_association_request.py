@@ -28,14 +28,3 @@ def serialize_json(value: StartConfigurationPolicyAssociationRequest) -> dict:
 
         out["Target"] = capo_securityhub.types.target.serialize_json(value["target"])
     return out
-
-
-def deserialize_json(data: dict) -> StartConfigurationPolicyAssociationRequest:
-    out: StartConfigurationPolicyAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationPolicyIdentifier") is not None:
-        out["configuration_policy_identifier"] = data["ConfigurationPolicyIdentifier"]
-    if data.get("Target") is not None:
-        import capo_securityhub.types.target
-
-        out["target"] = capo_securityhub.types.target.deserialize_json(data["Target"])
-    return out

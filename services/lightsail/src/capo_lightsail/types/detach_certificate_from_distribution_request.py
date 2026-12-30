@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DetachCertificateFromDistributionRequest) -> d
     out: dict = {}
     out["distributionName"] = value["distribution_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetachCertificateFromDistributionRequest:
-    out: DetachCertificateFromDistributionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("distributionName") is not None:
-        out["distribution_name"] = data["distributionName"]
-    else:
-        out["distribution_name"] = ""
-    return out

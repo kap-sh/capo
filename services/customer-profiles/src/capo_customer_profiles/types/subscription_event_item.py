@@ -27,33 +27,6 @@ class SubscriptionEventItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionEventItem) -> dict:
-    out: dict = {}
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    if "updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["UpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "event_type" in value:
-        import capo_customer_profiles.types.subscription_event_type
-
-        out["EventType"] = (
-            capo_customer_profiles.types.subscription_event_type.serialize_json(
-                value["event_type"]
-            )
-        )
-    if "event" in value:
-        import capo_customer_profiles.types.subscription_event
-
-        out["Event"] = capo_customer_profiles.types.subscription_event.serialize_json(
-            value["event"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubscriptionEventItem:
     out: SubscriptionEventItem = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:

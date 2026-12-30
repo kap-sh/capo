@@ -26,19 +26,6 @@ class AccountLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountLimit) -> dict:
-    out: dict = {}
-    out["TotalCodeSize"] = value.get("total_code_size", 0)
-    out["CodeSizeUnzipped"] = value.get("code_size_unzipped", 0)
-    out["CodeSizeZipped"] = value.get("code_size_zipped", 0)
-    out["ConcurrentExecutions"] = value.get("concurrent_executions", 0)
-    if "unreserved_concurrent_executions" in value:
-        out["UnreservedConcurrentExecutions"] = value[
-            "unreserved_concurrent_executions"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountLimit:
     out: AccountLimit = {}  # type: ignore[typeddict-item]
     if data.get("TotalCodeSize") is not None:

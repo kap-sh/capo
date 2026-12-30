@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: DescribeFeaturedResultsSetRequest) -> dict:
     out["IndexId"] = value["index_id"]
     out["FeaturedResultsSetId"] = value["featured_results_set_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeFeaturedResultsSetRequest:
-    out: DescribeFeaturedResultsSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("FeaturedResultsSetId") is not None:
-        out["featured_results_set_id"] = data["FeaturedResultsSetId"]
-    else:
-        out["featured_results_set_id"] = ""
-    return out

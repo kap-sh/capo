@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_config_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_config_service.types.client_token
     import capo_config_service.types.evaluation_context
@@ -60,47 +58,4 @@ def serialize_aws_json_1_1(value: StartResourceEvaluationRequest) -> dict:
         out["EvaluationTimeout"] = value["evaluation_timeout"]
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartResourceEvaluationRequest:
-    out: StartResourceEvaluationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceDetails") is not None:
-        import capo_config_service.types.resource_details
-
-        out["resource_details"] = (
-            capo_config_service.types.resource_details.deserialize_aws_json_1_1(
-                data["ResourceDetails"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartResourceEvaluationRequest.resource_details required"
-        )
-    if data.get("EvaluationContext") is not None:
-        import capo_config_service.types.evaluation_context
-
-        out["evaluation_context"] = (
-            capo_config_service.types.evaluation_context.deserialize_aws_json_1_1(
-                data["EvaluationContext"]
-            )
-        )
-    if data.get("EvaluationMode") is not None:
-        import capo_config_service.types.evaluation_mode
-
-        out["evaluation_mode"] = (
-            capo_config_service.types.evaluation_mode.deserialize_aws_json_1_1(
-                data["EvaluationMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["evaluation_mode"] = typing.cast(
-            "capo_config_service.types.evaluation_mode.EvaluationMode", ""
-        )
-    if data.get("EvaluationTimeout") is not None:
-        out["evaluation_timeout"] = data["EvaluationTimeout"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

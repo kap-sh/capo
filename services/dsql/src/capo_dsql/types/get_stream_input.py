@@ -20,16 +20,3 @@ class GetStreamInput(TypedDict, closed=True):
 def serialize_json(value: GetStreamInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetStreamInput:
-    out: GetStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("clusterIdentifier") is not None:
-        out["cluster_identifier"] = data["clusterIdentifier"]
-    else:
-        out["cluster_identifier"] = ""
-    if data.get("streamIdentifier") is not None:
-        out["stream_identifier"] = data["streamIdentifier"]
-    else:
-        out["stream_identifier"] = ""
-    return out

@@ -13,15 +13,6 @@ LineItemStatusCounts: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: LineItemStatusCounts) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_outposts.types.line_item_status
-
-        out[capo_outposts.types.line_item_status.serialize_json(key)] = value
-    return out
-
-
 def deserialize_json(data: dict) -> LineItemStatusCounts:
     out: LineItemStatusCounts = {}
     for key, value in data.items():

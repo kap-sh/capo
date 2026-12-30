@@ -22,21 +22,6 @@ class BatchImportEvidenceToAssessmentControlError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchImportEvidenceToAssessmentControlError) -> dict:
-    out: dict = {}
-    if "manual_evidence" in value:
-        import capo_auditmanager.types.manual_evidence
-
-        out["manualEvidence"] = capo_auditmanager.types.manual_evidence.serialize_json(
-            value["manual_evidence"]
-        )
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchImportEvidenceToAssessmentControlError:
     out: BatchImportEvidenceToAssessmentControlError = {}  # type: ignore[typeddict-item]
     if data.get("manualEvidence") is not None:

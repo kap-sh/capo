@@ -142,65 +142,6 @@ def serialize_json(value: UpdateBranchRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBranchRequest:
-    out: UpdateBranchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    else:
-        out["branch_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("framework") is not None:
-        out["framework"] = data["framework"]
-    if data.get("stage") is not None:
-        import capo_amplify.types.stage
-
-        out["stage"] = capo_amplify.types.stage.deserialize_json(data["stage"])
-    if data.get("enableNotification") is not None:
-        out["enable_notification"] = data["enableNotification"]
-    if data.get("enableAutoBuild") is not None:
-        out["enable_auto_build"] = data["enableAutoBuild"]
-    if data.get("enableSkewProtection") is not None:
-        out["enable_skew_protection"] = data["enableSkewProtection"]
-    if data.get("environmentVariables") is not None:
-        import capo_amplify.types.environment_variables
-
-        out["environment_variables"] = (
-            capo_amplify.types.environment_variables.deserialize_json(
-                data["environmentVariables"]
-            )
-        )
-    if data.get("basicAuthCredentials") is not None:
-        out["basic_auth_credentials"] = data["basicAuthCredentials"]
-    if data.get("enableBasicAuth") is not None:
-        out["enable_basic_auth"] = data["enableBasicAuth"]
-    if data.get("enablePerformanceMode") is not None:
-        out["enable_performance_mode"] = data["enablePerformanceMode"]
-    if data.get("buildSpec") is not None:
-        out["build_spec"] = data["buildSpec"]
-    if data.get("ttl") is not None:
-        out["ttl"] = data["ttl"]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("enablePullRequestPreview") is not None:
-        out["enable_pull_request_preview"] = data["enablePullRequestPreview"]
-    if data.get("pullRequestEnvironmentName") is not None:
-        out["pull_request_environment_name"] = data["pullRequestEnvironmentName"]
-    if data.get("backendEnvironmentArn") is not None:
-        out["backend_environment_arn"] = data["backendEnvironmentArn"]
-    if data.get("backend") is not None:
-        import capo_amplify.types.backend
-
-        out["backend"] = capo_amplify.types.backend.deserialize_json(data["backend"])
-    if data.get("computeRoleArn") is not None:
-        out["compute_role_arn"] = data["computeRoleArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateBranchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_credentials" in value:

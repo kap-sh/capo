@@ -38,43 +38,6 @@ class EksAddOnFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAddOnFulfillmentOption) -> dict:
-    out: dict = {}
-    out["fulfillmentOptionId"] = value["fulfillment_option_id"]
-    out["fulfillmentOptionName"] = value["fulfillment_option_name"]
-    import capo_marketplace_discovery.types.fulfillment_option_type
-
-    out["fulfillmentOptionType"] = (
-        capo_marketplace_discovery.types.fulfillment_option_type.serialize_json(
-            value["fulfillment_option_type"]
-        )
-    )
-    out["fulfillmentOptionDisplayName"] = value["fulfillment_option_display_name"]
-    if "fulfillment_option_version" in value:
-        out["fulfillmentOptionVersion"] = value["fulfillment_option_version"]
-    if "operating_systems" in value:
-        import capo_marketplace_discovery.types.eks_add_on_operating_system_list
-
-        out["operatingSystems"] = (
-            capo_marketplace_discovery.types.eks_add_on_operating_system_list.serialize_json(
-                value["operating_systems"]
-            )
-        )
-    if "release_notes" in value:
-        out["releaseNotes"] = value["release_notes"]
-    if "usage_instructions" in value:
-        out["usageInstructions"] = value["usage_instructions"]
-    if "aws_supported_services" in value:
-        import capo_marketplace_discovery.types.aws_supported_service_list
-
-        out["awsSupportedServices"] = (
-            capo_marketplace_discovery.types.aws_supported_service_list.serialize_json(
-                value["aws_supported_services"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EksAddOnFulfillmentOption:
     out: EksAddOnFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:

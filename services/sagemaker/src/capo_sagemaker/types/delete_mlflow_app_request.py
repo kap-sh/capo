@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DeleteMlflowAppRequest) -> dict:
     if "arn" in value:
         out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteMlflowAppRequest:
-    out: DeleteMlflowAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    return out

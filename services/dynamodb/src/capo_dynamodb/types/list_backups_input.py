@@ -66,38 +66,3 @@ def serialize_aws_json_1_0(value: ListBackupsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListBackupsInput:
-    out: ListBackupsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("TimeRangeLowerBound") is not None:
-        import capo_dynamodb.types.time_range_lower_bound
-
-        out["time_range_lower_bound"] = (
-            capo_dynamodb.types.time_range_lower_bound.deserialize_aws_json_1_0(
-                data["TimeRangeLowerBound"]
-            )
-        )
-    if data.get("TimeRangeUpperBound") is not None:
-        import capo_dynamodb.types.time_range_upper_bound
-
-        out["time_range_upper_bound"] = (
-            capo_dynamodb.types.time_range_upper_bound.deserialize_aws_json_1_0(
-                data["TimeRangeUpperBound"]
-            )
-        )
-    if data.get("ExclusiveStartBackupArn") is not None:
-        out["exclusive_start_backup_arn"] = data["ExclusiveStartBackupArn"]
-    if data.get("BackupType") is not None:
-        import capo_dynamodb.types.backup_type_filter
-
-        out["backup_type"] = (
-            capo_dynamodb.types.backup_type_filter.deserialize_aws_json_1_0(
-                data["BackupType"]
-            )
-        )
-    return out

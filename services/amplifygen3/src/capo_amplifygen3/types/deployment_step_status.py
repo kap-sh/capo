@@ -11,9 +11,5 @@ DeploymentStepStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentStepStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DeploymentStepStatus:
     return cast(DeploymentStepStatus, data)

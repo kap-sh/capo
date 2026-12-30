@@ -16,12 +16,3 @@ class GetMulticastGroupRequest(TypedDict, closed=True):
 def serialize_json(value: GetMulticastGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMulticastGroupRequest:
-    out: GetMulticastGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

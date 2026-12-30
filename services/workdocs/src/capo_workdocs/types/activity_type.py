@@ -40,9 +40,5 @@ ActivityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActivityType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ActivityType:
     return cast(ActivityType, data)

@@ -31,16 +31,3 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
     if "stage_name" in value:
         out["stageName"] = value["stage_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDeploymentRequest:
-    out: CreateDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiId") is not None:
-        out["api_id"] = data["ApiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("stageName") is not None:
-        out["stage_name"] = data["stageName"]
-    return out

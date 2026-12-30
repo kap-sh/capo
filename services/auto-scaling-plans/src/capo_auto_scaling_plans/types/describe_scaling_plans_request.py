@@ -57,30 +57,3 @@ def serialize_aws_json_1_1(value: DescribeScalingPlansRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeScalingPlansRequest:
-    out: DescribeScalingPlansRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ScalingPlanNames") is not None:
-        import capo_auto_scaling_plans.types.scaling_plan_names
-
-        out["scaling_plan_names"] = (
-            capo_auto_scaling_plans.types.scaling_plan_names.deserialize_aws_json_1_1(
-                data["ScalingPlanNames"]
-            )
-        )
-    if data.get("ScalingPlanVersion") is not None:
-        out["scaling_plan_version"] = data["ScalingPlanVersion"]
-    if data.get("ApplicationSources") is not None:
-        import capo_auto_scaling_plans.types.application_sources
-
-        out["application_sources"] = (
-            capo_auto_scaling_plans.types.application_sources.deserialize_aws_json_1_1(
-                data["ApplicationSources"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

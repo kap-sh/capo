@@ -11,15 +11,6 @@ DataSourceRunActivities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceRunActivities) -> list:
-    import capo_datazone.types.data_source_run_activity
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.data_source_run_activity.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataSourceRunActivities:
     import capo_datazone.types.data_source_run_activity
 

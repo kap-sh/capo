@@ -37,17 +37,6 @@ def serialize_aws_json_1_1(value: LaunchTemplateSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LaunchTemplateSpecification:
-    out: LaunchTemplateSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("LaunchTemplateId") is not None:
-        out["launch_template_id"] = data["LaunchTemplateId"]
-    if data.get("LaunchTemplateName") is not None:
-        out["launch_template_name"] = data["LaunchTemplateName"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: LaunchTemplateSpecification) -> dict:
     out: dict = {}
@@ -57,15 +46,4 @@ def serialize_cbor(value: LaunchTemplateSpecification) -> dict:
         out["LaunchTemplateName"] = value["launch_template_name"]
     if "version" in value:
         out["Version"] = value["version"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> LaunchTemplateSpecification:
-    out: LaunchTemplateSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("LaunchTemplateId") is not None:
-        out["launch_template_id"] = data["LaunchTemplateId"]
-    if data.get("LaunchTemplateName") is not None:
-        out["launch_template_name"] = data["LaunchTemplateName"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
     return out

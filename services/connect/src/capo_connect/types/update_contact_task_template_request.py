@@ -26,20 +26,3 @@ def serialize_json(value: UpdateContactTaskTemplateRequest) -> dict:
     out["TaskTemplateId"] = value["task_template_id"]
     out["ContactId"] = value["contact_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContactTaskTemplateRequest:
-    out: UpdateContactTaskTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("TaskTemplateId") is not None:
-        out["task_template_id"] = data["TaskTemplateId"]
-    else:
-        out["task_template_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    return out

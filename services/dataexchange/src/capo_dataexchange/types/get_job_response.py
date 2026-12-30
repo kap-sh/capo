@@ -39,51 +39,6 @@ class GetJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "asset_configuration" in value:
-        import capo_dataexchange.types.asset_configuration
-
-        out["AssetConfiguration"] = (
-            capo_dataexchange.types.asset_configuration.serialize_json(
-                value["asset_configuration"]
-            )
-        )
-    if "created_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["CreatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "details" in value:
-        import capo_dataexchange.types.response_details
-
-        out["Details"] = capo_dataexchange.types.response_details.serialize_json(
-            value["details"]
-        )
-    if "errors" in value:
-        import capo_dataexchange.types.list_of_job_error
-
-        out["Errors"] = capo_dataexchange.types.list_of_job_error.serialize_json(
-            value["errors"]
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "updated_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["UpdatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetJobResponse:
     out: GetJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -36,37 +36,6 @@ class DescribeCertificateProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCertificateProviderResponse) -> dict:
-    out: dict = {}
-    if "certificate_provider_name" in value:
-        out["certificateProviderName"] = value["certificate_provider_name"]
-    if "certificate_provider_arn" in value:
-        out["certificateProviderArn"] = value["certificate_provider_arn"]
-    if "lambda_function_arn" in value:
-        out["lambdaFunctionArn"] = value["lambda_function_arn"]
-    if "account_default_for_operations" in value:
-        import capo_iot.types.certificate_provider_account_default_for_operations
-
-        out["accountDefaultForOperations"] = (
-            capo_iot.types.certificate_provider_account_default_for_operations.serialize_json(
-                value["account_default_for_operations"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.date_type
-
-        out["lastModifiedDate"] = capo_iot.types.date_type.serialize_json(
-            value["last_modified_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeCertificateProviderResponse:
     out: DescribeCertificateProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateProviderName") is not None:

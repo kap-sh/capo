@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: GetDeliveryDestinationPolicyRequest) -> dict:
     out: dict = {}
     out["deliveryDestinationName"] = value["delivery_destination_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDeliveryDestinationPolicyRequest:
-    out: GetDeliveryDestinationPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("deliveryDestinationName") is not None:
-        out["delivery_destination_name"] = data["deliveryDestinationName"]
-    else:
-        out["delivery_destination_name"] = ""
-    return out

@@ -35,49 +35,6 @@ class MetricsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricsSummary) -> dict:
-    out: dict = {}
-    if "date" in value:
-        import capo_codeguru_security.types._prelude.timestamp
-
-        out["date"] = capo_codeguru_security.types._prelude.timestamp.serialize_json(
-            value["date"]
-        )
-    if "open_findings" in value:
-        import capo_codeguru_security.types.finding_metrics_value_per_severity
-
-        out["openFindings"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.serialize_json(
-                value["open_findings"]
-            )
-        )
-    if "categories_with_most_findings" in value:
-        import capo_codeguru_security.types.categories_with_most_findings
-
-        out["categoriesWithMostFindings"] = (
-            capo_codeguru_security.types.categories_with_most_findings.serialize_json(
-                value["categories_with_most_findings"]
-            )
-        )
-    if "scans_with_most_open_findings" in value:
-        import capo_codeguru_security.types.scans_with_most_open_findings
-
-        out["scansWithMostOpenFindings"] = (
-            capo_codeguru_security.types.scans_with_most_open_findings.serialize_json(
-                value["scans_with_most_open_findings"]
-            )
-        )
-    if "scans_with_most_open_critical_findings" in value:
-        import capo_codeguru_security.types.scans_with_most_open_critical_findings
-
-        out["scansWithMostOpenCriticalFindings"] = (
-            capo_codeguru_security.types.scans_with_most_open_critical_findings.serialize_json(
-                value["scans_with_most_open_critical_findings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetricsSummary:
     out: MetricsSummary = {}  # type: ignore[typeddict-item]
     if data.get("date") is not None:

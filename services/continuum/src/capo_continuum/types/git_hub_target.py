@@ -26,17 +26,6 @@ class GitHubTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubTarget) -> dict:
-    out: dict = {}
-    out["owner"] = value["owner"]
-    out["repository"] = value["repository"]
-    if "pull_request_number" in value:
-        out["pullRequestNumber"] = value["pull_request_number"]
-    if "head_sha" in value:
-        out["headSha"] = value["head_sha"]
-    return out
-
-
 def deserialize_json(data: dict) -> GitHubTarget:
     out: GitHubTarget = {}  # type: ignore[typeddict-item]
     if data.get("owner") is not None:

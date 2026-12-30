@@ -26,16 +26,6 @@ class ToolDescriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionOutput) -> dict:
-    out: dict = {}
-    out["toolName"] = value["tool_name"]
-    if "recommended_tool_description" in value:
-        out["recommendedToolDescription"] = value["recommended_tool_description"]
-    if "explanation" in value:
-        out["explanation"] = value["explanation"]
-    return out
-
-
 def deserialize_json(data: dict) -> ToolDescriptionOutput:
     out: ToolDescriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("toolName") is not None:

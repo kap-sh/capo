@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeForecastRequest) -> dict:
     out: dict = {}
     out["ForecastArn"] = value["forecast_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeForecastRequest:
-    out: DescribeForecastRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ForecastArn") is not None:
-        out["forecast_arn"] = data["ForecastArn"]
-    else:
-        out["forecast_arn"] = ""
-    return out

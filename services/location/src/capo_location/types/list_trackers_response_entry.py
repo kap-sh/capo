@@ -27,27 +27,6 @@ class ListTrackersResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrackersResponseEntry) -> dict:
-    out: dict = {}
-    out["TrackerName"] = value["tracker_name"]
-    out["Description"] = value["description"]
-    if "pricing_plan" in value:
-        out["PricingPlan"] = value["pricing_plan"]
-    if "pricing_plan_data_source" in value:
-        out["PricingPlanDataSource"] = value["pricing_plan_data_source"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListTrackersResponseEntry:
     out: ListTrackersResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("TrackerName") is not None:

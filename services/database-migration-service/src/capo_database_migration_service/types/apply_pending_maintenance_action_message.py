@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: ApplyPendingMaintenanceActionMessage) -> dict:
     out["ApplyAction"] = value["apply_action"]
     out["OptInType"] = value["opt_in_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ApplyPendingMaintenanceActionMessage:
-    out: ApplyPendingMaintenanceActionMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationInstanceArn") is not None:
-        out["replication_instance_arn"] = data["ReplicationInstanceArn"]
-    else:
-        out["replication_instance_arn"] = ""
-    if data.get("ApplyAction") is not None:
-        out["apply_action"] = data["ApplyAction"]
-    else:
-        out["apply_action"] = ""
-    if data.get("OptInType") is not None:
-        out["opt_in_type"] = data["OptInType"]
-    else:
-        out["opt_in_type"] = ""
-    return out

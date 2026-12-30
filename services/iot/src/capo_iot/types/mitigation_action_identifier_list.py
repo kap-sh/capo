@@ -11,15 +11,6 @@ MitigationActionIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MitigationActionIdentifierList) -> list:
-    import capo_iot.types.mitigation_action_identifier
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.mitigation_action_identifier.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MitigationActionIdentifierList:
     import capo_iot.types.mitigation_action_identifier
 

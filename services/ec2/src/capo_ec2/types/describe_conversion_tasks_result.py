@@ -18,18 +18,6 @@ class DescribeConversionTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeConversionTasksResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "conversion_tasks" in value:
-        import capo_ec2.types.describe_conversion_task_list
-
-        capo_ec2.types.describe_conversion_task_list.serialize_ec2_query(
-            value["conversion_tasks"], pairs, f"{key_prefix}ConversionTasks"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeConversionTasksResult:
     out: DescribeConversionTasksResult = {}  # type: ignore[typeddict-item]
     child_conversion_tasks = el.find("conversionTasks")

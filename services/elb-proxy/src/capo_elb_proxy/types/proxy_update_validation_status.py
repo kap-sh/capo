@@ -11,9 +11,5 @@ ProxyUpdateValidationStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyUpdateValidationStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ProxyUpdateValidationStatus:
     return cast(ProxyUpdateValidationStatus, data)

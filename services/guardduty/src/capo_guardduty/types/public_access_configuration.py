@@ -30,43 +30,6 @@ class PublicAccessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicAccessConfiguration) -> dict:
-    out: dict = {}
-    if "public_acl_access" in value:
-        import capo_guardduty.types.public_access_status
-
-        out["publicAclAccess"] = (
-            capo_guardduty.types.public_access_status.serialize_json(
-                value["public_acl_access"]
-            )
-        )
-    if "public_policy_access" in value:
-        import capo_guardduty.types.public_access_status
-
-        out["publicPolicyAccess"] = (
-            capo_guardduty.types.public_access_status.serialize_json(
-                value["public_policy_access"]
-            )
-        )
-    if "public_acl_ignore_behavior" in value:
-        import capo_guardduty.types.public_acl_ignore_behavior
-
-        out["publicAclIgnoreBehavior"] = (
-            capo_guardduty.types.public_acl_ignore_behavior.serialize_json(
-                value["public_acl_ignore_behavior"]
-            )
-        )
-    if "public_bucket_restrict_behavior" in value:
-        import capo_guardduty.types.public_bucket_restrict_behavior
-
-        out["publicBucketRestrictBehavior"] = (
-            capo_guardduty.types.public_bucket_restrict_behavior.serialize_json(
-                value["public_bucket_restrict_behavior"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PublicAccessConfiguration:
     out: PublicAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("publicAclAccess") is not None:

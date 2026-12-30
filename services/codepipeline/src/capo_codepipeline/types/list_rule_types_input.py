@@ -32,21 +32,6 @@ def serialize_aws_json_1_1(value: ListRuleTypesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListRuleTypesInput:
-    out: ListRuleTypesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ruleOwnerFilter") is not None:
-        import capo_codepipeline.types.rule_owner
-
-        out["rule_owner_filter"] = (
-            capo_codepipeline.types.rule_owner.deserialize_aws_json_1_1(
-                data["ruleOwnerFilter"]
-            )
-        )
-    if data.get("regionFilter") is not None:
-        out["region_filter"] = data["regionFilter"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListRuleTypesInput) -> dict:
     out: dict = {}
@@ -58,17 +43,4 @@ def serialize_cbor(value: ListRuleTypesInput) -> dict:
         )
     if "region_filter" in value:
         out["regionFilter"] = value["region_filter"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListRuleTypesInput:
-    out: ListRuleTypesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ruleOwnerFilter") is not None:
-        import capo_codepipeline.types.rule_owner
-
-        out["rule_owner_filter"] = capo_codepipeline.types.rule_owner.deserialize_cbor(
-            data["ruleOwnerFilter"]
-        )
-    if data.get("regionFilter") is not None:
-        out["region_filter"] = data["regionFilter"]
     return out

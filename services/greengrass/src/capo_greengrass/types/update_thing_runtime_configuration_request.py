@@ -30,20 +30,3 @@ def serialize_json(value: UpdateThingRuntimeConfigurationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateThingRuntimeConfigurationRequest:
-    out: UpdateThingRuntimeConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TelemetryConfiguration") is not None:
-        import capo_greengrass.types.telemetry_configuration_update
-
-        out["telemetry_configuration"] = (
-            capo_greengrass.types.telemetry_configuration_update.deserialize_json(
-                data["TelemetryConfiguration"]
-            )
-        )
-    if data.get("ThingName") is not None:
-        out["thing_name"] = data["ThingName"]
-    else:
-        out["thing_name"] = ""
-    return out

@@ -29,16 +29,3 @@ def serialize_aws_json_1_1(value: DescribeSchemasMessage) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSchemasMessage:
-    out: DescribeSchemasMessage = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointArn") is not None:
-        out["endpoint_arn"] = data["EndpointArn"]
-    else:
-        out["endpoint_arn"] = ""
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

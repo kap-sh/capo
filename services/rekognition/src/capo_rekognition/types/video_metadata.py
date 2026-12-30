@@ -29,39 +29,6 @@ class VideoMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VideoMetadata) -> dict:
-    out: dict = {}
-    if "codec" in value:
-        out["Codec"] = value["codec"]
-    if "duration_millis" in value:
-        out["DurationMillis"] = value["duration_millis"]
-    if "format" in value:
-        out["Format"] = value["format"]
-    if "frame_rate" in value:
-        out["FrameRate"] = (
-            "NaN"
-            if value["frame_rate"] != value["frame_rate"]
-            else "Infinity"
-            if value["frame_rate"] == float("inf")
-            else "-Infinity"
-            if value["frame_rate"] == float("-inf")
-            else value["frame_rate"]
-        )
-    if "frame_height" in value:
-        out["FrameHeight"] = value["frame_height"]
-    if "frame_width" in value:
-        out["FrameWidth"] = value["frame_width"]
-    if "color_range" in value:
-        import capo_rekognition.types.video_color_range
-
-        out["ColorRange"] = (
-            capo_rekognition.types.video_color_range.serialize_aws_json_1_1(
-                value["color_range"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VideoMetadata:
     out: VideoMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Codec") is not None:

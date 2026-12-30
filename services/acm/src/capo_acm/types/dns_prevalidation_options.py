@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: DnsPrevalidationOptions) -> dict:
     if "hosted_zone_id" in value:
         out["HostedZoneId"] = value["hosted_zone_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DnsPrevalidationOptions:
-    out: DnsPrevalidationOptions = {}  # type: ignore[typeddict-item]
-    if data.get("DomainScope") is not None:
-        import capo_acm.types.domain_scope
-
-        out["domain_scope"] = capo_acm.types.domain_scope.deserialize_aws_json_1_1(
-            data["DomainScope"]
-        )
-    if data.get("HostedZoneId") is not None:
-        out["hosted_zone_id"] = data["HostedZoneId"]
-    return out

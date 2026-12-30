@@ -48,44 +48,6 @@ class GetGlossaryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGlossaryOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    out["owningProjectId"] = value["owning_project_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_datazone.types.glossary_status
-
-    out["status"] = capo_datazone.types.glossary_status.serialize_json(value["status"])
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "usage_restrictions" in value:
-        import capo_datazone.types.glossary_usage_restrictions
-
-        out["usageRestrictions"] = (
-            capo_datazone.types.glossary_usage_restrictions.serialize_json(
-                value["usage_restrictions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetGlossaryOutput:
     out: GetGlossaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

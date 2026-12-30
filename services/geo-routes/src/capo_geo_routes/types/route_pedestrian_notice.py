@@ -17,22 +17,6 @@ class RoutePedestrianNotice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutePedestrianNotice) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.route_pedestrian_notice_code
-
-    out["Code"] = capo_geo_routes.types.route_pedestrian_notice_code.serialize_json(
-        value["code"]
-    )
-    if "impact" in value:
-        import capo_geo_routes.types.route_notice_impact
-
-        out["Impact"] = capo_geo_routes.types.route_notice_impact.serialize_json(
-            value["impact"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RoutePedestrianNotice:
     out: RoutePedestrianNotice = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

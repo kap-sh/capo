@@ -21,21 +21,6 @@ class GetComplianceSummaryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComplianceSummaryOutput) -> dict:
-    out: dict = {}
-    if "summary_list" in value:
-        import capo_resource_groups_tagging_api.types.summary_list
-
-        out["SummaryList"] = (
-            capo_resource_groups_tagging_api.types.summary_list.serialize_aws_json_1_1(
-                value["summary_list"]
-            )
-        )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryOutput:
     out: GetComplianceSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("SummaryList") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetComplianceSummaryOutput) -> dict:
-    out: dict = {}
-    if "summary_list" in value:
-        import capo_resource_groups_tagging_api.types.summary_list
-
-        out["SummaryList"] = (
-            capo_resource_groups_tagging_api.types.summary_list.serialize_cbor(
-                value["summary_list"]
-            )
-        )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetComplianceSummaryOutput:
     out: GetComplianceSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("SummaryList") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.actions
     import capo_elastic_load_balancing_v2.types.reset_transforms
@@ -65,39 +63,3 @@ def serialize_query(
                 "true" if value["reset_transforms"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyRuleInput:
-    out: ModifyRuleInput = {}  # type: ignore[typeddict-item]
-    child_rule_arn = el.find("RuleArn")
-    if child_rule_arn is not None:
-        out["rule_arn"] = str(child_rule_arn.text or "")
-    child_conditions = el.find("Conditions")
-    if child_conditions is not None:
-        import capo_elastic_load_balancing_v2.types.rule_condition_list
-
-        out["conditions"] = (
-            capo_elastic_load_balancing_v2.types.rule_condition_list.deserialize_query(
-                child_conditions
-            )
-        )
-    child_actions = el.find("Actions")
-    if child_actions is not None:
-        import capo_elastic_load_balancing_v2.types.actions
-
-        out["actions"] = capo_elastic_load_balancing_v2.types.actions.deserialize_query(
-            child_actions
-        )
-    child_transforms = el.find("Transforms")
-    if child_transforms is not None:
-        import capo_elastic_load_balancing_v2.types.rule_transform_list
-
-        out["transforms"] = (
-            capo_elastic_load_balancing_v2.types.rule_transform_list.deserialize_query(
-                child_transforms
-            )
-        )
-    child_reset_transforms = el.find("ResetTransforms")
-    if child_reset_transforms is not None:
-        out["reset_transforms"] = (child_reset_transforms.text or "").lower() == "true"
-    return out

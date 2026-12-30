@@ -13,12 +13,3 @@ def serialize_aws_json_1_1(value: GetRecoveryPointRequest) -> dict:
     out: dict = {}
     out["recoveryPointId"] = value["recovery_point_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRecoveryPointRequest:
-    out: GetRecoveryPointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPointId") is not None:
-        out["recovery_point_id"] = data["recoveryPointId"]
-    else:
-        out["recovery_point_id"] = ""
-    return out

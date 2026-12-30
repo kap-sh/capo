@@ -18,21 +18,6 @@ class DescribeStorageVirtualMachinePeersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStorageVirtualMachinePeersResponse) -> dict:
-    out: dict = {}
-    if "storage_virtual_machine_peers" in value:
-        import capo_fsx.types.storage_virtual_machine_peers
-
-        out["StorageVirtualMachinePeers"] = (
-            capo_fsx.types.storage_virtual_machine_peers.serialize_aws_json_1_1(
-                value["storage_virtual_machine_peers"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeStorageVirtualMachinePeersResponse:
     out: DescribeStorageVirtualMachinePeersResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageVirtualMachinePeers") is not None:

@@ -23,18 +23,3 @@ def serialize_json(value: CancelUpdateRequest) -> dict:
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelUpdateRequest:
-    out: CancelUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("updateId") is not None:
-        out["update_id"] = data["updateId"]
-    else:
-        out["update_id"] = ""
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out

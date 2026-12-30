@@ -27,37 +27,6 @@ class IpSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpSet) -> dict:
-    out: dict = {}
-    if "ip_family" in value:
-        out["IpFamily"] = value["ip_family"]
-    if "ip_addresses" in value:
-        import capo_global_accelerator.types.ip_addresses
-
-        out["IpAddresses"] = (
-            capo_global_accelerator.types.ip_addresses.serialize_aws_json_1_1(
-                value["ip_addresses"]
-            )
-        )
-    if "ip_address_family" in value:
-        import capo_global_accelerator.types.ip_address_family
-
-        out["IpAddressFamily"] = (
-            capo_global_accelerator.types.ip_address_family.serialize_aws_json_1_1(
-                value["ip_address_family"]
-            )
-        )
-    if "ip_address_details" in value:
-        import capo_global_accelerator.types.ip_address_details
-
-        out["IpAddressDetails"] = (
-            capo_global_accelerator.types.ip_address_details.serialize_aws_json_1_1(
-                value["ip_address_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IpSet:
     out: IpSet = {}  # type: ignore[typeddict-item]
     if data.get("IpFamily") is not None:

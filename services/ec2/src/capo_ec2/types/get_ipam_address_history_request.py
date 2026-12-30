@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.ipam_address_history_max_results
@@ -65,40 +63,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}MaxResults", str(value["max_results"])))
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_ec2_query(el: Element) -> GetIpamAddressHistoryRequest:
-    out: GetIpamAddressHistoryRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_cidr = el.find("Cidr")
-    if child_cidr is not None:
-        out["cidr"] = str(child_cidr.text or "")
-    child_ipam_scope_id = el.find("IpamScopeId")
-    if child_ipam_scope_id is not None:
-        out["ipam_scope_id"] = str(child_ipam_scope_id.text or "")
-    child_vpc_id = el.find("VpcId")
-    if child_vpc_id is not None:
-        out["vpc_id"] = str(child_vpc_id.text or "")
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["start_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["end_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_end_time
-        )
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

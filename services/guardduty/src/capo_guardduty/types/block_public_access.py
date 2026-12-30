@@ -20,19 +20,6 @@ class BlockPublicAccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlockPublicAccess) -> dict:
-    out: dict = {}
-    if "ignore_public_acls" in value:
-        out["ignorePublicAcls"] = value["ignore_public_acls"]
-    if "restrict_public_buckets" in value:
-        out["restrictPublicBuckets"] = value["restrict_public_buckets"]
-    if "block_public_acls" in value:
-        out["blockPublicAcls"] = value["block_public_acls"]
-    if "block_public_policy" in value:
-        out["blockPublicPolicy"] = value["block_public_policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> BlockPublicAccess:
     out: BlockPublicAccess = {}  # type: ignore[typeddict-item]
     if data.get("ignorePublicAcls") is not None:

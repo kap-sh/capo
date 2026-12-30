@@ -29,43 +29,6 @@ class DiscoverInputSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoverInputSchemaResponse) -> dict:
-    out: dict = {}
-    if "input_schema" in value:
-        import capo_kinesis_analytics.types.source_schema
-
-        out["InputSchema"] = (
-            capo_kinesis_analytics.types.source_schema.serialize_aws_json_1_1(
-                value["input_schema"]
-            )
-        )
-    if "parsed_input_records" in value:
-        import capo_kinesis_analytics.types.parsed_input_records
-
-        out["ParsedInputRecords"] = (
-            capo_kinesis_analytics.types.parsed_input_records.serialize_aws_json_1_1(
-                value["parsed_input_records"]
-            )
-        )
-    if "processed_input_records" in value:
-        import capo_kinesis_analytics.types.processed_input_records
-
-        out["ProcessedInputRecords"] = (
-            capo_kinesis_analytics.types.processed_input_records.serialize_aws_json_1_1(
-                value["processed_input_records"]
-            )
-        )
-    if "raw_input_records" in value:
-        import capo_kinesis_analytics.types.raw_input_records
-
-        out["RawInputRecords"] = (
-            capo_kinesis_analytics.types.raw_input_records.serialize_aws_json_1_1(
-                value["raw_input_records"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiscoverInputSchemaResponse:
     out: DiscoverInputSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("InputSchema") is not None:

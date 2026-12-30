@@ -33,20 +33,3 @@ def serialize_aws_json_1_1(value: ListInstancesRequest) -> dict:
             value["region_scope"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListInstancesRequest:
-    out: ListInstancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RegionScope") is not None:
-        import capo_sso_admin.types.region_scope
-
-        out["region_scope"] = (
-            capo_sso_admin.types.region_scope.deserialize_aws_json_1_1(
-                data["RegionScope"]
-            )
-        )
-    return out

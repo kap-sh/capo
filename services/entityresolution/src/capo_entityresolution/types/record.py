@@ -34,29 +34,6 @@ def serialize_json(value: Record) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Record:
-    out: Record = {}  # type: ignore[typeddict-item]
-    if data.get("inputSourceARN") is not None:
-        out["input_source_arn"] = data["inputSourceARN"]
-    else:
-        out["input_source_arn"] = ""
-    if data.get("uniqueId") is not None:
-        out["unique_id"] = data["uniqueId"]
-    else:
-        out["unique_id"] = ""
-    if data.get("recordAttributeMap") is not None:
-        import capo_entityresolution.types.record_attribute_map_string255
-
-        out["record_attribute_map"] = (
-            capo_entityresolution.types.record_attribute_map_string255.deserialize_json(
-                data["recordAttributeMap"]
-            )
-        )
-    else:
-        out["record_attribute_map"] = {}
-    return out
-
-
 def redact_sensitive(value: Record) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "record_attribute_map" in value:

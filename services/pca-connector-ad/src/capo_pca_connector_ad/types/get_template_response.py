@@ -14,17 +14,6 @@ class GetTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemplateResponse) -> dict:
-    out: dict = {}
-    if "template" in value:
-        import capo_pca_connector_ad.types.template
-
-        out["Template"] = capo_pca_connector_ad.types.template.serialize_json(
-            value["template"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTemplateResponse:
     out: GetTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Template") is not None:

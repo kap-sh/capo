@@ -19,20 +19,6 @@ class ListSopRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSopRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_resiliencehub.types.sop_recommendation_list
-
-    out["sopRecommendations"] = (
-        capo_resiliencehub.types.sop_recommendation_list.serialize_json(
-            value["sop_recommendations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSopRecommendationsResponse:
     out: ListSopRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

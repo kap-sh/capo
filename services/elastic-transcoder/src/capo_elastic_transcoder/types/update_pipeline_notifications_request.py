@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_elastic_transcoder.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_elastic_transcoder.types.id
     import capo_elastic_transcoder.types.notifications
@@ -26,25 +24,4 @@ def serialize_json(value: UpdatePipelineNotificationsRequest) -> dict:
     out["Notifications"] = capo_elastic_transcoder.types.notifications.serialize_json(
         value["notifications"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdatePipelineNotificationsRequest:
-    out: UpdatePipelineNotificationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Notifications") is not None:
-        import capo_elastic_transcoder.types.notifications
-
-        out["notifications"] = (
-            capo_elastic_transcoder.types.notifications.deserialize_json(
-                data["Notifications"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdatePipelineNotificationsRequest.notifications required"
-        )
     return out

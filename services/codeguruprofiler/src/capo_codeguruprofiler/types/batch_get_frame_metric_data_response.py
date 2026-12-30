@@ -30,41 +30,6 @@ class BatchGetFrameMetricDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFrameMetricDataResponse) -> dict:
-    out: dict = {}
-    import capo_codeguruprofiler.types.timestamp
-
-    out["startTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-        value["start_time"]
-    )
-    import capo_codeguruprofiler.types.timestamp
-
-    out["endTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-        value["end_time"]
-    )
-    out["resolution"] = value["resolution"]
-    import capo_codeguruprofiler.types.list_of_timestamps
-
-    out["endTimes"] = capo_codeguruprofiler.types.list_of_timestamps.serialize_json(
-        value["end_times"]
-    )
-    import capo_codeguruprofiler.types.unprocessed_end_time_map
-
-    out["unprocessedEndTimes"] = (
-        capo_codeguruprofiler.types.unprocessed_end_time_map.serialize_json(
-            value["unprocessed_end_times"]
-        )
-    )
-    import capo_codeguruprofiler.types.frame_metric_data
-
-    out["frameMetricData"] = (
-        capo_codeguruprofiler.types.frame_metric_data.serialize_json(
-            value["frame_metric_data"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetFrameMetricDataResponse:
     out: BatchGetFrameMetricDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

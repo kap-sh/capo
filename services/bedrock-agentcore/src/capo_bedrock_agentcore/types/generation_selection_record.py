@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import DeserializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ GenerationSelectionRecord: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationSelectionRecord) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"GenerationSelectionRecord: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "filters" in value:
-        import capo_bedrock_agentcore.types.generation_filters
-
-        return {
-            "filters": capo_bedrock_agentcore.types.generation_filters.serialize_json(
-                value["filters"]
-            )
-        }
-    elif "identifiers" in value:
-        import capo_bedrock_agentcore.types.generation_identifier_counts
-
-        return {
-            "identifiers": capo_bedrock_agentcore.types.generation_identifier_counts.serialize_json(
-                value["identifiers"]
-            )
-        }
-    else:
-        raise SerializationError("GenerationSelectionRecord: no variant present")
-
-
 def deserialize_json(data: dict) -> GenerationSelectionRecord:
     if data.get("filters") is not None:
         import capo_bedrock_agentcore.types.generation_filters

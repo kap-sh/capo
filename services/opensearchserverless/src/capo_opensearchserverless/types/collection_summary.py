@@ -31,23 +31,6 @@ class CollectionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CollectionSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "collection_group_name" in value:
-        out["collectionGroupName"] = value["collection_group_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CollectionSummary:
     out: CollectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

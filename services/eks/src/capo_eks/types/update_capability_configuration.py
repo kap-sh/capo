@@ -30,18 +30,3 @@ def serialize_json(value: UpdateCapabilityConfiguration) -> dict:
 
         out["ack"] = capo_eks.types.update_ack_config.serialize_json(value["ack"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCapabilityConfiguration:
-    out: UpdateCapabilityConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("argoCd") is not None:
-        import capo_eks.types.update_argo_cd_config
-
-        out["argo_cd"] = capo_eks.types.update_argo_cd_config.deserialize_json(
-            data["argoCd"]
-        )
-    if data.get("ack") is not None:
-        import capo_eks.types.update_ack_config
-
-        out["ack"] = capo_eks.types.update_ack_config.deserialize_json(data["ack"])
-    return out

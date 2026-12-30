@@ -11,15 +11,6 @@ __listOfOriginEndpoint: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfOriginEndpoint) -> list:
-    import capo_mediapackage.types.origin_endpoint
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediapackage.types.origin_endpoint.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfOriginEndpoint:
     import capo_mediapackage.types.origin_endpoint
 

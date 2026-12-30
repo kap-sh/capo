@@ -49,59 +49,6 @@ class GetRequesterGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRequesterGatewayResponse) -> dict:
-    out: dict = {}
-    import capo_rtbfabric.types.requester_gateway_status
-
-    out["status"] = capo_rtbfabric.types.requester_gateway_status.serialize_json(
-        value["status"]
-    )
-    out["domainName"] = value["domain_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_rtbfabric.types._prelude.timestamp
-
-        out["createdAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_rtbfabric.types._prelude.timestamp
-
-        out["updatedAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "error_details" in value:
-        import capo_rtbfabric.types.error_details
-
-        out["errorDetails"] = capo_rtbfabric.types.error_details.serialize_json(
-            value["error_details"]
-        )
-    out["vpcId"] = value["vpc_id"]
-    import capo_rtbfabric.types.subnet_id_list
-
-    out["subnetIds"] = capo_rtbfabric.types.subnet_id_list.serialize_json(
-        value["subnet_ids"]
-    )
-    import capo_rtbfabric.types.security_group_id_list
-
-    out["securityGroupIds"] = (
-        capo_rtbfabric.types.security_group_id_list.serialize_json(
-            value["security_group_ids"]
-        )
-    )
-    out["gatewayId"] = value["gateway_id"]
-    if "tags" in value:
-        import capo_rtbfabric.types.tags_map
-
-        out["tags"] = capo_rtbfabric.types.tags_map.serialize_json(value["tags"])
-    if "active_links_count" in value:
-        out["activeLinksCount"] = value["active_links_count"]
-    if "total_links_count" in value:
-        out["totalLinksCount"] = value["total_links_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRequesterGatewayResponse:
     out: GetRequesterGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

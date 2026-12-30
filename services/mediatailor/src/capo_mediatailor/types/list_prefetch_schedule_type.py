@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mediatailor#ListPrefetchScheduleType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ListPrefetchScheduleType: TypeAlias = Literal[
     "SINGLE",
@@ -12,7 +12,3 @@ ListPrefetchScheduleType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ListPrefetchScheduleType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ListPrefetchScheduleType:
-    return cast(ListPrefetchScheduleType, data)

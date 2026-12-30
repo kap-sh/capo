@@ -25,29 +25,6 @@ class CitationsDelta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationsDelta) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["title"] = value["title"]
-    if "source" in value:
-        out["source"] = value["source"]
-    if "source_content" in value:
-        import capo_bedrock_runtime.types.citation_source_content_list_delta
-
-        out["sourceContent"] = (
-            capo_bedrock_runtime.types.citation_source_content_list_delta.serialize_json(
-                value["source_content"]
-            )
-        )
-    if "location" in value:
-        import capo_bedrock_runtime.types.citation_location
-
-        out["location"] = capo_bedrock_runtime.types.citation_location.serialize_json(
-            value["location"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CitationsDelta:
     out: CitationsDelta = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

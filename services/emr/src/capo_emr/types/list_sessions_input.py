@@ -38,22 +38,3 @@ def serialize_aws_json_1_1(value: ListSessionsInput) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSessionsInput:
-    out: ListSessionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("SessionStates") is not None:
-        import capo_emr.types.session_state_list
-
-        out["session_states"] = (
-            capo_emr.types.session_state_list.deserialize_aws_json_1_1(
-                data["SessionStates"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

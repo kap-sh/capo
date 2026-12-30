@@ -45,40 +45,6 @@ class ProcessPaymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProcessPaymentResponse) -> dict:
-    out: dict = {}
-    out["processPaymentId"] = value["process_payment_id"]
-    out["paymentManagerArn"] = value["payment_manager_arn"]
-    out["paymentSessionId"] = value["payment_session_id"]
-    out["paymentInstrumentId"] = value["payment_instrument_id"]
-    import capo_bedrock_agentcore.types.payment_type
-
-    out["paymentType"] = capo_bedrock_agentcore.types.payment_type.serialize_json(
-        value["payment_type"]
-    )
-    import capo_bedrock_agentcore.types.payment_status
-
-    out["status"] = capo_bedrock_agentcore.types.payment_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore.types.payment_output
-
-    out["paymentOutput"] = capo_bedrock_agentcore.types.payment_output.serialize_json(
-        value["payment_output"]
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ProcessPaymentResponse:
     out: ProcessPaymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("processPaymentId") is not None:

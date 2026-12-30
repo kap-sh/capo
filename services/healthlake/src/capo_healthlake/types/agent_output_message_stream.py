@@ -51,52 +51,6 @@ _AgentOutputMessageStream: TypeAlias = (
 AgentOutputMessageStream: TypeAlias = AnyIterator[_AgentOutputMessageStream]
 
 
-def serialize_event_aws_json_1_0(value: _AgentOutputMessageStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"AgentOutputMessageStream: cannot serialize unknown event {name!r}"
-            )
-        case {"TextMessageEvent": payload}:
-            import capo_healthlake.types.text_message_event
-
-            return (
-                capo_healthlake.types.text_message_event.serialize_event_aws_json_1_0(
-                    payload
-                )
-            )
-        case {"ProgressEvent": payload}:
-            import capo_healthlake.types.progress_event
-
-            return capo_healthlake.types.progress_event.serialize_event_aws_json_1_0(
-                payload
-            )
-        case {"HeartbeatEvent": payload}:
-            import capo_healthlake.types.heartbeat_event
-
-            return capo_healthlake.types.heartbeat_event.serialize_event_aws_json_1_0(
-                payload
-            )
-        case {"ErrorEvent": payload}:
-            import capo_healthlake.types.error_event
-
-            return capo_healthlake.types.error_event.serialize_event_aws_json_1_0(
-                payload
-            )
-        case {"EndOfOutputEvent": payload}:
-            import capo_healthlake.types.end_of_output_event
-
-            return (
-                capo_healthlake.types.end_of_output_event.serialize_event_aws_json_1_0(
-                    payload
-                )
-            )
-        case _:
-            raise ValueError(
-                f"AgentOutputMessageStream: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_aws_json_1_0(
     message: Message, *, response: zapros.Response
 ) -> _AgentOutputMessageStream:

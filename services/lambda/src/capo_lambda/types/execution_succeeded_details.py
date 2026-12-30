@@ -16,14 +16,6 @@ class ExecutionSucceededDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionSucceededDetails) -> dict:
-    out: dict = {}
-    import capo_lambda.types.event_result
-
-    out["Result"] = capo_lambda.types.event_result.serialize_json(value["result"])
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionSucceededDetails:
     out: ExecutionSucceededDetails = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:

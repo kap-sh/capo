@@ -20,20 +20,6 @@ class TestReportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestReportSummary) -> dict:
-    out: dict = {}
-    out["total"] = value["total"]
-    import capo_codebuild.types.report_status_counts
-
-    out["statusCounts"] = (
-        capo_codebuild.types.report_status_counts.serialize_aws_json_1_1(
-            value["status_counts"]
-        )
-    )
-    out["durationInNanoSeconds"] = value["duration_in_nano_seconds"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestReportSummary:
     out: TestReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:
@@ -58,18 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> TestReportSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TestReportSummary) -> dict:
-    out: dict = {}
-    out["total"] = value["total"]
-    import capo_codebuild.types.report_status_counts
-
-    out["statusCounts"] = capo_codebuild.types.report_status_counts.serialize_cbor(
-        value["status_counts"]
-    )
-    out["durationInNanoSeconds"] = value["duration_in_nano_seconds"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TestReportSummary:
     out: TestReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:

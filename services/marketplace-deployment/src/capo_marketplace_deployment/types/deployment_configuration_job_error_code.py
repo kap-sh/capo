@@ -11,9 +11,5 @@ DeploymentConfigurationJobErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentConfigurationJobErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DeploymentConfigurationJobErrorCode:
     return cast(DeploymentConfigurationJobErrorCode, data)

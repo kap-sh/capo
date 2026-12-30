@@ -26,29 +26,6 @@ class ExperimentTemplateLogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateLogConfiguration) -> dict:
-    out: dict = {}
-    if "cloud_watch_logs_configuration" in value:
-        import capo_fis.types.experiment_template_cloud_watch_logs_log_configuration
-
-        out["cloudWatchLogsConfiguration"] = (
-            capo_fis.types.experiment_template_cloud_watch_logs_log_configuration.serialize_json(
-                value["cloud_watch_logs_configuration"]
-            )
-        )
-    if "s3_configuration" in value:
-        import capo_fis.types.experiment_template_s3_log_configuration
-
-        out["s3Configuration"] = (
-            capo_fis.types.experiment_template_s3_log_configuration.serialize_json(
-                value["s3_configuration"]
-            )
-        )
-    if "log_schema_version" in value:
-        out["logSchemaVersion"] = value["log_schema_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentTemplateLogConfiguration:
     out: ExperimentTemplateLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogsConfiguration") is not None:

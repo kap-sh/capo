@@ -17,12 +17,3 @@ class GetUserAccessLoggingSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: GetUserAccessLoggingSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetUserAccessLoggingSettingsRequest:
-    out: GetUserAccessLoggingSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userAccessLoggingSettingsArn") is not None:
-        out["user_access_logging_settings_arn"] = data["userAccessLoggingSettingsArn"]
-    else:
-        out["user_access_logging_settings_arn"] = ""
-    return out

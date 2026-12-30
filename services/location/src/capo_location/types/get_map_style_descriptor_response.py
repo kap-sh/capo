@@ -13,15 +13,6 @@ class GetMapStyleDescriptorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMapStyleDescriptorResponse) -> dict:
-    out: dict = {}
-    if "blob" in value:
-        import capo_location.types._prelude.blob
-
-        out["Blob"] = capo_location.types._prelude.blob.serialize_json(value["blob"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetMapStyleDescriptorResponse:
     out: GetMapStyleDescriptorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blob") is not None:

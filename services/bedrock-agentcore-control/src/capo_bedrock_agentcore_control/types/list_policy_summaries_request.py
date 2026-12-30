@@ -30,18 +30,3 @@ class ListPolicySummariesRequest(TypedDict, closed=True):
 def serialize_json(value: ListPolicySummariesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListPolicySummariesRequest:
-    out: ListPolicySummariesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("policyEngineId") is not None:
-        out["policy_engine_id"] = data["policyEngineId"]
-    else:
-        out["policy_engine_id"] = ""
-    if data.get("targetResourceScope") is not None:
-        out["target_resource_scope"] = data["targetResourceScope"]
-    return out

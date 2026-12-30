@@ -45,30 +45,3 @@ def serialize_json(value: CreateConfiguredTableAssociationInput) -> dict:
 
         out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateConfiguredTableAssociationInput:
-    out: CreateConfiguredTableAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("configuredTableIdentifier") is not None:
-        out["configured_table_identifier"] = data["configuredTableIdentifier"]
-    else:
-        out["configured_table_identifier"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_cleanrooms.types.tag_map
-
-        out["tags"] = capo_cleanrooms.types.tag_map.deserialize_json(data["tags"])
-    return out

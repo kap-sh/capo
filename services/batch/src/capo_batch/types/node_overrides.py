@@ -32,18 +32,3 @@ def serialize_json(value: NodeOverrides) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> NodeOverrides:
-    out: NodeOverrides = {}  # type: ignore[typeddict-item]
-    if data.get("numNodes") is not None:
-        out["num_nodes"] = data["numNodes"]
-    if data.get("nodePropertyOverrides") is not None:
-        import capo_batch.types.node_property_overrides
-
-        out["node_property_overrides"] = (
-            capo_batch.types.node_property_overrides.deserialize_json(
-                data["nodePropertyOverrides"]
-            )
-        )
-    return out

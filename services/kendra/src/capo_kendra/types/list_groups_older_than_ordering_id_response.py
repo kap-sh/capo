@@ -19,21 +19,6 @@ class ListGroupsOlderThanOrderingIdResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGroupsOlderThanOrderingIdResponse) -> dict:
-    out: dict = {}
-    if "groups_summaries" in value:
-        import capo_kendra.types.list_of_group_summaries
-
-        out["GroupsSummaries"] = (
-            capo_kendra.types.list_of_group_summaries.serialize_aws_json_1_1(
-                value["groups_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGroupsOlderThanOrderingIdResponse:
     out: ListGroupsOlderThanOrderingIdResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupsSummaries") is not None:

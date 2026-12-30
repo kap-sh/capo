@@ -41,49 +41,6 @@ class RuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleSummary) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "rule_type" in value:
-        import capo_datazone.types.rule_type
-
-        out["ruleType"] = capo_datazone.types.rule_type.serialize_json(
-            value["rule_type"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "target_type" in value:
-        import capo_datazone.types.rule_target_type
-
-        out["targetType"] = capo_datazone.types.rule_target_type.serialize_json(
-            value["target_type"]
-        )
-    if "target" in value:
-        import capo_datazone.types.rule_target
-
-        out["target"] = capo_datazone.types.rule_target.serialize_json(value["target"])
-    if "action" in value:
-        import capo_datazone.types.rule_action
-
-        out["action"] = capo_datazone.types.rule_action.serialize_json(value["action"])
-    if "scope" in value:
-        import capo_datazone.types.rule_scope
-
-        out["scope"] = capo_datazone.types.rule_scope.serialize_json(value["scope"])
-    if "updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "last_updated_by" in value:
-        out["lastUpdatedBy"] = value["last_updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> RuleSummary:
     out: RuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

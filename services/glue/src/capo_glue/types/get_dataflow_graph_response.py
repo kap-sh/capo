@@ -17,23 +17,6 @@ class GetDataflowGraphResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataflowGraphResponse) -> dict:
-    out: dict = {}
-    if "dag_nodes" in value:
-        import capo_glue.types.dag_nodes
-
-        out["DagNodes"] = capo_glue.types.dag_nodes.serialize_aws_json_1_1(
-            value["dag_nodes"]
-        )
-    if "dag_edges" in value:
-        import capo_glue.types.dag_edges
-
-        out["DagEdges"] = capo_glue.types.dag_edges.serialize_aws_json_1_1(
-            value["dag_edges"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDataflowGraphResponse:
     out: GetDataflowGraphResponse = {}  # type: ignore[typeddict-item]
     if data.get("DagNodes") is not None:

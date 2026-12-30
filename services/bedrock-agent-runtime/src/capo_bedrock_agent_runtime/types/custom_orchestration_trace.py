@@ -19,21 +19,6 @@ class CustomOrchestrationTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomOrchestrationTrace) -> dict:
-    out: dict = {}
-    if "trace_id" in value:
-        out["traceId"] = value["trace_id"]
-    if "event" in value:
-        import capo_bedrock_agent_runtime.types.custom_orchestration_trace_event
-
-        out["event"] = (
-            capo_bedrock_agent_runtime.types.custom_orchestration_trace_event.serialize_json(
-                value["event"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomOrchestrationTrace:
     out: CustomOrchestrationTrace = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#RealTimeContactAnalysisSegmentType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RealTimeContactAnalysisSegmentType: TypeAlias = Literal[
     "Transcript",
@@ -16,7 +16,3 @@ RealTimeContactAnalysisSegmentType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RealTimeContactAnalysisSegmentType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RealTimeContactAnalysisSegmentType:
-    return cast(RealTimeContactAnalysisSegmentType, data)

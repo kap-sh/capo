@@ -22,19 +22,6 @@ class Hits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Hits) -> dict:
-    out: dict = {}
-    out["found"] = value.get("found", 0)
-    out["start"] = value.get("start", 0)
-    if "cursor" in value:
-        out["cursor"] = value["cursor"]
-    if "hit" in value:
-        import capo_cloudsearch_domain.types.hit_list
-
-        out["hit"] = capo_cloudsearch_domain.types.hit_list.serialize_json(value["hit"])
-    return out
-
-
 def deserialize_json(data: dict) -> Hits:
     out: Hits = {}  # type: ignore[typeddict-item]
     if data.get("found") is not None:

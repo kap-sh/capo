@@ -32,16 +32,3 @@ def serialize_json(value: ListNotificationsInput) -> dict:
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ListNotificationsInput:
-    out: ListNotificationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkloadId") is not None:
-        out["workload_id"] = data["WorkloadId"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    return out

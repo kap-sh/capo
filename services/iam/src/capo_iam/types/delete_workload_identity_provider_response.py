@@ -18,16 +18,6 @@ class DeleteWorkloadIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteWorkloadIdentityProviderResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "deletion_task_id" in value:
-        pairs.append((f"{key_prefix}DeletionTaskId", str(value["deletion_task_id"])))
-
-
 def deserialize_query(el: Element) -> DeleteWorkloadIdentityProviderResponse:
     out: DeleteWorkloadIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     child_deletion_task_id = el.find("DeletionTaskId")

@@ -27,43 +27,6 @@ class UpgradeStepItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeStepItem) -> dict:
-    out: dict = {}
-    if "upgrade_step" in value:
-        import capo_elasticsearch_service.types.upgrade_step
-
-        out["UpgradeStep"] = (
-            capo_elasticsearch_service.types.upgrade_step.serialize_json(
-                value["upgrade_step"]
-            )
-        )
-    if "upgrade_step_status" in value:
-        import capo_elasticsearch_service.types.upgrade_status
-
-        out["UpgradeStepStatus"] = (
-            capo_elasticsearch_service.types.upgrade_status.serialize_json(
-                value["upgrade_step_status"]
-            )
-        )
-    if "issues" in value:
-        import capo_elasticsearch_service.types.issues
-
-        out["Issues"] = capo_elasticsearch_service.types.issues.serialize_json(
-            value["issues"]
-        )
-    if "progress_percent" in value:
-        out["ProgressPercent"] = (
-            "NaN"
-            if value["progress_percent"] != value["progress_percent"]
-            else "Infinity"
-            if value["progress_percent"] == float("inf")
-            else "-Infinity"
-            if value["progress_percent"] == float("-inf")
-            else value["progress_percent"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpgradeStepItem:
     out: UpgradeStepItem = {}  # type: ignore[typeddict-item]
     if data.get("UpgradeStep") is not None:

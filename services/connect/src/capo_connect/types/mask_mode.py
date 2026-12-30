@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#MaskMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MaskMode: TypeAlias = Literal[
     "PII",
@@ -11,7 +11,3 @@ MaskMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MaskMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MaskMode:
-    return cast(MaskMode, data)

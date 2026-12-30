@@ -34,41 +34,6 @@ class AggregatedSourceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregatedSourceStatus) -> dict:
-    out: dict = {}
-    if "source_id" in value:
-        out["SourceId"] = value["source_id"]
-    if "source_type" in value:
-        import capo_config_service.types.aggregated_source_type
-
-        out["SourceType"] = (
-            capo_config_service.types.aggregated_source_type.serialize_aws_json_1_1(
-                value["source_type"]
-            )
-        )
-    if "aws_region" in value:
-        out["AwsRegion"] = value["aws_region"]
-    if "last_update_status" in value:
-        import capo_config_service.types.aggregated_source_status_type
-
-        out["LastUpdateStatus"] = (
-            capo_config_service.types.aggregated_source_status_type.serialize_aws_json_1_1(
-                value["last_update_status"]
-            )
-        )
-    if "last_update_time" in value:
-        import capo_config_service.types.date
-
-        out["LastUpdateTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_update_time"]
-        )
-    if "last_error_code" in value:
-        out["LastErrorCode"] = value["last_error_code"]
-    if "last_error_message" in value:
-        out["LastErrorMessage"] = value["last_error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregatedSourceStatus:
     out: AggregatedSourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("SourceId") is not None:

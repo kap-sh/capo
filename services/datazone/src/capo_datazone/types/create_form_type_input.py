@@ -47,37 +47,6 @@ def serialize_json(value: CreateFormTypeInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateFormTypeInput:
-    out: CreateFormTypeInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("model") is not None:
-        import capo_datazone.types.model
-
-        out["model"] = capo_datazone.types.model.deserialize_json(data["model"])
-    else:
-        out["model"] = {"$unknown": {"name": ""}}
-    if data.get("owningProjectIdentifier") is not None:
-        out["owning_project_identifier"] = data["owningProjectIdentifier"]
-    else:
-        out["owning_project_identifier"] = ""
-    if data.get("status") is not None:
-        import capo_datazone.types.form_type_status
-
-        out["status"] = capo_datazone.types.form_type_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out
-
-
 def redact_sensitive(value: CreateFormTypeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

@@ -41,51 +41,6 @@ class StandardsSubscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsSubscription) -> dict:
-    out: dict = {}
-    if "standards_subscription_arn" in value:
-        out["StandardsSubscriptionArn"] = value["standards_subscription_arn"]
-    if "standards_arn" in value:
-        out["StandardsArn"] = value["standards_arn"]
-    if "standards_input" in value:
-        import capo_securityhub.types.standards_input_parameter_map
-
-        out["StandardsInput"] = (
-            capo_securityhub.types.standards_input_parameter_map.serialize_json(
-                value["standards_input"]
-            )
-        )
-    if "standards_status" in value:
-        import capo_securityhub.types.standards_status
-
-        out["StandardsStatus"] = capo_securityhub.types.standards_status.serialize_json(
-            value["standards_status"]
-        )
-    if "standards_controls_updatable" in value:
-        import capo_securityhub.types.standards_controls_updatable
-
-        out["StandardsControlsUpdatable"] = (
-            capo_securityhub.types.standards_controls_updatable.serialize_json(
-                value["standards_controls_updatable"]
-            )
-        )
-    if "standards_status_reason" in value:
-        import capo_securityhub.types.standards_status_reason
-
-        out["StandardsStatusReason"] = (
-            capo_securityhub.types.standards_status_reason.serialize_json(
-                value["standards_status_reason"]
-            )
-        )
-    if "provider" in value:
-        import capo_securityhub.types.standards_provider
-
-        out["Provider"] = capo_securityhub.types.standards_provider.serialize_json(
-            value["provider"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StandardsSubscription:
     out: StandardsSubscription = {}  # type: ignore[typeddict-item]
     if data.get("StandardsSubscriptionArn") is not None:

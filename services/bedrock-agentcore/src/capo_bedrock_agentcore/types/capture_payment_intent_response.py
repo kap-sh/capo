@@ -19,21 +19,6 @@ class CapturePaymentIntentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapturePaymentIntentResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.payment_intent
-
-    out["paymentIntent"] = capo_bedrock_agentcore.types.payment_intent.serialize_json(
-        value["payment_intent"]
-    )
-    import capo_bedrock_agentcore.types.capture
-
-    out["capture"] = capo_bedrock_agentcore.types.capture.serialize_json(
-        value["capture"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CapturePaymentIntentResponse:
     out: CapturePaymentIntentResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentIntent") is not None:

@@ -17,19 +17,6 @@ class ListChannelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListChannelsResponse) -> dict:
-    out: dict = {}
-    if "channels" in value:
-        import capo_cloudtrail.types.channels
-
-        out["Channels"] = capo_cloudtrail.types.channels.serialize_aws_json_1_1(
-            value["channels"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListChannelsResponse:
     out: ListChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Channels") is not None:

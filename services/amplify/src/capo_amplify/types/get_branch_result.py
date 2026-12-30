@@ -15,14 +15,6 @@ class GetBranchResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBranchResult) -> dict:
-    out: dict = {}
-    import capo_amplify.types.branch
-
-    out["branch"] = capo_amplify.types.branch.serialize_json(value["branch"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetBranchResult:
     out: GetBranchResult = {}  # type: ignore[typeddict-item]
     if data.get("branch") is not None:

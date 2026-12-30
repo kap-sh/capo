@@ -33,24 +33,3 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
 
         out["definition"] = capo_m2.types.definition.serialize_json(value["definition"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("currentApplicationVersion") is not None:
-        out["current_application_version"] = data["currentApplicationVersion"]
-    else:
-        out["current_application_version"] = 0
-    if data.get("definition") is not None:
-        import capo_m2.types.definition
-
-        out["definition"] = capo_m2.types.definition.deserialize_json(
-            data["definition"]
-        )
-    return out

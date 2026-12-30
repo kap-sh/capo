@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route53resolver.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_route53resolver.types.ip_address_update
     import capo_route53resolver.types.resource_id
@@ -29,27 +27,4 @@ def serialize_aws_json_1_1(value: DisassociateResolverEndpointIpAddressRequest) 
             value["ip_address"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DisassociateResolverEndpointIpAddressRequest:
-    out: DisassociateResolverEndpointIpAddressRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResolverEndpointId") is not None:
-        out["resolver_endpoint_id"] = data["ResolverEndpointId"]
-    else:
-        out["resolver_endpoint_id"] = ""
-    if data.get("IpAddress") is not None:
-        import capo_route53resolver.types.ip_address_update
-
-        out["ip_address"] = (
-            capo_route53resolver.types.ip_address_update.deserialize_aws_json_1_1(
-                data["IpAddress"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DisassociateResolverEndpointIpAddressRequest.ip_address required"
-        )
     return out

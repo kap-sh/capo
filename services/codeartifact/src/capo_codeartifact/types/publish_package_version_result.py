@@ -36,37 +36,6 @@ class PublishPackageVersionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishPackageVersionResult) -> dict:
-    out: dict = {}
-    if "format" in value:
-        import capo_codeartifact.types.package_format
-
-        out["format"] = capo_codeartifact.types.package_format.serialize_json(
-            value["format"]
-        )
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "package" in value:
-        out["package"] = value["package"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "version_revision" in value:
-        out["versionRevision"] = value["version_revision"]
-    if "status" in value:
-        import capo_codeartifact.types.package_version_status
-
-        out["status"] = capo_codeartifact.types.package_version_status.serialize_json(
-            value["status"]
-        )
-    if "asset" in value:
-        import capo_codeartifact.types.asset_summary
-
-        out["asset"] = capo_codeartifact.types.asset_summary.serialize_json(
-            value["asset"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PublishPackageVersionResult:
     out: PublishPackageVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:

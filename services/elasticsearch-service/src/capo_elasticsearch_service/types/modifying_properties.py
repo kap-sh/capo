@@ -23,25 +23,6 @@ class ModifyingProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModifyingProperties) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "active_value" in value:
-        out["ActiveValue"] = value["active_value"]
-    if "pending_value" in value:
-        out["PendingValue"] = value["pending_value"]
-    if "value_type" in value:
-        import capo_elasticsearch_service.types.property_value_type
-
-        out["ValueType"] = (
-            capo_elasticsearch_service.types.property_value_type.serialize_json(
-                value["value_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ModifyingProperties:
     out: ModifyingProperties = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

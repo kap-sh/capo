@@ -19,21 +19,6 @@ class ListDatasetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDatasetsResponse) -> dict:
-    out: dict = {}
-    if "dataset_properties_list" in value:
-        import capo_comprehend.types.dataset_properties_list
-
-        out["DatasetPropertiesList"] = (
-            capo_comprehend.types.dataset_properties_list.serialize_aws_json_1_1(
-                value["dataset_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDatasetsResponse:
     out: ListDatasetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetPropertiesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListDatasetsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDatasetsResponse) -> dict:
-    out: dict = {}
-    if "dataset_properties_list" in value:
-        import capo_comprehend.types.dataset_properties_list
-
-        out["DatasetPropertiesList"] = (
-            capo_comprehend.types.dataset_properties_list.serialize_cbor(
-                value["dataset_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListDatasetsResponse:
     out: ListDatasetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetPropertiesList") is not None:

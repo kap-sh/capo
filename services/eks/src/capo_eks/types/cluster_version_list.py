@@ -11,15 +11,6 @@ ClusterVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterVersionList) -> list:
-    import capo_eks.types.cluster_version_information
-
-    out: list = []
-    for item in value:
-        out.append(capo_eks.types.cluster_version_information.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ClusterVersionList:
     import capo_eks.types.cluster_version_information
 

@@ -24,17 +24,6 @@ class EndpointConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointConfigurationResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    out["portalDomainHostedZoneId"] = value["portal_domain_hosted_zone_id"]
-    out["portalDefaultDomainName"] = value["portal_default_domain_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> EndpointConfigurationResponse:
     out: EndpointConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:

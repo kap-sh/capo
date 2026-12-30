@@ -17,19 +17,6 @@ class ExtendedKeyUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtendedKeyUsage) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_acm.types.extended_key_usage_name
-
-        out["Name"] = capo_acm.types.extended_key_usage_name.serialize_aws_json_1_1(
-            value["name"]
-        )
-    if "oid" in value:
-        out["OID"] = value["oid"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExtendedKeyUsage:
     out: ExtendedKeyUsage = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

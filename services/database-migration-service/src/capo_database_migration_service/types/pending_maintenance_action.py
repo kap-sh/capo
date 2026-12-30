@@ -31,41 +31,6 @@ class PendingMaintenanceAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PendingMaintenanceAction) -> dict:
-    out: dict = {}
-    if "action" in value:
-        out["Action"] = value["action"]
-    if "auto_applied_after_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["AutoAppliedAfterDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["auto_applied_after_date"]
-            )
-        )
-    if "forced_apply_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ForcedApplyDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["forced_apply_date"]
-            )
-        )
-    if "opt_in_status" in value:
-        out["OptInStatus"] = value["opt_in_status"]
-    if "current_apply_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["CurrentApplyDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["current_apply_date"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PendingMaintenanceAction:
     out: PendingMaintenanceAction = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:

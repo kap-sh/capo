@@ -20,20 +20,6 @@ class BatchGetAssetPropertyAggregatesErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAssetPropertyAggregatesErrorEntry) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.batch_get_asset_property_aggregates_error_code
-
-    out["errorCode"] = (
-        capo_iotsitewise.types.batch_get_asset_property_aggregates_error_code.serialize_json(
-            value["error_code"]
-        )
-    )
-    out["errorMessage"] = value["error_message"]
-    out["entryId"] = value["entry_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetAssetPropertyAggregatesErrorEntry:
     out: BatchGetAssetPropertyAggregatesErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

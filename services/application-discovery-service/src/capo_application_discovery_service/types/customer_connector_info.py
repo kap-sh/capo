@@ -26,18 +26,6 @@ class CustomerConnectorInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomerConnectorInfo) -> dict:
-    out: dict = {}
-    out["activeConnectors"] = value.get("active_connectors", 0)
-    out["healthyConnectors"] = value.get("healthy_connectors", 0)
-    out["blackListedConnectors"] = value.get("black_listed_connectors", 0)
-    out["shutdownConnectors"] = value.get("shutdown_connectors", 0)
-    out["unhealthyConnectors"] = value.get("unhealthy_connectors", 0)
-    out["totalConnectors"] = value.get("total_connectors", 0)
-    out["unknownConnectors"] = value.get("unknown_connectors", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomerConnectorInfo:
     out: CustomerConnectorInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeConnectors") is not None:

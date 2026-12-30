@@ -19,12 +19,3 @@ class DeleteResourceGatewayRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteResourceGatewayRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResourceGatewayRequest:
-    out: DeleteResourceGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceGatewayIdentifier") is not None:
-        out["resource_gateway_identifier"] = data["resourceGatewayIdentifier"]
-    else:
-        out["resource_gateway_identifier"] = ""
-    return out

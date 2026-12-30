@@ -22,11 +22,3 @@ def serialize_xml(
     el = SubElement(parent, tag)
     if "anycast_ip_list_id" in value:
         SubElement(el, "AnycastIpListId").text = str(value["anycast_ip_list_id"])
-
-
-def deserialize_xml(el: Element) -> ConnectionGroupAssociationFilter:
-    out: ConnectionGroupAssociationFilter = {}  # type: ignore[typeddict-item]
-    child_anycast_ip_list_id = el.find("AnycastIpListId")
-    if child_anycast_ip_list_id is not None:
-        out["anycast_ip_list_id"] = str(child_anycast_ip_list_id.text or "")
-    return out

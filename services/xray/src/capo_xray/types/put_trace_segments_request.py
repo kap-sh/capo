@@ -26,18 +26,3 @@ def serialize_json(value: PutTraceSegmentsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutTraceSegmentsRequest:
-    out: PutTraceSegmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TraceSegmentDocuments") is not None:
-        import capo_xray.types.trace_segment_document_list
-
-        out["trace_segment_documents"] = (
-            capo_xray.types.trace_segment_document_list.deserialize_json(
-                data["TraceSegmentDocuments"]
-            )
-        )
-    else:
-        out["trace_segment_documents"] = []
-    return out

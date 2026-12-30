@@ -44,47 +44,6 @@ class DBClusterGroupAutomatedBackupMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterGroupAutomatedBackupMember,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}DBClusterIdentifier", str(value["db_cluster_identifier"]))
-        )
-    if "db_cluster_resource_id" in value:
-        pairs.append(
-            (f"{key_prefix}DBClusterResourceId", str(value["db_cluster_resource_id"]))
-        )
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-    if "storage_encryption_type" in value:
-        import capo_rds.types.storage_encryption_type
-
-        capo_rds.types.storage_encryption_type.serialize_query(
-            value["storage_encryption_type"],
-            pairs,
-            f"{key_prefix}StorageEncryptionType",
-        )
-    if "enable_iam_database_authentication" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EnableIAMDatabaseAuthentication",
-                "true" if value["enable_iam_database_authentication"] else "false",
-            )
-        )
-    if "engine_version" in value:
-        pairs.append((f"{key_prefix}EngineVersion", str(value["engine_version"])))
-    if "membership_interval" in value:
-        import capo_rds.types.membership_interval
-
-        capo_rds.types.membership_interval.serialize_query(
-            value["membership_interval"], pairs, f"{key_prefix}MembershipInterval"
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackupMember:
     out: DBClusterGroupAutomatedBackupMember = {}  # type: ignore[typeddict-item]
     child_db_cluster_identifier = el.find("DBClusterIdentifier")

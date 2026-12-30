@@ -36,47 +36,6 @@ class ManagedView(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedView) -> dict:
-    out: dict = {}
-    if "managed_view_arn" in value:
-        out["ManagedViewArn"] = value["managed_view_arn"]
-    if "managed_view_name" in value:
-        out["ManagedViewName"] = value["managed_view_name"]
-    if "trusted_service" in value:
-        out["TrustedService"] = value["trusted_service"]
-    if "last_updated_at" in value:
-        import capo_resource_explorer_2._protocol.serialize
-
-        out["LastUpdatedAt"] = (
-            capo_resource_explorer_2._protocol.serialize.fmt_date_time(
-                value["last_updated_at"]
-            )
-        )
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "scope" in value:
-        out["Scope"] = value["scope"]
-    if "included_properties" in value:
-        import capo_resource_explorer_2.types.included_property_list
-
-        out["IncludedProperties"] = (
-            capo_resource_explorer_2.types.included_property_list.serialize_json(
-                value["included_properties"]
-            )
-        )
-    if "filters" in value:
-        import capo_resource_explorer_2.types.search_filter
-
-        out["Filters"] = capo_resource_explorer_2.types.search_filter.serialize_json(
-            value["filters"]
-        )
-    if "resource_policy" in value:
-        out["ResourcePolicy"] = value["resource_policy"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedView:
     out: ManagedView = {}  # type: ignore[typeddict-item]
     if data.get("ManagedViewArn") is not None:

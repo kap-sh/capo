@@ -44,53 +44,6 @@ class LinkedAccountCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LinkedAccountCharge) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["payerAccountId"] = value["payer_account_id"]
-    if "account_type" in value:
-        out["accountType"] = value["account_type"]
-    out["billableSeconds"] = value["billable_seconds"]
-    out["totalSeconds"] = value["total_seconds"]
-    out["totalSupportEligibleSpend"] = value["total_support_eligible_spend"]
-    out["proratedTotalSupportEligibleSpend"] = value[
-        "prorated_total_support_eligible_spend"
-    ]
-    if "linked_time_periods" in value:
-        import capo_billing.types.time_period_list
-
-        out["linkedTimePeriods"] = (
-            capo_billing.types.time_period_list.serialize_aws_json_1_0(
-                value["linked_time_periods"]
-            )
-        )
-    if "subscription_time_periods" in value:
-        import capo_billing.types.time_period_list
-
-        out["subscriptionTimePeriods"] = (
-            capo_billing.types.time_period_list.serialize_aws_json_1_0(
-                value["subscription_time_periods"]
-            )
-        )
-    if "total_support_eligible_reserved_instance_spend" in value:
-        out["totalSupportEligibleReservedInstanceSpend"] = value[
-            "total_support_eligible_reserved_instance_spend"
-        ]
-    if "total_support_eligible_savings_plan_spend" in value:
-        out["totalSupportEligibleSavingsPlanSpend"] = value[
-            "total_support_eligible_savings_plan_spend"
-        ]
-    if "support_eligible_spend_by_service" in value:
-        import capo_billing.types.service_level_account_usage_list
-
-        out["supportEligibleSpendByService"] = (
-            capo_billing.types.service_level_account_usage_list.serialize_aws_json_1_0(
-                value["support_eligible_spend_by_service"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LinkedAccountCharge:
     out: LinkedAccountCharge = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

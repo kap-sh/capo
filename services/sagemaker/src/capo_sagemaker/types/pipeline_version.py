@@ -57,69 +57,6 @@ class PipelineVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineVersion) -> dict:
-    out: dict = {}
-    if "pipeline_arn" in value:
-        out["PipelineArn"] = value["pipeline_arn"]
-    if "pipeline_version_id" in value:
-        out["PipelineVersionId"] = value["pipeline_version_id"]
-    if "pipeline_version_display_name" in value:
-        out["PipelineVersionDisplayName"] = value["pipeline_version_display_name"]
-    if "pipeline_version_description" in value:
-        out["PipelineVersionDescription"] = value["pipeline_version_description"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "created_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["CreatedBy"] = capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    if "last_modified_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["LastModifiedBy"] = (
-            capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-                value["last_modified_by"]
-            )
-        )
-    if "last_executed_pipeline_execution_arn" in value:
-        out["LastExecutedPipelineExecutionArn"] = value[
-            "last_executed_pipeline_execution_arn"
-        ]
-    if "last_executed_pipeline_execution_display_name" in value:
-        out["LastExecutedPipelineExecutionDisplayName"] = value[
-            "last_executed_pipeline_execution_display_name"
-        ]
-    if "last_executed_pipeline_execution_status" in value:
-        import capo_sagemaker.types.pipeline_execution_status
-
-        out["LastExecutedPipelineExecutionStatus"] = (
-            capo_sagemaker.types.pipeline_execution_status.serialize_aws_json_1_1(
-                value["last_executed_pipeline_execution_status"]
-            )
-        )
-    if "pipeline_version_aliases" in value:
-        import capo_sagemaker.types.pipeline_version_alias_list
-
-        out["PipelineVersionAliases"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.serialize_aws_json_1_1(
-                value["pipeline_version_aliases"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PipelineVersion:
     out: PipelineVersion = {}  # type: ignore[typeddict-item]
     if data.get("PipelineArn") is not None:

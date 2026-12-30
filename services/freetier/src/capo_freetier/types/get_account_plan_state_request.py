@@ -11,8 +11,3 @@ class GetAccountPlanStateRequest(TypedDict, closed=True):
 def serialize_aws_json_1_0(value: GetAccountPlanStateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetAccountPlanStateRequest:
-    out: GetAccountPlanStateRequest = {}  # type: ignore[typeddict-item]
-    return out

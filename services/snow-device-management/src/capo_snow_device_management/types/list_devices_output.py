@@ -19,21 +19,6 @@ class ListDevicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDevicesOutput) -> dict:
-    out: dict = {}
-    if "devices" in value:
-        import capo_snow_device_management.types.device_summary_list
-
-        out["devices"] = (
-            capo_snow_device_management.types.device_summary_list.serialize_json(
-                value["devices"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDevicesOutput:
     out: ListDevicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("devices") is not None:

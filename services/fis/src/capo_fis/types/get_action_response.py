@@ -14,15 +14,6 @@ class GetActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetActionResponse) -> dict:
-    out: dict = {}
-    if "action" in value:
-        import capo_fis.types.action
-
-        out["action"] = capo_fis.types.action.serialize_json(value["action"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetActionResponse:
     out: GetActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

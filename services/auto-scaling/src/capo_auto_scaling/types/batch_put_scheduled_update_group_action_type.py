@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.scheduled_update_group_action_requests
     import capo_auto_scaling.types.xml_string_max_len255
@@ -41,20 +39,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}ScheduledUpdateGroupActions",
         )
-
-
-def deserialize_query(el: Element) -> BatchPutScheduledUpdateGroupActionType:
-    out: BatchPutScheduledUpdateGroupActionType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_scheduled_update_group_actions = el.find("ScheduledUpdateGroupActions")
-    if child_scheduled_update_group_actions is not None:
-        import capo_auto_scaling.types.scheduled_update_group_action_requests
-
-        out["scheduled_update_group_actions"] = (
-            capo_auto_scaling.types.scheduled_update_group_action_requests.deserialize_query(
-                child_scheduled_update_group_actions
-            )
-        )
-    return out

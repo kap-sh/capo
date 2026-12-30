@@ -40,26 +40,3 @@ def serialize_aws_json_1_1(value: UpdateCertificateRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCertificateRequest:
-    out: UpdateCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateId") is not None:
-        out["certificate_id"] = data["CertificateId"]
-    else:
-        out["certificate_id"] = ""
-    if data.get("ActiveDate") is not None:
-        import capo_transfer.types.cert_date
-
-        out["active_date"] = capo_transfer.types.cert_date.deserialize_aws_json_1_1(
-            data["ActiveDate"]
-        )
-    if data.get("InactiveDate") is not None:
-        import capo_transfer.types.cert_date
-
-        out["inactive_date"] = capo_transfer.types.cert_date.deserialize_aws_json_1_1(
-            data["InactiveDate"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

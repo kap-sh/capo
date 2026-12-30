@@ -17,12 +17,3 @@ class GetIntegrationInput(TypedDict, closed=True):
 def serialize_json(value: GetIntegrationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIntegrationInput:
-    out: GetIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("integrationId") is not None:
-        out["integration_id"] = data["integrationId"]
-    else:
-        out["integration_id"] = ""
-    return out

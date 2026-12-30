@@ -14,9 +14,5 @@ ReviewedAnswerErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewedAnswerErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReviewedAnswerErrorCode:
     return cast(ReviewedAnswerErrorCode, data)

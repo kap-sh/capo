@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.string
 
@@ -29,13 +27,3 @@ def serialize_query(
                 str(value["db_cluster_parameter_group_name"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteDBClusterParameterGroupMessage:
-    out: DeleteDBClusterParameterGroupMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_parameter_group_name = el.find("DBClusterParameterGroupName")
-    if child_db_cluster_parameter_group_name is not None:
-        out["db_cluster_parameter_group_name"] = str(
-            child_db_cluster_parameter_group_name.text or ""
-        )
-    return out

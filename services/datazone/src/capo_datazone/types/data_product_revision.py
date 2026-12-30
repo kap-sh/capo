@@ -26,25 +26,6 @@ class DataProductRevision(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductRevision) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataProductRevision:
     out: DataProductRevision = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

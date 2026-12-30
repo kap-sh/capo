@@ -21,25 +21,6 @@ class AlternativesOutcome(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlternativesOutcome) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.comparable_name_list
-
-    out["comparablesUsed"] = (
-        capo_appmonetization.types.comparable_name_list.serialize_json(
-            value["comparables_used"]
-        )
-    )
-    import capo_appmonetization.types.dropped_comparable_list
-
-    out["comparablesDropped"] = (
-        capo_appmonetization.types.dropped_comparable_list.serialize_json(
-            value["comparables_dropped"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AlternativesOutcome:
     out: AlternativesOutcome = {}  # type: ignore[typeddict-item]
     if data.get("comparablesUsed") is not None:

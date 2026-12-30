@@ -25,27 +25,6 @@ class VpcConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfigResponse) -> dict:
-    out: dict = {}
-    if "security_group_ids" in value:
-        import capo_omics.types.security_group_ids
-
-        out["securityGroupIds"] = capo_omics.types.security_group_ids.serialize_json(
-            value["security_group_ids"]
-        )
-    if "subnet_ids" in value:
-        import capo_omics.types.subnet_ids
-
-        out["subnetIds"] = capo_omics.types.subnet_ids.serialize_json(
-            value["subnet_ids"]
-        )
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "vpc_owner_account_id" in value:
-        out["vpcOwnerAccountId"] = value["vpc_owner_account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> VpcConfigResponse:
     out: VpcConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityGroupIds") is not None:

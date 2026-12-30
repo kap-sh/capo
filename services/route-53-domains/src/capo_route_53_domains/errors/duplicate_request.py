@@ -20,15 +20,6 @@ class DuplicateRequest_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DuplicateRequest_) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DuplicateRequest_:
     out: DuplicateRequest_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
@@ -39,15 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DuplicateRequest_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DuplicateRequest_) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DuplicateRequest_:
     out: DuplicateRequest_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

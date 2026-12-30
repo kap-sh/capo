@@ -16,19 +16,6 @@ class CreateTestGridProjectResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTestGridProjectResult) -> dict:
-    out: dict = {}
-    if "test_grid_project" in value:
-        import capo_device_farm.types.test_grid_project
-
-        out["testGridProject"] = (
-            capo_device_farm.types.test_grid_project.serialize_aws_json_1_1(
-                value["test_grid_project"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateTestGridProjectResult:
     out: CreateTestGridProjectResult = {}  # type: ignore[typeddict-item]
     if data.get("testGridProject") is not None:

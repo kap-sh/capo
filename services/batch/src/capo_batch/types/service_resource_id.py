@@ -17,19 +17,6 @@ class ServiceResourceId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceResourceId) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_batch.types.service_resource_id_name
-
-        out["name"] = capo_batch.types.service_resource_id_name.serialize_json(
-            value["name"]
-        )
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceResourceId:
     out: ServiceResourceId = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

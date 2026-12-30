@@ -19,21 +19,6 @@ class ListAutomationRulesV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAutomationRulesV2Response) -> dict:
-    out: dict = {}
-    if "rules" in value:
-        import capo_securityhub.types.automation_rules_metadata_list_v2
-
-        out["Rules"] = (
-            capo_securityhub.types.automation_rules_metadata_list_v2.serialize_json(
-                value["rules"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAutomationRulesV2Response:
     out: ListAutomationRulesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:

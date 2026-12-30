@@ -21,15 +21,6 @@ class ExportStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportStatistics) -> dict:
-    out: dict = {}
-    if "processed_records_count" in value:
-        out["ProcessedRecordsCount"] = value["processed_records_count"]
-    if "exported_records_count" in value:
-        out["ExportedRecordsCount"] = value["exported_records_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportStatistics:
     out: ExportStatistics = {}  # type: ignore[typeddict-item]
     if data.get("ProcessedRecordsCount") is not None:

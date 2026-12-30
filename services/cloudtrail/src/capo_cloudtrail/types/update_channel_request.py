@@ -32,22 +32,3 @@ def serialize_aws_json_1_1(value: UpdateChannelRequest) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateChannelRequest:
-    out: UpdateChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Channel") is not None:
-        out["channel"] = data["Channel"]
-    else:
-        out["channel"] = ""
-    if data.get("Destinations") is not None:
-        import capo_cloudtrail.types.destinations
-
-        out["destinations"] = (
-            capo_cloudtrail.types.destinations.deserialize_aws_json_1_1(
-                data["Destinations"]
-            )
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

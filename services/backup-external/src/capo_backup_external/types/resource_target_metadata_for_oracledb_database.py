@@ -17,23 +17,6 @@ class ResourceTargetMetadataForOracledbDatabase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetMetadataForOracledbDatabase) -> dict:
-    out: dict = {}
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "database_identifier" in value:
-        out["DatabaseIdentifier"] = value["database_identifier"]
-    if "logical_size_in_bytes" in value:
-        out["LogicalSizeInBytes"] = value["logical_size_in_bytes"]
-    if "software_version" in value:
-        out["SoftwareVersion"] = value["software_version"]
-    if "transparent_data_encryption_enabled" in value:
-        out["TransparentDataEncryptionEnabled"] = value[
-            "transparent_data_encryption_enabled"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceTargetMetadataForOracledbDatabase:
     out: ResourceTargetMetadataForOracledbDatabase = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:

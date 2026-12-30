@@ -21,23 +21,6 @@ class GetSavingsPlanPurchaseRecommendationDetailsResponse(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetSavingsPlanPurchaseRecommendationDetailsResponse,
-) -> dict:
-    out: dict = {}
-    if "recommendation_detail_id" in value:
-        out["RecommendationDetailId"] = value["recommendation_detail_id"]
-    if "recommendation_detail_data" in value:
-        import capo_cost_explorer.types.recommendation_detail_data
-
-        out["RecommendationDetailData"] = (
-            capo_cost_explorer.types.recommendation_detail_data.serialize_aws_json_1_1(
-                value["recommendation_detail_data"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetSavingsPlanPurchaseRecommendationDetailsResponse:

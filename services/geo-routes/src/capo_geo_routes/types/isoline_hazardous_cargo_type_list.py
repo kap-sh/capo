@@ -22,18 +22,5 @@ def serialize_json(value: IsolineHazardousCargoTypeList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> IsolineHazardousCargoTypeList:
-    import capo_geo_routes.types.isoline_hazardous_cargo_type
-
-    out: IsolineHazardousCargoTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.isoline_hazardous_cargo_type.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: IsolineHazardousCargoTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

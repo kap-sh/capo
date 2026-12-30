@@ -30,36 +30,3 @@ def serialize_aws_json_1_1(value: TransformSortCriteria) -> dict:
         value["sort_direction"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TransformSortCriteria:
-    out: TransformSortCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("Column") is not None:
-        import capo_glue.types.transform_sort_column_type
-
-        out["column"] = (
-            capo_glue.types.transform_sort_column_type.deserialize_aws_json_1_1(
-                data["Column"]
-            )
-        )
-    else:
-        import typing
-
-        out["column"] = typing.cast(
-            "capo_glue.types.transform_sort_column_type.TransformSortColumnType", ""
-        )
-    if data.get("SortDirection") is not None:
-        import capo_glue.types.sort_direction_type
-
-        out["sort_direction"] = (
-            capo_glue.types.sort_direction_type.deserialize_aws_json_1_1(
-                data["SortDirection"]
-            )
-        )
-    else:
-        import typing
-
-        out["sort_direction"] = typing.cast(
-            "capo_glue.types.sort_direction_type.SortDirectionType", ""
-        )
-    return out

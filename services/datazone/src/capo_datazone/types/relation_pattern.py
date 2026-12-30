@@ -34,36 +34,3 @@ def serialize_json(value: RelationPattern) -> dict:
     if "max_path_length" in value:
         out["maxPathLength"] = value["max_path_length"]
     return out
-
-
-def deserialize_json(data: dict) -> RelationPattern:
-    out: RelationPattern = {}  # type: ignore[typeddict-item]
-    if data.get("relationType") is not None:
-        import capo_datazone.types.relation_type
-
-        out["relation_type"] = capo_datazone.types.relation_type.deserialize_json(
-            data["relationType"]
-        )
-    else:
-        import typing
-
-        out["relation_type"] = typing.cast(
-            "capo_datazone.types.relation_type.RelationType", ""
-        )
-    if data.get("relationDirection") is not None:
-        import capo_datazone.types.relation_direction
-
-        out["relation_direction"] = (
-            capo_datazone.types.relation_direction.deserialize_json(
-                data["relationDirection"]
-            )
-        )
-    else:
-        import typing
-
-        out["relation_direction"] = typing.cast(
-            "capo_datazone.types.relation_direction.RelationDirection", ""
-        )
-    if data.get("maxPathLength") is not None:
-        out["max_path_length"] = data["maxPathLength"]
-    return out

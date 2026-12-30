@@ -34,23 +34,6 @@ def serialize_aws_json_1_1(value: GetIdInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetIdInput:
-    out: GetIdInput = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("Logins") is not None:
-        import capo_cognito_identity.types.logins_map
-
-        out["logins"] = capo_cognito_identity.types.logins_map.deserialize_aws_json_1_1(
-            data["Logins"]
-        )
-    return out
-
-
 def redact_sensitive(value: GetIdInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logins" in value:

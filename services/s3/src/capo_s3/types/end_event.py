@@ -2,8 +2,8 @@
 
 from typing_extensions import TypedDict
 
-from capo_s3._protocol.eventstream import HeaderValue, Message
-from capo_s3._protocol.xml import Element, SubElement, fromstring, tostring
+from capo_s3._protocol.eventstream import Message
+from capo_s3._protocol.xml import Element, fromstring
 
 
 class EndEvent(TypedDict, closed=True):
@@ -11,26 +11,9 @@ class EndEvent(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: EndEvent, parent: Element, tag: str) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> EndEvent:
     out: EndEvent = {}  # type: ignore[typeddict-item]
     return out
-
-
-def serialize_event_xml(value: EndEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "End",
-        ":content-type": "application/xml",
-    }
-    payload = b""
-    _payload_root = Element("_")
-    serialize_xml(value, _payload_root, "EndEvent")
-    payload = tostring(_payload_root[0])
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_xml(message: Message) -> EndEvent:

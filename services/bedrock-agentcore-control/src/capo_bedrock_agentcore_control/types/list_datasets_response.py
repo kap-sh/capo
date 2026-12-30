@@ -18,20 +18,6 @@ class ListDatasetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.dataset_summary_list
-
-    out["datasets"] = (
-        capo_bedrock_agentcore_control.types.dataset_summary_list.serialize_json(
-            value["datasets"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDatasetsResponse:
     out: ListDatasetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasets") is not None:

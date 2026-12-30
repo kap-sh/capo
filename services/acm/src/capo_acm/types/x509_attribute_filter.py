@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_acm.errors import DeserializationError, SerializationError
+from capo_acm.errors import SerializationError
 from capo_acm.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -130,71 +130,3 @@ def serialize_aws_json_1_1(value: X509AttributeFilter) -> dict:
         }
     else:
         raise SerializationError("X509AttributeFilter: no variant present")
-
-
-def deserialize_aws_json_1_1(data: dict) -> X509AttributeFilter:
-    if data.get("Subject") is not None:
-        import capo_acm.types.subject_filter
-
-        return {
-            "Subject": capo_acm.types.subject_filter.deserialize_aws_json_1_1(
-                data["Subject"]
-            )
-        }
-    elif data.get("SubjectAlternativeName") is not None:
-        import capo_acm.types.subject_alternative_name_filter
-
-        return {
-            "SubjectAlternativeName": capo_acm.types.subject_alternative_name_filter.deserialize_aws_json_1_1(
-                data["SubjectAlternativeName"]
-            )
-        }
-    elif data.get("ExtendedKeyUsage") is not None:
-        import capo_acm.types.extended_key_usage_name
-
-        return {
-            "ExtendedKeyUsage": capo_acm.types.extended_key_usage_name.deserialize_aws_json_1_1(
-                data["ExtendedKeyUsage"]
-            )
-        }
-    elif data.get("KeyUsage") is not None:
-        import capo_acm.types.key_usage_name
-
-        return {
-            "KeyUsage": capo_acm.types.key_usage_name.deserialize_aws_json_1_1(
-                data["KeyUsage"]
-            )
-        }
-    elif data.get("KeyAlgorithm") is not None:
-        import capo_acm.types.key_algorithm
-
-        return {
-            "KeyAlgorithm": capo_acm.types.key_algorithm.deserialize_aws_json_1_1(
-                data["KeyAlgorithm"]
-            )
-        }
-    elif data.get("SerialNumber") is not None:
-        return {"SerialNumber": data["SerialNumber"]}
-    elif data.get("NotAfter") is not None:
-        import capo_acm.types.timestamp_range
-
-        return {
-            "NotAfter": capo_acm.types.timestamp_range.deserialize_aws_json_1_1(
-                data["NotAfter"]
-            )
-        }
-    elif data.get("NotBefore") is not None:
-        import capo_acm.types.timestamp_range
-
-        return {
-            "NotBefore": capo_acm.types.timestamp_range.deserialize_aws_json_1_1(
-                data["NotBefore"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("X509AttributeFilter: no recognized variant key")

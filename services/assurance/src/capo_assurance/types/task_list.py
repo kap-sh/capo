@@ -9,15 +9,6 @@ TaskList: TypeAlias = list["capo_assurance.types.task.Task"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskList) -> list:
-    import capo_assurance.types.task
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.task.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> TaskList:
     import capo_assurance.types.task
 

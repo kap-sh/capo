@@ -37,37 +37,6 @@ class ModelImportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelImportJobSummary) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    out["jobName"] = value["job_name"]
-    import capo_bedrock.types.model_import_job_status
-
-    out["status"] = capo_bedrock.types.model_import_job_status.serialize_json(
-        value["status"]
-    )
-    if "last_modified_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["lastModifiedTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    import capo_bedrock.types.timestamp
-
-    out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    if "end_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["endTime"] = capo_bedrock.types.timestamp.serialize_json(value["end_time"])
-    if "imported_model_arn" in value:
-        out["importedModelArn"] = value["imported_model_arn"]
-    if "imported_model_name" in value:
-        out["importedModelName"] = value["imported_model_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelImportJobSummary:
     out: ModelImportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

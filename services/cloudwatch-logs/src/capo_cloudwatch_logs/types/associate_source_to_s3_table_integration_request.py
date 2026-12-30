@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudwatch_logs.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cloudwatch_logs.types.arn
     import capo_cloudwatch_logs.types.data_source
@@ -27,25 +25,4 @@ def serialize_aws_json_1_1(value: AssociateSourceToS3TableIntegrationRequest) ->
     out["dataSource"] = capo_cloudwatch_logs.types.data_source.serialize_aws_json_1_1(
         value["data_source"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateSourceToS3TableIntegrationRequest:
-    out: AssociateSourceToS3TableIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("integrationArn") is not None:
-        out["integration_arn"] = data["integrationArn"]
-    else:
-        out["integration_arn"] = ""
-    if data.get("dataSource") is not None:
-        import capo_cloudwatch_logs.types.data_source
-
-        out["data_source"] = (
-            capo_cloudwatch_logs.types.data_source.deserialize_aws_json_1_1(
-                data["dataSource"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AssociateSourceToS3TableIntegrationRequest.data_source required"
-        )
     return out

@@ -23,29 +23,6 @@ class ConnectionLogResponseOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ConnectionLogResponseOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "enabled" in value:
-        pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
-    if "cloudwatch_log_group" in value:
-        pairs.append(
-            (f"{key_prefix}CloudwatchLogGroup", str(value["cloudwatch_log_group"]))
-        )
-    if "cloudwatch_log_stream" in value:
-        pairs.append(
-            (f"{key_prefix}CloudwatchLogStream", str(value["cloudwatch_log_stream"]))
-        )
-    if "include_authorization_policy_context" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IncludeAuthorizationPolicyContext",
-                "true" if value["include_authorization_policy_context"] else "false",
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ConnectionLogResponseOptions:
     out: ConnectionLogResponseOptions = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")

@@ -9,13 +9,6 @@ class DeleteGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGatewayResponse) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["gatewayArn"] = value["gateway_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteGatewayResponse:
     out: DeleteGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:

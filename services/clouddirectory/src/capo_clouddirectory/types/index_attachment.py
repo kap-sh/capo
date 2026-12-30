@@ -21,21 +21,6 @@ class IndexAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexAttachment) -> dict:
-    out: dict = {}
-    if "indexed_attributes" in value:
-        import capo_clouddirectory.types.attribute_key_and_value_list
-
-        out["IndexedAttributes"] = (
-            capo_clouddirectory.types.attribute_key_and_value_list.serialize_json(
-                value["indexed_attributes"]
-            )
-        )
-    if "object_identifier" in value:
-        out["ObjectIdentifier"] = value["object_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> IndexAttachment:
     out: IndexAttachment = {}  # type: ignore[typeddict-item]
     if data.get("IndexedAttributes") is not None:

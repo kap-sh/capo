@@ -30,31 +30,6 @@ class Room(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Room) -> dict:
-    out: dict = {}
-    if "room_id" in value:
-        out["RoomId"] = value["room_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "created_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "updated_timestamp" in value:
-        import capo_chime.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = capo_chime.types.iso8601_timestamp.serialize_json(
-            value["updated_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Room:
     out: Room = {}  # type: ignore[typeddict-item]
     if data.get("RoomId") is not None:

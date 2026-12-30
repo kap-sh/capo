@@ -63,49 +63,6 @@ class ParameterDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterDefinition) -> dict:
-    out: dict = {}
-    if "allowed_pattern" in value:
-        out["allowedPattern"] = value["allowed_pattern"]
-    if "allowed_values" in value:
-        import capo_serverlessapplicationrepository.types.__list_of__string
-
-        out["allowedValues"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
-                value["allowed_values"]
-            )
-        )
-    if "constraint_description" in value:
-        out["constraintDescription"] = value["constraint_description"]
-    if "default_value" in value:
-        out["defaultValue"] = value["default_value"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "max_length" in value:
-        out["maxLength"] = value["max_length"]
-    if "max_value" in value:
-        out["maxValue"] = value["max_value"]
-    if "min_length" in value:
-        out["minLength"] = value["min_length"]
-    if "min_value" in value:
-        out["minValue"] = value["min_value"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "no_echo" in value:
-        out["noEcho"] = value["no_echo"]
-    if "referenced_by_resources" in value:
-        import capo_serverlessapplicationrepository.types.__list_of__string
-
-        out["referencedByResources"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
-                value["referenced_by_resources"]
-            )
-        )
-    if "type" in value:
-        out["type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ParameterDefinition:
     out: ParameterDefinition = {}  # type: ignore[typeddict-item]
     if data.get("allowedPattern") is not None:

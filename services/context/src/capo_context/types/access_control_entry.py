@@ -35,31 +35,6 @@ def serialize_cbor(value: AccessControlEntry) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AccessControlEntry:
-    out: AccessControlEntry = {}  # type: ignore[typeddict-item]
-    if data.get("access") is not None:
-        import capo_context.types.access_effect
-
-        out["access"] = capo_context.types.access_effect.deserialize_cbor(
-            data["access"]
-        )
-    else:
-        import typing
-
-        out["access"] = typing.cast("capo_context.types.access_effect.AccessEffect", "")
-    if data.get("principalId") is not None:
-        out["principal_id"] = data["principalId"]
-    else:
-        out["principal_id"] = ""
-    if data.get("principalType") is not None:
-        import capo_context.types.principal_type
-
-        out["principal_type"] = capo_context.types.principal_type.deserialize_cbor(
-            data["principalType"]
-        )
-    return out
-
-
 def redact_sensitive(value: AccessControlEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal_id" in value:

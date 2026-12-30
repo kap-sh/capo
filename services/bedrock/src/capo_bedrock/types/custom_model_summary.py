@@ -37,34 +37,6 @@ class CustomModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomModelSummary) -> dict:
-    out: dict = {}
-    out["modelArn"] = value["model_arn"]
-    out["modelName"] = value["model_name"]
-    import capo_bedrock.types.timestamp
-
-    out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    out["baseModelArn"] = value["base_model_arn"]
-    out["baseModelName"] = value["base_model_name"]
-    if "customization_type" in value:
-        import capo_bedrock.types.customization_type
-
-        out["customizationType"] = capo_bedrock.types.customization_type.serialize_json(
-            value["customization_type"]
-        )
-    if "owner_account_id" in value:
-        out["ownerAccountId"] = value["owner_account_id"]
-    if "model_status" in value:
-        import capo_bedrock.types.model_status
-
-        out["modelStatus"] = capo_bedrock.types.model_status.serialize_json(
-            value["model_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomModelSummary:
     out: CustomModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:

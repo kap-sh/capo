@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ecr.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecr.types.registry_id
     import capo_ecr.types.replication_destination
@@ -28,23 +26,4 @@ def serialize_aws_json_1_1(value: StartReplicationBackfillRequest) -> dict:
     out["destination"] = capo_ecr.types.replication_destination.serialize_aws_json_1_1(
         value["destination"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartReplicationBackfillRequest:
-    out: StartReplicationBackfillRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("destination") is not None:
-        import capo_ecr.types.replication_destination
-
-        out["destination"] = (
-            capo_ecr.types.replication_destination.deserialize_aws_json_1_1(
-                data["destination"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartReplicationBackfillRequest.destination required"
-        )
     return out

@@ -15,16 +15,6 @@ class RegisterKnowledgeBaseReplicaKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterKnowledgeBaseReplicaKeyResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.knowledge_base_data
-
-    out["knowledgeBase"] = capo_qconnect.types.knowledge_base_data.serialize_json(
-        value["knowledge_base"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterKnowledgeBaseReplicaKeyResponse:
     out: RegisterKnowledgeBaseReplicaKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBase") is not None:

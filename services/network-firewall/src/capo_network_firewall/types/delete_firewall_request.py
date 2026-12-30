@@ -44,25 +44,6 @@ def serialize_aws_json_1_0(value: DeleteFirewallRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeleteFirewallRequest:
-    out: DeleteFirewallRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
-                data["FirewallType"]
-            )
-        )
-    if data.get("DeleteAssociatedNatGateways") is not None:
-        out["delete_associated_nat_gateways"] = data["DeleteAssociatedNatGateways"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteFirewallRequest) -> dict:
     out: dict = {}
@@ -78,23 +59,4 @@ def serialize_cbor(value: DeleteFirewallRequest) -> dict:
         )
     if "delete_associated_nat_gateways" in value:
         out["DeleteAssociatedNatGateways"] = value["delete_associated_nat_gateways"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteFirewallRequest:
-    out: DeleteFirewallRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallType") is not None:
-        import capo_network_firewall.types.firewall_type
-
-        out["firewall_type"] = (
-            capo_network_firewall.types.firewall_type.deserialize_cbor(
-                data["FirewallType"]
-            )
-        )
-    if data.get("DeleteAssociatedNatGateways") is not None:
-        out["delete_associated_nat_gateways"] = data["DeleteAssociatedNatGateways"]
     return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.user_name_type
 
@@ -22,11 +20,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "user_name" in value:
         pairs.append((f"{key_prefix}UserName", str(value["user_name"])))
-
-
-def deserialize_query(el: Element) -> DeleteLoginProfileRequest:
-    out: DeleteLoginProfileRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    return out

@@ -20,16 +20,3 @@ class GetChatResponseConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetChatResponseConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetChatResponseConfigurationRequest:
-    out: GetChatResponseConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("chatResponseConfigurationId") is not None:
-        out["chat_response_configuration_id"] = data["chatResponseConfigurationId"]
-    else:
-        out["chat_response_configuration_id"] = ""
-    return out

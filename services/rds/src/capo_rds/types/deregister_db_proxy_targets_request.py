@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_proxy_name
     import capo_rds.types.db_proxy_target_group_name
@@ -48,28 +46,3 @@ def serialize_query(
         capo_rds.types.string_list.serialize_query(
             value["db_cluster_identifiers"], pairs, f"{key_prefix}DBClusterIdentifiers"
         )
-
-
-def deserialize_query(el: Element) -> DeregisterDBProxyTargetsRequest:
-    out: DeregisterDBProxyTargetsRequest = {}  # type: ignore[typeddict-item]
-    child_db_proxy_name = el.find("DBProxyName")
-    if child_db_proxy_name is not None:
-        out["db_proxy_name"] = str(child_db_proxy_name.text or "")
-    child_target_group_name = el.find("TargetGroupName")
-    if child_target_group_name is not None:
-        out["target_group_name"] = str(child_target_group_name.text or "")
-    child_db_instance_identifiers = el.find("DBInstanceIdentifiers")
-    if child_db_instance_identifiers is not None:
-        import capo_rds.types.string_list
-
-        out["db_instance_identifiers"] = capo_rds.types.string_list.deserialize_query(
-            child_db_instance_identifiers
-        )
-    child_db_cluster_identifiers = el.find("DBClusterIdentifiers")
-    if child_db_cluster_identifiers is not None:
-        import capo_rds.types.string_list
-
-        out["db_cluster_identifiers"] = capo_rds.types.string_list.deserialize_query(
-            child_db_cluster_identifiers
-        )
-    return out

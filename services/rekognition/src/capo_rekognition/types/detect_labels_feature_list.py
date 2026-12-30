@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: DetectLabelsFeatureList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DetectLabelsFeatureList:
-    import capo_rekognition.types.detect_labels_feature_name
-
-    out: DetectLabelsFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_rekognition.types.detect_labels_feature_name.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

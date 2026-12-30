@@ -19,21 +19,6 @@ class ListAgentStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentStatusResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "agent_status_summary_list" in value:
-        import capo_connect.types.agent_status_summary_list
-
-        out["AgentStatusSummaryList"] = (
-            capo_connect.types.agent_status_summary_list.serialize_json(
-                value["agent_status_summary_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListAgentStatusResponse:
     out: ListAgentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

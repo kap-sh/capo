@@ -13,20 +13,6 @@ AutoScalingGroupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AutoScalingGroupList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.auto_scaling_group
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.auto_scaling_group.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> AutoScalingGroupList:
     import capo_elastic_beanstalk.types.auto_scaling_group
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> AutoScalingGroupList:
             capo_elastic_beanstalk.types.auto_scaling_group.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: AutoScalingGroupList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.auto_scaling_group
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.auto_scaling_group.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> AutoScalingGroupList:

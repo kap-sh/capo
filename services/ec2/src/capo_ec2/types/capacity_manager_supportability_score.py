@@ -24,24 +24,6 @@ class CapacityManagerSupportabilityScore(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityManagerSupportabilityScore, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_type" in value:
-        pairs.append((f"{key_prefix}InstanceType", str(value["instance_type"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "score" in value:
-        import capo_ec2.types.supportability_score
-
-        capo_ec2.types.supportability_score.serialize_ec2_query(
-            value["score"], pairs, f"{key_prefix}Score"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityManagerSupportabilityScore:
     out: CapacityManagerSupportabilityScore = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")

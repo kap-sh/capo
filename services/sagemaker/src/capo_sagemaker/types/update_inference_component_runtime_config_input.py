@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: UpdateInferenceComponentRuntimeConfigInput) ->
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateInferenceComponentRuntimeConfigInput:
-    out: UpdateInferenceComponentRuntimeConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("InferenceComponentName") is not None:
-        out["inference_component_name"] = data["InferenceComponentName"]
-    if data.get("DesiredRuntimeConfig") is not None:
-        import capo_sagemaker.types.inference_component_runtime_config
-
-        out["desired_runtime_config"] = (
-            capo_sagemaker.types.inference_component_runtime_config.deserialize_aws_json_1_1(
-                data["DesiredRuntimeConfig"]
-            )
-        )
-    return out

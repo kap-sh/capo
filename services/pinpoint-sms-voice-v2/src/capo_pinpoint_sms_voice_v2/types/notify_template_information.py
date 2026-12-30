@@ -68,66 +68,6 @@ class NotifyTemplateInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NotifyTemplateInformation) -> dict:
-    out: dict = {}
-    out["TemplateId"] = value["template_id"]
-    out["Version"] = value["version"]
-    out["TemplateType"] = value["template_type"]
-    import capo_pinpoint_sms_voice_v2.types.number_capability_list
-
-    out["Channels"] = (
-        capo_pinpoint_sms_voice_v2.types.number_capability_list.serialize_aws_json_1_0(
-            value["channels"]
-        )
-    )
-    if "tier_access" in value:
-        import capo_pinpoint_sms_voice_v2.types.notify_configuration_tier_list
-
-        out["TierAccess"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_configuration_tier_list.serialize_aws_json_1_0(
-                value["tier_access"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "supported_countries" in value:
-        import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
-
-        out["SupportedCountries"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.serialize_aws_json_1_0(
-                value["supported_countries"]
-            )
-        )
-    if "language_code" in value:
-        out["LanguageCode"] = value["language_code"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "variables" in value:
-        import capo_pinpoint_sms_voice_v2.types.template_variables_map
-
-        out["Variables"] = (
-            capo_pinpoint_sms_voice_v2.types.template_variables_map.serialize_aws_json_1_0(
-                value["variables"]
-            )
-        )
-    if "supported_voice_ids" in value:
-        import capo_pinpoint_sms_voice_v2.types.voice_id_list
-
-        out["SupportedVoiceIds"] = (
-            capo_pinpoint_sms_voice_v2.types.voice_id_list.serialize_aws_json_1_0(
-                value["supported_voice_ids"]
-            )
-        )
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
     out: NotifyTemplateInformation = {}  # type: ignore[typeddict-item]
     if data.get("TemplateId") is not None:

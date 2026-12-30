@@ -11,15 +11,6 @@ MetricKeyDataPointsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricKeyDataPointsList) -> list:
-    import capo_pi.types.metric_key_data_points
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.metric_key_data_points.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> MetricKeyDataPointsList:
     import capo_pi.types.metric_key_data_points
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> MetricKeyDataPointsList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricKeyDataPointsList) -> list:
-    import capo_pi.types.metric_key_data_points
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.metric_key_data_points.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> MetricKeyDataPointsList:
     import capo_pi.types.metric_key_data_points
 

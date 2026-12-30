@@ -41,24 +41,3 @@ def serialize_json(value: PropertyRequest) -> dict:
     if "update_type" in value:
         out["updateType"] = value["update_type"]
     return out
-
-
-def deserialize_json(data: dict) -> PropertyRequest:
-    out: PropertyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("definition") is not None:
-        import capo_iottwinmaker.types.property_definition_request
-
-        out["definition"] = (
-            capo_iottwinmaker.types.property_definition_request.deserialize_json(
-                data["definition"]
-            )
-        )
-    if data.get("value") is not None:
-        import capo_iottwinmaker.types.data_value
-
-        out["value"] = capo_iottwinmaker.types.data_value.deserialize_json(
-            data["value"]
-        )
-    if data.get("updateType") is not None:
-        out["update_type"] = data["updateType"]
-    return out

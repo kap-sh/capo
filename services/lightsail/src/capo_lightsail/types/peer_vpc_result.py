@@ -14,17 +14,6 @@ class PeerVpcResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PeerVpcResult) -> dict:
-    out: dict = {}
-    if "operation" in value:
-        import capo_lightsail.types.operation
-
-        out["operation"] = capo_lightsail.types.operation.serialize_aws_json_1_1(
-            value["operation"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PeerVpcResult:
     out: PeerVpcResult = {}  # type: ignore[typeddict-item]
     if data.get("operation") is not None:

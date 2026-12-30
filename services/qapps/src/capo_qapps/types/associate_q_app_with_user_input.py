@@ -21,12 +21,3 @@ def serialize_json(value: AssociateQAppWithUserInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateQAppWithUserInput:
-    out: AssociateQAppWithUserInput = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    return out

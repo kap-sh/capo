@@ -11,15 +11,6 @@ __listOfConfigurationId: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfConfigurationId) -> list:
-    import capo_mq.types.configuration_id
-
-    out: list = []
-    for item in value:
-        out.append(capo_mq.types.configuration_id.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfConfigurationId:
     import capo_mq.types.configuration_id
 

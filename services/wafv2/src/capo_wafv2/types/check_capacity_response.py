@@ -14,12 +14,6 @@ class CheckCapacityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckCapacityResponse) -> dict:
-    out: dict = {}
-    out["Capacity"] = value.get("capacity", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CheckCapacityResponse:
     out: CheckCapacityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Capacity") is not None:

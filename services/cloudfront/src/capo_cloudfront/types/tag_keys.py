@@ -22,13 +22,3 @@ def serialize_xml(value: TagKeys, parent: Element, tag: str) -> None:
         import capo_cloudfront.types.tag_key_list
 
         capo_cloudfront.types.tag_key_list.serialize_xml(value["items"], el, "Items")
-
-
-def deserialize_xml(el: Element) -> TagKeys:
-    out: TagKeys = {}  # type: ignore[typeddict-item]
-    child_items = el.find("Items")
-    if child_items is not None:
-        import capo_cloudfront.types.tag_key_list
-
-        out["items"] = capo_cloudfront.types.tag_key_list.deserialize_xml(child_items)
-    return out

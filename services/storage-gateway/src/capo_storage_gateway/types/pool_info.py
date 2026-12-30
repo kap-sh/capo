@@ -35,41 +35,6 @@ class PoolInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PoolInfo) -> dict:
-    out: dict = {}
-    if "pool_arn" in value:
-        out["PoolARN"] = value["pool_arn"]
-    if "pool_name" in value:
-        out["PoolName"] = value["pool_name"]
-    if "storage_class" in value:
-        import capo_storage_gateway.types.tape_storage_class
-
-        out["StorageClass"] = (
-            capo_storage_gateway.types.tape_storage_class.serialize_aws_json_1_1(
-                value["storage_class"]
-            )
-        )
-    if "retention_lock_type" in value:
-        import capo_storage_gateway.types.retention_lock_type
-
-        out["RetentionLockType"] = (
-            capo_storage_gateway.types.retention_lock_type.serialize_aws_json_1_1(
-                value["retention_lock_type"]
-            )
-        )
-    if "retention_lock_time_in_days" in value:
-        out["RetentionLockTimeInDays"] = value["retention_lock_time_in_days"]
-    if "pool_status" in value:
-        import capo_storage_gateway.types.pool_status
-
-        out["PoolStatus"] = (
-            capo_storage_gateway.types.pool_status.serialize_aws_json_1_1(
-                value["pool_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PoolInfo:
     out: PoolInfo = {}  # type: ignore[typeddict-item]
     if data.get("PoolARN") is not None:

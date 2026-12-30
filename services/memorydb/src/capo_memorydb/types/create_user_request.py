@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_memorydb.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_memorydb.types.access_string
     import capo_memorydb.types.authentication_mode
@@ -43,35 +41,6 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    else:
-        out["user_name"] = ""
-    if data.get("AuthenticationMode") is not None:
-        import capo_memorydb.types.authentication_mode
-
-        out["authentication_mode"] = (
-            capo_memorydb.types.authentication_mode.deserialize_aws_json_1_1(
-                data["AuthenticationMode"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateUserRequest.authentication_mode required")
-    if data.get("AccessString") is not None:
-        out["access_string"] = data["AccessString"]
-    else:
-        out["access_string"] = ""
-    if data.get("Tags") is not None:
-        import capo_memorydb.types.tag_list
-
-        out["tags"] = capo_memorydb.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateUserRequest) -> dict:
     out: dict = {}
@@ -86,31 +55,4 @@ def serialize_cbor(value: CreateUserRequest) -> dict:
         import capo_memorydb.types.tag_list
 
         out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateUserRequest:
-    out: CreateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    else:
-        out["user_name"] = ""
-    if data.get("AuthenticationMode") is not None:
-        import capo_memorydb.types.authentication_mode
-
-        out["authentication_mode"] = (
-            capo_memorydb.types.authentication_mode.deserialize_cbor(
-                data["AuthenticationMode"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateUserRequest.authentication_mode required")
-    if data.get("AccessString") is not None:
-        out["access_string"] = data["AccessString"]
-    else:
-        out["access_string"] = ""
-    if data.get("Tags") is not None:
-        import capo_memorydb.types.tag_list
-
-        out["tags"] = capo_memorydb.types.tag_list.deserialize_cbor(data["Tags"])
     return out

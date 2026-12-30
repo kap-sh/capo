@@ -21,10 +21,3 @@ def serialize_json(value: ExtendTransactionRequest) -> dict:
     if "transaction_id" in value:
         out["TransactionId"] = value["transaction_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ExtendTransactionRequest:
-    out: ExtendTransactionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    return out

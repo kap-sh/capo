@@ -17,20 +17,6 @@ class GetBillingPreferencesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBillingPreferencesResponse) -> dict:
-    out: dict = {}
-    import capo_billing.types.billing_preferences
-
-    out["billingPreferences"] = (
-        capo_billing.types.billing_preferences.serialize_aws_json_1_0(
-            value["billing_preferences"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetBillingPreferencesResponse:
     out: GetBillingPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingPreferences") is not None:

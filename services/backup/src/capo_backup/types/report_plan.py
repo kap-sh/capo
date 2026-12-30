@@ -40,51 +40,6 @@ class ReportPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportPlan) -> dict:
-    out: dict = {}
-    if "report_plan_arn" in value:
-        out["ReportPlanArn"] = value["report_plan_arn"]
-    if "report_plan_name" in value:
-        out["ReportPlanName"] = value["report_plan_name"]
-    if "report_plan_description" in value:
-        out["ReportPlanDescription"] = value["report_plan_description"]
-    if "report_setting" in value:
-        import capo_backup.types.report_setting
-
-        out["ReportSetting"] = capo_backup.types.report_setting.serialize_json(
-            value["report_setting"]
-        )
-    if "report_delivery_channel" in value:
-        import capo_backup.types.report_delivery_channel
-
-        out["ReportDeliveryChannel"] = (
-            capo_backup.types.report_delivery_channel.serialize_json(
-                value["report_delivery_channel"]
-            )
-        )
-    if "deployment_status" in value:
-        out["DeploymentStatus"] = value["deployment_status"]
-    if "creation_time" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationTime"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_attempted_execution_time" in value:
-        import capo_backup.types.timestamp
-
-        out["LastAttemptedExecutionTime"] = capo_backup.types.timestamp.serialize_json(
-            value["last_attempted_execution_time"]
-        )
-    if "last_successful_execution_time" in value:
-        import capo_backup.types.timestamp
-
-        out["LastSuccessfulExecutionTime"] = capo_backup.types.timestamp.serialize_json(
-            value["last_successful_execution_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReportPlan:
     out: ReportPlan = {}  # type: ignore[typeddict-item]
     if data.get("ReportPlanArn") is not None:

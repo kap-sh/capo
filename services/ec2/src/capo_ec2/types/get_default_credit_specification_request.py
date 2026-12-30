@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.unlimited_supported_instance_family
@@ -35,20 +33,3 @@ def serialize_ec2_query(
         capo_ec2.types.unlimited_supported_instance_family.serialize_ec2_query(
             value["instance_family"], pairs, f"{key_prefix}InstanceFamily"
         )
-
-
-def deserialize_ec2_query(el: Element) -> GetDefaultCreditSpecificationRequest:
-    out: GetDefaultCreditSpecificationRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_instance_family = el.find("InstanceFamily")
-    if child_instance_family is not None:
-        import capo_ec2.types.unlimited_supported_instance_family
-
-        out["instance_family"] = (
-            capo_ec2.types.unlimited_supported_instance_family.deserialize_ec2_query(
-                child_instance_family
-            )
-        )
-    return out

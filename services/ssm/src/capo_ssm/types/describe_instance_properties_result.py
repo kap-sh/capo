@@ -19,21 +19,6 @@ class DescribeInstancePropertiesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInstancePropertiesResult) -> dict:
-    out: dict = {}
-    if "instance_properties" in value:
-        import capo_ssm.types.instance_properties
-
-        out["InstanceProperties"] = (
-            capo_ssm.types.instance_properties.serialize_aws_json_1_1(
-                value["instance_properties"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePropertiesResult:
     out: DescribeInstancePropertiesResult = {}  # type: ignore[typeddict-item]
     if data.get("InstanceProperties") is not None:

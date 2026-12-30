@@ -25,18 +25,3 @@ class UpdateKeyValueStoreRequest(TypedDict, closed=True):
 def serialize_xml(value: UpdateKeyValueStoreRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Comment").text = str(value["comment"])
-
-
-def deserialize_xml(el: Element) -> UpdateKeyValueStoreRequest:
-    out: UpdateKeyValueStoreRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_comment = el.find("Comment")
-    if child_comment is not None:
-        out["comment"] = str(child_comment.text or "")
-    else:
-        out["comment"] = ""
-    return out

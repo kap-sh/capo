@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_signer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_signer.types.account_id
     import capo_signer.types.client_request_token
@@ -42,33 +40,4 @@ def serialize_json(value: StartSigningJobRequest) -> dict:
     out["clientRequestToken"] = value["client_request_token"]
     if "profile_owner" in value:
         out["profileOwner"] = value["profile_owner"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartSigningJobRequest:
-    out: StartSigningJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        import capo_signer.types.source
-
-        out["source"] = capo_signer.types.source.deserialize_json(data["source"])
-    else:
-        raise DeserializationError("StartSigningJobRequest.source required")
-    if data.get("destination") is not None:
-        import capo_signer.types.destination
-
-        out["destination"] = capo_signer.types.destination.deserialize_json(
-            data["destination"]
-        )
-    else:
-        raise DeserializationError("StartSigningJobRequest.destination required")
-    if data.get("profileName") is not None:
-        out["profile_name"] = data["profileName"]
-    else:
-        out["profile_name"] = ""
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    if data.get("profileOwner") is not None:
-        out["profile_owner"] = data["profileOwner"]
     return out

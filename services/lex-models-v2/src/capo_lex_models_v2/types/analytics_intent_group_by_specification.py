@@ -22,20 +22,3 @@ def serialize_json(value: AnalyticsIntentGroupBySpecification) -> dict:
         value["name"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AnalyticsIntentGroupBySpecification:
-    out: AnalyticsIntentGroupBySpecification = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_lex_models_v2.types.analytics_intent_field
-
-        out["name"] = capo_lex_models_v2.types.analytics_intent_field.deserialize_json(
-            data["name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_lex_models_v2.types.analytics_intent_field.AnalyticsIntentField", ""
-        )
-    return out

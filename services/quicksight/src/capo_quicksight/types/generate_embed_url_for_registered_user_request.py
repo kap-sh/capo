@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.arn
     import capo_quicksight.types.aws_account_id
@@ -47,38 +45,5 @@ def serialize_json(value: GenerateEmbedUrlForRegisteredUserRequest) -> dict:
 
         out["AllowedDomains"] = capo_quicksight.types.string_list.serialize_json(
             value["allowed_domains"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> GenerateEmbedUrlForRegisteredUserRequest:
-    out: GenerateEmbedUrlForRegisteredUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("SessionLifetimeInMinutes") is not None:
-        out["session_lifetime_in_minutes"] = data["SessionLifetimeInMinutes"]
-    if data.get("UserArn") is not None:
-        out["user_arn"] = data["UserArn"]
-    else:
-        out["user_arn"] = ""
-    if data.get("ExperienceConfiguration") is not None:
-        import capo_quicksight.types.registered_user_embedding_experience_configuration
-
-        out["experience_configuration"] = (
-            capo_quicksight.types.registered_user_embedding_experience_configuration.deserialize_json(
-                data["ExperienceConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GenerateEmbedUrlForRegisteredUserRequest.experience_configuration required"
-        )
-    if data.get("AllowedDomains") is not None:
-        import capo_quicksight.types.string_list
-
-        out["allowed_domains"] = capo_quicksight.types.string_list.deserialize_json(
-            data["AllowedDomains"]
         )
     return out

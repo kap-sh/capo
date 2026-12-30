@@ -28,20 +28,3 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
 
         out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePolicyRequest:
-    out: CreatePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("policyDocument") is not None:
-        out["policy_document"] = data["policyDocument"]
-    else:
-        out["policy_document"] = ""
-    if data.get("tags") is not None:
-        import capo_iot.types.tag_list
-
-        out["tags"] = capo_iot.types.tag_list.deserialize_json(data["tags"])
-    return out

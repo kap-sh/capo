@@ -21,15 +21,6 @@ class CreateClusterSchedulerConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterSchedulerConfigResponse) -> dict:
-    out: dict = {}
-    if "cluster_scheduler_config_arn" in value:
-        out["ClusterSchedulerConfigArn"] = value["cluster_scheduler_config_arn"]
-    if "cluster_scheduler_config_id" in value:
-        out["ClusterSchedulerConfigId"] = value["cluster_scheduler_config_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateClusterSchedulerConfigResponse:
     out: CreateClusterSchedulerConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterSchedulerConfigArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.rule_priority_list
 
@@ -28,17 +26,3 @@ def serialize_query(
         capo_elastic_load_balancing_v2.types.rule_priority_list.serialize_query(
             value["rule_priorities"], pairs, f"{key_prefix}RulePriorities"
         )
-
-
-def deserialize_query(el: Element) -> SetRulePrioritiesInput:
-    out: SetRulePrioritiesInput = {}  # type: ignore[typeddict-item]
-    child_rule_priorities = el.find("RulePriorities")
-    if child_rule_priorities is not None:
-        import capo_elastic_load_balancing_v2.types.rule_priority_list
-
-        out["rule_priorities"] = (
-            capo_elastic_load_balancing_v2.types.rule_priority_list.deserialize_query(
-                child_rule_priorities
-            )
-        )
-    return out

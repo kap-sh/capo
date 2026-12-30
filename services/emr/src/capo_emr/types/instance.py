@@ -42,47 +42,6 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Instance) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "ec2_instance_id" in value:
-        out["Ec2InstanceId"] = value["ec2_instance_id"]
-    if "public_dns_name" in value:
-        out["PublicDnsName"] = value["public_dns_name"]
-    if "public_ip_address" in value:
-        out["PublicIpAddress"] = value["public_ip_address"]
-    if "private_dns_name" in value:
-        out["PrivateDnsName"] = value["private_dns_name"]
-    if "private_ip_address" in value:
-        out["PrivateIpAddress"] = value["private_ip_address"]
-    if "status" in value:
-        import capo_emr.types.instance_status
-
-        out["Status"] = capo_emr.types.instance_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "instance_group_id" in value:
-        out["InstanceGroupId"] = value["instance_group_id"]
-    if "instance_fleet_id" in value:
-        out["InstanceFleetId"] = value["instance_fleet_id"]
-    if "market" in value:
-        import capo_emr.types.market_type
-
-        out["Market"] = capo_emr.types.market_type.serialize_aws_json_1_1(
-            value["market"]
-        )
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "ebs_volumes" in value:
-        import capo_emr.types.ebs_volume_list
-
-        out["EbsVolumes"] = capo_emr.types.ebs_volume_list.serialize_aws_json_1_1(
-            value["ebs_volumes"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

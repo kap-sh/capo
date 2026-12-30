@@ -32,20 +32,3 @@ def serialize_json(value: CoverageSortCriteria) -> dict:
 
         out["orderBy"] = capo_guardduty.types.order_by.serialize_json(value["order_by"])
     return out
-
-
-def deserialize_json(data: dict) -> CoverageSortCriteria:
-    out: CoverageSortCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("attributeName") is not None:
-        import capo_guardduty.types.coverage_sort_key
-
-        out["attribute_name"] = capo_guardduty.types.coverage_sort_key.deserialize_json(
-            data["attributeName"]
-        )
-    if data.get("orderBy") is not None:
-        import capo_guardduty.types.order_by
-
-        out["order_by"] = capo_guardduty.types.order_by.deserialize_json(
-            data["orderBy"]
-        )
-    return out

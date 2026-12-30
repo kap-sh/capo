@@ -17,21 +17,6 @@ class ListRecommendersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRecommendersResponse) -> dict:
-    out: dict = {}
-    if "recommenders" in value:
-        import capo_personalize.types.recommenders
-
-        out["recommenders"] = (
-            capo_personalize.types.recommenders.serialize_aws_json_1_1(
-                value["recommenders"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListRecommendersResponse:
     out: ListRecommendersResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommenders") is not None:

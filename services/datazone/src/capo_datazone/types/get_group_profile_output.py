@@ -27,27 +27,6 @@ class GetGroupProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGroupProfileOutput) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        import capo_datazone.types.group_profile_status
-
-        out["status"] = capo_datazone.types.group_profile_status.serialize_json(
-            value["status"]
-        )
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    if "role_principal_arn" in value:
-        out["rolePrincipalArn"] = value["role_principal_arn"]
-    if "role_principal_id" in value:
-        out["rolePrincipalId"] = value["role_principal_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetGroupProfileOutput:
     out: GetGroupProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

@@ -27,22 +27,3 @@ def serialize_json(value: BatchGetCaseRuleRequest) -> dict:
         value["case_rules"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetCaseRuleRequest:
-    out: BatchGetCaseRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("caseRules") is not None:
-        import capo_connectcases.types.case_rule_identifier_list
-
-        out["case_rules"] = (
-            capo_connectcases.types.case_rule_identifier_list.deserialize_json(
-                data["caseRules"]
-            )
-        )
-    else:
-        out["case_rules"] = []
-    return out

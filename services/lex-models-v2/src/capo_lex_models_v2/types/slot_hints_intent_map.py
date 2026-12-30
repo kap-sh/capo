@@ -13,15 +13,6 @@ SlotHintsIntentMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SlotHintsIntentMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_lex_models_v2.types.slot_hints_slot_map
-
-        out[key] = capo_lex_models_v2.types.slot_hints_slot_map.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> SlotHintsIntentMap:
     out: SlotHintsIntentMap = {}
     for key, value in data.items():

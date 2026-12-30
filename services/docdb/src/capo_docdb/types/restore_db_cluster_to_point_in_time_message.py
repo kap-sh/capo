@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.boolean
     import capo_docdb.types.boolean_optional
@@ -150,90 +148,3 @@ def serialize_query(
                 "true" if value["copy_tags_to_snapshot"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> RestoreDBClusterToPointInTimeMessage:
-    out: RestoreDBClusterToPointInTimeMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_restore_type = el.find("RestoreType")
-    if child_restore_type is not None:
-        out["restore_type"] = str(child_restore_type.text or "")
-    child_source_db_cluster_identifier = el.find("SourceDBClusterIdentifier")
-    if child_source_db_cluster_identifier is not None:
-        out["source_db_cluster_identifier"] = str(
-            child_source_db_cluster_identifier.text or ""
-        )
-    child_restore_to_time = el.find("RestoreToTime")
-    if child_restore_to_time is not None:
-        import capo_docdb.types.t_stamp
-
-        out["restore_to_time"] = capo_docdb.types.t_stamp.deserialize_query(
-            child_restore_to_time
-        )
-    child_use_latest_restorable_time = el.find("UseLatestRestorableTime")
-    if child_use_latest_restorable_time is not None:
-        out["use_latest_restorable_time"] = (
-            child_use_latest_restorable_time.text or ""
-        ).lower() == "true"
-    child_port = el.find("Port")
-    if child_port is not None:
-        out["port"] = int(child_port.text or "")
-    child_db_subnet_group_name = el.find("DBSubnetGroupName")
-    if child_db_subnet_group_name is not None:
-        out["db_subnet_group_name"] = str(child_db_subnet_group_name.text or "")
-    child_vpc_security_group_ids = el.find("VpcSecurityGroupIds")
-    if child_vpc_security_group_ids is not None:
-        import capo_docdb.types.vpc_security_group_id_list
-
-        out["vpc_security_group_ids"] = (
-            capo_docdb.types.vpc_security_group_id_list.deserialize_query(
-                child_vpc_security_group_ids
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_docdb.types.tag_list
-
-        out["tags"] = capo_docdb.types.tag_list.deserialize_query(child_tags)
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_enable_cloudwatch_logs_exports = el.find("EnableCloudwatchLogsExports")
-    if child_enable_cloudwatch_logs_exports is not None:
-        import capo_docdb.types.log_type_list
-
-        out["enable_cloudwatch_logs_exports"] = (
-            capo_docdb.types.log_type_list.deserialize_query(
-                child_enable_cloudwatch_logs_exports
-            )
-        )
-    child_deletion_protection = el.find("DeletionProtection")
-    if child_deletion_protection is not None:
-        out["deletion_protection"] = (
-            child_deletion_protection.text or ""
-        ).lower() == "true"
-    child_serverless_v2_scaling_configuration = el.find(
-        "ServerlessV2ScalingConfiguration"
-    )
-    if child_serverless_v2_scaling_configuration is not None:
-        import capo_docdb.types.serverless_v2_scaling_configuration
-
-        out["serverless_v2_scaling_configuration"] = (
-            capo_docdb.types.serverless_v2_scaling_configuration.deserialize_query(
-                child_serverless_v2_scaling_configuration
-            )
-        )
-    child_storage_type = el.find("StorageType")
-    if child_storage_type is not None:
-        out["storage_type"] = str(child_storage_type.text or "")
-    child_network_type = el.find("NetworkType")
-    if child_network_type is not None:
-        out["network_type"] = str(child_network_type.text or "")
-    child_copy_tags_to_snapshot = el.find("CopyTagsToSnapshot")
-    if child_copy_tags_to_snapshot is not None:
-        out["copy_tags_to_snapshot"] = (
-            child_copy_tags_to_snapshot.text or ""
-        ).lower() == "true"
-    return out

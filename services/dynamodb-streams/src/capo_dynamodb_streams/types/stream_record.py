@@ -36,53 +36,6 @@ class StreamRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StreamRecord) -> dict:
-    out: dict = {}
-    if "approximate_creation_date_time" in value:
-        import capo_dynamodb_streams.types.date
-
-        out["ApproximateCreationDateTime"] = (
-            capo_dynamodb_streams.types.date.serialize_aws_json_1_0(
-                value["approximate_creation_date_time"]
-            )
-        )
-    if "keys" in value:
-        import capo_dynamodb_streams.types.attribute_map
-
-        out["Keys"] = capo_dynamodb_streams.types.attribute_map.serialize_aws_json_1_0(
-            value["keys"]
-        )
-    if "new_image" in value:
-        import capo_dynamodb_streams.types.attribute_map
-
-        out["NewImage"] = (
-            capo_dynamodb_streams.types.attribute_map.serialize_aws_json_1_0(
-                value["new_image"]
-            )
-        )
-    if "old_image" in value:
-        import capo_dynamodb_streams.types.attribute_map
-
-        out["OldImage"] = (
-            capo_dynamodb_streams.types.attribute_map.serialize_aws_json_1_0(
-                value["old_image"]
-            )
-        )
-    if "sequence_number" in value:
-        out["SequenceNumber"] = value["sequence_number"]
-    if "size_bytes" in value:
-        out["SizeBytes"] = value["size_bytes"]
-    if "stream_view_type" in value:
-        import capo_dynamodb_streams.types.stream_view_type
-
-        out["StreamViewType"] = (
-            capo_dynamodb_streams.types.stream_view_type.serialize_aws_json_1_0(
-                value["stream_view_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StreamRecord:
     out: StreamRecord = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateCreationDateTime") is not None:

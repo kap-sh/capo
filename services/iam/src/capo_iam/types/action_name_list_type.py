@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.action_name_type
 
@@ -21,13 +19,6 @@ def serialize_query(
         pairs.append((f"{prefix}.member.{n}", str(item)))
 
 
-def deserialize_query(el: Element) -> ActionNameListType:
-    out: ActionNameListType = []
-    for child in el.findall("member"):
-        out.append(str(child.text or ""))
-    return out
-
-
 def serialize_query_flat(
     value: ActionNameListType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -36,10 +27,3 @@ def serialize_query_flat(
         return
     for n, item in enumerate(value, 1):
         pairs.append((f"{prefix}.{n}", str(item)))
-
-
-def deserialize_query_flat(parent: Element, tag: str) -> ActionNameListType:
-    out: ActionNameListType = []
-    for child in parent.findall(tag):
-        out.append(str(child.text or ""))
-    return out

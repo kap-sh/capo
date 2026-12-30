@@ -19,18 +19,6 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTagsForResourceResponse) -> dict:
-    out: dict = {}
-    out["ResourceArn"] = value["resource_arn"]
-    if "tags" in value:
-        import capo_partnercentral_account.types.tag_list
-
-        out["Tags"] = capo_partnercentral_account.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

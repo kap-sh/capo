@@ -42,37 +42,6 @@ class GetFlowMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFlowMetadataOutput) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["FlowId"] = value["flow_id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "publish_state" in value:
-        import capo_quicksight.types.flow_publish_state
-
-        out["PublishState"] = capo_quicksight.types.flow_publish_state.serialize_json(
-            value["publish_state"]
-        )
-    out["UserCount"] = value.get("user_count", 0)
-    out["RunCount"] = value.get("run_count", 0)
-    import capo_quicksight.types.timestamp
-
-    out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFlowMetadataOutput:
     out: GetFlowMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

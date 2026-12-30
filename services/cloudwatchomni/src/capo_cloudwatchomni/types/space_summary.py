@@ -37,35 +37,6 @@ class SpaceSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpaceSummary) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    out["name"] = value["name"]
-    out["spaceArn"] = value["space_arn"]
-    if "domain_arn" in value:
-        out["domainArn"] = value["domain_arn"]
-    out["region"] = value["region"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    import capo_cloudwatchomni.types.space_status
-
-    out["status"] = capo_cloudwatchomni.types.space_status.serialize_cbor(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SpaceSummary:
     out: SpaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

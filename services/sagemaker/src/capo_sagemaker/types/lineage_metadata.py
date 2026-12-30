@@ -23,39 +23,6 @@ class LineageMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LineageMetadata) -> dict:
-    out: dict = {}
-    if "action_arns" in value:
-        import capo_sagemaker.types.map_string2048
-
-        out["ActionArns"] = capo_sagemaker.types.map_string2048.serialize_aws_json_1_1(
-            value["action_arns"]
-        )
-    if "artifact_arns" in value:
-        import capo_sagemaker.types.map_string2048
-
-        out["ArtifactArns"] = (
-            capo_sagemaker.types.map_string2048.serialize_aws_json_1_1(
-                value["artifact_arns"]
-            )
-        )
-    if "context_arns" in value:
-        import capo_sagemaker.types.map_string2048
-
-        out["ContextArns"] = capo_sagemaker.types.map_string2048.serialize_aws_json_1_1(
-            value["context_arns"]
-        )
-    if "associations" in value:
-        import capo_sagemaker.types.association_info_list
-
-        out["Associations"] = (
-            capo_sagemaker.types.association_info_list.serialize_aws_json_1_1(
-                value["associations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LineageMetadata:
     out: LineageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ActionArns") is not None:

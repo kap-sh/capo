@@ -14,13 +14,6 @@ class EvictFilesFailingUploadOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvictFilesFailingUploadOutput) -> dict:
-    out: dict = {}
-    if "notification_id" in value:
-        out["NotificationId"] = value["notification_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvictFilesFailingUploadOutput:
     out: EvictFilesFailingUploadOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotificationId") is not None:

@@ -35,41 +35,6 @@ class VodSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VodSource) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "creation_time" in value:
-        import capo_mediatailor.types.__timestamp_unix
-
-        out["CreationTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
-            value["creation_time"]
-        )
-    import capo_mediatailor.types.http_package_configurations
-
-    out["HttpPackageConfigurations"] = (
-        capo_mediatailor.types.http_package_configurations.serialize_json(
-            value["http_package_configurations"]
-        )
-    )
-    if "last_modified_time" in value:
-        import capo_mediatailor.types.__timestamp_unix
-
-        out["LastModifiedTime"] = (
-            capo_mediatailor.types.__timestamp_unix.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    out["SourceLocationName"] = value["source_location_name"]
-    if "tags" in value:
-        import capo_mediatailor.types.__map_of__string
-
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
-            value["tags"]
-        )
-    out["VodSourceName"] = value["vod_source_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> VodSource:
     out: VodSource = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

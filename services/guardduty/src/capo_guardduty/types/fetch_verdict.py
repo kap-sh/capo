@@ -10,9 +10,5 @@ FetchVerdict: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FetchVerdict) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FetchVerdict:
     return cast(FetchVerdict, data)

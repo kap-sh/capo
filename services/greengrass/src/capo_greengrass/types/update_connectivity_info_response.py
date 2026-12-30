@@ -16,15 +16,6 @@ class UpdateConnectivityInfoResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectivityInfoResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateConnectivityInfoResponse:
     out: UpdateConnectivityInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

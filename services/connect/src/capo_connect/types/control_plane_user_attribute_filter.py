@@ -58,38 +58,3 @@ def serialize_json(value: ControlPlaneUserAttributeFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ControlPlaneUserAttributeFilter:
-    out: ControlPlaneUserAttributeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("OrConditions") is not None:
-        import capo_connect.types.attribute_or_condition_list
-
-        out["or_conditions"] = (
-            capo_connect.types.attribute_or_condition_list.deserialize_json(
-                data["OrConditions"]
-            )
-        )
-    if data.get("AndCondition") is not None:
-        import capo_connect.types.attribute_and_condition
-
-        out["and_condition"] = (
-            capo_connect.types.attribute_and_condition.deserialize_json(
-                data["AndCondition"]
-            )
-        )
-    if data.get("TagCondition") is not None:
-        import capo_connect.types.tag_condition
-
-        out["tag_condition"] = capo_connect.types.tag_condition.deserialize_json(
-            data["TagCondition"]
-        )
-    if data.get("HierarchyGroupCondition") is not None:
-        import capo_connect.types.hierarchy_group_condition
-
-        out["hierarchy_group_condition"] = (
-            capo_connect.types.hierarchy_group_condition.deserialize_json(
-                data["HierarchyGroupCondition"]
-            )
-        )
-    return out

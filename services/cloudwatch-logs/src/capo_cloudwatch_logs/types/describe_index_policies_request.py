@@ -28,20 +28,3 @@ def serialize_aws_json_1_1(value: DescribeIndexPoliciesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeIndexPoliciesRequest:
-    out: DescribeIndexPoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupIdentifiers") is not None:
-        import capo_cloudwatch_logs.types.describe_index_policies_log_group_identifiers
-
-        out["log_group_identifiers"] = (
-            capo_cloudwatch_logs.types.describe_index_policies_log_group_identifiers.deserialize_aws_json_1_1(
-                data["logGroupIdentifiers"]
-            )
-        )
-    else:
-        out["log_group_identifiers"] = []
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

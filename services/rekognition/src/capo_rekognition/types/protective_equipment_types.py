@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: ProtectiveEquipmentTypes) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ProtectiveEquipmentTypes:
-    import capo_rekognition.types.protective_equipment_type
-
-    out: ProtectiveEquipmentTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_rekognition.types.protective_equipment_type.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

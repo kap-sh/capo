@@ -14,13 +14,6 @@ class ModelDeployResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelDeployResult) -> dict:
-    out: dict = {}
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelDeployResult:
     out: ModelDeployResult = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:

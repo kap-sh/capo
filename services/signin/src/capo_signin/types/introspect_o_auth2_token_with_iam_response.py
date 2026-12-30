@@ -44,38 +44,6 @@ class IntrospectOAuth2TokenWithIAMResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntrospectOAuth2TokenWithIAMResponse) -> dict:
-    out: dict = {}
-    out["active"] = value["active"]
-    if "client_id" in value:
-        out["client_id"] = value["client_id"]
-    if "user_id" in value:
-        out["user_id"] = value["user_id"]
-    if "token_type" in value:
-        out["token_type"] = value["token_type"]
-    if "exp" in value:
-        out["exp"] = value["exp"]
-    if "iat" in value:
-        out["iat"] = value["iat"]
-    if "nbf" in value:
-        out["nbf"] = value["nbf"]
-    if "sub" in value:
-        out["sub"] = value["sub"]
-    if "aud" in value:
-        out["aud"] = value["aud"]
-    if "iss" in value:
-        out["iss"] = value["iss"]
-    if "jti" in value:
-        out["jti"] = value["jti"]
-    if "account_id" in value:
-        out["account_id"] = value["account_id"]
-    if "signin_session" in value:
-        out["signin_session"] = value["signin_session"]
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntrospectOAuth2TokenWithIAMResponse:
     out: IntrospectOAuth2TokenWithIAMResponse = {}  # type: ignore[typeddict-item]
     if data.get("active") is not None:

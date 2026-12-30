@@ -11,15 +11,6 @@ GetResourcePoliciesResponseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourcePoliciesResponseList) -> list:
-    import capo_glue.types.glue_policy
-
-    out: list = []
-    for item in value:
-        out.append(capo_glue.types.glue_policy.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> GetResourcePoliciesResponseList:
     import capo_glue.types.glue_policy
 

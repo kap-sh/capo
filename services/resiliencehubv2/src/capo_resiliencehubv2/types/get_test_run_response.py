@@ -16,16 +16,6 @@ class GetTestRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTestRunResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.test_run
-
-    out["testRun"] = capo_resiliencehubv2.types.test_run.serialize_json(
-        value["test_run"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTestRunResponse:
     out: GetTestRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("testRun") is not None:

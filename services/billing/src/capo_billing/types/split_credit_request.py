@@ -35,24 +35,3 @@ def serialize_aws_json_1_0(value: SplitCreditRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SplitCreditRequest:
-    out: SplitCreditRequest = {}  # type: ignore[typeddict-item]
-    if data.get("creditId") is not None:
-        out["credit_id"] = data["creditId"]
-    else:
-        out["credit_id"] = ""
-    if data.get("portions") is not None:
-        import capo_billing.types.split_portions
-
-        out["portions"] = capo_billing.types.split_portions.deserialize_aws_json_1_0(
-            data["portions"]
-        )
-    else:
-        out["portions"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

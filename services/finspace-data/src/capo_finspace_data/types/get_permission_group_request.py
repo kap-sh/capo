@@ -19,12 +19,3 @@ class GetPermissionGroupRequest(TypedDict, closed=True):
 def serialize_json(value: GetPermissionGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPermissionGroupRequest:
-    out: GetPermissionGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("permissionGroupId") is not None:
-        out["permission_group_id"] = data["permissionGroupId"]
-    else:
-        out["permission_group_id"] = ""
-    return out

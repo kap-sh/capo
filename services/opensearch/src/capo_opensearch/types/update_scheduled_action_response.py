@@ -16,17 +16,6 @@ class UpdateScheduledActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateScheduledActionResponse) -> dict:
-    out: dict = {}
-    if "scheduled_action" in value:
-        import capo_opensearch.types.scheduled_action
-
-        out["ScheduledAction"] = capo_opensearch.types.scheduled_action.serialize_json(
-            value["scheduled_action"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateScheduledActionResponse:
     out: UpdateScheduledActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledAction") is not None:

@@ -39,37 +39,6 @@ class IngestionStreamSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionStreamSummary) -> dict:
-    out: dict = {}
-    if "ingestion_stream_id" in value:
-        out["IngestionStreamId"] = value["ingestion_stream_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "ingestion_stream_name" in value:
-        out["IngestionStreamName"] = value["ingestion_stream_name"]
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "status" in value:
-        import capo_opensearch.types.ingestion_stream_status
-
-        out["Status"] = capo_opensearch.types.ingestion_stream_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_opensearch.types.timestamp
-
-        out["CreatedAt"] = capo_opensearch.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_opensearch.types.timestamp
-
-        out["UpdatedAt"] = capo_opensearch.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IngestionStreamSummary:
     out: IngestionStreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("IngestionStreamId") is not None:

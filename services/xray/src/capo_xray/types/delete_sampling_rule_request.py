@@ -23,12 +23,3 @@ def serialize_json(value: DeleteSamplingRuleRequest) -> dict:
     if "rule_arn" in value:
         out["RuleARN"] = value["rule_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSamplingRuleRequest:
-    out: DeleteSamplingRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleName") is not None:
-        out["rule_name"] = data["RuleName"]
-    if data.get("RuleARN") is not None:
-        out["rule_arn"] = data["RuleARN"]
-    return out

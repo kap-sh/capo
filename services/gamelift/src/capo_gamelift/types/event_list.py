@@ -9,15 +9,6 @@ EventList: TypeAlias = list["capo_gamelift.types.event.Event"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventList) -> list:
-    import capo_gamelift.types.event
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.event.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> EventList:
     import capo_gamelift.types.event
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> EventList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventList) -> list:
-    import capo_gamelift.types.event
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.event.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> EventList:
     import capo_gamelift.types.event
 

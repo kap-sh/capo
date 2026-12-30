@@ -45,49 +45,6 @@ class BackupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BackupSummary) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "table_id" in value:
-        out["TableId"] = value["table_id"]
-    if "table_arn" in value:
-        out["TableArn"] = value["table_arn"]
-    if "backup_arn" in value:
-        out["BackupArn"] = value["backup_arn"]
-    if "backup_name" in value:
-        out["BackupName"] = value["backup_name"]
-    if "backup_creation_date_time" in value:
-        import capo_dynamodb.types.backup_creation_date_time
-
-        out["BackupCreationDateTime"] = (
-            capo_dynamodb.types.backup_creation_date_time.serialize_aws_json_1_0(
-                value["backup_creation_date_time"]
-            )
-        )
-    if "backup_expiry_date_time" in value:
-        import capo_dynamodb.types.date
-
-        out["BackupExpiryDateTime"] = capo_dynamodb.types.date.serialize_aws_json_1_0(
-            value["backup_expiry_date_time"]
-        )
-    if "backup_status" in value:
-        import capo_dynamodb.types.backup_status
-
-        out["BackupStatus"] = capo_dynamodb.types.backup_status.serialize_aws_json_1_0(
-            value["backup_status"]
-        )
-    if "backup_type" in value:
-        import capo_dynamodb.types.backup_type
-
-        out["BackupType"] = capo_dynamodb.types.backup_type.serialize_aws_json_1_0(
-            value["backup_type"]
-        )
-    if "backup_size_bytes" in value:
-        out["BackupSizeBytes"] = value["backup_size_bytes"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BackupSummary:
     out: BackupSummary = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

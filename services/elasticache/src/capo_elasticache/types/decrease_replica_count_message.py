@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean
     import capo_elasticache.types.integer_optional
@@ -63,37 +61,3 @@ def serialize_query(
                 "true" if value["apply_immediately"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> DecreaseReplicaCountMessage:
-    out: DecreaseReplicaCountMessage = {}  # type: ignore[typeddict-item]
-    child_replication_group_id = el.find("ReplicationGroupId")
-    if child_replication_group_id is not None:
-        out["replication_group_id"] = str(child_replication_group_id.text or "")
-    child_new_replica_count = el.find("NewReplicaCount")
-    if child_new_replica_count is not None:
-        out["new_replica_count"] = int(child_new_replica_count.text or "")
-    child_replica_configuration = el.find("ReplicaConfiguration")
-    if child_replica_configuration is not None:
-        import capo_elasticache.types.replica_configuration_list
-
-        out["replica_configuration"] = (
-            capo_elasticache.types.replica_configuration_list.deserialize_query(
-                child_replica_configuration
-            )
-        )
-    child_replicas_to_remove = el.find("ReplicasToRemove")
-    if child_replicas_to_remove is not None:
-        import capo_elasticache.types.remove_replicas_list
-
-        out["replicas_to_remove"] = (
-            capo_elasticache.types.remove_replicas_list.deserialize_query(
-                child_replicas_to_remove
-            )
-        )
-    child_apply_immediately = el.find("ApplyImmediately")
-    if child_apply_immediately is not None:
-        out["apply_immediately"] = (
-            child_apply_immediately.text or ""
-        ).lower() == "true"
-    return out

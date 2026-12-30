@@ -17,15 +17,6 @@ class TransferParticipant(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransferParticipant) -> dict:
-    out: dict = {}
-    if "management_account_id" in value:
-        out["ManagementAccountId"] = value["management_account_id"]
-    if "management_account_email" in value:
-        out["ManagementAccountEmail"] = value["management_account_email"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TransferParticipant:
     out: TransferParticipant = {}  # type: ignore[typeddict-item]
     if data.get("ManagementAccountId") is not None:

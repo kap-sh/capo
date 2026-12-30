@@ -37,43 +37,6 @@ class UpdateAssetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "asset_details" in value:
-        import capo_dataexchange.types.asset_details
-
-        out["AssetDetails"] = capo_dataexchange.types.asset_details.serialize_json(
-            value["asset_details"]
-        )
-    if "asset_type" in value:
-        out["AssetType"] = value["asset_type"]
-    if "created_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["CreatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "data_set_id" in value:
-        out["DataSetId"] = value["data_set_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "revision_id" in value:
-        out["RevisionId"] = value["revision_id"]
-    if "source_id" in value:
-        out["SourceId"] = value["source_id"]
-    if "updated_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["UpdatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAssetResponse:
     out: UpdateAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

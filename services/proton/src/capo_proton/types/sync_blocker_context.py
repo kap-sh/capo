@@ -11,13 +11,6 @@ class SyncBlockerContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SyncBlockerContext) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SyncBlockerContext:
     out: SyncBlockerContext = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

@@ -26,35 +26,6 @@ class Categories(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Categories) -> dict:
-    out: dict = {}
-    if "matched_categories" in value:
-        import capo_connect_contact_lens.types.matched_categories
-
-        out["MatchedCategories"] = (
-            capo_connect_contact_lens.types.matched_categories.serialize_json(
-                value["matched_categories"]
-            )
-        )
-    if "matched_details" in value:
-        import capo_connect_contact_lens.types.matched_details
-
-        out["MatchedDetails"] = (
-            capo_connect_contact_lens.types.matched_details.serialize_json(
-                value["matched_details"]
-            )
-        )
-    if "interaction_stage" in value:
-        import capo_connect_contact_lens.types.interaction_stage
-
-        out["InteractionStage"] = (
-            capo_connect_contact_lens.types.interaction_stage.serialize_json(
-                value["interaction_stage"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Categories:
     out: Categories = {}  # type: ignore[typeddict-item]
     if data.get("MatchedCategories") is not None:

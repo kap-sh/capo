@@ -18,15 +18,6 @@ class GetDocumentContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDocumentContentResponse) -> dict:
-    out: dict = {}
-    out["mimeType"] = value["mime_type"]
-    out["presignedUrl"] = value["presigned_url"]
-    if "document_content_length" in value:
-        out["documentContentLength"] = value["document_content_length"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDocumentContentResponse:
     out: GetDocumentContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("mimeType") is not None:

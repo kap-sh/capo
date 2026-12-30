@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.max_results_number
     import capo_glue.types.schema_id
@@ -35,21 +33,4 @@ def serialize_aws_json_1_1(value: ListSchemaVersionsInput) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSchemaVersionsInput:
-    out: ListSchemaVersionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("SchemaId") is not None:
-        import capo_glue.types.schema_id
-
-        out["schema_id"] = capo_glue.types.schema_id.deserialize_aws_json_1_1(
-            data["SchemaId"]
-        )
-    else:
-        raise DeserializationError("ListSchemaVersionsInput.schema_id required")
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

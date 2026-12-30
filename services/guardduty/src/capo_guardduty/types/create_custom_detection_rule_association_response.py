@@ -16,17 +16,6 @@ class CreateCustomDetectionRuleAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomDetectionRuleAssociationResponse) -> dict:
-    out: dict = {}
-    if "rule_association" in value:
-        import capo_guardduty.types.association_detail
-
-        out["ruleAssociation"] = capo_guardduty.types.association_detail.serialize_json(
-            value["rule_association"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCustomDetectionRuleAssociationResponse:
     out: CreateCustomDetectionRuleAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleAssociation") is not None:

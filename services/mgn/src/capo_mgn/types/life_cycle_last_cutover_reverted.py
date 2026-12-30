@@ -16,13 +16,6 @@ class LifeCycleLastCutoverReverted(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifeCycleLastCutoverReverted) -> dict:
-    out: dict = {}
-    if "api_call_date_time" in value:
-        out["apiCallDateTime"] = value["api_call_date_time"]
-    return out
-
-
 def deserialize_json(data: dict) -> LifeCycleLastCutoverReverted:
     out: LifeCycleLastCutoverReverted = {}  # type: ignore[typeddict-item]
     if data.get("apiCallDateTime") is not None:

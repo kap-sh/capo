@@ -37,55 +37,6 @@ class Partition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Partition) -> dict:
-    out: dict = {}
-    if "values" in value:
-        import capo_glue.types.value_string_list
-
-        out["Values"] = capo_glue.types.value_string_list.serialize_aws_json_1_1(
-            value["values"]
-        )
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "creation_time" in value:
-        import capo_glue.types.timestamp
-
-        out["CreationTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_access_time" in value:
-        import capo_glue.types.timestamp
-
-        out["LastAccessTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["last_access_time"]
-        )
-    if "storage_descriptor" in value:
-        import capo_glue.types.storage_descriptor
-
-        out["StorageDescriptor"] = (
-            capo_glue.types.storage_descriptor.serialize_aws_json_1_1(
-                value["storage_descriptor"]
-            )
-        )
-    if "parameters" in value:
-        import capo_glue.types.parameters_map
-
-        out["Parameters"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
-            value["parameters"]
-        )
-    if "last_analyzed_time" in value:
-        import capo_glue.types.timestamp
-
-        out["LastAnalyzedTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["last_analyzed_time"]
-        )
-    if "catalog_id" in value:
-        out["CatalogId"] = value["catalog_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Partition:
     out: Partition = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:

@@ -43,30 +43,3 @@ def serialize_json(value: UpdateNodeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNodeRequest:
-    out: UpdateNodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    else:
-        out["cluster_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("NodeId") is not None:
-        out["node_id"] = data["NodeId"]
-    else:
-        out["node_id"] = ""
-    if data.get("role") is not None:
-        import capo_medialive.types.node_role
-
-        out["role"] = capo_medialive.types.node_role.deserialize_json(data["role"])
-    if data.get("sdiSourceMappings") is not None:
-        import capo_medialive.types.sdi_source_mappings_update_request
-
-        out["sdi_source_mappings"] = (
-            capo_medialive.types.sdi_source_mappings_update_request.deserialize_json(
-                data["sdiSourceMappings"]
-            )
-        )
-    return out

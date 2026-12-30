@@ -37,30 +37,6 @@ class CustomModelDeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomModelDeploymentSummary) -> dict:
-    out: dict = {}
-    out["customModelDeploymentArn"] = value["custom_model_deployment_arn"]
-    out["customModelDeploymentName"] = value["custom_model_deployment_name"]
-    out["modelArn"] = value["model_arn"]
-    import capo_bedrock.types.timestamp
-
-    out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(value["created_at"])
-    import capo_bedrock.types.custom_model_deployment_status
-
-    out["status"] = capo_bedrock.types.custom_model_deployment_status.serialize_json(
-        value["status"]
-    )
-    if "last_updated_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["lastUpdatedAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CustomModelDeploymentSummary:
     out: CustomModelDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("customModelDeploymentArn") is not None:

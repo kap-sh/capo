@@ -17,19 +17,6 @@ class DescribeEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "events" in value:
-        import capo_dax.types.event_list
-
-        out["Events"] = capo_dax.types.event_list.serialize_aws_json_1_1(
-            value["events"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEventsResponse:
     out: DescribeEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

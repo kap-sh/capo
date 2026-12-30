@@ -11,8 +11,3 @@ class GetRevealConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetRevealConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRevealConfigurationRequest:
-    out: GetRevealConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

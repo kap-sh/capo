@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: SendSerialConsoleSSHPublicKeyRequest) -> dict:
         out["SerialPort"] = value["serial_port"]
     out["SSHPublicKey"] = value["ssh_public_key"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SendSerialConsoleSSHPublicKeyRequest:
-    out: SendSerialConsoleSSHPublicKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("SerialPort") is not None:
-        out["serial_port"] = data["SerialPort"]
-    if data.get("SSHPublicKey") is not None:
-        out["ssh_public_key"] = data["SSHPublicKey"]
-    else:
-        out["ssh_public_key"] = ""
-    return out

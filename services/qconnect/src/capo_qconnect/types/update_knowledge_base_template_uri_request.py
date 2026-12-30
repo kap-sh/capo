@@ -21,16 +21,3 @@ def serialize_json(value: UpdateKnowledgeBaseTemplateUriRequest) -> dict:
     out: dict = {}
     out["templateUri"] = value["template_uri"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateKnowledgeBaseTemplateUriRequest:
-    out: UpdateKnowledgeBaseTemplateUriRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("templateUri") is not None:
-        out["template_uri"] = data["templateUri"]
-    else:
-        out["template_uri"] = ""
-    return out

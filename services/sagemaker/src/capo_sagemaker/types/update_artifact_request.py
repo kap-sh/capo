@@ -52,28 +52,3 @@ def serialize_aws_json_1_1(value: UpdateArtifactRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateArtifactRequest:
-    out: UpdateArtifactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ArtifactArn") is not None:
-        out["artifact_arn"] = data["ArtifactArn"]
-    if data.get("ArtifactName") is not None:
-        out["artifact_name"] = data["ArtifactName"]
-    if data.get("Properties") is not None:
-        import capo_sagemaker.types.artifact_properties
-
-        out["properties"] = (
-            capo_sagemaker.types.artifact_properties.deserialize_aws_json_1_1(
-                data["Properties"]
-            )
-        )
-    if data.get("PropertiesToRemove") is not None:
-        import capo_sagemaker.types.list_lineage_entity_parameter_key
-
-        out["properties_to_remove"] = (
-            capo_sagemaker.types.list_lineage_entity_parameter_key.deserialize_aws_json_1_1(
-                data["PropertiesToRemove"]
-            )
-        )
-    return out

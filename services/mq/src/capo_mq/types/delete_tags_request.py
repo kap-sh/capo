@@ -20,18 +20,3 @@ class DeleteTagsRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTagsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTagsRequest:
-    out: DeleteTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_mq.types.__list_of__string
-
-        out["tag_keys"] = capo_mq.types.__list_of__string.deserialize_json(
-            data["TagKeys"]
-        )
-    return out

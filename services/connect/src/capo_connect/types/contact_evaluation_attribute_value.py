@@ -19,10 +19,3 @@ def serialize_json(value: ContactEvaluationAttributeValue) -> dict:
     if "string_value" in value:
         out["StringValue"] = value["string_value"]
     return out
-
-
-def deserialize_json(data: dict) -> ContactEvaluationAttributeValue:
-    out: ContactEvaluationAttributeValue = {}  # type: ignore[typeddict-item]
-    if data.get("StringValue") is not None:
-        out["string_value"] = data["StringValue"]
-    return out

@@ -21,22 +21,6 @@ class SearchTransitGatewayMulticastGroupsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SearchTransitGatewayMulticastGroupsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "multicast_groups" in value:
-        import capo_ec2.types.transit_gateway_multicast_group_list
-
-        capo_ec2.types.transit_gateway_multicast_group_list.serialize_ec2_query(
-            value["multicast_groups"], pairs, f"{key_prefix}MulticastGroups"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> SearchTransitGatewayMulticastGroupsResult:
     out: SearchTransitGatewayMulticastGroupsResult = {}  # type: ignore[typeddict-item]
     child_multicast_groups = el.find("multicastGroups")

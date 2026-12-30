@@ -37,65 +37,6 @@ class ReservedCacheNodesOffering(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReservedCacheNodesOffering, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reserved_cache_nodes_offering_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ReservedCacheNodesOfferingId",
-                str(value["reserved_cache_nodes_offering_id"]),
-            )
-        )
-    if "cache_node_type" in value:
-        pairs.append((f"{key_prefix}CacheNodeType", str(value["cache_node_type"])))
-    if "duration" in value:
-        pairs.append((f"{key_prefix}Duration", str(value["duration"])))
-    if "fixed_price" in value:
-        pairs.append(
-            (
-                f"{key_prefix}FixedPrice",
-                (
-                    "NaN"
-                    if value["fixed_price"] != value["fixed_price"]
-                    else "Infinity"
-                    if value["fixed_price"] == float("inf")
-                    else "-Infinity"
-                    if value["fixed_price"] == float("-inf")
-                    else str(value["fixed_price"])
-                ),
-            )
-        )
-    if "usage_price" in value:
-        pairs.append(
-            (
-                f"{key_prefix}UsagePrice",
-                (
-                    "NaN"
-                    if value["usage_price"] != value["usage_price"]
-                    else "Infinity"
-                    if value["usage_price"] == float("inf")
-                    else "-Infinity"
-                    if value["usage_price"] == float("-inf")
-                    else str(value["usage_price"])
-                ),
-            )
-        )
-    if "product_description" in value:
-        pairs.append(
-            (f"{key_prefix}ProductDescription", str(value["product_description"]))
-        )
-    if "offering_type" in value:
-        pairs.append((f"{key_prefix}OfferingType", str(value["offering_type"])))
-    if "recurring_charges" in value:
-        import capo_elasticache.types.recurring_charge_list
-
-        capo_elasticache.types.recurring_charge_list.serialize_query(
-            value["recurring_charges"], pairs, f"{key_prefix}RecurringCharges"
-        )
-
-
 def deserialize_query(el: Element) -> ReservedCacheNodesOffering:
     out: ReservedCacheNodesOffering = {}  # type: ignore[typeddict-item]
     child_reserved_cache_nodes_offering_id = el.find("ReservedCacheNodesOfferingId")

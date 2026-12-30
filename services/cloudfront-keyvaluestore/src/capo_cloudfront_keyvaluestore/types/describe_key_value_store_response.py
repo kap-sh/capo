@@ -31,33 +31,6 @@ class DescribeKeyValueStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeKeyValueStoreResponse) -> dict:
-    out: dict = {}
-    out["ItemCount"] = value["item_count"]
-    out["TotalSizeInBytes"] = value["total_size_in_bytes"]
-    out["KvsARN"] = value["kvs_arn"]
-    import capo_cloudfront_keyvaluestore.types._prelude.timestamp
-
-    out["Created"] = (
-        capo_cloudfront_keyvaluestore.types._prelude.timestamp.serialize_json(
-            value["created"]
-        )
-    )
-    if "last_modified" in value:
-        import capo_cloudfront_keyvaluestore.types._prelude.timestamp
-
-        out["LastModified"] = (
-            capo_cloudfront_keyvaluestore.types._prelude.timestamp.serialize_json(
-                value["last_modified"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeKeyValueStoreResponse:
     out: DescribeKeyValueStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("ItemCount") is not None:

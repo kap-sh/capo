@@ -11,15 +11,6 @@ PipelineEndpointsSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineEndpointsSummaryList) -> list:
-    import capo_osis.types.pipeline_endpoint
-
-    out: list = []
-    for item in value:
-        out.append(capo_osis.types.pipeline_endpoint.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PipelineEndpointsSummaryList:
     import capo_osis.types.pipeline_endpoint
 

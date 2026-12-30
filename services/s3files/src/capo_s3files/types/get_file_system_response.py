@@ -50,46 +50,6 @@ class GetFileSystemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFileSystemResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_s3files.types._prelude.timestamp
-
-        out["creationTime"] = capo_s3files.types._prelude.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "file_system_arn" in value:
-        out["fileSystemArn"] = value["file_system_arn"]
-    if "file_system_id" in value:
-        out["fileSystemId"] = value["file_system_id"]
-    if "bucket" in value:
-        out["bucket"] = value["bucket"]
-    out["prefix"] = value.get("prefix", "")
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "status" in value:
-        import capo_s3files.types.life_cycle_state
-
-        out["status"] = capo_s3files.types.life_cycle_state.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "owner_id" in value:
-        out["ownerId"] = value["owner_id"]
-    if "tags" in value:
-        import capo_s3files.types.tag_list
-
-        out["tags"] = capo_s3files.types.tag_list.serialize_json(value["tags"])
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFileSystemResponse:
     out: GetFileSystemResponse = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:

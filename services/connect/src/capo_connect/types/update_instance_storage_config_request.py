@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.association_id
     import capo_connect.types.client_token
@@ -38,46 +36,4 @@ def serialize_json(value: UpdateInstanceStorageConfigRequest) -> dict:
     )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateInstanceStorageConfigRequest:
-    out: UpdateInstanceStorageConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("AssociationId") is not None:
-        out["association_id"] = data["AssociationId"]
-    else:
-        out["association_id"] = ""
-    if data.get("ResourceType") is not None:
-        import capo_connect.types.instance_storage_resource_type
-
-        out["resource_type"] = (
-            capo_connect.types.instance_storage_resource_type.deserialize_json(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_connect.types.instance_storage_resource_type.InstanceStorageResourceType",
-            "",
-        )
-    if data.get("StorageConfig") is not None:
-        import capo_connect.types.instance_storage_config
-
-        out["storage_config"] = (
-            capo_connect.types.instance_storage_config.deserialize_json(
-                data["StorageConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateInstanceStorageConfigRequest.storage_config required"
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

@@ -22,22 +22,6 @@ class StateEnteredEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StateEnteredEventDetails) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "input" in value:
-        out["input"] = value["input"]
-    if "input_details" in value:
-        import capo_sfn.types.history_event_execution_data_details
-
-        out["inputDetails"] = (
-            capo_sfn.types.history_event_execution_data_details.serialize_aws_json_1_0(
-                value["input_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StateEnteredEventDetails:
     out: StateEnteredEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

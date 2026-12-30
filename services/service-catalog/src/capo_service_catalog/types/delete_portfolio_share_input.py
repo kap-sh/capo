@@ -45,27 +45,6 @@ def serialize_aws_json_1_1(value: DeletePortfolioShareInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeletePortfolioShareInput:
-    out: DeletePortfolioShareInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("OrganizationNode") is not None:
-        import capo_service_catalog.types.organization_node
-
-        out["organization_node"] = (
-            capo_service_catalog.types.organization_node.deserialize_aws_json_1_1(
-                data["OrganizationNode"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeletePortfolioShareInput) -> dict:
     out: dict = {}
@@ -80,27 +59,6 @@ def serialize_cbor(value: DeletePortfolioShareInput) -> dict:
         out["OrganizationNode"] = (
             capo_service_catalog.types.organization_node.serialize_cbor(
                 value["organization_node"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeletePortfolioShareInput:
-    out: DeletePortfolioShareInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("OrganizationNode") is not None:
-        import capo_service_catalog.types.organization_node
-
-        out["organization_node"] = (
-            capo_service_catalog.types.organization_node.deserialize_cbor(
-                data["OrganizationNode"]
             )
         )
     return out

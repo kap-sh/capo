@@ -21,10 +21,3 @@ def serialize_json(value: RegisteredUserGenerativeQnAEmbeddingConfiguration) -> 
     if "initial_topic_id" in value:
         out["InitialTopicId"] = value["initial_topic_id"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisteredUserGenerativeQnAEmbeddingConfiguration:
-    out: RegisteredUserGenerativeQnAEmbeddingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("InitialTopicId") is not None:
-        out["initial_topic_id"] = data["InitialTopicId"]
-    return out

@@ -9,15 +9,6 @@ CheckDetails: TypeAlias = list["capo_wellarchitected.types.check_detail.CheckDet
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckDetails) -> list:
-    import capo_wellarchitected.types.check_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.check_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CheckDetails:
     import capo_wellarchitected.types.check_detail
 

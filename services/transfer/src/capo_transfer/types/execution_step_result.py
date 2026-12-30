@@ -22,25 +22,6 @@ class ExecutionStepResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionStepResult) -> dict:
-    out: dict = {}
-    if "step_type" in value:
-        import capo_transfer.types.workflow_step_type
-
-        out["StepType"] = capo_transfer.types.workflow_step_type.serialize_aws_json_1_1(
-            value["step_type"]
-        )
-    if "outputs" in value:
-        out["Outputs"] = value["outputs"]
-    if "error" in value:
-        import capo_transfer.types.execution_error
-
-        out["Error"] = capo_transfer.types.execution_error.serialize_aws_json_1_1(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecutionStepResult:
     out: ExecutionStepResult = {}  # type: ignore[typeddict-item]
     if data.get("StepType") is not None:

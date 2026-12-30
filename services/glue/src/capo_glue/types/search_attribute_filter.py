@@ -40,26 +40,3 @@ def serialize_aws_json_1_1(value: SearchAttributeFilter) -> dict:
             value["value"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchAttributeFilter:
-    out: SearchAttributeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Attribute") is not None:
-        out["attribute"] = data["Attribute"]
-    else:
-        out["attribute"] = ""
-    if data.get("Comparator") is not None:
-        import capo_glue.types.search_filter_comparator
-
-        out["comparator"] = (
-            capo_glue.types.search_filter_comparator.deserialize_aws_json_1_1(
-                data["Comparator"]
-            )
-        )
-    if data.get("Value") is not None:
-        import capo_glue.types.search_filter_value
-
-        out["value"] = capo_glue.types.search_filter_value.deserialize_aws_json_1_1(
-            data["Value"]
-        )
-    return out

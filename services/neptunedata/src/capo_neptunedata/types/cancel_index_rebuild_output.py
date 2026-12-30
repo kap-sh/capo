@@ -20,22 +20,6 @@ class CancelIndexRebuildOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelIndexRebuildOutput) -> dict:
-    out: dict = {}
-    import capo_neptunedata.types.rebuild_status
-
-    out["status"] = capo_neptunedata.types.rebuild_status.serialize_json(
-        value["status"]
-    )
-    out["concurrency"] = value["concurrency"]
-    import capo_neptunedata.types.write_buffer_size
-
-    out["writeBufferSize"] = capo_neptunedata.types.write_buffer_size.serialize_json(
-        value["write_buffer_size"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelIndexRebuildOutput:
     out: CancelIndexRebuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

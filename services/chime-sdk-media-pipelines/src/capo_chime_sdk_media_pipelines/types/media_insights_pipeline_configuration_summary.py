@@ -26,23 +26,6 @@ class MediaInsightsPipelineConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaInsightsPipelineConfigurationSummary) -> dict:
-    out: dict = {}
-    if "media_insights_pipeline_configuration_name" in value:
-        out["MediaInsightsPipelineConfigurationName"] = value[
-            "media_insights_pipeline_configuration_name"
-        ]
-    if "media_insights_pipeline_configuration_id" in value:
-        out["MediaInsightsPipelineConfigurationId"] = value[
-            "media_insights_pipeline_configuration_id"
-        ]
-    if "media_insights_pipeline_configuration_arn" in value:
-        out["MediaInsightsPipelineConfigurationArn"] = value[
-            "media_insights_pipeline_configuration_arn"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaInsightsPipelineConfigurationSummary:
     out: MediaInsightsPipelineConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("MediaInsightsPipelineConfigurationName") is not None:

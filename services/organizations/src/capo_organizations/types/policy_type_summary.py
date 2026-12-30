@@ -17,25 +17,6 @@ class PolicyTypeSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyTypeSummary) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_organizations.types.policy_type
-
-        out["Type"] = capo_organizations.types.policy_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_organizations.types.policy_type_status
-
-        out["Status"] = (
-            capo_organizations.types.policy_type_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PolicyTypeSummary:
     out: PolicyTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

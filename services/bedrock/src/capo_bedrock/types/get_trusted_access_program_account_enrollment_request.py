@@ -17,12 +17,3 @@ class GetTrustedAccessProgramAccountEnrollmentRequest(TypedDict, closed=True):
 def serialize_json(value: GetTrustedAccessProgramAccountEnrollmentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTrustedAccessProgramAccountEnrollmentRequest:
-    out: GetTrustedAccessProgramAccountEnrollmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("programIdentifier") is not None:
-        out["program_identifier"] = data["programIdentifier"]
-    else:
-        out["program_identifier"] = ""
-    return out

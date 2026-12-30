@@ -20,17 +20,6 @@ def serialize_json(value: SnapshotAnonymousUserList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> SnapshotAnonymousUserList:
-    import capo_quicksight.types.snapshot_anonymous_user
-
-    out: SnapshotAnonymousUserList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.snapshot_anonymous_user.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: SnapshotAnonymousUserList) -> list[Any]:
     import capo_quicksight.types.snapshot_anonymous_user
 

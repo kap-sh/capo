@@ -27,20 +27,3 @@ def serialize_aws_json_1_1(value: TerminateResponsibilityTransferRequest) -> dic
             value["end_timestamp"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TerminateResponsibilityTransferRequest:
-    out: TerminateResponsibilityTransferRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("EndTimestamp") is not None:
-        import capo_organizations.types.timestamp
-
-        out["end_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
-                data["EndTimestamp"]
-            )
-        )
-    return out

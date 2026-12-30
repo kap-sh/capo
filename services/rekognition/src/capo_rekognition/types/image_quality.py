@@ -16,31 +16,6 @@ class ImageQuality(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageQuality) -> dict:
-    out: dict = {}
-    if "brightness" in value:
-        out["Brightness"] = (
-            "NaN"
-            if value["brightness"] != value["brightness"]
-            else "Infinity"
-            if value["brightness"] == float("inf")
-            else "-Infinity"
-            if value["brightness"] == float("-inf")
-            else value["brightness"]
-        )
-    if "sharpness" in value:
-        out["Sharpness"] = (
-            "NaN"
-            if value["sharpness"] != value["sharpness"]
-            else "Infinity"
-            if value["sharpness"] == float("inf")
-            else "-Infinity"
-            if value["sharpness"] == float("-inf")
-            else value["sharpness"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageQuality:
     out: ImageQuality = {}  # type: ignore[typeddict-item]
     if data.get("Brightness") is not None:

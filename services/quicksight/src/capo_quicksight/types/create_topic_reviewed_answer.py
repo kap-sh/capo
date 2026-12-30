@@ -53,39 +53,6 @@ def serialize_json(value: CreateTopicReviewedAnswer) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateTopicReviewedAnswer:
-    out: CreateTopicReviewedAnswer = {}  # type: ignore[typeddict-item]
-    if data.get("AnswerId") is not None:
-        out["answer_id"] = data["AnswerId"]
-    else:
-        out["answer_id"] = ""
-    if data.get("DatasetArn") is not None:
-        out["dataset_arn"] = data["DatasetArn"]
-    else:
-        out["dataset_arn"] = ""
-    if data.get("Question") is not None:
-        out["question"] = data["Question"]
-    else:
-        out["question"] = ""
-    if data.get("Mir") is not None:
-        import capo_quicksight.types.topic_ir
-
-        out["mir"] = capo_quicksight.types.topic_ir.deserialize_json(data["Mir"])
-    if data.get("PrimaryVisual") is not None:
-        import capo_quicksight.types.topic_visual
-
-        out["primary_visual"] = capo_quicksight.types.topic_visual.deserialize_json(
-            data["PrimaryVisual"]
-        )
-    if data.get("Template") is not None:
-        import capo_quicksight.types.topic_template
-
-        out["template"] = capo_quicksight.types.topic_template.deserialize_json(
-            data["Template"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateTopicReviewedAnswer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "question" in value:

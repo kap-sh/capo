@@ -25,23 +25,6 @@ class StartSuiteRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSuiteRunResponse) -> dict:
-    out: dict = {}
-    if "suite_run_id" in value:
-        out["suiteRunId"] = value["suite_run_id"]
-    if "suite_run_arn" in value:
-        out["suiteRunArn"] = value["suite_run_arn"]
-    if "created_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["createdAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartSuiteRunResponse:
     out: StartSuiteRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("suiteRunId") is not None:

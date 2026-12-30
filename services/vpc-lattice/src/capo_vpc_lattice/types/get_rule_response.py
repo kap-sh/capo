@@ -37,43 +37,6 @@ class GetRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRuleResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "is_default" in value:
-        out["isDefault"] = value["is_default"]
-    if "match" in value:
-        import capo_vpc_lattice.types.rule_match
-
-        out["match"] = capo_vpc_lattice.types.rule_match.serialize_json(value["match"])
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "action" in value:
-        import capo_vpc_lattice.types.rule_action
-
-        out["action"] = capo_vpc_lattice.types.rule_action.serialize_json(
-            value["action"]
-        )
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRuleResponse:
     out: GetRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

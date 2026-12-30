@@ -19,22 +19,6 @@ class ListServiceInstanceProvisionedResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ListServiceInstanceProvisionedResourcesOutput,
-) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_proton.types.provisioned_resource_list
-
-    out["provisionedResources"] = (
-        capo_proton.types.provisioned_resource_list.serialize_aws_json_1_0(
-            value["provisioned_resources"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ListServiceInstanceProvisionedResourcesOutput:

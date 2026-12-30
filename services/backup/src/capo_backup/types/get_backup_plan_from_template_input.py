@@ -17,12 +17,3 @@ class GetBackupPlanFromTemplateInput(TypedDict, closed=True):
 def serialize_json(value: GetBackupPlanFromTemplateInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBackupPlanFromTemplateInput:
-    out: GetBackupPlanFromTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupPlanTemplateId") is not None:
-        out["backup_plan_template_id"] = data["BackupPlanTemplateId"]
-    else:
-        out["backup_plan_template_id"] = ""
-    return out

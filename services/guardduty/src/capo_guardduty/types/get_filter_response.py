@@ -41,47 +41,6 @@ class GetFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFilterResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "action" in value:
-        import capo_guardduty.types.filter_action
-
-        out["action"] = capo_guardduty.types.filter_action.serialize_json(
-            value["action"]
-        )
-    if "rank" in value:
-        out["rank"] = value["rank"]
-    if "finding_criteria" in value:
-        import capo_guardduty.types.finding_criteria
-
-        out["findingCriteria"] = capo_guardduty.types.finding_criteria.serialize_json(
-            value["finding_criteria"]
-        )
-    if "tags" in value:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["updatedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFilterResponse:
     out: GetFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

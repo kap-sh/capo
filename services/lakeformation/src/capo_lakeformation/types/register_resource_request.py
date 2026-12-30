@@ -54,24 +54,3 @@ def serialize_json(value: RegisterResourceRequest) -> dict:
     if "expected_resource_owner_account" in value:
         out["ExpectedResourceOwnerAccount"] = value["expected_resource_owner_account"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterResourceRequest:
-    out: RegisterResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("UseServiceLinkedRole") is not None:
-        out["use_service_linked_role"] = data["UseServiceLinkedRole"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("WithFederation") is not None:
-        out["with_federation"] = data["WithFederation"]
-    if data.get("HybridAccessEnabled") is not None:
-        out["hybrid_access_enabled"] = data["HybridAccessEnabled"]
-    if data.get("WithPrivilegedAccess") is not None:
-        out["with_privileged_access"] = data["WithPrivilegedAccess"]
-    if data.get("ExpectedResourceOwnerAccount") is not None:
-        out["expected_resource_owner_account"] = data["ExpectedResourceOwnerAccount"]
-    return out

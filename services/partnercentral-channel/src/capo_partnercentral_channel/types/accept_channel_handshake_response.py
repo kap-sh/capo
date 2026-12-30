@@ -16,19 +16,6 @@ class AcceptChannelHandshakeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptChannelHandshakeResponse) -> dict:
-    out: dict = {}
-    if "channel_handshake_detail" in value:
-        import capo_partnercentral_channel.types.accept_channel_handshake_detail
-
-        out["channelHandshakeDetail"] = (
-            capo_partnercentral_channel.types.accept_channel_handshake_detail.serialize_aws_json_1_0(
-                value["channel_handshake_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AcceptChannelHandshakeResponse:
     out: AcceptChannelHandshakeResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelHandshakeDetail") is not None:

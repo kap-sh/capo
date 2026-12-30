@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.file_source
     import capo_bedrock_agent_runtime.types.file_use_case
@@ -34,37 +32,6 @@ def serialize_json(value: InputFile) -> dict:
     out["useCase"] = capo_bedrock_agent_runtime.types.file_use_case.serialize_json(
         value["use_case"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> InputFile:
-    out: InputFile = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("source") is not None:
-        import capo_bedrock_agent_runtime.types.file_source
-
-        out["source"] = capo_bedrock_agent_runtime.types.file_source.deserialize_json(
-            data["source"]
-        )
-    else:
-        raise DeserializationError("InputFile.source required")
-    if data.get("useCase") is not None:
-        import capo_bedrock_agent_runtime.types.file_use_case
-
-        out["use_case"] = (
-            capo_bedrock_agent_runtime.types.file_use_case.deserialize_json(
-                data["useCase"]
-            )
-        )
-    else:
-        import typing
-
-        out["use_case"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.file_use_case.FileUseCase", ""
-        )
     return out
 
 

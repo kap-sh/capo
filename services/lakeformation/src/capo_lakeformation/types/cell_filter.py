@@ -19,15 +19,6 @@ class CellFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CellFilter) -> dict:
-    out: dict = {}
-    if "column_name" in value:
-        out["ColumnName"] = value["column_name"]
-    if "row_filter_expression" in value:
-        out["RowFilterExpression"] = value["row_filter_expression"]
-    return out
-
-
 def deserialize_json(data: dict) -> CellFilter:
     out: CellFilter = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:

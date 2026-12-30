@@ -28,18 +28,3 @@ def serialize_json(
     out["ClientId"] = value["client_id"]
     out["IssuerUrl"] = value["issuer_url"]
     return out
-
-
-def deserialize_json(
-    data: dict,
-) -> ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput:
-    out: ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("IssuerUrl") is not None:
-        out["issuer_url"] = data["IssuerUrl"]
-    else:
-        out["issuer_url"] = ""
-    return out

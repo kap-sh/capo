@@ -20,16 +20,3 @@ class GetWhatsAppFlowInput(TypedDict, closed=True):
 def serialize_json(value: GetWhatsAppFlowInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWhatsAppFlowInput:
-    out: GetWhatsAppFlowInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("flowId") is not None:
-        out["flow_id"] = data["flowId"]
-    else:
-        out["flow_id"] = ""
-    return out

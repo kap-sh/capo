@@ -49,30 +49,3 @@ def serialize_json(value: CreateNodeRegistrationScriptRequest) -> dict:
 
         out["role"] = capo_medialive.types.node_role.serialize_json(value["role"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateNodeRegistrationScriptRequest:
-    out: CreateNodeRegistrationScriptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    else:
-        out["cluster_id"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("nodeInterfaceMappings") is not None:
-        import capo_medialive.types.__list_of_node_interface_mapping
-
-        out["node_interface_mappings"] = (
-            capo_medialive.types.__list_of_node_interface_mapping.deserialize_json(
-                data["nodeInterfaceMappings"]
-            )
-        )
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    if data.get("role") is not None:
-        import capo_medialive.types.node_role
-
-        out["role"] = capo_medialive.types.node_role.deserialize_json(data["role"])
-    return out

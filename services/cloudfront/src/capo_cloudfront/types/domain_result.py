@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.domain_status
@@ -29,27 +29,6 @@ class DomainResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DomainResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Domain").text = str(value["domain"])
-    if "status" in value:
-        import capo_cloudfront.types.domain_status
-
-        capo_cloudfront.types.domain_status.serialize_xml(value["status"], el, "Status")
-    if "status_reason_code" in value:
-        import capo_cloudfront.types.status_reason_code
-
-        capo_cloudfront.types.status_reason_code.serialize_xml(
-            value["status_reason_code"], el, "StatusReasonCode"
-        )
-    if "status_reason" in value:
-        SubElement(el, "StatusReason").text = str(value["status_reason"])
-    if "serve_on" in value:
-        import capo_cloudfront.types.serve_on
-
-        capo_cloudfront.types.serve_on.serialize_xml(value["serve_on"], el, "ServeOn")
-
-
 def deserialize_xml(el: Element) -> DomainResult:
     out: DomainResult = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")

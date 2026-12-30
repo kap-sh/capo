@@ -14,19 +14,6 @@ class DiscountAppliesTo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DiscountAppliesTo) -> dict:
-    out: dict = {}
-    if "products" in value:
-        import capo_marketplace_agreement.types.product_list
-
-        out["products"] = (
-            capo_marketplace_agreement.types.product_list.serialize_aws_json_1_0(
-                value["products"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DiscountAppliesTo:
     out: DiscountAppliesTo = {}  # type: ignore[typeddict-item]
     if data.get("products") is not None:
@@ -41,17 +28,6 @@ def deserialize_aws_json_1_0(data: dict) -> DiscountAppliesTo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscountAppliesTo) -> dict:
-    out: dict = {}
-    if "products" in value:
-        import capo_marketplace_agreement.types.product_list
-
-        out["products"] = capo_marketplace_agreement.types.product_list.serialize_cbor(
-            value["products"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DiscountAppliesTo:
     out: DiscountAppliesTo = {}  # type: ignore[typeddict-item]
     if data.get("products") is not None:

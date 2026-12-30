@@ -20,28 +20,6 @@ class InsightsFailureSignal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightsFailureSignal) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.insights_failure_category
-
-    out["category"] = (
-        capo_bedrock_agentcore.types.insights_failure_category.serialize_json(
-            value["category"]
-        )
-    )
-    out["evidence"] = value["evidence"]
-    out["confidence"] = (
-        "NaN"
-        if value["confidence"] != value["confidence"]
-        else "Infinity"
-        if value["confidence"] == float("inf")
-        else "-Infinity"
-        if value["confidence"] == float("-inf")
-        else value["confidence"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> InsightsFailureSignal:
     out: InsightsFailureSignal = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:

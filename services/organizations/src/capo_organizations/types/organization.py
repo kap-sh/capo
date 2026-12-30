@@ -36,37 +36,6 @@ class Organization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Organization) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "feature_set" in value:
-        import capo_organizations.types.organization_feature_set
-
-        out["FeatureSet"] = (
-            capo_organizations.types.organization_feature_set.serialize_aws_json_1_1(
-                value["feature_set"]
-            )
-        )
-    if "master_account_arn" in value:
-        out["MasterAccountArn"] = value["master_account_arn"]
-    if "master_account_id" in value:
-        out["MasterAccountId"] = value["master_account_id"]
-    if "master_account_email" in value:
-        out["MasterAccountEmail"] = value["master_account_email"]
-    if "available_policy_types" in value:
-        import capo_organizations.types.policy_types
-
-        out["AvailablePolicyTypes"] = (
-            capo_organizations.types.policy_types.serialize_aws_json_1_1(
-                value["available_policy_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Organization:
     out: Organization = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

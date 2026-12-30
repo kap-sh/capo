@@ -34,53 +34,6 @@ class TargetedSentimentMention(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetedSentimentMention) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "group_score" in value:
-        out["GroupScore"] = (
-            "NaN"
-            if value["group_score"] != value["group_score"]
-            else "Infinity"
-            if value["group_score"] == float("inf")
-            else "-Infinity"
-            if value["group_score"] == float("-inf")
-            else value["group_score"]
-        )
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "type" in value:
-        import capo_comprehend.types.targeted_sentiment_entity_type
-
-        out["Type"] = (
-            capo_comprehend.types.targeted_sentiment_entity_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "mention_sentiment" in value:
-        import capo_comprehend.types.mention_sentiment
-
-        out["MentionSentiment"] = (
-            capo_comprehend.types.mention_sentiment.serialize_aws_json_1_1(
-                value["mention_sentiment"]
-            )
-        )
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentMention:
     out: TargetedSentimentMention = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
@@ -113,37 +66,6 @@ def deserialize_aws_json_1_1(data: dict) -> TargetedSentimentMention:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetedSentimentMention) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "group_score" in value:
-        out["GroupScore"] = value["group_score"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "type" in value:
-        import capo_comprehend.types.targeted_sentiment_entity_type
-
-        out["Type"] = (
-            capo_comprehend.types.targeted_sentiment_entity_type.serialize_cbor(
-                value["type"]
-            )
-        )
-    if "mention_sentiment" in value:
-        import capo_comprehend.types.mention_sentiment
-
-        out["MentionSentiment"] = (
-            capo_comprehend.types.mention_sentiment.serialize_cbor(
-                value["mention_sentiment"]
-            )
-        )
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TargetedSentimentMention:
     out: TargetedSentimentMention = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:

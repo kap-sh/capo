@@ -36,31 +36,6 @@ class RuntimeVersionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeVersionInfo) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    out["ResolvedUri"] = value["resolved_uri"]
-    import capo_lambda_core.types.runtime_version_state
-
-    out["State"] = capo_lambda_core.types.runtime_version_state.serialize_json(
-        value["state"]
-    )
-    if "pending_deletion_at" in value:
-        out["PendingDeletionAt"] = value["pending_deletion_at"]
-    if "release_notes" in value:
-        out["ReleaseNotes"] = value["release_notes"]
-    if "compatibility" in value:
-        import capo_lambda_core.types.compatibility
-
-        out["Compatibility"] = capo_lambda_core.types.compatibility.serialize_json(
-            value["compatibility"]
-        )
-    out["Created"] = value["created"]
-    out["LastModified"] = value["last_modified"]
-    return out
-
-
 def deserialize_json(data: dict) -> RuntimeVersionInfo:
     out: RuntimeVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

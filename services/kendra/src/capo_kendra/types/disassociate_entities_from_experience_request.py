@@ -32,26 +32,3 @@ def serialize_aws_json_1_1(value: DisassociateEntitiesFromExperienceRequest) -> 
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateEntitiesFromExperienceRequest:
-    out: DisassociateEntitiesFromExperienceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("EntityList") is not None:
-        import capo_kendra.types.disassociate_entity_list
-
-        out["entity_list"] = (
-            capo_kendra.types.disassociate_entity_list.deserialize_aws_json_1_1(
-                data["EntityList"]
-            )
-        )
-    else:
-        out["entity_list"] = []
-    return out

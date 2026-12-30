@@ -13,20 +13,6 @@ DBClusterOptionGroupMemberships: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterOptionGroupMemberships, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.db_cluster_option_group_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.db_cluster_option_group_status.serialize_query(
-            item, pairs, f"{prefix}.DBClusterOptionGroup.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterOptionGroupMemberships:
     import capo_rds.types.db_cluster_option_group_status
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> DBClusterOptionGroupMemberships:
             capo_rds.types.db_cluster_option_group_status.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: DBClusterOptionGroupMemberships, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.db_cluster_option_group_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.db_cluster_option_group_status.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

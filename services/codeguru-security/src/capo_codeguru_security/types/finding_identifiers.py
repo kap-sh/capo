@@ -18,16 +18,3 @@ def serialize_json(value: FindingIdentifiers) -> list:
     for item in value:
         out.append(capo_codeguru_security.types.finding_identifier.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FindingIdentifiers:
-    import capo_codeguru_security.types.finding_identifier
-
-    out: FindingIdentifiers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_codeguru_security.types.finding_identifier.deserialize_json(item)
-        )
-    return out

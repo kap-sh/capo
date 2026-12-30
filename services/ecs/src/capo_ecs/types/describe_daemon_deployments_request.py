@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: DescribeDaemonDeploymentsRequest) -> dict:
         value["daemon_deployment_arns"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDaemonDeploymentsRequest:
-    out: DescribeDaemonDeploymentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("daemonDeploymentArns") is not None:
-        import capo_ecs.types.string_list
-
-        out["daemon_deployment_arns"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
-                data["daemonDeploymentArns"]
-            )
-        )
-    else:
-        out["daemon_deployment_arns"] = []
-    return out

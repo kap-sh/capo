@@ -41,42 +41,6 @@ class MailboxExportJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MailboxExportJob) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "entity_id" in value:
-        out["EntityId"] = value["entity_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    if "s3_path" in value:
-        out["S3Path"] = value["s3_path"]
-    out["EstimatedProgress"] = value.get("estimated_progress", 0)
-    if "state" in value:
-        import capo_workmail.types.mailbox_export_job_state
-
-        out["State"] = (
-            capo_workmail.types.mailbox_export_job_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "start_time" in value:
-        import capo_workmail.types.timestamp
-
-        out["StartTime"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_workmail.types.timestamp
-
-        out["EndTime"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MailboxExportJob:
     out: MailboxExportJob = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

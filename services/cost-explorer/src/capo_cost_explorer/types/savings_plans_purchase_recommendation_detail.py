@@ -74,59 +74,6 @@ class SavingsPlansPurchaseRecommendationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansPurchaseRecommendationDetail) -> dict:
-    out: dict = {}
-    if "savings_plans_details" in value:
-        import capo_cost_explorer.types.savings_plans_details
-
-        out["SavingsPlansDetails"] = (
-            capo_cost_explorer.types.savings_plans_details.serialize_aws_json_1_1(
-                value["savings_plans_details"]
-            )
-        )
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "upfront_cost" in value:
-        out["UpfrontCost"] = value["upfront_cost"]
-    if "estimated_roi" in value:
-        out["EstimatedROI"] = value["estimated_roi"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    if "estimated_sp_cost" in value:
-        out["EstimatedSPCost"] = value["estimated_sp_cost"]
-    if "estimated_on_demand_cost" in value:
-        out["EstimatedOnDemandCost"] = value["estimated_on_demand_cost"]
-    if "estimated_on_demand_cost_with_current_commitment" in value:
-        out["EstimatedOnDemandCostWithCurrentCommitment"] = value[
-            "estimated_on_demand_cost_with_current_commitment"
-        ]
-    if "estimated_savings_amount" in value:
-        out["EstimatedSavingsAmount"] = value["estimated_savings_amount"]
-    if "estimated_savings_percentage" in value:
-        out["EstimatedSavingsPercentage"] = value["estimated_savings_percentage"]
-    if "hourly_commitment_to_purchase" in value:
-        out["HourlyCommitmentToPurchase"] = value["hourly_commitment_to_purchase"]
-    if "estimated_average_utilization" in value:
-        out["EstimatedAverageUtilization"] = value["estimated_average_utilization"]
-    if "estimated_monthly_savings_amount" in value:
-        out["EstimatedMonthlySavingsAmount"] = value["estimated_monthly_savings_amount"]
-    if "current_minimum_hourly_on_demand_spend" in value:
-        out["CurrentMinimumHourlyOnDemandSpend"] = value[
-            "current_minimum_hourly_on_demand_spend"
-        ]
-    if "current_maximum_hourly_on_demand_spend" in value:
-        out["CurrentMaximumHourlyOnDemandSpend"] = value[
-            "current_maximum_hourly_on_demand_spend"
-        ]
-    if "current_average_hourly_on_demand_spend" in value:
-        out["CurrentAverageHourlyOnDemandSpend"] = value[
-            "current_average_hourly_on_demand_spend"
-        ]
-    if "recommendation_detail_id" in value:
-        out["RecommendationDetailId"] = value["recommendation_detail_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseRecommendationDetail:
     out: SavingsPlansPurchaseRecommendationDetail = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansDetails") is not None:

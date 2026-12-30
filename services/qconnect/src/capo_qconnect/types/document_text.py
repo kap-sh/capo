@@ -17,19 +17,6 @@ class DocumentText(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentText) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["text"] = value["text"]
-    if "highlights" in value:
-        import capo_qconnect.types.highlights
-
-        out["highlights"] = capo_qconnect.types.highlights.serialize_json(
-            value["highlights"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentText:
     out: DocumentText = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:

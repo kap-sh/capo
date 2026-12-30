@@ -8,11 +8,6 @@ class DeleteExternalModelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteExternalModelResult) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteExternalModelResult:
     out: DeleteExternalModelResult = {}  # type: ignore[typeddict-item]
     return out

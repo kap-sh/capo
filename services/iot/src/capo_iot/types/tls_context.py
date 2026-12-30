@@ -19,10 +19,3 @@ def serialize_json(value: TlsContext) -> dict:
     if "server_name" in value:
         out["serverName"] = value["server_name"]
     return out
-
-
-def deserialize_json(data: dict) -> TlsContext:
-    out: TlsContext = {}  # type: ignore[typeddict-item]
-    if data.get("serverName") is not None:
-        out["server_name"] = data["serverName"]
-    return out

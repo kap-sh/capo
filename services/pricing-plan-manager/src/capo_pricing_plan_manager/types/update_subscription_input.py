@@ -34,20 +34,3 @@ def serialize_json(value: UpdateSubscriptionInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSubscriptionInput:
-    out: UpdateSubscriptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("planTier") is not None:
-        out["plan_tier"] = data["planTier"]
-    else:
-        out["plan_tier"] = ""
-    if data.get("usageLevel") is not None:
-        out["usage_level"] = data["usageLevel"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -47,45 +47,6 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentSummary) -> dict:
-    out: dict = {}
-    if "assessment_id" in value:
-        out["AssessmentId"] = value["assessment_id"]
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "start_time" in value:
-        import capo_directory_service.types.assessment_start_time
-
-        out["StartTime"] = (
-            capo_directory_service.types.assessment_start_time.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    if "last_update_date_time" in value:
-        import capo_directory_service.types.last_update_date_time
-
-        out["LastUpdateDateTime"] = (
-            capo_directory_service.types.last_update_date_time.serialize_aws_json_1_1(
-                value["last_update_date_time"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "customer_dns_ips" in value:
-        import capo_directory_service.types.customer_dns_ips
-
-        out["CustomerDnsIps"] = (
-            capo_directory_service.types.customer_dns_ips.serialize_aws_json_1_1(
-                value["customer_dns_ips"]
-            )
-        )
-    if "report_type" in value:
-        out["ReportType"] = value["report_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
@@ -126,45 +87,6 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentSummary) -> dict:
-    out: dict = {}
-    if "assessment_id" in value:
-        out["AssessmentId"] = value["assessment_id"]
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "dns_name" in value:
-        out["DnsName"] = value["dns_name"]
-    if "start_time" in value:
-        import capo_directory_service.types.assessment_start_time
-
-        out["StartTime"] = (
-            capo_directory_service.types.assessment_start_time.serialize_cbor(
-                value["start_time"]
-            )
-        )
-    if "last_update_date_time" in value:
-        import capo_directory_service.types.last_update_date_time
-
-        out["LastUpdateDateTime"] = (
-            capo_directory_service.types.last_update_date_time.serialize_cbor(
-                value["last_update_date_time"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "customer_dns_ips" in value:
-        import capo_directory_service.types.customer_dns_ips
-
-        out["CustomerDnsIps"] = (
-            capo_directory_service.types.customer_dns_ips.serialize_cbor(
-                value["customer_dns_ips"]
-            )
-        )
-    if "report_type" in value:
-        out["ReportType"] = value["report_type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:

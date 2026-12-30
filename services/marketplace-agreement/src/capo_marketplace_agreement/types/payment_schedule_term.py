@@ -27,25 +27,6 @@ class PaymentScheduleTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PaymentScheduleTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "schedule" in value:
-        import capo_marketplace_agreement.types.schedule_list
-
-        out["schedule"] = (
-            capo_marketplace_agreement.types.schedule_list.serialize_aws_json_1_0(
-                value["schedule"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PaymentScheduleTerm:
     out: PaymentScheduleTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -66,23 +47,6 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentScheduleTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PaymentScheduleTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "schedule" in value:
-        import capo_marketplace_agreement.types.schedule_list
-
-        out["schedule"] = capo_marketplace_agreement.types.schedule_list.serialize_cbor(
-            value["schedule"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PaymentScheduleTerm:
     out: PaymentScheduleTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

@@ -29,19 +29,6 @@ def serialize_json(value: ApiKeyCredentialProviderConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ApiKeyCredentialProviderConfigurationInput:
-    out: ApiKeyCredentialProviderConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("apiKeySecretInput") is not None:
-        import capo_credentialbroker_control.types.api_key_secret_input
-
-        out["api_key_secret_input"] = (
-            capo_credentialbroker_control.types.api_key_secret_input.deserialize_json(
-                data["apiKeySecretInput"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: ApiKeyCredentialProviderConfigurationInput,
 ) -> dict[str, Any]:

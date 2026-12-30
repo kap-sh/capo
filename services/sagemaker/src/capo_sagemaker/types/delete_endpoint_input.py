@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DeleteEndpointInput) -> dict:
     if "endpoint_name" in value:
         out["EndpointName"] = value["endpoint_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteEndpointInput:
-    out: DeleteEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointName") is not None:
-        out["endpoint_name"] = data["EndpointName"]
-    return out

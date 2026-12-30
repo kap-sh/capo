@@ -33,33 +33,6 @@ class GetEvaluationFormValidationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEvaluationFormValidationResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.evaluation_form_validation_status
-
-    out["Status"] = capo_connect.types.evaluation_form_validation_status.serialize_json(
-        value["status"]
-    )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    out["EvaluationFormId"] = value["evaluation_form_id"]
-    out["EvaluationFormVersion"] = value.get("evaluation_form_version", 0)
-    import capo_connect.types.timestamp
-
-    out["StartedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["started_time"]
-    )
-    if "findings" in value:
-        import capo_connect.types.evaluation_form_validation_finding_list
-
-        out["Findings"] = (
-            capo_connect.types.evaluation_form_validation_finding_list.serialize_json(
-                value["findings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEvaluationFormValidationResponse:
     out: GetEvaluationFormValidationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

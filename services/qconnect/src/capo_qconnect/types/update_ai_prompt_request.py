@@ -69,45 +69,6 @@ def serialize_json(value: UpdateAIPromptRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAIPromptRequest:
-    out: UpdateAIPromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("aiPromptId") is not None:
-        out["ai_prompt_id"] = data["aiPromptId"]
-    else:
-        out["ai_prompt_id"] = ""
-    if data.get("visibilityStatus") is not None:
-        out["visibility_status"] = data["visibilityStatus"]
-    else:
-        out["visibility_status"] = ""
-    if data.get("templateConfiguration") is not None:
-        import capo_qconnect.types.ai_prompt_template_configuration
-
-        out["template_configuration"] = (
-            capo_qconnect.types.ai_prompt_template_configuration.deserialize_json(
-                data["templateConfiguration"]
-            )
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    if data.get("inferenceConfiguration") is not None:
-        import capo_qconnect.types.ai_prompt_inference_configuration
-
-        out["inference_configuration"] = (
-            capo_qconnect.types.ai_prompt_inference_configuration.deserialize_json(
-                data["inferenceConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAIPromptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_configuration" in value:

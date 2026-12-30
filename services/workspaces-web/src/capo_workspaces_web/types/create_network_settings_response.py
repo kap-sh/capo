@@ -14,12 +14,6 @@ class CreateNetworkSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkSettingsResponse) -> dict:
-    out: dict = {}
-    out["networkSettingsArn"] = value["network_settings_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNetworkSettingsResponse:
     out: CreateNetworkSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("networkSettingsArn") is not None:

@@ -67,36 +67,3 @@ def serialize_aws_json_1_1(value: StopInferenceExperimentRequest) -> dict:
     if "reason" in value:
         out["Reason"] = value["reason"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopInferenceExperimentRequest:
-    out: StopInferenceExperimentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ModelVariantActions") is not None:
-        import capo_sagemaker.types.model_variant_action_map
-
-        out["model_variant_actions"] = (
-            capo_sagemaker.types.model_variant_action_map.deserialize_aws_json_1_1(
-                data["ModelVariantActions"]
-            )
-        )
-    if data.get("DesiredModelVariants") is not None:
-        import capo_sagemaker.types.model_variant_config_list
-
-        out["desired_model_variants"] = (
-            capo_sagemaker.types.model_variant_config_list.deserialize_aws_json_1_1(
-                data["DesiredModelVariants"]
-            )
-        )
-    if data.get("DesiredState") is not None:
-        import capo_sagemaker.types.inference_experiment_stop_desired_state
-
-        out["desired_state"] = (
-            capo_sagemaker.types.inference_experiment_stop_desired_state.deserialize_aws_json_1_1(
-                data["DesiredState"]
-            )
-        )
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    return out

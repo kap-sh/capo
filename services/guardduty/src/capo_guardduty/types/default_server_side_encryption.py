@@ -16,15 +16,6 @@ class DefaultServerSideEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultServerSideEncryption) -> dict:
-    out: dict = {}
-    if "encryption_type" in value:
-        out["encryptionType"] = value["encryption_type"]
-    if "kms_master_key_arn" in value:
-        out["kmsMasterKeyArn"] = value["kms_master_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DefaultServerSideEncryption:
     out: DefaultServerSideEncryption = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:

@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: ReportTaskProgressInput) -> dict:
             value["fields"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReportTaskProgressInput:
-    out: ReportTaskProgressInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    else:
-        out["task_id"] = ""
-    if data.get("fields") is not None:
-        import capo_data_pipeline.types.field_list
-
-        out["fields"] = capo_data_pipeline.types.field_list.deserialize_aws_json_1_1(
-            data["fields"]
-        )
-    return out

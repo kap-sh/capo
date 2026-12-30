@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.access_grants_location_arn
@@ -34,30 +34,6 @@ class UpdateAccessGrantsLocationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: UpdateAccessGrantsLocationResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "created_at" in value:
-        import capo_s3_control.types.creation_timestamp
-
-        capo_s3_control.types.creation_timestamp.serialize_xml(
-            value["created_at"], el, "CreatedAt"
-        )
-    if "access_grants_location_id" in value:
-        SubElement(el, "AccessGrantsLocationId").text = str(
-            value["access_grants_location_id"]
-        )
-    if "access_grants_location_arn" in value:
-        SubElement(el, "AccessGrantsLocationArn").text = str(
-            value["access_grants_location_arn"]
-        )
-    if "location_scope" in value:
-        SubElement(el, "LocationScope").text = str(value["location_scope"])
-    if "iam_role_arn" in value:
-        SubElement(el, "IAMRoleArn").text = str(value["iam_role_arn"])
-
-
 def deserialize_xml(el: Element) -> UpdateAccessGrantsLocationResult:
     out: UpdateAccessGrantsLocationResult = {}  # type: ignore[typeddict-item]
     child_created_at = el.find("CreatedAt")

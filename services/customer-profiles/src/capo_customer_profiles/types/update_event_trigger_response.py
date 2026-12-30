@@ -47,59 +47,6 @@ class UpdateEventTriggerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventTriggerResponse) -> dict:
-    out: dict = {}
-    if "event_trigger_name" in value:
-        out["EventTriggerName"] = value["event_trigger_name"]
-    if "object_type_name" in value:
-        out["ObjectTypeName"] = value["object_type_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "event_trigger_conditions" in value:
-        import capo_customer_profiles.types.event_trigger_conditions
-
-        out["EventTriggerConditions"] = (
-            capo_customer_profiles.types.event_trigger_conditions.serialize_json(
-                value["event_trigger_conditions"]
-            )
-        )
-    if "segment_filter" in value:
-        out["SegmentFilter"] = value["segment_filter"]
-    if "intent_filter_definition" in value:
-        import capo_customer_profiles.types.intent_filter_definition
-
-        out["IntentFilterDefinition"] = (
-            capo_customer_profiles.types.intent_filter_definition.serialize_json(
-                value["intent_filter_definition"]
-            )
-        )
-    if "event_trigger_limits" in value:
-        import capo_customer_profiles.types.event_trigger_limits
-
-        out["EventTriggerLimits"] = (
-            capo_customer_profiles.types.event_trigger_limits.serialize_json(
-                value["event_trigger_limits"]
-            )
-        )
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateEventTriggerResponse:
     out: UpdateEventTriggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventTriggerName") is not None:

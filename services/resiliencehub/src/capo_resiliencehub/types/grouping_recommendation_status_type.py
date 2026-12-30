@@ -10,9 +10,5 @@ GroupingRecommendationStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingRecommendationStatusType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GroupingRecommendationStatusType:
     return cast(GroupingRecommendationStatusType, data)

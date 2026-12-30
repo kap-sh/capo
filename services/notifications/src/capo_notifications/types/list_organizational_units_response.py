@@ -19,20 +19,6 @@ class ListOrganizationalUnitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOrganizationalUnitsResponse) -> dict:
-    out: dict = {}
-    import capo_notifications.types.organizational_units
-
-    out["organizationalUnits"] = (
-        capo_notifications.types.organizational_units.serialize_json(
-            value["organizational_units"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListOrganizationalUnitsResponse:
     out: ListOrganizationalUnitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnits") is not None:

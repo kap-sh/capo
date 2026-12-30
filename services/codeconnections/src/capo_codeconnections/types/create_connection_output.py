@@ -17,18 +17,6 @@ class CreateConnectionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateConnectionOutput) -> dict:
-    out: dict = {}
-    out["ConnectionArn"] = value["connection_arn"]
-    if "tags" in value:
-        import capo_codeconnections.types.tag_list
-
-        out["Tags"] = capo_codeconnections.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateConnectionOutput:
     out: CreateConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:
@@ -45,16 +33,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateConnectionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateConnectionOutput) -> dict:
-    out: dict = {}
-    out["ConnectionArn"] = value["connection_arn"]
-    if "tags" in value:
-        import capo_codeconnections.types.tag_list
-
-        out["Tags"] = capo_codeconnections.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateConnectionOutput:
     out: CreateConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:

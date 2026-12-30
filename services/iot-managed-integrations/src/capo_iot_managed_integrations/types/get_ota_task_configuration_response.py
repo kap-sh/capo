@@ -34,33 +34,6 @@ class GetOtaTaskConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOtaTaskConfigurationResponse) -> dict:
-    out: dict = {}
-    if "task_configuration_id" in value:
-        out["TaskConfigurationId"] = value["task_configuration_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "push_config" in value:
-        import capo_iot_managed_integrations.types.push_config
-
-        out["PushConfig"] = (
-            capo_iot_managed_integrations.types.push_config.serialize_json(
-                value["push_config"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_iot_managed_integrations.types.created_at
-
-        out["CreatedAt"] = (
-            capo_iot_managed_integrations.types.created_at.serialize_json(
-                value["created_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetOtaTaskConfigurationResponse:
     out: GetOtaTaskConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskConfigurationId") is not None:

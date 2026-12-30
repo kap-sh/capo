@@ -24,18 +24,3 @@ def serialize_json(value: BatchUpdateRecommendationResourceExclusionRequest) -> 
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateRecommendationResourceExclusionRequest:
-    out: BatchUpdateRecommendationResourceExclusionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recommendationResourceExclusions") is not None:
-        import capo_trustedadvisor.types.recommendation_resource_exclusion_list
-
-        out["recommendation_resource_exclusions"] = (
-            capo_trustedadvisor.types.recommendation_resource_exclusion_list.deserialize_json(
-                data["recommendationResourceExclusions"]
-            )
-        )
-    else:
-        out["recommendation_resource_exclusions"] = []
-    return out

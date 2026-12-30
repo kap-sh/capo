@@ -31,39 +31,6 @@ class GetDashboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDashboardResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bcm_dashboards.types.dashboard_type
-
-    out["type"] = capo_bcm_dashboards.types.dashboard_type.serialize_aws_json_1_0(
-        value["type"]
-    )
-    import capo_bcm_dashboards.types.widget_list
-
-    out["widgets"] = capo_bcm_dashboards.types.widget_list.serialize_aws_json_1_0(
-        value["widgets"]
-    )
-    import capo_bcm_dashboards.types.generic_time_stamp
-
-    out["createdAt"] = (
-        capo_bcm_dashboards.types.generic_time_stamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    import capo_bcm_dashboards.types.generic_time_stamp
-
-    out["updatedAt"] = (
-        capo_bcm_dashboards.types.generic_time_stamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetDashboardResponse:
     out: GetDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

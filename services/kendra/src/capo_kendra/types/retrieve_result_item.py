@@ -34,37 +34,6 @@ class RetrieveResultItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetrieveResultItem) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "document_id" in value:
-        out["DocumentId"] = value["document_id"]
-    if "document_title" in value:
-        out["DocumentTitle"] = value["document_title"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "document_uri" in value:
-        out["DocumentURI"] = value["document_uri"]
-    if "document_attributes" in value:
-        import capo_kendra.types.document_attribute_list
-
-        out["DocumentAttributes"] = (
-            capo_kendra.types.document_attribute_list.serialize_aws_json_1_1(
-                value["document_attributes"]
-            )
-        )
-    if "score_attributes" in value:
-        import capo_kendra.types.score_attributes
-
-        out["ScoreAttributes"] = (
-            capo_kendra.types.score_attributes.serialize_aws_json_1_1(
-                value["score_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RetrieveResultItem:
     out: RetrieveResultItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

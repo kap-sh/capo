@@ -23,14 +23,3 @@ def serialize_json(value: BatchScheduleActionDeleteRequest) -> dict:
             value["action_names"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchScheduleActionDeleteRequest:
-    out: BatchScheduleActionDeleteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("actionNames") is not None:
-        import capo_medialive.types.__list_of__string
-
-        out["action_names"] = capo_medialive.types.__list_of__string.deserialize_json(
-            data["actionNames"]
-        )
-    return out

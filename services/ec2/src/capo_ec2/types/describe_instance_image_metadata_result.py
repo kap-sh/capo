@@ -21,24 +21,6 @@ class DescribeInstanceImageMetadataResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeInstanceImageMetadataResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_image_metadata" in value:
-        import capo_ec2.types.instance_image_metadata_list
-
-        capo_ec2.types.instance_image_metadata_list.serialize_ec2_query(
-            value["instance_image_metadata"],
-            pairs,
-            f"{key_prefix}InstanceImageMetadataSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeInstanceImageMetadataResult:
     out: DescribeInstanceImageMetadataResult = {}  # type: ignore[typeddict-item]
     child_instance_image_metadata = el.find("instanceImageMetadataSet")

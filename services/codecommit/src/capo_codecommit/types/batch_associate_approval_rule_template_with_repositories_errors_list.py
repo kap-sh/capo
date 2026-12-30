@@ -11,21 +11,6 @@ BatchAssociateApprovalRuleTemplateWithRepositoriesErrorsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: BatchAssociateApprovalRuleTemplateWithRepositoriesErrorsList,
-) -> list:
-    import capo_codecommit.types.batch_associate_approval_rule_template_with_repositories_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codecommit.types.batch_associate_approval_rule_template_with_repositories_error.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: list,
 ) -> BatchAssociateApprovalRuleTemplateWithRepositoriesErrorsList:

@@ -24,21 +24,6 @@ class MessageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageOutput) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.message_data
-
-    out["value"] = capo_qconnect.types.message_data.serialize_json(value["value"])
-    out["messageId"] = value["message_id"]
-    out["participant"] = value["participant"]
-    import capo_qconnect.types._prelude.timestamp
-
-    out["timestamp"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-        value["timestamp"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MessageOutput:
     out: MessageOutput = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

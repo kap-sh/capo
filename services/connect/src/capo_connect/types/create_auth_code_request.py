@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.auth_scope
     import capo_connect.types.instance_id
@@ -37,27 +35,4 @@ def serialize_json(value: CreateAuthCodeRequest) -> dict:
     out["SessionInactivityDurationMinutes"] = value[
         "session_inactivity_duration_minutes"
     ]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAuthCodeRequest:
-    out: CreateAuthCodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Scope") is not None:
-        import capo_connect.types.auth_scope
-
-        out["scope"] = capo_connect.types.auth_scope.deserialize_json(data["Scope"])
-    else:
-        raise DeserializationError("CreateAuthCodeRequest.scope required")
-    if data.get("MaxSessionDurationMinutes") is not None:
-        out["max_session_duration_minutes"] = data["MaxSessionDurationMinutes"]
-    if data.get("SessionInactivityDurationMinutes") is not None:
-        out["session_inactivity_duration_minutes"] = data[
-            "SessionInactivityDurationMinutes"
-        ]
-    else:
-        out["session_inactivity_duration_minutes"] = 0
     return out

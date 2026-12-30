@@ -17,12 +17,3 @@ class StartRouterOutputRequest(TypedDict, closed=True):
 def serialize_json(value: StartRouterOutputRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StartRouterOutputRequest:
-    out: StartRouterOutputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

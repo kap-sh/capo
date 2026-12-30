@@ -28,27 +28,6 @@ class RegexPatternSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegexPatternSet) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "regular_expression_list" in value:
-        import capo_wafv2.types.regular_expression_list
-
-        out["RegularExpressionList"] = (
-            capo_wafv2.types.regular_expression_list.serialize_aws_json_1_1(
-                value["regular_expression_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegexPatternSet:
     out: RegexPatternSet = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

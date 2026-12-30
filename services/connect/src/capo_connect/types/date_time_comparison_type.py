@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#DateTimeComparisonType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DateTimeComparisonType: TypeAlias = Literal[
     "GREATER_THAN",
@@ -15,7 +15,3 @@ DateTimeComparisonType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DateTimeComparisonType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DateTimeComparisonType:
-    return cast(DateTimeComparisonType, data)

@@ -57,68 +57,6 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSource) -> dict:
-    out: dict = {}
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["dataSourceId"] = value["data_source_id"]
-    out["name"] = value["name"]
-    import capo_bedrock_agent.types.data_source_status
-
-    out["status"] = capo_bedrock_agent.types.data_source_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agent.types.data_source_configuration
-
-    out["dataSourceConfiguration"] = (
-        capo_bedrock_agent.types.data_source_configuration.serialize_json(
-            value["data_source_configuration"]
-        )
-    )
-    if "server_side_encryption_configuration" in value:
-        import capo_bedrock_agent.types.server_side_encryption_configuration
-
-        out["serverSideEncryptionConfiguration"] = (
-            capo_bedrock_agent.types.server_side_encryption_configuration.serialize_json(
-                value["server_side_encryption_configuration"]
-            )
-        )
-    if "vector_ingestion_configuration" in value:
-        import capo_bedrock_agent.types.vector_ingestion_configuration
-
-        out["vectorIngestionConfiguration"] = (
-            capo_bedrock_agent.types.vector_ingestion_configuration.serialize_json(
-                value["vector_ingestion_configuration"]
-            )
-        )
-    if "data_deletion_policy" in value:
-        import capo_bedrock_agent.types.data_deletion_policy
-
-        out["dataDeletionPolicy"] = (
-            capo_bedrock_agent.types.data_deletion_policy.serialize_json(
-                value["data_deletion_policy"]
-            )
-        )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "failure_reasons" in value:
-        import capo_bedrock_agent.types.failure_reasons
-
-        out["failureReasons"] = capo_bedrock_agent.types.failure_reasons.serialize_json(
-            value["failure_reasons"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

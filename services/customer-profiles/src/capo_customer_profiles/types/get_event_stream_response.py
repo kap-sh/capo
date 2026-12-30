@@ -33,40 +33,6 @@ class GetEventStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEventStreamResponse) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    out["EventStreamArn"] = value["event_stream_arn"]
-    import capo_customer_profiles.types.timestamp
-
-    out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_customer_profiles.types.event_stream_state
-
-    out["State"] = capo_customer_profiles.types.event_stream_state.serialize_json(
-        value["state"]
-    )
-    if "stopped_since" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["StoppedSince"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["stopped_since"]
-        )
-    import capo_customer_profiles.types.event_stream_destination_details
-
-    out["DestinationDetails"] = (
-        capo_customer_profiles.types.event_stream_destination_details.serialize_json(
-            value["destination_details"]
-        )
-    )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetEventStreamResponse:
     out: GetEventStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

@@ -16,18 +16,6 @@ class AccountAttributesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AccountAttributesMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "account_quotas" in value:
-        import capo_rds.types.account_quota_list
-
-        capo_rds.types.account_quota_list.serialize_query(
-            value["account_quotas"], pairs, f"{key_prefix}AccountQuotas"
-        )
-
-
 def deserialize_query(el: Element) -> AccountAttributesMessage:
     out: AccountAttributesMessage = {}  # type: ignore[typeddict-item]
     child_account_quotas = el.find("AccountQuotas")

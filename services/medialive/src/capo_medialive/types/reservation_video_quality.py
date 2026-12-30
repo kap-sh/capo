@@ -11,9 +11,5 @@ ReservationVideoQuality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservationVideoQuality) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReservationVideoQuality:
     return cast(ReservationVideoQuality, data)

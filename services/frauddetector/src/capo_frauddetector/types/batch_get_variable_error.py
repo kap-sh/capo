@@ -19,16 +19,6 @@ class BatchGetVariableError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetVariableError) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    out["code"] = value.get("code", 0)
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetVariableError:
     out: BatchGetVariableError = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

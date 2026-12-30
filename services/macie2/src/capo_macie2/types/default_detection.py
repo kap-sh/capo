@@ -20,21 +20,6 @@ class DefaultDetection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultDetection) -> dict:
-    out: dict = {}
-    if "count" in value:
-        out["count"] = value["count"]
-    if "occurrences" in value:
-        import capo_macie2.types.occurrences
-
-        out["occurrences"] = capo_macie2.types.occurrences.serialize_json(
-            value["occurrences"]
-        )
-    if "type" in value:
-        out["type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> DefaultDetection:
     out: DefaultDetection = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:

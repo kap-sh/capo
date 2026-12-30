@@ -19,17 +19,6 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Job) -> dict:
-    out: dict = {}
-    import capo_amplify.types.job_summary
-
-    out["summary"] = capo_amplify.types.job_summary.serialize_json(value["summary"])
-    import capo_amplify.types.steps
-
-    out["steps"] = capo_amplify.types.steps.serialize_json(value["steps"])
-    return out
-
-
 def deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:

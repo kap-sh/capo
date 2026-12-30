@@ -16,16 +16,3 @@ def serialize_json(value: GuardrailConfiguration) -> dict:
     out["guardrailId"] = value["guardrail_id"]
     out["guardrailVersion"] = value["guardrail_version"]
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailConfiguration:
-    out: GuardrailConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("guardrailId") is not None:
-        out["guardrail_id"] = data["guardrailId"]
-    else:
-        out["guardrail_id"] = ""
-    if data.get("guardrailVersion") is not None:
-        out["guardrail_version"] = data["guardrailVersion"]
-    else:
-        out["guardrail_version"] = ""
-    return out

@@ -43,22 +43,3 @@ def serialize_aws_json_1_1(value: CreateGroupRequest) -> dict:
     if "precedence" in value:
         out["Precedence"] = value["precedence"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateGroupRequest:
-    out: CreateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupName") is not None:
-        out["group_name"] = data["GroupName"]
-    else:
-        out["group_name"] = ""
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("Precedence") is not None:
-        out["precedence"] = data["Precedence"]
-    return out

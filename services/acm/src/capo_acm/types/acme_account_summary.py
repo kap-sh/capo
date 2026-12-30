@@ -30,37 +30,6 @@ class AcmeAccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmeAccountSummary) -> dict:
-    out: dict = {}
-    if "account_url" in value:
-        out["AccountUrl"] = value["account_url"]
-    if "public_key_thumbprint" in value:
-        out["PublicKeyThumbprint"] = value["public_key_thumbprint"]
-    if "status" in value:
-        import capo_acm.types.acme_account_status
-
-        out["Status"] = capo_acm.types.acme_account_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_acm.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "acme_external_account_binding_arn" in value:
-        out["AcmeExternalAccountBindingArn"] = value[
-            "acme_external_account_binding_arn"
-        ]
-    if "contacts" in value:
-        import capo_acm.types.contact_list
-
-        out["Contacts"] = capo_acm.types.contact_list.serialize_aws_json_1_1(
-            value["contacts"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcmeAccountSummary:
     out: AcmeAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("AccountUrl") is not None:

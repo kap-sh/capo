@@ -43,34 +43,3 @@ def serialize_aws_json_1_0(value: CreateVpcConnectorRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateVpcConnectorRequest:
-    out: CreateVpcConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VpcConnectorName") is not None:
-        out["vpc_connector_name"] = data["VpcConnectorName"]
-    else:
-        out["vpc_connector_name"] = ""
-    if data.get("Subnets") is not None:
-        import capo_apprunner.types.string_list
-
-        out["subnets"] = capo_apprunner.types.string_list.deserialize_aws_json_1_0(
-            data["Subnets"]
-        )
-    else:
-        out["subnets"] = []
-    if data.get("SecurityGroups") is not None:
-        import capo_apprunner.types.string_list
-
-        out["security_groups"] = (
-            capo_apprunner.types.string_list.deserialize_aws_json_1_0(
-                data["SecurityGroups"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_apprunner.types.tag_list
-
-        out["tags"] = capo_apprunner.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out

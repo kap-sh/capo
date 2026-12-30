@@ -45,52 +45,6 @@ class GetControlStatusOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetControlStatusOutput) -> dict:
-    out: dict = {}
-    out["controlId"] = value["control_id"]
-    if "control_group_id" in value:
-        out["controlGroupId"] = value["control_group_id"]
-    import capo_assurance.types.compliance_status
-
-    out["status"] = capo_assurance.types.compliance_status.serialize_cbor(
-        value["status"]
-    )
-    if "outcome_percentage" in value:
-        out["outcomePercentage"] = value["outcome_percentage"]
-    out["applicableRequirementCount"] = value["applicable_requirement_count"]
-    out["excludedRequirementCount"] = value["excluded_requirement_count"]
-    if "status_override" in value:
-        import capo_assurance.types.status_override
-
-        out["statusOverride"] = capo_assurance.types.status_override.serialize_cbor(
-            value["status_override"]
-        )
-    if "last_assessment_id" in value:
-        out["lastAssessmentId"] = value["last_assessment_id"]
-    if "last_assessed_at" in value:
-        import capo_assurance.types._prelude.timestamp
-
-        out["lastAssessedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-            value["last_assessed_at"]
-        )
-    if "last_assessment_status" in value:
-        import capo_assurance.types.assessment_status
-
-        out["lastAssessmentStatus"] = (
-            capo_assurance.types.assessment_status.serialize_cbor(
-                value["last_assessment_status"]
-            )
-        )
-    import capo_assurance.types.requirement_status_list
-
-    out["requirementStatuses"] = (
-        capo_assurance.types.requirement_status_list.serialize_cbor(
-            value["requirement_statuses"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetControlStatusOutput:
     out: GetControlStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("controlId") is not None:

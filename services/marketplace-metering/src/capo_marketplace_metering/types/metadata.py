@@ -16,13 +16,6 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Metadata) -> dict:
-    out: dict = {}
-    if "agreement_id" in value:
-        out["AgreementId"] = value["agreement_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("AgreementId") is not None:

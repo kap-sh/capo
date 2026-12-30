@@ -16,15 +16,6 @@ class LocalIpDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocalIpDetails) -> dict:
-    out: dict = {}
-    if "ip_address_v4" in value:
-        out["ipAddressV4"] = value["ip_address_v4"]
-    if "ip_address_v6" in value:
-        out["ipAddressV6"] = value["ip_address_v6"]
-    return out
-
-
 def deserialize_json(data: dict) -> LocalIpDetails:
     out: LocalIpDetails = {}  # type: ignore[typeddict-item]
     if data.get("ipAddressV4") is not None:

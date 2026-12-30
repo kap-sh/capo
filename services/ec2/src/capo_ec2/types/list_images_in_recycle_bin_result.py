@@ -21,20 +21,6 @@ class ListImagesInRecycleBinResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ListImagesInRecycleBinResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "images" in value:
-        import capo_ec2.types.image_recycle_bin_info_list
-
-        capo_ec2.types.image_recycle_bin_info_list.serialize_ec2_query(
-            value["images"], pairs, f"{key_prefix}ImageSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> ListImagesInRecycleBinResult:
     out: ListImagesInRecycleBinResult = {}  # type: ignore[typeddict-item]
     child_images = el.find("imageSet")

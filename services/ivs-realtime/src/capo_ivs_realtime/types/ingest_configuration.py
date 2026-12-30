@@ -53,46 +53,6 @@ class IngestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestConfiguration) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_ivs_realtime.types.ingest_protocol
-
-    out["ingestProtocol"] = capo_ivs_realtime.types.ingest_protocol.serialize_json(
-        value["ingest_protocol"]
-    )
-    out["streamKey"] = value["stream_key"]
-    out["stageArn"] = value["stage_arn"]
-    out["participantId"] = value["participant_id"]
-    out["state"] = value["state"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    out["redundantIngest"] = value.get("redundant_ingest", False)
-    if "redundant_ingest_credentials" in value:
-        import capo_ivs_realtime.types.redundant_ingest_credentials
-
-        out["redundantIngestCredentials"] = (
-            capo_ivs_realtime.types.redundant_ingest_credentials.serialize_json(
-                value["redundant_ingest_credentials"]
-            )
-        )
-    if "attributes" in value:
-        import capo_ivs_realtime.types.participant_attributes
-
-        out["attributes"] = (
-            capo_ivs_realtime.types.participant_attributes.serialize_json(
-                value["attributes"]
-            )
-        )
-    if "tags" in value:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> IngestConfiguration:
     out: IngestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

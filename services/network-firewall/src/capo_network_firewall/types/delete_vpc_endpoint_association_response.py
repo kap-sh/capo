@@ -21,27 +21,6 @@ class DeleteVpcEndpointAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteVpcEndpointAssociationResponse) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_association" in value:
-        import capo_network_firewall.types.vpc_endpoint_association
-
-        out["VpcEndpointAssociation"] = (
-            capo_network_firewall.types.vpc_endpoint_association.serialize_aws_json_1_0(
-                value["vpc_endpoint_association"]
-            )
-        )
-    if "vpc_endpoint_association_status" in value:
-        import capo_network_firewall.types.vpc_endpoint_association_status
-
-        out["VpcEndpointAssociationStatus"] = (
-            capo_network_firewall.types.vpc_endpoint_association_status.serialize_aws_json_1_0(
-                value["vpc_endpoint_association_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteVpcEndpointAssociationResponse:
     out: DeleteVpcEndpointAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociation") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteVpcEndpointAssociationResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteVpcEndpointAssociationResponse) -> dict:
-    out: dict = {}
-    if "vpc_endpoint_association" in value:
-        import capo_network_firewall.types.vpc_endpoint_association
-
-        out["VpcEndpointAssociation"] = (
-            capo_network_firewall.types.vpc_endpoint_association.serialize_cbor(
-                value["vpc_endpoint_association"]
-            )
-        )
-    if "vpc_endpoint_association_status" in value:
-        import capo_network_firewall.types.vpc_endpoint_association_status
-
-        out["VpcEndpointAssociationStatus"] = (
-            capo_network_firewall.types.vpc_endpoint_association_status.serialize_cbor(
-                value["vpc_endpoint_association_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteVpcEndpointAssociationResponse:
     out: DeleteVpcEndpointAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociation") is not None:

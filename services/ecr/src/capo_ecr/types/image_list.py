@@ -9,15 +9,6 @@ ImageList: TypeAlias = list["capo_ecr.types.image.Image"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageList) -> list:
-    import capo_ecr.types.image
-
-    out: list = []
-    for item in value:
-        out.append(capo_ecr.types.image.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ImageList:
     import capo_ecr.types.image
 

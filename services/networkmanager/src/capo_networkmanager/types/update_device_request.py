@@ -71,43 +71,6 @@ def serialize_json(value: UpdateDeviceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDeviceRequest:
-    out: UpdateDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    if data.get("AWSLocation") is not None:
-        import capo_networkmanager.types.aws_location
-
-        out["aws_location"] = capo_networkmanager.types.aws_location.deserialize_json(
-            data["AWSLocation"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    if data.get("Vendor") is not None:
-        out["vendor"] = data["Vendor"]
-    if data.get("Model") is not None:
-        out["model"] = data["Model"]
-    if data.get("SerialNumber") is not None:
-        out["serial_number"] = data["SerialNumber"]
-    if data.get("Location") is not None:
-        import capo_networkmanager.types.location
-
-        out["location"] = capo_networkmanager.types.location.deserialize_json(
-            data["Location"]
-        )
-    if data.get("SiteId") is not None:
-        out["site_id"] = data["SiteId"]
-    return out
-
-
 def redact_sensitive(value: UpdateDeviceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "location" in value:

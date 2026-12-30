@@ -26,23 +26,6 @@ class AddApplicationReferenceDataSourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddApplicationReferenceDataSourceResponse) -> dict:
-    out: dict = {}
-    if "application_arn" in value:
-        out["ApplicationARN"] = value["application_arn"]
-    if "application_version_id" in value:
-        out["ApplicationVersionId"] = value["application_version_id"]
-    if "reference_data_source_descriptions" in value:
-        import capo_kinesis_analytics_v2.types.reference_data_source_descriptions
-
-        out["ReferenceDataSourceDescriptions"] = (
-            capo_kinesis_analytics_v2.types.reference_data_source_descriptions.serialize_aws_json_1_1(
-                value["reference_data_source_descriptions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddApplicationReferenceDataSourceResponse:
     out: AddApplicationReferenceDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationARN") is not None:

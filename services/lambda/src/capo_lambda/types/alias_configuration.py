@@ -31,29 +31,6 @@ class AliasConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AliasConfiguration) -> dict:
-    out: dict = {}
-    if "alias_arn" in value:
-        out["AliasArn"] = value["alias_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "function_version" in value:
-        out["FunctionVersion"] = value["function_version"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "routing_config" in value:
-        import capo_lambda.types.alias_routing_configuration
-
-        out["RoutingConfig"] = (
-            capo_lambda.types.alias_routing_configuration.serialize_json(
-                value["routing_config"]
-            )
-        )
-    if "revision_id" in value:
-        out["RevisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AliasConfiguration:
     out: AliasConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AliasArn") is not None:

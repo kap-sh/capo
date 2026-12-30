@@ -16,19 +16,6 @@ class PutApplicationPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutApplicationPolicyResponse) -> dict:
-    out: dict = {}
-    if "statements" in value:
-        import capo_serverlessapplicationrepository.types.__list_of_application_policy_statement
-
-        out["statements"] = (
-            capo_serverlessapplicationrepository.types.__list_of_application_policy_statement.serialize_json(
-                value["statements"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutApplicationPolicyResponse:
     out: PutApplicationPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("statements") is not None:

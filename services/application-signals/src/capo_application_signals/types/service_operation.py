@@ -19,19 +19,6 @@ class ServiceOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceOperation) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    import capo_application_signals.types.metric_references
-
-    out["MetricReferences"] = (
-        capo_application_signals.types.metric_references.serialize_json(
-            value["metric_references"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceOperation:
     out: ServiceOperation = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

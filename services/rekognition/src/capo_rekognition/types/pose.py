@@ -18,41 +18,6 @@ class Pose(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Pose) -> dict:
-    out: dict = {}
-    if "roll" in value:
-        out["Roll"] = (
-            "NaN"
-            if value["roll"] != value["roll"]
-            else "Infinity"
-            if value["roll"] == float("inf")
-            else "-Infinity"
-            if value["roll"] == float("-inf")
-            else value["roll"]
-        )
-    if "yaw" in value:
-        out["Yaw"] = (
-            "NaN"
-            if value["yaw"] != value["yaw"]
-            else "Infinity"
-            if value["yaw"] == float("inf")
-            else "-Infinity"
-            if value["yaw"] == float("-inf")
-            else value["yaw"]
-        )
-    if "pitch" in value:
-        out["Pitch"] = (
-            "NaN"
-            if value["pitch"] != value["pitch"]
-            else "Infinity"
-            if value["pitch"] == float("inf")
-            else "-Infinity"
-            if value["pitch"] == float("-inf")
-            else value["pitch"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Pose:
     out: Pose = {}  # type: ignore[typeddict-item]
     if data.get("Roll") is not None:

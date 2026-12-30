@@ -17,20 +17,6 @@ class ListSolFunctionPackagesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSolFunctionPackagesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_tnb.types.list_sol_function_package_resources
-
-    out["functionPackages"] = (
-        capo_tnb.types.list_sol_function_package_resources.serialize_json(
-            value["function_packages"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSolFunctionPackagesOutput:
     out: ListSolFunctionPackagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

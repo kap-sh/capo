@@ -15,19 +15,6 @@ class CreateGovCloudAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGovCloudAccountResponse) -> dict:
-    out: dict = {}
-    if "create_account_status" in value:
-        import capo_organizations.types.create_account_status
-
-        out["CreateAccountStatus"] = (
-            capo_organizations.types.create_account_status.serialize_aws_json_1_1(
-                value["create_account_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateGovCloudAccountResponse:
     out: CreateGovCloudAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateAccountStatus") is not None:

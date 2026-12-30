@@ -19,21 +19,6 @@ class GetDomainStatisticsReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainStatisticsReportResponse) -> dict:
-    out: dict = {}
-    import capo_pinpoint_email.types.overall_volume
-
-    out["OverallVolume"] = capo_pinpoint_email.types.overall_volume.serialize_json(
-        value["overall_volume"]
-    )
-    import capo_pinpoint_email.types.daily_volumes
-
-    out["DailyVolumes"] = capo_pinpoint_email.types.daily_volumes.serialize_json(
-        value["daily_volumes"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDomainStatisticsReportResponse:
     out: GetDomainStatisticsReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("OverallVolume") is not None:

@@ -21,24 +21,6 @@ class DeleteLaunchTemplateVersionsResponseSuccessItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteLaunchTemplateVersionsResponseSuccessItem,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "launch_template_id" in value:
-        pairs.append(
-            (f"{key_prefix}LaunchTemplateId", str(value["launch_template_id"]))
-        )
-    if "launch_template_name" in value:
-        pairs.append(
-            (f"{key_prefix}LaunchTemplateName", str(value["launch_template_name"]))
-        )
-    if "version_number" in value:
-        pairs.append((f"{key_prefix}VersionNumber", str(value["version_number"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DeleteLaunchTemplateVersionsResponseSuccessItem:

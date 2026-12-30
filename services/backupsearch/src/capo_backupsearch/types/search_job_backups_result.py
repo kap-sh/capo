@@ -29,45 +29,6 @@ class SearchJobBackupsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchJobBackupsResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_backupsearch.types.search_job_state
-
-        out["Status"] = capo_backupsearch.types.search_job_state.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "resource_type" in value:
-        import capo_backupsearch.types.resource_type
-
-        out["ResourceType"] = capo_backupsearch.types.resource_type.serialize_json(
-            value["resource_type"]
-        )
-    if "backup_resource_arn" in value:
-        out["BackupResourceArn"] = value["backup_resource_arn"]
-    if "source_resource_arn" in value:
-        out["SourceResourceArn"] = value["source_resource_arn"]
-    if "index_creation_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["IndexCreationTime"] = (
-            capo_backupsearch.types._prelude.timestamp.serialize_json(
-                value["index_creation_time"]
-            )
-        )
-    if "backup_creation_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["BackupCreationTime"] = (
-            capo_backupsearch.types._prelude.timestamp.serialize_json(
-                value["backup_creation_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchJobBackupsResult:
     out: SearchJobBackupsResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

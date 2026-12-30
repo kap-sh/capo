@@ -25,29 +25,6 @@ class DescribeImageSigningStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImageSigningStatusResponse) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "image_id" in value:
-        import capo_ecr.types.image_identifier
-
-        out["imageId"] = capo_ecr.types.image_identifier.serialize_aws_json_1_1(
-            value["image_id"]
-        )
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "signing_statuses" in value:
-        import capo_ecr.types.image_signing_status_list
-
-        out["signingStatuses"] = (
-            capo_ecr.types.image_signing_status_list.serialize_aws_json_1_1(
-                value["signing_statuses"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeImageSigningStatusResponse:
     out: DescribeImageSigningStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

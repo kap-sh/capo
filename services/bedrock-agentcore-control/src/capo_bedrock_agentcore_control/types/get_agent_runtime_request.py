@@ -24,14 +24,3 @@ class GetAgentRuntimeRequest(TypedDict, closed=True):
 def serialize_json(value: GetAgentRuntimeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAgentRuntimeRequest:
-    out: GetAgentRuntimeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentRuntimeId") is not None:
-        out["agent_runtime_id"] = data["agentRuntimeId"]
-    else:
-        out["agent_runtime_id"] = ""
-    if data.get("agentRuntimeVersion") is not None:
-        out["agent_runtime_version"] = data["agentRuntimeVersion"]
-    return out

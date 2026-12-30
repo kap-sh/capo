@@ -50,28 +50,3 @@ def serialize_aws_json_1_1(value: ListAssessmentRunsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAssessmentRunsRequest:
-    out: ListAssessmentRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentTemplateArns") is not None:
-        import capo_inspector.types.list_parent_arn_list
-
-        out["assessment_template_arns"] = (
-            capo_inspector.types.list_parent_arn_list.deserialize_aws_json_1_1(
-                data["assessmentTemplateArns"]
-            )
-        )
-    if data.get("filter") is not None:
-        import capo_inspector.types.assessment_run_filter
-
-        out["filter"] = (
-            capo_inspector.types.assessment_run_filter.deserialize_aws_json_1_1(
-                data["filter"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

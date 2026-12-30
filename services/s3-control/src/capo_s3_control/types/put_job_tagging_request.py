@@ -27,20 +27,3 @@ def serialize_xml(value: PutJobTaggingRequest, parent: Element, tag: str) -> Non
     import capo_s3_control.types.s3_tag_set
 
     capo_s3_control.types.s3_tag_set.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> PutJobTaggingRequest:
-    out: PutJobTaggingRequest = {}  # type: ignore[typeddict-item]
-    child_job_id = el.find("JobId")
-    if child_job_id is not None:
-        out["job_id"] = str(child_job_id.text or "")
-    else:
-        out["job_id"] = ""
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_s3_control.types.s3_tag_set
-
-        out["tags"] = capo_s3_control.types.s3_tag_set.deserialize_xml(child_tags)
-    else:
-        out["tags"] = []
-    return out

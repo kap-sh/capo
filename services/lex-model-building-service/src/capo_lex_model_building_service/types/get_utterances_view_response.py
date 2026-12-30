@@ -19,21 +19,6 @@ class GetUtterancesViewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUtterancesViewResponse) -> dict:
-    out: dict = {}
-    if "bot_name" in value:
-        out["botName"] = value["bot_name"]
-    if "utterances" in value:
-        import capo_lex_model_building_service.types.lists_of_utterances
-
-        out["utterances"] = (
-            capo_lex_model_building_service.types.lists_of_utterances.serialize_json(
-                value["utterances"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetUtterancesViewResponse:
     out: GetUtterancesViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("botName") is not None:

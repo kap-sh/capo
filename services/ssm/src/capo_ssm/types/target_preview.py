@@ -17,14 +17,6 @@ class TargetPreview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetPreview) -> dict:
-    out: dict = {}
-    out["Count"] = value.get("count", 0)
-    if "target_type" in value:
-        out["TargetType"] = value["target_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TargetPreview:
     out: TargetPreview = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:

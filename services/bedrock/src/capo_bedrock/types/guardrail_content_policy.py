@@ -21,23 +21,6 @@ class GuardrailContentPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentPolicy) -> dict:
-    out: dict = {}
-    if "filters" in value:
-        import capo_bedrock.types.guardrail_content_filters
-
-        out["filters"] = capo_bedrock.types.guardrail_content_filters.serialize_json(
-            value["filters"]
-        )
-    if "tier" in value:
-        import capo_bedrock.types.guardrail_content_filters_tier
-
-        out["tier"] = capo_bedrock.types.guardrail_content_filters_tier.serialize_json(
-            value["tier"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailContentPolicy:
     out: GuardrailContentPolicy = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:

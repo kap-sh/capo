@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_voice_id.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_voice_id.types.client_token_string
     import capo_voice_id.types.domain_id
@@ -68,55 +66,6 @@ def serialize_aws_json_1_0(value: StartSpeakerEnrollmentJobRequest) -> dict:
             value["output_data_config"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartSpeakerEnrollmentJobRequest:
-    out: StartSpeakerEnrollmentJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("EnrollmentConfig") is not None:
-        import capo_voice_id.types.enrollment_config
-
-        out["enrollment_config"] = (
-            capo_voice_id.types.enrollment_config.deserialize_aws_json_1_0(
-                data["EnrollmentConfig"]
-            )
-        )
-    if data.get("InputDataConfig") is not None:
-        import capo_voice_id.types.input_data_config
-
-        out["input_data_config"] = (
-            capo_voice_id.types.input_data_config.deserialize_aws_json_1_0(
-                data["InputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartSpeakerEnrollmentJobRequest.input_data_config required"
-        )
-    if data.get("OutputDataConfig") is not None:
-        import capo_voice_id.types.output_data_config
-
-        out["output_data_config"] = (
-            capo_voice_id.types.output_data_config.deserialize_aws_json_1_0(
-                data["OutputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartSpeakerEnrollmentJobRequest.output_data_config required"
-        )
     return out
 
 

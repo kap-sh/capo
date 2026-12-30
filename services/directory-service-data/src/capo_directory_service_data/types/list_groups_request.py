@@ -34,21 +34,6 @@ def serialize_json(value: ListGroupsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListGroupsRequest:
-    out: ListGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("Realm") is not None:
-        out["realm"] = data["Realm"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 def redact_sensitive(value: ListGroupsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:

@@ -19,21 +19,6 @@ class DescribeInsightRulesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeInsightRulesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "insight_rules" in value:
-        import capo_cloudwatch.types.insight_rules
-
-        out["InsightRules"] = (
-            capo_cloudwatch.types.insight_rules.serialize_aws_json_1_0(
-                value["insight_rules"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeInsightRulesOutput:
     out: DescribeInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -50,20 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInsightRulesOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeInsightRulesOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "insight_rules" in value:
-        import capo_cloudwatch.types.insight_rules
-
-        capo_cloudwatch.types.insight_rules.serialize_query(
-            value["insight_rules"], pairs, f"{key_prefix}InsightRules"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeInsightRulesOutput:
     out: DescribeInsightRulesOutput = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
@@ -80,19 +51,6 @@ def deserialize_query(el: Element) -> DescribeInsightRulesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeInsightRulesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "insight_rules" in value:
-        import capo_cloudwatch.types.insight_rules
-
-        out["InsightRules"] = capo_cloudwatch.types.insight_rules.serialize_cbor(
-            value["insight_rules"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeInsightRulesOutput:
     out: DescribeInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

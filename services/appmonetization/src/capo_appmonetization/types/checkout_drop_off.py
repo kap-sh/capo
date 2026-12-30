@@ -71,16 +71,3 @@ def serialize_json(value: CheckoutDropOff) -> dict:
             else value["tiered"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CheckoutDropOff:
-    out: CheckoutDropOff = {}  # type: ignore[typeddict-item]
-    if data.get("freePlan") is not None:
-        out["free_plan"] = float(data["freePlan"])
-    if data.get("flat") is not None:
-        out["flat"] = float(data["flat"])
-    if data.get("perUse") is not None:
-        out["per_use"] = float(data["perUse"])
-    if data.get("tiered") is not None:
-        out["tiered"] = float(data["tiered"])
-    return out

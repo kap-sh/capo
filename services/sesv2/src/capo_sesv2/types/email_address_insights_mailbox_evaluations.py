@@ -36,59 +36,6 @@ class EmailAddressInsightsMailboxEvaluations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddressInsightsMailboxEvaluations) -> dict:
-    out: dict = {}
-    if "has_valid_syntax" in value:
-        import capo_sesv2.types.email_address_insights_verdict
-
-        out["HasValidSyntax"] = (
-            capo_sesv2.types.email_address_insights_verdict.serialize_json(
-                value["has_valid_syntax"]
-            )
-        )
-    if "has_valid_dns_records" in value:
-        import capo_sesv2.types.email_address_insights_verdict
-
-        out["HasValidDnsRecords"] = (
-            capo_sesv2.types.email_address_insights_verdict.serialize_json(
-                value["has_valid_dns_records"]
-            )
-        )
-    if "mailbox_exists" in value:
-        import capo_sesv2.types.email_address_insights_verdict
-
-        out["MailboxExists"] = (
-            capo_sesv2.types.email_address_insights_verdict.serialize_json(
-                value["mailbox_exists"]
-            )
-        )
-    if "is_role_address" in value:
-        import capo_sesv2.types.email_address_insights_verdict
-
-        out["IsRoleAddress"] = (
-            capo_sesv2.types.email_address_insights_verdict.serialize_json(
-                value["is_role_address"]
-            )
-        )
-    if "is_disposable" in value:
-        import capo_sesv2.types.email_address_insights_verdict
-
-        out["IsDisposable"] = (
-            capo_sesv2.types.email_address_insights_verdict.serialize_json(
-                value["is_disposable"]
-            )
-        )
-    if "is_random_input" in value:
-        import capo_sesv2.types.email_address_insights_verdict
-
-        out["IsRandomInput"] = (
-            capo_sesv2.types.email_address_insights_verdict.serialize_json(
-                value["is_random_input"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EmailAddressInsightsMailboxEvaluations:
     out: EmailAddressInsightsMailboxEvaluations = {}  # type: ignore[typeddict-item]
     if data.get("HasValidSyntax") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -47,45 +47,6 @@ class Distribution(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Distribution, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "ARN").text = str(value["arn"])
-    SubElement(el, "Status").text = str(value["status"])
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["last_modified_time"], el, "LastModifiedTime"
-    )
-    SubElement(el, "InProgressInvalidationBatches").text = str(
-        value["in_progress_invalidation_batches"]
-    )
-    SubElement(el, "DomainName").text = str(value["domain_name"])
-    if "active_trusted_signers" in value:
-        import capo_cloudfront.types.active_trusted_signers
-
-        capo_cloudfront.types.active_trusted_signers.serialize_xml(
-            value["active_trusted_signers"], el, "ActiveTrustedSigners"
-        )
-    if "active_trusted_key_groups" in value:
-        import capo_cloudfront.types.active_trusted_key_groups
-
-        capo_cloudfront.types.active_trusted_key_groups.serialize_xml(
-            value["active_trusted_key_groups"], el, "ActiveTrustedKeyGroups"
-        )
-    import capo_cloudfront.types.distribution_config
-
-    capo_cloudfront.types.distribution_config.serialize_xml(
-        value["distribution_config"], el, "DistributionConfig"
-    )
-    if "alias_icp_recordals" in value:
-        import capo_cloudfront.types.alias_icp_recordals
-
-        capo_cloudfront.types.alias_icp_recordals.serialize_xml(
-            value["alias_icp_recordals"], el, "AliasICPRecordals"
-        )
-
-
 def deserialize_xml(el: Element) -> Distribution:
     out: Distribution = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

@@ -17,20 +17,6 @@ class ListAccessGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAccessGroupsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_coda.types.access_group_summary_list
-
-    out["AccessGroups"] = (
-        capo_coda.types.access_group_summary_list.serialize_aws_json_1_0(
-            value["access_groups"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAccessGroupsOutput:
     out: ListAccessGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

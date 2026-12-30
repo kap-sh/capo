@@ -59,49 +59,6 @@ class DomainDescriptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainDescriptionType) -> dict:
-    out: dict = {}
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "aws_account_id" in value:
-        out["AWSAccountId"] = value["aws_account_id"]
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "s3_bucket" in value:
-        out["S3Bucket"] = value["s3_bucket"]
-    if "cloud_front_distribution" in value:
-        out["CloudFrontDistribution"] = value["cloud_front_distribution"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "status" in value:
-        import capo_cognito_identity_provider.types.domain_status_type
-
-        out["Status"] = (
-            capo_cognito_identity_provider.types.domain_status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "custom_domain_config" in value:
-        import capo_cognito_identity_provider.types.custom_domain_config_type
-
-        out["CustomDomainConfig"] = (
-            capo_cognito_identity_provider.types.custom_domain_config_type.serialize_aws_json_1_1(
-                value["custom_domain_config"]
-            )
-        )
-    if "managed_login_version" in value:
-        out["ManagedLoginVersion"] = value["managed_login_version"]
-    if "routing" in value:
-        import capo_cognito_identity_provider.types.routing_type
-
-        out["Routing"] = (
-            capo_cognito_identity_provider.types.routing_type.serialize_aws_json_1_1(
-                value["routing"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainDescriptionType:
     out: DomainDescriptionType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

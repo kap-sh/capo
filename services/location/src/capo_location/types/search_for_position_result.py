@@ -22,25 +22,6 @@ class SearchForPositionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchForPositionResult) -> dict:
-    out: dict = {}
-    import capo_location.types.place
-
-    out["Place"] = capo_location.types.place.serialize_json(value["place"])
-    out["Distance"] = (
-        "NaN"
-        if value["distance"] != value["distance"]
-        else "Infinity"
-        if value["distance"] == float("inf")
-        else "-Infinity"
-        if value["distance"] == float("-inf")
-        else value["distance"]
-    )
-    if "place_id" in value:
-        out["PlaceId"] = value["place_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchForPositionResult:
     out: SearchForPositionResult = {}  # type: ignore[typeddict-item]
     if data.get("Place") is not None:

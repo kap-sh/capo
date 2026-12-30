@@ -14,9 +14,5 @@ ExportTaskStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportTaskStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ExportTaskStatus:
     return cast(ExportTaskStatus, data)

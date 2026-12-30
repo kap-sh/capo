@@ -19,13 +19,6 @@ class SellerInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SellerInformation) -> dict:
-    out: dict = {}
-    out["sellerProfileId"] = value["seller_profile_id"]
-    out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> SellerInformation:
     out: SellerInformation = {}  # type: ignore[typeddict-item]
     if data.get("sellerProfileId") is not None:

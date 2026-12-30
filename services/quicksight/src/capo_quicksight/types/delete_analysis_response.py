@@ -28,23 +28,6 @@ class DeleteAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAnalysisResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "analysis_id" in value:
-        out["AnalysisId"] = value["analysis_id"]
-    if "deletion_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["DeletionTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["deletion_time"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAnalysisResponse:
     out: DeleteAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

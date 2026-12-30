@@ -17,21 +17,6 @@ class GetRegexPatternSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRegexPatternSetResponse) -> dict:
-    out: dict = {}
-    if "regex_pattern_set" in value:
-        import capo_wafv2.types.regex_pattern_set
-
-        out["RegexPatternSet"] = (
-            capo_wafv2.types.regex_pattern_set.serialize_aws_json_1_1(
-                value["regex_pattern_set"]
-            )
-        )
-    if "lock_token" in value:
-        out["LockToken"] = value["lock_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRegexPatternSetResponse:
     out: GetRegexPatternSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegexPatternSet") is not None:

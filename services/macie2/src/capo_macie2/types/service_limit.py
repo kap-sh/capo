@@ -20,19 +20,6 @@ class ServiceLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLimit) -> dict:
-    out: dict = {}
-    if "is_service_limited" in value:
-        out["isServiceLimited"] = value["is_service_limited"]
-    if "unit" in value:
-        import capo_macie2.types.unit
-
-        out["unit"] = capo_macie2.types.unit.serialize_json(value["unit"])
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceLimit:
     out: ServiceLimit = {}  # type: ignore[typeddict-item]
     if data.get("isServiceLimited") is not None:

@@ -16,14 +16,3 @@ def serialize_json(value: SortList) -> list:
     for item in value:
         out.append(capo_connectcases.types.sort.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SortList:
-    import capo_connectcases.types.sort
-
-    out: SortList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connectcases.types.sort.deserialize_json(item))
-    return out

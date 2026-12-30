@@ -40,35 +40,6 @@ class StreamInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamInfo) -> dict:
-    out: dict = {}
-    if "device_name" in value:
-        out["DeviceName"] = value["device_name"]
-    if "stream_name" in value:
-        out["StreamName"] = value["stream_name"]
-    if "stream_arn" in value:
-        out["StreamARN"] = value["stream_arn"]
-    if "media_type" in value:
-        out["MediaType"] = value["media_type"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "status" in value:
-        import capo_kinesis_video.types.status
-
-        out["Status"] = capo_kinesis_video.types.status.serialize_json(value["status"])
-    if "creation_time" in value:
-        import capo_kinesis_video.types.timestamp
-
-        out["CreationTime"] = capo_kinesis_video.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "data_retention_in_hours" in value:
-        out["DataRetentionInHours"] = value["data_retention_in_hours"]
-    return out
-
-
 def deserialize_json(data: dict) -> StreamInfo:
     out: StreamInfo = {}  # type: ignore[typeddict-item]
     if data.get("DeviceName") is not None:

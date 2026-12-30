@@ -13,9 +13,5 @@ IngestionIssueCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionIssueCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IngestionIssueCode:
     return cast(IngestionIssueCode, data)

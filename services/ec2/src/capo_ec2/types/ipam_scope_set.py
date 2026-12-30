@@ -11,17 +11,6 @@ IpamScopeSet: TypeAlias = list["capo_ec2.types.ipam_scope.IpamScope"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamScopeSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.ipam_scope
-
-        capo_ec2.types.ipam_scope.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> IpamScopeSet:
     import capo_ec2.types.ipam_scope
 

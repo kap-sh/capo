@@ -41,23 +41,6 @@ def serialize_aws_json_1_1(value: ListICD10CMInferenceJobsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListICD10CMInferenceJobsRequest:
-    out: ListICD10CMInferenceJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filter") is not None:
-        import capo_comprehendmedical.types.comprehend_medical_async_job_filter
-
-        out["filter"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_filter.deserialize_aws_json_1_1(
-                data["Filter"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListICD10CMInferenceJobsRequest) -> dict:
     out: dict = {}
@@ -73,21 +56,4 @@ def serialize_cbor(value: ListICD10CMInferenceJobsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListICD10CMInferenceJobsRequest:
-    out: ListICD10CMInferenceJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filter") is not None:
-        import capo_comprehendmedical.types.comprehend_medical_async_job_filter
-
-        out["filter"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_filter.deserialize_cbor(
-                data["Filter"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

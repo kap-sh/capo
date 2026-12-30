@@ -29,20 +29,3 @@ def serialize_json(value: UpdateGatewayCapabilityConfigurationRequest) -> dict:
     out["capabilityNamespace"] = value["capability_namespace"]
     out["capabilityConfiguration"] = value["capability_configuration"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGatewayCapabilityConfigurationRequest:
-    out: UpdateGatewayCapabilityConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("capabilityNamespace") is not None:
-        out["capability_namespace"] = data["capabilityNamespace"]
-    else:
-        out["capability_namespace"] = ""
-    if data.get("capabilityConfiguration") is not None:
-        out["capability_configuration"] = data["capabilityConfiguration"]
-    else:
-        out["capability_configuration"] = ""
-    return out

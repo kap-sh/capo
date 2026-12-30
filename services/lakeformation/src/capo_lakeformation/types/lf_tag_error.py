@@ -17,23 +17,6 @@ class LFTagError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LFTagError) -> dict:
-    out: dict = {}
-    if "lf_tag" in value:
-        import capo_lakeformation.types.lf_tag_pair
-
-        out["LFTag"] = capo_lakeformation.types.lf_tag_pair.serialize_json(
-            value["lf_tag"]
-        )
-    if "error" in value:
-        import capo_lakeformation.types.error_detail
-
-        out["Error"] = capo_lakeformation.types.error_detail.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LFTagError:
     out: LFTagError = {}  # type: ignore[typeddict-item]
     if data.get("LFTag") is not None:

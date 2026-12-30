@@ -26,27 +26,6 @@ class CreateRegistryRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRegistryRecordResponse) -> dict:
-    out: dict = {}
-    out["recordArn"] = value["record_arn"]
-    import capo_agent_registry_control.types.registry_record_status
-
-    out["status"] = (
-        capo_agent_registry_control.types.registry_record_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "authorization_data" in value:
-        import capo_agent_registry_control.types.authorization_data
-
-        out["authorizationData"] = (
-            capo_agent_registry_control.types.authorization_data.serialize_json(
-                value["authorization_data"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRegistryRecordResponse:
     out: CreateRegistryRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("recordArn") is not None:

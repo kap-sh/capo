@@ -33,27 +33,6 @@ class ArtifactRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArtifactRevision) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "revision_change_identifier" in value:
-        out["revisionChangeIdentifier"] = value["revision_change_identifier"]
-    if "revision_summary" in value:
-        out["revisionSummary"] = value["revision_summary"]
-    if "created" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["created"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "revision_url" in value:
-        out["revisionUrl"] = value["revision_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ArtifactRevision:
     out: ArtifactRevision = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -76,27 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactRevision:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArtifactRevision) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    if "revision_change_identifier" in value:
-        out["revisionChangeIdentifier"] = value["revision_change_identifier"]
-    if "revision_summary" in value:
-        out["revisionSummary"] = value["revision_summary"]
-    if "created" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["created"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["created"]
-        )
-    if "revision_url" in value:
-        out["revisionUrl"] = value["revision_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ArtifactRevision:
     out: ArtifactRevision = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

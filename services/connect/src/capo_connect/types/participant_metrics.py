@@ -41,37 +41,6 @@ class ParticipantMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantMetrics) -> dict:
-    out: dict = {}
-    if "participant_id" in value:
-        out["ParticipantId"] = value["participant_id"]
-    if "participant_type" in value:
-        import capo_connect.types.participant_type
-
-        out["ParticipantType"] = capo_connect.types.participant_type.serialize_json(
-            value["participant_type"]
-        )
-    if "conversation_abandon" in value:
-        out["ConversationAbandon"] = value["conversation_abandon"]
-    if "messages_sent" in value:
-        out["MessagesSent"] = value["messages_sent"]
-    if "num_responses" in value:
-        out["NumResponses"] = value["num_responses"]
-    if "message_length_in_chars" in value:
-        out["MessageLengthInChars"] = value["message_length_in_chars"]
-    if "total_response_time_in_millis" in value:
-        out["TotalResponseTimeInMillis"] = value["total_response_time_in_millis"]
-    if "max_response_time_in_millis" in value:
-        out["MaxResponseTimeInMillis"] = value["max_response_time_in_millis"]
-    if "last_message_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["LastMessageTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["last_message_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ParticipantMetrics:
     out: ParticipantMetrics = {}  # type: ignore[typeddict-item]
     if data.get("ParticipantId") is not None:

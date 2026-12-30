@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.dataset_identifier
 
@@ -25,13 +23,6 @@ def serialize_aws_json_1_0(value: GetDatasetInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetDatasetInput:
-    out: GetDatasetInput = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetIdentifier") is not None:
-        out["dataset_identifier"] = data["DatasetIdentifier"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: GetDatasetInput, pairs: list[tuple[str, str]], prefix: str
@@ -43,24 +34,9 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> GetDatasetInput:
-    out: GetDatasetInput = {}  # type: ignore[typeddict-item]
-    child_dataset_identifier = el.find("DatasetIdentifier")
-    if child_dataset_identifier is not None:
-        out["dataset_identifier"] = str(child_dataset_identifier.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetDatasetInput) -> dict:
     out: dict = {}
     if "dataset_identifier" in value:
         out["DatasetIdentifier"] = value["dataset_identifier"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetDatasetInput:
-    out: GetDatasetInput = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetIdentifier") is not None:
-        out["dataset_identifier"] = data["DatasetIdentifier"]
     return out

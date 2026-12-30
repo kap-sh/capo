@@ -27,19 +27,6 @@ class PackageImportJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageImportJobOutput) -> dict:
-    out: dict = {}
-    out["PackageId"] = value["package_id"]
-    out["PackageVersion"] = value["package_version"]
-    out["PatchVersion"] = value["patch_version"]
-    import capo_panorama.types.out_put_s3_location
-
-    out["OutputS3Location"] = capo_panorama.types.out_put_s3_location.serialize_json(
-        value["output_s3_location"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageImportJobOutput:
     out: PackageImportJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("PackageId") is not None:

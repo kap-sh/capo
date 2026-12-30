@@ -19,20 +19,6 @@ class ListDataTablesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataTablesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_connect.types.data_table_summary_list
-
-    out["DataTableSummaryList"] = (
-        capo_connect.types.data_table_summary_list.serialize_json(
-            value["data_table_summary_list"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDataTablesResponse:
     out: ListDataTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -22,15 +22,6 @@ class FederatedResourceAlreadyExistsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FederatedResourceAlreadyExistsException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "associated_glue_resource" in value:
-        out["AssociatedGlueResource"] = value["associated_glue_resource"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FederatedResourceAlreadyExistsException_:
     out: FederatedResourceAlreadyExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

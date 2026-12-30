@@ -35,27 +35,3 @@ def serialize_json(value: DatabaseS3DeliveryConfigRequest) -> dict:
     if "bucket_arn" in value:
         out["BucketArn"] = value["bucket_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DatabaseS3DeliveryConfigRequest:
-    out: DatabaseS3DeliveryConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_amplifygen3.types.database_s3_delivery_status
-
-        out["status"] = (
-            capo_amplifygen3.types.database_s3_delivery_status.deserialize_json(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_amplifygen3.types.database_s3_delivery_status.DatabaseS3DeliveryStatus",
-            "",
-        )
-    if data.get("SamplingRate") is not None:
-        out["sampling_rate"] = data["SamplingRate"]
-    if data.get("BucketArn") is not None:
-        out["bucket_arn"] = data["BucketArn"]
-    return out

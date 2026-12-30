@@ -37,32 +37,3 @@ def serialize_json(value: CreateUseCaseRequest) -> dict:
 
         out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateUseCaseRequest:
-    out: CreateUseCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("IntegrationAssociationId") is not None:
-        out["integration_association_id"] = data["IntegrationAssociationId"]
-    else:
-        out["integration_association_id"] = ""
-    if data.get("UseCaseType") is not None:
-        import capo_connect.types.use_case_type
-
-        out["use_case_type"] = capo_connect.types.use_case_type.deserialize_json(
-            data["UseCaseType"]
-        )
-    else:
-        import typing
-
-        out["use_case_type"] = typing.cast(
-            "capo_connect.types.use_case_type.UseCaseType", ""
-        )
-    if data.get("Tags") is not None:
-        import capo_connect.types.tag_map
-
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
-    return out

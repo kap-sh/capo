@@ -50,28 +50,3 @@ def serialize_aws_json_1_0(value: DescribeNotifyTemplatesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeNotifyTemplatesRequest:
-    out: DescribeNotifyTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateIds") is not None:
-        import capo_pinpoint_sms_voice_v2.types.notify_template_id_list
-
-        out["template_ids"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_template_id_list.deserialize_aws_json_1_0(
-                data["TemplateIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_pinpoint_sms_voice_v2.types.notify_template_filter_list
-
-        out["filters"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_template_filter_list.deserialize_aws_json_1_0(
-                data["Filters"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -11,7 +11,3 @@ resourceArnListMaxLimit100: TypeAlias = list["capo_connect.types.arn.ARN"]
 # --- restJson1 ser/de ---
 def serialize_json(value: resourceArnListMaxLimit100) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> resourceArnListMaxLimit100:
-    return [item for item in data if item is not None]

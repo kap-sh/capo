@@ -34,24 +34,3 @@ def serialize_json(value: DeleteDatasetExamplesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDatasetExamplesRequest:
-    out: DeleteDatasetExamplesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("exampleIds") is not None:
-        import capo_bedrock_agentcore_control.types.example_id_list
-
-        out["example_ids"] = (
-            capo_bedrock_agentcore_control.types.example_id_list.deserialize_json(
-                data["exampleIds"]
-            )
-        )
-    else:
-        out["example_ids"] = []
-    return out

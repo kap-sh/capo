@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetComponentInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetComponentInput:
-    out: GetComponentInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

@@ -19,23 +19,6 @@ class ScoringStrategyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoringStrategyConfig) -> dict:
-    out: dict = {}
-    if "default_value" in value:
-        import capo_eks.types.scoring_strategy
-
-        out["defaultValue"] = capo_eks.types.scoring_strategy.serialize_json(
-            value["default_value"]
-        )
-    if "constraints" in value:
-        import capo_eks.types.scoring_strategy_constraints
-
-        out["constraints"] = capo_eks.types.scoring_strategy_constraints.serialize_json(
-            value["constraints"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScoringStrategyConfig:
     out: ScoringStrategyConfig = {}  # type: ignore[typeddict-item]
     if data.get("defaultValue") is not None:

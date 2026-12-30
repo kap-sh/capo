@@ -9,9 +9,5 @@ FlowCompletionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowCompletionReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FlowCompletionReason:
     return cast(FlowCompletionReason, data)

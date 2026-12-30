@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_context.errors import DeserializationError, SerializationError
+from capo_context.errors import DeserializationError
 from capo_context.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,25 +21,6 @@ OntologyInductionInputConfigSummary: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyInductionInputConfigSummary) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"OntologyInductionInputConfigSummary: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "documents" in value:
-        import capo_context.types.ontology_induction_document_summaries
-
-        return {
-            "documents": capo_context.types.ontology_induction_document_summaries.serialize_cbor(
-                value["documents"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "OntologyInductionInputConfigSummary: no variant present"
-        )
-
-
 def deserialize_cbor(data: dict) -> OntologyInductionInputConfigSummary:
     if data.get("documents") is not None:
         import capo_context.types.ontology_induction_document_summaries

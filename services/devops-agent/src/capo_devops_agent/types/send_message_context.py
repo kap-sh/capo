@@ -37,22 +37,3 @@ def serialize_json(value: SendMessageContext) -> dict:
             value["approval_action"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SendMessageContext:
-    out: SendMessageContext = {}  # type: ignore[typeddict-item]
-    if data.get("currentPage") is not None:
-        out["current_page"] = data["currentPage"]
-    if data.get("lastMessage") is not None:
-        out["last_message"] = data["lastMessage"]
-    if data.get("userActionResponse") is not None:
-        out["user_action_response"] = data["userActionResponse"]
-    if data.get("approvalAction") is not None:
-        import capo_devops_agent.types.approval_action
-
-        out["approval_action"] = (
-            capo_devops_agent.types.approval_action.deserialize_json(
-                data["approvalAction"]
-            )
-        )
-    return out

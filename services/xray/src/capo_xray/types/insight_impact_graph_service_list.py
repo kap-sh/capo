@@ -11,15 +11,6 @@ InsightImpactGraphServiceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightImpactGraphServiceList) -> list:
-    import capo_xray.types.insight_impact_graph_service
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.insight_impact_graph_service.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> InsightImpactGraphServiceList:
     import capo_xray.types.insight_impact_graph_service
 

@@ -18,14 +18,3 @@ def serialize_json(value: AgentStatusTypes) -> list:
     for item in value:
         out.append(capo_connect.types.agent_status_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AgentStatusTypes:
-    import capo_connect.types.agent_status_type
-
-    out: AgentStatusTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.agent_status_type.deserialize_json(item))
-    return out

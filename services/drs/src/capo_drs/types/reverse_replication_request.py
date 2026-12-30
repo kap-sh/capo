@@ -18,12 +18,3 @@ def serialize_json(value: ReverseReplicationRequest) -> dict:
     out: dict = {}
     out["recoveryInstanceID"] = value["recovery_instance_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ReverseReplicationRequest:
-    out: ReverseReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryInstanceID") is not None:
-        out["recovery_instance_id"] = data["recoveryInstanceID"]
-    else:
-        out["recovery_instance_id"] = ""
-    return out

@@ -10,9 +10,5 @@ ExportFailureReason: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportFailureReason) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ExportFailureReason:
     return cast(ExportFailureReason, data)

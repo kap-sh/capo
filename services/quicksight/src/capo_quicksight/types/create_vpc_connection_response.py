@@ -35,33 +35,6 @@ class CreateVPCConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVPCConnectionResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "vpc_connection_id" in value:
-        out["VPCConnectionId"] = value["vpc_connection_id"]
-    if "creation_status" in value:
-        import capo_quicksight.types.vpc_connection_resource_status
-
-        out["CreationStatus"] = (
-            capo_quicksight.types.vpc_connection_resource_status.serialize_json(
-                value["creation_status"]
-            )
-        )
-    if "availability_status" in value:
-        import capo_quicksight.types.vpc_connection_availability_status
-
-        out["AvailabilityStatus"] = (
-            capo_quicksight.types.vpc_connection_availability_status.serialize_json(
-                value["availability_status"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateVPCConnectionResponse:
     out: CreateVPCConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

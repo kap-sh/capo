@@ -21,27 +21,6 @@ class OpenSearchReservedInstances(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpenSearchReservedInstances) -> dict:
-    out: dict = {}
-    if "configuration" in value:
-        import capo_cost_optimization_hub.types.open_search_reserved_instances_configuration
-
-        out["configuration"] = (
-            capo_cost_optimization_hub.types.open_search_reserved_instances_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    if "cost_calculation" in value:
-        import capo_cost_optimization_hub.types.reserved_instances_cost_calculation
-
-        out["costCalculation"] = (
-            capo_cost_optimization_hub.types.reserved_instances_cost_calculation.serialize_aws_json_1_0(
-                value["cost_calculation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpenSearchReservedInstances:
     out: OpenSearchReservedInstances = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:

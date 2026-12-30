@@ -19,21 +19,6 @@ class ListAuthenticationProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuthenticationProfilesResponse) -> dict:
-    out: dict = {}
-    if "authentication_profile_summary_list" in value:
-        import capo_connect.types.authentication_profile_summary_list
-
-        out["AuthenticationProfileSummaryList"] = (
-            capo_connect.types.authentication_profile_summary_list.serialize_json(
-                value["authentication_profile_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAuthenticationProfilesResponse:
     out: ListAuthenticationProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationProfileSummaryList") is not None:

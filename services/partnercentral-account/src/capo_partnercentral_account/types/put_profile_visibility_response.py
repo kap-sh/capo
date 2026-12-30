@@ -26,22 +26,6 @@ class PutProfileVisibilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutProfileVisibilityResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    import capo_partnercentral_account.types.profile_visibility
-
-    out["Visibility"] = (
-        capo_partnercentral_account.types.profile_visibility.serialize_aws_json_1_0(
-            value["visibility"]
-        )
-    )
-    out["ProfileId"] = value["profile_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutProfileVisibilityResponse:
     out: PutProfileVisibilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

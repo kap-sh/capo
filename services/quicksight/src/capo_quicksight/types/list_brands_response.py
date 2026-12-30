@@ -17,19 +17,6 @@ class ListBrandsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBrandsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "brands" in value:
-        import capo_quicksight.types.brand_summary_list
-
-        out["Brands"] = capo_quicksight.types.brand_summary_list.serialize_json(
-            value["brands"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListBrandsResponse:
     out: ListBrandsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

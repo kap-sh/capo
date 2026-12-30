@@ -22,27 +22,6 @@ class CanaryCodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryCodeOutput) -> dict:
-    out: dict = {}
-    if "source_location_arn" in value:
-        out["SourceLocationArn"] = value["source_location_arn"]
-    if "handler" in value:
-        out["Handler"] = value["handler"]
-    if "blueprint_types" in value:
-        import capo_synthetics.types.blueprint_types
-
-        out["BlueprintTypes"] = capo_synthetics.types.blueprint_types.serialize_json(
-            value["blueprint_types"]
-        )
-    if "dependencies" in value:
-        import capo_synthetics.types.dependencies
-
-        out["Dependencies"] = capo_synthetics.types.dependencies.serialize_json(
-            value["dependencies"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CanaryCodeOutput:
     out: CanaryCodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("SourceLocationArn") is not None:

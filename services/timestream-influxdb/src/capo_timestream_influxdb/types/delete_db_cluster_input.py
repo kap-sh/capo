@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: DeleteDbClusterInput) -> dict:
     if "retain_automated_backups" in value:
         out["retainAutomatedBackups"] = value["retain_automated_backups"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteDbClusterInput:
-    out: DeleteDbClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("dbClusterId") is not None:
-        out["db_cluster_id"] = data["dbClusterId"]
-    else:
-        out["db_cluster_id"] = ""
-    if data.get("retainAutomatedBackups") is not None:
-        out["retain_automated_backups"] = data["retainAutomatedBackups"]
-    return out

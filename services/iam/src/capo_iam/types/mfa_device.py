@@ -22,19 +22,6 @@ class MFADevice(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MFADevice, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}UserName", str(value["user_name"])))
-    pairs.append((f"{key_prefix}SerialNumber", str(value["serial_number"])))
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["enable_date"], pairs, f"{key_prefix}EnableDate"
-    )
-
-
 def deserialize_query(el: Element) -> MFADevice:
     out: MFADevice = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")

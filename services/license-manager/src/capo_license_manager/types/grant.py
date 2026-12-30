@@ -46,44 +46,6 @@ class Grant(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Grant) -> dict:
-    out: dict = {}
-    out["GrantArn"] = value["grant_arn"]
-    out["GrantName"] = value["grant_name"]
-    out["ParentArn"] = value["parent_arn"]
-    out["LicenseArn"] = value["license_arn"]
-    out["GranteePrincipalArn"] = value["grantee_principal_arn"]
-    out["HomeRegion"] = value["home_region"]
-    import capo_license_manager.types.grant_status
-
-    out["GrantStatus"] = capo_license_manager.types.grant_status.serialize_aws_json_1_1(
-        value["grant_status"]
-    )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    out["Version"] = value["version"]
-    import capo_license_manager.types.allowed_operation_list
-
-    out["GrantedOperations"] = (
-        capo_license_manager.types.allowed_operation_list.serialize_aws_json_1_1(
-            value["granted_operations"]
-        )
-    )
-    if "options" in value:
-        import capo_license_manager.types.options
-
-        out["Options"] = capo_license_manager.types.options.serialize_aws_json_1_1(
-            value["options"]
-        )
-    if "grant_type" in value:
-        import capo_license_manager.types.grant_type
-
-        out["GrantType"] = capo_license_manager.types.grant_type.serialize_aws_json_1_1(
-            value["grant_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Grant:
     out: Grant = {}  # type: ignore[typeddict-item]
     if data.get("GrantArn") is not None:

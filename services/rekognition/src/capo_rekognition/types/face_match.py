@@ -17,25 +17,6 @@ class FaceMatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FaceMatch) -> dict:
-    out: dict = {}
-    if "similarity" in value:
-        out["Similarity"] = (
-            "NaN"
-            if value["similarity"] != value["similarity"]
-            else "Infinity"
-            if value["similarity"] == float("inf")
-            else "-Infinity"
-            if value["similarity"] == float("-inf")
-            else value["similarity"]
-        )
-    if "face" in value:
-        import capo_rekognition.types.face
-
-        out["Face"] = capo_rekognition.types.face.serialize_aws_json_1_1(value["face"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FaceMatch:
     out: FaceMatch = {}  # type: ignore[typeddict-item]
     if data.get("Similarity") is not None:

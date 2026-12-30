@@ -9,15 +9,6 @@ AppList: TypeAlias = list["capo_appmonetization.types.app.App"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppList) -> list:
-    import capo_appmonetization.types.app
-
-    out: list = []
-    for item in value:
-        out.append(capo_appmonetization.types.app.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AppList:
     import capo_appmonetization.types.app
 

@@ -28,26 +28,6 @@ class DataSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceSummary) -> dict:
-    out: dict = {}
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["dataSourceId"] = value["data_source_id"]
-    out["name"] = value["name"]
-    import capo_bedrock_agent.types.data_source_status
-
-    out["status"] = capo_bedrock_agent.types.data_source_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceSummary:
     out: DataSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

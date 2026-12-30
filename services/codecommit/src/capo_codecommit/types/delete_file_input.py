@@ -52,32 +52,3 @@ def serialize_aws_json_1_1(value: DeleteFileInput) -> dict:
     if "email" in value:
         out["email"] = value["email"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFileInput:
-    out: DeleteFileInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    else:
-        out["branch_name"] = ""
-    if data.get("filePath") is not None:
-        out["file_path"] = data["filePath"]
-    else:
-        out["file_path"] = ""
-    if data.get("parentCommitId") is not None:
-        out["parent_commit_id"] = data["parentCommitId"]
-    else:
-        out["parent_commit_id"] = ""
-    if data.get("keepEmptyFolders") is not None:
-        out["keep_empty_folders"] = data["keepEmptyFolders"]
-    if data.get("commitMessage") is not None:
-        out["commit_message"] = data["commitMessage"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("email") is not None:
-        out["email"] = data["email"]
-    return out

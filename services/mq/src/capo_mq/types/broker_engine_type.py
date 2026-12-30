@@ -19,23 +19,6 @@ class BrokerEngineType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerEngineType) -> dict:
-    out: dict = {}
-    if "engine_type" in value:
-        import capo_mq.types.engine_type
-
-        out["engineType"] = capo_mq.types.engine_type.serialize_json(
-            value["engine_type"]
-        )
-    if "engine_versions" in value:
-        import capo_mq.types.__list_of_engine_version
-
-        out["engineVersions"] = capo_mq.types.__list_of_engine_version.serialize_json(
-            value["engine_versions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BrokerEngineType:
     out: BrokerEngineType = {}  # type: ignore[typeddict-item]
     if data.get("engineType") is not None:

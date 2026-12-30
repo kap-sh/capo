@@ -37,37 +37,6 @@ class ProviderTenantSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderTenantSummary) -> dict:
-    out: dict = {}
-    if "tenant_id" in value:
-        out["TenantId"] = value["tenant_id"]
-    if "tenant_arn" in value:
-        out["TenantArn"] = value["tenant_arn"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "tenant_status" in value:
-        import capo_securityhub.types.tenant_status
-
-        out["TenantStatus"] = capo_securityhub.types.tenant_status.serialize_json(
-            value["tenant_status"]
-        )
-    if "tenant_status_reason" in value:
-        out["TenantStatusReason"] = value["tenant_status_reason"]
-    if "created_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["CreatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProviderTenantSummary:
     out: ProviderTenantSummary = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:

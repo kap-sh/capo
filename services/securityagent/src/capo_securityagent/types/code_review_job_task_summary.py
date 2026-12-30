@@ -35,46 +35,6 @@ class CodeReviewJobTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeReviewJobTaskSummary) -> dict:
-    out: dict = {}
-    out["taskId"] = value["task_id"]
-    if "code_review_id" in value:
-        out["codeReviewId"] = value["code_review_id"]
-    if "code_review_job_id" in value:
-        out["codeReviewJobId"] = value["code_review_job_id"]
-    if "agent_space_id" in value:
-        out["agentSpaceId"] = value["agent_space_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "risk_type" in value:
-        import capo_securityagent.types.risk_type
-
-        out["riskType"] = capo_securityagent.types.risk_type.serialize_json(
-            value["risk_type"]
-        )
-    if "execution_status" in value:
-        import capo_securityagent.types.task_execution_status
-
-        out["executionStatus"] = (
-            capo_securityagent.types.task_execution_status.serialize_json(
-                value["execution_status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeReviewJobTaskSummary:
     out: CodeReviewJobTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

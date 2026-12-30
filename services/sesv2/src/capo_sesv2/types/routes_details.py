@@ -16,14 +16,3 @@ def serialize_json(value: RoutesDetails) -> list:
     for item in value:
         out.append(capo_sesv2.types.route_details.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RoutesDetails:
-    import capo_sesv2.types.route_details
-
-    out: RoutesDetails = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sesv2.types.route_details.deserialize_json(item))
-    return out

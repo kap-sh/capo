@@ -27,29 +27,6 @@ class McpServerDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpServerDescriptor) -> dict:
-    out: dict = {}
-    if "data" in value:
-        out["data"] = value["data"]
-    if "data_schema_version" in value:
-        out["dataSchemaVersion"] = value["data_schema_version"]
-    if "additional_data" in value:
-        import capo_agent_registry.types.mcp_server_additional_data
-
-        out["additionalData"] = (
-            capo_agent_registry.types.mcp_server_additional_data.serialize_json(
-                value["additional_data"]
-            )
-        )
-    if "source" in value:
-        import capo_agent_registry.types.descriptor_source
-
-        out["source"] = capo_agent_registry.types.descriptor_source.serialize_json(
-            value["source"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> McpServerDescriptor:
     out: McpServerDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:

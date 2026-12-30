@@ -22,23 +22,6 @@ class UpdateBudgetActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateBudgetActionResponse) -> dict:
-    out: dict = {}
-    out["AccountId"] = value["account_id"]
-    out["BudgetName"] = value["budget_name"]
-    import capo_budgets.types.action
-
-    out["OldAction"] = capo_budgets.types.action.serialize_aws_json_1_1(
-        value["old_action"]
-    )
-    import capo_budgets.types.action
-
-    out["NewAction"] = capo_budgets.types.action.serialize_aws_json_1_1(
-        value["new_action"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateBudgetActionResponse:
     out: UpdateBudgetActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

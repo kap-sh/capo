@@ -11,9 +11,5 @@ PrivateGraphEndpointStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateGraphEndpointStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PrivateGraphEndpointStatus:
     return cast(PrivateGraphEndpointStatus, data)

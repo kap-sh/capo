@@ -23,23 +23,6 @@ class ListedProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedProfile) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    if "as2_id" in value:
-        out["As2Id"] = value["as2_id"]
-    if "profile_type" in value:
-        import capo_transfer.types.profile_type
-
-        out["ProfileType"] = capo_transfer.types.profile_type.serialize_aws_json_1_1(
-            value["profile_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedProfile:
     out: ListedProfile = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -25,27 +25,6 @@ class ReplicationPeer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationPeer) -> dict:
-    out: dict = {}
-    if "peer_domain_arn" in value:
-        out["PeerDomainArn"] = value["peer_domain_arn"]
-    if "peer_role" in value:
-        import capo_opensearch.types.replication_role
-
-        out["PeerRole"] = capo_opensearch.types.replication_role.serialize_json(
-            value["peer_role"]
-        )
-    if "status" in value:
-        import capo_opensearch.types.replication_status
-
-        out["Status"] = capo_opensearch.types.replication_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationPeer:
     out: ReplicationPeer = {}  # type: ignore[typeddict-item]
     if data.get("PeerDomainArn") is not None:

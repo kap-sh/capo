@@ -27,27 +27,6 @@ class RotatePaymentConnectorCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RotatePaymentConnectorCredentialsResponse) -> dict:
-    out: dict = {}
-    out["paymentConnectorId"] = value["payment_connector_id"]
-    out["paymentManagerId"] = value["payment_manager_id"]
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.payment_connector_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.payment_connector_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RotatePaymentConnectorCredentialsResponse:
     out: RotatePaymentConnectorCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentConnectorId") is not None:

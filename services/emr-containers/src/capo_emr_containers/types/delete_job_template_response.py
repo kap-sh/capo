@@ -14,13 +14,6 @@ class DeleteJobTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteJobTemplateResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteJobTemplateResponse:
     out: DeleteJobTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

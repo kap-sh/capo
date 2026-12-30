@@ -10,9 +10,5 @@ JobResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobResourceType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> JobResourceType:
     return cast(JobResourceType, data)

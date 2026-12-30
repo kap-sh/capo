@@ -31,26 +31,6 @@ class ActivityScheduledEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivityScheduledEventDetails) -> dict:
-    out: dict = {}
-    out["resource"] = value["resource"]
-    if "input" in value:
-        out["input"] = value["input"]
-    if "input_details" in value:
-        import capo_sfn.types.history_event_execution_data_details
-
-        out["inputDetails"] = (
-            capo_sfn.types.history_event_execution_data_details.serialize_aws_json_1_0(
-                value["input_details"]
-            )
-        )
-    if "timeout_in_seconds" in value:
-        out["timeoutInSeconds"] = value["timeout_in_seconds"]
-    if "heartbeat_in_seconds" in value:
-        out["heartbeatInSeconds"] = value["heartbeat_in_seconds"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ActivityScheduledEventDetails:
     out: ActivityScheduledEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:

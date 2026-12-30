@@ -19,21 +19,6 @@ class ListPackageVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPackageVersionsResponse) -> dict:
-    out: dict = {}
-    if "package_version_summaries" in value:
-        import capo_iot.types.package_version_summary_list
-
-        out["packageVersionSummaries"] = (
-            capo_iot.types.package_version_summary_list.serialize_json(
-                value["package_version_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPackageVersionsResponse:
     out: ListPackageVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageVersionSummaries") is not None:

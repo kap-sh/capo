@@ -14,19 +14,6 @@ class EventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventDetails) -> dict:
-    out: dict = {}
-    if "event_metadata" in value:
-        import capo_sagemaker.types.event_metadata
-
-        out["EventMetadata"] = (
-            capo_sagemaker.types.event_metadata.serialize_aws_json_1_1(
-                value["event_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventDetails:
     out: EventDetails = {}  # type: ignore[typeddict-item]
     if data.get("EventMetadata") is not None:

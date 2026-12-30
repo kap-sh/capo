@@ -39,44 +39,6 @@ class GetAgentOrganizationalReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentOrganizationalReportResponse) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    out["ownerAccountId"] = value["owner_account_id"]
-    out["organizationId"] = value["organization_id"]
-    if "label" in value:
-        out["label"] = value["label"]
-    import capo_wellarchitected.types.organizational_report_state
-
-    out["state"] = (
-        capo_wellarchitected.types.organizational_report_state.serialize_json(
-            value["state"]
-        )
-    )
-    import capo_wellarchitected._protocol.serialize
-
-    out["createdAt"] = capo_wellarchitected._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "filters" in value:
-        import capo_wellarchitected.types.organizational_report_filters
-
-        out["filters"] = (
-            capo_wellarchitected.types.organizational_report_filters.serialize_json(
-                value["filters"]
-            )
-        )
-    if "coverage_summary" in value:
-        import capo_wellarchitected.types.coverage_summary
-
-        out["coverageSummary"] = (
-            capo_wellarchitected.types.coverage_summary.serialize_json(
-                value["coverage_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAgentOrganizationalReportResponse:
     out: GetAgentOrganizationalReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

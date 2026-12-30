@@ -24,17 +24,6 @@ class ResourceDataSyncNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncNotFoundException_) -> dict:
-    out: dict = {}
-    if "sync_name" in value:
-        out["SyncName"] = value["sync_name"]
-    if "sync_type" in value:
-        out["SyncType"] = value["sync_type"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncNotFoundException_:
     out: ResourceDataSyncNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("SyncName") is not None:

@@ -37,20 +37,3 @@ def serialize_aws_json_1_0(value: ListPolicyStoreAliasesInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListPolicyStoreAliasesInput:
-    out: ListPolicyStoreAliasesInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_verifiedpermissions.types.policy_store_alias_filter
-
-        out["filter"] = (
-            capo_verifiedpermissions.types.policy_store_alias_filter.deserialize_aws_json_1_0(
-                data["filter"]
-            )
-        )
-    return out

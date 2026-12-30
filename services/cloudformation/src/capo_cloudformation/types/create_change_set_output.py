@@ -19,16 +19,6 @@ class CreateChangeSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateChangeSetOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "id" in value:
-        pairs.append((f"{key_prefix}Id", str(value["id"])))
-    if "stack_id" in value:
-        pairs.append((f"{key_prefix}StackId", str(value["stack_id"])))
-
-
 def deserialize_query(el: Element) -> CreateChangeSetOutput:
     out: CreateChangeSetOutput = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

@@ -33,23 +33,6 @@ def serialize_json(value: DescribeCommentsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DescribeCommentsRequest:
-    out: DescribeCommentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentId") is not None:
-        out["document_id"] = data["DocumentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("VersionId") is not None:
-        out["version_id"] = data["VersionId"]
-    else:
-        out["version_id"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out
-
-
 def redact_sensitive(value: DescribeCommentsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

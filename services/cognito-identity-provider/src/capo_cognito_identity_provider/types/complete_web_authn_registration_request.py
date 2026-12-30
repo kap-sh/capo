@@ -24,19 +24,6 @@ def serialize_aws_json_1_1(value: CompleteWebAuthnRegistrationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CompleteWebAuthnRegistrationRequest:
-    out: CompleteWebAuthnRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("Credential") is not None:
-        out["credential"] = data["Credential"]
-    else:
-        out["credential"] = None
-    return out
-
-
 def redact_sensitive(value: CompleteWebAuthnRegistrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

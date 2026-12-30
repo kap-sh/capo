@@ -35,57 +35,6 @@ class RecommendationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationMetrics) -> dict:
-    out: dict = {}
-    if "cost_per_hour" in value:
-        out["CostPerHour"] = (
-            "NaN"
-            if value["cost_per_hour"] != value["cost_per_hour"]
-            else "Infinity"
-            if value["cost_per_hour"] == float("inf")
-            else "-Infinity"
-            if value["cost_per_hour"] == float("-inf")
-            else value["cost_per_hour"]
-        )
-    if "cost_per_inference" in value:
-        out["CostPerInference"] = (
-            "NaN"
-            if value["cost_per_inference"] != value["cost_per_inference"]
-            else "Infinity"
-            if value["cost_per_inference"] == float("inf")
-            else "-Infinity"
-            if value["cost_per_inference"] == float("-inf")
-            else value["cost_per_inference"]
-        )
-    if "max_invocations" in value:
-        out["MaxInvocations"] = value["max_invocations"]
-    if "model_latency" in value:
-        out["ModelLatency"] = value["model_latency"]
-    if "cpu_utilization" in value:
-        out["CpuUtilization"] = (
-            "NaN"
-            if value["cpu_utilization"] != value["cpu_utilization"]
-            else "Infinity"
-            if value["cpu_utilization"] == float("inf")
-            else "-Infinity"
-            if value["cpu_utilization"] == float("-inf")
-            else value["cpu_utilization"]
-        )
-    if "memory_utilization" in value:
-        out["MemoryUtilization"] = (
-            "NaN"
-            if value["memory_utilization"] != value["memory_utilization"]
-            else "Infinity"
-            if value["memory_utilization"] == float("inf")
-            else "-Infinity"
-            if value["memory_utilization"] == float("-inf")
-            else value["memory_utilization"]
-        )
-    if "model_setup_time" in value:
-        out["ModelSetupTime"] = value["model_setup_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecommendationMetrics:
     out: RecommendationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("CostPerHour") is not None:

@@ -30,14 +30,3 @@ def serialize_aws_json_1_1(
     if "image_release_version" in value:
         out["ImageReleaseVersion"] = value["image_release_version"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> UpdateClusterSoftwareInstanceGroupSpecification:
-    out: UpdateClusterSoftwareInstanceGroupSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceGroupName") is not None:
-        out["instance_group_name"] = data["InstanceGroupName"]
-    if data.get("ImageReleaseVersion") is not None:
-        out["image_release_version"] = data["ImageReleaseVersion"]
-    return out

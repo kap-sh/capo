@@ -16,14 +16,6 @@ class CallbackSucceededDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallbackSucceededDetails) -> dict:
-    out: dict = {}
-    import capo_lambda.types.event_result
-
-    out["Result"] = capo_lambda.types.event_result.serialize_json(value["result"])
-    return out
-
-
 def deserialize_json(data: dict) -> CallbackSucceededDetails:
     out: CallbackSucceededDetails = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:

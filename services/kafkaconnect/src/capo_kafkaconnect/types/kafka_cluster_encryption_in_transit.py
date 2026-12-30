@@ -18,12 +18,3 @@ def serialize_json(value: KafkaClusterEncryptionInTransit) -> dict:
     out: dict = {}
     out["encryptionType"] = value["encryption_type"]
     return out
-
-
-def deserialize_json(data: dict) -> KafkaClusterEncryptionInTransit:
-    out: KafkaClusterEncryptionInTransit = {}  # type: ignore[typeddict-item]
-    if data.get("encryptionType") is not None:
-        out["encryption_type"] = data["encryptionType"]
-    else:
-        out["encryption_type"] = ""
-    return out

@@ -22,26 +22,6 @@ class CodeReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeReviewSummary) -> dict:
-    out: dict = {}
-    out["codeReviewId"] = value["code_review_id"]
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["title"] = value["title"]
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeReviewSummary:
     out: CodeReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewId") is not None:

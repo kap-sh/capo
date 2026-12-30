@@ -19,20 +19,6 @@ class CertificateDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CertificateDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ca_identifier" in value:
-        pairs.append((f"{key_prefix}CAIdentifier", str(value["ca_identifier"])))
-    if "valid_till" in value:
-        import capo_docdb.types.t_stamp
-
-        capo_docdb.types.t_stamp.serialize_query(
-            value["valid_till"], pairs, f"{key_prefix}ValidTill"
-        )
-
-
 def deserialize_query(el: Element) -> CertificateDetails:
     out: CertificateDetails = {}  # type: ignore[typeddict-item]
     child_ca_identifier = el.find("CAIdentifier")

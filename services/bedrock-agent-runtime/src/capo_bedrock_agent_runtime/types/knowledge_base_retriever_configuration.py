@@ -35,23 +35,6 @@ def serialize_json(value: KnowledgeBaseRetrieverConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseRetrieverConfiguration:
-    out: KnowledgeBaseRetrieverConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("retrievalOverrides") is not None:
-        import capo_bedrock_agent_runtime.types.retrieval_overrides
-
-        out["retrieval_overrides"] = (
-            capo_bedrock_agent_runtime.types.retrieval_overrides.deserialize_json(
-                data["retrievalOverrides"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: KnowledgeBaseRetrieverConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieval_overrides" in value:

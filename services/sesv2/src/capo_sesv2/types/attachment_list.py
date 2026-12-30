@@ -16,14 +16,3 @@ def serialize_json(value: AttachmentList) -> list:
     for item in value:
         out.append(capo_sesv2.types.attachment.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AttachmentList:
-    import capo_sesv2.types.attachment
-
-    out: AttachmentList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sesv2.types.attachment.deserialize_json(item))
-    return out

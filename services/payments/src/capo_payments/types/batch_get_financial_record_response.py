@@ -17,25 +17,6 @@ class BatchGetFinancialRecordResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetFinancialRecordResponse) -> dict:
-    out: dict = {}
-    import capo_payments.types.financial_record_list
-
-    out["financialRecords"] = (
-        capo_payments.types.financial_record_list.serialize_aws_json_1_0(
-            value["financial_records"]
-        )
-    )
-    import capo_payments.types.financial_record_error_list
-
-    out["errors"] = (
-        capo_payments.types.financial_record_error_list.serialize_aws_json_1_0(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchGetFinancialRecordResponse:
     out: BatchGetFinancialRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("financialRecords") is not None:

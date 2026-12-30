@@ -14,19 +14,6 @@ class GetInstanceAccessOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInstanceAccessOutput) -> dict:
-    out: dict = {}
-    if "instance_access" in value:
-        import capo_gamelift.types.instance_access
-
-        out["InstanceAccess"] = (
-            capo_gamelift.types.instance_access.serialize_aws_json_1_1(
-                value["instance_access"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessOutput:
     out: GetInstanceAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceAccess") is not None:
@@ -41,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetInstanceAccessOutput) -> dict:
-    out: dict = {}
-    if "instance_access" in value:
-        import capo_gamelift.types.instance_access
-
-        out["InstanceAccess"] = capo_gamelift.types.instance_access.serialize_cbor(
-            value["instance_access"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetInstanceAccessOutput:
     out: GetInstanceAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceAccess") is not None:

@@ -41,42 +41,6 @@ def serialize_aws_json_1_0(value: UpdatePlanExecutionStepRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdatePlanExecutionStepRequest:
-    out: UpdatePlanExecutionStepRequest = {}  # type: ignore[typeddict-item]
-    if data.get("planArn") is not None:
-        out["plan_arn"] = data["planArn"]
-    else:
-        out["plan_arn"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    else:
-        out["comment"] = ""
-    if data.get("stepName") is not None:
-        out["step_name"] = data["stepName"]
-    else:
-        out["step_name"] = ""
-    if data.get("actionToTake") is not None:
-        import capo_arc_region_switch.types.update_plan_execution_step_action
-
-        out["action_to_take"] = (
-            capo_arc_region_switch.types.update_plan_execution_step_action.deserialize_aws_json_1_0(
-                data["actionToTake"]
-            )
-        )
-    else:
-        import typing
-
-        out["action_to_take"] = typing.cast(
-            "capo_arc_region_switch.types.update_plan_execution_step_action.UpdatePlanExecutionStepAction",
-            "",
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdatePlanExecutionStepRequest) -> dict:
     out: dict = {}
@@ -91,40 +55,4 @@ def serialize_cbor(value: UpdatePlanExecutionStepRequest) -> dict:
             value["action_to_take"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdatePlanExecutionStepRequest:
-    out: UpdatePlanExecutionStepRequest = {}  # type: ignore[typeddict-item]
-    if data.get("planArn") is not None:
-        out["plan_arn"] = data["planArn"]
-    else:
-        out["plan_arn"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    else:
-        out["comment"] = ""
-    if data.get("stepName") is not None:
-        out["step_name"] = data["stepName"]
-    else:
-        out["step_name"] = ""
-    if data.get("actionToTake") is not None:
-        import capo_arc_region_switch.types.update_plan_execution_step_action
-
-        out["action_to_take"] = (
-            capo_arc_region_switch.types.update_plan_execution_step_action.deserialize_cbor(
-                data["actionToTake"]
-            )
-        )
-    else:
-        import typing
-
-        out["action_to_take"] = typing.cast(
-            "capo_arc_region_switch.types.update_plan_execution_step_action.UpdatePlanExecutionStepAction",
-            "",
-        )
     return out

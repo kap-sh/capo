@@ -25,24 +25,3 @@ def serialize_json(value: StartAuthorizationFlowRequest) -> dict:
     )
     out["RedirectUrl"] = value["redirect_url"]
     return out
-
-
-def deserialize_json(data: dict) -> StartAuthorizationFlowRequest:
-    out: StartAuthorizationFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Provider") is not None:
-        import capo_amplifygen3.types.git_provider
-
-        out["provider"] = capo_amplifygen3.types.git_provider.deserialize_json(
-            data["Provider"]
-        )
-    else:
-        import typing
-
-        out["provider"] = typing.cast(
-            "capo_amplifygen3.types.git_provider.GitProvider", ""
-        )
-    if data.get("RedirectUrl") is not None:
-        out["redirect_url"] = data["RedirectUrl"]
-    else:
-        out["redirect_url"] = ""
-    return out

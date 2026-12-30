@@ -14,12 +14,6 @@ class AddNotificationChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddNotificationChannelResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AddNotificationChannelResponse:
     out: AddNotificationChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

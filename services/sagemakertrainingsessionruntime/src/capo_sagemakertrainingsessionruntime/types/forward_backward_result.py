@@ -28,37 +28,6 @@ class ForwardBackwardResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForwardBackwardResult) -> dict:
-    out: dict = {}
-    if "loss_fn_output_type" in value:
-        out["lossFnOutputType"] = value["loss_fn_output_type"]
-    if "loss_fn_outputs" in value:
-        import capo_sagemakertrainingsessionruntime.types.tensor_data_map_list
-
-        out["lossFnOutputs"] = (
-            capo_sagemakertrainingsessionruntime.types.tensor_data_map_list.serialize_json(
-                value["loss_fn_outputs"]
-            )
-        )
-    if "metrics" in value:
-        import capo_sagemakertrainingsessionruntime.types.metrics_map
-
-        out["metrics"] = (
-            capo_sagemakertrainingsessionruntime.types.metrics_map.serialize_json(
-                value["metrics"]
-            )
-        )
-    if "token_usage" in value:
-        import capo_sagemakertrainingsessionruntime.types.training_token_usage
-
-        out["tokenUsage"] = (
-            capo_sagemakertrainingsessionruntime.types.training_token_usage.serialize_json(
-                value["token_usage"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ForwardBackwardResult:
     out: ForwardBackwardResult = {}  # type: ignore[typeddict-item]
     if data.get("lossFnOutputType") is not None:

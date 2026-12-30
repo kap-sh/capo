@@ -50,28 +50,3 @@ def serialize_json(value: CreateConnectorV2Request) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateConnectorV2Request:
-    out: CreateConnectorV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Provider") is not None:
-        import capo_securityhub.types.provider_configuration
-
-        out["provider"] = (
-            capo_securityhub.types.provider_configuration.deserialize_json(
-                data["Provider"]
-            )
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("Tags") is not None:
-        import capo_securityhub.types.tag_map
-
-        out["tags"] = capo_securityhub.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

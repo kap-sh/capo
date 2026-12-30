@@ -17,18 +17,6 @@ class ListSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsResponse) -> dict:
-    out: dict = {}
-    import capo_emr_serverless.types.sessions
-
-    out["sessions"] = capo_emr_serverless.types.sessions.serialize_json(
-        value["sessions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSessionsResponse:
     out: ListSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessions") is not None:

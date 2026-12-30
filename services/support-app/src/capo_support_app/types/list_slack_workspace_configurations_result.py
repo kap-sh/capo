@@ -19,21 +19,6 @@ class ListSlackWorkspaceConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSlackWorkspaceConfigurationsResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "slack_workspace_configurations" in value:
-        import capo_support_app.types.slack_workspace_configuration_list
-
-        out["slackWorkspaceConfigurations"] = (
-            capo_support_app.types.slack_workspace_configuration_list.serialize_json(
-                value["slack_workspace_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSlackWorkspaceConfigurationsResult:
     out: ListSlackWorkspaceConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -16,13 +16,6 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkInterface) -> dict:
-    out: dict = {}
-    if "network_interface_id" in value:
-        out["networkInterfaceId"] = value["network_interface_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("networkInterfaceId") is not None:

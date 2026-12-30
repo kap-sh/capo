@@ -47,26 +47,3 @@ def serialize_json(value: StartCalculationExecutionRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartCalculationExecutionRequest:
-    out: StartCalculationExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("CalculationConfiguration") is not None:
-        import capo_athena.types.calculation_configuration
-
-        out["calculation_configuration"] = (
-            capo_athena.types.calculation_configuration.deserialize_json(
-                data["CalculationConfiguration"]
-            )
-        )
-    if data.get("CodeBlock") is not None:
-        out["code_block"] = data["CodeBlock"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

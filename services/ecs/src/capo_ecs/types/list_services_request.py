@@ -63,36 +63,3 @@ def serialize_aws_json_1_1(value: ListServicesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListServicesRequest:
-    out: ListServicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("launchType") is not None:
-        import capo_ecs.types.launch_type
-
-        out["launch_type"] = capo_ecs.types.launch_type.deserialize_aws_json_1_1(
-            data["launchType"]
-        )
-    if data.get("schedulingStrategy") is not None:
-        import capo_ecs.types.scheduling_strategy
-
-        out["scheduling_strategy"] = (
-            capo_ecs.types.scheduling_strategy.deserialize_aws_json_1_1(
-                data["schedulingStrategy"]
-            )
-        )
-    if data.get("resourceManagementType") is not None:
-        import capo_ecs.types.resource_management_type
-
-        out["resource_management_type"] = (
-            capo_ecs.types.resource_management_type.deserialize_aws_json_1_1(
-                data["resourceManagementType"]
-            )
-        )
-    return out

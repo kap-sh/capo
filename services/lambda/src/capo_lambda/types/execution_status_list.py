@@ -18,14 +18,3 @@ def serialize_json(value: ExecutionStatusList) -> list:
     for item in value:
         out.append(capo_lambda.types.execution_status.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ExecutionStatusList:
-    import capo_lambda.types.execution_status
-
-    out: ExecutionStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lambda.types.execution_status.deserialize_json(item))
-    return out

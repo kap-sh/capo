@@ -23,22 +23,6 @@ class StartBackupJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBackupJobOutput) -> dict:
-    out: dict = {}
-    if "backup_job_id" in value:
-        out["BackupJobId"] = value["backup_job_id"]
-    if "recovery_point_arn" in value:
-        out["RecoveryPointArn"] = value["recovery_point_arn"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    out["IsParent"] = value.get("is_parent", False)
-    return out
-
-
 def deserialize_json(data: dict) -> StartBackupJobOutput:
     out: StartBackupJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupJobId") is not None:

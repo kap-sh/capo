@@ -25,35 +25,6 @@ class TranscriptResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranscriptResponse) -> dict:
-    out: dict = {}
-    if "metadata" in value:
-        import capo_transcribe.types.transcribe_audio_metadata
-
-        out["Metadata"] = (
-            capo_transcribe.types.transcribe_audio_metadata.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    if "results" in value:
-        import capo_transcribe.types.transcribe_audio_results
-
-        out["Results"] = (
-            capo_transcribe.types.transcribe_audio_results.serialize_aws_json_1_1(
-                value["results"]
-            )
-        )
-    if "redacted_results" in value:
-        import capo_transcribe.types.transcribe_audio_results
-
-        out["RedactedResults"] = (
-            capo_transcribe.types.transcribe_audio_results.serialize_aws_json_1_1(
-                value["redacted_results"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TranscriptResponse:
     out: TranscriptResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
@@ -84,33 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranscriptResponse) -> dict:
-    out: dict = {}
-    if "metadata" in value:
-        import capo_transcribe.types.transcribe_audio_metadata
-
-        out["Metadata"] = (
-            capo_transcribe.types.transcribe_audio_metadata.serialize_cbor(
-                value["metadata"]
-            )
-        )
-    if "results" in value:
-        import capo_transcribe.types.transcribe_audio_results
-
-        out["Results"] = capo_transcribe.types.transcribe_audio_results.serialize_cbor(
-            value["results"]
-        )
-    if "redacted_results" in value:
-        import capo_transcribe.types.transcribe_audio_results
-
-        out["RedactedResults"] = (
-            capo_transcribe.types.transcribe_audio_results.serialize_cbor(
-                value["redacted_results"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TranscriptResponse:
     out: TranscriptResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:

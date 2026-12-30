@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_appfabric.errors import DeserializationError, SerializationError
+from capo_appfabric.errors import SerializationError
 from capo_appfabric.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,32 +51,6 @@ def serialize_json(value: Credential) -> dict:
         }
     else:
         raise SerializationError("Credential: no variant present")
-
-
-def deserialize_json(data: dict) -> Credential:
-    if data.get("oauth2Credential") is not None:
-        import capo_appfabric.types.oauth2_credential
-
-        return {
-            "oauth2Credential": capo_appfabric.types.oauth2_credential.deserialize_json(
-                data["oauth2Credential"]
-            )
-        }
-    elif data.get("apiKeyCredential") is not None:
-        import capo_appfabric.types.api_key_credential
-
-        return {
-            "apiKeyCredential": capo_appfabric.types.api_key_credential.deserialize_json(
-                data["apiKeyCredential"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("Credential: no recognized variant key")
 
 
 def redact_sensitive(value: Credential) -> dict[str, Any]:

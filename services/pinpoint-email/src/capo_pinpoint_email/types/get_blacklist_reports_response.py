@@ -14,16 +14,6 @@ class GetBlacklistReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBlacklistReportsResponse) -> dict:
-    out: dict = {}
-    import capo_pinpoint_email.types.blacklist_report
-
-    out["BlacklistReport"] = capo_pinpoint_email.types.blacklist_report.serialize_json(
-        value["blacklist_report"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetBlacklistReportsResponse:
     out: GetBlacklistReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("BlacklistReport") is not None:

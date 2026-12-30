@@ -18,12 +18,3 @@ def serialize_cbor(value: DescribeSubscriberRequest) -> dict:
     out: dict = {}
     out["SubscriberArn"] = value["subscriber_arn"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DescribeSubscriberRequest:
-    out: DescribeSubscriberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriberArn") is not None:
-        out["subscriber_arn"] = data["SubscriberArn"]
-    else:
-        out["subscriber_arn"] = ""
-    return out

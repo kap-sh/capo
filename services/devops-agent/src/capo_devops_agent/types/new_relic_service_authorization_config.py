@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_devops_agent.errors import DeserializationError, SerializationError
+from capo_devops_agent.errors import SerializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -37,26 +37,6 @@ def serialize_json(value: NewRelicServiceAuthorizationConfig) -> dict:
     else:
         raise SerializationError(
             "NewRelicServiceAuthorizationConfig: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> NewRelicServiceAuthorizationConfig:
-    if data.get("apiKey") is not None:
-        import capo_devops_agent.types.new_relic_api_key_config
-
-        return {
-            "apiKey": capo_devops_agent.types.new_relic_api_key_config.deserialize_json(
-                data["apiKey"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "NewRelicServiceAuthorizationConfig: no recognized variant key"
         )
 
 

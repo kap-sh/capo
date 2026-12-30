@@ -26,25 +26,6 @@ class StartIntegrationAuthorizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartIntegrationAuthorizationOutput) -> dict:
-    out: dict = {}
-    out["state"] = value["state"]
-    out["codeChallenge"] = value["code_challenge"]
-    import capo_continuum.types.o_auth_code_challenge_method
-
-    out["codeChallengeMethod"] = (
-        capo_continuum.types.o_auth_code_challenge_method.serialize_json(
-            value["code_challenge_method"]
-        )
-    )
-    import capo_continuum._protocol.serialize
-
-    out["expiresAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["expires_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartIntegrationAuthorizationOutput:
     out: StartIntegrationAuthorizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

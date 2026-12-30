@@ -52,30 +52,3 @@ def serialize_json(value: GetResourcesStatisticsV2Request) -> dict:
     if "max_statistic_results" in value:
         out["MaxStatisticResults"] = value["max_statistic_results"]
     return out
-
-
-def deserialize_json(data: dict) -> GetResourcesStatisticsV2Request:
-    out: GetResourcesStatisticsV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("GroupByRules") is not None:
-        import capo_securityhub.types.resource_group_by_rules
-
-        out["group_by_rules"] = (
-            capo_securityhub.types.resource_group_by_rules.deserialize_json(
-                data["GroupByRules"]
-            )
-        )
-    if data.get("Scopes") is not None:
-        import capo_securityhub.types.resource_scopes
-
-        out["scopes"] = capo_securityhub.types.resource_scopes.deserialize_json(
-            data["Scopes"]
-        )
-    if data.get("SortOrder") is not None:
-        import capo_securityhub.types.sort_order
-
-        out["sort_order"] = capo_securityhub.types.sort_order.deserialize_json(
-            data["SortOrder"]
-        )
-    if data.get("MaxStatisticResults") is not None:
-        out["max_statistic_results"] = data["MaxStatisticResults"]
-    return out

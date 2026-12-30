@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_resiliencehubv2.errors import DeserializationError, SerializationError
+from capo_resiliencehubv2.errors import DeserializationError
 from capo_resiliencehubv2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -74,87 +74,6 @@ SystemEventMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemEventMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SystemEventMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "systemCreated" in value:
-        import capo_resiliencehubv2.types.system_created_metadata
-
-        return {
-            "systemCreated": capo_resiliencehubv2.types.system_created_metadata.serialize_json(
-                value["systemCreated"]
-            )
-        }
-    elif "systemDeleted" in value:
-        import capo_resiliencehubv2.types.system_deleted_metadata
-
-        return {
-            "systemDeleted": capo_resiliencehubv2.types.system_deleted_metadata.serialize_json(
-                value["systemDeleted"]
-            )
-        }
-    elif "systemUserJourneyCreated" in value:
-        import capo_resiliencehubv2.types.system_user_journey_created_metadata
-
-        return {
-            "systemUserJourneyCreated": capo_resiliencehubv2.types.system_user_journey_created_metadata.serialize_json(
-                value["systemUserJourneyCreated"]
-            )
-        }
-    elif "systemUserJourneyUpdated" in value:
-        import capo_resiliencehubv2.types.system_user_journey_updated_metadata
-
-        return {
-            "systemUserJourneyUpdated": capo_resiliencehubv2.types.system_user_journey_updated_metadata.serialize_json(
-                value["systemUserJourneyUpdated"]
-            )
-        }
-    elif "systemUserJourneyDeleted" in value:
-        import capo_resiliencehubv2.types.system_user_journey_deleted_metadata
-
-        return {
-            "systemUserJourneyDeleted": capo_resiliencehubv2.types.system_user_journey_deleted_metadata.serialize_json(
-                value["systemUserJourneyDeleted"]
-            )
-        }
-    elif "systemServiceAssociated" in value:
-        import capo_resiliencehubv2.types.system_service_associated_metadata
-
-        return {
-            "systemServiceAssociated": capo_resiliencehubv2.types.system_service_associated_metadata.serialize_json(
-                value["systemServiceAssociated"]
-            )
-        }
-    elif "systemServiceDisassociated" in value:
-        import capo_resiliencehubv2.types.system_service_disassociated_metadata
-
-        return {
-            "systemServiceDisassociated": capo_resiliencehubv2.types.system_service_disassociated_metadata.serialize_json(
-                value["systemServiceDisassociated"]
-            )
-        }
-    elif "systemPolicyAssociated" in value:
-        import capo_resiliencehubv2.types.system_policy_associated_metadata
-
-        return {
-            "systemPolicyAssociated": capo_resiliencehubv2.types.system_policy_associated_metadata.serialize_json(
-                value["systemPolicyAssociated"]
-            )
-        }
-    elif "systemPolicyDisassociated" in value:
-        import capo_resiliencehubv2.types.system_policy_disassociated_metadata
-
-        return {
-            "systemPolicyDisassociated": capo_resiliencehubv2.types.system_policy_disassociated_metadata.serialize_json(
-                value["systemPolicyDisassociated"]
-            )
-        }
-    else:
-        raise SerializationError("SystemEventMetadata: no variant present")
-
-
 def deserialize_json(data: dict) -> SystemEventMetadata:
     if data.get("systemCreated") is not None:
         import capo_resiliencehubv2.types.system_created_metadata

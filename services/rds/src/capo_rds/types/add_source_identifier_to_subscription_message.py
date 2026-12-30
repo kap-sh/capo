@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
 
@@ -28,14 +26,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}SubscriptionName", str(value["subscription_name"])))
     if "source_identifier" in value:
         pairs.append((f"{key_prefix}SourceIdentifier", str(value["source_identifier"])))
-
-
-def deserialize_query(el: Element) -> AddSourceIdentifierToSubscriptionMessage:
-    out: AddSourceIdentifierToSubscriptionMessage = {}  # type: ignore[typeddict-item]
-    child_subscription_name = el.find("SubscriptionName")
-    if child_subscription_name is not None:
-        out["subscription_name"] = str(child_subscription_name.text or "")
-    child_source_identifier = el.find("SourceIdentifier")
-    if child_source_identifier is not None:
-        out["source_identifier"] = str(child_source_identifier.text or "")
-    return out

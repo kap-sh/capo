@@ -23,19 +23,6 @@ class AssociateAnalyticsDataSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateAnalyticsDataSetResponse) -> dict:
-    out: dict = {}
-    if "data_set_id" in value:
-        out["DataSetId"] = value["data_set_id"]
-    if "target_account_id" in value:
-        out["TargetAccountId"] = value["target_account_id"]
-    if "resource_share_id" in value:
-        out["ResourceShareId"] = value["resource_share_id"]
-    if "resource_share_arn" in value:
-        out["ResourceShareArn"] = value["resource_share_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateAnalyticsDataSetResponse:
     out: AssociateAnalyticsDataSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSetId") is not None:

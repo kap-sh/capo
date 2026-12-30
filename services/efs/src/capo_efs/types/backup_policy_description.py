@@ -14,17 +14,6 @@ class BackupPolicyDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupPolicyDescription) -> dict:
-    out: dict = {}
-    if "backup_policy" in value:
-        import capo_efs.types.backup_policy
-
-        out["BackupPolicy"] = capo_efs.types.backup_policy.serialize_json(
-            value["backup_policy"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BackupPolicyDescription:
     out: BackupPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("BackupPolicy") is not None:

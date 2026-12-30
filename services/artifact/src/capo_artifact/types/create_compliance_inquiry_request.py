@@ -53,35 +53,6 @@ def serialize_json(value: CreateComplianceInquiryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateComplianceInquiryRequest:
-    out: CreateComplianceInquiryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("inquiryContent") is not None:
-        import capo_artifact.types.inquiry_content
-
-        out["inquiry_content"] = capo_artifact.types.inquiry_content.deserialize_json(
-            data["inquiryContent"]
-        )
-    else:
-        out["inquiry_content"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("supportMode") is not None:
-        import capo_artifact.types.inquiry_support_mode
-
-        out["support_mode"] = capo_artifact.types.inquiry_support_mode.deserialize_json(
-            data["supportMode"]
-        )
-    if data.get("tags") is not None:
-        import capo_artifact.types.tags_map
-
-        out["tags"] = capo_artifact.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateComplianceInquiryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

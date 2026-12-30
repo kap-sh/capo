@@ -40,47 +40,6 @@ class AnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRule) -> dict:
-    out: dict = {}
-    out["collaborationId"] = value["collaboration_id"]
-    import capo_cleanrooms.types.analysis_rule_type
-
-    out["type"] = capo_cleanrooms.types.analysis_rule_type.serialize_json(value["type"])
-    out["name"] = value["name"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    import capo_cleanrooms.types.analysis_rule_policy
-
-    out["policy"] = capo_cleanrooms.types.analysis_rule_policy.serialize_json(
-        value["policy"]
-    )
-    if "collaboration_policy" in value:
-        import capo_cleanrooms.types.configured_table_association_analysis_rule_policy
-
-        out["collaborationPolicy"] = (
-            capo_cleanrooms.types.configured_table_association_analysis_rule_policy.serialize_json(
-                value["collaboration_policy"]
-            )
-        )
-    if "consolidated_policy" in value:
-        import capo_cleanrooms.types.consolidated_policy
-
-        out["consolidatedPolicy"] = (
-            capo_cleanrooms.types.consolidated_policy.serialize_json(
-                value["consolidated_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnalysisRule:
     out: AnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("collaborationId") is not None:

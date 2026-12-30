@@ -14,16 +14,6 @@ class ColumnClassificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnClassificationDetails) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml.types.column_mapping_list
-
-    out["columnMapping"] = capo_cleanroomsml.types.column_mapping_list.serialize_json(
-        value["column_mapping"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ColumnClassificationDetails:
     out: ColumnClassificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("columnMapping") is not None:

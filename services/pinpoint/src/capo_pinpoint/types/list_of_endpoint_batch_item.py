@@ -18,14 +18,3 @@ def serialize_json(value: ListOfEndpointBatchItem) -> list:
     for item in value:
         out.append(capo_pinpoint.types.endpoint_batch_item.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ListOfEndpointBatchItem:
-    import capo_pinpoint.types.endpoint_batch_item
-
-    out: ListOfEndpointBatchItem = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_pinpoint.types.endpoint_batch_item.deserialize_json(item))
-    return out

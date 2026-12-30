@@ -19,23 +19,6 @@ class GetAggregateComplianceDetailsByConfigRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetAggregateComplianceDetailsByConfigRuleResponse,
-) -> dict:
-    out: dict = {}
-    if "aggregate_evaluation_results" in value:
-        import capo_config_service.types.aggregate_evaluation_result_list
-
-        out["AggregateEvaluationResults"] = (
-            capo_config_service.types.aggregate_evaluation_result_list.serialize_aws_json_1_1(
-                value["aggregate_evaluation_results"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetAggregateComplianceDetailsByConfigRuleResponse:

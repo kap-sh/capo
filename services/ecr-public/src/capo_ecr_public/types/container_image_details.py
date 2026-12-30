@@ -35,35 +35,6 @@ class ContainerImageDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerImageDetails) -> dict:
-    out: dict = {}
-    if "architecture" in value:
-        out["architecture"] = value["architecture"]
-    if "author" in value:
-        out["author"] = value["author"]
-    if "image_hash" in value:
-        out["imageHash"] = value["image_hash"]
-    if "image_tags" in value:
-        import capo_ecr_public.types.image_tags_list
-
-        out["imageTags"] = capo_ecr_public.types.image_tags_list.serialize_aws_json_1_1(
-            value["image_tags"]
-        )
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "pushed_at" in value:
-        import capo_ecr_public.types.date
-
-        out["pushedAt"] = capo_ecr_public.types.date.serialize_aws_json_1_1(
-            value["pushed_at"]
-        )
-    if "registry" in value:
-        out["registry"] = value["registry"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerImageDetails:
     out: ContainerImageDetails = {}  # type: ignore[typeddict-item]
     if data.get("architecture") is not None:

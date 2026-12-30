@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: EvictFilesFailingUploadInput) -> dict:
     if "force_remove" in value:
         out["ForceRemove"] = value["force_remove"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EvictFilesFailingUploadInput:
-    out: EvictFilesFailingUploadInput = {}  # type: ignore[typeddict-item]
-    if data.get("FileShareARN") is not None:
-        out["file_share_arn"] = data["FileShareARN"]
-    else:
-        out["file_share_arn"] = ""
-    if data.get("ForceRemove") is not None:
-        out["force_remove"] = data["ForceRemove"]
-    return out

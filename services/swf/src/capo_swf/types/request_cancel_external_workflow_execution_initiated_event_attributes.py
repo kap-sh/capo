@@ -25,21 +25,6 @@ class RequestCancelExternalWorkflowExecutionInitiatedEventAttributes(
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: RequestCancelExternalWorkflowExecutionInitiatedEventAttributes,
-) -> dict:
-    out: dict = {}
-    out["workflowId"] = value["workflow_id"]
-    if "run_id" in value:
-        out["runId"] = value["run_id"]
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    if "control" in value:
-        out["control"] = value["control"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> RequestCancelExternalWorkflowExecutionInitiatedEventAttributes:

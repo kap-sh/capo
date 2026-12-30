@@ -8,11 +8,6 @@ class ApproveTimeOffResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApproveTimeOffResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> ApproveTimeOffResponse:
     out: ApproveTimeOffResponse = {}  # type: ignore[typeddict-item]
     return out

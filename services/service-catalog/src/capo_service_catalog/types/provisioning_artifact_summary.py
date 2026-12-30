@@ -34,33 +34,6 @@ class ProvisioningArtifactSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningArtifactSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_time" in value:
-        import capo_service_catalog.types.provisioning_artifact_created_time
-
-        out["CreatedTime"] = (
-            capo_service_catalog.types.provisioning_artifact_created_time.serialize_aws_json_1_1(
-                value["created_time"]
-            )
-        )
-    if "provisioning_artifact_metadata" in value:
-        import capo_service_catalog.types.provisioning_artifact_info
-
-        out["ProvisioningArtifactMetadata"] = (
-            capo_service_catalog.types.provisioning_artifact_info.serialize_aws_json_1_1(
-                value["provisioning_artifact_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactSummary:
     out: ProvisioningArtifactSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -89,33 +62,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningArtifactSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_time" in value:
-        import capo_service_catalog.types.provisioning_artifact_created_time
-
-        out["CreatedTime"] = (
-            capo_service_catalog.types.provisioning_artifact_created_time.serialize_cbor(
-                value["created_time"]
-            )
-        )
-    if "provisioning_artifact_metadata" in value:
-        import capo_service_catalog.types.provisioning_artifact_info
-
-        out["ProvisioningArtifactMetadata"] = (
-            capo_service_catalog.types.provisioning_artifact_info.serialize_cbor(
-                value["provisioning_artifact_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProvisioningArtifactSummary:
     out: ProvisioningArtifactSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

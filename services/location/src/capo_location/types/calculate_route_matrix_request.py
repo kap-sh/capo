@@ -87,63 +87,6 @@ def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CalculateRouteMatrixRequest:
-    out: CalculateRouteMatrixRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalculatorName") is not None:
-        out["calculator_name"] = data["CalculatorName"]
-    else:
-        out["calculator_name"] = ""
-    if data.get("DeparturePositions") is not None:
-        import capo_location.types.position_list
-
-        out["departure_positions"] = capo_location.types.position_list.deserialize_json(
-            data["DeparturePositions"]
-        )
-    else:
-        out["departure_positions"] = []
-    if data.get("DestinationPositions") is not None:
-        import capo_location.types.position_list
-
-        out["destination_positions"] = (
-            capo_location.types.position_list.deserialize_json(
-                data["DestinationPositions"]
-            )
-        )
-    else:
-        out["destination_positions"] = []
-    if data.get("TravelMode") is not None:
-        out["travel_mode"] = data["TravelMode"]
-    if data.get("DepartureTime") is not None:
-        import capo_location.types.timestamp
-
-        out["departure_time"] = capo_location.types.timestamp.deserialize_json(
-            data["DepartureTime"]
-        )
-    if data.get("DepartNow") is not None:
-        out["depart_now"] = data["DepartNow"]
-    if data.get("DistanceUnit") is not None:
-        out["distance_unit"] = data["DistanceUnit"]
-    if data.get("CarModeOptions") is not None:
-        import capo_location.types.calculate_route_car_mode_options
-
-        out["car_mode_options"] = (
-            capo_location.types.calculate_route_car_mode_options.deserialize_json(
-                data["CarModeOptions"]
-            )
-        )
-    if data.get("TruckModeOptions") is not None:
-        import capo_location.types.calculate_route_truck_mode_options
-
-        out["truck_mode_options"] = (
-            capo_location.types.calculate_route_truck_mode_options.deserialize_json(
-                data["TruckModeOptions"]
-            )
-        )
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "departure_positions" in value:

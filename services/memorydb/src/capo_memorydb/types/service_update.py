@@ -33,47 +33,6 @@ class ServiceUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceUpdate) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["ClusterName"] = value["cluster_name"]
-    if "service_update_name" in value:
-        out["ServiceUpdateName"] = value["service_update_name"]
-    if "release_date" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["ReleaseDate"] = capo_memorydb.types.t_stamp.serialize_aws_json_1_1(
-            value["release_date"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_memorydb.types.service_update_status
-
-        out["Status"] = (
-            capo_memorydb.types.service_update_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "type" in value:
-        import capo_memorydb.types.service_update_type
-
-        out["Type"] = capo_memorydb.types.service_update_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "engine" in value:
-        out["Engine"] = value["engine"]
-    if "nodes_updated" in value:
-        out["NodesUpdated"] = value["nodes_updated"]
-    if "auto_update_start_date" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["AutoUpdateStartDate"] = capo_memorydb.types.t_stamp.serialize_aws_json_1_1(
-            value["auto_update_start_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceUpdate:
     out: ServiceUpdate = {}  # type: ignore[typeddict-item]
     if data.get("ClusterName") is not None:
@@ -118,45 +77,6 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceUpdate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceUpdate) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["ClusterName"] = value["cluster_name"]
-    if "service_update_name" in value:
-        out["ServiceUpdateName"] = value["service_update_name"]
-    if "release_date" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["ReleaseDate"] = capo_memorydb.types.t_stamp.serialize_cbor(
-            value["release_date"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_memorydb.types.service_update_status
-
-        out["Status"] = capo_memorydb.types.service_update_status.serialize_cbor(
-            value["status"]
-        )
-    if "type" in value:
-        import capo_memorydb.types.service_update_type
-
-        out["Type"] = capo_memorydb.types.service_update_type.serialize_cbor(
-            value["type"]
-        )
-    if "engine" in value:
-        out["Engine"] = value["engine"]
-    if "nodes_updated" in value:
-        out["NodesUpdated"] = value["nodes_updated"]
-    if "auto_update_start_date" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["AutoUpdateStartDate"] = capo_memorydb.types.t_stamp.serialize_cbor(
-            value["auto_update_start_date"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceUpdate:
     out: ServiceUpdate = {}  # type: ignore[typeddict-item]
     if data.get("ClusterName") is not None:

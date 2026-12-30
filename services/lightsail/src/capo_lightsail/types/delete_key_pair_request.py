@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DeleteKeyPairRequest) -> dict:
     if "expected_fingerprint" in value:
         out["expectedFingerprint"] = value["expected_fingerprint"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteKeyPairRequest:
-    out: DeleteKeyPairRequest = {}  # type: ignore[typeddict-item]
-    if data.get("keyPairName") is not None:
-        out["key_pair_name"] = data["keyPairName"]
-    else:
-        out["key_pair_name"] = ""
-    if data.get("expectedFingerprint") is not None:
-        out["expected_fingerprint"] = data["expectedFingerprint"]
-    return out

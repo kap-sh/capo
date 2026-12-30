@@ -11,17 +11,6 @@ ProfileEntrySummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileEntrySummaries) -> list:
-    import capo_cloudextensions.types.profile_entry_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudextensions.types.profile_entry_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProfileEntrySummaries:
     import capo_cloudextensions.types.profile_entry_summary
 

@@ -17,19 +17,6 @@ class DescribeUsersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUsersResult) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_appstream.types.user_list
-
-        out["Users"] = capo_appstream.types.user_list.serialize_aws_json_1_1(
-            value["users"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeUsersResult:
     out: DescribeUsersResult = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUsersResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeUsersResult) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_appstream.types.user_list
-
-        out["Users"] = capo_appstream.types.user_list.serialize_cbor(value["users"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeUsersResult:
     out: DescribeUsersResult = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:

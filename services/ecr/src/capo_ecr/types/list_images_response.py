@@ -17,19 +17,6 @@ class ListImagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImagesResponse) -> dict:
-    out: dict = {}
-    if "image_ids" in value:
-        import capo_ecr.types.image_identifier_list
-
-        out["imageIds"] = capo_ecr.types.image_identifier_list.serialize_aws_json_1_1(
-            value["image_ids"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListImagesResponse:
     out: ListImagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageIds") is not None:

@@ -22,15 +22,6 @@ class InvalidClientMetadataException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidClientMetadataException_) -> dict:
-    out: dict = {}
-    if "error" in value:
-        out["error"] = value["error"]
-    if "error_description" in value:
-        out["error_description"] = value["error_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidClientMetadataException_:
     out: InvalidClientMetadataException_ = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

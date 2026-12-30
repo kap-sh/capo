@@ -17,15 +17,6 @@ class CreateDataViewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataViewResponse) -> dict:
-    out: dict = {}
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    if "data_view_id" in value:
-        out["dataViewId"] = value["data_view_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDataViewResponse:
     out: CreateDataViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:

@@ -19,15 +19,6 @@ class AccountSharingInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountSharingInfo) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "shared_document_version" in value:
-        out["SharedDocumentVersion"] = value["shared_document_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountSharingInfo:
     out: AccountSharingInfo = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

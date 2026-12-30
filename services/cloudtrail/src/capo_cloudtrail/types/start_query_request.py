@@ -49,24 +49,3 @@ def serialize_aws_json_1_1(value: StartQueryRequest) -> dict:
     if "event_data_store_owner_account_id" in value:
         out["EventDataStoreOwnerAccountId"] = value["event_data_store_owner_account_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartQueryRequest:
-    out: StartQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryStatement") is not None:
-        out["query_statement"] = data["QueryStatement"]
-    if data.get("DeliveryS3Uri") is not None:
-        out["delivery_s3_uri"] = data["DeliveryS3Uri"]
-    if data.get("QueryAlias") is not None:
-        out["query_alias"] = data["QueryAlias"]
-    if data.get("QueryParameters") is not None:
-        import capo_cloudtrail.types.query_parameters
-
-        out["query_parameters"] = (
-            capo_cloudtrail.types.query_parameters.deserialize_aws_json_1_1(
-                data["QueryParameters"]
-            )
-        )
-    if data.get("EventDataStoreOwnerAccountId") is not None:
-        out["event_data_store_owner_account_id"] = data["EventDataStoreOwnerAccountId"]
-    return out

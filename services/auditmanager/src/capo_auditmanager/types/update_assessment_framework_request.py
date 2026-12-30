@@ -47,33 +47,6 @@ def serialize_json(value: UpdateAssessmentFrameworkRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAssessmentFrameworkRequest:
-    out: UpdateAssessmentFrameworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("frameworkId") is not None:
-        out["framework_id"] = data["frameworkId"]
-    else:
-        out["framework_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("complianceType") is not None:
-        out["compliance_type"] = data["complianceType"]
-    if data.get("controlSets") is not None:
-        import capo_auditmanager.types.update_assessment_framework_control_sets
-
-        out["control_sets"] = (
-            capo_auditmanager.types.update_assessment_framework_control_sets.deserialize_json(
-                data["controlSets"]
-            )
-        )
-    else:
-        out["control_sets"] = []
-    return out
-
-
 def redact_sensitive(value: UpdateAssessmentFrameworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "compliance_type" in value:

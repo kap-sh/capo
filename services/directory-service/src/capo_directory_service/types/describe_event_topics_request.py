@@ -32,21 +32,6 @@ def serialize_aws_json_1_1(value: DescribeEventTopicsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventTopicsRequest:
-    out: DescribeEventTopicsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    if data.get("TopicNames") is not None:
-        import capo_directory_service.types.topic_names
-
-        out["topic_names"] = (
-            capo_directory_service.types.topic_names.deserialize_aws_json_1_1(
-                data["TopicNames"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeEventTopicsRequest) -> dict:
     out: dict = {}
@@ -57,18 +42,5 @@ def serialize_cbor(value: DescribeEventTopicsRequest) -> dict:
 
         out["TopicNames"] = capo_directory_service.types.topic_names.serialize_cbor(
             value["topic_names"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeEventTopicsRequest:
-    out: DescribeEventTopicsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    if data.get("TopicNames") is not None:
-        import capo_directory_service.types.topic_names
-
-        out["topic_names"] = capo_directory_service.types.topic_names.deserialize_cbor(
-            data["TopicNames"]
         )
     return out

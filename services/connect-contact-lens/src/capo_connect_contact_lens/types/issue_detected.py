@@ -16,19 +16,6 @@ class IssueDetected(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueDetected) -> dict:
-    out: dict = {}
-    if "character_offsets" in value:
-        import capo_connect_contact_lens.types.character_offsets
-
-        out["CharacterOffsets"] = (
-            capo_connect_contact_lens.types.character_offsets.serialize_json(
-                value["character_offsets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IssueDetected:
     out: IssueDetected = {}  # type: ignore[typeddict-item]
     if data.get("CharacterOffsets") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: SearchInItem) -> dict:
     out: dict = {}
     out["attribute"] = value["attribute"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchInItem:
-    out: SearchInItem = {}  # type: ignore[typeddict-item]
-    if data.get("attribute") is not None:
-        out["attribute"] = data["attribute"]
-    else:
-        out["attribute"] = ""
-    return out

@@ -11,15 +11,6 @@ PlaceAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaceAttributeList) -> list:
-    import capo_geo_places.types.place_attribute
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_places.types.place_attribute.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PlaceAttributeList:
     import capo_geo_places.types.place_attribute
 

@@ -24,22 +24,3 @@ def serialize_aws_json_1_1(value: DomainPredicate) -> dict:
 
     out["Match"] = capo_acm.types.domain_match.serialize_aws_json_1_1(value["match"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DomainPredicate:
-    out: DomainPredicate = {}  # type: ignore[typeddict-item]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("Match") is not None:
-        import capo_acm.types.domain_match
-
-        out["match"] = capo_acm.types.domain_match.deserialize_aws_json_1_1(
-            data["Match"]
-        )
-    else:
-        import typing
-
-        out["match"] = typing.cast("capo_acm.types.domain_match.DomainMatch", "")
-    return out

@@ -11,15 +11,6 @@ NetworkInterfaceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInterfaceList) -> list:
-    import capo_quicksight.types.network_interface
-
-    out: list = []
-    for item in value:
-        out.append(capo_quicksight.types.network_interface.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NetworkInterfaceList:
     import capo_quicksight.types.network_interface
 

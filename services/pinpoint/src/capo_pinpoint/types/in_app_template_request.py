@@ -54,32 +54,3 @@ def serialize_json(value: InAppTemplateRequest) -> dict:
     if "template_description" in value:
         out["TemplateDescription"] = value["template_description"]
     return out
-
-
-def deserialize_json(data: dict) -> InAppTemplateRequest:
-    out: InAppTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Content") is not None:
-        import capo_pinpoint.types.list_of_in_app_message_content
-
-        out["content"] = (
-            capo_pinpoint.types.list_of_in_app_message_content.deserialize_json(
-                data["Content"]
-            )
-        )
-    if data.get("CustomConfig") is not None:
-        import capo_pinpoint.types.map_of__string
-
-        out["custom_config"] = capo_pinpoint.types.map_of__string.deserialize_json(
-            data["CustomConfig"]
-        )
-    if data.get("Layout") is not None:
-        import capo_pinpoint.types.layout
-
-        out["layout"] = capo_pinpoint.types.layout.deserialize_json(data["Layout"])
-    if data.get("tags") is not None:
-        import capo_pinpoint.types.map_of__string
-
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
-    if data.get("TemplateDescription") is not None:
-        out["template_description"] = data["TemplateDescription"]
-    return out

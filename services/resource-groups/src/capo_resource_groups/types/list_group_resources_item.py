@@ -18,25 +18,6 @@ class ListGroupResourcesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupResourcesItem) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        import capo_resource_groups.types.resource_identifier
-
-        out["Identifier"] = (
-            capo_resource_groups.types.resource_identifier.serialize_json(
-                value["identifier"]
-            )
-        )
-    if "status" in value:
-        import capo_resource_groups.types.resource_status
-
-        out["Status"] = capo_resource_groups.types.resource_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroupResourcesItem:
     out: ListGroupResourcesItem = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

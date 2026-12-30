@@ -26,21 +26,6 @@ def serialize_json(value: ConversationContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConversationContext:
-    out: ConversationContext = {}  # type: ignore[typeddict-item]
-    if data.get("selfServiceConversationHistory") is not None:
-        import capo_qconnect.types.self_service_conversation_history_list
-
-        out["self_service_conversation_history"] = (
-            capo_qconnect.types.self_service_conversation_history_list.deserialize_json(
-                data["selfServiceConversationHistory"]
-            )
-        )
-    else:
-        out["self_service_conversation_history"] = []
-    return out
-
-
 def redact_sensitive(value: ConversationContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "self_service_conversation_history" in value:

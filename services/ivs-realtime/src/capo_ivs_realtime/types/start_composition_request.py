@@ -53,34 +53,3 @@ def serialize_json(value: StartCompositionRequest) -> dict:
 
         out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> StartCompositionRequest:
-    out: StartCompositionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("stageArn") is not None:
-        out["stage_arn"] = data["stageArn"]
-    else:
-        out["stage_arn"] = ""
-    if data.get("idempotencyToken") is not None:
-        out["idempotency_token"] = data["idempotencyToken"]
-    if data.get("layout") is not None:
-        import capo_ivs_realtime.types.layout_configuration
-
-        out["layout"] = capo_ivs_realtime.types.layout_configuration.deserialize_json(
-            data["layout"]
-        )
-    if data.get("destinations") is not None:
-        import capo_ivs_realtime.types.destination_configuration_list
-
-        out["destinations"] = (
-            capo_ivs_realtime.types.destination_configuration_list.deserialize_json(
-                data["destinations"]
-            )
-        )
-    else:
-        out["destinations"] = []
-    if data.get("tags") is not None:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
-    return out

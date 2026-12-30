@@ -37,25 +37,6 @@ class IngestConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestConfigurationSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_ivs_realtime.types.ingest_protocol
-
-    out["ingestProtocol"] = capo_ivs_realtime.types.ingest_protocol.serialize_json(
-        value["ingest_protocol"]
-    )
-    out["stageArn"] = value["stage_arn"]
-    out["participantId"] = value["participant_id"]
-    out["state"] = value["state"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    out["redundantIngest"] = value.get("redundant_ingest", False)
-    return out
-
-
 def deserialize_json(data: dict) -> IngestConfigurationSummary:
     out: IngestConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

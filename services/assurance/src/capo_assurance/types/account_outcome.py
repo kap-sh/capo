@@ -21,17 +21,6 @@ class AccountOutcome(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccountOutcome) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "outcome_percentage" in value:
-        out["outcomePercentage"] = value["outcome_percentage"]
-    if "findings_summary" in value:
-        out["findingsSummary"] = value["findings_summary"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AccountOutcome:
     out: AccountOutcome = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

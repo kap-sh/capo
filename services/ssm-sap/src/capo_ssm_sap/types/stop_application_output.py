@@ -14,13 +14,6 @@ class StopApplicationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopApplicationOutput) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StopApplicationOutput:
     out: StopApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:

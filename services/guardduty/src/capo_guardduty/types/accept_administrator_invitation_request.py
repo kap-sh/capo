@@ -26,16 +26,3 @@ def serialize_json(value: AcceptAdministratorInvitationRequest) -> dict:
     if "invitation_id" in value:
         out["invitationId"] = value["invitation_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AcceptAdministratorInvitationRequest:
-    out: AcceptAdministratorInvitationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("administratorId") is not None:
-        out["administrator_id"] = data["administratorId"]
-    if data.get("invitationId") is not None:
-        out["invitation_id"] = data["invitationId"]
-    return out

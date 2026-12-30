@@ -16,16 +16,6 @@ class UpdateDataTableMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataTableMetadataResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.data_table_lock_version
-
-    out["LockVersion"] = capo_connect.types.data_table_lock_version.serialize_json(
-        value["lock_version"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDataTableMetadataResponse:
     out: UpdateDataTableMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("LockVersion") is not None:

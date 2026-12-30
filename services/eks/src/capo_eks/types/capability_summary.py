@@ -29,35 +29,6 @@ class CapabilitySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilitySummary) -> dict:
-    out: dict = {}
-    if "capability_name" in value:
-        out["capabilityName"] = value["capability_name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "type" in value:
-        import capo_eks.types.capability_type
-
-        out["type"] = capo_eks.types.capability_type.serialize_json(value["type"])
-    if "status" in value:
-        import capo_eks.types.capability_status
-
-        out["status"] = capo_eks.types.capability_status.serialize_json(value["status"])
-    if "version" in value:
-        out["version"] = value["version"]
-    if "created_at" in value:
-        import capo_eks.types.timestamp
-
-        out["createdAt"] = capo_eks.types.timestamp.serialize_json(value["created_at"])
-    if "modified_at" in value:
-        import capo_eks.types.timestamp
-
-        out["modifiedAt"] = capo_eks.types.timestamp.serialize_json(
-            value["modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CapabilitySummary:
     out: CapabilitySummary = {}  # type: ignore[typeddict-item]
     if data.get("capabilityName") is not None:

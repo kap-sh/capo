@@ -24,17 +24,6 @@ class ObjectiveStatusCounters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ObjectiveStatusCounters) -> dict:
-    out: dict = {}
-    if "succeeded" in value:
-        out["Succeeded"] = value["succeeded"]
-    if "pending" in value:
-        out["Pending"] = value["pending"]
-    if "failed" in value:
-        out["Failed"] = value["failed"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ObjectiveStatusCounters:
     out: ObjectiveStatusCounters = {}  # type: ignore[typeddict-item]
     if data.get("Succeeded") is not None:

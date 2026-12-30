@@ -33,29 +33,6 @@ class WorkflowVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowVersion) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "type" in value:
-        import capo_imagebuilder.types.workflow_type
-
-        out["type"] = capo_imagebuilder.types.workflow_type.serialize_json(
-            value["type"]
-        )
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "date_created" in value:
-        out["dateCreated"] = value["date_created"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowVersion:
     out: WorkflowVersion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

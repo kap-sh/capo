@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: BatchGetDevEndpointsRequest) -> dict:
         value["dev_endpoint_names"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetDevEndpointsRequest:
-    out: BatchGetDevEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DevEndpointNames") is not None:
-        import capo_glue.types.dev_endpoint_names
-
-        out["dev_endpoint_names"] = (
-            capo_glue.types.dev_endpoint_names.deserialize_aws_json_1_1(
-                data["DevEndpointNames"]
-            )
-        )
-    else:
-        out["dev_endpoint_names"] = []
-    return out

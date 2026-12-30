@@ -28,23 +28,6 @@ def serialize_aws_json_1_1(value: EwsAvailabilityProvider) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EwsAvailabilityProvider:
-    out: EwsAvailabilityProvider = {}  # type: ignore[typeddict-item]
-    if data.get("EwsEndpoint") is not None:
-        out["ews_endpoint"] = data["EwsEndpoint"]
-    else:
-        out["ews_endpoint"] = ""
-    if data.get("EwsUsername") is not None:
-        out["ews_username"] = data["EwsUsername"]
-    else:
-        out["ews_username"] = ""
-    if data.get("EwsPassword") is not None:
-        out["ews_password"] = data["EwsPassword"]
-    else:
-        out["ews_password"] = ""
-    return out
-
-
 def redact_sensitive(value: EwsAvailabilityProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ews_password" in value:

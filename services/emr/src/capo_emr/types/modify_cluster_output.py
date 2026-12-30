@@ -17,15 +17,6 @@ class ModifyClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyClusterOutput) -> dict:
-    out: dict = {}
-    if "step_concurrency_level" in value:
-        out["StepConcurrencyLevel"] = value["step_concurrency_level"]
-    if "extended_support" in value:
-        out["ExtendedSupport"] = value["extended_support"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModifyClusterOutput:
     out: ModifyClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("StepConcurrencyLevel") is not None:

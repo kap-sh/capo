@@ -17,21 +17,6 @@ class BatchGetFieldResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFieldResponse) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.batch_get_field_list
-
-    out["fields"] = capo_connectcases.types.batch_get_field_list.serialize_json(
-        value["fields"]
-    )
-    import capo_connectcases.types.batch_get_field_error_list
-
-    out["errors"] = capo_connectcases.types.batch_get_field_error_list.serialize_json(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetFieldResponse:
     out: BatchGetFieldResponse = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:

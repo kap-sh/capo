@@ -23,21 +23,6 @@ class GetEvidenceContentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEvidenceContentOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.evidence_content
-
-    out["content"] = capo_assurance.types.evidence_content.serialize_cbor(
-        value["content"]
-    )
-    out["contentType"] = value["content_type"]
-    out["title"] = value["title"]
-    if "checksum" in value:
-        out["checksum"] = value["checksum"]
-    out["version"] = value["version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetEvidenceContentOutput:
     out: GetEvidenceContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

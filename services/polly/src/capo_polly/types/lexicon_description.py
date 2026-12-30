@@ -17,19 +17,6 @@ class LexiconDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexiconDescription) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "attributes" in value:
-        import capo_polly.types.lexicon_attributes
-
-        out["Attributes"] = capo_polly.types.lexicon_attributes.serialize_json(
-            value["attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LexiconDescription:
     out: LexiconDescription = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

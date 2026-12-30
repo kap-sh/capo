@@ -45,28 +45,3 @@ def serialize_json(value: StartQAppSessionInput) -> dict:
 
         out["tags"] = capo_qapps.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> StartQAppSessionInput:
-    out: StartQAppSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("appVersion") is not None:
-        out["app_version"] = data["appVersion"]
-    else:
-        out["app_version"] = 0
-    if data.get("initialValues") is not None:
-        import capo_qapps.types.card_value_list
-
-        out["initial_values"] = capo_qapps.types.card_value_list.deserialize_json(
-            data["initialValues"]
-        )
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("tags") is not None:
-        import capo_qapps.types.tag_map
-
-        out["tags"] = capo_qapps.types.tag_map.deserialize_json(data["tags"])
-    return out

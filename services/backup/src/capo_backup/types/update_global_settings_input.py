@@ -23,14 +23,3 @@ def serialize_json(value: UpdateGlobalSettingsInput) -> dict:
             value["global_settings"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGlobalSettingsInput:
-    out: UpdateGlobalSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalSettings") is not None:
-        import capo_backup.types.global_settings
-
-        out["global_settings"] = capo_backup.types.global_settings.deserialize_json(
-            data["GlobalSettings"]
-        )
-    return out

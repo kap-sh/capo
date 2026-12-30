@@ -46,30 +46,3 @@ def serialize_json(value: CreateAssessmentRequest) -> dict:
 
         out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAssessmentRequest:
-    out: CreateAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentParameters") is not None:
-        import capo_kafka.types.assessment_parameters
-
-        out["assessment_parameters"] = (
-            capo_kafka.types.assessment_parameters.deserialize_json(
-                data["assessmentParameters"]
-            )
-        )
-    if data.get("assessmentType") is not None:
-        import capo_kafka.types.assessment_type
-
-        out["assessment_type"] = capo_kafka.types.assessment_type.deserialize_json(
-            data["assessmentType"]
-        )
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_kafka.types.__map_of__string
-
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
-    return out

@@ -26,23 +26,6 @@ def serialize_json(value: MCPServerBearerTokenConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MCPServerBearerTokenConfig:
-    out: MCPServerBearerTokenConfig = {}  # type: ignore[typeddict-item]
-    if data.get("tokenName") is not None:
-        out["token_name"] = data["tokenName"]
-    else:
-        out["token_name"] = ""
-    if data.get("tokenValue") is not None:
-        out["token_value"] = data["tokenValue"]
-    else:
-        out["token_value"] = ""
-    if data.get("authorizationHeader") is not None:
-        out["authorization_header"] = data["authorizationHeader"]
-    else:
-        out["authorization_header"] = "Authorization"
-    return out
-
-
 def redact_sensitive(value: MCPServerBearerTokenConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token_value" in value:

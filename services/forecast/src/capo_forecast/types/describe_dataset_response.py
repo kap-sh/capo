@@ -42,59 +42,6 @@ class DescribeDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDatasetResponse) -> dict:
-    out: dict = {}
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "dataset_name" in value:
-        out["DatasetName"] = value["dataset_name"]
-    if "domain" in value:
-        import capo_forecast.types.domain
-
-        out["Domain"] = capo_forecast.types.domain.serialize_aws_json_1_1(
-            value["domain"]
-        )
-    if "dataset_type" in value:
-        import capo_forecast.types.dataset_type
-
-        out["DatasetType"] = capo_forecast.types.dataset_type.serialize_aws_json_1_1(
-            value["dataset_type"]
-        )
-    if "data_frequency" in value:
-        out["DataFrequency"] = value["data_frequency"]
-    if "schema" in value:
-        import capo_forecast.types.schema
-
-        out["Schema"] = capo_forecast.types.schema.serialize_aws_json_1_1(
-            value["schema"]
-        )
-    if "encryption_config" in value:
-        import capo_forecast.types.encryption_config
-
-        out["EncryptionConfig"] = (
-            capo_forecast.types.encryption_config.serialize_aws_json_1_1(
-                value["encryption_config"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetArn") is not None:

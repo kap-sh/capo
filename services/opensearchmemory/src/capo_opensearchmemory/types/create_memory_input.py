@@ -53,39 +53,6 @@ def serialize_aws_json_1_0(value: CreateMemoryInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateMemoryInput:
-    out: CreateMemoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    else:
-        out["content"] = ""
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    else:
-        out["actor_id"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("metadata") is not None:
-        import capo_opensearchmemory.types.metadata_map
-
-        out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.deserialize_aws_json_1_0(
-                data["metadata"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateMemoryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

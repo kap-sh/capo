@@ -21,15 +21,6 @@ class GroupingIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupingIdentifier) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["key"] = value["key"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GroupingIdentifier:
     out: GroupingIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

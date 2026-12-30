@@ -29,16 +29,3 @@ def serialize_aws_json_1_1(value: DescribeReplicationInstanceTaskLogsMessage) ->
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationInstanceTaskLogsMessage:
-    out: DescribeReplicationInstanceTaskLogsMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationInstanceArn") is not None:
-        out["replication_instance_arn"] = data["ReplicationInstanceArn"]
-    else:
-        out["replication_instance_arn"] = ""
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

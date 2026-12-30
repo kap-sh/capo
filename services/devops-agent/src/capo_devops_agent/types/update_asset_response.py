@@ -16,14 +16,6 @@ class UpdateAssetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetResponse) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.asset
-
-    out["asset"] = capo_devops_agent.types.asset.serialize_json(value["asset"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAssetResponse:
     out: UpdateAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("asset") is not None:

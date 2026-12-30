@@ -16,19 +16,6 @@ class RegisterTransitGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterTransitGatewayResponse) -> dict:
-    out: dict = {}
-    if "transit_gateway_registration" in value:
-        import capo_networkmanager.types.transit_gateway_registration
-
-        out["TransitGatewayRegistration"] = (
-            capo_networkmanager.types.transit_gateway_registration.serialize_json(
-                value["transit_gateway_registration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterTransitGatewayResponse:
     out: RegisterTransitGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayRegistration") is not None:

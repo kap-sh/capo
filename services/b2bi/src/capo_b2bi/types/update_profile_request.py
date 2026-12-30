@@ -40,23 +40,6 @@ def serialize_aws_json_1_0(value: UpdateProfileRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateProfileRequest:
-    out: UpdateProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("email") is not None:
-        out["email"] = data["email"]
-    if data.get("phone") is not None:
-        out["phone"] = data["phone"]
-    if data.get("businessName") is not None:
-        out["business_name"] = data["businessName"]
-    return out
-
-
 def redact_sensitive(value: UpdateProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:

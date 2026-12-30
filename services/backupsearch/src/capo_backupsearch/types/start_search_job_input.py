@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_backupsearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_backupsearch.types.encryption_key_arn
     import capo_backupsearch.types.item_filters
@@ -53,34 +51,5 @@ def serialize_json(value: StartSearchJobInput) -> dict:
 
         out["ItemFilters"] = capo_backupsearch.types.item_filters.serialize_json(
             value["item_filters"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> StartSearchJobInput:
-    out: StartSearchJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("Tags") is not None:
-        import capo_backupsearch.types.tag_map
-
-        out["tags"] = capo_backupsearch.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("EncryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["EncryptionKeyArn"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("SearchScope") is not None:
-        import capo_backupsearch.types.search_scope
-
-        out["search_scope"] = capo_backupsearch.types.search_scope.deserialize_json(
-            data["SearchScope"]
-        )
-    else:
-        raise DeserializationError("StartSearchJobInput.search_scope required")
-    if data.get("ItemFilters") is not None:
-        import capo_backupsearch.types.item_filters
-
-        out["item_filters"] = capo_backupsearch.types.item_filters.deserialize_json(
-            data["ItemFilters"]
         )
     return out

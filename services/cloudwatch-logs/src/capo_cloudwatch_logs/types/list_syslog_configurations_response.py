@@ -19,21 +19,6 @@ class ListSyslogConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSyslogConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "syslog_configurations" in value:
-        import capo_cloudwatch_logs.types.syslog_configurations
-
-        out["syslogConfigurations"] = (
-            capo_cloudwatch_logs.types.syslog_configurations.serialize_aws_json_1_1(
-                value["syslog_configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSyslogConfigurationsResponse:
     out: ListSyslogConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("syslogConfigurations") is not None:

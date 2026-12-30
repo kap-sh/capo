@@ -30,19 +30,6 @@ def serialize_aws_json_1_0(value: SendTaskFailureInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SendTaskFailureInput:
-    out: SendTaskFailureInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskToken") is not None:
-        out["task_token"] = data["taskToken"]
-    else:
-        out["task_token"] = ""
-    if data.get("error") is not None:
-        out["error"] = data["error"]
-    if data.get("cause") is not None:
-        out["cause"] = data["cause"]
-    return out
-
-
 def redact_sensitive(value: SendTaskFailureInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_token" in value:

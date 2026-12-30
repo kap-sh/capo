@@ -61,59 +61,6 @@ class InstanceInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceInfo) -> dict:
-    out: dict = {}
-    if "agent_type" in value:
-        out["AgentType"] = value["agent_type"]
-    if "agent_version" in value:
-        out["AgentVersion"] = value["agent_version"]
-    if "computer_name" in value:
-        out["ComputerName"] = value["computer_name"]
-    if "instance_status" in value:
-        out["InstanceStatus"] = value["instance_status"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "managed_status" in value:
-        import capo_ssm.types.managed_status
-
-        out["ManagedStatus"] = capo_ssm.types.managed_status.serialize_aws_json_1_1(
-            value["managed_status"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "platform_type" in value:
-        import capo_ssm.types.platform_type
-
-        out["PlatformType"] = capo_ssm.types.platform_type.serialize_aws_json_1_1(
-            value["platform_type"]
-        )
-    if "platform_name" in value:
-        out["PlatformName"] = value["platform_name"]
-    if "platform_version" in value:
-        out["PlatformVersion"] = value["platform_version"]
-    if "resource_type" in value:
-        import capo_ssm.types.resource_type
-
-        out["ResourceType"] = capo_ssm.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "source_type" in value:
-        import capo_ssm.types.source_type
-
-        out["SourceType"] = capo_ssm.types.source_type.serialize_aws_json_1_1(
-            value["source_type"]
-        )
-    if "source_id" in value:
-        out["SourceId"] = value["source_id"]
-    if "source_location" in value:
-        out["SourceLocation"] = value["source_location"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceInfo:
     out: InstanceInfo = {}  # type: ignore[typeddict-item]
     if data.get("AgentType") is not None:

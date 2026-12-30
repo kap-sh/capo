@@ -14,17 +14,6 @@ class CreateEnvironmentConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEnvironmentConnectorResponse) -> dict:
-    out: dict = {}
-    if "connector" in value:
-        import capo_evs.types.connector
-
-        out["connector"] = capo_evs.types.connector.serialize_aws_json_1_0(
-            value["connector"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentConnectorResponse:
     out: CreateEnvironmentConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connector") is not None:

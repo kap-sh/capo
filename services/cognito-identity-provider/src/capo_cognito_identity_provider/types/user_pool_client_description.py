@@ -26,17 +26,6 @@ class UserPoolClientDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolClientDescription) -> dict:
-    out: dict = {}
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    if "client_name" in value:
-        out["ClientName"] = value["client_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserPoolClientDescription:
     out: UserPoolClientDescription = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:

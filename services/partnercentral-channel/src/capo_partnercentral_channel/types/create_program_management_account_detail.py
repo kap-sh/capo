@@ -19,15 +19,6 @@ class CreateProgramManagementAccountDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateProgramManagementAccountDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateProgramManagementAccountDetail:
     out: CreateProgramManagementAccountDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

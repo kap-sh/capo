@@ -35,33 +35,6 @@ class ManagedNotificationChildEventOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedNotificationChildEventOverview) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["managedNotificationConfigurationArn"] = value[
-        "managed_notification_configuration_arn"
-    ]
-    out["relatedAccount"] = value["related_account"]
-    import capo_notifications.types.creation_time
-
-    out["creationTime"] = capo_notifications.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_notifications.types.managed_notification_child_event_summary
-
-    out["childEvent"] = (
-        capo_notifications.types.managed_notification_child_event_summary.serialize_json(
-            value["child_event"]
-        )
-    )
-    out["aggregateManagedNotificationEventArn"] = value[
-        "aggregate_managed_notification_event_arn"
-    ]
-    if "organizational_unit_id" in value:
-        out["organizationalUnitId"] = value["organizational_unit_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedNotificationChildEventOverview:
     out: ManagedNotificationChildEventOverview = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

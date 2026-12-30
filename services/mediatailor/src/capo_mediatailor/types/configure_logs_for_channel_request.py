@@ -26,20 +26,3 @@ def serialize_json(value: ConfigureLogsForChannelRequest) -> dict:
         value["log_types"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ConfigureLogsForChannelRequest:
-    out: ConfigureLogsForChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelName") is not None:
-        out["channel_name"] = data["ChannelName"]
-    else:
-        out["channel_name"] = ""
-    if data.get("LogTypes") is not None:
-        import capo_mediatailor.types.log_types
-
-        out["log_types"] = capo_mediatailor.types.log_types.deserialize_json(
-            data["LogTypes"]
-        )
-    else:
-        out["log_types"] = []
-    return out

@@ -37,26 +37,3 @@ def serialize_json(value: CreatePromptRequest) -> dict:
 
         out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePromptRequest:
-    out: CreatePromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("S3Uri") is not None:
-        out["s3_uri"] = data["S3Uri"]
-    else:
-        out["s3_uri"] = ""
-    if data.get("Tags") is not None:
-        import capo_connect.types.tag_map
-
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
-    return out

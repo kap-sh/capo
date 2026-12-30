@@ -30,35 +30,6 @@ class DescribeCustomMetricResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCustomMetricResponse) -> dict:
-    out: dict = {}
-    if "metric_name" in value:
-        out["metricName"] = value["metric_name"]
-    if "metric_arn" in value:
-        out["metricArn"] = value["metric_arn"]
-    if "metric_type" in value:
-        import capo_iot.types.custom_metric_type
-
-        out["metricType"] = capo_iot.types.custom_metric_type.serialize_json(
-            value["metric_type"]
-        )
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "creation_date" in value:
-        import capo_iot.types.timestamp
-
-        out["creationDate"] = capo_iot.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.timestamp
-
-        out["lastModifiedDate"] = capo_iot.types.timestamp.serialize_json(
-            value["last_modified_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeCustomMetricResponse:
     out: DescribeCustomMetricResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:

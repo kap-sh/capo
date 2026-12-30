@@ -21,10 +21,3 @@ def serialize_json(value: UpdatedDisplayName) -> dict:
     if "optional_value" in value:
         out["optionalValue"] = value["optional_value"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatedDisplayName:
-    out: UpdatedDisplayName = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        out["optional_value"] = data["optionalValue"]
-    return out

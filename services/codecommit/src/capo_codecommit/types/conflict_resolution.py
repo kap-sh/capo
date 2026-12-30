@@ -53,32 +53,3 @@ def serialize_aws_json_1_1(value: ConflictResolution) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ConflictResolution:
-    out: ConflictResolution = {}  # type: ignore[typeddict-item]
-    if data.get("replaceContents") is not None:
-        import capo_codecommit.types.replace_content_entries
-
-        out["replace_contents"] = (
-            capo_codecommit.types.replace_content_entries.deserialize_aws_json_1_1(
-                data["replaceContents"]
-            )
-        )
-    if data.get("deleteFiles") is not None:
-        import capo_codecommit.types.delete_file_entries
-
-        out["delete_files"] = (
-            capo_codecommit.types.delete_file_entries.deserialize_aws_json_1_1(
-                data["deleteFiles"]
-            )
-        )
-    if data.get("setFileModes") is not None:
-        import capo_codecommit.types.set_file_mode_entries
-
-        out["set_file_modes"] = (
-            capo_codecommit.types.set_file_mode_entries.deserialize_aws_json_1_1(
-                data["setFileModes"]
-            )
-        )
-    return out

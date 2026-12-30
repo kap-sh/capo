@@ -11,15 +11,6 @@ SbomValidationResultSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SbomValidationResultSummaryList) -> list:
-    import capo_iot.types.sbom_validation_result_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.sbom_validation_result_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SbomValidationResultSummaryList:
     import capo_iot.types.sbom_validation_result_summary
 

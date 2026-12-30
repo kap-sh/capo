@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: GetFolderInput) -> dict:
         out["commitSpecifier"] = value["commit_specifier"]
     out["folderPath"] = value["folder_path"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetFolderInput:
-    out: GetFolderInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("commitSpecifier") is not None:
-        out["commit_specifier"] = data["commitSpecifier"]
-    if data.get("folderPath") is not None:
-        out["folder_path"] = data["folderPath"]
-    else:
-        out["folder_path"] = ""
-    return out

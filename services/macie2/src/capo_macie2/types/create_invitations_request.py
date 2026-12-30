@@ -33,18 +33,3 @@ def serialize_json(value: CreateInvitationsRequest) -> dict:
     if "message" in value:
         out["message"] = value["message"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateInvitationsRequest:
-    out: CreateInvitationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_macie2.types.__list_of__string
-
-        out["account_ids"] = capo_macie2.types.__list_of__string.deserialize_json(
-            data["accountIds"]
-        )
-    if data.get("disableEmailNotification") is not None:
-        out["disable_email_notification"] = data["disableEmailNotification"]
-    if data.get("message") is not None:
-        out["message"] = data["message"]
-    return out

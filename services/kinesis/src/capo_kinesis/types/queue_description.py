@@ -29,38 +29,6 @@ class QueueDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueueDescription) -> dict:
-    out: dict = {}
-    out["QueueName"] = value["queue_name"]
-    out["QueueARN"] = value["queue_arn"]
-    import capo_kinesis.types.queue_status
-
-    out["QueueStatus"] = capo_kinesis.types.queue_status.serialize_aws_json_1_1(
-        value["queue_status"]
-    )
-    import capo_kinesis.types.timestamp
-
-    out["QueueCreationTimestamp"] = capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-        value["queue_creation_timestamp"]
-    )
-    import capo_kinesis.types.queue_stream_configuration_list
-
-    out["StreamConfigurationList"] = (
-        capo_kinesis.types.queue_stream_configuration_list.serialize_aws_json_1_1(
-            value["stream_configuration_list"]
-        )
-    )
-    if "queue_attributes" in value:
-        import capo_kinesis.types.queue_attributes
-
-        out["QueueAttributes"] = (
-            capo_kinesis.types.queue_attributes.serialize_aws_json_1_1(
-                value["queue_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueueDescription:
     out: QueueDescription = {}  # type: ignore[typeddict-item]
     if data.get("QueueName") is not None:

@@ -17,12 +17,3 @@ class DisassociateApiRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateApiRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateApiRequest:
-    out: DisassociateApiRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    return out

@@ -19,10 +19,3 @@ def serialize_json(value: FilterDefinition) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> FilterDefinition:
-    out: FilterDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

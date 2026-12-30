@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: GetCommandInvocationRequest) -> dict:
     if "plugin_name" in value:
         out["PluginName"] = value["plugin_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCommandInvocationRequest:
-    out: GetCommandInvocationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CommandId") is not None:
-        out["command_id"] = data["CommandId"]
-    else:
-        out["command_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("PluginName") is not None:
-        out["plugin_name"] = data["PluginName"]
-    return out

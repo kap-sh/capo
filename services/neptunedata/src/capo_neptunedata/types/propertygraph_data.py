@@ -17,19 +17,6 @@ PropertygraphData = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertygraphData) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["type"] = value["type"]
-    out["key"] = value["key"]
-    out["value"] = value["value"]
-    if "from" in value:
-        out["from"] = value["from"]
-    if "to" in value:
-        out["to"] = value["to"]
-    return out
-
-
 def deserialize_json(data: dict) -> PropertygraphData:
     out: PropertygraphData = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

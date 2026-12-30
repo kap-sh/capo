@@ -19,15 +19,6 @@ class RestApiServerException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestApiServerException_) -> dict:
-    out: dict = {}
-    if "rest_api_status_code" in value:
-        out["RestApiStatusCode"] = value["rest_api_status_code"]
-    if "rest_api_response" in value:
-        out["RestApiResponse"] = value["rest_api_response"]
-    return out
-
-
 def deserialize_json(data: dict) -> RestApiServerException_:
     out: RestApiServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("RestApiStatusCode") is not None:

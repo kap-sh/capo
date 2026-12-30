@@ -21,27 +21,6 @@ class BatchCreateFirewallRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchCreateFirewallRuleResponse) -> dict:
-    out: dict = {}
-    if "created_firewall_rules" in value:
-        import capo_route53resolver.types.firewall_rules
-
-        out["CreatedFirewallRules"] = (
-            capo_route53resolver.types.firewall_rules.serialize_aws_json_1_1(
-                value["created_firewall_rules"]
-            )
-        )
-    if "create_errors" in value:
-        import capo_route53resolver.types.batch_create_firewall_rule_errors
-
-        out["CreateErrors"] = (
-            capo_route53resolver.types.batch_create_firewall_rule_errors.serialize_aws_json_1_1(
-                value["create_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchCreateFirewallRuleResponse:
     out: BatchCreateFirewallRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreatedFirewallRules") is not None:

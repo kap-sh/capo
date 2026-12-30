@@ -23,23 +23,6 @@ class AssociatedGateway(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociatedGateway) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        import capo_direct_connect.types.gateway_type
-
-        out["type"] = capo_direct_connect.types.gateway_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "owner_account" in value:
-        out["ownerAccount"] = value["owner_account"]
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociatedGateway:
     out: AssociatedGateway = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -58,23 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> AssociatedGateway:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociatedGateway) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        import capo_direct_connect.types.gateway_type
-
-        out["type"] = capo_direct_connect.types.gateway_type.serialize_cbor(
-            value["type"]
-        )
-    if "owner_account" in value:
-        out["ownerAccount"] = value["owner_account"]
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssociatedGateway:
     out: AssociatedGateway = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

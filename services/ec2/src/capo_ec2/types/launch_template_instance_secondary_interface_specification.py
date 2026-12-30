@@ -52,68 +52,6 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecification(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LaunchTemplateInstanceSecondaryInterfaceSpecification,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "delete_on_termination" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DeleteOnTermination",
-                "true" if value["delete_on_termination"] else "false",
-            )
-        )
-    if "device_index" in value:
-        pairs.append((f"{key_prefix}DeviceIndex", str(value["device_index"])))
-    if "private_ip_addresses" in value:
-        import capo_ec2.types.secondary_interface_private_ip_address_specification_list
-
-        capo_ec2.types.secondary_interface_private_ip_address_specification_list.serialize_ec2_query(
-            value["private_ip_addresses"], pairs, f"{key_prefix}PrivateIpAddressesSet"
-        )
-    if "private_ip_address_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PrivateIpAddressCount",
-                str(value["private_ip_address_count"]),
-            )
-        )
-    if "secondary_subnet_id" in value:
-        pairs.append(
-            (f"{key_prefix}SecondarySubnetId", str(value["secondary_subnet_id"]))
-        )
-    if "interface_type" in value:
-        import capo_ec2.types.secondary_interface_type
-
-        capo_ec2.types.secondary_interface_type.serialize_ec2_query(
-            value["interface_type"], pairs, f"{key_prefix}InterfaceType"
-        )
-    if "network_card_index" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkCardIndex", str(value["network_card_index"]))
-        )
-    if "ipv6_addresses" in value:
-        import capo_ec2.types.launch_template_secondary_interface_ipv6_address_list
-
-        capo_ec2.types.launch_template_secondary_interface_ipv6_address_list.serialize_ec2_query(
-            value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6AddressSet"
-        )
-    if "ipv6_address_count" in value:
-        pairs.append(
-            (f"{key_prefix}Ipv6AddressCount", str(value["ipv6_address_count"]))
-        )
-    if "ena_queue_count" in value:
-        pairs.append((f"{key_prefix}EnaQueueCount", str(value["ena_queue_count"])))
-    if "vlan_mode" in value:
-        import capo_ec2.types.secondary_interface_vlan_mode
-
-        capo_ec2.types.secondary_interface_vlan_mode.serialize_ec2_query(
-            value["vlan_mode"], pairs, f"{key_prefix}VlanMode"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> LaunchTemplateInstanceSecondaryInterfaceSpecification:

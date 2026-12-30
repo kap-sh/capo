@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ecs#DesiredStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DesiredStatus: TypeAlias = Literal[
     "RUNNING",
@@ -12,7 +12,3 @@ DesiredStatus: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DesiredStatus) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> DesiredStatus:
-    return cast(DesiredStatus, data)

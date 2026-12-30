@@ -17,15 +17,6 @@ class ContainerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerSummary) -> dict:
-    out: dict = {}
-    if "exit_code" in value:
-        out["exitCode"] = value["exit_code"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerSummary:
     out: ContainerSummary = {}  # type: ignore[typeddict-item]
     if data.get("exitCode") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.extension_field_name
     import capo_ses.types.extension_field_value
@@ -25,18 +23,3 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}Name", str(value["name"])))
     pairs.append((f"{key_prefix}Value", str(value["value"])))
-
-
-def deserialize_query(el: Element) -> ExtensionField:
-    out: ExtensionField = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_value = el.find("Value")
-    if child_value is not None:
-        out["value"] = str(child_value.text or "")
-    else:
-        out["value"] = ""
-    return out

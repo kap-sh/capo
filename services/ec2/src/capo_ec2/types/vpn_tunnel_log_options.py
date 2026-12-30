@@ -18,18 +18,6 @@ class VpnTunnelLogOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpnTunnelLogOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cloud_watch_log_options" in value:
-        import capo_ec2.types.cloud_watch_log_options
-
-        capo_ec2.types.cloud_watch_log_options.serialize_ec2_query(
-            value["cloud_watch_log_options"], pairs, f"{key_prefix}CloudWatchLogOptions"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpnTunnelLogOptions:
     out: VpnTunnelLogOptions = {}  # type: ignore[typeddict-item]
     child_cloud_watch_log_options = el.find("cloudWatchLogOptions")

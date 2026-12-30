@@ -27,37 +27,6 @@ class HostKeyAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HostKeyAttributes) -> dict:
-    out: dict = {}
-    if "algorithm" in value:
-        out["algorithm"] = value["algorithm"]
-    if "public_key" in value:
-        out["publicKey"] = value["public_key"]
-    if "witnessed_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["witnessedAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["witnessed_at"]
-        )
-    if "fingerprint_sha1" in value:
-        out["fingerprintSHA1"] = value["fingerprint_sha1"]
-    if "fingerprint_sha256" in value:
-        out["fingerprintSHA256"] = value["fingerprint_sha256"]
-    if "not_valid_before" in value:
-        import capo_lightsail.types.iso_date
-
-        out["notValidBefore"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["not_valid_before"]
-        )
-    if "not_valid_after" in value:
-        import capo_lightsail.types.iso_date
-
-        out["notValidAfter"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["not_valid_after"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> HostKeyAttributes:
     out: HostKeyAttributes = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:

@@ -11,17 +11,6 @@ SearchedLogStreams: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchedLogStreams) -> list:
-    import capo_cloudwatch_logs.types.searched_log_stream
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch_logs.types.searched_log_stream.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SearchedLogStreams:
     import capo_cloudwatch_logs.types.searched_log_stream
 

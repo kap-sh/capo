@@ -42,44 +42,6 @@ class WorkflowSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowSummary) -> dict:
-    out: dict = {}
-    out["WorkflowArn"] = value["workflow_arn"]
-    if "workflow_version" in value:
-        out["WorkflowVersion"] = value["workflow_version"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["CreatedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "modified_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["ModifiedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["modified_at"]
-            )
-        )
-    if "workflow_status" in value:
-        import capo_mwaa_serverless.types.workflow_status
-
-        out["WorkflowStatus"] = (
-            capo_mwaa_serverless.types.workflow_status.serialize_aws_json_1_0(
-                value["workflow_status"]
-            )
-        )
-    if "trigger_mode" in value:
-        out["TriggerMode"] = value["trigger_mode"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowSummary:
     out: WorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:

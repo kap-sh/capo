@@ -9,13 +9,6 @@ class UntagResourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceOutput) -> dict:
-    out: dict = {}
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> UntagResourceOutput:
     out: UntagResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

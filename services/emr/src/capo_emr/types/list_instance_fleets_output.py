@@ -17,21 +17,6 @@ class ListInstanceFleetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInstanceFleetsOutput) -> dict:
-    out: dict = {}
-    if "instance_fleets" in value:
-        import capo_emr.types.instance_fleet_list
-
-        out["InstanceFleets"] = (
-            capo_emr.types.instance_fleet_list.serialize_aws_json_1_1(
-                value["instance_fleets"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInstanceFleetsOutput:
     out: ListInstanceFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceFleets") is not None:

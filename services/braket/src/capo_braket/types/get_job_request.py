@@ -22,20 +22,3 @@ class GetJobRequest(TypedDict, closed=True):
 def serialize_json(value: GetJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetJobRequest:
-    out: GetJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobArn") is not None:
-        out["job_arn"] = data["jobArn"]
-    else:
-        out["job_arn"] = ""
-    if data.get("additionalAttributeNames") is not None:
-        import capo_braket.types.hybrid_job_additional_attribute_names_list
-
-        out["additional_attribute_names"] = (
-            capo_braket.types.hybrid_job_additional_attribute_names_list.deserialize_json(
-                data["additionalAttributeNames"]
-            )
-        )
-    return out

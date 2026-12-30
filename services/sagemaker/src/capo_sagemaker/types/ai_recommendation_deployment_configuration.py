@@ -49,51 +49,6 @@ class AIRecommendationDeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationDeploymentConfiguration) -> dict:
-    out: dict = {}
-    if "s3" in value:
-        import capo_sagemaker.types.ai_recommendation_deployment_s3_channel_list
-
-        out["S3"] = (
-            capo_sagemaker.types.ai_recommendation_deployment_s3_channel_list.serialize_aws_json_1_1(
-                value["s3"]
-            )
-        )
-    if "image_uri" in value:
-        out["ImageUri"] = value["image_uri"]
-    if "instance_type" in value:
-        import capo_sagemaker.types.ai_recommendation_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.ai_recommendation_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "instance_count" in value:
-        out["InstanceCount"] = value["instance_count"]
-    if "copy_count_per_instance" in value:
-        out["CopyCountPerInstance"] = value["copy_count_per_instance"]
-    if "environment_variables" in value:
-        import capo_sagemaker.types.environment_map
-
-        out["EnvironmentVariables"] = (
-            capo_sagemaker.types.environment_map.serialize_aws_json_1_1(
-                value["environment_variables"]
-            )
-        )
-    if "min_cpu_memory_required_in_mb" in value:
-        out["MinCpuMemoryRequiredInMb"] = value["min_cpu_memory_required_in_mb"]
-    if "routing_config" in value:
-        import capo_sagemaker.types.ai_recommendation_routing_config
-
-        out["RoutingConfig"] = (
-            capo_sagemaker.types.ai_recommendation_routing_config.serialize_aws_json_1_1(
-                value["routing_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentConfiguration:
     out: AIRecommendationDeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3") is not None:

@@ -81,55 +81,6 @@ def serialize_aws_json_1_1(value: CreateLagRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateLagRequest:
-    out: CreateLagRequest = {}  # type: ignore[typeddict-item]
-    if data.get("numberOfConnections") is not None:
-        out["number_of_connections"] = data["numberOfConnections"]
-    else:
-        out["number_of_connections"] = 0
-    if data.get("location") is not None:
-        out["location"] = data["location"]
-    else:
-        out["location"] = ""
-    if data.get("connectionsBandwidth") is not None:
-        out["connections_bandwidth"] = data["connectionsBandwidth"]
-    else:
-        out["connections_bandwidth"] = ""
-    if data.get("lagName") is not None:
-        out["lag_name"] = data["lagName"]
-    else:
-        out["lag_name"] = ""
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    if data.get("tags") is not None:
-        import capo_direct_connect.types.tag_list
-
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("childConnectionTags") is not None:
-        import capo_direct_connect.types.tag_list
-
-        out["child_connection_tags"] = (
-            capo_direct_connect.types.tag_list.deserialize_aws_json_1_1(
-                data["childConnectionTags"]
-            )
-        )
-    if data.get("providerName") is not None:
-        out["provider_name"] = data["providerName"]
-    if data.get("requestMACSec") is not None:
-        out["request_mac_sec"] = data["requestMACSec"]
-    if data.get("billingMode") is not None:
-        import capo_direct_connect.types.request_billing_mode
-
-        out["billing_mode"] = (
-            capo_direct_connect.types.request_billing_mode.deserialize_aws_json_1_1(
-                data["billingMode"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateLagRequest) -> dict:
     out: dict = {}
@@ -159,53 +110,6 @@ def serialize_cbor(value: CreateLagRequest) -> dict:
         out["billingMode"] = (
             capo_direct_connect.types.request_billing_mode.serialize_cbor(
                 value["billing_mode"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateLagRequest:
-    out: CreateLagRequest = {}  # type: ignore[typeddict-item]
-    if data.get("numberOfConnections") is not None:
-        out["number_of_connections"] = data["numberOfConnections"]
-    else:
-        out["number_of_connections"] = 0
-    if data.get("location") is not None:
-        out["location"] = data["location"]
-    else:
-        out["location"] = ""
-    if data.get("connectionsBandwidth") is not None:
-        out["connections_bandwidth"] = data["connectionsBandwidth"]
-    else:
-        out["connections_bandwidth"] = ""
-    if data.get("lagName") is not None:
-        out["lag_name"] = data["lagName"]
-    else:
-        out["lag_name"] = ""
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    if data.get("tags") is not None:
-        import capo_direct_connect.types.tag_list
-
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_cbor(data["tags"])
-    if data.get("childConnectionTags") is not None:
-        import capo_direct_connect.types.tag_list
-
-        out["child_connection_tags"] = (
-            capo_direct_connect.types.tag_list.deserialize_cbor(
-                data["childConnectionTags"]
-            )
-        )
-    if data.get("providerName") is not None:
-        out["provider_name"] = data["providerName"]
-    if data.get("requestMACSec") is not None:
-        out["request_mac_sec"] = data["requestMACSec"]
-    if data.get("billingMode") is not None:
-        import capo_direct_connect.types.request_billing_mode
-
-        out["billing_mode"] = (
-            capo_direct_connect.types.request_billing_mode.deserialize_cbor(
-                data["billingMode"]
             )
         )
     return out

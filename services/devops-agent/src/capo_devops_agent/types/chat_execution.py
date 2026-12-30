@@ -27,33 +27,6 @@ class ChatExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatExecution) -> dict:
-    out: dict = {}
-    out["executionId"] = value["execution_id"]
-    import capo_devops_agent.types._prelude.timestamp
-
-    out["createdAt"] = capo_devops_agent.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_devops_agent.types._prelude.timestamp
-
-        out["updatedAt"] = capo_devops_agent.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    if "archive_status" in value:
-        import capo_devops_agent.types.chat_archive_status
-
-        out["archiveStatus"] = (
-            capo_devops_agent.types.chat_archive_status.serialize_json(
-                value["archive_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChatExecution:
     out: ChatExecution = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

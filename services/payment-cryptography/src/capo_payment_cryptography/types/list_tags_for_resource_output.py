@@ -17,18 +17,6 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTagsForResourceOutput) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography.types.tags
-
-    out["Tags"] = capo_payment_cryptography.types.tags.serialize_aws_json_1_0(
-        value["tags"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

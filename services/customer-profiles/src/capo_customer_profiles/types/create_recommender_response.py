@@ -17,16 +17,6 @@ class CreateRecommenderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecommenderResponse) -> dict:
-    out: dict = {}
-    out["RecommenderArn"] = value["recommender_arn"]
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateRecommenderResponse:
     out: CreateRecommenderResponse = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderArn") is not None:

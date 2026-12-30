@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.max_signin_session_duration_type
@@ -79,42 +77,3 @@ def serialize_query(
         capo_iam.types.tag_list_type.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateRoleRequest:
-    out: CreateRoleRequest = {}  # type: ignore[typeddict-item]
-    child_path = el.find("Path")
-    if child_path is not None:
-        out["path"] = str(child_path.text or "")
-    child_role_name = el.find("RoleName")
-    if child_role_name is not None:
-        out["role_name"] = str(child_role_name.text or "")
-    else:
-        out["role_name"] = ""
-    child_assume_role_policy_document = el.find("AssumeRolePolicyDocument")
-    if child_assume_role_policy_document is not None:
-        out["assume_role_policy_document"] = str(
-            child_assume_role_policy_document.text or ""
-        )
-    else:
-        out["assume_role_policy_document"] = ""
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_max_session_duration = el.find("MaxSessionDuration")
-    if child_max_session_duration is not None:
-        out["max_session_duration"] = int(child_max_session_duration.text or "")
-    child_max_signin_session_duration = el.find("MaxSigninSessionDuration")
-    if child_max_signin_session_duration is not None:
-        out["max_signin_session_duration"] = int(
-            child_max_signin_session_duration.text or ""
-        )
-    child_permissions_boundary = el.find("PermissionsBoundary")
-    if child_permissions_boundary is not None:
-        out["permissions_boundary"] = str(child_permissions_boundary.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_iam.types.tag_list_type
-
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
-    return out

@@ -19,23 +19,6 @@ class DescribeAssessmentTargetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAssessmentTargetsResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.assessment_target_list
-
-    out["assessmentTargets"] = (
-        capo_inspector.types.assessment_target_list.serialize_aws_json_1_1(
-            value["assessment_targets"]
-        )
-    )
-    import capo_inspector.types.failed_items
-
-    out["failedItems"] = capo_inspector.types.failed_items.serialize_aws_json_1_1(
-        value["failed_items"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAssessmentTargetsResponse:
     out: DescribeAssessmentTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentTargets") is not None:

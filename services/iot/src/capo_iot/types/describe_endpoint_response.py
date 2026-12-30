@@ -14,13 +14,6 @@ class DescribeEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEndpointResponse) -> dict:
-    out: dict = {}
-    if "endpoint_address" in value:
-        out["endpointAddress"] = value["endpoint_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeEndpointResponse:
     out: DescribeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpointAddress") is not None:

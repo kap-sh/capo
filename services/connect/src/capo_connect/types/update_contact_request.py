@@ -100,69 +100,6 @@ def serialize_json(value: UpdateContactRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateContactRequest:
-    out: UpdateContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("References") is not None:
-        import capo_connect.types.contact_references
-
-        out["references"] = capo_connect.types.contact_references.deserialize_json(
-            data["References"]
-        )
-    if data.get("SegmentAttributes") is not None:
-        import capo_connect.types.segment_attributes
-
-        out["segment_attributes"] = (
-            capo_connect.types.segment_attributes.deserialize_json(
-                data["SegmentAttributes"]
-            )
-        )
-    if data.get("QueueInfo") is not None:
-        import capo_connect.types.queue_info_input
-
-        out["queue_info"] = capo_connect.types.queue_info_input.deserialize_json(
-            data["QueueInfo"]
-        )
-    if data.get("UserInfo") is not None:
-        import capo_connect.types.user_info
-
-        out["user_info"] = capo_connect.types.user_info.deserialize_json(
-            data["UserInfo"]
-        )
-    if data.get("CustomerEndpoint") is not None:
-        import capo_connect.types.endpoint
-
-        out["customer_endpoint"] = capo_connect.types.endpoint.deserialize_json(
-            data["CustomerEndpoint"]
-        )
-    if data.get("SystemEndpoint") is not None:
-        import capo_connect.types.endpoint
-
-        out["system_endpoint"] = capo_connect.types.endpoint.deserialize_json(
-            data["SystemEndpoint"]
-        )
-    if data.get("AdditionalRecipients") is not None:
-        import capo_connect.types.nullable_additional_recipients
-
-        out["additional_recipients"] = (
-            capo_connect.types.nullable_additional_recipients.deserialize_json(
-                data["AdditionalRecipients"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

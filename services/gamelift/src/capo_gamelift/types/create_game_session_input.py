@@ -80,37 +80,6 @@ def serialize_aws_json_1_1(value: CreateGameSessionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateGameSessionInput:
-    out: CreateGameSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("AliasId") is not None:
-        out["alias_id"] = data["AliasId"]
-    if data.get("MaximumPlayerSessionCount") is not None:
-        out["maximum_player_session_count"] = data["MaximumPlayerSessionCount"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("GameProperties") is not None:
-        import capo_gamelift.types.game_property_list
-
-        out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_aws_json_1_1(
-                data["GameProperties"]
-            )
-        )
-    if data.get("CreatorId") is not None:
-        out["creator_id"] = data["CreatorId"]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("GameSessionData") is not None:
-        out["game_session_data"] = data["GameSessionData"]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateGameSessionInput) -> dict:
     out: dict = {}
@@ -138,37 +107,6 @@ def serialize_cbor(value: CreateGameSessionInput) -> dict:
         out["GameSessionData"] = value["game_session_data"]
     if "location" in value:
         out["Location"] = value["location"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateGameSessionInput:
-    out: CreateGameSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("AliasId") is not None:
-        out["alias_id"] = data["AliasId"]
-    if data.get("MaximumPlayerSessionCount") is not None:
-        out["maximum_player_session_count"] = data["MaximumPlayerSessionCount"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("GameProperties") is not None:
-        import capo_gamelift.types.game_property_list
-
-        out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_cbor(
-                data["GameProperties"]
-            )
-        )
-    if data.get("CreatorId") is not None:
-        out["creator_id"] = data["CreatorId"]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("GameSessionData") is not None:
-        out["game_session_data"] = data["GameSessionData"]
-    if data.get("Location") is not None:
-        out["location"] = data["Location"]
     return out
 
 

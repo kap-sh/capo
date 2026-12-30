@@ -20,16 +20,3 @@ def serialize_json(value: SentimentConfiguration) -> dict:
 
     out["Behavior"] = capo_connect.types.behavior.serialize_json(value["behavior"])
     return out
-
-
-def deserialize_json(data: dict) -> SentimentConfiguration:
-    out: SentimentConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Behavior") is not None:
-        import capo_connect.types.behavior
-
-        out["behavior"] = capo_connect.types.behavior.deserialize_json(data["Behavior"])
-    else:
-        import typing
-
-        out["behavior"] = typing.cast("capo_connect.types.behavior.Behavior", "")
-    return out

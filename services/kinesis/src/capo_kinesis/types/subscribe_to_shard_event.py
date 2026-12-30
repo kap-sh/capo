@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis._protocol.eventstream import HeaderValue, Message
+from capo_kinesis._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_kinesis.types.child_shard_list
@@ -26,24 +26,6 @@ class SubscribeToShardEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubscribeToShardEvent) -> dict:
-    out: dict = {}
-    import capo_kinesis.types.record_list
-
-    out["Records"] = capo_kinesis.types.record_list.serialize_aws_json_1_1(
-        value["records"]
-    )
-    out["ContinuationSequenceNumber"] = value["continuation_sequence_number"]
-    out["MillisBehindLatest"] = value["millis_behind_latest"]
-    if "child_shards" in value:
-        import capo_kinesis.types.child_shard_list
-
-        out["ChildShards"] = capo_kinesis.types.child_shard_list.serialize_aws_json_1_1(
-            value["child_shards"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubscribeToShardEvent:
     out: SubscribeToShardEvent = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
@@ -71,17 +53,6 @@ def deserialize_aws_json_1_1(data: dict) -> SubscribeToShardEvent:
             )
         )
     return out
-
-
-def serialize_event_aws_json_1_1(value: SubscribeToShardEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "SubscribeToShardEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_aws_json_1_1(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_aws_json_1_1(message: Message) -> SubscribeToShardEvent:

@@ -30,30 +30,3 @@ def serialize_aws_json_1_0(value: MeasureValue) -> dict:
         value["type"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> MeasureValue:
-    out: MeasureValue = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("Type") is not None:
-        import capo_timestream_write.types.measure_value_type
-
-        out["type"] = (
-            capo_timestream_write.types.measure_value_type.deserialize_aws_json_1_0(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_timestream_write.types.measure_value_type.MeasureValueType", ""
-        )
-    return out

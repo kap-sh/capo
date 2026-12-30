@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.entity_list_type
     import capo_iam.types.marker_type
@@ -38,19 +36,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxItems", str(value["max_items"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> GetAccountAuthorizationDetailsRequest:
-    out: GetAccountAuthorizationDetailsRequest = {}  # type: ignore[typeddict-item]
-    child_filter = el.find("Filter")
-    if child_filter is not None:
-        import capo_iam.types.entity_list_type
-
-        out["filter"] = capo_iam.types.entity_list_type.deserialize_query(child_filter)
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

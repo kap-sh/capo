@@ -21,23 +21,6 @@ class ListFileSharesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFileSharesOutput) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "file_share_info_list" in value:
-        import capo_storage_gateway.types.file_share_info_list
-
-        out["FileShareInfoList"] = (
-            capo_storage_gateway.types.file_share_info_list.serialize_aws_json_1_1(
-                value["file_share_info_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFileSharesOutput:
     out: ListFileSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

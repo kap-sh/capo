@@ -29,35 +29,6 @@ class GetBulkPublishDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBulkPublishDetailsResponse) -> dict:
-    out: dict = {}
-    if "identity_pool_id" in value:
-        out["IdentityPoolId"] = value["identity_pool_id"]
-    if "bulk_publish_start_time" in value:
-        import capo_cognito_sync.types.date
-
-        out["BulkPublishStartTime"] = capo_cognito_sync.types.date.serialize_json(
-            value["bulk_publish_start_time"]
-        )
-    if "bulk_publish_complete_time" in value:
-        import capo_cognito_sync.types.date
-
-        out["BulkPublishCompleteTime"] = capo_cognito_sync.types.date.serialize_json(
-            value["bulk_publish_complete_time"]
-        )
-    if "bulk_publish_status" in value:
-        import capo_cognito_sync.types.bulk_publish_status
-
-        out["BulkPublishStatus"] = (
-            capo_cognito_sync.types.bulk_publish_status.serialize_json(
-                value["bulk_publish_status"]
-            )
-        )
-    if "failure_message" in value:
-        out["FailureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBulkPublishDetailsResponse:
     out: GetBulkPublishDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:

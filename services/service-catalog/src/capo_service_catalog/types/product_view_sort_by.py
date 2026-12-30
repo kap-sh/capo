@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.servicecatalog#ProductViewSortBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ProductViewSortBy: TypeAlias = Literal[
     "Title",
@@ -14,14 +14,6 @@ def serialize_aws_json_1_1(value: ProductViewSortBy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProductViewSortBy:
-    return cast(ProductViewSortBy, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ProductViewSortBy) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> ProductViewSortBy:
-    return cast(ProductViewSortBy, data)

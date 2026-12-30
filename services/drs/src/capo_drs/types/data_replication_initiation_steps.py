@@ -11,15 +11,6 @@ DataReplicationInitiationSteps: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataReplicationInitiationSteps) -> list:
-    import capo_drs.types.data_replication_initiation_step
-
-    out: list = []
-    for item in value:
-        out.append(capo_drs.types.data_replication_initiation_step.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataReplicationInitiationSteps:
     import capo_drs.types.data_replication_initiation_step
 

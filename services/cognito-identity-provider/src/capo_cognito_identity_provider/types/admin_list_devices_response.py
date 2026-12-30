@@ -21,21 +21,6 @@ class AdminListDevicesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminListDevicesResponse) -> dict:
-    out: dict = {}
-    if "devices" in value:
-        import capo_cognito_identity_provider.types.device_list_type
-
-        out["Devices"] = (
-            capo_cognito_identity_provider.types.device_list_type.serialize_aws_json_1_1(
-                value["devices"]
-            )
-        )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminListDevicesResponse:
     out: AdminListDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Devices") is not None:

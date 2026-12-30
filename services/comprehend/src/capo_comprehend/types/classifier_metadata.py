@@ -23,25 +23,6 @@ class ClassifierMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClassifierMetadata) -> dict:
-    out: dict = {}
-    if "number_of_labels" in value:
-        out["NumberOfLabels"] = value["number_of_labels"]
-    if "number_of_trained_documents" in value:
-        out["NumberOfTrainedDocuments"] = value["number_of_trained_documents"]
-    if "number_of_test_documents" in value:
-        out["NumberOfTestDocuments"] = value["number_of_test_documents"]
-    if "evaluation_metrics" in value:
-        import capo_comprehend.types.classifier_evaluation_metrics
-
-        out["EvaluationMetrics"] = (
-            capo_comprehend.types.classifier_evaluation_metrics.serialize_aws_json_1_1(
-                value["evaluation_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClassifierMetadata:
     out: ClassifierMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfLabels") is not None:
@@ -62,25 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> ClassifierMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClassifierMetadata) -> dict:
-    out: dict = {}
-    if "number_of_labels" in value:
-        out["NumberOfLabels"] = value["number_of_labels"]
-    if "number_of_trained_documents" in value:
-        out["NumberOfTrainedDocuments"] = value["number_of_trained_documents"]
-    if "number_of_test_documents" in value:
-        out["NumberOfTestDocuments"] = value["number_of_test_documents"]
-    if "evaluation_metrics" in value:
-        import capo_comprehend.types.classifier_evaluation_metrics
-
-        out["EvaluationMetrics"] = (
-            capo_comprehend.types.classifier_evaluation_metrics.serialize_cbor(
-                value["evaluation_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ClassifierMetadata:
     out: ClassifierMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfLabels") is not None:

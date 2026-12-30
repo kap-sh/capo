@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.auditmanager#SettingAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SettingAttribute: TypeAlias = Literal[
     "ALL",
@@ -17,7 +17,3 @@ SettingAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SettingAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SettingAttribute:
-    return cast(SettingAttribute, data)

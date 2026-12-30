@@ -76,49 +76,6 @@ def serialize_aws_json_1_1(value: Extensions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Extensions:
-    out: Extensions = {}  # type: ignore[typeddict-item]
-    if data.get("CertificatePolicies") is not None:
-        import capo_acm_pca.types.certificate_policy_list
-
-        out["certificate_policies"] = (
-            capo_acm_pca.types.certificate_policy_list.deserialize_aws_json_1_1(
-                data["CertificatePolicies"]
-            )
-        )
-    if data.get("ExtendedKeyUsage") is not None:
-        import capo_acm_pca.types.extended_key_usage_list
-
-        out["extended_key_usage"] = (
-            capo_acm_pca.types.extended_key_usage_list.deserialize_aws_json_1_1(
-                data["ExtendedKeyUsage"]
-            )
-        )
-    if data.get("KeyUsage") is not None:
-        import capo_acm_pca.types.key_usage
-
-        out["key_usage"] = capo_acm_pca.types.key_usage.deserialize_aws_json_1_1(
-            data["KeyUsage"]
-        )
-    if data.get("SubjectAlternativeNames") is not None:
-        import capo_acm_pca.types.general_name_list
-
-        out["subject_alternative_names"] = (
-            capo_acm_pca.types.general_name_list.deserialize_aws_json_1_1(
-                data["SubjectAlternativeNames"]
-            )
-        )
-    if data.get("CustomExtensions") is not None:
-        import capo_acm_pca.types.custom_extension_list
-
-        out["custom_extensions"] = (
-            capo_acm_pca.types.custom_extension_list.deserialize_aws_json_1_1(
-                data["CustomExtensions"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Extensions) -> dict:
     out: dict = {}
@@ -158,49 +115,6 @@ def serialize_cbor(value: Extensions) -> dict:
         out["CustomExtensions"] = (
             capo_acm_pca.types.custom_extension_list.serialize_cbor(
                 value["custom_extensions"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> Extensions:
-    out: Extensions = {}  # type: ignore[typeddict-item]
-    if data.get("CertificatePolicies") is not None:
-        import capo_acm_pca.types.certificate_policy_list
-
-        out["certificate_policies"] = (
-            capo_acm_pca.types.certificate_policy_list.deserialize_cbor(
-                data["CertificatePolicies"]
-            )
-        )
-    if data.get("ExtendedKeyUsage") is not None:
-        import capo_acm_pca.types.extended_key_usage_list
-
-        out["extended_key_usage"] = (
-            capo_acm_pca.types.extended_key_usage_list.deserialize_cbor(
-                data["ExtendedKeyUsage"]
-            )
-        )
-    if data.get("KeyUsage") is not None:
-        import capo_acm_pca.types.key_usage
-
-        out["key_usage"] = capo_acm_pca.types.key_usage.deserialize_cbor(
-            data["KeyUsage"]
-        )
-    if data.get("SubjectAlternativeNames") is not None:
-        import capo_acm_pca.types.general_name_list
-
-        out["subject_alternative_names"] = (
-            capo_acm_pca.types.general_name_list.deserialize_cbor(
-                data["SubjectAlternativeNames"]
-            )
-        )
-    if data.get("CustomExtensions") is not None:
-        import capo_acm_pca.types.custom_extension_list
-
-        out["custom_extensions"] = (
-            capo_acm_pca.types.custom_extension_list.deserialize_cbor(
-                data["CustomExtensions"]
             )
         )
     return out

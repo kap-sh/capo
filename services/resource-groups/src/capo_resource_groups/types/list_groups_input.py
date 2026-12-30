@@ -29,18 +29,3 @@ def serialize_json(value: ListGroupsInput) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListGroupsInput:
-    out: ListGroupsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_resource_groups.types.group_filter_list
-
-        out["filters"] = capo_resource_groups.types.group_filter_list.deserialize_json(
-            data["Filters"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

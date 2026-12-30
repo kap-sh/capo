@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmeetings#TranscribeMedicalType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TranscribeMedicalType: TypeAlias = Literal[
     "CONVERSATION",
@@ -11,7 +11,3 @@ TranscribeMedicalType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TranscribeMedicalType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TranscribeMedicalType:
-    return cast(TranscribeMedicalType, data)

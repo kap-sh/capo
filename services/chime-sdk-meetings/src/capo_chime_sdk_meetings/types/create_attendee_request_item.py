@@ -33,23 +33,6 @@ def serialize_json(value: CreateAttendeeRequestItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAttendeeRequestItem:
-    out: CreateAttendeeRequestItem = {}  # type: ignore[typeddict-item]
-    if data.get("ExternalUserId") is not None:
-        out["external_user_id"] = data["ExternalUserId"]
-    else:
-        out["external_user_id"] = ""
-    if data.get("Capabilities") is not None:
-        import capo_chime_sdk_meetings.types.attendee_capabilities
-
-        out["capabilities"] = (
-            capo_chime_sdk_meetings.types.attendee_capabilities.deserialize_json(
-                data["Capabilities"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateAttendeeRequestItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_user_id" in value:

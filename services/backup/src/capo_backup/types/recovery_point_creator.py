@@ -29,27 +29,6 @@ class RecoveryPointCreator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPointCreator) -> dict:
-    out: dict = {}
-    if "backup_plan_id" in value:
-        out["BackupPlanId"] = value["backup_plan_id"]
-    if "backup_plan_arn" in value:
-        out["BackupPlanArn"] = value["backup_plan_arn"]
-    if "backup_plan_name" in value:
-        out["BackupPlanName"] = value["backup_plan_name"]
-    if "backup_plan_version" in value:
-        out["BackupPlanVersion"] = value["backup_plan_version"]
-    if "backup_rule_id" in value:
-        out["BackupRuleId"] = value["backup_rule_id"]
-    if "backup_rule_name" in value:
-        out["BackupRuleName"] = value["backup_rule_name"]
-    if "backup_rule_cron" in value:
-        out["BackupRuleCron"] = value["backup_rule_cron"]
-    if "backup_rule_timezone" in value:
-        out["BackupRuleTimezone"] = value["backup_rule_timezone"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryPointCreator:
     out: RecoveryPointCreator = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanId") is not None:

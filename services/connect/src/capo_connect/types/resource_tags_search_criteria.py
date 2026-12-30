@@ -27,16 +27,3 @@ def serialize_json(value: ResourceTagsSearchCriteria) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ResourceTagsSearchCriteria:
-    out: ResourceTagsSearchCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("TagSearchCondition") is not None:
-        import capo_connect.types.tag_search_condition
-
-        out["tag_search_condition"] = (
-            capo_connect.types.tag_search_condition.deserialize_json(
-                data["TagSearchCondition"]
-            )
-        )
-    return out

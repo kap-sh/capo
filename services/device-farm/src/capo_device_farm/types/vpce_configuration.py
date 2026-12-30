@@ -34,21 +34,6 @@ class VPCEConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VPCEConfiguration) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "vpce_configuration_name" in value:
-        out["vpceConfigurationName"] = value["vpce_configuration_name"]
-    if "vpce_service_name" in value:
-        out["vpceServiceName"] = value["vpce_service_name"]
-    if "service_dns_name" in value:
-        out["serviceDnsName"] = value["service_dns_name"]
-    if "vpce_configuration_description" in value:
-        out["vpceConfigurationDescription"] = value["vpce_configuration_description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VPCEConfiguration:
     out: VPCEConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

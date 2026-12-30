@@ -34,46 +34,6 @@ class BehaviorModelTrainingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BehaviorModelTrainingSummary) -> dict:
-    out: dict = {}
-    if "security_profile_name" in value:
-        out["securityProfileName"] = value["security_profile_name"]
-    if "behavior_name" in value:
-        out["behaviorName"] = value["behavior_name"]
-    if "training_data_collection_start_date" in value:
-        import capo_iot.types.timestamp
-
-        out["trainingDataCollectionStartDate"] = (
-            capo_iot.types.timestamp.serialize_json(
-                value["training_data_collection_start_date"]
-            )
-        )
-    if "model_status" in value:
-        import capo_iot.types.model_status
-
-        out["modelStatus"] = capo_iot.types.model_status.serialize_json(
-            value["model_status"]
-        )
-    if "datapoints_collection_percentage" in value:
-        out["datapointsCollectionPercentage"] = (
-            "NaN"
-            if value["datapoints_collection_percentage"]
-            != value["datapoints_collection_percentage"]
-            else "Infinity"
-            if value["datapoints_collection_percentage"] == float("inf")
-            else "-Infinity"
-            if value["datapoints_collection_percentage"] == float("-inf")
-            else value["datapoints_collection_percentage"]
-        )
-    if "last_model_refresh_date" in value:
-        import capo_iot.types.timestamp
-
-        out["lastModelRefreshDate"] = capo_iot.types.timestamp.serialize_json(
-            value["last_model_refresh_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BehaviorModelTrainingSummary:
     out: BehaviorModelTrainingSummary = {}  # type: ignore[typeddict-item]
     if data.get("securityProfileName") is not None:

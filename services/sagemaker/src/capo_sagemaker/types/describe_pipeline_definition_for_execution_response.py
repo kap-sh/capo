@@ -19,21 +19,6 @@ class DescribePipelineDefinitionForExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribePipelineDefinitionForExecutionResponse,
-) -> dict:
-    out: dict = {}
-    if "pipeline_definition" in value:
-        out["PipelineDefinition"] = value["pipeline_definition"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribePipelineDefinitionForExecutionResponse:

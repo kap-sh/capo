@@ -16,18 +16,6 @@ class SetRiskConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetRiskConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_cognito_identity_provider.types.risk_configuration_type
-
-    out["RiskConfiguration"] = (
-        capo_cognito_identity_provider.types.risk_configuration_type.serialize_aws_json_1_1(
-            value["risk_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetRiskConfigurationResponse:
     out: SetRiskConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RiskConfiguration") is not None:

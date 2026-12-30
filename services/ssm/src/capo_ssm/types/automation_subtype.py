@@ -9,9 +9,5 @@ AutomationSubtype: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomationSubtype) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> AutomationSubtype:
     return cast(AutomationSubtype, data)

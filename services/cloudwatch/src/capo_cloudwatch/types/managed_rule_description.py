@@ -24,23 +24,6 @@ class ManagedRuleDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManagedRuleDescription) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "rule_state" in value:
-        import capo_cloudwatch.types.managed_rule_state
-
-        out["RuleState"] = (
-            capo_cloudwatch.types.managed_rule_state.serialize_aws_json_1_0(
-                value["rule_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ManagedRuleDescription:
     out: ManagedRuleDescription = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:
@@ -59,22 +42,6 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedRuleDescription:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ManagedRuleDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "template_name" in value:
-        pairs.append((f"{key_prefix}TemplateName", str(value["template_name"])))
-    if "resource_arn" in value:
-        pairs.append((f"{key_prefix}ResourceARN", str(value["resource_arn"])))
-    if "rule_state" in value:
-        import capo_cloudwatch.types.managed_rule_state
-
-        capo_cloudwatch.types.managed_rule_state.serialize_query(
-            value["rule_state"], pairs, f"{key_prefix}RuleState"
-        )
-
-
 def deserialize_query(el: Element) -> ManagedRuleDescription:
     out: ManagedRuleDescription = {}  # type: ignore[typeddict-item]
     child_template_name = el.find("TemplateName")
@@ -94,21 +61,6 @@ def deserialize_query(el: Element) -> ManagedRuleDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ManagedRuleDescription) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["TemplateName"] = value["template_name"]
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "rule_state" in value:
-        import capo_cloudwatch.types.managed_rule_state
-
-        out["RuleState"] = capo_cloudwatch.types.managed_rule_state.serialize_cbor(
-            value["rule_state"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ManagedRuleDescription:
     out: ManagedRuleDescription = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:

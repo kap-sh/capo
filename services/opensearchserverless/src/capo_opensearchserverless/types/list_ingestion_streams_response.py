@@ -18,21 +18,6 @@ class ListIngestionStreamsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListIngestionStreamsResponse) -> dict:
-    out: dict = {}
-    if "ingestion_stream_summaries" in value:
-        import capo_opensearchserverless.types.ingestion_stream_summaries
-
-        out["ingestionStreamSummaries"] = (
-            capo_opensearchserverless.types.ingestion_stream_summaries.serialize_aws_json_1_0(
-                value["ingestion_stream_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListIngestionStreamsResponse:
     out: ListIngestionStreamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionStreamSummaries") is not None:

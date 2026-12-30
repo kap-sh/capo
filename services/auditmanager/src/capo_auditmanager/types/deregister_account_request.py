@@ -11,8 +11,3 @@ class DeregisterAccountRequest(TypedDict, closed=True):
 def serialize_json(value: DeregisterAccountRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterAccountRequest:
-    out: DeregisterAccountRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -13,20 +13,6 @@ MetricCollectionTypes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MetricCollectionTypes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.metric_collection_type
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.metric_collection_type.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> MetricCollectionTypes:
     import capo_auto_scaling.types.metric_collection_type
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> MetricCollectionTypes:
             capo_auto_scaling.types.metric_collection_type.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: MetricCollectionTypes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.metric_collection_type
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.metric_collection_type.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> MetricCollectionTypes:

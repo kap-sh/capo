@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.marker_type
@@ -38,27 +36,3 @@ def serialize_query(
     capo_iam.types.service_namespace_list_type.serialize_query(
         value["service_namespaces"], pairs, f"{key_prefix}ServiceNamespaces"
     )
-
-
-def deserialize_query(el: Element) -> ListPoliciesGrantingServiceAccessRequest:
-    out: ListPoliciesGrantingServiceAccessRequest = {}  # type: ignore[typeddict-item]
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_arn = el.find("Arn")
-    if child_arn is not None:
-        out["arn"] = str(child_arn.text or "")
-    else:
-        out["arn"] = ""
-    child_service_namespaces = el.find("ServiceNamespaces")
-    if child_service_namespaces is not None:
-        import capo_iam.types.service_namespace_list_type
-
-        out["service_namespaces"] = (
-            capo_iam.types.service_namespace_list_type.deserialize_query(
-                child_service_namespaces
-            )
-        )
-    else:
-        out["service_namespaces"] = []
-    return out

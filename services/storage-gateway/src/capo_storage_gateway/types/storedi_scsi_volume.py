@@ -63,59 +63,6 @@ class StorediSCSIVolume(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorediSCSIVolume) -> dict:
-    out: dict = {}
-    if "volume_arn" in value:
-        out["VolumeARN"] = value["volume_arn"]
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    if "volume_type" in value:
-        out["VolumeType"] = value["volume_type"]
-    if "volume_status" in value:
-        out["VolumeStatus"] = value["volume_status"]
-    if "volume_attachment_status" in value:
-        out["VolumeAttachmentStatus"] = value["volume_attachment_status"]
-    out["VolumeSizeInBytes"] = value.get("volume_size_in_bytes", 0)
-    if "volume_progress" in value:
-        out["VolumeProgress"] = (
-            "NaN"
-            if value["volume_progress"] != value["volume_progress"]
-            else "Infinity"
-            if value["volume_progress"] == float("inf")
-            else "-Infinity"
-            if value["volume_progress"] == float("-inf")
-            else value["volume_progress"]
-        )
-    if "volume_disk_id" in value:
-        out["VolumeDiskId"] = value["volume_disk_id"]
-    if "source_snapshot_id" in value:
-        out["SourceSnapshotId"] = value["source_snapshot_id"]
-    out["PreservedExistingData"] = value.get("preserved_existing_data", False)
-    if "volumei_scsi_attributes" in value:
-        import capo_storage_gateway.types.volumei_scsi_attributes
-
-        out["VolumeiSCSIAttributes"] = (
-            capo_storage_gateway.types.volumei_scsi_attributes.serialize_aws_json_1_1(
-                value["volumei_scsi_attributes"]
-            )
-        )
-    if "created_date" in value:
-        import capo_storage_gateway.types.created_date
-
-        out["CreatedDate"] = (
-            capo_storage_gateway.types.created_date.serialize_aws_json_1_1(
-                value["created_date"]
-            )
-        )
-    if "volume_used_in_bytes" in value:
-        out["VolumeUsedInBytes"] = value["volume_used_in_bytes"]
-    if "kms_key" in value:
-        out["KMSKey"] = value["kms_key"]
-    if "target_name" in value:
-        out["TargetName"] = value["target_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StorediSCSIVolume:
     out: StorediSCSIVolume = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:

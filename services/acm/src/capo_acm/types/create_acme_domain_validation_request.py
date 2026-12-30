@@ -43,32 +43,3 @@ def serialize_aws_json_1_1(value: CreateAcmeDomainValidationRequest) -> dict:
 
         out["Tags"] = capo_acm.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAcmeDomainValidationRequest:
-    out: CreateAcmeDomainValidationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    if data.get("AcmeEndpointArn") is not None:
-        out["acme_endpoint_arn"] = data["AcmeEndpointArn"]
-    else:
-        out["acme_endpoint_arn"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("PrevalidationOptions") is not None:
-        import capo_acm.types.prevalidation_options
-
-        out["prevalidation_options"] = (
-            capo_acm.types.prevalidation_options.deserialize_aws_json_1_1(
-                data["PrevalidationOptions"]
-            )
-        )
-    else:
-        out["prevalidation_options"] = {"$unknown": {"name": ""}}
-    if data.get("Tags") is not None:
-        import capo_acm.types.tag_list
-
-        out["tags"] = capo_acm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out

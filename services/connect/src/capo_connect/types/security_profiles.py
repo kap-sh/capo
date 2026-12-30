@@ -18,14 +18,3 @@ def serialize_json(value: SecurityProfiles) -> list:
     for item in value:
         out.append(capo_connect.types.security_profile_item.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SecurityProfiles:
-    import capo_connect.types.security_profile_item
-
-    out: SecurityProfiles = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.security_profile_item.deserialize_json(item))
-    return out

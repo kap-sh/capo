@@ -36,30 +36,6 @@ class QPluginCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QPluginCard) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["title"] = value["title"]
-    import capo_qapps.types.dependency_list
-
-    out["dependencies"] = capo_qapps.types.dependency_list.serialize_json(
-        value["dependencies"]
-    )
-    import capo_qapps.types.card_type
-
-    out["type"] = capo_qapps.types.card_type.serialize_json(value["type"])
-    out["prompt"] = value["prompt"]
-    import capo_qapps.types.plugin_type
-
-    out["pluginType"] = capo_qapps.types.plugin_type.serialize_json(
-        value["plugin_type"]
-    )
-    out["pluginId"] = value["plugin_id"]
-    if "action_identifier" in value:
-        out["actionIdentifier"] = value["action_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> QPluginCard:
     out: QPluginCard = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

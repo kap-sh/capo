@@ -30,29 +30,6 @@ class RemoteSourceActionInvocationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteSourceActionInvocationResult) -> dict:
-    out: dict = {}
-    if "remote_source_action_id" in value:
-        out["remoteSourceActionID"] = value["remote_source_action_id"]
-    if "connector_owner_account_id" in value:
-        out["connectorOwnerAccountID"] = value["connector_owner_account_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "started_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["startedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["endedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemoteSourceActionInvocationResult:
     out: RemoteSourceActionInvocationResult = {}  # type: ignore[typeddict-item]
     if data.get("remoteSourceActionID") is not None:

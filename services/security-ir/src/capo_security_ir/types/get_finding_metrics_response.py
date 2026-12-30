@@ -35,30 +35,6 @@ class GetFindingMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingMetricsResponse) -> dict:
-    out: dict = {}
-    out["findingsIngestedSecurityHub"] = value["findings_ingested_security_hub"]
-    out["findingsIngestedGuardDuty"] = value["findings_ingested_guard_duty"]
-    out["findingsTriaged"] = value["findings_triaged"]
-    out["findingsTriagedFalsePositive"] = value["findings_triaged_false_positive"]
-    if "total_findings_investigated" in value:
-        out["totalFindingsInvestigated"] = value["total_findings_investigated"]
-    out["findingsInvestigated"] = value["findings_investigated"]
-    out["findingsInvestigatedFalsePositive"] = value[
-        "findings_investigated_false_positive"
-    ]
-    out["findingsEscalated"] = value["findings_escalated"]
-    out["findingsEscalatedFalsePositive"] = value["findings_escalated_false_positive"]
-    out["findingsTruePositive"] = value["findings_true_positive"]
-    if "findings_triaged_in_progress" in value:
-        out["findingsTriagedInProgress"] = value["findings_triaged_in_progress"]
-    out["findingsInvestigatedInProgress"] = value["findings_investigated_in_progress"]
-    out["findingsEscalatedInProgress"] = value["findings_escalated_in_progress"]
-    if "posture_findings" in value:
-        out["postureFindings"] = value["posture_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingMetricsResponse:
     out: GetFindingMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingsIngestedSecurityHub") is not None:

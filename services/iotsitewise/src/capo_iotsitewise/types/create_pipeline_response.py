@@ -25,19 +25,6 @@ class CreatePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePipelineResponse) -> dict:
-    out: dict = {}
-    out["pipelineName"] = value["pipeline_name"]
-    out["pipelineArn"] = value["pipeline_arn"]
-    out["version"] = value["version"]
-    import capo_iotsitewise.types.resource_status
-
-    out["status"] = capo_iotsitewise.types.resource_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePipelineResponse:
     out: CreatePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("pipelineName") is not None:

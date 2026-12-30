@@ -21,16 +21,3 @@ def serialize_json(value: AuthorizeVpcEndpointAccessRequest) -> dict:
     out: dict = {}
     out["Account"] = value["account"]
     return out
-
-
-def deserialize_json(data: dict) -> AuthorizeVpcEndpointAccessRequest:
-    out: AuthorizeVpcEndpointAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("Account") is not None:
-        out["account"] = data["Account"]
-    else:
-        out["account"] = ""
-    return out

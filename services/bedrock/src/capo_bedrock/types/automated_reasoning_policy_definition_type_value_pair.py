@@ -17,13 +17,6 @@ class AutomatedReasoningPolicyDefinitionTypeValuePair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDefinitionTypeValuePair) -> dict:
-    out: dict = {}
-    out["typeName"] = value["type_name"]
-    out["valueName"] = value["value_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionTypeValuePair:
     out: AutomatedReasoningPolicyDefinitionTypeValuePair = {}  # type: ignore[typeddict-item]
     if data.get("typeName") is not None:

@@ -22,12 +22,3 @@ class BatchDeleteUniqueIdInput(TypedDict, closed=True):
 def serialize_json(value: BatchDeleteUniqueIdInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteUniqueIdInput:
-    out: BatchDeleteUniqueIdInput = {}  # type: ignore[typeddict-item]
-    if data.get("workflowName") is not None:
-        out["workflow_name"] = data["workflowName"]
-    else:
-        out["workflow_name"] = ""
-    return out

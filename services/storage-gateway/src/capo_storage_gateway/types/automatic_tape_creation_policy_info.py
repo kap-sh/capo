@@ -18,21 +18,6 @@ class AutomaticTapeCreationPolicyInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomaticTapeCreationPolicyInfo) -> dict:
-    out: dict = {}
-    if "automatic_tape_creation_rules" in value:
-        import capo_storage_gateway.types.automatic_tape_creation_rules
-
-        out["AutomaticTapeCreationRules"] = (
-            capo_storage_gateway.types.automatic_tape_creation_rules.serialize_aws_json_1_1(
-                value["automatic_tape_creation_rules"]
-            )
-        )
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutomaticTapeCreationPolicyInfo:
     out: AutomaticTapeCreationPolicyInfo = {}  # type: ignore[typeddict-item]
     if data.get("AutomaticTapeCreationRules") is not None:

@@ -14,12 +14,6 @@ class EvaluateExpressionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluateExpressionOutput) -> dict:
-    out: dict = {}
-    out["evaluatedExpression"] = value["evaluated_expression"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvaluateExpressionOutput:
     out: EvaluateExpressionOutput = {}  # type: ignore[typeddict-item]
     if data.get("evaluatedExpression") is not None:

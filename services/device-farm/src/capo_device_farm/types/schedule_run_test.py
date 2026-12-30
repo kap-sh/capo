@@ -49,32 +49,3 @@ def serialize_aws_json_1_1(value: ScheduleRunTest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ScheduleRunTest:
-    out: ScheduleRunTest = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_device_farm.types.test_type
-
-        out["type"] = capo_device_farm.types.test_type.deserialize_aws_json_1_1(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast("capo_device_farm.types.test_type.TestType", "")
-    if data.get("testPackageArn") is not None:
-        out["test_package_arn"] = data["testPackageArn"]
-    if data.get("testSpecArn") is not None:
-        out["test_spec_arn"] = data["testSpecArn"]
-    if data.get("filter") is not None:
-        out["filter"] = data["filter"]
-    if data.get("parameters") is not None:
-        import capo_device_farm.types.test_parameters
-
-        out["parameters"] = (
-            capo_device_farm.types.test_parameters.deserialize_aws_json_1_1(
-                data["parameters"]
-            )
-        )
-    return out

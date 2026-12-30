@@ -24,23 +24,6 @@ class ListInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInstancesResponse) -> dict:
-    out: dict = {}
-    if "resource_owner" in value:
-        out["ResourceOwner"] = value["resource_owner"]
-    if "instances" in value:
-        import capo_servicediscovery.types.instance_summary_list
-
-        out["Instances"] = (
-            capo_servicediscovery.types.instance_summary_list.serialize_aws_json_1_1(
-                value["instances"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceOwner") is not None:
@@ -59,23 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListInstancesResponse) -> dict:
-    out: dict = {}
-    if "resource_owner" in value:
-        out["ResourceOwner"] = value["resource_owner"]
-    if "instances" in value:
-        import capo_servicediscovery.types.instance_summary_list
-
-        out["Instances"] = (
-            capo_servicediscovery.types.instance_summary_list.serialize_cbor(
-                value["instances"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceOwner") is not None:

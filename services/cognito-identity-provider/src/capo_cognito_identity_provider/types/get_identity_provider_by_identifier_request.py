@@ -26,16 +26,3 @@ def serialize_aws_json_1_1(value: GetIdentityProviderByIdentifierRequest) -> dic
     out["UserPoolId"] = value["user_pool_id"]
     out["IdpIdentifier"] = value["idp_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetIdentityProviderByIdentifierRequest:
-    out: GetIdentityProviderByIdentifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("IdpIdentifier") is not None:
-        out["idp_identifier"] = data["IdpIdentifier"]
-    else:
-        out["idp_identifier"] = ""
-    return out

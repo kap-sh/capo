@@ -30,26 +30,3 @@ def serialize_json(value: StartDomainMaintenanceRequest) -> dict:
     if "node_id" in value:
         out["NodeId"] = value["node_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StartDomainMaintenanceRequest:
-    out: StartDomainMaintenanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("Action") is not None:
-        import capo_opensearch.types.maintenance_type
-
-        out["action"] = capo_opensearch.types.maintenance_type.deserialize_json(
-            data["Action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_opensearch.types.maintenance_type.MaintenanceType", ""
-        )
-    if data.get("NodeId") is not None:
-        out["node_id"] = data["NodeId"]
-    return out

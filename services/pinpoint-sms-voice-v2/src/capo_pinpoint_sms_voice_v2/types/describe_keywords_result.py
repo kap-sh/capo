@@ -23,25 +23,6 @@ class DescribeKeywordsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeKeywordsResult) -> dict:
-    out: dict = {}
-    if "origination_identity_arn" in value:
-        out["OriginationIdentityArn"] = value["origination_identity_arn"]
-    if "origination_identity" in value:
-        out["OriginationIdentity"] = value["origination_identity"]
-    if "keywords" in value:
-        import capo_pinpoint_sms_voice_v2.types.keyword_information_list
-
-        out["Keywords"] = (
-            capo_pinpoint_sms_voice_v2.types.keyword_information_list.serialize_aws_json_1_0(
-                value["keywords"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeKeywordsResult:
     out: DescribeKeywordsResult = {}  # type: ignore[typeddict-item]
     if data.get("OriginationIdentityArn") is not None:

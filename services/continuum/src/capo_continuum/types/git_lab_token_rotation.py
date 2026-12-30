@@ -10,9 +10,5 @@ GitLabTokenRotation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabTokenRotation) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GitLabTokenRotation:
     return cast(GitLabTokenRotation, data)

@@ -23,16 +23,3 @@ def serialize_aws_json_1_1(value: GetSystemTablesConfigurationInput) -> dict:
             value["platform"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSystemTablesConfigurationInput:
-    out: GetSystemTablesConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Platform") is not None:
-        import capo_emr.types.system_tables_platform
-
-        out["platform"] = (
-            capo_emr.types.system_tables_platform.deserialize_aws_json_1_1(
-                data["Platform"]
-            )
-        )
-    return out

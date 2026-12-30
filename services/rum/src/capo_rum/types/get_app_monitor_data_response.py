@@ -17,17 +17,6 @@ class GetAppMonitorDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppMonitorDataResponse) -> dict:
-    out: dict = {}
-    if "events" in value:
-        import capo_rum.types.event_data_list
-
-        out["Events"] = capo_rum.types.event_data_list.serialize_json(value["events"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAppMonitorDataResponse:
     out: GetAppMonitorDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:

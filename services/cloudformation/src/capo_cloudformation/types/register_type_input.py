@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.logging_config
     import capo_cloudformation.types.registry_type
@@ -65,36 +63,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}ClientRequestToken", str(value["client_request_token"]))
         )
-
-
-def deserialize_query(el: Element) -> RegisterTypeInput:
-    out: RegisterTypeInput = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_cloudformation.types.registry_type
-
-        out["type"] = capo_cloudformation.types.registry_type.deserialize_query(
-            child_type
-        )
-    child_type_name = el.find("TypeName")
-    if child_type_name is not None:
-        out["type_name"] = str(child_type_name.text or "")
-    child_schema_handler_package = el.find("SchemaHandlerPackage")
-    if child_schema_handler_package is not None:
-        out["schema_handler_package"] = str(child_schema_handler_package.text or "")
-    child_logging_config = el.find("LoggingConfig")
-    if child_logging_config is not None:
-        import capo_cloudformation.types.logging_config
-
-        out["logging_config"] = (
-            capo_cloudformation.types.logging_config.deserialize_query(
-                child_logging_config
-            )
-        )
-    child_execution_role_arn = el.find("ExecutionRoleArn")
-    if child_execution_role_arn is not None:
-        out["execution_role_arn"] = str(child_execution_role_arn.text or "")
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    return out

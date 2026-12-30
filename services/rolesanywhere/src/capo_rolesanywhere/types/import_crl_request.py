@@ -49,35 +49,6 @@ def serialize_json(value: ImportCrlRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImportCrlRequest:
-    out: ImportCrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("crlData") is not None:
-        import capo_rolesanywhere.types._prelude.blob
-
-        out["crl_data"] = capo_rolesanywhere.types._prelude.blob.deserialize_json(
-            data["crlData"]
-        )
-    else:
-        out["crl_data"] = b""
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("tags") is not None:
-        import capo_rolesanywhere.types.tag_list
-
-        out["tags"] = capo_rolesanywhere.types.tag_list.deserialize_json(data["tags"])
-    if data.get("trustAnchorArn") is not None:
-        out["trust_anchor_arn"] = data["trustAnchorArn"]
-    else:
-        out["trust_anchor_arn"] = ""
-    if data.get("aliasName") is not None:
-        out["alias_name"] = data["aliasName"]
-    return out
-
-
 def redact_sensitive(value: ImportCrlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

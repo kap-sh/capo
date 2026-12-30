@@ -34,28 +34,3 @@ def serialize_aws_json_1_0(value: UpdateServiceSyncConfigInput) -> dict:
     out["branch"] = value["branch"]
     out["filePath"] = value["file_path"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateServiceSyncConfigInput:
-    out: UpdateServiceSyncConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("repositoryProvider") is not None:
-        out["repository_provider"] = data["repositoryProvider"]
-    else:
-        out["repository_provider"] = ""
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("branch") is not None:
-        out["branch"] = data["branch"]
-    else:
-        out["branch"] = ""
-    if data.get("filePath") is not None:
-        out["file_path"] = data["filePath"]
-    else:
-        out["file_path"] = ""
-    return out

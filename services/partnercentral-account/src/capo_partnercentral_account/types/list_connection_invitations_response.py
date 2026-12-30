@@ -17,20 +17,6 @@ class ListConnectionInvitationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListConnectionInvitationsResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.connection_invitation_summary_list
-
-    out["ConnectionInvitationSummaries"] = (
-        capo_partnercentral_account.types.connection_invitation_summary_list.serialize_aws_json_1_0(
-            value["connection_invitation_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListConnectionInvitationsResponse:
     out: ListConnectionInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionInvitationSummaries") is not None:

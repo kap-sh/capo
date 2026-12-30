@@ -36,18 +36,3 @@ def serialize_aws_json_1_1(
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> ListServiceQuotaIncreaseRequestsInTemplateRequest:
-    out: ListServiceQuotaIncreaseRequestsInTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    if data.get("AwsRegion") is not None:
-        out["aws_region"] = data["AwsRegion"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -51,31 +51,6 @@ def serialize_aws_json_1_0(value: SearchAgreementsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SearchAgreementsInput:
-    out: SearchAgreementsInput = {}  # type: ignore[typeddict-item]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    if data.get("filters") is not None:
-        import capo_marketplace_agreement.types.filter_list
-
-        out["filters"] = (
-            capo_marketplace_agreement.types.filter_list.deserialize_aws_json_1_0(
-                data["filters"]
-            )
-        )
-    if data.get("sort") is not None:
-        import capo_marketplace_agreement.types.sort
-
-        out["sort"] = capo_marketplace_agreement.types.sort.deserialize_aws_json_1_0(
-            data["sort"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SearchAgreementsInput) -> dict:
     out: dict = {}
@@ -97,27 +72,4 @@ def serialize_cbor(value: SearchAgreementsInput) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> SearchAgreementsInput:
-    out: SearchAgreementsInput = {}  # type: ignore[typeddict-item]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    if data.get("filters") is not None:
-        import capo_marketplace_agreement.types.filter_list
-
-        out["filters"] = capo_marketplace_agreement.types.filter_list.deserialize_cbor(
-            data["filters"]
-        )
-    if data.get("sort") is not None:
-        import capo_marketplace_agreement.types.sort
-
-        out["sort"] = capo_marketplace_agreement.types.sort.deserialize_cbor(
-            data["sort"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

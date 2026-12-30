@@ -18,21 +18,6 @@ class BusinessPlanErrorDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessPlanErrorDetail) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.business_validation_code
-
-    out["Reason"] = (
-        capo_partnercentral_account.types.business_validation_code.serialize_aws_json_1_0(
-            value["reason"]
-        )
-    )
-    if "name" in value:
-        out["Name"] = value["name"]
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessPlanErrorDetail:
     out: BusinessPlanErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:

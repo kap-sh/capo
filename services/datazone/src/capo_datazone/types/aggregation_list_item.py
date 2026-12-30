@@ -25,14 +25,3 @@ def serialize_json(value: AggregationListItem) -> dict:
     if "display_value" in value:
         out["displayValue"] = value["display_value"]
     return out
-
-
-def deserialize_json(data: dict) -> AggregationListItem:
-    out: AggregationListItem = {}  # type: ignore[typeddict-item]
-    if data.get("attribute") is not None:
-        out["attribute"] = data["attribute"]
-    else:
-        out["attribute"] = ""
-    if data.get("displayValue") is not None:
-        out["display_value"] = data["displayValue"]
-    return out

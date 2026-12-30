@@ -29,19 +29,6 @@ def serialize_aws_json_1_1(value: DescribeParametersRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeParametersRequest:
-    out: DescribeParametersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ParameterGroupName") is not None:
-        out["parameter_group_name"] = data["ParameterGroupName"]
-    else:
-        out["parameter_group_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeParametersRequest) -> dict:
     out: dict = {}
@@ -50,17 +37,4 @@ def serialize_cbor(value: DescribeParametersRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeParametersRequest:
-    out: DescribeParametersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ParameterGroupName") is not None:
-        out["parameter_group_name"] = data["ParameterGroupName"]
-    else:
-        out["parameter_group_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

@@ -29,21 +29,6 @@ class InvalidLayerPartException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidLayerPartException_) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "upload_id" in value:
-        out["uploadId"] = value["upload_id"]
-    if "last_valid_byte_received" in value:
-        out["lastValidByteReceived"] = value["last_valid_byte_received"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidLayerPartException_:
     out: InvalidLayerPartException_ = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

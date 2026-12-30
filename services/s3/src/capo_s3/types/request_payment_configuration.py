@@ -23,17 +23,3 @@ def serialize_xml(
     import capo_s3.types.payer
 
     capo_s3.types.payer.serialize_xml(value["payer"], el, "Payer")
-
-
-def deserialize_xml(el: Element) -> RequestPaymentConfiguration:
-    out: RequestPaymentConfiguration = {}  # type: ignore[typeddict-item]
-    child_payer = el.find("Payer")
-    if child_payer is not None:
-        import capo_s3.types.payer
-
-        out["payer"] = capo_s3.types.payer.deserialize_xml(child_payer)
-    else:
-        import typing
-
-        out["payer"] = typing.cast("capo_s3.types.payer.Payer", "")
-    return out

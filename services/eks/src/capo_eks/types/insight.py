@@ -46,63 +46,6 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Insight) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "category" in value:
-        import capo_eks.types.category
-
-        out["category"] = capo_eks.types.category.serialize_json(value["category"])
-    if "kubernetes_version" in value:
-        out["kubernetesVersion"] = value["kubernetes_version"]
-    if "last_refresh_time" in value:
-        import capo_eks.types.timestamp
-
-        out["lastRefreshTime"] = capo_eks.types.timestamp.serialize_json(
-            value["last_refresh_time"]
-        )
-    if "last_transition_time" in value:
-        import capo_eks.types.timestamp
-
-        out["lastTransitionTime"] = capo_eks.types.timestamp.serialize_json(
-            value["last_transition_time"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "insight_status" in value:
-        import capo_eks.types.insight_status
-
-        out["insightStatus"] = capo_eks.types.insight_status.serialize_json(
-            value["insight_status"]
-        )
-    if "recommendation" in value:
-        out["recommendation"] = value["recommendation"]
-    if "additional_info" in value:
-        import capo_eks.types.additional_info_map
-
-        out["additionalInfo"] = capo_eks.types.additional_info_map.serialize_json(
-            value["additional_info"]
-        )
-    if "resources" in value:
-        import capo_eks.types.insight_resource_details
-
-        out["resources"] = capo_eks.types.insight_resource_details.serialize_json(
-            value["resources"]
-        )
-    if "category_specific_summary" in value:
-        import capo_eks.types.insight_category_specific_summary
-
-        out["categorySpecificSummary"] = (
-            capo_eks.types.insight_category_specific_summary.serialize_json(
-                value["category_specific_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

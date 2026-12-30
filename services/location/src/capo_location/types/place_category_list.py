@@ -9,10 +9,6 @@ PlaceCategoryList: TypeAlias = list["capo_location.types.place_category.PlaceCat
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaceCategoryList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> PlaceCategoryList:
     return [item for item in data if item is not None]
 

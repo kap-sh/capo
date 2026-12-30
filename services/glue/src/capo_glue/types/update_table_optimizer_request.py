@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.catalog_id_string
     import capo_glue.types.name_string
@@ -46,45 +44,4 @@ def serialize_aws_json_1_1(value: UpdateTableOptimizerRequest) -> dict:
             value["table_optimizer_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateTableOptimizerRequest:
-    out: UpdateTableOptimizerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    else:
-        out["catalog_id"] = ""
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("Type") is not None:
-        import capo_glue.types.table_optimizer_type
-
-        out["type"] = capo_glue.types.table_optimizer_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_glue.types.table_optimizer_type.TableOptimizerType", ""
-        )
-    if data.get("TableOptimizerConfiguration") is not None:
-        import capo_glue.types.table_optimizer_configuration
-
-        out["table_optimizer_configuration"] = (
-            capo_glue.types.table_optimizer_configuration.deserialize_aws_json_1_1(
-                data["TableOptimizerConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateTableOptimizerRequest.table_optimizer_configuration required"
-        )
     return out

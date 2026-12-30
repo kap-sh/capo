@@ -13,19 +13,6 @@ ActiveAdditionalKeyExchangesList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ActiveAdditionalKeyExchangesList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.active_vpn_tunnel_additional_key_exchange
-
-        capo_ec2.types.active_vpn_tunnel_additional_key_exchange.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ActiveAdditionalKeyExchangesList:
     import capo_ec2.types.active_vpn_tunnel_additional_key_exchange
 

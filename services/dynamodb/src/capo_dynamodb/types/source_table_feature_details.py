@@ -37,59 +37,6 @@ class SourceTableFeatureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SourceTableFeatureDetails) -> dict:
-    out: dict = {}
-    if "local_secondary_indexes" in value:
-        import capo_dynamodb.types.local_secondary_indexes
-
-        out["LocalSecondaryIndexes"] = (
-            capo_dynamodb.types.local_secondary_indexes.serialize_aws_json_1_0(
-                value["local_secondary_indexes"]
-            )
-        )
-    if "global_secondary_indexes" in value:
-        import capo_dynamodb.types.global_secondary_indexes
-
-        out["GlobalSecondaryIndexes"] = (
-            capo_dynamodb.types.global_secondary_indexes.serialize_aws_json_1_0(
-                value["global_secondary_indexes"]
-            )
-        )
-    if "stream_description" in value:
-        import capo_dynamodb.types.stream_specification
-
-        out["StreamDescription"] = (
-            capo_dynamodb.types.stream_specification.serialize_aws_json_1_0(
-                value["stream_description"]
-            )
-        )
-    if "time_to_live_description" in value:
-        import capo_dynamodb.types.time_to_live_description
-
-        out["TimeToLiveDescription"] = (
-            capo_dynamodb.types.time_to_live_description.serialize_aws_json_1_0(
-                value["time_to_live_description"]
-            )
-        )
-    if "sse_description" in value:
-        import capo_dynamodb.types.sse_description
-
-        out["SSEDescription"] = (
-            capo_dynamodb.types.sse_description.serialize_aws_json_1_0(
-                value["sse_description"]
-            )
-        )
-    if "vector_indexes" in value:
-        import capo_dynamodb.types.vector_indexes
-
-        out["VectorIndexes"] = (
-            capo_dynamodb.types.vector_indexes.serialize_aws_json_1_0(
-                value["vector_indexes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SourceTableFeatureDetails:
     out: SourceTableFeatureDetails = {}  # type: ignore[typeddict-item]
     if data.get("LocalSecondaryIndexes") is not None:

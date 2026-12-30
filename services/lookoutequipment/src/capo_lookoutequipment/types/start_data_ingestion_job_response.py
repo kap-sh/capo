@@ -19,21 +19,6 @@ class StartDataIngestionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartDataIngestionJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "status" in value:
-        import capo_lookoutequipment.types.ingestion_job_status
-
-        out["Status"] = (
-            capo_lookoutequipment.types.ingestion_job_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartDataIngestionJobResponse:
     out: StartDataIngestionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

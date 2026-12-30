@@ -20,12 +20,3 @@ def serialize_json(value: ValidatePipelineRequest) -> dict:
     out: dict = {}
     out["PipelineConfigurationBody"] = value["pipeline_configuration_body"]
     return out
-
-
-def deserialize_json(data: dict) -> ValidatePipelineRequest:
-    out: ValidatePipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineConfigurationBody") is not None:
-        out["pipeline_configuration_body"] = data["PipelineConfigurationBody"]
-    else:
-        out["pipeline_configuration_body"] = ""
-    return out

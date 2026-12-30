@@ -16,18 +16,6 @@ class MultipleOperatingModes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MultipleOperatingModes) -> dict:
-    out: dict = {}
-    import capo_lookoutequipment.types.statistical_issue_status
-
-    out["Status"] = (
-        capo_lookoutequipment.types.statistical_issue_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MultipleOperatingModes:
     out: MultipleOperatingModes = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

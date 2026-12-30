@@ -20,14 +20,6 @@ class ResourceExistsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceExistsException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    out["Resource"] = value["resource"]
-    out["ResourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceExistsException_:
     out: ResourceExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

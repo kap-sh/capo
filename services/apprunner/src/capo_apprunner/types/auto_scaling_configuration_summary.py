@@ -40,36 +40,6 @@ class AutoScalingConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutoScalingConfigurationSummary) -> dict:
-    out: dict = {}
-    if "auto_scaling_configuration_arn" in value:
-        out["AutoScalingConfigurationArn"] = value["auto_scaling_configuration_arn"]
-    if "auto_scaling_configuration_name" in value:
-        out["AutoScalingConfigurationName"] = value["auto_scaling_configuration_name"]
-    out["AutoScalingConfigurationRevision"] = value.get(
-        "auto_scaling_configuration_revision", 0
-    )
-    if "status" in value:
-        import capo_apprunner.types.auto_scaling_configuration_status
-
-        out["Status"] = (
-            capo_apprunner.types.auto_scaling_configuration_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["CreatedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "has_associated_service" in value:
-        out["HasAssociatedService"] = value["has_associated_service"]
-    if "is_default" in value:
-        out["IsDefault"] = value["is_default"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AutoScalingConfigurationSummary:
     out: AutoScalingConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AutoScalingConfigurationArn") is not None:

@@ -23,40 +23,6 @@ class FoundationModelLifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FoundationModelLifecycle) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.foundation_model_lifecycle_status
-
-    out["status"] = capo_bedrock.types.foundation_model_lifecycle_status.serialize_json(
-        value["status"]
-    )
-    if "start_of_life_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["startOfLifeTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["start_of_life_time"]
-        )
-    if "end_of_life_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["endOfLifeTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["end_of_life_time"]
-        )
-    if "legacy_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["legacyTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["legacy_time"]
-        )
-    if "public_extended_access_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["publicExtendedAccessTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["public_extended_access_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FoundationModelLifecycle:
     out: FoundationModelLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

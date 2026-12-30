@@ -46,28 +46,3 @@ def serialize_aws_json_1_1(value: GetTableVersionsRequest) -> dict:
             value["audit_context"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetTableVersionsRequest:
-    out: GetTableVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("AuditContext") is not None:
-        import capo_glue.types.audit_context
-
-        out["audit_context"] = capo_glue.types.audit_context.deserialize_aws_json_1_1(
-            data["AuditContext"]
-        )
-    return out

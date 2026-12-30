@@ -31,14 +31,3 @@ def serialize_aws_json_1_1(value: DeleteImageVersionRequest) -> dict:
     if "alias" in value:
         out["Alias"] = value["alias"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteImageVersionRequest:
-    out: DeleteImageVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ImageName") is not None:
-        out["image_name"] = data["ImageName"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    if data.get("Alias") is not None:
-        out["alias"] = data["Alias"]
-    return out

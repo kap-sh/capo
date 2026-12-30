@@ -28,22 +28,3 @@ def serialize_json(value: RejectResourceGroupingRecommendationsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> RejectResourceGroupingRecommendationsRequest:
-    out: RejectResourceGroupingRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("entries") is not None:
-        import capo_resiliencehub.types.reject_grouping_recommendation_entries
-
-        out["entries"] = (
-            capo_resiliencehub.types.reject_grouping_recommendation_entries.deserialize_json(
-                data["entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

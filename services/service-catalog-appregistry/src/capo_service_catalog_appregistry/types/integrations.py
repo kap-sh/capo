@@ -19,27 +19,6 @@ class Integrations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Integrations) -> dict:
-    out: dict = {}
-    if "resource_group" in value:
-        import capo_service_catalog_appregistry.types.resource_group
-
-        out["resourceGroup"] = (
-            capo_service_catalog_appregistry.types.resource_group.serialize_json(
-                value["resource_group"]
-            )
-        )
-    if "application_tag_resource_group" in value:
-        import capo_service_catalog_appregistry.types.resource_group
-
-        out["applicationTagResourceGroup"] = (
-            capo_service_catalog_appregistry.types.resource_group.serialize_json(
-                value["application_tag_resource_group"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Integrations:
     out: Integrations = {}  # type: ignore[typeddict-item]
     if data.get("resourceGroup") is not None:

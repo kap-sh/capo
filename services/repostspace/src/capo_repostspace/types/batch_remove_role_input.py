@@ -31,28 +31,3 @@ def serialize_json(value: BatchRemoveRoleInput) -> dict:
 
     out["role"] = capo_repostspace.types.role.serialize_json(value["role"])
     return out
-
-
-def deserialize_json(data: dict) -> BatchRemoveRoleInput:
-    out: BatchRemoveRoleInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("accessorIds") is not None:
-        import capo_repostspace.types.accessor_id_list
-
-        out["accessor_ids"] = capo_repostspace.types.accessor_id_list.deserialize_json(
-            data["accessorIds"]
-        )
-    else:
-        out["accessor_ids"] = []
-    if data.get("role") is not None:
-        import capo_repostspace.types.role
-
-        out["role"] = capo_repostspace.types.role.deserialize_json(data["role"])
-    else:
-        import typing
-
-        out["role"] = typing.cast("capo_repostspace.types.role.Role", "")
-    return out

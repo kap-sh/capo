@@ -26,25 +26,6 @@ class ActivateReadSetJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActivateReadSetJobItem) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["sequenceStoreId"] = value["sequence_store_id"]
-    out["status"] = value["status"]
-    import capo_omics._protocol.serialize
-
-    out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    if "completion_time" in value:
-        import capo_omics._protocol.serialize
-
-        out["completionTime"] = capo_omics._protocol.serialize.fmt_date_time(
-            value["completion_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActivateReadSetJobItem:
     out: ActivateReadSetJobItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

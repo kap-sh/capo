@@ -19,21 +19,6 @@ class PolicyToPath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyToPath) -> dict:
-    out: dict = {}
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "policies" in value:
-        import capo_clouddirectory.types.policy_attachment_list
-
-        out["Policies"] = (
-            capo_clouddirectory.types.policy_attachment_list.serialize_json(
-                value["policies"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyToPath:
     out: PolicyToPath = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:

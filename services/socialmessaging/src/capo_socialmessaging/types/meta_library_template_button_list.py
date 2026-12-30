@@ -11,17 +11,6 @@ MetaLibraryTemplateButtonList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaLibraryTemplateButtonList) -> list:
-    import capo_socialmessaging.types.library_template_button_list
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_socialmessaging.types.library_template_button_list.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> MetaLibraryTemplateButtonList:
     import capo_socialmessaging.types.library_template_button_list
 

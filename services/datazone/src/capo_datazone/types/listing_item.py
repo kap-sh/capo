@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import DeserializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ ListingItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingItem) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ListingItem: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "assetListing" in value:
-        import capo_datazone.types.asset_listing
-
-        return {
-            "assetListing": capo_datazone.types.asset_listing.serialize_json(
-                value["assetListing"]
-            )
-        }
-    elif "dataProductListing" in value:
-        import capo_datazone.types.data_product_listing
-
-        return {
-            "dataProductListing": capo_datazone.types.data_product_listing.serialize_json(
-                value["dataProductListing"]
-            )
-        }
-    else:
-        raise SerializationError("ListingItem: no variant present")
-
-
 def deserialize_json(data: dict) -> ListingItem:
     if data.get("assetListing") is not None:
         import capo_datazone.types.asset_listing

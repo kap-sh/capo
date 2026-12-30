@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DisableKeyRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisableKeyRequest:
-    out: DisableKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    return out

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: PutContainerPolicyInput) -> dict:
     out["ContainerName"] = value["container_name"]
     out["Policy"] = value["policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutContainerPolicyInput:
-    out: PutContainerPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    else:
-        out["container_name"] = ""
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    else:
-        out["policy"] = ""
-    return out

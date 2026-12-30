@@ -16,19 +16,6 @@ class DescribeDominantLanguageDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDominantLanguageDetectionJobResponse) -> dict:
-    out: dict = {}
-    if "dominant_language_detection_job_properties" in value:
-        import capo_comprehend.types.dominant_language_detection_job_properties
-
-        out["DominantLanguageDetectionJobProperties"] = (
-            capo_comprehend.types.dominant_language_detection_job_properties.serialize_aws_json_1_1(
-                value["dominant_language_detection_job_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeDominantLanguageDetectionJobResponse:
@@ -45,19 +32,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDominantLanguageDetectionJobResponse) -> dict:
-    out: dict = {}
-    if "dominant_language_detection_job_properties" in value:
-        import capo_comprehend.types.dominant_language_detection_job_properties
-
-        out["DominantLanguageDetectionJobProperties"] = (
-            capo_comprehend.types.dominant_language_detection_job_properties.serialize_cbor(
-                value["dominant_language_detection_job_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeDominantLanguageDetectionJobResponse:
     out: DescribeDominantLanguageDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("DominantLanguageDetectionJobProperties") is not None:

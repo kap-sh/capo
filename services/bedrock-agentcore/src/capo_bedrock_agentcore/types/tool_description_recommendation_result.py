@@ -31,31 +31,6 @@ class ToolDescriptionRecommendationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionRecommendationResult) -> dict:
-    out: dict = {}
-    if "tools" in value:
-        import capo_bedrock_agentcore.types.tool_description_result_list
-
-        out["tools"] = (
-            capo_bedrock_agentcore.types.tool_description_result_list.serialize_json(
-                value["tools"]
-            )
-        )
-    if "configuration_bundle" in value:
-        import capo_bedrock_agentcore.types.recommendation_result_configuration_bundle
-
-        out["configurationBundle"] = (
-            capo_bedrock_agentcore.types.recommendation_result_configuration_bundle.serialize_json(
-                value["configuration_bundle"]
-            )
-        )
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ToolDescriptionRecommendationResult:
     out: ToolDescriptionRecommendationResult = {}  # type: ignore[typeddict-item]
     if data.get("tools") is not None:

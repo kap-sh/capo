@@ -19,19 +19,6 @@ class CreateTopicResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTopicResponse) -> dict:
-    out: dict = {}
-    if "topic_arn" in value:
-        out["topicArn"] = value["topic_arn"]
-    if "topic_name" in value:
-        out["topicName"] = value["topic_name"]
-    if "status" in value:
-        import capo_kafka.types.topic_state
-
-        out["status"] = capo_kafka.types.topic_state.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTopicResponse:
     out: CreateTopicResponse = {}  # type: ignore[typeddict-item]
     if data.get("topicArn") is not None:

@@ -19,15 +19,6 @@ class DnsDuplicateRuleGroupViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DnsDuplicateRuleGroupViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "violation_target_description" in value:
-        out["ViolationTargetDescription"] = value["violation_target_description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DnsDuplicateRuleGroupViolation:
     out: DnsDuplicateRuleGroupViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> DnsDuplicateRuleGroupViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DnsDuplicateRuleGroupViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "violation_target_description" in value:
-        out["ViolationTargetDescription"] = value["violation_target_description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DnsDuplicateRuleGroupViolation:
     out: DnsDuplicateRuleGroupViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:

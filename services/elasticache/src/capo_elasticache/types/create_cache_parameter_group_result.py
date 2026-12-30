@@ -17,18 +17,6 @@ class CreateCacheParameterGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateCacheParameterGroupResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cache_parameter_group" in value:
-        import capo_elasticache.types.cache_parameter_group
-
-        capo_elasticache.types.cache_parameter_group.serialize_query(
-            value["cache_parameter_group"], pairs, f"{key_prefix}CacheParameterGroup"
-        )
-
-
 def deserialize_query(el: Element) -> CreateCacheParameterGroupResult:
     out: CreateCacheParameterGroupResult = {}  # type: ignore[typeddict-item]
     child_cache_parameter_group = el.find("CacheParameterGroup")

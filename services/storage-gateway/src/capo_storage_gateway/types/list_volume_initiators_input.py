@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ListVolumeInitiatorsInput) -> dict:
     out: dict = {}
     out["VolumeARN"] = value["volume_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListVolumeInitiatorsInput:
-    out: ListVolumeInitiatorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeARN") is not None:
-        out["volume_arn"] = data["VolumeARN"]
-    else:
-        out["volume_arn"] = ""
-    return out

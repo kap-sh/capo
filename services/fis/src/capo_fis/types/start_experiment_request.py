@@ -42,28 +42,3 @@ def serialize_json(value: StartExperimentRequest) -> dict:
 
         out["tags"] = capo_fis.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> StartExperimentRequest:
-    out: StartExperimentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("experimentTemplateId") is not None:
-        out["experiment_template_id"] = data["experimentTemplateId"]
-    else:
-        out["experiment_template_id"] = ""
-    if data.get("experimentOptions") is not None:
-        import capo_fis.types.start_experiment_experiment_options_input
-
-        out["experiment_options"] = (
-            capo_fis.types.start_experiment_experiment_options_input.deserialize_json(
-                data["experimentOptions"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_fis.types.tag_map
-
-        out["tags"] = capo_fis.types.tag_map.deserialize_json(data["tags"])
-    return out

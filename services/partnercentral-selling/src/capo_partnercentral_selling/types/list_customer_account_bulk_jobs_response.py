@@ -17,20 +17,6 @@ class ListCustomerAccountBulkJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListCustomerAccountBulkJobsResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.customer_account_bulk_job_summary_list
-
-    out["items"] = (
-        capo_partnercentral_selling.types.customer_account_bulk_job_summary_list.serialize_aws_json_1_0(
-            value["items"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListCustomerAccountBulkJobsResponse:
     out: ListCustomerAccountBulkJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

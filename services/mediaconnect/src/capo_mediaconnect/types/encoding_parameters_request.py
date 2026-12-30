@@ -37,18 +37,3 @@ def serialize_json(value: EncodingParametersRequest) -> dict:
             value["encoder_profile"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EncodingParametersRequest:
-    out: EncodingParametersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("compressionFactor") is not None:
-        out["compression_factor"] = float(data["compressionFactor"])
-    if data.get("encoderProfile") is not None:
-        import capo_mediaconnect.types.encoder_profile
-
-        out["encoder_profile"] = (
-            capo_mediaconnect.types.encoder_profile.deserialize_json(
-                data["encoderProfile"]
-            )
-        )
-    return out

@@ -48,61 +48,6 @@ class CACertificateDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CACertificateDescription) -> dict:
-    out: dict = {}
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    if "certificate_id" in value:
-        out["certificateId"] = value["certificate_id"]
-    if "status" in value:
-        import capo_iot.types.ca_certificate_status
-
-        out["status"] = capo_iot.types.ca_certificate_status.serialize_json(
-            value["status"]
-        )
-    if "certificate_pem" in value:
-        out["certificatePem"] = value["certificate_pem"]
-    if "owned_by" in value:
-        out["ownedBy"] = value["owned_by"]
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    if "auto_registration_status" in value:
-        import capo_iot.types.auto_registration_status
-
-        out["autoRegistrationStatus"] = (
-            capo_iot.types.auto_registration_status.serialize_json(
-                value["auto_registration_status"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.date_type
-
-        out["lastModifiedDate"] = capo_iot.types.date_type.serialize_json(
-            value["last_modified_date"]
-        )
-    if "customer_version" in value:
-        out["customerVersion"] = value["customer_version"]
-    if "generation_id" in value:
-        out["generationId"] = value["generation_id"]
-    if "validity" in value:
-        import capo_iot.types.certificate_validity
-
-        out["validity"] = capo_iot.types.certificate_validity.serialize_json(
-            value["validity"]
-        )
-    if "certificate_mode" in value:
-        import capo_iot.types.certificate_mode
-
-        out["certificateMode"] = capo_iot.types.certificate_mode.serialize_json(
-            value["certificate_mode"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CACertificateDescription:
     out: CACertificateDescription = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:

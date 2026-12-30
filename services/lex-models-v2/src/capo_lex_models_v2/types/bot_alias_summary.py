@@ -33,39 +33,6 @@ class BotAliasSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotAliasSummary) -> dict:
-    out: dict = {}
-    if "bot_alias_id" in value:
-        out["botAliasId"] = value["bot_alias_id"]
-    if "bot_alias_name" in value:
-        out["botAliasName"] = value["bot_alias_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "bot_alias_status" in value:
-        import capo_lex_models_v2.types.bot_alias_status
-
-        out["botAliasStatus"] = (
-            capo_lex_models_v2.types.bot_alias_status.serialize_json(
-                value["bot_alias_status"]
-            )
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BotAliasSummary:
     out: BotAliasSummary = {}  # type: ignore[typeddict-item]
     if data.get("botAliasId") is not None:

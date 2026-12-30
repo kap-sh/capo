@@ -53,39 +53,6 @@ def serialize_aws_json_1_1(value: TranslateTextRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TranslateTextRequest:
-    out: TranslateTextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("TerminologyNames") is not None:
-        import capo_translate.types.resource_name_list
-
-        out["terminology_names"] = (
-            capo_translate.types.resource_name_list.deserialize_aws_json_1_1(
-                data["TerminologyNames"]
-            )
-        )
-    if data.get("SourceLanguageCode") is not None:
-        out["source_language_code"] = data["SourceLanguageCode"]
-    else:
-        out["source_language_code"] = ""
-    if data.get("TargetLanguageCode") is not None:
-        out["target_language_code"] = data["TargetLanguageCode"]
-    else:
-        out["target_language_code"] = ""
-    if data.get("Settings") is not None:
-        import capo_translate.types.translation_settings
-
-        out["settings"] = (
-            capo_translate.types.translation_settings.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TranslateTextRequest) -> dict:
     out: dict = {}
@@ -105,36 +72,5 @@ def serialize_cbor(value: TranslateTextRequest) -> dict:
 
         out["Settings"] = capo_translate.types.translation_settings.serialize_cbor(
             value["settings"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> TranslateTextRequest:
-    out: TranslateTextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("TerminologyNames") is not None:
-        import capo_translate.types.resource_name_list
-
-        out["terminology_names"] = (
-            capo_translate.types.resource_name_list.deserialize_cbor(
-                data["TerminologyNames"]
-            )
-        )
-    if data.get("SourceLanguageCode") is not None:
-        out["source_language_code"] = data["SourceLanguageCode"]
-    else:
-        out["source_language_code"] = ""
-    if data.get("TargetLanguageCode") is not None:
-        out["target_language_code"] = data["TargetLanguageCode"]
-    else:
-        out["target_language_code"] = ""
-    if data.get("Settings") is not None:
-        import capo_translate.types.translation_settings
-
-        out["settings"] = capo_translate.types.translation_settings.deserialize_cbor(
-            data["Settings"]
         )
     return out

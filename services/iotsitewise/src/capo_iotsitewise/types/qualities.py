@@ -16,14 +16,3 @@ def serialize_json(value: Qualities) -> list:
     for item in value:
         out.append(capo_iotsitewise.types.quality.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> Qualities:
-    import capo_iotsitewise.types.quality
-
-    out: Qualities = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iotsitewise.types.quality.deserialize_json(item))
-    return out

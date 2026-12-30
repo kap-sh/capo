@@ -19,17 +19,6 @@ class DeleteMicrovmImageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMicrovmImageOutput) -> dict:
-    out: dict = {}
-    out["imageIdentifier"] = value["image_identifier"]
-    import capo_lambda_microvms.types.microvm_image_state
-
-    out["state"] = capo_lambda_microvms.types.microvm_image_state.serialize_json(
-        value["state"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteMicrovmImageOutput:
     out: DeleteMicrovmImageOutput = {}  # type: ignore[typeddict-item]
     if data.get("imageIdentifier") is not None:

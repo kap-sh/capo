@@ -22,27 +22,6 @@ class DevicePoolCompatibilityResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DevicePoolCompatibilityResult) -> dict:
-    out: dict = {}
-    if "device" in value:
-        import capo_device_farm.types.device
-
-        out["device"] = capo_device_farm.types.device.serialize_aws_json_1_1(
-            value["device"]
-        )
-    if "compatible" in value:
-        out["compatible"] = value["compatible"]
-    if "incompatibility_messages" in value:
-        import capo_device_farm.types.incompatibility_messages
-
-        out["incompatibilityMessages"] = (
-            capo_device_farm.types.incompatibility_messages.serialize_aws_json_1_1(
-                value["incompatibility_messages"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DevicePoolCompatibilityResult:
     out: DevicePoolCompatibilityResult = {}  # type: ignore[typeddict-item]
     if data.get("device") is not None:

@@ -16,19 +16,6 @@ class GetQueryRuntimeStatisticsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryRuntimeStatisticsOutput) -> dict:
-    out: dict = {}
-    if "query_runtime_statistics" in value:
-        import capo_athena.types.query_runtime_statistics
-
-        out["QueryRuntimeStatistics"] = (
-            capo_athena.types.query_runtime_statistics.serialize_json(
-                value["query_runtime_statistics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueryRuntimeStatisticsOutput:
     out: GetQueryRuntimeStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryRuntimeStatistics") is not None:

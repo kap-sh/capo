@@ -37,24 +37,3 @@ def serialize_json(value: PutTelemetryRecordsRequest) -> dict:
     if "resource_arn" in value:
         out["ResourceARN"] = value["resource_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> PutTelemetryRecordsRequest:
-    out: PutTelemetryRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TelemetryRecords") is not None:
-        import capo_xray.types.telemetry_record_list
-
-        out["telemetry_records"] = (
-            capo_xray.types.telemetry_record_list.deserialize_json(
-                data["TelemetryRecords"]
-            )
-        )
-    else:
-        out["telemetry_records"] = []
-    if data.get("EC2InstanceId") is not None:
-        out["ec2_instance_id"] = data["EC2InstanceId"]
-    if data.get("Hostname") is not None:
-        out["hostname"] = data["Hostname"]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    return out

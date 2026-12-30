@@ -16,19 +16,6 @@ class StopReplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopReplicationResponse) -> dict:
-    out: dict = {}
-    if "replication" in value:
-        import capo_database_migration_service.types.replication
-
-        out["Replication"] = (
-            capo_database_migration_service.types.replication.serialize_aws_json_1_1(
-                value["replication"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StopReplicationResponse:
     out: StopReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Replication") is not None:

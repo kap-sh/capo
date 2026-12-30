@@ -16,18 +16,6 @@ class ExportClientVpnClientConfigurationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ExportClientVpnClientConfigurationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "client_configuration" in value:
-        pairs.append(
-            (f"{key_prefix}ClientConfiguration", str(value["client_configuration"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ExportClientVpnClientConfigurationResult:
     out: ExportClientVpnClientConfigurationResult = {}  # type: ignore[typeddict-item]
     child_client_configuration = el.find("clientConfiguration")

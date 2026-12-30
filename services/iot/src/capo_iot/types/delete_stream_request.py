@@ -17,12 +17,3 @@ class DeleteStreamRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteStreamRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteStreamRequest:
-    out: DeleteStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("streamId") is not None:
-        out["stream_id"] = data["streamId"]
-    else:
-        out["stream_id"] = ""
-    return out

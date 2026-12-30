@@ -24,21 +24,6 @@ class SearchRoutingProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchRoutingProfilesResponse) -> dict:
-    out: dict = {}
-    if "routing_profiles" in value:
-        import capo_connect.types.routing_profile_list
-
-        out["RoutingProfiles"] = capo_connect.types.routing_profile_list.serialize_json(
-            value["routing_profiles"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchRoutingProfilesResponse:
     out: SearchRoutingProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoutingProfiles") is not None:

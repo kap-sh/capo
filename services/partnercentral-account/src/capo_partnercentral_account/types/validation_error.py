@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_account.errors import DeserializationError, SerializationError
+from capo_partnercentral_account.errors import DeserializationError
 from capo_partnercentral_account.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ ValidationError: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationError) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ValidationError: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "FieldValidationError" in value:
-        import capo_partnercentral_account.types.field_validation_error
-
-        return {
-            "FieldValidationError": capo_partnercentral_account.types.field_validation_error.serialize_aws_json_1_0(
-                value["FieldValidationError"]
-            )
-        }
-    elif "BusinessValidationError" in value:
-        import capo_partnercentral_account.types.business_validation_error
-
-        return {
-            "BusinessValidationError": capo_partnercentral_account.types.business_validation_error.serialize_aws_json_1_0(
-                value["BusinessValidationError"]
-            )
-        }
-    else:
-        raise SerializationError("ValidationError: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> ValidationError:
     if data.get("FieldValidationError") is not None:
         import capo_partnercentral_account.types.field_validation_error

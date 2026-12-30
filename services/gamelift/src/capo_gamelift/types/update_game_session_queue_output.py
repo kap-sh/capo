@@ -16,19 +16,6 @@ class UpdateGameSessionQueueOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGameSessionQueueOutput) -> dict:
-    out: dict = {}
-    if "game_session_queue" in value:
-        import capo_gamelift.types.game_session_queue
-
-        out["GameSessionQueue"] = (
-            capo_gamelift.types.game_session_queue.serialize_aws_json_1_1(
-                value["game_session_queue"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateGameSessionQueueOutput:
     out: UpdateGameSessionQueueOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionQueue") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateGameSessionQueueOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateGameSessionQueueOutput) -> dict:
-    out: dict = {}
-    if "game_session_queue" in value:
-        import capo_gamelift.types.game_session_queue
-
-        out["GameSessionQueue"] = capo_gamelift.types.game_session_queue.serialize_cbor(
-            value["game_session_queue"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateGameSessionQueueOutput:
     out: UpdateGameSessionQueueOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionQueue") is not None:

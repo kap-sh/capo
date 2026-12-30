@@ -24,17 +24,6 @@ class EvidenceInsights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvidenceInsights) -> dict:
-    out: dict = {}
-    if "noncompliant_evidence_count" in value:
-        out["noncompliantEvidenceCount"] = value["noncompliant_evidence_count"]
-    if "compliant_evidence_count" in value:
-        out["compliantEvidenceCount"] = value["compliant_evidence_count"]
-    if "inconclusive_evidence_count" in value:
-        out["inconclusiveEvidenceCount"] = value["inconclusive_evidence_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvidenceInsights:
     out: EvidenceInsights = {}  # type: ignore[typeddict-item]
     if data.get("noncompliantEvidenceCount") is not None:

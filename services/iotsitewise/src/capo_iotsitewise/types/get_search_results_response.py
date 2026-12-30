@@ -17,18 +17,6 @@ class GetSearchResultsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSearchResultsResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.search_result_list
-
-    out["searchResults"] = capo_iotsitewise.types.search_result_list.serialize_json(
-        value["search_results"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSearchResultsResponse:
     out: GetSearchResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("searchResults") is not None:

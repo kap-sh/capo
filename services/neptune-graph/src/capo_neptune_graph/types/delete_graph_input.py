@@ -19,16 +19,3 @@ class DeleteGraphInput(TypedDict, closed=True):
 def serialize_json(value: DeleteGraphInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteGraphInput:
-    out: DeleteGraphInput = {}  # type: ignore[typeddict-item]
-    if data.get("graphIdentifier") is not None:
-        out["graph_identifier"] = data["graphIdentifier"]
-    else:
-        out["graph_identifier"] = ""
-    if data.get("skipSnapshot") is not None:
-        out["skip_snapshot"] = data["skipSnapshot"]
-    else:
-        out["skip_snapshot"] = False
-    return out

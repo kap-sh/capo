@@ -39,34 +39,6 @@ def serialize_json(value: WaypointOptimizationClusteringOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationClusteringOptions:
-    out: WaypointOptimizationClusteringOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Algorithm") is not None:
-        import capo_geo_routes.types.waypoint_optimization_clustering_algorithm
-
-        out["algorithm"] = (
-            capo_geo_routes.types.waypoint_optimization_clustering_algorithm.deserialize_json(
-                data["Algorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["algorithm"] = typing.cast(
-            "capo_geo_routes.types.waypoint_optimization_clustering_algorithm.WaypointOptimizationClusteringAlgorithm",
-            "",
-        )
-    if data.get("DrivingDistanceOptions") is not None:
-        import capo_geo_routes.types.waypoint_optimization_driving_distance_options
-
-        out["driving_distance_options"] = (
-            capo_geo_routes.types.waypoint_optimization_driving_distance_options.deserialize_json(
-                data["DrivingDistanceOptions"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationClusteringOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "algorithm" in value:

@@ -17,17 +17,6 @@ class MediaItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaItem) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_connect.types.media_type
-
-        out["Type"] = capo_connect.types.media_type.serialize_json(value["type"])
-    if "source" in value:
-        out["Source"] = value["source"]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaItem:
     out: MediaItem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

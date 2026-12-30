@@ -16,19 +16,6 @@ class InAppMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InAppMessagesResponse) -> dict:
-    out: dict = {}
-    if "in_app_message_campaigns" in value:
-        import capo_pinpoint.types.list_of_in_app_message_campaign
-
-        out["InAppMessageCampaigns"] = (
-            capo_pinpoint.types.list_of_in_app_message_campaign.serialize_json(
-                value["in_app_message_campaigns"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InAppMessagesResponse:
     out: InAppMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("InAppMessageCampaigns") is not None:

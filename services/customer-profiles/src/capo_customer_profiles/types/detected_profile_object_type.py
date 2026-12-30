@@ -22,25 +22,6 @@ class DetectedProfileObjectType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectedProfileObjectType) -> dict:
-    out: dict = {}
-    if "source_last_updated_timestamp_format" in value:
-        out["SourceLastUpdatedTimestampFormat"] = value[
-            "source_last_updated_timestamp_format"
-        ]
-    if "fields" in value:
-        import capo_customer_profiles.types.field_map
-
-        out["Fields"] = capo_customer_profiles.types.field_map.serialize_json(
-            value["fields"]
-        )
-    if "keys" in value:
-        import capo_customer_profiles.types.key_map
-
-        out["Keys"] = capo_customer_profiles.types.key_map.serialize_json(value["keys"])
-    return out
-
-
 def deserialize_json(data: dict) -> DetectedProfileObjectType:
     out: DetectedProfileObjectType = {}  # type: ignore[typeddict-item]
     if data.get("SourceLastUpdatedTimestampFormat") is not None:

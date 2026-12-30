@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticsearch_service.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_elasticsearch_service.types.commit_message
     import capo_elasticsearch_service.types.package_description
@@ -42,27 +40,4 @@ def serialize_json(value: UpdatePackageRequest) -> dict:
         out["PackageDescription"] = value["package_description"]
     if "commit_message" in value:
         out["CommitMessage"] = value["commit_message"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdatePackageRequest:
-    out: UpdatePackageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageID") is not None:
-        out["package_id"] = data["PackageID"]
-    else:
-        out["package_id"] = ""
-    if data.get("PackageSource") is not None:
-        import capo_elasticsearch_service.types.package_source
-
-        out["package_source"] = (
-            capo_elasticsearch_service.types.package_source.deserialize_json(
-                data["PackageSource"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdatePackageRequest.package_source required")
-    if data.get("PackageDescription") is not None:
-        out["package_description"] = data["PackageDescription"]
-    if data.get("CommitMessage") is not None:
-        out["commit_message"] = data["CommitMessage"]
     return out

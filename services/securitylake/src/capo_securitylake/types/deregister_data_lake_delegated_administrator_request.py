@@ -11,8 +11,3 @@ class DeregisterDataLakeDelegatedAdministratorRequest(TypedDict, closed=True):
 def serialize_json(value: DeregisterDataLakeDelegatedAdministratorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterDataLakeDelegatedAdministratorRequest:
-    out: DeregisterDataLakeDelegatedAdministratorRequest = {}  # type: ignore[typeddict-item]
-    return out

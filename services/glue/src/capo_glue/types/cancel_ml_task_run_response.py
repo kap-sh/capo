@@ -19,21 +19,6 @@ class CancelMLTaskRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelMLTaskRunResponse) -> dict:
-    out: dict = {}
-    if "transform_id" in value:
-        out["TransformId"] = value["transform_id"]
-    if "task_run_id" in value:
-        out["TaskRunId"] = value["task_run_id"]
-    if "status" in value:
-        import capo_glue.types.task_status_type
-
-        out["Status"] = capo_glue.types.task_status_type.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelMLTaskRunResponse:
     out: CancelMLTaskRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransformId") is not None:

@@ -50,32 +50,3 @@ def serialize_aws_json_1_0(value: TransactWriteItem) -> dict:
             value["update"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TransactWriteItem:
-    out: TransactWriteItem = {}  # type: ignore[typeddict-item]
-    if data.get("ConditionCheck") is not None:
-        import capo_dynamodb.types.condition_check
-
-        out["condition_check"] = (
-            capo_dynamodb.types.condition_check.deserialize_aws_json_1_0(
-                data["ConditionCheck"]
-            )
-        )
-    if data.get("Put") is not None:
-        import capo_dynamodb.types.put
-
-        out["put"] = capo_dynamodb.types.put.deserialize_aws_json_1_0(data["Put"])
-    if data.get("Delete") is not None:
-        import capo_dynamodb.types.delete
-
-        out["delete"] = capo_dynamodb.types.delete.deserialize_aws_json_1_0(
-            data["Delete"]
-        )
-    if data.get("Update") is not None:
-        import capo_dynamodb.types.update
-
-        out["update"] = capo_dynamodb.types.update.deserialize_aws_json_1_0(
-            data["Update"]
-        )
-    return out

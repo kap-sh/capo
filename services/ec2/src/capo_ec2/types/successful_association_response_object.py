@@ -23,25 +23,6 @@ class SuccessfulAssociationResponseObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SuccessfulAssociationResponseObject,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "application_status_check_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ApplicationStatusCheckId",
-                str(value["application_status_check_id"]),
-            )
-        )
-    if "association_type" in value:
-        pairs.append((f"{key_prefix}AssociationType", str(value["association_type"])))
-    if "association_value" in value:
-        pairs.append((f"{key_prefix}AssociationValue", str(value["association_value"])))
-
-
 def deserialize_ec2_query(el: Element) -> SuccessfulAssociationResponseObject:
     out: SuccessfulAssociationResponseObject = {}  # type: ignore[typeddict-item]
     child_application_status_check_id = el.find("applicationStatusCheckId")

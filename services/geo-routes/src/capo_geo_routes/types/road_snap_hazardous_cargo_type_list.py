@@ -22,18 +22,5 @@ def serialize_json(value: RoadSnapHazardousCargoTypeList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RoadSnapHazardousCargoTypeList:
-    import capo_geo_routes.types.road_snap_hazardous_cargo_type
-
-    out: RoadSnapHazardousCargoTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.road_snap_hazardous_cargo_type.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RoadSnapHazardousCargoTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -16,13 +16,6 @@ class MetadataRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataRecord) -> dict:
-    out: dict = {}
-    if "total_time_milliseconds" in value:
-        out["totalTimeMilliseconds"] = value["total_time_milliseconds"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetadataRecord:
     out: MetadataRecord = {}  # type: ignore[typeddict-item]
     if data.get("totalTimeMilliseconds") is not None:

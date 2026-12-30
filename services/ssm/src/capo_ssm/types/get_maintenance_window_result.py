@@ -69,46 +69,6 @@ class GetMaintenanceWindowResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMaintenanceWindowResult) -> dict:
-    out: dict = {}
-    if "window_id" in value:
-        out["WindowId"] = value["window_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "start_date" in value:
-        out["StartDate"] = value["start_date"]
-    if "end_date" in value:
-        out["EndDate"] = value["end_date"]
-    if "schedule" in value:
-        out["Schedule"] = value["schedule"]
-    if "schedule_timezone" in value:
-        out["ScheduleTimezone"] = value["schedule_timezone"]
-    if "schedule_offset" in value:
-        out["ScheduleOffset"] = value["schedule_offset"]
-    if "next_execution_time" in value:
-        out["NextExecutionTime"] = value["next_execution_time"]
-    if "duration" in value:
-        out["Duration"] = value["duration"]
-    out["Cutoff"] = value.get("cutoff", 0)
-    out["AllowUnassociatedTargets"] = value.get("allow_unassociated_targets", False)
-    out["Enabled"] = value.get("enabled", False)
-    if "created_date" in value:
-        import capo_ssm.types.date_time
-
-        out["CreatedDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    if "modified_date" in value:
-        import capo_ssm.types.date_time
-
-        out["ModifiedDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["modified_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowResult:
     out: GetMaintenanceWindowResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:

@@ -50,26 +50,3 @@ def serialize_json(value: CapturePaymentIntentRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CapturePaymentIntentRequest:
-    out: CapturePaymentIntentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerArn") is not None:
-        out["payment_manager_arn"] = data["paymentManagerArn"]
-    else:
-        out["payment_manager_arn"] = ""
-    if data.get("paymentIntentId") is not None:
-        out["payment_intent_id"] = data["paymentIntentId"]
-    else:
-        out["payment_intent_id"] = ""
-    if data.get("captureAmount") is not None:
-        import capo_bedrock_agentcore.types.payment_intent_amount
-
-        out["capture_amount"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
-                data["captureAmount"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -19,33 +19,6 @@ class MetricValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MetricValue, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "metric" in value:
-        import capo_ec2.types.metric
-
-        capo_ec2.types.metric.serialize_ec2_query(
-            value["metric"], pairs, f"{key_prefix}Metric"
-        )
-    if "value" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Value",
-                (
-                    "NaN"
-                    if value["value"] != value["value"]
-                    else "Infinity"
-                    if value["value"] == float("inf")
-                    else "-Infinity"
-                    if value["value"] == float("-inf")
-                    else str(value["value"])
-                ),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> MetricValue:
     out: MetricValue = {}  # type: ignore[typeddict-item]
     child_metric = el.find("metric")

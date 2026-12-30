@@ -36,47 +36,6 @@ class ChangeProgressDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeProgressDetails) -> dict:
-    out: dict = {}
-    if "change_id" in value:
-        out["ChangeId"] = value["change_id"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "config_change_status" in value:
-        import capo_elasticsearch_service.types.config_change_status
-
-        out["ConfigChangeStatus"] = (
-            capo_elasticsearch_service.types.config_change_status.serialize_json(
-                value["config_change_status"]
-            )
-        )
-    if "start_time" in value:
-        import capo_elasticsearch_service.types.update_timestamp
-
-        out["StartTime"] = (
-            capo_elasticsearch_service.types.update_timestamp.serialize_json(
-                value["start_time"]
-            )
-        )
-    if "last_updated_time" in value:
-        import capo_elasticsearch_service.types.update_timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_elasticsearch_service.types.update_timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    if "initiated_by" in value:
-        import capo_elasticsearch_service.types.initiated_by
-
-        out["InitiatedBy"] = (
-            capo_elasticsearch_service.types.initiated_by.serialize_json(
-                value["initiated_by"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ChangeProgressDetails:
     out: ChangeProgressDetails = {}  # type: ignore[typeddict-item]
     if data.get("ChangeId") is not None:

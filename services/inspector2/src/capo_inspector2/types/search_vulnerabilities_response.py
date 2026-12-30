@@ -17,18 +17,6 @@ class SearchVulnerabilitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchVulnerabilitiesResponse) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.vulnerabilities
-
-    out["vulnerabilities"] = capo_inspector2.types.vulnerabilities.serialize_json(
-        value["vulnerabilities"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchVulnerabilitiesResponse:
     out: SearchVulnerabilitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("vulnerabilities") is not None:

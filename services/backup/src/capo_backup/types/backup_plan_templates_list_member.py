@@ -16,15 +16,6 @@ class BackupPlanTemplatesListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupPlanTemplatesListMember) -> dict:
-    out: dict = {}
-    if "backup_plan_template_id" in value:
-        out["BackupPlanTemplateId"] = value["backup_plan_template_id"]
-    if "backup_plan_template_name" in value:
-        out["BackupPlanTemplateName"] = value["backup_plan_template_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> BackupPlanTemplatesListMember:
     out: BackupPlanTemplatesListMember = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanTemplateId") is not None:

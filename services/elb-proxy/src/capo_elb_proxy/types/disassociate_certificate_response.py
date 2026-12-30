@@ -18,18 +18,6 @@ class DisassociateCertificateResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateCertificateResponse) -> dict:
-    out: dict = {}
-    import capo_elb_proxy.types.certificate_association
-
-    out["certificateAssociation"] = (
-        capo_elb_proxy.types.certificate_association.serialize_cbor(
-            value["certificate_association"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DisassociateCertificateResponse:
     out: DisassociateCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateAssociation") is not None:

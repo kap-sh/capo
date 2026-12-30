@@ -20,16 +20,3 @@ def serialize_json(value: TestTemplateActionInputsList) -> list:
             capo_resiliencehubv2.types.test_template_action_input.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> TestTemplateActionInputsList:
-    import capo_resiliencehubv2.types.test_template_action_input
-
-    out: TestTemplateActionInputsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_resiliencehubv2.types.test_template_action_input.deserialize_json(item)
-        )
-    return out

@@ -54,33 +54,6 @@ def serialize_json(value: UpdateKeyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateKeyRequest:
-    out: UpdateKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyName") is not None:
-        out["key_name"] = data["KeyName"]
-    else:
-        out["key_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ExpireTime") is not None:
-        import capo_location.types.timestamp
-
-        out["expire_time"] = capo_location.types.timestamp.deserialize_json(
-            data["ExpireTime"]
-        )
-    if data.get("NoExpiry") is not None:
-        out["no_expiry"] = data["NoExpiry"]
-    if data.get("ForceUpdate") is not None:
-        out["force_update"] = data["ForceUpdate"]
-    if data.get("Restrictions") is not None:
-        import capo_location.types.api_key_restrictions
-
-        out["restrictions"] = capo_location.types.api_key_restrictions.deserialize_json(
-            data["Restrictions"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateKeyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expire_time" in value:

@@ -19,15 +19,6 @@ class CreateDlpSettingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDlpSettingResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["DlpSettingId"] = value["dlp_setting_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDlpSettingResponse:
     out: CreateDlpSettingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -24,18 +24,3 @@ def serialize_json(value: BatchGetSessionActionRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetSessionActionRequest:
-    out: BatchGetSessionActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifiers") is not None:
-        import capo_deadline.types.batch_get_session_action_identifiers
-
-        out["identifiers"] = (
-            capo_deadline.types.batch_get_session_action_identifiers.deserialize_json(
-                data["identifiers"]
-            )
-        )
-    else:
-        out["identifiers"] = []
-    return out

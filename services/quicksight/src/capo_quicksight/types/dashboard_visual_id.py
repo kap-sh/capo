@@ -30,20 +30,3 @@ def serialize_json(value: DashboardVisualId) -> dict:
     out["SheetId"] = value["sheet_id"]
     out["VisualId"] = value["visual_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DashboardVisualId:
-    out: DashboardVisualId = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardId") is not None:
-        out["dashboard_id"] = data["DashboardId"]
-    else:
-        out["dashboard_id"] = ""
-    if data.get("SheetId") is not None:
-        out["sheet_id"] = data["SheetId"]
-    else:
-        out["sheet_id"] = ""
-    if data.get("VisualId") is not None:
-        out["visual_id"] = data["VisualId"]
-    else:
-        out["visual_id"] = ""
-    return out

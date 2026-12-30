@@ -37,45 +37,6 @@ class EntryViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntryViolation) -> dict:
-    out: dict = {}
-    if "expected_entry" in value:
-        import capo_fms.types.entry_description
-
-        out["ExpectedEntry"] = capo_fms.types.entry_description.serialize_aws_json_1_1(
-            value["expected_entry"]
-        )
-    if "expected_evaluation_order" in value:
-        out["ExpectedEvaluationOrder"] = value["expected_evaluation_order"]
-    if "actual_evaluation_order" in value:
-        out["ActualEvaluationOrder"] = value["actual_evaluation_order"]
-    if "entry_at_expected_evaluation_order" in value:
-        import capo_fms.types.entry_description
-
-        out["EntryAtExpectedEvaluationOrder"] = (
-            capo_fms.types.entry_description.serialize_aws_json_1_1(
-                value["entry_at_expected_evaluation_order"]
-            )
-        )
-    if "entries_with_conflicts" in value:
-        import capo_fms.types.entries_with_conflicts
-
-        out["EntriesWithConflicts"] = (
-            capo_fms.types.entries_with_conflicts.serialize_aws_json_1_1(
-                value["entries_with_conflicts"]
-            )
-        )
-    if "entry_violation_reasons" in value:
-        import capo_fms.types.entry_violation_reasons
-
-        out["EntryViolationReasons"] = (
-            capo_fms.types.entry_violation_reasons.serialize_aws_json_1_1(
-                value["entry_violation_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntryViolation:
     out: EntryViolation = {}  # type: ignore[typeddict-item]
     if data.get("ExpectedEntry") is not None:
@@ -118,45 +79,6 @@ def deserialize_aws_json_1_1(data: dict) -> EntryViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntryViolation) -> dict:
-    out: dict = {}
-    if "expected_entry" in value:
-        import capo_fms.types.entry_description
-
-        out["ExpectedEntry"] = capo_fms.types.entry_description.serialize_cbor(
-            value["expected_entry"]
-        )
-    if "expected_evaluation_order" in value:
-        out["ExpectedEvaluationOrder"] = value["expected_evaluation_order"]
-    if "actual_evaluation_order" in value:
-        out["ActualEvaluationOrder"] = value["actual_evaluation_order"]
-    if "entry_at_expected_evaluation_order" in value:
-        import capo_fms.types.entry_description
-
-        out["EntryAtExpectedEvaluationOrder"] = (
-            capo_fms.types.entry_description.serialize_cbor(
-                value["entry_at_expected_evaluation_order"]
-            )
-        )
-    if "entries_with_conflicts" in value:
-        import capo_fms.types.entries_with_conflicts
-
-        out["EntriesWithConflicts"] = (
-            capo_fms.types.entries_with_conflicts.serialize_cbor(
-                value["entries_with_conflicts"]
-            )
-        )
-    if "entry_violation_reasons" in value:
-        import capo_fms.types.entry_violation_reasons
-
-        out["EntryViolationReasons"] = (
-            capo_fms.types.entry_violation_reasons.serialize_cbor(
-                value["entry_violation_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EntryViolation:
     out: EntryViolation = {}  # type: ignore[typeddict-item]
     if data.get("ExpectedEntry") is not None:

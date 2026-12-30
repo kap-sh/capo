@@ -45,32 +45,3 @@ def serialize_json(value: CreateAccessPointRequest) -> dict:
             value["root_directory"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAccessPointRequest:
-    out: CreateAccessPointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_efs.types.tags
-
-        out["tags"] = capo_efs.types.tags.deserialize_json(data["Tags"])
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    if data.get("PosixUser") is not None:
-        import capo_efs.types.posix_user
-
-        out["posix_user"] = capo_efs.types.posix_user.deserialize_json(
-            data["PosixUser"]
-        )
-    if data.get("RootDirectory") is not None:
-        import capo_efs.types.root_directory
-
-        out["root_directory"] = capo_efs.types.root_directory.deserialize_json(
-            data["RootDirectory"]
-        )
-    return out

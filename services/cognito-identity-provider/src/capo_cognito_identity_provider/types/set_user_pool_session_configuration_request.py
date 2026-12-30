@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cognito_identity_provider.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.user_pool_id_type
     import capo_cognito_identity_provider.types.user_pool_token_session_config_type
@@ -41,40 +39,4 @@ def serialize_aws_json_1_1(value: SetUserPoolSessionConfigurationRequest) -> dic
             value["token_session"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetUserPoolSessionConfigurationRequest:
-    out: SetUserPoolSessionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("UserSessionTracking") is not None:
-        import capo_cognito_identity_provider.types.user_session_tracking_type
-
-        out["user_session_tracking"] = (
-            capo_cognito_identity_provider.types.user_session_tracking_type.deserialize_aws_json_1_1(
-                data["UserSessionTracking"]
-            )
-        )
-    else:
-        import typing
-
-        out["user_session_tracking"] = typing.cast(
-            "capo_cognito_identity_provider.types.user_session_tracking_type.UserSessionTrackingType",
-            "",
-        )
-    if data.get("TokenSession") is not None:
-        import capo_cognito_identity_provider.types.user_pool_token_session_config_type
-
-        out["token_session"] = (
-            capo_cognito_identity_provider.types.user_pool_token_session_config_type.deserialize_aws_json_1_1(
-                data["TokenSession"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SetUserPoolSessionConfigurationRequest.token_session required"
-        )
     return out

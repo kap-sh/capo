@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_models_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lex_models_v2.types.id
     import capo_lex_models_v2.types.max_results
@@ -38,29 +36,4 @@ def serialize_json(value: ListTestExecutionResultItemsRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListTestExecutionResultItemsRequest:
-    out: ListTestExecutionResultItemsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testExecutionId") is not None:
-        out["test_execution_id"] = data["testExecutionId"]
-    else:
-        out["test_execution_id"] = ""
-    if data.get("resultFilterBy") is not None:
-        import capo_lex_models_v2.types.test_execution_result_filter_by
-
-        out["result_filter_by"] = (
-            capo_lex_models_v2.types.test_execution_result_filter_by.deserialize_json(
-                data["resultFilterBy"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ListTestExecutionResultItemsRequest.result_filter_by required"
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

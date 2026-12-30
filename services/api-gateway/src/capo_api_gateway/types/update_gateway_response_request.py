@@ -33,34 +33,3 @@ def serialize_json(value: UpdateGatewayResponseRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGatewayResponseRequest:
-    out: UpdateGatewayResponseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("responseType") is not None:
-        import capo_api_gateway.types.gateway_response_type
-
-        out["response_type"] = (
-            capo_api_gateway.types.gateway_response_type.deserialize_json(
-                data["responseType"]
-            )
-        )
-    else:
-        import typing
-
-        out["response_type"] = typing.cast(
-            "capo_api_gateway.types.gateway_response_type.GatewayResponseType", ""
-        )
-    if data.get("patchOperations") is not None:
-        import capo_api_gateway.types.list_of_patch_operation
-
-        out["patch_operations"] = (
-            capo_api_gateway.types.list_of_patch_operation.deserialize_json(
-                data["patchOperations"]
-            )
-        )
-    return out

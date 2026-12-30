@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_channel.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_channel.types.address
     import capo_partnercentral_channel.types.channel_contract_legal_entity_name
@@ -78,75 +76,6 @@ def serialize_aws_json_1_0(value: ManagedServicesAttestationPayload) -> dict:
     )
     out["signatoryName"] = value["signatory_name"]
     out["signatoryEmail"] = value["signatory_email"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationPayload:
-    out: ManagedServicesAttestationPayload = {}  # type: ignore[typeddict-item]
-    if data.get("legalEntityName") is not None:
-        out["legal_entity_name"] = data["legalEntityName"]
-    else:
-        out["legal_entity_name"] = ""
-    if data.get("relationshipIdentifier") is not None:
-        out["relationship_identifier"] = data["relationshipIdentifier"]
-    else:
-        out["relationship_identifier"] = ""
-    if data.get("programManagementAccountIdentifier") is not None:
-        out["program_management_account_identifier"] = data[
-            "programManagementAccountIdentifier"
-        ]
-    else:
-        out["program_management_account_identifier"] = ""
-    if data.get("memberAccountIds") is not None:
-        import capo_partnercentral_channel.types.member_account_id_list
-
-        out["member_account_ids"] = (
-            capo_partnercentral_channel.types.member_account_id_list.deserialize_aws_json_1_0(
-                data["memberAccountIds"]
-            )
-        )
-    if data.get("endDate") is not None:
-        import capo_partnercentral_channel.types.date_time
-
-        out["end_date"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
-                data["endDate"]
-            )
-        )
-    else:
-        import datetime
-
-        out["end_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("supportedServices") is not None:
-        import capo_partnercentral_channel.types.managed_services_supported_service_list
-
-        out["supported_services"] = (
-            capo_partnercentral_channel.types.managed_services_supported_service_list.deserialize_aws_json_1_0(
-                data["supportedServices"]
-            )
-        )
-    else:
-        out["supported_services"] = []
-    if data.get("legalEntityAddress") is not None:
-        import capo_partnercentral_channel.types.address
-
-        out["legal_entity_address"] = (
-            capo_partnercentral_channel.types.address.deserialize_aws_json_1_0(
-                data["legalEntityAddress"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ManagedServicesAttestationPayload.legal_entity_address required"
-        )
-    if data.get("signatoryName") is not None:
-        out["signatory_name"] = data["signatoryName"]
-    else:
-        out["signatory_name"] = ""
-    if data.get("signatoryEmail") is not None:
-        out["signatory_email"] = data["signatoryEmail"]
-    else:
-        out["signatory_email"] = ""
     return out
 
 

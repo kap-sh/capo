@@ -17,19 +17,6 @@ class AddonPodIdentityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonPodIdentityConfiguration) -> dict:
-    out: dict = {}
-    if "service_account" in value:
-        out["serviceAccount"] = value["service_account"]
-    if "recommended_managed_policies" in value:
-        import capo_eks.types.string_list
-
-        out["recommendedManagedPolicies"] = capo_eks.types.string_list.serialize_json(
-            value["recommended_managed_policies"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AddonPodIdentityConfiguration:
     out: AddonPodIdentityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("serviceAccount") is not None:

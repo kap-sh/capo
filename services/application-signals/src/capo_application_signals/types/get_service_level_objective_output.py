@@ -16,16 +16,6 @@ class GetServiceLevelObjectiveOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceLevelObjectiveOutput) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.service_level_objective
-
-    out["Slo"] = capo_application_signals.types.service_level_objective.serialize_json(
-        value["slo"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceLevelObjectiveOutput:
     out: GetServiceLevelObjectiveOutput = {}  # type: ignore[typeddict-item]
     if data.get("Slo") is not None:

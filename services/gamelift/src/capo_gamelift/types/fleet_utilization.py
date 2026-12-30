@@ -39,25 +39,6 @@ class FleetUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetUtilization) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "active_server_process_count" in value:
-        out["ActiveServerProcessCount"] = value["active_server_process_count"]
-    if "active_game_session_count" in value:
-        out["ActiveGameSessionCount"] = value["active_game_session_count"]
-    if "current_player_session_count" in value:
-        out["CurrentPlayerSessionCount"] = value["current_player_session_count"]
-    if "maximum_player_session_count" in value:
-        out["MaximumPlayerSessionCount"] = value["maximum_player_session_count"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FleetUtilization:
     out: FleetUtilization = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -78,25 +59,6 @@ def deserialize_aws_json_1_1(data: dict) -> FleetUtilization:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetUtilization) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "active_server_process_count" in value:
-        out["ActiveServerProcessCount"] = value["active_server_process_count"]
-    if "active_game_session_count" in value:
-        out["ActiveGameSessionCount"] = value["active_game_session_count"]
-    if "current_player_session_count" in value:
-        out["CurrentPlayerSessionCount"] = value["current_player_session_count"]
-    if "maximum_player_session_count" in value:
-        out["MaximumPlayerSessionCount"] = value["maximum_player_session_count"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FleetUtilization:
     out: FleetUtilization = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

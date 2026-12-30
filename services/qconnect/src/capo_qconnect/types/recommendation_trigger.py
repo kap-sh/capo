@@ -28,26 +28,6 @@ class RecommendationTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationTrigger) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["type"] = value["type"]
-    out["source"] = value["source"]
-    import capo_qconnect.types.recommendation_trigger_data
-
-    out["data"] = capo_qconnect.types.recommendation_trigger_data.serialize_json(
-        value["data"]
-    )
-    import capo_qconnect.types.recommendation_id_list
-
-    out["recommendationIds"] = (
-        capo_qconnect.types.recommendation_id_list.serialize_json(
-            value["recommendation_ids"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationTrigger:
     out: RecommendationTrigger = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

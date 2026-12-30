@@ -11,17 +11,6 @@ DocumentServiceWarnings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentServiceWarnings) -> list:
-    import capo_cloudsearch_domain.types.document_service_warning
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudsearch_domain.types.document_service_warning.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DocumentServiceWarnings:
     import capo_cloudsearch_domain.types.document_service_warning
 

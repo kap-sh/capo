@@ -16,18 +16,6 @@ class SampleTrainingSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleTrainingSessionOutput) -> dict:
-    out: dict = {}
-    import capo_sagemakertrainingsessionruntime.types.inference_body
-
-    out["body"] = (
-        capo_sagemakertrainingsessionruntime.types.inference_body.serialize_json(
-            value["body"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SampleTrainingSessionOutput:
     out: SampleTrainingSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:

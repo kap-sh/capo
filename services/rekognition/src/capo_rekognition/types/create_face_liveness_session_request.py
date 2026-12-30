@@ -39,20 +39,3 @@ def serialize_aws_json_1_1(value: CreateFaceLivenessSessionRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateFaceLivenessSessionRequest:
-    out: CreateFaceLivenessSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
-    if data.get("Settings") is not None:
-        import capo_rekognition.types.create_face_liveness_session_request_settings
-
-        out["settings"] = (
-            capo_rekognition.types.create_face_liveness_session_request_settings.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

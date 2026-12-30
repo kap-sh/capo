@@ -49,34 +49,3 @@ def serialize_json(value: StartSelector) -> dict:
     if "continuation_token" in value:
         out["ContinuationToken"] = value["continuation_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartSelector:
-    out: StartSelector = {}  # type: ignore[typeddict-item]
-    if data.get("StartSelectorType") is not None:
-        import capo_kinesis_video_media.types.start_selector_type
-
-        out["start_selector_type"] = (
-            capo_kinesis_video_media.types.start_selector_type.deserialize_json(
-                data["StartSelectorType"]
-            )
-        )
-    else:
-        import typing
-
-        out["start_selector_type"] = typing.cast(
-            "capo_kinesis_video_media.types.start_selector_type.StartSelectorType", ""
-        )
-    if data.get("AfterFragmentNumber") is not None:
-        out["after_fragment_number"] = data["AfterFragmentNumber"]
-    if data.get("StartTimestamp") is not None:
-        import capo_kinesis_video_media.types.timestamp
-
-        out["start_timestamp"] = (
-            capo_kinesis_video_media.types.timestamp.deserialize_json(
-                data["StartTimestamp"]
-            )
-        )
-    if data.get("ContinuationToken") is not None:
-        out["continuation_token"] = data["ContinuationToken"]
-    return out

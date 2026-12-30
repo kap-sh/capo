@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.glue#OverwriteChildResourcePermissionsWithDefaultEnum``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OverwriteChildResourcePermissionsWithDefaultEnum: TypeAlias = Literal[
     "Accept",
@@ -13,9 +13,3 @@ def serialize_aws_json_1_1(
     value: OverwriteChildResourcePermissionsWithDefaultEnum,
 ) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(
-    data: str,
-) -> OverwriteChildResourcePermissionsWithDefaultEnum:
-    return cast(OverwriteChildResourcePermissionsWithDefaultEnum, data)

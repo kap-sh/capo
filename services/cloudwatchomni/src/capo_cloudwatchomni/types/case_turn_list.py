@@ -18,17 +18,6 @@ def serialize_cbor(value: CaseTurnList) -> list:
     return out
 
 
-def deserialize_cbor(data: list) -> CaseTurnList:
-    import capo_cloudwatchomni.types.case_turn
-
-    out: CaseTurnList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudwatchomni.types.case_turn.deserialize_cbor(item))
-    return out
-
-
 def redact_sensitive(value: CaseTurnList) -> list[Any]:
     import capo_cloudwatchomni.types.case_turn
 

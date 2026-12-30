@@ -71,36 +71,3 @@ def serialize_json(value: UpdatePaymentManagerRequest) -> dict:
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePaymentManagerRequest:
-    out: UpdatePaymentManagerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerId") is not None:
-        out["payment_manager_id"] = data["paymentManagerId"]
-    else:
-        out["payment_manager_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("authorizerType") is not None:
-        import capo_bedrock_agentcore_control.types.payments_authorizer_type
-
-        out["authorizer_type"] = (
-            capo_bedrock_agentcore_control.types.payments_authorizer_type.deserialize_json(
-                data["authorizerType"]
-            )
-        )
-    if data.get("authorizerConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.authorizer_configuration
-
-        out["authorizer_configuration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.deserialize_json(
-                data["authorizerConfiguration"]
-            )
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    return out

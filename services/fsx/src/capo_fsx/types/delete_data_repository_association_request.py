@@ -34,14 +34,3 @@ def serialize_aws_json_1_1(value: DeleteDataRepositoryAssociationRequest) -> dic
     if "delete_data_in_file_system" in value:
         out["DeleteDataInFileSystem"] = value["delete_data_in_file_system"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDataRepositoryAssociationRequest:
-    out: DeleteDataRepositoryAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssociationId") is not None:
-        out["association_id"] = data["AssociationId"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("DeleteDataInFileSystem") is not None:
-        out["delete_data_in_file_system"] = data["DeleteDataInFileSystem"]
-    return out

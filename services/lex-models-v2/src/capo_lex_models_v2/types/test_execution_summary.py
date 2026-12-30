@@ -44,59 +44,6 @@ class TestExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestExecutionSummary) -> dict:
-    out: dict = {}
-    if "test_execution_id" in value:
-        out["testExecutionId"] = value["test_execution_id"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    if "test_execution_status" in value:
-        import capo_lex_models_v2.types.test_execution_status
-
-        out["testExecutionStatus"] = (
-            capo_lex_models_v2.types.test_execution_status.serialize_json(
-                value["test_execution_status"]
-            )
-        )
-    if "test_set_id" in value:
-        out["testSetId"] = value["test_set_id"]
-    if "test_set_name" in value:
-        out["testSetName"] = value["test_set_name"]
-    if "target" in value:
-        import capo_lex_models_v2.types.test_execution_target
-
-        out["target"] = capo_lex_models_v2.types.test_execution_target.serialize_json(
-            value["target"]
-        )
-    if "api_mode" in value:
-        import capo_lex_models_v2.types.test_execution_api_mode
-
-        out["apiMode"] = (
-            capo_lex_models_v2.types.test_execution_api_mode.serialize_json(
-                value["api_mode"]
-            )
-        )
-    if "test_execution_modality" in value:
-        import capo_lex_models_v2.types.test_execution_modality
-
-        out["testExecutionModality"] = (
-            capo_lex_models_v2.types.test_execution_modality.serialize_json(
-                value["test_execution_modality"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestExecutionSummary:
     out: TestExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("testExecutionId") is not None:

@@ -64,60 +64,6 @@ class BusinessPlanItemSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessPlanItemSummary) -> dict:
-    out: dict = {}
-    out["PlanItemId"] = value["plan_item_id"]
-    out["PlanId"] = value["plan_id"]
-    out["PlanArn"] = value["plan_arn"]
-    out["Catalog"] = value["catalog"]
-    import capo_partnercentral_account.types.business_plan_item_type
-
-    out["Type"] = (
-        capo_partnercentral_account.types.business_plan_item_type.serialize_aws_json_1_0(
-            value["type"]
-        )
-    )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    import capo_partnercentral_account.types.business_plan_item_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.business_plan_item_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "stage" in value:
-        import capo_partnercentral_account.types.business_plan_item_stage
-
-        out["Stage"] = (
-            capo_partnercentral_account.types.business_plan_item_stage.serialize_aws_json_1_0(
-                value["stage"]
-            )
-        )
-    if "location" in value:
-        import capo_partnercentral_account.types.business_plan_location
-
-        out["Location"] = (
-            capo_partnercentral_account.types.business_plan_location.serialize_aws_json_1_0(
-                value["location"]
-            )
-        )
-    if "parent_item_id" in value:
-        out["ParentItemId"] = value["parent_item_id"]
-    import capo_partnercentral_account.types.date_time
-
-    out["UpdatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessPlanItemSummary:
     out: BusinessPlanItemSummary = {}  # type: ignore[typeddict-item]
     if data.get("PlanItemId") is not None:

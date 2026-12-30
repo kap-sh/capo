@@ -14,13 +14,6 @@ class UpdateActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateActionResponse) -> dict:
-    out: dict = {}
-    if "action_arn" in value:
-        out["ActionArn"] = value["action_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateActionResponse:
     out: UpdateActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionArn") is not None:

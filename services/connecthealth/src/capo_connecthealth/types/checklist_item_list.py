@@ -11,15 +11,6 @@ ChecklistItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChecklistItemList) -> list:
-    import capo_connecthealth.types.checklist_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_connecthealth.types.checklist_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ChecklistItemList:
     import capo_connecthealth.types.checklist_item
 

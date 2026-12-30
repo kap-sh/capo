@@ -32,21 +32,6 @@ def serialize_json(value: TextInputEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TextInputEvent:
-    out: TextInputEvent = {}  # type: ignore[typeddict-item]
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    else:
-        out["text"] = ""
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    if data.get("clientTimestampMillis") is not None:
-        out["client_timestamp_millis"] = data["clientTimestampMillis"]
-    else:
-        out["client_timestamp_millis"] = 0
-    return out
-
-
 def serialize_event_json(value: TextInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -56,15 +41,6 @@ def serialize_event_json(value: TextInputEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> TextInputEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: TextInputEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out
 
 
 def redact_sensitive(value: TextInputEvent) -> dict[str, Any]:

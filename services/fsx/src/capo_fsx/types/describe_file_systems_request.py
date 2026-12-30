@@ -33,20 +33,3 @@ def serialize_aws_json_1_1(value: DescribeFileSystemsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeFileSystemsRequest:
-    out: DescribeFileSystemsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemIds") is not None:
-        import capo_fsx.types.file_system_ids
-
-        out["file_system_ids"] = (
-            capo_fsx.types.file_system_ids.deserialize_aws_json_1_1(
-                data["FileSystemIds"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

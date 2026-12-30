@@ -23,14 +23,3 @@ def serialize_json(value: EksConfigurationUpdate) -> dict:
             value["access_entry"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EksConfigurationUpdate:
-    out: EksConfigurationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("accessEntry") is not None:
-        import capo_batch.types.eks_access_entry
-
-        out["access_entry"] = capo_batch.types.eks_access_entry.deserialize_json(
-            data["accessEntry"]
-        )
-    return out

@@ -10,9 +10,5 @@ CollectorStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollectorStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CollectorStatus:
     return cast(CollectorStatus, data)

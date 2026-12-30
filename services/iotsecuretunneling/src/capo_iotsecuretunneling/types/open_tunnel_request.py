@@ -54,32 +54,3 @@ def serialize_aws_json_1_1(value: OpenTunnelRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OpenTunnelRequest:
-    out: OpenTunnelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_iotsecuretunneling.types.tag_list
-
-        out["tags"] = capo_iotsecuretunneling.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("destinationConfig") is not None:
-        import capo_iotsecuretunneling.types.destination_config
-
-        out["destination_config"] = (
-            capo_iotsecuretunneling.types.destination_config.deserialize_aws_json_1_1(
-                data["destinationConfig"]
-            )
-        )
-    if data.get("timeoutConfig") is not None:
-        import capo_iotsecuretunneling.types.timeout_config
-
-        out["timeout_config"] = (
-            capo_iotsecuretunneling.types.timeout_config.deserialize_aws_json_1_1(
-                data["timeoutConfig"]
-            )
-        )
-    return out

@@ -45,27 +45,6 @@ def serialize_aws_json_1_0(value: ListResourcesInContextStoreRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListResourcesInContextStoreRequest:
-    out: ListResourcesInContextStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContextStoreId") is not None:
-        out["context_store_id"] = data["ContextStoreId"]
-    else:
-        out["context_store_id"] = ""
-    if data.get("Filters") is not None:
-        import capo_network_firewall.types.context_filters
-
-        out["filters"] = (
-            capo_network_firewall.types.context_filters.deserialize_aws_json_1_0(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListResourcesInContextStoreRequest) -> dict:
     out: dict = {}
@@ -80,23 +59,4 @@ def serialize_cbor(value: ListResourcesInContextStoreRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListResourcesInContextStoreRequest:
-    out: ListResourcesInContextStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContextStoreId") is not None:
-        out["context_store_id"] = data["ContextStoreId"]
-    else:
-        out["context_store_id"] = ""
-    if data.get("Filters") is not None:
-        import capo_network_firewall.types.context_filters
-
-        out["filters"] = capo_network_firewall.types.context_filters.deserialize_cbor(
-            data["Filters"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

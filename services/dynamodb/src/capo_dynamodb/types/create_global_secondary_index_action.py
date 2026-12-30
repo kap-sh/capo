@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_dynamodb.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_dynamodb.types.index_name
     import capo_dynamodb.types.key_schema
@@ -70,57 +68,6 @@ def serialize_aws_json_1_0(value: CreateGlobalSecondaryIndexAction) -> dict:
         out["WarmThroughput"] = (
             capo_dynamodb.types.warm_throughput.serialize_aws_json_1_0(
                 value["warm_throughput"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateGlobalSecondaryIndexAction:
-    out: CreateGlobalSecondaryIndexAction = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("KeySchema") is not None:
-        import capo_dynamodb.types.key_schema
-
-        out["key_schema"] = capo_dynamodb.types.key_schema.deserialize_aws_json_1_0(
-            data["KeySchema"]
-        )
-    else:
-        out["key_schema"] = []
-    if data.get("Projection") is not None:
-        import capo_dynamodb.types.projection
-
-        out["projection"] = capo_dynamodb.types.projection.deserialize_aws_json_1_0(
-            data["Projection"]
-        )
-    else:
-        raise DeserializationError(
-            "CreateGlobalSecondaryIndexAction.projection required"
-        )
-    if data.get("ProvisionedThroughput") is not None:
-        import capo_dynamodb.types.provisioned_throughput
-
-        out["provisioned_throughput"] = (
-            capo_dynamodb.types.provisioned_throughput.deserialize_aws_json_1_0(
-                data["ProvisionedThroughput"]
-            )
-        )
-    if data.get("OnDemandThroughput") is not None:
-        import capo_dynamodb.types.on_demand_throughput
-
-        out["on_demand_throughput"] = (
-            capo_dynamodb.types.on_demand_throughput.deserialize_aws_json_1_0(
-                data["OnDemandThroughput"]
-            )
-        )
-    if data.get("WarmThroughput") is not None:
-        import capo_dynamodb.types.warm_throughput
-
-        out["warm_throughput"] = (
-            capo_dynamodb.types.warm_throughput.deserialize_aws_json_1_0(
-                data["WarmThroughput"]
             )
         )
     return out

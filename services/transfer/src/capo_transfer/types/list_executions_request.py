@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: ListExecutionsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     out["WorkflowId"] = value["workflow_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListExecutionsRequest:
-    out: ListExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("WorkflowId") is not None:
-        out["workflow_id"] = data["WorkflowId"]
-    else:
-        out["workflow_id"] = ""
-    return out

@@ -41,30 +41,3 @@ def serialize_json(value: RedrivePipelineExecutionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> RedrivePipelineExecutionRequest:
-    out: RedrivePipelineExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("pipelineName") is not None:
-        out["pipeline_name"] = data["pipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    if data.get("pipelineExecutionId") is not None:
-        out["pipeline_execution_id"] = data["pipelineExecutionId"]
-    else:
-        out["pipeline_execution_id"] = ""
-    if data.get("computeNodeNames") is not None:
-        import capo_iotsitewise.types.redrive_compute_node_name_list
-
-        out["compute_node_names"] = (
-            capo_iotsitewise.types.redrive_compute_node_name_list.deserialize_json(
-                data["computeNodeNames"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

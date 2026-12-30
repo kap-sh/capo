@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mediatailor#Tier``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Tier: TypeAlias = Literal[
     "BASIC",
@@ -11,7 +11,3 @@ Tier: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Tier) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Tier:
-    return cast(Tier, data)

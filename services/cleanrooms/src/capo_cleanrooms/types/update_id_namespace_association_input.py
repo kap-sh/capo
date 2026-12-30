@@ -45,30 +45,3 @@ def serialize_json(value: UpdateIdNamespaceAssociationInput) -> dict:
             value["id_mapping_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIdNamespaceAssociationInput:
-    out: UpdateIdNamespaceAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("idNamespaceAssociationIdentifier") is not None:
-        out["id_namespace_association_identifier"] = data[
-            "idNamespaceAssociationIdentifier"
-        ]
-    else:
-        out["id_namespace_association_identifier"] = ""
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("idMappingConfig") is not None:
-        import capo_cleanrooms.types.id_mapping_config
-
-        out["id_mapping_config"] = (
-            capo_cleanrooms.types.id_mapping_config.deserialize_json(
-                data["idMappingConfig"]
-            )
-        )
-    return out

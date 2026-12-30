@@ -20,18 +20,3 @@ def serialize_json(value: SearchOutputAdditionalAttributes) -> list:
             capo_datazone.types.search_output_additional_attribute.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SearchOutputAdditionalAttributes:
-    import capo_datazone.types.search_output_additional_attribute
-
-    out: SearchOutputAdditionalAttributes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_datazone.types.search_output_additional_attribute.deserialize_json(
-                item
-            )
-        )
-    return out

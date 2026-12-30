@@ -30,16 +30,3 @@ def serialize_json(value: ListDeploymentEventsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListDeploymentEventsInput:
-    out: ListDeploymentEventsInput = {}  # type: ignore[typeddict-item]
-    if data.get("deploymentId") is not None:
-        out["deployment_id"] = data["deploymentId"]
-    else:
-        out["deployment_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

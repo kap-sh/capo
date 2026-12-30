@@ -11,15 +11,6 @@ class NameIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NameIdentifier) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    return out
-
-
 def deserialize_json(data: dict) -> NameIdentifier:
     out: NameIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

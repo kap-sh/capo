@@ -2,8 +2,6 @@
 
 from typing_extensions import TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 
 class DeactivateOrganizationsAccessInput(TypedDict, closed=True):
     pass
@@ -14,8 +12,3 @@ def serialize_query(
     value: DeactivateOrganizationsAccessInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     pass
-
-
-def deserialize_query(el: Element) -> DeactivateOrganizationsAccessInput:
-    out: DeactivateOrganizationsAccessInput = {}  # type: ignore[typeddict-item]
-    return out

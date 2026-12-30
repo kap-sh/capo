@@ -28,29 +28,6 @@ class AuthenticationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationConfig) -> dict:
-    out: dict = {}
-    out["isBasicAuthSupported"] = value.get("is_basic_auth_supported", False)
-    out["isApiKeyAuthSupported"] = value.get("is_api_key_auth_supported", False)
-    out["isOAuth2Supported"] = value.get("is_o_auth2_supported", False)
-    out["isCustomAuthSupported"] = value.get("is_custom_auth_supported", False)
-    if "o_auth2_defaults" in value:
-        import capo_appflow.types.o_auth2_defaults
-
-        out["oAuth2Defaults"] = capo_appflow.types.o_auth2_defaults.serialize_json(
-            value["o_auth2_defaults"]
-        )
-    if "custom_auth_configs" in value:
-        import capo_appflow.types.custom_auth_config_list
-
-        out["customAuthConfigs"] = (
-            capo_appflow.types.custom_auth_config_list.serialize_json(
-                value["custom_auth_configs"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AuthenticationConfig:
     out: AuthenticationConfig = {}  # type: ignore[typeddict-item]
     if data.get("isBasicAuthSupported") is not None:

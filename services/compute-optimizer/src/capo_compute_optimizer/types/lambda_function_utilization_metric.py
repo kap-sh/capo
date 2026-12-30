@@ -24,36 +24,6 @@ class LambdaFunctionUtilizationMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaFunctionUtilizationMetric) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_compute_optimizer.types.lambda_function_metric_name
-
-        out["name"] = (
-            capo_compute_optimizer.types.lambda_function_metric_name.serialize_aws_json_1_0(
-                value["name"]
-            )
-        )
-    if "statistic" in value:
-        import capo_compute_optimizer.types.lambda_function_metric_statistic
-
-        out["statistic"] = (
-            capo_compute_optimizer.types.lambda_function_metric_statistic.serialize_aws_json_1_0(
-                value["statistic"]
-            )
-        )
-    out["value"] = (
-        "NaN"
-        if value.get("value", 0) != value.get("value", 0)
-        else "Infinity"
-        if value.get("value", 0) == float("inf")
-        else "-Infinity"
-        if value.get("value", 0) == float("-inf")
-        else value.get("value", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionUtilizationMetric:
     out: LambdaFunctionUtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -80,28 +50,6 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionUtilizationMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaFunctionUtilizationMetric) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_compute_optimizer.types.lambda_function_metric_name
-
-        out["name"] = (
-            capo_compute_optimizer.types.lambda_function_metric_name.serialize_cbor(
-                value["name"]
-            )
-        )
-    if "statistic" in value:
-        import capo_compute_optimizer.types.lambda_function_metric_statistic
-
-        out["statistic"] = (
-            capo_compute_optimizer.types.lambda_function_metric_statistic.serialize_cbor(
-                value["statistic"]
-            )
-        )
-    out["value"] = value.get("value", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> LambdaFunctionUtilizationMetric:
     out: LambdaFunctionUtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

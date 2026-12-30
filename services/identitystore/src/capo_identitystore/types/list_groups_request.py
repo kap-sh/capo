@@ -39,25 +39,6 @@ def serialize_aws_json_1_1(value: ListGroupsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListGroupsRequest:
-    out: ListGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filters") is not None:
-        import capo_identitystore.types.filters
-
-        out["filters"] = capo_identitystore.types.filters.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    return out
-
-
 def redact_sensitive(value: ListGroupsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:

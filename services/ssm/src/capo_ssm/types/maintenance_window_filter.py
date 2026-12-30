@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: MaintenanceWindowFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowFilter:
-    out: MaintenanceWindowFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    if data.get("Values") is not None:
-        import capo_ssm.types.maintenance_window_filter_values
-
-        out["values"] = (
-            capo_ssm.types.maintenance_window_filter_values.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    return out

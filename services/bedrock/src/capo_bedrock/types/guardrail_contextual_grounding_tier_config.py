@@ -26,26 +26,6 @@ def serialize_json(value: GuardrailContextualGroundingTierConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailContextualGroundingTierConfig:
-    out: GuardrailContextualGroundingTierConfig = {}  # type: ignore[typeddict-item]
-    if data.get("tierName") is not None:
-        import capo_bedrock.types.guardrail_contextual_grounding_tier_name
-
-        out["tier_name"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_tier_name.deserialize_json(
-                data["tierName"]
-            )
-        )
-    else:
-        import typing
-
-        out["tier_name"] = typing.cast(
-            "capo_bedrock.types.guardrail_contextual_grounding_tier_name.GuardrailContextualGroundingTierName",
-            "",
-        )
-    return out
-
-
 def redact_sensitive(value: GuardrailContextualGroundingTierConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tier_name" in value:

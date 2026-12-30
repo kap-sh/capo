@@ -16,19 +16,6 @@ class AppliedAttachmentsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppliedAttachmentsConfiguration) -> dict:
-    out: dict = {}
-    if "attachments_control_mode" in value:
-        import capo_qbusiness.types.attachments_control_mode
-
-        out["attachmentsControlMode"] = (
-            capo_qbusiness.types.attachments_control_mode.serialize_json(
-                value["attachments_control_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppliedAttachmentsConfiguration:
     out: AppliedAttachmentsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("attachmentsControlMode") is not None:

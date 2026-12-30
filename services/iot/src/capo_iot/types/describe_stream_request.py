@@ -17,12 +17,3 @@ class DescribeStreamRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeStreamRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeStreamRequest:
-    out: DescribeStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("streamId") is not None:
-        out["stream_id"] = data["streamId"]
-    else:
-        out["stream_id"] = ""
-    return out

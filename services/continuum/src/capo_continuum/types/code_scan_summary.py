@@ -36,37 +36,6 @@ class CodeScanSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeScanSummary) -> dict:
-    out: dict = {}
-    out["scanRunId"] = value["scan_run_id"]
-    import capo_continuum.types.scan_status
-
-    out["status"] = capo_continuum.types.scan_status.serialize_json(value["status"])
-    import capo_continuum.types.scan_origin
-
-    out["origin"] = capo_continuum.types.scan_origin.serialize_json(value["origin"])
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "completed_at" in value:
-        import capo_continuum._protocol.serialize
-
-        out["completedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-            value["completed_at"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "failure_stage" in value:
-        import capo_continuum.types.scan_failure_stage
-
-        out["failureStage"] = capo_continuum.types.scan_failure_stage.serialize_json(
-            value["failure_stage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeScanSummary:
     out: CodeScanSummary = {}  # type: ignore[typeddict-item]
     if data.get("scanRunId") is not None:

@@ -43,30 +43,3 @@ def serialize_aws_json_1_1(value: ReloadTablesMessage) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReloadTablesMessage:
-    out: ReloadTablesMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationTaskArn") is not None:
-        out["replication_task_arn"] = data["ReplicationTaskArn"]
-    else:
-        out["replication_task_arn"] = ""
-    if data.get("TablesToReload") is not None:
-        import capo_database_migration_service.types.table_list_to_reload
-
-        out["tables_to_reload"] = (
-            capo_database_migration_service.types.table_list_to_reload.deserialize_aws_json_1_1(
-                data["TablesToReload"]
-            )
-        )
-    else:
-        out["tables_to_reload"] = []
-    if data.get("ReloadOption") is not None:
-        import capo_database_migration_service.types.reload_option_value
-
-        out["reload_option"] = (
-            capo_database_migration_service.types.reload_option_value.deserialize_aws_json_1_1(
-                data["ReloadOption"]
-            )
-        )
-    return out

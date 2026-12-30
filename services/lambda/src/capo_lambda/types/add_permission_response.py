@@ -14,13 +14,6 @@ class AddPermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddPermissionResponse) -> dict:
-    out: dict = {}
-    if "statement" in value:
-        out["Statement"] = value["statement"]
-    return out
-
-
 def deserialize_json(data: dict) -> AddPermissionResponse:
     out: AddPermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Statement") is not None:

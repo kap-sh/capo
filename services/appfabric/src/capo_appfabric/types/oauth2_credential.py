@@ -24,19 +24,6 @@ def serialize_json(value: Oauth2Credential) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Oauth2Credential:
-    out: Oauth2Credential = {}  # type: ignore[typeddict-item]
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("clientSecret") is not None:
-        out["client_secret"] = data["clientSecret"]
-    else:
-        out["client_secret"] = ""
-    return out
-
-
 def redact_sensitive(value: Oauth2Credential) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

@@ -24,31 +24,6 @@ class ResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceResult) -> dict:
-    out: dict = {}
-    if "component_id" in value:
-        out["componentId"] = value["component_id"]
-    if "last_checked_timestamp" in value:
-        import capo_route53_recovery_readiness.types.readiness_check_timestamp
-
-        out["lastCheckedTimestamp"] = (
-            capo_route53_recovery_readiness.types.readiness_check_timestamp.serialize_json(
-                value["last_checked_timestamp"]
-            )
-        )
-    if "readiness" in value:
-        import capo_route53_recovery_readiness.types.readiness
-
-        out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.serialize_json(
-                value["readiness"]
-            )
-        )
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceResult:
     out: ResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("componentId") is not None:

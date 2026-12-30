@@ -70,69 +70,6 @@ class GetRunTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRunTaskResponse) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "cpus" in value:
-        out["cpus"] = value["cpus"]
-    if "cache_hit" in value:
-        out["cacheHit"] = value["cache_hit"]
-    if "cache_s3_uri" in value:
-        out["cacheS3Uri"] = value["cache_s3_uri"]
-    if "memory" in value:
-        out["memory"] = value["memory"]
-    if "creation_time" in value:
-        import capo_omics.types.task_timestamp
-
-        out["creationTime"] = capo_omics.types.task_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "start_time" in value:
-        import capo_omics.types.task_timestamp
-
-        out["startTime"] = capo_omics.types.task_timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "stop_time" in value:
-        import capo_omics.types.task_timestamp
-
-        out["stopTime"] = capo_omics.types.task_timestamp.serialize_json(
-            value["stop_time"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "log_stream" in value:
-        out["logStream"] = value["log_stream"]
-    if "gpus" in value:
-        out["gpus"] = value["gpus"]
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "image_details" in value:
-        import capo_omics.types.image_details
-
-        out["imageDetails"] = capo_omics.types.image_details.serialize_json(
-            value["image_details"]
-        )
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    if "networking_mode" in value:
-        out["networkingMode"] = value["networking_mode"]
-    if "configuration" in value:
-        import capo_omics.types.configuration_details
-
-        out["configuration"] = capo_omics.types.configuration_details.serialize_json(
-            value["configuration"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRunTaskResponse:
     out: GetRunTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

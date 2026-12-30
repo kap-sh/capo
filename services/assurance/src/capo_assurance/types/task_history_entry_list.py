@@ -11,15 +11,6 @@ TaskHistoryEntryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskHistoryEntryList) -> list:
-    import capo_assurance.types.task_history_entry
-
-    out: list = []
-    for item in value:
-        out.append(capo_assurance.types.task_history_entry.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> TaskHistoryEntryList:
     import capo_assurance.types.task_history_entry
 

@@ -16,19 +16,6 @@ class ListRequesterGatewaysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRequesterGatewaysResponse) -> dict:
-    out: dict = {}
-    if "gateway_ids" in value:
-        import capo_rtbfabric.types.gateway_id_list
-
-        out["gatewayIds"] = capo_rtbfabric.types.gateway_id_list.serialize_json(
-            value["gateway_ids"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRequesterGatewaysResponse:
     out: ListRequesterGatewaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayIds") is not None:

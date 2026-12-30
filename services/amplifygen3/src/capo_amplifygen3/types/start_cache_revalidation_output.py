@@ -8,11 +8,6 @@ class StartCacheRevalidationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCacheRevalidationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StartCacheRevalidationOutput:
     out: StartCacheRevalidationOutput = {}  # type: ignore[typeddict-item]
     return out

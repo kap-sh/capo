@@ -19,20 +19,6 @@ class ValidateResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidateResourcePolicyResponse) -> dict:
-    out: dict = {}
-    out["PolicyValidationPassed"] = value.get("policy_validation_passed", False)
-    if "validation_errors" in value:
-        import capo_secrets_manager.types.validation_errors_type
-
-        out["ValidationErrors"] = (
-            capo_secrets_manager.types.validation_errors_type.serialize_aws_json_1_1(
-                value["validation_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidateResourcePolicyResponse:
     out: ValidateResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyValidationPassed") is not None:

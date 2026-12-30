@@ -11,17 +11,6 @@ GuardrailManagedWordList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailManagedWordList) -> list:
-    import capo_bedrock_agent_runtime.types.guardrail_managed_word
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent_runtime.types.guardrail_managed_word.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailManagedWordList:
     import capo_bedrock_agent_runtime.types.guardrail_managed_word
 

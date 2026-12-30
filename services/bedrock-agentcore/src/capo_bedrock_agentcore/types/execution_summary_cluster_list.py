@@ -11,17 +11,6 @@ ExecutionSummaryClusterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionSummaryClusterList) -> list:
-    import capo_bedrock_agentcore.types.execution_summary_cluster
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agentcore.types.execution_summary_cluster.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ExecutionSummaryClusterList:
     import capo_bedrock_agentcore.types.execution_summary_cluster
 

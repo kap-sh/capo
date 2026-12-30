@@ -9,15 +9,6 @@ UserMetadataList: TypeAlias = list["capo_workdocs.types.user_metadata.UserMetada
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserMetadataList) -> list:
-    import capo_workdocs.types.user_metadata
-
-    out: list = []
-    for item in value:
-        out.append(capo_workdocs.types.user_metadata.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UserMetadataList:
     import capo_workdocs.types.user_metadata
 

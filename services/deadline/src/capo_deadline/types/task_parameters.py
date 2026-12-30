@@ -13,15 +13,6 @@ TaskParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TaskParameters) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_deadline.types.task_parameter_value
-
-        out[key] = capo_deadline.types.task_parameter_value.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> TaskParameters:
     out: TaskParameters = {}
     for key, value in data.items():

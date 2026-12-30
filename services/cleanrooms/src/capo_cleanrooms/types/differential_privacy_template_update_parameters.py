@@ -26,12 +26,3 @@ def serialize_json(value: DifferentialPrivacyTemplateUpdateParameters) -> dict:
     if "users_noise_per_query" in value:
         out["usersNoisePerQuery"] = value["users_noise_per_query"]
     return out
-
-
-def deserialize_json(data: dict) -> DifferentialPrivacyTemplateUpdateParameters:
-    out: DifferentialPrivacyTemplateUpdateParameters = {}  # type: ignore[typeddict-item]
-    if data.get("epsilon") is not None:
-        out["epsilon"] = data["epsilon"]
-    if data.get("usersNoisePerQuery") is not None:
-        out["users_noise_per_query"] = data["usersNoisePerQuery"]
-    return out

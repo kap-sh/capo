@@ -50,28 +50,3 @@ def serialize_aws_json_1_1(value: ListPublisherReportsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPublisherReportsRequest:
-    out: ListPublisherReportsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("reportType") is not None:
-        import capo_ecr_public.types.publisher_report_type
-
-        out["report_type"] = (
-            capo_ecr_public.types.publisher_report_type.deserialize_aws_json_1_1(
-                data["reportType"]
-            )
-        )
-    if data.get("granularity") is not None:
-        import capo_ecr_public.types.publisher_report_granularity
-
-        out["granularity"] = (
-            capo_ecr_public.types.publisher_report_granularity.deserialize_aws_json_1_1(
-                data["granularity"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

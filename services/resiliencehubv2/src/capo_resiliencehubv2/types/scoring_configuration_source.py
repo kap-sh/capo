@@ -10,9 +10,5 @@ ScoringConfigurationSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScoringConfigurationSource) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScoringConfigurationSource:
     return cast(ScoringConfigurationSource, data)

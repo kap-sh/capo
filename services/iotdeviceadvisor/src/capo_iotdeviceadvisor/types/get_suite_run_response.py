@@ -48,57 +48,6 @@ class GetSuiteRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSuiteRunResponse) -> dict:
-    out: dict = {}
-    if "suite_definition_id" in value:
-        out["suiteDefinitionId"] = value["suite_definition_id"]
-    if "suite_definition_version" in value:
-        out["suiteDefinitionVersion"] = value["suite_definition_version"]
-    if "suite_run_id" in value:
-        out["suiteRunId"] = value["suite_run_id"]
-    if "suite_run_arn" in value:
-        out["suiteRunArn"] = value["suite_run_arn"]
-    if "suite_run_configuration" in value:
-        import capo_iotdeviceadvisor.types.suite_run_configuration
-
-        out["suiteRunConfiguration"] = (
-            capo_iotdeviceadvisor.types.suite_run_configuration.serialize_json(
-                value["suite_run_configuration"]
-            )
-        )
-    if "test_result" in value:
-        import capo_iotdeviceadvisor.types.test_result
-
-        out["testResult"] = capo_iotdeviceadvisor.types.test_result.serialize_json(
-            value["test_result"]
-        )
-    if "start_time" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["startTime"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["endTime"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "status" in value:
-        import capo_iotdeviceadvisor.types.suite_run_status
-
-        out["status"] = capo_iotdeviceadvisor.types.suite_run_status.serialize_json(
-            value["status"]
-        )
-    if "error_reason" in value:
-        out["errorReason"] = value["error_reason"]
-    if "tags" in value:
-        import capo_iotdeviceadvisor.types.tag_map
-
-        out["tags"] = capo_iotdeviceadvisor.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSuiteRunResponse:
     out: GetSuiteRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:

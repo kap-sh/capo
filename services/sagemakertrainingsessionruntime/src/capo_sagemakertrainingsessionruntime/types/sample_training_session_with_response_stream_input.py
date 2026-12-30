@@ -38,23 +38,6 @@ def serialize_json(value: SampleTrainingSessionWithResponseStreamInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SampleTrainingSessionWithResponseStreamInput:
-    out: SampleTrainingSessionWithResponseStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("trainingSessionName") is not None:
-        out["training_session_name"] = data["trainingSessionName"]
-    else:
-        out["training_session_name"] = ""
-    if data.get("body") is not None:
-        import capo_sagemakertrainingsessionruntime.types.inference_body
-
-        out["body"] = (
-            capo_sagemakertrainingsessionruntime.types.inference_body.deserialize_json(
-                data["body"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: SampleTrainingSessionWithResponseStreamInput,
 ) -> dict[str, Any]:

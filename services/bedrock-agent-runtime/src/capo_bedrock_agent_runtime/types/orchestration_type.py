@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#OrchestrationType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OrchestrationType: TypeAlias = Literal[
     "DEFAULT",
@@ -11,7 +11,3 @@ OrchestrationType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: OrchestrationType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> OrchestrationType:
-    return cast(OrchestrationType, data)

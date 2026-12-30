@@ -14,13 +14,6 @@ class CreateHubResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHubResponse) -> dict:
-    out: dict = {}
-    if "hub_arn" in value:
-        out["HubArn"] = value["hub_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateHubResponse:
     out: CreateHubResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubArn") is not None:

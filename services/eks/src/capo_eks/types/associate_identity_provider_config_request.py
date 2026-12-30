@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eks.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eks.types.oidc_identity_provider_config_request
     import capo_eks.types.string
@@ -37,31 +35,4 @@ def serialize_json(value: AssociateIdentityProviderConfigRequest) -> dict:
         out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> AssociateIdentityProviderConfigRequest:
-    out: AssociateIdentityProviderConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("oidc") is not None:
-        import capo_eks.types.oidc_identity_provider_config_request
-
-        out["oidc"] = (
-            capo_eks.types.oidc_identity_provider_config_request.deserialize_json(
-                data["oidc"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AssociateIdentityProviderConfigRequest.oidc required"
-        )
-    if data.get("tags") is not None:
-        import capo_eks.types.tag_map
-
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
     return out

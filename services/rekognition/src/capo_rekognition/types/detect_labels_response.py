@@ -27,35 +27,6 @@ class DetectLabelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectLabelsResponse) -> dict:
-    out: dict = {}
-    if "labels" in value:
-        import capo_rekognition.types.labels
-
-        out["Labels"] = capo_rekognition.types.labels.serialize_aws_json_1_1(
-            value["labels"]
-        )
-    if "orientation_correction" in value:
-        import capo_rekognition.types.orientation_correction
-
-        out["OrientationCorrection"] = (
-            capo_rekognition.types.orientation_correction.serialize_aws_json_1_1(
-                value["orientation_correction"]
-            )
-        )
-    if "label_model_version" in value:
-        out["LabelModelVersion"] = value["label_model_version"]
-    if "image_properties" in value:
-        import capo_rekognition.types.detect_labels_image_properties
-
-        out["ImageProperties"] = (
-            capo_rekognition.types.detect_labels_image_properties.serialize_aws_json_1_1(
-                value["image_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectLabelsResponse:
     out: DetectLabelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:

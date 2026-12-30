@@ -70,43 +70,6 @@ def serialize_aws_json_1_1(value: ListApplicationRevisionsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationRevisionsInput:
-    out: ListApplicationRevisionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("applicationName") is not None:
-        out["application_name"] = data["applicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("sortBy") is not None:
-        import capo_codedeploy.types.application_revision_sort_by
-
-        out["sort_by"] = (
-            capo_codedeploy.types.application_revision_sort_by.deserialize_aws_json_1_1(
-                data["sortBy"]
-            )
-        )
-    if data.get("sortOrder") is not None:
-        import capo_codedeploy.types.sort_order
-
-        out["sort_order"] = capo_codedeploy.types.sort_order.deserialize_aws_json_1_1(
-            data["sortOrder"]
-        )
-    if data.get("s3Bucket") is not None:
-        out["s3_bucket"] = data["s3Bucket"]
-    if data.get("s3KeyPrefix") is not None:
-        out["s3_key_prefix"] = data["s3KeyPrefix"]
-    if data.get("deployed") is not None:
-        import capo_codedeploy.types.list_state_filter_action
-
-        out["deployed"] = (
-            capo_codedeploy.types.list_state_filter_action.deserialize_aws_json_1_1(
-                data["deployed"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListApplicationRevisionsInput) -> dict:
     out: dict = {}
@@ -137,41 +100,4 @@ def serialize_cbor(value: ListApplicationRevisionsInput) -> dict:
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListApplicationRevisionsInput:
-    out: ListApplicationRevisionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("applicationName") is not None:
-        out["application_name"] = data["applicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("sortBy") is not None:
-        import capo_codedeploy.types.application_revision_sort_by
-
-        out["sort_by"] = (
-            capo_codedeploy.types.application_revision_sort_by.deserialize_cbor(
-                data["sortBy"]
-            )
-        )
-    if data.get("sortOrder") is not None:
-        import capo_codedeploy.types.sort_order
-
-        out["sort_order"] = capo_codedeploy.types.sort_order.deserialize_cbor(
-            data["sortOrder"]
-        )
-    if data.get("s3Bucket") is not None:
-        out["s3_bucket"] = data["s3Bucket"]
-    if data.get("s3KeyPrefix") is not None:
-        out["s3_key_prefix"] = data["s3KeyPrefix"]
-    if data.get("deployed") is not None:
-        import capo_codedeploy.types.list_state_filter_action
-
-        out["deployed"] = (
-            capo_codedeploy.types.list_state_filter_action.deserialize_cbor(
-                data["deployed"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

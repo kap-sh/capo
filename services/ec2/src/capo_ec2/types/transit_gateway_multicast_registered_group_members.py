@@ -23,31 +23,6 @@ class TransitGatewayMulticastRegisteredGroupMembers(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayMulticastRegisteredGroupMembers,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_multicast_domain_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayMulticastDomainId",
-                str(value["transit_gateway_multicast_domain_id"]),
-            )
-        )
-    if "registered_network_interface_ids" in value:
-        import capo_ec2.types.value_string_list
-
-        capo_ec2.types.value_string_list.serialize_ec2_query(
-            value["registered_network_interface_ids"],
-            pairs,
-            f"{key_prefix}RegisteredNetworkInterfaceIds",
-        )
-    if "group_ip_address" in value:
-        pairs.append((f"{key_prefix}GroupIpAddress", str(value["group_ip_address"])))
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastRegisteredGroupMembers:
     out: TransitGatewayMulticastRegisteredGroupMembers = {}  # type: ignore[typeddict-item]
     child_transit_gateway_multicast_domain_id = el.find(

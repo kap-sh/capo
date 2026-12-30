@@ -21,42 +21,6 @@ class StepAmountCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepAmountCapability) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "min" in value:
-        out["min"] = (
-            "NaN"
-            if value["min"] != value["min"]
-            else "Infinity"
-            if value["min"] == float("inf")
-            else "-Infinity"
-            if value["min"] == float("-inf")
-            else value["min"]
-        )
-    if "max" in value:
-        out["max"] = (
-            "NaN"
-            if value["max"] != value["max"]
-            else "Infinity"
-            if value["max"] == float("inf")
-            else "-Infinity"
-            if value["max"] == float("-inf")
-            else value["max"]
-        )
-    if "value" in value:
-        out["value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StepAmountCapability:
     out: StepAmountCapability = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

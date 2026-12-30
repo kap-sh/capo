@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_devops_guru.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_devops_guru.types.notification_channel_config
 
@@ -25,19 +23,4 @@ def serialize_json(value: AddNotificationChannelRequest) -> dict:
     out["Config"] = capo_devops_guru.types.notification_channel_config.serialize_json(
         value["config"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> AddNotificationChannelRequest:
-    out: AddNotificationChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Config") is not None:
-        import capo_devops_guru.types.notification_channel_config
-
-        out["config"] = (
-            capo_devops_guru.types.notification_channel_config.deserialize_json(
-                data["Config"]
-            )
-        )
-    else:
-        raise DeserializationError("AddNotificationChannelRequest.config required")
     return out

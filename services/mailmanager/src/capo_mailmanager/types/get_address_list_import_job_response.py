@@ -51,56 +51,6 @@ class GetAddressListImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAddressListImportJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    out["Name"] = value["name"]
-    import capo_mailmanager.types.import_job_status
-
-    out["Status"] = capo_mailmanager.types.import_job_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    out["PreSignedUrl"] = value["pre_signed_url"]
-    if "imported_items_count" in value:
-        out["ImportedItemsCount"] = value["imported_items_count"]
-    if "failed_items_count" in value:
-        out["FailedItemsCount"] = value["failed_items_count"]
-    import capo_mailmanager.types.import_data_format
-
-    out["ImportDataFormat"] = (
-        capo_mailmanager.types.import_data_format.serialize_aws_json_1_0(
-            value["import_data_format"]
-        )
-    )
-    out["AddressListId"] = value["address_list_id"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    if "start_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["StartTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["start_timestamp"]
-            )
-        )
-    if "completed_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["CompletedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["completed_timestamp"]
-            )
-        )
-    if "error" in value:
-        out["Error"] = value["error"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAddressListImportJobResponse:
     out: GetAddressListImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -185,52 +135,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetAddressListImportJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAddressListImportJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    out["Name"] = value["name"]
-    import capo_mailmanager.types.import_job_status
-
-    out["Status"] = capo_mailmanager.types.import_job_status.serialize_cbor(
-        value["status"]
-    )
-    out["PreSignedUrl"] = value["pre_signed_url"]
-    if "imported_items_count" in value:
-        out["ImportedItemsCount"] = value["imported_items_count"]
-    if "failed_items_count" in value:
-        out["FailedItemsCount"] = value["failed_items_count"]
-    import capo_mailmanager.types.import_data_format
-
-    out["ImportDataFormat"] = capo_mailmanager.types.import_data_format.serialize_cbor(
-        value["import_data_format"]
-    )
-    out["AddressListId"] = value["address_list_id"]
-    import capo_mailmanager.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-        value["created_timestamp"]
-    )
-    if "start_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["StartTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["start_timestamp"]
-            )
-        )
-    if "completed_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["CompletedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["completed_timestamp"]
-            )
-        )
-    if "error" in value:
-        out["Error"] = value["error"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAddressListImportJobResponse:
     out: GetAddressListImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

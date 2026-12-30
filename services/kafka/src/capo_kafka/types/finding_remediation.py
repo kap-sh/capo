@@ -17,15 +17,6 @@ class FindingRemediation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingRemediation) -> dict:
-    out: dict = {}
-    if "action" in value:
-        out["action"] = value["action"]
-    if "documentation_url" in value:
-        out["documentationUrl"] = value["documentation_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingRemediation:
     out: FindingRemediation = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:

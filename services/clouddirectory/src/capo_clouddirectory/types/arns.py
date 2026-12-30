@@ -9,9 +9,5 @@ Arns: TypeAlias = list["capo_clouddirectory.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Arns) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> Arns:
     return [item for item in data if item is not None]

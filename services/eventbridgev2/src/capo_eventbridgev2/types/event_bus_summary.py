@@ -34,37 +34,6 @@ class EventBusSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventBusSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "event_bus_arn" in value:
-        out["EventBusArn"] = value["event_bus_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "creation_time" in value:
-        import capo_eventbridgev2.types.timestamp
-
-        out["CreationTime"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_eventbridgev2.types.timestamp
-
-        out["LastModifiedTime"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
-            value["last_modified_time"]
-        )
-    if "state" in value:
-        import capo_eventbridgev2.types.bus_state
-
-        out["State"] = capo_eventbridgev2.types.bus_state.serialize_cbor(value["state"])
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "event_bus_account_id" in value:
-        out["EventBusAccountId"] = value["event_bus_account_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EventBusSummary:
     out: EventBusSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

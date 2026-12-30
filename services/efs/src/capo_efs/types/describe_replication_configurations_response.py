@@ -19,21 +19,6 @@ class DescribeReplicationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReplicationConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "replications" in value:
-        import capo_efs.types.replication_configuration_descriptions
-
-        out["Replications"] = (
-            capo_efs.types.replication_configuration_descriptions.serialize_json(
-                value["replications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeReplicationConfigurationsResponse:
     out: DescribeReplicationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Replications") is not None:

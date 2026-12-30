@@ -26,22 +26,6 @@ class InheritedAllowedResultReceiversSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InheritedAllowedResultReceiversSource) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["id"] = value["id"]
-    import capo_cleanrooms.types.base_table_dependency_type
-
-    out["type"] = capo_cleanrooms.types.base_table_dependency_type.serialize_json(
-        value["type"]
-    )
-    import capo_cleanrooms.types.account_id_list
-
-    out["value"] = capo_cleanrooms.types.account_id_list.serialize_json(value["value"])
-    out["sourceAccountId"] = value["source_account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> InheritedAllowedResultReceiversSource:
     out: InheritedAllowedResultReceiversSource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

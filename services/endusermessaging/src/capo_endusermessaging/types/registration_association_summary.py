@@ -23,19 +23,6 @@ class RegistrationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistrationAssociationSummary) -> dict:
-    out: dict = {}
-    out["registrationId"] = value["registration_id"]
-    out["registrationType"] = value["registration_type"]
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["createdAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["smartMatchUsed"] = value["smart_match_used"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegistrationAssociationSummary:
     out: RegistrationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("registrationId") is not None:

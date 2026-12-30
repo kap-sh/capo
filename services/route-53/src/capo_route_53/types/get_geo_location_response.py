@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -17,15 +17,6 @@ class GetGeoLocationResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetGeoLocationResponse, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.geo_location_details
-
-    capo_route_53.types.geo_location_details.serialize_xml(
-        value["geo_location_details"], el, "GeoLocationDetails"
-    )
-
-
 def deserialize_xml(el: Element) -> GetGeoLocationResponse:
     out: GetGeoLocationResponse = {}  # type: ignore[typeddict-item]
     child_geo_location_details = el.find("GeoLocationDetails")

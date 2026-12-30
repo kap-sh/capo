@@ -27,16 +27,3 @@ def serialize_json(value: StartTransactionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartTransactionRequest:
-    out: StartTransactionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TransactionType") is not None:
-        import capo_lakeformation.types.transaction_type
-
-        out["transaction_type"] = (
-            capo_lakeformation.types.transaction_type.deserialize_json(
-                data["TransactionType"]
-            )
-        )
-    return out

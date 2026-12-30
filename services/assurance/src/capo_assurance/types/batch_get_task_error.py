@@ -20,16 +20,6 @@ class BatchGetTaskError(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetTaskError) -> dict:
-    out: dict = {}
-    import capo_assurance.types.task_key
-
-    out["key"] = capo_assurance.types.task_key.serialize_cbor(value["key"])
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetTaskError:
     out: BatchGetTaskError = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

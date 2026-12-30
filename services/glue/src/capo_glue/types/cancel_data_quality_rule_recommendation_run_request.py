@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(
     out: dict = {}
     out["RunId"] = value["run_id"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> CancelDataQualityRuleRecommendationRunRequest:
-    out: CancelDataQualityRuleRecommendationRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RunId") is not None:
-        out["run_id"] = data["RunId"]
-    else:
-        out["run_id"] = ""
-    return out

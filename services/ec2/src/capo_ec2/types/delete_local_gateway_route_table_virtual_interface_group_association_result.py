@@ -20,22 +20,6 @@ class DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationResult(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateway_route_table_virtual_interface_group_association" in value:
-        import capo_ec2.types.local_gateway_route_table_virtual_interface_group_association
-
-        capo_ec2.types.local_gateway_route_table_virtual_interface_group_association.serialize_ec2_query(
-            value["local_gateway_route_table_virtual_interface_group_association"],
-            pairs,
-            f"{key_prefix}LocalGatewayRouteTableVirtualInterfaceGroupAssociation",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationResult:

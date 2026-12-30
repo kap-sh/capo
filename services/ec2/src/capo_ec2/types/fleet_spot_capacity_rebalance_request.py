@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.fleet_replacement_strategy
     import capo_ec2.types.integer
@@ -33,20 +31,3 @@ def serialize_ec2_query(
         )
     if "termination_delay" in value:
         pairs.append((f"{key_prefix}TerminationDelay", str(value["termination_delay"])))
-
-
-def deserialize_ec2_query(el: Element) -> FleetSpotCapacityRebalanceRequest:
-    out: FleetSpotCapacityRebalanceRequest = {}  # type: ignore[typeddict-item]
-    child_replacement_strategy = el.find("ReplacementStrategy")
-    if child_replacement_strategy is not None:
-        import capo_ec2.types.fleet_replacement_strategy
-
-        out["replacement_strategy"] = (
-            capo_ec2.types.fleet_replacement_strategy.deserialize_ec2_query(
-                child_replacement_strategy
-            )
-        )
-    child_termination_delay = el.find("TerminationDelay")
-    if child_termination_delay is not None:
-        out["termination_delay"] = int(child_termination_delay.text or "")
-    return out

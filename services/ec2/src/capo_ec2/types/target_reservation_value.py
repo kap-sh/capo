@@ -21,24 +21,6 @@ class TargetReservationValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TargetReservationValue, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reservation_value" in value:
-        import capo_ec2.types.reservation_value
-
-        capo_ec2.types.reservation_value.serialize_ec2_query(
-            value["reservation_value"], pairs, f"{key_prefix}ReservationValue"
-        )
-    if "target_configuration" in value:
-        import capo_ec2.types.target_configuration
-
-        capo_ec2.types.target_configuration.serialize_ec2_query(
-            value["target_configuration"], pairs, f"{key_prefix}TargetConfiguration"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TargetReservationValue:
     out: TargetReservationValue = {}  # type: ignore[typeddict-item]
     child_reservation_value = el.find("reservationValue")

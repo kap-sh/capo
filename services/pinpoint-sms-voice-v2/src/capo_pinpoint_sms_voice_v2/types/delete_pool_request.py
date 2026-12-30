@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeletePoolRequest) -> dict:
     out: dict = {}
     out["PoolId"] = value["pool_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeletePoolRequest:
-    out: DeletePoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolId") is not None:
-        out["pool_id"] = data["PoolId"]
-    else:
-        out["pool_id"] = ""
-    return out

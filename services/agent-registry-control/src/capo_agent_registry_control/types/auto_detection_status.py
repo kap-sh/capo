@@ -9,9 +9,5 @@ AutoDetectionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoDetectionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AutoDetectionStatus:
     return cast(AutoDetectionStatus, data)

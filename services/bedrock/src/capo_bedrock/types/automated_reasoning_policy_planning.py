@@ -8,11 +8,6 @@ class AutomatedReasoningPolicyPlanning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyPlanning) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyPlanning:
     out: AutomatedReasoningPolicyPlanning = {}  # type: ignore[typeddict-item]
     return out

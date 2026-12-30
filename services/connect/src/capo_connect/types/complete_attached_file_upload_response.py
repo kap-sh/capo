@@ -8,11 +8,6 @@ class CompleteAttachedFileUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteAttachedFileUploadResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> CompleteAttachedFileUploadResponse:
     out: CompleteAttachedFileUploadResponse = {}  # type: ignore[typeddict-item]
     return out

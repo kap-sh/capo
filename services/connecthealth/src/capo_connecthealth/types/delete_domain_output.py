@@ -20,18 +20,6 @@ class DeleteDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDomainOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["arn"] = value["arn"]
-    import capo_connecthealth.types.domain_status
-
-    out["status"] = capo_connecthealth.types.domain_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteDomainOutput:
     out: DeleteDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

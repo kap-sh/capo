@@ -33,29 +33,6 @@ class PortfolioDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PortfolioDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_time" in value:
-        import capo_service_catalog.types.creation_time
-
-        out["CreatedTime"] = (
-            capo_service_catalog.types.creation_time.serialize_aws_json_1_1(
-                value["created_time"]
-            )
-        )
-    if "provider_name" in value:
-        out["ProviderName"] = value["provider_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PortfolioDetail:
     out: PortfolioDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -80,27 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> PortfolioDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PortfolioDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_time" in value:
-        import capo_service_catalog.types.creation_time
-
-        out["CreatedTime"] = capo_service_catalog.types.creation_time.serialize_cbor(
-            value["created_time"]
-        )
-    if "provider_name" in value:
-        out["ProviderName"] = value["provider_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PortfolioDetail:
     out: PortfolioDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

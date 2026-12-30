@@ -28,22 +28,3 @@ class DeleteRelatedItemRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRelatedItemRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRelatedItemRequest:
-    out: DeleteRelatedItemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("relatedItemId") is not None:
-        out["related_item_id"] = data["relatedItemId"]
-    else:
-        out["related_item_id"] = ""
-    if data.get("identifierType") is not None:
-        out["identifier_type"] = data["identifierType"]
-    return out

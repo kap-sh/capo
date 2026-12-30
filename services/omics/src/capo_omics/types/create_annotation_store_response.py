@@ -34,34 +34,6 @@ class CreateAnnotationStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnnotationStoreResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "reference" in value:
-        import capo_omics.types.reference_item
-
-        out["reference"] = capo_omics.types.reference_item.serialize_json(
-            value["reference"]
-        )
-    if "store_format" in value:
-        out["storeFormat"] = value["store_format"]
-    if "store_options" in value:
-        import capo_omics.types.store_options
-
-        out["storeOptions"] = capo_omics.types.store_options.serialize_json(
-            value["store_options"]
-        )
-    out["status"] = value["status"]
-    out["name"] = value["name"]
-    out["versionName"] = value["version_name"]
-    import capo_omics.types.creation_time
-
-    out["creationTime"] = capo_omics.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAnnotationStoreResponse:
     out: CreateAnnotationStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

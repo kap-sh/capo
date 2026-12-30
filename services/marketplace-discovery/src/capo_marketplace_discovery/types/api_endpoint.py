@@ -45,59 +45,6 @@ class ApiEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiEndpoint) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "endpoint_type" in value:
-        import capo_marketplace_discovery.types.api_endpoint_type
-
-        out["endpointType"] = (
-            capo_marketplace_discovery.types.api_endpoint_type.serialize_json(
-                value["endpoint_type"]
-            )
-        )
-    if "endpoint_url" in value:
-        out["endpointUrl"] = value["endpoint_url"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "authorization_types" in value:
-        import capo_marketplace_discovery.types.api_authorization_type_list
-
-        out["authorizationTypes"] = (
-            capo_marketplace_discovery.types.api_authorization_type_list.serialize_json(
-                value["authorization_types"]
-            )
-        )
-    if "integration_protocols" in value:
-        import capo_marketplace_discovery.types.api_integration_protocol_list
-
-        out["integrationProtocols"] = (
-            capo_marketplace_discovery.types.api_integration_protocol_list.serialize_json(
-                value["integration_protocols"]
-            )
-        )
-    if "schemas" in value:
-        import capo_marketplace_discovery.types.api_endpoint_schema_list
-
-        out["schemas"] = (
-            capo_marketplace_discovery.types.api_endpoint_schema_list.serialize_json(
-                value["schemas"]
-            )
-        )
-    if "endpoint_url_parameters" in value:
-        import capo_marketplace_discovery.types.api_endpoint_url_parameter_list
-
-        out["endpointUrlParameters"] = (
-            capo_marketplace_discovery.types.api_endpoint_url_parameter_list.serialize_json(
-                value["endpoint_url_parameters"]
-            )
-        )
-    if "estimated_cost_description" in value:
-        out["estimatedCostDescription"] = value["estimated_cost_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiEndpoint:
     out: ApiEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

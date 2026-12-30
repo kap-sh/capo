@@ -9,15 +9,6 @@ Endpoints: TypeAlias = list["capo_emr_containers.types.endpoint.Endpoint"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Endpoints) -> list:
-    import capo_emr_containers.types.endpoint
-
-    out: list = []
-    for item in value:
-        out.append(capo_emr_containers.types.endpoint.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Endpoints:
     import capo_emr_containers.types.endpoint
 

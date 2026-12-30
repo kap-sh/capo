@@ -61,55 +61,6 @@ class OrganizationCustomPolicyRuleMetadataNoPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationCustomPolicyRuleMetadataNoPolicy) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "organization_config_rule_trigger_types" in value:
-        import capo_config_service.types.organization_config_rule_trigger_type_no_s_ns
-
-        out["OrganizationConfigRuleTriggerTypes"] = (
-            capo_config_service.types.organization_config_rule_trigger_type_no_s_ns.serialize_aws_json_1_1(
-                value["organization_config_rule_trigger_types"]
-            )
-        )
-    if "input_parameters" in value:
-        out["InputParameters"] = value["input_parameters"]
-    if "maximum_execution_frequency" in value:
-        import capo_config_service.types.maximum_execution_frequency
-
-        out["MaximumExecutionFrequency"] = (
-            capo_config_service.types.maximum_execution_frequency.serialize_aws_json_1_1(
-                value["maximum_execution_frequency"]
-            )
-        )
-    if "resource_types_scope" in value:
-        import capo_config_service.types.resource_types_scope
-
-        out["ResourceTypesScope"] = (
-            capo_config_service.types.resource_types_scope.serialize_aws_json_1_1(
-                value["resource_types_scope"]
-            )
-        )
-    if "resource_id_scope" in value:
-        out["ResourceIdScope"] = value["resource_id_scope"]
-    if "tag_key_scope" in value:
-        out["TagKeyScope"] = value["tag_key_scope"]
-    if "tag_value_scope" in value:
-        out["TagValueScope"] = value["tag_value_scope"]
-    if "policy_runtime" in value:
-        out["PolicyRuntime"] = value["policy_runtime"]
-    if "debug_log_delivery_accounts" in value:
-        import capo_config_service.types.debug_log_delivery_accounts
-
-        out["DebugLogDeliveryAccounts"] = (
-            capo_config_service.types.debug_log_delivery_accounts.serialize_aws_json_1_1(
-                value["debug_log_delivery_accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> OrganizationCustomPolicyRuleMetadataNoPolicy:

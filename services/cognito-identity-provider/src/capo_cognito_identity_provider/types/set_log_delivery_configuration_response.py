@@ -16,19 +16,6 @@ class SetLogDeliveryConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetLogDeliveryConfigurationResponse) -> dict:
-    out: dict = {}
-    if "log_delivery_configuration" in value:
-        import capo_cognito_identity_provider.types.log_delivery_configuration_type
-
-        out["LogDeliveryConfiguration"] = (
-            capo_cognito_identity_provider.types.log_delivery_configuration_type.serialize_aws_json_1_1(
-                value["log_delivery_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetLogDeliveryConfigurationResponse:
     out: SetLogDeliveryConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LogDeliveryConfiguration") is not None:

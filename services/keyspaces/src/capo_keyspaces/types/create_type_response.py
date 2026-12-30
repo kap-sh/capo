@@ -17,13 +17,6 @@ class CreateTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateTypeResponse) -> dict:
-    out: dict = {}
-    out["keyspaceArn"] = value["keyspace_arn"]
-    out["typeName"] = value["type_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateTypeResponse:
     out: CreateTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceArn") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTypeResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateTypeResponse) -> dict:
-    out: dict = {}
-    out["keyspaceArn"] = value["keyspace_arn"]
-    out["typeName"] = value["type_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateTypeResponse:
     out: CreateTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceArn") is not None:

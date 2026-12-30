@@ -25,29 +25,6 @@ class Treatment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Treatment) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    out["Weight"] = (
-        "NaN"
-        if value.get("weight", 0) != value.get("weight", 0)
-        else "Infinity"
-        if value.get("weight", 0) == float("inf")
-        else "-Infinity"
-        if value.get("weight", 0) == float("-inf")
-        else value.get("weight", 0)
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_appconfig.types.flag_value
-
-    out["FlagValue"] = capo_appconfig.types.flag_value.serialize_json(
-        value["flag_value"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Treatment:
     out: Treatment = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

@@ -34,31 +34,6 @@ class GetInternetEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInternetEventOutput) -> dict:
-    out: dict = {}
-    out["EventId"] = value["event_id"]
-    out["EventArn"] = value["event_arn"]
-    import capo_internetmonitor._protocol.serialize
-
-    out["StartedAt"] = capo_internetmonitor._protocol.serialize.fmt_date_time(
-        value["started_at"]
-    )
-    if "ended_at" in value:
-        import capo_internetmonitor._protocol.serialize
-
-        out["EndedAt"] = capo_internetmonitor._protocol.serialize.fmt_date_time(
-            value["ended_at"]
-        )
-    import capo_internetmonitor.types.client_location
-
-    out["ClientLocation"] = capo_internetmonitor.types.client_location.serialize_json(
-        value["client_location"]
-    )
-    out["EventType"] = value["event_type"]
-    out["EventStatus"] = value["event_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetInternetEventOutput:
     out: GetInternetEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

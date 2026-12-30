@@ -17,20 +17,6 @@ class RealTimeContactAnalysisCategoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisCategoryDetails) -> dict:
-    out: dict = {}
-    if "rule_id" in value:
-        out["RuleId"] = value["rule_id"]
-    import capo_connect.types.real_time_contact_analysis_points_of_interest
-
-    out["PointsOfInterest"] = (
-        capo_connect.types.real_time_contact_analysis_points_of_interest.serialize_json(
-            value["points_of_interest"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisCategoryDetails:
     out: RealTimeContactAnalysisCategoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("RuleId") is not None:

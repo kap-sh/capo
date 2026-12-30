@@ -19,12 +19,3 @@ class ScalarTrustAnchorRequest(TypedDict, closed=True):
 def serialize_json(value: ScalarTrustAnchorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ScalarTrustAnchorRequest:
-    out: ScalarTrustAnchorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trustAnchorId") is not None:
-        out["trust_anchor_id"] = data["trustAnchorId"]
-    else:
-        out["trust_anchor_id"] = ""
-    return out

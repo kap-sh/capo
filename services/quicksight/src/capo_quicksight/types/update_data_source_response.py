@@ -26,23 +26,6 @@ class UpdateDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataSourceResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "data_source_id" in value:
-        out["DataSourceId"] = value["data_source_id"]
-    if "update_status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["UpdateStatus"] = capo_quicksight.types.resource_status.serialize_json(
-            value["update_status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDataSourceResponse:
     out: UpdateDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -23,37 +23,6 @@ class CreateCommitOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCommitOutput) -> dict:
-    out: dict = {}
-    if "commit_id" in value:
-        out["commitId"] = value["commit_id"]
-    if "tree_id" in value:
-        out["treeId"] = value["tree_id"]
-    if "files_added" in value:
-        import capo_codecommit.types.files_metadata
-
-        out["filesAdded"] = capo_codecommit.types.files_metadata.serialize_aws_json_1_1(
-            value["files_added"]
-        )
-    if "files_updated" in value:
-        import capo_codecommit.types.files_metadata
-
-        out["filesUpdated"] = (
-            capo_codecommit.types.files_metadata.serialize_aws_json_1_1(
-                value["files_updated"]
-            )
-        )
-    if "files_deleted" in value:
-        import capo_codecommit.types.files_metadata
-
-        out["filesDeleted"] = (
-            capo_codecommit.types.files_metadata.serialize_aws_json_1_1(
-                value["files_deleted"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCommitOutput:
     out: CreateCommitOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

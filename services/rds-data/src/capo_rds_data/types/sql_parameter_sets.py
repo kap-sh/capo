@@ -18,14 +18,3 @@ def serialize_json(value: SqlParameterSets) -> list:
     for item in value:
         out.append(capo_rds_data.types.sql_parameters_list.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SqlParameterSets:
-    import capo_rds_data.types.sql_parameters_list
-
-    out: SqlParameterSets = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_rds_data.types.sql_parameters_list.deserialize_json(item))
-    return out

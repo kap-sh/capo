@@ -22,17 +22,6 @@ class DeleteProxyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteProxyResponse) -> dict:
-    out: dict = {}
-    if "nat_gateway_id" in value:
-        out["NatGatewayId"] = value["nat_gateway_id"]
-    if "proxy_name" in value:
-        out["ProxyName"] = value["proxy_name"]
-    if "proxy_arn" in value:
-        out["ProxyArn"] = value["proxy_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteProxyResponse:
     out: DeleteProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("NatGatewayId") is not None:
@@ -45,17 +34,6 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteProxyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteProxyResponse) -> dict:
-    out: dict = {}
-    if "nat_gateway_id" in value:
-        out["NatGatewayId"] = value["nat_gateway_id"]
-    if "proxy_name" in value:
-        out["ProxyName"] = value["proxy_name"]
-    if "proxy_arn" in value:
-        out["ProxyArn"] = value["proxy_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteProxyResponse:
     out: DeleteProxyResponse = {}  # type: ignore[typeddict-item]
     if data.get("NatGatewayId") is not None:

@@ -33,45 +33,6 @@ class ClusterSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSummary) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "cluster_name" in value:
-        out["ClusterName"] = value["cluster_name"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "cluster_status" in value:
-        import capo_sagemaker.types.cluster_status
-
-        out["ClusterStatus"] = (
-            capo_sagemaker.types.cluster_status.serialize_aws_json_1_1(
-                value["cluster_status"]
-            )
-        )
-    if "training_plan_arns" in value:
-        import capo_sagemaker.types.training_plan_arns
-
-        out["TrainingPlanArns"] = (
-            capo_sagemaker.types.training_plan_arns.serialize_aws_json_1_1(
-                value["training_plan_arns"]
-            )
-        )
-    if "image_version_status" in value:
-        import capo_sagemaker.types.cluster_image_version_status
-
-        out["ImageVersionStatus"] = (
-            capo_sagemaker.types.cluster_image_version_status.serialize_aws_json_1_1(
-                value["image_version_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterSummary:
     out: ClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:

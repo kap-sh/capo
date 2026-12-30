@@ -41,49 +41,6 @@ class TransitGatewayMeteringPolicy(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayMeteringPolicy, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_metering_policy_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayMeteringPolicyId",
-                str(value["transit_gateway_metering_policy_id"]),
-            )
-        )
-    if "transit_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransitGatewayId", str(value["transit_gateway_id"]))
-        )
-    if "middlebox_attachment_ids" in value:
-        import capo_ec2.types.value_string_list
-
-        capo_ec2.types.value_string_list.serialize_ec2_query(
-            value["middlebox_attachment_ids"],
-            pairs,
-            f"{key_prefix}MiddleboxAttachmentIdSet",
-        )
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_metering_policy_state
-
-        capo_ec2.types.transit_gateway_metering_policy_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "update_effective_at" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["update_effective_at"], pairs, f"{key_prefix}UpdateEffectiveAt"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicy:
     out: TransitGatewayMeteringPolicy = {}  # type: ignore[typeddict-item]
     child_transit_gateway_metering_policy_id = el.find("transitGatewayMeteringPolicyId")

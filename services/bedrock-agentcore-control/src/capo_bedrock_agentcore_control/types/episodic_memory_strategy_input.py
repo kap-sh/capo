@@ -91,57 +91,6 @@ def serialize_json(value: EpisodicMemoryStrategyInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EpisodicMemoryStrategyInput:
-    out: EpisodicMemoryStrategyInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("namespaces") is not None:
-        import capo_bedrock_agentcore_control.types.namespaces_list
-
-        out["namespaces"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.deserialize_json(
-                data["namespaces"]
-            )
-        )
-    if data.get("namespaceTemplates") is not None:
-        import capo_bedrock_agentcore_control.types.namespaces_list
-
-        out["namespace_templates"] = (
-            capo_bedrock_agentcore_control.types.namespaces_list.deserialize_json(
-                data["namespaceTemplates"]
-            )
-        )
-    if data.get("reflectionConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input
-
-        out["reflection_configuration"] = (
-            capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input.deserialize_json(
-                data["reflectionConfiguration"]
-            )
-        )
-    if data.get("memoryRecordSchema") is not None:
-        import capo_bedrock_agentcore_control.types.memory_record_schema
-
-        out["memory_record_schema"] = (
-            capo_bedrock_agentcore_control.types.memory_record_schema.deserialize_json(
-                data["memoryRecordSchema"]
-            )
-        )
-    if data.get("recordExpirySpecification") is not None:
-        import capo_bedrock_agentcore_control.types.record_expiry_specification
-
-        out["record_expiry_specification"] = (
-            capo_bedrock_agentcore_control.types.record_expiry_specification.deserialize_json(
-                data["recordExpirySpecification"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: EpisodicMemoryStrategyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

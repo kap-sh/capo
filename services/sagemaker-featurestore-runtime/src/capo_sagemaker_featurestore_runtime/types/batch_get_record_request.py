@@ -40,24 +40,3 @@ def serialize_json(value: BatchGetRecordRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetRecordRequest:
-    out: BatchGetRecordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifiers") is not None:
-        import capo_sagemaker_featurestore_runtime.types.batch_get_record_identifiers
-
-        out["identifiers"] = (
-            capo_sagemaker_featurestore_runtime.types.batch_get_record_identifiers.deserialize_json(
-                data["Identifiers"]
-            )
-        )
-    if data.get("ExpirationTimeResponse") is not None:
-        import capo_sagemaker_featurestore_runtime.types.expiration_time_response
-
-        out["expiration_time_response"] = (
-            capo_sagemaker_featurestore_runtime.types.expiration_time_response.deserialize_json(
-                data["ExpirationTimeResponse"]
-            )
-        )
-    return out

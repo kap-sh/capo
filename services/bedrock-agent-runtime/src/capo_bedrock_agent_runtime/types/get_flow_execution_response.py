@@ -40,41 +40,6 @@ class GetFlowExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFlowExecutionResponse) -> dict:
-    out: dict = {}
-    out["executionArn"] = value["execution_arn"]
-    import capo_bedrock_agent_runtime.types.flow_execution_status
-
-    out["status"] = (
-        capo_bedrock_agent_runtime.types.flow_execution_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agent_runtime.types.date_timestamp
-
-    out["startedAt"] = capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "ended_at" in value:
-        import capo_bedrock_agent_runtime.types.date_timestamp
-
-        out["endedAt"] = capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "errors" in value:
-        import capo_bedrock_agent_runtime.types.flow_execution_errors
-
-        out["errors"] = (
-            capo_bedrock_agent_runtime.types.flow_execution_errors.serialize_json(
-                value["errors"]
-            )
-        )
-    out["flowAliasIdentifier"] = value["flow_alias_identifier"]
-    out["flowIdentifier"] = value["flow_identifier"]
-    out["flowVersion"] = value["flow_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFlowExecutionResponse:
     out: GetFlowExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:

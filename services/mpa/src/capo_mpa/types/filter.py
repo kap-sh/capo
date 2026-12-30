@@ -35,20 +35,3 @@ def serialize_json(value: Filter) -> dict:
     if "value" in value:
         out["Value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        import capo_mpa.types.filter_field
-
-        out["field_name"] = capo_mpa.types.filter_field.deserialize_json(
-            data["FieldName"]
-        )
-    if data.get("Operator") is not None:
-        import capo_mpa.types.operator
-
-        out["operator"] = capo_mpa.types.operator.deserialize_json(data["Operator"])
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out

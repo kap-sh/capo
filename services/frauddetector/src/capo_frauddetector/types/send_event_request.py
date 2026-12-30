@@ -57,47 +57,6 @@ def serialize_aws_json_1_1(value: SendEventRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SendEventRequest:
-    out: SendEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("eventTypeName") is not None:
-        out["event_type_name"] = data["eventTypeName"]
-    else:
-        out["event_type_name"] = ""
-    if data.get("eventTimestamp") is not None:
-        out["event_timestamp"] = data["eventTimestamp"]
-    else:
-        out["event_timestamp"] = ""
-    if data.get("eventVariables") is not None:
-        import capo_frauddetector.types.event_variable_map
-
-        out["event_variables"] = (
-            capo_frauddetector.types.event_variable_map.deserialize_aws_json_1_1(
-                data["eventVariables"]
-            )
-        )
-    else:
-        out["event_variables"] = {}
-    if data.get("assignedLabel") is not None:
-        out["assigned_label"] = data["assignedLabel"]
-    if data.get("labelTimestamp") is not None:
-        out["label_timestamp"] = data["labelTimestamp"]
-    if data.get("entities") is not None:
-        import capo_frauddetector.types.list_of_entities
-
-        out["entities"] = (
-            capo_frauddetector.types.list_of_entities.deserialize_aws_json_1_1(
-                data["entities"]
-            )
-        )
-    else:
-        out["entities"] = []
-    return out
-
-
 def redact_sensitive(value: SendEventRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_variables" in value:

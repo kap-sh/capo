@@ -17,25 +17,6 @@ class BatchDescribeDataTableValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDescribeDataTableValueResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.batch_describe_data_table_value_success_result_list
-
-    out["Successful"] = (
-        capo_connect.types.batch_describe_data_table_value_success_result_list.serialize_json(
-            value["successful"]
-        )
-    )
-    import capo_connect.types.batch_describe_data_table_value_failure_result_list
-
-    out["Failed"] = (
-        capo_connect.types.batch_describe_data_table_value_failure_result_list.serialize_json(
-            value["failed"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDescribeDataTableValueResponse:
     out: BatchDescribeDataTableValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:

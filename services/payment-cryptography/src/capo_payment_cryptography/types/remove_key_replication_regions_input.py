@@ -30,22 +30,3 @@ def serialize_aws_json_1_0(value: RemoveKeyReplicationRegionsInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RemoveKeyReplicationRegionsInput:
-    out: RemoveKeyReplicationRegionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdentifier") is not None:
-        out["key_identifier"] = data["KeyIdentifier"]
-    else:
-        out["key_identifier"] = ""
-    if data.get("ReplicationRegions") is not None:
-        import capo_payment_cryptography.types.regions
-
-        out["replication_regions"] = (
-            capo_payment_cryptography.types.regions.deserialize_aws_json_1_0(
-                data["ReplicationRegions"]
-            )
-        )
-    else:
-        out["replication_regions"] = []
-    return out

@@ -14,17 +14,6 @@ class DescribeSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSchemaResponse) -> dict:
-    out: dict = {}
-    if "schema" in value:
-        import capo_personalize.types.dataset_schema
-
-        out["schema"] = capo_personalize.types.dataset_schema.serialize_aws_json_1_1(
-            value["schema"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSchemaResponse:
     out: DescribeSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("schema") is not None:

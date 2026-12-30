@@ -49,63 +49,6 @@ class VirtualEdgeNetworkGatewayRouteTable(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VirtualEdgeNetworkGatewayRouteTable,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_route_table_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableId",
-                str(value["virtual_edge_network_gateway_route_table_id"]),
-            )
-        )
-    if "virtual_edge_network_gateway_route_table_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableArn",
-                str(value["virtual_edge_network_gateway_route_table_arn"]),
-            )
-        )
-    if "virtual_edge_network_gateway_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VirtualEdgeNetworkGatewayId",
-                str(value["virtual_edge_network_gateway_id"]),
-            )
-        )
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "address_type" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table_address_type
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table_address_type.serialize_ec2_query(
-            value["address_type"], pairs, f"{key_prefix}AddressType"
-        )
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "state" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table_state
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "state_reason" in value:
-        pairs.append((f"{key_prefix}StateReason", str(value["state_reason"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTable:
     out: VirtualEdgeNetworkGatewayRouteTable = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway_route_table_id = el.find(

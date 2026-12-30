@@ -21,21 +21,6 @@ class SrtListenerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtListenerSettings) -> dict:
-    out: dict = {}
-    if "decryption" in value:
-        import capo_medialive.types.srt_listener_decryption
-
-        out["decryption"] = capo_medialive.types.srt_listener_decryption.serialize_json(
-            value["decryption"]
-        )
-    if "minimum_latency" in value:
-        out["minimumLatency"] = value["minimum_latency"]
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> SrtListenerSettings:
     out: SrtListenerSettings = {}  # type: ignore[typeddict-item]
     if data.get("decryption") is not None:

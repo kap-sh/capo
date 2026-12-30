@@ -11,8 +11,3 @@ class GetAutomatedDiscoveryConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetAutomatedDiscoveryConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAutomatedDiscoveryConfigurationRequest:
-    out: GetAutomatedDiscoveryConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

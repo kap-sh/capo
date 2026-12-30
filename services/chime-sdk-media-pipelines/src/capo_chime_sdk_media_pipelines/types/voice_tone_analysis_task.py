@@ -30,37 +30,6 @@ class VoiceToneAnalysisTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceToneAnalysisTask) -> dict:
-    out: dict = {}
-    if "voice_tone_analysis_task_id" in value:
-        out["VoiceToneAnalysisTaskId"] = value["voice_tone_analysis_task_id"]
-    if "voice_tone_analysis_task_status" in value:
-        import capo_chime_sdk_media_pipelines.types.media_pipeline_task_status
-
-        out["VoiceToneAnalysisTaskStatus"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_task_status.serialize_json(
-                value["voice_tone_analysis_task_status"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VoiceToneAnalysisTask:
     out: VoiceToneAnalysisTask = {}  # type: ignore[typeddict-item]
     if data.get("VoiceToneAnalysisTaskId") is not None:

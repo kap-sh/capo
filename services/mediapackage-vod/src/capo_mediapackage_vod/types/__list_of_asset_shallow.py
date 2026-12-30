@@ -11,15 +11,6 @@ __listOfAssetShallow: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAssetShallow) -> list:
-    import capo_mediapackage_vod.types.asset_shallow
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediapackage_vod.types.asset_shallow.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfAssetShallow:
     import capo_mediapackage_vod.types.asset_shallow
 

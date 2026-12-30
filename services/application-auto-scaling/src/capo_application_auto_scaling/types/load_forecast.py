@@ -22,32 +22,6 @@ class LoadForecast(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoadForecast) -> dict:
-    out: dict = {}
-    import capo_application_auto_scaling.types.predictive_scaling_forecast_timestamps
-
-    out["Timestamps"] = (
-        capo_application_auto_scaling.types.predictive_scaling_forecast_timestamps.serialize_aws_json_1_1(
-            value["timestamps"]
-        )
-    )
-    import capo_application_auto_scaling.types.predictive_scaling_forecast_values
-
-    out["Values"] = (
-        capo_application_auto_scaling.types.predictive_scaling_forecast_values.serialize_aws_json_1_1(
-            value["values"]
-        )
-    )
-    import capo_application_auto_scaling.types.predictive_scaling_metric_specification
-
-    out["MetricSpecification"] = (
-        capo_application_auto_scaling.types.predictive_scaling_metric_specification.serialize_aws_json_1_1(
-            value["metric_specification"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LoadForecast:
     out: LoadForecast = {}  # type: ignore[typeddict-item]
     if data.get("Timestamps") is not None:

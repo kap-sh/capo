@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.desired_configuration
     import capo_auto_scaling.types.refresh_preferences
@@ -57,36 +55,3 @@ def serialize_query(
         capo_auto_scaling.types.refresh_preferences.serialize_query(
             value["preferences"], pairs, f"{key_prefix}Preferences"
         )
-
-
-def deserialize_query(el: Element) -> StartInstanceRefreshType:
-    out: StartInstanceRefreshType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_strategy = el.find("Strategy")
-    if child_strategy is not None:
-        import capo_auto_scaling.types.refresh_strategy
-
-        out["strategy"] = capo_auto_scaling.types.refresh_strategy.deserialize_query(
-            child_strategy
-        )
-    child_desired_configuration = el.find("DesiredConfiguration")
-    if child_desired_configuration is not None:
-        import capo_auto_scaling.types.desired_configuration
-
-        out["desired_configuration"] = (
-            capo_auto_scaling.types.desired_configuration.deserialize_query(
-                child_desired_configuration
-            )
-        )
-    child_preferences = el.find("Preferences")
-    if child_preferences is not None:
-        import capo_auto_scaling.types.refresh_preferences
-
-        out["preferences"] = (
-            capo_auto_scaling.types.refresh_preferences.deserialize_query(
-                child_preferences
-            )
-        )
-    return out

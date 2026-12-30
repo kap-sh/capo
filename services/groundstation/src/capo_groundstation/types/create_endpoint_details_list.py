@@ -20,16 +20,3 @@ def serialize_json(value: CreateEndpointDetailsList) -> list:
             capo_groundstation.types.create_endpoint_details.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> CreateEndpointDetailsList:
-    import capo_groundstation.types.create_endpoint_details
-
-    out: CreateEndpointDetailsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_groundstation.types.create_endpoint_details.deserialize_json(item)
-        )
-    return out

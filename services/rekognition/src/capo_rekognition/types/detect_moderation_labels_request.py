@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.human_loop_config
     import capo_rekognition.types.image
@@ -54,29 +52,4 @@ def serialize_aws_json_1_1(value: DetectModerationLabelsRequest) -> dict:
         )
     if "project_version" in value:
         out["ProjectVersion"] = value["project_version"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetectModerationLabelsRequest:
-    out: DetectModerationLabelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Image") is not None:
-        import capo_rekognition.types.image
-
-        out["image"] = capo_rekognition.types.image.deserialize_aws_json_1_1(
-            data["Image"]
-        )
-    else:
-        raise DeserializationError("DetectModerationLabelsRequest.image required")
-    if data.get("MinConfidence") is not None:
-        out["min_confidence"] = float(data["MinConfidence"])
-    if data.get("HumanLoopConfig") is not None:
-        import capo_rekognition.types.human_loop_config
-
-        out["human_loop_config"] = (
-            capo_rekognition.types.human_loop_config.deserialize_aws_json_1_1(
-                data["HumanLoopConfig"]
-            )
-        )
-    if data.get("ProjectVersion") is not None:
-        out["project_version"] = data["ProjectVersion"]
     return out

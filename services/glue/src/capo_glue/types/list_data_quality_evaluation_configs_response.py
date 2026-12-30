@@ -19,21 +19,6 @@ class ListDataQualityEvaluationConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityEvaluationConfigsResponse) -> dict:
-    out: dict = {}
-    if "data_quality_evaluation_configs" in value:
-        import capo_glue.types.data_quality_evaluation_config_list
-
-        out["DataQualityEvaluationConfigs"] = (
-            capo_glue.types.data_quality_evaluation_config_list.serialize_aws_json_1_1(
-                value["data_quality_evaluation_configs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDataQualityEvaluationConfigsResponse:
     out: ListDataQualityEvaluationConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataQualityEvaluationConfigs") is not None:

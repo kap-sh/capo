@@ -11,19 +11,6 @@ GuardrailAutomatedReasoningInputTextReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningInputTextReferenceList) -> list:
-    import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailAutomatedReasoningInputTextReferenceList:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_input_text_reference
 

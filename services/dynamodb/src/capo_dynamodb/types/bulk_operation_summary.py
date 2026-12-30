@@ -27,34 +27,6 @@ class BulkOperationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BulkOperationSummary) -> dict:
-    out: dict = {}
-    out["BulkOperationArn"] = value["bulk_operation_arn"]
-    import capo_dynamodb.types.bulk_operation_status
-
-    out["BulkOperationStatus"] = (
-        capo_dynamodb.types.bulk_operation_status.serialize_aws_json_1_0(
-            value["bulk_operation_status"]
-        )
-    )
-    import capo_dynamodb.types.bulk_operation_start_time
-
-    out["StartTime"] = (
-        capo_dynamodb.types.bulk_operation_start_time.serialize_aws_json_1_0(
-            value["start_time"]
-        )
-    )
-    if "end_time" in value:
-        import capo_dynamodb.types.bulk_operation_end_time
-
-        out["EndTime"] = (
-            capo_dynamodb.types.bulk_operation_end_time.serialize_aws_json_1_0(
-                value["end_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BulkOperationSummary:
     out: BulkOperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("BulkOperationArn") is not None:

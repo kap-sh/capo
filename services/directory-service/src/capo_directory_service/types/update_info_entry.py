@@ -40,57 +40,6 @@ class UpdateInfoEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateInfoEntry) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "status" in value:
-        import capo_directory_service.types.update_status
-
-        out["Status"] = (
-            capo_directory_service.types.update_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "initiated_by" in value:
-        out["InitiatedBy"] = value["initiated_by"]
-    if "new_value" in value:
-        import capo_directory_service.types.update_value
-
-        out["NewValue"] = (
-            capo_directory_service.types.update_value.serialize_aws_json_1_1(
-                value["new_value"]
-            )
-        )
-    if "previous_value" in value:
-        import capo_directory_service.types.update_value
-
-        out["PreviousValue"] = (
-            capo_directory_service.types.update_value.serialize_aws_json_1_1(
-                value["previous_value"]
-            )
-        )
-    if "start_time" in value:
-        import capo_directory_service.types.start_date_time
-
-        out["StartTime"] = (
-            capo_directory_service.types.start_date_time.serialize_aws_json_1_1(
-                value["start_time"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_aws_json_1_1(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
     out: UpdateInfoEntry = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
@@ -143,49 +92,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateInfoEntry) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "status" in value:
-        import capo_directory_service.types.update_status
-
-        out["Status"] = capo_directory_service.types.update_status.serialize_cbor(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "initiated_by" in value:
-        out["InitiatedBy"] = value["initiated_by"]
-    if "new_value" in value:
-        import capo_directory_service.types.update_value
-
-        out["NewValue"] = capo_directory_service.types.update_value.serialize_cbor(
-            value["new_value"]
-        )
-    if "previous_value" in value:
-        import capo_directory_service.types.update_value
-
-        out["PreviousValue"] = capo_directory_service.types.update_value.serialize_cbor(
-            value["previous_value"]
-        )
-    if "start_time" in value:
-        import capo_directory_service.types.start_date_time
-
-        out["StartTime"] = capo_directory_service.types.start_date_time.serialize_cbor(
-            value["start_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_cbor(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateInfoEntry:
     out: UpdateInfoEntry = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

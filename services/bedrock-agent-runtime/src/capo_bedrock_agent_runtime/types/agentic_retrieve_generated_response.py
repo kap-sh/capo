@@ -18,20 +18,6 @@ class AgenticRetrieveGeneratedResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveGeneratedResponse) -> dict:
-    out: dict = {}
-    out["answer"] = value["answer"]
-    if "citations" in value:
-        import capo_bedrock_agent_runtime.types.agentic_retrieve_citation_list
-
-        out["citations"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_citation_list.serialize_json(
-                value["citations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveGeneratedResponse:
     out: AgenticRetrieveGeneratedResponse = {}  # type: ignore[typeddict-item]
     if data.get("answer") is not None:

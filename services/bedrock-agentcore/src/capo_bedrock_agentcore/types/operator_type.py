@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#OperatorType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OperatorType: TypeAlias = Literal[
     "EQUALS_TO",
@@ -12,7 +12,3 @@ OperatorType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: OperatorType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> OperatorType:
-    return cast(OperatorType, data)

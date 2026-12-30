@@ -19,16 +19,3 @@ class GetDocumentationPartRequest(TypedDict, closed=True):
 def serialize_json(value: GetDocumentationPartRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDocumentationPartRequest:
-    out: GetDocumentationPartRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("documentationPartId") is not None:
-        out["documentation_part_id"] = data["documentationPartId"]
-    else:
-        out["documentation_part_id"] = ""
-    return out

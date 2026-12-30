@@ -29,29 +29,6 @@ class LambdaFunctionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LambdaFunctionInfo) -> dict:
-    out: dict = {}
-    if "function_name" in value:
-        out["functionName"] = value["function_name"]
-    if "function_alias" in value:
-        out["functionAlias"] = value["function_alias"]
-    if "current_version" in value:
-        out["currentVersion"] = value["current_version"]
-    if "target_version" in value:
-        out["targetVersion"] = value["target_version"]
-    out["targetVersionWeight"] = (
-        "NaN"
-        if value.get("target_version_weight", 0)
-        != value.get("target_version_weight", 0)
-        else "Infinity"
-        if value.get("target_version_weight", 0) == float("inf")
-        else "-Infinity"
-        if value.get("target_version_weight", 0) == float("-inf")
-        else value.get("target_version_weight", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LambdaFunctionInfo:
     out: LambdaFunctionInfo = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:
@@ -70,20 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaFunctionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaFunctionInfo) -> dict:
-    out: dict = {}
-    if "function_name" in value:
-        out["functionName"] = value["function_name"]
-    if "function_alias" in value:
-        out["functionAlias"] = value["function_alias"]
-    if "current_version" in value:
-        out["currentVersion"] = value["current_version"]
-    if "target_version" in value:
-        out["targetVersion"] = value["target_version"]
-    out["targetVersionWeight"] = value.get("target_version_weight", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> LambdaFunctionInfo:
     out: LambdaFunctionInfo = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:

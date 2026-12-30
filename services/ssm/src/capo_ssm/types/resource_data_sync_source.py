@@ -51,38 +51,3 @@ def serialize_aws_json_1_1(value: ResourceDataSyncSource) -> dict:
     out["IncludeFutureRegions"] = value.get("include_future_regions", False)
     out["EnableAllOpsDataSources"] = value.get("enable_all_ops_data_sources", False)
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncSource:
-    out: ResourceDataSyncSource = {}  # type: ignore[typeddict-item]
-    if data.get("SourceType") is not None:
-        out["source_type"] = data["SourceType"]
-    else:
-        out["source_type"] = ""
-    if data.get("AwsOrganizationsSource") is not None:
-        import capo_ssm.types.resource_data_sync_aws_organizations_source
-
-        out["aws_organizations_source"] = (
-            capo_ssm.types.resource_data_sync_aws_organizations_source.deserialize_aws_json_1_1(
-                data["AwsOrganizationsSource"]
-            )
-        )
-    if data.get("SourceRegions") is not None:
-        import capo_ssm.types.resource_data_sync_source_region_list
-
-        out["source_regions"] = (
-            capo_ssm.types.resource_data_sync_source_region_list.deserialize_aws_json_1_1(
-                data["SourceRegions"]
-            )
-        )
-    else:
-        out["source_regions"] = []
-    if data.get("IncludeFutureRegions") is not None:
-        out["include_future_regions"] = data["IncludeFutureRegions"]
-    else:
-        out["include_future_regions"] = False
-    if data.get("EnableAllOpsDataSources") is not None:
-        out["enable_all_ops_data_sources"] = data["EnableAllOpsDataSources"]
-    else:
-        out["enable_all_ops_data_sources"] = False
-    return out

@@ -18,16 +18,3 @@ def serialize_json(value: __listOfMediaConnectFlowRequest) -> list:
     for item in value:
         out.append(capo_medialive.types.media_connect_flow_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfMediaConnectFlowRequest:
-    import capo_medialive.types.media_connect_flow_request
-
-    out: __listOfMediaConnectFlowRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_medialive.types.media_connect_flow_request.deserialize_json(item)
-        )
-    return out

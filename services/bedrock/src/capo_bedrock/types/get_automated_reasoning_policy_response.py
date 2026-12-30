@@ -43,29 +43,6 @@ class GetAutomatedReasoningPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAutomatedReasoningPolicyResponse) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    out["name"] = value["name"]
-    out["version"] = value["version"]
-    out["policyId"] = value["policy_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["definitionHash"] = value["definition_hash"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "created_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    import capo_bedrock.types.timestamp
-
-    out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(value["updated_at"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyResponse:
     out: GetAutomatedReasoningPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

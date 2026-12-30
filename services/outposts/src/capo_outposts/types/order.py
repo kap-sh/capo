@@ -53,63 +53,6 @@ class Order(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Order) -> dict:
-    out: dict = {}
-    if "outpost_id" in value:
-        out["OutpostId"] = value["outpost_id"]
-    if "quote_identifier" in value:
-        out["QuoteIdentifier"] = value["quote_identifier"]
-    if "quote_option_identifier" in value:
-        out["QuoteOptionIdentifier"] = value["quote_option_identifier"]
-    if "order_id" in value:
-        out["OrderId"] = value["order_id"]
-    if "status" in value:
-        import capo_outposts.types.order_status
-
-        out["Status"] = capo_outposts.types.order_status.serialize_json(value["status"])
-    if "line_items" in value:
-        import capo_outposts.types.line_item_list_definition
-
-        out["LineItems"] = capo_outposts.types.line_item_list_definition.serialize_json(
-            value["line_items"]
-        )
-    if "payment_option" in value:
-        import capo_outposts.types.payment_option
-
-        out["PaymentOption"] = capo_outposts.types.payment_option.serialize_json(
-            value["payment_option"]
-        )
-    if "order_submission_date" in value:
-        import capo_outposts.types.iso8601_timestamp
-
-        out["OrderSubmissionDate"] = (
-            capo_outposts.types.iso8601_timestamp.serialize_json(
-                value["order_submission_date"]
-            )
-        )
-    if "order_fulfilled_date" in value:
-        import capo_outposts.types.iso8601_timestamp
-
-        out["OrderFulfilledDate"] = (
-            capo_outposts.types.iso8601_timestamp.serialize_json(
-                value["order_fulfilled_date"]
-            )
-        )
-    if "payment_term" in value:
-        import capo_outposts.types.payment_term
-
-        out["PaymentTerm"] = capo_outposts.types.payment_term.serialize_json(
-            value["payment_term"]
-        )
-    if "order_type" in value:
-        import capo_outposts.types.order_type
-
-        out["OrderType"] = capo_outposts.types.order_type.serialize_json(
-            value["order_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Order:
     out: Order = {}  # type: ignore[typeddict-item]
     if data.get("OutpostId") is not None:

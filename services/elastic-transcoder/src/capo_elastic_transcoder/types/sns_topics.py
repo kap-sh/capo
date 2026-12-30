@@ -11,7 +11,3 @@ SnsTopics: TypeAlias = list["capo_elastic_transcoder.types.sns_topic.SnsTopic"]
 # --- restJson1 ser/de ---
 def serialize_json(value: SnsTopics) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> SnsTopics:
-    return [item for item in data if item is not None]

@@ -58,37 +58,6 @@ def serialize_aws_json_1_0(value: SearchMemoriesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SearchMemoriesInput:
-    out: SearchMemoriesInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("memoryStrategies") is not None:
-        import capo_opensearchmemory.types.strategy_selector_list
-
-        out["memory_strategies"] = (
-            capo_opensearchmemory.types.strategy_selector_list.deserialize_aws_json_1_0(
-                data["memoryStrategies"]
-            )
-        )
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    else:
-        out["actor_id"] = ""
-    if data.get("query") is not None:
-        out["query"] = data["query"]
-    else:
-        out["query"] = None
-    if data.get("sort") is not None:
-        out["sort"] = data["sort"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 def redact_sensitive(value: SearchMemoriesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:

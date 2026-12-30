@@ -19,18 +19,6 @@ class ResumeServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResumeServiceResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.service
-
-    out["Service"] = capo_apprunner.types.service.serialize_aws_json_1_0(
-        value["service"]
-    )
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResumeServiceResponse:
     out: ResumeServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

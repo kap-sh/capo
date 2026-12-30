@@ -19,19 +19,6 @@ class ClusterConfigStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterConfigStatus) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.cluster_config
-
-    out["Options"] = capo_opensearch.types.cluster_config.serialize_json(
-        value["options"]
-    )
-    import capo_opensearch.types.option_status
-
-    out["Status"] = capo_opensearch.types.option_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterConfigStatus:
     out: ClusterConfigStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:

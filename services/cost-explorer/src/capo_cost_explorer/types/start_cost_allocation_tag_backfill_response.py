@@ -16,19 +16,6 @@ class StartCostAllocationTagBackfillResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartCostAllocationTagBackfillResponse) -> dict:
-    out: dict = {}
-    if "backfill_request" in value:
-        import capo_cost_explorer.types.cost_allocation_tag_backfill_request
-
-        out["BackfillRequest"] = (
-            capo_cost_explorer.types.cost_allocation_tag_backfill_request.serialize_aws_json_1_1(
-                value["backfill_request"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartCostAllocationTagBackfillResponse:
     out: StartCostAllocationTagBackfillResponse = {}  # type: ignore[typeddict-item]
     if data.get("BackfillRequest") is not None:

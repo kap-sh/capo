@@ -35,24 +35,3 @@ def serialize_json(value: CreateDataSetExportTaskRequest) -> dict:
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDataSetExportTaskRequest:
-    out: CreateDataSetExportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("exportConfig") is not None:
-        import capo_m2.types.data_set_export_config
-
-        out["export_config"] = capo_m2.types.data_set_export_config.deserialize_json(
-            data["exportConfig"]
-        )
-    else:
-        out["export_config"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    return out

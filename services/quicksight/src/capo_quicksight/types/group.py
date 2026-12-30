@@ -23,19 +23,6 @@ class Group(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Group) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

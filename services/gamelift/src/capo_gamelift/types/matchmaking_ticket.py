@@ -51,57 +51,6 @@ class MatchmakingTicket(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MatchmakingTicket) -> dict:
-    out: dict = {}
-    if "ticket_id" in value:
-        out["TicketId"] = value["ticket_id"]
-    if "configuration_name" in value:
-        out["ConfigurationName"] = value["configuration_name"]
-    if "configuration_arn" in value:
-        out["ConfigurationArn"] = value["configuration_arn"]
-    if "status" in value:
-        import capo_gamelift.types.matchmaking_configuration_status
-
-        out["Status"] = (
-            capo_gamelift.types.matchmaking_configuration_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "start_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["StartTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["EndTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "players" in value:
-        import capo_gamelift.types.player_list
-
-        out["Players"] = capo_gamelift.types.player_list.serialize_aws_json_1_1(
-            value["players"]
-        )
-    if "game_session_connection_info" in value:
-        import capo_gamelift.types.game_session_connection_info
-
-        out["GameSessionConnectionInfo"] = (
-            capo_gamelift.types.game_session_connection_info.serialize_aws_json_1_1(
-                value["game_session_connection_info"]
-            )
-        )
-    if "estimated_wait_time" in value:
-        out["EstimatedWaitTime"] = value["estimated_wait_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MatchmakingTicket:
     out: MatchmakingTicket = {}  # type: ignore[typeddict-item]
     if data.get("TicketId") is not None:
@@ -154,55 +103,6 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingTicket:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MatchmakingTicket) -> dict:
-    out: dict = {}
-    if "ticket_id" in value:
-        out["TicketId"] = value["ticket_id"]
-    if "configuration_name" in value:
-        out["ConfigurationName"] = value["configuration_name"]
-    if "configuration_arn" in value:
-        out["ConfigurationArn"] = value["configuration_arn"]
-    if "status" in value:
-        import capo_gamelift.types.matchmaking_configuration_status
-
-        out["Status"] = (
-            capo_gamelift.types.matchmaking_configuration_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "start_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["StartTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["EndTime"] = capo_gamelift.types.timestamp.serialize_cbor(value["end_time"])
-    if "players" in value:
-        import capo_gamelift.types.player_list
-
-        out["Players"] = capo_gamelift.types.player_list.serialize_cbor(
-            value["players"]
-        )
-    if "game_session_connection_info" in value:
-        import capo_gamelift.types.game_session_connection_info
-
-        out["GameSessionConnectionInfo"] = (
-            capo_gamelift.types.game_session_connection_info.serialize_cbor(
-                value["game_session_connection_info"]
-            )
-        )
-    if "estimated_wait_time" in value:
-        out["EstimatedWaitTime"] = value["estimated_wait_time"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MatchmakingTicket:
     out: MatchmakingTicket = {}  # type: ignore[typeddict-item]
     if data.get("TicketId") is not None:

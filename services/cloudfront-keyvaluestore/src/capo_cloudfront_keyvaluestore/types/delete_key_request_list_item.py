@@ -18,12 +18,3 @@ def serialize_json(value: DeleteKeyRequestListItem) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteKeyRequestListItem:
-    out: DeleteKeyRequestListItem = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    return out

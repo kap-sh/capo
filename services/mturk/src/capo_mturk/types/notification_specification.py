@@ -37,38 +37,3 @@ def serialize_aws_json_1_1(value: NotificationSpecification) -> dict:
         value["event_types"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> NotificationSpecification:
-    out: NotificationSpecification = {}  # type: ignore[typeddict-item]
-    if data.get("Destination") is not None:
-        out["destination"] = data["Destination"]
-    else:
-        out["destination"] = ""
-    if data.get("Transport") is not None:
-        import capo_mturk.types.notification_transport
-
-        out["transport"] = (
-            capo_mturk.types.notification_transport.deserialize_aws_json_1_1(
-                data["Transport"]
-            )
-        )
-    else:
-        import typing
-
-        out["transport"] = typing.cast(
-            "capo_mturk.types.notification_transport.NotificationTransport", ""
-        )
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    else:
-        out["version"] = ""
-    if data.get("EventTypes") is not None:
-        import capo_mturk.types.event_type_list
-
-        out["event_types"] = capo_mturk.types.event_type_list.deserialize_aws_json_1_1(
-            data["EventTypes"]
-        )
-    else:
-        out["event_types"] = []
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_video_archived_media.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_video_archived_media.types.clip_fragment_selector
     import capo_kinesis_video_archived_media.types.resource_arn
@@ -39,23 +37,4 @@ def serialize_json(value: GetClipInput) -> dict:
             value["clip_fragment_selector"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> GetClipInput:
-    out: GetClipInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("ClipFragmentSelector") is not None:
-        import capo_kinesis_video_archived_media.types.clip_fragment_selector
-
-        out["clip_fragment_selector"] = (
-            capo_kinesis_video_archived_media.types.clip_fragment_selector.deserialize_json(
-                data["ClipFragmentSelector"]
-            )
-        )
-    else:
-        raise DeserializationError("GetClipInput.clip_fragment_selector required")
     return out

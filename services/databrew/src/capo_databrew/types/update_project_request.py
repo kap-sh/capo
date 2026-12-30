@@ -27,20 +27,3 @@ def serialize_json(value: UpdateProjectRequest) -> dict:
         out["Sample"] = capo_databrew.types.sample.serialize_json(value["sample"])
     out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProjectRequest:
-    out: UpdateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Sample") is not None:
-        import capo_databrew.types.sample
-
-        out["sample"] = capo_databrew.types.sample.deserialize_json(data["Sample"])
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

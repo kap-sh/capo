@@ -29,25 +29,6 @@ class ExtractionDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionDefinitionSummary) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["ExtractionDefinitionId"] = value["extraction_definition_id"]
-    out["ExtractionDefinitionArn"] = value["extraction_definition_arn"]
-    import capo_connect.types.timestamp
-
-    out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_connect.types.timestamp
-
-    out["LastUpdatedTime"] = capo_connect.types.timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    out["LastUpdatedBy"] = value["last_updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExtractionDefinitionSummary:
     out: ExtractionDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

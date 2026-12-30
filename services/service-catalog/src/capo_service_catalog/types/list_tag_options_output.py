@@ -19,21 +19,6 @@ class ListTagOptionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagOptionsOutput) -> dict:
-    out: dict = {}
-    if "tag_option_details" in value:
-        import capo_service_catalog.types.tag_option_details
-
-        out["TagOptionDetails"] = (
-            capo_service_catalog.types.tag_option_details.serialize_aws_json_1_1(
-                value["tag_option_details"]
-            )
-        )
-    if "page_token" in value:
-        out["PageToken"] = value["page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagOptionsOutput:
     out: ListTagOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("TagOptionDetails") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListTagOptionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagOptionsOutput) -> dict:
-    out: dict = {}
-    if "tag_option_details" in value:
-        import capo_service_catalog.types.tag_option_details
-
-        out["TagOptionDetails"] = (
-            capo_service_catalog.types.tag_option_details.serialize_cbor(
-                value["tag_option_details"]
-            )
-        )
-    if "page_token" in value:
-        out["PageToken"] = value["page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTagOptionsOutput:
     out: ListTagOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("TagOptionDetails") is not None:

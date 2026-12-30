@@ -20,17 +20,6 @@ class AssociateTargetsWithJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateTargetsWithJobResponse) -> dict:
-    out: dict = {}
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateTargetsWithJobResponse:
     out: AssociateTargetsWithJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_groundstation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_groundstation.types.time_range
     import capo_groundstation.types.tle_line_one
@@ -31,25 +29,4 @@ def serialize_json(value: TLEData) -> dict:
     out["validTimeRange"] = capo_groundstation.types.time_range.serialize_json(
         value["valid_time_range"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> TLEData:
-    out: TLEData = {}  # type: ignore[typeddict-item]
-    if data.get("tleLine1") is not None:
-        out["tle_line1"] = data["tleLine1"]
-    else:
-        out["tle_line1"] = ""
-    if data.get("tleLine2") is not None:
-        out["tle_line2"] = data["tleLine2"]
-    else:
-        out["tle_line2"] = ""
-    if data.get("validTimeRange") is not None:
-        import capo_groundstation.types.time_range
-
-        out["valid_time_range"] = capo_groundstation.types.time_range.deserialize_json(
-            data["validTimeRange"]
-        )
-    else:
-        raise DeserializationError("TLEData.valid_time_range required")
     return out

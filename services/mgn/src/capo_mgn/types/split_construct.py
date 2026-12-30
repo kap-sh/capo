@@ -19,10 +19,3 @@ def serialize_json(value: SplitConstruct) -> dict:
     if "cidr_block" in value:
         out["cidrBlock"] = value["cidr_block"]
     return out
-
-
-def deserialize_json(data: dict) -> SplitConstruct:
-    out: SplitConstruct = {}  # type: ignore[typeddict-item]
-    if data.get("cidrBlock") is not None:
-        out["cidr_block"] = data["cidrBlock"]
-    return out

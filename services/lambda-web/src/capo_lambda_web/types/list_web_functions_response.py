@@ -17,18 +17,6 @@ class ListWebFunctionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWebFunctionsResponse) -> dict:
-    out: dict = {}
-    import capo_lambda_web.types.function_summary_list
-
-    out["functions"] = capo_lambda_web.types.function_summary_list.serialize_json(
-        value["functions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListWebFunctionsResponse:
     out: ListWebFunctionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("functions") is not None:

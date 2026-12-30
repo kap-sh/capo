@@ -35,24 +35,3 @@ def serialize_aws_json_1_1(value: DescribeRulesPackagesRequest) -> dict:
             value["locale"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeRulesPackagesRequest:
-    out: DescribeRulesPackagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("rulesPackageArns") is not None:
-        import capo_inspector.types.batch_describe_arn_list
-
-        out["rules_package_arns"] = (
-            capo_inspector.types.batch_describe_arn_list.deserialize_aws_json_1_1(
-                data["rulesPackageArns"]
-            )
-        )
-    else:
-        out["rules_package_arns"] = []
-    if data.get("locale") is not None:
-        import capo_inspector.types.locale
-
-        out["locale"] = capo_inspector.types.locale.deserialize_aws_json_1_1(
-            data["locale"]
-        )
-    return out

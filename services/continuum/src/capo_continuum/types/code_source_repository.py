@@ -33,25 +33,6 @@ class CodeSourceRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSourceRepository) -> dict:
-    out: dict = {}
-    out["integrationId"] = value["integration_id"]
-    import capo_continuum.types.code_source_repository_provider
-
-    out["provider"] = (
-        capo_continuum.types.code_source_repository_provider.serialize_json(
-            value["provider"]
-        )
-    )
-    out["repository"] = value["repository"]
-    out["workspaceName"] = value["workspace_name"]
-    if "commit_sha" in value:
-        out["commitSha"] = value["commit_sha"]
-    if "branch" in value:
-        out["branch"] = value["branch"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeSourceRepository:
     out: CodeSourceRepository = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:

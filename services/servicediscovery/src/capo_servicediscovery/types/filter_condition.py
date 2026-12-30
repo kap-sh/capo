@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.servicediscovery#FilterCondition``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FilterCondition: TypeAlias = Literal[
     "EQ",
@@ -15,14 +15,6 @@ def serialize_aws_json_1_1(value: FilterCondition) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FilterCondition:
-    return cast(FilterCondition, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: FilterCondition) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> FilterCondition:
-    return cast(FilterCondition, data)

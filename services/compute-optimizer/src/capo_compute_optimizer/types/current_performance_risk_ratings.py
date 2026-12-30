@@ -23,15 +23,6 @@ class CurrentPerformanceRiskRatings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CurrentPerformanceRiskRatings) -> dict:
-    out: dict = {}
-    out["high"] = value.get("high", 0)
-    out["medium"] = value.get("medium", 0)
-    out["low"] = value.get("low", 0)
-    out["veryLow"] = value.get("very_low", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CurrentPerformanceRiskRatings:
     out: CurrentPerformanceRiskRatings = {}  # type: ignore[typeddict-item]
     if data.get("high") is not None:
@@ -54,15 +45,6 @@ def deserialize_aws_json_1_0(data: dict) -> CurrentPerformanceRiskRatings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CurrentPerformanceRiskRatings) -> dict:
-    out: dict = {}
-    out["high"] = value.get("high", 0)
-    out["medium"] = value.get("medium", 0)
-    out["low"] = value.get("low", 0)
-    out["veryLow"] = value.get("very_low", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> CurrentPerformanceRiskRatings:
     out: CurrentPerformanceRiskRatings = {}  # type: ignore[typeddict-item]
     if data.get("high") is not None:

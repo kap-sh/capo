@@ -14,16 +14,6 @@ class OwnedResourceShareDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OwnedResourceShareDetails) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.resource_share_state
-
-    out["shareState"] = capo_mediaconnect.types.resource_share_state.serialize_json(
-        value["share_state"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> OwnedResourceShareDetails:
     out: OwnedResourceShareDetails = {}  # type: ignore[typeddict-item]
     if data.get("shareState") is not None:

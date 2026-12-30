@@ -24,16 +24,3 @@ def serialize_cbor(value: IdentityStoreConfig) -> dict:
     out["instanceArn"] = value["instance_arn"]
     out["identityCenterRole"] = value["identity_center_role"]
     return out
-
-
-def deserialize_cbor(data: dict) -> IdentityStoreConfig:
-    out: IdentityStoreConfig = {}  # type: ignore[typeddict-item]
-    if data.get("instanceArn") is not None:
-        out["instance_arn"] = data["instanceArn"]
-    else:
-        out["instance_arn"] = ""
-    if data.get("identityCenterRole") is not None:
-        out["identity_center_role"] = data["identityCenterRole"]
-    else:
-        out["identity_center_role"] = ""
-    return out

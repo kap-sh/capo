@@ -14,17 +14,6 @@ class CreateChallengeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChallengeResponse) -> dict:
-    out: dict = {}
-    if "challenge" in value:
-        import capo_pca_connector_scep.types.challenge
-
-        out["Challenge"] = capo_pca_connector_scep.types.challenge.serialize_json(
-            value["challenge"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateChallengeResponse:
     out: CreateChallengeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Challenge") is not None:

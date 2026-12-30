@@ -16,17 +16,6 @@ class DeleteGlobalNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGlobalNetworkResponse) -> dict:
-    out: dict = {}
-    if "global_network" in value:
-        import capo_networkmanager.types.global_network
-
-        out["GlobalNetwork"] = capo_networkmanager.types.global_network.serialize_json(
-            value["global_network"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteGlobalNetworkResponse:
     out: DeleteGlobalNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetwork") is not None:

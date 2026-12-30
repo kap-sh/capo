@@ -16,19 +16,6 @@ class ListSourceCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSourceCredentialsOutput) -> dict:
-    out: dict = {}
-    if "source_credentials_infos" in value:
-        import capo_codebuild.types.source_credentials_infos
-
-        out["sourceCredentialsInfos"] = (
-            capo_codebuild.types.source_credentials_infos.serialize_aws_json_1_1(
-                value["source_credentials_infos"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListSourceCredentialsOutput:
     out: ListSourceCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("sourceCredentialsInfos") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListSourceCredentialsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSourceCredentialsOutput) -> dict:
-    out: dict = {}
-    if "source_credentials_infos" in value:
-        import capo_codebuild.types.source_credentials_infos
-
-        out["sourceCredentialsInfos"] = (
-            capo_codebuild.types.source_credentials_infos.serialize_cbor(
-                value["source_credentials_infos"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSourceCredentialsOutput:
     out: ListSourceCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("sourceCredentialsInfos") is not None:

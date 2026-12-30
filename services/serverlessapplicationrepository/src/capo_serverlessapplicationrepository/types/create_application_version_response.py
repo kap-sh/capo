@@ -51,41 +51,6 @@ class CreateApplicationVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationVersionResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "parameter_definitions" in value:
-        import capo_serverlessapplicationrepository.types.__list_of_parameter_definition
-
-        out["parameterDefinitions"] = (
-            capo_serverlessapplicationrepository.types.__list_of_parameter_definition.serialize_json(
-                value["parameter_definitions"]
-            )
-        )
-    if "required_capabilities" in value:
-        import capo_serverlessapplicationrepository.types.__list_of_capability
-
-        out["requiredCapabilities"] = (
-            capo_serverlessapplicationrepository.types.__list_of_capability.serialize_json(
-                value["required_capabilities"]
-            )
-        )
-    if "resources_supported" in value:
-        out["resourcesSupported"] = value["resources_supported"]
-    if "semantic_version" in value:
-        out["semanticVersion"] = value["semantic_version"]
-    if "source_code_archive_url" in value:
-        out["sourceCodeArchiveUrl"] = value["source_code_archive_url"]
-    if "source_code_url" in value:
-        out["sourceCodeUrl"] = value["source_code_url"]
-    if "template_url" in value:
-        out["templateUrl"] = value["template_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateApplicationVersionResponse:
     out: CreateApplicationVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

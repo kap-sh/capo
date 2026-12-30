@@ -17,17 +17,6 @@ class DeploymentManualUploadSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentManualUploadSource) -> dict:
-    out: dict = {}
-    out["SourceUploadId"] = value["source_upload_id"]
-    import capo_amplifygen3.types.source_type
-
-    out["SourceType"] = capo_amplifygen3.types.source_type.serialize_json(
-        value["source_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentManualUploadSource:
     out: DeploymentManualUploadSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceUploadId") is not None:

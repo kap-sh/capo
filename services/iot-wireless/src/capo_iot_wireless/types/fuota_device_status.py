@@ -20,9 +20,5 @@ FuotaDeviceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FuotaDeviceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FuotaDeviceStatus:
     return cast(FuotaDeviceStatus, data)

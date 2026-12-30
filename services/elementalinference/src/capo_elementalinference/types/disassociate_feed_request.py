@@ -27,18 +27,3 @@ def serialize_json(value: DisassociateFeedRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateFeedRequest:
-    out: DisassociateFeedRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("associatedResourceName") is not None:
-        out["associated_resource_name"] = data["associatedResourceName"]
-    else:
-        out["associated_resource_name"] = ""
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

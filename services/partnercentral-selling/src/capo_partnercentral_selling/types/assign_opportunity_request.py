@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_selling.types.assignee_contact
     import capo_partnercentral_selling.types.catalog_identifier
@@ -35,29 +33,6 @@ def serialize_aws_json_1_0(value: AssignOpportunityRequest) -> dict:
             value["assignee"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AssignOpportunityRequest:
-    out: AssignOpportunityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Assignee") is not None:
-        import capo_partnercentral_selling.types.assignee_contact
-
-        out["assignee"] = (
-            capo_partnercentral_selling.types.assignee_contact.deserialize_aws_json_1_0(
-                data["Assignee"]
-            )
-        )
-    else:
-        raise DeserializationError("AssignOpportunityRequest.assignee required")
     return out
 
 

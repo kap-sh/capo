@@ -37,31 +37,6 @@ class PackageImportJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageImportJob) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "job_type" in value:
-        out["JobType"] = value["job_type"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "created_time" in value:
-        import capo_panorama.types.created_time
-
-        out["CreatedTime"] = capo_panorama.types.created_time.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_panorama.types.last_updated_time
-
-        out["LastUpdatedTime"] = capo_panorama.types.last_updated_time.serialize_json(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageImportJob:
     out: PackageImportJob = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

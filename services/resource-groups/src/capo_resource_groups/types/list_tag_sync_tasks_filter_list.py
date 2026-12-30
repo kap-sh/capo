@@ -20,16 +20,3 @@ def serialize_json(value: ListTagSyncTasksFilterList) -> list:
             capo_resource_groups.types.list_tag_sync_tasks_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ListTagSyncTasksFilterList:
-    import capo_resource_groups.types.list_tag_sync_tasks_filter
-
-    out: ListTagSyncTasksFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_resource_groups.types.list_tag_sync_tasks_filter.deserialize_json(item)
-        )
-    return out

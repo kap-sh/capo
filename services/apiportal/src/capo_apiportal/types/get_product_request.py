@@ -20,14 +20,3 @@ class GetProductRequest(TypedDict, closed=True):
 def serialize_json(value: GetProductRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetProductRequest:
-    out: GetProductRequest = {}  # type: ignore[typeddict-item]
-    if data.get("productId") is not None:
-        out["product_id"] = data["productId"]
-    else:
-        out["product_id"] = ""
-    if data.get("resourceOwnerAccountId") is not None:
-        out["resource_owner_account_id"] = data["resourceOwnerAccountId"]
-    return out

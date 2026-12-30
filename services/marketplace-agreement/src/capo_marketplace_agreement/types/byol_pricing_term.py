@@ -19,15 +19,6 @@ class ByolPricingTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ByolPricingTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ByolPricingTerm:
     out: ByolPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_0(data: dict) -> ByolPricingTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ByolPricingTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ByolPricingTerm:
     out: ByolPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

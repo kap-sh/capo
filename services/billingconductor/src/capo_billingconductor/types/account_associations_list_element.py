@@ -25,19 +25,6 @@ class AccountAssociationsListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountAssociationsListElement) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "billing_group_arn" in value:
-        out["BillingGroupArn"] = value["billing_group_arn"]
-    if "account_name" in value:
-        out["AccountName"] = value["account_name"]
-    if "account_email" in value:
-        out["AccountEmail"] = value["account_email"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountAssociationsListElement:
     out: AccountAssociationsListElement = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

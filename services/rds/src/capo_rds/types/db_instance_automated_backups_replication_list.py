@@ -13,22 +13,6 @@ DBInstanceAutomatedBackupsReplicationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBInstanceAutomatedBackupsReplicationList,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_rds.types.db_instance_automated_backups_replication
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.db_instance_automated_backups_replication.serialize_query(
-            item, pairs, f"{prefix}.DBInstanceAutomatedBackupsReplication.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DBInstanceAutomatedBackupsReplicationList:
     import capo_rds.types.db_instance_automated_backups_replication
 
@@ -40,22 +24,6 @@ def deserialize_query(el: Element) -> DBInstanceAutomatedBackupsReplicationList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: DBInstanceAutomatedBackupsReplicationList,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_rds.types.db_instance_automated_backups_replication
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.db_instance_automated_backups_replication.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

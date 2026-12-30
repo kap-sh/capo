@@ -11,19 +11,6 @@ ListDashManifests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDashManifests) -> list:
-    import capo_mediapackagev2.types.list_dash_manifest_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mediapackagev2.types.list_dash_manifest_configuration.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ListDashManifests:
     import capo_mediapackagev2.types.list_dash_manifest_configuration
 

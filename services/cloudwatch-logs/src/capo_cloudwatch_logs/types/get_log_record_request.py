@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: GetLogRecordRequest) -> dict:
     if "unmask" in value:
         out["unmask"] = value["unmask"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetLogRecordRequest:
-    out: GetLogRecordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logRecordPointer") is not None:
-        out["log_record_pointer"] = data["logRecordPointer"]
-    else:
-        out["log_record_pointer"] = ""
-    if data.get("unmask") is not None:
-        out["unmask"] = data["unmask"]
-    return out

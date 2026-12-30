@@ -37,45 +37,6 @@ class ConnectionTypeBrief(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionTypeBrief) -> dict:
-    out: dict = {}
-    if "connection_type" in value:
-        import capo_glue.types.connection_type
-
-        out["ConnectionType"] = capo_glue.types.connection_type.serialize_aws_json_1_1(
-            value["connection_type"]
-        )
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "vendor" in value:
-        out["Vendor"] = value["vendor"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "categories" in value:
-        import capo_glue.types.list_of_string
-
-        out["Categories"] = capo_glue.types.list_of_string.serialize_aws_json_1_1(
-            value["categories"]
-        )
-    if "capabilities" in value:
-        import capo_glue.types.capabilities
-
-        out["Capabilities"] = capo_glue.types.capabilities.serialize_aws_json_1_1(
-            value["capabilities"]
-        )
-    if "logo_url" in value:
-        out["LogoUrl"] = value["logo_url"]
-    if "connection_type_variants" in value:
-        import capo_glue.types.connection_type_variant_list
-
-        out["ConnectionTypeVariants"] = (
-            capo_glue.types.connection_type_variant_list.serialize_aws_json_1_1(
-                value["connection_type_variants"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectionTypeBrief:
     out: ConnectionTypeBrief = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionType") is not None:

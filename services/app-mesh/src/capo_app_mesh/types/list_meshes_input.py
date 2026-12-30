@@ -19,12 +19,3 @@ class ListMeshesInput(TypedDict, closed=True):
 def serialize_json(value: ListMeshesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMeshesInput:
-    out: ListMeshesInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

@@ -66,58 +66,6 @@ class CreateDeploymentSnapshotOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentSnapshotOutput) -> dict:
-    out: dict = {}
-    out["deploymentId"] = value["deployment_id"]
-    out["deploymentArn"] = value["deployment_arn"]
-    out["deploymentName"] = value["deployment_name"]
-    if "deployment_description" in value:
-        out["deploymentDescription"] = value["deployment_description"]
-    import capo_network_security_manager.types.entity_status
-
-    out["status"] = capo_network_security_manager.types.entity_status.serialize_json(
-        value["status"]
-    )
-    if "deployment_configuration" in value:
-        import capo_network_security_manager.types.deployment_configuration
-
-        out["deploymentConfiguration"] = (
-            capo_network_security_manager.types.deployment_configuration.serialize_json(
-                value["deployment_configuration"]
-            )
-        )
-    import capo_network_security_manager.types.associated_policy_list
-
-    out["associatedPolicyList"] = (
-        capo_network_security_manager.types.associated_policy_list.serialize_json(
-            value["associated_policy_list"]
-        )
-    )
-    import capo_network_security_manager.types.associated_scope_list
-
-    out["associatedScopeList"] = (
-        capo_network_security_manager.types.associated_scope_list.serialize_json(
-            value["associated_scope_list"]
-        )
-    )
-    out["version"] = value["version"]
-    if "update_token" in value:
-        out["updateToken"] = value["update_token"]
-    if "is_snapshot" in value:
-        out["isSnapshot"] = value["is_snapshot"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDeploymentSnapshotOutput:
     out: CreateDeploymentSnapshotOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

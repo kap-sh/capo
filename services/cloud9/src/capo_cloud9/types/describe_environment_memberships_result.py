@@ -19,21 +19,6 @@ class DescribeEnvironmentMembershipsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEnvironmentMembershipsResult) -> dict:
-    out: dict = {}
-    if "memberships" in value:
-        import capo_cloud9.types.environment_members_list
-
-        out["memberships"] = (
-            capo_cloud9.types.environment_members_list.serialize_aws_json_1_1(
-                value["memberships"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEnvironmentMembershipsResult:
     out: DescribeEnvironmentMembershipsResult = {}  # type: ignore[typeddict-item]
     if data.get("memberships") is not None:

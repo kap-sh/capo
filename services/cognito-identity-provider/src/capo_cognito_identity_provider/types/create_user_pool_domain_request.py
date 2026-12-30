@@ -57,34 +57,3 @@ def serialize_aws_json_1_1(value: CreateUserPoolDomainRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateUserPoolDomainRequest:
-    out: CreateUserPoolDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Domain") is not None:
-        out["domain"] = data["Domain"]
-    else:
-        out["domain"] = ""
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("ManagedLoginVersion") is not None:
-        out["managed_login_version"] = data["ManagedLoginVersion"]
-    if data.get("CustomDomainConfig") is not None:
-        import capo_cognito_identity_provider.types.custom_domain_config_type
-
-        out["custom_domain_config"] = (
-            capo_cognito_identity_provider.types.custom_domain_config_type.deserialize_aws_json_1_1(
-                data["CustomDomainConfig"]
-            )
-        )
-    if data.get("Routing") is not None:
-        import capo_cognito_identity_provider.types.routing_type
-
-        out["routing"] = (
-            capo_cognito_identity_provider.types.routing_type.deserialize_aws_json_1_1(
-                data["Routing"]
-            )
-        )
-    return out

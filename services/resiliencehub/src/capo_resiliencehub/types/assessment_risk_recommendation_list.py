@@ -11,17 +11,6 @@ AssessmentRiskRecommendationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentRiskRecommendationList) -> list:
-    import capo_resiliencehub.types.assessment_risk_recommendation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_resiliencehub.types.assessment_risk_recommendation.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AssessmentRiskRecommendationList:
     import capo_resiliencehub.types.assessment_risk_recommendation
 

@@ -18,20 +18,6 @@ class GetServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceOutput) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.registered_service
-
-    out["service"] = capo_devops_agent.types.registered_service.serialize_json(
-        value["service"]
-    )
-    if "tags" in value:
-        import capo_devops_agent.types.tags
-
-        out["tags"] = capo_devops_agent.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceOutput:
     out: GetServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

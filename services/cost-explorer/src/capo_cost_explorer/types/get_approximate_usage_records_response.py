@@ -22,28 +22,6 @@ class GetApproximateUsageRecordsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetApproximateUsageRecordsResponse) -> dict:
-    out: dict = {}
-    if "services" in value:
-        import capo_cost_explorer.types.approximate_usage_records_per_service
-
-        out["Services"] = (
-            capo_cost_explorer.types.approximate_usage_records_per_service.serialize_aws_json_1_1(
-                value["services"]
-            )
-        )
-    out["TotalRecords"] = value.get("total_records", 0)
-    if "lookback_period" in value:
-        import capo_cost_explorer.types.date_interval
-
-        out["LookbackPeriod"] = (
-            capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
-                value["lookback_period"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetApproximateUsageRecordsResponse:
     out: GetApproximateUsageRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Services") is not None:

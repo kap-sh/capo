@@ -44,53 +44,6 @@ class ExternalModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExternalModel) -> dict:
-    out: dict = {}
-    if "model_endpoint" in value:
-        out["modelEndpoint"] = value["model_endpoint"]
-    if "model_source" in value:
-        import capo_frauddetector.types.model_source
-
-        out["modelSource"] = (
-            capo_frauddetector.types.model_source.serialize_aws_json_1_1(
-                value["model_source"]
-            )
-        )
-    if "invoke_model_endpoint_role_arn" in value:
-        out["invokeModelEndpointRoleArn"] = value["invoke_model_endpoint_role_arn"]
-    if "input_configuration" in value:
-        import capo_frauddetector.types.model_input_configuration
-
-        out["inputConfiguration"] = (
-            capo_frauddetector.types.model_input_configuration.serialize_aws_json_1_1(
-                value["input_configuration"]
-            )
-        )
-    if "output_configuration" in value:
-        import capo_frauddetector.types.model_output_configuration
-
-        out["outputConfiguration"] = (
-            capo_frauddetector.types.model_output_configuration.serialize_aws_json_1_1(
-                value["output_configuration"]
-            )
-        )
-    if "model_endpoint_status" in value:
-        import capo_frauddetector.types.model_endpoint_status
-
-        out["modelEndpointStatus"] = (
-            capo_frauddetector.types.model_endpoint_status.serialize_aws_json_1_1(
-                value["model_endpoint_status"]
-            )
-        )
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "created_time" in value:
-        out["createdTime"] = value["created_time"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExternalModel:
     out: ExternalModel = {}  # type: ignore[typeddict-item]
     if data.get("modelEndpoint") is not None:

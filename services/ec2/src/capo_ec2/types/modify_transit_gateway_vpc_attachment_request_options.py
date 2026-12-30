@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.appliance_mode_support_value
     import capo_ec2.types.dns_support_value
@@ -61,44 +59,3 @@ def serialize_ec2_query(
         capo_ec2.types.appliance_mode_support_value.serialize_ec2_query(
             value["appliance_mode_support"], pairs, f"{key_prefix}ApplianceModeSupport"
         )
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> ModifyTransitGatewayVpcAttachmentRequestOptions:
-    out: ModifyTransitGatewayVpcAttachmentRequestOptions = {}  # type: ignore[typeddict-item]
-    child_dns_support = el.find("DnsSupport")
-    if child_dns_support is not None:
-        import capo_ec2.types.dns_support_value
-
-        out["dns_support"] = capo_ec2.types.dns_support_value.deserialize_ec2_query(
-            child_dns_support
-        )
-    child_security_group_referencing_support = el.find(
-        "SecurityGroupReferencingSupport"
-    )
-    if child_security_group_referencing_support is not None:
-        import capo_ec2.types.security_group_referencing_support_value
-
-        out["security_group_referencing_support"] = (
-            capo_ec2.types.security_group_referencing_support_value.deserialize_ec2_query(
-                child_security_group_referencing_support
-            )
-        )
-    child_ipv6_support = el.find("Ipv6Support")
-    if child_ipv6_support is not None:
-        import capo_ec2.types.ipv6_support_value
-
-        out["ipv6_support"] = capo_ec2.types.ipv6_support_value.deserialize_ec2_query(
-            child_ipv6_support
-        )
-    child_appliance_mode_support = el.find("ApplianceModeSupport")
-    if child_appliance_mode_support is not None:
-        import capo_ec2.types.appliance_mode_support_value
-
-        out["appliance_mode_support"] = (
-            capo_ec2.types.appliance_mode_support_value.deserialize_ec2_query(
-                child_appliance_mode_support
-            )
-        )
-    return out

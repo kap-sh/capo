@@ -17,12 +17,3 @@ class DeleteAutomationRuleV2Request(TypedDict, closed=True):
 def serialize_json(value: DeleteAutomationRuleV2Request) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAutomationRuleV2Request:
-    out: DeleteAutomationRuleV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

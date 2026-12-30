@@ -42,39 +42,6 @@ class CloudConnectorSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudConnectorSummary) -> dict:
-    out: dict = {}
-    if "cloud_connector_id" in value:
-        out["CloudConnectorId"] = value["cloud_connector_id"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "created_at" in value:
-        import capo_ssm.types.date_time
-
-        out["CreatedAt"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_ssm.types.date_time
-
-        out["UpdatedAt"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "provider" in value:
-        import capo_ssm.types.provider
-
-        out["Provider"] = capo_ssm.types.provider.serialize_aws_json_1_1(
-            value["provider"]
-        )
-    if "config_connector_arn" in value:
-        out["ConfigConnectorArn"] = value["config_connector_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CloudConnectorSummary:
     out: CloudConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("CloudConnectorId") is not None:

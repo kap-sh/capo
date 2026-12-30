@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.georoutes#DayOfWeek``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DayOfWeek: TypeAlias = Literal[
     "Monday",
@@ -16,7 +16,3 @@ DayOfWeek: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DayOfWeek) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DayOfWeek:
-    return cast(DayOfWeek, data)

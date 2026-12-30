@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_personalize.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_personalize.types.arn
     import capo_personalize.types.batch_inference_job_config
@@ -102,75 +100,6 @@ def serialize_aws_json_1_1(value: CreateBatchInferenceJobRequest) -> dict:
         out["themeGenerationConfig"] = (
             capo_personalize.types.theme_generation_config.serialize_aws_json_1_1(
                 value["theme_generation_config"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateBatchInferenceJobRequest:
-    out: CreateBatchInferenceJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("solutionVersionArn") is not None:
-        out["solution_version_arn"] = data["solutionVersionArn"]
-    else:
-        out["solution_version_arn"] = ""
-    if data.get("filterArn") is not None:
-        out["filter_arn"] = data["filterArn"]
-    if data.get("numResults") is not None:
-        out["num_results"] = data["numResults"]
-    if data.get("jobInput") is not None:
-        import capo_personalize.types.batch_inference_job_input
-
-        out["job_input"] = (
-            capo_personalize.types.batch_inference_job_input.deserialize_aws_json_1_1(
-                data["jobInput"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateBatchInferenceJobRequest.job_input required")
-    if data.get("jobOutput") is not None:
-        import capo_personalize.types.batch_inference_job_output
-
-        out["job_output"] = (
-            capo_personalize.types.batch_inference_job_output.deserialize_aws_json_1_1(
-                data["jobOutput"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateBatchInferenceJobRequest.job_output required")
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("batchInferenceJobConfig") is not None:
-        import capo_personalize.types.batch_inference_job_config
-
-        out["batch_inference_job_config"] = (
-            capo_personalize.types.batch_inference_job_config.deserialize_aws_json_1_1(
-                data["batchInferenceJobConfig"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
-    if data.get("batchInferenceJobMode") is not None:
-        import capo_personalize.types.batch_inference_job_mode
-
-        out["batch_inference_job_mode"] = (
-            capo_personalize.types.batch_inference_job_mode.deserialize_aws_json_1_1(
-                data["batchInferenceJobMode"]
-            )
-        )
-    if data.get("themeGenerationConfig") is not None:
-        import capo_personalize.types.theme_generation_config
-
-        out["theme_generation_config"] = (
-            capo_personalize.types.theme_generation_config.deserialize_aws_json_1_1(
-                data["themeGenerationConfig"]
             )
         )
     return out

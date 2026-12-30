@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeHandshakeRequest) -> dict:
     out: dict = {}
     out["HandshakeId"] = value["handshake_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeHandshakeRequest:
-    out: DescribeHandshakeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HandshakeId") is not None:
-        out["handshake_id"] = data["HandshakeId"]
-    else:
-        out["handshake_id"] = ""
-    return out

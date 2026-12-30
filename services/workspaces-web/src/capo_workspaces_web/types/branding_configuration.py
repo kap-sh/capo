@@ -29,39 +29,6 @@ class BrandingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandingConfiguration) -> dict:
-    out: dict = {}
-    import capo_workspaces_web.types.image_metadata
-
-    out["logo"] = capo_workspaces_web.types.image_metadata.serialize_json(value["logo"])
-    if "wallpaper" in value:
-        import capo_workspaces_web.types.image_metadata
-
-        out["wallpaper"] = capo_workspaces_web.types.image_metadata.serialize_json(
-            value["wallpaper"]
-        )
-    import capo_workspaces_web.types.image_metadata
-
-    out["favicon"] = capo_workspaces_web.types.image_metadata.serialize_json(
-        value["favicon"]
-    )
-    import capo_workspaces_web.types.localized_branding_string_map
-
-    out["localizedStrings"] = (
-        capo_workspaces_web.types.localized_branding_string_map.serialize_json(
-            value["localized_strings"]
-        )
-    )
-    import capo_workspaces_web.types.color_theme
-
-    out["colorTheme"] = capo_workspaces_web.types.color_theme.serialize_json(
-        value["color_theme"]
-    )
-    if "terms_of_service" in value:
-        out["termsOfService"] = value["terms_of_service"]
-    return out
-
-
 def deserialize_json(data: dict) -> BrandingConfiguration:
     out: BrandingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logo") is not None:

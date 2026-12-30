@@ -30,18 +30,3 @@ def serialize_json(value: PropertyFilter) -> dict:
 
         out["value"] = capo_iottwinmaker.types.data_value.serialize_json(value["value"])
     return out
-
-
-def deserialize_json(data: dict) -> PropertyFilter:
-    out: PropertyFilter = {}  # type: ignore[typeddict-item]
-    if data.get("propertyName") is not None:
-        out["property_name"] = data["propertyName"]
-    if data.get("operator") is not None:
-        out["operator"] = data["operator"]
-    if data.get("value") is not None:
-        import capo_iottwinmaker.types.data_value
-
-        out["value"] = capo_iottwinmaker.types.data_value.deserialize_json(
-            data["value"]
-        )
-    return out

@@ -105,9 +105,5 @@ DeliveryReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeliveryReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DeliveryReason:
     return cast(DeliveryReason, data)

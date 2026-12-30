@@ -76,38 +76,3 @@ def serialize_aws_json_1_1(value: CreateInstanceProfileMessage) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateInstanceProfileMessage:
-    out: CreateInstanceProfileMessage = {}  # type: ignore[typeddict-item]
-    if data.get("AvailabilityZone") is not None:
-        out["availability_zone"] = data["AvailabilityZone"]
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
-    if data.get("PubliclyAccessible") is not None:
-        out["publicly_accessible"] = data["PubliclyAccessible"]
-    if data.get("Tags") is not None:
-        import capo_database_migration_service.types.tag_list
-
-        out["tags"] = (
-            capo_database_migration_service.types.tag_list.deserialize_aws_json_1_1(
-                data["Tags"]
-            )
-        )
-    if data.get("NetworkType") is not None:
-        out["network_type"] = data["NetworkType"]
-    if data.get("InstanceProfileName") is not None:
-        out["instance_profile_name"] = data["InstanceProfileName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SubnetGroupIdentifier") is not None:
-        out["subnet_group_identifier"] = data["SubnetGroupIdentifier"]
-    if data.get("VpcSecurityGroups") is not None:
-        import capo_database_migration_service.types.string_list
-
-        out["vpc_security_groups"] = (
-            capo_database_migration_service.types.string_list.deserialize_aws_json_1_1(
-                data["VpcSecurityGroups"]
-            )
-        )
-    return out

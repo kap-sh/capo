@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import DeserializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,47 +40,6 @@ PaymentTokenResponseOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentTokenResponseOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PaymentTokenResponseOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "coinbaseCdpTokenResponse" in value:
-        import capo_bedrock_agentcore.types.coinbase_cdp_token_response_output
-
-        return {
-            "coinbaseCdpTokenResponse": capo_bedrock_agentcore.types.coinbase_cdp_token_response_output.serialize_json(
-                value["coinbaseCdpTokenResponse"]
-            )
-        }
-    elif "stripePrivyTokenResponse" in value:
-        import capo_bedrock_agentcore.types.stripe_privy_token_response_output
-
-        return {
-            "stripePrivyTokenResponse": capo_bedrock_agentcore.types.stripe_privy_token_response_output.serialize_json(
-                value["stripePrivyTokenResponse"]
-            )
-        }
-    elif "stripeTokenResponse" in value:
-        import capo_bedrock_agentcore.types.stripe_token_response_output
-
-        return {
-            "stripeTokenResponse": capo_bedrock_agentcore.types.stripe_token_response_output.serialize_json(
-                value["stripeTokenResponse"]
-            )
-        }
-    elif "payPalTokenResponse" in value:
-        import capo_bedrock_agentcore.types.pay_pal_token_response_output
-
-        return {
-            "payPalTokenResponse": capo_bedrock_agentcore.types.pay_pal_token_response_output.serialize_json(
-                value["payPalTokenResponse"]
-            )
-        }
-    else:
-        raise SerializationError("PaymentTokenResponseOutput: no variant present")
-
-
 def deserialize_json(data: dict) -> PaymentTokenResponseOutput:
     if data.get("coinbaseCdpTokenResponse") is not None:
         import capo_bedrock_agentcore.types.coinbase_cdp_token_response_output

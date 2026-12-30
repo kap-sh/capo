@@ -19,15 +19,6 @@ class IncompatibleParameterError_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IncompatibleParameterError_) -> dict:
-    out: dict = {}
-    if "parameter" in value:
-        out["Parameter"] = value["parameter"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IncompatibleParameterError_:
     out: IncompatibleParameterError_ = {}  # type: ignore[typeddict-item]
     if data.get("Parameter") is not None:

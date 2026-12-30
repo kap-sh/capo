@@ -19,19 +19,6 @@ class ChannelEngineVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelEngineVersionResponse) -> dict:
-    out: dict = {}
-    if "expiration_date" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["expirationDate"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["expiration_date"]
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelEngineVersionResponse:
     out: ChannelEngineVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("expirationDate") is not None:

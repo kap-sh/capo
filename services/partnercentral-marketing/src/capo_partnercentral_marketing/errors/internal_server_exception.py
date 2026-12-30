@@ -19,14 +19,6 @@ class InternalServerException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InternalServerException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    if "retry_after_seconds" in value:
-        out["RetryAfterSeconds"] = value["retry_after_seconds"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InternalServerException_:
     out: InternalServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

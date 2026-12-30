@@ -48,51 +48,6 @@ class AssociationExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationExecution) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["AssociationId"] = value["association_id"]
-    if "association_version" in value:
-        out["AssociationVersion"] = value["association_version"]
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "detailed_status" in value:
-        out["DetailedStatus"] = value["detailed_status"]
-    if "created_time" in value:
-        import capo_ssm.types.date_time
-
-        out["CreatedTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["created_time"]
-        )
-    if "last_execution_date" in value:
-        import capo_ssm.types.date_time
-
-        out["LastExecutionDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["last_execution_date"]
-        )
-    if "resource_count_by_status" in value:
-        out["ResourceCountByStatus"] = value["resource_count_by_status"]
-    if "alarm_configuration" in value:
-        import capo_ssm.types.alarm_configuration
-
-        out["AlarmConfiguration"] = (
-            capo_ssm.types.alarm_configuration.serialize_aws_json_1_1(
-                value["alarm_configuration"]
-            )
-        )
-    if "triggered_alarms" in value:
-        import capo_ssm.types.alarm_state_information_list
-
-        out["TriggeredAlarms"] = (
-            capo_ssm.types.alarm_state_information_list.serialize_aws_json_1_1(
-                value["triggered_alarms"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociationExecution:
     out: AssociationExecution = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:

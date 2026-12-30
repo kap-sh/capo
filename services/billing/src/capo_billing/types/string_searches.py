@@ -16,14 +16,3 @@ def serialize_aws_json_1_0(value: StringSearches) -> list:
     for item in value:
         out.append(capo_billing.types.string_search.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> StringSearches:
-    import capo_billing.types.string_search
-
-    out: StringSearches = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_billing.types.string_search.deserialize_aws_json_1_0(item))
-    return out

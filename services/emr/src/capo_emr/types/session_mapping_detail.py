@@ -32,37 +32,6 @@ class SessionMappingDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionMappingDetail) -> dict:
-    out: dict = {}
-    if "studio_id" in value:
-        out["StudioId"] = value["studio_id"]
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    if "identity_name" in value:
-        out["IdentityName"] = value["identity_name"]
-    if "identity_type" in value:
-        import capo_emr.types.identity_type
-
-        out["IdentityType"] = capo_emr.types.identity_type.serialize_aws_json_1_1(
-            value["identity_type"]
-        )
-    if "session_policy_arn" in value:
-        out["SessionPolicyArn"] = value["session_policy_arn"]
-    if "creation_time" in value:
-        import capo_emr.types.date
-
-        out["CreationTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_emr.types.date
-
-        out["LastModifiedTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SessionMappingDetail:
     out: SessionMappingDetail = {}  # type: ignore[typeddict-item]
     if data.get("StudioId") is not None:

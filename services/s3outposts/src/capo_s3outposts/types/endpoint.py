@@ -55,57 +55,6 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Endpoint) -> dict:
-    out: dict = {}
-    if "endpoint_arn" in value:
-        out["EndpointArn"] = value["endpoint_arn"]
-    if "outposts_id" in value:
-        out["OutpostsId"] = value["outposts_id"]
-    if "cidr_block" in value:
-        out["CidrBlock"] = value["cidr_block"]
-    if "status" in value:
-        import capo_s3outposts.types.endpoint_status
-
-        out["Status"] = capo_s3outposts.types.endpoint_status.serialize_json(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_s3outposts.types.creation_time
-
-        out["CreationTime"] = capo_s3outposts.types.creation_time.serialize_json(
-            value["creation_time"]
-        )
-    if "network_interfaces" in value:
-        import capo_s3outposts.types.network_interfaces
-
-        out["NetworkInterfaces"] = (
-            capo_s3outposts.types.network_interfaces.serialize_json(
-                value["network_interfaces"]
-            )
-        )
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "security_group_id" in value:
-        out["SecurityGroupId"] = value["security_group_id"]
-    if "access_type" in value:
-        import capo_s3outposts.types.endpoint_access_type
-
-        out["AccessType"] = capo_s3outposts.types.endpoint_access_type.serialize_json(
-            value["access_type"]
-        )
-    if "customer_owned_ipv4_pool" in value:
-        out["CustomerOwnedIpv4Pool"] = value["customer_owned_ipv4_pool"]
-    if "failed_reason" in value:
-        import capo_s3outposts.types.failed_reason
-
-        out["FailedReason"] = capo_s3outposts.types.failed_reason.serialize_json(
-            value["failed_reason"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:

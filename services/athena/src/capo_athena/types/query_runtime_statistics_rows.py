@@ -20,19 +20,6 @@ class QueryRuntimeStatisticsRows(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryRuntimeStatisticsRows) -> dict:
-    out: dict = {}
-    if "input_rows" in value:
-        out["InputRows"] = value["input_rows"]
-    if "input_bytes" in value:
-        out["InputBytes"] = value["input_bytes"]
-    if "output_bytes" in value:
-        out["OutputBytes"] = value["output_bytes"]
-    if "output_rows" in value:
-        out["OutputRows"] = value["output_rows"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryRuntimeStatisticsRows:
     out: QueryRuntimeStatisticsRows = {}  # type: ignore[typeddict-item]
     if data.get("InputRows") is not None:

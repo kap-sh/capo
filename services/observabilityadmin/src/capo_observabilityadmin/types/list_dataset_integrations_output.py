@@ -17,20 +17,6 @@ class ListDatasetIntegrationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetIntegrationsOutput) -> dict:
-    out: dict = {}
-    import capo_observabilityadmin.types.dataset_integration_summaries
-
-    out["DatasetIntegrationSummaries"] = (
-        capo_observabilityadmin.types.dataset_integration_summaries.serialize_json(
-            value["dataset_integration_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDatasetIntegrationsOutput:
     out: ListDatasetIntegrationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("DatasetIntegrationSummaries") is not None:

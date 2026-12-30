@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.eks#ResolveConflicts``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResolveConflicts: TypeAlias = Literal[
     "OVERWRITE",
@@ -12,7 +12,3 @@ ResolveConflicts: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResolveConflicts) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResolveConflicts:
-    return cast(ResolveConflicts, data)

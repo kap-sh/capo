@@ -31,22 +31,3 @@ def serialize_json(value: TrackingConfigurationOverrides) -> dict:
             value["click_tracking_enabled"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> TrackingConfigurationOverrides:
-    out: TrackingConfigurationOverrides = {}  # type: ignore[typeddict-item]
-    if data.get("OpenTrackingEnabled") is not None:
-        import capo_sesv2.types.feature_status
-
-        out["open_tracking_enabled"] = capo_sesv2.types.feature_status.deserialize_json(
-            data["OpenTrackingEnabled"]
-        )
-    if data.get("ClickTrackingEnabled") is not None:
-        import capo_sesv2.types.feature_status
-
-        out["click_tracking_enabled"] = (
-            capo_sesv2.types.feature_status.deserialize_json(
-                data["ClickTrackingEnabled"]
-            )
-        )
-    return out

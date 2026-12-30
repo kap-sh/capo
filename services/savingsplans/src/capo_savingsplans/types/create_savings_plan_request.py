@@ -49,30 +49,3 @@ def serialize_json(value: CreateSavingsPlanRequest) -> dict:
 
         out["tags"] = capo_savingsplans.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSavingsPlanRequest:
-    out: CreateSavingsPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("savingsPlanOfferingId") is not None:
-        out["savings_plan_offering_id"] = data["savingsPlanOfferingId"]
-    else:
-        out["savings_plan_offering_id"] = ""
-    if data.get("commitment") is not None:
-        out["commitment"] = data["commitment"]
-    else:
-        out["commitment"] = ""
-    if data.get("upfrontPaymentAmount") is not None:
-        out["upfront_payment_amount"] = data["upfrontPaymentAmount"]
-    if data.get("purchaseTime") is not None:
-        import capo_savingsplans.types.date_time
-
-        out["purchase_time"] = capo_savingsplans.types.date_time.deserialize_json(
-            data["purchaseTime"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_savingsplans.types.tag_map
-
-        out["tags"] = capo_savingsplans.types.tag_map.deserialize_json(data["tags"])
-    return out

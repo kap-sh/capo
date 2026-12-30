@@ -14,12 +14,6 @@ class GetWorkloadAccessTokenForUserIdResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkloadAccessTokenForUserIdResponse) -> dict:
-    out: dict = {}
-    out["workloadAccessToken"] = value["workload_access_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkloadAccessTokenForUserIdResponse:
     out: GetWorkloadAccessTokenForUserIdResponse = {}  # type: ignore[typeddict-item]
     if data.get("workloadAccessToken") is not None:

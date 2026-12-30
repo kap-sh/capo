@@ -18,12 +18,3 @@ def serialize_cbor(value: GetProxyAttributesRequest) -> dict:
     out: dict = {}
     out["proxyIdentifier"] = value["proxy_identifier"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetProxyAttributesRequest:
-    out: GetProxyAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("proxyIdentifier") is not None:
-        out["proxy_identifier"] = data["proxyIdentifier"]
-    else:
-        out["proxy_identifier"] = ""
-    return out

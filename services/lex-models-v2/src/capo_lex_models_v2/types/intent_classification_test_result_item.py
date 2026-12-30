@@ -22,20 +22,6 @@ class IntentClassificationTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentClassificationTestResultItem) -> dict:
-    out: dict = {}
-    out["intentName"] = value["intent_name"]
-    out["multiTurnConversation"] = value.get("multi_turn_conversation", False)
-    import capo_lex_models_v2.types.intent_classification_test_result_item_counts
-
-    out["resultCounts"] = (
-        capo_lex_models_v2.types.intent_classification_test_result_item_counts.serialize_json(
-            value["result_counts"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IntentClassificationTestResultItem:
     out: IntentClassificationTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:

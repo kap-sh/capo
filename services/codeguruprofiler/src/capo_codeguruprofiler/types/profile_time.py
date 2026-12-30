@@ -14,17 +14,6 @@ class ProfileTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileTime) -> dict:
-    out: dict = {}
-    if "start" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["start"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-            value["start"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileTime:
     out: ProfileTime = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:

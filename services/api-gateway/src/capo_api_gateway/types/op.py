@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.apigateway#Op``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Op: TypeAlias = Literal[
     "add",
@@ -15,7 +15,3 @@ Op: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Op) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Op:
-    return cast(Op, data)

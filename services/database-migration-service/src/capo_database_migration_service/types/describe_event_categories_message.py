@@ -30,18 +30,3 @@ def serialize_aws_json_1_1(value: DescribeEventCategoriesMessage) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventCategoriesMessage:
-    out: DescribeEventCategoriesMessage = {}  # type: ignore[typeddict-item]
-    if data.get("SourceType") is not None:
-        out["source_type"] = data["SourceType"]
-    if data.get("Filters") is not None:
-        import capo_database_migration_service.types.filter_list
-
-        out["filters"] = (
-            capo_database_migration_service.types.filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    return out

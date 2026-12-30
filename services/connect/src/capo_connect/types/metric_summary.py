@@ -32,28 +32,6 @@ class MetricSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    import capo_connect.types.metric_status
-
-    out["Status"] = capo_connect.types.metric_status.serialize_json(value["status"])
-    import capo_connect.types.metric_type
-
-    out["Type"] = capo_connect.types.metric_type.serialize_json(value["type"])
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetricSummary:
     out: MetricSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -51,63 +51,6 @@ class AdminGetUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminGetUserResponse) -> dict:
-    out: dict = {}
-    out["Username"] = value["username"]
-    if "user_attributes" in value:
-        import capo_cognito_identity_provider.types.attribute_list_type
-
-        out["UserAttributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
-                value["user_attributes"]
-            )
-        )
-    if "user_create_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["UserCreateDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["user_create_date"]
-            )
-        )
-    if "user_last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["UserLastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["user_last_modified_date"]
-            )
-        )
-    out["Enabled"] = value.get("enabled", False)
-    if "user_status" in value:
-        import capo_cognito_identity_provider.types.user_status_type
-
-        out["UserStatus"] = (
-            capo_cognito_identity_provider.types.user_status_type.serialize_aws_json_1_1(
-                value["user_status"]
-            )
-        )
-    if "mfa_options" in value:
-        import capo_cognito_identity_provider.types.mfa_option_list_type
-
-        out["MFAOptions"] = (
-            capo_cognito_identity_provider.types.mfa_option_list_type.serialize_aws_json_1_1(
-                value["mfa_options"]
-            )
-        )
-    if "preferred_mfa_setting" in value:
-        out["PreferredMfaSetting"] = value["preferred_mfa_setting"]
-    if "user_mfa_setting_list" in value:
-        import capo_cognito_identity_provider.types.user_mfa_setting_list_type
-
-        out["UserMFASettingList"] = (
-            capo_cognito_identity_provider.types.user_mfa_setting_list_type.serialize_aws_json_1_1(
-                value["user_mfa_setting_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
     out: AdminGetUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:

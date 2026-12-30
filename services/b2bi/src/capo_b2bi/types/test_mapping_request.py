@@ -32,26 +32,3 @@ def serialize_aws_json_1_0(value: TestMappingRequest) -> dict:
         value["file_format"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TestMappingRequest:
-    out: TestMappingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputFileContent") is not None:
-        out["input_file_content"] = data["inputFileContent"]
-    else:
-        out["input_file_content"] = ""
-    if data.get("mappingTemplate") is not None:
-        out["mapping_template"] = data["mappingTemplate"]
-    else:
-        out["mapping_template"] = ""
-    if data.get("fileFormat") is not None:
-        import capo_b2bi.types.file_format
-
-        out["file_format"] = capo_b2bi.types.file_format.deserialize_aws_json_1_0(
-            data["fileFormat"]
-        )
-    else:
-        import typing
-
-        out["file_format"] = typing.cast("capo_b2bi.types.file_format.FileFormat", "")
-    return out

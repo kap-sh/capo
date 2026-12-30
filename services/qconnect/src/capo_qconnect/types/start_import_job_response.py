@@ -14,17 +14,6 @@ class StartImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportJobResponse) -> dict:
-    out: dict = {}
-    if "import_job" in value:
-        import capo_qconnect.types.import_job_data
-
-        out["importJob"] = capo_qconnect.types.import_job_data.serialize_json(
-            value["import_job"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartImportJobResponse:
     out: StartImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("importJob") is not None:

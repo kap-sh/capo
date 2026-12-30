@@ -19,21 +19,6 @@ class FeesBreakdown(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FeesBreakdown) -> dict:
-    out: dict = {}
-    if "breakdown" in value:
-        import capo_invoicing.types.fees_breakdown_amount_list
-
-        out["Breakdown"] = (
-            capo_invoicing.types.fees_breakdown_amount_list.serialize_aws_json_1_0(
-                value["breakdown"]
-            )
-        )
-    if "total_amount" in value:
-        out["TotalAmount"] = value["total_amount"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FeesBreakdown:
     out: FeesBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("Breakdown") is not None:

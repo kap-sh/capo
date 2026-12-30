@@ -23,16 +23,6 @@ class PolicyAttributeDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PolicyAttributeDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "attribute_name" in value:
-        pairs.append((f"{key_prefix}AttributeName", str(value["attribute_name"])))
-    if "attribute_value" in value:
-        pairs.append((f"{key_prefix}AttributeValue", str(value["attribute_value"])))
-
-
 def deserialize_query(el: Element) -> PolicyAttributeDescription:
     out: PolicyAttributeDescription = {}  # type: ignore[typeddict-item]
     child_attribute_name = el.find("AttributeName")

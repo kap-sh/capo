@@ -17,20 +17,6 @@ class ListPublisherAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPublisherAssociationsResponse) -> dict:
-    out: dict = {}
-    import capo_agent_registry_control.types.publisher_association_list
-
-    out["items"] = (
-        capo_agent_registry_control.types.publisher_association_list.serialize_json(
-            value["items"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPublisherAssociationsResponse:
     out: ListPublisherAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

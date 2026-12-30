@@ -24,23 +24,6 @@ class SearchHoursOfOperationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchHoursOfOperationsResponse) -> dict:
-    out: dict = {}
-    if "hours_of_operations" in value:
-        import capo_connect.types.hours_of_operation_list
-
-        out["HoursOfOperations"] = (
-            capo_connect.types.hours_of_operation_list.serialize_json(
-                value["hours_of_operations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "approximate_total_count" in value:
-        out["ApproximateTotalCount"] = value["approximate_total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchHoursOfOperationsResponse:
     out: SearchHoursOfOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperations") is not None:

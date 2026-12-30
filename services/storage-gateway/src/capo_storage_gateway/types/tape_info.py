@@ -34,37 +34,6 @@ class TapeInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TapeInfo) -> dict:
-    out: dict = {}
-    if "tape_arn" in value:
-        out["TapeARN"] = value["tape_arn"]
-    if "tape_barcode" in value:
-        out["TapeBarcode"] = value["tape_barcode"]
-    if "tape_size_in_bytes" in value:
-        out["TapeSizeInBytes"] = value["tape_size_in_bytes"]
-    if "tape_status" in value:
-        out["TapeStatus"] = value["tape_status"]
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "pool_id" in value:
-        out["PoolId"] = value["pool_id"]
-    if "retention_start_date" in value:
-        import capo_storage_gateway.types.time
-
-        out["RetentionStartDate"] = (
-            capo_storage_gateway.types.time.serialize_aws_json_1_1(
-                value["retention_start_date"]
-            )
-        )
-    if "pool_entry_date" in value:
-        import capo_storage_gateway.types.time
-
-        out["PoolEntryDate"] = capo_storage_gateway.types.time.serialize_aws_json_1_1(
-            value["pool_entry_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TapeInfo:
     out: TapeInfo = {}  # type: ignore[typeddict-item]
     if data.get("TapeARN") is not None:

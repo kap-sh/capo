@@ -10,9 +10,5 @@ AutomatedDiscoveryAccountUpdateErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedDiscoveryAccountUpdateErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AutomatedDiscoveryAccountUpdateErrorCode:
     return cast(AutomatedDiscoveryAccountUpdateErrorCode, data)

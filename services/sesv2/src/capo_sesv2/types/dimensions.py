@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: Dimensions) -> dict:
 
         out[capo_sesv2.types.metric_dimension_name.serialize_json(key)] = value
     return out
-
-
-def deserialize_json(data: dict) -> Dimensions:
-    out: Dimensions = {}
-    for key, value in data.items():
-        import capo_sesv2.types.metric_dimension_name
-
-        if value is None:
-            continue
-        out[capo_sesv2.types.metric_dimension_name.deserialize_json(key)] = value
-    return out

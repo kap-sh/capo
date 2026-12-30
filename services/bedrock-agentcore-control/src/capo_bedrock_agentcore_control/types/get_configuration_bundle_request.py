@@ -22,14 +22,3 @@ class GetConfigurationBundleRequest(TypedDict, closed=True):
 def serialize_json(value: GetConfigurationBundleRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetConfigurationBundleRequest:
-    out: GetConfigurationBundleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("bundleId") is not None:
-        out["bundle_id"] = data["bundleId"]
-    else:
-        out["bundle_id"] = ""
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    return out

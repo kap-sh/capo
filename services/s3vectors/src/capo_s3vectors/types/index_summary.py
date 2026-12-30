@@ -24,19 +24,6 @@ class IndexSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexSummary) -> dict:
-    out: dict = {}
-    out["vectorBucketName"] = value["vector_bucket_name"]
-    out["indexName"] = value["index_name"]
-    out["indexArn"] = value["index_arn"]
-    import capo_s3vectors.types._prelude.timestamp
-
-    out["creationTime"] = capo_s3vectors.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IndexSummary:
     out: IndexSummary = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucketName") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.arn
     import capo_clouddirectory.types.typed_link_facet
@@ -26,17 +24,4 @@ def serialize_json(value: CreateTypedLinkFacetRequest) -> dict:
     out["Facet"] = capo_clouddirectory.types.typed_link_facet.serialize_json(
         value["facet"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateTypedLinkFacetRequest:
-    out: CreateTypedLinkFacetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Facet") is not None:
-        import capo_clouddirectory.types.typed_link_facet
-
-        out["facet"] = capo_clouddirectory.types.typed_link_facet.deserialize_json(
-            data["Facet"]
-        )
-    else:
-        raise DeserializationError("CreateTypedLinkFacetRequest.facet required")
     return out

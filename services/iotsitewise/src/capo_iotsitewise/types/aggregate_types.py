@@ -16,14 +16,3 @@ def serialize_json(value: AggregateTypes) -> list:
     for item in value:
         out.append(capo_iotsitewise.types.aggregate_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AggregateTypes:
-    import capo_iotsitewise.types.aggregate_type
-
-    out: AggregateTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iotsitewise.types.aggregate_type.deserialize_json(item))
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lakeformation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_lakeformation.types.condition
     import capo_lakeformation.types.data_lake_principal
@@ -36,34 +34,5 @@ def serialize_json(value: DeleteLakeFormationOptInRequest) -> dict:
 
         out["Condition"] = capo_lakeformation.types.condition.serialize_json(
             value["condition"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> DeleteLakeFormationOptInRequest:
-    out: DeleteLakeFormationOptInRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Principal") is not None:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
-                data["Principal"]
-            )
-        )
-    else:
-        raise DeserializationError("DeleteLakeFormationOptInRequest.principal required")
-    if data.get("Resource") is not None:
-        import capo_lakeformation.types.resource
-
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
-            data["Resource"]
-        )
-    else:
-        raise DeserializationError("DeleteLakeFormationOptInRequest.resource required")
-    if data.get("Condition") is not None:
-        import capo_lakeformation.types.condition
-
-        out["condition"] = capo_lakeformation.types.condition.deserialize_json(
-            data["Condition"]
         )
     return out

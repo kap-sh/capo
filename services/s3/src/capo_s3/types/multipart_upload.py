@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.checksum_algorithm
@@ -42,46 +42,6 @@ class MultipartUpload(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MultipartUpload, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "upload_id" in value:
-        SubElement(el, "UploadId").text = str(value["upload_id"])
-    if "key" in value:
-        SubElement(el, "Key").text = str(value["key"])
-    if "initiated" in value:
-        import capo_s3.types.initiated
-
-        capo_s3.types.initiated.serialize_xml(value["initiated"], el, "Initiated")
-    if "storage_class" in value:
-        import capo_s3.types.storage_class
-
-        capo_s3.types.storage_class.serialize_xml(
-            value["storage_class"], el, "StorageClass"
-        )
-    if "owner" in value:
-        import capo_s3.types.owner
-
-        capo_s3.types.owner.serialize_xml(value["owner"], el, "Owner")
-    if "initiator" in value:
-        import capo_s3.types.initiator
-
-        capo_s3.types.initiator.serialize_xml(value["initiator"], el, "Initiator")
-    if "checksum_algorithm" in value:
-        import capo_s3.types.checksum_algorithm
-
-        capo_s3.types.checksum_algorithm.serialize_xml(
-            value["checksum_algorithm"], el, "ChecksumAlgorithm"
-        )
-    if "checksum_type" in value:
-        import capo_s3.types.checksum_type
-
-        capo_s3.types.checksum_type.serialize_xml(
-            value["checksum_type"], el, "ChecksumType"
-        )
-    if "version_id" in value:
-        SubElement(el, "VersionId").text = str(value["version_id"])
-
-
 def deserialize_xml(el: Element) -> MultipartUpload:
     out: MultipartUpload = {}  # type: ignore[typeddict-item]
     child_upload_id = el.find("UploadId")

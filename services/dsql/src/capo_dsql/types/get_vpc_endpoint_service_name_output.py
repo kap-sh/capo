@@ -19,14 +19,6 @@ class GetVpcEndpointServiceNameOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVpcEndpointServiceNameOutput) -> dict:
-    out: dict = {}
-    out["serviceName"] = value["service_name"]
-    if "cluster_vpc_endpoint" in value:
-        out["clusterVpcEndpoint"] = value["cluster_vpc_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetVpcEndpointServiceNameOutput:
     out: GetVpcEndpointServiceNameOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:

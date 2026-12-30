@@ -39,21 +39,6 @@ def serialize_json(value: ExecuteQueryRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExecuteQueryRequest:
-    out: ExecuteQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queryStatement") is not None:
-        out["query_statement"] = data["queryStatement"]
-    else:
-        out["query_statement"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: ExecuteQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_statement" in value:

@@ -16,20 +16,6 @@ class ListIdentityProvidersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdentityProvidersResponse) -> dict:
-    out: dict = {}
-    import capo_license_manager_user_subscriptions.types.identity_provider_summary_list
-
-    out["IdentityProviderSummaries"] = (
-        capo_license_manager_user_subscriptions.types.identity_provider_summary_list.serialize_json(
-            value["identity_provider_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIdentityProvidersResponse:
     out: ListIdentityProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProviderSummaries") is not None:

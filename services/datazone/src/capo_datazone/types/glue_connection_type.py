@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#GlueConnectionType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 GlueConnectionType: TypeAlias = Literal[
     "SNOWFLAKE",
@@ -27,7 +27,3 @@ GlueConnectionType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GlueConnectionType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GlueConnectionType:
-    return cast(GlueConnectionType, data)

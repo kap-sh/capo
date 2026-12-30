@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_opensearchserverless.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_opensearchserverless.types.client_token
     import capo_opensearchserverless.types.collection_id
@@ -63,41 +61,4 @@ def serialize_aws_json_1_0(value: CreateIngestionJobRequest) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateIngestionJobRequest:
-    out: CreateIngestionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("collectionId") is not None:
-        out["collection_id"] = data["collectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("ingestionJobName") is not None:
-        out["ingestion_job_name"] = data["ingestionJobName"]
-    else:
-        out["ingestion_job_name"] = ""
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("failureIndexName") is not None:
-        out["failure_index_name"] = data["failureIndexName"]
-    if data.get("source") is not None:
-        import capo_opensearchserverless.types.ingestion_job_source
-
-        out["source"] = (
-            capo_opensearchserverless.types.ingestion_job_source.deserialize_aws_json_1_0(
-                data["source"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateIngestionJobRequest.source required")
-    if data.get("tags") is not None:
-        import capo_opensearchserverless.types.tags
-
-        out["tags"] = capo_opensearchserverless.types.tags.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

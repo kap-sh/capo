@@ -17,17 +17,6 @@ class DimensionEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionEntry) -> dict:
-    out: dict = {}
-    import capo_sustainability.types.dimension
-
-    out["Dimension"] = capo_sustainability.types.dimension.serialize_json(
-        value["dimension"]
-    )
-    out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> DimensionEntry:
     out: DimensionEntry = {}  # type: ignore[typeddict-item]
     if data.get("Dimension") is not None:

@@ -18,23 +18,6 @@ class CloseCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloseCaseResponse) -> dict:
-    out: dict = {}
-    if "case_status" in value:
-        import capo_security_ir.types.case_status
-
-        out["caseStatus"] = capo_security_ir.types.case_status.serialize_json(
-            value["case_status"]
-        )
-    if "closed_date" in value:
-        import capo_security_ir.types._prelude.timestamp
-
-        out["closedDate"] = capo_security_ir.types._prelude.timestamp.serialize_json(
-            value["closed_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CloseCaseResponse:
     out: CloseCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseStatus") is not None:

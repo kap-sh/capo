@@ -32,31 +32,6 @@ class CancelMetadataTransferJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelMetadataTransferJobResponse) -> dict:
-    out: dict = {}
-    out["metadataTransferJobId"] = value["metadata_transfer_job_id"]
-    out["arn"] = value["arn"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    import capo_iottwinmaker.types.metadata_transfer_job_status
-
-    out["status"] = capo_iottwinmaker.types.metadata_transfer_job_status.serialize_json(
-        value["status"]
-    )
-    if "progress" in value:
-        import capo_iottwinmaker.types.metadata_transfer_job_progress
-
-        out["progress"] = (
-            capo_iottwinmaker.types.metadata_transfer_job_progress.serialize_json(
-                value["progress"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelMetadataTransferJobResponse:
     out: CancelMetadataTransferJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadataTransferJobId") is not None:

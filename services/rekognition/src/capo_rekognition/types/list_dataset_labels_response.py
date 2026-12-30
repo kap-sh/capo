@@ -21,21 +21,6 @@ class ListDatasetLabelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDatasetLabelsResponse) -> dict:
-    out: dict = {}
-    if "dataset_label_descriptions" in value:
-        import capo_rekognition.types.dataset_label_descriptions
-
-        out["DatasetLabelDescriptions"] = (
-            capo_rekognition.types.dataset_label_descriptions.serialize_aws_json_1_1(
-                value["dataset_label_descriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDatasetLabelsResponse:
     out: ListDatasetLabelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetLabelDescriptions") is not None:

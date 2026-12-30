@@ -11,15 +11,6 @@ ContentPolicyFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentPolicyFilters) -> list:
-    import capo_guardduty.types.content_policy_filter
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.content_policy_filter.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ContentPolicyFilters:
     import capo_guardduty.types.content_policy_filter
 

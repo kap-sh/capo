@@ -24,16 +24,3 @@ def serialize_aws_json_1_0(value: GetIngestionStreamRequest) -> dict:
     out["collectionId"] = value["collection_id"]
     out["ingestionStreamId"] = value["ingestion_stream_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetIngestionStreamRequest:
-    out: GetIngestionStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("collectionId") is not None:
-        out["collection_id"] = data["collectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("ingestionStreamId") is not None:
-        out["ingestion_stream_id"] = data["ingestionStreamId"]
-    else:
-        out["ingestion_stream_id"] = ""
-    return out

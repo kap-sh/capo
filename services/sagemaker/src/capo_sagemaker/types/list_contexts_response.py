@@ -19,21 +19,6 @@ class ListContextsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContextsResponse) -> dict:
-    out: dict = {}
-    if "context_summaries" in value:
-        import capo_sagemaker.types.context_summaries
-
-        out["ContextSummaries"] = (
-            capo_sagemaker.types.context_summaries.serialize_aws_json_1_1(
-                value["context_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListContextsResponse:
     out: ListContextsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContextSummaries") is not None:

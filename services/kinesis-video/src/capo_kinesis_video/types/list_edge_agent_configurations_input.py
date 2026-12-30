@@ -30,16 +30,3 @@ def serialize_json(value: ListEdgeAgentConfigurationsInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListEdgeAgentConfigurationsInput:
-    out: ListEdgeAgentConfigurationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("HubDeviceArn") is not None:
-        out["hub_device_arn"] = data["HubDeviceArn"]
-    else:
-        out["hub_device_arn"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

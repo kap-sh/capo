@@ -21,15 +21,6 @@ class CreateDomainConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainConfigurationResponse) -> dict:
-    out: dict = {}
-    if "domain_configuration_name" in value:
-        out["domainConfigurationName"] = value["domain_configuration_name"]
-    if "domain_configuration_arn" in value:
-        out["domainConfigurationArn"] = value["domain_configuration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDomainConfigurationResponse:
     out: CreateDomainConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainConfigurationName") is not None:

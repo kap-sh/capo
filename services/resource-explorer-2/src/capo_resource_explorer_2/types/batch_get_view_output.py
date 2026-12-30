@@ -19,25 +19,6 @@ class BatchGetViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetViewOutput) -> dict:
-    out: dict = {}
-    if "views" in value:
-        import capo_resource_explorer_2.types.view_list
-
-        out["Views"] = capo_resource_explorer_2.types.view_list.serialize_json(
-            value["views"]
-        )
-    if "errors" in value:
-        import capo_resource_explorer_2.types.batch_get_view_errors
-
-        out["Errors"] = (
-            capo_resource_explorer_2.types.batch_get_view_errors.serialize_json(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetViewOutput:
     out: BatchGetViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("Views") is not None:

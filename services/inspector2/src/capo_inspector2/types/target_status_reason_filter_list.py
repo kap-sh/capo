@@ -20,16 +20,3 @@ def serialize_json(value: TargetStatusReasonFilterList) -> list:
             capo_inspector2.types.cis_target_status_reason_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> TargetStatusReasonFilterList:
-    import capo_inspector2.types.cis_target_status_reason_filter
-
-    out: TargetStatusReasonFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_inspector2.types.cis_target_status_reason_filter.deserialize_json(item)
-        )
-    return out

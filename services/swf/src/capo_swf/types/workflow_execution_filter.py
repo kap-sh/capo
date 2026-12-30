@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: WorkflowExecutionFilter) -> dict:
     out: dict = {}
     out["workflowId"] = value["workflow_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionFilter:
-    out: WorkflowExecutionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    return out

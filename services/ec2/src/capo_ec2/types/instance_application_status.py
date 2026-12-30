@@ -29,32 +29,6 @@ class InstanceApplicationStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceApplicationStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "application_status" in value:
-        import capo_ec2.types.application_status
-
-        capo_ec2.types.application_status.serialize_ec2_query(
-            value["application_status"], pairs, f"{key_prefix}ApplicationStatus"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceApplicationStatus:
     out: InstanceApplicationStatus = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

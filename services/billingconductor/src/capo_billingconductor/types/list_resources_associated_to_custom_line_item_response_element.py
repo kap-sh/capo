@@ -26,25 +26,6 @@ class ListResourcesAssociatedToCustomLineItemResponseElement(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: ListResourcesAssociatedToCustomLineItemResponseElement,
-) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "relationship" in value:
-        import capo_billingconductor.types.custom_line_item_relationship
-
-        out["Relationship"] = (
-            capo_billingconductor.types.custom_line_item_relationship.serialize_json(
-                value["relationship"]
-            )
-        )
-    if "end_billing_period" in value:
-        out["EndBillingPeriod"] = value["end_billing_period"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> ListResourcesAssociatedToCustomLineItemResponseElement:

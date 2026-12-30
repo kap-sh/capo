@@ -35,25 +35,6 @@ class ThingConnectivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingConnectivity) -> dict:
-    out: dict = {}
-    if "connected" in value:
-        out["connected"] = value["connected"]
-    if "timestamp" in value:
-        out["timestamp"] = value["timestamp"]
-    if "disconnect_reason" in value:
-        out["disconnectReason"] = value["disconnect_reason"]
-    if "keep_alive_duration" in value:
-        out["keepAliveDuration"] = value["keep_alive_duration"]
-    if "clean_session" in value:
-        out["cleanSession"] = value["clean_session"]
-    if "session_expiry" in value:
-        out["sessionExpiry"] = value["session_expiry"]
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ThingConnectivity:
     out: ThingConnectivity = {}  # type: ignore[typeddict-item]
     if data.get("connected") is not None:

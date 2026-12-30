@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_context.errors import DeserializationError, SerializationError
+from capo_context.errors import DeserializationError
 from capo_context.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,39 +36,6 @@ TaskInputConfigurationSummary: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskInputConfigurationSummary) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"TaskInputConfigurationSummary: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "importDataDictionary" in value:
-        import capo_context.types.import_data_dictionary_task_summary
-
-        return {
-            "importDataDictionary": capo_context.types.import_data_dictionary_task_summary.serialize_cbor(
-                value["importDataDictionary"]
-            )
-        }
-    elif "importVerifiedQueries" in value:
-        import capo_context.types.import_verified_queries_task_summary
-
-        return {
-            "importVerifiedQueries": capo_context.types.import_verified_queries_task_summary.serialize_cbor(
-                value["importVerifiedQueries"]
-            )
-        }
-    elif "importOntology" in value:
-        import capo_context.types.import_ontology_task_summary
-
-        return {
-            "importOntology": capo_context.types.import_ontology_task_summary.serialize_cbor(
-                value["importOntology"]
-            )
-        }
-    else:
-        raise SerializationError("TaskInputConfigurationSummary: no variant present")
-
-
 def deserialize_cbor(data: dict) -> TaskInputConfigurationSummary:
     if data.get("importDataDictionary") is not None:
         import capo_context.types.import_data_dictionary_task_summary

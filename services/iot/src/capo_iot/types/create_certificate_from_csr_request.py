@@ -23,14 +23,3 @@ def serialize_json(value: CreateCertificateFromCsrRequest) -> dict:
     out: dict = {}
     out["certificateSigningRequest"] = value["certificate_signing_request"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateCertificateFromCsrRequest:
-    out: CreateCertificateFromCsrRequest = {}  # type: ignore[typeddict-item]
-    if data.get("certificateSigningRequest") is not None:
-        out["certificate_signing_request"] = data["certificateSigningRequest"]
-    else:
-        out["certificate_signing_request"] = ""
-    if data.get("setAsActive") is not None:
-        out["set_as_active"] = data["setAsActive"]
-    return out

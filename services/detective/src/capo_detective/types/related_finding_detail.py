@@ -20,17 +20,6 @@ class RelatedFindingDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedFindingDetail) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> RelatedFindingDetail:
     out: RelatedFindingDetail = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

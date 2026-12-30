@@ -10,9 +10,5 @@ configStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: configStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> configStatus:
     return cast(configStatus, data)

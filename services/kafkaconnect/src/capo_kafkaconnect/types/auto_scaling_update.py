@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kafkaconnect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kafkaconnect.types.__integer
     import capo_kafkaconnect.types.__integer_min1_max8
@@ -53,45 +51,4 @@ def serialize_json(value: AutoScalingUpdate) -> dict:
         )
     )
     out["maxAutoscalingTaskCount"] = value.get("max_autoscaling_task_count", 0)
-    return out
-
-
-def deserialize_json(data: dict) -> AutoScalingUpdate:
-    out: AutoScalingUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("maxWorkerCount") is not None:
-        out["max_worker_count"] = data["maxWorkerCount"]
-    else:
-        out["max_worker_count"] = 0
-    if data.get("mcuCount") is not None:
-        out["mcu_count"] = data["mcuCount"]
-    else:
-        out["mcu_count"] = 0
-    if data.get("minWorkerCount") is not None:
-        out["min_worker_count"] = data["minWorkerCount"]
-    else:
-        out["min_worker_count"] = 0
-    if data.get("scaleInPolicy") is not None:
-        import capo_kafkaconnect.types.scale_in_policy_update
-
-        out["scale_in_policy"] = (
-            capo_kafkaconnect.types.scale_in_policy_update.deserialize_json(
-                data["scaleInPolicy"]
-            )
-        )
-    else:
-        raise DeserializationError("AutoScalingUpdate.scale_in_policy required")
-    if data.get("scaleOutPolicy") is not None:
-        import capo_kafkaconnect.types.scale_out_policy_update
-
-        out["scale_out_policy"] = (
-            capo_kafkaconnect.types.scale_out_policy_update.deserialize_json(
-                data["scaleOutPolicy"]
-            )
-        )
-    else:
-        raise DeserializationError("AutoScalingUpdate.scale_out_policy required")
-    if data.get("maxAutoscalingTaskCount") is not None:
-        out["max_autoscaling_task_count"] = data["maxAutoscalingTaskCount"]
-    else:
-        out["max_autoscaling_task_count"] = 0
     return out

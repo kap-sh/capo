@@ -16,19 +16,6 @@ class CertificateAuthorityValidity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateAuthorityValidity) -> dict:
-    out: dict = {}
-    if "not_before" in value:
-        import capo_eks.types.timestamp
-
-        out["notBefore"] = capo_eks.types.timestamp.serialize_json(value["not_before"])
-    if "not_after" in value:
-        import capo_eks.types.timestamp
-
-        out["notAfter"] = capo_eks.types.timestamp.serialize_json(value["not_after"])
-    return out
-
-
 def deserialize_json(data: dict) -> CertificateAuthorityValidity:
     out: CertificateAuthorityValidity = {}  # type: ignore[typeddict-item]
     if data.get("notBefore") is not None:

@@ -18,20 +18,6 @@ class MetricQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MetricQuery, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "performance_insights_metric_query" in value:
-        import capo_rds.types.performance_insights_metric_query
-
-        capo_rds.types.performance_insights_metric_query.serialize_query(
-            value["performance_insights_metric_query"],
-            pairs,
-            f"{key_prefix}PerformanceInsightsMetricQuery",
-        )
-
-
 def deserialize_query(el: Element) -> MetricQuery:
     out: MetricQuery = {}  # type: ignore[typeddict-item]
     child_performance_insights_metric_query = el.find("PerformanceInsightsMetricQuery")

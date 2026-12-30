@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DescribeLocationEfsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationEfsRequest:
-    out: DescribeLocationEfsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LocationArn") is not None:
-        out["location_arn"] = data["LocationArn"]
-    else:
-        out["location_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeLocationEfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeLocationEfsRequest:
-    out: DescribeLocationEfsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LocationArn") is not None:
-        out["location_arn"] = data["LocationArn"]
-    else:
-        out["location_arn"] = ""
     return out

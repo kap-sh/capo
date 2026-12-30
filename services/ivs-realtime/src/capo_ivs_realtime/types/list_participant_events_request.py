@@ -38,24 +38,3 @@ def serialize_json(value: ListParticipantEventsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListParticipantEventsRequest:
-    out: ListParticipantEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("stageArn") is not None:
-        out["stage_arn"] = data["stageArn"]
-    else:
-        out["stage_arn"] = ""
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("participantId") is not None:
-        out["participant_id"] = data["participantId"]
-    else:
-        out["participant_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

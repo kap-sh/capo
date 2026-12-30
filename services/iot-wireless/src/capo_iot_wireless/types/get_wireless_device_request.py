@@ -22,26 +22,3 @@ class GetWirelessDeviceRequest(TypedDict, closed=True):
 def serialize_json(value: GetWirelessDeviceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWirelessDeviceRequest:
-    out: GetWirelessDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("IdentifierType") is not None:
-        import capo_iot_wireless.types.wireless_device_id_type
-
-        out["identifier_type"] = (
-            capo_iot_wireless.types.wireless_device_id_type.deserialize_json(
-                data["IdentifierType"]
-            )
-        )
-    else:
-        import typing
-
-        out["identifier_type"] = typing.cast(
-            "capo_iot_wireless.types.wireless_device_id_type.WirelessDeviceIdType", ""
-        )
-    return out

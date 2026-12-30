@@ -16,19 +16,6 @@ class RequestServiceQuotaIncreaseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestServiceQuotaIncreaseResponse) -> dict:
-    out: dict = {}
-    if "requested_quota" in value:
-        import capo_service_quotas.types.requested_service_quota_change
-
-        out["RequestedQuota"] = (
-            capo_service_quotas.types.requested_service_quota_change.serialize_aws_json_1_1(
-                value["requested_quota"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RequestServiceQuotaIncreaseResponse:
     out: RequestServiceQuotaIncreaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestedQuota") is not None:

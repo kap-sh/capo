@@ -18,12 +18,3 @@ def serialize_json(value: DeleteTestTemplateRequest) -> dict:
     out: dict = {}
     out["testTemplateArn"] = value["test_template_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTestTemplateRequest:
-    out: DeleteTestTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("testTemplateArn") is not None:
-        out["test_template_arn"] = data["testTemplateArn"]
-    else:
-        out["test_template_arn"] = ""
-    return out

@@ -20,17 +20,6 @@ class BatchDeleteDelegationByAssessmentError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteDelegationByAssessmentError) -> dict:
-    out: dict = {}
-    if "delegation_id" in value:
-        out["delegationId"] = value["delegation_id"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteDelegationByAssessmentError:
     out: BatchDeleteDelegationByAssessmentError = {}  # type: ignore[typeddict-item]
     if data.get("delegationId") is not None:

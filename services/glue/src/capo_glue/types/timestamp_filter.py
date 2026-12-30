@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: TimestampFilter) -> dict:
             value["recorded_after"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TimestampFilter:
-    out: TimestampFilter = {}  # type: ignore[typeddict-item]
-    if data.get("RecordedBefore") is not None:
-        import capo_glue.types.timestamp
-
-        out["recorded_before"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
-            data["RecordedBefore"]
-        )
-    if data.get("RecordedAfter") is not None:
-        import capo_glue.types.timestamp
-
-        out["recorded_after"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
-            data["RecordedAfter"]
-        )
-    return out

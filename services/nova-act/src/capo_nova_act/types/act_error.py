@@ -24,17 +24,6 @@ def serialize_json(value: ActError) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActError:
-    out: ActError = {}  # type: ignore[typeddict-item]
-    if data.get("message") is not None:
-        out["message"] = data["message"]
-    else:
-        out["message"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    return out
-
-
 def redact_sensitive(value: ActError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:

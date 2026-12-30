@@ -38,24 +38,3 @@ def serialize_json(value: CapacityUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CapacityUpdate:
-    out: CapacityUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("autoScaling") is not None:
-        import capo_kafkaconnect.types.auto_scaling_update
-
-        out["auto_scaling"] = (
-            capo_kafkaconnect.types.auto_scaling_update.deserialize_json(
-                data["autoScaling"]
-            )
-        )
-    if data.get("provisionedCapacity") is not None:
-        import capo_kafkaconnect.types.provisioned_capacity_update
-
-        out["provisioned_capacity"] = (
-            capo_kafkaconnect.types.provisioned_capacity_update.deserialize_json(
-                data["provisionedCapacity"]
-            )
-        )
-    return out

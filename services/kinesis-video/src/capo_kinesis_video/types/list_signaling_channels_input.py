@@ -39,20 +39,3 @@ def serialize_json(value: ListSignalingChannelsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListSignalingChannelsInput:
-    out: ListSignalingChannelsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ChannelNameCondition") is not None:
-        import capo_kinesis_video.types.channel_name_condition
-
-        out["channel_name_condition"] = (
-            capo_kinesis_video.types.channel_name_condition.deserialize_json(
-                data["ChannelNameCondition"]
-            )
-        )
-    return out

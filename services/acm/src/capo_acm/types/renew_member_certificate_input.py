@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RenewMemberCertificateInput) -> dict:
     out: dict = {}
     out["CertificateArn"] = value["certificate_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RenewMemberCertificateInput:
-    out: RenewMemberCertificateInput = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateArn") is not None:
-        out["certificate_arn"] = data["CertificateArn"]
-    else:
-        out["certificate_arn"] = ""
-    return out

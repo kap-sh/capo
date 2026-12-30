@@ -24,35 +24,6 @@ class OverallVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverallVolume) -> dict:
-    out: dict = {}
-    if "volume_statistics" in value:
-        import capo_sesv2.types.volume_statistics
-
-        out["VolumeStatistics"] = capo_sesv2.types.volume_statistics.serialize_json(
-            value["volume_statistics"]
-        )
-    if "read_rate_percent" in value:
-        out["ReadRatePercent"] = (
-            "NaN"
-            if value["read_rate_percent"] != value["read_rate_percent"]
-            else "Infinity"
-            if value["read_rate_percent"] == float("inf")
-            else "-Infinity"
-            if value["read_rate_percent"] == float("-inf")
-            else value["read_rate_percent"]
-        )
-    if "domain_isp_placements" in value:
-        import capo_sesv2.types.domain_isp_placements
-
-        out["DomainIspPlacements"] = (
-            capo_sesv2.types.domain_isp_placements.serialize_json(
-                value["domain_isp_placements"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OverallVolume:
     out: OverallVolume = {}  # type: ignore[typeddict-item]
     if data.get("VolumeStatistics") is not None:

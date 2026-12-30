@@ -52,53 +52,6 @@ class GetRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecommendationResponse) -> dict:
-    out: dict = {}
-    out["recommendationId"] = value["recommendation_id"]
-    out["recommendationArn"] = value["recommendation_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore.types.recommendation_type
-
-    out["type"] = capo_bedrock_agentcore.types.recommendation_type.serialize_json(
-        value["type"]
-    )
-    import capo_bedrock_agentcore.types.recommendation_config
-
-    out["recommendationConfig"] = (
-        capo_bedrock_agentcore.types.recommendation_config.serialize_json(
-            value["recommendation_config"]
-        )
-    )
-    import capo_bedrock_agentcore.types.recommendation_status
-
-    out["status"] = capo_bedrock_agentcore.types.recommendation_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["createdAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["updatedAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    if "recommendation_result" in value:
-        import capo_bedrock_agentcore.types.recommendation_result
-
-        out["recommendationResult"] = (
-            capo_bedrock_agentcore.types.recommendation_result.serialize_json(
-                value["recommendation_result"]
-            )
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecommendationResponse:
     out: GetRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:

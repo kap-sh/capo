@@ -17,17 +17,6 @@ class Checklist(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Checklist) -> dict:
-    out: dict = {}
-    out["checklistId"] = value["checklist_id"]
-    import capo_connecthealth.types.checklist_item_list
-
-    out["items"] = capo_connecthealth.types.checklist_item_list.serialize_json(
-        value["items"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Checklist:
     out: Checklist = {}  # type: ignore[typeddict-item]
     if data.get("checklistId") is not None:

@@ -14,15 +14,6 @@ class GetBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBotResponse) -> dict:
-    out: dict = {}
-    if "bot" in value:
-        import capo_chime.types.bot
-
-        out["Bot"] = capo_chime.types.bot.serialize_json(value["bot"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetBotResponse:
     out: GetBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Bot") is not None:

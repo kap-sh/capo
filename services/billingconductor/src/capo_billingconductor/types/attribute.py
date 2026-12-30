@@ -11,15 +11,6 @@ class Attribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Attribute) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> Attribute:
     out: Attribute = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

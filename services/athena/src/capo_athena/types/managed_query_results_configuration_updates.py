@@ -38,20 +38,3 @@ def serialize_json(value: ManagedQueryResultsConfigurationUpdates) -> dict:
     if "remove_encryption_configuration" in value:
         out["RemoveEncryptionConfiguration"] = value["remove_encryption_configuration"]
     return out
-
-
-def deserialize_json(data: dict) -> ManagedQueryResultsConfigurationUpdates:
-    out: ManagedQueryResultsConfigurationUpdates = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_athena.types.managed_query_results_encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_athena.types.managed_query_results_encryption_configuration.deserialize_json(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("RemoveEncryptionConfiguration") is not None:
-        out["remove_encryption_configuration"] = data["RemoveEncryptionConfiguration"]
-    return out

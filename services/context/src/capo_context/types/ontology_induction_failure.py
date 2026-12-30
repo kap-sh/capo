@@ -17,13 +17,6 @@ class OntologyInductionFailure(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyInductionFailure) -> dict:
-    out: dict = {}
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> OntologyInductionFailure:
     out: OntologyInductionFailure = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

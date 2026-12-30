@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteBudgetRequest) -> dict:
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteBudgetRequest:
-    out: DeleteBudgetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    return out

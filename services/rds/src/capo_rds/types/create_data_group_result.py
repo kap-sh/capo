@@ -15,18 +15,6 @@ class CreateDataGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateDataGroupResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "data_group" in value:
-        import capo_rds.types.data_group
-
-        capo_rds.types.data_group.serialize_query(
-            value["data_group"], pairs, f"{key_prefix}DataGroup"
-        )
-
-
 def deserialize_query(el: Element) -> CreateDataGroupResult:
     out: CreateDataGroupResult = {}  # type: ignore[typeddict-item]
     child_data_group = el.find("DataGroup")

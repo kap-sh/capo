@@ -19,16 +19,6 @@ class PolicyRole(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PolicyRole, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "role_name" in value:
-        pairs.append((f"{key_prefix}RoleName", str(value["role_name"])))
-    if "role_id" in value:
-        pairs.append((f"{key_prefix}RoleId", str(value["role_id"])))
-
-
 def deserialize_query(el: Element) -> PolicyRole:
     out: PolicyRole = {}  # type: ignore[typeddict-item]
     child_role_name = el.find("RoleName")

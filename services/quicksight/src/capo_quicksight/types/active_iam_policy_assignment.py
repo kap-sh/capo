@@ -19,15 +19,6 @@ class ActiveIAMPolicyAssignment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveIAMPolicyAssignment) -> dict:
-    out: dict = {}
-    if "assignment_name" in value:
-        out["AssignmentName"] = value["assignment_name"]
-    if "policy_arn" in value:
-        out["PolicyArn"] = value["policy_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActiveIAMPolicyAssignment:
     out: ActiveIAMPolicyAssignment = {}  # type: ignore[typeddict-item]
     if data.get("AssignmentName") is not None:

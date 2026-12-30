@@ -61,32 +61,3 @@ def serialize_aws_json_1_1(value: UpdateEndpointInput) -> dict:
     if "retain_deployment_config" in value:
         out["RetainDeploymentConfig"] = value["retain_deployment_config"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateEndpointInput:
-    out: UpdateEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointName") is not None:
-        out["endpoint_name"] = data["EndpointName"]
-    if data.get("EndpointConfigName") is not None:
-        out["endpoint_config_name"] = data["EndpointConfigName"]
-    if data.get("RetainAllVariantProperties") is not None:
-        out["retain_all_variant_properties"] = data["RetainAllVariantProperties"]
-    if data.get("ExcludeRetainedVariantProperties") is not None:
-        import capo_sagemaker.types.variant_property_list
-
-        out["exclude_retained_variant_properties"] = (
-            capo_sagemaker.types.variant_property_list.deserialize_aws_json_1_1(
-                data["ExcludeRetainedVariantProperties"]
-            )
-        )
-    if data.get("DeploymentConfig") is not None:
-        import capo_sagemaker.types.deployment_config
-
-        out["deployment_config"] = (
-            capo_sagemaker.types.deployment_config.deserialize_aws_json_1_1(
-                data["DeploymentConfig"]
-            )
-        )
-    if data.get("RetainDeploymentConfig") is not None:
-        out["retain_deployment_config"] = data["RetainDeploymentConfig"]
-    return out

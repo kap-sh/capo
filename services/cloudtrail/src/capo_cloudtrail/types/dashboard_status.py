@@ -12,9 +12,5 @@ DashboardStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DashboardStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> DashboardStatus:
     return cast(DashboardStatus, data)

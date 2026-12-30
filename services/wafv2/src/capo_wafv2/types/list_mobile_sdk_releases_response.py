@@ -19,21 +19,6 @@ class ListMobileSdkReleasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMobileSdkReleasesResponse) -> dict:
-    out: dict = {}
-    if "release_summaries" in value:
-        import capo_wafv2.types.release_summaries
-
-        out["ReleaseSummaries"] = (
-            capo_wafv2.types.release_summaries.serialize_aws_json_1_1(
-                value["release_summaries"]
-            )
-        )
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMobileSdkReleasesResponse:
     out: ListMobileSdkReleasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseSummaries") is not None:

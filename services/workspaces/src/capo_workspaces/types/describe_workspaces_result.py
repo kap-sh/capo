@@ -17,19 +17,6 @@ class DescribeWorkspacesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspacesResult) -> dict:
-    out: dict = {}
-    if "workspaces" in value:
-        import capo_workspaces.types.workspace_list
-
-        out["Workspaces"] = capo_workspaces.types.workspace_list.serialize_aws_json_1_1(
-            value["workspaces"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesResult:
     out: DescribeWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("Workspaces") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspacesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspacesResult) -> dict:
-    out: dict = {}
-    if "workspaces" in value:
-        import capo_workspaces.types.workspace_list
-
-        out["Workspaces"] = capo_workspaces.types.workspace_list.serialize_cbor(
-            value["workspaces"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeWorkspacesResult:
     out: DescribeWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("Workspaces") is not None:

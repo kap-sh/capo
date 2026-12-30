@@ -30,24 +30,3 @@ def serialize_aws_json_1_1(value: UpdateXssMatchSetRequest) -> dict:
         value["updates"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateXssMatchSetRequest:
-    out: UpdateXssMatchSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("XssMatchSetId") is not None:
-        out["xss_match_set_id"] = data["XssMatchSetId"]
-    else:
-        out["xss_match_set_id"] = ""
-    if data.get("ChangeToken") is not None:
-        out["change_token"] = data["ChangeToken"]
-    else:
-        out["change_token"] = ""
-    if data.get("Updates") is not None:
-        import capo_waf.types.xss_match_set_updates
-
-        out["updates"] = capo_waf.types.xss_match_set_updates.deserialize_aws_json_1_1(
-            data["Updates"]
-        )
-    else:
-        out["updates"] = []
-    return out

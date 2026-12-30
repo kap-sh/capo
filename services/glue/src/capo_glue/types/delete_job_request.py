@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteJobRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteJobRequest:
-    out: DeleteJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    else:
-        out["job_name"] = ""
-    return out

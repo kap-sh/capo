@@ -11,9 +11,5 @@ AccountType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AccountType:
     return cast(AccountType, data)

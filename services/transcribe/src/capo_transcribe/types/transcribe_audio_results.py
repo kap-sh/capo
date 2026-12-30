@@ -17,19 +17,6 @@ class TranscribeAudioResults(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranscribeAudioResults) -> dict:
-    out: dict = {}
-    if "transcript" in value:
-        out["Transcript"] = value["transcript"]
-    if "items" in value:
-        import capo_transcribe.types.sync_item_list
-
-        out["Items"] = capo_transcribe.types.sync_item_list.serialize_aws_json_1_1(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioResults:
     out: TranscribeAudioResults = {}  # type: ignore[typeddict-item]
     if data.get("Transcript") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioResults:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranscribeAudioResults) -> dict:
-    out: dict = {}
-    if "transcript" in value:
-        out["Transcript"] = value["transcript"]
-    if "items" in value:
-        import capo_transcribe.types.sync_item_list
-
-        out["Items"] = capo_transcribe.types.sync_item_list.serialize_cbor(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TranscribeAudioResults:
     out: TranscribeAudioResults = {}  # type: ignore[typeddict-item]
     if data.get("Transcript") is not None:

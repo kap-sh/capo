@@ -46,18 +46,3 @@ def serialize_aws_json_1_0(value: UpdateMapRunInput) -> dict:
     if "tolerated_failure_count" in value:
         out["toleratedFailureCount"] = value["tolerated_failure_count"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateMapRunInput:
-    out: UpdateMapRunInput = {}  # type: ignore[typeddict-item]
-    if data.get("mapRunArn") is not None:
-        out["map_run_arn"] = data["mapRunArn"]
-    else:
-        out["map_run_arn"] = ""
-    if data.get("maxConcurrency") is not None:
-        out["max_concurrency"] = data["maxConcurrency"]
-    if data.get("toleratedFailurePercentage") is not None:
-        out["tolerated_failure_percentage"] = float(data["toleratedFailurePercentage"])
-    if data.get("toleratedFailureCount") is not None:
-        out["tolerated_failure_count"] = data["toleratedFailureCount"]
-    return out

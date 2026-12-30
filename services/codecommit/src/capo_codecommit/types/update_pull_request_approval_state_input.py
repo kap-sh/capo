@@ -30,30 +30,3 @@ def serialize_aws_json_1_1(value: UpdatePullRequestApprovalStateInput) -> dict:
         value["approval_state"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdatePullRequestApprovalStateInput:
-    out: UpdatePullRequestApprovalStateInput = {}  # type: ignore[typeddict-item]
-    if data.get("pullRequestId") is not None:
-        out["pull_request_id"] = data["pullRequestId"]
-    else:
-        out["pull_request_id"] = ""
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    else:
-        out["revision_id"] = ""
-    if data.get("approvalState") is not None:
-        import capo_codecommit.types.approval_state
-
-        out["approval_state"] = (
-            capo_codecommit.types.approval_state.deserialize_aws_json_1_1(
-                data["approvalState"]
-            )
-        )
-    else:
-        import typing
-
-        out["approval_state"] = typing.cast(
-            "capo_codecommit.types.approval_state.ApprovalState", ""
-        )
-    return out

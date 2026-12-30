@@ -37,50 +37,6 @@ class SubscribedAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedAsset) -> dict:
-    out: dict = {}
-    out["assetId"] = value["asset_id"]
-    out["assetRevision"] = value["asset_revision"]
-    import capo_datazone.types.subscription_grant_status
-
-    out["status"] = capo_datazone.types.subscription_grant_status.serialize_json(
-        value["status"]
-    )
-    if "target_name" in value:
-        out["targetName"] = value["target_name"]
-    if "failure_cause" in value:
-        import capo_datazone.types.failure_cause
-
-        out["failureCause"] = capo_datazone.types.failure_cause.serialize_json(
-            value["failure_cause"]
-        )
-    if "granted_timestamp" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["grantedTimestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["granted_timestamp"]
-        )
-    if "failure_timestamp" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["failureTimestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["failure_timestamp"]
-        )
-    if "asset_scope" in value:
-        import capo_datazone.types.asset_scope
-
-        out["assetScope"] = capo_datazone.types.asset_scope.serialize_json(
-            value["asset_scope"]
-        )
-    if "permissions" in value:
-        import capo_datazone.types.permissions
-
-        out["permissions"] = capo_datazone.types.permissions.serialize_json(
-            value["permissions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubscribedAsset:
     out: SubscribedAsset = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:

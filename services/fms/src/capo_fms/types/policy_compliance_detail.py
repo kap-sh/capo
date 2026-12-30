@@ -31,36 +31,6 @@ class PolicyComplianceDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyComplianceDetail) -> dict:
-    out: dict = {}
-    if "policy_owner" in value:
-        out["PolicyOwner"] = value["policy_owner"]
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "member_account" in value:
-        out["MemberAccount"] = value["member_account"]
-    if "violators" in value:
-        import capo_fms.types.compliance_violators
-
-        out["Violators"] = capo_fms.types.compliance_violators.serialize_aws_json_1_1(
-            value["violators"]
-        )
-    out["EvaluationLimitExceeded"] = value.get("evaluation_limit_exceeded", False)
-    if "expired_at" in value:
-        import capo_fms.types.time_stamp
-
-        out["ExpiredAt"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
-            value["expired_at"]
-        )
-    if "issue_info_map" in value:
-        import capo_fms.types.issue_info_map
-
-        out["IssueInfoMap"] = capo_fms.types.issue_info_map.serialize_aws_json_1_1(
-            value["issue_info_map"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PolicyComplianceDetail:
     out: PolicyComplianceDetail = {}  # type: ignore[typeddict-item]
     if data.get("PolicyOwner") is not None:
@@ -95,34 +65,6 @@ def deserialize_aws_json_1_1(data: dict) -> PolicyComplianceDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyComplianceDetail) -> dict:
-    out: dict = {}
-    if "policy_owner" in value:
-        out["PolicyOwner"] = value["policy_owner"]
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "member_account" in value:
-        out["MemberAccount"] = value["member_account"]
-    if "violators" in value:
-        import capo_fms.types.compliance_violators
-
-        out["Violators"] = capo_fms.types.compliance_violators.serialize_cbor(
-            value["violators"]
-        )
-    out["EvaluationLimitExceeded"] = value.get("evaluation_limit_exceeded", False)
-    if "expired_at" in value:
-        import capo_fms.types.time_stamp
-
-        out["ExpiredAt"] = capo_fms.types.time_stamp.serialize_cbor(value["expired_at"])
-    if "issue_info_map" in value:
-        import capo_fms.types.issue_info_map
-
-        out["IssueInfoMap"] = capo_fms.types.issue_info_map.serialize_cbor(
-            value["issue_info_map"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PolicyComplianceDetail:
     out: PolicyComplianceDetail = {}  # type: ignore[typeddict-item]
     if data.get("PolicyOwner") is not None:

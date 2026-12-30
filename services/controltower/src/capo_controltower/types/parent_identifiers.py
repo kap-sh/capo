@@ -13,7 +13,3 @@ ParentIdentifiers: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: ParentIdentifiers) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ParentIdentifiers:
-    return [item for item in data if item is not None]

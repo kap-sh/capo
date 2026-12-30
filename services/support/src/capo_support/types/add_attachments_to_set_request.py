@@ -34,20 +34,3 @@ def serialize_aws_json_1_1(value: AddAttachmentsToSetRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddAttachmentsToSetRequest:
-    out: AddAttachmentsToSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("attachmentSetId") is not None:
-        out["attachment_set_id"] = data["attachmentSetId"]
-    if data.get("attachments") is not None:
-        import capo_support.types.attachments
-
-        out["attachments"] = capo_support.types.attachments.deserialize_aws_json_1_1(
-            data["attachments"]
-        )
-    else:
-        out["attachments"] = []
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

@@ -14,12 +14,6 @@ class CompleteMultipartReadSetUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteMultipartReadSetUploadResponse) -> dict:
-    out: dict = {}
-    out["readSetId"] = value["read_set_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CompleteMultipartReadSetUploadResponse:
     out: CompleteMultipartReadSetUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("readSetId") is not None:

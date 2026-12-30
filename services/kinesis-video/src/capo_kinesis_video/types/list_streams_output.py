@@ -19,21 +19,6 @@ class ListStreamsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamsOutput) -> dict:
-    out: dict = {}
-    if "stream_info_list" in value:
-        import capo_kinesis_video.types.stream_info_list
-
-        out["StreamInfoList"] = (
-            capo_kinesis_video.types.stream_info_list.serialize_json(
-                value["stream_info_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListStreamsOutput:
     out: ListStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamInfoList") is not None:

@@ -41,56 +41,6 @@ class StreamGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamGroupSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "default_application" in value:
-        import capo_gameliftstreams.types.default_application
-
-        out["DefaultApplication"] = (
-            capo_gameliftstreams.types.default_application.serialize_json(
-                value["default_application"]
-            )
-        )
-    if "stream_class" in value:
-        import capo_gameliftstreams.types.stream_class
-
-        out["StreamClass"] = capo_gameliftstreams.types.stream_class.serialize_json(
-            value["stream_class"]
-        )
-    if "status" in value:
-        import capo_gameliftstreams.types.stream_group_status
-
-        out["Status"] = capo_gameliftstreams.types.stream_group_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["LastUpdatedAt"] = (
-            capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    if "expires_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["ExpiresAt"] = capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StreamGroupSummary:
     out: StreamGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

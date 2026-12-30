@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sesv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sesv2.types.amazon_resource_name
     import capo_sesv2.types.configuration_overrides
@@ -119,73 +117,6 @@ def serialize_json(value: SendEmailRequest) -> dict:
         out["ConfigurationOverrides"] = (
             capo_sesv2.types.configuration_overrides.serialize_json(
                 value["configuration_overrides"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> SendEmailRequest:
-    out: SendEmailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FromEmailAddress") is not None:
-        out["from_email_address"] = data["FromEmailAddress"]
-    if data.get("FromEmailAddressIdentityArn") is not None:
-        out["from_email_address_identity_arn"] = data["FromEmailAddressIdentityArn"]
-    if data.get("Destination") is not None:
-        import capo_sesv2.types.destination
-
-        out["destination"] = capo_sesv2.types.destination.deserialize_json(
-            data["Destination"]
-        )
-    if data.get("ReplyToAddresses") is not None:
-        import capo_sesv2.types.email_address_list
-
-        out["reply_to_addresses"] = (
-            capo_sesv2.types.email_address_list.deserialize_json(
-                data["ReplyToAddresses"]
-            )
-        )
-    if data.get("FeedbackForwardingEmailAddress") is not None:
-        out["feedback_forwarding_email_address"] = data[
-            "FeedbackForwardingEmailAddress"
-        ]
-    if data.get("FeedbackForwardingEmailAddressIdentityArn") is not None:
-        out["feedback_forwarding_email_address_identity_arn"] = data[
-            "FeedbackForwardingEmailAddressIdentityArn"
-        ]
-    if data.get("Content") is not None:
-        import capo_sesv2.types.email_content
-
-        out["content"] = capo_sesv2.types.email_content.deserialize_json(
-            data["Content"]
-        )
-    else:
-        raise DeserializationError("SendEmailRequest.content required")
-    if data.get("EmailTags") is not None:
-        import capo_sesv2.types.message_tag_list
-
-        out["email_tags"] = capo_sesv2.types.message_tag_list.deserialize_json(
-            data["EmailTags"]
-        )
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    if data.get("TenantName") is not None:
-        out["tenant_name"] = data["TenantName"]
-    if data.get("ListManagementOptions") is not None:
-        import capo_sesv2.types.list_management_options
-
-        out["list_management_options"] = (
-            capo_sesv2.types.list_management_options.deserialize_json(
-                data["ListManagementOptions"]
-            )
-        )
-    if data.get("ConfigurationOverrides") is not None:
-        import capo_sesv2.types.configuration_overrides
-
-        out["configuration_overrides"] = (
-            capo_sesv2.types.configuration_overrides.deserialize_json(
-                data["ConfigurationOverrides"]
             )
         )
     return out

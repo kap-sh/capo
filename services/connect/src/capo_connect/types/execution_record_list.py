@@ -11,15 +11,6 @@ ExecutionRecordList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionRecordList) -> list:
-    import capo_connect.types.execution_record
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.execution_record.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ExecutionRecordList:
     import capo_connect.types.execution_record
 

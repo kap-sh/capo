@@ -21,10 +21,3 @@ def serialize_json(value: TlsConfigInput) -> dict:
     if "server_name_to_verify" in value:
         out["serverNameToVerify"] = value["server_name_to_verify"]
     return out
-
-
-def deserialize_json(data: dict) -> TlsConfigInput:
-    out: TlsConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("serverNameToVerify") is not None:
-        out["server_name_to_verify"] = data["serverNameToVerify"]
-    return out

@@ -14,13 +14,6 @@ class CopyWorkspaceImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyWorkspaceImageResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CopyWorkspaceImageResult:
     out: CopyWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CopyWorkspaceImageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CopyWorkspaceImageResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CopyWorkspaceImageResult:
     out: CopyWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:

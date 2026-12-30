@@ -41,39 +41,6 @@ class WorkloadIdentityProviderListEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: WorkloadIdentityProviderListEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    pairs.append((f"{key_prefix}ProviderName", str(value["provider_name"])))
-    pairs.append((f"{key_prefix}ProviderId", str(value["provider_id"])))
-    import capo_iam.types.workload_identity_provider_scope_type
-
-    capo_iam.types.workload_identity_provider_scope_type.serialize_query(
-        value["resource_scope"], pairs, f"{key_prefix}ResourceScope"
-    )
-    import capo_iam.types.workload_identity_provider_scheme_type
-
-    capo_iam.types.workload_identity_provider_scheme_type.serialize_query(
-        value["scheme"], pairs, f"{key_prefix}Scheme"
-    )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "workload_identity_domain" in value:
-        pairs.append(
-            (
-                f"{key_prefix}WorkloadIdentityDomain",
-                str(value["workload_identity_domain"]),
-            )
-        )
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["create_date"], pairs, f"{key_prefix}CreateDate"
-    )
-
-
 def deserialize_query(el: Element) -> WorkloadIdentityProviderListEntry:
     out: WorkloadIdentityProviderListEntry = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")

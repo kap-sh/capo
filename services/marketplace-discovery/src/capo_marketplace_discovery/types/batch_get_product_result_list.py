@@ -11,17 +11,6 @@ BatchGetProductResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetProductResultList) -> list:
-    import capo_marketplace_discovery.types.get_product_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.get_product_result.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchGetProductResultList:
     import capo_marketplace_discovery.types.get_product_result
 

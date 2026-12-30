@@ -16,19 +16,6 @@ class DescribeClusterResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClusterResult) -> dict:
-    out: dict = {}
-    if "cluster_metadata" in value:
-        import capo_snowball.types.cluster_metadata
-
-        out["ClusterMetadata"] = (
-            capo_snowball.types.cluster_metadata.serialize_aws_json_1_1(
-                value["cluster_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResult:
     out: DescribeClusterResult = {}  # type: ignore[typeddict-item]
     if data.get("ClusterMetadata") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeClusterResult) -> dict:
-    out: dict = {}
-    if "cluster_metadata" in value:
-        import capo_snowball.types.cluster_metadata
-
-        out["ClusterMetadata"] = capo_snowball.types.cluster_metadata.serialize_cbor(
-            value["cluster_metadata"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeClusterResult:
     out: DescribeClusterResult = {}  # type: ignore[typeddict-item]
     if data.get("ClusterMetadata") is not None:

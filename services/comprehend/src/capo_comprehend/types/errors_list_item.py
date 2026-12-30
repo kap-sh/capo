@@ -22,23 +22,6 @@ class ErrorsListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ErrorsListItem) -> dict:
-    out: dict = {}
-    if "page" in value:
-        out["Page"] = value["page"]
-    if "error_code" in value:
-        import capo_comprehend.types.page_based_error_code
-
-        out["ErrorCode"] = (
-            capo_comprehend.types.page_based_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ErrorsListItem:
     out: ErrorsListItem = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
@@ -57,21 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> ErrorsListItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ErrorsListItem) -> dict:
-    out: dict = {}
-    if "page" in value:
-        out["Page"] = value["page"]
-    if "error_code" in value:
-        import capo_comprehend.types.page_based_error_code
-
-        out["ErrorCode"] = capo_comprehend.types.page_based_error_code.serialize_cbor(
-            value["error_code"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ErrorsListItem:
     out: ErrorsListItem = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:

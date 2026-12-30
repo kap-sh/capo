@@ -16,19 +16,6 @@ class DissociatePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DissociatePackageResponse) -> dict:
-    out: dict = {}
-    if "domain_package_details" in value:
-        import capo_opensearch.types.domain_package_details
-
-        out["DomainPackageDetails"] = (
-            capo_opensearch.types.domain_package_details.serialize_json(
-                value["domain_package_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DissociatePackageResponse:
     out: DissociatePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainPackageDetails") is not None:

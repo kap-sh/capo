@@ -20,15 +20,6 @@ class QueryRefinement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryRefinement) -> dict:
-    out: dict = {}
-    out["RefinedTerm"] = value["refined_term"]
-    out["OriginalTerm"] = value["original_term"]
-    out["StartIndex"] = value["start_index"]
-    out["EndIndex"] = value["end_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryRefinement:
     out: QueryRefinement = {}  # type: ignore[typeddict-item]
     if data.get("RefinedTerm") is not None:

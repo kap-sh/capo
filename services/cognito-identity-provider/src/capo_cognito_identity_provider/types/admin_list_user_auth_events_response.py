@@ -21,21 +21,6 @@ class AdminListUserAuthEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminListUserAuthEventsResponse) -> dict:
-    out: dict = {}
-    if "auth_events" in value:
-        import capo_cognito_identity_provider.types.auth_events_type
-
-        out["AuthEvents"] = (
-            capo_cognito_identity_provider.types.auth_events_type.serialize_aws_json_1_1(
-                value["auth_events"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminListUserAuthEventsResponse:
     out: AdminListUserAuthEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthEvents") is not None:

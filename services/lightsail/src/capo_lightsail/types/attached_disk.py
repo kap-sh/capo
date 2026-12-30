@@ -17,15 +17,6 @@ class AttachedDisk(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachedDisk) -> dict:
-    out: dict = {}
-    if "path" in value:
-        out["path"] = value["path"]
-    if "size_in_gb" in value:
-        out["sizeInGb"] = value["size_in_gb"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttachedDisk:
     out: AttachedDisk = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:

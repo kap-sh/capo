@@ -22,35 +22,6 @@ class ConfigurableUpfrontRateCardItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConfigurableUpfrontRateCardItem) -> dict:
-    out: dict = {}
-    if "selector" in value:
-        import capo_marketplace_agreement.types.selector
-
-        out["selector"] = (
-            capo_marketplace_agreement.types.selector.serialize_aws_json_1_0(
-                value["selector"]
-            )
-        )
-    if "constraints" in value:
-        import capo_marketplace_agreement.types.constraints
-
-        out["constraints"] = (
-            capo_marketplace_agreement.types.constraints.serialize_aws_json_1_0(
-                value["constraints"]
-            )
-        )
-    if "rate_card" in value:
-        import capo_marketplace_agreement.types.rate_card_list
-
-        out["rateCard"] = (
-            capo_marketplace_agreement.types.rate_card_list.serialize_aws_json_1_0(
-                value["rate_card"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontRateCardItem:
     out: ConfigurableUpfrontRateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("selector") is not None:
@@ -81,33 +52,6 @@ def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontRateCardItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfigurableUpfrontRateCardItem) -> dict:
-    out: dict = {}
-    if "selector" in value:
-        import capo_marketplace_agreement.types.selector
-
-        out["selector"] = capo_marketplace_agreement.types.selector.serialize_cbor(
-            value["selector"]
-        )
-    if "constraints" in value:
-        import capo_marketplace_agreement.types.constraints
-
-        out["constraints"] = (
-            capo_marketplace_agreement.types.constraints.serialize_cbor(
-                value["constraints"]
-            )
-        )
-    if "rate_card" in value:
-        import capo_marketplace_agreement.types.rate_card_list
-
-        out["rateCard"] = (
-            capo_marketplace_agreement.types.rate_card_list.serialize_cbor(
-                value["rate_card"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConfigurableUpfrontRateCardItem:
     out: ConfigurableUpfrontRateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("selector") is not None:

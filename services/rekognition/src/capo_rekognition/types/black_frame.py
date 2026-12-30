@@ -44,12 +44,3 @@ def serialize_aws_json_1_1(value: BlackFrame) -> dict:
             else value["min_coverage_percentage"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BlackFrame:
-    out: BlackFrame = {}  # type: ignore[typeddict-item]
-    if data.get("MaxPixelThreshold") is not None:
-        out["max_pixel_threshold"] = float(data["MaxPixelThreshold"])
-    if data.get("MinCoveragePercentage") is not None:
-        out["min_coverage_percentage"] = float(data["MinCoveragePercentage"])
-    return out

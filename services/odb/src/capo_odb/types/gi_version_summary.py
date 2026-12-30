@@ -9,13 +9,6 @@ class GiVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GiVersionSummary) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GiVersionSummary:
     out: GiVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

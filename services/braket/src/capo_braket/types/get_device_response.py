@@ -37,33 +37,6 @@ class GetDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeviceResponse) -> dict:
-    out: dict = {}
-    out["deviceArn"] = value["device_arn"]
-    out["deviceName"] = value["device_name"]
-    out["providerName"] = value["provider_name"]
-    out["deviceType"] = value["device_type"]
-    out["deviceStatus"] = value["device_status"]
-    if "device_status_reason" in value:
-        import capo_braket.types.device_status_reason
-
-        out["deviceStatusReason"] = (
-            capo_braket.types.device_status_reason.serialize_json(
-                value["device_status_reason"]
-            )
-        )
-    out["deviceCapabilities"] = value["device_capabilities"]
-    if "device_queue_info" in value:
-        import capo_braket.types.device_queue_info_list
-
-        out["deviceQueueInfo"] = (
-            capo_braket.types.device_queue_info_list.serialize_json(
-                value["device_queue_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDeviceResponse:
     out: GetDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("deviceArn") is not None:

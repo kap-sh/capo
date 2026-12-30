@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_mediaconnect.errors import DeserializationError, SerializationError
+from capo_mediaconnect.errors import DeserializationError
 from capo_mediaconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ ResourceShareDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceShareDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResourceShareDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Owned" in value:
-        import capo_mediaconnect.types.owned_resource_share_details
-
-        return {
-            "owned": capo_mediaconnect.types.owned_resource_share_details.serialize_json(
-                value["Owned"]
-            )
-        }
-    elif "Consumed" in value:
-        import capo_mediaconnect.types.consumed_resource_share_details
-
-        return {
-            "consumed": capo_mediaconnect.types.consumed_resource_share_details.serialize_json(
-                value["Consumed"]
-            )
-        }
-    else:
-        raise SerializationError("ResourceShareDetails: no variant present")
-
-
 def deserialize_json(data: dict) -> ResourceShareDetails:
     if data.get("owned") is not None:
         import capo_mediaconnect.types.owned_resource_share_details

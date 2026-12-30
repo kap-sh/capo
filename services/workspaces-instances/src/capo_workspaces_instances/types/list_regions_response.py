@@ -17,18 +17,6 @@ class ListRegionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRegionsResponse) -> dict:
-    out: dict = {}
-    import capo_workspaces_instances.types.region_list
-
-    out["Regions"] = capo_workspaces_instances.types.region_list.serialize_aws_json_1_0(
-        value["regions"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRegionsResponse:
     out: ListRegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
@@ -47,18 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListRegionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRegionsResponse) -> dict:
-    out: dict = {}
-    import capo_workspaces_instances.types.region_list
-
-    out["Regions"] = capo_workspaces_instances.types.region_list.serialize_cbor(
-        value["regions"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRegionsResponse:
     out: ListRegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:

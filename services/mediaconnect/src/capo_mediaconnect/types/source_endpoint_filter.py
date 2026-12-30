@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_mediaconnect.errors import DeserializationError, SerializationError
+from capo_mediaconnect.errors import SerializationError
 from capo_mediaconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -66,37 +66,3 @@ def serialize_json(value: SourceEndpointFilter) -> dict:
         }
     else:
         raise SerializationError("SourceEndpointFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> SourceEndpointFilter:
-    if data.get("regionNames") is not None:
-        import capo_mediaconnect.types.string_list
-
-        return {
-            "RegionNames": capo_mediaconnect.types.string_list.deserialize_json(
-                data["regionNames"]
-            )
-        }
-    elif data.get("sourceTypes") is not None:
-        import capo_mediaconnect.types.source_endpoint_type_list
-
-        return {
-            "SourceTypes": capo_mediaconnect.types.source_endpoint_type_list.deserialize_json(
-                data["sourceTypes"]
-            )
-        }
-    elif data.get("nameContains") is not None:
-        import capo_mediaconnect.types.string_list
-
-        return {
-            "NameContains": capo_mediaconnect.types.string_list.deserialize_json(
-                data["nameContains"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SourceEndpointFilter: no recognized variant key")

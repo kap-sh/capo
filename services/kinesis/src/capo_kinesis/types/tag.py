@@ -17,14 +17,6 @@ class Tag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Tag) -> dict:
-    out: dict = {}
-    out["Key"] = value["key"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

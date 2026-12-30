@@ -11,17 +11,6 @@ BatchCreateAttendeeErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateAttendeeErrorList) -> list:
-    import capo_chime_sdk_meetings.types.create_attendee_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_chime_sdk_meetings.types.create_attendee_error.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchCreateAttendeeErrorList:
     import capo_chime_sdk_meetings.types.create_attendee_error
 

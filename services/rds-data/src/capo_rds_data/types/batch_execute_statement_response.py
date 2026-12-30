@@ -14,17 +14,6 @@ class BatchExecuteStatementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchExecuteStatementResponse) -> dict:
-    out: dict = {}
-    if "update_results" in value:
-        import capo_rds_data.types.update_results
-
-        out["updateResults"] = capo_rds_data.types.update_results.serialize_json(
-            value["update_results"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchExecuteStatementResponse:
     out: BatchExecuteStatementResponse = {}  # type: ignore[typeddict-item]
     if data.get("updateResults") is not None:

@@ -8,11 +8,6 @@ class UpdateClientMetadataURLStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClientMetadataURLStateResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateClientMetadataURLStateResponse:
     out: UpdateClientMetadataURLStateResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -17,19 +17,6 @@ class ApiEndpointSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiEndpointSchema) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.api_endpoint_schema_type
-
-    out["endpointSchemaType"] = (
-        capo_marketplace_discovery.types.api_endpoint_schema_type.serialize_json(
-            value["endpoint_schema_type"]
-        )
-    )
-    out["schemaUrl"] = value["schema_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiEndpointSchema:
     out: ApiEndpointSchema = {}  # type: ignore[typeddict-item]
     if data.get("endpointSchemaType") is not None:

@@ -11,15 +11,6 @@ DeploymentTargetList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentTargetList) -> list:
-    import capo_codedeploy.types.deployment_target
-
-    out: list = []
-    for item in value:
-        out.append(capo_codedeploy.types.deployment_target.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DeploymentTargetList:
     import capo_codedeploy.types.deployment_target
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> DeploymentTargetList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentTargetList) -> list:
-    import capo_codedeploy.types.deployment_target
-
-    out: list = []
-    for item in value:
-        out.append(capo_codedeploy.types.deployment_target.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> DeploymentTargetList:
     import capo_codedeploy.types.deployment_target
 

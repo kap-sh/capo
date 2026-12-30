@@ -45,45 +45,6 @@ class RenewalTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RenewalTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "configuration" in value:
-        import capo_marketplace_agreement.types.renewal_term_configuration
-
-        out["configuration"] = (
-            capo_marketplace_agreement.types.renewal_term_configuration.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    if "lockout_period" in value:
-        out["lockoutPeriod"] = value["lockout_period"]
-    if "max_renewals" in value:
-        out["maxRenewals"] = value["max_renewals"]
-    if "adjustment_deadline" in value:
-        out["adjustmentDeadline"] = value["adjustment_deadline"]
-    if "price_increase" in value:
-        import capo_marketplace_agreement.types.price_increase
-
-        out["priceIncrease"] = (
-            capo_marketplace_agreement.types.price_increase.serialize_aws_json_1_0(
-                value["price_increase"]
-            )
-        )
-    if "term_templates" in value:
-        import capo_marketplace_agreement.types.term_template_list
-
-        out["termTemplates"] = (
-            capo_marketplace_agreement.types.term_template_list.serialize_aws_json_1_0(
-                value["term_templates"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RenewalTerm:
     out: RenewalTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -124,45 +85,6 @@ def deserialize_aws_json_1_0(data: dict) -> RenewalTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RenewalTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "configuration" in value:
-        import capo_marketplace_agreement.types.renewal_term_configuration
-
-        out["configuration"] = (
-            capo_marketplace_agreement.types.renewal_term_configuration.serialize_cbor(
-                value["configuration"]
-            )
-        )
-    if "lockout_period" in value:
-        out["lockoutPeriod"] = value["lockout_period"]
-    if "max_renewals" in value:
-        out["maxRenewals"] = value["max_renewals"]
-    if "adjustment_deadline" in value:
-        out["adjustmentDeadline"] = value["adjustment_deadline"]
-    if "price_increase" in value:
-        import capo_marketplace_agreement.types.price_increase
-
-        out["priceIncrease"] = (
-            capo_marketplace_agreement.types.price_increase.serialize_cbor(
-                value["price_increase"]
-            )
-        )
-    if "term_templates" in value:
-        import capo_marketplace_agreement.types.term_template_list
-
-        out["termTemplates"] = (
-            capo_marketplace_agreement.types.term_template_list.serialize_cbor(
-                value["term_templates"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RenewalTerm:
     out: RenewalTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

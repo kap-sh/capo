@@ -22,16 +22,6 @@ class DbParameterGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbParameterGroupSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DbParameterGroupSummary:
     out: DbParameterGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -32,36 +32,6 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["state"] = value["state"]
-    if "start_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["startTime"] = capo_ivs_realtime.types.time.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["endTime"] = capo_ivs_realtime.types.time.serialize_json(value["end_time"])
-    import capo_ivs_realtime.types.destination_configuration
-
-    out["configuration"] = (
-        capo_ivs_realtime.types.destination_configuration.serialize_json(
-            value["configuration"]
-        )
-    )
-    if "detail" in value:
-        import capo_ivs_realtime.types.destination_detail
-
-        out["detail"] = capo_ivs_realtime.types.destination_detail.serialize_json(
-            value["detail"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

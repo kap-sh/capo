@@ -41,50 +41,6 @@ class ConfigurationRecorderStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationRecorderStatus) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "last_start_time" in value:
-        import capo_config_service.types.date
-
-        out["lastStartTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_start_time"]
-        )
-    if "last_stop_time" in value:
-        import capo_config_service.types.date
-
-        out["lastStopTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_stop_time"]
-        )
-    out["recording"] = value.get("recording", False)
-    if "last_status" in value:
-        import capo_config_service.types.recorder_status
-
-        out["lastStatus"] = (
-            capo_config_service.types.recorder_status.serialize_aws_json_1_1(
-                value["last_status"]
-            )
-        )
-    if "last_error_code" in value:
-        out["lastErrorCode"] = value["last_error_code"]
-    if "last_error_message" in value:
-        out["lastErrorMessage"] = value["last_error_message"]
-    if "last_status_change_time" in value:
-        import capo_config_service.types.date
-
-        out["lastStatusChangeTime"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["last_status_change_time"]
-            )
-        )
-    if "service_principal" in value:
-        out["servicePrincipal"] = value["service_principal"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderStatus:
     out: ConfigurationRecorderStatus = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

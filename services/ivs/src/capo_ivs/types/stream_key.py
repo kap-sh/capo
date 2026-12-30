@@ -23,21 +23,6 @@ class StreamKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamKey) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "value" in value:
-        out["value"] = value["value"]
-    if "channel_arn" in value:
-        out["channelArn"] = value["channel_arn"]
-    if "tags" in value:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> StreamKey:
     out: StreamKey = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

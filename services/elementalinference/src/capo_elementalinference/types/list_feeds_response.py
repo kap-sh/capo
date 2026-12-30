@@ -16,18 +16,6 @@ class ListFeedsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFeedsResponse) -> dict:
-    out: dict = {}
-    import capo_elementalinference.types.feed_summary_list
-
-    out["feeds"] = capo_elementalinference.types.feed_summary_list.serialize_json(
-        value["feeds"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFeedsResponse:
     out: ListFeedsResponse = {}  # type: ignore[typeddict-item]
     if data.get("feeds") is not None:

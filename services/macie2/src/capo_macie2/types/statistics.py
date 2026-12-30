@@ -18,32 +18,6 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Statistics) -> dict:
-    out: dict = {}
-    if "approximate_number_of_objects_to_process" in value:
-        out["approximateNumberOfObjectsToProcess"] = (
-            "NaN"
-            if value["approximate_number_of_objects_to_process"]
-            != value["approximate_number_of_objects_to_process"]
-            else "Infinity"
-            if value["approximate_number_of_objects_to_process"] == float("inf")
-            else "-Infinity"
-            if value["approximate_number_of_objects_to_process"] == float("-inf")
-            else value["approximate_number_of_objects_to_process"]
-        )
-    if "number_of_runs" in value:
-        out["numberOfRuns"] = (
-            "NaN"
-            if value["number_of_runs"] != value["number_of_runs"]
-            else "Infinity"
-            if value["number_of_runs"] == float("inf")
-            else "-Infinity"
-            if value["number_of_runs"] == float("-inf")
-            else value["number_of_runs"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("approximateNumberOfObjectsToProcess") is not None:

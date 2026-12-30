@@ -19,21 +19,6 @@ class ListConfigurationPolicyAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfigurationPolicyAssociationsResponse) -> dict:
-    out: dict = {}
-    if "configuration_policy_association_summaries" in value:
-        import capo_securityhub.types.configuration_policy_association_summary_list
-
-        out["ConfigurationPolicyAssociationSummaries"] = (
-            capo_securityhub.types.configuration_policy_association_summary_list.serialize_json(
-                value["configuration_policy_association_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListConfigurationPolicyAssociationsResponse:
     out: ListConfigurationPolicyAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationPolicyAssociationSummaries") is not None:

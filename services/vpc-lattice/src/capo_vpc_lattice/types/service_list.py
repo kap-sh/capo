@@ -9,15 +9,6 @@ ServiceList: TypeAlias = list["capo_vpc_lattice.types.service_summary.ServiceSum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceList) -> list:
-    import capo_vpc_lattice.types.service_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_vpc_lattice.types.service_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ServiceList:
     import capo_vpc_lattice.types.service_summary
 

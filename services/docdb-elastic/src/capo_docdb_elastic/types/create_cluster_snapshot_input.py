@@ -27,20 +27,3 @@ def serialize_json(value: CreateClusterSnapshotInput) -> dict:
 
         out["tags"] = capo_docdb_elastic.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateClusterSnapshotInput:
-    out: CreateClusterSnapshotInput = {}  # type: ignore[typeddict-item]
-    if data.get("clusterArn") is not None:
-        out["cluster_arn"] = data["clusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("snapshotName") is not None:
-        out["snapshot_name"] = data["snapshotName"]
-    else:
-        out["snapshot_name"] = ""
-    if data.get("tags") is not None:
-        import capo_docdb_elastic.types.tag_map
-
-        out["tags"] = capo_docdb_elastic.types.tag_map.deserialize_json(data["tags"])
-    return out

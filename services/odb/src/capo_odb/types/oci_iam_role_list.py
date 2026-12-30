@@ -9,15 +9,6 @@ OciIamRoleList: TypeAlias = list["capo_odb.types.oci_iam_role.OciIamRole"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OciIamRoleList) -> list:
-    import capo_odb.types.oci_iam_role
-
-    out: list = []
-    for item in value:
-        out.append(capo_odb.types.oci_iam_role.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> OciIamRoleList:
     import capo_odb.types.oci_iam_role
 

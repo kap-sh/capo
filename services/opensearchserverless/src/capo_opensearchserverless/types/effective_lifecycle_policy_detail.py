@@ -31,23 +31,6 @@ class EffectiveLifecyclePolicyDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EffectiveLifecyclePolicyDetail) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "retention_period" in value:
-        out["retentionPeriod"] = value["retention_period"]
-    if "no_min_retention_period" in value:
-        out["noMinRetentionPeriod"] = value["no_min_retention_period"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EffectiveLifecyclePolicyDetail:
     out: EffectiveLifecyclePolicyDetail = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

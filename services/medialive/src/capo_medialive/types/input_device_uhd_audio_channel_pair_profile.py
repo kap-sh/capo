@@ -16,9 +16,5 @@ InputDeviceUhdAudioChannelPairProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceUhdAudioChannelPairProfile) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InputDeviceUhdAudioChannelPairProfile:
     return cast(InputDeviceUhdAudioChannelPairProfile, data)

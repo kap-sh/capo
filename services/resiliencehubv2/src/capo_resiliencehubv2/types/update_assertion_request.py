@@ -26,18 +26,3 @@ def serialize_json(value: UpdateAssertionRequest) -> dict:
     if "text" in value:
         out["text"] = value["text"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAssertionRequest:
-    out: UpdateAssertionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("assertionId") is not None:
-        out["assertion_id"] = data["assertionId"]
-    else:
-        out["assertion_id"] = ""
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    return out

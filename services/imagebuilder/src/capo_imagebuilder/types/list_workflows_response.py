@@ -19,21 +19,6 @@ class ListWorkflowsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkflowsResponse) -> dict:
-    out: dict = {}
-    if "workflow_version_list" in value:
-        import capo_imagebuilder.types.workflow_version_list
-
-        out["workflowVersionList"] = (
-            capo_imagebuilder.types.workflow_version_list.serialize_json(
-                value["workflow_version_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkflowsResponse:
     out: ListWorkflowsResponse = {}  # type: ignore[typeddict-item]
     if data.get("workflowVersionList") is not None:

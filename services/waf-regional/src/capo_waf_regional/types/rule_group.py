@@ -20,16 +20,6 @@ class RuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleGroup) -> dict:
-    out: dict = {}
-    out["RuleGroupId"] = value["rule_group_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleGroup:
     out: RuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupId") is not None:

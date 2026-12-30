@@ -9,13 +9,6 @@ class RetrievalResultS3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalResultS3Location) -> dict:
-    out: dict = {}
-    if "uri" in value:
-        out["uri"] = value["uri"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievalResultS3Location:
     out: RetrievalResultS3Location = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:

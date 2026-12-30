@@ -20,21 +20,6 @@ class Sample(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Sample) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "type" in value:
-        import capo_device_farm.types.sample_type
-
-        out["type"] = capo_device_farm.types.sample_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "url" in value:
-        out["url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Sample:
     out: Sample = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

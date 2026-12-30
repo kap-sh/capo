@@ -22,18 +22,3 @@ def serialize_json(value: BatchGetFreeTrialInfoRequest) -> dict:
         value["account_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetFreeTrialInfoRequest:
-    out: BatchGetFreeTrialInfoRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_inspector2.types.metering_account_id_list
-
-        out["account_ids"] = (
-            capo_inspector2.types.metering_account_id_list.deserialize_json(
-                data["accountIds"]
-            )
-        )
-    else:
-        out["account_ids"] = []
-    return out

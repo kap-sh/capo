@@ -73,64 +73,6 @@ class ReplicationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationConfiguration) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "staging_area_subnet_id" in value:
-        out["stagingAreaSubnetId"] = value["staging_area_subnet_id"]
-    if "associate_default_security_group" in value:
-        out["associateDefaultSecurityGroup"] = value["associate_default_security_group"]
-    if "replication_servers_security_groups_i_ds" in value:
-        import capo_drs.types.replication_servers_security_groups_i_ds
-
-        out["replicationServersSecurityGroupsIDs"] = (
-            capo_drs.types.replication_servers_security_groups_i_ds.serialize_json(
-                value["replication_servers_security_groups_i_ds"]
-            )
-        )
-    if "replication_server_instance_type" in value:
-        out["replicationServerInstanceType"] = value["replication_server_instance_type"]
-    if "use_dedicated_replication_server" in value:
-        out["useDedicatedReplicationServer"] = value["use_dedicated_replication_server"]
-    if "default_large_staging_disk_type" in value:
-        out["defaultLargeStagingDiskType"] = value["default_large_staging_disk_type"]
-    if "replicated_disks" in value:
-        import capo_drs.types.replication_configuration_replicated_disks
-
-        out["replicatedDisks"] = (
-            capo_drs.types.replication_configuration_replicated_disks.serialize_json(
-                value["replicated_disks"]
-            )
-        )
-    if "ebs_encryption" in value:
-        out["ebsEncryption"] = value["ebs_encryption"]
-    if "ebs_encryption_key_arn" in value:
-        out["ebsEncryptionKeyArn"] = value["ebs_encryption_key_arn"]
-    out["bandwidthThrottling"] = value.get("bandwidth_throttling", 0)
-    if "data_plane_routing" in value:
-        out["dataPlaneRouting"] = value["data_plane_routing"]
-    if "create_public_ip" in value:
-        out["createPublicIP"] = value["create_public_ip"]
-    if "staging_area_tags" in value:
-        import capo_drs.types.tags_map
-
-        out["stagingAreaTags"] = capo_drs.types.tags_map.serialize_json(
-            value["staging_area_tags"]
-        )
-    if "pit_policy" in value:
-        import capo_drs.types.pit_policy
-
-        out["pitPolicy"] = capo_drs.types.pit_policy.serialize_json(value["pit_policy"])
-    if "auto_replicate_new_disks" in value:
-        out["autoReplicateNewDisks"] = value["auto_replicate_new_disks"]
-    if "internet_protocol" in value:
-        out["internetProtocol"] = value["internet_protocol"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationConfiguration:
     out: ReplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

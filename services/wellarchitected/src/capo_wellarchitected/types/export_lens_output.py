@@ -14,13 +14,6 @@ class ExportLensOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportLensOutput) -> dict:
-    out: dict = {}
-    if "lens_json" in value:
-        out["LensJSON"] = value["lens_json"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportLensOutput:
     out: ExportLensOutput = {}  # type: ignore[typeddict-item]
     if data.get("LensJSON") is not None:

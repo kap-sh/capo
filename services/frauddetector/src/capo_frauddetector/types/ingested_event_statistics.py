@@ -23,21 +23,6 @@ class IngestedEventStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IngestedEventStatistics) -> dict:
-    out: dict = {}
-    if "number_of_events" in value:
-        out["numberOfEvents"] = value["number_of_events"]
-    if "event_data_size_in_bytes" in value:
-        out["eventDataSizeInBytes"] = value["event_data_size_in_bytes"]
-    if "least_recent_event" in value:
-        out["leastRecentEvent"] = value["least_recent_event"]
-    if "most_recent_event" in value:
-        out["mostRecentEvent"] = value["most_recent_event"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IngestedEventStatistics:
     out: IngestedEventStatistics = {}  # type: ignore[typeddict-item]
     if data.get("numberOfEvents") is not None:

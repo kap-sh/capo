@@ -9,15 +9,6 @@ ChannelsList: TypeAlias = list["capo_repostspace.types.channel_data.ChannelData"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelsList) -> list:
-    import capo_repostspace.types.channel_data
-
-    out: list = []
-    for item in value:
-        out.append(capo_repostspace.types.channel_data.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ChannelsList:
     import capo_repostspace.types.channel_data
 

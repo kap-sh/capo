@@ -11,8 +11,3 @@ class IsVpcPeeredRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: IsVpcPeeredRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> IsVpcPeeredRequest:
-    out: IsVpcPeeredRequest = {}  # type: ignore[typeddict-item]
-    return out

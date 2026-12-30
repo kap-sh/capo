@@ -16,19 +16,6 @@ class ListIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIntegrationsResponse) -> dict:
-    out: dict = {}
-    if "integration_summaries" in value:
-        import capo_cloudwatch_logs.types.integration_summaries
-
-        out["integrationSummaries"] = (
-            capo_cloudwatch_logs.types.integration_summaries.serialize_aws_json_1_1(
-                value["integration_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListIntegrationsResponse:
     out: ListIntegrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationSummaries") is not None:

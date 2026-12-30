@@ -14,12 +14,6 @@ class AgenticRetrieveResponseEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveResponseEvent) -> dict:
-    out: dict = {}
-    out["text"] = value["text"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticRetrieveResponseEvent:
     out: AgenticRetrieveResponseEvent = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:

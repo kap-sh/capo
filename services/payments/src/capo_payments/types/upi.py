@@ -14,13 +14,6 @@ class Upi(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Upi) -> dict:
-    out: dict = {}
-    if "app_name" in value:
-        out["appName"] = value["app_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Upi:
     out: Upi = {}  # type: ignore[typeddict-item]
     if data.get("appName") is not None:

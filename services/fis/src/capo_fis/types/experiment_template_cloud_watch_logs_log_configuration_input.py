@@ -20,14 +20,3 @@ def serialize_json(
     out: dict = {}
     out["logGroupArn"] = value["log_group_arn"]
     return out
-
-
-def deserialize_json(
-    data: dict,
-) -> ExperimentTemplateCloudWatchLogsLogConfigurationInput:
-    out: ExperimentTemplateCloudWatchLogsLogConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupArn") is not None:
-        out["log_group_arn"] = data["logGroupArn"]
-    else:
-        out["log_group_arn"] = ""
-    return out

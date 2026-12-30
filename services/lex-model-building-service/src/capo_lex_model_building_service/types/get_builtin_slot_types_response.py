@@ -21,21 +21,6 @@ class GetBuiltinSlotTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBuiltinSlotTypesResponse) -> dict:
-    out: dict = {}
-    if "slot_types" in value:
-        import capo_lex_model_building_service.types.builtin_slot_type_metadata_list
-
-        out["slotTypes"] = (
-            capo_lex_model_building_service.types.builtin_slot_type_metadata_list.serialize_json(
-                value["slot_types"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBuiltinSlotTypesResponse:
     out: GetBuiltinSlotTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("slotTypes") is not None:

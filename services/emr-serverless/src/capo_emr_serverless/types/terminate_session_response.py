@@ -17,13 +17,6 @@ class TerminateSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerminateSessionResponse) -> dict:
-    out: dict = {}
-    out["applicationId"] = value["application_id"]
-    out["sessionId"] = value["session_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TerminateSessionResponse:
     out: TerminateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

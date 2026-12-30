@@ -11,7 +11,3 @@ ResourceFilter: TypeAlias = list["capo_opensearchserverless.types.resource.Resou
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ResourceFilter) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_0(data: list) -> ResourceFilter:
-    return [item for item in data if item is not None]

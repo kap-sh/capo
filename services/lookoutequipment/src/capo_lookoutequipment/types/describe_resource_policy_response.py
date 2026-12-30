@@ -24,31 +24,6 @@ class DescribeResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "policy_revision_id" in value:
-        out["PolicyRevisionId"] = value["policy_revision_id"]
-    if "resource_policy" in value:
-        out["ResourcePolicy"] = value["resource_policy"]
-    if "creation_time" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["CreationTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-                value["creation_time"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_lookoutequipment.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyRevisionId") is not None:

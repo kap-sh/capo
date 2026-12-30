@@ -20,19 +20,6 @@ class PublicKeySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicKeySummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "tags" in value:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> PublicKeySummary:
     out: PublicKeySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

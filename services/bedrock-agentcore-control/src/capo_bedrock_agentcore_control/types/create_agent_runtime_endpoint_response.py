@@ -40,32 +40,6 @@ class CreateAgentRuntimeEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentRuntimeEndpointResponse) -> dict:
-    out: dict = {}
-    out["targetVersion"] = value["target_version"]
-    out["agentRuntimeEndpointArn"] = value["agent_runtime_endpoint_arn"]
-    out["agentRuntimeArn"] = value["agent_runtime_arn"]
-    if "agent_runtime_id" in value:
-        out["agentRuntimeId"] = value["agent_runtime_id"]
-    if "endpoint_name" in value:
-        out["endpointName"] = value["endpoint_name"]
-    import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAgentRuntimeEndpointResponse:
     out: CreateAgentRuntimeEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetVersion") is not None:

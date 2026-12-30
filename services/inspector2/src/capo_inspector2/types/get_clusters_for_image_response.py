@@ -19,18 +19,6 @@ class GetClustersForImageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetClustersForImageResponse) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.cluster_information_list
-
-    out["cluster"] = capo_inspector2.types.cluster_information_list.serialize_json(
-        value["cluster"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetClustersForImageResponse:
     out: GetClustersForImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:

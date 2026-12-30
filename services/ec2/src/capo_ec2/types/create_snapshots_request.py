@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.copy_tags_from_source
@@ -73,51 +71,3 @@ def serialize_ec2_query(
         capo_ec2.types.snapshot_location_enum.serialize_ec2_query(
             value["location"], pairs, f"{key_prefix}Location"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateSnapshotsRequest:
-    out: CreateSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_instance_specification = el.find("InstanceSpecification")
-    if child_instance_specification is not None:
-        import capo_ec2.types.instance_specification
-
-        out["instance_specification"] = (
-            capo_ec2.types.instance_specification.deserialize_ec2_query(
-                child_instance_specification
-            )
-        )
-    child_outpost_arn = el.find("OutpostArn")
-    if child_outpost_arn is not None:
-        out["outpost_arn"] = str(child_outpost_arn.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_copy_tags_from_source = el.find("CopyTagsFromSource")
-    if child_copy_tags_from_source is not None:
-        import capo_ec2.types.copy_tags_from_source
-
-        out["copy_tags_from_source"] = (
-            capo_ec2.types.copy_tags_from_source.deserialize_ec2_query(
-                child_copy_tags_from_source
-            )
-        )
-    child_location = el.find("Location")
-    if child_location is not None:
-        import capo_ec2.types.snapshot_location_enum
-
-        out["location"] = capo_ec2.types.snapshot_location_enum.deserialize_ec2_query(
-            child_location
-        )
-    return out

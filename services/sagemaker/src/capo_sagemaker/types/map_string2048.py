@@ -12,13 +12,6 @@ MapString2048: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: MapString2048) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = value
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MapString2048:
     out: MapString2048 = {}
     for key, value in data.items():

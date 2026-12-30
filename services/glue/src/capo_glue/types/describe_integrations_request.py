@@ -39,22 +39,3 @@ def serialize_aws_json_1_1(value: DescribeIntegrationsRequest) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeIntegrationsRequest:
-    out: DescribeIntegrationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IntegrationIdentifier") is not None:
-        out["integration_identifier"] = data["IntegrationIdentifier"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxRecords") is not None:
-        out["max_records"] = data["MaxRecords"]
-    if data.get("Filters") is not None:
-        import capo_glue.types.integration_filter_list
-
-        out["filters"] = (
-            capo_glue.types.integration_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    return out

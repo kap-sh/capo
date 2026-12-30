@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.attributes
     import capo_connect.types.client_token
@@ -115,85 +113,6 @@ def serialize_json(value: StartEmailContactRequest) -> dict:
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartEmailContactRequest:
-    out: StartEmailContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("FromEmailAddress") is not None:
-        import capo_connect.types.email_address_info
-
-        out["from_email_address"] = (
-            capo_connect.types.email_address_info.deserialize_json(
-                data["FromEmailAddress"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartEmailContactRequest.from_email_address required"
-        )
-    if data.get("DestinationEmailAddress") is not None:
-        out["destination_email_address"] = data["DestinationEmailAddress"]
-    else:
-        out["destination_email_address"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("References") is not None:
-        import capo_connect.types.contact_references
-
-        out["references"] = capo_connect.types.contact_references.deserialize_json(
-            data["References"]
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("EmailMessage") is not None:
-        import capo_connect.types.inbound_email_content
-
-        out["email_message"] = (
-            capo_connect.types.inbound_email_content.deserialize_json(
-                data["EmailMessage"]
-            )
-        )
-    else:
-        raise DeserializationError("StartEmailContactRequest.email_message required")
-    if data.get("AdditionalRecipients") is not None:
-        import capo_connect.types.inbound_additional_recipients
-
-        out["additional_recipients"] = (
-            capo_connect.types.inbound_additional_recipients.deserialize_json(
-                data["AdditionalRecipients"]
-            )
-        )
-    if data.get("Attachments") is not None:
-        import capo_connect.types.email_attachments
-
-        out["attachments"] = capo_connect.types.email_attachments.deserialize_json(
-            data["Attachments"]
-        )
-    if data.get("ContactFlowId") is not None:
-        out["contact_flow_id"] = data["ContactFlowId"]
-    if data.get("RelatedContactId") is not None:
-        out["related_contact_id"] = data["RelatedContactId"]
-    if data.get("Attributes") is not None:
-        import capo_connect.types.attributes
-
-        out["attributes"] = capo_connect.types.attributes.deserialize_json(
-            data["Attributes"]
-        )
-    if data.get("SegmentAttributes") is not None:
-        import capo_connect.types.segment_attributes
-
-        out["segment_attributes"] = (
-            capo_connect.types.segment_attributes.deserialize_json(
-                data["SegmentAttributes"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out
 
 

@@ -42,43 +42,6 @@ class AccountRecommendationLifecycleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountRecommendationLifecycleSummary) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "account_recommendation_arn" in value:
-        out["accountRecommendationArn"] = value["account_recommendation_arn"]
-    if "lifecycle_stage" in value:
-        import capo_trustedadvisor.types.recommendation_lifecycle_stage
-
-        out["lifecycleStage"] = (
-            capo_trustedadvisor.types.recommendation_lifecycle_stage.serialize_json(
-                value["lifecycle_stage"]
-            )
-        )
-    if "updated_on_behalf_of" in value:
-        out["updatedOnBehalfOf"] = value["updated_on_behalf_of"]
-    if "updated_on_behalf_of_job_title" in value:
-        out["updatedOnBehalfOfJobTitle"] = value["updated_on_behalf_of_job_title"]
-    if "update_reason" in value:
-        out["updateReason"] = value["update_reason"]
-    if "update_reason_code" in value:
-        import capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code
-
-        out["updateReasonCode"] = (
-            capo_trustedadvisor.types.update_recommendation_lifecycle_stage_reason_code.serialize_json(
-                value["update_reason_code"]
-            )
-        )
-    if "last_updated_at" in value:
-        import capo_trustedadvisor._protocol.serialize
-
-        out["lastUpdatedAt"] = capo_trustedadvisor._protocol.serialize.fmt_date_time(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountRecommendationLifecycleSummary:
     out: AccountRecommendationLifecycleSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

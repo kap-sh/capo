@@ -60,39 +60,6 @@ class ApplicationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationInfo) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "life_cycle" in value:
-        out["LifeCycle"] = value["life_cycle"]
-    if "ops_item_sns_topic_arn" in value:
-        out["OpsItemSNSTopicArn"] = value["ops_item_sns_topic_arn"]
-    if "sns_notification_arn" in value:
-        out["SNSNotificationArn"] = value["sns_notification_arn"]
-    if "ops_center_enabled" in value:
-        out["OpsCenterEnabled"] = value["ops_center_enabled"]
-    if "cwe_monitor_enabled" in value:
-        out["CWEMonitorEnabled"] = value["cwe_monitor_enabled"]
-    if "remarks" in value:
-        out["Remarks"] = value["remarks"]
-    if "auto_config_enabled" in value:
-        out["AutoConfigEnabled"] = value["auto_config_enabled"]
-    if "discovery_type" in value:
-        import capo_application_insights.types.discovery_type
-
-        out["DiscoveryType"] = (
-            capo_application_insights.types.discovery_type.serialize_aws_json_1_1(
-                value["discovery_type"]
-            )
-        )
-    if "attach_missing_permission" in value:
-        out["AttachMissingPermission"] = value["attach_missing_permission"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
     out: ApplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
@@ -127,39 +94,6 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApplicationInfo) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "resource_group_name" in value:
-        out["ResourceGroupName"] = value["resource_group_name"]
-    if "life_cycle" in value:
-        out["LifeCycle"] = value["life_cycle"]
-    if "ops_item_sns_topic_arn" in value:
-        out["OpsItemSNSTopicArn"] = value["ops_item_sns_topic_arn"]
-    if "sns_notification_arn" in value:
-        out["SNSNotificationArn"] = value["sns_notification_arn"]
-    if "ops_center_enabled" in value:
-        out["OpsCenterEnabled"] = value["ops_center_enabled"]
-    if "cwe_monitor_enabled" in value:
-        out["CWEMonitorEnabled"] = value["cwe_monitor_enabled"]
-    if "remarks" in value:
-        out["Remarks"] = value["remarks"]
-    if "auto_config_enabled" in value:
-        out["AutoConfigEnabled"] = value["auto_config_enabled"]
-    if "discovery_type" in value:
-        import capo_application_insights.types.discovery_type
-
-        out["DiscoveryType"] = (
-            capo_application_insights.types.discovery_type.serialize_cbor(
-                value["discovery_type"]
-            )
-        )
-    if "attach_missing_permission" in value:
-        out["AttachMissingPermission"] = value["attach_missing_permission"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ApplicationInfo:
     out: ApplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

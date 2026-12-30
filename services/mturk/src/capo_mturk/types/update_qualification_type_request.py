@@ -63,34 +63,3 @@ def serialize_aws_json_1_1(value: UpdateQualificationTypeRequest) -> dict:
     if "auto_granted_value" in value:
         out["AutoGrantedValue"] = value["auto_granted_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateQualificationTypeRequest:
-    out: UpdateQualificationTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QualificationTypeId") is not None:
-        out["qualification_type_id"] = data["QualificationTypeId"]
-    else:
-        out["qualification_type_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("QualificationTypeStatus") is not None:
-        import capo_mturk.types.qualification_type_status
-
-        out["qualification_type_status"] = (
-            capo_mturk.types.qualification_type_status.deserialize_aws_json_1_1(
-                data["QualificationTypeStatus"]
-            )
-        )
-    if data.get("Test") is not None:
-        out["test"] = data["Test"]
-    if data.get("AnswerKey") is not None:
-        out["answer_key"] = data["AnswerKey"]
-    if data.get("TestDurationInSeconds") is not None:
-        out["test_duration_in_seconds"] = data["TestDurationInSeconds"]
-    if data.get("RetryDelayInSeconds") is not None:
-        out["retry_delay_in_seconds"] = data["RetryDelayInSeconds"]
-    if data.get("AutoGranted") is not None:
-        out["auto_granted"] = data["AutoGranted"]
-    if data.get("AutoGrantedValue") is not None:
-        out["auto_granted_value"] = data["AutoGrantedValue"]
-    return out

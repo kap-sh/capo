@@ -17,18 +17,6 @@ class ResponseResourceMetricKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseResourceMetricKey) -> dict:
-    out: dict = {}
-    out["Metric"] = value["metric"]
-    if "dimensions" in value:
-        import capo_pi.types.dimension_map
-
-        out["Dimensions"] = capo_pi.types.dimension_map.serialize_aws_json_1_1(
-            value["dimensions"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResponseResourceMetricKey:
     out: ResponseResourceMetricKey = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
@@ -45,18 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseResourceMetricKey:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResponseResourceMetricKey) -> dict:
-    out: dict = {}
-    out["Metric"] = value["metric"]
-    if "dimensions" in value:
-        import capo_pi.types.dimension_map
-
-        out["Dimensions"] = capo_pi.types.dimension_map.serialize_cbor(
-            value["dimensions"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResponseResourceMetricKey:
     out: ResponseResourceMetricKey = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:

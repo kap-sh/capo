@@ -31,31 +31,6 @@ class CreateEventBusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEventBusResponse) -> dict:
-    out: dict = {}
-    if "event_bus_arn" in value:
-        out["EventBusArn"] = value["event_bus_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "kms_key_identifier" in value:
-        out["KmsKeyIdentifier"] = value["kms_key_identifier"]
-    if "dead_letter_config" in value:
-        import capo_eventbridge.types.dead_letter_config
-
-        out["DeadLetterConfig"] = (
-            capo_eventbridge.types.dead_letter_config.serialize_aws_json_1_1(
-                value["dead_letter_config"]
-            )
-        )
-    if "log_config" in value:
-        import capo_eventbridge.types.log_config
-
-        out["LogConfig"] = capo_eventbridge.types.log_config.serialize_aws_json_1_1(
-            value["log_config"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEventBusResponse:
     out: CreateEventBusResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventBusArn") is not None:

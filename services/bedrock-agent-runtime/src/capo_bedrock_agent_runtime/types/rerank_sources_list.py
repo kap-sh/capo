@@ -18,16 +18,3 @@ def serialize_json(value: RerankSourcesList) -> list:
     for item in value:
         out.append(capo_bedrock_agent_runtime.types.rerank_source.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RerankSourcesList:
-    import capo_bedrock_agent_runtime.types.rerank_source
-
-    out: RerankSourcesList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.rerank_source.deserialize_json(item)
-        )
-    return out

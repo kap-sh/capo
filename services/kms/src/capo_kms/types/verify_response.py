@@ -22,22 +22,6 @@ class VerifyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VerifyResponse) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    out["SignatureValid"] = value.get("signature_valid", False)
-    if "signing_algorithm" in value:
-        import capo_kms.types.signing_algorithm_spec
-
-        out["SigningAlgorithm"] = (
-            capo_kms.types.signing_algorithm_spec.serialize_aws_json_1_1(
-                value["signing_algorithm"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VerifyResponse:
     out: VerifyResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

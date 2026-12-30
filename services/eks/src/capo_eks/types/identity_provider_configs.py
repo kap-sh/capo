@@ -11,15 +11,6 @@ IdentityProviderConfigs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProviderConfigs) -> list:
-    import capo_eks.types.identity_provider_config
-
-    out: list = []
-    for item in value:
-        out.append(capo_eks.types.identity_provider_config.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IdentityProviderConfigs:
     import capo_eks.types.identity_provider_config
 

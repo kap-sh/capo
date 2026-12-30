@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_apiportal.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_apiportal.types.authorization
     import capo_apiportal.types.endpoint_configuration_request
@@ -71,51 +69,4 @@ def serialize_json(value: CreatePortalRequest) -> dict:
         import capo_apiportal.types.tags
 
         out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreatePortalRequest:
-    out: CreatePortalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portalContent") is not None:
-        import capo_apiportal.types.portal_content
-
-        out["portal_content"] = capo_apiportal.types.portal_content.deserialize_json(
-            data["portalContent"]
-        )
-    else:
-        raise DeserializationError("CreatePortalRequest.portal_content required")
-    if data.get("endpointConfiguration") is not None:
-        import capo_apiportal.types.endpoint_configuration_request
-
-        out["endpoint_configuration"] = (
-            capo_apiportal.types.endpoint_configuration_request.deserialize_json(
-                data["endpointConfiguration"]
-            )
-        )
-    else:
-        out["endpoint_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("authorization") is not None:
-        import capo_apiportal.types.authorization
-
-        out["authorization"] = capo_apiportal.types.authorization.deserialize_json(
-            data["authorization"]
-        )
-    else:
-        raise DeserializationError("CreatePortalRequest.authorization required")
-    if data.get("includedProductArns") is not None:
-        import capo_apiportal.types.included_product_arns
-
-        out["included_product_arns"] = (
-            capo_apiportal.types.included_product_arns.deserialize_json(
-                data["includedProductArns"]
-            )
-        )
-    if data.get("logoUri") is not None:
-        out["logo_uri"] = data["logoUri"]
-    if data.get("rumAppMonitorName") is not None:
-        out["rum_app_monitor_name"] = data["rumAppMonitorName"]
-    if data.get("tags") is not None:
-        import capo_apiportal.types.tags
-
-        out["tags"] = capo_apiportal.types.tags.deserialize_json(data["tags"])
     return out

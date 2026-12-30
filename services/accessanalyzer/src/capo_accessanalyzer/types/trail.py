@@ -31,20 +31,3 @@ def serialize_json(value: Trail) -> dict:
     if "all_regions" in value:
         out["allRegions"] = value["all_regions"]
     return out
-
-
-def deserialize_json(data: dict) -> Trail:
-    out: Trail = {}  # type: ignore[typeddict-item]
-    if data.get("cloudTrailArn") is not None:
-        out["cloud_trail_arn"] = data["cloudTrailArn"]
-    else:
-        out["cloud_trail_arn"] = ""
-    if data.get("regions") is not None:
-        import capo_accessanalyzer.types.region_list
-
-        out["regions"] = capo_accessanalyzer.types.region_list.deserialize_json(
-            data["regions"]
-        )
-    if data.get("allRegions") is not None:
-        out["all_regions"] = data["allRegions"]
-    return out

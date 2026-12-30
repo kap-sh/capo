@@ -39,49 +39,6 @@ class ApplicationResourceAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationResourceAssociation) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "associated_resource_id" in value:
-        out["AssociatedResourceId"] = value["associated_resource_id"]
-    if "associated_resource_type" in value:
-        import capo_workspaces.types.application_associated_resource_type
-
-        out["AssociatedResourceType"] = (
-            capo_workspaces.types.application_associated_resource_type.serialize_aws_json_1_1(
-                value["associated_resource_type"]
-            )
-        )
-    if "created" in value:
-        import capo_workspaces.types.timestamp
-
-        out["Created"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "last_updated_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["LastUpdatedTime"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    if "state" in value:
-        import capo_workspaces.types.association_state
-
-        out["State"] = capo_workspaces.types.association_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "state_reason" in value:
-        import capo_workspaces.types.association_state_reason
-
-        out["StateReason"] = (
-            capo_workspaces.types.association_state_reason.serialize_aws_json_1_1(
-                value["state_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationResourceAssociation:
     out: ApplicationResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
@@ -128,49 +85,6 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationResourceAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApplicationResourceAssociation) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "associated_resource_id" in value:
-        out["AssociatedResourceId"] = value["associated_resource_id"]
-    if "associated_resource_type" in value:
-        import capo_workspaces.types.application_associated_resource_type
-
-        out["AssociatedResourceType"] = (
-            capo_workspaces.types.application_associated_resource_type.serialize_cbor(
-                value["associated_resource_type"]
-            )
-        )
-    if "created" in value:
-        import capo_workspaces.types.timestamp
-
-        out["Created"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["created"]
-        )
-    if "last_updated_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["LastUpdatedTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["last_updated_time"]
-        )
-    if "state" in value:
-        import capo_workspaces.types.association_state
-
-        out["State"] = capo_workspaces.types.association_state.serialize_cbor(
-            value["state"]
-        )
-    if "state_reason" in value:
-        import capo_workspaces.types.association_state_reason
-
-        out["StateReason"] = (
-            capo_workspaces.types.association_state_reason.serialize_cbor(
-                value["state_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ApplicationResourceAssociation:
     out: ApplicationResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

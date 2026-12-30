@@ -19,21 +19,6 @@ class ListNotificationRulesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotificationRulesResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "notification_rules" in value:
-        import capo_codestar_notifications.types.notification_rule_batch
-
-        out["NotificationRules"] = (
-            capo_codestar_notifications.types.notification_rule_batch.serialize_json(
-                value["notification_rules"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListNotificationRulesResult:
     out: ListNotificationRulesResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

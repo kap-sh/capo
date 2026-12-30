@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lakeformation#TransactionType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TransactionType: TypeAlias = Literal[
     "READ_AND_WRITE",
@@ -11,7 +11,3 @@ TransactionType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TransactionType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TransactionType:
-    return cast(TransactionType, data)

@@ -33,43 +33,6 @@ class PublicIpv4Pool(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PublicIpv4Pool, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "pool_id" in value:
-        pairs.append((f"{key_prefix}PoolId", str(value["pool_id"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "pool_address_ranges" in value:
-        import capo_ec2.types.public_ipv4_pool_range_set
-
-        capo_ec2.types.public_ipv4_pool_range_set.serialize_ec2_query(
-            value["pool_address_ranges"], pairs, f"{key_prefix}PoolAddressRangeSet"
-        )
-    if "total_address_count" in value:
-        pairs.append(
-            (f"{key_prefix}TotalAddressCount", str(value["total_address_count"]))
-        )
-    if "total_available_address_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TotalAvailableAddressCount",
-                str(value["total_available_address_count"]),
-            )
-        )
-    if "network_border_group" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkBorderGroup", str(value["network_border_group"]))
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PublicIpv4Pool:
     out: PublicIpv4Pool = {}  # type: ignore[typeddict-item]
     child_pool_id = el.find("poolId")

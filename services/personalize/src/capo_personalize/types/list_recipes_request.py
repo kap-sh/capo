@@ -46,26 +46,3 @@ def serialize_aws_json_1_1(value: ListRecipesRequest) -> dict:
             value["domain"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListRecipesRequest:
-    out: ListRecipesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recipeProvider") is not None:
-        import capo_personalize.types.recipe_provider
-
-        out["recipe_provider"] = (
-            capo_personalize.types.recipe_provider.deserialize_aws_json_1_1(
-                data["recipeProvider"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("domain") is not None:
-        import capo_personalize.types.domain
-
-        out["domain"] = capo_personalize.types.domain.deserialize_aws_json_1_1(
-            data["domain"]
-        )
-    return out

@@ -19,21 +19,6 @@ class DescribeAccountModificationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountModificationsResult) -> dict:
-    out: dict = {}
-    if "account_modifications" in value:
-        import capo_workspaces.types.account_modification_list
-
-        out["AccountModifications"] = (
-            capo_workspaces.types.account_modification_list.serialize_aws_json_1_1(
-                value["account_modifications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAccountModificationsResult:
     out: DescribeAccountModificationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountModifications") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAccountModificationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAccountModificationsResult) -> dict:
-    out: dict = {}
-    if "account_modifications" in value:
-        import capo_workspaces.types.account_modification_list
-
-        out["AccountModifications"] = (
-            capo_workspaces.types.account_modification_list.serialize_cbor(
-                value["account_modifications"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAccountModificationsResult:
     out: DescribeAccountModificationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountModifications") is not None:

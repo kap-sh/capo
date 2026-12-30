@@ -14,16 +14,6 @@ class CreateMicrovmShellAuthTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMicrovmShellAuthTokenResponse) -> dict:
-    out: dict = {}
-    import capo_lambda_microvms.types.token_parts
-
-    out["authToken"] = capo_lambda_microvms.types.token_parts.serialize_json(
-        value["auth_token"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMicrovmShellAuthTokenResponse:
     out: CreateMicrovmShellAuthTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("authToken") is not None:

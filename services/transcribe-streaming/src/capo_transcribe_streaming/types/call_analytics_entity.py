@@ -26,31 +26,6 @@ class CallAnalyticsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallAnalyticsEntity) -> dict:
-    out: dict = {}
-    if "begin_offset_millis" in value:
-        out["BeginOffsetMillis"] = value["begin_offset_millis"]
-    if "end_offset_millis" in value:
-        out["EndOffsetMillis"] = value["end_offset_millis"]
-    if "category" in value:
-        out["Category"] = value["category"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CallAnalyticsEntity:
     out: CallAnalyticsEntity = {}  # type: ignore[typeddict-item]
     if data.get("BeginOffsetMillis") is not None:

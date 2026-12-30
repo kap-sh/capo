@@ -28,21 +28,6 @@ class ComponentFailureContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentFailureContext) -> dict:
-    out: dict = {}
-    if "component_arn" in value:
-        out["componentArn"] = value["component_arn"]
-    if "phase_name" in value:
-        out["phaseName"] = value["phase_name"]
-    if "step_name" in value:
-        out["stepName"] = value["step_name"]
-    if "action" in value:
-        out["action"] = value["action"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentFailureContext:
     out: ComponentFailureContext = {}  # type: ignore[typeddict-item]
     if data.get("componentArn") is not None:

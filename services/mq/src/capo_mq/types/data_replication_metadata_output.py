@@ -19,21 +19,6 @@ class DataReplicationMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataReplicationMetadataOutput) -> dict:
-    out: dict = {}
-    if "data_replication_counterpart" in value:
-        import capo_mq.types.data_replication_counterpart
-
-        out["dataReplicationCounterpart"] = (
-            capo_mq.types.data_replication_counterpart.serialize_json(
-                value["data_replication_counterpart"]
-            )
-        )
-    if "data_replication_role" in value:
-        out["dataReplicationRole"] = value["data_replication_role"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataReplicationMetadataOutput:
     out: DataReplicationMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("dataReplicationCounterpart") is not None:

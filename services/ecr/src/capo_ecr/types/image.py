@@ -26,25 +26,6 @@ class Image(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Image) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "image_id" in value:
-        import capo_ecr.types.image_identifier
-
-        out["imageId"] = capo_ecr.types.image_identifier.serialize_aws_json_1_1(
-            value["image_id"]
-        )
-    if "image_manifest" in value:
-        out["imageManifest"] = value["image_manifest"]
-    if "image_manifest_media_type" in value:
-        out["imageManifestMediaType"] = value["image_manifest_media_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

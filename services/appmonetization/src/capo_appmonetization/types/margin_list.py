@@ -24,7 +24,3 @@ def serialize_json(value: MarginList) -> list:
         )
         for item in value
     ]
-
-
-def deserialize_json(data: list) -> MarginList:
-    return [float(item) for item in data if item is not None]

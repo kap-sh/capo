@@ -19,14 +19,3 @@ class DeleteFileSystemRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteFileSystemRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFileSystemRequest:
-    out: DeleteFileSystemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fileSystemId") is not None:
-        out["file_system_id"] = data["fileSystemId"]
-    else:
-        out["file_system_id"] = ""
-    if data.get("forceDelete") is not None:
-        out["force_delete"] = data["forceDelete"]
-    return out

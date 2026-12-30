@@ -11,15 +11,6 @@ IssuesDetected: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssuesDetected) -> list:
-    import capo_transcribe_streaming.types.issue_detected
-
-    out: list = []
-    for item in value:
-        out.append(capo_transcribe_streaming.types.issue_detected.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IssuesDetected:
     import capo_transcribe_streaming.types.issue_detected
 

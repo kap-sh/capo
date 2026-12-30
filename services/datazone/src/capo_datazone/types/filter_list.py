@@ -16,14 +16,3 @@ def serialize_json(value: FilterList) -> list:
     for item in value:
         out.append(capo_datazone.types.filter_clause.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FilterList:
-    import capo_datazone.types.filter_clause
-
-    out: FilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_datazone.types.filter_clause.deserialize_json(item))
-    return out

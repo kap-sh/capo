@@ -54,56 +54,6 @@ class GetTrustedAccessProgramResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTrustedAccessProgramResponse) -> dict:
-    out: dict = {}
-    out["programId"] = value["program_id"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    out["providerName"] = value["provider_name"]
-    out["detailsUrl"] = value["details_url"]
-    if "enrollment_url" in value:
-        out["enrollmentUrl"] = value["enrollment_url"]
-    import capo_bedrock.types.trusted_access_program_status
-
-    out["status"] = capo_bedrock.types.trusted_access_program_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_bedrock.types.trusted_access_program_scope
-
-    out["source"] = capo_bedrock.types.trusted_access_program_scope.serialize_json(
-        value["source"]
-    )
-    if "eligibility_scope" in value:
-        import capo_bedrock.types.trusted_access_program_scope
-
-        out["eligibilityScope"] = (
-            capo_bedrock.types.trusted_access_program_scope.serialize_json(
-                value["eligibility_scope"]
-            )
-        )
-    import capo_bedrock.types.trusted_access_resolution_context
-
-    out["resolvedFor"] = (
-        capo_bedrock.types.trusted_access_resolution_context.serialize_json(
-            value["resolved_for"]
-        )
-    )
-    import capo_bedrock.types.trusted_access_program_opt_in
-
-    out["optIn"] = capo_bedrock.types.trusted_access_program_opt_in.serialize_json(
-        value["opt_in"]
-    )
-    if "updated_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
     out: GetTrustedAccessProgramResponse = {}  # type: ignore[typeddict-item]
     if data.get("programId") is not None:

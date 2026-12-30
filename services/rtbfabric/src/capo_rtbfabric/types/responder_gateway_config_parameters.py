@@ -36,49 +36,6 @@ class ResponderGatewayConfigParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponderGatewayConfigParameters) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["description"] = value["description"]
-    if "client_routing_policy" in value:
-        import capo_rtbfabric.types.client_routing_policy
-
-        out["clientRoutingPolicy"] = (
-            capo_rtbfabric.types.client_routing_policy.serialize_json(
-                value["client_routing_policy"]
-            )
-        )
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    out["port"] = value["port"]
-    import capo_rtbfabric.types.protocol
-
-    out["protocol"] = capo_rtbfabric.types.protocol.serialize_json(value["protocol"])
-    if "listener_config" in value:
-        import capo_rtbfabric.types.listener_config
-
-        out["listenerConfig"] = capo_rtbfabric.types.listener_config.serialize_json(
-            value["listener_config"]
-        )
-    if "trust_store_configuration" in value:
-        import capo_rtbfabric.types.trust_store_configuration
-
-        out["trustStoreConfiguration"] = (
-            capo_rtbfabric.types.trust_store_configuration.serialize_json(
-                value["trust_store_configuration"]
-            )
-        )
-    if "managed_endpoint_configuration" in value:
-        import capo_rtbfabric.types.managed_endpoint_configuration
-
-        out["managedEndpointConfiguration"] = (
-            capo_rtbfabric.types.managed_endpoint_configuration.serialize_json(
-                value["managed_endpoint_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResponderGatewayConfigParameters:
     out: ResponderGatewayConfigParameters = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:

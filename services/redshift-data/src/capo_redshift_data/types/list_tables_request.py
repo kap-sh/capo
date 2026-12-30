@@ -62,30 +62,3 @@ def serialize_aws_json_1_1(value: ListTablesRequest) -> dict:
     if "workgroup_name" in value:
         out["WorkgroupName"] = value["workgroup_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTablesRequest:
-    out: ListTablesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterIdentifier") is not None:
-        out["cluster_identifier"] = data["ClusterIdentifier"]
-    if data.get("SecretArn") is not None:
-        out["secret_arn"] = data["SecretArn"]
-    if data.get("DbUser") is not None:
-        out["db_user"] = data["DbUser"]
-    if data.get("Database") is not None:
-        out["database"] = data["Database"]
-    else:
-        out["database"] = ""
-    if data.get("ConnectedDatabase") is not None:
-        out["connected_database"] = data["ConnectedDatabase"]
-    if data.get("SchemaPattern") is not None:
-        out["schema_pattern"] = data["SchemaPattern"]
-    if data.get("TablePattern") is not None:
-        out["table_pattern"] = data["TablePattern"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("WorkgroupName") is not None:
-        out["workgroup_name"] = data["WorkgroupName"]
-    return out

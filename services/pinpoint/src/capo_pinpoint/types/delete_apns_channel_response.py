@@ -15,19 +15,6 @@ class DeleteApnsChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteApnsChannelResponse) -> dict:
-    out: dict = {}
-    if "apns_channel_response" in value:
-        import capo_pinpoint.types.apns_channel_response
-
-        out["APNSChannelResponse"] = (
-            capo_pinpoint.types.apns_channel_response.serialize_json(
-                value["apns_channel_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteApnsChannelResponse:
     out: DeleteApnsChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("APNSChannelResponse") is not None:

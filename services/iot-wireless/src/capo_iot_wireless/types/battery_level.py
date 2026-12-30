@@ -11,9 +11,5 @@ BatteryLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatteryLevel) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BatteryLevel:
     return cast(BatteryLevel, data)

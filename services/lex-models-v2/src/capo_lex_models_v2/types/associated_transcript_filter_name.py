@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lexmodelsv2#AssociatedTranscriptFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AssociatedTranscriptFilterName: TypeAlias = Literal[
     "IntentId",
@@ -11,7 +11,3 @@ AssociatedTranscriptFilterName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AssociatedTranscriptFilterName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AssociatedTranscriptFilterName:
-    return cast(AssociatedTranscriptFilterName, data)

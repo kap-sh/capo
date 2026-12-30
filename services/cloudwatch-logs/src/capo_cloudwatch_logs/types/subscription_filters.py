@@ -11,17 +11,6 @@ SubscriptionFilters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubscriptionFilters) -> list:
-    import capo_cloudwatch_logs.types.subscription_filter
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch_logs.types.subscription_filter.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SubscriptionFilters:
     import capo_cloudwatch_logs.types.subscription_filter
 

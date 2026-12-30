@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.authorized_token_issuer_list
     import capo_redshift.types.idc_display_name_string
@@ -73,40 +71,3 @@ def serialize_query(
         capo_redshift.types.service_integration_list.serialize_query(
             value["service_integrations"], pairs, f"{key_prefix}ServiceIntegrations"
         )
-
-
-def deserialize_query(el: Element) -> ModifyRedshiftIdcApplicationMessage:
-    out: ModifyRedshiftIdcApplicationMessage = {}  # type: ignore[typeddict-item]
-    child_redshift_idc_application_arn = el.find("RedshiftIdcApplicationArn")
-    if child_redshift_idc_application_arn is not None:
-        out["redshift_idc_application_arn"] = str(
-            child_redshift_idc_application_arn.text or ""
-        )
-    child_identity_namespace = el.find("IdentityNamespace")
-    if child_identity_namespace is not None:
-        out["identity_namespace"] = str(child_identity_namespace.text or "")
-    child_iam_role_arn = el.find("IamRoleArn")
-    if child_iam_role_arn is not None:
-        out["iam_role_arn"] = str(child_iam_role_arn.text or "")
-    child_idc_display_name = el.find("IdcDisplayName")
-    if child_idc_display_name is not None:
-        out["idc_display_name"] = str(child_idc_display_name.text or "")
-    child_authorized_token_issuer_list = el.find("AuthorizedTokenIssuerList")
-    if child_authorized_token_issuer_list is not None:
-        import capo_redshift.types.authorized_token_issuer_list
-
-        out["authorized_token_issuer_list"] = (
-            capo_redshift.types.authorized_token_issuer_list.deserialize_query(
-                child_authorized_token_issuer_list
-            )
-        )
-    child_service_integrations = el.find("ServiceIntegrations")
-    if child_service_integrations is not None:
-        import capo_redshift.types.service_integration_list
-
-        out["service_integrations"] = (
-            capo_redshift.types.service_integration_list.deserialize_query(
-                child_service_integrations
-            )
-        )
-    return out

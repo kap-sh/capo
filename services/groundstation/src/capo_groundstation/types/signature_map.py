@@ -11,12 +11,3 @@ def serialize_json(input_to_serialize: SignatureMap) -> dict:
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
-
-
-def deserialize_json(data: dict) -> SignatureMap:
-    out: SignatureMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out

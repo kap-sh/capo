@@ -46,57 +46,6 @@ class DeliverySource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliverySource) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "resource_arns" in value:
-        import capo_cloudwatch_logs.types.resource_arns
-
-        out["resourceArns"] = (
-            capo_cloudwatch_logs.types.resource_arns.serialize_aws_json_1_1(
-                value["resource_arns"]
-            )
-        )
-    if "service" in value:
-        out["service"] = value["service"]
-    if "log_type" in value:
-        out["logType"] = value["log_type"]
-    if "tags" in value:
-        import capo_cloudwatch_logs.types.tags
-
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "delivery_source_configuration" in value:
-        import capo_cloudwatch_logs.types.delivery_source_configuration
-
-        out["deliverySourceConfiguration"] = (
-            capo_cloudwatch_logs.types.delivery_source_configuration.serialize_aws_json_1_1(
-                value["delivery_source_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_cloudwatch_logs.types.delivery_source_status
-
-        out["status"] = (
-            capo_cloudwatch_logs.types.delivery_source_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        import capo_cloudwatch_logs.types.delivery_source_status_reason
-
-        out["statusReason"] = (
-            capo_cloudwatch_logs.types.delivery_source_status_reason.serialize_aws_json_1_1(
-                value["status_reason"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeliverySource:
     out: DeliverySource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

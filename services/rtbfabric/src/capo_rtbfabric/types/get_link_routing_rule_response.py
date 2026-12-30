@@ -43,43 +43,6 @@ class GetLinkRoutingRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLinkRoutingRuleResponse) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["linkId"] = value["link_id"]
-    out["ruleId"] = value["rule_id"]
-    out["priority"] = value["priority"]
-    import capo_rtbfabric.types.rule_condition
-
-    out["conditions"] = capo_rtbfabric.types.rule_condition.serialize_json(
-        value["conditions"]
-    )
-    import capo_rtbfabric.types.rule_status
-
-    out["status"] = capo_rtbfabric.types.rule_status.serialize_json(value["status"])
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["createdAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["updatedAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "tags" in value:
-        import capo_rtbfabric.types.tags_map
-
-        out["tags"] = capo_rtbfabric.types.tags_map.serialize_json(value["tags"])
-    if "error_details" in value:
-        import capo_rtbfabric.types.error_details
-
-        out["errorDetails"] = capo_rtbfabric.types.error_details.serialize_json(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
     out: GetLinkRoutingRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideoarchivedmedia#HLSDiscontinuityMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 HLSDiscontinuityMode: TypeAlias = Literal[
     "ALWAYS",
@@ -12,7 +12,3 @@ HLSDiscontinuityMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: HLSDiscontinuityMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> HLSDiscontinuityMode:
-    return cast(HLSDiscontinuityMode, data)

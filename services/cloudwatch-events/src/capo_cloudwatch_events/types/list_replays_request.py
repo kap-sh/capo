@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: ListReplaysRequest) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListReplaysRequest:
-    out: ListReplaysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NamePrefix") is not None:
-        out["name_prefix"] = data["NamePrefix"]
-    if data.get("State") is not None:
-        import capo_cloudwatch_events.types.replay_state
-
-        out["state"] = (
-            capo_cloudwatch_events.types.replay_state.deserialize_aws_json_1_1(
-                data["State"]
-            )
-        )
-    if data.get("EventSourceArn") is not None:
-        out["event_source_arn"] = data["EventSourceArn"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

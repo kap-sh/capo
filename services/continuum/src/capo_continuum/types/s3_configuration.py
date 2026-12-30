@@ -30,23 +30,6 @@ def serialize_json(value: S3Configuration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3Configuration:
-    out: S3Configuration = {}  # type: ignore[typeddict-item]
-    if data.get("bucket") is not None:
-        out["bucket"] = data["bucket"]
-    else:
-        out["bucket"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("externalId") is not None:
-        out["external_id"] = data["externalId"]
-    else:
-        out["external_id"] = ""
-    return out
-
-
 def redact_sensitive(value: S3Configuration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_id" in value:

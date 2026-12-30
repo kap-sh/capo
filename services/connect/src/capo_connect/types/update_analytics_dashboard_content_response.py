@@ -8,11 +8,6 @@ class UpdateAnalyticsDashboardContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalyticsDashboardContentResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAnalyticsDashboardContentResponse:
     out: UpdateAnalyticsDashboardContentResponse = {}  # type: ignore[typeddict-item]
     return out

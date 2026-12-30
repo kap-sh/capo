@@ -64,59 +64,6 @@ class CreateSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSchemaResponse) -> dict:
-    out: dict = {}
-    if "registry_name" in value:
-        out["RegistryName"] = value["registry_name"]
-    if "registry_arn" in value:
-        out["RegistryArn"] = value["registry_arn"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "schema_arn" in value:
-        out["SchemaArn"] = value["schema_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "data_format" in value:
-        import capo_glue.types.data_format
-
-        out["DataFormat"] = capo_glue.types.data_format.serialize_aws_json_1_1(
-            value["data_format"]
-        )
-    if "compatibility" in value:
-        import capo_glue.types.compatibility
-
-        out["Compatibility"] = capo_glue.types.compatibility.serialize_aws_json_1_1(
-            value["compatibility"]
-        )
-    if "schema_checkpoint" in value:
-        out["SchemaCheckpoint"] = value["schema_checkpoint"]
-    if "latest_schema_version" in value:
-        out["LatestSchemaVersion"] = value["latest_schema_version"]
-    if "next_schema_version" in value:
-        out["NextSchemaVersion"] = value["next_schema_version"]
-    if "schema_status" in value:
-        import capo_glue.types.schema_status
-
-        out["SchemaStatus"] = capo_glue.types.schema_status.serialize_aws_json_1_1(
-            value["schema_status"]
-        )
-    if "tags" in value:
-        import capo_glue.types.tags_map
-
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
-    if "schema_version_id" in value:
-        out["SchemaVersionId"] = value["schema_version_id"]
-    if "schema_version_status" in value:
-        import capo_glue.types.schema_version_status
-
-        out["SchemaVersionStatus"] = (
-            capo_glue.types.schema_version_status.serialize_aws_json_1_1(
-                value["schema_version_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSchemaResponse:
     out: CreateSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegistryName") is not None:

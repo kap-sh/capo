@@ -17,18 +17,6 @@ class ListSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsResponse) -> dict:
-    out: dict = {}
-    import capo_nova_act.types.session_summaries
-
-    out["sessionSummaries"] = capo_nova_act.types.session_summaries.serialize_json(
-        value["session_summaries"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSessionsResponse:
     out: ListSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionSummaries") is not None:

@@ -18,18 +18,6 @@ class ListSAMLProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListSAMLProvidersResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "saml_provider_list" in value:
-        import capo_iam.types.saml_provider_list_type
-
-        capo_iam.types.saml_provider_list_type.serialize_query(
-            value["saml_provider_list"], pairs, f"{key_prefix}SAMLProviderList"
-        )
-
-
 def deserialize_query(el: Element) -> ListSAMLProvidersResponse:
     out: ListSAMLProvidersResponse = {}  # type: ignore[typeddict-item]
     child_saml_provider_list = el.find("SAMLProviderList")

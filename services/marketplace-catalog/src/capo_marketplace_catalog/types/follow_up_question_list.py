@@ -11,17 +11,6 @@ FollowUpQuestionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FollowUpQuestionList) -> list:
-    import capo_marketplace_catalog.types.follow_up_question
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_catalog.types.follow_up_question.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> FollowUpQuestionList:
     import capo_marketplace_catalog.types.follow_up_question
 

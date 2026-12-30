@@ -17,19 +17,6 @@ class RealTimeContactAnalysisExtractedInformationValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisExtractedInformationValue) -> dict:
-    out: dict = {}
-    out["Content"] = value["content"]
-    import capo_connect.types.real_time_contact_analysis_transcript_items_with_character_offsets
-
-    out["PointsOfInterest"] = (
-        capo_connect.types.real_time_contact_analysis_transcript_items_with_character_offsets.serialize_json(
-            value["points_of_interest"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisExtractedInformationValue:
     out: RealTimeContactAnalysisExtractedInformationValue = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

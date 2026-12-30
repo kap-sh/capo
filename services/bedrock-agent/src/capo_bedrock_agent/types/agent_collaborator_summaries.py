@@ -11,17 +11,6 @@ AgentCollaboratorSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCollaboratorSummaries) -> list:
-    import capo_bedrock_agent.types.agent_collaborator_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent.types.agent_collaborator_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AgentCollaboratorSummaries:
     import capo_bedrock_agent.types.agent_collaborator_summary
 

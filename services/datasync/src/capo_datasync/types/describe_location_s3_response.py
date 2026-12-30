@@ -28,41 +28,6 @@ class DescribeLocationS3Response(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLocationS3Response) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "s3_storage_class" in value:
-        import capo_datasync.types.s3_storage_class
-
-        out["S3StorageClass"] = (
-            capo_datasync.types.s3_storage_class.serialize_aws_json_1_1(
-                value["s3_storage_class"]
-            )
-        )
-    if "s3_config" in value:
-        import capo_datasync.types.s3_config
-
-        out["S3Config"] = capo_datasync.types.s3_config.serialize_aws_json_1_1(
-            value["s3_config"]
-        )
-    if "agent_arns" in value:
-        import capo_datasync.types.agent_arn_list
-
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_aws_json_1_1(
-            value["agent_arns"]
-        )
-    if "creation_time" in value:
-        import capo_datasync.types.time
-
-        out["CreationTime"] = capo_datasync.types.time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeLocationS3Response:
     out: DescribeLocationS3Response = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
@@ -99,39 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationS3Response:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeLocationS3Response) -> dict:
-    out: dict = {}
-    if "location_arn" in value:
-        out["LocationArn"] = value["location_arn"]
-    if "location_uri" in value:
-        out["LocationUri"] = value["location_uri"]
-    if "s3_storage_class" in value:
-        import capo_datasync.types.s3_storage_class
-
-        out["S3StorageClass"] = capo_datasync.types.s3_storage_class.serialize_cbor(
-            value["s3_storage_class"]
-        )
-    if "s3_config" in value:
-        import capo_datasync.types.s3_config
-
-        out["S3Config"] = capo_datasync.types.s3_config.serialize_cbor(
-            value["s3_config"]
-        )
-    if "agent_arns" in value:
-        import capo_datasync.types.agent_arn_list
-
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_cbor(
-            value["agent_arns"]
-        )
-    if "creation_time" in value:
-        import capo_datasync.types.time
-
-        out["CreationTime"] = capo_datasync.types.time.serialize_cbor(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeLocationS3Response:
     out: DescribeLocationS3Response = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:

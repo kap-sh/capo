@@ -55,35 +55,6 @@ def serialize_json(value: UpdatedAgentSkillsMdDescriptorFields) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedAgentSkillsMdDescriptorFields:
-    out: UpdatedAgentSkillsMdDescriptorFields = {}  # type: ignore[typeddict-item]
-    if data.get("data") is not None:
-        import capo_agent_registry_control.types.updated_descriptor_data
-
-        out["data"] = (
-            capo_agent_registry_control.types.updated_descriptor_data.deserialize_json(
-                data["data"]
-            )
-        )
-    if data.get("dataSchemaVersion") is not None:
-        import capo_agent_registry_control.types.updated_data_schema_version
-
-        out["data_schema_version"] = (
-            capo_agent_registry_control.types.updated_data_schema_version.deserialize_json(
-                data["dataSchemaVersion"]
-            )
-        )
-    if data.get("source") is not None:
-        import capo_agent_registry_control.types.updated_descriptor_source
-
-        out["source"] = (
-            capo_agent_registry_control.types.updated_descriptor_source.deserialize_json(
-                data["source"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedAgentSkillsMdDescriptorFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:

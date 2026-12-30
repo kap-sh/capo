@@ -20,27 +20,6 @@ class ClusterInstanceRequirementDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterInstanceRequirementDetails) -> dict:
-    out: dict = {}
-    if "current_instance_types" in value:
-        import capo_sagemaker.types.cluster_instance_types
-
-        out["CurrentInstanceTypes"] = (
-            capo_sagemaker.types.cluster_instance_types.serialize_aws_json_1_1(
-                value["current_instance_types"]
-            )
-        )
-    if "desired_instance_types" in value:
-        import capo_sagemaker.types.cluster_instance_types
-
-        out["DesiredInstanceTypes"] = (
-            capo_sagemaker.types.cluster_instance_types.serialize_aws_json_1_1(
-                value["desired_instance_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceRequirementDetails:
     out: ClusterInstanceRequirementDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrentInstanceTypes") is not None:

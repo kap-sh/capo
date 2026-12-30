@@ -51,45 +51,6 @@ class IntermediateTableSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["membershipArn"] = value["membership_arn"]
-    out["membershipId"] = value["membership_id"]
-    out["collaborationArn"] = value["collaboration_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    import capo_cleanrooms.types.intermediate_table_status
-
-    out["status"] = capo_cleanrooms.types.intermediate_table_status.serialize_json(
-        value["status"]
-    )
-    if "retention_in_days" in value:
-        out["retentionInDays"] = value["retention_in_days"]
-    if "analysis_rule_types" in value:
-        import capo_cleanrooms.types.intermediate_table_analysis_rule_type_list
-
-        out["analysisRuleTypes"] = (
-            capo_cleanrooms.types.intermediate_table_analysis_rule_type_list.serialize_json(
-                value["analysis_rule_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntermediateTableSummary:
     out: IntermediateTableSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

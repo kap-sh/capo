@@ -38,45 +38,6 @@ class ServiceFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceFunction) -> dict:
-    out: dict = {}
-    out["serviceArn"] = value["service_arn"]
-    out["serviceFunctionId"] = value["service_function_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_resiliencehubv2.types.service_function_criticality
-
-    out["criticality"] = (
-        capo_resiliencehubv2.types.service_function_criticality.serialize_json(
-            value["criticality"]
-        )
-    )
-    if "resource_count" in value:
-        out["resourceCount"] = value["resource_count"]
-    if "source" in value:
-        import capo_resiliencehubv2.types.service_function_source
-
-        out["source"] = (
-            capo_resiliencehubv2.types.service_function_source.serialize_json(
-                value["source"]
-            )
-        )
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceFunction:
     out: ServiceFunction = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:

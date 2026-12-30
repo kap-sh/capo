@@ -32,38 +32,6 @@ class StateExitedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StateExitedEventDetails) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "output" in value:
-        out["output"] = value["output"]
-    if "output_details" in value:
-        import capo_sfn.types.history_event_execution_data_details
-
-        out["outputDetails"] = (
-            capo_sfn.types.history_event_execution_data_details.serialize_aws_json_1_0(
-                value["output_details"]
-            )
-        )
-    if "assigned_variables" in value:
-        import capo_sfn.types.assigned_variables
-
-        out["assignedVariables"] = (
-            capo_sfn.types.assigned_variables.serialize_aws_json_1_0(
-                value["assigned_variables"]
-            )
-        )
-    if "assigned_variables_details" in value:
-        import capo_sfn.types.assigned_variables_details
-
-        out["assignedVariablesDetails"] = (
-            capo_sfn.types.assigned_variables_details.serialize_aws_json_1_0(
-                value["assigned_variables_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StateExitedEventDetails:
     out: StateExitedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

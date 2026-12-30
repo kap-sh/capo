@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.job_number_of_tasks_failed
@@ -31,24 +31,6 @@ class JobProgressSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobProgressSummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "total_number_of_tasks" in value:
-        SubElement(el, "TotalNumberOfTasks").text = str(value["total_number_of_tasks"])
-    if "number_of_tasks_succeeded" in value:
-        SubElement(el, "NumberOfTasksSucceeded").text = str(
-            value["number_of_tasks_succeeded"]
-        )
-    if "number_of_tasks_failed" in value:
-        SubElement(el, "NumberOfTasksFailed").text = str(
-            value["number_of_tasks_failed"]
-        )
-    if "timers" in value:
-        import capo_s3_control.types.job_timers
-
-        capo_s3_control.types.job_timers.serialize_xml(value["timers"], el, "Timers")
-
-
 def deserialize_xml(el: Element) -> JobProgressSummary:
     out: JobProgressSummary = {}  # type: ignore[typeddict-item]
     child_total_number_of_tasks = el.find("TotalNumberOfTasks")

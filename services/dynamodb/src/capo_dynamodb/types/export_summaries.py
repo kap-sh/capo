@@ -9,15 +9,6 @@ ExportSummaries: TypeAlias = list["capo_dynamodb.types.export_summary.ExportSumm
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportSummaries) -> list:
-    import capo_dynamodb.types.export_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_dynamodb.types.export_summary.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ExportSummaries:
     import capo_dynamodb.types.export_summary
 

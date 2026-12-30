@@ -21,28 +21,6 @@ class CloudTrailProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudTrailProperties) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.trail_properties_list
-
-    out["trailProperties"] = (
-        capo_accessanalyzer.types.trail_properties_list.serialize_json(
-            value["trail_properties"]
-        )
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["startTime"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["start_time"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["endTime"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["end_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CloudTrailProperties:
     out: CloudTrailProperties = {}  # type: ignore[typeddict-item]
     if data.get("trailProperties") is not None:

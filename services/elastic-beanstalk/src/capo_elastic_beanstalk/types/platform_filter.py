@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.platform_filter_operator
     import capo_elastic_beanstalk.types.platform_filter_type
@@ -42,23 +40,3 @@ def serialize_query(
         capo_elastic_beanstalk.types.platform_filter_value_list.serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
-
-
-def deserialize_query(el: Element) -> PlatformFilter:
-    out: PlatformFilter = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        out["type"] = str(child_type.text or "")
-    child_operator = el.find("Operator")
-    if child_operator is not None:
-        out["operator"] = str(child_operator.text or "")
-    child_values = el.find("Values")
-    if child_values is not None:
-        import capo_elastic_beanstalk.types.platform_filter_value_list
-
-        out["values"] = (
-            capo_elastic_beanstalk.types.platform_filter_value_list.deserialize_query(
-                child_values
-            )
-        )
-    return out

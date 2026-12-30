@@ -24,12 +24,3 @@ def serialize_json(value: Group) -> dict:
     if "value" in value:
         out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> Group:
-    out: Group = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    return out

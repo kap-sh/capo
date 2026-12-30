@@ -29,14 +29,3 @@ def serialize_aws_json_1_0(value: ListExadbVmClustersInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListExadbVmClustersInput:
-    out: ListExadbVmClustersInput = {}  # type: ignore[typeddict-item]
-    if data.get("exascaleDbStorageVaultId") is not None:
-        out["exascale_db_storage_vault_id"] = data["exascaleDbStorageVaultId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

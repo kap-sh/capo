@@ -57,54 +57,6 @@ class BillingGroupListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillingGroupListElement) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "primary_account_id" in value:
-        out["PrimaryAccountId"] = value["primary_account_id"]
-    if "computation_preference" in value:
-        import capo_billingconductor.types.computation_preference
-
-        out["ComputationPreference"] = (
-            capo_billingconductor.types.computation_preference.serialize_json(
-                value["computation_preference"]
-            )
-        )
-    out["Size"] = value.get("size", 0)
-    out["CreationTime"] = value.get("creation_time", 0)
-    out["LastModifiedTime"] = value.get("last_modified_time", 0)
-    if "status" in value:
-        import capo_billingconductor.types.billing_group_status
-
-        out["Status"] = capo_billingconductor.types.billing_group_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "account_grouping" in value:
-        import capo_billingconductor.types.list_billing_group_account_grouping
-
-        out["AccountGrouping"] = (
-            capo_billingconductor.types.list_billing_group_account_grouping.serialize_json(
-                value["account_grouping"]
-            )
-        )
-    if "billing_group_type" in value:
-        import capo_billingconductor.types.billing_group_type
-
-        out["BillingGroupType"] = (
-            capo_billingconductor.types.billing_group_type.serialize_json(
-                value["billing_group_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BillingGroupListElement:
     out: BillingGroupListElement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

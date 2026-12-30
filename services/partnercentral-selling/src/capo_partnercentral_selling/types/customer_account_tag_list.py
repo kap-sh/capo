@@ -16,14 +16,3 @@ def serialize_aws_json_1_0(value: CustomerAccountTagList) -> list:
     for item in value:
         out.append(capo_partnercentral_selling.types.tag.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> CustomerAccountTagList:
-    import capo_partnercentral_selling.types.tag
-
-    out: CustomerAccountTagList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_partnercentral_selling.types.tag.deserialize_aws_json_1_0(item))
-    return out

@@ -26,20 +26,3 @@ def serialize_json(value: AssetPermission) -> dict:
         value["permissions"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AssetPermission:
-    out: AssetPermission = {}  # type: ignore[typeddict-item]
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    else:
-        out["asset_id"] = ""
-    if data.get("permissions") is not None:
-        import capo_datazone.types.permissions
-
-        out["permissions"] = capo_datazone.types.permissions.deserialize_json(
-            data["permissions"]
-        )
-    else:
-        out["permissions"] = {"$unknown": {"name": ""}}
-    return out

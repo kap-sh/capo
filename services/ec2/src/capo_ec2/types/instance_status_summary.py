@@ -21,24 +21,6 @@ class InstanceStatusSummary(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceStatusSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "details" in value:
-        import capo_ec2.types.instance_status_details_list
-
-        capo_ec2.types.instance_status_details_list.serialize_ec2_query(
-            value["details"], pairs, f"{key_prefix}Details"
-        )
-    if "status" in value:
-        import capo_ec2.types.summary_status
-
-        capo_ec2.types.summary_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceStatusSummary:
     out: InstanceStatusSummary = {}  # type: ignore[typeddict-item]
     child_details = el.find("details")

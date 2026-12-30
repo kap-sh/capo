@@ -16,13 +16,6 @@ class CreateInferenceExperimentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInferenceExperimentResponse) -> dict:
-    out: dict = {}
-    if "inference_experiment_arn" in value:
-        out["InferenceExperimentArn"] = value["inference_experiment_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateInferenceExperimentResponse:
     out: CreateInferenceExperimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("InferenceExperimentArn") is not None:

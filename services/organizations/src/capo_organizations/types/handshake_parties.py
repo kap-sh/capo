@@ -11,17 +11,6 @@ HandshakeParties: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HandshakeParties) -> list:
-    import capo_organizations.types.handshake_party
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_organizations.types.handshake_party.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> HandshakeParties:
     import capo_organizations.types.handshake_party
 

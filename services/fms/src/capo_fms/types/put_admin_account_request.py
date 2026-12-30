@@ -29,21 +29,6 @@ def serialize_aws_json_1_1(value: PutAdminAccountRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PutAdminAccountRequest:
-    out: PutAdminAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AdminAccount") is not None:
-        out["admin_account"] = data["AdminAccount"]
-    else:
-        out["admin_account"] = ""
-    if data.get("AdminScope") is not None:
-        import capo_fms.types.admin_scope
-
-        out["admin_scope"] = capo_fms.types.admin_scope.deserialize_aws_json_1_1(
-            data["AdminScope"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutAdminAccountRequest) -> dict:
     out: dict = {}
@@ -53,20 +38,5 @@ def serialize_cbor(value: PutAdminAccountRequest) -> dict:
 
         out["AdminScope"] = capo_fms.types.admin_scope.serialize_cbor(
             value["admin_scope"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutAdminAccountRequest:
-    out: PutAdminAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AdminAccount") is not None:
-        out["admin_account"] = data["AdminAccount"]
-    else:
-        out["admin_account"] = ""
-    if data.get("AdminScope") is not None:
-        import capo_fms.types.admin_scope
-
-        out["admin_scope"] = capo_fms.types.admin_scope.deserialize_cbor(
-            data["AdminScope"]
         )
     return out

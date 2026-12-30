@@ -19,15 +19,6 @@ class UnauthorizedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnauthorizedException_) -> dict:
-    out: dict = {}
-    if "invalid_parameter" in value:
-        out["invalidParameter"] = value["invalid_parameter"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnauthorizedException_:
     out: UnauthorizedException_ = {}  # type: ignore[typeddict-item]
     if data.get("invalidParameter") is not None:

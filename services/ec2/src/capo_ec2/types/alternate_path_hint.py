@@ -18,16 +18,6 @@ class AlternatePathHint(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AlternatePathHint, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "component_id" in value:
-        pairs.append((f"{key_prefix}ComponentId", str(value["component_id"])))
-    if "component_arn" in value:
-        pairs.append((f"{key_prefix}ComponentArn", str(value["component_arn"])))
-
-
 def deserialize_ec2_query(el: Element) -> AlternatePathHint:
     out: AlternatePathHint = {}  # type: ignore[typeddict-item]
     child_component_id = el.find("componentId")

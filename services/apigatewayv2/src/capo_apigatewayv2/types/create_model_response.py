@@ -34,21 +34,6 @@ class CreateModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateModelResponse) -> dict:
-    out: dict = {}
-    if "content_type" in value:
-        out["contentType"] = value["content_type"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "model_id" in value:
-        out["modelId"] = value["model_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "schema" in value:
-        out["schema"] = value["schema"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateModelResponse:
     out: CreateModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:

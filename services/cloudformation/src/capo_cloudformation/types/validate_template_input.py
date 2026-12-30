@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.template_body
     import capo_cloudformation.types.template_url
@@ -27,14 +25,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}TemplateBody", str(value["template_body"])))
     if "template_url" in value:
         pairs.append((f"{key_prefix}TemplateURL", str(value["template_url"])))
-
-
-def deserialize_query(el: Element) -> ValidateTemplateInput:
-    out: ValidateTemplateInput = {}  # type: ignore[typeddict-item]
-    child_template_body = el.find("TemplateBody")
-    if child_template_body is not None:
-        out["template_body"] = str(child_template_body.text or "")
-    child_template_url = el.find("TemplateURL")
-    if child_template_url is not None:
-        out["template_url"] = str(child_template_url.text or "")
-    return out

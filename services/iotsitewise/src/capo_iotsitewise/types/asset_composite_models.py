@@ -11,15 +11,6 @@ AssetCompositeModels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetCompositeModels) -> list:
-    import capo_iotsitewise.types.asset_composite_model
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotsitewise.types.asset_composite_model.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AssetCompositeModels:
     import capo_iotsitewise.types.asset_composite_model
 

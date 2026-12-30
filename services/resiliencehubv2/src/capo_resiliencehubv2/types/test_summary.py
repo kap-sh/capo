@@ -33,23 +33,6 @@ class TestSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSummary) -> dict:
-    out: dict = {}
-    out["testId"] = value["test_id"]
-    out["testTemplateArn"] = value["test_template_arn"]
-    if "test_template_version" in value:
-        out["testTemplateVersion"] = value["test_template_version"]
-    out["serviceArn"] = value["service_arn"]
-    out["totalTestRuns"] = value["total_test_runs"]
-    out["successfulTestRuns"] = value["successful_test_runs"]
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["creationTime"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TestSummary:
     out: TestSummary = {}  # type: ignore[typeddict-item]
     if data.get("testId") is not None:

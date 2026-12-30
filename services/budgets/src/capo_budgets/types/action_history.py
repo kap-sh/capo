@@ -26,33 +26,6 @@ class ActionHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionHistory) -> dict:
-    out: dict = {}
-    import capo_budgets.types.generic_timestamp
-
-    out["Timestamp"] = capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
-        value["timestamp"]
-    )
-    import capo_budgets.types.action_status
-
-    out["Status"] = capo_budgets.types.action_status.serialize_aws_json_1_1(
-        value["status"]
-    )
-    import capo_budgets.types.event_type
-
-    out["EventType"] = capo_budgets.types.event_type.serialize_aws_json_1_1(
-        value["event_type"]
-    )
-    import capo_budgets.types.action_history_details
-
-    out["ActionHistoryDetails"] = (
-        capo_budgets.types.action_history_details.serialize_aws_json_1_1(
-            value["action_history_details"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionHistory:
     out: ActionHistory = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

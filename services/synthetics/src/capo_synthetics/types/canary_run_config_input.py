@@ -53,24 +53,3 @@ def serialize_json(value: CanaryRunConfigInput) -> dict:
     if "ephemeral_storage" in value:
         out["EphemeralStorage"] = value["ephemeral_storage"]
     return out
-
-
-def deserialize_json(data: dict) -> CanaryRunConfigInput:
-    out: CanaryRunConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("TimeoutInSeconds") is not None:
-        out["timeout_in_seconds"] = data["TimeoutInSeconds"]
-    if data.get("MemoryInMB") is not None:
-        out["memory_in_mb"] = data["MemoryInMB"]
-    if data.get("ActiveTracing") is not None:
-        out["active_tracing"] = data["ActiveTracing"]
-    if data.get("EnvironmentVariables") is not None:
-        import capo_synthetics.types.environment_variables_map
-
-        out["environment_variables"] = (
-            capo_synthetics.types.environment_variables_map.deserialize_json(
-                data["EnvironmentVariables"]
-            )
-        )
-    if data.get("EphemeralStorage") is not None:
-        out["ephemeral_storage"] = data["EphemeralStorage"]
-    return out

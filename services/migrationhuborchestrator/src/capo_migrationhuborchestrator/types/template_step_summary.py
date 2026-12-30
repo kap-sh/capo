@@ -37,39 +37,6 @@ class TemplateStepSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateStepSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "step_group_id" in value:
-        out["stepGroupId"] = value["step_group_id"]
-    if "template_id" in value:
-        out["templateId"] = value["template_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "step_action_type" in value:
-        out["stepActionType"] = value["step_action_type"]
-    if "target_type" in value:
-        out["targetType"] = value["target_type"]
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "previous" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
-                value["previous"]
-            )
-        )
-    if "next" in value:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["next"] = capo_migrationhuborchestrator.types.string_list.serialize_json(
-            value["next"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateStepSummary:
     out: TemplateStepSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -23,24 +23,6 @@ class MaintenanceTrack(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MaintenanceTrack, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "maintenance_track_name" in value:
-        pairs.append(
-            (f"{key_prefix}MaintenanceTrackName", str(value["maintenance_track_name"]))
-        )
-    if "database_version" in value:
-        pairs.append((f"{key_prefix}DatabaseVersion", str(value["database_version"])))
-    if "update_targets" in value:
-        import capo_redshift.types.eligible_tracks_to_update_list
-
-        capo_redshift.types.eligible_tracks_to_update_list.serialize_query(
-            value["update_targets"], pairs, f"{key_prefix}UpdateTargets"
-        )
-
-
 def deserialize_query(el: Element) -> MaintenanceTrack:
     out: MaintenanceTrack = {}  # type: ignore[typeddict-item]
     child_maintenance_track_name = el.find("MaintenanceTrackName")

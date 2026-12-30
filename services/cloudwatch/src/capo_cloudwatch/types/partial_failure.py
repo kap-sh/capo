@@ -29,19 +29,6 @@ class PartialFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartialFailure) -> dict:
-    out: dict = {}
-    if "failure_resource" in value:
-        out["FailureResource"] = value["failure_resource"]
-    if "exception_type" in value:
-        out["ExceptionType"] = value["exception_type"]
-    if "failure_code" in value:
-        out["FailureCode"] = value["failure_code"]
-    if "failure_description" in value:
-        out["FailureDescription"] = value["failure_description"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PartialFailure:
     out: PartialFailure = {}  # type: ignore[typeddict-item]
     if data.get("FailureResource") is not None:
@@ -56,22 +43,6 @@ def deserialize_aws_json_1_0(data: dict) -> PartialFailure:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PartialFailure, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "failure_resource" in value:
-        pairs.append((f"{key_prefix}FailureResource", str(value["failure_resource"])))
-    if "exception_type" in value:
-        pairs.append((f"{key_prefix}ExceptionType", str(value["exception_type"])))
-    if "failure_code" in value:
-        pairs.append((f"{key_prefix}FailureCode", str(value["failure_code"])))
-    if "failure_description" in value:
-        pairs.append(
-            (f"{key_prefix}FailureDescription", str(value["failure_description"]))
-        )
-
-
 def deserialize_query(el: Element) -> PartialFailure:
     out: PartialFailure = {}  # type: ignore[typeddict-item]
     child_failure_resource = el.find("FailureResource")
@@ -90,19 +61,6 @@ def deserialize_query(el: Element) -> PartialFailure:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PartialFailure) -> dict:
-    out: dict = {}
-    if "failure_resource" in value:
-        out["FailureResource"] = value["failure_resource"]
-    if "exception_type" in value:
-        out["ExceptionType"] = value["exception_type"]
-    if "failure_code" in value:
-        out["FailureCode"] = value["failure_code"]
-    if "failure_description" in value:
-        out["FailureDescription"] = value["failure_description"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PartialFailure:
     out: PartialFailure = {}  # type: ignore[typeddict-item]
     if data.get("FailureResource") is not None:

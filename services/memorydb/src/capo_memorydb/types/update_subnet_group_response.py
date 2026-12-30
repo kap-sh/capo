@@ -14,17 +14,6 @@ class UpdateSubnetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSubnetGroupResponse) -> dict:
-    out: dict = {}
-    if "subnet_group" in value:
-        import capo_memorydb.types.subnet_group
-
-        out["SubnetGroup"] = capo_memorydb.types.subnet_group.serialize_aws_json_1_1(
-            value["subnet_group"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateSubnetGroupResponse:
     out: UpdateSubnetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubnetGroup") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateSubnetGroupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSubnetGroupResponse) -> dict:
-    out: dict = {}
-    if "subnet_group" in value:
-        import capo_memorydb.types.subnet_group
-
-        out["SubnetGroup"] = capo_memorydb.types.subnet_group.serialize_cbor(
-            value["subnet_group"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateSubnetGroupResponse:
     out: UpdateSubnetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubnetGroup") is not None:

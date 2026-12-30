@@ -37,15 +37,6 @@ class GetLineageEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLineageEventOutput) -> dict:
-    out: dict = {}
-    if "event" in value:
-        import capo_datazone.types.lineage_event
-
-        out["event"] = capo_datazone.types.lineage_event.serialize_json(value["event"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetLineageEventOutput:
     out: GetLineageEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:

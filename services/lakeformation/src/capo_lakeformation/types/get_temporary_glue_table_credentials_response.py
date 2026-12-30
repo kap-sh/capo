@@ -36,31 +36,6 @@ class GetTemporaryGlueTableCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemporaryGlueTableCredentialsResponse) -> dict:
-    out: dict = {}
-    if "access_key_id" in value:
-        out["AccessKeyId"] = value["access_key_id"]
-    if "secret_access_key" in value:
-        out["SecretAccessKey"] = value["secret_access_key"]
-    if "session_token" in value:
-        out["SessionToken"] = value["session_token"]
-    if "expiration" in value:
-        import capo_lakeformation.types.expiration_timestamp
-
-        out["Expiration"] = (
-            capo_lakeformation.types.expiration_timestamp.serialize_json(
-                value["expiration"]
-            )
-        )
-    if "vended_s3_path" in value:
-        import capo_lakeformation.types.path_string_list
-
-        out["VendedS3Path"] = capo_lakeformation.types.path_string_list.serialize_json(
-            value["vended_s3_path"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTemporaryGlueTableCredentialsResponse:
     out: GetTemporaryGlueTableCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessKeyId") is not None:

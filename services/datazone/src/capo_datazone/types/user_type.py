@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#UserType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UserType: TypeAlias = Literal[
     "IAM_USER",
@@ -13,7 +13,3 @@ UserType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UserType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UserType:
-    return cast(UserType, data)

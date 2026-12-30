@@ -19,9 +19,5 @@ RouteSpanRoadAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSpanRoadAttribute) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteSpanRoadAttribute:
     return cast(RouteSpanRoadAttribute, data)

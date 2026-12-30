@@ -38,20 +38,3 @@ def serialize_json(value: DescribeJobsRequestFilters) -> dict:
     if "to_date" in value:
         out["toDate"] = value["to_date"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeJobsRequestFilters:
-    out: DescribeJobsRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("jobIDs") is not None:
-        import capo_drs.types.describe_jobs_request_filters_job_i_ds
-
-        out["job_i_ds"] = (
-            capo_drs.types.describe_jobs_request_filters_job_i_ds.deserialize_json(
-                data["jobIDs"]
-            )
-        )
-    if data.get("fromDate") is not None:
-        out["from_date"] = data["fromDate"]
-    if data.get("toDate") is not None:
-        out["to_date"] = data["toDate"]
-    return out

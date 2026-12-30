@@ -29,20 +29,3 @@ def serialize_aws_json_1_1(value: ListTagsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsRequest:
-    out: ListTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceIdList") is not None:
-        import capo_cloudtrail.types.resource_id_list
-
-        out["resource_id_list"] = (
-            capo_cloudtrail.types.resource_id_list.deserialize_aws_json_1_1(
-                data["ResourceIdList"]
-            )
-        )
-    else:
-        out["resource_id_list"] = []
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

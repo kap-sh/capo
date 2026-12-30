@@ -41,29 +41,6 @@ def serialize_json(value: UpdateNetworkMigrationMapperSegmentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateNetworkMigrationMapperSegmentRequest:
-    out: UpdateNetworkMigrationMapperSegmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkMigrationDefinitionID") is not None:
-        out["network_migration_definition_id"] = data["networkMigrationDefinitionID"]
-    else:
-        out["network_migration_definition_id"] = ""
-    if data.get("networkMigrationExecutionID") is not None:
-        out["network_migration_execution_id"] = data["networkMigrationExecutionID"]
-    else:
-        out["network_migration_execution_id"] = ""
-    if data.get("segmentID") is not None:
-        out["segment_id"] = data["segmentID"]
-    else:
-        out["segment_id"] = ""
-    if data.get("scopeTags") is not None:
-        import capo_mgn.types.scope_tags_map
-
-        out["scope_tags"] = capo_mgn.types.scope_tags_map.deserialize_json(
-            data["scopeTags"]
-        )
-    return out
-
-
 def redact_sensitive(
     value: UpdateNetworkMigrationMapperSegmentRequest,
 ) -> dict[str, Any]:

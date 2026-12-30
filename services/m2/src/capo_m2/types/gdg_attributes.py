@@ -22,14 +22,3 @@ def serialize_json(value: GdgAttributes) -> dict:
     if "roll_disposition" in value:
         out["rollDisposition"] = value["roll_disposition"]
     return out
-
-
-def deserialize_json(data: dict) -> GdgAttributes:
-    out: GdgAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    else:
-        out["limit"] = 0
-    if data.get("rollDisposition") is not None:
-        out["roll_disposition"] = data["rollDisposition"]
-    return out

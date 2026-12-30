@@ -38,22 +38,3 @@ def serialize_json(value: ResolveComponentCandidatesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ResolveComponentCandidatesRequest:
-    out: ResolveComponentCandidatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("platform") is not None:
-        import capo_greengrassv2.types.component_platform
-
-        out["platform"] = capo_greengrassv2.types.component_platform.deserialize_json(
-            data["platform"]
-        )
-    if data.get("componentCandidates") is not None:
-        import capo_greengrassv2.types.component_candidate_list
-
-        out["component_candidates"] = (
-            capo_greengrassv2.types.component_candidate_list.deserialize_json(
-                data["componentCandidates"]
-            )
-        )
-    return out

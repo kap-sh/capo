@@ -26,35 +26,6 @@ class GetPreferencesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPreferencesResponse) -> dict:
-    out: dict = {}
-    if "savings_estimation_mode" in value:
-        import capo_cost_optimization_hub.types.savings_estimation_mode
-
-        out["savingsEstimationMode"] = (
-            capo_cost_optimization_hub.types.savings_estimation_mode.serialize_aws_json_1_0(
-                value["savings_estimation_mode"]
-            )
-        )
-    if "member_account_discount_visibility" in value:
-        import capo_cost_optimization_hub.types.member_account_discount_visibility
-
-        out["memberAccountDiscountVisibility"] = (
-            capo_cost_optimization_hub.types.member_account_discount_visibility.serialize_aws_json_1_0(
-                value["member_account_discount_visibility"]
-            )
-        )
-    if "preferred_commitment" in value:
-        import capo_cost_optimization_hub.types.preferred_commitment
-
-        out["preferredCommitment"] = (
-            capo_cost_optimization_hub.types.preferred_commitment.serialize_aws_json_1_0(
-                value["preferred_commitment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetPreferencesResponse:
     out: GetPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("savingsEstimationMode") is not None:

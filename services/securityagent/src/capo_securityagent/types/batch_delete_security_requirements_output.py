@@ -17,25 +17,6 @@ class BatchDeleteSecurityRequirementsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteSecurityRequirementsOutput) -> dict:
-    out: dict = {}
-    import capo_securityagent.types.security_requirement_name_list
-
-    out["deletedSecurityRequirementNames"] = (
-        capo_securityagent.types.security_requirement_name_list.serialize_json(
-            value["deleted_security_requirement_names"]
-        )
-    )
-    import capo_securityagent.types.batch_security_requirement_errors
-
-    out["errors"] = (
-        capo_securityagent.types.batch_security_requirement_errors.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteSecurityRequirementsOutput:
     out: BatchDeleteSecurityRequirementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deletedSecurityRequirementNames") is not None:

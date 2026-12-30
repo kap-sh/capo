@@ -19,22 +19,6 @@ class DescribeAwsNetworkPerformanceMetricSubscriptionsResult(TypedDict, closed=T
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeAwsNetworkPerformanceMetricSubscriptionsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "subscriptions" in value:
-        import capo_ec2.types.subscription_list
-
-        capo_ec2.types.subscription_list.serialize_ec2_query(
-            value["subscriptions"], pairs, f"{key_prefix}SubscriptionSet"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeAwsNetworkPerformanceMetricSubscriptionsResult:

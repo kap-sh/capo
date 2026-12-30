@@ -50,26 +50,3 @@ def serialize_json(value: ListApplicationComponentsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListApplicationComponentsRequest:
-    out: ListApplicationComponentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationComponentCriteria") is not None:
-        out["application_component_criteria"] = data["applicationComponentCriteria"]
-    if data.get("filterValue") is not None:
-        out["filter_value"] = data["filterValue"]
-    if data.get("sort") is not None:
-        out["sort"] = data["sort"]
-    if data.get("groupIdFilter") is not None:
-        import capo_migrationhubstrategy.types.group_ids
-
-        out["group_id_filter"] = (
-            capo_migrationhubstrategy.types.group_ids.deserialize_json(
-                data["groupIdFilter"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

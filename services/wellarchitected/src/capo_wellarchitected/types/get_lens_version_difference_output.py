@@ -33,29 +33,6 @@ class GetLensVersionDifferenceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLensVersionDifferenceOutput) -> dict:
-    out: dict = {}
-    if "lens_alias" in value:
-        out["LensAlias"] = value["lens_alias"]
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "base_lens_version" in value:
-        out["BaseLensVersion"] = value["base_lens_version"]
-    if "target_lens_version" in value:
-        out["TargetLensVersion"] = value["target_lens_version"]
-    if "latest_lens_version" in value:
-        out["LatestLensVersion"] = value["latest_lens_version"]
-    if "version_differences" in value:
-        import capo_wellarchitected.types.version_differences
-
-        out["VersionDifferences"] = (
-            capo_wellarchitected.types.version_differences.serialize_json(
-                value["version_differences"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLensVersionDifferenceOutput:
     out: GetLensVersionDifferenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("LensAlias") is not None:

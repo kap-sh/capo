@@ -31,37 +31,6 @@ class RecoveryPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecoveryPoint) -> dict:
-    out: dict = {}
-    if "recovery_point_id" in value:
-        out["recoveryPointId"] = value["recovery_point_id"]
-    if "recovery_point_create_time" in value:
-        import capo_redshift_serverless._protocol.serialize
-
-        out["recoveryPointCreateTime"] = (
-            capo_redshift_serverless._protocol.serialize.fmt_date_time(
-                value["recovery_point_create_time"]
-            )
-        )
-    if "total_size_in_mega_bytes" in value:
-        out["totalSizeInMegaBytes"] = (
-            "NaN"
-            if value["total_size_in_mega_bytes"] != value["total_size_in_mega_bytes"]
-            else "Infinity"
-            if value["total_size_in_mega_bytes"] == float("inf")
-            else "-Infinity"
-            if value["total_size_in_mega_bytes"] == float("-inf")
-            else value["total_size_in_mega_bytes"]
-        )
-    if "namespace_name" in value:
-        out["namespaceName"] = value["namespace_name"]
-    if "workgroup_name" in value:
-        out["workgroupName"] = value["workgroup_name"]
-    if "namespace_arn" in value:
-        out["namespaceArn"] = value["namespace_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecoveryPoint:
     out: RecoveryPoint = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPointId") is not None:

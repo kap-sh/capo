@@ -24,16 +24,3 @@ def serialize_json(value: PutContainerRecipePolicyRequest) -> dict:
     out["containerRecipeArn"] = value["container_recipe_arn"]
     out["policy"] = value["policy"]
     return out
-
-
-def deserialize_json(data: dict) -> PutContainerRecipePolicyRequest:
-    out: PutContainerRecipePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("containerRecipeArn") is not None:
-        out["container_recipe_arn"] = data["containerRecipeArn"]
-    else:
-        out["container_recipe_arn"] = ""
-    if data.get("policy") is not None:
-        out["policy"] = data["policy"]
-    else:
-        out["policy"] = ""
-    return out

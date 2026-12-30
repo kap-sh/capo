@@ -16,15 +16,6 @@ class CreateComputeEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComputeEnvironmentResponse) -> dict:
-    out: dict = {}
-    if "compute_environment_name" in value:
-        out["computeEnvironmentName"] = value["compute_environment_name"]
-    if "compute_environment_arn" in value:
-        out["computeEnvironmentArn"] = value["compute_environment_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateComputeEnvironmentResponse:
     out: CreateComputeEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("computeEnvironmentName") is not None:

@@ -19,21 +19,6 @@ class ListNotificationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotificationConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "notification_configuration_list" in value:
-        import capo_iot_managed_integrations.types.notification_configuration_list_definition
-
-        out["NotificationConfigurationList"] = (
-            capo_iot_managed_integrations.types.notification_configuration_list_definition.serialize_json(
-                value["notification_configuration_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListNotificationConfigurationsResponse:
     out: ListNotificationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NotificationConfigurationList") is not None:

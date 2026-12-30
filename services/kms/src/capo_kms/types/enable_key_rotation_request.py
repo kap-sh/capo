@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: EnableKeyRotationRequest) -> dict:
     if "rotation_period_in_days" in value:
         out["RotationPeriodInDays"] = value["rotation_period_in_days"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EnableKeyRotationRequest:
-    out: EnableKeyRotationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("RotationPeriodInDays") is not None:
-        out["rotation_period_in_days"] = data["RotationPeriodInDays"]
-    return out

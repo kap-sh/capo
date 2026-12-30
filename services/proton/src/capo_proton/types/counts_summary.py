@@ -40,67 +40,6 @@ class CountsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CountsSummary) -> dict:
-    out: dict = {}
-    if "components" in value:
-        import capo_proton.types.resource_counts_summary
-
-        out["components"] = (
-            capo_proton.types.resource_counts_summary.serialize_aws_json_1_0(
-                value["components"]
-            )
-        )
-    if "environments" in value:
-        import capo_proton.types.resource_counts_summary
-
-        out["environments"] = (
-            capo_proton.types.resource_counts_summary.serialize_aws_json_1_0(
-                value["environments"]
-            )
-        )
-    if "environment_templates" in value:
-        import capo_proton.types.resource_counts_summary
-
-        out["environmentTemplates"] = (
-            capo_proton.types.resource_counts_summary.serialize_aws_json_1_0(
-                value["environment_templates"]
-            )
-        )
-    if "service_instances" in value:
-        import capo_proton.types.resource_counts_summary
-
-        out["serviceInstances"] = (
-            capo_proton.types.resource_counts_summary.serialize_aws_json_1_0(
-                value["service_instances"]
-            )
-        )
-    if "services" in value:
-        import capo_proton.types.resource_counts_summary
-
-        out["services"] = (
-            capo_proton.types.resource_counts_summary.serialize_aws_json_1_0(
-                value["services"]
-            )
-        )
-    if "service_templates" in value:
-        import capo_proton.types.resource_counts_summary
-
-        out["serviceTemplates"] = (
-            capo_proton.types.resource_counts_summary.serialize_aws_json_1_0(
-                value["service_templates"]
-            )
-        )
-    if "pipelines" in value:
-        import capo_proton.types.resource_counts_summary
-
-        out["pipelines"] = (
-            capo_proton.types.resource_counts_summary.serialize_aws_json_1_0(
-                value["pipelines"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CountsSummary:
     out: CountsSummary = {}  # type: ignore[typeddict-item]
     if data.get("components") is not None:

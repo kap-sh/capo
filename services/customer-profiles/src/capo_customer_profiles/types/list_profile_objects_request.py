@@ -42,32 +42,3 @@ def serialize_json(value: ListProfileObjectsRequest) -> dict:
             value["object_filter"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListProfileObjectsRequest:
-    out: ListProfileObjectsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    else:
-        out["object_type_name"] = ""
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("ObjectFilter") is not None:
-        import capo_customer_profiles.types.object_filter
-
-        out["object_filter"] = (
-            capo_customer_profiles.types.object_filter.deserialize_json(
-                data["ObjectFilter"]
-            )
-        )
-    return out

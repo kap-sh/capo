@@ -21,16 +21,3 @@ def serialize_json(value: CallbackOptions) -> dict:
     out["TimeoutSeconds"] = value.get("timeout_seconds", 0)
     out["HeartbeatTimeoutSeconds"] = value.get("heartbeat_timeout_seconds", 0)
     return out
-
-
-def deserialize_json(data: dict) -> CallbackOptions:
-    out: CallbackOptions = {}  # type: ignore[typeddict-item]
-    if data.get("TimeoutSeconds") is not None:
-        out["timeout_seconds"] = data["TimeoutSeconds"]
-    else:
-        out["timeout_seconds"] = 0
-    if data.get("HeartbeatTimeoutSeconds") is not None:
-        out["heartbeat_timeout_seconds"] = data["HeartbeatTimeoutSeconds"]
-    else:
-        out["heartbeat_timeout_seconds"] = 0
-    return out

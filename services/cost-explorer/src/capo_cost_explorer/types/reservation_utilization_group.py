@@ -29,29 +29,6 @@ class ReservationUtilizationGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservationUtilizationGroup) -> dict:
-    out: dict = {}
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "attributes" in value:
-        import capo_cost_explorer.types.attributes
-
-        out["Attributes"] = capo_cost_explorer.types.attributes.serialize_aws_json_1_1(
-            value["attributes"]
-        )
-    if "utilization" in value:
-        import capo_cost_explorer.types.reservation_aggregates
-
-        out["Utilization"] = (
-            capo_cost_explorer.types.reservation_aggregates.serialize_aws_json_1_1(
-                value["utilization"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservationUtilizationGroup:
     out: ReservationUtilizationGroup = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:

@@ -17,23 +17,6 @@ class ResourceStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceStatus) -> dict:
-    out: dict = {}
-    if "error" in value:
-        import capo_iotsitewise.types.resource_error
-
-        out["error"] = capo_iotsitewise.types.resource_error.serialize_json(
-            value["error"]
-        )
-    if "state" in value:
-        import capo_iotsitewise.types.resource_state
-
-        out["state"] = capo_iotsitewise.types.resource_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceStatus:
     out: ResourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

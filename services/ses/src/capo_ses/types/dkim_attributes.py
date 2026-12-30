@@ -15,18 +15,6 @@ DkimAttributes: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    input_to_serialize: DkimAttributes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_ses.types.identity_dkim_attributes
-
-    for n, (key, value) in enumerate(input_to_serialize.items(), 1):
-        pairs.append((f"{prefix}.entry.{n}.key", str(key)))
-        capo_ses.types.identity_dkim_attributes.serialize_query(
-            value, pairs, f"{prefix}.entry.{n}.value"
-        )
-
-
 def deserialize_query(el: Element) -> DkimAttributes:
     out: DkimAttributes = {}
     for entry in el.findall("entry"):
@@ -40,18 +28,6 @@ def deserialize_query(el: Element) -> DkimAttributes:
         value = capo_ses.types.identity_dkim_attributes.deserialize_query(value_element)
         out[key] = value
     return out
-
-
-def serialize_query_flat(
-    input_to_serialize: DkimAttributes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_ses.types.identity_dkim_attributes
-
-    for n, (key, value) in enumerate(input_to_serialize.items(), 1):
-        pairs.append((f"{prefix}.{n}.key", str(key)))
-        capo_ses.types.identity_dkim_attributes.serialize_query(
-            value, pairs, f"{prefix}.{n}.value"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DkimAttributes:

@@ -23,32 +23,6 @@ class AutomationExecutionPreview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomationExecutionPreview) -> dict:
-    out: dict = {}
-    if "step_previews" in value:
-        import capo_ssm.types.step_preview_map
-
-        out["StepPreviews"] = capo_ssm.types.step_preview_map.serialize_aws_json_1_1(
-            value["step_previews"]
-        )
-    if "regions" in value:
-        import capo_ssm.types.region_list
-
-        out["Regions"] = capo_ssm.types.region_list.serialize_aws_json_1_1(
-            value["regions"]
-        )
-    if "target_previews" in value:
-        import capo_ssm.types.target_preview_list
-
-        out["TargetPreviews"] = (
-            capo_ssm.types.target_preview_list.serialize_aws_json_1_1(
-                value["target_previews"]
-            )
-        )
-    out["TotalAccounts"] = value.get("total_accounts", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionPreview:
     out: AutomationExecutionPreview = {}  # type: ignore[typeddict-item]
     if data.get("StepPreviews") is not None:

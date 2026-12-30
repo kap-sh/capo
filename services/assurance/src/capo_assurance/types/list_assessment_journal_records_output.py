@@ -17,18 +17,6 @@ class ListAssessmentJournalRecordsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAssessmentJournalRecordsOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.assessment_journal_record_list
-
-    out["records"] = capo_assurance.types.assessment_journal_record_list.serialize_cbor(
-        value["records"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAssessmentJournalRecordsOutput:
     out: ListAssessmentJournalRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("records") is not None:

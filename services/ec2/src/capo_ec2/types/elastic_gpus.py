@@ -33,38 +33,6 @@ class ElasticGpus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ElasticGpus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "elastic_gpu_id" in value:
-        pairs.append((f"{key_prefix}ElasticGpuId", str(value["elastic_gpu_id"])))
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "elastic_gpu_type" in value:
-        pairs.append((f"{key_prefix}ElasticGpuType", str(value["elastic_gpu_type"])))
-    if "elastic_gpu_health" in value:
-        import capo_ec2.types.elastic_gpu_health
-
-        capo_ec2.types.elastic_gpu_health.serialize_ec2_query(
-            value["elastic_gpu_health"], pairs, f"{key_prefix}ElasticGpuHealth"
-        )
-    if "elastic_gpu_state" in value:
-        import capo_ec2.types.elastic_gpu_state
-
-        capo_ec2.types.elastic_gpu_state.serialize_ec2_query(
-            value["elastic_gpu_state"], pairs, f"{key_prefix}ElasticGpuState"
-        )
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ElasticGpus:
     out: ElasticGpus = {}  # type: ignore[typeddict-item]
     child_elastic_gpu_id = el.find("elasticGpuId")

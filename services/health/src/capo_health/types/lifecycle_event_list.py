@@ -9,15 +9,6 @@ LifecycleEventList: TypeAlias = list["capo_health.types.lifecycle_event.Lifecycl
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LifecycleEventList) -> list:
-    import capo_health.types.lifecycle_event
-
-    out: list = []
-    for item in value:
-        out.append(capo_health.types.lifecycle_event.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> LifecycleEventList:
     import capo_health.types.lifecycle_event
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> LifecycleEventList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LifecycleEventList) -> list:
-    import capo_health.types.lifecycle_event
-
-    out: list = []
-    for item in value:
-        out.append(capo_health.types.lifecycle_event.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> LifecycleEventList:
     import capo_health.types.lifecycle_event
 

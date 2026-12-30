@@ -64,33 +64,6 @@ def serialize_json(value: CreatePromptRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePromptRequest:
-    out: CreatePromptRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("customerEncryptionKeyArn") is not None:
-        out["customer_encryption_key_arn"] = data["customerEncryptionKeyArn"]
-    if data.get("defaultVariant") is not None:
-        out["default_variant"] = data["defaultVariant"]
-    if data.get("variants") is not None:
-        import capo_bedrock_agent.types.prompt_variant_list
-
-        out["variants"] = capo_bedrock_agent.types.prompt_variant_list.deserialize_json(
-            data["variants"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agent.types.tags_map
-
-        out["tags"] = capo_bedrock_agent.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreatePromptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "variants" in value:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_budgets.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_budgets.types.account_id
     import capo_budgets.types.max_results_describe_budgets
@@ -41,29 +39,6 @@ def serialize_aws_json_1_1(value: DescribeBudgetSpendForPrincipalRequest) -> dic
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendForPrincipalRequest:
-    out: DescribeBudgetSpendForPrincipalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("Principal") is not None:
-        import capo_budgets.types.spend_principal
-
-        out["principal"] = capo_budgets.types.spend_principal.deserialize_aws_json_1_1(
-            data["Principal"]
-        )
-    else:
-        raise DeserializationError(
-            "DescribeBudgetSpendForPrincipalRequest.principal required"
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out
 
 

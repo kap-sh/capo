@@ -8,13 +8,6 @@ class DeleteLakeFormationIdentityCenterConfigurationResponse(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: DeleteLakeFormationIdentityCenterConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> DeleteLakeFormationIdentityCenterConfigurationResponse:

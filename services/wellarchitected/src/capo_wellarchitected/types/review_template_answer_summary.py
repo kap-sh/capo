@@ -43,61 +43,6 @@ class ReviewTemplateAnswerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplateAnswerSummary) -> dict:
-    out: dict = {}
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "pillar_id" in value:
-        out["PillarId"] = value["pillar_id"]
-    if "question_title" in value:
-        out["QuestionTitle"] = value["question_title"]
-    if "choices" in value:
-        import capo_wellarchitected.types.choices
-
-        out["Choices"] = capo_wellarchitected.types.choices.serialize_json(
-            value["choices"]
-        )
-    if "selected_choices" in value:
-        import capo_wellarchitected.types.selected_choices
-
-        out["SelectedChoices"] = (
-            capo_wellarchitected.types.selected_choices.serialize_json(
-                value["selected_choices"]
-            )
-        )
-    if "choice_answer_summaries" in value:
-        import capo_wellarchitected.types.choice_answer_summaries
-
-        out["ChoiceAnswerSummaries"] = (
-            capo_wellarchitected.types.choice_answer_summaries.serialize_json(
-                value["choice_answer_summaries"]
-            )
-        )
-    if "is_applicable" in value:
-        out["IsApplicable"] = value["is_applicable"]
-    if "answer_status" in value:
-        import capo_wellarchitected.types.review_template_answer_status
-
-        out["AnswerStatus"] = (
-            capo_wellarchitected.types.review_template_answer_status.serialize_json(
-                value["answer_status"]
-            )
-        )
-    if "reason" in value:
-        import capo_wellarchitected.types.answer_reason
-
-        out["Reason"] = capo_wellarchitected.types.answer_reason.serialize_json(
-            value["reason"]
-        )
-    if "question_type" in value:
-        import capo_wellarchitected.types.question_type
-
-        out["QuestionType"] = capo_wellarchitected.types.question_type.serialize_json(
-            value["question_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReviewTemplateAnswerSummary:
     out: ReviewTemplateAnswerSummary = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_m2.errors import DeserializationError, SerializationError
+from capo_m2.errors import SerializationError
 from capo_m2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -44,23 +44,3 @@ def serialize_json(value: DataSetExportConfig) -> dict:
         }
     else:
         raise SerializationError("DataSetExportConfig: no variant present")
-
-
-def deserialize_json(data: dict) -> DataSetExportConfig:
-    if data.get("s3Location") is not None:
-        return {"s3Location": data["s3Location"]}
-    elif data.get("dataSets") is not None:
-        import capo_m2.types.data_set_export_list
-
-        return {
-            "dataSets": capo_m2.types.data_set_export_list.deserialize_json(
-                data["dataSets"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("DataSetExportConfig: no recognized variant key")

@@ -22,29 +22,6 @@ class SecurityGroupReference(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecurityGroupReference, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "group_id" in value:
-        pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-    if "referencing_vpc_id" in value:
-        pairs.append(
-            (f"{key_prefix}ReferencingVpcId", str(value["referencing_vpc_id"]))
-        )
-    if "vpc_peering_connection_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VpcPeeringConnectionId",
-                str(value["vpc_peering_connection_id"]),
-            )
-        )
-    if "transit_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransitGatewayId", str(value["transit_gateway_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> SecurityGroupReference:
     out: SecurityGroupReference = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")

@@ -47,65 +47,6 @@ class AdministrativeAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdministrativeAction) -> dict:
-    out: dict = {}
-    if "administrative_action_type" in value:
-        import capo_fsx.types.administrative_action_type
-
-        out["AdministrativeActionType"] = (
-            capo_fsx.types.administrative_action_type.serialize_aws_json_1_1(
-                value["administrative_action_type"]
-            )
-        )
-    if "progress_percent" in value:
-        out["ProgressPercent"] = value["progress_percent"]
-    if "request_time" in value:
-        import capo_fsx.types.request_time
-
-        out["RequestTime"] = capo_fsx.types.request_time.serialize_aws_json_1_1(
-            value["request_time"]
-        )
-    if "status" in value:
-        import capo_fsx.types.status
-
-        out["Status"] = capo_fsx.types.status.serialize_aws_json_1_1(value["status"])
-    if "target_file_system_values" in value:
-        import capo_fsx.types.file_system
-
-        out["TargetFileSystemValues"] = (
-            capo_fsx.types.file_system.serialize_aws_json_1_1(
-                value["target_file_system_values"]
-            )
-        )
-    if "failure_details" in value:
-        import capo_fsx.types.administrative_action_failure_details
-
-        out["FailureDetails"] = (
-            capo_fsx.types.administrative_action_failure_details.serialize_aws_json_1_1(
-                value["failure_details"]
-            )
-        )
-    if "target_volume_values" in value:
-        import capo_fsx.types.volume
-
-        out["TargetVolumeValues"] = capo_fsx.types.volume.serialize_aws_json_1_1(
-            value["target_volume_values"]
-        )
-    if "target_snapshot_values" in value:
-        import capo_fsx.types.snapshot
-
-        out["TargetSnapshotValues"] = capo_fsx.types.snapshot.serialize_aws_json_1_1(
-            value["target_snapshot_values"]
-        )
-    if "total_transfer_bytes" in value:
-        out["TotalTransferBytes"] = value["total_transfer_bytes"]
-    if "remaining_transfer_bytes" in value:
-        out["RemainingTransferBytes"] = value["remaining_transfer_bytes"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdministrativeAction:
     out: AdministrativeAction = {}  # type: ignore[typeddict-item]
     if data.get("AdministrativeActionType") is not None:

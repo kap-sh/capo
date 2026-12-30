@@ -39,29 +39,6 @@ class ErrorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorResponse) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "resource_identifier" in value:
-        out["ResourceIdentifier"] = value["resource_identifier"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "additional_details" in value:
-        import capo_migration_hub_refactor_spaces.types.additional_details
-
-        out["AdditionalDetails"] = (
-            capo_migration_hub_refactor_spaces.types.additional_details.serialize_json(
-                value["additional_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ErrorResponse:
     out: ErrorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

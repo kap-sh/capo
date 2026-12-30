@@ -36,49 +36,6 @@ class MedicalScribeJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalScribeJobSummary) -> dict:
-    out: dict = {}
-    if "medical_scribe_job_name" in value:
-        out["MedicalScribeJobName"] = value["medical_scribe_job_name"]
-    if "creation_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CreationTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "start_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["StartTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "completion_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CompletionTime"] = capo_transcribe.types.date_time.serialize_aws_json_1_1(
-            value["completion_time"]
-        )
-    if "language_code" in value:
-        import capo_transcribe.types.medical_scribe_language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.medical_scribe_language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "medical_scribe_job_status" in value:
-        import capo_transcribe.types.medical_scribe_job_status
-
-        out["MedicalScribeJobStatus"] = (
-            capo_transcribe.types.medical_scribe_job_status.serialize_aws_json_1_1(
-                value["medical_scribe_job_status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MedicalScribeJobSummary:
     out: MedicalScribeJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("MedicalScribeJobName") is not None:
@@ -125,49 +82,6 @@ def deserialize_aws_json_1_1(data: dict) -> MedicalScribeJobSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalScribeJobSummary) -> dict:
-    out: dict = {}
-    if "medical_scribe_job_name" in value:
-        out["MedicalScribeJobName"] = value["medical_scribe_job_name"]
-    if "creation_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CreationTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["creation_time"]
-        )
-    if "start_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["StartTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["start_time"]
-        )
-    if "completion_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["CompletionTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["completion_time"]
-        )
-    if "language_code" in value:
-        import capo_transcribe.types.medical_scribe_language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.medical_scribe_language_code.serialize_cbor(
-                value["language_code"]
-            )
-        )
-    if "medical_scribe_job_status" in value:
-        import capo_transcribe.types.medical_scribe_job_status
-
-        out["MedicalScribeJobStatus"] = (
-            capo_transcribe.types.medical_scribe_job_status.serialize_cbor(
-                value["medical_scribe_job_status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MedicalScribeJobSummary:
     out: MedicalScribeJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("MedicalScribeJobName") is not None:

@@ -25,18 +25,3 @@ def serialize_json(value: AddReplicationPeerRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_json(data: dict) -> AddReplicationPeerRequest:
-    out: AddReplicationPeerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("PeerDomainArn") is not None:
-        out["peer_domain_arn"] = data["PeerDomainArn"]
-    else:
-        out["peer_domain_arn"] = ""
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

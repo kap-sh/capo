@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.medialive#UpdateNodeStateShape``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """Used in UpdateNodeStateRequest."""
 UpdateNodeStateShape: TypeAlias = Literal[
@@ -12,7 +12,3 @@ UpdateNodeStateShape: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UpdateNodeStateShape) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UpdateNodeStateShape:
-    return cast(UpdateNodeStateShape, data)

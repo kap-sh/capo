@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: AssociateGatewayWithClusterRequest) -> dict:
     out["gateway"] = value["gateway"]
     out["cluster"] = value["cluster"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateGatewayWithClusterRequest:
-    out: AssociateGatewayWithClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gateway") is not None:
-        out["gateway"] = data["gateway"]
-    else:
-        out["gateway"] = ""
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    else:
-        out["cluster"] = ""
-    return out

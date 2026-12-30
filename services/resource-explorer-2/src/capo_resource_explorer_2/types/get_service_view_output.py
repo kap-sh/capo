@@ -16,16 +16,6 @@ class GetServiceViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceViewOutput) -> dict:
-    out: dict = {}
-    import capo_resource_explorer_2.types.service_view
-
-    out["View"] = capo_resource_explorer_2.types.service_view.serialize_json(
-        value["view"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceViewOutput:
     out: GetServiceViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("View") is not None:

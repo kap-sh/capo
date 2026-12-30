@@ -27,18 +27,3 @@ class GetChannelMessageStatusRequest(TypedDict, closed=True):
 def serialize_json(value: GetChannelMessageStatusRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetChannelMessageStatusRequest:
-    out: GetChannelMessageStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("MessageId") is not None:
-        out["message_id"] = data["MessageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("SubChannelId") is not None:
-        out["sub_channel_id"] = data["SubChannelId"]
-    return out

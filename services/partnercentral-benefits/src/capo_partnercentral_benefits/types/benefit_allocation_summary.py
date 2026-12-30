@@ -56,65 +56,6 @@ class BenefitAllocationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BenefitAllocationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "catalog" in value:
-        out["Catalog"] = value["catalog"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "status" in value:
-        import capo_partnercentral_benefits.types.benefit_allocation_status
-
-        out["Status"] = (
-            capo_partnercentral_benefits.types.benefit_allocation_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "benefit_id" in value:
-        out["BenefitId"] = value["benefit_id"]
-    if "benefit_application_id" in value:
-        out["BenefitApplicationId"] = value["benefit_application_id"]
-    if "fulfillment_types" in value:
-        import capo_partnercentral_benefits.types.fulfillment_types
-
-        out["FulfillmentTypes"] = (
-            capo_partnercentral_benefits.types.fulfillment_types.serialize_aws_json_1_0(
-                value["fulfillment_types"]
-            )
-        )
-    if "created_at" in value:
-        import capo_partnercentral_benefits.types.timestamp
-
-        out["CreatedAt"] = (
-            capo_partnercentral_benefits.types.timestamp.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "expires_at" in value:
-        import capo_partnercentral_benefits.types.timestamp
-
-        out["ExpiresAt"] = (
-            capo_partnercentral_benefits.types.timestamp.serialize_aws_json_1_0(
-                value["expires_at"]
-            )
-        )
-    if "applicable_benefit_ids" in value:
-        import capo_partnercentral_benefits.types.benefit_ids
-
-        out["ApplicableBenefitIds"] = (
-            capo_partnercentral_benefits.types.benefit_ids.serialize_aws_json_1_0(
-                value["applicable_benefit_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BenefitAllocationSummary:
     out: BenefitAllocationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

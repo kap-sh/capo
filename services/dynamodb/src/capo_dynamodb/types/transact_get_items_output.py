@@ -19,27 +19,6 @@ class TransactGetItemsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransactGetItemsOutput) -> dict:
-    out: dict = {}
-    if "consumed_capacity" in value:
-        import capo_dynamodb.types.consumed_capacity_multiple
-
-        out["ConsumedCapacity"] = (
-            capo_dynamodb.types.consumed_capacity_multiple.serialize_aws_json_1_0(
-                value["consumed_capacity"]
-            )
-        )
-    if "responses" in value:
-        import capo_dynamodb.types.item_response_list
-
-        out["Responses"] = (
-            capo_dynamodb.types.item_response_list.serialize_aws_json_1_0(
-                value["responses"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TransactGetItemsOutput:
     out: TransactGetItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConsumedCapacity") is not None:

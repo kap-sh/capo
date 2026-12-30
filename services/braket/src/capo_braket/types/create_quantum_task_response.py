@@ -14,12 +14,6 @@ class CreateQuantumTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuantumTaskResponse) -> dict:
-    out: dict = {}
-    out["quantumTaskArn"] = value["quantum_task_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateQuantumTaskResponse:
     out: CreateQuantumTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("quantumTaskArn") is not None:

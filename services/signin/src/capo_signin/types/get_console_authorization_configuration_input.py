@@ -19,10 +19,3 @@ def serialize_json(value: GetConsoleAuthorizationConfigurationInput) -> dict:
     if "target_id" in value:
         out["targetId"] = value["target_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetConsoleAuthorizationConfigurationInput:
-    out: GetConsoleAuthorizationConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("targetId") is not None:
-        out["target_id"] = data["targetId"]
-    return out

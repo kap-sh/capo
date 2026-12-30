@@ -11,9 +11,5 @@ UtteranceContentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceContentType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> UtteranceContentType:
     return cast(UtteranceContentType, data)

@@ -18,16 +18,6 @@ class CustomDBEngineVersionAMI(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CustomDBEngineVersionAMI, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "image_id" in value:
-        pairs.append((f"{key_prefix}ImageId", str(value["image_id"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> CustomDBEngineVersionAMI:
     out: CustomDBEngineVersionAMI = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("ImageId")

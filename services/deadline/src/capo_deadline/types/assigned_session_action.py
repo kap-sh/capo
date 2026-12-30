@@ -17,19 +17,6 @@ class AssignedSessionAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssignedSessionAction) -> dict:
-    out: dict = {}
-    out["sessionActionId"] = value["session_action_id"]
-    import capo_deadline.types.assigned_session_action_definition
-
-    out["definition"] = (
-        capo_deadline.types.assigned_session_action_definition.serialize_json(
-            value["definition"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AssignedSessionAction:
     out: AssignedSessionAction = {}  # type: ignore[typeddict-item]
     if data.get("sessionActionId") is not None:

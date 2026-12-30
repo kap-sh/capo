@@ -9,15 +9,6 @@ VTLDevices: TypeAlias = list["capo_storage_gateway.types.vtl_device.VTLDevice"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VTLDevices) -> list:
-    import capo_storage_gateway.types.vtl_device
-
-    out: list = []
-    for item in value:
-        out.append(capo_storage_gateway.types.vtl_device.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> VTLDevices:
     import capo_storage_gateway.types.vtl_device
 

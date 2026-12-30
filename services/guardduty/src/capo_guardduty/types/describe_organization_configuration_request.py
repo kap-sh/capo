@@ -23,16 +23,3 @@ class DescribeOrganizationConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeOrganizationConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeOrganizationConfigurationRequest:
-    out: DescribeOrganizationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

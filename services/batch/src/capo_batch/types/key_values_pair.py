@@ -26,14 +26,3 @@ def serialize_json(value: KeyValuesPair) -> dict:
 
         out["values"] = capo_batch.types.string_list.serialize_json(value["values"])
     return out
-
-
-def deserialize_json(data: dict) -> KeyValuesPair:
-    out: KeyValuesPair = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("values") is not None:
-        import capo_batch.types.string_list
-
-        out["values"] = capo_batch.types.string_list.deserialize_json(data["values"])
-    return out

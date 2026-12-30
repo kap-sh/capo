@@ -50,51 +50,6 @@ class TrustAnchorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustAnchorDetail) -> dict:
-    out: dict = {}
-    if "trust_anchor_id" in value:
-        out["trustAnchorId"] = value["trust_anchor_id"]
-    if "trust_anchor_arn" in value:
-        out["trustAnchorArn"] = value["trust_anchor_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "source" in value:
-        import capo_rolesanywhere.types.source
-
-        out["source"] = capo_rolesanywhere.types.source.serialize_json(value["source"])
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "crl_dp_revocation_enabled" in value:
-        out["crlDpRevocationEnabled"] = value["crl_dp_revocation_enabled"]
-    if "created_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["createdAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_rolesanywhere._protocol.serialize
-
-        out["updatedAt"] = capo_rolesanywhere._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    if "notification_settings" in value:
-        import capo_rolesanywhere.types.notification_setting_details
-
-        out["notificationSettings"] = (
-            capo_rolesanywhere.types.notification_setting_details.serialize_json(
-                value["notification_settings"]
-            )
-        )
-    if "alias_name" in value:
-        out["aliasName"] = value["alias_name"]
-    if "alias_arn" in value:
-        out["aliasArn"] = value["alias_arn"]
-    if "previous_alias_name" in value:
-        out["previousAliasName"] = value["previous_alias_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrustAnchorDetail:
     out: TrustAnchorDetail = {}  # type: ignore[typeddict-item]
     if data.get("trustAnchorId") is not None:

@@ -13,9 +13,5 @@ MCPServerAuthorizationMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerAuthorizationMethod) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MCPServerAuthorizationMethod:
     return cast(MCPServerAuthorizationMethod, data)

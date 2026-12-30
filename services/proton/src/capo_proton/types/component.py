@@ -58,57 +58,6 @@ class Component(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Component) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["arn"] = value["arn"]
-    out["environmentName"] = value["environment_name"]
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    if "service_instance_name" in value:
-        out["serviceInstanceName"] = value["service_instance_name"]
-    import capo_proton.types._prelude.timestamp
-
-    out["createdAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastModifiedAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["last_modified_at"]
-    )
-    if "last_deployment_attempted_at" in value:
-        import capo_proton.types._prelude.timestamp
-
-        out["lastDeploymentAttemptedAt"] = (
-            capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_deployment_attempted_at"]
-            )
-        )
-    if "last_deployment_succeeded_at" in value:
-        import capo_proton.types._prelude.timestamp
-
-        out["lastDeploymentSucceededAt"] = (
-            capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_deployment_succeeded_at"]
-            )
-        )
-    out["deploymentStatus"] = value["deployment_status"]
-    if "deployment_status_message" in value:
-        out["deploymentStatusMessage"] = value["deployment_status_message"]
-    if "service_spec" in value:
-        out["serviceSpec"] = value["service_spec"]
-    if "last_client_request_token" in value:
-        out["lastClientRequestToken"] = value["last_client_request_token"]
-    if "last_attempted_deployment_id" in value:
-        out["lastAttemptedDeploymentId"] = value["last_attempted_deployment_id"]
-    if "last_succeeded_deployment_id" in value:
-        out["lastSucceededDeploymentId"] = value["last_succeeded_deployment_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Component:
     out: Component = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

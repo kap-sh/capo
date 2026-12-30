@@ -20,19 +20,6 @@ class MetadataTransferJobProgress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataTransferJobProgress) -> dict:
-    out: dict = {}
-    if "total_count" in value:
-        out["totalCount"] = value["total_count"]
-    if "succeeded_count" in value:
-        out["succeededCount"] = value["succeeded_count"]
-    if "skipped_count" in value:
-        out["skippedCount"] = value["skipped_count"]
-    if "failed_count" in value:
-        out["failedCount"] = value["failed_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetadataTransferJobProgress:
     out: MetadataTransferJobProgress = {}  # type: ignore[typeddict-item]
     if data.get("totalCount") is not None:

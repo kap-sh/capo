@@ -18,20 +18,6 @@ class DeleteSubnetCidrReservationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteSubnetCidrReservationResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "deleted_subnet_cidr_reservation" in value:
-        import capo_ec2.types.subnet_cidr_reservation
-
-        capo_ec2.types.subnet_cidr_reservation.serialize_ec2_query(
-            value["deleted_subnet_cidr_reservation"],
-            pairs,
-            f"{key_prefix}DeletedSubnetCidrReservation",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteSubnetCidrReservationResult:
     out: DeleteSubnetCidrReservationResult = {}  # type: ignore[typeddict-item]
     child_deleted_subnet_cidr_reservation = el.find("deletedSubnetCidrReservation")

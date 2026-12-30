@@ -34,39 +34,6 @@ class DomainDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainDetails) -> dict:
-    out: dict = {}
-    if "domain_arn" in value:
-        out["DomainArn"] = value["domain_arn"]
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "status" in value:
-        import capo_sagemaker.types.domain_status
-
-        out["Status"] = capo_sagemaker.types.domain_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainDetails:
     out: DomainDetails = {}  # type: ignore[typeddict-item]
     if data.get("DomainArn") is not None:

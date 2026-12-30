@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotmanagedintegrations#AuthMaterialType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AuthMaterialType: TypeAlias = Literal[
     "CUSTOM_PROTOCOL_QR_BAR_CODE",
@@ -15,7 +15,3 @@ AuthMaterialType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AuthMaterialType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AuthMaterialType:
-    return cast(AuthMaterialType, data)

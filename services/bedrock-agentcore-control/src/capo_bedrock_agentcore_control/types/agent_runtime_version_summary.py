@@ -26,20 +26,6 @@ class AgentRuntimeVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentRuntimeVersionSummary) -> dict:
-    out: dict = {}
-    out["agentRuntimeArn"] = value["agent_runtime_arn"]
-    out["agentRuntimeVersion"] = value["agent_runtime_version"]
-    import capo_bedrock_agentcore_control.types.agent_runtime_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.agent_runtime_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentRuntimeVersionSummary:
     out: AgentRuntimeVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimeArn") is not None:

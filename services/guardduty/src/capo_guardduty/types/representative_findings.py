@@ -11,15 +11,6 @@ RepresentativeFindings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepresentativeFindings) -> list:
-    import capo_guardduty.types.representative_finding
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.representative_finding.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RepresentativeFindings:
     import capo_guardduty.types.representative_finding
 

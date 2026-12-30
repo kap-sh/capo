@@ -19,13 +19,6 @@ class AwsBillingX402PaymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBillingX402PaymentOutput) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    out["paymentToken"] = value["payment_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> AwsBillingX402PaymentOutput:
     out: AwsBillingX402PaymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

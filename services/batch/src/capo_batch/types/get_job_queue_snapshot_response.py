@@ -26,33 +26,6 @@ class GetJobQueueSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobQueueSnapshotResponse) -> dict:
-    out: dict = {}
-    if "front_of_queue" in value:
-        import capo_batch.types.front_of_queue_detail
-
-        out["frontOfQueue"] = capo_batch.types.front_of_queue_detail.serialize_json(
-            value["front_of_queue"]
-        )
-    if "front_of_quota_shares" in value:
-        import capo_batch.types.front_of_quota_shares_detail
-
-        out["frontOfQuotaShares"] = (
-            capo_batch.types.front_of_quota_shares_detail.serialize_json(
-                value["front_of_quota_shares"]
-            )
-        )
-    if "queue_utilization" in value:
-        import capo_batch.types.queue_snapshot_utilization_detail
-
-        out["queueUtilization"] = (
-            capo_batch.types.queue_snapshot_utilization_detail.serialize_json(
-                value["queue_utilization"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetJobQueueSnapshotResponse:
     out: GetJobQueueSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("frontOfQueue") is not None:

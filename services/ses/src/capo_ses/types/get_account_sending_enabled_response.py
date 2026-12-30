@@ -16,15 +16,6 @@ class GetAccountSendingEnabledResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetAccountSendingEnabledResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (f"{key_prefix}Enabled", "true" if value.get("enabled", False) else "false")
-    )
-
-
 def deserialize_query(el: Element) -> GetAccountSendingEnabledResponse:
     out: GetAccountSendingEnabledResponse = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")

@@ -47,28 +47,3 @@ def serialize_aws_json_1_0(value: CreateEnvironmentAccountConnectionInput) -> di
     if "codebuild_role_arn" in value:
         out["codebuildRoleArn"] = value["codebuild_role_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentAccountConnectionInput:
-    out: CreateEnvironmentAccountConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("managementAccountId") is not None:
-        out["management_account_id"] = data["managementAccountId"]
-    else:
-        out["management_account_id"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("environmentName") is not None:
-        out["environment_name"] = data["environmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("tags") is not None:
-        import capo_proton.types.tag_list
-
-        out["tags"] = capo_proton.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    if data.get("componentRoleArn") is not None:
-        out["component_role_arn"] = data["componentRoleArn"]
-    if data.get("codebuildRoleArn") is not None:
-        out["codebuild_role_arn"] = data["codebuildRoleArn"]
-    return out

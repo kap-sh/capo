@@ -24,26 +24,6 @@ class StartBrowserSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBrowserSessionResponse) -> dict:
-    out: dict = {}
-    out["browserIdentifier"] = value["browser_identifier"]
-    out["sessionId"] = value["session_id"]
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "streams" in value:
-        import capo_bedrock_agentcore.types.browser_session_stream
-
-        out["streams"] = (
-            capo_bedrock_agentcore.types.browser_session_stream.serialize_json(
-                value["streams"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartBrowserSessionResponse:
     out: StartBrowserSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserIdentifier") is not None:

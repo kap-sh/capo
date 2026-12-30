@@ -19,15 +19,6 @@ class OtherMetadataValueListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OtherMetadataValueListItem) -> dict:
-    out: dict = {}
-    if "metadata_value" in value:
-        out["MetadataValue"] = value["metadata_value"]
-    if "created_time" in value:
-        out["CreatedTime"] = value["created_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OtherMetadataValueListItem:
     out: OtherMetadataValueListItem = {}  # type: ignore[typeddict-item]
     if data.get("MetadataValue") is not None:

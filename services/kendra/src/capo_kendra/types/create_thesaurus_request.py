@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kendra.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kendra.types.client_token_name
     import capo_kendra.types.description
@@ -52,37 +50,4 @@ def serialize_aws_json_1_1(value: CreateThesaurusRequest) -> dict:
     )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateThesaurusRequest:
-    out: CreateThesaurusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_kendra.types.tag_list
-
-        out["tags"] = capo_kendra.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("SourceS3Path") is not None:
-        import capo_kendra.types.s3_path
-
-        out["source_s3_path"] = capo_kendra.types.s3_path.deserialize_aws_json_1_1(
-            data["SourceS3Path"]
-        )
-    else:
-        raise DeserializationError("CreateThesaurusRequest.source_s3_path required")
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

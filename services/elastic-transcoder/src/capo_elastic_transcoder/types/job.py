@@ -48,65 +48,6 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Job) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "pipeline_id" in value:
-        out["PipelineId"] = value["pipeline_id"]
-    if "input" in value:
-        import capo_elastic_transcoder.types.job_input
-
-        out["Input"] = capo_elastic_transcoder.types.job_input.serialize_json(
-            value["input"]
-        )
-    if "inputs" in value:
-        import capo_elastic_transcoder.types.job_inputs
-
-        out["Inputs"] = capo_elastic_transcoder.types.job_inputs.serialize_json(
-            value["inputs"]
-        )
-    if "output" in value:
-        import capo_elastic_transcoder.types.job_output
-
-        out["Output"] = capo_elastic_transcoder.types.job_output.serialize_json(
-            value["output"]
-        )
-    if "outputs" in value:
-        import capo_elastic_transcoder.types.job_outputs
-
-        out["Outputs"] = capo_elastic_transcoder.types.job_outputs.serialize_json(
-            value["outputs"]
-        )
-    if "output_key_prefix" in value:
-        out["OutputKeyPrefix"] = value["output_key_prefix"]
-    if "playlists" in value:
-        import capo_elastic_transcoder.types.playlists
-
-        out["Playlists"] = capo_elastic_transcoder.types.playlists.serialize_json(
-            value["playlists"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "user_metadata" in value:
-        import capo_elastic_transcoder.types.user_metadata
-
-        out["UserMetadata"] = (
-            capo_elastic_transcoder.types.user_metadata.serialize_json(
-                value["user_metadata"]
-            )
-        )
-    if "timing" in value:
-        import capo_elastic_transcoder.types.timing
-
-        out["Timing"] = capo_elastic_transcoder.types.timing.serialize_json(
-            value["timing"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

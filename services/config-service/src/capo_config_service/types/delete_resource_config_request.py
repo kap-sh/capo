@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteResourceConfigRequest) -> dict:
     out["ResourceType"] = value["resource_type"]
     out["ResourceId"] = value["resource_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteResourceConfigRequest:
-    out: DeleteResourceConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        out["resource_type"] = data["ResourceType"]
-    else:
-        out["resource_type"] = ""
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    return out

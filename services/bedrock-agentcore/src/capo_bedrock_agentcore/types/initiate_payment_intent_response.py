@@ -34,16 +34,6 @@ class InitiatePaymentIntentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiatePaymentIntentResponse) -> dict:
-    out: dict = {}
-    out["paymentManagerArn"] = value["payment_manager_arn"]
-    out["paymentConnectorId"] = value["payment_connector_id"]
-    out["paymentIntentId"] = value["payment_intent_id"]
-    out["partnerIntentReference"] = value["partner_intent_reference"]
-    out["partnerIntentData"] = value["partner_intent_data"]
-    return out
-
-
 def deserialize_json(data: dict) -> InitiatePaymentIntentResponse:
     out: InitiatePaymentIntentResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentManagerArn") is not None:

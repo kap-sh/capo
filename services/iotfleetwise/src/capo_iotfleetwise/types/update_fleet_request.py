@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: UpdateFleetRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateFleetRequest:
-    out: UpdateFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fleetId") is not None:
-        out["fleet_id"] = data["fleetId"]
-    else:
-        out["fleet_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

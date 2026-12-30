@@ -20,15 +20,6 @@ def serialize_json(value: TextContentDoc) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TextContentDoc:
-    out: TextContentDoc = {}  # type: ignore[typeddict-item]
-    if data.get("data") is not None:
-        out["data"] = data["data"]
-    else:
-        out["data"] = ""
-    return out
-
-
 def redact_sensitive(value: TextContentDoc) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:

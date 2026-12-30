@@ -17,12 +17,3 @@ class StopBulkDeploymentRequest(TypedDict, closed=True):
 def serialize_json(value: StopBulkDeploymentRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> StopBulkDeploymentRequest:
-    out: StopBulkDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BulkDeploymentId") is not None:
-        out["bulk_deployment_id"] = data["BulkDeploymentId"]
-    else:
-        out["bulk_deployment_id"] = ""
-    return out

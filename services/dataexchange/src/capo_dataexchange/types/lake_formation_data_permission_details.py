@@ -16,19 +16,6 @@ class LakeFormationDataPermissionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LakeFormationDataPermissionDetails) -> dict:
-    out: dict = {}
-    if "lf_tag_policy" in value:
-        import capo_dataexchange.types.lf_tag_policy_details
-
-        out["LFTagPolicy"] = (
-            capo_dataexchange.types.lf_tag_policy_details.serialize_json(
-                value["lf_tag_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LakeFormationDataPermissionDetails:
     out: LakeFormationDataPermissionDetails = {}  # type: ignore[typeddict-item]
     if data.get("LFTagPolicy") is not None:

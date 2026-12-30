@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: TagResourceInput) -> dict:
 
     out["Tags"] = capo_mediastore.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TagResourceInput:
-    out: TagResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("Resource") is not None:
-        out["resource"] = data["Resource"]
-    else:
-        out["resource"] = ""
-    if data.get("Tags") is not None:
-        import capo_mediastore.types.tag_list
-
-        out["tags"] = capo_mediastore.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = []
-    return out

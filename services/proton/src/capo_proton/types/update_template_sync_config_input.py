@@ -39,30 +39,3 @@ def serialize_aws_json_1_0(value: UpdateTemplateSyncConfigInput) -> dict:
     if "subdirectory" in value:
         out["subdirectory"] = value["subdirectory"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateTemplateSyncConfigInput:
-    out: UpdateTemplateSyncConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("templateType") is not None:
-        out["template_type"] = data["templateType"]
-    else:
-        out["template_type"] = ""
-    if data.get("repositoryProvider") is not None:
-        out["repository_provider"] = data["repositoryProvider"]
-    else:
-        out["repository_provider"] = ""
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("branch") is not None:
-        out["branch"] = data["branch"]
-    else:
-        out["branch"] = ""
-    if data.get("subdirectory") is not None:
-        out["subdirectory"] = data["subdirectory"]
-    return out

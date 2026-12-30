@@ -9,15 +9,6 @@ AddOnList: TypeAlias = list["capo_lightsail.types.add_on.AddOn"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddOnList) -> list:
-    import capo_lightsail.types.add_on
-
-    out: list = []
-    for item in value:
-        out.append(capo_lightsail.types.add_on.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AddOnList:
     import capo_lightsail.types.add_on
 

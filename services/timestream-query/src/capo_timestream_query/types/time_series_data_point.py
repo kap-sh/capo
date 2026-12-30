@@ -19,17 +19,6 @@ class TimeSeriesDataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimeSeriesDataPoint) -> dict:
-    out: dict = {}
-    out["Time"] = value["time"]
-    import capo_timestream_query.types.datum
-
-    out["Value"] = capo_timestream_query.types.datum.serialize_aws_json_1_0(
-        value["value"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TimeSeriesDataPoint:
     out: TimeSeriesDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("Time") is not None:

@@ -9,9 +9,5 @@ ExecutionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ExecutionType:
     return cast(ExecutionType, data)

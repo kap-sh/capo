@@ -17,17 +17,6 @@ class AssociatedGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedGroup) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_qbusiness.types.membership_type
-
-        out["type"] = capo_qbusiness.types.membership_type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedGroup:
     out: AssociatedGroup = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -13,7 +13,3 @@ FreeTrialAccountIdList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: FreeTrialAccountIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> FreeTrialAccountIdList:
-    return [item for item in data if item is not None]

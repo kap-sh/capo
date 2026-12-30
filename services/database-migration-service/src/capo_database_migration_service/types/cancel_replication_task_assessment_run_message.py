@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: CancelReplicationTaskAssessmentRunMessage) -> 
         "replication_task_assessment_run_arn"
     ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelReplicationTaskAssessmentRunMessage:
-    out: CancelReplicationTaskAssessmentRunMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationTaskAssessmentRunArn") is not None:
-        out["replication_task_assessment_run_arn"] = data[
-            "ReplicationTaskAssessmentRunArn"
-        ]
-    else:
-        out["replication_task_assessment_run_arn"] = ""
-    return out

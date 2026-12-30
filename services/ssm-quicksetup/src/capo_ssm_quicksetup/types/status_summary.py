@@ -28,33 +28,6 @@ class StatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusSummary) -> dict:
-    out: dict = {}
-    import capo_ssm_quicksetup.types.status_type
-
-    out["StatusType"] = capo_ssm_quicksetup.types.status_type.serialize_json(
-        value["status_type"]
-    )
-    if "status" in value:
-        import capo_ssm_quicksetup.types.status
-
-        out["Status"] = capo_ssm_quicksetup.types.status.serialize_json(value["status"])
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    import capo_ssm_quicksetup._protocol.serialize
-
-    out["LastUpdatedAt"] = capo_ssm_quicksetup._protocol.serialize.fmt_date_time(
-        value["last_updated_at"]
-    )
-    if "status_details" in value:
-        import capo_ssm_quicksetup.types.status_details
-
-        out["StatusDetails"] = capo_ssm_quicksetup.types.status_details.serialize_json(
-            value["status_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StatusSummary:
     out: StatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("StatusType") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#PurchaseMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PurchaseMode: TypeAlias = Literal[
     "MANUAL",
@@ -11,7 +11,3 @@ PurchaseMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PurchaseMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PurchaseMode:
-    return cast(PurchaseMode, data)

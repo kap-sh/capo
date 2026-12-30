@@ -33,17 +33,6 @@ def serialize_aws_json_1_1(value: ListApplicationsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationsRequest:
-    out: ListApplicationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListApplicationsRequest) -> dict:
     out: dict = {}
@@ -53,15 +42,4 @@ def serialize_cbor(value: ListApplicationsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListApplicationsRequest:
-    out: ListApplicationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
     return out

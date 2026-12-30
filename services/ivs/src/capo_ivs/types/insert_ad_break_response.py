@@ -17,19 +17,6 @@ class InsertAdBreakResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsertAdBreakResponse) -> dict:
-    out: dict = {}
-    if "ad_break_id" in value:
-        out["adBreakId"] = value["ad_break_id"]
-    if "target_start_at" in value:
-        import capo_ivs.types.time
-
-        out["targetStartAt"] = capo_ivs.types.time.serialize_json(
-            value["target_start_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InsertAdBreakResponse:
     out: InsertAdBreakResponse = {}  # type: ignore[typeddict-item]
     if data.get("adBreakId") is not None:

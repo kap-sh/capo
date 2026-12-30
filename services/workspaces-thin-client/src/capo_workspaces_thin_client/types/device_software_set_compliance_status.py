@@ -10,9 +10,5 @@ DeviceSoftwareSetComplianceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceSoftwareSetComplianceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DeviceSoftwareSetComplianceStatus:
     return cast(DeviceSoftwareSetComplianceStatus, data)

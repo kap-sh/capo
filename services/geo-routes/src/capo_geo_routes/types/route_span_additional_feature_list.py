@@ -20,16 +20,3 @@ def serialize_json(value: RouteSpanAdditionalFeatureList) -> list:
             capo_geo_routes.types.route_span_additional_feature.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> RouteSpanAdditionalFeatureList:
-    import capo_geo_routes.types.route_span_additional_feature
-
-    out: RouteSpanAdditionalFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.route_span_additional_feature.deserialize_json(item)
-        )
-    return out

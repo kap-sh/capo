@@ -38,51 +38,6 @@ class LensReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LensReviewSummary) -> dict:
-    out: dict = {}
-    if "lens_alias" in value:
-        out["LensAlias"] = value["lens_alias"]
-    if "lens_arn" in value:
-        out["LensArn"] = value["lens_arn"]
-    if "lens_version" in value:
-        out["LensVersion"] = value["lens_version"]
-    if "lens_name" in value:
-        out["LensName"] = value["lens_name"]
-    if "lens_status" in value:
-        import capo_wellarchitected.types.lens_status
-
-        out["LensStatus"] = capo_wellarchitected.types.lens_status.serialize_json(
-            value["lens_status"]
-        )
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "risk_counts" in value:
-        import capo_wellarchitected.types.risk_counts
-
-        out["RiskCounts"] = capo_wellarchitected.types.risk_counts.serialize_json(
-            value["risk_counts"]
-        )
-    if "profiles" in value:
-        import capo_wellarchitected.types.workload_profiles
-
-        out["Profiles"] = capo_wellarchitected.types.workload_profiles.serialize_json(
-            value["profiles"]
-        )
-    if "prioritized_risk_counts" in value:
-        import capo_wellarchitected.types.risk_counts
-
-        out["PrioritizedRiskCounts"] = (
-            capo_wellarchitected.types.risk_counts.serialize_json(
-                value["prioritized_risk_counts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LensReviewSummary:
     out: LensReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("LensAlias") is not None:

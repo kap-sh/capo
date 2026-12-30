@@ -30,31 +30,6 @@ class S3ResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ResultItem) -> dict:
-    out: dict = {}
-    if "backup_resource_arn" in value:
-        out["BackupResourceArn"] = value["backup_resource_arn"]
-    if "source_resource_arn" in value:
-        out["SourceResourceArn"] = value["source_resource_arn"]
-    if "backup_vault_name" in value:
-        out["BackupVaultName"] = value["backup_vault_name"]
-    if "object_key" in value:
-        out["ObjectKey"] = value["object_key"]
-    if "object_size" in value:
-        out["ObjectSize"] = value["object_size"]
-    if "creation_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["CreationTime"] = capo_backupsearch.types._prelude.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "e_tag" in value:
-        out["ETag"] = value["e_tag"]
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3ResultItem:
     out: S3ResultItem = {}  # type: ignore[typeddict-item]
     if data.get("BackupResourceArn") is not None:

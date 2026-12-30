@@ -16,16 +16,6 @@ class CreateAnalysisTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnalysisTemplateOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.analysis_template
-
-    out["analysisTemplate"] = capo_cleanrooms.types.analysis_template.serialize_json(
-        value["analysis_template"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAnalysisTemplateOutput:
     out: CreateAnalysisTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisTemplate") is not None:

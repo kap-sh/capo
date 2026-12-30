@@ -19,13 +19,6 @@ class RecommendationResultConfigurationBundle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationResultConfigurationBundle) -> dict:
-    out: dict = {}
-    out["bundleArn"] = value["bundle_arn"]
-    out["versionId"] = value["version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationResultConfigurationBundle:
     out: RecommendationResultConfigurationBundle = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:

@@ -17,15 +17,6 @@ class Delegate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Delegate) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    import capo_workmail.types.member_type
-
-    out["Type"] = capo_workmail.types.member_type.serialize_aws_json_1_1(value["type"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Delegate:
     out: Delegate = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

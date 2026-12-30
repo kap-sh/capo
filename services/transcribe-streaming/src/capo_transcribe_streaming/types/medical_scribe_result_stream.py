@@ -63,54 +63,6 @@ _MedicalScribeResultStream: TypeAlias = (
 MedicalScribeResultStream: TypeAlias = AnyIterator[_MedicalScribeResultStream]
 
 
-def serialize_event_json(value: _MedicalScribeResultStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"MedicalScribeResultStream: cannot serialize unknown event {name!r}"
-            )
-        case {"TranscriptEvent": payload}:
-            import capo_transcribe_streaming.types.medical_scribe_transcript_event
-
-            return capo_transcribe_streaming.types.medical_scribe_transcript_event.serialize_event_json(
-                payload
-            )
-        case {"BadRequestException": payload}:
-            import capo_transcribe_streaming.errors.bad_request_exception
-
-            return capo_transcribe_streaming.errors.bad_request_exception.serialize_event_json(
-                payload
-            )
-        case {"LimitExceededException": payload}:
-            import capo_transcribe_streaming.errors.limit_exceeded_exception
-
-            return capo_transcribe_streaming.errors.limit_exceeded_exception.serialize_event_json(
-                payload
-            )
-        case {"InternalFailureException": payload}:
-            import capo_transcribe_streaming.errors.internal_failure_exception
-
-            return capo_transcribe_streaming.errors.internal_failure_exception.serialize_event_json(
-                payload
-            )
-        case {"ConflictException": payload}:
-            import capo_transcribe_streaming.errors.conflict_exception
-
-            return capo_transcribe_streaming.errors.conflict_exception.serialize_event_json(
-                payload
-            )
-        case {"ServiceUnavailableException": payload}:
-            import capo_transcribe_streaming.errors.service_unavailable_exception
-
-            return capo_transcribe_streaming.errors.service_unavailable_exception.serialize_event_json(
-                payload
-            )
-        case _:
-            raise ValueError(
-                f"MedicalScribeResultStream: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _MedicalScribeResultStream:

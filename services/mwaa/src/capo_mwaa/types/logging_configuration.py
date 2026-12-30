@@ -32,47 +32,6 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingConfiguration) -> dict:
-    out: dict = {}
-    if "dag_processing_logs" in value:
-        import capo_mwaa.types.module_logging_configuration
-
-        out["DagProcessingLogs"] = (
-            capo_mwaa.types.module_logging_configuration.serialize_json(
-                value["dag_processing_logs"]
-            )
-        )
-    if "scheduler_logs" in value:
-        import capo_mwaa.types.module_logging_configuration
-
-        out["SchedulerLogs"] = (
-            capo_mwaa.types.module_logging_configuration.serialize_json(
-                value["scheduler_logs"]
-            )
-        )
-    if "webserver_logs" in value:
-        import capo_mwaa.types.module_logging_configuration
-
-        out["WebserverLogs"] = (
-            capo_mwaa.types.module_logging_configuration.serialize_json(
-                value["webserver_logs"]
-            )
-        )
-    if "worker_logs" in value:
-        import capo_mwaa.types.module_logging_configuration
-
-        out["WorkerLogs"] = capo_mwaa.types.module_logging_configuration.serialize_json(
-            value["worker_logs"]
-        )
-    if "task_logs" in value:
-        import capo_mwaa.types.module_logging_configuration
-
-        out["TaskLogs"] = capo_mwaa.types.module_logging_configuration.serialize_json(
-            value["task_logs"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DagProcessingLogs") is not None:

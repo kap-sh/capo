@@ -15,19 +15,6 @@ class GetInstanceCommunicationLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInstanceCommunicationLimitsResponse) -> dict:
-    out: dict = {}
-    if "communication_limits_config" in value:
-        import capo_connectcampaignsv2.types.instance_communication_limits_config
-
-        out["communicationLimitsConfig"] = (
-            capo_connectcampaignsv2.types.instance_communication_limits_config.serialize_json(
-                value["communication_limits_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetInstanceCommunicationLimitsResponse:
     out: GetInstanceCommunicationLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("communicationLimitsConfig") is not None:

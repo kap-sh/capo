@@ -11,15 +11,6 @@ EphemerisErrorReasonList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisErrorReasonList) -> list:
-    import capo_groundstation.types.ephemeris_error_reason
-
-    out: list = []
-    for item in value:
-        out.append(capo_groundstation.types.ephemeris_error_reason.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EphemerisErrorReasonList:
     import capo_groundstation.types.ephemeris_error_reason
 

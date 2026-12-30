@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.mac_system_integrity_protection_setting_status
 
@@ -90,73 +88,3 @@ def serialize_ec2_query(
         capo_ec2.types.mac_system_integrity_protection_setting_status.serialize_ec2_query(
             value["nvram_protections"], pairs, f"{key_prefix}NvramProtections"
         )
-
-
-def deserialize_ec2_query(
-    el: Element,
-) -> MacSystemIntegrityProtectionConfigurationRequest:
-    out: MacSystemIntegrityProtectionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_apple_internal = el.find("AppleInternal")
-    if child_apple_internal is not None:
-        import capo_ec2.types.mac_system_integrity_protection_setting_status
-
-        out["apple_internal"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
-                child_apple_internal
-            )
-        )
-    child_base_system = el.find("BaseSystem")
-    if child_base_system is not None:
-        import capo_ec2.types.mac_system_integrity_protection_setting_status
-
-        out["base_system"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
-                child_base_system
-            )
-        )
-    child_debugging_restrictions = el.find("DebuggingRestrictions")
-    if child_debugging_restrictions is not None:
-        import capo_ec2.types.mac_system_integrity_protection_setting_status
-
-        out["debugging_restrictions"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
-                child_debugging_restrictions
-            )
-        )
-    child_d_trace_restrictions = el.find("DTraceRestrictions")
-    if child_d_trace_restrictions is not None:
-        import capo_ec2.types.mac_system_integrity_protection_setting_status
-
-        out["d_trace_restrictions"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
-                child_d_trace_restrictions
-            )
-        )
-    child_filesystem_protections = el.find("FilesystemProtections")
-    if child_filesystem_protections is not None:
-        import capo_ec2.types.mac_system_integrity_protection_setting_status
-
-        out["filesystem_protections"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
-                child_filesystem_protections
-            )
-        )
-    child_kext_signing = el.find("KextSigning")
-    if child_kext_signing is not None:
-        import capo_ec2.types.mac_system_integrity_protection_setting_status
-
-        out["kext_signing"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
-                child_kext_signing
-            )
-        )
-    child_nvram_protections = el.find("NvramProtections")
-    if child_nvram_protections is not None:
-        import capo_ec2.types.mac_system_integrity_protection_setting_status
-
-        out["nvram_protections"] = (
-            capo_ec2.types.mac_system_integrity_protection_setting_status.deserialize_ec2_query(
-                child_nvram_protections
-            )
-        )
-    return out

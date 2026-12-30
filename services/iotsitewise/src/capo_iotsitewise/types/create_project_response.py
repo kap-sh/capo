@@ -17,13 +17,6 @@ class CreateProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProjectResponse) -> dict:
-    out: dict = {}
-    out["projectId"] = value["project_id"]
-    out["projectArn"] = value["project_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProjectResponse:
     out: CreateProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("projectId") is not None:

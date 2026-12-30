@@ -11,19 +11,6 @@ VpnConcentratorList: TypeAlias = list["capo_ec2.types.vpn_concentrator.VpnConcen
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpnConcentratorList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.vpn_concentrator
-
-        capo_ec2.types.vpn_concentrator.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpnConcentratorList:
     import capo_ec2.types.vpn_concentrator
 

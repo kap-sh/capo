@@ -16,13 +16,6 @@ class OutputTypeNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputTypeNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> OutputTypeNotFoundException_:
     out: OutputTypeNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

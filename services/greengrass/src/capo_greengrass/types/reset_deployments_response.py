@@ -16,15 +16,6 @@ class ResetDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetDeploymentsResponse) -> dict:
-    out: dict = {}
-    if "deployment_arn" in value:
-        out["DeploymentArn"] = value["deployment_arn"]
-    if "deployment_id" in value:
-        out["DeploymentId"] = value["deployment_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResetDeploymentsResponse:
     out: ResetDeploymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentArn") is not None:

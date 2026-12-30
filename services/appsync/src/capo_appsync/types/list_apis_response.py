@@ -17,17 +17,6 @@ class ListApisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApisResponse) -> dict:
-    out: dict = {}
-    if "apis" in value:
-        import capo_appsync.types.apis
-
-        out["apis"] = capo_appsync.types.apis.serialize_json(value["apis"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApisResponse:
     out: ListApisResponse = {}  # type: ignore[typeddict-item]
     if data.get("apis") is not None:

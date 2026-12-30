@@ -21,14 +21,6 @@ class StripeTokenResponseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StripeTokenResponseOutput) -> dict:
-    out: dict = {}
-    out["bearerToken"] = value["bearer_token"]
-    if "publishable_key" in value:
-        out["publishableKey"] = value["publishable_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> StripeTokenResponseOutput:
     out: StripeTokenResponseOutput = {}  # type: ignore[typeddict-item]
     if data.get("bearerToken") is not None:

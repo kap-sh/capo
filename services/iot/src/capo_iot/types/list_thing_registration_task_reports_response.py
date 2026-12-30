@@ -20,25 +20,6 @@ class ListThingRegistrationTaskReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThingRegistrationTaskReportsResponse) -> dict:
-    out: dict = {}
-    if "resource_links" in value:
-        import capo_iot.types.s3_file_url_list
-
-        out["resourceLinks"] = capo_iot.types.s3_file_url_list.serialize_json(
-            value["resource_links"]
-        )
-    if "report_type" in value:
-        import capo_iot.types.report_type
-
-        out["reportType"] = capo_iot.types.report_type.serialize_json(
-            value["report_type"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListThingRegistrationTaskReportsResponse:
     out: ListThingRegistrationTaskReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceLinks") is not None:

@@ -15,9 +15,5 @@ SharedResourceErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharedResourceErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SharedResourceErrorCode:
     return cast(SharedResourceErrorCode, data)

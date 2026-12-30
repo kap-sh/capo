@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.output_format
@@ -66,41 +64,3 @@ def serialize_ec2_query(
         capo_ec2.types.tag_specification_list.serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateCapacityManagerDataExportRequest:
-    out: CreateCapacityManagerDataExportRequest = {}  # type: ignore[typeddict-item]
-    child_s3_bucket_name = el.find("S3BucketName")
-    if child_s3_bucket_name is not None:
-        out["s3_bucket_name"] = str(child_s3_bucket_name.text or "")
-    child_s3_bucket_prefix = el.find("S3BucketPrefix")
-    if child_s3_bucket_prefix is not None:
-        out["s3_bucket_prefix"] = str(child_s3_bucket_prefix.text or "")
-    child_schedule = el.find("Schedule")
-    if child_schedule is not None:
-        import capo_ec2.types.schedule
-
-        out["schedule"] = capo_ec2.types.schedule.deserialize_ec2_query(child_schedule)
-    child_output_format = el.find("OutputFormat")
-    if child_output_format is not None:
-        import capo_ec2.types.output_format
-
-        out["output_format"] = capo_ec2.types.output_format.deserialize_ec2_query(
-            child_output_format
-        )
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    return out

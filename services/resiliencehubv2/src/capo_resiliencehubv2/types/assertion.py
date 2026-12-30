@@ -28,31 +28,6 @@ class Assertion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Assertion) -> dict:
-    out: dict = {}
-    out["serviceArn"] = value["service_arn"]
-    out["assertionId"] = value["assertion_id"]
-    out["text"] = value["text"]
-    import capo_resiliencehubv2.types.assertion_source
-
-    out["source"] = capo_resiliencehubv2.types.assertion_source.serialize_json(
-        value["source"]
-    )
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Assertion:
     out: Assertion = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:

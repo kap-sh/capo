@@ -74,38 +74,3 @@ def serialize_aws_json_1_1(value: StartSessionInput) -> dict:
 
         out["Tags"] = capo_emr.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartSessionInput:
-    out: StartSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    if data.get("EngineConfigurations") is not None:
-        import capo_emr.types.configuration_list
-
-        out["engine_configurations"] = (
-            capo_emr.types.configuration_list.deserialize_aws_json_1_1(
-                data["EngineConfigurations"]
-            )
-        )
-    if data.get("MonitoringConfiguration") is not None:
-        import capo_emr.types.session_monitoring_configuration
-
-        out["monitoring_configuration"] = (
-            capo_emr.types.session_monitoring_configuration.deserialize_aws_json_1_1(
-                data["MonitoringConfiguration"]
-            )
-        )
-    if data.get("SessionIdleTimeoutInMinutes") is not None:
-        out["session_idle_timeout_in_minutes"] = data["SessionIdleTimeoutInMinutes"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_emr.types.tag_list
-
-        out["tags"] = capo_emr.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out

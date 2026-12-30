@@ -40,22 +40,3 @@ def serialize_json(value: ListRegionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListRegionsRequest:
-    out: ListRegionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("RegionOptStatusContains") is not None:
-        import capo_account.types.region_opt_status_list
-
-        out["region_opt_status_contains"] = (
-            capo_account.types.region_opt_status_list.deserialize_json(
-                data["RegionOptStatusContains"]
-            )
-        )
-    return out

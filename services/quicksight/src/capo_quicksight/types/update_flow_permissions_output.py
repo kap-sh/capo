@@ -24,19 +24,6 @@ class UpdateFlowPermissionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowPermissionsOutput) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    import capo_quicksight.types.permissions_list
-
-    out["Permissions"] = capo_quicksight.types.permissions_list.serialize_json(
-        value["permissions"]
-    )
-    out["RequestId"] = value["request_id"]
-    out["FlowId"] = value["flow_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateFlowPermissionsOutput:
     out: UpdateFlowPermissionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -64,36 +64,3 @@ def serialize_json(value: SparkGluePropertiesInput) -> dict:
     if "worker_type" in value:
         out["workerType"] = value["worker_type"]
     return out
-
-
-def deserialize_json(data: dict) -> SparkGluePropertiesInput:
-    out: SparkGluePropertiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("additionalArgs") is not None:
-        import capo_datazone.types.spark_glue_args
-
-        out["additional_args"] = capo_datazone.types.spark_glue_args.deserialize_json(
-            data["additionalArgs"]
-        )
-    if data.get("glueConnectionName") is not None:
-        out["glue_connection_name"] = data["glueConnectionName"]
-    if data.get("glueConnectionNames") is not None:
-        import capo_datazone.types.glue_connection_names
-
-        out["glue_connection_names"] = (
-            capo_datazone.types.glue_connection_names.deserialize_json(
-                data["glueConnectionNames"]
-            )
-        )
-    if data.get("glueVersion") is not None:
-        out["glue_version"] = data["glueVersion"]
-    if data.get("idleTimeout") is not None:
-        out["idle_timeout"] = data["idleTimeout"]
-    if data.get("javaVirtualEnv") is not None:
-        out["java_virtual_env"] = data["javaVirtualEnv"]
-    if data.get("numberOfWorkers") is not None:
-        out["number_of_workers"] = data["numberOfWorkers"]
-    if data.get("pythonVirtualEnv") is not None:
-        out["python_virtual_env"] = data["pythonVirtualEnv"]
-    if data.get("workerType") is not None:
-        out["worker_type"] = data["workerType"]
-    return out

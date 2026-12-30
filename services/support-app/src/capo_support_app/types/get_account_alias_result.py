@@ -16,13 +16,6 @@ class GetAccountAliasResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountAliasResult) -> dict:
-    out: dict = {}
-    if "account_alias" in value:
-        out["accountAlias"] = value["account_alias"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountAliasResult:
     out: GetAccountAliasResult = {}  # type: ignore[typeddict-item]
     if data.get("accountAlias") is not None:

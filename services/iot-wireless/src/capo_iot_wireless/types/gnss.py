@@ -74,30 +74,3 @@ def serialize_json(value: Gnss) -> dict:
         )
     out["Use2DSolver"] = value.get("use2_d_solver", False)
     return out
-
-
-def deserialize_json(data: dict) -> Gnss:
-    out: Gnss = {}  # type: ignore[typeddict-item]
-    if data.get("Payload") is not None:
-        out["payload"] = data["Payload"]
-    else:
-        out["payload"] = ""
-    if data.get("CaptureTime") is not None:
-        out["capture_time"] = float(data["CaptureTime"])
-    if data.get("CaptureTimeAccuracy") is not None:
-        out["capture_time_accuracy"] = float(data["CaptureTimeAccuracy"])
-    if data.get("AssistPosition") is not None:
-        import capo_iot_wireless.types.assist_position
-
-        out["assist_position"] = (
-            capo_iot_wireless.types.assist_position.deserialize_json(
-                data["AssistPosition"]
-            )
-        )
-    if data.get("AssistAltitude") is not None:
-        out["assist_altitude"] = float(data["AssistAltitude"])
-    if data.get("Use2DSolver") is not None:
-        out["use2_d_solver"] = data["Use2DSolver"]
-    else:
-        out["use2_d_solver"] = False
-    return out

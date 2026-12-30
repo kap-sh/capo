@@ -17,12 +17,3 @@ class GetSupplyChainManagedPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetSupplyChainManagedPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSupplyChainManagedPolicyRequest:
-    out: GetSupplyChainManagedPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

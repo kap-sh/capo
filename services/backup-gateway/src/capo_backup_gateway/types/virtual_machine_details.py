@@ -31,35 +31,6 @@ class VirtualMachineDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VirtualMachineDetails) -> dict:
-    out: dict = {}
-    if "host_name" in value:
-        out["HostName"] = value["host_name"]
-    if "hypervisor_id" in value:
-        out["HypervisorId"] = value["hypervisor_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "last_backup_date" in value:
-        import capo_backup_gateway.types.time
-
-        out["LastBackupDate"] = capo_backup_gateway.types.time.serialize_aws_json_1_0(
-            value["last_backup_date"]
-        )
-    if "vmware_tags" in value:
-        import capo_backup_gateway.types.vmware_tags
-
-        out["VmwareTags"] = (
-            capo_backup_gateway.types.vmware_tags.serialize_aws_json_1_0(
-                value["vmware_tags"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VirtualMachineDetails:
     out: VirtualMachineDetails = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:
@@ -92,33 +63,6 @@ def deserialize_aws_json_1_0(data: dict) -> VirtualMachineDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VirtualMachineDetails) -> dict:
-    out: dict = {}
-    if "host_name" in value:
-        out["HostName"] = value["host_name"]
-    if "hypervisor_id" in value:
-        out["HypervisorId"] = value["hypervisor_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "path" in value:
-        out["Path"] = value["path"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "last_backup_date" in value:
-        import capo_backup_gateway.types.time
-
-        out["LastBackupDate"] = capo_backup_gateway.types.time.serialize_cbor(
-            value["last_backup_date"]
-        )
-    if "vmware_tags" in value:
-        import capo_backup_gateway.types.vmware_tags
-
-        out["VmwareTags"] = capo_backup_gateway.types.vmware_tags.serialize_cbor(
-            value["vmware_tags"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> VirtualMachineDetails:
     out: VirtualMachineDetails = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:

@@ -24,18 +24,3 @@ def serialize_json(value: BatchCreateRelatedItemIdentifier) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchCreateRelatedItemIdentifier:
-    out: BatchCreateRelatedItemIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("caseIdentifier") is not None:
-        import capo_connectcases.types.case_identifier_union
-
-        out["case_identifier"] = (
-            capo_connectcases.types.case_identifier_union.deserialize_json(
-                data["caseIdentifier"]
-            )
-        )
-    else:
-        out["case_identifier"] = {"$unknown": {"name": ""}}
-    return out

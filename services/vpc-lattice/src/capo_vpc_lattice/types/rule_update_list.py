@@ -16,14 +16,3 @@ def serialize_json(value: RuleUpdateList) -> list:
     for item in value:
         out.append(capo_vpc_lattice.types.rule_update.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RuleUpdateList:
-    import capo_vpc_lattice.types.rule_update
-
-    out: RuleUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_vpc_lattice.types.rule_update.deserialize_json(item))
-    return out

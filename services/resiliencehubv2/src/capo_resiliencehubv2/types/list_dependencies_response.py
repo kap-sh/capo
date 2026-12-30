@@ -18,20 +18,6 @@ class ListDependenciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDependenciesResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.dependency_summary_list
-
-    out["dependencySummaries"] = (
-        capo_resiliencehubv2.types.dependency_summary_list.serialize_json(
-            value["dependency_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDependenciesResponse:
     out: ListDependenciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dependencySummaries") is not None:

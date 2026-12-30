@@ -45,41 +45,6 @@ class GetCollaborationConfiguredModelAlgorithmAssociationResponse(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: GetCollaborationConfiguredModelAlgorithmAssociationResponse,
-) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["configuredModelAlgorithmAssociationArn"] = value[
-        "configured_model_algorithm_association_arn"
-    ]
-    out["membershipIdentifier"] = value["membership_identifier"]
-    out["collaborationIdentifier"] = value["collaboration_identifier"]
-    out["configuredModelAlgorithmArn"] = value["configured_model_algorithm_arn"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["creatorAccountId"] = value["creator_account_id"]
-    if "privacy_configuration" in value:
-        import capo_cleanroomsml.types.privacy_configuration
-
-        out["privacyConfiguration"] = (
-            capo_cleanroomsml.types.privacy_configuration.serialize_json(
-                value["privacy_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GetCollaborationConfiguredModelAlgorithmAssociationResponse:

@@ -15,19 +15,6 @@ class ListSitesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSitesOutput) -> dict:
-    out: dict = {}
-    if "sites" in value:
-        import capo_outposts.types.site_list_definition
-
-        out["Sites"] = capo_outposts.types.site_list_definition.serialize_json(
-            value["sites"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSitesOutput:
     out: ListSitesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Sites") is not None:

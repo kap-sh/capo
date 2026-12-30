@@ -50,56 +50,6 @@ class StackSetSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: StackSetSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_set_name" in value:
-        pairs.append((f"{key_prefix}StackSetName", str(value["stack_set_name"])))
-    if "stack_set_id" in value:
-        pairs.append((f"{key_prefix}StackSetId", str(value["stack_set_id"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "status" in value:
-        import capo_cloudformation.types.stack_set_status
-
-        capo_cloudformation.types.stack_set_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "auto_deployment" in value:
-        import capo_cloudformation.types.auto_deployment
-
-        capo_cloudformation.types.auto_deployment.serialize_query(
-            value["auto_deployment"], pairs, f"{key_prefix}AutoDeployment"
-        )
-    if "permission_model" in value:
-        import capo_cloudformation.types.permission_models
-
-        capo_cloudformation.types.permission_models.serialize_query(
-            value["permission_model"], pairs, f"{key_prefix}PermissionModel"
-        )
-    if "drift_status" in value:
-        import capo_cloudformation.types.stack_drift_status
-
-        capo_cloudformation.types.stack_drift_status.serialize_query(
-            value["drift_status"], pairs, f"{key_prefix}DriftStatus"
-        )
-    if "last_drift_check_timestamp" in value:
-        import capo_cloudformation.types.timestamp
-
-        capo_cloudformation.types.timestamp.serialize_query(
-            value["last_drift_check_timestamp"],
-            pairs,
-            f"{key_prefix}LastDriftCheckTimestamp",
-        )
-    if "managed_execution" in value:
-        import capo_cloudformation.types.managed_execution
-
-        capo_cloudformation.types.managed_execution.serialize_query(
-            value["managed_execution"], pairs, f"{key_prefix}ManagedExecution"
-        )
-
-
 def deserialize_query(el: Element) -> StackSetSummary:
     out: StackSetSummary = {}  # type: ignore[typeddict-item]
     child_stack_set_name = el.find("StackSetName")

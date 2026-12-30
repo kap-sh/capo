@@ -48,67 +48,6 @@ class OidcConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OidcConfigOutput) -> dict:
-    out: dict = {}
-    if "issuer_url" in value:
-        out["IssuerUrl"] = value["issuer_url"]
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "token_type" in value:
-        import capo_amplifygen3.types.access_control_token_type
-
-        out["TokenType"] = (
-            capo_amplifygen3.types.access_control_token_type.serialize_json(
-                value["token_type"]
-            )
-        )
-    if "token_validations" in value:
-        import capo_amplifygen3.types.token_validation_list
-
-        out["TokenValidations"] = (
-            capo_amplifygen3.types.token_validation_list.serialize_json(
-                value["token_validations"]
-            )
-        )
-    if "authorization_endpoint" in value:
-        out["AuthorizationEndpoint"] = value["authorization_endpoint"]
-    if "token_endpoint" in value:
-        out["TokenEndpoint"] = value["token_endpoint"]
-    if "grant_type" in value:
-        import capo_amplifygen3.types.access_control_grant_type
-
-        out["GrantType"] = (
-            capo_amplifygen3.types.access_control_grant_type.serialize_json(
-                value["grant_type"]
-            )
-        )
-    if "refresh_token_strategy" in value:
-        import capo_amplifygen3.types.refresh_token_strategy
-
-        out["RefreshTokenStrategy"] = (
-            capo_amplifygen3.types.refresh_token_strategy.serialize_json(
-                value["refresh_token_strategy"]
-            )
-        )
-    if "authorize_request_params" in value:
-        import capo_amplifygen3.types.request_params_map
-
-        out["AuthorizeRequestParams"] = (
-            capo_amplifygen3.types.request_params_map.serialize_json(
-                value["authorize_request_params"]
-            )
-        )
-    if "token_request_params" in value:
-        import capo_amplifygen3.types.request_params_map
-
-        out["TokenRequestParams"] = (
-            capo_amplifygen3.types.request_params_map.serialize_json(
-                value["token_request_params"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OidcConfigOutput:
     out: OidcConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("IssuerUrl") is not None:

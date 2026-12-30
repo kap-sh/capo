@@ -11,7 +11,3 @@ SpanIds: TypeAlias = list["capo_bedrock_agentcore.types.span_id.SpanId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: SpanIds) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> SpanIds:
-    return [item for item in data if item is not None]

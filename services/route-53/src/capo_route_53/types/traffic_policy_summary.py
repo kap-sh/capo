@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.rr_type
@@ -29,17 +29,6 @@ class TrafficPolicySummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TrafficPolicySummary, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "Name").text = str(value["name"])
-    import capo_route_53.types.rr_type
-
-    capo_route_53.types.rr_type.serialize_xml(value["type"], el, "Type")
-    SubElement(el, "LatestVersion").text = str(value["latest_version"])
-    SubElement(el, "TrafficPolicyCount").text = str(value["traffic_policy_count"])
-
-
 def deserialize_xml(el: Element) -> TrafficPolicySummary:
     out: TrafficPolicySummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

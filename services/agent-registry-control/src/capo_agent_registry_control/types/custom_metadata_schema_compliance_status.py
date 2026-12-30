@@ -10,9 +10,5 @@ CustomMetadataSchemaComplianceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomMetadataSchemaComplianceStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CustomMetadataSchemaComplianceStatus:
     return cast(CustomMetadataSchemaComplianceStatus, data)

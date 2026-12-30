@@ -11,17 +11,6 @@ BatchGetRouterOutputErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetRouterOutputErrorList) -> list:
-    import capo_mediaconnect.types.batch_get_router_output_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mediaconnect.types.batch_get_router_output_error.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchGetRouterOutputErrorList:
     import capo_mediaconnect.types.batch_get_router_output_error
 

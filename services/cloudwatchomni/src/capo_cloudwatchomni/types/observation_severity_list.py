@@ -18,16 +18,3 @@ def serialize_cbor(value: ObservationSeverityList) -> list:
     for item in value:
         out.append(capo_cloudwatchomni.types.observation_severity.serialize_cbor(item))
     return out
-
-
-def deserialize_cbor(data: list) -> ObservationSeverityList:
-    import capo_cloudwatchomni.types.observation_severity
-
-    out: ObservationSeverityList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatchomni.types.observation_severity.deserialize_cbor(item)
-        )
-    return out

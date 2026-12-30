@@ -19,27 +19,6 @@ class GetResourceRequestStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetResourceRequestStatusOutput) -> dict:
-    out: dict = {}
-    if "progress_event" in value:
-        import capo_cloudcontrol.types.progress_event
-
-        out["ProgressEvent"] = (
-            capo_cloudcontrol.types.progress_event.serialize_aws_json_1_0(
-                value["progress_event"]
-            )
-        )
-    if "hooks_progress_event" in value:
-        import capo_cloudcontrol.types.hooks_progress_event
-
-        out["HooksProgressEvent"] = (
-            capo_cloudcontrol.types.hooks_progress_event.serialize_aws_json_1_0(
-                value["hooks_progress_event"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetResourceRequestStatusOutput:
     out: GetResourceRequestStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProgressEvent") is not None:

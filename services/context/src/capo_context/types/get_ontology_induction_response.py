@@ -61,54 +61,6 @@ class GetOntologyInductionResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOntologyInductionResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_context.types.ontology_induction_status
-
-    out["status"] = capo_context.types.ontology_induction_status.serialize_cbor(
-        value["status"]
-    )
-    if "failure" in value:
-        import capo_context.types.ontology_induction_failure
-
-        out["failure"] = capo_context.types.ontology_induction_failure.serialize_cbor(
-            value["failure"]
-        )
-    if "ontology_name" in value:
-        out["ontologyName"] = value["ontology_name"]
-    if "ontology_description" in value:
-        out["ontologyDescription"] = value["ontology_description"]
-    if "ontology_id" in value:
-        out["ontologyId"] = value["ontology_id"]
-    if "ontology_arn" in value:
-        out["ontologyArn"] = value["ontology_arn"]
-    import capo_context.types._prelude.timestamp
-
-    out["createdAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "seed_ontology_id" in value:
-        out["seedOntologyId"] = value["seed_ontology_id"]
-    if "prompt" in value:
-        out["prompt"] = value["prompt"]
-    if "input_config" in value:
-        import capo_context.types.ontology_induction_input_config_summary
-
-        out["inputConfig"] = (
-            capo_context.types.ontology_induction_input_config_summary.serialize_cbor(
-                value["input_config"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetOntologyInductionResponse:
     out: GetOntologyInductionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

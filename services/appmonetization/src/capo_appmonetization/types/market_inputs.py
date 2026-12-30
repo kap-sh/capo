@@ -62,37 +62,6 @@ def serialize_json(value: MarketInputs) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MarketInputs:
-    out: MarketInputs = {}  # type: ignore[typeddict-item]
-    if data.get("expectedUsers") is not None:
-        out["expected_users"] = data["expectedUsers"]
-    if data.get("measuredConversion") is not None:
-        import capo_appmonetization.types.measured_conversion
-
-        out["measured_conversion"] = (
-            capo_appmonetization.types.measured_conversion.deserialize_json(
-                data["measuredConversion"]
-            )
-        )
-    if data.get("customerTypes") is not None:
-        import capo_appmonetization.types.customer_type_list
-
-        out["customer_types"] = (
-            capo_appmonetization.types.customer_type_list.deserialize_json(
-                data["customerTypes"]
-            )
-        )
-    if data.get("checkoutDropOff") is not None:
-        import capo_appmonetization.types.checkout_drop_off
-
-        out["checkout_drop_off"] = (
-            capo_appmonetization.types.checkout_drop_off.deserialize_json(
-                data["checkoutDropOff"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MarketInputs) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expected_users" in value:

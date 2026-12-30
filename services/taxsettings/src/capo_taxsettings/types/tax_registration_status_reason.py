@@ -19,15 +19,6 @@ class TaxRegistrationStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxRegistrationStatusReason) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> TaxRegistrationStatusReason:
     out: TaxRegistrationStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

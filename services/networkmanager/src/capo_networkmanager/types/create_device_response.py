@@ -14,15 +14,6 @@ class CreateDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeviceResponse) -> dict:
-    out: dict = {}
-    if "device" in value:
-        import capo_networkmanager.types.device
-
-        out["Device"] = capo_networkmanager.types.device.serialize_json(value["device"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateDeviceResponse:
     out: CreateDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Device") is not None:

@@ -22,16 +22,3 @@ def serialize_json(value: GlobalIdentity) -> dict:
     out["Lac"] = value["lac"]
     out["GeranCid"] = value["geran_cid"]
     return out
-
-
-def deserialize_json(data: dict) -> GlobalIdentity:
-    out: GlobalIdentity = {}  # type: ignore[typeddict-item]
-    if data.get("Lac") is not None:
-        out["lac"] = data["Lac"]
-    else:
-        out["lac"] = 0
-    if data.get("GeranCid") is not None:
-        out["geran_cid"] = data["GeranCid"]
-    else:
-        out["geran_cid"] = 0
-    return out

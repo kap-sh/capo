@@ -19,21 +19,6 @@ class ListBackupPlanTemplatesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackupPlanTemplatesOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "backup_plan_templates_list" in value:
-        import capo_backup.types.backup_plan_templates_list
-
-        out["BackupPlanTemplatesList"] = (
-            capo_backup.types.backup_plan_templates_list.serialize_json(
-                value["backup_plan_templates_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListBackupPlanTemplatesOutput:
     out: ListBackupPlanTemplatesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -20,18 +20,3 @@ class GetConfiguredModelAlgorithmAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: GetConfiguredModelAlgorithmAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetConfiguredModelAlgorithmAssociationRequest:
-    out: GetConfiguredModelAlgorithmAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configuredModelAlgorithmAssociationArn") is not None:
-        out["configured_model_algorithm_association_arn"] = data[
-            "configuredModelAlgorithmAssociationArn"
-        ]
-    else:
-        out["configured_model_algorithm_association_arn"] = ""
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    return out

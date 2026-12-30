@@ -16,19 +16,6 @@ class UpdateRepositoryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRepositoryResult) -> dict:
-    out: dict = {}
-    if "repository" in value:
-        import capo_codeartifact.types.repository_description
-
-        out["repository"] = (
-            capo_codeartifact.types.repository_description.serialize_json(
-                value["repository"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRepositoryResult:
     out: UpdateRepositoryResult = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:

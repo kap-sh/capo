@@ -42,59 +42,6 @@ class UpdateRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuleResponse) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "retention_period" in value:
-        import capo_rbin.types.retention_period
-
-        out["RetentionPeriod"] = capo_rbin.types.retention_period.serialize_json(
-            value["retention_period"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "resource_type" in value:
-        import capo_rbin.types.resource_type
-
-        out["ResourceType"] = capo_rbin.types.resource_type.serialize_json(
-            value["resource_type"]
-        )
-    if "resource_tags" in value:
-        import capo_rbin.types.resource_tags
-
-        out["ResourceTags"] = capo_rbin.types.resource_tags.serialize_json(
-            value["resource_tags"]
-        )
-    if "status" in value:
-        import capo_rbin.types.rule_status
-
-        out["Status"] = capo_rbin.types.rule_status.serialize_json(value["status"])
-    if "lock_state" in value:
-        import capo_rbin.types.lock_state
-
-        out["LockState"] = capo_rbin.types.lock_state.serialize_json(
-            value["lock_state"]
-        )
-    if "lock_end_time" in value:
-        import capo_rbin.types.time_stamp
-
-        out["LockEndTime"] = capo_rbin.types.time_stamp.serialize_json(
-            value["lock_end_time"]
-        )
-    if "rule_arn" in value:
-        out["RuleArn"] = value["rule_arn"]
-    if "exclude_resource_tags" in value:
-        import capo_rbin.types.exclude_resource_tags
-
-        out["ExcludeResourceTags"] = (
-            capo_rbin.types.exclude_resource_tags.serialize_json(
-                value["exclude_resource_tags"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRuleResponse:
     out: UpdateRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

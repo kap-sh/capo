@@ -45,39 +45,6 @@ class UpdateCollectionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCollectionDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "vector_options" in value:
-        import capo_opensearchserverless.types.vector_options
-
-        out["vectorOptions"] = (
-            capo_opensearchserverless.types.vector_options.serialize_aws_json_1_0(
-                value["vector_options"]
-            )
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_date" in value:
-        out["createdDate"] = value["created_date"]
-    if "last_modified_date" in value:
-        out["lastModifiedDate"] = value["last_modified_date"]
-    if "deletion_protection" in value:
-        out["deletionProtection"] = value["deletion_protection"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateCollectionDetail:
     out: UpdateCollectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.client_id_list_type
     import capo_iam.types.context_provider
@@ -71,44 +69,3 @@ def serialize_query(
                 str(value["identity_center_instance_arn"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> CreateOpenIDConnectProviderRequest:
-    out: CreateOpenIDConnectProviderRequest = {}  # type: ignore[typeddict-item]
-    child_url = el.find("Url")
-    if child_url is not None:
-        out["url"] = str(child_url.text or "")
-    else:
-        out["url"] = ""
-    child_client_id_list = el.find("ClientIDList")
-    if child_client_id_list is not None:
-        import capo_iam.types.client_id_list_type
-
-        out["client_id_list"] = capo_iam.types.client_id_list_type.deserialize_query(
-            child_client_id_list
-        )
-    child_thumbprint_list = el.find("ThumbprintList")
-    if child_thumbprint_list is not None:
-        import capo_iam.types.thumbprint_list_type
-
-        out["thumbprint_list"] = capo_iam.types.thumbprint_list_type.deserialize_query(
-            child_thumbprint_list
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_iam.types.tag_list_type
-
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
-    child_context_provider = el.find("ContextProvider")
-    if child_context_provider is not None:
-        import capo_iam.types.context_provider
-
-        out["context_provider"] = capo_iam.types.context_provider.deserialize_query(
-            child_context_provider
-        )
-    child_identity_center_instance_arn = el.find("IdentityCenterInstanceArn")
-    if child_identity_center_instance_arn is not None:
-        out["identity_center_instance_arn"] = str(
-            child_identity_center_instance_arn.text or ""
-        )
-    return out

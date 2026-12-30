@@ -43,43 +43,6 @@ class CreateWebFunctionRevisionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWebFunctionRevisionResponse) -> dict:
-    out: dict = {}
-    out["functionArn"] = value["function_arn"]
-    out["revisionArn"] = value["revision_arn"]
-    out["revisionId"] = value["revision_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    import capo_lambda_web.types.build_config
-
-    out["buildConfig"] = capo_lambda_web.types.build_config.serialize_json(
-        value["build_config"]
-    )
-    import capo_lambda_web.types.service_config
-
-    out["serviceConfig"] = capo_lambda_web.types.service_config.serialize_json(
-        value["service_config"]
-    )
-    import capo_lambda_web.types.revision_state
-
-    out["state"] = capo_lambda_web.types.revision_state.serialize_json(value["state"])
-    out["stateReason"] = value["state_reason"]
-    if "errors" in value:
-        import capo_lambda_web.types.revision_errors
-
-        out["errors"] = capo_lambda_web.types.revision_errors.serialize_json(
-            value["errors"]
-        )
-    import capo_lambda_web.types.date_time
-
-    out["createdAt"] = capo_lambda_web.types.date_time.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWebFunctionRevisionResponse:
     out: CreateWebFunctionRevisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("functionArn") is not None:

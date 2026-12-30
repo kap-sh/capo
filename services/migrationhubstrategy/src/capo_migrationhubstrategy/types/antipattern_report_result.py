@@ -30,33 +30,6 @@ class AntipatternReportResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AntipatternReportResult) -> dict:
-    out: dict = {}
-    if "analyzer_name" in value:
-        import capo_migrationhubstrategy.types.analyzer_name_union
-
-        out["analyzerName"] = (
-            capo_migrationhubstrategy.types.analyzer_name_union.serialize_json(
-                value["analyzer_name"]
-            )
-        )
-    if "anti_pattern_report_s3_object" in value:
-        import capo_migrationhubstrategy.types.s3_object
-
-        out["antiPatternReportS3Object"] = (
-            capo_migrationhubstrategy.types.s3_object.serialize_json(
-                value["anti_pattern_report_s3_object"]
-            )
-        )
-    if "antipattern_report_status" in value:
-        out["antipatternReportStatus"] = value["antipattern_report_status"]
-    if "antipattern_report_status_message" in value:
-        out["antipatternReportStatusMessage"] = value[
-            "antipattern_report_status_message"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> AntipatternReportResult:
     out: AntipatternReportResult = {}  # type: ignore[typeddict-item]
     if data.get("analyzerName") is not None:

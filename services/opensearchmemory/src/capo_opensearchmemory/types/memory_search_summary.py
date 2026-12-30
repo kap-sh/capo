@@ -40,58 +40,6 @@ class MemorySearchSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MemorySearchSummary) -> dict:
-    out: dict = {}
-    out["memoryId"] = value["memory_id"]
-    if "memory_type" in value:
-        import capo_opensearchmemory.types.memory_type
-
-        out["memoryType"] = (
-            capo_opensearchmemory.types.memory_type.serialize_aws_json_1_0(
-                value["memory_type"]
-            )
-        )
-    if "strategy_name" in value:
-        out["strategyName"] = value["strategy_name"]
-    if "content" in value:
-        out["content"] = value["content"]
-    if "score" in value:
-        out["score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "system_metadata" in value:
-        import capo_opensearchmemory.types.system_metadata
-
-        out["systemMetadata"] = (
-            capo_opensearchmemory.types.system_metadata.serialize_aws_json_1_0(
-                value["system_metadata"]
-            )
-        )
-    if "metadata" in value:
-        import capo_opensearchmemory.types.metadata_map
-
-        out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.serialize_aws_json_1_0(
-                value["metadata"]
-            )
-        )
-    if "source_event_ids" in value:
-        import capo_opensearchmemory.types.source_event_id_list
-
-        out["sourceEventIds"] = (
-            capo_opensearchmemory.types.source_event_id_list.serialize_aws_json_1_0(
-                value["source_event_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MemorySearchSummary:
     out: MemorySearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:

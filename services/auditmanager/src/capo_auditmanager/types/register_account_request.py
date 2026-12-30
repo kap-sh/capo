@@ -24,12 +24,3 @@ def serialize_json(value: RegisterAccountRequest) -> dict:
     if "delegated_admin_account" in value:
         out["delegatedAdminAccount"] = value["delegated_admin_account"]
     return out
-
-
-def deserialize_json(data: dict) -> RegisterAccountRequest:
-    out: RegisterAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("kmsKey") is not None:
-        out["kms_key"] = data["kmsKey"]
-    if data.get("delegatedAdminAccount") is not None:
-        out["delegated_admin_account"] = data["delegatedAdminAccount"]
-    return out

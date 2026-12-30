@@ -17,12 +17,3 @@ class GetControlRequest(TypedDict, closed=True):
 def serialize_json(value: GetControlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetControlRequest:
-    out: GetControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("controlId") is not None:
-        out["control_id"] = data["controlId"]
-    else:
-        out["control_id"] = ""
-    return out

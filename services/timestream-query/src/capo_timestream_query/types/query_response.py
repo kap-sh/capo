@@ -33,42 +33,6 @@ class QueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryResponse) -> dict:
-    out: dict = {}
-    out["QueryId"] = value["query_id"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_timestream_query.types.row_list
-
-    out["Rows"] = capo_timestream_query.types.row_list.serialize_aws_json_1_0(
-        value["rows"]
-    )
-    import capo_timestream_query.types.column_info_list
-
-    out["ColumnInfo"] = (
-        capo_timestream_query.types.column_info_list.serialize_aws_json_1_0(
-            value["column_info"]
-        )
-    )
-    if "query_status" in value:
-        import capo_timestream_query.types.query_status
-
-        out["QueryStatus"] = (
-            capo_timestream_query.types.query_status.serialize_aws_json_1_0(
-                value["query_status"]
-            )
-        )
-    if "query_insights_response" in value:
-        import capo_timestream_query.types.query_insights_response
-
-        out["QueryInsightsResponse"] = (
-            capo_timestream_query.types.query_insights_response.serialize_aws_json_1_0(
-                value["query_insights_response"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> QueryResponse:
     out: QueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:

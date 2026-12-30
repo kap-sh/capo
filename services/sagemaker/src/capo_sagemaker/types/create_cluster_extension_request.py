@@ -52,24 +52,3 @@ def serialize_aws_json_1_1(value: CreateClusterExtensionRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateClusterExtensionRequest:
-    out: CreateClusterExtensionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    if data.get("ExtensionName") is not None:
-        out["extension_name"] = data["ExtensionName"]
-    if data.get("ExtensionVersion") is not None:
-        out["extension_version"] = data["ExtensionVersion"]
-    if data.get("ConfigurationValues") is not None:
-        out["configuration_values"] = data["ConfigurationValues"]
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

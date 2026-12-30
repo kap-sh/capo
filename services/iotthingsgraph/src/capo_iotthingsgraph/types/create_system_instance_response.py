@@ -16,19 +16,6 @@ class CreateSystemInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSystemInstanceResponse) -> dict:
-    out: dict = {}
-    if "summary" in value:
-        import capo_iotthingsgraph.types.system_instance_summary
-
-        out["summary"] = (
-            capo_iotthingsgraph.types.system_instance_summary.serialize_aws_json_1_1(
-                value["summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSystemInstanceResponse:
     out: CreateSystemInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:

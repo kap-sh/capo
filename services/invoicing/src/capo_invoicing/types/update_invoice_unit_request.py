@@ -50,24 +50,3 @@ def serialize_aws_json_1_0(value: UpdateInvoiceUnitRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateInvoiceUnitRequest:
-    out: UpdateInvoiceUnitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InvoiceUnitArn") is not None:
-        out["invoice_unit_arn"] = data["InvoiceUnitArn"]
-    else:
-        out["invoice_unit_arn"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("TaxInheritanceDisabled") is not None:
-        out["tax_inheritance_disabled"] = data["TaxInheritanceDisabled"]
-    if data.get("Rule") is not None:
-        import capo_invoicing.types.invoice_unit_rule
-
-        out["rule"] = capo_invoicing.types.invoice_unit_rule.deserialize_aws_json_1_0(
-            data["Rule"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

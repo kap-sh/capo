@@ -21,21 +21,6 @@ class PutAppInstanceUserExpirationSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAppInstanceUserExpirationSettingsResponse) -> dict:
-    out: dict = {}
-    if "app_instance_user_arn" in value:
-        out["AppInstanceUserArn"] = value["app_instance_user_arn"]
-    if "expiration_settings" in value:
-        import capo_chime_sdk_identity.types.expiration_settings
-
-        out["ExpirationSettings"] = (
-            capo_chime_sdk_identity.types.expiration_settings.serialize_json(
-                value["expiration_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutAppInstanceUserExpirationSettingsResponse:
     out: PutAppInstanceUserExpirationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:

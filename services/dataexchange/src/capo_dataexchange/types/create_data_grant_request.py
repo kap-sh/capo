@@ -55,38 +55,3 @@ def serialize_json(value: CreateDataGrantRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateDataGrantRequest:
-    out: CreateDataGrantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("GrantDistributionScope") is not None:
-        out["grant_distribution_scope"] = data["GrantDistributionScope"]
-    else:
-        out["grant_distribution_scope"] = ""
-    if data.get("ReceiverPrincipal") is not None:
-        out["receiver_principal"] = data["ReceiverPrincipal"]
-    else:
-        out["receiver_principal"] = ""
-    if data.get("SourceDataSetId") is not None:
-        out["source_data_set_id"] = data["SourceDataSetId"]
-    else:
-        out["source_data_set_id"] = ""
-    if data.get("EndsAt") is not None:
-        import capo_dataexchange.types.timestamp
-
-        out["ends_at"] = capo_dataexchange.types.timestamp.deserialize_json(
-            data["EndsAt"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_dataexchange.types.map_of__string
-
-        out["tags"] = capo_dataexchange.types.map_of__string.deserialize_json(
-            data["Tags"]
-        )
-    return out

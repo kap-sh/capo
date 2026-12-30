@@ -46,28 +46,3 @@ def serialize_json(value: CreateSchedulingPolicyRequest) -> dict:
 
         out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSchedulingPolicyRequest:
-    out: CreateSchedulingPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("quotaSharePolicy") is not None:
-        import capo_batch.types.quota_share_policy
-
-        out["quota_share_policy"] = (
-            capo_batch.types.quota_share_policy.deserialize_json(
-                data["quotaSharePolicy"]
-            )
-        )
-    if data.get("fairsharePolicy") is not None:
-        import capo_batch.types.fairshare_policy
-
-        out["fairshare_policy"] = capo_batch.types.fairshare_policy.deserialize_json(
-            data["fairsharePolicy"]
-        )
-    if data.get("tags") is not None:
-        import capo_batch.types.tagris_tags_map
-
-        out["tags"] = capo_batch.types.tagris_tags_map.deserialize_json(data["tags"])
-    return out

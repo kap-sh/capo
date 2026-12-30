@@ -44,27 +44,6 @@ def serialize_json(value: UpdatePhoneNumberRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePhoneNumberRequest:
-    out: UpdatePhoneNumberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneNumberId") is not None:
-        out["phone_number_id"] = data["PhoneNumberId"]
-    else:
-        out["phone_number_id"] = ""
-    if data.get("ProductType") is not None:
-        import capo_chime_sdk_voice.types.phone_number_product_type
-
-        out["product_type"] = (
-            capo_chime_sdk_voice.types.phone_number_product_type.deserialize_json(
-                data["ProductType"]
-            )
-        )
-    if data.get("CallingName") is not None:
-        out["calling_name"] = data["CallingName"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out
-
-
 def redact_sensitive(value: UpdatePhoneNumberRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number_id" in value:

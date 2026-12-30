@@ -19,20 +19,6 @@ class ListAccessPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessPoliciesResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.access_policy_summaries
-
-    out["accessPolicySummaries"] = (
-        capo_iotsitewise.types.access_policy_summaries.serialize_json(
-            value["access_policy_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessPoliciesResponse:
     out: ListAccessPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPolicySummaries") is not None:

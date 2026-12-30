@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_omics.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_omics.types.file_type
     import capo_omics.types.generated_from
@@ -62,43 +60,4 @@ def serialize_json(value: StartReadSetImportJobSourceItem) -> dict:
         import capo_omics.types.tag_map
 
         out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> StartReadSetImportJobSourceItem:
-    out: StartReadSetImportJobSourceItem = {}  # type: ignore[typeddict-item]
-    if data.get("sourceFiles") is not None:
-        import capo_omics.types.source_files
-
-        out["source_files"] = capo_omics.types.source_files.deserialize_json(
-            data["sourceFiles"]
-        )
-    else:
-        raise DeserializationError(
-            "StartReadSetImportJobSourceItem.source_files required"
-        )
-    if data.get("sourceFileType") is not None:
-        out["source_file_type"] = data["sourceFileType"]
-    else:
-        out["source_file_type"] = ""
-    if data.get("subjectId") is not None:
-        out["subject_id"] = data["subjectId"]
-    else:
-        out["subject_id"] = ""
-    if data.get("sampleId") is not None:
-        out["sample_id"] = data["sampleId"]
-    else:
-        out["sample_id"] = ""
-    if data.get("generatedFrom") is not None:
-        out["generated_from"] = data["generatedFrom"]
-    if data.get("referenceArn") is not None:
-        out["reference_arn"] = data["referenceArn"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
     return out

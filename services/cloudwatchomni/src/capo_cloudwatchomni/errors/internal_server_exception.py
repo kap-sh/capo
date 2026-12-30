@@ -13,14 +13,6 @@ class InternalServerException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InternalServerException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InternalServerException_:
     out: InternalServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

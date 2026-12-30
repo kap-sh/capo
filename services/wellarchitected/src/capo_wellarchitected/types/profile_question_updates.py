@@ -20,16 +20,3 @@ def serialize_json(value: ProfileQuestionUpdates) -> list:
             capo_wellarchitected.types.profile_question_update.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ProfileQuestionUpdates:
-    import capo_wellarchitected.types.profile_question_update
-
-    out: ProfileQuestionUpdates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_wellarchitected.types.profile_question_update.deserialize_json(item)
-        )
-    return out

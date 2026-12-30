@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.metric_stream_names
 
@@ -27,19 +25,6 @@ def serialize_aws_json_1_0(value: StopMetricStreamsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StopMetricStreamsInput:
-    out: StopMetricStreamsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_cloudwatch.types.metric_stream_names
-
-        out["names"] = (
-            capo_cloudwatch.types.metric_stream_names.deserialize_aws_json_1_0(
-                data["Names"]
-            )
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: StopMetricStreamsInput, pairs: list[tuple[str, str]], prefix: str
@@ -53,18 +38,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> StopMetricStreamsInput:
-    out: StopMetricStreamsInput = {}  # type: ignore[typeddict-item]
-    child_names = el.find("Names")
-    if child_names is not None:
-        import capo_cloudwatch.types.metric_stream_names
-
-        out["names"] = capo_cloudwatch.types.metric_stream_names.deserialize_query(
-            child_names
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StopMetricStreamsInput) -> dict:
     out: dict = {}
@@ -73,16 +46,5 @@ def serialize_cbor(value: StopMetricStreamsInput) -> dict:
 
         out["Names"] = capo_cloudwatch.types.metric_stream_names.serialize_cbor(
             value["names"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> StopMetricStreamsInput:
-    out: StopMetricStreamsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_cloudwatch.types.metric_stream_names
-
-        out["names"] = capo_cloudwatch.types.metric_stream_names.deserialize_cbor(
-            data["Names"]
         )
     return out

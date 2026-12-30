@@ -28,28 +28,6 @@ class Shard(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Shard) -> dict:
-    out: dict = {}
-    out["ShardId"] = value["shard_id"]
-    if "parent_shard_id" in value:
-        out["ParentShardId"] = value["parent_shard_id"]
-    if "adjacent_parent_shard_id" in value:
-        out["AdjacentParentShardId"] = value["adjacent_parent_shard_id"]
-    import capo_kinesis.types.hash_key_range
-
-    out["HashKeyRange"] = capo_kinesis.types.hash_key_range.serialize_aws_json_1_1(
-        value["hash_key_range"]
-    )
-    import capo_kinesis.types.sequence_number_range
-
-    out["SequenceNumberRange"] = (
-        capo_kinesis.types.sequence_number_range.serialize_aws_json_1_1(
-            value["sequence_number_range"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Shard:
     out: Shard = {}  # type: ignore[typeddict-item]
     if data.get("ShardId") is not None:

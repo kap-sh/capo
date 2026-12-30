@@ -16,14 +16,6 @@ class ListDashManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDashManifestConfiguration) -> dict:
-    out: dict = {}
-    out["ManifestName"] = value["manifest_name"]
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDashManifestConfiguration:
     out: ListDashManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:

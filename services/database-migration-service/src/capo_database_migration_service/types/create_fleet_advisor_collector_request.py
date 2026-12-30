@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: CreateFleetAdvisorCollectorRequest) -> dict:
     out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
     out["S3BucketName"] = value["s3_bucket_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateFleetAdvisorCollectorRequest:
-    out: CreateFleetAdvisorCollectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectorName") is not None:
-        out["collector_name"] = data["CollectorName"]
-    else:
-        out["collector_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ServiceAccessRoleArn") is not None:
-        out["service_access_role_arn"] = data["ServiceAccessRoleArn"]
-    else:
-        out["service_access_role_arn"] = ""
-    if data.get("S3BucketName") is not None:
-        out["s3_bucket_name"] = data["S3BucketName"]
-    else:
-        out["s3_bucket_name"] = ""
-    return out

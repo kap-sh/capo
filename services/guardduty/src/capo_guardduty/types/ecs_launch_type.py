@@ -9,9 +9,5 @@ EcsLaunchType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsLaunchType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EcsLaunchType:
     return cast(EcsLaunchType, data)

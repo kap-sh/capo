@@ -72,38 +72,3 @@ def serialize_aws_json_1_1(value: CreateStreamInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateStreamInput:
-    out: CreateStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    else:
-        out["stream_name"] = ""
-    if data.get("ShardCount") is not None:
-        out["shard_count"] = data["ShardCount"]
-    if data.get("StreamModeDetails") is not None:
-        import capo_kinesis.types.stream_mode_details
-
-        out["stream_mode_details"] = (
-            capo_kinesis.types.stream_mode_details.deserialize_aws_json_1_1(
-                data["StreamModeDetails"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_kinesis.types.tag_map
-
-        out["tags"] = capo_kinesis.types.tag_map.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("WarmThroughputMiBps") is not None:
-        out["warm_throughput_mi_bps"] = data["WarmThroughputMiBps"]
-    if data.get("MaxRecordSizeInKiB") is not None:
-        out["max_record_size_in_ki_b"] = data["MaxRecordSizeInKiB"]
-    if data.get("RecordDistributionStrategy") is not None:
-        import capo_kinesis.types.record_distribution_strategy
-
-        out["record_distribution_strategy"] = (
-            capo_kinesis.types.record_distribution_strategy.deserialize_aws_json_1_1(
-                data["RecordDistributionStrategy"]
-            )
-        )
-    return out

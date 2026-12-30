@@ -14,13 +14,6 @@ class ExportBackupPlanTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportBackupPlanTemplateOutput) -> dict:
-    out: dict = {}
-    if "backup_plan_template_json" in value:
-        out["BackupPlanTemplateJson"] = value["backup_plan_template_json"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportBackupPlanTemplateOutput:
     out: ExportBackupPlanTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanTemplateJson") is not None:

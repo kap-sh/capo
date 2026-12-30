@@ -20,14 +20,3 @@ class GetPipelineBlueprintRequest(TypedDict, closed=True):
 def serialize_json(value: GetPipelineBlueprintRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPipelineBlueprintRequest:
-    out: GetPipelineBlueprintRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BlueprintName") is not None:
-        out["blueprint_name"] = data["BlueprintName"]
-    else:
-        out["blueprint_name"] = ""
-    if data.get("Format") is not None:
-        out["format"] = data["Format"]
-    return out

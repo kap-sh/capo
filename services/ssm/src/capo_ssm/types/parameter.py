@@ -37,36 +37,6 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Parameter) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_ssm.types.parameter_type
-
-        out["Type"] = capo_ssm.types.parameter_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "value" in value:
-        out["Value"] = value["value"]
-    out["Version"] = value.get("version", 0)
-    if "selector" in value:
-        out["Selector"] = value["selector"]
-    if "source_result" in value:
-        out["SourceResult"] = value["source_result"]
-    if "last_modified_date" in value:
-        import capo_ssm.types.date_time
-
-        out["LastModifiedDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["last_modified_date"]
-        )
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "data_type" in value:
-        out["DataType"] = value["data_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

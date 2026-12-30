@@ -43,43 +43,6 @@ class BlueprintRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlueprintRun) -> dict:
-    out: dict = {}
-    if "blueprint_name" in value:
-        out["BlueprintName"] = value["blueprint_name"]
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    if "workflow_name" in value:
-        out["WorkflowName"] = value["workflow_name"]
-    if "state" in value:
-        import capo_glue.types.blueprint_run_state
-
-        out["State"] = capo_glue.types.blueprint_run_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "started_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["StartedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["started_on"]
-        )
-    if "completed_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["CompletedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["completed_on"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "rollback_error_message" in value:
-        out["RollbackErrorMessage"] = value["rollback_error_message"]
-    if "parameters" in value:
-        out["Parameters"] = value["parameters"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BlueprintRun:
     out: BlueprintRun = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintName") is not None:

@@ -11,19 +11,6 @@ DisassociateResourcesResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateResourcesResponseList) -> list:
-    import capo_billingconductor.types.disassociate_resource_response_element
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_billingconductor.types.disassociate_resource_response_element.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DisassociateResourcesResponseList:
     import capo_billingconductor.types.disassociate_resource_response_element
 

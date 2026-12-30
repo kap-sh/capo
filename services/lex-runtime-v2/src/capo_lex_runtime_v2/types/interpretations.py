@@ -11,15 +11,6 @@ Interpretations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Interpretations) -> list:
-    import capo_lex_runtime_v2.types.interpretation
-
-    out: list = []
-    for item in value:
-        out.append(capo_lex_runtime_v2.types.interpretation.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Interpretations:
     import capo_lex_runtime_v2.types.interpretation
 

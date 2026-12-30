@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteParametersRequest) -> dict:
         value["names"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteParametersRequest:
-    out: DeleteParametersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_ssm.types.parameter_name_list
-
-        out["names"] = capo_ssm.types.parameter_name_list.deserialize_aws_json_1_1(
-            data["Names"]
-        )
-    else:
-        out["names"] = []
-    return out

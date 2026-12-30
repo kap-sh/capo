@@ -32,22 +32,3 @@ def serialize_aws_json_1_1(value: StartExecutionPreviewRequest) -> dict:
             value["execution_inputs"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartExecutionPreviewRequest:
-    out: StartExecutionPreviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentName") is not None:
-        out["document_name"] = data["DocumentName"]
-    else:
-        out["document_name"] = ""
-    if data.get("DocumentVersion") is not None:
-        out["document_version"] = data["DocumentVersion"]
-    if data.get("ExecutionInputs") is not None:
-        import capo_ssm.types.execution_inputs
-
-        out["execution_inputs"] = (
-            capo_ssm.types.execution_inputs.deserialize_aws_json_1_1(
-                data["ExecutionInputs"]
-            )
-        )
-    return out

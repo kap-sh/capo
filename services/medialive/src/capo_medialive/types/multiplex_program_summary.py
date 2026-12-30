@@ -16,15 +16,6 @@ class MultiplexProgramSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexProgramSummary) -> dict:
-    out: dict = {}
-    if "channel_id" in value:
-        out["channelId"] = value["channel_id"]
-    if "program_name" in value:
-        out["programName"] = value["program_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> MultiplexProgramSummary:
     out: MultiplexProgramSummary = {}  # type: ignore[typeddict-item]
     if data.get("channelId") is not None:

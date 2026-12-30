@@ -16,18 +16,6 @@ class DescribeScheduledQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeScheduledQueryResponse) -> dict:
-    out: dict = {}
-    import capo_timestream_query.types.scheduled_query_description
-
-    out["ScheduledQuery"] = (
-        capo_timestream_query.types.scheduled_query_description.serialize_aws_json_1_0(
-            value["scheduled_query"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeScheduledQueryResponse:
     out: DescribeScheduledQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledQuery") is not None:

@@ -8,11 +8,6 @@ class DeleteKxDatabaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKxDatabaseResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteKxDatabaseResponse:
     out: DeleteKxDatabaseResponse = {}  # type: ignore[typeddict-item]
     return out

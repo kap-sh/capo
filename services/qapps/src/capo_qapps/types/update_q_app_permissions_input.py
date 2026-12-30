@@ -46,28 +46,3 @@ def serialize_json(value: UpdateQAppPermissionsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateQAppPermissionsInput:
-    out: UpdateQAppPermissionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("grantPermissions") is not None:
-        import capo_qapps.types.permissions_input_list
-
-        out["grant_permissions"] = (
-            capo_qapps.types.permissions_input_list.deserialize_json(
-                data["grantPermissions"]
-            )
-        )
-    if data.get("revokePermissions") is not None:
-        import capo_qapps.types.permissions_input_list
-
-        out["revoke_permissions"] = (
-            capo_qapps.types.permissions_input_list.deserialize_json(
-                data["revokePermissions"]
-            )
-        )
-    return out

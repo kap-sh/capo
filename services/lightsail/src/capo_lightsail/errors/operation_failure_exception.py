@@ -19,19 +19,6 @@ class OperationFailureException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OperationFailureException_) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "docs" in value:
-        out["docs"] = value["docs"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "tip" in value:
-        out["tip"] = value["tip"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OperationFailureException_:
     out: OperationFailureException_ = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

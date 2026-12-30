@@ -55,49 +55,6 @@ class JobFlowInstancesDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobFlowInstancesDetail) -> dict:
-    out: dict = {}
-    if "master_instance_type" in value:
-        out["MasterInstanceType"] = value["master_instance_type"]
-    if "master_public_dns_name" in value:
-        out["MasterPublicDnsName"] = value["master_public_dns_name"]
-    if "master_instance_id" in value:
-        out["MasterInstanceId"] = value["master_instance_id"]
-    if "slave_instance_type" in value:
-        out["SlaveInstanceType"] = value["slave_instance_type"]
-    if "instance_count" in value:
-        out["InstanceCount"] = value["instance_count"]
-    if "instance_groups" in value:
-        import capo_emr.types.instance_group_detail_list
-
-        out["InstanceGroups"] = (
-            capo_emr.types.instance_group_detail_list.serialize_aws_json_1_1(
-                value["instance_groups"]
-            )
-        )
-    if "normalized_instance_hours" in value:
-        out["NormalizedInstanceHours"] = value["normalized_instance_hours"]
-    if "ec2_key_name" in value:
-        out["Ec2KeyName"] = value["ec2_key_name"]
-    if "ec2_subnet_id" in value:
-        out["Ec2SubnetId"] = value["ec2_subnet_id"]
-    if "placement" in value:
-        import capo_emr.types.placement_type
-
-        out["Placement"] = capo_emr.types.placement_type.serialize_aws_json_1_1(
-            value["placement"]
-        )
-    if "keep_job_flow_alive_when_no_steps" in value:
-        out["KeepJobFlowAliveWhenNoSteps"] = value["keep_job_flow_alive_when_no_steps"]
-    if "termination_protected" in value:
-        out["TerminationProtected"] = value["termination_protected"]
-    if "unhealthy_node_replacement" in value:
-        out["UnhealthyNodeReplacement"] = value["unhealthy_node_replacement"]
-    if "hadoop_version" in value:
-        out["HadoopVersion"] = value["hadoop_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> JobFlowInstancesDetail:
     out: JobFlowInstancesDetail = {}  # type: ignore[typeddict-item]
     if data.get("MasterInstanceType") is not None:

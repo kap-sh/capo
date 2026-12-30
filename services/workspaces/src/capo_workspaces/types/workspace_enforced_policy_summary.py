@@ -23,23 +23,6 @@ class WorkspaceEnforcedPolicySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceEnforcedPolicySummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    import capo_workspaces.types.timestamp
-
-    out["CreatedAt"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-        value["created_at"]
-    )
-    import capo_workspaces.types.resource_owner_type
-
-    out["Owner"] = capo_workspaces.types.resource_owner_type.serialize_aws_json_1_1(
-        value["owner"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicySummary:
     out: WorkspaceEnforcedPolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -78,23 +61,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceEnforcedPolicySummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceEnforcedPolicySummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    import capo_workspaces.types.timestamp
-
-    out["CreatedAt"] = capo_workspaces.types.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_workspaces.types.resource_owner_type
-
-    out["Owner"] = capo_workspaces.types.resource_owner_type.serialize_cbor(
-        value["owner"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspaceEnforcedPolicySummary:
     out: WorkspaceEnforcedPolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

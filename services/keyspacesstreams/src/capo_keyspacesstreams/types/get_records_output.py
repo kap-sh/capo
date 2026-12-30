@@ -24,29 +24,6 @@ class GetRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRecordsOutput) -> dict:
-    out: dict = {}
-    if "change_records" in value:
-        import capo_keyspacesstreams.types.record_list
-
-        out["changeRecords"] = (
-            capo_keyspacesstreams.types.record_list.serialize_aws_json_1_0(
-                value["change_records"]
-            )
-        )
-    if "next_shard_iterator" in value:
-        out["nextShardIterator"] = value["next_shard_iterator"]
-    if "iterator_description" in value:
-        import capo_keyspacesstreams.types.iterator_description
-
-        out["iteratorDescription"] = (
-            capo_keyspacesstreams.types.iterator_description.serialize_aws_json_1_0(
-                value["iterator_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRecordsOutput:
     out: GetRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("changeRecords") is not None:

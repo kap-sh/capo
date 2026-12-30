@@ -19,23 +19,6 @@ class GetLogEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLogEventsResponse) -> dict:
-    out: dict = {}
-    if "events" in value:
-        import capo_cloudwatch_logs.types.output_log_events
-
-        out["events"] = (
-            capo_cloudwatch_logs.types.output_log_events.serialize_aws_json_1_1(
-                value["events"]
-            )
-        )
-    if "next_forward_token" in value:
-        out["nextForwardToken"] = value["next_forward_token"]
-    if "next_backward_token" in value:
-        out["nextBackwardToken"] = value["next_backward_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLogEventsResponse:
     out: GetLogEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:

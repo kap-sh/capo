@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_chime_sdk_media_pipelines.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_chime_sdk_media_pipelines.types.client_request_token
     import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration
@@ -44,35 +42,6 @@ def serialize_json(value: CreateMediaPipelineKinesisVideoStreamPoolRequest) -> d
 
         out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateMediaPipelineKinesisVideoStreamPoolRequest:
-    out: CreateMediaPipelineKinesisVideoStreamPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StreamConfiguration") is not None:
-        import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration
-
-        out["stream_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration.deserialize_json(
-                data["StreamConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateMediaPipelineKinesisVideoStreamPoolRequest.stream_configuration required"
-        )
-    if data.get("PoolName") is not None:
-        out["pool_name"] = data["PoolName"]
-    else:
-        out["pool_name"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_media_pipelines.types.tag_list
-
-        out["tags"] = capo_chime_sdk_media_pipelines.types.tag_list.deserialize_json(
-            data["Tags"]
         )
     return out
 

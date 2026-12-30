@@ -19,20 +19,6 @@ class DescribePrefixListsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribePrefixListsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-    if "prefix_lists" in value:
-        import capo_ec2.types.prefix_list_set
-
-        capo_ec2.types.prefix_list_set.serialize_ec2_query(
-            value["prefix_lists"], pairs, f"{key_prefix}PrefixListSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribePrefixListsResult:
     out: DescribePrefixListsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")

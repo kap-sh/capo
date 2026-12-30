@@ -38,51 +38,6 @@ class VerifiedAccessInstance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessInstance, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "verified_access_instance_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VerifiedAccessInstanceId",
-                str(value["verified_access_instance_id"]),
-            )
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "verified_access_trust_providers" in value:
-        import capo_ec2.types.verified_access_trust_provider_condensed_list
-
-        capo_ec2.types.verified_access_trust_provider_condensed_list.serialize_ec2_query(
-            value["verified_access_trust_providers"],
-            pairs,
-            f"{key_prefix}VerifiedAccessTrustProviderSet",
-        )
-    if "creation_time" in value:
-        pairs.append((f"{key_prefix}CreationTime", str(value["creation_time"])))
-    if "last_updated_time" in value:
-        pairs.append((f"{key_prefix}LastUpdatedTime", str(value["last_updated_time"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "fips_enabled" in value:
-        pairs.append(
-            (f"{key_prefix}FipsEnabled", "true" if value["fips_enabled"] else "false")
-        )
-    if "cidr_endpoints_custom_sub_domain" in value:
-        import capo_ec2.types.verified_access_instance_custom_sub_domain
-
-        capo_ec2.types.verified_access_instance_custom_sub_domain.serialize_ec2_query(
-            value["cidr_endpoints_custom_sub_domain"],
-            pairs,
-            f"{key_prefix}CidrEndpointsCustomSubDomain",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VerifiedAccessInstance:
     out: VerifiedAccessInstance = {}  # type: ignore[typeddict-item]
     child_verified_access_instance_id = el.find("verifiedAccessInstanceId")

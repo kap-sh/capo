@@ -46,47 +46,6 @@ class ExportTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportTask) -> dict:
-    out: dict = {}
-    if "export_id" in value:
-        out["exportID"] = value["export_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "s3_bucket" in value:
-        out["s3Bucket"] = value["s3_bucket"]
-    if "s3_key" in value:
-        out["s3Key"] = value["s3_key"]
-    if "s3_bucket_owner" in value:
-        out["s3BucketOwner"] = value["s3_bucket_owner"]
-    if "creation_date_time" in value:
-        out["creationDateTime"] = value["creation_date_time"]
-    if "end_date_time" in value:
-        out["endDateTime"] = value["end_date_time"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "progress_percentage" in value:
-        out["progressPercentage"] = (
-            "NaN"
-            if value["progress_percentage"] != value["progress_percentage"]
-            else "Infinity"
-            if value["progress_percentage"] == float("inf")
-            else "-Infinity"
-            if value["progress_percentage"] == float("-inf")
-            else value["progress_percentage"]
-        )
-    if "summary" in value:
-        import capo_mgn.types.export_task_summary
-
-        out["summary"] = capo_mgn.types.export_task_summary.serialize_json(
-            value["summary"]
-        )
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ExportTask:
     out: ExportTask = {}  # type: ignore[typeddict-item]
     if data.get("exportID") is not None:

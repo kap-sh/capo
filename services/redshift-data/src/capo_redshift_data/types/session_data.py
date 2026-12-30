@@ -44,48 +44,6 @@ class SessionData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionData) -> dict:
-    out: dict = {}
-    out["SessionId"] = value["session_id"]
-    out["Status"] = value["status"]
-    import capo_redshift_data.types._prelude.timestamp
-
-    out["CreatedAt"] = (
-        capo_redshift_data.types._prelude.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    )
-    if "updated_at" in value:
-        import capo_redshift_data.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_redshift_data.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["updated_at"]
-            )
-        )
-    if "database" in value:
-        out["Database"] = value["database"]
-    if "db_user" in value:
-        out["DbUser"] = value["db_user"]
-    if "cluster_identifier" in value:
-        out["ClusterIdentifier"] = value["cluster_identifier"]
-    if "workgroup_name" in value:
-        out["WorkgroupName"] = value["workgroup_name"]
-    if "session_alive_seconds" in value:
-        out["SessionAliveSeconds"] = value["session_alive_seconds"]
-    if "session_ttl" in value:
-        import capo_redshift_data.types._prelude.timestamp
-
-        out["SessionTtl"] = (
-            capo_redshift_data.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["session_ttl"]
-            )
-        )
-    if "current_statement_id" in value:
-        out["CurrentStatementId"] = value["current_statement_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SessionData:
     out: SessionData = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

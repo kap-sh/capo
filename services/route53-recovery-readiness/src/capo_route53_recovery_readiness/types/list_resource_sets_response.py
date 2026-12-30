@@ -19,21 +19,6 @@ class ListResourceSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceSetsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "resource_sets" in value:
-        import capo_route53_recovery_readiness.types.__list_of_resource_set_output
-
-        out["resourceSets"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource_set_output.serialize_json(
-                value["resource_sets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourceSetsResponse:
     out: ListResourceSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -11,9 +11,5 @@ StreamGroupLocationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamGroupLocationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> StreamGroupLocationStatus:
     return cast(StreamGroupLocationStatus, data)

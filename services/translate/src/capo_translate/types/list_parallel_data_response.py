@@ -19,21 +19,6 @@ class ListParallelDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListParallelDataResponse) -> dict:
-    out: dict = {}
-    if "parallel_data_properties_list" in value:
-        import capo_translate.types.parallel_data_properties_list
-
-        out["ParallelDataPropertiesList"] = (
-            capo_translate.types.parallel_data_properties_list.serialize_aws_json_1_1(
-                value["parallel_data_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListParallelDataResponse:
     out: ListParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParallelDataPropertiesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListParallelDataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListParallelDataResponse) -> dict:
-    out: dict = {}
-    if "parallel_data_properties_list" in value:
-        import capo_translate.types.parallel_data_properties_list
-
-        out["ParallelDataPropertiesList"] = (
-            capo_translate.types.parallel_data_properties_list.serialize_cbor(
-                value["parallel_data_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListParallelDataResponse:
     out: ListParallelDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParallelDataPropertiesList") is not None:

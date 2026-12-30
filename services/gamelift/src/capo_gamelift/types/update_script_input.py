@@ -50,31 +50,6 @@ def serialize_aws_json_1_1(value: UpdateScriptInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateScriptInput:
-    out: UpdateScriptInput = {}  # type: ignore[typeddict-item]
-    if data.get("ScriptId") is not None:
-        out["script_id"] = data["ScriptId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    if data.get("StorageLocation") is not None:
-        import capo_gamelift.types.s3_location
-
-        out["storage_location"] = (
-            capo_gamelift.types.s3_location.deserialize_aws_json_1_1(
-                data["StorageLocation"]
-            )
-        )
-    if data.get("ZipFile") is not None:
-        import capo_gamelift.types.zip_blob
-
-        out["zip_file"] = capo_gamelift.types.zip_blob.deserialize_aws_json_1_1(
-            data["ZipFile"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateScriptInput) -> dict:
     out: dict = {}
@@ -94,25 +69,4 @@ def serialize_cbor(value: UpdateScriptInput) -> dict:
         import capo_gamelift.types.zip_blob
 
         out["ZipFile"] = capo_gamelift.types.zip_blob.serialize_cbor(value["zip_file"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateScriptInput:
-    out: UpdateScriptInput = {}  # type: ignore[typeddict-item]
-    if data.get("ScriptId") is not None:
-        out["script_id"] = data["ScriptId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    if data.get("StorageLocation") is not None:
-        import capo_gamelift.types.s3_location
-
-        out["storage_location"] = capo_gamelift.types.s3_location.deserialize_cbor(
-            data["StorageLocation"]
-        )
-    if data.get("ZipFile") is not None:
-        import capo_gamelift.types.zip_blob
-
-        out["zip_file"] = capo_gamelift.types.zip_blob.deserialize_cbor(data["ZipFile"])
     return out

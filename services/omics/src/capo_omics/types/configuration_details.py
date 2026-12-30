@@ -20,17 +20,6 @@ class ConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationDetails) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationDetails:
     out: ConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

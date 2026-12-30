@@ -40,20 +40,3 @@ def serialize_aws_json_1_0(value: GetExecutionHistoryInput) -> dict:
     if "include_execution_data" in value:
         out["includeExecutionData"] = value["include_execution_data"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetExecutionHistoryInput:
-    out: GetExecutionHistoryInput = {}  # type: ignore[typeddict-item]
-    if data.get("executionArn") is not None:
-        out["execution_arn"] = data["executionArn"]
-    else:
-        out["execution_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("reverseOrder") is not None:
-        out["reverse_order"] = data["reverseOrder"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("includeExecutionData") is not None:
-        out["include_execution_data"] = data["includeExecutionData"]
-    return out

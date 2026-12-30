@@ -11,15 +11,6 @@ TestCaseScenariosList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseScenariosList) -> list:
-    import capo_iotdeviceadvisor.types.test_case_scenario
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotdeviceadvisor.types.test_case_scenario.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TestCaseScenariosList:
     import capo_iotdeviceadvisor.types.test_case_scenario
 

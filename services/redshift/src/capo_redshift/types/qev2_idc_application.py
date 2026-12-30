@@ -35,47 +35,6 @@ class Qev2IdcApplication(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: Qev2IdcApplication, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "idc_instance_arn" in value:
-        pairs.append((f"{key_prefix}IdcInstanceArn", str(value["idc_instance_arn"])))
-    if "qev2_idc_application_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Qev2IdcApplicationName",
-                str(value["qev2_idc_application_name"]),
-            )
-        )
-    if "qev2_idc_application_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Qev2IdcApplicationArn",
-                str(value["qev2_idc_application_arn"]),
-            )
-        )
-    if "idc_managed_application_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IdcManagedApplicationArn",
-                str(value["idc_managed_application_arn"]),
-            )
-        )
-    if "idc_onboard_status" in value:
-        pairs.append(
-            (f"{key_prefix}IdcOnboardStatus", str(value["idc_onboard_status"]))
-        )
-    if "idc_display_name" in value:
-        pairs.append((f"{key_prefix}IdcDisplayName", str(value["idc_display_name"])))
-    if "tags" in value:
-        import capo_redshift.types.tag_list
-
-        capo_redshift.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> Qev2IdcApplication:
     out: Qev2IdcApplication = {}  # type: ignore[typeddict-item]
     child_idc_instance_arn = el.find("IdcInstanceArn")

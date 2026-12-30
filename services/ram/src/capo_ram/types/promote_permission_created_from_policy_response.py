@@ -19,21 +19,6 @@ class PromotePermissionCreatedFromPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromotePermissionCreatedFromPolicyResponse) -> dict:
-    out: dict = {}
-    if "permission" in value:
-        import capo_ram.types.resource_share_permission_summary
-
-        out["permission"] = (
-            capo_ram.types.resource_share_permission_summary.serialize_json(
-                value["permission"]
-            )
-        )
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> PromotePermissionCreatedFromPolicyResponse:
     out: PromotePermissionCreatedFromPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("permission") is not None:

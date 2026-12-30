@@ -17,26 +17,6 @@ class RelevanceMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelevanceMetric) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml.types.audience_size
-
-    out["audienceSize"] = capo_cleanroomsml.types.audience_size.serialize_json(
-        value["audience_size"]
-    )
-    if "score" in value:
-        out["score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RelevanceMetric:
     out: RelevanceMetric = {}  # type: ignore[typeddict-item]
     if data.get("audienceSize") is not None:

@@ -37,43 +37,6 @@ class InstanceTypeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceTypeDetails) -> dict:
-    out: dict = {}
-    if "instance_type" in value:
-        import capo_opensearch.types.open_search_partition_instance_type
-
-        out["InstanceType"] = (
-            capo_opensearch.types.open_search_partition_instance_type.serialize_json(
-                value["instance_type"]
-            )
-        )
-    if "encryption_enabled" in value:
-        out["EncryptionEnabled"] = value["encryption_enabled"]
-    if "cognito_enabled" in value:
-        out["CognitoEnabled"] = value["cognito_enabled"]
-    if "app_logs_enabled" in value:
-        out["AppLogsEnabled"] = value["app_logs_enabled"]
-    if "advanced_security_enabled" in value:
-        out["AdvancedSecurityEnabled"] = value["advanced_security_enabled"]
-    if "warm_enabled" in value:
-        out["WarmEnabled"] = value["warm_enabled"]
-    if "instance_role" in value:
-        import capo_opensearch.types.instance_role_list
-
-        out["InstanceRole"] = capo_opensearch.types.instance_role_list.serialize_json(
-            value["instance_role"]
-        )
-    if "availability_zones" in value:
-        import capo_opensearch.types.availability_zone_list
-
-        out["AvailabilityZones"] = (
-            capo_opensearch.types.availability_zone_list.serialize_json(
-                value["availability_zones"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceTypeDetails:
     out: InstanceTypeDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:

@@ -52,67 +52,6 @@ class EventType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventType) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "event_variables" in value:
-        import capo_frauddetector.types.list_of_strings
-
-        out["eventVariables"] = (
-            capo_frauddetector.types.list_of_strings.serialize_aws_json_1_1(
-                value["event_variables"]
-            )
-        )
-    if "labels" in value:
-        import capo_frauddetector.types.list_of_strings
-
-        out["labels"] = capo_frauddetector.types.list_of_strings.serialize_aws_json_1_1(
-            value["labels"]
-        )
-    if "entity_types" in value:
-        import capo_frauddetector.types.non_empty_list_of_strings
-
-        out["entityTypes"] = (
-            capo_frauddetector.types.non_empty_list_of_strings.serialize_aws_json_1_1(
-                value["entity_types"]
-            )
-        )
-    if "event_ingestion" in value:
-        import capo_frauddetector.types.event_ingestion
-
-        out["eventIngestion"] = (
-            capo_frauddetector.types.event_ingestion.serialize_aws_json_1_1(
-                value["event_ingestion"]
-            )
-        )
-    if "ingested_event_statistics" in value:
-        import capo_frauddetector.types.ingested_event_statistics
-
-        out["ingestedEventStatistics"] = (
-            capo_frauddetector.types.ingested_event_statistics.serialize_aws_json_1_1(
-                value["ingested_event_statistics"]
-            )
-        )
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "created_time" in value:
-        out["createdTime"] = value["created_time"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "event_orchestration" in value:
-        import capo_frauddetector.types.event_orchestration
-
-        out["eventOrchestration"] = (
-            capo_frauddetector.types.event_orchestration.serialize_aws_json_1_1(
-                value["event_orchestration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventType:
     out: EventType = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

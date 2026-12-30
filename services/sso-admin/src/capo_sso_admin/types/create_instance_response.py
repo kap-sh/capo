@@ -14,13 +14,6 @@ class CreateInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInstanceResponse) -> dict:
-    out: dict = {}
-    if "instance_arn" in value:
-        out["InstanceArn"] = value["instance_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateInstanceResponse:
     out: CreateInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:

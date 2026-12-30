@@ -26,23 +26,6 @@ class ThirdPartyFirewallMissingExpectedRouteTableViolation(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ThirdPartyFirewallMissingExpectedRouteTableViolation,
-) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "vpc" in value:
-        out["VPC"] = value["vpc"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "current_route_table" in value:
-        out["CurrentRouteTable"] = value["current_route_table"]
-    if "expected_route_table" in value:
-        out["ExpectedRouteTable"] = value["expected_route_table"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ThirdPartyFirewallMissingExpectedRouteTableViolation:
@@ -61,21 +44,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThirdPartyFirewallMissingExpectedRouteTableViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "vpc" in value:
-        out["VPC"] = value["vpc"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "current_route_table" in value:
-        out["CurrentRouteTable"] = value["current_route_table"]
-    if "expected_route_table" in value:
-        out["ExpectedRouteTable"] = value["expected_route_table"]
-    return out
-
-
 def deserialize_cbor(
     data: dict,
 ) -> ThirdPartyFirewallMissingExpectedRouteTableViolation:

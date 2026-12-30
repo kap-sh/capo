@@ -62,34 +62,3 @@ def serialize_aws_json_1_0(value: UpdateNotifyConfigurationRequest) -> dict:
     if "deletion_protection_enabled" in value:
         out["DeletionProtectionEnabled"] = value["deletion_protection_enabled"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateNotifyConfigurationRequest:
-    out: UpdateNotifyConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NotifyConfigurationId") is not None:
-        out["notify_configuration_id"] = data["NotifyConfigurationId"]
-    else:
-        out["notify_configuration_id"] = ""
-    if data.get("DefaultTemplateId") is not None:
-        out["default_template_id"] = data["DefaultTemplateId"]
-    if data.get("PoolId") is not None:
-        out["pool_id"] = data["PoolId"]
-    if data.get("EnabledCountries") is not None:
-        import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
-
-        out["enabled_countries"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.deserialize_aws_json_1_0(
-                data["EnabledCountries"]
-            )
-        )
-    if data.get("EnabledChannels") is not None:
-        import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
-
-        out["enabled_channels"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.deserialize_aws_json_1_0(
-                data["EnabledChannels"]
-            )
-        )
-    if data.get("DeletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["DeletionProtectionEnabled"]
-    return out

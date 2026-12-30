@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import DeserializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -48,55 +48,6 @@ OrchestrationTrace: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrchestrationTrace) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"OrchestrationTrace: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "rationale" in value:
-        import capo_bedrock_agent_runtime.types.rationale
-
-        return {
-            "rationale": capo_bedrock_agent_runtime.types.rationale.serialize_json(
-                value["rationale"]
-            )
-        }
-    elif "invocationInput" in value:
-        import capo_bedrock_agent_runtime.types.invocation_input
-
-        return {
-            "invocationInput": capo_bedrock_agent_runtime.types.invocation_input.serialize_json(
-                value["invocationInput"]
-            )
-        }
-    elif "observation" in value:
-        import capo_bedrock_agent_runtime.types.observation
-
-        return {
-            "observation": capo_bedrock_agent_runtime.types.observation.serialize_json(
-                value["observation"]
-            )
-        }
-    elif "modelInvocationInput" in value:
-        import capo_bedrock_agent_runtime.types.model_invocation_input
-
-        return {
-            "modelInvocationInput": capo_bedrock_agent_runtime.types.model_invocation_input.serialize_json(
-                value["modelInvocationInput"]
-            )
-        }
-    elif "modelInvocationOutput" in value:
-        import capo_bedrock_agent_runtime.types.orchestration_model_invocation_output
-
-        return {
-            "modelInvocationOutput": capo_bedrock_agent_runtime.types.orchestration_model_invocation_output.serialize_json(
-                value["modelInvocationOutput"]
-            )
-        }
-    else:
-        raise SerializationError("OrchestrationTrace: no variant present")
-
-
 def deserialize_json(data: dict) -> OrchestrationTrace:
     if data.get("rationale") is not None:
         import capo_bedrock_agent_runtime.types.rationale

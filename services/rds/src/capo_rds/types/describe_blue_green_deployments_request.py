@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.blue_green_deployment_identifier
     import capo_rds.types.filter_list
@@ -50,24 +48,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
     if "max_records" in value:
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
-
-
-def deserialize_query(el: Element) -> DescribeBlueGreenDeploymentsRequest:
-    out: DescribeBlueGreenDeploymentsRequest = {}  # type: ignore[typeddict-item]
-    child_blue_green_deployment_identifier = el.find("BlueGreenDeploymentIdentifier")
-    if child_blue_green_deployment_identifier is not None:
-        out["blue_green_deployment_identifier"] = str(
-            child_blue_green_deployment_identifier.text or ""
-        )
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    return out

@@ -26,21 +26,6 @@ def serialize_aws_json_1_0(value: TaxConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TaxConfiguration:
-    out: TaxConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("taxEstimation") is not None:
-        import capo_marketplace_agreement.types.tax_estimation
-
-        out["tax_estimation"] = (
-            capo_marketplace_agreement.types.tax_estimation.deserialize_aws_json_1_0(
-                data["taxEstimation"]
-            )
-        )
-    else:
-        out["tax_estimation"] = "DISABLED"
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TaxConfiguration) -> dict:
     out: dict = {}
@@ -51,19 +36,4 @@ def serialize_cbor(value: TaxConfiguration) -> dict:
             value.get("tax_estimation", "DISABLED")
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> TaxConfiguration:
-    out: TaxConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("taxEstimation") is not None:
-        import capo_marketplace_agreement.types.tax_estimation
-
-        out["tax_estimation"] = (
-            capo_marketplace_agreement.types.tax_estimation.deserialize_cbor(
-                data["taxEstimation"]
-            )
-        )
-    else:
-        out["tax_estimation"] = "DISABLED"
     return out

@@ -9,9 +9,5 @@ TargetProtocolType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetProtocolType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TargetProtocolType:
     return cast(TargetProtocolType, data)

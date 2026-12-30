@@ -22,29 +22,6 @@ class ExtensionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtensionConfiguration) -> dict:
-    out: dict = {}
-    if "settings" in value:
-        import capo_cloudextensions.types.setting_list
-
-        out["settings"] = capo_cloudextensions.types.setting_list.serialize_json(
-            value["settings"]
-        )
-    if "capabilities" in value:
-        import capo_cloudextensions.types.capability_list
-
-        out["capabilities"] = capo_cloudextensions.types.capability_list.serialize_json(
-            value["capabilities"]
-        )
-    if "interfaces" in value:
-        import capo_cloudextensions.types.interface_list
-
-        out["interfaces"] = capo_cloudextensions.types.interface_list.serialize_json(
-            value["interfaces"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExtensionConfiguration:
     out: ExtensionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError, SerializationError
+from capo_verifiedpermissions.errors import SerializationError
 from capo_verifiedpermissions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,18 +28,6 @@ def serialize_aws_json_1_0(value: SchemaDefinition) -> dict:
         return {"cedarJson": value["cedarJson"]}
     else:
         raise SerializationError("SchemaDefinition: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> SchemaDefinition:
-    if data.get("cedarJson") is not None:
-        return {"cedarJson": data["cedarJson"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SchemaDefinition: no recognized variant key")
 
 
 def redact_sensitive(value: SchemaDefinition) -> dict[str, Any]:

@@ -18,17 +18,6 @@ def serialize_json(value: CallResults) -> list:
     return out
 
 
-def deserialize_json(data: list) -> CallResults:
-    import capo_nova_act.types.call_result
-
-    out: CallResults = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_nova_act.types.call_result.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: CallResults) -> list[Any]:
     import capo_nova_act.types.call_result
 

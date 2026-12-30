@@ -13,9 +13,5 @@ DomainNameStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainNameStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DomainNameStatus:
     return cast(DomainNameStatus, data)

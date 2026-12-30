@@ -19,21 +19,6 @@ class ListGroundStationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroundStationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "ground_station_list" in value:
-        import capo_groundstation.types.ground_station_list
-
-        out["groundStationList"] = (
-            capo_groundstation.types.ground_station_list.serialize_json(
-                value["ground_station_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroundStationsResponse:
     out: ListGroundStationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

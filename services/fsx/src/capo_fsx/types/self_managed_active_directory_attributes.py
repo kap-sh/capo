@@ -37,29 +37,6 @@ class SelfManagedActiveDirectoryAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelfManagedActiveDirectoryAttributes) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "organizational_unit_distinguished_name" in value:
-        out["OrganizationalUnitDistinguishedName"] = value[
-            "organizational_unit_distinguished_name"
-        ]
-    if "file_system_administrators_group" in value:
-        out["FileSystemAdministratorsGroup"] = value["file_system_administrators_group"]
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "dns_ips" in value:
-        import capo_fsx.types.dns_ips
-
-        out["DnsIps"] = capo_fsx.types.dns_ips.serialize_aws_json_1_1(value["dns_ips"])
-    if "domain_join_service_account_secret" in value:
-        out["DomainJoinServiceAccountSecret"] = value[
-            "domain_join_service_account_secret"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SelfManagedActiveDirectoryAttributes:
     out: SelfManagedActiveDirectoryAttributes = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

@@ -10,9 +10,5 @@ BatchGetSessionActionErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSessionActionErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BatchGetSessionActionErrorCode:
     return cast(BatchGetSessionActionErrorCode, data)

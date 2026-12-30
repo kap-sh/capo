@@ -20,16 +20,3 @@ class DeleteDeviceRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDeviceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDeviceRequest:
-    out: DeleteDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    return out

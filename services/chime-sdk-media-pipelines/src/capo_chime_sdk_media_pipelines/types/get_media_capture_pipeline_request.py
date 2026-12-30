@@ -17,12 +17,3 @@ class GetMediaCapturePipelineRequest(TypedDict, closed=True):
 def serialize_json(value: GetMediaCapturePipelineRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMediaCapturePipelineRequest:
-    out: GetMediaCapturePipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MediaPipelineId") is not None:
-        out["media_pipeline_id"] = data["MediaPipelineId"]
-    else:
-        out["media_pipeline_id"] = ""
-    return out

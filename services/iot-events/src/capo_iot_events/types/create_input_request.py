@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_events.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_events.types.input_definition
     import capo_iot_events.types.input_description
@@ -41,29 +39,4 @@ def serialize_json(value: CreateInputRequest) -> dict:
         import capo_iot_events.types.tags
 
         out["tags"] = capo_iot_events.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateInputRequest:
-    out: CreateInputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputName") is not None:
-        out["input_name"] = data["inputName"]
-    else:
-        out["input_name"] = ""
-    if data.get("inputDescription") is not None:
-        out["input_description"] = data["inputDescription"]
-    if data.get("inputDefinition") is not None:
-        import capo_iot_events.types.input_definition
-
-        out["input_definition"] = (
-            capo_iot_events.types.input_definition.deserialize_json(
-                data["inputDefinition"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateInputRequest.input_definition required")
-    if data.get("tags") is not None:
-        import capo_iot_events.types.tags
-
-        out["tags"] = capo_iot_events.types.tags.deserialize_json(data["tags"])
     return out

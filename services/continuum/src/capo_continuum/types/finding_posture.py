@@ -53,55 +53,6 @@ class FindingPosture(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingPosture) -> dict:
-    out: dict = {}
-    if "application" in value:
-        out["application"] = value["application"]
-    if "application_uid" in value:
-        out["applicationUid"] = value["application_uid"]
-    if "application_version" in value:
-        out["applicationVersion"] = value["application_version"]
-    if "control" in value:
-        out["control"] = value["control"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "standards" in value:
-        import capo_continuum.types.finding_string_list
-
-        out["standards"] = capo_continuum.types.finding_string_list.serialize_json(
-            value["standards"]
-        )
-    if "requirements" in value:
-        import capo_continuum.types.finding_string_list
-
-        out["requirements"] = capo_continuum.types.finding_string_list.serialize_json(
-            value["requirements"]
-        )
-    if "checks" in value:
-        import capo_continuum.types.finding_compliance_check_list
-
-        out["checks"] = (
-            capo_continuum.types.finding_compliance_check_list.serialize_json(
-                value["checks"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_id" in value:
-        out["statusId"] = value["status_id"]
-    if "remediation" in value:
-        out["remediation"] = value["remediation"]
-    if "remediation_references" in value:
-        import capo_continuum.types.finding_string_list
-
-        out["remediationReferences"] = (
-            capo_continuum.types.finding_string_list.serialize_json(
-                value["remediation_references"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FindingPosture:
     out: FindingPosture = {}  # type: ignore[typeddict-item]
     if data.get("application") is not None:

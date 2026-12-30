@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetCapabilityRequest) -> dict:
     out: dict = {}
     out["capabilityId"] = value["capability_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetCapabilityRequest:
-    out: GetCapabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("capabilityId") is not None:
-        out["capability_id"] = data["capabilityId"]
-    else:
-        out["capability_id"] = ""
-    return out

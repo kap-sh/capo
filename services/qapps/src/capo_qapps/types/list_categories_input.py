@@ -17,8 +17,3 @@ class ListCategoriesInput(TypedDict, closed=True):
 def serialize_json(value: ListCategoriesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListCategoriesInput:
-    out: ListCategoriesInput = {}  # type: ignore[typeddict-item]
-    return out

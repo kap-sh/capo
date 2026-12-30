@@ -40,51 +40,6 @@ class S3BucketDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketDetail) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "owner" in value:
-        import capo_guardduty.types.owner
-
-        out["owner"] = capo_guardduty.types.owner.serialize_json(value["owner"])
-    if "tags" in value:
-        import capo_guardduty.types.tags
-
-        out["tags"] = capo_guardduty.types.tags.serialize_json(value["tags"])
-    if "default_server_side_encryption" in value:
-        import capo_guardduty.types.default_server_side_encryption
-
-        out["defaultServerSideEncryption"] = (
-            capo_guardduty.types.default_server_side_encryption.serialize_json(
-                value["default_server_side_encryption"]
-            )
-        )
-    if "public_access" in value:
-        import capo_guardduty.types.public_access
-
-        out["publicAccess"] = capo_guardduty.types.public_access.serialize_json(
-            value["public_access"]
-        )
-    if "s3_object_details" in value:
-        import capo_guardduty.types.s3_object_details
-
-        out["s3ObjectDetails"] = capo_guardduty.types.s3_object_details.serialize_json(
-            value["s3_object_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> S3BucketDetail:
     out: S3BucketDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

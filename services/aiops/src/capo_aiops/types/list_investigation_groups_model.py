@@ -19,15 +19,6 @@ class ListInvestigationGroupsModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvestigationGroupsModel) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInvestigationGroupsModel:
     out: ListInvestigationGroupsModel = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

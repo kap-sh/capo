@@ -52,34 +52,3 @@ def serialize_json(value: UpdateAppRequest) -> dict:
             value["backend"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAppRequest:
-    out: UpdateAppRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    if data.get("SourceConfig") is not None:
-        import capo_amplifygen3.types.app_update_source_config_request
-
-        out["source_config"] = (
-            capo_amplifygen3.types.app_update_source_config_request.deserialize_json(
-                data["SourceConfig"]
-            )
-        )
-    if data.get("Web") is not None:
-        import capo_amplifygen3.types.app_update_web_config_request
-
-        out["web"] = (
-            capo_amplifygen3.types.app_update_web_config_request.deserialize_json(
-                data["Web"]
-            )
-        )
-    if data.get("Backend") is not None:
-        import capo_amplifygen3.types.app_backend_request
-
-        out["backend"] = capo_amplifygen3.types.app_backend_request.deserialize_json(
-            data["Backend"]
-        )
-    return out

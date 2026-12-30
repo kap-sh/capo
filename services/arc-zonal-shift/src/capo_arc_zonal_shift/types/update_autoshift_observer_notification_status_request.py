@@ -24,23 +24,3 @@ def serialize_json(value: UpdateAutoshiftObserverNotificationStatusRequest) -> d
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAutoshiftObserverNotificationStatusRequest:
-    out: UpdateAutoshiftObserverNotificationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        import capo_arc_zonal_shift.types.autoshift_observer_notification_status
-
-        out["status"] = (
-            capo_arc_zonal_shift.types.autoshift_observer_notification_status.deserialize_json(
-                data["status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_arc_zonal_shift.types.autoshift_observer_notification_status.AutoshiftObserverNotificationStatus",
-            "",
-        )
-    return out

@@ -26,26 +26,3 @@ def serialize_json(value: SubmissionMutation) -> dict:
         value["mutation_type"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SubmissionMutation:
-    out: SubmissionMutation = {}  # type: ignore[typeddict-item]
-    if data.get("submissionId") is not None:
-        out["submission_id"] = data["submissionId"]
-    else:
-        out["submission_id"] = ""
-    if data.get("mutationType") is not None:
-        import capo_qapps.types.submission_mutation_kind
-
-        out["mutation_type"] = (
-            capo_qapps.types.submission_mutation_kind.deserialize_json(
-                data["mutationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["mutation_type"] = typing.cast(
-            "capo_qapps.types.submission_mutation_kind.SubmissionMutationKind", ""
-        )
-    return out

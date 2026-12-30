@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: DescribeEnvironmentMembershipsRequest) -> dict
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEnvironmentMembershipsRequest:
-    out: DescribeEnvironmentMembershipsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userArn") is not None:
-        out["user_arn"] = data["userArn"]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    if data.get("permissions") is not None:
-        import capo_cloud9.types.permissions_list
-
-        out["permissions"] = (
-            capo_cloud9.types.permissions_list.deserialize_aws_json_1_1(
-                data["permissions"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

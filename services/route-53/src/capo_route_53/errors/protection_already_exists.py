@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import zapros
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import ServiceError
 
 if TYPE_CHECKING:
@@ -21,15 +21,6 @@ class ProtectionAlreadyExists_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ProtectionAlreadyExists_, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "message" in value:
-        SubElement(el, "Message").text = str(value["message"])
-    import capo_route_53.types.protection_errors
-
-    capo_route_53.types.protection_errors.serialize_xml(value["errors"], el, "Errors")
-
-
 def deserialize_xml(el: Element) -> ProtectionAlreadyExists_:
     out: ProtectionAlreadyExists_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")

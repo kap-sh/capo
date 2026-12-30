@@ -22,23 +22,6 @@ class DeleteSecretResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSecretResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "deletion_date" in value:
-        import capo_secrets_manager.types.deletion_date_type
-
-        out["DeletionDate"] = (
-            capo_secrets_manager.types.deletion_date_type.serialize_aws_json_1_1(
-                value["deletion_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteSecretResponse:
     out: DeleteSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:

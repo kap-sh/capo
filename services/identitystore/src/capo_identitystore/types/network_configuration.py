@@ -56,36 +56,3 @@ def serialize_aws_json_1_1(value: NetworkConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> NetworkConfiguration:
-    out: NetworkConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("VpceAccessRequired") is not None:
-        out["vpce_access_required"] = data["VpceAccessRequired"]
-    else:
-        out["vpce_access_required"] = False
-    if data.get("ApiRestrictSourceVpcs") is not None:
-        import capo_identitystore.types.vpc_arn_list
-
-        out["api_restrict_source_vpcs"] = (
-            capo_identitystore.types.vpc_arn_list.deserialize_aws_json_1_1(
-                data["ApiRestrictSourceVpcs"]
-            )
-        )
-    if data.get("ApiAllowSourceIps") is not None:
-        import capo_identitystore.types.ip_cidr_list
-
-        out["api_allow_source_ips"] = (
-            capo_identitystore.types.ip_cidr_list.deserialize_aws_json_1_1(
-                data["ApiAllowSourceIps"]
-            )
-        )
-    if data.get("ScimAllowSourceIps") is not None:
-        import capo_identitystore.types.ip_cidr_list
-
-        out["scim_allow_source_ips"] = (
-            capo_identitystore.types.ip_cidr_list.deserialize_aws_json_1_1(
-                data["ScimAllowSourceIps"]
-            )
-        )
-    return out

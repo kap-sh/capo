@@ -24,18 +24,3 @@ def serialize_json(value: ProtectedJobResultConfigurationInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ProtectedJobResultConfigurationInput:
-    out: ProtectedJobResultConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("outputConfiguration") is not None:
-        import capo_cleanrooms.types.protected_job_output_configuration_input
-
-        out["output_configuration"] = (
-            capo_cleanrooms.types.protected_job_output_configuration_input.deserialize_json(
-                data["outputConfiguration"]
-            )
-        )
-    else:
-        out["output_configuration"] = {"$unknown": {"name": ""}}
-    return out

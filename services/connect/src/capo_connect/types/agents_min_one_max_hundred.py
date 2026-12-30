@@ -11,7 +11,3 @@ AgentsMinOneMaxHundred: TypeAlias = list["capo_connect.types.user_id.UserId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: AgentsMinOneMaxHundred) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> AgentsMinOneMaxHundred:
-    return [item for item in data if item is not None]

@@ -24,39 +24,6 @@ class IcebergOptimizationPropertiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergOptimizationPropertiesOutput) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "compaction" in value:
-        import capo_glue.types.parameters_map
-
-        out["Compaction"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
-            value["compaction"]
-        )
-    if "retention" in value:
-        import capo_glue.types.parameters_map
-
-        out["Retention"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
-            value["retention"]
-        )
-    if "orphan_file_deletion" in value:
-        import capo_glue.types.parameters_map
-
-        out["OrphanFileDeletion"] = (
-            capo_glue.types.parameters_map.serialize_aws_json_1_1(
-                value["orphan_file_deletion"]
-            )
-        )
-    if "last_updated_time" in value:
-        import capo_glue.types.timestamp
-
-        out["LastUpdatedTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IcebergOptimizationPropertiesOutput:
     out: IcebergOptimizationPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:

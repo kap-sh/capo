@@ -17,21 +17,6 @@ class DeleteNetworkFirewallTransitGatewayAttachmentResponse(TypedDict, closed=Tr
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: DeleteNetworkFirewallTransitGatewayAttachmentResponse,
-) -> dict:
-    out: dict = {}
-    out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
-    import capo_network_firewall.types.transit_gateway_attachment_status
-
-    out["TransitGatewayAttachmentStatus"] = (
-        capo_network_firewall.types.transit_gateway_attachment_status.serialize_aws_json_1_0(
-            value["transit_gateway_attachment_status"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> DeleteNetworkFirewallTransitGatewayAttachmentResponse:
@@ -59,21 +44,6 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
-    value: DeleteNetworkFirewallTransitGatewayAttachmentResponse,
-) -> dict:
-    out: dict = {}
-    out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
-    import capo_network_firewall.types.transit_gateway_attachment_status
-
-    out["TransitGatewayAttachmentStatus"] = (
-        capo_network_firewall.types.transit_gateway_attachment_status.serialize_cbor(
-            value["transit_gateway_attachment_status"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(
     data: dict,
 ) -> DeleteNetworkFirewallTransitGatewayAttachmentResponse:

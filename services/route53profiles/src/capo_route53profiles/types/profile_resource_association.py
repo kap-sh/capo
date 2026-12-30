@@ -47,49 +47,6 @@ class ProfileResourceAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileResourceAssociation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_properties" in value:
-        out["ResourceProperties"] = value["resource_properties"]
-    if "status" in value:
-        import capo_route53profiles.types.profile_status
-
-        out["Status"] = capo_route53profiles.types.profile_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "creation_time" in value:
-        import capo_route53profiles.types.rfc3339_timestamp
-
-        out["CreationTime"] = (
-            capo_route53profiles.types.rfc3339_timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "modification_time" in value:
-        import capo_route53profiles.types.rfc3339_timestamp
-
-        out["ModificationTime"] = (
-            capo_route53profiles.types.rfc3339_timestamp.serialize_json(
-                value["modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileResourceAssociation:
     out: ProfileResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

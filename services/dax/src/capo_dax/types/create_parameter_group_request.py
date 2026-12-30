@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: CreateParameterGroupRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateParameterGroupRequest:
-    out: CreateParameterGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ParameterGroupName") is not None:
-        out["parameter_group_name"] = data["ParameterGroupName"]
-    else:
-        out["parameter_group_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

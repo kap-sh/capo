@@ -36,28 +36,3 @@ def serialize_aws_json_1_1(value: ShardFilter) -> dict:
             value["timestamp"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ShardFilter:
-    out: ShardFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_kinesis.types.shard_filter_type
-
-        out["type"] = capo_kinesis.types.shard_filter_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_kinesis.types.shard_filter_type.ShardFilterType", ""
-        )
-    if data.get("ShardId") is not None:
-        out["shard_id"] = data["ShardId"]
-    if data.get("Timestamp") is not None:
-        import capo_kinesis.types.timestamp
-
-        out["timestamp"] = capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
-            data["Timestamp"]
-        )
-    return out

@@ -101,61 +101,6 @@ def serialize_json(value: StartJobRunRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartJobRunRequest:
-    out: StartJobRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("virtualClusterId") is not None:
-        out["virtual_cluster_id"] = data["virtualClusterId"]
-    else:
-        out["virtual_cluster_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    if data.get("releaseLabel") is not None:
-        out["release_label"] = data["releaseLabel"]
-    if data.get("jobDriver") is not None:
-        import capo_emr_containers.types.job_driver
-
-        out["job_driver"] = capo_emr_containers.types.job_driver.deserialize_json(
-            data["jobDriver"]
-        )
-    if data.get("configurationOverrides") is not None:
-        import capo_emr_containers.types.configuration_overrides
-
-        out["configuration_overrides"] = (
-            capo_emr_containers.types.configuration_overrides.deserialize_json(
-                data["configurationOverrides"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_emr_containers.types.tag_map
-
-        out["tags"] = capo_emr_containers.types.tag_map.deserialize_json(data["tags"])
-    if data.get("jobTemplateId") is not None:
-        out["job_template_id"] = data["jobTemplateId"]
-    if data.get("jobTemplateParameters") is not None:
-        import capo_emr_containers.types.template_parameter_input_map
-
-        out["job_template_parameters"] = (
-            capo_emr_containers.types.template_parameter_input_map.deserialize_json(
-                data["jobTemplateParameters"]
-            )
-        )
-    if data.get("retryPolicyConfiguration") is not None:
-        import capo_emr_containers.types.retry_policy_configuration
-
-        out["retry_policy_configuration"] = (
-            capo_emr_containers.types.retry_policy_configuration.deserialize_json(
-                data["retryPolicyConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartJobRunRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_driver" in value:

@@ -65,43 +65,6 @@ def serialize_json(value: KnowledgeBaseRetrieveAndGenerateConfiguration) -> dict
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseRetrieveAndGenerateConfiguration:
-    out: KnowledgeBaseRetrieveAndGenerateConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("modelArn") is not None:
-        out["model_arn"] = data["modelArn"]
-    else:
-        out["model_arn"] = ""
-    if data.get("retrievalConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration
-
-        out["retrieval_configuration"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.deserialize_json(
-                data["retrievalConfiguration"]
-            )
-        )
-    if data.get("generationConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.generation_configuration
-
-        out["generation_configuration"] = (
-            capo_bedrock_agent_runtime.types.generation_configuration.deserialize_json(
-                data["generationConfiguration"]
-            )
-        )
-    if data.get("orchestrationConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.orchestration_configuration
-
-        out["orchestration_configuration"] = (
-            capo_bedrock_agent_runtime.types.orchestration_configuration.deserialize_json(
-                data["orchestrationConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: KnowledgeBaseRetrieveAndGenerateConfiguration,
 ) -> dict[str, Any]:

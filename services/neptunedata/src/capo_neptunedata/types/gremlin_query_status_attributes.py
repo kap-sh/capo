@@ -13,17 +13,6 @@ class GremlinQueryStatusAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GremlinQueryStatusAttributes) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "code" in value:
-        out["code"] = value["code"]
-    if "attributes" in value:
-        out["attributes"] = value["attributes"]
-    return out
-
-
 def deserialize_json(data: dict) -> GremlinQueryStatusAttributes:
     out: GremlinQueryStatusAttributes = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -24,9 +24,5 @@ ScanStatusReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanStatusReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScanStatusReason:
     return cast(ScanStatusReason, data)

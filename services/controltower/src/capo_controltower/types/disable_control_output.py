@@ -16,12 +16,6 @@ class DisableControlOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableControlOutput) -> dict:
-    out: dict = {}
-    out["operationIdentifier"] = value["operation_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> DisableControlOutput:
     out: DisableControlOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationIdentifier") is not None:

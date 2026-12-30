@@ -42,22 +42,3 @@ def serialize_aws_json_1_1(value: CfnCreateTemplateProvider) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CfnCreateTemplateProvider:
-    out: CfnCreateTemplateProvider = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    if data.get("TemplateURL") is not None:
-        out["template_url"] = data["TemplateURL"]
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    if data.get("Parameters") is not None:
-        import capo_sagemaker.types.cfn_stack_create_parameters
-
-        out["parameters"] = (
-            capo_sagemaker.types.cfn_stack_create_parameters.deserialize_aws_json_1_1(
-                data["Parameters"]
-            )
-        )
-    return out

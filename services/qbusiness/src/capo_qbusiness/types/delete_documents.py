@@ -16,14 +16,3 @@ def serialize_json(value: DeleteDocuments) -> list:
     for item in value:
         out.append(capo_qbusiness.types.delete_document.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> DeleteDocuments:
-    import capo_qbusiness.types.delete_document
-
-    out: DeleteDocuments = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_qbusiness.types.delete_document.deserialize_json(item))
-    return out

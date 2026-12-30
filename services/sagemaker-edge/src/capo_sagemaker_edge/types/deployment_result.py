@@ -58,38 +58,3 @@ def serialize_json(value: DeploymentResult) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DeploymentResult:
-    out: DeploymentResult = {}  # type: ignore[typeddict-item]
-    if data.get("DeploymentName") is not None:
-        out["deployment_name"] = data["DeploymentName"]
-    if data.get("DeploymentStatus") is not None:
-        out["deployment_status"] = data["DeploymentStatus"]
-    if data.get("DeploymentStatusMessage") is not None:
-        out["deployment_status_message"] = data["DeploymentStatusMessage"]
-    if data.get("DeploymentStartTime") is not None:
-        import capo_sagemaker_edge.types.timestamp
-
-        out["deployment_start_time"] = (
-            capo_sagemaker_edge.types.timestamp.deserialize_json(
-                data["DeploymentStartTime"]
-            )
-        )
-    if data.get("DeploymentEndTime") is not None:
-        import capo_sagemaker_edge.types.timestamp
-
-        out["deployment_end_time"] = (
-            capo_sagemaker_edge.types.timestamp.deserialize_json(
-                data["DeploymentEndTime"]
-            )
-        )
-    if data.get("DeploymentModels") is not None:
-        import capo_sagemaker_edge.types.deployment_models
-
-        out["deployment_models"] = (
-            capo_sagemaker_edge.types.deployment_models.deserialize_json(
-                data["DeploymentModels"]
-            )
-        )
-    return out

@@ -21,24 +21,6 @@ class CreateTrafficMirrorFilterRuleResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateTrafficMirrorFilterRuleResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "traffic_mirror_filter_rule" in value:
-        import capo_ec2.types.traffic_mirror_filter_rule
-
-        capo_ec2.types.traffic_mirror_filter_rule.serialize_ec2_query(
-            value["traffic_mirror_filter_rule"],
-            pairs,
-            f"{key_prefix}TrafficMirrorFilterRule",
-        )
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> CreateTrafficMirrorFilterRuleResult:
     out: CreateTrafficMirrorFilterRuleResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_filter_rule = el.find("trafficMirrorFilterRule")

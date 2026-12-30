@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteFileEntry) -> dict:
     out: dict = {}
     out["filePath"] = value["file_path"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFileEntry:
-    out: DeleteFileEntry = {}  # type: ignore[typeddict-item]
-    if data.get("filePath") is not None:
-        out["file_path"] = data["filePath"]
-    else:
-        out["file_path"] = ""
-    return out

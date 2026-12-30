@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_route_53._protocol.xml import Element, SubElement
-from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_route_53.types.health_check_nonce
@@ -42,29 +41,3 @@ def serialize_xml(
         import capo_route_53.types.tag_list
 
         capo_route_53.types.tag_list.serialize_xml(value["tags"], el, "Tags")
-
-
-def deserialize_xml(el: Element) -> CreateHealthCheckSourceRequest:
-    out: CreateHealthCheckSourceRequest = {}  # type: ignore[typeddict-item]
-    child_caller_reference = el.find("CallerReference")
-    if child_caller_reference is not None:
-        out["caller_reference"] = str(child_caller_reference.text or "")
-    child_health_check_source_config = el.find("HealthCheckSourceConfig")
-    if child_health_check_source_config is not None:
-        import capo_route_53.types.health_check_source_config
-
-        out["health_check_source_config"] = (
-            capo_route_53.types.health_check_source_config.deserialize_xml(
-                child_health_check_source_config
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateHealthCheckSourceRequest.health_check_source_config required"
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_route_53.types.tag_list
-
-        out["tags"] = capo_route_53.types.tag_list.deserialize_xml(child_tags)
-    return out

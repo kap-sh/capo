@@ -13,17 +13,6 @@ class Summary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Summary) -> dict:
-    out: dict = {}
-    if "s3_object" in value:
-        import capo_rekognition.types.s3_object
-
-        out["S3Object"] = capo_rekognition.types.s3_object.serialize_aws_json_1_1(
-            value["s3_object"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("S3Object") is not None:

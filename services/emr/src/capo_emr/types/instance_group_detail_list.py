@@ -11,15 +11,6 @@ InstanceGroupDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGroupDetailList) -> list:
-    import capo_emr.types.instance_group_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_emr.types.instance_group_detail.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> InstanceGroupDetailList:
     import capo_emr.types.instance_group_detail
 

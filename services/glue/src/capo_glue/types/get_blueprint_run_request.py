@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetBlueprintRunRequest) -> dict:
     out["BlueprintName"] = value["blueprint_name"]
     out["RunId"] = value["run_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetBlueprintRunRequest:
-    out: GetBlueprintRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BlueprintName") is not None:
-        out["blueprint_name"] = data["BlueprintName"]
-    else:
-        out["blueprint_name"] = ""
-    if data.get("RunId") is not None:
-        out["run_id"] = data["RunId"]
-    else:
-        out["run_id"] = ""
-    return out

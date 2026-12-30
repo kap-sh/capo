@@ -27,26 +27,6 @@ class ListRouteCalculatorsResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRouteCalculatorsResponseEntry) -> dict:
-    out: dict = {}
-    out["CalculatorName"] = value["calculator_name"]
-    out["Description"] = value["description"]
-    out["DataSource"] = value["data_source"]
-    if "pricing_plan" in value:
-        out["PricingPlan"] = value["pricing_plan"]
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListRouteCalculatorsResponseEntry:
     out: ListRouteCalculatorsResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("CalculatorName") is not None:

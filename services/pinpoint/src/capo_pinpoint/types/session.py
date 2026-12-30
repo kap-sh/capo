@@ -32,16 +32,3 @@ def serialize_json(value: Session) -> dict:
     if "stop_timestamp" in value:
         out["StopTimestamp"] = value["stop_timestamp"]
     return out
-
-
-def deserialize_json(data: dict) -> Session:
-    out: Session = {}  # type: ignore[typeddict-item]
-    if data.get("Duration") is not None:
-        out["duration"] = data["Duration"]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("StartTimestamp") is not None:
-        out["start_timestamp"] = data["StartTimestamp"]
-    if data.get("StopTimestamp") is not None:
-        out["stop_timestamp"] = data["StopTimestamp"]
-    return out

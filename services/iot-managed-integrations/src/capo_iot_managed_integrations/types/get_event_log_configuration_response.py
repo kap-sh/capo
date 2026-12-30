@@ -31,25 +31,6 @@ class GetEventLogConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEventLogConfigurationResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "event_log_level" in value:
-        import capo_iot_managed_integrations.types.log_level
-
-        out["EventLogLevel"] = (
-            capo_iot_managed_integrations.types.log_level.serialize_json(
-                value["event_log_level"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEventLogConfigurationResponse:
     out: GetEventLogConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

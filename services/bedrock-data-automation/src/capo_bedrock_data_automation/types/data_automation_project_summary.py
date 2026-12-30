@@ -27,37 +27,6 @@ class DataAutomationProjectSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationProjectSummary) -> dict:
-    out: dict = {}
-    out["projectArn"] = value["project_arn"]
-    if "project_stage" in value:
-        import capo_bedrock_data_automation.types.data_automation_project_stage
-
-        out["projectStage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.serialize_json(
-                value["project_stage"]
-            )
-        )
-    if "project_type" in value:
-        import capo_bedrock_data_automation.types.data_automation_project_type
-
-        out["projectType"] = (
-            capo_bedrock_data_automation.types.data_automation_project_type.serialize_json(
-                value["project_type"]
-            )
-        )
-    if "project_name" in value:
-        out["projectName"] = value["project_name"]
-    import capo_bedrock_data_automation.types.date_timestamp
-
-    out["creationTime"] = (
-        capo_bedrock_data_automation.types.date_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataAutomationProjectSummary:
     out: DataAutomationProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("projectArn") is not None:

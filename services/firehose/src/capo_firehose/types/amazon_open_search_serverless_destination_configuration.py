@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.amazon_open_search_serverless_buffering_hints
     import capo_firehose.types.amazon_open_search_serverless_collection_endpoint
@@ -116,83 +114,6 @@ def serialize_aws_json_1_1(
         out["VpcConfiguration"] = (
             capo_firehose.types.vpc_configuration.serialize_aws_json_1_1(
                 value["vpc_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> AmazonOpenSearchServerlessDestinationConfiguration:
-    out: AmazonOpenSearchServerlessDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    else:
-        out["role_arn"] = ""
-    if data.get("CollectionEndpoint") is not None:
-        out["collection_endpoint"] = data["CollectionEndpoint"]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("BufferingHints") is not None:
-        import capo_firehose.types.amazon_open_search_serverless_buffering_hints
-
-        out["buffering_hints"] = (
-            capo_firehose.types.amazon_open_search_serverless_buffering_hints.deserialize_aws_json_1_1(
-                data["BufferingHints"]
-            )
-        )
-    if data.get("RetryOptions") is not None:
-        import capo_firehose.types.amazon_open_search_serverless_retry_options
-
-        out["retry_options"] = (
-            capo_firehose.types.amazon_open_search_serverless_retry_options.deserialize_aws_json_1_1(
-                data["RetryOptions"]
-            )
-        )
-    if data.get("S3BackupMode") is not None:
-        import capo_firehose.types.amazon_open_search_serverless_s3_backup_mode
-
-        out["s3_backup_mode"] = (
-            capo_firehose.types.amazon_open_search_serverless_s3_backup_mode.deserialize_aws_json_1_1(
-                data["S3BackupMode"]
-            )
-        )
-    if data.get("S3Configuration") is not None:
-        import capo_firehose.types.s3_destination_configuration
-
-        out["s3_configuration"] = (
-            capo_firehose.types.s3_destination_configuration.deserialize_aws_json_1_1(
-                data["S3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AmazonOpenSearchServerlessDestinationConfiguration.s3_configuration required"
-        )
-    if data.get("ProcessingConfiguration") is not None:
-        import capo_firehose.types.processing_configuration
-
-        out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
-                data["ProcessingConfiguration"]
-            )
-        )
-    if data.get("CloudWatchLoggingOptions") is not None:
-        import capo_firehose.types.cloud_watch_logging_options
-
-        out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
-                data["CloudWatchLoggingOptions"]
-            )
-        )
-    if data.get("VpcConfiguration") is not None:
-        import capo_firehose.types.vpc_configuration
-
-        out["vpc_configuration"] = (
-            capo_firehose.types.vpc_configuration.deserialize_aws_json_1_1(
-                data["VpcConfiguration"]
             )
         )
     return out

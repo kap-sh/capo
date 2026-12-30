@@ -16,19 +16,6 @@ class DescribeSMBFileSharesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSMBFileSharesOutput) -> dict:
-    out: dict = {}
-    if "smb_file_share_info_list" in value:
-        import capo_storage_gateway.types.smb_file_share_info_list
-
-        out["SMBFileShareInfoList"] = (
-            capo_storage_gateway.types.smb_file_share_info_list.serialize_aws_json_1_1(
-                value["smb_file_share_info_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSMBFileSharesOutput:
     out: DescribeSMBFileSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("SMBFileShareInfoList") is not None:

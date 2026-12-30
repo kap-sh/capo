@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.query_generation_input
     import capo_bedrock_agent_runtime.types.transformation_configuration
@@ -37,35 +35,6 @@ def serialize_json(value: GenerateQueryRequest) -> dict:
             value["transformation_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> GenerateQueryRequest:
-    out: GenerateQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queryGenerationInput") is not None:
-        import capo_bedrock_agent_runtime.types.query_generation_input
-
-        out["query_generation_input"] = (
-            capo_bedrock_agent_runtime.types.query_generation_input.deserialize_json(
-                data["queryGenerationInput"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GenerateQueryRequest.query_generation_input required"
-        )
-    if data.get("transformationConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.transformation_configuration
-
-        out["transformation_configuration"] = (
-            capo_bedrock_agent_runtime.types.transformation_configuration.deserialize_json(
-                data["transformationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GenerateQueryRequest.transformation_configuration required"
-        )
     return out
 
 

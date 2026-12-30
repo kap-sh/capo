@@ -20,18 +20,6 @@ class UpdateGeofenceCollectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGeofenceCollectionResponse) -> dict:
-    out: dict = {}
-    out["CollectionName"] = value["collection_name"]
-    out["CollectionArn"] = value["collection_arn"]
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateGeofenceCollectionResponse:
     out: UpdateGeofenceCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectionName") is not None:

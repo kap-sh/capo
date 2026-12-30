@@ -18,18 +18,6 @@ class GetRepositoryLinkOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRepositoryLinkOutput) -> dict:
-    out: dict = {}
-    import capo_codestar_connections.types.repository_link_info
-
-    out["RepositoryLinkInfo"] = (
-        capo_codestar_connections.types.repository_link_info.serialize_aws_json_1_0(
-            value["repository_link_info"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRepositoryLinkOutput:
     out: GetRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinkInfo") is not None:

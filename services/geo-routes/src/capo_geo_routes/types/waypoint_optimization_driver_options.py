@@ -55,35 +55,6 @@ def serialize_json(value: WaypointOptimizationDriverOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationDriverOptions:
-    out: WaypointOptimizationDriverOptions = {}  # type: ignore[typeddict-item]
-    if data.get("RestCycles") is not None:
-        import capo_geo_routes.types.waypoint_optimization_rest_cycles
-
-        out["rest_cycles"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_cycles.deserialize_json(
-                data["RestCycles"]
-            )
-        )
-    if data.get("RestProfile") is not None:
-        import capo_geo_routes.types.waypoint_optimization_rest_profile
-
-        out["rest_profile"] = (
-            capo_geo_routes.types.waypoint_optimization_rest_profile.deserialize_json(
-                data["RestProfile"]
-            )
-        )
-    if data.get("TreatServiceTimeAs") is not None:
-        import capo_geo_routes.types.waypoint_optimization_service_time_treatment
-
-        out["treat_service_time_as"] = (
-            capo_geo_routes.types.waypoint_optimization_service_time_treatment.deserialize_json(
-                data["TreatServiceTimeAs"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationDriverOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rest_cycles" in value:

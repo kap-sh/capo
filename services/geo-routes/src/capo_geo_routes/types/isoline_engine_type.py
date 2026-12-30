@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.georoutes#IsolineEngineType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IsolineEngineType: TypeAlias = Literal[
     "Electric",
@@ -12,7 +12,3 @@ IsolineEngineType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IsolineEngineType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IsolineEngineType:
-    return cast(IsolineEngineType, data)

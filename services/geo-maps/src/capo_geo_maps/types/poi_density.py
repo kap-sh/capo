@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geomaps#PoiDensity``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PoiDensity: TypeAlias = Literal[
     "Off",
@@ -15,7 +15,3 @@ PoiDensity: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PoiDensity) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PoiDensity:
-    return cast(PoiDensity, data)

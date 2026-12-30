@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: DescribeSnapshotOperationRequest) -> dict:
     out["SnapshotName"] = value["snapshot_name"]
     out["SnapshotOperationId"] = value["snapshot_operation_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotOperationRequest:
-    out: DescribeSnapshotOperationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SnapshotName") is not None:
-        out["snapshot_name"] = data["SnapshotName"]
-    else:
-        out["snapshot_name"] = ""
-    if data.get("SnapshotOperationId") is not None:
-        out["snapshot_operation_id"] = data["SnapshotOperationId"]
-    else:
-        out["snapshot_operation_id"] = ""
-    return out

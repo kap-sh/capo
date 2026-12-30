@@ -16,17 +16,6 @@ class McpServerAdditionalData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpServerAdditionalData) -> dict:
-    out: dict = {}
-    if "tools" in value:
-        import capo_agent_registry.types.mcp_tools_descriptor
-
-        out["tools"] = capo_agent_registry.types.mcp_tools_descriptor.serialize_json(
-            value["tools"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> McpServerAdditionalData:
     out: McpServerAdditionalData = {}  # type: ignore[typeddict-item]
     if data.get("tools") is not None:

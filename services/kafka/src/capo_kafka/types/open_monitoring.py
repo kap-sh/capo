@@ -14,17 +14,6 @@ class OpenMonitoring(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenMonitoring) -> dict:
-    out: dict = {}
-    if "prometheus" in value:
-        import capo_kafka.types.prometheus
-
-        out["prometheus"] = capo_kafka.types.prometheus.serialize_json(
-            value["prometheus"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OpenMonitoring:
     out: OpenMonitoring = {}  # type: ignore[typeddict-item]
     if data.get("prometheus") is not None:

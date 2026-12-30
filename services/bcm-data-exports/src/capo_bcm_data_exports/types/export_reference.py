@@ -22,20 +22,6 @@ class ExportReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportReference) -> dict:
-    out: dict = {}
-    out["ExportArn"] = value["export_arn"]
-    out["ExportName"] = value["export_name"]
-    import capo_bcm_data_exports.types.export_status
-
-    out["ExportStatus"] = (
-        capo_bcm_data_exports.types.export_status.serialize_aws_json_1_1(
-            value["export_status"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExportReference:
     out: ExportReference = {}  # type: ignore[typeddict-item]
     if data.get("ExportArn") is not None:

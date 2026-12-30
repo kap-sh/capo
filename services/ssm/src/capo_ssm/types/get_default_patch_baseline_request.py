@@ -23,16 +23,3 @@ def serialize_aws_json_1_1(value: GetDefaultPatchBaselineRequest) -> dict:
             value["operating_system"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDefaultPatchBaselineRequest:
-    out: GetDefaultPatchBaselineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OperatingSystem") is not None:
-        import capo_ssm.types.operating_system
-
-        out["operating_system"] = (
-            capo_ssm.types.operating_system.deserialize_aws_json_1_1(
-                data["OperatingSystem"]
-            )
-        )
-    return out

@@ -31,27 +31,6 @@ class Destinations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destinations) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "expression_type" in value:
-        import capo_iot_wireless.types.expression_type
-
-        out["ExpressionType"] = capo_iot_wireless.types.expression_type.serialize_json(
-            value["expression_type"]
-        )
-    if "expression" in value:
-        out["Expression"] = value["expression"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Destinations:
     out: Destinations = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

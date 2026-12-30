@@ -22,15 +22,6 @@ class Stream(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Stream) -> dict:
-    out: dict = {}
-    out["streamArn"] = value["stream_arn"]
-    out["keyspaceName"] = value["keyspace_name"]
-    out["tableName"] = value["table_name"]
-    out["streamLabel"] = value["stream_label"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Stream:
     out: Stream = {}  # type: ignore[typeddict-item]
     if data.get("streamArn") is not None:

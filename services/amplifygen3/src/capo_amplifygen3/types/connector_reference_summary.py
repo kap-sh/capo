@@ -26,20 +26,6 @@ class ConnectorReferenceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorReferenceSummary) -> dict:
-    out: dict = {}
-    out["EnvironmentName"] = value["environment_name"]
-    out["EnvironmentArn"] = value["environment_arn"]
-    out["AppName"] = value["app_name"]
-    out["AppArn"] = value["app_arn"]
-    import capo_amplifygen3.types.connection_type_list
-
-    out["ConnectionTypes"] = capo_amplifygen3.types.connection_type_list.serialize_json(
-        value["connection_types"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorReferenceSummary:
     out: ConnectorReferenceSummary = {}  # type: ignore[typeddict-item]
     if data.get("EnvironmentName") is not None:

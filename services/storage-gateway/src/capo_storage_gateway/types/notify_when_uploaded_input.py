@@ -17,12 +17,3 @@ def serialize_aws_json_1_1(value: NotifyWhenUploadedInput) -> dict:
     out: dict = {}
     out["FileShareARN"] = value["file_share_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> NotifyWhenUploadedInput:
-    out: NotifyWhenUploadedInput = {}  # type: ignore[typeddict-item]
-    if data.get("FileShareARN") is not None:
-        out["file_share_arn"] = data["FileShareARN"]
-    else:
-        out["file_share_arn"] = ""
-    return out

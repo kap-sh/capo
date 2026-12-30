@@ -16,12 +16,6 @@ class StartAudienceGenerationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAudienceGenerationJobResponse) -> dict:
-    out: dict = {}
-    out["audienceGenerationJobArn"] = value["audience_generation_job_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartAudienceGenerationJobResponse:
     out: StartAudienceGenerationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("audienceGenerationJobArn") is not None:

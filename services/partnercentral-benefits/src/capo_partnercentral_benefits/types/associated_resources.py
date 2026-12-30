@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: AssociatedResources) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> AssociatedResources:
-    import capo_partnercentral_benefits.types.associated_resource
-
-    out: AssociatedResources = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_benefits.types.associated_resource.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

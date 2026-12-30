@@ -16,19 +16,6 @@ class DisassociateProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateProfileResponse) -> dict:
-    out: dict = {}
-    if "profile_association" in value:
-        import capo_route53profiles.types.profile_association
-
-        out["ProfileAssociation"] = (
-            capo_route53profiles.types.profile_association.serialize_json(
-                value["profile_association"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateProfileResponse:
     out: DisassociateProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileAssociation") is not None:

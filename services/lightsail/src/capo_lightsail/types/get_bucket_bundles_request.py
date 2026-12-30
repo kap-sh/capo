@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: GetBucketBundlesRequest) -> dict:
     if "include_inactive" in value:
         out["includeInactive"] = value["include_inactive"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetBucketBundlesRequest:
-    out: GetBucketBundlesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("includeInactive") is not None:
-        out["include_inactive"] = data["includeInactive"]
-    return out

@@ -26,16 +26,3 @@ def serialize_json(value: ListGeofencesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListGeofencesRequest:
-    out: ListGeofencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionName") is not None:
-        out["collection_name"] = data["CollectionName"]
-    else:
-        out["collection_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

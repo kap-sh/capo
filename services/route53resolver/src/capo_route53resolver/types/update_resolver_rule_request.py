@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route53resolver.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_route53resolver.types.resolver_rule_config
     import capo_route53resolver.types.resource_id
@@ -29,23 +27,4 @@ def serialize_aws_json_1_1(value: UpdateResolverRuleRequest) -> dict:
             value["config"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateResolverRuleRequest:
-    out: UpdateResolverRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResolverRuleId") is not None:
-        out["resolver_rule_id"] = data["ResolverRuleId"]
-    else:
-        out["resolver_rule_id"] = ""
-    if data.get("Config") is not None:
-        import capo_route53resolver.types.resolver_rule_config
-
-        out["config"] = (
-            capo_route53resolver.types.resolver_rule_config.deserialize_aws_json_1_1(
-                data["Config"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateResolverRuleRequest.config required")
     return out

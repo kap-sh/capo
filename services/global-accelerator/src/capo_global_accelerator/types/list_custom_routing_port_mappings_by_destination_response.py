@@ -21,23 +21,6 @@ class ListCustomRoutingPortMappingsByDestinationResponse(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListCustomRoutingPortMappingsByDestinationResponse,
-) -> dict:
-    out: dict = {}
-    if "destination_port_mappings" in value:
-        import capo_global_accelerator.types.destination_port_mappings
-
-        out["DestinationPortMappings"] = (
-            capo_global_accelerator.types.destination_port_mappings.serialize_aws_json_1_1(
-                value["destination_port_mappings"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListCustomRoutingPortMappingsByDestinationResponse:

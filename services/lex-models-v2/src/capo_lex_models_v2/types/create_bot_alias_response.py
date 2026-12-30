@@ -53,63 +53,6 @@ class CreateBotAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBotAliasResponse) -> dict:
-    out: dict = {}
-    if "bot_alias_id" in value:
-        out["botAliasId"] = value["bot_alias_id"]
-    if "bot_alias_name" in value:
-        out["botAliasName"] = value["bot_alias_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "bot_alias_locale_settings" in value:
-        import capo_lex_models_v2.types.bot_alias_locale_settings_map
-
-        out["botAliasLocaleSettings"] = (
-            capo_lex_models_v2.types.bot_alias_locale_settings_map.serialize_json(
-                value["bot_alias_locale_settings"]
-            )
-        )
-    if "conversation_log_settings" in value:
-        import capo_lex_models_v2.types.conversation_log_settings
-
-        out["conversationLogSettings"] = (
-            capo_lex_models_v2.types.conversation_log_settings.serialize_json(
-                value["conversation_log_settings"]
-            )
-        )
-    if "sentiment_analysis_settings" in value:
-        import capo_lex_models_v2.types.sentiment_analysis_settings
-
-        out["sentimentAnalysisSettings"] = (
-            capo_lex_models_v2.types.sentiment_analysis_settings.serialize_json(
-                value["sentiment_analysis_settings"]
-            )
-        )
-    if "bot_alias_status" in value:
-        import capo_lex_models_v2.types.bot_alias_status
-
-        out["botAliasStatus"] = (
-            capo_lex_models_v2.types.bot_alias_status.serialize_json(
-                value["bot_alias_status"]
-            )
-        )
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "tags" in value:
-        import capo_lex_models_v2.types.tag_map
-
-        out["tags"] = capo_lex_models_v2.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBotAliasResponse:
     out: CreateBotAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("botAliasId") is not None:

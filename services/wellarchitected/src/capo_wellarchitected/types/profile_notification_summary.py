@@ -35,31 +35,6 @@ class ProfileNotificationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileNotificationSummary) -> dict:
-    out: dict = {}
-    if "current_profile_version" in value:
-        out["CurrentProfileVersion"] = value["current_profile_version"]
-    if "latest_profile_version" in value:
-        out["LatestProfileVersion"] = value["latest_profile_version"]
-    if "type" in value:
-        import capo_wellarchitected.types.profile_notification_type
-
-        out["Type"] = (
-            capo_wellarchitected.types.profile_notification_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "profile_arn" in value:
-        out["ProfileArn"] = value["profile_arn"]
-    if "profile_name" in value:
-        out["ProfileName"] = value["profile_name"]
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "workload_name" in value:
-        out["WorkloadName"] = value["workload_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileNotificationSummary:
     out: ProfileNotificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("CurrentProfileVersion") is not None:

@@ -56,37 +56,6 @@ def serialize_json(value: CreateCommentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateCommentRequest:
-    out: CreateCommentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentId") is not None:
-        out["document_id"] = data["DocumentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("VersionId") is not None:
-        out["version_id"] = data["VersionId"]
-    else:
-        out["version_id"] = ""
-    if data.get("ParentId") is not None:
-        out["parent_id"] = data["ParentId"]
-    if data.get("ThreadId") is not None:
-        out["thread_id"] = data["ThreadId"]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("Visibility") is not None:
-        import capo_workdocs.types.comment_visibility_type
-
-        out["visibility"] = (
-            capo_workdocs.types.comment_visibility_type.deserialize_json(
-                data["Visibility"]
-            )
-        )
-    if data.get("NotifyCollaborators") is not None:
-        out["notify_collaborators"] = data["NotifyCollaborators"]
-    return out
-
-
 def redact_sensitive(value: CreateCommentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

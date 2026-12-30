@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteFlowDefinitionRequest) -> dict:
     if "flow_definition_name" in value:
         out["FlowDefinitionName"] = value["flow_definition_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFlowDefinitionRequest:
-    out: DeleteFlowDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FlowDefinitionName") is not None:
-        out["flow_definition_name"] = data["FlowDefinitionName"]
-    return out

@@ -27,16 +27,3 @@ def serialize_json(value: AnonymousUserDashboardFeatureConfigurations) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AnonymousUserDashboardFeatureConfigurations:
-    out: AnonymousUserDashboardFeatureConfigurations = {}  # type: ignore[typeddict-item]
-    if data.get("SharedView") is not None:
-        import capo_quicksight.types.shared_view_configurations
-
-        out["shared_view"] = (
-            capo_quicksight.types.shared_view_configurations.deserialize_json(
-                data["SharedView"]
-            )
-        )
-    return out

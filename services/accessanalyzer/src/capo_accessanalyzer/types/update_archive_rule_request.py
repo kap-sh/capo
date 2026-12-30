@@ -32,26 +32,3 @@ def serialize_json(value: UpdateArchiveRuleRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateArchiveRuleRequest:
-    out: UpdateArchiveRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("analyzerName") is not None:
-        out["analyzer_name"] = data["analyzerName"]
-    else:
-        out["analyzer_name"] = ""
-    if data.get("ruleName") is not None:
-        out["rule_name"] = data["ruleName"]
-    else:
-        out["rule_name"] = ""
-    if data.get("filter") is not None:
-        import capo_accessanalyzer.types.filter_criteria_map
-
-        out["filter"] = capo_accessanalyzer.types.filter_criteria_map.deserialize_json(
-            data["filter"]
-        )
-    else:
-        out["filter"] = {}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appflow.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appflow.types.client_token
     import capo_appflow.types.destination_flow_config_list
@@ -75,59 +73,4 @@ def serialize_json(value: UpdateFlowRequest) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateFlowRequest:
-    out: UpdateFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowName") is not None:
-        out["flow_name"] = data["flowName"]
-    else:
-        out["flow_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("triggerConfig") is not None:
-        import capo_appflow.types.trigger_config
-
-        out["trigger_config"] = capo_appflow.types.trigger_config.deserialize_json(
-            data["triggerConfig"]
-        )
-    else:
-        raise DeserializationError("UpdateFlowRequest.trigger_config required")
-    if data.get("sourceFlowConfig") is not None:
-        import capo_appflow.types.source_flow_config
-
-        out["source_flow_config"] = (
-            capo_appflow.types.source_flow_config.deserialize_json(
-                data["sourceFlowConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateFlowRequest.source_flow_config required")
-    if data.get("destinationFlowConfigList") is not None:
-        import capo_appflow.types.destination_flow_config_list
-
-        out["destination_flow_config_list"] = (
-            capo_appflow.types.destination_flow_config_list.deserialize_json(
-                data["destinationFlowConfigList"]
-            )
-        )
-    else:
-        out["destination_flow_config_list"] = []
-    if data.get("tasks") is not None:
-        import capo_appflow.types.tasks
-
-        out["tasks"] = capo_appflow.types.tasks.deserialize_json(data["tasks"])
-    else:
-        out["tasks"] = []
-    if data.get("metadataCatalogConfig") is not None:
-        import capo_appflow.types.metadata_catalog_config
-
-        out["metadata_catalog_config"] = (
-            capo_appflow.types.metadata_catalog_config.deserialize_json(
-                data["metadataCatalogConfig"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

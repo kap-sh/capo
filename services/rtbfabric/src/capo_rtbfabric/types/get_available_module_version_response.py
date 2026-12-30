@@ -45,45 +45,6 @@ class GetAvailableModuleVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAvailableModuleVersionResponse) -> dict:
-    out: dict = {}
-    out["moduleId"] = value["module_id"]
-    out["version"] = value["version"]
-    out["moduleVersionArn"] = value["module_version_arn"]
-    import capo_rtbfabric.types.module_version_status
-
-    out["status"] = capo_rtbfabric.types.module_version_status.serialize_json(
-        value["status"]
-    )
-    import capo_rtbfabric.types.module_permission_list
-
-    out["permissions"] = capo_rtbfabric.types.module_permission_list.serialize_json(
-        value["permissions"]
-    )
-    import capo_rtbfabric.types.configurable_action_list
-
-    out["configurableActions"] = (
-        capo_rtbfabric.types.configurable_action_list.serialize_json(
-            value["configurable_actions"]
-        )
-    )
-    if "configuration_schema" in value:
-        out["configurationSchema"] = value["configuration_schema"]
-    if "release_notes" in value:
-        out["releaseNotes"] = value["release_notes"]
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["createdAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["updatedAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAvailableModuleVersionResponse:
     out: GetAvailableModuleVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("moduleId") is not None:

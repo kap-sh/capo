@@ -11,9 +11,5 @@ QueueLimitAssociationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueLimitAssociationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> QueueLimitAssociationStatus:
     return cast(QueueLimitAssociationStatus, data)

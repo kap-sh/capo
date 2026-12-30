@@ -19,21 +19,6 @@ class ChannelMessageStatusStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelMessageStatusStructure) -> dict:
-    out: dict = {}
-    if "value" in value:
-        import capo_chime_sdk_messaging.types.channel_message_status
-
-        out["Value"] = (
-            capo_chime_sdk_messaging.types.channel_message_status.serialize_json(
-                value["value"]
-            )
-        )
-    if "detail" in value:
-        out["Detail"] = value["detail"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelMessageStatusStructure:
     out: ChannelMessageStatusStructure = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

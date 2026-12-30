@@ -16,14 +16,3 @@ def serialize_json(value: Tasks) -> list:
     for item in value:
         out.append(capo_customer_profiles.types.task.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> Tasks:
-    import capo_customer_profiles.types.task
-
-    out: Tasks = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_customer_profiles.types.task.deserialize_json(item))
-    return out

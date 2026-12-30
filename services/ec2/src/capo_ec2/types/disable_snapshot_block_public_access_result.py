@@ -18,20 +18,6 @@ class DisableSnapshotBlockPublicAccessResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisableSnapshotBlockPublicAccessResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_ec2.types.snapshot_block_public_access_state
-
-        capo_ec2.types.snapshot_block_public_access_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DisableSnapshotBlockPublicAccessResult:
     out: DisableSnapshotBlockPublicAccessResult = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")

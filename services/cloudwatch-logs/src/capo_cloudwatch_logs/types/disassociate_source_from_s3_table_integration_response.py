@@ -16,15 +16,6 @@ class DisassociateSourceFromS3TableIntegrationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DisassociateSourceFromS3TableIntegrationResponse,
-) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DisassociateSourceFromS3TableIntegrationResponse:

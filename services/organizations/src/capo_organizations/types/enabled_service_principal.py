@@ -19,19 +19,6 @@ class EnabledServicePrincipal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnabledServicePrincipal) -> dict:
-    out: dict = {}
-    if "service_principal" in value:
-        out["ServicePrincipal"] = value["service_principal"]
-    if "date_enabled" in value:
-        import capo_organizations.types.timestamp
-
-        out["DateEnabled"] = capo_organizations.types.timestamp.serialize_aws_json_1_1(
-            value["date_enabled"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EnabledServicePrincipal:
     out: EnabledServicePrincipal = {}  # type: ignore[typeddict-item]
     if data.get("ServicePrincipal") is not None:

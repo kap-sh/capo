@@ -22,19 +22,6 @@ class PackageDependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageDependency) -> dict:
-    out: dict = {}
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "package" in value:
-        out["package"] = value["package"]
-    if "dependency_type" in value:
-        out["dependencyType"] = value["dependency_type"]
-    if "version_requirement" in value:
-        out["versionRequirement"] = value["version_requirement"]
-    return out
-
-
 def deserialize_json(data: dict) -> PackageDependency:
     out: PackageDependency = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:

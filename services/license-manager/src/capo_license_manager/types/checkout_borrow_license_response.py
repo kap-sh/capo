@@ -41,39 +41,6 @@ class CheckoutBorrowLicenseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckoutBorrowLicenseResponse) -> dict:
-    out: dict = {}
-    if "license_arn" in value:
-        out["LicenseArn"] = value["license_arn"]
-    if "license_consumption_token" in value:
-        out["LicenseConsumptionToken"] = value["license_consumption_token"]
-    if "entitlements_allowed" in value:
-        import capo_license_manager.types.entitlement_data_list
-
-        out["EntitlementsAllowed"] = (
-            capo_license_manager.types.entitlement_data_list.serialize_aws_json_1_1(
-                value["entitlements_allowed"]
-            )
-        )
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "signed_token" in value:
-        out["SignedToken"] = value["signed_token"]
-    if "issued_at" in value:
-        out["IssuedAt"] = value["issued_at"]
-    if "expiration" in value:
-        out["Expiration"] = value["expiration"]
-    if "checkout_metadata" in value:
-        import capo_license_manager.types.metadata_list
-
-        out["CheckoutMetadata"] = (
-            capo_license_manager.types.metadata_list.serialize_aws_json_1_1(
-                value["checkout_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CheckoutBorrowLicenseResponse:
     out: CheckoutBorrowLicenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseArn") is not None:

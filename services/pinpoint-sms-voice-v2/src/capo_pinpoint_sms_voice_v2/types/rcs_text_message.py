@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: RcsTextMessage) -> dict:
     out: dict = {}
     out["Body"] = value["body"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsTextMessage:
-    out: RcsTextMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    else:
-        out["body"] = ""
-    return out

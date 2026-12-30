@@ -31,19 +31,6 @@ class CreateIngestConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestConfigurationResponse) -> dict:
-    out: dict = {}
-    if "ingest_configuration" in value:
-        import capo_ivs_realtime.types.ingest_configuration
-
-        out["ingestConfiguration"] = (
-            capo_ivs_realtime.types.ingest_configuration.serialize_json(
-                value["ingest_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIngestConfigurationResponse:
     out: CreateIngestConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestConfiguration") is not None:

@@ -71,45 +71,6 @@ def serialize_json(value: RouteTransitOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteTransitOptions:
-    out: RouteTransitOptions = {}  # type: ignore[typeddict-item]
-    if data.get("AccessibilityAttributes") is not None:
-        import capo_geo_routes.types.route_accessibility_attribute_list
-
-        out["accessibility_attributes"] = (
-            capo_geo_routes.types.route_accessibility_attribute_list.deserialize_json(
-                data["AccessibilityAttributes"]
-            )
-        )
-    if data.get("AllowedModes") is not None:
-        import capo_geo_routes.types.route_transit_mode_list
-
-        out["allowed_modes"] = (
-            capo_geo_routes.types.route_transit_mode_list.deserialize_json(
-                data["AllowedModes"]
-            )
-        )
-    if data.get("ExcludedModes") is not None:
-        import capo_geo_routes.types.route_transit_mode_list
-
-        out["excluded_modes"] = (
-            capo_geo_routes.types.route_transit_mode_list.deserialize_json(
-                data["ExcludedModes"]
-            )
-        )
-    if data.get("MaxTransfers") is not None:
-        out["max_transfers"] = data["MaxTransfers"]
-    if data.get("Pedestrian") is not None:
-        import capo_geo_routes.types.route_transit_pedestrian_options
-
-        out["pedestrian"] = (
-            capo_geo_routes.types.route_transit_pedestrian_options.deserialize_json(
-                data["Pedestrian"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RouteTransitOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accessibility_attributes" in value:

@@ -43,30 +43,3 @@ def serialize_json(value: EnableAccessControlRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> EnableAccessControlRequest:
-    out: EnableAccessControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    if data.get("EnvironmentName") is not None:
-        out["environment_name"] = data["EnvironmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("Scope") is not None:
-        import capo_amplifygen3.types.access_control_scope
-
-        out["scope"] = capo_amplifygen3.types.access_control_scope.deserialize_json(
-            data["Scope"]
-        )
-    if data.get("Rule") is not None:
-        import capo_amplifygen3.types.access_control_rule
-
-        out["rule"] = capo_amplifygen3.types.access_control_rule.deserialize_json(
-            data["Rule"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -33,30 +33,6 @@ class VpcOrigin(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: VpcOrigin, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "Arn").text = str(value["arn"])
-    if "account_id" in value:
-        SubElement(el, "AccountId").text = str(value["account_id"])
-    SubElement(el, "Status").text = str(value["status"])
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["created_time"], el, "CreatedTime"
-    )
-    import capo_cloudfront.types.timestamp
-
-    capo_cloudfront.types.timestamp.serialize_xml(
-        value["last_modified_time"], el, "LastModifiedTime"
-    )
-    import capo_cloudfront.types.vpc_origin_endpoint_config
-
-    capo_cloudfront.types.vpc_origin_endpoint_config.serialize_xml(
-        value["vpc_origin_endpoint_config"], el, "VpcOriginEndpointConfig"
-    )
-
-
 def deserialize_xml(el: Element) -> VpcOrigin:
     out: VpcOrigin = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

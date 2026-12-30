@@ -16,21 +16,6 @@ class PageClassification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PageClassification) -> dict:
-    out: dict = {}
-    import capo_textract.types.prediction_list
-
-    out["PageType"] = capo_textract.types.prediction_list.serialize_aws_json_1_1(
-        value["page_type"]
-    )
-    import capo_textract.types.prediction_list
-
-    out["PageNumber"] = capo_textract.types.prediction_list.serialize_aws_json_1_1(
-        value["page_number"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PageClassification:
     out: PageClassification = {}  # type: ignore[typeddict-item]
     if data.get("PageType") is not None:
@@ -55,21 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> PageClassification:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PageClassification) -> dict:
-    out: dict = {}
-    import capo_textract.types.prediction_list
-
-    out["PageType"] = capo_textract.types.prediction_list.serialize_cbor(
-        value["page_type"]
-    )
-    import capo_textract.types.prediction_list
-
-    out["PageNumber"] = capo_textract.types.prediction_list.serialize_cbor(
-        value["page_number"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PageClassification:
     out: PageClassification = {}  # type: ignore[typeddict-item]
     if data.get("PageType") is not None:

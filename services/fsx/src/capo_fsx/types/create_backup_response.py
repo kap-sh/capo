@@ -14,15 +14,6 @@ class CreateBackupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBackupResponse) -> dict:
-    out: dict = {}
-    if "backup" in value:
-        import capo_fsx.types.backup
-
-        out["Backup"] = capo_fsx.types.backup.serialize_aws_json_1_1(value["backup"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateBackupResponse:
     out: CreateBackupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Backup") is not None:

@@ -36,31 +36,6 @@ class ClusterSnapshot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterSnapshot) -> dict:
-    out: dict = {}
-    import capo_docdb_elastic.types.string_list
-
-    out["subnetIds"] = capo_docdb_elastic.types.string_list.serialize_json(
-        value["subnet_ids"]
-    )
-    out["snapshotName"] = value["snapshot_name"]
-    out["snapshotArn"] = value["snapshot_arn"]
-    out["snapshotCreationTime"] = value["snapshot_creation_time"]
-    out["clusterArn"] = value["cluster_arn"]
-    out["clusterCreationTime"] = value["cluster_creation_time"]
-    out["status"] = value["status"]
-    import capo_docdb_elastic.types.string_list
-
-    out["vpcSecurityGroupIds"] = capo_docdb_elastic.types.string_list.serialize_json(
-        value["vpc_security_group_ids"]
-    )
-    out["adminUserName"] = value["admin_user_name"]
-    out["kmsKeyId"] = value["kms_key_id"]
-    if "snapshot_type" in value:
-        out["snapshotType"] = value["snapshot_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterSnapshot:
     out: ClusterSnapshot = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:

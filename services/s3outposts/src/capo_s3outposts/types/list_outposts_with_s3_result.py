@@ -17,19 +17,6 @@ class ListOutpostsWithS3Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOutpostsWithS3Result) -> dict:
-    out: dict = {}
-    if "outposts" in value:
-        import capo_s3outposts.types.outposts
-
-        out["Outposts"] = capo_s3outposts.types.outposts.serialize_json(
-            value["outposts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListOutpostsWithS3Result:
     out: ListOutpostsWithS3Result = {}  # type: ignore[typeddict-item]
     if data.get("Outposts") is not None:

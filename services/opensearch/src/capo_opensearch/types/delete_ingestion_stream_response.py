@@ -29,23 +29,6 @@ class DeleteIngestionStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIngestionStreamResponse) -> dict:
-    out: dict = {}
-    if "ingestion_stream_id" in value:
-        out["IngestionStreamId"] = value["ingestion_stream_id"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "ingestion_stream_name" in value:
-        out["IngestionStreamName"] = value["ingestion_stream_name"]
-    if "status" in value:
-        import capo_opensearch.types.ingestion_stream_status
-
-        out["Status"] = capo_opensearch.types.ingestion_stream_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteIngestionStreamResponse:
     out: DeleteIngestionStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngestionStreamId") is not None:

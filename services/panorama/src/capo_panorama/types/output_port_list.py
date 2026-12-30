@@ -9,15 +9,6 @@ OutputPortList: TypeAlias = list["capo_panorama.types.node_output_port.NodeOutpu
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputPortList) -> list:
-    import capo_panorama.types.node_output_port
-
-    out: list = []
-    for item in value:
-        out.append(capo_panorama.types.node_output_port.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> OutputPortList:
     import capo_panorama.types.node_output_port
 

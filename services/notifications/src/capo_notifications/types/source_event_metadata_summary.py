@@ -13,15 +13,6 @@ class SourceEventMetadataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceEventMetadataSummary) -> dict:
-    out: dict = {}
-    if "event_origin_region" in value:
-        out["eventOriginRegion"] = value["event_origin_region"]
-    out["source"] = value["source"]
-    out["eventType"] = value["event_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> SourceEventMetadataSummary:
     out: SourceEventMetadataSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventOriginRegion") is not None:

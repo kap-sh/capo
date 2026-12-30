@@ -50,32 +50,3 @@ def serialize_json(value: BatchExecuteStatementRequest) -> dict:
     if "transaction_id" in value:
         out["transactionId"] = value["transaction_id"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchExecuteStatementRequest:
-    out: BatchExecuteStatementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    else:
-        out["secret_arn"] = ""
-    if data.get("sql") is not None:
-        out["sql"] = data["sql"]
-    else:
-        out["sql"] = ""
-    if data.get("database") is not None:
-        out["database"] = data["database"]
-    if data.get("schema") is not None:
-        out["schema"] = data["schema"]
-    if data.get("parameterSets") is not None:
-        import capo_rds_data.types.sql_parameter_sets
-
-        out["parameter_sets"] = capo_rds_data.types.sql_parameter_sets.deserialize_json(
-            data["parameterSets"]
-        )
-    if data.get("transactionId") is not None:
-        out["transaction_id"] = data["transactionId"]
-    return out

@@ -27,25 +27,6 @@ class AggregateComplianceByConformancePack(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateComplianceByConformancePack) -> dict:
-    out: dict = {}
-    if "conformance_pack_name" in value:
-        out["ConformancePackName"] = value["conformance_pack_name"]
-    if "compliance" in value:
-        import capo_config_service.types.aggregate_conformance_pack_compliance
-
-        out["Compliance"] = (
-            capo_config_service.types.aggregate_conformance_pack_compliance.serialize_aws_json_1_1(
-                value["compliance"]
-            )
-        )
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "aws_region" in value:
-        out["AwsRegion"] = value["aws_region"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregateComplianceByConformancePack:
     out: AggregateComplianceByConformancePack = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackName") is not None:

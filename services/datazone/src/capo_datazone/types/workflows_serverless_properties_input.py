@@ -11,8 +11,3 @@ class WorkflowsServerlessPropertiesInput(TypedDict, closed=True):
 def serialize_json(value: WorkflowsServerlessPropertiesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> WorkflowsServerlessPropertiesInput:
-    out: WorkflowsServerlessPropertiesInput = {}  # type: ignore[typeddict-item]
-    return out

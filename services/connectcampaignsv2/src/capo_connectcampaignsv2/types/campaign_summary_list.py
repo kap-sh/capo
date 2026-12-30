@@ -11,15 +11,6 @@ CampaignSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignSummaryList) -> list:
-    import capo_connectcampaignsv2.types.campaign_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connectcampaignsv2.types.campaign_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CampaignSummaryList:
     import capo_connectcampaignsv2.types.campaign_summary
 

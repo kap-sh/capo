@@ -16,13 +16,6 @@ class GetIndexResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetIndexResponse) -> dict:
-    out: dict = {}
-    if "index_schema" in value:
-        out["indexSchema"] = value["index_schema"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetIndexResponse:
     out: GetIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("indexSchema") is not None:

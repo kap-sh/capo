@@ -19,26 +19,6 @@ class PutBusinessPlanSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutBusinessPlanSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.aws_engagement
-
-    out["AllowAwsEngagement"] = (
-        capo_partnercentral_account.types.aws_engagement.serialize_aws_json_1_0(
-            value["allow_aws_engagement"]
-        )
-    )
-    if "updated_at" in value:
-        import capo_partnercentral_account.types.date_time
-
-        out["UpdatedAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutBusinessPlanSettingsResponse:
     out: PutBusinessPlanSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AllowAwsEngagement") is not None:

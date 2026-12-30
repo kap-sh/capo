@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_lex_runtime_v2._protocol.eventstream import HeaderValue, Message
+from capo_lex_runtime_v2._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_lex_runtime_v2.types.audio_chunk
@@ -25,21 +25,6 @@ class AudioResponseEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioResponseEvent) -> dict:
-    out: dict = {}
-    if "audio_chunk" in value:
-        import capo_lex_runtime_v2.types.audio_chunk
-
-        out["audioChunk"] = capo_lex_runtime_v2.types.audio_chunk.serialize_json(
-            value["audio_chunk"]
-        )
-    if "content_type" in value:
-        out["contentType"] = value["content_type"]
-    if "event_id" in value:
-        out["eventId"] = value["event_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AudioResponseEvent:
     out: AudioResponseEvent = {}  # type: ignore[typeddict-item]
     if data.get("audioChunk") is not None:
@@ -53,17 +38,6 @@ def deserialize_json(data: dict) -> AudioResponseEvent:
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
     return out
-
-
-def serialize_event_json(value: AudioResponseEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "AudioResponseEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> AudioResponseEvent:

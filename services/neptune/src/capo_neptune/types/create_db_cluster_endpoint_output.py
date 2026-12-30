@@ -37,56 +37,6 @@ class CreateDBClusterEndpointOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateDBClusterEndpointOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_endpoint_identifier" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DBClusterEndpointIdentifier",
-                str(value["db_cluster_endpoint_identifier"]),
-            )
-        )
-    if "db_cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}DBClusterIdentifier", str(value["db_cluster_identifier"]))
-        )
-    if "db_cluster_endpoint_resource_identifier" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DBClusterEndpointResourceIdentifier",
-                str(value["db_cluster_endpoint_resource_identifier"]),
-            )
-        )
-    if "endpoint" in value:
-        pairs.append((f"{key_prefix}Endpoint", str(value["endpoint"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "endpoint_type" in value:
-        pairs.append((f"{key_prefix}EndpointType", str(value["endpoint_type"])))
-    if "custom_endpoint_type" in value:
-        pairs.append(
-            (f"{key_prefix}CustomEndpointType", str(value["custom_endpoint_type"]))
-        )
-    if "static_members" in value:
-        import capo_neptune.types.string_list
-
-        capo_neptune.types.string_list.serialize_query(
-            value["static_members"], pairs, f"{key_prefix}StaticMembers"
-        )
-    if "excluded_members" in value:
-        import capo_neptune.types.string_list
-
-        capo_neptune.types.string_list.serialize_query(
-            value["excluded_members"], pairs, f"{key_prefix}ExcludedMembers"
-        )
-    if "db_cluster_endpoint_arn" in value:
-        pairs.append(
-            (f"{key_prefix}DBClusterEndpointArn", str(value["db_cluster_endpoint_arn"]))
-        )
-
-
 def deserialize_query(el: Element) -> CreateDBClusterEndpointOutput:
     out: CreateDBClusterEndpointOutput = {}  # type: ignore[typeddict-item]
     child_db_cluster_endpoint_identifier = el.find("DBClusterEndpointIdentifier")

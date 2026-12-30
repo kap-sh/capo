@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: ConfigurationRecorderFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderFilter:
-    out: ConfigurationRecorderFilter = {}  # type: ignore[typeddict-item]
-    if data.get("filterName") is not None:
-        import capo_config_service.types.configuration_recorder_filter_name
-
-        out["filter_name"] = (
-            capo_config_service.types.configuration_recorder_filter_name.deserialize_aws_json_1_1(
-                data["filterName"]
-            )
-        )
-    if data.get("filterValue") is not None:
-        import capo_config_service.types.configuration_recorder_filter_values
-
-        out["filter_value"] = (
-            capo_config_service.types.configuration_recorder_filter_values.deserialize_aws_json_1_1(
-                data["filterValue"]
-            )
-        )
-    return out

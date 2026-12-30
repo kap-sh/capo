@@ -23,14 +23,3 @@ def serialize_json(value: EnableDelegatedAdminAccountRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> EnableDelegatedAdminAccountRequest:
-    out: EnableDelegatedAdminAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("delegatedAdminAccountId") is not None:
-        out["delegated_admin_account_id"] = data["delegatedAdminAccountId"]
-    else:
-        out["delegated_admin_account_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

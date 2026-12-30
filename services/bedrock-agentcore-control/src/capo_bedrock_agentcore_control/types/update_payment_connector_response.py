@@ -41,44 +41,6 @@ class UpdatePaymentConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePaymentConnectorResponse) -> dict:
-    out: dict = {}
-    out["paymentConnectorId"] = value["payment_connector_id"]
-    out["paymentManagerId"] = value["payment_manager_id"]
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore_control.types.payment_connector_type
-
-    out["type"] = (
-        capo_bedrock_agentcore_control.types.payment_connector_type.serialize_json(
-            value["type"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.credentials_provider_configurations
-
-    out["credentialProviderConfigurations"] = (
-        capo_bedrock_agentcore_control.types.credentials_provider_configurations.serialize_json(
-            value["credential_provider_configurations"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.payment_connector_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.payment_connector_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "authorization_url" in value:
-        out["authorizationUrl"] = value["authorization_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePaymentConnectorResponse:
     out: UpdatePaymentConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentConnectorId") is not None:

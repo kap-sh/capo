@@ -17,15 +17,6 @@ class CodeVerificationFailedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeVerificationFailedException_) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeVerificationFailedException_:
     out: CodeVerificationFailedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

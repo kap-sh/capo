@@ -40,43 +40,6 @@ class FlowDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowDetail) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["FlowId"] = value["flow_id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_quicksight.types.flow_publish_state
-
-    out["PublishState"] = capo_quicksight.types.flow_publish_state.serialize_json(
-        value["publish_state"]
-    )
-    import capo_quicksight.types.timestamp
-
-    out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-        value["created_time"]
-    )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "last_updated_by" in value:
-        out["LastUpdatedBy"] = value["last_updated_by"]
-    out["FlowDefinition"] = value["flow_definition"]
-    if "step_aliases" in value:
-        import capo_quicksight.types.step_alias_list
-
-        out["StepAliases"] = capo_quicksight.types.step_alias_list.serialize_json(
-            value["step_aliases"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowDetail:
     out: FlowDetail = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

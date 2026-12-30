@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.access_string
     import capo_elasticache.types.authentication_mode
@@ -80,46 +78,3 @@ def serialize_query(
         capo_elasticache.types.authentication_mode.serialize_query(
             value["authentication_mode"], pairs, f"{key_prefix}AuthenticationMode"
         )
-
-
-def deserialize_query(el: Element) -> CreateUserMessage:
-    out: CreateUserMessage = {}  # type: ignore[typeddict-item]
-    child_user_id = el.find("UserId")
-    if child_user_id is not None:
-        out["user_id"] = str(child_user_id.text or "")
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_passwords = el.find("Passwords")
-    if child_passwords is not None:
-        import capo_elasticache.types.password_list_input
-
-        out["passwords"] = capo_elasticache.types.password_list_input.deserialize_query(
-            child_passwords
-        )
-    child_access_string = el.find("AccessString")
-    if child_access_string is not None:
-        out["access_string"] = str(child_access_string.text or "")
-    child_no_password_required = el.find("NoPasswordRequired")
-    if child_no_password_required is not None:
-        out["no_password_required"] = (
-            child_no_password_required.text or ""
-        ).lower() == "true"
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_elasticache.types.tag_list
-
-        out["tags"] = capo_elasticache.types.tag_list.deserialize_query(child_tags)
-    child_authentication_mode = el.find("AuthenticationMode")
-    if child_authentication_mode is not None:
-        import capo_elasticache.types.authentication_mode
-
-        out["authentication_mode"] = (
-            capo_elasticache.types.authentication_mode.deserialize_query(
-                child_authentication_mode
-            )
-        )
-    return out

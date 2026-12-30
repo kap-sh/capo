@@ -21,27 +21,6 @@ class CreateAssociationBatchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAssociationBatchResult) -> dict:
-    out: dict = {}
-    if "successful" in value:
-        import capo_ssm.types.association_description_list
-
-        out["Successful"] = (
-            capo_ssm.types.association_description_list.serialize_aws_json_1_1(
-                value["successful"]
-            )
-        )
-    if "failed" in value:
-        import capo_ssm.types.failed_create_association_list
-
-        out["Failed"] = (
-            capo_ssm.types.failed_create_association_list.serialize_aws_json_1_1(
-                value["failed"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAssociationBatchResult:
     out: CreateAssociationBatchResult = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:

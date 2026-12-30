@@ -21,22 +21,6 @@ class RepositorySyncAttempt(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RepositorySyncAttempt) -> dict:
-    out: dict = {}
-    import capo_proton.types._prelude.timestamp
-
-    out["startedAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["started_at"]
-    )
-    out["status"] = value["status"]
-    import capo_proton.types.repository_sync_events
-
-    out["events"] = capo_proton.types.repository_sync_events.serialize_aws_json_1_0(
-        value["events"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RepositorySyncAttempt:
     out: RepositorySyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("startedAt") is not None:

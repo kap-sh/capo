@@ -29,25 +29,6 @@ def serialize_json(value: PutOutboundRequestBatchRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutOutboundRequestBatchRequest:
-    out: PutOutboundRequestBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("outboundRequests") is not None:
-        import capo_connectcampaignsv2.types.outbound_request_list
-
-        out["outbound_requests"] = (
-            capo_connectcampaignsv2.types.outbound_request_list.deserialize_json(
-                data["outboundRequests"]
-            )
-        )
-    else:
-        out["outbound_requests"] = []
-    return out
-
-
 def redact_sensitive(value: PutOutboundRequestBatchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "outbound_requests" in value:

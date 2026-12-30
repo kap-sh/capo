@@ -24,29 +24,6 @@ class ConfigurationTemplateDeliveryConfigValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationTemplateDeliveryConfigValues) -> dict:
-    out: dict = {}
-    if "record_fields" in value:
-        import capo_cloudwatch_logs.types.record_fields
-
-        out["recordFields"] = (
-            capo_cloudwatch_logs.types.record_fields.serialize_aws_json_1_1(
-                value["record_fields"]
-            )
-        )
-    if "field_delimiter" in value:
-        out["fieldDelimiter"] = value["field_delimiter"]
-    if "s3_delivery_configuration" in value:
-        import capo_cloudwatch_logs.types.s3_delivery_configuration
-
-        out["s3DeliveryConfiguration"] = (
-            capo_cloudwatch_logs.types.s3_delivery_configuration.serialize_aws_json_1_1(
-                value["s3_delivery_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplateDeliveryConfigValues:
     out: ConfigurationTemplateDeliveryConfigValues = {}  # type: ignore[typeddict-item]
     if data.get("recordFields") is not None:

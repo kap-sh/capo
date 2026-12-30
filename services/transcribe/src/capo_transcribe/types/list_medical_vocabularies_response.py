@@ -20,25 +20,6 @@ class ListMedicalVocabulariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMedicalVocabulariesResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_transcribe.types.vocabulary_state
-
-        out["Status"] = capo_transcribe.types.vocabulary_state.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "vocabularies" in value:
-        import capo_transcribe.types.vocabularies
-
-        out["Vocabularies"] = capo_transcribe.types.vocabularies.serialize_aws_json_1_1(
-            value["vocabularies"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMedicalVocabulariesResponse:
     out: ListMedicalVocabulariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -61,25 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListMedicalVocabulariesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMedicalVocabulariesResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_transcribe.types.vocabulary_state
-
-        out["Status"] = capo_transcribe.types.vocabulary_state.serialize_cbor(
-            value["status"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "vocabularies" in value:
-        import capo_transcribe.types.vocabularies
-
-        out["Vocabularies"] = capo_transcribe.types.vocabularies.serialize_cbor(
-            value["vocabularies"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListMedicalVocabulariesResponse:
     out: ListMedicalVocabulariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

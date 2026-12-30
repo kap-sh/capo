@@ -16,19 +16,6 @@ class UpdatePackageGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageGroupResult) -> dict:
-    out: dict = {}
-    if "package_group" in value:
-        import capo_codeartifact.types.package_group_description
-
-        out["packageGroup"] = (
-            capo_codeartifact.types.package_group_description.serialize_json(
-                value["package_group"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePackageGroupResult:
     out: UpdatePackageGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("packageGroup") is not None:

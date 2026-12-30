@@ -22,20 +22,3 @@ class DeleteEnvironmentActionInput(TypedDict, closed=True):
 def serialize_json(value: DeleteEnvironmentActionInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEnvironmentActionInput:
-    out: DeleteEnvironmentActionInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("environmentIdentifier") is not None:
-        out["environment_identifier"] = data["environmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

@@ -34,32 +34,3 @@ def serialize_aws_json_1_0(value: FilterCondition) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> FilterCondition:
-    out: FilterCondition = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        import capo_partnercentral_selling.types.filterable_field
-
-        out["key"] = (
-            capo_partnercentral_selling.types.filterable_field.deserialize_aws_json_1_0(
-                data["Key"]
-            )
-        )
-    else:
-        import typing
-
-        out["key"] = typing.cast(
-            "capo_partnercentral_selling.types.filterable_field.FilterableField", ""
-        )
-    if data.get("Value") is not None:
-        import capo_partnercentral_selling.types.filter_value
-
-        out["value"] = (
-            capo_partnercentral_selling.types.filter_value.deserialize_aws_json_1_0(
-                data["Value"]
-            )
-        )
-    else:
-        out["value"] = {"$unknown": {"name": ""}}
-    return out

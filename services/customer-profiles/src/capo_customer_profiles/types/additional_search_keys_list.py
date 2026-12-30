@@ -20,16 +20,3 @@ def serialize_json(value: additionalSearchKeysList) -> list:
             capo_customer_profiles.types.additional_search_key.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> additionalSearchKeysList:
-    import capo_customer_profiles.types.additional_search_key
-
-    out: additionalSearchKeysList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_customer_profiles.types.additional_search_key.deserialize_json(item)
-        )
-    return out

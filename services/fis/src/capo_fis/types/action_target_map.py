@@ -13,15 +13,6 @@ ActionTargetMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ActionTargetMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_fis.types.action_target
-
-        out[key] = capo_fis.types.action_target.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> ActionTargetMap:
     out: ActionTargetMap = {}
     for key, value in data.items():

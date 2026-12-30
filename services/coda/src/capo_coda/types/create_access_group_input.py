@@ -35,20 +35,3 @@ def serialize_aws_json_1_0(value: CreateAccessGroupInput) -> dict:
 
         out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateAccessGroupInput:
-    out: CreateAccessGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_coda.types.tag_map
-
-        out["tags"] = capo_coda.types.tag_map.deserialize_aws_json_1_0(data["Tags"])
-    return out

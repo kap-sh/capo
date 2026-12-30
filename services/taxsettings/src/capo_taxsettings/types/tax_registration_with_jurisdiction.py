@@ -53,60 +53,6 @@ class TaxRegistrationWithJurisdiction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxRegistrationWithJurisdiction) -> dict:
-    out: dict = {}
-    out["registrationId"] = value["registration_id"]
-    import capo_taxsettings.types.tax_registration_type
-
-    out["registrationType"] = (
-        capo_taxsettings.types.tax_registration_type.serialize_json(
-            value["registration_type"]
-        )
-    )
-    out["legalName"] = value["legal_name"]
-    import capo_taxsettings.types.tax_registration_status
-
-    out["status"] = capo_taxsettings.types.tax_registration_status.serialize_json(
-        value["status"]
-    )
-    if "sector" in value:
-        import capo_taxsettings.types.sector
-
-        out["sector"] = capo_taxsettings.types.sector.serialize_json(value["sector"])
-    if "tax_document_metadatas" in value:
-        import capo_taxsettings.types.tax_document_metadatas
-
-        out["taxDocumentMetadatas"] = (
-            capo_taxsettings.types.tax_document_metadatas.serialize_json(
-                value["tax_document_metadatas"]
-            )
-        )
-    if "certified_email_id" in value:
-        out["certifiedEmailId"] = value["certified_email_id"]
-    if "additional_tax_information" in value:
-        import capo_taxsettings.types.additional_info_response
-
-        out["additionalTaxInformation"] = (
-            capo_taxsettings.types.additional_info_response.serialize_json(
-                value["additional_tax_information"]
-            )
-        )
-    if "status_reason" in value:
-        import capo_taxsettings.types.tax_registration_status_reason
-
-        out["statusReason"] = (
-            capo_taxsettings.types.tax_registration_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    import capo_taxsettings.types.jurisdiction
-
-    out["jurisdiction"] = capo_taxsettings.types.jurisdiction.serialize_json(
-        value["jurisdiction"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TaxRegistrationWithJurisdiction:
     out: TaxRegistrationWithJurisdiction = {}  # type: ignore[typeddict-item]
     if data.get("registrationId") is not None:

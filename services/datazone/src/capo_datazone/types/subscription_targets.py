@@ -11,15 +11,6 @@ SubscriptionTargets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionTargets) -> list:
-    import capo_datazone.types.subscription_target_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.subscription_target_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SubscriptionTargets:
     import capo_datazone.types.subscription_target_summary
 

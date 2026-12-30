@@ -24,25 +24,6 @@ class ListLinksItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLinksItem) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "resource_types" in value:
-        import capo_oam.types.resource_types_output
-
-        out["ResourceTypes"] = capo_oam.types.resource_types_output.serialize_json(
-            value["resource_types"]
-        )
-    if "sink_arn" in value:
-        out["SinkArn"] = value["sink_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLinksItem:
     out: ListLinksItem = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

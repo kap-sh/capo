@@ -18,21 +18,6 @@ class ListAcmeDomainValidationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAcmeDomainValidationsResponse) -> dict:
-    out: dict = {}
-    if "acme_domain_validations" in value:
-        import capo_acm.types.acme_domain_validation_list
-
-        out["AcmeDomainValidations"] = (
-            capo_acm.types.acme_domain_validation_list.serialize_aws_json_1_1(
-                value["acme_domain_validations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAcmeDomainValidationsResponse:
     out: ListAcmeDomainValidationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcmeDomainValidations") is not None:

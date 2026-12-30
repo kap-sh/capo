@@ -9,9 +9,5 @@ FoundationModelLifecycleStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FoundationModelLifecycleStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FoundationModelLifecycleStatus:
     return cast(FoundationModelLifecycleStatus, data)

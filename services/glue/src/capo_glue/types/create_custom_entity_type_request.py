@@ -37,26 +37,3 @@ def serialize_aws_json_1_1(value: CreateCustomEntityTypeRequest) -> dict:
 
         out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomEntityTypeRequest:
-    out: CreateCustomEntityTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RegexString") is not None:
-        out["regex_string"] = data["RegexString"]
-    else:
-        out["regex_string"] = ""
-    if data.get("ContextWords") is not None:
-        import capo_glue.types.context_words
-
-        out["context_words"] = capo_glue.types.context_words.deserialize_aws_json_1_1(
-            data["ContextWords"]
-        )
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
-    return out

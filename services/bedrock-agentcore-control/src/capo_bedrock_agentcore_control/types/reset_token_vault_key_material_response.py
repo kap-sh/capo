@@ -27,26 +27,6 @@ class ResetTokenVaultKeyMaterialResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetTokenVaultKeyMaterialResponse) -> dict:
-    out: dict = {}
-    out["tokenVaultId"] = value["token_vault_id"]
-    import capo_bedrock_agentcore_control.types.kms_configuration
-
-    out["kmsConfiguration"] = (
-        capo_bedrock_agentcore_control.types.kms_configuration.serialize_json(
-            value["kms_configuration"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["lastModifiedDate"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["last_modified_date"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ResetTokenVaultKeyMaterialResponse:
     out: ResetTokenVaultKeyMaterialResponse = {}  # type: ignore[typeddict-item]
     if data.get("tokenVaultId") is not None:

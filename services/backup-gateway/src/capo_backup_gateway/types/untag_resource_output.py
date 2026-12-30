@@ -14,13 +14,6 @@ class UntagResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UntagResourceOutput) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UntagResourceOutput:
     out: UntagResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_0(data: dict) -> UntagResourceOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UntagResourceOutput) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UntagResourceOutput:
     out: UntagResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

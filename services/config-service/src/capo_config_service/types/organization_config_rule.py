@@ -42,51 +42,6 @@ class OrganizationConfigRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationConfigRule) -> dict:
-    out: dict = {}
-    out["OrganizationConfigRuleName"] = value["organization_config_rule_name"]
-    out["OrganizationConfigRuleArn"] = value["organization_config_rule_arn"]
-    if "organization_managed_rule_metadata" in value:
-        import capo_config_service.types.organization_managed_rule_metadata
-
-        out["OrganizationManagedRuleMetadata"] = (
-            capo_config_service.types.organization_managed_rule_metadata.serialize_aws_json_1_1(
-                value["organization_managed_rule_metadata"]
-            )
-        )
-    if "organization_custom_rule_metadata" in value:
-        import capo_config_service.types.organization_custom_rule_metadata
-
-        out["OrganizationCustomRuleMetadata"] = (
-            capo_config_service.types.organization_custom_rule_metadata.serialize_aws_json_1_1(
-                value["organization_custom_rule_metadata"]
-            )
-        )
-    if "excluded_accounts" in value:
-        import capo_config_service.types.excluded_accounts
-
-        out["ExcludedAccounts"] = (
-            capo_config_service.types.excluded_accounts.serialize_aws_json_1_1(
-                value["excluded_accounts"]
-            )
-        )
-    if "last_update_time" in value:
-        import capo_config_service.types.date
-
-        out["LastUpdateTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_update_time"]
-        )
-    if "organization_custom_policy_rule_metadata" in value:
-        import capo_config_service.types.organization_custom_policy_rule_metadata_no_policy
-
-        out["OrganizationCustomPolicyRuleMetadata"] = (
-            capo_config_service.types.organization_custom_policy_rule_metadata_no_policy.serialize_aws_json_1_1(
-                value["organization_custom_policy_rule_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRule:
     out: OrganizationConfigRule = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationConfigRuleName") is not None:

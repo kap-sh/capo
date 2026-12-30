@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeEventTrackerRequest) -> dict:
     out: dict = {}
     out["eventTrackerArn"] = value["event_tracker_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventTrackerRequest:
-    out: DescribeEventTrackerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventTrackerArn") is not None:
-        out["event_tracker_arn"] = data["eventTrackerArn"]
-    else:
-        out["event_tracker_arn"] = ""
-    return out

@@ -14,12 +14,6 @@ class UpdateAgreementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAgreementResponse) -> dict:
-    out: dict = {}
-    out["AgreementId"] = value["agreement_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateAgreementResponse:
     out: UpdateAgreementResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgreementId") is not None:

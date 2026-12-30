@@ -27,22 +27,6 @@ class ProviderServiceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderServiceSummary) -> dict:
-    out: dict = {}
-    out["providerServiceArn"] = value["provider_service_arn"]
-    out["providerName"] = value["provider_name"]
-    out["providerServiceDisplayName"] = value["provider_service_display_name"]
-    out["providerServiceName"] = value["provider_service_name"]
-    import capo_entityresolution.types.service_type
-
-    out["providerServiceType"] = (
-        capo_entityresolution.types.service_type.serialize_json(
-            value["provider_service_type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ProviderServiceSummary:
     out: ProviderServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("providerServiceArn") is not None:

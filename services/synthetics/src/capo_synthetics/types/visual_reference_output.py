@@ -22,25 +22,6 @@ class VisualReferenceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualReferenceOutput) -> dict:
-    out: dict = {}
-    if "base_screenshots" in value:
-        import capo_synthetics.types.base_screenshots
-
-        out["BaseScreenshots"] = capo_synthetics.types.base_screenshots.serialize_json(
-            value["base_screenshots"]
-        )
-    if "base_canary_run_id" in value:
-        out["BaseCanaryRunId"] = value["base_canary_run_id"]
-    if "browser_type" in value:
-        import capo_synthetics.types.browser_type
-
-        out["BrowserType"] = capo_synthetics.types.browser_type.serialize_json(
-            value["browser_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VisualReferenceOutput:
     out: VisualReferenceOutput = {}  # type: ignore[typeddict-item]
     if data.get("BaseScreenshots") is not None:

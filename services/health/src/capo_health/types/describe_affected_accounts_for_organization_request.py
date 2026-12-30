@@ -45,29 +45,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DescribeAffectedAccountsForOrganizationRequest:
-    out: DescribeAffectedAccountsForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventArn") is not None:
-        out["event_arn"] = data["eventArn"]
-    else:
-        out["event_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_health.types.affected_account_filter
-
-        out["filter"] = (
-            capo_health.types.affected_account_filter.deserialize_aws_json_1_1(
-                data["filter"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeAffectedAccountsForOrganizationRequest) -> dict:
     out: dict = {}
@@ -81,24 +58,5 @@ def serialize_cbor(value: DescribeAffectedAccountsForOrganizationRequest) -> dic
 
         out["filter"] = capo_health.types.affected_account_filter.serialize_cbor(
             value["filter"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeAffectedAccountsForOrganizationRequest:
-    out: DescribeAffectedAccountsForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventArn") is not None:
-        out["event_arn"] = data["eventArn"]
-    else:
-        out["event_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filter") is not None:
-        import capo_health.types.affected_account_filter
-
-        out["filter"] = capo_health.types.affected_account_filter.deserialize_cbor(
-            data["filter"]
         )
     return out

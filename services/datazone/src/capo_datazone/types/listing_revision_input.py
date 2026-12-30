@@ -22,16 +22,3 @@ def serialize_json(value: ListingRevisionInput) -> dict:
     out["identifier"] = value["identifier"]
     out["revision"] = value["revision"]
     return out
-
-
-def deserialize_json(data: dict) -> ListingRevisionInput:
-    out: ListingRevisionInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("revision") is not None:
-        out["revision"] = data["revision"]
-    else:
-        out["revision"] = ""
-    return out

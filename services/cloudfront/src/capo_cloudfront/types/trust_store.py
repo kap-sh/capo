@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.boolean
@@ -36,38 +36,6 @@ class TrustStore(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TrustStore, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "id" in value:
-        SubElement(el, "Id").text = str(value["id"])
-    if "arn" in value:
-        SubElement(el, "Arn").text = str(value["arn"])
-    if "name" in value:
-        SubElement(el, "Name").text = str(value["name"])
-    if "status" in value:
-        import capo_cloudfront.types.trust_store_status
-
-        capo_cloudfront.types.trust_store_status.serialize_xml(
-            value["status"], el, "Status"
-        )
-    if "number_of_ca_certificates" in value:
-        SubElement(el, "NumberOfCaCertificates").text = str(
-            value["number_of_ca_certificates"]
-        )
-    if "last_modified_time" in value:
-        import capo_cloudfront.types.timestamp
-
-        capo_cloudfront.types.timestamp.serialize_xml(
-            value["last_modified_time"], el, "LastModifiedTime"
-        )
-    if "reason" in value:
-        SubElement(el, "Reason").text = str(value["reason"])
-    if "use_client_certificate_ocsp_endpoint" in value:
-        SubElement(el, "UseClientCertificateOCSPEndpoint").text = (
-            "true" if value["use_client_certificate_ocsp_endpoint"] else "false"
-        )
-
-
 def deserialize_xml(el: Element) -> TrustStore:
     out: TrustStore = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

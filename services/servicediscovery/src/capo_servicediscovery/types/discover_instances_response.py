@@ -19,21 +19,6 @@ class DiscoverInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoverInstancesResponse) -> dict:
-    out: dict = {}
-    if "instances" in value:
-        import capo_servicediscovery.types.http_instance_summary_list
-
-        out["Instances"] = (
-            capo_servicediscovery.types.http_instance_summary_list.serialize_aws_json_1_1(
-                value["instances"]
-            )
-        )
-    if "instances_revision" in value:
-        out["InstancesRevision"] = value["instances_revision"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiscoverInstancesResponse:
     out: DiscoverInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DiscoverInstancesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscoverInstancesResponse) -> dict:
-    out: dict = {}
-    if "instances" in value:
-        import capo_servicediscovery.types.http_instance_summary_list
-
-        out["Instances"] = (
-            capo_servicediscovery.types.http_instance_summary_list.serialize_cbor(
-                value["instances"]
-            )
-        )
-    if "instances_revision" in value:
-        out["InstancesRevision"] = value["instances_revision"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DiscoverInstancesResponse:
     out: DiscoverInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:

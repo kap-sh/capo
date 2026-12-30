@@ -23,16 +23,3 @@ class ListTemplatesRequest(TypedDict, closed=True):
 def serialize_json(value: ListTemplatesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListTemplatesRequest:
-    out: ListTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("Prefix") is not None:
-        out["prefix"] = data["Prefix"]
-    if data.get("TemplateType") is not None:
-        out["template_type"] = data["TemplateType"]
-    return out

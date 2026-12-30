@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: GetServiceQuotaRequest) -> dict:
     if "context_id" in value:
         out["ContextId"] = value["context_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetServiceQuotaRequest:
-    out: GetServiceQuotaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("QuotaCode") is not None:
-        out["quota_code"] = data["QuotaCode"]
-    else:
-        out["quota_code"] = ""
-    if data.get("ContextId") is not None:
-        out["context_id"] = data["ContextId"]
-    return out

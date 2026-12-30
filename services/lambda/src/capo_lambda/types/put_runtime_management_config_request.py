@@ -37,28 +37,3 @@ def serialize_json(value: PutRuntimeManagementConfigRequest) -> dict:
     if "runtime_version_arn" in value:
         out["RuntimeVersionArn"] = value["runtime_version_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> PutRuntimeManagementConfigRequest:
-    out: PutRuntimeManagementConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Qualifier") is not None:
-        out["qualifier"] = data["Qualifier"]
-    if data.get("UpdateRuntimeOn") is not None:
-        import capo_lambda.types.update_runtime_on
-
-        out["update_runtime_on"] = capo_lambda.types.update_runtime_on.deserialize_json(
-            data["UpdateRuntimeOn"]
-        )
-    else:
-        import typing
-
-        out["update_runtime_on"] = typing.cast(
-            "capo_lambda.types.update_runtime_on.UpdateRuntimeOn", ""
-        )
-    if data.get("RuntimeVersionArn") is not None:
-        out["runtime_version_arn"] = data["RuntimeVersionArn"]
-    return out

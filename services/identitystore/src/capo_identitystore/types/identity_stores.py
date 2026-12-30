@@ -11,15 +11,6 @@ IdentityStores: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityStores) -> list:
-    import capo_identitystore.types.identity_store
-
-    out: list = []
-    for item in value:
-        out.append(capo_identitystore.types.identity_store.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> IdentityStores:
     import capo_identitystore.types.identity_store
 

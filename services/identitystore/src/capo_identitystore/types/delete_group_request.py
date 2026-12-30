@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: DeleteGroupRequest) -> dict:
     if "revision" in value:
         out["Revision"] = value["revision"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteGroupRequest:
-    out: DeleteGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("Revision") is not None:
-        out["revision"] = data["Revision"]
-    return out

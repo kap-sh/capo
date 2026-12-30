@@ -22,18 +22,6 @@ class LFTagPolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LFTagPolicyDetails) -> dict:
-    out: dict = {}
-    out["CatalogId"] = value["catalog_id"]
-    out["ResourceType"] = value["resource_type"]
-    import capo_dataexchange.types.lf_resource_details
-
-    out["ResourceDetails"] = capo_dataexchange.types.lf_resource_details.serialize_json(
-        value["resource_details"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> LFTagPolicyDetails:
     out: LFTagPolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:

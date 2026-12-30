@@ -34,36 +34,6 @@ class BackupJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupJobSummary) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "state" in value:
-        import capo_backup.types.backup_job_status
-
-        out["State"] = capo_backup.types.backup_job_status.serialize_json(
-            value["state"]
-        )
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "message_category" in value:
-        out["MessageCategory"] = value["message_category"]
-    out["Count"] = value.get("count", 0)
-    if "start_time" in value:
-        import capo_backup.types.timestamp
-
-        out["StartTime"] = capo_backup.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_backup.types.timestamp
-
-        out["EndTime"] = capo_backup.types.timestamp.serialize_json(value["end_time"])
-    return out
-
-
 def deserialize_json(data: dict) -> BackupJobSummary:
     out: BackupJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

@@ -16,13 +16,6 @@ class UnsupportedNetworkConfigurationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnsupportedNetworkConfigurationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnsupportedNetworkConfigurationException_:
     out: UnsupportedNetworkConfigurationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> UnsupportedNetworkConfigurationExcep
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UnsupportedNetworkConfigurationException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UnsupportedNetworkConfigurationException_:
     out: UnsupportedNetworkConfigurationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

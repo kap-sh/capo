@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.export_task_id_string_list
     import capo_ec2.types.filter_list
@@ -37,22 +35,3 @@ def serialize_ec2_query(
         capo_ec2.types.export_task_id_string_list.serialize_ec2_query(
             value["export_task_ids"], pairs, f"{key_prefix}ExportTaskId"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeExportTasksRequest:
-    out: DescribeExportTasksRequest = {}  # type: ignore[typeddict-item]
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    child_export_task_ids = el.find("exportTaskId")
-    if child_export_task_ids is not None:
-        import capo_ec2.types.export_task_id_string_list
-
-        out["export_task_ids"] = (
-            capo_ec2.types.export_task_id_string_list.deserialize_ec2_query(
-                child_export_task_ids
-            )
-        )
-    return out

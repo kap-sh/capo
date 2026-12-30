@@ -19,15 +19,6 @@ class ParticipantTokenCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantTokenCredentials) -> dict:
-    out: dict = {}
-    if "participant_token" in value:
-        out["ParticipantToken"] = value["participant_token"]
-    if "expiry" in value:
-        out["Expiry"] = value["expiry"]
-    return out
-
-
 def deserialize_json(data: dict) -> ParticipantTokenCredentials:
     out: ParticipantTokenCredentials = {}  # type: ignore[typeddict-item]
     if data.get("ParticipantToken") is not None:

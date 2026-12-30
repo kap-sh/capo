@@ -14,12 +14,6 @@ class LiveTailSessionMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LiveTailSessionMetadata) -> dict:
-    out: dict = {}
-    out["sampled"] = value.get("sampled", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionMetadata:
     out: LiveTailSessionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("sampled") is not None:

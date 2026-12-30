@@ -45,30 +45,3 @@ def serialize_aws_json_1_1(
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> UpdateLicenseSpecificationsForResourceRequest:
-    out: UpdateLicenseSpecificationsForResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("AddLicenseSpecifications") is not None:
-        import capo_license_manager.types.license_specifications
-
-        out["add_license_specifications"] = (
-            capo_license_manager.types.license_specifications.deserialize_aws_json_1_1(
-                data["AddLicenseSpecifications"]
-            )
-        )
-    if data.get("RemoveLicenseSpecifications") is not None:
-        import capo_license_manager.types.license_specifications
-
-        out["remove_license_specifications"] = (
-            capo_license_manager.types.license_specifications.deserialize_aws_json_1_1(
-                data["RemoveLicenseSpecifications"]
-            )
-        )
-    return out

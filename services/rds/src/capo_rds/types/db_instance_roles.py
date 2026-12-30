@@ -11,20 +11,6 @@ DBInstanceRoles: TypeAlias = list["capo_rds.types.db_instance_role.DBInstanceRol
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBInstanceRoles, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.db_instance_role
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.db_instance_role.serialize_query(
-            item, pairs, f"{prefix}.DBInstanceRole.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> DBInstanceRoles:
     import capo_rds.types.db_instance_role
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> DBInstanceRoles:
     for child in el.findall("DBInstanceRole"):
         out.append(capo_rds.types.db_instance_role.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: DBInstanceRoles, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_rds.types.db_instance_role
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_rds.types.db_instance_role.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> DBInstanceRoles:

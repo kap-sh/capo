@@ -16,13 +16,6 @@ class DeleteCacheReportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCacheReportOutput) -> dict:
-    out: dict = {}
-    if "cache_report_arn" in value:
-        out["CacheReportARN"] = value["cache_report_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteCacheReportOutput:
     out: DeleteCacheReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("CacheReportARN") is not None:

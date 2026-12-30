@@ -21,26 +21,6 @@ class InventoryCertificateTypeGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryCertificateTypeGroup) -> dict:
-    out: dict = {}
-    import capo_acm.types.inventory_certificate_type
-
-    out["CertificateType"] = (
-        capo_acm.types.inventory_certificate_type.serialize_aws_json_1_1(
-            value["certificate_type"]
-        )
-    )
-    out["CertificateCount"] = value["certificate_count"]
-    import capo_acm.types.inventory_aggregate_group_list
-
-    out["Groups"] = (
-        capo_acm.types.inventory_aggregate_group_list.serialize_aws_json_1_1(
-            value["groups"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryCertificateTypeGroup:
     out: InventoryCertificateTypeGroup = {}  # type: ignore[typeddict-item]
     if data.get("CertificateType") is not None:

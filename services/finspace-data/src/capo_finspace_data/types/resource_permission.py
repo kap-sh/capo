@@ -21,10 +21,3 @@ def serialize_json(value: ResourcePermission) -> dict:
     if "permission" in value:
         out["permission"] = value["permission"]
     return out
-
-
-def deserialize_json(data: dict) -> ResourcePermission:
-    out: ResourcePermission = {}  # type: ignore[typeddict-item]
-    if data.get("permission") is not None:
-        out["permission"] = data["permission"]
-    return out

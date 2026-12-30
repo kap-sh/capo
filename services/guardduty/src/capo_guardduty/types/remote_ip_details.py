@@ -28,35 +28,6 @@ class RemoteIpDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteIpDetails) -> dict:
-    out: dict = {}
-    if "city" in value:
-        import capo_guardduty.types.city
-
-        out["city"] = capo_guardduty.types.city.serialize_json(value["city"])
-    if "country" in value:
-        import capo_guardduty.types.country
-
-        out["country"] = capo_guardduty.types.country.serialize_json(value["country"])
-    if "geo_location" in value:
-        import capo_guardduty.types.geo_location
-
-        out["geoLocation"] = capo_guardduty.types.geo_location.serialize_json(
-            value["geo_location"]
-        )
-    if "ip_address_v4" in value:
-        out["ipAddressV4"] = value["ip_address_v4"]
-    if "ip_address_v6" in value:
-        out["ipAddressV6"] = value["ip_address_v6"]
-    if "organization" in value:
-        import capo_guardduty.types.organization
-
-        out["organization"] = capo_guardduty.types.organization.serialize_json(
-            value["organization"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemoteIpDetails:
     out: RemoteIpDetails = {}  # type: ignore[typeddict-item]
     if data.get("city") is not None:

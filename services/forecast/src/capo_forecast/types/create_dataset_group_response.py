@@ -14,13 +14,6 @@ class CreateDatasetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetGroupResponse) -> dict:
-    out: dict = {}
-    if "dataset_group_arn" in value:
-        out["DatasetGroupArn"] = value["dataset_group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDatasetGroupResponse:
     out: CreateDatasetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetGroupArn") is not None:

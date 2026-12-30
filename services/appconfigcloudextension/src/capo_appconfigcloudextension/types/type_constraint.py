@@ -9,12 +9,6 @@ class TypeConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TypeConstraint) -> dict:
-    out: dict = {}
-    out["expected"] = value["expected"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TypeConstraint:
     out: TypeConstraint = {}  # type: ignore[typeddict-item]
     if data.get("expected") is not None:

@@ -27,16 +27,3 @@ def serialize_json(value: SearchableRoutingCriteria) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchableRoutingCriteria:
-    out: SearchableRoutingCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("Steps") is not None:
-        import capo_connect.types.searchable_routing_criteria_step_list
-
-        out["steps"] = (
-            capo_connect.types.searchable_routing_criteria_step_list.deserialize_json(
-                data["Steps"]
-            )
-        )
-    return out

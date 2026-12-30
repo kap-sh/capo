@@ -38,18 +38,3 @@ def serialize_json(value: ListRecordsRequest) -> dict:
     if "include_soft_deleted_records" in value:
         out["IncludeSoftDeletedRecords"] = value["include_soft_deleted_records"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRecordsRequest:
-    out: ListRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FeatureGroupName") is not None:
-        out["feature_group_name"] = data["FeatureGroupName"]
-    else:
-        out["feature_group_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("IncludeSoftDeletedRecords") is not None:
-        out["include_soft_deleted_records"] = data["IncludeSoftDeletedRecords"]
-    return out

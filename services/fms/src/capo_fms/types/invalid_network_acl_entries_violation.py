@@ -26,25 +26,6 @@ class InvalidNetworkAclEntriesViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidNetworkAclEntriesViolation) -> dict:
-    out: dict = {}
-    if "vpc" in value:
-        out["Vpc"] = value["vpc"]
-    if "subnet" in value:
-        out["Subnet"] = value["subnet"]
-    if "subnet_availability_zone" in value:
-        out["SubnetAvailabilityZone"] = value["subnet_availability_zone"]
-    if "current_associated_network_acl" in value:
-        out["CurrentAssociatedNetworkAcl"] = value["current_associated_network_acl"]
-    if "entry_violations" in value:
-        import capo_fms.types.entry_violations
-
-        out["EntryViolations"] = capo_fms.types.entry_violations.serialize_aws_json_1_1(
-            value["entry_violations"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidNetworkAclEntriesViolation:
     out: InvalidNetworkAclEntriesViolation = {}  # type: ignore[typeddict-item]
     if data.get("Vpc") is not None:
@@ -67,25 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidNetworkAclEntriesViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidNetworkAclEntriesViolation) -> dict:
-    out: dict = {}
-    if "vpc" in value:
-        out["Vpc"] = value["vpc"]
-    if "subnet" in value:
-        out["Subnet"] = value["subnet"]
-    if "subnet_availability_zone" in value:
-        out["SubnetAvailabilityZone"] = value["subnet_availability_zone"]
-    if "current_associated_network_acl" in value:
-        out["CurrentAssociatedNetworkAcl"] = value["current_associated_network_acl"]
-    if "entry_violations" in value:
-        import capo_fms.types.entry_violations
-
-        out["EntryViolations"] = capo_fms.types.entry_violations.serialize_cbor(
-            value["entry_violations"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidNetworkAclEntriesViolation:
     out: InvalidNetworkAclEntriesViolation = {}  # type: ignore[typeddict-item]
     if data.get("Vpc") is not None:

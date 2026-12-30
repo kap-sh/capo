@@ -19,21 +19,6 @@ class ListLaunchPathsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLaunchPathsOutput) -> dict:
-    out: dict = {}
-    if "launch_path_summaries" in value:
-        import capo_service_catalog.types.launch_path_summaries
-
-        out["LaunchPathSummaries"] = (
-            capo_service_catalog.types.launch_path_summaries.serialize_aws_json_1_1(
-                value["launch_path_summaries"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListLaunchPathsOutput:
     out: ListLaunchPathsOutput = {}  # type: ignore[typeddict-item]
     if data.get("LaunchPathSummaries") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListLaunchPathsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLaunchPathsOutput) -> dict:
-    out: dict = {}
-    if "launch_path_summaries" in value:
-        import capo_service_catalog.types.launch_path_summaries
-
-        out["LaunchPathSummaries"] = (
-            capo_service_catalog.types.launch_path_summaries.serialize_cbor(
-                value["launch_path_summaries"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListLaunchPathsOutput:
     out: ListLaunchPathsOutput = {}  # type: ignore[typeddict-item]
     if data.get("LaunchPathSummaries") is not None:

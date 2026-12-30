@@ -30,35 +30,6 @@ class ArtifactSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArtifactSummary) -> dict:
-    out: dict = {}
-    if "artifact_arn" in value:
-        out["ArtifactArn"] = value["artifact_arn"]
-    if "artifact_name" in value:
-        out["ArtifactName"] = value["artifact_name"]
-    if "source" in value:
-        import capo_sagemaker.types.artifact_source
-
-        out["Source"] = capo_sagemaker.types.artifact_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    if "artifact_type" in value:
-        out["ArtifactType"] = value["artifact_type"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ArtifactSummary:
     out: ArtifactSummary = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactArn") is not None:

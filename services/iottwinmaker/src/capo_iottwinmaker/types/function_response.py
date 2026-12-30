@@ -25,29 +25,6 @@ class FunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionResponse) -> dict:
-    out: dict = {}
-    if "required_properties" in value:
-        import capo_iottwinmaker.types.required_properties
-
-        out["requiredProperties"] = (
-            capo_iottwinmaker.types.required_properties.serialize_json(
-                value["required_properties"]
-            )
-        )
-    if "scope" in value:
-        out["scope"] = value["scope"]
-    if "implemented_by" in value:
-        import capo_iottwinmaker.types.data_connector
-
-        out["implementedBy"] = capo_iottwinmaker.types.data_connector.serialize_json(
-            value["implemented_by"]
-        )
-    if "is_inherited" in value:
-        out["isInherited"] = value["is_inherited"]
-    return out
-
-
 def deserialize_json(data: dict) -> FunctionResponse:
     out: FunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("requiredProperties") is not None:

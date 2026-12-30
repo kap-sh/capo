@@ -28,15 +28,6 @@ class PlanningStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanningStatistics) -> dict:
-    out: dict = {}
-    out["EstimatedDataToScanBytes"] = value.get("estimated_data_to_scan_bytes", 0)
-    out["PlanningTimeMillis"] = value.get("planning_time_millis", 0)
-    out["QueueTimeMillis"] = value.get("queue_time_millis", 0)
-    out["WorkUnitsGeneratedCount"] = value.get("work_units_generated_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> PlanningStatistics:
     out: PlanningStatistics = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedDataToScanBytes") is not None:

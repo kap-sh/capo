@@ -27,16 +27,3 @@ def serialize_json(value: ListBillingGroupCostReportsFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListBillingGroupCostReportsFilter:
-    out: ListBillingGroupCostReportsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("BillingGroupArns") is not None:
-        import capo_billingconductor.types.billing_group_arn_list
-
-        out["billing_group_arns"] = (
-            capo_billingconductor.types.billing_group_arn_list.deserialize_json(
-                data["BillingGroupArns"]
-            )
-        )
-    return out

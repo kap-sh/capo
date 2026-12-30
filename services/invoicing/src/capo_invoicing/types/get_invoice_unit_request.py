@@ -29,18 +29,3 @@ def serialize_aws_json_1_0(value: GetInvoiceUnitRequest) -> dict:
             value["as_of"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetInvoiceUnitRequest:
-    out: GetInvoiceUnitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InvoiceUnitArn") is not None:
-        out["invoice_unit_arn"] = data["InvoiceUnitArn"]
-    else:
-        out["invoice_unit_arn"] = ""
-    if data.get("AsOf") is not None:
-        import capo_invoicing.types.as_of_timestamp
-
-        out["as_of"] = capo_invoicing.types.as_of_timestamp.deserialize_aws_json_1_0(
-            data["AsOf"]
-        )
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError, SerializationError
+from capo_connect.errors import DeserializationError
 from capo_connect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ RealTimeContactAnalysisTimeData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisTimeData) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"RealTimeContactAnalysisTimeData: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "AbsoluteTime" in value:
-        import capo_connect.types.real_time_contact_analysis_time_instant
-
-        return {
-            "AbsoluteTime": capo_connect.types.real_time_contact_analysis_time_instant.serialize_json(
-                value["AbsoluteTime"]
-            )
-        }
-    else:
-        raise SerializationError("RealTimeContactAnalysisTimeData: no variant present")
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisTimeData:
     if data.get("AbsoluteTime") is not None:
         import capo_connect.types.real_time_contact_analysis_time_instant

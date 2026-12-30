@@ -50,28 +50,3 @@ def serialize_aws_json_1_1(value: ListReviewPolicyResultsForHITRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListReviewPolicyResultsForHITRequest:
-    out: ListReviewPolicyResultsForHITRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HITId") is not None:
-        out["hit_id"] = data["HITId"]
-    else:
-        out["hit_id"] = ""
-    if data.get("PolicyLevels") is not None:
-        import capo_mturk.types.review_policy_level_list
-
-        out["policy_levels"] = (
-            capo_mturk.types.review_policy_level_list.deserialize_aws_json_1_1(
-                data["PolicyLevels"]
-            )
-        )
-    if data.get("RetrieveActions") is not None:
-        out["retrieve_actions"] = data["RetrieveActions"]
-    if data.get("RetrieveResults") is not None:
-        out["retrieve_results"] = data["RetrieveResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

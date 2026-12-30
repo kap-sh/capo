@@ -14,16 +14,6 @@ class ApprovalStatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalStatusDetails) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.approval_status
-
-    out["status"] = capo_cleanrooms.types.approval_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ApprovalStatusDetails:
     out: ApprovalStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

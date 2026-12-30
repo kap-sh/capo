@@ -44,47 +44,6 @@ class GetEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentOutput) -> dict:
-    out: dict = {}
-    out["environmentId"] = value["environment_id"]
-    out["environmentArn"] = value["environment_arn"]
-    out["name"] = value["name"]
-    import capo_continuum.types.environment_status
-
-    out["status"] = capo_continuum.types.environment_status.serialize_json(
-        value["status"]
-    )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    import capo_continuum._protocol.serialize
-
-    out["statusUpdatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["status_updated_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    import capo_continuum.types.environment_configuration_details
-
-    out["configuration"] = (
-        capo_continuum.types.environment_configuration_details.serialize_json(
-            value["configuration"]
-        )
-    )
-    if "tags" in value:
-        import capo_continuum.types.tag_map
-
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetEnvironmentOutput:
     out: GetEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

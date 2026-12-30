@@ -30,36 +30,6 @@ class BuildGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BuildGroup) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "depends_on" in value:
-        import capo_codebuild.types.identifiers
-
-        out["dependsOn"] = capo_codebuild.types.identifiers.serialize_aws_json_1_1(
-            value["depends_on"]
-        )
-    out["ignoreFailure"] = value.get("ignore_failure", False)
-    if "current_build_summary" in value:
-        import capo_codebuild.types.build_summary
-
-        out["currentBuildSummary"] = (
-            capo_codebuild.types.build_summary.serialize_aws_json_1_1(
-                value["current_build_summary"]
-            )
-        )
-    if "prior_build_summary_list" in value:
-        import capo_codebuild.types.build_summaries
-
-        out["priorBuildSummaryList"] = (
-            capo_codebuild.types.build_summaries.serialize_aws_json_1_1(
-                value["prior_build_summary_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BuildGroup:
     out: BuildGroup = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
@@ -94,34 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> BuildGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuildGroup) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "depends_on" in value:
-        import capo_codebuild.types.identifiers
-
-        out["dependsOn"] = capo_codebuild.types.identifiers.serialize_cbor(
-            value["depends_on"]
-        )
-    out["ignoreFailure"] = value.get("ignore_failure", False)
-    if "current_build_summary" in value:
-        import capo_codebuild.types.build_summary
-
-        out["currentBuildSummary"] = capo_codebuild.types.build_summary.serialize_cbor(
-            value["current_build_summary"]
-        )
-    if "prior_build_summary_list" in value:
-        import capo_codebuild.types.build_summaries
-
-        out["priorBuildSummaryList"] = (
-            capo_codebuild.types.build_summaries.serialize_cbor(
-                value["prior_build_summary_list"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BuildGroup:
     out: BuildGroup = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

@@ -49,27 +49,6 @@ def serialize_aws_json_1_1(value: CreateUpdatedImageRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateUpdatedImageRequest:
-    out: CreateUpdatedImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("existingImageName") is not None:
-        out["existing_image_name"] = data["existingImageName"]
-    if data.get("newImageName") is not None:
-        out["new_image_name"] = data["newImageName"]
-    if data.get("newImageDescription") is not None:
-        out["new_image_description"] = data["newImageDescription"]
-    if data.get("newImageDisplayName") is not None:
-        out["new_image_display_name"] = data["newImageDisplayName"]
-    if data.get("newImageTags") is not None:
-        import capo_appstream.types.tags
-
-        out["new_image_tags"] = capo_appstream.types.tags.deserialize_aws_json_1_1(
-            data["newImageTags"]
-        )
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateUpdatedImageRequest) -> dict:
     out: dict = {}
@@ -89,25 +68,4 @@ def serialize_cbor(value: CreateUpdatedImageRequest) -> dict:
         )
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateUpdatedImageRequest:
-    out: CreateUpdatedImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("existingImageName") is not None:
-        out["existing_image_name"] = data["existingImageName"]
-    if data.get("newImageName") is not None:
-        out["new_image_name"] = data["newImageName"]
-    if data.get("newImageDescription") is not None:
-        out["new_image_description"] = data["newImageDescription"]
-    if data.get("newImageDisplayName") is not None:
-        out["new_image_display_name"] = data["newImageDisplayName"]
-    if data.get("newImageTags") is not None:
-        import capo_appstream.types.tags
-
-        out["new_image_tags"] = capo_appstream.types.tags.deserialize_cbor(
-            data["newImageTags"]
-        )
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
     return out

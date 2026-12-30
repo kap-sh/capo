@@ -15,19 +15,6 @@ class GetPushTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPushTemplateResponse) -> dict:
-    out: dict = {}
-    if "push_notification_template_response" in value:
-        import capo_pinpoint.types.push_notification_template_response
-
-        out["PushNotificationTemplateResponse"] = (
-            capo_pinpoint.types.push_notification_template_response.serialize_json(
-                value["push_notification_template_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPushTemplateResponse:
     out: GetPushTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("PushNotificationTemplateResponse") is not None:

@@ -52,31 +52,6 @@ def serialize_json(value: DkimSigningAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DkimSigningAttributes:
-    out: DkimSigningAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("DomainSigningSelector") is not None:
-        out["domain_signing_selector"] = data["DomainSigningSelector"]
-    if data.get("DomainSigningPrivateKey") is not None:
-        out["domain_signing_private_key"] = data["DomainSigningPrivateKey"]
-    if data.get("NextSigningKeyLength") is not None:
-        import capo_sesv2.types.dkim_signing_key_length
-
-        out["next_signing_key_length"] = (
-            capo_sesv2.types.dkim_signing_key_length.deserialize_json(
-                data["NextSigningKeyLength"]
-            )
-        )
-    if data.get("DomainSigningAttributesOrigin") is not None:
-        import capo_sesv2.types.dkim_signing_attributes_origin
-
-        out["domain_signing_attributes_origin"] = (
-            capo_sesv2.types.dkim_signing_attributes_origin.deserialize_json(
-                data["DomainSigningAttributesOrigin"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: DkimSigningAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "domain_signing_private_key" in value:

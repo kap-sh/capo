@@ -9,15 +9,6 @@ ViewSummaryList: TypeAlias = list["capo_cloudwatchomni.types.view_summary.ViewSu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ViewSummaryList) -> list:
-    import capo_cloudwatchomni.types.view_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.view_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ViewSummaryList:
     import capo_cloudwatchomni.types.view_summary
 

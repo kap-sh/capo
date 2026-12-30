@@ -16,19 +16,6 @@ class GetHypervisorOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetHypervisorOutput) -> dict:
-    out: dict = {}
-    if "hypervisor" in value:
-        import capo_backup_gateway.types.hypervisor_details
-
-        out["Hypervisor"] = (
-            capo_backup_gateway.types.hypervisor_details.serialize_aws_json_1_0(
-                value["hypervisor"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetHypervisorOutput:
     out: GetHypervisorOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hypervisor") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetHypervisorOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetHypervisorOutput) -> dict:
-    out: dict = {}
-    if "hypervisor" in value:
-        import capo_backup_gateway.types.hypervisor_details
-
-        out["Hypervisor"] = capo_backup_gateway.types.hypervisor_details.serialize_cbor(
-            value["hypervisor"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetHypervisorOutput:
     out: GetHypervisorOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hypervisor") is not None:

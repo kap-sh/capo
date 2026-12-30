@@ -20,21 +20,6 @@ class ShareError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShareError) -> dict:
-    out: dict = {}
-    if "accounts" in value:
-        import capo_service_catalog.types.namespaces
-
-        out["Accounts"] = capo_service_catalog.types.namespaces.serialize_aws_json_1_1(
-            value["accounts"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "error" in value:
-        out["Error"] = value["error"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ShareError:
     out: ShareError = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
@@ -53,21 +38,6 @@ def deserialize_aws_json_1_1(data: dict) -> ShareError:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ShareError) -> dict:
-    out: dict = {}
-    if "accounts" in value:
-        import capo_service_catalog.types.namespaces
-
-        out["Accounts"] = capo_service_catalog.types.namespaces.serialize_cbor(
-            value["accounts"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "error" in value:
-        out["Error"] = value["error"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ShareError:
     out: ShareError = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:

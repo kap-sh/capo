@@ -21,15 +21,6 @@ class ActionCallDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionCallDetail) -> dict:
-    out: dict = {}
-    out["service"] = value["service"]
-    out["api"] = value["api"]
-    out["successCount"] = value["success_count"]
-    out["failureCount"] = value["failure_count"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActionCallDetail:
     out: ActionCallDetail = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

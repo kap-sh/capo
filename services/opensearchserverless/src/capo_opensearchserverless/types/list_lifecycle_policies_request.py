@@ -39,24 +39,3 @@ def serialize_aws_json_1_0(value: ListLifecyclePoliciesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListLifecyclePoliciesRequest:
-    out: ListLifecyclePoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("resources") is not None:
-        import capo_opensearchserverless.types.lifecycle_resource_filter
-
-        out["resources"] = (
-            capo_opensearchserverless.types.lifecycle_resource_filter.deserialize_aws_json_1_0(
-                data["resources"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

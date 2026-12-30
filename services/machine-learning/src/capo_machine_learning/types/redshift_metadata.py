@@ -24,23 +24,6 @@ class RedshiftMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftMetadata) -> dict:
-    out: dict = {}
-    if "redshift_database" in value:
-        import capo_machine_learning.types.redshift_database
-
-        out["RedshiftDatabase"] = (
-            capo_machine_learning.types.redshift_database.serialize_aws_json_1_1(
-                value["redshift_database"]
-            )
-        )
-    if "database_user_name" in value:
-        out["DatabaseUserName"] = value["database_user_name"]
-    if "select_sql_query" in value:
-        out["SelectSqlQuery"] = value["select_sql_query"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RedshiftMetadata:
     out: RedshiftMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RedshiftDatabase") is not None:

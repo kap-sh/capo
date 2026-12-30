@@ -54,59 +54,6 @@ class VoiceConnector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceConnector) -> dict:
-    out: dict = {}
-    if "voice_connector_id" in value:
-        out["VoiceConnectorId"] = value["voice_connector_id"]
-    if "aws_region" in value:
-        import capo_chime_sdk_voice.types.voice_connector_aws_region
-
-        out["AwsRegion"] = (
-            capo_chime_sdk_voice.types.voice_connector_aws_region.serialize_json(
-                value["aws_region"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "outbound_host_name" in value:
-        out["OutboundHostName"] = value["outbound_host_name"]
-    if "require_encryption" in value:
-        out["RequireEncryption"] = value["require_encryption"]
-    if "created_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    if "voice_connector_arn" in value:
-        out["VoiceConnectorArn"] = value["voice_connector_arn"]
-    if "integration_type" in value:
-        import capo_chime_sdk_voice.types.voice_connector_integration_type
-
-        out["IntegrationType"] = (
-            capo_chime_sdk_voice.types.voice_connector_integration_type.serialize_json(
-                value["integration_type"]
-            )
-        )
-    if "network_type" in value:
-        import capo_chime_sdk_voice.types.network_type
-
-        out["NetworkType"] = capo_chime_sdk_voice.types.network_type.serialize_json(
-            value["network_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VoiceConnector:
     out: VoiceConnector = {}  # type: ignore[typeddict-item]
     if data.get("VoiceConnectorId") is not None:

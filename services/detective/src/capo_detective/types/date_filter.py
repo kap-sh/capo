@@ -29,32 +29,3 @@ def serialize_json(value: DateFilter) -> dict:
         value["end_inclusive"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DateFilter:
-    out: DateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("StartInclusive") is not None:
-        import capo_detective.types.timestamp
-
-        out["start_inclusive"] = capo_detective.types.timestamp.deserialize_json(
-            data["StartInclusive"]
-        )
-    else:
-        import datetime
-
-        out["start_inclusive"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("EndInclusive") is not None:
-        import capo_detective.types.timestamp
-
-        out["end_inclusive"] = capo_detective.types.timestamp.deserialize_json(
-            data["EndInclusive"]
-        )
-    else:
-        import datetime
-
-        out["end_inclusive"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

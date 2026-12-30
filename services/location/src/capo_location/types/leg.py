@@ -27,48 +27,6 @@ class Leg(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Leg) -> dict:
-    out: dict = {}
-    import capo_location.types.position
-
-    out["StartPosition"] = capo_location.types.position.serialize_json(
-        value["start_position"]
-    )
-    import capo_location.types.position
-
-    out["EndPosition"] = capo_location.types.position.serialize_json(
-        value["end_position"]
-    )
-    out["Distance"] = (
-        "NaN"
-        if value["distance"] != value["distance"]
-        else "Infinity"
-        if value["distance"] == float("inf")
-        else "-Infinity"
-        if value["distance"] == float("-inf")
-        else value["distance"]
-    )
-    out["DurationSeconds"] = (
-        "NaN"
-        if value["duration_seconds"] != value["duration_seconds"]
-        else "Infinity"
-        if value["duration_seconds"] == float("inf")
-        else "-Infinity"
-        if value["duration_seconds"] == float("-inf")
-        else value["duration_seconds"]
-    )
-    if "geometry" in value:
-        import capo_location.types.leg_geometry
-
-        out["Geometry"] = capo_location.types.leg_geometry.serialize_json(
-            value["geometry"]
-        )
-    import capo_location.types.step_list
-
-    out["Steps"] = capo_location.types.step_list.serialize_json(value["steps"])
-    return out
-
-
 def deserialize_json(data: dict) -> Leg:
     out: Leg = {}  # type: ignore[typeddict-item]
     if data.get("StartPosition") is not None:

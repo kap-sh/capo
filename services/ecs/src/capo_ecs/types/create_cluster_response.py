@@ -14,15 +14,6 @@ class CreateClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterResponse) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        import capo_ecs.types.cluster
-
-        out["cluster"] = capo_ecs.types.cluster.serialize_aws_json_1_1(value["cluster"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateClusterResponse:
     out: CreateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:

@@ -11,7 +11,3 @@ ListOfStrings: TypeAlias = list["capo_savingsplans.types.string.String"]
 # --- restJson1 ser/de ---
 def serialize_json(value: ListOfStrings) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ListOfStrings:
-    return [item for item in data if item is not None]

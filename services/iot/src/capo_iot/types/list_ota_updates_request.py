@@ -23,18 +23,3 @@ class ListOTAUpdatesRequest(TypedDict, closed=True):
 def serialize_json(value: ListOTAUpdatesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListOTAUpdatesRequest:
-    out: ListOTAUpdatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("otaUpdateStatus") is not None:
-        import capo_iot.types.ota_update_status
-
-        out["ota_update_status"] = capo_iot.types.ota_update_status.deserialize_json(
-            data["otaUpdateStatus"]
-        )
-    return out

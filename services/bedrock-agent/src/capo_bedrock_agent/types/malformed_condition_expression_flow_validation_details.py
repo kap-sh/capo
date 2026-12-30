@@ -20,14 +20,6 @@ class MalformedConditionExpressionFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MalformedConditionExpressionFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["node"] = value["node"]
-    out["condition"] = value["condition"]
-    out["cause"] = value["cause"]
-    return out
-
-
 def deserialize_json(data: dict) -> MalformedConditionExpressionFlowValidationDetails:
     out: MalformedConditionExpressionFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:

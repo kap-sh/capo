@@ -59,69 +59,6 @@ class LabelingJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobSummary) -> dict:
-    out: dict = {}
-    if "labeling_job_name" in value:
-        out["LabelingJobName"] = value["labeling_job_name"]
-    if "labeling_job_arn" in value:
-        out["LabelingJobArn"] = value["labeling_job_arn"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "labeling_job_status" in value:
-        import capo_sagemaker.types.labeling_job_status
-
-        out["LabelingJobStatus"] = (
-            capo_sagemaker.types.labeling_job_status.serialize_aws_json_1_1(
-                value["labeling_job_status"]
-            )
-        )
-    if "label_counters" in value:
-        import capo_sagemaker.types.label_counters
-
-        out["LabelCounters"] = (
-            capo_sagemaker.types.label_counters.serialize_aws_json_1_1(
-                value["label_counters"]
-            )
-        )
-    if "workteam_arn" in value:
-        out["WorkteamArn"] = value["workteam_arn"]
-    if "pre_human_task_lambda_arn" in value:
-        out["PreHumanTaskLambdaArn"] = value["pre_human_task_lambda_arn"]
-    if "annotation_consolidation_lambda_arn" in value:
-        out["AnnotationConsolidationLambdaArn"] = value[
-            "annotation_consolidation_lambda_arn"
-        ]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "labeling_job_output" in value:
-        import capo_sagemaker.types.labeling_job_output
-
-        out["LabelingJobOutput"] = (
-            capo_sagemaker.types.labeling_job_output.serialize_aws_json_1_1(
-                value["labeling_job_output"]
-            )
-        )
-    if "input_config" in value:
-        import capo_sagemaker.types.labeling_job_input_config
-
-        out["InputConfig"] = (
-            capo_sagemaker.types.labeling_job_input_config.serialize_aws_json_1_1(
-                value["input_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LabelingJobSummary:
     out: LabelingJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("LabelingJobName") is not None:

@@ -21,27 +21,6 @@ class DescribePrimaryChannelSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePrimaryChannelSettings) -> dict:
-    out: dict = {}
-    if "following_channel_arns" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["followingChannelArns"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
-                value["following_channel_arns"]
-            )
-        )
-    if "linked_channel_type" in value:
-        import capo_medialive.types.linked_channel_type
-
-        out["linkedChannelType"] = (
-            capo_medialive.types.linked_channel_type.serialize_json(
-                value["linked_channel_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePrimaryChannelSettings:
     out: DescribePrimaryChannelSettings = {}  # type: ignore[typeddict-item]
     if data.get("followingChannelArns") is not None:

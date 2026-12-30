@@ -39,24 +39,3 @@ def serialize_json(value: UpdateContactRequest) -> dict:
     if "satellite_arn" in value:
         out["satelliteArn"] = value["satellite_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContactRequest:
-    out: UpdateContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("contactId") is not None:
-        out["contact_id"] = data["contactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("trackingOverrides") is not None:
-        import capo_groundstation.types.tracking_overrides
-
-        out["tracking_overrides"] = (
-            capo_groundstation.types.tracking_overrides.deserialize_json(
-                data["trackingOverrides"]
-            )
-        )
-    if data.get("satelliteArn") is not None:
-        out["satellite_arn"] = data["satelliteArn"]
-    return out

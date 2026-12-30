@@ -19,19 +19,6 @@ class FinalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FinalResponse) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["text"] = value["text"]
-    if "metadata" in value:
-        import capo_bedrock_agent_runtime.types.metadata
-
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FinalResponse:
     out: FinalResponse = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:

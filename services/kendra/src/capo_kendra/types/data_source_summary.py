@@ -31,41 +31,6 @@ class DataSourceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_kendra.types.data_source_type
-
-        out["Type"] = capo_kendra.types.data_source_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "created_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["CreatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["UpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "status" in value:
-        import capo_kendra.types.data_source_status
-
-        out["Status"] = capo_kendra.types.data_source_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "language_code" in value:
-        out["LanguageCode"] = value["language_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataSourceSummary:
     out: DataSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

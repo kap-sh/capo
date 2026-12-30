@@ -10,9 +10,5 @@ MfaSyncStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MfaSyncStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MfaSyncStatus:
     return cast(MfaSyncStatus, data)

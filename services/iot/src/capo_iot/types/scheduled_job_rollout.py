@@ -14,13 +14,6 @@ class ScheduledJobRollout(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduledJobRollout) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        out["startTime"] = value["start_time"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduledJobRollout:
     out: ScheduledJobRollout = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

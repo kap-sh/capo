@@ -41,25 +41,6 @@ def serialize_json(value: UpdateParticipantAuthenticationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateParticipantAuthenticationRequest:
-    out: UpdateParticipantAuthenticationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("State") is not None:
-        out["state"] = data["State"]
-    else:
-        out["state"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Code") is not None:
-        out["code"] = data["Code"]
-    if data.get("Error") is not None:
-        out["error"] = data["Error"]
-    if data.get("ErrorDescription") is not None:
-        out["error_description"] = data["ErrorDescription"]
-    return out
-
-
 def redact_sensitive(value: UpdateParticipantAuthenticationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:

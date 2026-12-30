@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.certificate_body_type
     import capo_iam.types.existing_user_name_type
@@ -28,16 +26,3 @@ def serialize_query(
     if "user_name" in value:
         pairs.append((f"{key_prefix}UserName", str(value["user_name"])))
     pairs.append((f"{key_prefix}CertificateBody", str(value["certificate_body"])))
-
-
-def deserialize_query(el: Element) -> UploadSigningCertificateRequest:
-    out: UploadSigningCertificateRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    child_certificate_body = el.find("CertificateBody")
-    if child_certificate_body is not None:
-        out["certificate_body"] = str(child_certificate_body.text or "")
-    else:
-        out["certificate_body"] = ""
-    return out

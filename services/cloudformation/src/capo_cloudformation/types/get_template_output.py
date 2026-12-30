@@ -19,20 +19,6 @@ class GetTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetTemplateOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "template_body" in value:
-        pairs.append((f"{key_prefix}TemplateBody", str(value["template_body"])))
-    if "stages_available" in value:
-        import capo_cloudformation.types.stage_list
-
-        capo_cloudformation.types.stage_list.serialize_query(
-            value["stages_available"], pairs, f"{key_prefix}StagesAvailable"
-        )
-
-
 def deserialize_query(el: Element) -> GetTemplateOutput:
     out: GetTemplateOutput = {}  # type: ignore[typeddict-item]
     child_template_body = el.find("TemplateBody")

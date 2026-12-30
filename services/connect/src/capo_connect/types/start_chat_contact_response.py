@@ -35,35 +35,6 @@ class StartChatContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartChatContactResponse) -> dict:
-    out: dict = {}
-    if "contact_id" in value:
-        out["ContactId"] = value["contact_id"]
-    if "participant_id" in value:
-        out["ParticipantId"] = value["participant_id"]
-    if "participant_token" in value:
-        out["ParticipantToken"] = value["participant_token"]
-    if "continued_from_contact_id" in value:
-        out["ContinuedFromContactId"] = value["continued_from_contact_id"]
-    if "connection_credentials" in value:
-        import capo_connect.types.connection_credentials
-
-        out["ConnectionCredentials"] = (
-            capo_connect.types.connection_credentials.serialize_json(
-                value["connection_credentials"]
-            )
-        )
-    if "websocket" in value:
-        import capo_connect.types.websocket
-
-        out["Websocket"] = capo_connect.types.websocket.serialize_json(
-            value["websocket"]
-        )
-    if "streaming_id" in value:
-        out["StreamingId"] = value["streaming_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartChatContactResponse:
     out: StartChatContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:

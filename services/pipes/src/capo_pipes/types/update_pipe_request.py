@@ -104,61 +104,6 @@ def serialize_json(value: UpdatePipeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePipeRequest:
-    out: UpdatePipeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DesiredState") is not None:
-        out["desired_state"] = data["DesiredState"]
-    if data.get("SourceParameters") is not None:
-        import capo_pipes.types.update_pipe_source_parameters
-
-        out["source_parameters"] = (
-            capo_pipes.types.update_pipe_source_parameters.deserialize_json(
-                data["SourceParameters"]
-            )
-        )
-    if data.get("Enrichment") is not None:
-        out["enrichment"] = data["Enrichment"]
-    if data.get("EnrichmentParameters") is not None:
-        import capo_pipes.types.pipe_enrichment_parameters
-
-        out["enrichment_parameters"] = (
-            capo_pipes.types.pipe_enrichment_parameters.deserialize_json(
-                data["EnrichmentParameters"]
-            )
-        )
-    if data.get("Target") is not None:
-        out["target"] = data["Target"]
-    if data.get("TargetParameters") is not None:
-        import capo_pipes.types.pipe_target_parameters
-
-        out["target_parameters"] = (
-            capo_pipes.types.pipe_target_parameters.deserialize_json(
-                data["TargetParameters"]
-            )
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("LogConfiguration") is not None:
-        import capo_pipes.types.pipe_log_configuration_parameters
-
-        out["log_configuration"] = (
-            capo_pipes.types.pipe_log_configuration_parameters.deserialize_json(
-                data["LogConfiguration"]
-            )
-        )
-    if data.get("KmsKeyIdentifier") is not None:
-        out["kms_key_identifier"] = data["KmsKeyIdentifier"]
-    return out
-
-
 def redact_sensitive(value: UpdatePipeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

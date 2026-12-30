@@ -19,21 +19,6 @@ class ListDiscoveredEndpointsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDiscoveredEndpointsOutput) -> dict:
-    out: dict = {}
-    if "discovered_endpoints" in value:
-        import capo_securityagent.types.discovered_endpoint_list
-
-        out["discoveredEndpoints"] = (
-            capo_securityagent.types.discovered_endpoint_list.serialize_json(
-                value["discovered_endpoints"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDiscoveredEndpointsOutput:
     out: ListDiscoveredEndpointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("discoveredEndpoints") is not None:

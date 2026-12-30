@@ -22,31 +22,6 @@ class SlurmHealthMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SlurmHealthMetadata) -> dict:
-    out: dict = {}
-    if "component" in value:
-        import capo_sagemaker.types.slurm_health_component
-
-        out["Component"] = (
-            capo_sagemaker.types.slurm_health_component.serialize_aws_json_1_1(
-                value["component"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.slurm_health_status
-
-        out["Status"] = capo_sagemaker.types.slurm_health_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "reason" in value:
-        import capo_sagemaker.types.slurm_health_reason
-
-        out["Reason"] = capo_sagemaker.types.slurm_health_reason.serialize_aws_json_1_1(
-            value["reason"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SlurmHealthMetadata:
     out: SlurmHealthMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Component") is not None:

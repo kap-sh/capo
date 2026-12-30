@@ -23,15 +23,6 @@ class UpdateUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserResponse) -> dict:
-    out: dict = {}
-    out["IdentityStoreId"] = value["identity_store_id"]
-    out["UserId"] = value["user_id"]
-    out["UserArn"] = value["user_arn"]
-    out["Revision"] = value["revision"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateUserResponse:
     out: UpdateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:

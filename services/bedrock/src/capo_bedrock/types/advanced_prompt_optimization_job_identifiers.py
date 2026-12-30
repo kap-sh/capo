@@ -13,7 +13,3 @@ AdvancedPromptOptimizationJobIdentifiers: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: AdvancedPromptOptimizationJobIdentifiers) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> AdvancedPromptOptimizationJobIdentifiers:
-    return [item for item in data if item is not None]

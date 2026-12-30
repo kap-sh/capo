@@ -28,41 +28,6 @@ class TunnelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TunnelSummary) -> dict:
-    out: dict = {}
-    if "tunnel_id" in value:
-        out["tunnelId"] = value["tunnel_id"]
-    if "tunnel_arn" in value:
-        out["tunnelArn"] = value["tunnel_arn"]
-    if "status" in value:
-        import capo_iotsecuretunneling.types.tunnel_status
-
-        out["status"] = (
-            capo_iotsecuretunneling.types.tunnel_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_iotsecuretunneling.types.date_type
-
-        out["createdAt"] = (
-            capo_iotsecuretunneling.types.date_type.serialize_aws_json_1_1(
-                value["created_at"]
-            )
-        )
-    if "last_updated_at" in value:
-        import capo_iotsecuretunneling.types.date_type
-
-        out["lastUpdatedAt"] = (
-            capo_iotsecuretunneling.types.date_type.serialize_aws_json_1_1(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TunnelSummary:
     out: TunnelSummary = {}  # type: ignore[typeddict-item]
     if data.get("tunnelId") is not None:

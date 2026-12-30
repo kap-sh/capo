@@ -18,14 +18,3 @@ def serialize_json(value: EmissionsTypeList) -> list:
     for item in value:
         out.append(capo_sustainability.types.emissions_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EmissionsTypeList:
-    import capo_sustainability.types.emissions_type
-
-    out: EmissionsTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sustainability.types.emissions_type.deserialize_json(item))
-    return out

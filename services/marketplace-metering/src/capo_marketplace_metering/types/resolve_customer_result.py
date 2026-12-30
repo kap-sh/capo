@@ -32,27 +32,6 @@ class ResolveCustomerResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolveCustomerResult) -> dict:
-    out: dict = {}
-    if "customer_identifier" in value:
-        out["CustomerIdentifier"] = value["customer_identifier"]
-    if "product_code" in value:
-        out["ProductCode"] = value["product_code"]
-    if "customer_aws_account_id" in value:
-        out["CustomerAWSAccountId"] = value["customer_aws_account_id"]
-    if "license_arn" in value:
-        out["LicenseArn"] = value["license_arn"]
-    if "metadata" in value:
-        import capo_marketplace_metering.types.metadata
-
-        out["Metadata"] = (
-            capo_marketplace_metering.types.metadata.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolveCustomerResult:
     out: ResolveCustomerResult = {}  # type: ignore[typeddict-item]
     if data.get("CustomerIdentifier") is not None:

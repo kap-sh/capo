@@ -47,26 +47,3 @@ def serialize_aws_json_1_1(value: UpdateDevicePoolRequest) -> dict:
     if "clear_max_devices" in value:
         out["clearMaxDevices"] = value["clear_max_devices"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDevicePoolRequest:
-    out: UpdateDevicePoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("rules") is not None:
-        import capo_device_farm.types.rules
-
-        out["rules"] = capo_device_farm.types.rules.deserialize_aws_json_1_1(
-            data["rules"]
-        )
-    if data.get("maxDevices") is not None:
-        out["max_devices"] = data["maxDevices"]
-    if data.get("clearMaxDevices") is not None:
-        out["clear_max_devices"] = data["clearMaxDevices"]
-    return out

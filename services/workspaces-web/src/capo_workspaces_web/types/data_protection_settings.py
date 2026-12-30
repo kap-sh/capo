@@ -43,46 +43,6 @@ class DataProtectionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProtectionSettings) -> dict:
-    out: dict = {}
-    out["dataProtectionSettingsArn"] = value["data_protection_settings_arn"]
-    if "inline_redaction_configuration" in value:
-        import capo_workspaces_web.types.inline_redaction_configuration
-
-        out["inlineRedactionConfiguration"] = (
-            capo_workspaces_web.types.inline_redaction_configuration.serialize_json(
-                value["inline_redaction_configuration"]
-            )
-        )
-    if "associated_portal_arns" in value:
-        import capo_workspaces_web.types.arn_list
-
-        out["associatedPortalArns"] = capo_workspaces_web.types.arn_list.serialize_json(
-            value["associated_portal_arns"]
-        )
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "creation_date" in value:
-        import capo_workspaces_web.types.timestamp
-
-        out["creationDate"] = capo_workspaces_web.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "customer_managed_key" in value:
-        out["customerManagedKey"] = value["customer_managed_key"]
-    if "additional_encryption_context" in value:
-        import capo_workspaces_web.types.encryption_context_map
-
-        out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
-                value["additional_encryption_context"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataProtectionSettings:
     out: DataProtectionSettings = {}  # type: ignore[typeddict-item]
     if data.get("dataProtectionSettingsArn") is not None:

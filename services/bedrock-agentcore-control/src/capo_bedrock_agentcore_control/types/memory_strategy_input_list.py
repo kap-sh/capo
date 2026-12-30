@@ -24,21 +24,6 @@ def serialize_json(value: MemoryStrategyInputList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> MemoryStrategyInputList:
-    import capo_bedrock_agentcore_control.types.memory_strategy_input
-
-    out: MemoryStrategyInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agentcore_control.types.memory_strategy_input.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MemoryStrategyInputList) -> list[Any]:
     import capo_bedrock_agentcore_control.types.memory_strategy_input
 

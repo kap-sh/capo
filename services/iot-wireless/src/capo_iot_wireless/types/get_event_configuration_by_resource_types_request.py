@@ -11,8 +11,3 @@ class GetEventConfigurationByResourceTypesRequest(TypedDict, closed=True):
 def serialize_json(value: GetEventConfigurationByResourceTypesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEventConfigurationByResourceTypesRequest:
-    out: GetEventConfigurationByResourceTypesRequest = {}  # type: ignore[typeddict-item]
-    return out

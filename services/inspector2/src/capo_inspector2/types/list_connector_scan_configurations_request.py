@@ -43,23 +43,6 @@ def serialize_json(value: ListConnectorScanConfigurationsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListConnectorScanConfigurationsRequest:
-    out: ListConnectorScanConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("awsConfigConnectorArns") is not None:
-        import capo_inspector2.types.aws_config_connector_arn_list
-
-        out["aws_config_connector_arns"] = (
-            capo_inspector2.types.aws_config_connector_arn_list.deserialize_json(
-                data["awsConfigConnectorArns"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 def redact_sensitive(value: ListConnectorScanConfigurationsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:

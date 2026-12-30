@@ -45,22 +45,3 @@ def serialize_aws_json_1_1(value: ListAnomaliesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListAnomaliesRequest:
-    out: ListAnomaliesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("anomalyDetectorArn") is not None:
-        out["anomaly_detector_arn"] = data["anomalyDetectorArn"]
-    if data.get("suppressionState") is not None:
-        import capo_cloudwatch_logs.types.suppression_state
-
-        out["suppression_state"] = (
-            capo_cloudwatch_logs.types.suppression_state.deserialize_aws_json_1_1(
-                data["suppressionState"]
-            )
-        )
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

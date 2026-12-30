@@ -37,33 +37,3 @@ def serialize_aws_json_1_1(value: StartMetadataModelImportMessage) -> dict:
     if "refresh" in value:
         out["Refresh"] = value["refresh"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartMetadataModelImportMessage:
-    out: StartMetadataModelImportMessage = {}  # type: ignore[typeddict-item]
-    if data.get("MigrationProjectIdentifier") is not None:
-        out["migration_project_identifier"] = data["MigrationProjectIdentifier"]
-    else:
-        out["migration_project_identifier"] = ""
-    if data.get("SelectionRules") is not None:
-        out["selection_rules"] = data["SelectionRules"]
-    else:
-        out["selection_rules"] = ""
-    if data.get("Origin") is not None:
-        import capo_database_migration_service.types.origin_type_value
-
-        out["origin"] = (
-            capo_database_migration_service.types.origin_type_value.deserialize_aws_json_1_1(
-                data["Origin"]
-            )
-        )
-    else:
-        import typing
-
-        out["origin"] = typing.cast(
-            "capo_database_migration_service.types.origin_type_value.OriginTypeValue",
-            "",
-        )
-    if data.get("Refresh") is not None:
-        out["refresh"] = data["Refresh"]
-    return out

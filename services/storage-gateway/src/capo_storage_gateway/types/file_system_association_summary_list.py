@@ -11,19 +11,6 @@ FileSystemAssociationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemAssociationSummaryList) -> list:
-    import capo_storage_gateway.types.file_system_association_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_storage_gateway.types.file_system_association_summary.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> FileSystemAssociationSummaryList:
     import capo_storage_gateway.types.file_system_association_summary
 

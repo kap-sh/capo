@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: DescribeFeatureMetadataRequest) -> dict:
     if "feature_name" in value:
         out["FeatureName"] = value["feature_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureMetadataRequest:
-    out: DescribeFeatureMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FeatureGroupName") is not None:
-        out["feature_group_name"] = data["FeatureGroupName"]
-    if data.get("FeatureName") is not None:
-        out["feature_name"] = data["FeatureName"]
-    return out

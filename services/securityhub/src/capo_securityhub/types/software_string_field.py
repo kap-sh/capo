@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityhub#SoftwareStringField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The software or resource field to filter on.</p>"""
 SoftwareStringField: TypeAlias = Literal[
@@ -22,7 +22,3 @@ SoftwareStringField: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SoftwareStringField) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SoftwareStringField:
-    return cast(SoftwareStringField, data)

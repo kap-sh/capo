@@ -20,16 +20,3 @@ class DescribeAnomalyDetectorRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeAnomalyDetectorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAnomalyDetectorRequest:
-    out: DescribeAnomalyDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("anomalyDetectorId") is not None:
-        out["anomaly_detector_id"] = data["anomalyDetectorId"]
-    else:
-        out["anomaly_detector_id"] = ""
-    return out

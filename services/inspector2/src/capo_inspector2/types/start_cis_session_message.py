@@ -18,12 +18,3 @@ def serialize_json(value: StartCisSessionMessage) -> dict:
     out: dict = {}
     out["sessionToken"] = value["session_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartCisSessionMessage:
-    out: StartCisSessionMessage = {}  # type: ignore[typeddict-item]
-    if data.get("sessionToken") is not None:
-        out["session_token"] = data["sessionToken"]
-    else:
-        out["session_token"] = ""
-    return out

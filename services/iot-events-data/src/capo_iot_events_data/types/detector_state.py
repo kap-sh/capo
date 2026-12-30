@@ -20,20 +20,6 @@ class DetectorState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorState) -> dict:
-    out: dict = {}
-    out["stateName"] = value["state_name"]
-    import capo_iot_events_data.types.variables
-
-    out["variables"] = capo_iot_events_data.types.variables.serialize_json(
-        value["variables"]
-    )
-    import capo_iot_events_data.types.timers
-
-    out["timers"] = capo_iot_events_data.types.timers.serialize_json(value["timers"])
-    return out
-
-
 def deserialize_json(data: dict) -> DetectorState:
     out: DetectorState = {}  # type: ignore[typeddict-item]
     if data.get("stateName") is not None:

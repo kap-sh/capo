@@ -16,13 +16,6 @@ class ResponsibilityTransferNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponsibilityTransferNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResponsibilityTransferNotFoundException_:
     out: ResponsibilityTransferNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -29,20 +29,3 @@ def serialize_json(value: CreateGraphSnapshotInput) -> dict:
 
         out["tags"] = capo_neptune_graph.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateGraphSnapshotInput:
-    out: CreateGraphSnapshotInput = {}  # type: ignore[typeddict-item]
-    if data.get("graphIdentifier") is not None:
-        out["graph_identifier"] = data["graphIdentifier"]
-    else:
-        out["graph_identifier"] = ""
-    if data.get("snapshotName") is not None:
-        out["snapshot_name"] = data["snapshotName"]
-    else:
-        out["snapshot_name"] = ""
-    if data.get("tags") is not None:
-        import capo_neptune_graph.types.tag_map
-
-        out["tags"] = capo_neptune_graph.types.tag_map.deserialize_json(data["tags"])
-    return out

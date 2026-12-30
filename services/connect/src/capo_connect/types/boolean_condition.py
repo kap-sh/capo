@@ -32,18 +32,3 @@ def serialize_json(value: BooleanCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BooleanCondition:
-    out: BooleanCondition = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        out["field_name"] = data["FieldName"]
-    if data.get("ComparisonType") is not None:
-        import capo_connect.types.boolean_comparison_type
-
-        out["comparison_type"] = (
-            capo_connect.types.boolean_comparison_type.deserialize_json(
-                data["ComparisonType"]
-            )
-        )
-    return out

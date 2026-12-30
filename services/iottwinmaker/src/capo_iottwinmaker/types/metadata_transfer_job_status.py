@@ -22,21 +22,6 @@ class MetadataTransferJobStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataTransferJobStatus) -> dict:
-    out: dict = {}
-    if "state" in value:
-        out["state"] = value["state"]
-    if "error" in value:
-        import capo_iottwinmaker.types.error_details
-
-        out["error"] = capo_iottwinmaker.types.error_details.serialize_json(
-            value["error"]
-        )
-    if "queued_position" in value:
-        out["queuedPosition"] = value["queued_position"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetadataTransferJobStatus:
     out: MetadataTransferJobStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

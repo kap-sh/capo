@@ -35,30 +35,6 @@ _GetLogObjectResponseStream: TypeAlias = (
 GetLogObjectResponseStream: TypeAlias = AnyIterator[_GetLogObjectResponseStream]
 
 
-def serialize_event_aws_json_1_1(value: _GetLogObjectResponseStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"GetLogObjectResponseStream: cannot serialize unknown event {name!r}"
-            )
-        case {"fields": payload}:
-            import capo_cloudwatch_logs.types.fields_data
-
-            return capo_cloudwatch_logs.types.fields_data.serialize_event_aws_json_1_1(
-                payload
-            )
-        case {"InternalStreamingException": payload}:
-            import capo_cloudwatch_logs.errors.internal_streaming_exception
-
-            return capo_cloudwatch_logs.errors.internal_streaming_exception.serialize_event_aws_json_1_1(
-                payload
-            )
-        case _:
-            raise ValueError(
-                f"GetLogObjectResponseStream: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_aws_json_1_1(
     message: Message, *, response: zapros.Response
 ) -> _GetLogObjectResponseStream:

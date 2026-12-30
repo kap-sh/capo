@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.assurance#AssessmentFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>An attribute of an assessment that <code>ListAssessments</code> can filter on.</p>"""
 AssessmentFilterName: TypeAlias = Literal[
@@ -15,7 +15,3 @@ AssessmentFilterName: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AssessmentFilterName) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> AssessmentFilterName:
-    return cast(AssessmentFilterName, data)

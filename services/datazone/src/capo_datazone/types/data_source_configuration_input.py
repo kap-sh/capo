@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import SerializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -71,39 +71,3 @@ def serialize_json(value: DataSourceConfigurationInput) -> dict:
         }
     else:
         raise SerializationError("DataSourceConfigurationInput: no variant present")
-
-
-def deserialize_json(data: dict) -> DataSourceConfigurationInput:
-    if data.get("glueRunConfiguration") is not None:
-        import capo_datazone.types.glue_run_configuration_input
-
-        return {
-            "glueRunConfiguration": capo_datazone.types.glue_run_configuration_input.deserialize_json(
-                data["glueRunConfiguration"]
-            )
-        }
-    elif data.get("redshiftRunConfiguration") is not None:
-        import capo_datazone.types.redshift_run_configuration_input
-
-        return {
-            "redshiftRunConfiguration": capo_datazone.types.redshift_run_configuration_input.deserialize_json(
-                data["redshiftRunConfiguration"]
-            )
-        }
-    elif data.get("sageMakerRunConfiguration") is not None:
-        import capo_datazone.types.sage_maker_run_configuration_input
-
-        return {
-            "sageMakerRunConfiguration": capo_datazone.types.sage_maker_run_configuration_input.deserialize_json(
-                data["sageMakerRunConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "DataSourceConfigurationInput: no recognized variant key"
-        )

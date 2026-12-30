@@ -24,19 +24,6 @@ def serialize_json(value: BasicAuthCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BasicAuthCredentials:
-    out: BasicAuthCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    else:
-        out["username"] = ""
-    if data.get("password") is not None:
-        out["password"] = data["password"]
-    else:
-        out["password"] = ""
-    return out
-
-
 def redact_sensitive(value: BasicAuthCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

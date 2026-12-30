@@ -24,29 +24,6 @@ class IdentityDkimAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IdentityDkimAttributes, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}DkimEnabled",
-            "true" if value.get("dkim_enabled", False) else "false",
-        )
-    )
-    import capo_ses.types.verification_status
-
-    capo_ses.types.verification_status.serialize_query(
-        value["dkim_verification_status"], pairs, f"{key_prefix}DkimVerificationStatus"
-    )
-    if "dkim_tokens" in value:
-        import capo_ses.types.verification_token_list
-
-        capo_ses.types.verification_token_list.serialize_query(
-            value["dkim_tokens"], pairs, f"{key_prefix}DkimTokens"
-        )
-
-
 def deserialize_query(el: Element) -> IdentityDkimAttributes:
     out: IdentityDkimAttributes = {}  # type: ignore[typeddict-item]
     child_dkim_enabled = el.find("DkimEnabled")

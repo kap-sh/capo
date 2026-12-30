@@ -39,27 +39,6 @@ def serialize_aws_json_1_1(value: GetUserAttributeVerificationCodeRequest) -> di
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetUserAttributeVerificationCodeRequest:
-    out: GetUserAttributeVerificationCodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GetUserAttributeVerificationCodeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

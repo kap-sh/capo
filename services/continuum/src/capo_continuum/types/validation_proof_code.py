@@ -26,20 +26,6 @@ class ValidationProofCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationProofCode) -> dict:
-    out: dict = {}
-    import capo_continuum.types.validation_proof_materials
-
-    out["proofCode"] = capo_continuum.types.validation_proof_materials.serialize_json(
-        value["proof_code"]
-    )
-    if "command" in value:
-        out["command"] = value["command"]
-    if "working_directory" in value:
-        out["workingDirectory"] = value["working_directory"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationProofCode:
     out: ValidationProofCode = {}  # type: ignore[typeddict-item]
     if data.get("proofCode") is not None:

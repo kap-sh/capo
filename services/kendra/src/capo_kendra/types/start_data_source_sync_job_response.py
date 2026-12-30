@@ -14,13 +14,6 @@ class StartDataSourceSyncJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDataSourceSyncJobResponse) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartDataSourceSyncJobResponse:
     out: StartDataSourceSyncJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionId") is not None:

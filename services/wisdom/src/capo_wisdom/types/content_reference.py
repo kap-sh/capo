@@ -21,19 +21,6 @@ class ContentReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentReference) -> dict:
-    out: dict = {}
-    if "knowledge_base_arn" in value:
-        out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    if "knowledge_base_id" in value:
-        out["knowledgeBaseId"] = value["knowledge_base_id"]
-    if "content_arn" in value:
-        out["contentArn"] = value["content_arn"]
-    if "content_id" in value:
-        out["contentId"] = value["content_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContentReference:
     out: ContentReference = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseArn") is not None:

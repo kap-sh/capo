@@ -22,27 +22,6 @@ class ManagedAgent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedAgent) -> dict:
-    out: dict = {}
-    if "last_started_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["lastStartedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["last_started_at"]
-        )
-    if "name" in value:
-        import capo_ecs.types.managed_agent_name
-
-        out["name"] = capo_ecs.types.managed_agent_name.serialize_aws_json_1_1(
-            value["name"]
-        )
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "last_status" in value:
-        out["lastStatus"] = value["last_status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedAgent:
     out: ManagedAgent = {}  # type: ignore[typeddict-item]
     if data.get("lastStartedAt") is not None:

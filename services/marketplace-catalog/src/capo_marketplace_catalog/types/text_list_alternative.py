@@ -17,17 +17,6 @@ class TextListAlternative(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextListAlternative) -> dict:
-    out: dict = {}
-    import capo_marketplace_catalog.types.field_text_list
-
-    out["Value"] = capo_marketplace_catalog.types.field_text_list.serialize_json(
-        value["value"]
-    )
-    out["Rationale"] = value["rationale"]
-    return out
-
-
 def deserialize_json(data: dict) -> TextListAlternative:
     out: TextListAlternative = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

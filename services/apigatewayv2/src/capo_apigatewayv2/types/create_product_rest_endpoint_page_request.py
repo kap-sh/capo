@@ -52,34 +52,3 @@ def serialize_json(value: CreateProductRestEndpointPageRequest) -> dict:
             value["try_it_state"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateProductRestEndpointPageRequest:
-    out: CreateProductRestEndpointPageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("displayContent") is not None:
-        import capo_apigatewayv2.types.endpoint_display_content
-
-        out["display_content"] = (
-            capo_apigatewayv2.types.endpoint_display_content.deserialize_json(
-                data["displayContent"]
-            )
-        )
-    if data.get("PortalProductId") is not None:
-        out["portal_product_id"] = data["PortalProductId"]
-    else:
-        out["portal_product_id"] = ""
-    if data.get("restEndpointIdentifier") is not None:
-        import capo_apigatewayv2.types.rest_endpoint_identifier
-
-        out["rest_endpoint_identifier"] = (
-            capo_apigatewayv2.types.rest_endpoint_identifier.deserialize_json(
-                data["restEndpointIdentifier"]
-            )
-        )
-    if data.get("tryItState") is not None:
-        import capo_apigatewayv2.types.try_it_state
-
-        out["try_it_state"] = capo_apigatewayv2.types.try_it_state.deserialize_json(
-            data["tryItState"]
-        )
-    return out

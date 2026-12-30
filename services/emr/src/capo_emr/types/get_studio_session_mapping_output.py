@@ -16,19 +16,6 @@ class GetStudioSessionMappingOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetStudioSessionMappingOutput) -> dict:
-    out: dict = {}
-    if "session_mapping" in value:
-        import capo_emr.types.session_mapping_detail
-
-        out["SessionMapping"] = (
-            capo_emr.types.session_mapping_detail.serialize_aws_json_1_1(
-                value["session_mapping"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetStudioSessionMappingOutput:
     out: GetStudioSessionMappingOutput = {}  # type: ignore[typeddict-item]
     if data.get("SessionMapping") is not None:

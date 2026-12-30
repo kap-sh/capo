@@ -47,43 +47,6 @@ class CreatePartnershipResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePartnershipResponse) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["partnershipId"] = value["partnership_id"]
-    out["partnershipArn"] = value["partnership_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "email" in value:
-        out["email"] = value["email"]
-    if "phone" in value:
-        out["phone"] = value["phone"]
-    if "capabilities" in value:
-        import capo_b2bi.types.partnership_capabilities
-
-        out["capabilities"] = (
-            capo_b2bi.types.partnership_capabilities.serialize_aws_json_1_0(
-                value["capabilities"]
-            )
-        )
-    if "capability_options" in value:
-        import capo_b2bi.types.capability_options
-
-        out["capabilityOptions"] = (
-            capo_b2bi.types.capability_options.serialize_aws_json_1_0(
-                value["capability_options"]
-            )
-        )
-    if "trading_partner_id" in value:
-        out["tradingPartnerId"] = value["trading_partner_id"]
-    import capo_b2bi.types.created_date
-
-    out["createdAt"] = capo_b2bi.types.created_date.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreatePartnershipResponse:
     out: CreatePartnershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

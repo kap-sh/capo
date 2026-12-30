@@ -22,16 +22,3 @@ def serialize_json(value: PartitionValueList) -> dict:
         value["values"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PartitionValueList:
-    out: PartitionValueList = {}  # type: ignore[typeddict-item]
-    if data.get("Values") is not None:
-        import capo_lakeformation.types.value_string_list
-
-        out["values"] = capo_lakeformation.types.value_string_list.deserialize_json(
-            data["Values"]
-        )
-    else:
-        out["values"] = []
-    return out

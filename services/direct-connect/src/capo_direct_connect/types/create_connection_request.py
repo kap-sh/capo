@@ -67,43 +67,6 @@ def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectionRequest:
-    out: CreateConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("location") is not None:
-        out["location"] = data["location"]
-    else:
-        out["location"] = ""
-    if data.get("bandwidth") is not None:
-        out["bandwidth"] = data["bandwidth"]
-    else:
-        out["bandwidth"] = ""
-    if data.get("connectionName") is not None:
-        out["connection_name"] = data["connectionName"]
-    else:
-        out["connection_name"] = ""
-    if data.get("lagId") is not None:
-        out["lag_id"] = data["lagId"]
-    if data.get("tags") is not None:
-        import capo_direct_connect.types.tag_list
-
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("providerName") is not None:
-        out["provider_name"] = data["providerName"]
-    if data.get("requestMACSec") is not None:
-        out["request_mac_sec"] = data["requestMACSec"]
-    if data.get("billingMode") is not None:
-        import capo_direct_connect.types.request_billing_mode
-
-        out["billing_mode"] = (
-            capo_direct_connect.types.request_billing_mode.deserialize_aws_json_1_1(
-                data["billingMode"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateConnectionRequest) -> dict:
     out: dict = {}
@@ -126,41 +89,6 @@ def serialize_cbor(value: CreateConnectionRequest) -> dict:
         out["billingMode"] = (
             capo_direct_connect.types.request_billing_mode.serialize_cbor(
                 value["billing_mode"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateConnectionRequest:
-    out: CreateConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("location") is not None:
-        out["location"] = data["location"]
-    else:
-        out["location"] = ""
-    if data.get("bandwidth") is not None:
-        out["bandwidth"] = data["bandwidth"]
-    else:
-        out["bandwidth"] = ""
-    if data.get("connectionName") is not None:
-        out["connection_name"] = data["connectionName"]
-    else:
-        out["connection_name"] = ""
-    if data.get("lagId") is not None:
-        out["lag_id"] = data["lagId"]
-    if data.get("tags") is not None:
-        import capo_direct_connect.types.tag_list
-
-        out["tags"] = capo_direct_connect.types.tag_list.deserialize_cbor(data["tags"])
-    if data.get("providerName") is not None:
-        out["provider_name"] = data["providerName"]
-    if data.get("requestMACSec") is not None:
-        out["request_mac_sec"] = data["requestMACSec"]
-    if data.get("billingMode") is not None:
-        import capo_direct_connect.types.request_billing_mode
-
-        out["billing_mode"] = (
-            capo_direct_connect.types.request_billing_mode.deserialize_cbor(
-                data["billingMode"]
             )
         )
     return out

@@ -21,19 +21,6 @@ class LoginAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoginAttribute) -> dict:
-    out: dict = {}
-    if "user" in value:
-        out["user"] = value["user"]
-    if "application" in value:
-        out["application"] = value["application"]
-    if "failed_login_attempts" in value:
-        out["failedLoginAttempts"] = value["failed_login_attempts"]
-    if "successful_login_attempts" in value:
-        out["successfulLoginAttempts"] = value["successful_login_attempts"]
-    return out
-
-
 def deserialize_json(data: dict) -> LoginAttribute:
     out: LoginAttribute = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:

@@ -24,24 +24,6 @@ class MailFromAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MailFromAttributes) -> dict:
-    out: dict = {}
-    out["MailFromDomain"] = value["mail_from_domain"]
-    import capo_sesv2.types.mail_from_domain_status
-
-    out["MailFromDomainStatus"] = (
-        capo_sesv2.types.mail_from_domain_status.serialize_json(
-            value["mail_from_domain_status"]
-        )
-    )
-    import capo_sesv2.types.behavior_on_mx_failure
-
-    out["BehaviorOnMxFailure"] = capo_sesv2.types.behavior_on_mx_failure.serialize_json(
-        value["behavior_on_mx_failure"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MailFromAttributes:
     out: MailFromAttributes = {}  # type: ignore[typeddict-item]
     if data.get("MailFromDomain") is not None:

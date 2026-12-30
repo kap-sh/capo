@@ -27,26 +27,6 @@ class PropertySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertySummary) -> dict:
-    out: dict = {}
-    if "definition" in value:
-        import capo_iottwinmaker.types.property_definition_response
-
-        out["definition"] = (
-            capo_iottwinmaker.types.property_definition_response.serialize_json(
-                value["definition"]
-            )
-        )
-    out["propertyName"] = value["property_name"]
-    if "value" in value:
-        import capo_iottwinmaker.types.data_value
-
-        out["value"] = capo_iottwinmaker.types.data_value.serialize_json(value["value"])
-    if "are_all_property_values_returned" in value:
-        out["areAllPropertyValuesReturned"] = value["are_all_property_values_returned"]
-    return out
-
-
 def deserialize_json(data: dict) -> PropertySummary:
     out: PropertySummary = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:

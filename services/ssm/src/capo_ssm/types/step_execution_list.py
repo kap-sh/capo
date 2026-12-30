@@ -9,15 +9,6 @@ StepExecutionList: TypeAlias = list["capo_ssm.types.step_execution.StepExecution
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepExecutionList) -> list:
-    import capo_ssm.types.step_execution
-
-    out: list = []
-    for item in value:
-        out.append(capo_ssm.types.step_execution.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> StepExecutionList:
     import capo_ssm.types.step_execution
 

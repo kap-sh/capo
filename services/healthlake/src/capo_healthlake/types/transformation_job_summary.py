@@ -32,40 +32,6 @@ class TransformationJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransformationJobSummary) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    import capo_healthlake.types.transformation_job_status
-
-    out["JobStatus"] = (
-        capo_healthlake.types.transformation_job_status.serialize_aws_json_1_0(
-            value["job_status"]
-        )
-    )
-    import capo_healthlake.types.date_time
-
-    out["SubmitTime"] = capo_healthlake.types.date_time.serialize_aws_json_1_0(
-        value["submit_time"]
-    )
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "end_time" in value:
-        import capo_healthlake.types.date_time
-
-        out["EndTime"] = capo_healthlake.types.date_time.serialize_aws_json_1_0(
-            value["end_time"]
-        )
-    if "source_format" in value:
-        import capo_healthlake.types.source_format
-
-        out["SourceFormat"] = (
-            capo_healthlake.types.source_format.serialize_aws_json_1_0(
-                value["source_format"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TransformationJobSummary:
     out: TransformationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

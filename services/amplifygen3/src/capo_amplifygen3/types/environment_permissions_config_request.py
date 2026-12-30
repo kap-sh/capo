@@ -31,20 +31,3 @@ def serialize_json(value: EnvironmentPermissionsConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EnvironmentPermissionsConfigRequest:
-    out: EnvironmentPermissionsConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("PermissionMode") is not None:
-        import capo_amplifygen3.types.environment_role_permission_mode
-
-        out["permission_mode"] = (
-            capo_amplifygen3.types.environment_role_permission_mode.deserialize_json(
-                data["PermissionMode"]
-            )
-        )
-    return out

@@ -19,21 +19,6 @@ class ListEventSourceMappingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventSourceMappingsResponse) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "event_source_mappings" in value:
-        import capo_lambda.types.event_source_mappings_list
-
-        out["EventSourceMappings"] = (
-            capo_lambda.types.event_source_mappings_list.serialize_json(
-                value["event_source_mappings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListEventSourceMappingsResponse:
     out: ListEventSourceMappingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:

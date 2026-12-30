@@ -46,37 +46,6 @@ class CreateProvisioningProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisioningProfileResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "provisioning_type" in value:
-        import capo_iot_managed_integrations.types.provisioning_type
-
-        out["ProvisioningType"] = (
-            capo_iot_managed_integrations.types.provisioning_type.serialize_json(
-                value["provisioning_type"]
-            )
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "status" in value:
-        import capo_iot_managed_integrations.types.provisioning_profile_status
-
-        out["Status"] = (
-            capo_iot_managed_integrations.types.provisioning_profile_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "claim_certificate" in value:
-        out["ClaimCertificate"] = value["claim_certificate"]
-    if "claim_certificate_private_key" in value:
-        out["ClaimCertificatePrivateKey"] = value["claim_certificate_private_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProvisioningProfileResponse:
     out: CreateProvisioningProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

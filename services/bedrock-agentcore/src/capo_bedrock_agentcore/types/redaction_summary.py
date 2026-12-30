@@ -18,21 +18,6 @@ class RedactionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactionSummary) -> dict:
-    out: dict = {}
-    if "scenarios_scanned" in value:
-        out["scenariosScanned"] = value["scenarios_scanned"]
-    if "finding_counts" in value:
-        import capo_bedrock_agentcore.types.finding_count_map
-
-        out["findingCounts"] = (
-            capo_bedrock_agentcore.types.finding_count_map.serialize_json(
-                value["finding_counts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RedactionSummary:
     out: RedactionSummary = {}  # type: ignore[typeddict-item]
     if data.get("scenariosScanned") is not None:

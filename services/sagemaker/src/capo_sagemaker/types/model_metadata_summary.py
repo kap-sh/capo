@@ -22,21 +22,6 @@ class ModelMetadataSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelMetadataSummary) -> dict:
-    out: dict = {}
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "framework" in value:
-        out["Framework"] = value["framework"]
-    if "task" in value:
-        out["Task"] = value["task"]
-    if "model" in value:
-        out["Model"] = value["model"]
-    if "framework_version" in value:
-        out["FrameworkVersion"] = value["framework_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelMetadataSummary:
     out: ModelMetadataSummary = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:

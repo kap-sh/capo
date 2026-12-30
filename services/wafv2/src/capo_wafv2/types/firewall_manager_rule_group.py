@@ -30,30 +30,6 @@ class FirewallManagerRuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallManagerRuleGroup) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Priority"] = value.get("priority", 0)
-    import capo_wafv2.types.firewall_manager_statement
-
-    out["FirewallManagerStatement"] = (
-        capo_wafv2.types.firewall_manager_statement.serialize_aws_json_1_1(
-            value["firewall_manager_statement"]
-        )
-    )
-    import capo_wafv2.types.override_action
-
-    out["OverrideAction"] = capo_wafv2.types.override_action.serialize_aws_json_1_1(
-        value["override_action"]
-    )
-    import capo_wafv2.types.visibility_config
-
-    out["VisibilityConfig"] = capo_wafv2.types.visibility_config.serialize_aws_json_1_1(
-        value["visibility_config"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FirewallManagerRuleGroup:
     out: FirewallManagerRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

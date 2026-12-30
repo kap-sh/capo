@@ -9,9 +9,5 @@ GuardrailWordPolicyAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailWordPolicyAction) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GuardrailWordPolicyAction:
     return cast(GuardrailWordPolicyAction, data)

@@ -30,21 +30,6 @@ def serialize_aws_json_1_1(value: ListBuildsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListBuildsInput:
-    out: ListBuildsInput = {}  # type: ignore[typeddict-item]
-    if data.get("sortOrder") is not None:
-        import capo_codebuild.types.sort_order_type
-
-        out["sort_order"] = (
-            capo_codebuild.types.sort_order_type.deserialize_aws_json_1_1(
-                data["sortOrder"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListBuildsInput) -> dict:
     out: dict = {}
@@ -56,17 +41,4 @@ def serialize_cbor(value: ListBuildsInput) -> dict:
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListBuildsInput:
-    out: ListBuildsInput = {}  # type: ignore[typeddict-item]
-    if data.get("sortOrder") is not None:
-        import capo_codebuild.types.sort_order_type
-
-        out["sort_order"] = capo_codebuild.types.sort_order_type.deserialize_cbor(
-            data["sortOrder"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

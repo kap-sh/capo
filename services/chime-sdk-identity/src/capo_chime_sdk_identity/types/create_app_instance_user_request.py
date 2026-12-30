@@ -61,43 +61,6 @@ def serialize_json(value: CreateAppInstanceUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAppInstanceUserRequest:
-    out: CreateAppInstanceUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceArn") is not None:
-        out["app_instance_arn"] = data["AppInstanceArn"]
-    else:
-        out["app_instance_arn"] = ""
-    if data.get("AppInstanceUserId") is not None:
-        out["app_instance_user_id"] = data["AppInstanceUserId"]
-    else:
-        out["app_instance_user_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Metadata") is not None:
-        out["metadata"] = data["Metadata"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    else:
-        out["client_request_token"] = ""
-    if data.get("Tags") is not None:
-        import capo_chime_sdk_identity.types.tag_list
-
-        out["tags"] = capo_chime_sdk_identity.types.tag_list.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("ExpirationSettings") is not None:
-        import capo_chime_sdk_identity.types.expiration_settings
-
-        out["expiration_settings"] = (
-            capo_chime_sdk_identity.types.expiration_settings.deserialize_json(
-                data["ExpirationSettings"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateAppInstanceUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_instance_user_id" in value:

@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: ListPageResolutionsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     out["PageId"] = value["page_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPageResolutionsRequest:
-    out: ListPageResolutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageId") is not None:
-        out["page_id"] = data["PageId"]
-    else:
-        out["page_id"] = ""
-    return out

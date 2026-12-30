@@ -14,12 +14,6 @@ class HarnessToolResultMetadataBlockDelta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessToolResultMetadataBlockDelta) -> dict:
-    out: dict = {}
-    out["metadata"] = value["metadata"]
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessToolResultMetadataBlockDelta:
     out: HarnessToolResultMetadataBlockDelta = {}  # type: ignore[typeddict-item]
     if data.get("metadata") is not None:

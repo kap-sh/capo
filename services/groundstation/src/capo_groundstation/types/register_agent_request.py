@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_groundstation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_groundstation.types.agent_details
     import capo_groundstation.types.discovery_data
@@ -38,31 +36,4 @@ def serialize_json(value: RegisterAgentRequest) -> dict:
         import capo_groundstation.types.tags_map
 
         out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> RegisterAgentRequest:
-    out: RegisterAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("discoveryData") is not None:
-        import capo_groundstation.types.discovery_data
-
-        out["discovery_data"] = (
-            capo_groundstation.types.discovery_data.deserialize_json(
-                data["discoveryData"]
-            )
-        )
-    else:
-        raise DeserializationError("RegisterAgentRequest.discovery_data required")
-    if data.get("agentDetails") is not None:
-        import capo_groundstation.types.agent_details
-
-        out["agent_details"] = capo_groundstation.types.agent_details.deserialize_json(
-            data["agentDetails"]
-        )
-    else:
-        raise DeserializationError("RegisterAgentRequest.agent_details required")
-    if data.get("tags") is not None:
-        import capo_groundstation.types.tags_map
-
-        out["tags"] = capo_groundstation.types.tags_map.deserialize_json(data["tags"])
     return out

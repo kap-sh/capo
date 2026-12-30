@@ -14,13 +14,6 @@ class DeletePortfolioShareOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePortfolioShareOutput) -> dict:
-    out: dict = {}
-    if "portfolio_share_token" in value:
-        out["PortfolioShareToken"] = value["portfolio_share_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeletePortfolioShareOutput:
     out: DeletePortfolioShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioShareToken") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeletePortfolioShareOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeletePortfolioShareOutput) -> dict:
-    out: dict = {}
-    if "portfolio_share_token" in value:
-        out["PortfolioShareToken"] = value["portfolio_share_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeletePortfolioShareOutput:
     out: DeletePortfolioShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioShareToken") is not None:

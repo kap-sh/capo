@@ -20,25 +20,6 @@ class VpcConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfig) -> dict:
-    out: dict = {}
-    if "subnet_ids" in value:
-        import capo_guardduty.types.subnet_ids
-
-        out["subnetIds"] = capo_guardduty.types.subnet_ids.serialize_json(
-            value["subnet_ids"]
-        )
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "security_groups" in value:
-        import capo_guardduty.types.security_groups
-
-        out["securityGroups"] = capo_guardduty.types.security_groups.serialize_json(
-            value["security_groups"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:

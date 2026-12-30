@@ -21,18 +21,6 @@ class RestoreSourceBranch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreSourceBranch) -> dict:
-    out: dict = {}
-    out["BranchName"] = value["branch_name"]
-    out["BranchArn"] = value["branch_arn"]
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["RestoreToTime"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["restore_to_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RestoreSourceBranch:
     out: RestoreSourceBranch = {}  # type: ignore[typeddict-item]
     if data.get("BranchName") is not None:

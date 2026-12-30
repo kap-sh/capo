@@ -14,12 +14,6 @@ class RoutePedestrianTravelOnlySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutePedestrianTravelOnlySummary) -> dict:
-    out: dict = {}
-    out["Duration"] = value.get("duration", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> RoutePedestrianTravelOnlySummary:
     out: RoutePedestrianTravelOnlySummary = {}  # type: ignore[typeddict-item]
     if data.get("Duration") is not None:

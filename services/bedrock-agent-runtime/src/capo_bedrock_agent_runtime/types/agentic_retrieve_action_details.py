@@ -19,25 +19,6 @@ class AgenticRetrieveActionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveActionDetails) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_message_content
-
-    out["inputQuery"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_message_content.serialize_json(
-            value["input_query"]
-        )
-    )
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever_list
-
-    out["sourceRetrievers"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever_list.serialize_json(
-            value["source_retrievers"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AgenticRetrieveActionDetails:
     out: AgenticRetrieveActionDetails = {}  # type: ignore[typeddict-item]
     if data.get("inputQuery") is not None:

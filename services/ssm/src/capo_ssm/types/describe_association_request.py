@@ -36,16 +36,3 @@ def serialize_aws_json_1_1(value: DescribeAssociationRequest) -> dict:
     if "association_version" in value:
         out["AssociationVersion"] = value["association_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAssociationRequest:
-    out: DescribeAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("AssociationId") is not None:
-        out["association_id"] = data["AssociationId"]
-    if data.get("AssociationVersion") is not None:
-        out["association_version"] = data["AssociationVersion"]
-    return out

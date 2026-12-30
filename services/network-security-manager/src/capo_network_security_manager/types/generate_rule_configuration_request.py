@@ -64,56 +64,6 @@ def serialize_json(value: GenerateRuleConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GenerateRuleConfigurationRequest:
-    out: GenerateRuleConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("prompt") is not None:
-        out["prompt"] = data["prompt"]
-    else:
-        out["prompt"] = ""
-    if data.get("ruleFirewallType") is not None:
-        import capo_network_security_manager.types.rule_firewall_type
-
-        out["rule_firewall_type"] = (
-            capo_network_security_manager.types.rule_firewall_type.deserialize_json(
-                data["ruleFirewallType"]
-            )
-        )
-    else:
-        import typing
-
-        out["rule_firewall_type"] = typing.cast(
-            "capo_network_security_manager.types.rule_firewall_type.RuleFirewallType",
-            "",
-        )
-    if data.get("ruleType") is not None:
-        import capo_network_security_manager.types.rule_type
-
-        out["rule_type"] = (
-            capo_network_security_manager.types.rule_type.deserialize_json(
-                data["ruleType"]
-            )
-        )
-    else:
-        import typing
-
-        out["rule_type"] = typing.cast(
-            "capo_network_security_manager.types.rule_type.RuleType", ""
-        )
-    if data.get("wafConfigDataType") is not None:
-        import capo_network_security_manager.types.waf_config_data_type
-
-        out["waf_config_data_type"] = (
-            capo_network_security_manager.types.waf_config_data_type.deserialize_json(
-                data["wafConfigDataType"]
-            )
-        )
-    if data.get("currentConfiguration") is not None:
-        out["current_configuration"] = data["currentConfiguration"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: GenerateRuleConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prompt" in value:

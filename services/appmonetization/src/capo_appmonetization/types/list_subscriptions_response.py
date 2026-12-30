@@ -19,18 +19,6 @@ class ListSubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSubscriptionsResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.subscription_summary_list
-
-    out["items"] = capo_appmonetization.types.subscription_summary_list.serialize_json(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSubscriptionsResponse:
     out: ListSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

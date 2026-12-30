@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteModelMonitorConfigRequest) -> dict:
     if "model_monitor_config_name_or_arn" in value:
         out["ModelMonitorConfigNameOrArn"] = value["model_monitor_config_name_or_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteModelMonitorConfigRequest:
-    out: DeleteModelMonitorConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelMonitorConfigNameOrArn") is not None:
-        out["model_monitor_config_name_or_arn"] = data["ModelMonitorConfigNameOrArn"]
-    return out

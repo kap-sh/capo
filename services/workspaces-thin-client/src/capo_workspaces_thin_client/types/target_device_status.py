@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workspacesthinclient#TargetDeviceStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TargetDeviceStatus: TypeAlias = Literal[
     "DEREGISTERED",
@@ -11,7 +11,3 @@ TargetDeviceStatus: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TargetDeviceStatus) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TargetDeviceStatus:
-    return cast(TargetDeviceStatus, data)

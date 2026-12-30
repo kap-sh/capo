@@ -46,35 +46,6 @@ def serialize_json(value: BatchCreateMemoryRecordsInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchCreateMemoryRecordsInput:
-    out: BatchCreateMemoryRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("memoryId") is not None:
-        out["memory_id"] = data["memoryId"]
-    else:
-        out["memory_id"] = ""
-    if data.get("records") is not None:
-        import capo_bedrock_agentcore.types.memory_records_create_input_list
-
-        out["records"] = (
-            capo_bedrock_agentcore.types.memory_records_create_input_list.deserialize_json(
-                data["records"]
-            )
-        )
-    else:
-        out["records"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("recordExpirySpecification") is not None:
-        import capo_bedrock_agentcore.types.record_expiry_specification
-
-        out["record_expiry_specification"] = (
-            capo_bedrock_agentcore.types.record_expiry_specification.deserialize_json(
-                data["recordExpirySpecification"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: BatchCreateMemoryRecordsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "records" in value:

@@ -36,33 +36,6 @@ class FunctionCodeLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionCodeLocation) -> dict:
-    out: dict = {}
-    if "repository_type" in value:
-        out["RepositoryType"] = value["repository_type"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "image_uri" in value:
-        out["ImageUri"] = value["image_uri"]
-    if "resolved_image_uri" in value:
-        out["ResolvedImageUri"] = value["resolved_image_uri"]
-    if "resolved_s3_object" in value:
-        import capo_lambda.types.resolved_s3_object
-
-        out["ResolvedS3Object"] = capo_lambda.types.resolved_s3_object.serialize_json(
-            value["resolved_s3_object"]
-        )
-    if "source_kms_key_arn" in value:
-        out["SourceKMSKeyArn"] = value["source_kms_key_arn"]
-    if "error" in value:
-        import capo_lambda.types.function_code_location_error
-
-        out["Error"] = capo_lambda.types.function_code_location_error.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FunctionCodeLocation:
     out: FunctionCodeLocation = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryType") is not None:

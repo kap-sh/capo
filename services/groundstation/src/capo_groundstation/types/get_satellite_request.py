@@ -17,12 +17,3 @@ class GetSatelliteRequest(TypedDict, closed=True):
 def serialize_json(value: GetSatelliteRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSatelliteRequest:
-    out: GetSatelliteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("satelliteId") is not None:
-        out["satellite_id"] = data["satelliteId"]
-    else:
-        out["satellite_id"] = ""
-    return out

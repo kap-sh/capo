@@ -19,21 +19,6 @@ class ListConnectorsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectorsV2Response) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "connectors" in value:
-        import capo_securityhub.types.connector_summary_list
-
-        out["Connectors"] = (
-            capo_securityhub.types.connector_summary_list.serialize_json(
-                value["connectors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListConnectorsV2Response:
     out: ListConnectorsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

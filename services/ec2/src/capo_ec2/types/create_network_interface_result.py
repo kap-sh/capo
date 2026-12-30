@@ -19,20 +19,6 @@ class CreateNetworkInterfaceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateNetworkInterfaceResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_interface" in value:
-        import capo_ec2.types.network_interface
-
-        capo_ec2.types.network_interface.serialize_ec2_query(
-            value["network_interface"], pairs, f"{key_prefix}NetworkInterface"
-        )
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> CreateNetworkInterfaceResult:
     out: CreateNetworkInterfaceResult = {}  # type: ignore[typeddict-item]
     child_network_interface = el.find("networkInterface")

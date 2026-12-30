@@ -17,17 +17,6 @@ class ProvenanceLink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvenanceLink) -> dict:
-    out: dict = {}
-    import capo_agent_discovery.types.provenance_relation
-
-    out["relation"] = capo_agent_discovery.types.provenance_relation.serialize_json(
-        value["relation"]
-    )
-    out["sourceId"] = value["source_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProvenanceLink:
     out: ProvenanceLink = {}  # type: ignore[typeddict-item]
     if data.get("relation") is not None:

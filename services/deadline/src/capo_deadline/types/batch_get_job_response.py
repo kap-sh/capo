@@ -17,19 +17,6 @@ class BatchGetJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetJobResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.batch_get_job_items
-
-    out["jobs"] = capo_deadline.types.batch_get_job_items.serialize_json(value["jobs"])
-    import capo_deadline.types.batch_get_job_errors
-
-    out["errors"] = capo_deadline.types.batch_get_job_errors.serialize_json(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetJobResponse:
     out: BatchGetJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:

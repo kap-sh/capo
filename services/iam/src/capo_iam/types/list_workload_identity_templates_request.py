@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.marker_type
@@ -56,33 +54,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxItems", str(value["max_items"])))
     if "filter" in value:
         pairs.append((f"{key_prefix}Filter", str(value["filter"])))
-
-
-def deserialize_query(el: Element) -> ListWorkloadIdentityTemplatesRequest:
-    out: ListWorkloadIdentityTemplatesRequest = {}  # type: ignore[typeddict-item]
-    child_workload_identity_provider_arn = el.find("WorkloadIdentityProviderArn")
-    if child_workload_identity_provider_arn is not None:
-        out["workload_identity_provider_arn"] = str(
-            child_workload_identity_provider_arn.text or ""
-        )
-    else:
-        out["workload_identity_provider_arn"] = ""
-    child_resource_scope = el.find("ResourceScope")
-    if child_resource_scope is not None:
-        import capo_iam.types.workload_identity_resource_scope_type
-
-        out["resource_scope"] = (
-            capo_iam.types.workload_identity_resource_scope_type.deserialize_query(
-                child_resource_scope
-            )
-        )
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    child_filter = el.find("Filter")
-    if child_filter is not None:
-        out["filter"] = str(child_filter.text or "")
-    return out

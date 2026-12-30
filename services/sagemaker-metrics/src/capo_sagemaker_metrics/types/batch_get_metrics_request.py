@@ -27,16 +27,3 @@ def serialize_json(value: BatchGetMetricsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetMetricsRequest:
-    out: BatchGetMetricsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MetricQueries") is not None:
-        import capo_sagemaker_metrics.types.metric_query_list
-
-        out["metric_queries"] = (
-            capo_sagemaker_metrics.types.metric_query_list.deserialize_json(
-                data["MetricQueries"]
-            )
-        )
-    return out

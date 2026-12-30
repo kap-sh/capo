@@ -28,31 +28,6 @@ class CreateKxDatabaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxDatabaseResponse) -> dict:
-    out: dict = {}
-    if "database_name" in value:
-        out["databaseName"] = value["database_name"]
-    if "database_arn" in value:
-        out["databaseArn"] = value["database_arn"]
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "last_modified_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["last_modified_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateKxDatabaseResponse:
     out: CreateKxDatabaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("databaseName") is not None:

@@ -25,20 +25,6 @@ class RegistryRecordPublisherAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordPublisherAssociation) -> dict:
-    out: dict = {}
-    out["publicIdentifier"] = value["public_identifier"]
-    out["publisherArn"] = value["publisher_arn"]
-    import capo_agent_registry_control.types.association_status
-
-    out["status"] = capo_agent_registry_control.types.association_status.serialize_json(
-        value["status"]
-    )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegistryRecordPublisherAssociation:
     out: RegistryRecordPublisherAssociation = {}  # type: ignore[typeddict-item]
     if data.get("publicIdentifier") is not None:

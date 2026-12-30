@@ -24,29 +24,6 @@ class MemberDataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberDataSourceConfiguration) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "data_sources" in value:
-        import capo_guardduty.types.data_source_configurations_result
-
-        out["dataSources"] = (
-            capo_guardduty.types.data_source_configurations_result.serialize_json(
-                value["data_sources"]
-            )
-        )
-    if "features" in value:
-        import capo_guardduty.types.member_features_configurations_results
-
-        out["features"] = (
-            capo_guardduty.types.member_features_configurations_results.serialize_json(
-                value["features"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MemberDataSourceConfiguration:
     out: MemberDataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

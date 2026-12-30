@@ -17,16 +17,6 @@ class ListSpansResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSpansResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.span_list
-
-    out["spans"] = capo_qconnect.types.span_list.serialize_json(value["spans"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSpansResponse:
     out: ListSpansResponse = {}  # type: ignore[typeddict-item]
     if data.get("spans") is not None:

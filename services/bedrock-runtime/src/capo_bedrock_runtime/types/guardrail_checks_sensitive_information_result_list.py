@@ -11,19 +11,6 @@ GuardrailChecksSensitiveInformationResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksSensitiveInformationResultList) -> list:
-    import capo_bedrock_runtime.types.guardrail_checks_sensitive_information_result_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_runtime.types.guardrail_checks_sensitive_information_result_entry.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailChecksSensitiveInformationResultList:
     import capo_bedrock_runtime.types.guardrail_checks_sensitive_information_result_entry
 

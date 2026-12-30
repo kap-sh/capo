@@ -29,21 +29,6 @@ def serialize_cbor(value: StopExperimentRunInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> StopExperimentRunInput:
-    out: StopExperimentRunInput = {}  # type: ignore[typeddict-item]
-    if data.get("experimentId") is not None:
-        out["experiment_id"] = data["experimentId"]
-    else:
-        out["experiment_id"] = ""
-    if data.get("runId") is not None:
-        out["run_id"] = data["runId"]
-    else:
-        out["run_id"] = ""
-    if data.get("detail") is not None:
-        out["detail"] = data["detail"]
-    return out
-
-
 def redact_sensitive(value: StopExperimentRunInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "detail" in value:

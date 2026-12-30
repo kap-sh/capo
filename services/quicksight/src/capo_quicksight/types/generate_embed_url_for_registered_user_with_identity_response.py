@@ -20,15 +20,6 @@ class GenerateEmbedUrlForRegisteredUserWithIdentityResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: GenerateEmbedUrlForRegisteredUserWithIdentityResponse,
-) -> dict:
-    out: dict = {}
-    out["EmbedUrl"] = value["embed_url"]
-    out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> GenerateEmbedUrlForRegisteredUserWithIdentityResponse:

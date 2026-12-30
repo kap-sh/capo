@@ -32,26 +32,3 @@ def serialize_aws_json_1_1(value: AssociatePersonasToEntitiesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociatePersonasToEntitiesRequest:
-    out: AssociatePersonasToEntitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("Personas") is not None:
-        import capo_kendra.types.entity_persona_configuration_list
-
-        out["personas"] = (
-            capo_kendra.types.entity_persona_configuration_list.deserialize_aws_json_1_1(
-                data["Personas"]
-            )
-        )
-    else:
-        out["personas"] = []
-    return out

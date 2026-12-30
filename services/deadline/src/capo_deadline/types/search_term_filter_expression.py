@@ -26,22 +26,3 @@ def serialize_json(value: SearchTermFilterExpression) -> dict:
         value.get("match_type", "FUZZY_MATCH")
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchTermFilterExpression:
-    out: SearchTermFilterExpression = {}  # type: ignore[typeddict-item]
-    if data.get("searchTerm") is not None:
-        out["search_term"] = data["searchTerm"]
-    else:
-        out["search_term"] = ""
-    if data.get("matchType") is not None:
-        import capo_deadline.types.search_term_matching_type
-
-        out["match_type"] = (
-            capo_deadline.types.search_term_matching_type.deserialize_json(
-                data["matchType"]
-            )
-        )
-    else:
-        out["match_type"] = "FUZZY_MATCH"
-    return out

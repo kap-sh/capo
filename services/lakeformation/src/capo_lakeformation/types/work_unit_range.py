@@ -21,14 +21,6 @@ class WorkUnitRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkUnitRange) -> dict:
-    out: dict = {}
-    out["WorkUnitIdMax"] = value.get("work_unit_id_max", 0)
-    out["WorkUnitIdMin"] = value.get("work_unit_id_min", 0)
-    out["WorkUnitToken"] = value["work_unit_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkUnitRange:
     out: WorkUnitRange = {}  # type: ignore[typeddict-item]
     if data.get("WorkUnitIdMax") is not None:

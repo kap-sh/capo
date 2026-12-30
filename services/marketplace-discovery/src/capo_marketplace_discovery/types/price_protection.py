@@ -10,9 +10,5 @@ PriceProtection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PriceProtection) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PriceProtection:
     return cast(PriceProtection, data)

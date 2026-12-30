@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: StartImportTaskRequest) -> dict:
     out["name"] = value["name"]
     out["importUrl"] = value["import_url"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartImportTaskRequest:
-    out: StartImportTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("importUrl") is not None:
-        out["import_url"] = data["importUrl"]
-    else:
-        out["import_url"] = ""
-    return out

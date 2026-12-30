@@ -14,13 +14,6 @@ class GetLatestAssessmentIdResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLatestAssessmentIdResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetLatestAssessmentIdResponse:
     out: GetLatestAssessmentIdResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

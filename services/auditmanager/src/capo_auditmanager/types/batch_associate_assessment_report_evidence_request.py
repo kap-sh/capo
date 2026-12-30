@@ -28,24 +28,3 @@ def serialize_json(value: BatchAssociateAssessmentReportEvidenceRequest) -> dict
         value["evidence_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchAssociateAssessmentReportEvidenceRequest:
-    out: BatchAssociateAssessmentReportEvidenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentId") is not None:
-        out["assessment_id"] = data["assessmentId"]
-    else:
-        out["assessment_id"] = ""
-    if data.get("evidenceFolderId") is not None:
-        out["evidence_folder_id"] = data["evidenceFolderId"]
-    else:
-        out["evidence_folder_id"] = ""
-    if data.get("evidenceIds") is not None:
-        import capo_auditmanager.types.evidence_ids
-
-        out["evidence_ids"] = capo_auditmanager.types.evidence_ids.deserialize_json(
-            data["evidenceIds"]
-        )
-    else:
-        out["evidence_ids"] = []
-    return out

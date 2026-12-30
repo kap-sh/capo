@@ -16,16 +16,6 @@ class GetResourcesSummaryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetResourcesSummaryOutput) -> dict:
-    out: dict = {}
-    import capo_proton.types.counts_summary
-
-    out["counts"] = capo_proton.types.counts_summary.serialize_aws_json_1_0(
-        value["counts"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetResourcesSummaryOutput:
     out: GetResourcesSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("counts") is not None:

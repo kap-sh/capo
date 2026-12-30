@@ -24,25 +24,6 @@ class ListResolverQueryLogConfigAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListResolverQueryLogConfigAssociationsResponse,
-) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    out["TotalCount"] = value.get("total_count", 0)
-    out["TotalFilteredCount"] = value.get("total_filtered_count", 0)
-    if "resolver_query_log_config_associations" in value:
-        import capo_route53resolver.types.resolver_query_log_config_association_list
-
-        out["ResolverQueryLogConfigAssociations"] = (
-            capo_route53resolver.types.resolver_query_log_config_association_list.serialize_aws_json_1_1(
-                value["resolver_query_log_config_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListResolverQueryLogConfigAssociationsResponse:

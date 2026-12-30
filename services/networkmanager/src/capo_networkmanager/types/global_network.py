@@ -37,33 +37,6 @@ class GlobalNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalNetwork) -> dict:
-    out: dict = {}
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "global_network_arn" in value:
-        out["GlobalNetworkArn"] = value["global_network_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "state" in value:
-        import capo_networkmanager.types.global_network_state
-
-        out["State"] = capo_networkmanager.types.global_network_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GlobalNetwork:
     out: GlobalNetwork = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:

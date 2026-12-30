@@ -16,12 +16,6 @@ class ResetEnabledBaselineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetEnabledBaselineOutput) -> dict:
-    out: dict = {}
-    out["operationIdentifier"] = value["operation_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResetEnabledBaselineOutput:
     out: ResetEnabledBaselineOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationIdentifier") is not None:

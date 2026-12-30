@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.asset_property_alias
     import capo_iotsitewise.types.format_settings
@@ -63,43 +61,4 @@ def serialize_json(value: GetCaptureDataRequest) -> dict:
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> GetCaptureDataRequest:
-    out: GetCaptureDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("startTime") is not None:
-        import capo_iotsitewise.types.time_in_nanos
-
-        out["start_time"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
-            data["startTime"]
-        )
-    else:
-        raise DeserializationError("GetCaptureDataRequest.start_time required")
-    if data.get("endTime") is not None:
-        import capo_iotsitewise.types.time_in_nanos
-
-        out["end_time"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
-            data["endTime"]
-        )
-    else:
-        raise DeserializationError("GetCaptureDataRequest.end_time required")
-    if data.get("timeSeriesId") is not None:
-        out["time_series_id"] = data["timeSeriesId"]
-    if data.get("propertyAlias") is not None:
-        out["property_alias"] = data["propertyAlias"]
-    if data.get("formatSettings") is not None:
-        import capo_iotsitewise.types.format_settings
-
-        out["format_settings"] = (
-            capo_iotsitewise.types.format_settings.deserialize_json(
-                data["formatSettings"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

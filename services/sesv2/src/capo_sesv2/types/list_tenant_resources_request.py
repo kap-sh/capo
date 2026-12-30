@@ -39,22 +39,3 @@ def serialize_json(value: ListTenantResourcesRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListTenantResourcesRequest:
-    out: ListTenantResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TenantName") is not None:
-        out["tenant_name"] = data["TenantName"]
-    else:
-        out["tenant_name"] = ""
-    if data.get("Filter") is not None:
-        import capo_sesv2.types.list_tenant_resources_filter
-
-        out["filter"] = capo_sesv2.types.list_tenant_resources_filter.deserialize_json(
-            data["Filter"]
-        )
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

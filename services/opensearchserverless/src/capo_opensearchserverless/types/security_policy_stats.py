@@ -11,15 +11,6 @@ class SecurityPolicyStats(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SecurityPolicyStats) -> dict:
-    out: dict = {}
-    if "encryption_policy_count" in value:
-        out["EncryptionPolicyCount"] = value["encryption_policy_count"]
-    if "network_policy_count" in value:
-        out["NetworkPolicyCount"] = value["network_policy_count"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SecurityPolicyStats:
     out: SecurityPolicyStats = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionPolicyCount") is not None:

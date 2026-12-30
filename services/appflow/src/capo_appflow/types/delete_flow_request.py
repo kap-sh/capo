@@ -23,14 +23,3 @@ def serialize_json(value: DeleteFlowRequest) -> dict:
     if "force_delete" in value:
         out["forceDelete"] = value["force_delete"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteFlowRequest:
-    out: DeleteFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowName") is not None:
-        out["flow_name"] = data["flowName"]
-    else:
-        out["flow_name"] = ""
-    if data.get("forceDelete") is not None:
-        out["force_delete"] = data["forceDelete"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_opensearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_opensearch.types.engine_version
     import capo_opensearch.types.package_configuration
@@ -84,63 +82,6 @@ def serialize_json(value: CreatePackageRequest) -> dict:
         out["PackageEncryptionOptions"] = (
             capo_opensearch.types.package_encryption_options.serialize_json(
                 value["package_encryption_options"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreatePackageRequest:
-    out: CreatePackageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageName") is not None:
-        out["package_name"] = data["PackageName"]
-    else:
-        out["package_name"] = ""
-    if data.get("PackageType") is not None:
-        import capo_opensearch.types.package_type
-
-        out["package_type"] = capo_opensearch.types.package_type.deserialize_json(
-            data["PackageType"]
-        )
-    else:
-        import typing
-
-        out["package_type"] = typing.cast(
-            "capo_opensearch.types.package_type.PackageType", ""
-        )
-    if data.get("PackageDescription") is not None:
-        out["package_description"] = data["PackageDescription"]
-    if data.get("PackageSource") is not None:
-        import capo_opensearch.types.package_source
-
-        out["package_source"] = capo_opensearch.types.package_source.deserialize_json(
-            data["PackageSource"]
-        )
-    else:
-        raise DeserializationError("CreatePackageRequest.package_source required")
-    if data.get("PackageConfiguration") is not None:
-        import capo_opensearch.types.package_configuration
-
-        out["package_configuration"] = (
-            capo_opensearch.types.package_configuration.deserialize_json(
-                data["PackageConfiguration"]
-            )
-        )
-    if data.get("EngineVersion") is not None:
-        out["engine_version"] = data["EngineVersion"]
-    if data.get("PackageVendingOptions") is not None:
-        import capo_opensearch.types.package_vending_options
-
-        out["package_vending_options"] = (
-            capo_opensearch.types.package_vending_options.deserialize_json(
-                data["PackageVendingOptions"]
-            )
-        )
-    if data.get("PackageEncryptionOptions") is not None:
-        import capo_opensearch.types.package_encryption_options
-
-        out["package_encryption_options"] = (
-            capo_opensearch.types.package_encryption_options.deserialize_json(
-                data["PackageEncryptionOptions"]
             )
         )
     return out

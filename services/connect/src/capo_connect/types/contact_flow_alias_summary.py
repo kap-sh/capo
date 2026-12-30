@@ -34,29 +34,6 @@ class ContactFlowAliasSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowAliasSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "alias_id" in value:
-        out["AliasId"] = value["alias_id"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "alias_name" in value:
-        out["AliasName"] = value["alias_name"]
-    if "alias_description" in value:
-        out["AliasDescription"] = value["alias_description"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactFlowAliasSummary:
     out: ContactFlowAliasSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

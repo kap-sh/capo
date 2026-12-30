@@ -39,24 +39,3 @@ def serialize_json(value: RuleUpdate) -> dict:
             value["action"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RuleUpdate:
-    out: RuleUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("ruleIdentifier") is not None:
-        out["rule_identifier"] = data["ruleIdentifier"]
-    else:
-        out["rule_identifier"] = ""
-    if data.get("match") is not None:
-        import capo_vpc_lattice.types.rule_match
-
-        out["match"] = capo_vpc_lattice.types.rule_match.deserialize_json(data["match"])
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    if data.get("action") is not None:
-        import capo_vpc_lattice.types.rule_action
-
-        out["action"] = capo_vpc_lattice.types.rule_action.deserialize_json(
-            data["action"]
-        )
-    return out

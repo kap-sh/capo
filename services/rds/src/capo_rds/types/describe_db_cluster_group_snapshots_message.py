@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_cluster_group_identifier
     import capo_rds.types.db_cluster_group_snapshot_identifier
@@ -73,40 +71,3 @@ def serialize_query(
         capo_rds.types.filter_list.serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
-
-
-def deserialize_query(el: Element) -> DescribeDBClusterGroupSnapshotsMessage:
-    out: DescribeDBClusterGroupSnapshotsMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_group_identifier = el.find("DBClusterGroupIdentifier")
-    if child_db_cluster_group_identifier is not None:
-        out["db_cluster_group_identifier"] = str(
-            child_db_cluster_group_identifier.text or ""
-        )
-    child_db_cluster_group_snapshot_identifier = el.find(
-        "DBClusterGroupSnapshotIdentifier"
-    )
-    if child_db_cluster_group_snapshot_identifier is not None:
-        out["db_cluster_group_snapshot_identifier"] = str(
-            child_db_cluster_group_snapshot_identifier.text or ""
-        )
-    child_snapshot_type = el.find("SnapshotType")
-    if child_snapshot_type is not None:
-        import capo_rds.types.db_cluster_group_snapshot_type
-
-        out["snapshot_type"] = (
-            capo_rds.types.db_cluster_group_snapshot_type.deserialize_query(
-                child_snapshot_type
-            )
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    return out

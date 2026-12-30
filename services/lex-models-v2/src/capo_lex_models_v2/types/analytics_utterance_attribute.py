@@ -24,23 +24,3 @@ def serialize_json(value: AnalyticsUtteranceAttribute) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> AnalyticsUtteranceAttribute:
-    out: AnalyticsUtteranceAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_lex_models_v2.types.analytics_utterance_attribute_name
-
-        out["name"] = (
-            capo_lex_models_v2.types.analytics_utterance_attribute_name.deserialize_json(
-                data["name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_lex_models_v2.types.analytics_utterance_attribute_name.AnalyticsUtteranceAttributeName",
-            "",
-        )
-    return out

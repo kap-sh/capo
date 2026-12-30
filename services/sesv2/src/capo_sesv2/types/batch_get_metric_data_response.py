@@ -19,23 +19,6 @@ class BatchGetMetricDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetMetricDataResponse) -> dict:
-    out: dict = {}
-    if "results" in value:
-        import capo_sesv2.types.metric_data_result_list
-
-        out["Results"] = capo_sesv2.types.metric_data_result_list.serialize_json(
-            value["results"]
-        )
-    if "errors" in value:
-        import capo_sesv2.types.metric_data_error_list
-
-        out["Errors"] = capo_sesv2.types.metric_data_error_list.serialize_json(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetMetricDataResponse:
     out: BatchGetMetricDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

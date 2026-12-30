@@ -43,55 +43,6 @@ class DescribeImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeImportResponse) -> dict:
-    out: dict = {}
-    if "import_id" in value:
-        out["importId"] = value["import_id"]
-    if "resource_specification" in value:
-        import capo_lex_models_v2.types.import_resource_specification
-
-        out["resourceSpecification"] = (
-            capo_lex_models_v2.types.import_resource_specification.serialize_json(
-                value["resource_specification"]
-            )
-        )
-    if "imported_resource_id" in value:
-        out["importedResourceId"] = value["imported_resource_id"]
-    if "imported_resource_name" in value:
-        out["importedResourceName"] = value["imported_resource_name"]
-    if "merge_strategy" in value:
-        import capo_lex_models_v2.types.merge_strategy
-
-        out["mergeStrategy"] = capo_lex_models_v2.types.merge_strategy.serialize_json(
-            value["merge_strategy"]
-        )
-    if "import_status" in value:
-        import capo_lex_models_v2.types.import_status
-
-        out["importStatus"] = capo_lex_models_v2.types.import_status.serialize_json(
-            value["import_status"]
-        )
-    if "failure_reasons" in value:
-        import capo_lex_models_v2.types.failure_reasons
-
-        out["failureReasons"] = capo_lex_models_v2.types.failure_reasons.serialize_json(
-            value["failure_reasons"]
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeImportResponse:
     out: DescribeImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:

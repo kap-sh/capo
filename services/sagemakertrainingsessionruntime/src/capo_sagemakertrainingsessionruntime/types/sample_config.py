@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sagemakertrainingsessionruntime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sagemakertrainingsessionruntime.types.model_input
     import capo_sagemakertrainingsessionruntime.types.sampling_params
@@ -50,45 +48,6 @@ def serialize_json(value: SampleConfig) -> dict:
     out["topkPromptLogprobs"] = value.get("topk_prompt_logprobs", 0)
     if "model_package_arn" in value:
         out["modelPackageArn"] = value["model_package_arn"]
-    return out
-
-
-def deserialize_json(data: dict) -> SampleConfig:
-    out: SampleConfig = {}  # type: ignore[typeddict-item]
-    if data.get("prompt") is not None:
-        import capo_sagemakertrainingsessionruntime.types.model_input
-
-        out["prompt"] = (
-            capo_sagemakertrainingsessionruntime.types.model_input.deserialize_json(
-                data["prompt"]
-            )
-        )
-    else:
-        raise DeserializationError("SampleConfig.prompt required")
-    if data.get("numSamples") is not None:
-        out["num_samples"] = data["numSamples"]
-    else:
-        out["num_samples"] = 0
-    if data.get("samplingParams") is not None:
-        import capo_sagemakertrainingsessionruntime.types.sampling_params
-
-        out["sampling_params"] = (
-            capo_sagemakertrainingsessionruntime.types.sampling_params.deserialize_json(
-                data["samplingParams"]
-            )
-        )
-    else:
-        raise DeserializationError("SampleConfig.sampling_params required")
-    if data.get("includePromptLogprobs") is not None:
-        out["include_prompt_logprobs"] = data["includePromptLogprobs"]
-    else:
-        out["include_prompt_logprobs"] = False
-    if data.get("topkPromptLogprobs") is not None:
-        out["topk_prompt_logprobs"] = data["topkPromptLogprobs"]
-    else:
-        out["topk_prompt_logprobs"] = 0
-    if data.get("modelPackageArn") is not None:
-        out["model_package_arn"] = data["modelPackageArn"]
     return out
 
 

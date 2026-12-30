@@ -19,21 +19,6 @@ class ListResolverConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResolverConfigsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "resolver_configs" in value:
-        import capo_route53resolver.types.resolver_config_list
-
-        out["ResolverConfigs"] = (
-            capo_route53resolver.types.resolver_config_list.serialize_aws_json_1_1(
-                value["resolver_configs"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResolverConfigsResponse:
     out: ListResolverConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

@@ -36,33 +36,3 @@ def serialize_json(value: BatchDeleteByResourceArns) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeleteByResourceArns:
-    out: BatchDeleteByResourceArns = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArns") is not None:
-        import capo_application_signals.types.batch_delete_resource_arn_list
-
-        out["resource_arns"] = (
-            capo_application_signals.types.batch_delete_resource_arn_list.deserialize_json(
-                data["ResourceArns"]
-            )
-        )
-    else:
-        out["resource_arns"] = []
-    if data.get("InstrumentationType") is not None:
-        import capo_application_signals.types.instrumentation_type
-
-        out["instrumentation_type"] = (
-            capo_application_signals.types.instrumentation_type.deserialize_json(
-                data["InstrumentationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["instrumentation_type"] = typing.cast(
-            "capo_application_signals.types.instrumentation_type.InstrumentationType",
-            "",
-        )
-    return out

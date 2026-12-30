@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_transcribe.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_transcribe.types.data_access_role_arn
     import capo_transcribe.types.kms_encryption_context_map
@@ -102,73 +100,6 @@ def serialize_aws_json_1_1(value: StartMedicalScribeJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartMedicalScribeJobRequest:
-    out: StartMedicalScribeJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MedicalScribeJobName") is not None:
-        out["medical_scribe_job_name"] = data["MedicalScribeJobName"]
-    else:
-        out["medical_scribe_job_name"] = ""
-    if data.get("Media") is not None:
-        import capo_transcribe.types.media
-
-        out["media"] = capo_transcribe.types.media.deserialize_aws_json_1_1(
-            data["Media"]
-        )
-    else:
-        raise DeserializationError("StartMedicalScribeJobRequest.media required")
-    if data.get("OutputBucketName") is not None:
-        out["output_bucket_name"] = data["OutputBucketName"]
-    else:
-        out["output_bucket_name"] = ""
-    if data.get("OutputEncryptionKMSKeyId") is not None:
-        out["output_encryption_kms_key_id"] = data["OutputEncryptionKMSKeyId"]
-    if data.get("KMSEncryptionContext") is not None:
-        import capo_transcribe.types.kms_encryption_context_map
-
-        out["kms_encryption_context"] = (
-            capo_transcribe.types.kms_encryption_context_map.deserialize_aws_json_1_1(
-                data["KMSEncryptionContext"]
-            )
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("Settings") is not None:
-        import capo_transcribe.types.medical_scribe_settings
-
-        out["settings"] = (
-            capo_transcribe.types.medical_scribe_settings.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    else:
-        raise DeserializationError("StartMedicalScribeJobRequest.settings required")
-    if data.get("ChannelDefinitions") is not None:
-        import capo_transcribe.types.medical_scribe_channel_definitions
-
-        out["channel_definitions"] = (
-            capo_transcribe.types.medical_scribe_channel_definitions.deserialize_aws_json_1_1(
-                data["ChannelDefinitions"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_transcribe.types.tag_list
-
-        out["tags"] = capo_transcribe.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("MedicalScribeContext") is not None:
-        import capo_transcribe.types.medical_scribe_context
-
-        out["medical_scribe_context"] = (
-            capo_transcribe.types.medical_scribe_context.deserialize_aws_json_1_1(
-                data["MedicalScribeContext"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StartMedicalScribeJobRequest) -> dict:
     out: dict = {}
@@ -211,69 +142,6 @@ def serialize_cbor(value: StartMedicalScribeJobRequest) -> dict:
         out["MedicalScribeContext"] = (
             capo_transcribe.types.medical_scribe_context.serialize_cbor(
                 value["medical_scribe_context"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> StartMedicalScribeJobRequest:
-    out: StartMedicalScribeJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MedicalScribeJobName") is not None:
-        out["medical_scribe_job_name"] = data["MedicalScribeJobName"]
-    else:
-        out["medical_scribe_job_name"] = ""
-    if data.get("Media") is not None:
-        import capo_transcribe.types.media
-
-        out["media"] = capo_transcribe.types.media.deserialize_cbor(data["Media"])
-    else:
-        raise DeserializationError("StartMedicalScribeJobRequest.media required")
-    if data.get("OutputBucketName") is not None:
-        out["output_bucket_name"] = data["OutputBucketName"]
-    else:
-        out["output_bucket_name"] = ""
-    if data.get("OutputEncryptionKMSKeyId") is not None:
-        out["output_encryption_kms_key_id"] = data["OutputEncryptionKMSKeyId"]
-    if data.get("KMSEncryptionContext") is not None:
-        import capo_transcribe.types.kms_encryption_context_map
-
-        out["kms_encryption_context"] = (
-            capo_transcribe.types.kms_encryption_context_map.deserialize_cbor(
-                data["KMSEncryptionContext"]
-            )
-        )
-    if data.get("DataAccessRoleArn") is not None:
-        out["data_access_role_arn"] = data["DataAccessRoleArn"]
-    else:
-        out["data_access_role_arn"] = ""
-    if data.get("Settings") is not None:
-        import capo_transcribe.types.medical_scribe_settings
-
-        out["settings"] = (
-            capo_transcribe.types.medical_scribe_settings.deserialize_cbor(
-                data["Settings"]
-            )
-        )
-    else:
-        raise DeserializationError("StartMedicalScribeJobRequest.settings required")
-    if data.get("ChannelDefinitions") is not None:
-        import capo_transcribe.types.medical_scribe_channel_definitions
-
-        out["channel_definitions"] = (
-            capo_transcribe.types.medical_scribe_channel_definitions.deserialize_cbor(
-                data["ChannelDefinitions"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_transcribe.types.tag_list
-
-        out["tags"] = capo_transcribe.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("MedicalScribeContext") is not None:
-        import capo_transcribe.types.medical_scribe_context
-
-        out["medical_scribe_context"] = (
-            capo_transcribe.types.medical_scribe_context.deserialize_cbor(
-                data["MedicalScribeContext"]
             )
         )
     return out

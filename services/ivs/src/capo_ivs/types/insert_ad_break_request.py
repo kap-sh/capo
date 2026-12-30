@@ -36,24 +36,3 @@ def serialize_json(value: InsertAdBreakRequest) -> dict:
             value["target_start_at"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> InsertAdBreakRequest:
-    out: InsertAdBreakRequest = {}  # type: ignore[typeddict-item]
-    if data.get("channelArn") is not None:
-        out["channel_arn"] = data["channelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("durationSeconds") is not None:
-        out["duration_seconds"] = data["durationSeconds"]
-    else:
-        out["duration_seconds"] = 0
-    if data.get("adBreakId") is not None:
-        out["ad_break_id"] = data["adBreakId"]
-    if data.get("targetStartAt") is not None:
-        import capo_ivs.types.time
-
-        out["target_start_at"] = capo_ivs.types.time.deserialize_json(
-            data["targetStartAt"]
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.domain
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}Domain", str(value["domain"])))
-
-
-def deserialize_query(el: Element) -> VerifyDomainIdentityRequest:
-    out: VerifyDomainIdentityRequest = {}  # type: ignore[typeddict-item]
-    child_domain = el.find("Domain")
-    if child_domain is not None:
-        out["domain"] = str(child_domain.text or "")
-    else:
-        out["domain"] = ""
-    return out

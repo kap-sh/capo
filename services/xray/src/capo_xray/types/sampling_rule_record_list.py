@@ -11,15 +11,6 @@ SamplingRuleRecordList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingRuleRecordList) -> list:
-    import capo_xray.types.sampling_rule_record
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.sampling_rule_record.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SamplingRuleRecordList:
     import capo_xray.types.sampling_rule_record
 

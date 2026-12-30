@@ -32,24 +32,3 @@ def serialize_json(value: DeleteBackendStorageRequest) -> dict:
             value["service_name"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBackendStorageRequest:
-    out: DeleteBackendStorageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppId") is not None:
-        out["app_id"] = data["AppId"]
-    else:
-        out["app_id"] = ""
-    if data.get("BackendEnvironmentName") is not None:
-        out["backend_environment_name"] = data["BackendEnvironmentName"]
-    else:
-        out["backend_environment_name"] = ""
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    if data.get("serviceName") is not None:
-        import capo_amplifybackend.types.service_name
-
-        out["service_name"] = capo_amplifybackend.types.service_name.deserialize_json(
-            data["serviceName"]
-        )
-    return out

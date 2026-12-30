@@ -31,16 +31,3 @@ def serialize_aws_json_1_0(value: ListDbNodesInput) -> dict:
     if "exadb_vm_cluster_id" in value:
         out["exadbVmClusterId"] = value["exadb_vm_cluster_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListDbNodesInput:
-    out: ListDbNodesInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("cloudVmClusterId") is not None:
-        out["cloud_vm_cluster_id"] = data["cloudVmClusterId"]
-    if data.get("exadbVmClusterId") is not None:
-        out["exadb_vm_cluster_id"] = data["exadbVmClusterId"]
-    return out

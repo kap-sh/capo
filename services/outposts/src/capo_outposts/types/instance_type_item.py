@@ -16,15 +16,6 @@ class InstanceTypeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceTypeItem) -> dict:
-    out: dict = {}
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "vcp_us" in value:
-        out["VCPUs"] = value["vcp_us"]
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceTypeItem:
     out: InstanceTypeItem = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:

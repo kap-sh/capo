@@ -30,19 +30,6 @@ def serialize_aws_json_1_0(value: ListAddressListImportJobsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListAddressListImportJobsRequest:
-    out: ListAddressListImportJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AddressListId") is not None:
-        out["address_list_id"] = data["AddressListId"]
-    else:
-        out["address_list_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListAddressListImportJobsRequest) -> dict:
     out: dict = {}
@@ -51,17 +38,4 @@ def serialize_cbor(value: ListAddressListImportJobsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListAddressListImportJobsRequest:
-    out: ListAddressListImportJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AddressListId") is not None:
-        out["address_list_id"] = data["AddressListId"]
-    else:
-        out["address_list_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
     return out

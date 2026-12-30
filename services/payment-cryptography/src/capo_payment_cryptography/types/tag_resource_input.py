@@ -26,20 +26,3 @@ def serialize_aws_json_1_0(value: TagResourceInput) -> dict:
         value["tags"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TagResourceInput:
-    out: TagResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_payment_cryptography.types.tags
-
-        out["tags"] = capo_payment_cryptography.types.tags.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = []
-    return out

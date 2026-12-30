@@ -11,9 +11,5 @@ SegmentSubscriptionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentSubscriptionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SegmentSubscriptionStatus:
     return cast(SegmentSubscriptionStatus, data)

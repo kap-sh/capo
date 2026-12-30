@@ -50,29 +50,6 @@ def serialize_json(value: CreateCollectorInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateCollectorInput:
-    out: CreateCollectorInput = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_continuum.types.collector_type
-
-        out["type"] = capo_continuum.types.collector_type.deserialize_json(data["type"])
-    if data.get("k8ClusterRole") is not None:
-        import capo_continuum.types.kubernetes_cluster_role_configuration
-
-        out["kubernetes_cluster_role"] = (
-            capo_continuum.types.kubernetes_cluster_role_configuration.deserialize_json(
-                data["k8ClusterRole"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_continuum.types.tag_map
-
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateCollectorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kubernetes_cluster_role" in value:

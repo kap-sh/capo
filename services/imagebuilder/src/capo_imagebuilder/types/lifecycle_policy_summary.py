@@ -51,55 +51,6 @@ class LifecyclePolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicySummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        import capo_imagebuilder.types.lifecycle_policy_status
-
-        out["status"] = capo_imagebuilder.types.lifecycle_policy_status.serialize_json(
-            value["status"]
-        )
-    if "execution_role" in value:
-        out["executionRole"] = value["execution_role"]
-    if "resource_type" in value:
-        import capo_imagebuilder.types.lifecycle_policy_resource_type
-
-        out["resourceType"] = (
-            capo_imagebuilder.types.lifecycle_policy_resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "date_created" in value:
-        import capo_imagebuilder.types.date_time_timestamp
-
-        out["dateCreated"] = capo_imagebuilder.types.date_time_timestamp.serialize_json(
-            value["date_created"]
-        )
-    if "date_updated" in value:
-        import capo_imagebuilder.types.date_time_timestamp
-
-        out["dateUpdated"] = capo_imagebuilder.types.date_time_timestamp.serialize_json(
-            value["date_updated"]
-        )
-    if "date_last_run" in value:
-        import capo_imagebuilder.types.date_time_timestamp
-
-        out["dateLastRun"] = capo_imagebuilder.types.date_time_timestamp.serialize_json(
-            value["date_last_run"]
-        )
-    if "tags" in value:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> LifecyclePolicySummary:
     out: LifecyclePolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

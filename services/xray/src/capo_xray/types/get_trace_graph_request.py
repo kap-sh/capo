@@ -25,18 +25,3 @@ def serialize_json(value: GetTraceGraphRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetTraceGraphRequest:
-    out: GetTraceGraphRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TraceIds") is not None:
-        import capo_xray.types.trace_id_list
-
-        out["trace_ids"] = capo_xray.types.trace_id_list.deserialize_json(
-            data["TraceIds"]
-        )
-    else:
-        out["trace_ids"] = []
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

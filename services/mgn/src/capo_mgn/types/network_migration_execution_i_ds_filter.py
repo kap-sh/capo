@@ -13,7 +13,3 @@ NetworkMigrationExecutionIDsFilter: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: NetworkMigrationExecutionIDsFilter) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> NetworkMigrationExecutionIDsFilter:
-    return [item for item in data if item is not None]

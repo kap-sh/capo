@@ -11,19 +11,6 @@ RecommendationFeedbackSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationFeedbackSummaries) -> list:
-    import capo_codeguru_reviewer.types.recommendation_feedback_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codeguru_reviewer.types.recommendation_feedback_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RecommendationFeedbackSummaries:
     import capo_codeguru_reviewer.types.recommendation_feedback_summary
 

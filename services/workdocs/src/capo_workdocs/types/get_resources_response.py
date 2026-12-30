@@ -22,25 +22,6 @@ class GetResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcesResponse) -> dict:
-    out: dict = {}
-    if "folders" in value:
-        import capo_workdocs.types.folder_metadata_list
-
-        out["Folders"] = capo_workdocs.types.folder_metadata_list.serialize_json(
-            value["folders"]
-        )
-    if "documents" in value:
-        import capo_workdocs.types.document_metadata_list
-
-        out["Documents"] = capo_workdocs.types.document_metadata_list.serialize_json(
-            value["documents"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourcesResponse:
     out: GetResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Folders") is not None:

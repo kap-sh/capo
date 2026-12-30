@@ -11,7 +11,3 @@ ActiveRegionList: TypeAlias = list["capo_connect.types.region_name.RegionName"]
 # --- restJson1 ser/de ---
 def serialize_json(value: ActiveRegionList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ActiveRegionList:
-    return [item for item in data if item is not None]

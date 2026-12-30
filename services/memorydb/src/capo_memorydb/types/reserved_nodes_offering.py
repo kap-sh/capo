@@ -29,35 +29,6 @@ class ReservedNodesOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservedNodesOffering) -> dict:
-    out: dict = {}
-    if "reserved_nodes_offering_id" in value:
-        out["ReservedNodesOfferingId"] = value["reserved_nodes_offering_id"]
-    if "node_type" in value:
-        out["NodeType"] = value["node_type"]
-    out["Duration"] = value.get("duration", 0)
-    out["FixedPrice"] = (
-        "NaN"
-        if value.get("fixed_price", 0) != value.get("fixed_price", 0)
-        else "Infinity"
-        if value.get("fixed_price", 0) == float("inf")
-        else "-Infinity"
-        if value.get("fixed_price", 0) == float("-inf")
-        else value.get("fixed_price", 0)
-    )
-    if "offering_type" in value:
-        out["OfferingType"] = value["offering_type"]
-    if "recurring_charges" in value:
-        import capo_memorydb.types.recurring_charge_list
-
-        out["RecurringCharges"] = (
-            capo_memorydb.types.recurring_charge_list.serialize_aws_json_1_1(
-                value["recurring_charges"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservedNodesOffering:
     out: ReservedNodesOffering = {}  # type: ignore[typeddict-item]
     if data.get("ReservedNodesOfferingId") is not None:
@@ -86,27 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedNodesOffering:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReservedNodesOffering) -> dict:
-    out: dict = {}
-    if "reserved_nodes_offering_id" in value:
-        out["ReservedNodesOfferingId"] = value["reserved_nodes_offering_id"]
-    if "node_type" in value:
-        out["NodeType"] = value["node_type"]
-    out["Duration"] = value.get("duration", 0)
-    out["FixedPrice"] = value.get("fixed_price", 0)
-    if "offering_type" in value:
-        out["OfferingType"] = value["offering_type"]
-    if "recurring_charges" in value:
-        import capo_memorydb.types.recurring_charge_list
-
-        out["RecurringCharges"] = (
-            capo_memorydb.types.recurring_charge_list.serialize_cbor(
-                value["recurring_charges"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ReservedNodesOffering:
     out: ReservedNodesOffering = {}  # type: ignore[typeddict-item]
     if data.get("ReservedNodesOfferingId") is not None:

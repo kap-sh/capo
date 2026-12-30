@@ -11,15 +11,6 @@ OutgoingCertificates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutgoingCertificates) -> list:
-    import capo_iot.types.outgoing_certificate
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.outgoing_certificate.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> OutgoingCertificates:
     import capo_iot.types.outgoing_certificate
 

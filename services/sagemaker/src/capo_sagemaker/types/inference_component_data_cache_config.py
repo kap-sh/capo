@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: InferenceComponentDataCacheConfig) -> dict:
     if "enable_caching" in value:
         out["EnableCaching"] = value["enable_caching"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentDataCacheConfig:
-    out: InferenceComponentDataCacheConfig = {}  # type: ignore[typeddict-item]
-    if data.get("EnableCaching") is not None:
-        out["enable_caching"] = data["EnableCaching"]
-    return out

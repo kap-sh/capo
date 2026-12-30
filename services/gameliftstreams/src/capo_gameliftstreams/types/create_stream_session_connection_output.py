@@ -16,13 +16,6 @@ class CreateStreamSessionConnectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamSessionConnectionOutput) -> dict:
-    out: dict = {}
-    if "signal_response" in value:
-        out["SignalResponse"] = value["signal_response"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateStreamSessionConnectionOutput:
     out: CreateStreamSessionConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("SignalResponse") is not None:

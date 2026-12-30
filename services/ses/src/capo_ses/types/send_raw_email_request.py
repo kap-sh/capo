@@ -4,9 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-from capo_ses.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ses.types.address
     import capo_ses.types.address_list
@@ -73,44 +70,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}ConfigurationSetName", str(value["configuration_set_name"]))
         )
-
-
-def deserialize_query(el: Element) -> SendRawEmailRequest:
-    out: SendRawEmailRequest = {}  # type: ignore[typeddict-item]
-    child_source = el.find("Source")
-    if child_source is not None:
-        out["source"] = str(child_source.text or "")
-    child_destinations = el.find("Destinations")
-    if child_destinations is not None:
-        import capo_ses.types.address_list
-
-        out["destinations"] = capo_ses.types.address_list.deserialize_query(
-            child_destinations
-        )
-    child_raw_message = el.find("RawMessage")
-    if child_raw_message is not None:
-        import capo_ses.types.raw_message
-
-        out["raw_message"] = capo_ses.types.raw_message.deserialize_query(
-            child_raw_message
-        )
-    else:
-        raise DeserializationError("SendRawEmailRequest.raw_message required")
-    child_from_arn = el.find("FromArn")
-    if child_from_arn is not None:
-        out["from_arn"] = str(child_from_arn.text or "")
-    child_source_arn = el.find("SourceArn")
-    if child_source_arn is not None:
-        out["source_arn"] = str(child_source_arn.text or "")
-    child_return_path_arn = el.find("ReturnPathArn")
-    if child_return_path_arn is not None:
-        out["return_path_arn"] = str(child_return_path_arn.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_ses.types.message_tag_list
-
-        out["tags"] = capo_ses.types.message_tag_list.deserialize_query(child_tags)
-    child_configuration_set_name = el.find("ConfigurationSetName")
-    if child_configuration_set_name is not None:
-        out["configuration_set_name"] = str(child_configuration_set_name.text or "")
-    return out

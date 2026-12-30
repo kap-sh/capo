@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cloudwatchomni.errors import DeserializationError, SerializationError
+from capo_cloudwatchomni.errors import DeserializationError
 from capo_cloudwatchomni.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ EvidenceDetails: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvidenceDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"EvidenceDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "log" in value:
-        import capo_cloudwatchomni.types.log_evidence_details
-
-        return {
-            "log": capo_cloudwatchomni.types.log_evidence_details.serialize_cbor(
-                value["log"]
-            )
-        }
-    elif "metric" in value:
-        import capo_cloudwatchomni.types.metric_evidence_details
-
-        return {
-            "metric": capo_cloudwatchomni.types.metric_evidence_details.serialize_cbor(
-                value["metric"]
-            )
-        }
-    elif "trace" in value:
-        import capo_cloudwatchomni.types.trace_evidence_details
-
-        return {
-            "trace": capo_cloudwatchomni.types.trace_evidence_details.serialize_cbor(
-                value["trace"]
-            )
-        }
-    else:
-        raise SerializationError("EvidenceDetails: no variant present")
-
-
 def deserialize_cbor(data: dict) -> EvidenceDetails:
     if data.get("log") is not None:
         import capo_cloudwatchomni.types.log_evidence_details

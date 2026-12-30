@@ -14,12 +14,6 @@ class DeleteVariantStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVariantStoreResponse) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteVariantStoreResponse:
     out: DeleteVariantStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

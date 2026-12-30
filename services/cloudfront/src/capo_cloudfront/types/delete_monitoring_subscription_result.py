@@ -2,7 +2,7 @@
 
 from typing_extensions import TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 
 class DeleteMonitoringSubscriptionResult(TypedDict, closed=True):
@@ -10,12 +10,6 @@ class DeleteMonitoringSubscriptionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: DeleteMonitoringSubscriptionResult, parent: Element, tag: str
-) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> DeleteMonitoringSubscriptionResult:
     out: DeleteMonitoringSubscriptionResult = {}  # type: ignore[typeddict-item]
     return out

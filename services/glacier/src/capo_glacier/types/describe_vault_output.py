@@ -25,21 +25,6 @@ class DescribeVaultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeVaultOutput) -> dict:
-    out: dict = {}
-    if "vault_arn" in value:
-        out["VaultARN"] = value["vault_arn"]
-    if "vault_name" in value:
-        out["VaultName"] = value["vault_name"]
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "last_inventory_date" in value:
-        out["LastInventoryDate"] = value["last_inventory_date"]
-    out["NumberOfArchives"] = value.get("number_of_archives", 0)
-    out["SizeInBytes"] = value.get("size_in_bytes", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeVaultOutput:
     out: DescribeVaultOutput = {}  # type: ignore[typeddict-item]
     if data.get("VaultARN") is not None:

@@ -17,13 +17,6 @@ class DeleteVehicleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteVehicleResponse) -> dict:
-    out: dict = {}
-    out["vehicleName"] = value["vehicle_name"]
-    out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteVehicleResponse:
     out: DeleteVehicleResponse = {}  # type: ignore[typeddict-item]
     if data.get("vehicleName") is not None:

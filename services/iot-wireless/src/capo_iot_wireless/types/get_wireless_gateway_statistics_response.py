@@ -26,23 +26,6 @@ class GetWirelessGatewayStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWirelessGatewayStatisticsResponse) -> dict:
-    out: dict = {}
-    if "wireless_gateway_id" in value:
-        out["WirelessGatewayId"] = value["wireless_gateway_id"]
-    if "last_uplink_received_at" in value:
-        out["LastUplinkReceivedAt"] = value["last_uplink_received_at"]
-    if "connection_status" in value:
-        import capo_iot_wireless.types.connection_status
-
-        out["ConnectionStatus"] = (
-            capo_iot_wireless.types.connection_status.serialize_json(
-                value["connection_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWirelessGatewayStatisticsResponse:
     out: GetWirelessGatewayStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("WirelessGatewayId") is not None:

@@ -41,27 +41,6 @@ def serialize_aws_json_1_1(value: CreatePlayerSessionsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreatePlayerSessionsInput:
-    out: CreatePlayerSessionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("PlayerIds") is not None:
-        import capo_gamelift.types.player_id_list
-
-        out["player_ids"] = capo_gamelift.types.player_id_list.deserialize_aws_json_1_1(
-            data["PlayerIds"]
-        )
-    if data.get("PlayerDataMap") is not None:
-        import capo_gamelift.types.player_data_map
-
-        out["player_data_map"] = (
-            capo_gamelift.types.player_data_map.deserialize_aws_json_1_1(
-                data["PlayerDataMap"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreatePlayerSessionsInput) -> dict:
     out: dict = {}
@@ -78,25 +57,6 @@ def serialize_cbor(value: CreatePlayerSessionsInput) -> dict:
 
         out["PlayerDataMap"] = capo_gamelift.types.player_data_map.serialize_cbor(
             value["player_data_map"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreatePlayerSessionsInput:
-    out: CreatePlayerSessionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameSessionId") is not None:
-        out["game_session_id"] = data["GameSessionId"]
-    if data.get("PlayerIds") is not None:
-        import capo_gamelift.types.player_id_list
-
-        out["player_ids"] = capo_gamelift.types.player_id_list.deserialize_cbor(
-            data["PlayerIds"]
-        )
-    if data.get("PlayerDataMap") is not None:
-        import capo_gamelift.types.player_data_map
-
-        out["player_data_map"] = capo_gamelift.types.player_data_map.deserialize_cbor(
-            data["PlayerDataMap"]
         )
     return out
 

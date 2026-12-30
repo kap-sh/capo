@@ -16,15 +16,6 @@ class PipelineIdName(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineIdName) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PipelineIdName:
     out: PipelineIdName = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

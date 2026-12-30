@@ -51,59 +51,6 @@ class Dataset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dataset) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "create_date" in value:
-        import capo_databrew.types.date
-
-        out["CreateDate"] = capo_databrew.types.date.serialize_json(
-            value["create_date"]
-        )
-    out["Name"] = value["name"]
-    if "format" in value:
-        import capo_databrew.types.input_format
-
-        out["Format"] = capo_databrew.types.input_format.serialize_json(value["format"])
-    if "format_options" in value:
-        import capo_databrew.types.format_options
-
-        out["FormatOptions"] = capo_databrew.types.format_options.serialize_json(
-            value["format_options"]
-        )
-    import capo_databrew.types.input
-
-    out["Input"] = capo_databrew.types.input.serialize_json(value["input"])
-    if "last_modified_date" in value:
-        import capo_databrew.types.date
-
-        out["LastModifiedDate"] = capo_databrew.types.date.serialize_json(
-            value["last_modified_date"]
-        )
-    if "last_modified_by" in value:
-        out["LastModifiedBy"] = value["last_modified_by"]
-    if "source" in value:
-        import capo_databrew.types.source
-
-        out["Source"] = capo_databrew.types.source.serialize_json(value["source"])
-    if "path_options" in value:
-        import capo_databrew.types.path_options
-
-        out["PathOptions"] = capo_databrew.types.path_options.serialize_json(
-            value["path_options"]
-        )
-    if "tags" in value:
-        import capo_databrew.types.tag_map
-
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Dataset:
     out: Dataset = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

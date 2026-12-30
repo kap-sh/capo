@@ -31,23 +31,6 @@ def serialize_json(value: CopySourceImageSetInformation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CopySourceImageSetInformation:
-    out: CopySourceImageSetInformation = {}  # type: ignore[typeddict-item]
-    if data.get("latestVersionId") is not None:
-        out["latest_version_id"] = data["latestVersionId"]
-    else:
-        out["latest_version_id"] = ""
-    if data.get("DICOMCopies") is not None:
-        import capo_medical_imaging.types.metadata_copies
-
-        out["dicom_copies"] = (
-            capo_medical_imaging.types.metadata_copies.deserialize_json(
-                data["DICOMCopies"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CopySourceImageSetInformation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dicom_copies" in value:

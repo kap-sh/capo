@@ -19,25 +19,6 @@ class UsageTopAccountsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageTopAccountsResult) -> dict:
-    out: dict = {}
-    if "feature" in value:
-        import capo_guardduty.types.usage_feature
-
-        out["feature"] = capo_guardduty.types.usage_feature.serialize_json(
-            value["feature"]
-        )
-    if "accounts" in value:
-        import capo_guardduty.types.usage_top_accounts_by_feature_list
-
-        out["accounts"] = (
-            capo_guardduty.types.usage_top_accounts_by_feature_list.serialize_json(
-                value["accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UsageTopAccountsResult:
     out: UsageTopAccountsResult = {}  # type: ignore[typeddict-item]
     if data.get("feature") is not None:

@@ -17,13 +17,6 @@ class CreateAnalyticsWidgetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnalyticsWidgetResponse) -> dict:
-    out: dict = {}
-    out["WidgetArn"] = value["widget_arn"]
-    out["WidgetId"] = value["widget_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAnalyticsWidgetResponse:
     out: CreateAnalyticsWidgetResponse = {}  # type: ignore[typeddict-item]
     if data.get("WidgetArn") is not None:

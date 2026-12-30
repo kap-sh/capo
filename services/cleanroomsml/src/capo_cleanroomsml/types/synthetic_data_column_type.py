@@ -9,9 +9,5 @@ SyntheticDataColumnType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyntheticDataColumnType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SyntheticDataColumnType:
     return cast(SyntheticDataColumnType, data)

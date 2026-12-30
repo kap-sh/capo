@@ -20,16 +20,3 @@ class DeleteTaskTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTaskTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTaskTemplateRequest:
-    out: DeleteTaskTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("TaskTemplateId") is not None:
-        out["task_template_id"] = data["TaskTemplateId"]
-    else:
-        out["task_template_id"] = ""
-    return out

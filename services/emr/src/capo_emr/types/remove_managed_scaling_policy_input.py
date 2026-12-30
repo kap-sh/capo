@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: RemoveManagedScalingPolicyInput) -> dict:
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveManagedScalingPolicyInput:
-    out: RemoveManagedScalingPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    return out

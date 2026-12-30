@@ -33,24 +33,3 @@ def serialize_aws_json_1_1(value: ExecuteCommandRequest) -> dict:
     out["interactive"] = value["interactive"]
     out["task"] = value["task"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandRequest:
-    out: ExecuteCommandRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("container") is not None:
-        out["container"] = data["container"]
-    if data.get("command") is not None:
-        out["command"] = data["command"]
-    else:
-        out["command"] = ""
-    if data.get("interactive") is not None:
-        out["interactive"] = data["interactive"]
-    else:
-        out["interactive"] = False
-    if data.get("task") is not None:
-        out["task"] = data["task"]
-    else:
-        out["task"] = ""
-    return out

@@ -24,33 +24,6 @@ class ApplianceNetworkConfigurationForGetAppliance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplianceNetworkConfigurationForGetAppliance) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "search_domains" in value:
-        import capo_backup_external.types.string_list
-
-        out["SearchDomains"] = capo_backup_external.types.string_list.serialize_json(
-            value["search_domains"]
-        )
-    if "dns_servers" in value:
-        import capo_backup_external.types.string_list
-
-        out["DnsServers"] = capo_backup_external.types.string_list.serialize_json(
-            value["dns_servers"]
-        )
-    if "ntp_servers" in value:
-        import capo_backup_external.types.string_list
-
-        out["NtpServers"] = capo_backup_external.types.string_list.serialize_json(
-            value["ntp_servers"]
-        )
-    out["SubnetGateway"] = value["subnet_gateway"]
-    out["SubnetMask"] = value["subnet_mask"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplianceNetworkConfigurationForGetAppliance:
     out: ApplianceNetworkConfigurationForGetAppliance = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

@@ -37,48 +37,6 @@ class VpcConnector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcConnector) -> dict:
-    out: dict = {}
-    if "vpc_connector_name" in value:
-        out["VpcConnectorName"] = value["vpc_connector_name"]
-    if "vpc_connector_arn" in value:
-        out["VpcConnectorArn"] = value["vpc_connector_arn"]
-    out["VpcConnectorRevision"] = value.get("vpc_connector_revision", 0)
-    if "subnets" in value:
-        import capo_apprunner.types.string_list
-
-        out["Subnets"] = capo_apprunner.types.string_list.serialize_aws_json_1_0(
-            value["subnets"]
-        )
-    if "security_groups" in value:
-        import capo_apprunner.types.string_list
-
-        out["SecurityGroups"] = capo_apprunner.types.string_list.serialize_aws_json_1_0(
-            value["security_groups"]
-        )
-    if "status" in value:
-        import capo_apprunner.types.vpc_connector_status
-
-        out["Status"] = (
-            capo_apprunner.types.vpc_connector_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["CreatedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "deleted_at" in value:
-        import capo_apprunner.types.timestamp
-
-        out["DeletedAt"] = capo_apprunner.types.timestamp.serialize_aws_json_1_0(
-            value["deleted_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VpcConnector:
     out: VpcConnector = {}  # type: ignore[typeddict-item]
     if data.get("VpcConnectorName") is not None:

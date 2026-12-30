@@ -49,47 +49,6 @@ class ProvisionedModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedModelSummary) -> dict:
-    out: dict = {}
-    out["provisionedModelName"] = value["provisioned_model_name"]
-    out["provisionedModelArn"] = value["provisioned_model_arn"]
-    out["modelArn"] = value["model_arn"]
-    out["desiredModelArn"] = value["desired_model_arn"]
-    out["foundationModelArn"] = value["foundation_model_arn"]
-    out["modelUnits"] = value["model_units"]
-    out["desiredModelUnits"] = value["desired_model_units"]
-    import capo_bedrock.types.provisioned_model_status
-
-    out["status"] = capo_bedrock.types.provisioned_model_status.serialize_json(
-        value["status"]
-    )
-    if "commitment_duration" in value:
-        import capo_bedrock.types.commitment_duration
-
-        out["commitmentDuration"] = (
-            capo_bedrock.types.commitment_duration.serialize_json(
-                value["commitment_duration"]
-            )
-        )
-    if "commitment_expiration_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["commitmentExpirationTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["commitment_expiration_time"]
-        )
-    import capo_bedrock.types.timestamp
-
-    out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    import capo_bedrock.types.timestamp
-
-    out["lastModifiedTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ProvisionedModelSummary:
     out: ProvisionedModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("provisionedModelName") is not None:

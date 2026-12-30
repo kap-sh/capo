@@ -17,12 +17,3 @@ class DeleteActionTargetRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteActionTargetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteActionTargetRequest:
-    out: DeleteActionTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ActionTargetArn") is not None:
-        out["action_target_arn"] = data["ActionTargetArn"]
-    else:
-        out["action_target_arn"] = ""
-    return out

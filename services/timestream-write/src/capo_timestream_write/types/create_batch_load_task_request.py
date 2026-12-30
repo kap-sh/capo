@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_timestream_write.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_timestream_write.types.client_request_token
     import capo_timestream_write.types.data_model_configuration
@@ -75,55 +73,6 @@ def serialize_aws_json_1_0(value: CreateBatchLoadTaskRequest) -> dict:
     out["TargetTableName"] = value["target_table_name"]
     if "record_version" in value:
         out["RecordVersion"] = value["record_version"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateBatchLoadTaskRequest:
-    out: CreateBatchLoadTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("DataModelConfiguration") is not None:
-        import capo_timestream_write.types.data_model_configuration
-
-        out["data_model_configuration"] = (
-            capo_timestream_write.types.data_model_configuration.deserialize_aws_json_1_0(
-                data["DataModelConfiguration"]
-            )
-        )
-    if data.get("DataSourceConfiguration") is not None:
-        import capo_timestream_write.types.data_source_configuration
-
-        out["data_source_configuration"] = (
-            capo_timestream_write.types.data_source_configuration.deserialize_aws_json_1_0(
-                data["DataSourceConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateBatchLoadTaskRequest.data_source_configuration required"
-        )
-    if data.get("ReportConfiguration") is not None:
-        import capo_timestream_write.types.report_configuration
-
-        out["report_configuration"] = (
-            capo_timestream_write.types.report_configuration.deserialize_aws_json_1_0(
-                data["ReportConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateBatchLoadTaskRequest.report_configuration required"
-        )
-    if data.get("TargetDatabaseName") is not None:
-        out["target_database_name"] = data["TargetDatabaseName"]
-    else:
-        out["target_database_name"] = ""
-    if data.get("TargetTableName") is not None:
-        out["target_table_name"] = data["TargetTableName"]
-    else:
-        out["target_table_name"] = ""
-    if data.get("RecordVersion") is not None:
-        out["record_version"] = data["RecordVersion"]
     return out
 
 

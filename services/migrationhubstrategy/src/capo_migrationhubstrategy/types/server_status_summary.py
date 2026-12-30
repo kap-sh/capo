@@ -19,15 +19,6 @@ class ServerStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerStatusSummary) -> dict:
-    out: dict = {}
-    if "run_time_assessment_status" in value:
-        out["runTimeAssessmentStatus"] = value["run_time_assessment_status"]
-    if "count" in value:
-        out["count"] = value["count"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServerStatusSummary:
     out: ServerStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("runTimeAssessmentStatus") is not None:

@@ -19,10 +19,3 @@ def serialize_json(value: DescribeConsumableResourceRequest) -> dict:
     if "consumable_resource" in value:
         out["consumableResource"] = value["consumable_resource"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeConsumableResourceRequest:
-    out: DescribeConsumableResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("consumableResource") is not None:
-        out["consumable_resource"] = data["consumableResource"]
-    return out

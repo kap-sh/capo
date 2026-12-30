@@ -33,24 +33,3 @@ def serialize_json(value: CreateLibraryItemInput) -> dict:
         value["categories"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateLibraryItemInput:
-    out: CreateLibraryItemInput = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("appVersion") is not None:
-        out["app_version"] = data["appVersion"]
-    else:
-        out["app_version"] = 0
-    if data.get("categories") is not None:
-        import capo_qapps.types.category_id_list
-
-        out["categories"] = capo_qapps.types.category_id_list.deserialize_json(
-            data["categories"]
-        )
-    else:
-        out["categories"] = []
-    return out

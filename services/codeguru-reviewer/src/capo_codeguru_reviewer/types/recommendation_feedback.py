@@ -32,39 +32,6 @@ class RecommendationFeedback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationFeedback) -> dict:
-    out: dict = {}
-    if "code_review_arn" in value:
-        out["CodeReviewArn"] = value["code_review_arn"]
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "reactions" in value:
-        import capo_codeguru_reviewer.types.reactions
-
-        out["Reactions"] = capo_codeguru_reviewer.types.reactions.serialize_json(
-            value["reactions"]
-        )
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "created_time_stamp" in value:
-        import capo_codeguru_reviewer.types.time_stamp
-
-        out["CreatedTimeStamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.serialize_json(
-                value["created_time_stamp"]
-            )
-        )
-    if "last_updated_time_stamp" in value:
-        import capo_codeguru_reviewer.types.time_stamp
-
-        out["LastUpdatedTimeStamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.serialize_json(
-                value["last_updated_time_stamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationFeedback:
     out: RecommendationFeedback = {}  # type: ignore[typeddict-item]
     if data.get("CodeReviewArn") is not None:

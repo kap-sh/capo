@@ -27,35 +27,6 @@ class EmailTargetDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EmailTargetDetail) -> dict:
-    out: dict = {}
-    if "scan_status" in value:
-        import capo_partnercentral_marketing.types.scan_status
-
-        out["ScanStatus"] = (
-            capo_partnercentral_marketing.types.scan_status.serialize_cbor(
-                value["scan_status"]
-            )
-        )
-    if "attached_at" in value:
-        import capo_partnercentral_marketing.types.timestamp
-
-        out["AttachedAt"] = (
-            capo_partnercentral_marketing.types.timestamp.serialize_cbor(
-                value["attached_at"]
-            )
-        )
-    if "valid_count" in value:
-        out["ValidCount"] = value["valid_count"]
-    if "rejected_count" in value:
-        out["RejectedCount"] = value["rejected_count"]
-    if "duplicate_count" in value:
-        out["DuplicateCount"] = value["duplicate_count"]
-    if "file_name" in value:
-        out["FileName"] = value["file_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EmailTargetDetail:
     out: EmailTargetDetail = {}  # type: ignore[typeddict-item]
     if data.get("ScanStatus") is not None:

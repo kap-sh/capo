@@ -11,17 +11,6 @@ BatchGetViewErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetViewErrors) -> list:
-    import capo_resource_explorer_2.types.batch_get_view_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_resource_explorer_2.types.batch_get_view_error.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchGetViewErrors:
     import capo_resource_explorer_2.types.batch_get_view_error
 

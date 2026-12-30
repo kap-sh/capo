@@ -35,30 +35,3 @@ def serialize_aws_json_1_1(value: ClusterAutoScalingConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClusterAutoScalingConfig:
-    out: ClusterAutoScalingConfig = {}  # type: ignore[typeddict-item]
-    if data.get("Mode") is not None:
-        import capo_sagemaker.types.cluster_auto_scaling_mode
-
-        out["mode"] = (
-            capo_sagemaker.types.cluster_auto_scaling_mode.deserialize_aws_json_1_1(
-                data["Mode"]
-            )
-        )
-    else:
-        import typing
-
-        out["mode"] = typing.cast(
-            "capo_sagemaker.types.cluster_auto_scaling_mode.ClusterAutoScalingMode", ""
-        )
-    if data.get("AutoScalerType") is not None:
-        import capo_sagemaker.types.cluster_auto_scaler_type
-
-        out["auto_scaler_type"] = (
-            capo_sagemaker.types.cluster_auto_scaler_type.deserialize_aws_json_1_1(
-                data["AutoScalerType"]
-            )
-        )
-    return out

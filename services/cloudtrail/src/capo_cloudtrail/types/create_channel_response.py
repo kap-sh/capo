@@ -25,29 +25,6 @@ class CreateChannelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateChannelResponse) -> dict:
-    out: dict = {}
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "source" in value:
-        out["Source"] = value["source"]
-    if "destinations" in value:
-        import capo_cloudtrail.types.destinations
-
-        out["Destinations"] = capo_cloudtrail.types.destinations.serialize_aws_json_1_1(
-            value["destinations"]
-        )
-    if "tags" in value:
-        import capo_cloudtrail.types.tags_list
-
-        out["Tags"] = capo_cloudtrail.types.tags_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateChannelResponse:
     out: CreateChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:

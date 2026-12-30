@@ -48,37 +48,6 @@ def serialize_json(value: StopExperimentRunRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StopExperimentRunRequest:
-    out: StopExperimentRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationIdentifier") is not None:
-        out["application_identifier"] = data["ApplicationIdentifier"]
-    else:
-        out["application_identifier"] = ""
-    if data.get("ExperimentDefinitionIdentifier") is not None:
-        out["experiment_definition_identifier"] = data["ExperimentDefinitionIdentifier"]
-    else:
-        out["experiment_definition_identifier"] = ""
-    if data.get("Run") is not None:
-        out["run"] = data["Run"]
-    else:
-        out["run"] = 0
-    if data.get("Result") is not None:
-        import capo_appconfig.types.experiment_run_result
-
-        out["result"] = capo_appconfig.types.experiment_run_result.deserialize_json(
-            data["Result"]
-        )
-    if data.get("DeploymentParameters") is not None:
-        import capo_appconfig.types.deployment_parameters
-
-        out["deployment_parameters"] = (
-            capo_appconfig.types.deployment_parameters.deserialize_json(
-                data["DeploymentParameters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StopExperimentRunRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment_parameters" in value:

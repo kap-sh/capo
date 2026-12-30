@@ -21,24 +21,6 @@ class GetReservedNodeExchangeOfferingsOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetReservedNodeExchangeOfferingsOutputMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "reserved_node_offerings" in value:
-        import capo_redshift.types.reserved_node_offering_list
-
-        capo_redshift.types.reserved_node_offering_list.serialize_query(
-            value["reserved_node_offerings"],
-            pairs,
-            f"{key_prefix}ReservedNodeOfferings",
-        )
-
-
 def deserialize_query(el: Element) -> GetReservedNodeExchangeOfferingsOutputMessage:
     out: GetReservedNodeExchangeOfferingsOutputMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

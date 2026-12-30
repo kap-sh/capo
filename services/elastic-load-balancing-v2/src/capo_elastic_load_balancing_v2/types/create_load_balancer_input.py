@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.customer_owned_ipv4_pool
     import capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum
@@ -131,91 +129,3 @@ def serialize_query(
         capo_elastic_load_balancing_v2.types.ipam_pools.serialize_query(
             value["ipam_pools"], pairs, f"{key_prefix}IpamPools"
         )
-
-
-def deserialize_query(el: Element) -> CreateLoadBalancerInput:
-    out: CreateLoadBalancerInput = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_subnets = el.find("Subnets")
-    if child_subnets is not None:
-        import capo_elastic_load_balancing_v2.types.subnets
-
-        out["subnets"] = capo_elastic_load_balancing_v2.types.subnets.deserialize_query(
-            child_subnets
-        )
-    child_subnet_mappings = el.find("SubnetMappings")
-    if child_subnet_mappings is not None:
-        import capo_elastic_load_balancing_v2.types.subnet_mappings
-
-        out["subnet_mappings"] = (
-            capo_elastic_load_balancing_v2.types.subnet_mappings.deserialize_query(
-                child_subnet_mappings
-            )
-        )
-    child_security_groups = el.find("SecurityGroups")
-    if child_security_groups is not None:
-        import capo_elastic_load_balancing_v2.types.security_groups
-
-        out["security_groups"] = (
-            capo_elastic_load_balancing_v2.types.security_groups.deserialize_query(
-                child_security_groups
-            )
-        )
-    child_scheme = el.find("Scheme")
-    if child_scheme is not None:
-        import capo_elastic_load_balancing_v2.types.load_balancer_scheme_enum
-
-        out["scheme"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_scheme_enum.deserialize_query(
-                child_scheme
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_elastic_load_balancing_v2.types.tag_list
-
-        out["tags"] = capo_elastic_load_balancing_v2.types.tag_list.deserialize_query(
-            child_tags
-        )
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_elastic_load_balancing_v2.types.load_balancer_type_enum
-
-        out["type"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_type_enum.deserialize_query(
-                child_type
-            )
-        )
-    child_ip_address_type = el.find("IpAddressType")
-    if child_ip_address_type is not None:
-        import capo_elastic_load_balancing_v2.types.ip_address_type
-
-        out["ip_address_type"] = (
-            capo_elastic_load_balancing_v2.types.ip_address_type.deserialize_query(
-                child_ip_address_type
-            )
-        )
-    child_customer_owned_ipv4_pool = el.find("CustomerOwnedIpv4Pool")
-    if child_customer_owned_ipv4_pool is not None:
-        out["customer_owned_ipv4_pool"] = str(child_customer_owned_ipv4_pool.text or "")
-    child_enable_prefix_for_ipv6_source_nat = el.find("EnablePrefixForIpv6SourceNat")
-    if child_enable_prefix_for_ipv6_source_nat is not None:
-        import capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum
-
-        out["enable_prefix_for_ipv6_source_nat"] = (
-            capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum.deserialize_query(
-                child_enable_prefix_for_ipv6_source_nat
-            )
-        )
-    child_ipam_pools = el.find("IpamPools")
-    if child_ipam_pools is not None:
-        import capo_elastic_load_balancing_v2.types.ipam_pools
-
-        out["ipam_pools"] = (
-            capo_elastic_load_balancing_v2.types.ipam_pools.deserialize_query(
-                child_ipam_pools
-            )
-        )
-    return out

@@ -19,12 +19,3 @@ class RemoveApplicationInstanceRequest(TypedDict, closed=True):
 def serialize_json(value: RemoveApplicationInstanceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RemoveApplicationInstanceRequest:
-    out: RemoveApplicationInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationInstanceId") is not None:
-        out["application_instance_id"] = data["ApplicationInstanceId"]
-    else:
-        out["application_instance_id"] = ""
-    return out

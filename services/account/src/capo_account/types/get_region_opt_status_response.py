@@ -19,15 +19,6 @@ class GetRegionOptStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRegionOptStatusResponse) -> dict:
-    out: dict = {}
-    if "region_name" in value:
-        out["RegionName"] = value["region_name"]
-    if "region_opt_status" in value:
-        out["RegionOptStatus"] = value["region_opt_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRegionOptStatusResponse:
     out: GetRegionOptStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:

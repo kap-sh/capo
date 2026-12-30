@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteSecurityConfigurationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSecurityConfigurationRequest:
-    out: DeleteSecurityConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

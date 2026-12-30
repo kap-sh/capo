@@ -57,39 +57,6 @@ def serialize_json(value: StartSessionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartSessionRequest:
-    out: StartSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("configurationOverrides") is not None:
-        import capo_emr_serverless.types.session_configuration_overrides
-
-        out["configuration_overrides"] = (
-            capo_emr_serverless.types.session_configuration_overrides.deserialize_json(
-                data["configurationOverrides"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_emr_serverless.types.tag_map
-
-        out["tags"] = capo_emr_serverless.types.tag_map.deserialize_json(data["tags"])
-    if data.get("idleTimeoutMinutes") is not None:
-        out["idle_timeout_minutes"] = data["idleTimeoutMinutes"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out
-
-
 def redact_sensitive(value: StartSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:

@@ -14,17 +14,6 @@ class DescribeAddressResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAddressResult) -> dict:
-    out: dict = {}
-    if "address" in value:
-        import capo_snowball.types.address
-
-        out["Address"] = capo_snowball.types.address.serialize_aws_json_1_1(
-            value["address"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAddressResult:
     out: DescribeAddressResult = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAddressResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAddressResult) -> dict:
-    out: dict = {}
-    if "address" in value:
-        import capo_snowball.types.address
-
-        out["Address"] = capo_snowball.types.address.serialize_cbor(value["address"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAddressResult:
     out: DescribeAddressResult = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:

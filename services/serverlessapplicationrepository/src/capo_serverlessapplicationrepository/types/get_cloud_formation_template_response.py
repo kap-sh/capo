@@ -39,31 +39,6 @@ class GetCloudFormationTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCloudFormationTemplateResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "expiration_time" in value:
-        out["expirationTime"] = value["expiration_time"]
-    if "semantic_version" in value:
-        out["semanticVersion"] = value["semantic_version"]
-    if "status" in value:
-        import capo_serverlessapplicationrepository.types.status
-
-        out["status"] = (
-            capo_serverlessapplicationrepository.types.status.serialize_json(
-                value["status"]
-            )
-        )
-    if "template_id" in value:
-        out["templateId"] = value["template_id"]
-    if "template_url" in value:
-        out["templateUrl"] = value["template_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCloudFormationTemplateResponse:
     out: GetCloudFormationTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

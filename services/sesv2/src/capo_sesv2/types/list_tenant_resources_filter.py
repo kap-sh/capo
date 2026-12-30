@@ -22,16 +22,3 @@ def serialize_json(input_to_serialize: ListTenantResourcesFilter) -> dict:
             value
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListTenantResourcesFilter:
-    out: ListTenantResourcesFilter = {}
-    for key, value in data.items():
-        import capo_sesv2.types.list_tenant_resources_filter_key
-
-        if value is None:
-            continue
-        out[capo_sesv2.types.list_tenant_resources_filter_key.deserialize_json(key)] = (
-            value
-        )
-    return out

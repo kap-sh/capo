@@ -19,23 +19,6 @@ class DescribeAttackStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAttackStatisticsResponse) -> dict:
-    out: dict = {}
-    import capo_shield.types.time_range
-
-    out["TimeRange"] = capo_shield.types.time_range.serialize_aws_json_1_1(
-        value["time_range"]
-    )
-    import capo_shield.types.attack_statistics_data_list
-
-    out["DataItems"] = (
-        capo_shield.types.attack_statistics_data_list.serialize_aws_json_1_1(
-            value["data_items"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAttackStatisticsResponse:
     out: DescribeAttackStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeRange") is not None:
@@ -62,19 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAttackStatisticsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAttackStatisticsResponse) -> dict:
-    out: dict = {}
-    import capo_shield.types.time_range
-
-    out["TimeRange"] = capo_shield.types.time_range.serialize_cbor(value["time_range"])
-    import capo_shield.types.attack_statistics_data_list
-
-    out["DataItems"] = capo_shield.types.attack_statistics_data_list.serialize_cbor(
-        value["data_items"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAttackStatisticsResponse:
     out: DescribeAttackStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeRange") is not None:

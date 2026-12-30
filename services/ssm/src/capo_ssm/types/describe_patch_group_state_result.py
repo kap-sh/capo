@@ -53,51 +53,6 @@ class DescribePatchGroupStateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePatchGroupStateResult) -> dict:
-    out: dict = {}
-    out["Instances"] = value.get("instances", 0)
-    out["InstancesWithInstalledPatches"] = value.get(
-        "instances_with_installed_patches", 0
-    )
-    out["InstancesWithInstalledOtherPatches"] = value.get(
-        "instances_with_installed_other_patches", 0
-    )
-    if "instances_with_installed_pending_reboot_patches" in value:
-        out["InstancesWithInstalledPendingRebootPatches"] = value[
-            "instances_with_installed_pending_reboot_patches"
-        ]
-    if "instances_with_installed_rejected_patches" in value:
-        out["InstancesWithInstalledRejectedPatches"] = value[
-            "instances_with_installed_rejected_patches"
-        ]
-    out["InstancesWithMissingPatches"] = value.get("instances_with_missing_patches", 0)
-    out["InstancesWithFailedPatches"] = value.get("instances_with_failed_patches", 0)
-    out["InstancesWithNotApplicablePatches"] = value.get(
-        "instances_with_not_applicable_patches", 0
-    )
-    if "instances_with_unreported_not_applicable_patches" in value:
-        out["InstancesWithUnreportedNotApplicablePatches"] = value[
-            "instances_with_unreported_not_applicable_patches"
-        ]
-    if "instances_with_critical_non_compliant_patches" in value:
-        out["InstancesWithCriticalNonCompliantPatches"] = value[
-            "instances_with_critical_non_compliant_patches"
-        ]
-    if "instances_with_security_non_compliant_patches" in value:
-        out["InstancesWithSecurityNonCompliantPatches"] = value[
-            "instances_with_security_non_compliant_patches"
-        ]
-    if "instances_with_other_non_compliant_patches" in value:
-        out["InstancesWithOtherNonCompliantPatches"] = value[
-            "instances_with_other_non_compliant_patches"
-        ]
-    if "instances_with_available_security_updates" in value:
-        out["InstancesWithAvailableSecurityUpdates"] = value[
-            "instances_with_available_security_updates"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePatchGroupStateResult:
     out: DescribePatchGroupStateResult = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:

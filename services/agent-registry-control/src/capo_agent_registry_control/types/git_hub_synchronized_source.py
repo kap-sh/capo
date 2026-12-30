@@ -20,20 +20,6 @@ class GitHubSynchronizedSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubSynchronizedSource) -> dict:
-    out: dict = {}
-    out["url"] = value["url"]
-    import capo_agent_registry_control.types.date_timestamp
-
-    out["synchronizedAt"] = (
-        capo_agent_registry_control.types.date_timestamp.serialize_json(
-            value["synchronized_at"]
-        )
-    )
-    out["commitId"] = value["commit_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GitHubSynchronizedSource:
     out: GitHubSynchronizedSource = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:

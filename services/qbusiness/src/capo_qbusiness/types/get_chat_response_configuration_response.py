@@ -36,39 +36,6 @@ class GetChatResponseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChatResponseConfigurationResponse) -> dict:
-    out: dict = {}
-    if "chat_response_configuration_id" in value:
-        out["chatResponseConfigurationId"] = value["chat_response_configuration_id"]
-    if "chat_response_configuration_arn" in value:
-        out["chatResponseConfigurationArn"] = value["chat_response_configuration_arn"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "in_use_configuration" in value:
-        import capo_qbusiness.types.chat_response_configuration_detail
-
-        out["inUseConfiguration"] = (
-            capo_qbusiness.types.chat_response_configuration_detail.serialize_json(
-                value["in_use_configuration"]
-            )
-        )
-    if "last_update_configuration" in value:
-        import capo_qbusiness.types.chat_response_configuration_detail
-
-        out["lastUpdateConfiguration"] = (
-            capo_qbusiness.types.chat_response_configuration_detail.serialize_json(
-                value["last_update_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetChatResponseConfigurationResponse:
     out: GetChatResponseConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("chatResponseConfigurationId") is not None:

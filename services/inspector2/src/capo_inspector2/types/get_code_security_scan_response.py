@@ -34,43 +34,6 @@ class GetCodeSecurityScanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeSecurityScanResponse) -> dict:
-    out: dict = {}
-    if "scan_id" in value:
-        out["scanId"] = value["scan_id"]
-    if "resource" in value:
-        import capo_inspector2.types.code_security_resource
-
-        out["resource"] = capo_inspector2.types.code_security_resource.serialize_json(
-            value["resource"]
-        )
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "status" in value:
-        import capo_inspector2.types.code_scan_status
-
-        out["status"] = capo_inspector2.types.code_scan_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "created_at" in value:
-        import capo_inspector2.types._prelude.timestamp
-
-        out["createdAt"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_inspector2.types._prelude.timestamp
-
-        out["updatedAt"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "last_commit_id" in value:
-        out["lastCommitId"] = value["last_commit_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCodeSecurityScanResponse:
     out: GetCodeSecurityScanResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanId") is not None:

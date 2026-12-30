@@ -58,34 +58,3 @@ def serialize_json(value: UpdateDirectQueryDataSourceRequest) -> dict:
     if "data_source_access_policy" in value:
         out["DataSourceAccessPolicy"] = value["data_source_access_policy"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDirectQueryDataSourceRequest:
-    out: UpdateDirectQueryDataSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DataSourceName") is not None:
-        out["data_source_name"] = data["DataSourceName"]
-    else:
-        out["data_source_name"] = ""
-    if data.get("DataSourceType") is not None:
-        import capo_opensearch.types.direct_query_data_source_type
-
-        out["data_source_type"] = (
-            capo_opensearch.types.direct_query_data_source_type.deserialize_json(
-                data["DataSourceType"]
-            )
-        )
-    else:
-        out["data_source_type"] = {"$unknown": {"name": ""}}
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("OpenSearchArns") is not None:
-        import capo_opensearch.types.direct_query_open_search_arn_list
-
-        out["open_search_arns"] = (
-            capo_opensearch.types.direct_query_open_search_arn_list.deserialize_json(
-                data["OpenSearchArns"]
-            )
-        )
-    if data.get("DataSourceAccessPolicy") is not None:
-        out["data_source_access_policy"] = data["DataSourceAccessPolicy"]
-    return out

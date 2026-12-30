@@ -24,21 +24,6 @@ def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntries) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CreateAssociationBatchRequestEntries:
-    import capo_ssm.types.create_association_batch_request_entry
-
-    out: CreateAssociationBatchRequestEntries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ssm.types.create_association_batch_request_entry.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateAssociationBatchRequestEntries) -> list[Any]:
     import capo_ssm.types.create_association_batch_request_entry
 

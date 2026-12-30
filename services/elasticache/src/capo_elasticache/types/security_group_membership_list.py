@@ -13,20 +13,6 @@ SecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SecurityGroupMembershipList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.security_group_membership
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.security_group_membership.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> SecurityGroupMembershipList:
     import capo_elasticache.types.security_group_membership
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> SecurityGroupMembershipList:
             capo_elasticache.types.security_group_membership.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: SecurityGroupMembershipList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.security_group_membership
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.security_group_membership.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> SecurityGroupMembershipList:

@@ -26,20 +26,3 @@ def serialize_json(value: VerifyNodesInput) -> dict:
         value["node_arns"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> VerifyNodesInput:
-    out: VerifyNodesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplianceArn") is not None:
-        out["appliance_arn"] = data["ApplianceArn"]
-    else:
-        out["appliance_arn"] = ""
-    if data.get("NodeArns") is not None:
-        import capo_backup_external.types.node_arn_list
-
-        out["node_arns"] = capo_backup_external.types.node_arn_list.deserialize_json(
-            data["NodeArns"]
-        )
-    else:
-        out["node_arns"] = []
-    return out

@@ -32,35 +32,6 @@ class Detector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Detector) -> dict:
-    out: dict = {}
-    if "detector_model_name" in value:
-        out["detectorModelName"] = value["detector_model_name"]
-    if "key_value" in value:
-        out["keyValue"] = value["key_value"]
-    if "detector_model_version" in value:
-        out["detectorModelVersion"] = value["detector_model_version"]
-    if "state" in value:
-        import capo_iot_events_data.types.detector_state
-
-        out["state"] = capo_iot_events_data.types.detector_state.serialize_json(
-            value["state"]
-        )
-    if "creation_time" in value:
-        import capo_iot_events_data.types.timestamp
-
-        out["creationTime"] = capo_iot_events_data.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_update_time" in value:
-        import capo_iot_events_data.types.timestamp
-
-        out["lastUpdateTime"] = capo_iot_events_data.types.timestamp.serialize_json(
-            value["last_update_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Detector:
     out: Detector = {}  # type: ignore[typeddict-item]
     if data.get("detectorModelName") is not None:

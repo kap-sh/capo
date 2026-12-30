@@ -40,65 +40,6 @@ class EffectivePolicyValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EffectivePolicyValues) -> dict:
-    out: dict = {}
-    if "availability_slo" in value:
-        import capo_resiliencehubv2.types.slo_source
-
-        out["availabilitySlo"] = capo_resiliencehubv2.types.slo_source.serialize_json(
-            value["availability_slo"]
-        )
-    if "multi_az_rto" in value:
-        import capo_resiliencehubv2.types.target_source
-
-        out["multiAzRto"] = capo_resiliencehubv2.types.target_source.serialize_json(
-            value["multi_az_rto"]
-        )
-    if "multi_az_rpo" in value:
-        import capo_resiliencehubv2.types.target_source
-
-        out["multiAzRpo"] = capo_resiliencehubv2.types.target_source.serialize_json(
-            value["multi_az_rpo"]
-        )
-    if "multi_az_dr_approach" in value:
-        import capo_resiliencehubv2.types.disaster_recovery_source
-
-        out["multiAzDrApproach"] = (
-            capo_resiliencehubv2.types.disaster_recovery_source.serialize_json(
-                value["multi_az_dr_approach"]
-            )
-        )
-    if "multi_region_rto" in value:
-        import capo_resiliencehubv2.types.target_source
-
-        out["multiRegionRto"] = capo_resiliencehubv2.types.target_source.serialize_json(
-            value["multi_region_rto"]
-        )
-    if "multi_region_rpo" in value:
-        import capo_resiliencehubv2.types.target_source
-
-        out["multiRegionRpo"] = capo_resiliencehubv2.types.target_source.serialize_json(
-            value["multi_region_rpo"]
-        )
-    if "multi_region_dr_approach" in value:
-        import capo_resiliencehubv2.types.disaster_recovery_source
-
-        out["multiRegionDrApproach"] = (
-            capo_resiliencehubv2.types.disaster_recovery_source.serialize_json(
-                value["multi_region_dr_approach"]
-            )
-        )
-    if "data_recovery_time_between_backups" in value:
-        import capo_resiliencehubv2.types.target_source
-
-        out["dataRecoveryTimeBetweenBackups"] = (
-            capo_resiliencehubv2.types.target_source.serialize_json(
-                value["data_recovery_time_between_backups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EffectivePolicyValues:
     out: EffectivePolicyValues = {}  # type: ignore[typeddict-item]
     if data.get("availabilitySlo") is not None:

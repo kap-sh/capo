@@ -25,20 +25,3 @@ def serialize_json(value: BatchGetMemberAccountDetailsRequest) -> dict:
         value["account_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetMemberAccountDetailsRequest:
-    out: BatchGetMemberAccountDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("membershipId") is not None:
-        out["membership_id"] = data["membershipId"]
-    else:
-        out["membership_id"] = ""
-    if data.get("accountIds") is not None:
-        import capo_security_ir.types.aws_account_ids
-
-        out["account_ids"] = capo_security_ir.types.aws_account_ids.deserialize_json(
-            data["accountIds"]
-        )
-    else:
-        out["account_ids"] = []
-    return out

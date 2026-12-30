@@ -24,29 +24,6 @@ class GetPropertyValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPropertyValueResponse) -> dict:
-    out: dict = {}
-    if "property_values" in value:
-        import capo_iottwinmaker.types.property_latest_value_map
-
-        out["propertyValues"] = (
-            capo_iottwinmaker.types.property_latest_value_map.serialize_json(
-                value["property_values"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "tabular_property_values" in value:
-        import capo_iottwinmaker.types.tabular_property_values
-
-        out["tabularPropertyValues"] = (
-            capo_iottwinmaker.types.tabular_property_values.serialize_json(
-                value["tabular_property_values"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPropertyValueResponse:
     out: GetPropertyValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("propertyValues") is not None:

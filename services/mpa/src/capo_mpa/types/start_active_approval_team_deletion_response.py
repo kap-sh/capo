@@ -16,23 +16,6 @@ class StartActiveApprovalTeamDeletionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartActiveApprovalTeamDeletionResponse) -> dict:
-    out: dict = {}
-    if "deletion_completion_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["DeletionCompletionTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["deletion_completion_time"]
-        )
-    if "deletion_start_time" in value:
-        import capo_mpa.types.iso_timestamp
-
-        out["DeletionStartTime"] = capo_mpa.types.iso_timestamp.serialize_json(
-            value["deletion_start_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartActiveApprovalTeamDeletionResponse:
     out: StartActiveApprovalTeamDeletionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletionCompletionTime") is not None:

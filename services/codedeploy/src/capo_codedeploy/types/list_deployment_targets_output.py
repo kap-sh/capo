@@ -17,19 +17,6 @@ class ListDeploymentTargetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDeploymentTargetsOutput) -> dict:
-    out: dict = {}
-    if "target_ids" in value:
-        import capo_codedeploy.types.target_id_list
-
-        out["targetIds"] = capo_codedeploy.types.target_id_list.serialize_aws_json_1_1(
-            value["target_ids"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDeploymentTargetsOutput:
     out: ListDeploymentTargetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetIds") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListDeploymentTargetsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDeploymentTargetsOutput) -> dict:
-    out: dict = {}
-    if "target_ids" in value:
-        import capo_codedeploy.types.target_id_list
-
-        out["targetIds"] = capo_codedeploy.types.target_id_list.serialize_cbor(
-            value["target_ids"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListDeploymentTargetsOutput:
     out: ListDeploymentTargetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetIds") is not None:

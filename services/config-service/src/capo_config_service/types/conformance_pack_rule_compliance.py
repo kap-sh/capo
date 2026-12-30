@@ -24,29 +24,6 @@ class ConformancePackRuleCompliance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackRuleCompliance) -> dict:
-    out: dict = {}
-    if "config_rule_name" in value:
-        out["ConfigRuleName"] = value["config_rule_name"]
-    if "compliance_type" in value:
-        import capo_config_service.types.conformance_pack_compliance_type
-
-        out["ComplianceType"] = (
-            capo_config_service.types.conformance_pack_compliance_type.serialize_aws_json_1_1(
-                value["compliance_type"]
-            )
-        )
-    if "controls" in value:
-        import capo_config_service.types.controls_list
-
-        out["Controls"] = (
-            capo_config_service.types.controls_list.serialize_aws_json_1_1(
-                value["controls"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConformancePackRuleCompliance:
     out: ConformancePackRuleCompliance = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:

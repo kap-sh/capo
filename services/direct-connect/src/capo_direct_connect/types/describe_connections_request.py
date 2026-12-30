@@ -35,17 +35,6 @@ def serialize_aws_json_1_1(value: DescribeConnectionsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionsRequest:
-    out: DescribeConnectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeConnectionsRequest) -> dict:
     out: dict = {}
@@ -55,15 +44,4 @@ def serialize_cbor(value: DescribeConnectionsRequest) -> dict:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeConnectionsRequest:
-    out: DescribeConnectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
     return out

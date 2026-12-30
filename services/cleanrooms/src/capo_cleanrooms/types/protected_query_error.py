@@ -18,17 +18,6 @@ class ProtectedQueryError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryError) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    out["code"] = value["code"]
-    if "retry" in value:
-        import capo_cleanrooms.types.retry_info
-
-        out["retry"] = capo_cleanrooms.types.retry_info.serialize_json(value["retry"])
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedQueryError:
     out: ProtectedQueryError = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

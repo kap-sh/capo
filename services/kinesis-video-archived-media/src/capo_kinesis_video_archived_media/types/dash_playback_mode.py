@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideoarchivedmedia#DASHPlaybackMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DASHPlaybackMode: TypeAlias = Literal[
     "LIVE",
@@ -12,7 +12,3 @@ DASHPlaybackMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DASHPlaybackMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DASHPlaybackMode:
-    return cast(DASHPlaybackMode, data)

@@ -20,23 +20,6 @@ class Principal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Principal) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_workdocs.types.principal_type
-
-        out["Type"] = capo_workdocs.types.principal_type.serialize_json(value["type"])
-    if "roles" in value:
-        import capo_workdocs.types.permission_info_list
-
-        out["Roles"] = capo_workdocs.types.permission_info_list.serialize_json(
-            value["roles"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Principal:
     out: Principal = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -23,12 +23,3 @@ def serialize_json(value: TaskRunManifestPropertiesRequest) -> dict:
     if "output_manifest_hash" in value:
         out["outputManifestHash"] = value["output_manifest_hash"]
     return out
-
-
-def deserialize_json(data: dict) -> TaskRunManifestPropertiesRequest:
-    out: TaskRunManifestPropertiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("outputManifestPath") is not None:
-        out["output_manifest_path"] = data["outputManifestPath"]
-    if data.get("outputManifestHash") is not None:
-        out["output_manifest_hash"] = data["outputManifestHash"]
-    return out

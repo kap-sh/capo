@@ -9,15 +9,6 @@ InsightList: TypeAlias = list["capo_opensearch.types.insight.Insight"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightList) -> list:
-    import capo_opensearch.types.insight
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.insight.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> InsightList:
     import capo_opensearch.types.insight
 

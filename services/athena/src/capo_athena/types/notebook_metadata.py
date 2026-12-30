@@ -28,33 +28,6 @@ class NotebookMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotebookMetadata) -> dict:
-    out: dict = {}
-    if "notebook_id" in value:
-        out["NotebookId"] = value["notebook_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "work_group" in value:
-        out["WorkGroup"] = value["work_group"]
-    if "creation_time" in value:
-        import capo_athena.types.date
-
-        out["CreationTime"] = capo_athena.types.date.serialize_json(
-            value["creation_time"]
-        )
-    if "type" in value:
-        import capo_athena.types.notebook_type
-
-        out["Type"] = capo_athena.types.notebook_type.serialize_json(value["type"])
-    if "last_modified_time" in value:
-        import capo_athena.types.date
-
-        out["LastModifiedTime"] = capo_athena.types.date.serialize_json(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NotebookMetadata:
     out: NotebookMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NotebookId") is not None:

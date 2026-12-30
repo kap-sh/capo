@@ -23,12 +23,3 @@ def serialize_json(value: LakeFormationTagPolicyDetails) -> dict:
     if "table" in value:
         out["Table"] = value["table"]
     return out
-
-
-def deserialize_json(data: dict) -> LakeFormationTagPolicyDetails:
-    out: LakeFormationTagPolicyDetails = {}  # type: ignore[typeddict-item]
-    if data.get("Database") is not None:
-        out["database"] = data["Database"]
-    if data.get("Table") is not None:
-        out["table"] = data["Table"]
-    return out

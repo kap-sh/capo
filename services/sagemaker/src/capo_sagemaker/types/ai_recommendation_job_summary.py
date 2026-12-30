@@ -31,35 +31,6 @@ class AIRecommendationJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationJobSummary) -> dict:
-    out: dict = {}
-    if "ai_recommendation_job_name" in value:
-        out["AIRecommendationJobName"] = value["ai_recommendation_job_name"]
-    if "ai_recommendation_job_arn" in value:
-        out["AIRecommendationJobArn"] = value["ai_recommendation_job_arn"]
-    if "ai_recommendation_job_status" in value:
-        import capo_sagemaker.types.ai_recommendation_job_status
-
-        out["AIRecommendationJobStatus"] = (
-            capo_sagemaker.types.ai_recommendation_job_status.serialize_aws_json_1_1(
-                value["ai_recommendation_job_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationJobSummary:
     out: AIRecommendationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("AIRecommendationJobName") is not None:

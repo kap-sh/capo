@@ -37,27 +37,6 @@ def serialize_aws_json_1_0(value: CreateStateMachineAliasInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateStateMachineAliasInput:
-    out: CreateStateMachineAliasInput = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("routingConfiguration") is not None:
-        import capo_sfn.types.routing_configuration_list
-
-        out["routing_configuration"] = (
-            capo_sfn.types.routing_configuration_list.deserialize_aws_json_1_0(
-                data["routingConfiguration"]
-            )
-        )
-    else:
-        out["routing_configuration"] = []
-    return out
-
-
 def redact_sensitive(value: CreateStateMachineAliasInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

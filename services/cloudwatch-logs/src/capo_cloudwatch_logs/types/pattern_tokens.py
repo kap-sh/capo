@@ -9,17 +9,6 @@ PatternTokens: TypeAlias = list["capo_cloudwatch_logs.types.pattern_token.Patter
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatternTokens) -> list:
-    import capo_cloudwatch_logs.types.pattern_token
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatch_logs.types.pattern_token.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> PatternTokens:
     import capo_cloudwatch_logs.types.pattern_token
 

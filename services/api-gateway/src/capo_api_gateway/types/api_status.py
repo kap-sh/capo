@@ -11,9 +11,5 @@ ApiStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ApiStatus:
     return cast(ApiStatus, data)

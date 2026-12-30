@@ -19,21 +19,6 @@ class LifecycleExecutionSnapshotResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleExecutionSnapshotResource) -> dict:
-    out: dict = {}
-    if "snapshot_id" in value:
-        out["snapshotId"] = value["snapshot_id"]
-    if "state" in value:
-        import capo_imagebuilder.types.lifecycle_execution_resource_state
-
-        out["state"] = (
-            capo_imagebuilder.types.lifecycle_execution_resource_state.serialize_json(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LifecycleExecutionSnapshotResource:
     out: LifecycleExecutionSnapshotResource = {}  # type: ignore[typeddict-item]
     if data.get("snapshotId") is not None:

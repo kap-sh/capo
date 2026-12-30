@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetIntegrationTablePropertiesRequest) -> dict:
     out["ResourceArn"] = value["resource_arn"]
     out["TableName"] = value["table_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetIntegrationTablePropertiesRequest:
-    out: GetIntegrationTablePropertiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    return out

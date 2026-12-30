@@ -46,46 +46,6 @@ class AbbreviatedPlan(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AbbreviatedPlan) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["owner"] = value["owner"]
-    out["name"] = value["name"]
-    import capo_arc_region_switch.types.region_list
-
-    out["regions"] = capo_arc_region_switch.types.region_list.serialize_aws_json_1_0(
-        value["regions"]
-    )
-    import capo_arc_region_switch.types.recovery_approach
-
-    out["recoveryApproach"] = (
-        capo_arc_region_switch.types.recovery_approach.serialize_aws_json_1_0(
-            value["recovery_approach"]
-        )
-    )
-    if "primary_region" in value:
-        out["primaryRegion"] = value["primary_region"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "updated_at" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "execution_role" in value:
-        out["executionRole"] = value["execution_role"]
-    if "active_plan_execution" in value:
-        out["activePlanExecution"] = value["active_plan_execution"]
-    if "recovery_time_objective_minutes" in value:
-        out["recoveryTimeObjectiveMinutes"] = value["recovery_time_objective_minutes"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AbbreviatedPlan:
     out: AbbreviatedPlan = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
@@ -148,46 +108,6 @@ def deserialize_aws_json_1_0(data: dict) -> AbbreviatedPlan:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AbbreviatedPlan) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["owner"] = value["owner"]
-    out["name"] = value["name"]
-    import capo_arc_region_switch.types.region_list
-
-    out["regions"] = capo_arc_region_switch.types.region_list.serialize_cbor(
-        value["regions"]
-    )
-    import capo_arc_region_switch.types.recovery_approach
-
-    out["recoveryApproach"] = (
-        capo_arc_region_switch.types.recovery_approach.serialize_cbor(
-            value["recovery_approach"]
-        )
-    )
-    if "primary_region" in value:
-        out["primaryRegion"] = value["primary_region"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "updated_at" in value:
-        import capo_arc_region_switch.types._prelude.timestamp
-
-        out["updatedAt"] = (
-            capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-                value["updated_at"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "execution_role" in value:
-        out["executionRole"] = value["execution_role"]
-    if "active_plan_execution" in value:
-        out["activePlanExecution"] = value["active_plan_execution"]
-    if "recovery_time_objective_minutes" in value:
-        out["recoveryTimeObjectiveMinutes"] = value["recovery_time_objective_minutes"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AbbreviatedPlan:
     out: AbbreviatedPlan = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

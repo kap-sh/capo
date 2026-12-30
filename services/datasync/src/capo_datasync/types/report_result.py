@@ -19,21 +19,6 @@ class ReportResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_datasync.types.phase_status
-
-        out["Status"] = capo_datasync.types.phase_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_detail" in value:
-        out["ErrorDetail"] = value["error_detail"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReportResult:
     out: ReportResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ReportResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReportResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_datasync.types.phase_status
-
-        out["Status"] = capo_datasync.types.phase_status.serialize_cbor(value["status"])
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_detail" in value:
-        out["ErrorDetail"] = value["error_detail"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ReportResult:
     out: ReportResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

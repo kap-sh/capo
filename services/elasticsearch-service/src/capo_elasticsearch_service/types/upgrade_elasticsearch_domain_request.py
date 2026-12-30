@@ -39,26 +39,3 @@ def serialize_json(value: UpgradeElasticsearchDomainRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpgradeElasticsearchDomainRequest:
-    out: UpgradeElasticsearchDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("TargetVersion") is not None:
-        out["target_version"] = data["TargetVersion"]
-    else:
-        out["target_version"] = ""
-    if data.get("PerformCheckOnly") is not None:
-        out["perform_check_only"] = data["PerformCheckOnly"]
-    if data.get("DeploymentStrategyOptions") is not None:
-        import capo_elasticsearch_service.types.deployment_strategy_override_options
-
-        out["deployment_strategy_options"] = (
-            capo_elasticsearch_service.types.deployment_strategy_override_options.deserialize_json(
-                data["DeploymentStrategyOptions"]
-            )
-        )
-    return out

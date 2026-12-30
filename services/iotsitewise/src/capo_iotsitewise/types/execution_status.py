@@ -14,14 +14,6 @@ class ExecutionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionStatus) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.execution_state
-
-    out["state"] = capo_iotsitewise.types.execution_state.serialize_json(value["state"])
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionStatus:
     out: ExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

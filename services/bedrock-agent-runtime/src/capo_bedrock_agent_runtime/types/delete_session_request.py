@@ -19,12 +19,3 @@ class DeleteSessionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSessionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSessionRequest:
-    out: DeleteSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionIdentifier") is not None:
-        out["session_identifier"] = data["sessionIdentifier"]
-    else:
-        out["session_identifier"] = ""
-    return out

@@ -18,14 +18,3 @@ def serialize_json(value: UpdateFlowPermissionsInputGrantPermissionsList) -> lis
     for item in value:
         out.append(capo_quicksight.types.permission.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> UpdateFlowPermissionsInputGrantPermissionsList:
-    import capo_quicksight.types.permission
-
-    out: UpdateFlowPermissionsInputGrantPermissionsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.permission.deserialize_json(item))
-    return out

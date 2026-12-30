@@ -56,36 +56,3 @@ def serialize_aws_json_1_1(value: CreateDataProviderMessage) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDataProviderMessage:
-    out: CreateDataProviderMessage = {}  # type: ignore[typeddict-item]
-    if data.get("DataProviderName") is not None:
-        out["data_provider_name"] = data["DataProviderName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Engine") is not None:
-        out["engine"] = data["Engine"]
-    else:
-        out["engine"] = ""
-    if data.get("Virtual") is not None:
-        out["virtual"] = data["Virtual"]
-    if data.get("Settings") is not None:
-        import capo_database_migration_service.types.data_provider_settings
-
-        out["settings"] = (
-            capo_database_migration_service.types.data_provider_settings.deserialize_aws_json_1_1(
-                data["Settings"]
-            )
-        )
-    else:
-        out["settings"] = {"$unknown": {"name": ""}}
-    if data.get("Tags") is not None:
-        import capo_database_migration_service.types.tag_list
-
-        out["tags"] = (
-            capo_database_migration_service.types.tag_list.deserialize_aws_json_1_1(
-                data["Tags"]
-            )
-        )
-    return out

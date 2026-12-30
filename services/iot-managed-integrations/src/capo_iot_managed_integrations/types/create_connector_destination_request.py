@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_managed_integrations.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_managed_integrations.types.auth_config
     import capo_iot_managed_integrations.types.auth_type
@@ -72,47 +70,4 @@ def serialize_json(value: CreateConnectorDestinationRequest) -> dict:
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateConnectorDestinationRequest:
-    out: CreateConnectorDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("CloudConnectorId") is not None:
-        out["cloud_connector_id"] = data["CloudConnectorId"]
-    else:
-        out["cloud_connector_id"] = ""
-    if data.get("AuthType") is not None:
-        import capo_iot_managed_integrations.types.auth_type
-
-        out["auth_type"] = (
-            capo_iot_managed_integrations.types.auth_type.deserialize_json(
-                data["AuthType"]
-            )
-        )
-    if data.get("AuthConfig") is not None:
-        import capo_iot_managed_integrations.types.auth_config
-
-        out["auth_config"] = (
-            capo_iot_managed_integrations.types.auth_config.deserialize_json(
-                data["AuthConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateConnectorDestinationRequest.auth_config required"
-        )
-    if data.get("SecretsManager") is not None:
-        import capo_iot_managed_integrations.types.secrets_manager
-
-        out["secrets_manager"] = (
-            capo_iot_managed_integrations.types.secrets_manager.deserialize_json(
-                data["SecretsManager"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

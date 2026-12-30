@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.additional_plan_options_map
     import capo_glue.types.catalog_entries
@@ -69,53 +67,6 @@ def serialize_aws_json_1_1(value: GetPlanRequest) -> dict:
         out["AdditionalPlanOptionsMap"] = (
             capo_glue.types.additional_plan_options_map.serialize_aws_json_1_1(
                 value["additional_plan_options_map"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetPlanRequest:
-    out: GetPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Mapping") is not None:
-        import capo_glue.types.mapping_list
-
-        out["mapping"] = capo_glue.types.mapping_list.deserialize_aws_json_1_1(
-            data["Mapping"]
-        )
-    else:
-        out["mapping"] = []
-    if data.get("Source") is not None:
-        import capo_glue.types.catalog_entry
-
-        out["source"] = capo_glue.types.catalog_entry.deserialize_aws_json_1_1(
-            data["Source"]
-        )
-    else:
-        raise DeserializationError("GetPlanRequest.source required")
-    if data.get("Sinks") is not None:
-        import capo_glue.types.catalog_entries
-
-        out["sinks"] = capo_glue.types.catalog_entries.deserialize_aws_json_1_1(
-            data["Sinks"]
-        )
-    if data.get("Location") is not None:
-        import capo_glue.types.location
-
-        out["location"] = capo_glue.types.location.deserialize_aws_json_1_1(
-            data["Location"]
-        )
-    if data.get("Language") is not None:
-        import capo_glue.types.language
-
-        out["language"] = capo_glue.types.language.deserialize_aws_json_1_1(
-            data["Language"]
-        )
-    if data.get("AdditionalPlanOptionsMap") is not None:
-        import capo_glue.types.additional_plan_options_map
-
-        out["additional_plan_options_map"] = (
-            capo_glue.types.additional_plan_options_map.deserialize_aws_json_1_1(
-                data["AdditionalPlanOptionsMap"]
             )
         )
     return out

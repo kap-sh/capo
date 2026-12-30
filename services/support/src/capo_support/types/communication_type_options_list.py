@@ -11,17 +11,6 @@ CommunicationTypeOptionsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommunicationTypeOptionsList) -> list:
-    import capo_support.types.communication_type_options
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_support.types.communication_type_options.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CommunicationTypeOptionsList:
     import capo_support.types.communication_type_options
 

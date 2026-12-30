@@ -20,16 +20,3 @@ def serialize_json(value: GeocodeAdditionalFeatureList) -> list:
             capo_geo_places.types.geocode_additional_feature.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> GeocodeAdditionalFeatureList:
-    import capo_geo_places.types.geocode_additional_feature
-
-    out: GeocodeAdditionalFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_places.types.geocode_additional_feature.deserialize_json(item)
-        )
-    return out

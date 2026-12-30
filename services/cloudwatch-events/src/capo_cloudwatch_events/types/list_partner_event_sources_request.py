@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: ListPartnerEventSourcesRequest) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPartnerEventSourcesRequest:
-    out: ListPartnerEventSourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NamePrefix") is not None:
-        out["name_prefix"] = data["NamePrefix"]
-    else:
-        out["name_prefix"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

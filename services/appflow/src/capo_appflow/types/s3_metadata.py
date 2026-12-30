@@ -8,11 +8,6 @@ class S3Metadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Metadata) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> S3Metadata:
     out: S3Metadata = {}  # type: ignore[typeddict-item]
     return out

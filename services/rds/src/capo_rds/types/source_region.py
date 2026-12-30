@@ -25,27 +25,6 @@ class SourceRegion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SourceRegion, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "region_name" in value:
-        pairs.append((f"{key_prefix}RegionName", str(value["region_name"])))
-    if "endpoint" in value:
-        pairs.append((f"{key_prefix}Endpoint", str(value["endpoint"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "supports_db_instance_automated_backups_replication" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SupportsDBInstanceAutomatedBackupsReplication",
-                "true"
-                if value["supports_db_instance_automated_backups_replication"]
-                else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> SourceRegion:
     out: SourceRegion = {}  # type: ignore[typeddict-item]
     child_region_name = el.find("RegionName")

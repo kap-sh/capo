@@ -29,35 +29,6 @@ class NodeOutputField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeOutputField) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_bedrock_agent_runtime.types.node_execution_content
-
-    out["content"] = (
-        capo_bedrock_agent_runtime.types.node_execution_content.serialize_json(
-            value["content"]
-        )
-    )
-    if "next" in value:
-        import capo_bedrock_agent_runtime.types.node_output_next_list
-
-        out["next"] = (
-            capo_bedrock_agent_runtime.types.node_output_next_list.serialize_json(
-                value["next"]
-            )
-        )
-    if "type" in value:
-        import capo_bedrock_agent_runtime.types.flow_node_io_data_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.flow_node_io_data_type.serialize_json(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NodeOutputField:
     out: NodeOutputField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

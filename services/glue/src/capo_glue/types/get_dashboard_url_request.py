@@ -33,28 +33,3 @@ def serialize_aws_json_1_1(value: GetDashboardUrlRequest) -> dict:
     if "request_origin" in value:
         out["RequestOrigin"] = value["request_origin"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDashboardUrlRequest:
-    out: GetDashboardUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("ResourceType") is not None:
-        import capo_glue.types.glue_resource_type
-
-        out["resource_type"] = (
-            capo_glue.types.glue_resource_type.deserialize_aws_json_1_1(
-                data["ResourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_glue.types.glue_resource_type.GlueResourceType", ""
-        )
-    if data.get("RequestOrigin") is not None:
-        out["request_origin"] = data["RequestOrigin"]
-    return out

@@ -21,17 +21,6 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Recommendation) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "recommendation_description" in value:
-        out["RecommendationDescription"] = value["recommendation_description"]
-    if "recommendation_details" in value:
-        out["RecommendationDetails"] = value["recommendation_details"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:
@@ -44,17 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> Recommendation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Recommendation) -> dict:
-    out: dict = {}
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "recommendation_description" in value:
-        out["RecommendationDescription"] = value["recommendation_description"]
-    if "recommendation_details" in value:
-        out["RecommendationDetails"] = value["recommendation_details"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:

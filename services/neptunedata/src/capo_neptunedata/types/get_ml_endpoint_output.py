@@ -25,29 +25,6 @@ class GetMLEndpointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMLEndpointOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "endpoint" in value:
-        import capo_neptunedata.types.ml_resource_definition
-
-        out["endpoint"] = capo_neptunedata.types.ml_resource_definition.serialize_json(
-            value["endpoint"]
-        )
-    if "endpoint_config" in value:
-        import capo_neptunedata.types.ml_config_definition
-
-        out["endpointConfig"] = (
-            capo_neptunedata.types.ml_config_definition.serialize_json(
-                value["endpoint_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMLEndpointOutput:
     out: GetMLEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

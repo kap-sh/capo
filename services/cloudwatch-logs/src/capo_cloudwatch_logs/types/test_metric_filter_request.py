@@ -29,22 +29,3 @@ def serialize_aws_json_1_1(value: TestMetricFilterRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TestMetricFilterRequest:
-    out: TestMetricFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterPattern") is not None:
-        out["filter_pattern"] = data["filterPattern"]
-    else:
-        out["filter_pattern"] = ""
-    if data.get("logEventMessages") is not None:
-        import capo_cloudwatch_logs.types.test_event_messages
-
-        out["log_event_messages"] = (
-            capo_cloudwatch_logs.types.test_event_messages.deserialize_aws_json_1_1(
-                data["logEventMessages"]
-            )
-        )
-    else:
-        out["log_event_messages"] = []
-    return out

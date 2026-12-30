@@ -24,19 +24,6 @@ def serialize_json(value: StartUserAccessTasksRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartUserAccessTasksRequest:
-    out: StartUserAccessTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appBundleIdentifier") is not None:
-        out["app_bundle_identifier"] = data["appBundleIdentifier"]
-    else:
-        out["app_bundle_identifier"] = ""
-    if data.get("email") is not None:
-        out["email"] = data["email"]
-    else:
-        out["email"] = ""
-    return out
-
-
 def redact_sensitive(value: StartUserAccessTasksRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:

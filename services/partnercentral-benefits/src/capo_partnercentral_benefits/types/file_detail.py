@@ -30,38 +30,6 @@ class FileDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FileDetail) -> dict:
-    out: dict = {}
-    out["FileURI"] = value["file_uri"]
-    if "business_use_case" in value:
-        out["BusinessUseCase"] = value["business_use_case"]
-    if "file_name" in value:
-        out["FileName"] = value["file_name"]
-    if "file_status" in value:
-        out["FileStatus"] = value["file_status"]
-    if "file_status_reason" in value:
-        out["FileStatusReason"] = value["file_status_reason"]
-    if "file_type" in value:
-        import capo_partnercentral_benefits.types.file_type
-
-        out["FileType"] = (
-            capo_partnercentral_benefits.types.file_type.serialize_aws_json_1_0(
-                value["file_type"]
-            )
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_partnercentral_benefits.types.timestamp
-
-        out["CreatedAt"] = (
-            capo_partnercentral_benefits.types.timestamp.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FileDetail:
     out: FileDetail = {}  # type: ignore[typeddict-item]
     if data.get("FileURI") is not None:

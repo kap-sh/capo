@@ -12,9 +12,5 @@ InstanceHealthStatusValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceHealthStatusValue) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> InstanceHealthStatusValue:
     return cast(InstanceHealthStatusValue, data)

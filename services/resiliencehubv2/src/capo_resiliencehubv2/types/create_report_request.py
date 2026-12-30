@@ -34,28 +34,3 @@ def serialize_json(value: CreateReportRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateReportRequest:
-    out: CreateReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("reportType") is not None:
-        import capo_resiliencehubv2.types.report_type
-
-        out["report_type"] = capo_resiliencehubv2.types.report_type.deserialize_json(
-            data["reportType"]
-        )
-    else:
-        import typing
-
-        out["report_type"] = typing.cast(
-            "capo_resiliencehubv2.types.report_type.ReportType", ""
-        )
-    if data.get("testRunId") is not None:
-        out["test_run_id"] = data["testRunId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

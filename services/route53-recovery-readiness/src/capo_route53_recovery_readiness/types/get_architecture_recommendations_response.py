@@ -24,29 +24,6 @@ class GetArchitectureRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetArchitectureRecommendationsResponse) -> dict:
-    out: dict = {}
-    if "last_audit_timestamp" in value:
-        import capo_route53_recovery_readiness.types.last_audit_timestamp
-
-        out["lastAuditTimestamp"] = (
-            capo_route53_recovery_readiness.types.last_audit_timestamp.serialize_json(
-                value["last_audit_timestamp"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "recommendations" in value:
-        import capo_route53_recovery_readiness.types.__list_of_recommendation
-
-        out["recommendations"] = (
-            capo_route53_recovery_readiness.types.__list_of_recommendation.serialize_json(
-                value["recommendations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetArchitectureRecommendationsResponse:
     out: GetArchitectureRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("lastAuditTimestamp") is not None:

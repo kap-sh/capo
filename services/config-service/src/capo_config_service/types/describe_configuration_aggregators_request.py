@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: DescribeConfigurationAggregatorsRequest) -> di
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationAggregatorsRequest:
-    out: DescribeConfigurationAggregatorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationAggregatorNames") is not None:
-        import capo_config_service.types.configuration_aggregator_name_list
-
-        out["configuration_aggregator_names"] = (
-            capo_config_service.types.configuration_aggregator_name_list.deserialize_aws_json_1_1(
-                data["ConfigurationAggregatorNames"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

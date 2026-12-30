@@ -37,20 +37,3 @@ def serialize_json(value: TagCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TagCondition:
-    out: TagCondition = {}  # type: ignore[typeddict-item]
-    if data.get("TagKey") is not None:
-        out["tag_key"] = data["TagKey"]
-    if data.get("TagValue") is not None:
-        out["tag_value"] = data["TagValue"]
-    if data.get("ComparisonType") is not None:
-        import capo_connect_contact_lens.types.tag_comparison_type
-
-        out["comparison_type"] = (
-            capo_connect_contact_lens.types.tag_comparison_type.deserialize_json(
-                data["ComparisonType"]
-            )
-        )
-    return out

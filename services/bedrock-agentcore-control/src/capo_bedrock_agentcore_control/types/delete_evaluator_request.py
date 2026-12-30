@@ -17,12 +17,3 @@ class DeleteEvaluatorRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteEvaluatorRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEvaluatorRequest:
-    out: DeleteEvaluatorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("evaluatorId") is not None:
-        out["evaluator_id"] = data["evaluatorId"]
-    else:
-        out["evaluator_id"] = ""
-    return out

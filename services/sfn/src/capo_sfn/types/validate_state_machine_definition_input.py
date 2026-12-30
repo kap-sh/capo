@@ -49,31 +49,6 @@ def serialize_aws_json_1_0(value: ValidateStateMachineDefinitionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ValidateStateMachineDefinitionInput:
-    out: ValidateStateMachineDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("definition") is not None:
-        out["definition"] = data["definition"]
-    else:
-        out["definition"] = ""
-    if data.get("type") is not None:
-        import capo_sfn.types.state_machine_type
-
-        out["type"] = capo_sfn.types.state_machine_type.deserialize_aws_json_1_0(
-            data["type"]
-        )
-    if data.get("severity") is not None:
-        import capo_sfn.types.validate_state_machine_definition_severity
-
-        out["severity"] = (
-            capo_sfn.types.validate_state_machine_definition_severity.deserialize_aws_json_1_0(
-                data["severity"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out
-
-
 def redact_sensitive(value: ValidateStateMachineDefinitionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

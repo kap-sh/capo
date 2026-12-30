@@ -44,30 +44,3 @@ def serialize_aws_json_1_0(value: GetCustomerAccountStatisticsRequest) -> dict:
     if "include_missing" in value:
         out["IncludeMissing"] = value["include_missing"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountStatisticsRequest:
-    out: GetCustomerAccountStatisticsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Filter") is not None:
-        import capo_partnercentral_selling.types.filter
-
-        out["filter"] = (
-            capo_partnercentral_selling.types.filter.deserialize_aws_json_1_0(
-                data["Filter"]
-            )
-        )
-    if data.get("Aggregations") is not None:
-        import capo_partnercentral_selling.types.aggregation_request_list
-
-        out["aggregations"] = (
-            capo_partnercentral_selling.types.aggregation_request_list.deserialize_aws_json_1_0(
-                data["Aggregations"]
-            )
-        )
-    if data.get("IncludeMissing") is not None:
-        out["include_missing"] = data["IncludeMissing"]
-    return out

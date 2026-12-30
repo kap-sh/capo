@@ -16,19 +16,6 @@ class GetAccountSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountSettingsOutput) -> dict:
-    out: dict = {}
-    if "account_settings" in value:
-        import capo_resource_groups.types.account_settings
-
-        out["AccountSettings"] = (
-            capo_resource_groups.types.account_settings.serialize_json(
-                value["account_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountSettingsOutput:
     out: GetAccountSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccountSettings") is not None:

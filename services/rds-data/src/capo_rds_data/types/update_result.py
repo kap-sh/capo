@@ -14,17 +14,6 @@ class UpdateResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResult) -> dict:
-    out: dict = {}
-    if "generated_fields" in value:
-        import capo_rds_data.types.field_list
-
-        out["generatedFields"] = capo_rds_data.types.field_list.serialize_json(
-            value["generated_fields"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateResult:
     out: UpdateResult = {}  # type: ignore[typeddict-item]
     if data.get("generatedFields") is not None:

@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: ListSecurityConfigurationsInput) -> dict:
     if "marker" in value:
         out["Marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSecurityConfigurationsInput:
-    out: ListSecurityConfigurationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out

@@ -8,11 +8,6 @@ class StandardSourceEndpointAssociatedResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardSourceEndpointAssociatedResourceDetails) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StandardSourceEndpointAssociatedResourceDetails:
     out: StandardSourceEndpointAssociatedResourceDetails = {}  # type: ignore[typeddict-item]
     return out

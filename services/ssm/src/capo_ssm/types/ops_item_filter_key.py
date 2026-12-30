@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#OpsItemFilterKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OpsItemFilterKey: TypeAlias = Literal[
     "Status",
@@ -46,7 +46,3 @@ OpsItemFilterKey: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: OpsItemFilterKey) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> OpsItemFilterKey:
-    return cast(OpsItemFilterKey, data)

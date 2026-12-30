@@ -14,13 +14,6 @@ class CreateTrustedEntitySetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTrustedEntitySetResponse) -> dict:
-    out: dict = {}
-    if "trusted_entity_set_id" in value:
-        out["trustedEntitySetId"] = value["trusted_entity_set_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTrustedEntitySetResponse:
     out: CreateTrustedEntitySetResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustedEntitySetId") is not None:

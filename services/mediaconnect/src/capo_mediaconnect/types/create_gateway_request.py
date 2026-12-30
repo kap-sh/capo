@@ -44,26 +44,3 @@ def serialize_json(value: CreateGatewayRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateGatewayRequest:
-    out: CreateGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("egressCidrBlocks") is not None:
-        import capo_mediaconnect.types.__list_of_string
-
-        out["egress_cidr_blocks"] = (
-            capo_mediaconnect.types.__list_of_string.deserialize_json(
-                data["egressCidrBlocks"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("networks") is not None:
-        import capo_mediaconnect.types.__list_of_gateway_network
-
-        out["networks"] = (
-            capo_mediaconnect.types.__list_of_gateway_network.deserialize_json(
-                data["networks"]
-            )
-        )
-    return out

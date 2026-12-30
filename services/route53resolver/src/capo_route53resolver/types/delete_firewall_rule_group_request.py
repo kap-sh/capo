@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteFirewallRuleGroupRequest) -> dict:
     out: dict = {}
     out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFirewallRuleGroupRequest:
-    out: DeleteFirewallRuleGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallRuleGroupId") is not None:
-        out["firewall_rule_group_id"] = data["FirewallRuleGroupId"]
-    else:
-        out["firewall_rule_group_id"] = ""
-    return out

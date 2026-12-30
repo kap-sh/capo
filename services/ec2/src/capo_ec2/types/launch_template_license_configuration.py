@@ -16,19 +16,6 @@ class LaunchTemplateLicenseConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LaunchTemplateLicenseConfiguration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "license_configuration_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}LicenseConfigurationArn",
-                str(value["license_configuration_arn"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> LaunchTemplateLicenseConfiguration:
     out: LaunchTemplateLicenseConfiguration = {}  # type: ignore[typeddict-item]
     child_license_configuration_arn = el.find("licenseConfigurationArn")

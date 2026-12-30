@@ -20,19 +20,6 @@ class Ec2Metadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2Metadata) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_inspector2.types.tag_map
-
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
-    if "ami_id" in value:
-        out["amiId"] = value["ami_id"]
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    return out
-
-
 def deserialize_json(data: dict) -> Ec2Metadata:
     out: Ec2Metadata = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

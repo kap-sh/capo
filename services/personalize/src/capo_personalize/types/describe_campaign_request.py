@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeCampaignRequest) -> dict:
     out: dict = {}
     out["campaignArn"] = value["campaign_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeCampaignRequest:
-    out: DescribeCampaignRequest = {}  # type: ignore[typeddict-item]
-    if data.get("campaignArn") is not None:
-        out["campaign_arn"] = data["campaignArn"]
-    else:
-        out["campaign_arn"] = ""
-    return out

@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: EmailMfaSettingsType) -> dict:
     out["Enabled"] = value.get("enabled", False)
     out["PreferredMfa"] = value.get("preferred_mfa", False)
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EmailMfaSettingsType:
-    out: EmailMfaSettingsType = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("PreferredMfa") is not None:
-        out["preferred_mfa"] = data["PreferredMfa"]
-    else:
-        out["preferred_mfa"] = False
-    return out

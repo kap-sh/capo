@@ -53,52 +53,6 @@ class GetAssessmentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAssessmentOutput) -> dict:
-    out: dict = {}
-    out["assessmentId"] = value["assessment_id"]
-    out["environment"] = value["environment"]
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    out["project"] = value["project"]
-    import capo_assurance.types.assessment_status
-
-    out["status"] = capo_assurance.types.assessment_status.serialize_cbor(
-        value["status"]
-    )
-    if "result" in value:
-        out["result"] = value["result"]
-    if "outcome_percentage" in value:
-        out["outcomePercentage"] = value["outcome_percentage"]
-    if "context" in value:
-        out["context"] = value["context"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_assurance.types._prelude.timestamp
-
-    out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "organization_summary" in value:
-        import capo_assurance.types.organization_summary
-
-        out["organizationSummary"] = (
-            capo_assurance.types.organization_summary.serialize_cbor(
-                value["organization_summary"]
-            )
-        )
-    if "trigger" in value:
-        import capo_assurance.types.assessment_trigger
-
-        out["trigger"] = capo_assurance.types.assessment_trigger.serialize_cbor(
-            value["trigger"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAssessmentOutput:
     out: GetAssessmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:

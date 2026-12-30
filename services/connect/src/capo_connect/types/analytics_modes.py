@@ -16,14 +16,3 @@ def serialize_json(value: AnalyticsModes) -> list:
     for item in value:
         out.append(capo_connect.types.analytics_mode.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AnalyticsModes:
-    import capo_connect.types.analytics_mode
-
-    out: AnalyticsModes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.analytics_mode.deserialize_json(item))
-    return out

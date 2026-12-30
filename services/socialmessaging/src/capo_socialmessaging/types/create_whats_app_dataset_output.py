@@ -14,12 +14,6 @@ class CreateWhatsAppDatasetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWhatsAppDatasetOutput) -> dict:
-    out: dict = {}
-    out["datasetId"] = value["dataset_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWhatsAppDatasetOutput:
     out: CreateWhatsAppDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:

@@ -43,35 +43,6 @@ class DescribeRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRuleResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "event_pattern" in value:
-        out["EventPattern"] = value["event_pattern"]
-    if "schedule_expression" in value:
-        out["ScheduleExpression"] = value["schedule_expression"]
-    if "state" in value:
-        import capo_eventbridge.types.rule_state
-
-        out["State"] = capo_eventbridge.types.rule_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "managed_by" in value:
-        out["ManagedBy"] = value["managed_by"]
-    if "event_bus_name" in value:
-        out["EventBusName"] = value["event_bus_name"]
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeRuleResponse:
     out: DescribeRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

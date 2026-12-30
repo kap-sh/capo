@@ -17,12 +17,3 @@ class GetReadinessCheckRequest(TypedDict, closed=True):
 def serialize_json(value: GetReadinessCheckRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetReadinessCheckRequest:
-    out: GetReadinessCheckRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ReadinessCheckName") is not None:
-        out["readiness_check_name"] = data["ReadinessCheckName"]
-    else:
-        out["readiness_check_name"] = ""
-    return out

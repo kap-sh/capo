@@ -18,14 +18,3 @@ def serialize_json(value: TileAdditionalFeatureList) -> list:
     for item in value:
         out.append(capo_geo_maps.types.tile_additional_feature.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TileAdditionalFeatureList:
-    import capo_geo_maps.types.tile_additional_feature
-
-    out: TileAdditionalFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_geo_maps.types.tile_additional_feature.deserialize_json(item))
-    return out

@@ -56,36 +56,3 @@ def serialize_json(value: UpdateIndexRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateIndexRequest:
-    out: UpdateIndexRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("indexId") is not None:
-        out["index_id"] = data["indexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("capacityConfiguration") is not None:
-        import capo_qbusiness.types.index_capacity_configuration
-
-        out["capacity_configuration"] = (
-            capo_qbusiness.types.index_capacity_configuration.deserialize_json(
-                data["capacityConfiguration"]
-            )
-        )
-    if data.get("documentAttributeConfigurations") is not None:
-        import capo_qbusiness.types.document_attribute_configurations
-
-        out["document_attribute_configurations"] = (
-            capo_qbusiness.types.document_attribute_configurations.deserialize_json(
-                data["documentAttributeConfigurations"]
-            )
-        )
-    return out

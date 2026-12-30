@@ -32,33 +32,6 @@ class ConnectionAlias(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionAlias) -> dict:
-    out: dict = {}
-    if "connection_string" in value:
-        out["ConnectionString"] = value["connection_string"]
-    if "alias_id" in value:
-        out["AliasId"] = value["alias_id"]
-    if "state" in value:
-        import capo_workspaces.types.connection_alias_state
-
-        out["State"] = (
-            capo_workspaces.types.connection_alias_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "associations" in value:
-        import capo_workspaces.types.connection_alias_association_list
-
-        out["Associations"] = (
-            capo_workspaces.types.connection_alias_association_list.serialize_aws_json_1_1(
-                value["associations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectionAlias:
     out: ConnectionAlias = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionString") is not None:
@@ -87,31 +60,6 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionAlias:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionAlias) -> dict:
-    out: dict = {}
-    if "connection_string" in value:
-        out["ConnectionString"] = value["connection_string"]
-    if "alias_id" in value:
-        out["AliasId"] = value["alias_id"]
-    if "state" in value:
-        import capo_workspaces.types.connection_alias_state
-
-        out["State"] = capo_workspaces.types.connection_alias_state.serialize_cbor(
-            value["state"]
-        )
-    if "owner_account_id" in value:
-        out["OwnerAccountId"] = value["owner_account_id"]
-    if "associations" in value:
-        import capo_workspaces.types.connection_alias_association_list
-
-        out["Associations"] = (
-            capo_workspaces.types.connection_alias_association_list.serialize_cbor(
-                value["associations"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConnectionAlias:
     out: ConnectionAlias = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionString") is not None:

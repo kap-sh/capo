@@ -30,30 +30,6 @@ class GetCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetCertificateResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "certificate" in value:
-        pairs.append((f"{key_prefix}Certificate", str(value["certificate"])))
-    if "certificate_chain" in value:
-        pairs.append((f"{key_prefix}CertificateChain", str(value["certificate_chain"])))
-    if "not_before" in value:
-        import capo_sts.types.date_type
-
-        capo_sts.types.date_type.serialize_query(
-            value["not_before"], pairs, f"{key_prefix}NotBefore"
-        )
-    if "not_after" in value:
-        import capo_sts.types.date_type
-
-        capo_sts.types.date_type.serialize_query(
-            value["not_after"], pairs, f"{key_prefix}NotAfter"
-        )
-    if "subject" in value:
-        pairs.append((f"{key_prefix}Subject", str(value["subject"])))
-
-
 def deserialize_query(el: Element) -> GetCertificateResponse:
     out: GetCertificateResponse = {}  # type: ignore[typeddict-item]
     child_certificate = el.find("Certificate")

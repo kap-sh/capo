@@ -18,17 +18,6 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessDeniedException_) -> dict:
-    out: dict = {}
-    out["errorCode"] = value["error_code"]
-    out["message"] = value["message"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

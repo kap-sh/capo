@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.client_request_token
     import capo_rekognition.types.job_tag
@@ -83,49 +81,6 @@ def serialize_aws_json_1_1(value: StartLabelDetectionRequest) -> dict:
         out["Settings"] = (
             capo_rekognition.types.label_detection_settings.serialize_aws_json_1_1(
                 value["settings"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartLabelDetectionRequest:
-    out: StartLabelDetectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Video") is not None:
-        import capo_rekognition.types.video
-
-        out["video"] = capo_rekognition.types.video.deserialize_aws_json_1_1(
-            data["Video"]
-        )
-    else:
-        raise DeserializationError("StartLabelDetectionRequest.video required")
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("MinConfidence") is not None:
-        out["min_confidence"] = float(data["MinConfidence"])
-    if data.get("NotificationChannel") is not None:
-        import capo_rekognition.types.notification_channel
-
-        out["notification_channel"] = (
-            capo_rekognition.types.notification_channel.deserialize_aws_json_1_1(
-                data["NotificationChannel"]
-            )
-        )
-    if data.get("JobTag") is not None:
-        out["job_tag"] = data["JobTag"]
-    if data.get("Features") is not None:
-        import capo_rekognition.types.label_detection_feature_list
-
-        out["features"] = (
-            capo_rekognition.types.label_detection_feature_list.deserialize_aws_json_1_1(
-                data["Features"]
-            )
-        )
-    if data.get("Settings") is not None:
-        import capo_rekognition.types.label_detection_settings
-
-        out["settings"] = (
-            capo_rekognition.types.label_detection_settings.deserialize_aws_json_1_1(
-                data["Settings"]
             )
         )
     return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.repostspace#FeatureEnableParameter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FeatureEnableParameter: TypeAlias = Literal[
     "ENABLED",
@@ -11,7 +11,3 @@ FeatureEnableParameter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FeatureEnableParameter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FeatureEnableParameter:
-    return cast(FeatureEnableParameter, data)

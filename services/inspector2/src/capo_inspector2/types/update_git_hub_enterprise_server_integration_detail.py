@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_inspector2.errors import DeserializationError, SerializationError
+from capo_inspector2.errors import SerializationError
 from capo_inspector2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -56,34 +56,6 @@ def serialize_json(value: UpdateGitHubEnterpriseServerIntegrationDetail) -> dict
     else:
         raise SerializationError(
             "UpdateGitHubEnterpriseServerIntegrationDetail: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> UpdateGitHubEnterpriseServerIntegrationDetail:
-    if data.get("appInstallation") is not None:
-        import capo_inspector2.types.update_git_hub_enterprise_server_app_installation_detail
-
-        return {
-            "appInstallation": capo_inspector2.types.update_git_hub_enterprise_server_app_installation_detail.deserialize_json(
-                data["appInstallation"]
-            )
-        }
-    elif data.get("appRegistration") is not None:
-        import capo_inspector2.types.git_hub_enterprise_server_app_registration_detail
-
-        return {
-            "appRegistration": capo_inspector2.types.git_hub_enterprise_server_app_registration_detail.deserialize_json(
-                data["appRegistration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "UpdateGitHubEnterpriseServerIntegrationDetail: no recognized variant key"
         )
 
 

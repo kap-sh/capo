@@ -22,23 +22,6 @@ class BatchGetApplicationRevisionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetApplicationRevisionsOutput) -> dict:
-    out: dict = {}
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "revisions" in value:
-        import capo_codedeploy.types.revision_info_list
-
-        out["revisions"] = (
-            capo_codedeploy.types.revision_info_list.serialize_aws_json_1_1(
-                value["revisions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationRevisionsOutput:
     out: BatchGetApplicationRevisionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:
@@ -57,21 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationRevisionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetApplicationRevisionsOutput) -> dict:
-    out: dict = {}
-    if "application_name" in value:
-        out["applicationName"] = value["application_name"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "revisions" in value:
-        import capo_codedeploy.types.revision_info_list
-
-        out["revisions"] = capo_codedeploy.types.revision_info_list.serialize_cbor(
-            value["revisions"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetApplicationRevisionsOutput:
     out: BatchGetApplicationRevisionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationName") is not None:

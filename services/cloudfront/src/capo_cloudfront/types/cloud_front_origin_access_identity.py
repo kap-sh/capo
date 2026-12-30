@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.cloud_front_origin_access_identity_config
@@ -23,22 +23,6 @@ class CloudFrontOriginAccessIdentity(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: CloudFrontOriginAccessIdentity, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "S3CanonicalUserId").text = str(value["s3_canonical_user_id"])
-    if "cloud_front_origin_access_identity_config" in value:
-        import capo_cloudfront.types.cloud_front_origin_access_identity_config
-
-        capo_cloudfront.types.cloud_front_origin_access_identity_config.serialize_xml(
-            value["cloud_front_origin_access_identity_config"],
-            el,
-            "CloudFrontOriginAccessIdentityConfig",
-        )
-
-
 def deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentity:
     out: CloudFrontOriginAccessIdentity = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

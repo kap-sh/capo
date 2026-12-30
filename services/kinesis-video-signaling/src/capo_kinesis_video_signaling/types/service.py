@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideosignaling#Service``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Service: TypeAlias = Literal["TURN",]
 
@@ -8,7 +8,3 @@ Service: TypeAlias = Literal["TURN",]
 # --- restJson1 ser/de ---
 def serialize_json(value: Service) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Service:
-    return cast(Service, data)

@@ -135,69 +135,6 @@ def serialize_aws_json_1_1(value: CreateMatchmakingConfigurationInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateMatchmakingConfigurationInput:
-    out: CreateMatchmakingConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("GameSessionQueueArns") is not None:
-        import capo_gamelift.types.queue_arns_list
-
-        out["game_session_queue_arns"] = (
-            capo_gamelift.types.queue_arns_list.deserialize_aws_json_1_1(
-                data["GameSessionQueueArns"]
-            )
-        )
-    if data.get("RequestTimeoutSeconds") is not None:
-        out["request_timeout_seconds"] = data["RequestTimeoutSeconds"]
-    if data.get("AcceptanceTimeoutSeconds") is not None:
-        out["acceptance_timeout_seconds"] = data["AcceptanceTimeoutSeconds"]
-    if data.get("AcceptanceRequired") is not None:
-        out["acceptance_required"] = data["AcceptanceRequired"]
-    if data.get("RuleSetName") is not None:
-        out["rule_set_name"] = data["RuleSetName"]
-    if data.get("NotificationTarget") is not None:
-        out["notification_target"] = data["NotificationTarget"]
-    if data.get("AdditionalPlayerCount") is not None:
-        out["additional_player_count"] = data["AdditionalPlayerCount"]
-    if data.get("CustomEventData") is not None:
-        out["custom_event_data"] = data["CustomEventData"]
-    if data.get("GameProperties") is not None:
-        import capo_gamelift.types.game_property_list
-
-        out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_aws_json_1_1(
-                data["GameProperties"]
-            )
-        )
-    if data.get("GameSessionData") is not None:
-        out["game_session_data"] = data["GameSessionData"]
-    if data.get("BackfillMode") is not None:
-        import capo_gamelift.types.backfill_mode
-
-        out["backfill_mode"] = (
-            capo_gamelift.types.backfill_mode.deserialize_aws_json_1_1(
-                data["BackfillMode"]
-            )
-        )
-    if data.get("FlexMatchMode") is not None:
-        import capo_gamelift.types.flex_match_mode
-
-        out["flex_match_mode"] = (
-            capo_gamelift.types.flex_match_mode.deserialize_aws_json_1_1(
-                data["FlexMatchMode"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_gamelift.types.tag_list
-
-        out["tags"] = capo_gamelift.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateMatchmakingConfigurationInput) -> dict:
     out: dict = {}
@@ -251,63 +188,6 @@ def serialize_cbor(value: CreateMatchmakingConfigurationInput) -> dict:
         import capo_gamelift.types.tag_list
 
         out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateMatchmakingConfigurationInput:
-    out: CreateMatchmakingConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("GameSessionQueueArns") is not None:
-        import capo_gamelift.types.queue_arns_list
-
-        out["game_session_queue_arns"] = (
-            capo_gamelift.types.queue_arns_list.deserialize_cbor(
-                data["GameSessionQueueArns"]
-            )
-        )
-    if data.get("RequestTimeoutSeconds") is not None:
-        out["request_timeout_seconds"] = data["RequestTimeoutSeconds"]
-    if data.get("AcceptanceTimeoutSeconds") is not None:
-        out["acceptance_timeout_seconds"] = data["AcceptanceTimeoutSeconds"]
-    if data.get("AcceptanceRequired") is not None:
-        out["acceptance_required"] = data["AcceptanceRequired"]
-    if data.get("RuleSetName") is not None:
-        out["rule_set_name"] = data["RuleSetName"]
-    if data.get("NotificationTarget") is not None:
-        out["notification_target"] = data["NotificationTarget"]
-    if data.get("AdditionalPlayerCount") is not None:
-        out["additional_player_count"] = data["AdditionalPlayerCount"]
-    if data.get("CustomEventData") is not None:
-        out["custom_event_data"] = data["CustomEventData"]
-    if data.get("GameProperties") is not None:
-        import capo_gamelift.types.game_property_list
-
-        out["game_properties"] = (
-            capo_gamelift.types.game_property_list.deserialize_cbor(
-                data["GameProperties"]
-            )
-        )
-    if data.get("GameSessionData") is not None:
-        out["game_session_data"] = data["GameSessionData"]
-    if data.get("BackfillMode") is not None:
-        import capo_gamelift.types.backfill_mode
-
-        out["backfill_mode"] = capo_gamelift.types.backfill_mode.deserialize_cbor(
-            data["BackfillMode"]
-        )
-    if data.get("FlexMatchMode") is not None:
-        import capo_gamelift.types.flex_match_mode
-
-        out["flex_match_mode"] = capo_gamelift.types.flex_match_mode.deserialize_cbor(
-            data["FlexMatchMode"]
-        )
-    if data.get("Tags") is not None:
-        import capo_gamelift.types.tag_list
-
-        out["tags"] = capo_gamelift.types.tag_list.deserialize_cbor(data["Tags"])
     return out
 
 

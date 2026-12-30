@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ReleaseStaticIpRequest) -> dict:
     out: dict = {}
     out["staticIpName"] = value["static_ip_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReleaseStaticIpRequest:
-    out: ReleaseStaticIpRequest = {}  # type: ignore[typeddict-item]
-    if data.get("staticIpName") is not None:
-        out["static_ip_name"] = data["staticIpName"]
-    else:
-        out["static_ip_name"] = ""
-    return out

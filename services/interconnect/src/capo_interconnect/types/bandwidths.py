@@ -16,27 +16,6 @@ class Bandwidths(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Bandwidths) -> dict:
-    out: dict = {}
-    if "available" in value:
-        import capo_interconnect.types.bandwidth_list
-
-        out["available"] = (
-            capo_interconnect.types.bandwidth_list.serialize_aws_json_1_0(
-                value["available"]
-            )
-        )
-    if "supported" in value:
-        import capo_interconnect.types.bandwidth_list
-
-        out["supported"] = (
-            capo_interconnect.types.bandwidth_list.serialize_aws_json_1_0(
-                value["supported"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Bandwidths:
     out: Bandwidths = {}  # type: ignore[typeddict-item]
     if data.get("available") is not None:
@@ -59,23 +38,6 @@ def deserialize_aws_json_1_0(data: dict) -> Bandwidths:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Bandwidths) -> dict:
-    out: dict = {}
-    if "available" in value:
-        import capo_interconnect.types.bandwidth_list
-
-        out["available"] = capo_interconnect.types.bandwidth_list.serialize_cbor(
-            value["available"]
-        )
-    if "supported" in value:
-        import capo_interconnect.types.bandwidth_list
-
-        out["supported"] = capo_interconnect.types.bandwidth_list.serialize_cbor(
-            value["supported"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Bandwidths:
     out: Bandwidths = {}  # type: ignore[typeddict-item]
     if data.get("available") is not None:

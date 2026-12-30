@@ -25,19 +25,6 @@ def serialize_aws_json_1_1(value: ReportFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReportFilter:
-    out: ReportFilter = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        import capo_codebuild.types.report_status_type
-
-        out["status"] = (
-            capo_codebuild.types.report_status_type.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ReportFilter) -> dict:
     out: dict = {}
@@ -46,16 +33,5 @@ def serialize_cbor(value: ReportFilter) -> dict:
 
         out["status"] = capo_codebuild.types.report_status_type.serialize_cbor(
             value["status"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ReportFilter:
-    out: ReportFilter = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        import capo_codebuild.types.report_status_type
-
-        out["status"] = capo_codebuild.types.report_status_type.deserialize_cbor(
-            data["status"]
         )
     return out

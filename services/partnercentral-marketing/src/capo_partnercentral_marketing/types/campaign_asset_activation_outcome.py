@@ -29,29 +29,6 @@ class CampaignAssetActivationOutcome(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetActivationOutcome) -> dict:
-    out: dict = {}
-    out["CampaignAssetId"] = value["campaign_asset_id"]
-    import capo_partnercentral_marketing.types.campaign_asset_activation_status
-
-    out["Status"] = (
-        capo_partnercentral_marketing.types.campaign_asset_activation_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    if "reason" in value:
-        import capo_partnercentral_marketing.types.campaign_asset_state_reason
-
-        out["Reason"] = (
-            capo_partnercentral_marketing.types.campaign_asset_state_reason.serialize_cbor(
-                value["reason"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CampaignAssetActivationOutcome:
     out: CampaignAssetActivationOutcome = {}  # type: ignore[typeddict-item]
     if data.get("CampaignAssetId") is not None:

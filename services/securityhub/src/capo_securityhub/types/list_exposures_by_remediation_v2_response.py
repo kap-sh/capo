@@ -33,37 +33,6 @@ class ListExposuresByRemediationV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExposuresByRemediationV2Response) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_securityhub.types.exposure_finding_items_list
-
-        out["Items"] = (
-            capo_securityhub.types.exposure_finding_items_list.serialize_json(
-                value["items"]
-            )
-        )
-    if "target_uid" in value:
-        out["TargetUid"] = value["target_uid"]
-    if "resource" in value:
-        import capo_securityhub.types.remediation_resource
-
-        out["Resource"] = capo_securityhub.types.remediation_resource.serialize_json(
-            value["resource"]
-        )
-    if "total_count" in value:
-        out["TotalCount"] = value["total_count"]
-    if "trait" in value:
-        import capo_securityhub.types.remediation_trait
-
-        out["Trait"] = capo_securityhub.types.remediation_trait.serialize_json(
-            value["trait"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListExposuresByRemediationV2Response:
     out: ListExposuresByRemediationV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

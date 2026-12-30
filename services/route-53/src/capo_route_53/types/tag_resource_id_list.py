@@ -17,21 +17,7 @@ def serialize_xml(value: TagResourceIdList, parent: Element, tag: str) -> None:
         SubElement(el, "ResourceId").text = str(item)
 
 
-def deserialize_xml(el: Element) -> TagResourceIdList:
-    out: TagResourceIdList = []
-    for child in el.findall("ResourceId"):
-        out.append(str(child.text or ""))
-    return out
-
-
 def serialize_xml_flat(value: TagResourceIdList, parent: Element, tag: str) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         SubElement(parent, tag).text = str(item)
-
-
-def deserialize_xml_flat(parent: Element, tag: str) -> TagResourceIdList:
-    out: TagResourceIdList = []
-    for child in parent.findall(tag):
-        out.append(str(child.text or ""))
-    return out

@@ -47,65 +47,6 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Snapshot) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    if "creation_time" in value:
-        import capo_fsx.types.creation_time
-
-        out["CreationTime"] = capo_fsx.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "lifecycle" in value:
-        import capo_fsx.types.snapshot_lifecycle
-
-        out["Lifecycle"] = capo_fsx.types.snapshot_lifecycle.serialize_aws_json_1_1(
-            value["lifecycle"]
-        )
-    if "snapshot_type" in value:
-        import capo_fsx.types.snapshot_type
-
-        out["SnapshotType"] = capo_fsx.types.snapshot_type.serialize_aws_json_1_1(
-            value["snapshot_type"]
-        )
-    if "lifecycle_transition_reason" in value:
-        import capo_fsx.types.lifecycle_transition_reason
-
-        out["LifecycleTransitionReason"] = (
-            capo_fsx.types.lifecycle_transition_reason.serialize_aws_json_1_1(
-                value["lifecycle_transition_reason"]
-            )
-        )
-    if "tags" in value:
-        import capo_fsx.types.tags
-
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
-    if "administrative_actions" in value:
-        import capo_fsx.types.administrative_actions
-
-        out["AdministrativeActions"] = (
-            capo_fsx.types.administrative_actions.serialize_aws_json_1_1(
-                value["administrative_actions"]
-            )
-        )
-    if "ontap_configuration" in value:
-        import capo_fsx.types.ontap_snapshot_configuration
-
-        out["OntapConfiguration"] = (
-            capo_fsx.types.ontap_snapshot_configuration.serialize_aws_json_1_1(
-                value["ontap_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

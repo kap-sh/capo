@@ -18,21 +18,6 @@ class BucketCountPolicyAllowsUnencryptedObjectUploads(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketCountPolicyAllowsUnencryptedObjectUploads) -> dict:
-    out: dict = {}
-    if "allows_unencrypted_object_uploads" in value:
-        out["allowsUnencryptedObjectUploads"] = value[
-            "allows_unencrypted_object_uploads"
-        ]
-    if "denies_unencrypted_object_uploads" in value:
-        out["deniesUnencryptedObjectUploads"] = value[
-            "denies_unencrypted_object_uploads"
-        ]
-    if "unknown" in value:
-        out["unknown"] = value["unknown"]
-    return out
-
-
 def deserialize_json(data: dict) -> BucketCountPolicyAllowsUnencryptedObjectUploads:
     out: BucketCountPolicyAllowsUnencryptedObjectUploads = {}  # type: ignore[typeddict-item]
     if data.get("allowsUnencryptedObjectUploads") is not None:

@@ -19,21 +19,6 @@ class DescribeTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTableResponse) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "column_list" in value:
-        import capo_redshift_data.types.column_list
-
-        out["ColumnList"] = capo_redshift_data.types.column_list.serialize_aws_json_1_1(
-            value["column_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTableResponse:
     out: DescribeTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

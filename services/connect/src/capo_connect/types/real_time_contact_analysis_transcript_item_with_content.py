@@ -23,22 +23,6 @@ class RealTimeContactAnalysisTranscriptItemWithContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisTranscriptItemWithContent) -> dict:
-    out: dict = {}
-    if "content" in value:
-        out["Content"] = value["content"]
-    out["Id"] = value["id"]
-    if "character_offsets" in value:
-        import capo_connect.types.real_time_contact_analysis_character_interval
-
-        out["CharacterOffsets"] = (
-            capo_connect.types.real_time_contact_analysis_character_interval.serialize_json(
-                value["character_offsets"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RealTimeContactAnalysisTranscriptItemWithContent:
     out: RealTimeContactAnalysisTranscriptItemWithContent = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

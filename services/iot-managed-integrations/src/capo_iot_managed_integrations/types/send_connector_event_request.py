@@ -98,58 +98,6 @@ def serialize_json(value: SendConnectorEventRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendConnectorEventRequest:
-    out: SendConnectorEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorId") is not None:
-        out["connector_id"] = data["ConnectorId"]
-    else:
-        out["connector_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    if data.get("Operation") is not None:
-        import capo_iot_managed_integrations.types.connector_event_operation
-
-        out["operation"] = (
-            capo_iot_managed_integrations.types.connector_event_operation.deserialize_json(
-                data["Operation"]
-            )
-        )
-    else:
-        import typing
-
-        out["operation"] = typing.cast(
-            "capo_iot_managed_integrations.types.connector_event_operation.ConnectorEventOperation",
-            "",
-        )
-    if data.get("OperationVersion") is not None:
-        out["operation_version"] = data["OperationVersion"]
-    if data.get("StatusCode") is not None:
-        out["status_code"] = data["StatusCode"]
-    if data.get("Message") is not None:
-        out["message"] = data["Message"]
-    if data.get("DeviceDiscoveryId") is not None:
-        out["device_discovery_id"] = data["DeviceDiscoveryId"]
-    if data.get("ConnectorDeviceId") is not None:
-        out["connector_device_id"] = data["ConnectorDeviceId"]
-    if data.get("TraceId") is not None:
-        out["trace_id"] = data["TraceId"]
-    if data.get("Devices") is not None:
-        import capo_iot_managed_integrations.types.devices
-
-        out["devices"] = capo_iot_managed_integrations.types.devices.deserialize_json(
-            data["Devices"]
-        )
-    if data.get("MatterEndpoint") is not None:
-        import capo_iot_managed_integrations.types.matter_endpoint
-
-        out["matter_endpoint"] = (
-            capo_iot_managed_integrations.types.matter_endpoint.deserialize_json(
-                data["MatterEndpoint"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SendConnectorEventRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_id" in value:

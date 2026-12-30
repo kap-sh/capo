@@ -43,26 +43,3 @@ def serialize_json(value: ProvisionDeviceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ProvisionDeviceRequest:
-    out: ProvisionDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_panorama.types.tag_map
-
-        out["tags"] = capo_panorama.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("NetworkingConfiguration") is not None:
-        import capo_panorama.types.network_payload
-
-        out["networking_configuration"] = (
-            capo_panorama.types.network_payload.deserialize_json(
-                data["NetworkingConfiguration"]
-            )
-        )
-    return out

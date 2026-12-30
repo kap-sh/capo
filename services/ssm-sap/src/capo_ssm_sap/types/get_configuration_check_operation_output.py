@@ -16,19 +16,6 @@ class GetConfigurationCheckOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationCheckOperationOutput) -> dict:
-    out: dict = {}
-    if "configuration_check_operation" in value:
-        import capo_ssm_sap.types.configuration_check_operation
-
-        out["ConfigurationCheckOperation"] = (
-            capo_ssm_sap.types.configuration_check_operation.serialize_json(
-                value["configuration_check_operation"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetConfigurationCheckOperationOutput:
     out: GetConfigurationCheckOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationCheckOperation") is not None:

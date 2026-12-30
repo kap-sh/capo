@@ -24,21 +24,6 @@ class BillOfMaterialsImportJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillOfMaterialsImportJob) -> dict:
-    out: dict = {}
-    out["instanceId"] = value["instance_id"]
-    out["jobId"] = value["job_id"]
-    import capo_supplychain.types.configuration_job_status
-
-    out["status"] = capo_supplychain.types.configuration_job_status.serialize_json(
-        value["status"]
-    )
-    out["s3uri"] = value["s3uri"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BillOfMaterialsImportJob:
     out: BillOfMaterialsImportJob = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

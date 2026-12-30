@@ -26,12 +26,3 @@ def serialize_aws_json_1_1(value: MetadataKeyValuePair) -> dict:
     if "metadata_value" in value:
         out["MetadataValue"] = value["metadata_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MetadataKeyValuePair:
-    out: MetadataKeyValuePair = {}  # type: ignore[typeddict-item]
-    if data.get("MetadataKey") is not None:
-        out["metadata_key"] = data["MetadataKey"]
-    if data.get("MetadataValue") is not None:
-        out["metadata_value"] = data["MetadataValue"]
-    return out

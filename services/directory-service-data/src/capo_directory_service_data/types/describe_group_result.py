@@ -43,43 +43,6 @@ class DescribeGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGroupResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "realm" in value:
-        out["Realm"] = value["realm"]
-    if "sid" in value:
-        out["SID"] = value["sid"]
-    if "sam_account_name" in value:
-        out["SAMAccountName"] = value["sam_account_name"]
-    if "distinguished_name" in value:
-        out["DistinguishedName"] = value["distinguished_name"]
-    if "group_type" in value:
-        import capo_directory_service_data.types.group_type
-
-        out["GroupType"] = capo_directory_service_data.types.group_type.serialize_json(
-            value["group_type"]
-        )
-    if "group_scope" in value:
-        import capo_directory_service_data.types.group_scope
-
-        out["GroupScope"] = (
-            capo_directory_service_data.types.group_scope.serialize_json(
-                value["group_scope"]
-            )
-        )
-    if "other_attributes" in value:
-        import capo_directory_service_data.types.attributes
-
-        out["OtherAttributes"] = (
-            capo_directory_service_data.types.attributes.serialize_json(
-                value["other_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGroupResult:
     out: DescribeGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

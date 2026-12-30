@@ -43,54 +43,6 @@ class Activity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Activity) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_workdocs.types.activity_type
-
-        out["Type"] = capo_workdocs.types.activity_type.serialize_json(value["type"])
-    if "time_stamp" in value:
-        import capo_workdocs.types.timestamp_type
-
-        out["TimeStamp"] = capo_workdocs.types.timestamp_type.serialize_json(
-            value["time_stamp"]
-        )
-    out["IsIndirectActivity"] = value.get("is_indirect_activity", False)
-    if "organization_id" in value:
-        out["OrganizationId"] = value["organization_id"]
-    if "initiator" in value:
-        import capo_workdocs.types.user_metadata
-
-        out["Initiator"] = capo_workdocs.types.user_metadata.serialize_json(
-            value["initiator"]
-        )
-    if "participants" in value:
-        import capo_workdocs.types.participants
-
-        out["Participants"] = capo_workdocs.types.participants.serialize_json(
-            value["participants"]
-        )
-    if "resource_metadata" in value:
-        import capo_workdocs.types.resource_metadata
-
-        out["ResourceMetadata"] = capo_workdocs.types.resource_metadata.serialize_json(
-            value["resource_metadata"]
-        )
-    if "original_parent" in value:
-        import capo_workdocs.types.resource_metadata
-
-        out["OriginalParent"] = capo_workdocs.types.resource_metadata.serialize_json(
-            value["original_parent"]
-        )
-    if "comment_metadata" in value:
-        import capo_workdocs.types.comment_metadata
-
-        out["CommentMetadata"] = capo_workdocs.types.comment_metadata.serialize_json(
-            value["comment_metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Activity:
     out: Activity = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

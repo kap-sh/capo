@@ -22,25 +22,6 @@ class KMSServerSideEncryptionIntegration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KMSServerSideEncryptionIntegration) -> dict:
-    out: dict = {}
-    if "kms_key_id" in value:
-        out["KMSKeyId"] = value["kms_key_id"]
-    if "opt_in_status" in value:
-        import capo_devops_guru.types.opt_in_status
-
-        out["OptInStatus"] = capo_devops_guru.types.opt_in_status.serialize_json(
-            value["opt_in_status"]
-        )
-    if "type" in value:
-        import capo_devops_guru.types.server_side_encryption_type
-
-        out["Type"] = capo_devops_guru.types.server_side_encryption_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KMSServerSideEncryptionIntegration:
     out: KMSServerSideEncryptionIntegration = {}  # type: ignore[typeddict-item]
     if data.get("KMSKeyId") is not None:

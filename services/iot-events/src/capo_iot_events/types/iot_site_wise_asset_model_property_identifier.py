@@ -22,16 +22,3 @@ def serialize_json(value: IotSiteWiseAssetModelPropertyIdentifier) -> dict:
     out["assetModelId"] = value["asset_model_id"]
     out["propertyId"] = value["property_id"]
     return out
-
-
-def deserialize_json(data: dict) -> IotSiteWiseAssetModelPropertyIdentifier:
-    out: IotSiteWiseAssetModelPropertyIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("assetModelId") is not None:
-        out["asset_model_id"] = data["assetModelId"]
-    else:
-        out["asset_model_id"] = ""
-    if data.get("propertyId") is not None:
-        out["property_id"] = data["propertyId"]
-    else:
-        out["property_id"] = ""
-    return out

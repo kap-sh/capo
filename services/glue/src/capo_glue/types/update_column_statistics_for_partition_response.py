@@ -16,17 +16,6 @@ class UpdateColumnStatisticsForPartitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateColumnStatisticsForPartitionResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_glue.types.column_statistics_errors
-
-        out["Errors"] = capo_glue.types.column_statistics_errors.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateColumnStatisticsForPartitionResponse:
     out: UpdateColumnStatisticsForPartitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

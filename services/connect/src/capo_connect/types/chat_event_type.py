@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#ChatEventType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ChatEventType: TypeAlias = Literal[
     "DISCONNECT",
@@ -12,7 +12,3 @@ ChatEventType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ChatEventType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ChatEventType:
-    return cast(ChatEventType, data)

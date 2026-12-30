@@ -21,20 +21,6 @@ class ReservedCacheNodeMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReservedCacheNodeMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "reserved_cache_nodes" in value:
-        import capo_elasticache.types.reserved_cache_node_list
-
-        capo_elasticache.types.reserved_cache_node_list.serialize_query(
-            value["reserved_cache_nodes"], pairs, f"{key_prefix}ReservedCacheNodes"
-        )
-
-
 def deserialize_query(el: Element) -> ReservedCacheNodeMessage:
     out: ReservedCacheNodeMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

@@ -32,33 +32,3 @@ def serialize_aws_json_1_1(value: InstanceInformationFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InstanceInformationFilter:
-    out: InstanceInformationFilter = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        import capo_ssm.types.instance_information_filter_key
-
-        out["key"] = (
-            capo_ssm.types.instance_information_filter_key.deserialize_aws_json_1_1(
-                data["key"]
-            )
-        )
-    else:
-        import typing
-
-        out["key"] = typing.cast(
-            "capo_ssm.types.instance_information_filter_key.InstanceInformationFilterKey",
-            "",
-        )
-    if data.get("valueSet") is not None:
-        import capo_ssm.types.instance_information_filter_value_set
-
-        out["value_set"] = (
-            capo_ssm.types.instance_information_filter_value_set.deserialize_aws_json_1_1(
-                data["valueSet"]
-            )
-        )
-    else:
-        out["value_set"] = []
-    return out

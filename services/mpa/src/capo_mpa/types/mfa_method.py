@@ -17,19 +17,6 @@ class MfaMethod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MfaMethod) -> dict:
-    out: dict = {}
-    import capo_mpa.types.mfa_type
-
-    out["Type"] = capo_mpa.types.mfa_type.serialize_json(value["type"])
-    import capo_mpa.types.mfa_sync_status
-
-    out["SyncStatus"] = capo_mpa.types.mfa_sync_status.serialize_json(
-        value["sync_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MfaMethod:
     out: MfaMethod = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

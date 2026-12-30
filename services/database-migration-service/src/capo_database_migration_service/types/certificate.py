@@ -49,57 +49,6 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Certificate) -> dict:
-    out: dict = {}
-    if "certificate_identifier" in value:
-        out["CertificateIdentifier"] = value["certificate_identifier"]
-    if "certificate_creation_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["CertificateCreationDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["certificate_creation_date"]
-            )
-        )
-    if "certificate_pem" in value:
-        out["CertificatePem"] = value["certificate_pem"]
-    if "certificate_wallet" in value:
-        import capo_database_migration_service.types.certificate_wallet
-
-        out["CertificateWallet"] = (
-            capo_database_migration_service.types.certificate_wallet.serialize_aws_json_1_1(
-                value["certificate_wallet"]
-            )
-        )
-    if "certificate_arn" in value:
-        out["CertificateArn"] = value["certificate_arn"]
-    if "certificate_owner" in value:
-        out["CertificateOwner"] = value["certificate_owner"]
-    if "valid_from_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ValidFromDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["valid_from_date"]
-            )
-        )
-    if "valid_to_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ValidToDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["valid_to_date"]
-            )
-        )
-    if "signing_algorithm" in value:
-        out["SigningAlgorithm"] = value["signing_algorithm"]
-    if "key_length" in value:
-        out["KeyLength"] = value["key_length"]
-    if "kms_key_id" in value:
-        out["KmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("CertificateIdentifier") is not None:

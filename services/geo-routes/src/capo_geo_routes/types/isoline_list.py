@@ -9,15 +9,6 @@ IsolineList: TypeAlias = list["capo_geo_routes.types.isoline.Isoline"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineList) -> list:
-    import capo_geo_routes.types.isoline
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_routes.types.isoline.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IsolineList:
     import capo_geo_routes.types.isoline
 

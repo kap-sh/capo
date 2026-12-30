@@ -11,9 +11,5 @@ ConflictExceptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConflictExceptionType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ConflictExceptionType:
     return cast(ConflictExceptionType, data)

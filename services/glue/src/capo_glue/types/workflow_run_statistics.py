@@ -28,19 +28,6 @@ class WorkflowRunStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkflowRunStatistics) -> dict:
-    out: dict = {}
-    out["TotalActions"] = value.get("total_actions", 0)
-    out["TimeoutActions"] = value.get("timeout_actions", 0)
-    out["FailedActions"] = value.get("failed_actions", 0)
-    out["StoppedActions"] = value.get("stopped_actions", 0)
-    out["SucceededActions"] = value.get("succeeded_actions", 0)
-    out["RunningActions"] = value.get("running_actions", 0)
-    out["ErroredActions"] = value.get("errored_actions", 0)
-    out["WaitingActions"] = value.get("waiting_actions", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkflowRunStatistics:
     out: WorkflowRunStatistics = {}  # type: ignore[typeddict-item]
     if data.get("TotalActions") is not None:

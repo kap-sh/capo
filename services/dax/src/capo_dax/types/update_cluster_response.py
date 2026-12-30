@@ -14,15 +14,6 @@ class UpdateClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterResponse) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        import capo_dax.types.cluster
-
-        out["Cluster"] = capo_dax.types.cluster.serialize_aws_json_1_1(value["cluster"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateClusterResponse:
     out: UpdateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:

@@ -11,8 +11,3 @@ class GetLatestAssessmentIdRequest(TypedDict, closed=True):
 def serialize_json(value: GetLatestAssessmentIdRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLatestAssessmentIdRequest:
-    out: GetLatestAssessmentIdRequest = {}  # type: ignore[typeddict-item]
-    return out

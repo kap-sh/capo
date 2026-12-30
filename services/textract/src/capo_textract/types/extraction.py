@@ -24,35 +24,6 @@ class Extraction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Extraction) -> dict:
-    out: dict = {}
-    if "lending_document" in value:
-        import capo_textract.types.lending_document
-
-        out["LendingDocument"] = (
-            capo_textract.types.lending_document.serialize_aws_json_1_1(
-                value["lending_document"]
-            )
-        )
-    if "expense_document" in value:
-        import capo_textract.types.expense_document
-
-        out["ExpenseDocument"] = (
-            capo_textract.types.expense_document.serialize_aws_json_1_1(
-                value["expense_document"]
-            )
-        )
-    if "identity_document" in value:
-        import capo_textract.types.identity_document
-
-        out["IdentityDocument"] = (
-            capo_textract.types.identity_document.serialize_aws_json_1_1(
-                value["identity_document"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Extraction:
     out: Extraction = {}  # type: ignore[typeddict-item]
     if data.get("LendingDocument") is not None:
@@ -83,29 +54,6 @@ def deserialize_aws_json_1_1(data: dict) -> Extraction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Extraction) -> dict:
-    out: dict = {}
-    if "lending_document" in value:
-        import capo_textract.types.lending_document
-
-        out["LendingDocument"] = capo_textract.types.lending_document.serialize_cbor(
-            value["lending_document"]
-        )
-    if "expense_document" in value:
-        import capo_textract.types.expense_document
-
-        out["ExpenseDocument"] = capo_textract.types.expense_document.serialize_cbor(
-            value["expense_document"]
-        )
-    if "identity_document" in value:
-        import capo_textract.types.identity_document
-
-        out["IdentityDocument"] = capo_textract.types.identity_document.serialize_cbor(
-            value["identity_document"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Extraction:
     out: Extraction = {}  # type: ignore[typeddict-item]
     if data.get("LendingDocument") is not None:

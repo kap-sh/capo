@@ -28,24 +28,3 @@ class DescribeVoicesInput(TypedDict, closed=True):
 def serialize_json(value: DescribeVoicesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeVoicesInput:
-    out: DescribeVoicesInput = {}  # type: ignore[typeddict-item]
-    if data.get("Engine") is not None:
-        import capo_polly.types.engine
-
-        out["engine"] = capo_polly.types.engine.deserialize_json(data["Engine"])
-    if data.get("LanguageCode") is not None:
-        import capo_polly.types.language_code
-
-        out["language_code"] = capo_polly.types.language_code.deserialize_json(
-            data["LanguageCode"]
-        )
-    if data.get("IncludeAdditionalLanguageCodes") is not None:
-        out["include_additional_language_codes"] = data[
-            "IncludeAdditionalLanguageCodes"
-        ]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

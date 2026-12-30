@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: AssetFormInput) -> dict:
     if "content" in value:
         out["Content"] = value["content"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssetFormInput:
-    out: AssetFormInput = {}  # type: ignore[typeddict-item]
-    if data.get("FormTypeIdentifier") is not None:
-        out["form_type_identifier"] = data["FormTypeIdentifier"]
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    return out

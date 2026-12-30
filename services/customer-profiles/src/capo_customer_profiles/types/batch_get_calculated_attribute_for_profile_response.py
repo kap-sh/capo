@@ -26,35 +26,6 @@ class BatchGetCalculatedAttributeForProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCalculatedAttributeForProfileResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_error_list
-
-        out["Errors"] = (
-            capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_error_list.serialize_json(
-                value["errors"]
-            )
-        )
-    if "calculated_attribute_values" in value:
-        import capo_customer_profiles.types.calculated_attribute_value_list
-
-        out["CalculatedAttributeValues"] = (
-            capo_customer_profiles.types.calculated_attribute_value_list.serialize_json(
-                value["calculated_attribute_values"]
-            )
-        )
-    if "condition_overrides" in value:
-        import capo_customer_profiles.types.condition_overrides
-
-        out["ConditionOverrides"] = (
-            capo_customer_profiles.types.condition_overrides.serialize_json(
-                value["condition_overrides"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileResponse:
     out: BatchGetCalculatedAttributeForProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

@@ -30,38 +30,6 @@ class BatchGetTokenBalanceErrorItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTokenBalanceErrorItem) -> dict:
-    out: dict = {}
-    if "token_identifier" in value:
-        import capo_managedblockchain_query.types.token_identifier
-
-        out["tokenIdentifier"] = (
-            capo_managedblockchain_query.types.token_identifier.serialize_json(
-                value["token_identifier"]
-            )
-        )
-    if "owner_identifier" in value:
-        import capo_managedblockchain_query.types.owner_identifier
-
-        out["ownerIdentifier"] = (
-            capo_managedblockchain_query.types.owner_identifier.serialize_json(
-                value["owner_identifier"]
-            )
-        )
-    if "at_blockchain_instant" in value:
-        import capo_managedblockchain_query.types.blockchain_instant
-
-        out["atBlockchainInstant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.serialize_json(
-                value["at_blockchain_instant"]
-            )
-        )
-    out["errorCode"] = value["error_code"]
-    out["errorMessage"] = value["error_message"]
-    out["errorType"] = value["error_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetTokenBalanceErrorItem:
     out: BatchGetTokenBalanceErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("tokenIdentifier") is not None:

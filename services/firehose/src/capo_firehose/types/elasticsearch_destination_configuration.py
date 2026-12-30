@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.cloud_watch_logging_options
     import capo_firehose.types.document_id_options
@@ -158,101 +156,6 @@ def serialize_aws_json_1_1(value: ElasticsearchDestinationConfiguration) -> dict
         out["DocumentIdOptions"] = (
             capo_firehose.types.document_id_options.serialize_aws_json_1_1(
                 value["document_id_options"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ElasticsearchDestinationConfiguration:
-    out: ElasticsearchDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    else:
-        out["role_arn"] = ""
-    if data.get("DomainARN") is not None:
-        out["domain_arn"] = data["DomainARN"]
-    if data.get("ClusterEndpoint") is not None:
-        out["cluster_endpoint"] = data["ClusterEndpoint"]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("TypeName") is not None:
-        out["type_name"] = data["TypeName"]
-    if data.get("IndexRotationPeriod") is not None:
-        import capo_firehose.types.elasticsearch_index_rotation_period
-
-        out["index_rotation_period"] = (
-            capo_firehose.types.elasticsearch_index_rotation_period.deserialize_aws_json_1_1(
-                data["IndexRotationPeriod"]
-            )
-        )
-    if data.get("BufferingHints") is not None:
-        import capo_firehose.types.elasticsearch_buffering_hints
-
-        out["buffering_hints"] = (
-            capo_firehose.types.elasticsearch_buffering_hints.deserialize_aws_json_1_1(
-                data["BufferingHints"]
-            )
-        )
-    if data.get("RetryOptions") is not None:
-        import capo_firehose.types.elasticsearch_retry_options
-
-        out["retry_options"] = (
-            capo_firehose.types.elasticsearch_retry_options.deserialize_aws_json_1_1(
-                data["RetryOptions"]
-            )
-        )
-    if data.get("S3BackupMode") is not None:
-        import capo_firehose.types.elasticsearch_s3_backup_mode
-
-        out["s3_backup_mode"] = (
-            capo_firehose.types.elasticsearch_s3_backup_mode.deserialize_aws_json_1_1(
-                data["S3BackupMode"]
-            )
-        )
-    if data.get("S3Configuration") is not None:
-        import capo_firehose.types.s3_destination_configuration
-
-        out["s3_configuration"] = (
-            capo_firehose.types.s3_destination_configuration.deserialize_aws_json_1_1(
-                data["S3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ElasticsearchDestinationConfiguration.s3_configuration required"
-        )
-    if data.get("ProcessingConfiguration") is not None:
-        import capo_firehose.types.processing_configuration
-
-        out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
-                data["ProcessingConfiguration"]
-            )
-        )
-    if data.get("CloudWatchLoggingOptions") is not None:
-        import capo_firehose.types.cloud_watch_logging_options
-
-        out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
-                data["CloudWatchLoggingOptions"]
-            )
-        )
-    if data.get("VpcConfiguration") is not None:
-        import capo_firehose.types.vpc_configuration
-
-        out["vpc_configuration"] = (
-            capo_firehose.types.vpc_configuration.deserialize_aws_json_1_1(
-                data["VpcConfiguration"]
-            )
-        )
-    if data.get("DocumentIdOptions") is not None:
-        import capo_firehose.types.document_id_options
-
-        out["document_id_options"] = (
-            capo_firehose.types.document_id_options.deserialize_aws_json_1_1(
-                data["DocumentIdOptions"]
             )
         )
     return out

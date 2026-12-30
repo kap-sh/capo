@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#LexVersion``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 LexVersion: TypeAlias = Literal[
     "V1",
@@ -11,7 +11,3 @@ LexVersion: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: LexVersion) -> str:
     return value
-
-
-def deserialize_json(data: str) -> LexVersion:
-    return cast(LexVersion, data)

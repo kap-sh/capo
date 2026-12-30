@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -17,17 +17,6 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListTagsForResourceResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.resource_tag_set
-
-    capo_route_53.types.resource_tag_set.serialize_xml(
-        value["resource_tag_set"], el, "ResourceTagSet"
-    )
-
-
 def deserialize_xml(el: Element) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     child_resource_tag_set = el.find("ResourceTagSet")

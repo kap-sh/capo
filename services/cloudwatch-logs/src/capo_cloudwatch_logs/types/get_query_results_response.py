@@ -37,45 +37,6 @@ class GetQueryResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQueryResultsResponse) -> dict:
-    out: dict = {}
-    if "query_language" in value:
-        import capo_cloudwatch_logs.types.query_language
-
-        out["queryLanguage"] = (
-            capo_cloudwatch_logs.types.query_language.serialize_aws_json_1_1(
-                value["query_language"]
-            )
-        )
-    if "results" in value:
-        import capo_cloudwatch_logs.types.query_results
-
-        out["results"] = (
-            capo_cloudwatch_logs.types.query_results.serialize_aws_json_1_1(
-                value["results"]
-            )
-        )
-    if "statistics" in value:
-        import capo_cloudwatch_logs.types.query_statistics
-
-        out["statistics"] = (
-            capo_cloudwatch_logs.types.query_statistics.serialize_aws_json_1_1(
-                value["statistics"]
-            )
-        )
-    if "status" in value:
-        import capo_cloudwatch_logs.types.query_status
-
-        out["status"] = capo_cloudwatch_logs.types.query_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "encryption_key" in value:
-        out["encryptionKey"] = value["encryption_key"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetQueryResultsResponse:
     out: GetQueryResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("queryLanguage") is not None:

@@ -10,9 +10,5 @@ ApiQuickLaunchStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiQuickLaunchStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ApiQuickLaunchStatus:
     return cast(ApiQuickLaunchStatus, data)

@@ -81,47 +81,6 @@ def serialize_aws_json_1_1(value: PutParameterRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PutParameterRequest:
-    out: PutParameterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("Type") is not None:
-        import capo_ssm.types.parameter_type
-
-        out["type"] = capo_ssm.types.parameter_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    if data.get("Overwrite") is not None:
-        out["overwrite"] = data["Overwrite"]
-    if data.get("AllowedPattern") is not None:
-        out["allowed_pattern"] = data["AllowedPattern"]
-    if data.get("Tags") is not None:
-        import capo_ssm.types.tag_list
-
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("Tier") is not None:
-        import capo_ssm.types.parameter_tier
-
-        out["tier"] = capo_ssm.types.parameter_tier.deserialize_aws_json_1_1(
-            data["Tier"]
-        )
-    if data.get("Policies") is not None:
-        out["policies"] = data["Policies"]
-    if data.get("DataType") is not None:
-        out["data_type"] = data["DataType"]
-    return out
-
-
 def redact_sensitive(value: PutParameterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

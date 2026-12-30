@@ -20,17 +20,6 @@ class UpdateRecommendationResourceExclusionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommendationResourceExclusionError) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRecommendationResourceExclusionError:
     out: UpdateRecommendationResourceExclusionError = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

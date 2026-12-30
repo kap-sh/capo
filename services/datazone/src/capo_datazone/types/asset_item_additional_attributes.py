@@ -26,39 +26,6 @@ class AssetItemAdditionalAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetItemAdditionalAttributes) -> dict:
-    out: dict = {}
-    if "forms_output" in value:
-        import capo_datazone.types.form_output_list
-
-        out["formsOutput"] = capo_datazone.types.form_output_list.serialize_json(
-            value["forms_output"]
-        )
-    if "read_only_forms_output" in value:
-        import capo_datazone.types.form_output_list
-
-        out["readOnlyFormsOutput"] = (
-            capo_datazone.types.form_output_list.serialize_json(
-                value["read_only_forms_output"]
-            )
-        )
-    if "latest_time_series_data_point_forms_output" in value:
-        import capo_datazone.types.time_series_data_point_summary_form_output_list
-
-        out["latestTimeSeriesDataPointFormsOutput"] = (
-            capo_datazone.types.time_series_data_point_summary_form_output_list.serialize_json(
-                value["latest_time_series_data_point_forms_output"]
-            )
-        )
-    if "match_rationale" in value:
-        import capo_datazone.types.match_rationale
-
-        out["matchRationale"] = capo_datazone.types.match_rationale.serialize_json(
-            value["match_rationale"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssetItemAdditionalAttributes:
     out: AssetItemAdditionalAttributes = {}  # type: ignore[typeddict-item]
     if data.get("formsOutput") is not None:

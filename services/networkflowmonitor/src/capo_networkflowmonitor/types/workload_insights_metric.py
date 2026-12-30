@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.networkflowmonitor#WorkloadInsightsMetric``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 WorkloadInsightsMetric: TypeAlias = Literal[
     "TIMEOUTS",
@@ -12,7 +12,3 @@ WorkloadInsightsMetric: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: WorkloadInsightsMetric) -> str:
     return value
-
-
-def deserialize_json(data: str) -> WorkloadInsightsMetric:
-    return cast(WorkloadInsightsMetric, data)

@@ -17,21 +17,6 @@ class Approval(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Approval) -> dict:
-    out: dict = {}
-    if "user_arn" in value:
-        out["userArn"] = value["user_arn"]
-    if "approval_state" in value:
-        import capo_codecommit.types.approval_state
-
-        out["approvalState"] = (
-            capo_codecommit.types.approval_state.serialize_aws_json_1_1(
-                value["approval_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Approval:
     out: Approval = {}  # type: ignore[typeddict-item]
     if data.get("userArn") is not None:

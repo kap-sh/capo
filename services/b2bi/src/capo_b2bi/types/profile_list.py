@@ -9,15 +9,6 @@ ProfileList: TypeAlias = list["capo_b2bi.types.profile_summary.ProfileSummary"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProfileList) -> list:
-    import capo_b2bi.types.profile_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_b2bi.types.profile_summary.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ProfileList:
     import capo_b2bi.types.profile_summary
 

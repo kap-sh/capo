@@ -19,21 +19,6 @@ class ResultSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultSet) -> dict:
-    out: dict = {}
-    if "rows" in value:
-        import capo_athena.types.row_list
-
-        out["Rows"] = capo_athena.types.row_list.serialize_json(value["rows"])
-    if "result_set_metadata" in value:
-        import capo_athena.types.result_set_metadata
-
-        out["ResultSetMetadata"] = capo_athena.types.result_set_metadata.serialize_json(
-            value["result_set_metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResultSet:
     out: ResultSet = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:

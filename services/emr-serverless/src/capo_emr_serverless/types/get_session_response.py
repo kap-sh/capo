@@ -16,14 +16,6 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionResponse) -> dict:
-    out: dict = {}
-    import capo_emr_serverless.types.session
-
-    out["session"] = capo_emr_serverless.types.session.serialize_json(value["session"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("session") is not None:

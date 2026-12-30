@@ -13,19 +13,6 @@ CapacityReservationGroupSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationGroupSet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.capacity_reservation_group
-
-        capo_ec2.types.capacity_reservation_group.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationGroupSet:
     import capo_ec2.types.capacity_reservation_group
 

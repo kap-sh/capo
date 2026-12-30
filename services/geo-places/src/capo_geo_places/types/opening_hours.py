@@ -27,35 +27,6 @@ class OpeningHours(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpeningHours) -> dict:
-    out: dict = {}
-    if "display" in value:
-        import capo_geo_places.types.opening_hours_display_list
-
-        out["Display"] = (
-            capo_geo_places.types.opening_hours_display_list.serialize_json(
-                value["display"]
-            )
-        )
-    if "open_now" in value:
-        out["OpenNow"] = value["open_now"]
-    if "components" in value:
-        import capo_geo_places.types.opening_hours_components_list
-
-        out["Components"] = (
-            capo_geo_places.types.opening_hours_components_list.serialize_json(
-                value["components"]
-            )
-        )
-    if "categories" in value:
-        import capo_geo_places.types.category_list
-
-        out["Categories"] = capo_geo_places.types.category_list.serialize_json(
-            value["categories"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OpeningHours:
     out: OpeningHours = {}  # type: ignore[typeddict-item]
     if data.get("Display") is not None:

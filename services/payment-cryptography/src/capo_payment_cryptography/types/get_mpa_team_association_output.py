@@ -18,18 +18,6 @@ class GetMpaTeamAssociationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetMpaTeamAssociationOutput) -> dict:
-    out: dict = {}
-    import capo_payment_cryptography.types.mpa_team_association
-
-    out["MpaTeamAssociation"] = (
-        capo_payment_cryptography.types.mpa_team_association.serialize_aws_json_1_0(
-            value["mpa_team_association"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetMpaTeamAssociationOutput:
     out: GetMpaTeamAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("MpaTeamAssociation") is not None:

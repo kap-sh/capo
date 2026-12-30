@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DescribeStudioInput) -> dict:
     if "studio_id" in value:
         out["StudioId"] = value["studio_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeStudioInput:
-    out: DescribeStudioInput = {}  # type: ignore[typeddict-item]
-    if data.get("StudioId") is not None:
-        out["studio_id"] = data["StudioId"]
-    return out

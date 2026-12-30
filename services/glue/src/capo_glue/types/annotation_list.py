@@ -11,15 +11,6 @@ AnnotationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnnotationList) -> list:
-    import capo_glue.types.statistic_annotation
-
-    out: list = []
-    for item in value:
-        out.append(capo_glue.types.statistic_annotation.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AnnotationList:
     import capo_glue.types.statistic_annotation
 

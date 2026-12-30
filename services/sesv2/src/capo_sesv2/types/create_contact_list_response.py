@@ -8,11 +8,6 @@ class CreateContactListResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactListResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> CreateContactListResponse:
     out: CreateContactListResponse = {}  # type: ignore[typeddict-item]
     return out

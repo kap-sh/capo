@@ -50,32 +50,3 @@ def serialize_json(value: Model) -> dict:
             value["model_metrics"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> Model:
-    out: Model = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    if data.get("ModelVersion") is not None:
-        out["model_version"] = data["ModelVersion"]
-    if data.get("LatestSampleTime") is not None:
-        import capo_sagemaker_edge.types.timestamp
-
-        out["latest_sample_time"] = (
-            capo_sagemaker_edge.types.timestamp.deserialize_json(
-                data["LatestSampleTime"]
-            )
-        )
-    if data.get("LatestInference") is not None:
-        import capo_sagemaker_edge.types.timestamp
-
-        out["latest_inference"] = capo_sagemaker_edge.types.timestamp.deserialize_json(
-            data["LatestInference"]
-        )
-    if data.get("ModelMetrics") is not None:
-        import capo_sagemaker_edge.types.edge_metrics
-
-        out["model_metrics"] = capo_sagemaker_edge.types.edge_metrics.deserialize_json(
-            data["ModelMetrics"]
-        )
-    return out

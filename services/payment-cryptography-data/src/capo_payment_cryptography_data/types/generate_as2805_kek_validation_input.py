@@ -40,40 +40,6 @@ def serialize_json(value: GenerateAs2805KekValidationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GenerateAs2805KekValidationInput:
-    out: GenerateAs2805KekValidationInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyIdentifier") is not None:
-        out["key_identifier"] = data["KeyIdentifier"]
-    else:
-        out["key_identifier"] = ""
-    if data.get("KekValidationType") is not None:
-        import capo_payment_cryptography_data.types.as2805_kek_validation_type
-
-        out["kek_validation_type"] = (
-            capo_payment_cryptography_data.types.as2805_kek_validation_type.deserialize_json(
-                data["KekValidationType"]
-            )
-        )
-    else:
-        out["kek_validation_type"] = {"$unknown": {"name": ""}}
-    if data.get("RandomKeySendVariantMask") is not None:
-        import capo_payment_cryptography_data.types.random_key_send_variant_mask
-
-        out["random_key_send_variant_mask"] = (
-            capo_payment_cryptography_data.types.random_key_send_variant_mask.deserialize_json(
-                data["RandomKeySendVariantMask"]
-            )
-        )
-    else:
-        import typing
-
-        out["random_key_send_variant_mask"] = typing.cast(
-            "capo_payment_cryptography_data.types.random_key_send_variant_mask.RandomKeySendVariantMask",
-            "",
-        )
-    return out
-
-
 def redact_sensitive(value: GenerateAs2805KekValidationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kek_validation_type" in value:

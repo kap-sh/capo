@@ -11,15 +11,6 @@ LogAnomalyShowcases: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogAnomalyShowcases) -> list:
-    import capo_devops_guru.types.log_anomaly_showcase
-
-    out: list = []
-    for item in value:
-        out.append(capo_devops_guru.types.log_anomaly_showcase.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LogAnomalyShowcases:
     import capo_devops_guru.types.log_anomaly_showcase
 

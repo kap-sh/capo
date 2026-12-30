@@ -62,39 +62,6 @@ def serialize_aws_json_1_0(value: UpdateBusinessPlanRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateBusinessPlanRequest:
-    out: UpdateBusinessPlanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("EndedAt") is not None:
-        import capo_partnercentral_account.types.date_time
-
-        out["ended_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
-                data["EndedAt"]
-            )
-        )
-    if data.get("Location") is not None:
-        import capo_partnercentral_account.types.business_plan_location
-
-        out["location"] = (
-            capo_partnercentral_account.types.business_plan_location.deserialize_aws_json_1_0(
-                data["Location"]
-            )
-        )
-    if data.get("AnalysisDocument") is not None:
-        out["analysis_document"] = data["AnalysisDocument"]
-    return out
-
-
 def redact_sensitive(value: UpdateBusinessPlanRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "analysis_document" in value:

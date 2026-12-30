@@ -48,36 +48,3 @@ def serialize_json(value: CreateAgentStatusRequest) -> dict:
 
         out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAgentStatusRequest:
-    out: CreateAgentStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("State") is not None:
-        import capo_connect.types.agent_status_state
-
-        out["state"] = capo_connect.types.agent_status_state.deserialize_json(
-            data["State"]
-        )
-    else:
-        import typing
-
-        out["state"] = typing.cast(
-            "capo_connect.types.agent_status_state.AgentStatusState", ""
-        )
-    if data.get("DisplayOrder") is not None:
-        out["display_order"] = data["DisplayOrder"]
-    if data.get("Tags") is not None:
-        import capo_connect.types.tag_map
-
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
-    return out

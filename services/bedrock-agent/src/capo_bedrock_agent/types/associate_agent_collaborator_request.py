@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.agent_descriptor
     import capo_bedrock_agent.types.client_token
@@ -57,49 +55,6 @@ def serialize_json(value: AssociateAgentCollaboratorRequest) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> AssociateAgentCollaboratorRequest:
-    out: AssociateAgentCollaboratorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentId") is not None:
-        out["agent_id"] = data["agentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("agentVersion") is not None:
-        out["agent_version"] = data["agentVersion"]
-    else:
-        out["agent_version"] = ""
-    if data.get("agentDescriptor") is not None:
-        import capo_bedrock_agent.types.agent_descriptor
-
-        out["agent_descriptor"] = (
-            capo_bedrock_agent.types.agent_descriptor.deserialize_json(
-                data["agentDescriptor"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AssociateAgentCollaboratorRequest.agent_descriptor required"
-        )
-    if data.get("collaboratorName") is not None:
-        out["collaborator_name"] = data["collaboratorName"]
-    else:
-        out["collaborator_name"] = ""
-    if data.get("collaborationInstruction") is not None:
-        out["collaboration_instruction"] = data["collaborationInstruction"]
-    else:
-        out["collaboration_instruction"] = ""
-    if data.get("relayConversationHistory") is not None:
-        import capo_bedrock_agent.types.relay_conversation_history
-
-        out["relay_conversation_history"] = (
-            capo_bedrock_agent.types.relay_conversation_history.deserialize_json(
-                data["relayConversationHistory"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

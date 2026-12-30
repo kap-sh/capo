@@ -37,57 +37,6 @@ class FirewallStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallStatus) -> dict:
-    out: dict = {}
-    import capo_network_firewall.types.firewall_status_value
-
-    out["Status"] = (
-        capo_network_firewall.types.firewall_status_value.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_network_firewall.types.configuration_sync_state
-
-    out["ConfigurationSyncStateSummary"] = (
-        capo_network_firewall.types.configuration_sync_state.serialize_aws_json_1_0(
-            value["configuration_sync_state_summary"]
-        )
-    )
-    if "sync_states" in value:
-        import capo_network_firewall.types.sync_states
-
-        out["SyncStates"] = (
-            capo_network_firewall.types.sync_states.serialize_aws_json_1_0(
-                value["sync_states"]
-            )
-        )
-    if "capacity_usage_summary" in value:
-        import capo_network_firewall.types.capacity_usage_summary
-
-        out["CapacityUsageSummary"] = (
-            capo_network_firewall.types.capacity_usage_summary.serialize_aws_json_1_0(
-                value["capacity_usage_summary"]
-            )
-        )
-    if "transit_gateway_attachment_sync_state" in value:
-        import capo_network_firewall.types.transit_gateway_attachment_sync_state
-
-        out["TransitGatewayAttachmentSyncState"] = (
-            capo_network_firewall.types.transit_gateway_attachment_sync_state.serialize_aws_json_1_0(
-                value["transit_gateway_attachment_sync_state"]
-            )
-        )
-    if "context_store_sync_state" in value:
-        import capo_network_firewall.types.context_store_sync_state
-
-        out["ContextStoreSyncState"] = (
-            capo_network_firewall.types.context_store_sync_state.serialize_aws_json_1_0(
-                value["context_store_sync_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
     out: FirewallStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -155,53 +104,6 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallStatus) -> dict:
-    out: dict = {}
-    import capo_network_firewall.types.firewall_status_value
-
-    out["Status"] = capo_network_firewall.types.firewall_status_value.serialize_cbor(
-        value["status"]
-    )
-    import capo_network_firewall.types.configuration_sync_state
-
-    out["ConfigurationSyncStateSummary"] = (
-        capo_network_firewall.types.configuration_sync_state.serialize_cbor(
-            value["configuration_sync_state_summary"]
-        )
-    )
-    if "sync_states" in value:
-        import capo_network_firewall.types.sync_states
-
-        out["SyncStates"] = capo_network_firewall.types.sync_states.serialize_cbor(
-            value["sync_states"]
-        )
-    if "capacity_usage_summary" in value:
-        import capo_network_firewall.types.capacity_usage_summary
-
-        out["CapacityUsageSummary"] = (
-            capo_network_firewall.types.capacity_usage_summary.serialize_cbor(
-                value["capacity_usage_summary"]
-            )
-        )
-    if "transit_gateway_attachment_sync_state" in value:
-        import capo_network_firewall.types.transit_gateway_attachment_sync_state
-
-        out["TransitGatewayAttachmentSyncState"] = (
-            capo_network_firewall.types.transit_gateway_attachment_sync_state.serialize_cbor(
-                value["transit_gateway_attachment_sync_state"]
-            )
-        )
-    if "context_store_sync_state" in value:
-        import capo_network_firewall.types.context_store_sync_state
-
-        out["ContextStoreSyncState"] = (
-            capo_network_firewall.types.context_store_sync_state.serialize_cbor(
-                value["context_store_sync_state"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> FirewallStatus:
     out: FirewallStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

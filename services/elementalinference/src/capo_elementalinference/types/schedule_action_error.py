@@ -16,19 +16,6 @@ class ScheduleActionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleActionError) -> dict:
-    out: dict = {}
-    import capo_elementalinference.types.schedule_action_error_code
-
-    out["errorCode"] = (
-        capo_elementalinference.types.schedule_action_error_code.serialize_json(
-            value["error_code"]
-        )
-    )
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduleActionError:
     out: ScheduleActionError = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

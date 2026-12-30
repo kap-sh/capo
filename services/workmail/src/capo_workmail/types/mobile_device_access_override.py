@@ -32,37 +32,6 @@ class MobileDeviceAccessOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MobileDeviceAccessOverride) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "device_id" in value:
-        out["DeviceId"] = value["device_id"]
-    if "effect" in value:
-        import capo_workmail.types.mobile_device_access_rule_effect
-
-        out["Effect"] = (
-            capo_workmail.types.mobile_device_access_rule_effect.serialize_aws_json_1_1(
-                value["effect"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "date_created" in value:
-        import capo_workmail.types.timestamp
-
-        out["DateCreated"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["date_created"]
-        )
-    if "date_modified" in value:
-        import capo_workmail.types.timestamp
-
-        out["DateModified"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["date_modified"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessOverride:
     out: MobileDeviceAccessOverride = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:

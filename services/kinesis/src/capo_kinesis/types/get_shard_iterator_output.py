@@ -14,13 +14,6 @@ class GetShardIteratorOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetShardIteratorOutput) -> dict:
-    out: dict = {}
-    if "shard_iterator" in value:
-        out["ShardIterator"] = value["shard_iterator"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetShardIteratorOutput:
     out: GetShardIteratorOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShardIterator") is not None:

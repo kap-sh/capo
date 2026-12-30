@@ -20,12 +20,3 @@ def serialize_json(value: DescribePrivateConnectionInput) -> dict:
     out: dict = {}
     out["privateConnectionName"] = value["private_connection_name"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribePrivateConnectionInput:
-    out: DescribePrivateConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("privateConnectionName") is not None:
-        out["private_connection_name"] = data["privateConnectionName"]
-    else:
-        out["private_connection_name"] = ""
-    return out

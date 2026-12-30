@@ -21,20 +21,6 @@ class InstanceCapacity(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceCapacity, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "available_capacity" in value:
-        pairs.append(
-            (f"{key_prefix}AvailableCapacity", str(value["available_capacity"]))
-        )
-    if "instance_type" in value:
-        pairs.append((f"{key_prefix}InstanceType", str(value["instance_type"])))
-    if "total_capacity" in value:
-        pairs.append((f"{key_prefix}TotalCapacity", str(value["total_capacity"])))
-
-
 def deserialize_ec2_query(el: Element) -> InstanceCapacity:
     out: InstanceCapacity = {}  # type: ignore[typeddict-item]
     child_available_capacity = el.find("availableCapacity")

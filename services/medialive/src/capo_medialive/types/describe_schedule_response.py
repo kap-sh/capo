@@ -19,21 +19,6 @@ class DescribeScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeScheduleResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "schedule_actions" in value:
-        import capo_medialive.types.__list_of_schedule_action
-
-        out["scheduleActions"] = (
-            capo_medialive.types.__list_of_schedule_action.serialize_json(
-                value["schedule_actions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeScheduleResponse:
     out: DescribeScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

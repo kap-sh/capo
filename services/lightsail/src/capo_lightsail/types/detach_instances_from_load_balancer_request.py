@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: DetachInstancesFromLoadBalancerRequest) -> dic
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DetachInstancesFromLoadBalancerRequest:
-    out: DetachInstancesFromLoadBalancerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("loadBalancerName") is not None:
-        out["load_balancer_name"] = data["loadBalancerName"]
-    else:
-        out["load_balancer_name"] = ""
-    if data.get("instanceNames") is not None:
-        import capo_lightsail.types.resource_name_list
-
-        out["instance_names"] = (
-            capo_lightsail.types.resource_name_list.deserialize_aws_json_1_1(
-                data["instanceNames"]
-            )
-        )
-    else:
-        out["instance_names"] = []
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53_domains.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_route_53_domains.types.boolean
     import capo_route_53_domains.types.consent
@@ -134,85 +132,6 @@ def serialize_aws_json_1_1(value: TransferDomainRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TransferDomainRequest:
-    out: TransferDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("IdnLangCode") is not None:
-        out["idn_lang_code"] = data["IdnLangCode"]
-    if data.get("DurationInYears") is not None:
-        out["duration_in_years"] = data["DurationInYears"]
-    if data.get("Nameservers") is not None:
-        import capo_route_53_domains.types.nameserver_list
-
-        out["nameservers"] = (
-            capo_route_53_domains.types.nameserver_list.deserialize_aws_json_1_1(
-                data["Nameservers"]
-            )
-        )
-    if data.get("AuthCode") is not None:
-        out["auth_code"] = data["AuthCode"]
-    if data.get("AutoRenew") is not None:
-        out["auto_renew"] = data["AutoRenew"]
-    if data.get("AdminContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["admin_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
-                data["AdminContact"]
-            )
-        )
-    else:
-        raise DeserializationError("TransferDomainRequest.admin_contact required")
-    if data.get("RegistrantContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["registrant_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
-                data["RegistrantContact"]
-            )
-        )
-    else:
-        raise DeserializationError("TransferDomainRequest.registrant_contact required")
-    if data.get("TechContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["tech_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
-                data["TechContact"]
-            )
-        )
-    else:
-        raise DeserializationError("TransferDomainRequest.tech_contact required")
-    if data.get("PrivacyProtectAdminContact") is not None:
-        out["privacy_protect_admin_contact"] = data["PrivacyProtectAdminContact"]
-    if data.get("PrivacyProtectRegistrantContact") is not None:
-        out["privacy_protect_registrant_contact"] = data[
-            "PrivacyProtectRegistrantContact"
-        ]
-    if data.get("PrivacyProtectTechContact") is not None:
-        out["privacy_protect_tech_contact"] = data["PrivacyProtectTechContact"]
-    if data.get("BillingContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["billing_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
-                data["BillingContact"]
-            )
-        )
-    if data.get("PrivacyProtectBillingContact") is not None:
-        out["privacy_protect_billing_contact"] = data["PrivacyProtectBillingContact"]
-    if data.get("Consent") is not None:
-        import capo_route_53_domains.types.consent
-
-        out["consent"] = capo_route_53_domains.types.consent.deserialize_aws_json_1_1(
-            data["Consent"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TransferDomainRequest) -> dict:
     out: dict = {}
@@ -271,85 +190,6 @@ def serialize_cbor(value: TransferDomainRequest) -> dict:
 
         out["Consent"] = capo_route_53_domains.types.consent.serialize_cbor(
             value["consent"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> TransferDomainRequest:
-    out: TransferDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("IdnLangCode") is not None:
-        out["idn_lang_code"] = data["IdnLangCode"]
-    if data.get("DurationInYears") is not None:
-        out["duration_in_years"] = data["DurationInYears"]
-    if data.get("Nameservers") is not None:
-        import capo_route_53_domains.types.nameserver_list
-
-        out["nameservers"] = (
-            capo_route_53_domains.types.nameserver_list.deserialize_cbor(
-                data["Nameservers"]
-            )
-        )
-    if data.get("AuthCode") is not None:
-        out["auth_code"] = data["AuthCode"]
-    if data.get("AutoRenew") is not None:
-        out["auto_renew"] = data["AutoRenew"]
-    if data.get("AdminContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["admin_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
-                data["AdminContact"]
-            )
-        )
-    else:
-        raise DeserializationError("TransferDomainRequest.admin_contact required")
-    if data.get("RegistrantContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["registrant_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
-                data["RegistrantContact"]
-            )
-        )
-    else:
-        raise DeserializationError("TransferDomainRequest.registrant_contact required")
-    if data.get("TechContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["tech_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
-                data["TechContact"]
-            )
-        )
-    else:
-        raise DeserializationError("TransferDomainRequest.tech_contact required")
-    if data.get("PrivacyProtectAdminContact") is not None:
-        out["privacy_protect_admin_contact"] = data["PrivacyProtectAdminContact"]
-    if data.get("PrivacyProtectRegistrantContact") is not None:
-        out["privacy_protect_registrant_contact"] = data[
-            "PrivacyProtectRegistrantContact"
-        ]
-    if data.get("PrivacyProtectTechContact") is not None:
-        out["privacy_protect_tech_contact"] = data["PrivacyProtectTechContact"]
-    if data.get("BillingContact") is not None:
-        import capo_route_53_domains.types.contact_detail
-
-        out["billing_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
-                data["BillingContact"]
-            )
-        )
-    if data.get("PrivacyProtectBillingContact") is not None:
-        out["privacy_protect_billing_contact"] = data["PrivacyProtectBillingContact"]
-    if data.get("Consent") is not None:
-        import capo_route_53_domains.types.consent
-
-        out["consent"] = capo_route_53_domains.types.consent.deserialize_cbor(
-            data["Consent"]
         )
     return out
 

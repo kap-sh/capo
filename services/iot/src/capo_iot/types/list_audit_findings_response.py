@@ -17,19 +17,6 @@ class ListAuditFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuditFindingsResponse) -> dict:
-    out: dict = {}
-    if "findings" in value:
-        import capo_iot.types.audit_findings
-
-        out["findings"] = capo_iot.types.audit_findings.serialize_json(
-            value["findings"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAuditFindingsResponse:
     out: ListAuditFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:

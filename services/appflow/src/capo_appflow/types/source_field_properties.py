@@ -18,16 +18,6 @@ class SourceFieldProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceFieldProperties) -> dict:
-    out: dict = {}
-    out["isRetrievable"] = value.get("is_retrievable", False)
-    out["isQueryable"] = value.get("is_queryable", False)
-    out["isTimestampFieldForIncrementalQueries"] = value.get(
-        "is_timestamp_field_for_incremental_queries", False
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SourceFieldProperties:
     out: SourceFieldProperties = {}  # type: ignore[typeddict-item]
     if data.get("isRetrievable") is not None:

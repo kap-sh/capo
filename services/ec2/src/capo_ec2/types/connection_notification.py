@@ -37,54 +37,6 @@ class ConnectionNotification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ConnectionNotification, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "connection_notification_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ConnectionNotificationId",
-                str(value["connection_notification_id"]),
-            )
-        )
-    if "service_id" in value:
-        pairs.append((f"{key_prefix}ServiceId", str(value["service_id"])))
-    if "vpc_endpoint_id" in value:
-        pairs.append((f"{key_prefix}VpcEndpointId", str(value["vpc_endpoint_id"])))
-    if "connection_notification_type" in value:
-        import capo_ec2.types.connection_notification_type
-
-        capo_ec2.types.connection_notification_type.serialize_ec2_query(
-            value["connection_notification_type"],
-            pairs,
-            f"{key_prefix}ConnectionNotificationType",
-        )
-    if "connection_notification_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ConnectionNotificationArn",
-                str(value["connection_notification_arn"]),
-            )
-        )
-    if "connection_events" in value:
-        import capo_ec2.types.value_string_list
-
-        capo_ec2.types.value_string_list.serialize_ec2_query(
-            value["connection_events"], pairs, f"{key_prefix}ConnectionEvents"
-        )
-    if "connection_notification_state" in value:
-        import capo_ec2.types.connection_notification_state
-
-        capo_ec2.types.connection_notification_state.serialize_ec2_query(
-            value["connection_notification_state"],
-            pairs,
-            f"{key_prefix}ConnectionNotificationState",
-        )
-    if "service_region" in value:
-        pairs.append((f"{key_prefix}ServiceRegion", str(value["service_region"])))
-
-
 def deserialize_ec2_query(el: Element) -> ConnectionNotification:
     out: ConnectionNotification = {}  # type: ignore[typeddict-item]
     child_connection_notification_id = el.find("connectionNotificationId")

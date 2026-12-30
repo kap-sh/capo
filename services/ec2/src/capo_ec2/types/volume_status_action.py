@@ -22,20 +22,6 @@ class VolumeStatusAction(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VolumeStatusAction, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "code" in value:
-        pairs.append((f"{key_prefix}Code", str(value["code"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "event_id" in value:
-        pairs.append((f"{key_prefix}EventId", str(value["event_id"])))
-    if "event_type" in value:
-        pairs.append((f"{key_prefix}EventType", str(value["event_type"])))
-
-
 def deserialize_ec2_query(el: Element) -> VolumeStatusAction:
     out: VolumeStatusAction = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")

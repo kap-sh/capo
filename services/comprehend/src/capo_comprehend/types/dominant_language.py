@@ -17,23 +17,6 @@ class DominantLanguage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DominantLanguage) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        out["LanguageCode"] = value["language_code"]
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DominantLanguage:
     out: DominantLanguage = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
@@ -44,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> DominantLanguage:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DominantLanguage) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        out["LanguageCode"] = value["language_code"]
-    if "score" in value:
-        out["Score"] = value["score"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DominantLanguage:
     out: DominantLanguage = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:

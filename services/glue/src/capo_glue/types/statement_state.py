@@ -13,9 +13,5 @@ StatementState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatementState) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> StatementState:
     return cast(StatementState, data)

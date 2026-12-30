@@ -21,19 +21,6 @@ class AnalyticsUtteranceGroupByKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsUtteranceGroupByKey) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_lex_models_v2.types.analytics_utterance_field
-
-        out["name"] = capo_lex_models_v2.types.analytics_utterance_field.serialize_json(
-            value["name"]
-        )
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> AnalyticsUtteranceGroupByKey:
     out: AnalyticsUtteranceGroupByKey = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

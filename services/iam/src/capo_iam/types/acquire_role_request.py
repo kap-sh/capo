@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.integer_type
@@ -39,25 +37,3 @@ def serialize_query(
         capo_iam.types.map_string_replacement_value_entry.serialize_query(
             value["replacement_values"], pairs, f"{key_prefix}ReplacementValues"
         )
-
-
-def deserialize_query(el: Element) -> AcquireRoleRequest:
-    out: AcquireRoleRequest = {}  # type: ignore[typeddict-item]
-    child_template_arn = el.find("TemplateArn")
-    if child_template_arn is not None:
-        out["template_arn"] = str(child_template_arn.text or "")
-    else:
-        out["template_arn"] = ""
-    child_template_minor_version = el.find("TemplateMinorVersion")
-    if child_template_minor_version is not None:
-        out["template_minor_version"] = int(child_template_minor_version.text or "")
-    child_replacement_values = el.find("ReplacementValues")
-    if child_replacement_values is not None:
-        import capo_iam.types.map_string_replacement_value_entry
-
-        out["replacement_values"] = (
-            capo_iam.types.map_string_replacement_value_entry.deserialize_query(
-                child_replacement_values
-            )
-        )
-    return out

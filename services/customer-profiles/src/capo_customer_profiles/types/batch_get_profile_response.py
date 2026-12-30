@@ -19,25 +19,6 @@ class BatchGetProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetProfileResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_customer_profiles.types.batch_get_profile_error_list
-
-        out["Errors"] = (
-            capo_customer_profiles.types.batch_get_profile_error_list.serialize_json(
-                value["errors"]
-            )
-        )
-    if "profiles" in value:
-        import capo_customer_profiles.types.profile_list
-
-        out["Profiles"] = capo_customer_profiles.types.profile_list.serialize_json(
-            value["profiles"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetProfileResponse:
     out: BatchGetProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

@@ -24,29 +24,6 @@ class ComplianceSummaryItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceSummaryItem) -> dict:
-    out: dict = {}
-    if "compliance_type" in value:
-        out["ComplianceType"] = value["compliance_type"]
-    if "compliant_summary" in value:
-        import capo_ssm.types.compliant_summary
-
-        out["CompliantSummary"] = (
-            capo_ssm.types.compliant_summary.serialize_aws_json_1_1(
-                value["compliant_summary"]
-            )
-        )
-    if "non_compliant_summary" in value:
-        import capo_ssm.types.non_compliant_summary
-
-        out["NonCompliantSummary"] = (
-            capo_ssm.types.non_compliant_summary.serialize_aws_json_1_1(
-                value["non_compliant_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComplianceSummaryItem:
     out: ComplianceSummaryItem = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceType") is not None:

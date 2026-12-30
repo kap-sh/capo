@@ -21,21 +21,6 @@ class DaemonCircuitBreaker(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonCircuitBreaker) -> dict:
-    out: dict = {}
-    out["failureCount"] = value.get("failure_count", 0)
-    if "status" in value:
-        import capo_ecs.types.daemon_deployment_rollback_monitors_status
-
-        out["status"] = (
-            capo_ecs.types.daemon_deployment_rollback_monitors_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    out["threshold"] = value.get("threshold", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonCircuitBreaker:
     out: DaemonCircuitBreaker = {}  # type: ignore[typeddict-item]
     if data.get("failureCount") is not None:

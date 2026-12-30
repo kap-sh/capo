@@ -26,50 +26,6 @@ class AutomatedReasoningPolicyFidelityReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyFidelityReport) -> dict:
-    out: dict = {}
-    out["coverageScore"] = (
-        "NaN"
-        if value["coverage_score"] != value["coverage_score"]
-        else "Infinity"
-        if value["coverage_score"] == float("inf")
-        else "-Infinity"
-        if value["coverage_score"] == float("-inf")
-        else value["coverage_score"]
-    )
-    out["accuracyScore"] = (
-        "NaN"
-        if value["accuracy_score"] != value["accuracy_score"]
-        else "Infinity"
-        if value["accuracy_score"] == float("inf")
-        else "-Infinity"
-        if value["accuracy_score"] == float("-inf")
-        else value["accuracy_score"]
-    )
-    import capo_bedrock.types.automated_reasoning_policy_rule_report_map
-
-    out["ruleReports"] = (
-        capo_bedrock.types.automated_reasoning_policy_rule_report_map.serialize_json(
-            value["rule_reports"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_variable_report_map
-
-    out["variableReports"] = (
-        capo_bedrock.types.automated_reasoning_policy_variable_report_map.serialize_json(
-            value["variable_reports"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_report_source_document_list
-
-    out["documentSources"] = (
-        capo_bedrock.types.automated_reasoning_policy_report_source_document_list.serialize_json(
-            value["document_sources"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyFidelityReport:
     out: AutomatedReasoningPolicyFidelityReport = {}  # type: ignore[typeddict-item]
     if data.get("coverageScore") is not None:

@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.eventstream import HeaderValue, Message
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.eventstream import Message
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.body
@@ -17,24 +17,9 @@ class RecordsEvent(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RecordsEvent, parent: Element, tag: str) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> RecordsEvent:
     out: RecordsEvent = {}  # type: ignore[typeddict-item]
     return out
-
-
-def serialize_event_xml(value: RecordsEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "Records",
-        ":content-type": "application/octet-stream",
-    }
-    payload = b""
-    payload = value["payload"]
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_xml(message: Message) -> RecordsEvent:

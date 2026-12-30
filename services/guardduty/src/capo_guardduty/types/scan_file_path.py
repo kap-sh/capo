@@ -20,19 +20,6 @@ class ScanFilePath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanFilePath) -> dict:
-    out: dict = {}
-    if "file_path" in value:
-        out["filePath"] = value["file_path"]
-    if "volume_arn" in value:
-        out["volumeArn"] = value["volume_arn"]
-    if "hash" in value:
-        out["hash"] = value["hash"]
-    if "file_name" in value:
-        out["fileName"] = value["file_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScanFilePath:
     out: ScanFilePath = {}  # type: ignore[typeddict-item]
     if data.get("filePath") is not None:

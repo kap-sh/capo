@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appmonetization.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appmonetization.types.app_id
     import capo_appmonetization.types.client_token
@@ -42,29 +40,4 @@ def serialize_json(value: CreateOneTimePriceRequest) -> dict:
         import capo_appmonetization.types.tag_map
 
         out["tags"] = capo_appmonetization.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateOneTimePriceRequest:
-    out: CreateOneTimePriceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("definition") is not None:
-        import capo_appmonetization.types.one_time_price_definition
-
-        out["definition"] = (
-            capo_appmonetization.types.one_time_price_definition.deserialize_json(
-                data["definition"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateOneTimePriceRequest.definition required")
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_appmonetization.types.tag_map
-
-        out["tags"] = capo_appmonetization.types.tag_map.deserialize_json(data["tags"])
     return out

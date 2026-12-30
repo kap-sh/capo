@@ -20,9 +20,5 @@ BatchReadExceptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchReadExceptionType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BatchReadExceptionType:
     return cast(BatchReadExceptionType, data)

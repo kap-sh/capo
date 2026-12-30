@@ -20,21 +20,6 @@ class ControlError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlError) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "scope" in value:
-        import capo_marketplace_catalog.types.error_scope_list
-
-        out["Scope"] = capo_marketplace_catalog.types.error_scope_list.serialize_json(
-            value["scope"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlError:
     out: ControlError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

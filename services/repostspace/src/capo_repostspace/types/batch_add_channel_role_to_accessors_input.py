@@ -36,36 +36,3 @@ def serialize_json(value: BatchAddChannelRoleToAccessorsInput) -> dict:
         value["channel_role"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchAddChannelRoleToAccessorsInput:
-    out: BatchAddChannelRoleToAccessorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("channelId") is not None:
-        out["channel_id"] = data["channelId"]
-    else:
-        out["channel_id"] = ""
-    if data.get("accessorIds") is not None:
-        import capo_repostspace.types.accessor_id_list
-
-        out["accessor_ids"] = capo_repostspace.types.accessor_id_list.deserialize_json(
-            data["accessorIds"]
-        )
-    else:
-        out["accessor_ids"] = []
-    if data.get("channelRole") is not None:
-        import capo_repostspace.types.channel_role
-
-        out["channel_role"] = capo_repostspace.types.channel_role.deserialize_json(
-            data["channelRole"]
-        )
-    else:
-        import typing
-
-        out["channel_role"] = typing.cast(
-            "capo_repostspace.types.channel_role.ChannelRole", ""
-        )
-    return out

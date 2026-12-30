@@ -29,33 +29,6 @@ class ScheduledAutoTuneDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduledAutoTuneDetails) -> dict:
-    out: dict = {}
-    if "date" in value:
-        import capo_opensearch.types.auto_tune_date
-
-        out["Date"] = capo_opensearch.types.auto_tune_date.serialize_json(value["date"])
-    if "action_type" in value:
-        import capo_opensearch.types.scheduled_auto_tune_action_type
-
-        out["ActionType"] = (
-            capo_opensearch.types.scheduled_auto_tune_action_type.serialize_json(
-                value["action_type"]
-            )
-        )
-    if "action" in value:
-        out["Action"] = value["action"]
-    if "severity" in value:
-        import capo_opensearch.types.scheduled_auto_tune_severity_type
-
-        out["Severity"] = (
-            capo_opensearch.types.scheduled_auto_tune_severity_type.serialize_json(
-                value["severity"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduledAutoTuneDetails:
     out: ScheduledAutoTuneDetails = {}  # type: ignore[typeddict-item]
     if data.get("Date") is not None:

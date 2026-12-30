@@ -62,35 +62,6 @@ def serialize_json(value: CreateProviderTenantRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateProviderTenantRequest:
-    out: CreateProviderTenantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    if data.get("TenantData") is not None:
-        import capo_securityhub.types.tenant_data_list
-
-        out["tenant_data"] = capo_securityhub.types.tenant_data_list.deserialize_json(
-            data["TenantData"]
-        )
-    if data.get("KmsEncryptionKeyId") is not None:
-        out["kms_encryption_key_id"] = data["KmsEncryptionKeyId"]
-    if data.get("EncryptionKeyType") is not None:
-        import capo_securityhub.types.encryption_key_type
-
-        out["encryption_key_type"] = (
-            capo_securityhub.types.encryption_key_type.deserialize_json(
-                data["EncryptionKeyType"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_securityhub.types.tag_map
-
-        out["tags"] = capo_securityhub.types.tag_map.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateProviderTenantRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tenant_data" in value:

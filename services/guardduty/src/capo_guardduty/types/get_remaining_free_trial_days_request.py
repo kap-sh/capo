@@ -25,20 +25,3 @@ def serialize_json(value: GetRemainingFreeTrialDaysRequest) -> dict:
         value["account_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> GetRemainingFreeTrialDaysRequest:
-    out: GetRemainingFreeTrialDaysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("accountIds") is not None:
-        import capo_guardduty.types.account_ids
-
-        out["account_ids"] = capo_guardduty.types.account_ids.deserialize_json(
-            data["accountIds"]
-        )
-    else:
-        out["account_ids"] = []
-    return out

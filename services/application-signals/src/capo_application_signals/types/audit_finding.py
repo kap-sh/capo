@@ -31,42 +31,6 @@ class AuditFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditFinding) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.attributes
-
-    out["KeyAttributes"] = capo_application_signals.types.attributes.serialize_json(
-        value["key_attributes"]
-    )
-    if "auditor_results" in value:
-        import capo_application_signals.types.auditor_results
-
-        out["AuditorResults"] = (
-            capo_application_signals.types.auditor_results.serialize_json(
-                value["auditor_results"]
-            )
-        )
-    if "operation" in value:
-        out["Operation"] = value["operation"]
-    if "metric_graph" in value:
-        import capo_application_signals.types.metric_graph
-
-        out["MetricGraph"] = capo_application_signals.types.metric_graph.serialize_json(
-            value["metric_graph"]
-        )
-    if "dependency_graph" in value:
-        import capo_application_signals.types.dependency_graph
-
-        out["DependencyGraph"] = (
-            capo_application_signals.types.dependency_graph.serialize_json(
-                value["dependency_graph"]
-            )
-        )
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AuditFinding:
     out: AuditFinding = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:

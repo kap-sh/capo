@@ -40,57 +40,6 @@ class AttackDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttackDetail) -> dict:
-    out: dict = {}
-    if "attack_id" in value:
-        out["AttackId"] = value["attack_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "sub_resources" in value:
-        import capo_shield.types.sub_resource_summary_list
-
-        out["SubResources"] = (
-            capo_shield.types.sub_resource_summary_list.serialize_aws_json_1_1(
-                value["sub_resources"]
-            )
-        )
-    if "start_time" in value:
-        import capo_shield.types.attack_timestamp
-
-        out["StartTime"] = capo_shield.types.attack_timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_shield.types.attack_timestamp
-
-        out["EndTime"] = capo_shield.types.attack_timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "attack_counters" in value:
-        import capo_shield.types.summarized_counter_list
-
-        out["AttackCounters"] = (
-            capo_shield.types.summarized_counter_list.serialize_aws_json_1_1(
-                value["attack_counters"]
-            )
-        )
-    if "attack_properties" in value:
-        import capo_shield.types.attack_properties
-
-        out["AttackProperties"] = (
-            capo_shield.types.attack_properties.serialize_aws_json_1_1(
-                value["attack_properties"]
-            )
-        )
-    if "mitigations" in value:
-        import capo_shield.types.mitigation_list
-
-        out["Mitigations"] = capo_shield.types.mitigation_list.serialize_aws_json_1_1(
-            value["mitigations"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AttackDetail:
     out: AttackDetail = {}  # type: ignore[typeddict-item]
     if data.get("AttackId") is not None:
@@ -143,55 +92,6 @@ def deserialize_aws_json_1_1(data: dict) -> AttackDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttackDetail) -> dict:
-    out: dict = {}
-    if "attack_id" in value:
-        out["AttackId"] = value["attack_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "sub_resources" in value:
-        import capo_shield.types.sub_resource_summary_list
-
-        out["SubResources"] = (
-            capo_shield.types.sub_resource_summary_list.serialize_cbor(
-                value["sub_resources"]
-            )
-        )
-    if "start_time" in value:
-        import capo_shield.types.attack_timestamp
-
-        out["StartTime"] = capo_shield.types.attack_timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_shield.types.attack_timestamp
-
-        out["EndTime"] = capo_shield.types.attack_timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    if "attack_counters" in value:
-        import capo_shield.types.summarized_counter_list
-
-        out["AttackCounters"] = (
-            capo_shield.types.summarized_counter_list.serialize_cbor(
-                value["attack_counters"]
-            )
-        )
-    if "attack_properties" in value:
-        import capo_shield.types.attack_properties
-
-        out["AttackProperties"] = capo_shield.types.attack_properties.serialize_cbor(
-            value["attack_properties"]
-        )
-    if "mitigations" in value:
-        import capo_shield.types.mitigation_list
-
-        out["Mitigations"] = capo_shield.types.mitigation_list.serialize_cbor(
-            value["mitigations"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AttackDetail:
     out: AttackDetail = {}  # type: ignore[typeddict-item]
     if data.get("AttackId") is not None:

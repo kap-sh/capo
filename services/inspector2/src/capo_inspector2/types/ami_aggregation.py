@@ -42,24 +42,3 @@ def serialize_json(value: AmiAggregation) -> dict:
             value["scan_sources"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AmiAggregation:
-    out: AmiAggregation = {}  # type: ignore[typeddict-item]
-    if data.get("amis") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["amis"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["amis"]
-        )
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    if data.get("scanSources") is not None:
-        import capo_inspector2.types.scan_source_list
-
-        out["scan_sources"] = capo_inspector2.types.scan_source_list.deserialize_json(
-            data["scanSources"]
-        )
-    return out

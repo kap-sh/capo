@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.string
 
@@ -33,16 +31,3 @@ def serialize_query(
                 str(value["target_db_instance_identifier"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> FailoverDBClusterMessage:
-    out: FailoverDBClusterMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_target_db_instance_identifier = el.find("TargetDBInstanceIdentifier")
-    if child_target_db_instance_identifier is not None:
-        out["target_db_instance_identifier"] = str(
-            child_target_db_instance_identifier.text or ""
-        )
-    return out

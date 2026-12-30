@@ -20,16 +20,3 @@ def serialize_json(value: PolicyReferenceList) -> list:
             capo_network_security_manager.types.policy_reference.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> PolicyReferenceList:
-    import capo_network_security_manager.types.policy_reference
-
-    out: PolicyReferenceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_network_security_manager.types.policy_reference.deserialize_json(item)
-        )
-    return out

@@ -13,19 +13,6 @@ SubnetIpPrefixesList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SubnetIpPrefixesList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.subnet_ip_prefixes
-
-        capo_ec2.types.subnet_ip_prefixes.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> SubnetIpPrefixesList:
     import capo_ec2.types.subnet_ip_prefixes
 

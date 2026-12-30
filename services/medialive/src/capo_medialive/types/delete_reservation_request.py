@@ -17,12 +17,3 @@ class DeleteReservationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteReservationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteReservationRequest:
-    out: DeleteReservationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ReservationId") is not None:
-        out["reservation_id"] = data["ReservationId"]
-    else:
-        out["reservation_id"] = ""
-    return out

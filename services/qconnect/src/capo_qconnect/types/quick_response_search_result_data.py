@@ -80,68 +80,6 @@ class QuickResponseSearchResultData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseSearchResultData) -> dict:
-    out: dict = {}
-    out["quickResponseArn"] = value["quick_response_arn"]
-    out["quickResponseId"] = value["quick_response_id"]
-    out["knowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    out["name"] = value["name"]
-    out["contentType"] = value["content_type"]
-    out["status"] = value["status"]
-    import capo_qconnect.types.quick_response_contents
-
-    out["contents"] = capo_qconnect.types.quick_response_contents.serialize_json(
-        value["contents"]
-    )
-    out["createdTime"] = value["created_time"].timestamp()
-    out["lastModifiedTime"] = value["last_modified_time"].timestamp()
-    if "last_modified_region" in value:
-        out["lastModifiedRegion"] = value["last_modified_region"]
-    out["isActive"] = value["is_active"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "grouping_configuration" in value:
-        import capo_qconnect.types.grouping_configuration
-
-        out["groupingConfiguration"] = (
-            capo_qconnect.types.grouping_configuration.serialize_json(
-                value["grouping_configuration"]
-            )
-        )
-    if "shortcut_key" in value:
-        out["shortcutKey"] = value["shortcut_key"]
-    if "last_modified_by" in value:
-        out["lastModifiedBy"] = value["last_modified_by"]
-    if "channels" in value:
-        import capo_qconnect.types.channels
-
-        out["channels"] = capo_qconnect.types.channels.serialize_json(value["channels"])
-    if "language" in value:
-        out["language"] = value["language"]
-    if "attributes_not_interpolated" in value:
-        import capo_qconnect.types.contact_attribute_keys
-
-        out["attributesNotInterpolated"] = (
-            capo_qconnect.types.contact_attribute_keys.serialize_json(
-                value["attributes_not_interpolated"]
-            )
-        )
-    if "attributes_interpolated" in value:
-        import capo_qconnect.types.contact_attribute_keys
-
-        out["attributesInterpolated"] = (
-            capo_qconnect.types.contact_attribute_keys.serialize_json(
-                value["attributes_interpolated"]
-            )
-        )
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> QuickResponseSearchResultData:
     out: QuickResponseSearchResultData = {}  # type: ignore[typeddict-item]
     if data.get("quickResponseArn") is not None:

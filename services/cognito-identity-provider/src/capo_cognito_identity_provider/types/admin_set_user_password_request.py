@@ -37,25 +37,6 @@ def serialize_aws_json_1_1(value: AdminSetUserPasswordRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminSetUserPasswordRequest:
-    out: AdminSetUserPasswordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    if data.get("Permanent") is not None:
-        out["permanent"] = data["Permanent"]
-    return out
-
-
 def redact_sensitive(value: AdminSetUserPasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

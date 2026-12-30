@@ -35,42 +35,6 @@ class AgenticRetrieveTraceEventAttributes(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveTraceEventAttributes) -> dict:
-    out: dict = {}
-    import capo_context.types.agentic_retrieve_step
-
-    out["step"] = capo_context.types.agentic_retrieve_step.serialize_cbor(value["step"])
-    import capo_context.types.agentic_retrieve_step_status
-
-    out["status"] = capo_context.types.agentic_retrieve_step_status.serialize_cbor(
-        value["status"]
-    )
-    out["message"] = value["message"]
-    if "actions" in value:
-        import capo_context.types.agentic_retrieve_action_list
-
-        out["actions"] = capo_context.types.agentic_retrieve_action_list.serialize_cbor(
-            value["actions"]
-        )
-    if "warnings" in value:
-        import capo_context.types.agentic_retrieve_warning_list
-
-        out["warnings"] = (
-            capo_context.types.agentic_retrieve_warning_list.serialize_cbor(
-                value["warnings"]
-            )
-        )
-    if "failures" in value:
-        import capo_context.types.agentic_retrieve_failure_list
-
-        out["failures"] = (
-            capo_context.types.agentic_retrieve_failure_list.serialize_cbor(
-                value["failures"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEventAttributes:
     out: AgenticRetrieveTraceEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("step") is not None:

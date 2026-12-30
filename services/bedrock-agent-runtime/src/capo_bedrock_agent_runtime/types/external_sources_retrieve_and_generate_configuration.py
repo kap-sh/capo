@@ -41,33 +41,6 @@ def serialize_json(value: ExternalSourcesRetrieveAndGenerateConfiguration) -> di
     return out
 
 
-def deserialize_json(data: dict) -> ExternalSourcesRetrieveAndGenerateConfiguration:
-    out: ExternalSourcesRetrieveAndGenerateConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("modelArn") is not None:
-        out["model_arn"] = data["modelArn"]
-    else:
-        out["model_arn"] = ""
-    if data.get("sources") is not None:
-        import capo_bedrock_agent_runtime.types.external_sources
-
-        out["sources"] = (
-            capo_bedrock_agent_runtime.types.external_sources.deserialize_json(
-                data["sources"]
-            )
-        )
-    else:
-        out["sources"] = []
-    if data.get("generationConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.external_sources_generation_configuration
-
-        out["generation_configuration"] = (
-            capo_bedrock_agent_runtime.types.external_sources_generation_configuration.deserialize_json(
-                data["generationConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: ExternalSourcesRetrieveAndGenerateConfiguration,
 ) -> dict[str, Any]:

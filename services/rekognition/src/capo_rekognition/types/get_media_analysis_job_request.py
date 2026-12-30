@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetMediaAnalysisJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMediaAnalysisJobRequest:
-    out: GetMediaAnalysisJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    return out

@@ -29,43 +29,6 @@ class BatchReplaceClusterNodesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchReplaceClusterNodesResponse) -> dict:
-    out: dict = {}
-    if "successful" in value:
-        import capo_sagemaker.types.cluster_node_ids
-
-        out["Successful"] = (
-            capo_sagemaker.types.cluster_node_ids.serialize_aws_json_1_1(
-                value["successful"]
-            )
-        )
-    if "failed" in value:
-        import capo_sagemaker.types.batch_replace_cluster_nodes_errors
-
-        out["Failed"] = (
-            capo_sagemaker.types.batch_replace_cluster_nodes_errors.serialize_aws_json_1_1(
-                value["failed"]
-            )
-        )
-    if "failed_node_logical_ids" in value:
-        import capo_sagemaker.types.batch_replace_cluster_node_logical_ids_errors
-
-        out["FailedNodeLogicalIds"] = (
-            capo_sagemaker.types.batch_replace_cluster_node_logical_ids_errors.serialize_aws_json_1_1(
-                value["failed_node_logical_ids"]
-            )
-        )
-    if "successful_node_logical_ids" in value:
-        import capo_sagemaker.types.cluster_node_logical_id_list
-
-        out["SuccessfulNodeLogicalIds"] = (
-            capo_sagemaker.types.cluster_node_logical_id_list.serialize_aws_json_1_1(
-                value["successful_node_logical_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchReplaceClusterNodesResponse:
     out: BatchReplaceClusterNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:

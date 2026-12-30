@@ -53,51 +53,6 @@ class Form(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Form) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["environmentName"] = value["environment_name"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_amplifyuibuilder.types.form_action_type
-
-    out["formActionType"] = capo_amplifyuibuilder.types.form_action_type.serialize_json(
-        value["form_action_type"]
-    )
-    import capo_amplifyuibuilder.types.form_style
-
-    out["style"] = capo_amplifyuibuilder.types.form_style.serialize_json(value["style"])
-    import capo_amplifyuibuilder.types.form_data_type_config
-
-    out["dataType"] = capo_amplifyuibuilder.types.form_data_type_config.serialize_json(
-        value["data_type"]
-    )
-    import capo_amplifyuibuilder.types.fields_map
-
-    out["fields"] = capo_amplifyuibuilder.types.fields_map.serialize_json(
-        value["fields"]
-    )
-    import capo_amplifyuibuilder.types.sectional_element_map
-
-    out["sectionalElements"] = (
-        capo_amplifyuibuilder.types.sectional_element_map.serialize_json(
-            value["sectional_elements"]
-        )
-    )
-    out["schemaVersion"] = value["schema_version"]
-    if "tags" in value:
-        import capo_amplifyuibuilder.types.tags
-
-        out["tags"] = capo_amplifyuibuilder.types.tags.serialize_json(value["tags"])
-    if "cta" in value:
-        import capo_amplifyuibuilder.types.form_cta
-
-        out["cta"] = capo_amplifyuibuilder.types.form_cta.serialize_json(value["cta"])
-    if "label_decorator" in value:
-        out["labelDecorator"] = value["label_decorator"]
-    return out
-
-
 def deserialize_json(data: dict) -> Form:
     out: Form = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

@@ -11,17 +11,6 @@ AssetBundleExportJobWarningList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportJobWarningList) -> list:
-    import capo_quicksight.types.asset_bundle_export_job_warning
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_quicksight.types.asset_bundle_export_job_warning.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AssetBundleExportJobWarningList:
     import capo_quicksight.types.asset_bundle_export_job_warning
 

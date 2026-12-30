@@ -19,25 +19,6 @@ class BatchGetSchemaAnalysisRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSchemaAnalysisRuleOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.schema_analysis_rule_list
-
-    out["analysisRules"] = (
-        capo_cleanrooms.types.schema_analysis_rule_list.serialize_json(
-            value["analysis_rules"]
-        )
-    )
-    import capo_cleanrooms.types.batch_get_schema_analysis_rule_error_list
-
-    out["errors"] = (
-        capo_cleanrooms.types.batch_get_schema_analysis_rule_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetSchemaAnalysisRuleOutput:
     out: BatchGetSchemaAnalysisRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisRules") is not None:

@@ -20,25 +20,6 @@ class ClusterParameterStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ClusterParameterStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "parameter_name" in value:
-        pairs.append((f"{key_prefix}ParameterName", str(value["parameter_name"])))
-    if "parameter_apply_status" in value:
-        pairs.append(
-            (f"{key_prefix}ParameterApplyStatus", str(value["parameter_apply_status"]))
-        )
-    if "parameter_apply_error_description" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ParameterApplyErrorDescription",
-                str(value["parameter_apply_error_description"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> ClusterParameterStatus:
     out: ClusterParameterStatus = {}  # type: ignore[typeddict-item]
     child_parameter_name = el.find("ParameterName")

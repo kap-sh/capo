@@ -54,63 +54,6 @@ class FlexCostAllocationPolicyVersion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FlexCostAllocationPolicyVersion, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "fca_policy_id" in value:
-        pairs.append((f"{key_prefix}FcaPolicyId", str(value["fca_policy_id"])))
-    if "version" in value:
-        pairs.append((f"{key_prefix}Version", str(value["version"])))
-    if "network_resource_type" in value:
-        import capo_ec2.types.flex_cost_allocation_network_resource_type
-
-        capo_ec2.types.flex_cost_allocation_network_resource_type.serialize_ec2_query(
-            value["network_resource_type"], pairs, f"{key_prefix}NetworkResourceType"
-        )
-    if "nat_fca_policy_document" in value:
-        import capo_ec2.types.nat_flex_cost_allocation_policy_document
-
-        capo_ec2.types.nat_flex_cost_allocation_policy_document.serialize_ec2_query(
-            value["nat_fca_policy_document"], pairs, f"{key_prefix}NatFcaPolicyDocument"
-        )
-    if "instance_fca_policy_document" in value:
-        import capo_ec2.types.instance_flex_cost_allocation_policy_document
-
-        capo_ec2.types.instance_flex_cost_allocation_policy_document.serialize_ec2_query(
-            value["instance_fca_policy_document"],
-            pairs,
-            f"{key_prefix}InstanceFcaPolicyDocument",
-        )
-    if "pcx_fca_policy_document" in value:
-        import capo_ec2.types.pcx_flex_cost_allocation_policy_document
-
-        capo_ec2.types.pcx_flex_cost_allocation_policy_document.serialize_ec2_query(
-            value["pcx_fca_policy_document"], pairs, f"{key_prefix}PcxFcaPolicyDocument"
-        )
-    if "show_back_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ShowBackEnabled",
-                "true" if value["show_back_enabled"] else "false",
-            )
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "expected_effective_at" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["expected_effective_at"], pairs, f"{key_prefix}ExpectedEffectiveAt"
-        )
-    if "created_at" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["created_at"], pairs, f"{key_prefix}CreatedAt"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> FlexCostAllocationPolicyVersion:
     out: FlexCostAllocationPolicyVersion = {}  # type: ignore[typeddict-item]
     child_fca_policy_id = el.find("fcaPolicyId")

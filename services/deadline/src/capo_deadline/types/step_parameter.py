@@ -20,21 +20,6 @@ class StepParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepParameter) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_deadline.types.step_parameter_type
-
-    out["type"] = capo_deadline.types.step_parameter_type.serialize_json(value["type"])
-    if "chunks" in value:
-        import capo_deadline.types.step_parameter_chunks
-
-        out["chunks"] = capo_deadline.types.step_parameter_chunks.serialize_json(
-            value["chunks"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StepParameter:
     out: StepParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

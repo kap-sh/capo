@@ -9,15 +9,6 @@ UserActivities: TypeAlias = list["capo_workdocs.types.activity.Activity"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserActivities) -> list:
-    import capo_workdocs.types.activity
-
-    out: list = []
-    for item in value:
-        out.append(capo_workdocs.types.activity.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> UserActivities:
     import capo_workdocs.types.activity
 

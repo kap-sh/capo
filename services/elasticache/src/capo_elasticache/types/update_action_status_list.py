@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.update_action_status
 
@@ -27,15 +25,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> UpdateActionStatusList:
-    import capo_elasticache.types.update_action_status
-
-    out: UpdateActionStatusList = []
-    for child in el.findall("member"):
-        out.append(capo_elasticache.types.update_action_status.deserialize_query(child))
-    return out
-
-
 def serialize_query_flat(
     value: UpdateActionStatusList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -48,12 +37,3 @@ def serialize_query_flat(
         capo_elasticache.types.update_action_status.serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_query_flat(parent: Element, tag: str) -> UpdateActionStatusList:
-    import capo_elasticache.types.update_action_status
-
-    out: UpdateActionStatusList = []
-    for child in parent.findall(tag):
-        out.append(capo_elasticache.types.update_action_status.deserialize_query(child))
-    return out

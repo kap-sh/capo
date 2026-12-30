@@ -14,12 +14,6 @@ class CreateTrustStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTrustStoreResponse) -> dict:
-    out: dict = {}
-    out["trustStoreArn"] = value["trust_store_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTrustStoreResponse:
     out: CreateTrustStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustStoreArn") is not None:

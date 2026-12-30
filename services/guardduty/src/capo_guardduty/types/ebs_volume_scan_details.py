@@ -30,43 +30,6 @@ class EbsVolumeScanDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsVolumeScanDetails) -> dict:
-    out: dict = {}
-    if "scan_id" in value:
-        out["scanId"] = value["scan_id"]
-    if "scan_started_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["scanStartedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["scan_started_at"]
-        )
-    if "scan_completed_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["scanCompletedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["scan_completed_at"]
-        )
-    if "trigger_finding_id" in value:
-        out["triggerFindingId"] = value["trigger_finding_id"]
-    if "sources" in value:
-        import capo_guardduty.types.sources
-
-        out["sources"] = capo_guardduty.types.sources.serialize_json(value["sources"])
-    if "scan_detections" in value:
-        import capo_guardduty.types.scan_detections
-
-        out["scanDetections"] = capo_guardduty.types.scan_detections.serialize_json(
-            value["scan_detections"]
-        )
-    if "scan_type" in value:
-        import capo_guardduty.types.scan_type
-
-        out["scanType"] = capo_guardduty.types.scan_type.serialize_json(
-            value["scan_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EbsVolumeScanDetails:
     out: EbsVolumeScanDetails = {}  # type: ignore[typeddict-item]
     if data.get("scanId") is not None:

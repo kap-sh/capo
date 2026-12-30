@@ -22,21 +22,6 @@ class ImportStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportStatistics) -> dict:
-    out: dict = {}
-    if "prefixes_found" in value:
-        out["PrefixesFound"] = value["prefixes_found"]
-    if "prefixes_completed" in value:
-        out["PrefixesCompleted"] = value["prefixes_completed"]
-    if "files_completed" in value:
-        out["FilesCompleted"] = value["files_completed"]
-    if "events_completed" in value:
-        out["EventsCompleted"] = value["events_completed"]
-    if "failed_entries" in value:
-        out["FailedEntries"] = value["failed_entries"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportStatistics:
     out: ImportStatistics = {}  # type: ignore[typeddict-item]
     if data.get("PrefixesFound") is not None:

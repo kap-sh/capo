@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetContactPolicyRequest) -> dict:
     out: dict = {}
     out["ContactArn"] = value["contact_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetContactPolicyRequest:
-    out: GetContactPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactArn") is not None:
-        out["contact_arn"] = data["ContactArn"]
-    else:
-        out["contact_arn"] = ""
-    return out

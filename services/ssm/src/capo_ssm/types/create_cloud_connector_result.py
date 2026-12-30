@@ -16,13 +16,6 @@ class CreateCloudConnectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCloudConnectorResult) -> dict:
-    out: dict = {}
-    if "cloud_connector_id" in value:
-        out["CloudConnectorId"] = value["cloud_connector_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateCloudConnectorResult:
     out: CreateCloudConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("CloudConnectorId") is not None:

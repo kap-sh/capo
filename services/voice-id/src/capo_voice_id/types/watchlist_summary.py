@@ -33,32 +33,6 @@ class WatchlistSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WatchlistSummary) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "watchlist_id" in value:
-        out["WatchlistId"] = value["watchlist_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["DefaultWatchlist"] = value.get("default_watchlist", False)
-    if "created_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["CreatedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["UpdatedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WatchlistSummary:
     out: WatchlistSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

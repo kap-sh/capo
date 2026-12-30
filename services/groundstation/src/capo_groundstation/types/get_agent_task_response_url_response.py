@@ -18,14 +18,6 @@ class GetAgentTaskResponseUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentTaskResponseUrlResponse) -> dict:
-    out: dict = {}
-    out["agentId"] = value["agent_id"]
-    out["taskId"] = value["task_id"]
-    out["presignedLogUrl"] = value["presigned_log_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAgentTaskResponseUrlResponse:
     out: GetAgentTaskResponseUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

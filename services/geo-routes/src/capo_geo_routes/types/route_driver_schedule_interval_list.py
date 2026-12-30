@@ -22,19 +22,6 @@ def serialize_json(value: RouteDriverScheduleIntervalList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RouteDriverScheduleIntervalList:
-    import capo_geo_routes.types.route_driver_schedule_interval
-
-    out: RouteDriverScheduleIntervalList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.route_driver_schedule_interval.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RouteDriverScheduleIntervalList) -> list[Any]:
     import capo_geo_routes.types.route_driver_schedule_interval
 

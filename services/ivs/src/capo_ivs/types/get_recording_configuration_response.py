@@ -15,19 +15,6 @@ class GetRecordingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecordingConfigurationResponse) -> dict:
-    out: dict = {}
-    if "recording_configuration" in value:
-        import capo_ivs.types.recording_configuration
-
-        out["recordingConfiguration"] = (
-            capo_ivs.types.recording_configuration.serialize_json(
-                value["recording_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecordingConfigurationResponse:
     out: GetRecordingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recordingConfiguration") is not None:

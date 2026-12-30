@@ -17,19 +17,6 @@ class FailureDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailureDescription) -> dict:
-    out: dict = {}
-    import capo_firehose.types.delivery_stream_failure_type
-
-    out["Type"] = (
-        capo_firehose.types.delivery_stream_failure_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    )
-    out["Details"] = value["details"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailureDescription:
     out: FailureDescription = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

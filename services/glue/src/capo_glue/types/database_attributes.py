@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.glue#DatabaseAttributes``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DatabaseAttributes: TypeAlias = Literal[
     "NAME",
@@ -11,7 +11,3 @@ DatabaseAttributes: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: DatabaseAttributes) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> DatabaseAttributes:
-    return cast(DatabaseAttributes, data)

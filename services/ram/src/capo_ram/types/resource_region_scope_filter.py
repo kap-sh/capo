@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ram#ResourceRegionScopeFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResourceRegionScopeFilter: TypeAlias = Literal[
     "ALL",
@@ -12,7 +12,3 @@ ResourceRegionScopeFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceRegionScopeFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourceRegionScopeFilter:
-    return cast(ResourceRegionScopeFilter, data)

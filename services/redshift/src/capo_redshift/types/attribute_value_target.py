@@ -16,14 +16,6 @@ class AttributeValueTarget(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AttributeValueTarget, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "attribute_value" in value:
-        pairs.append((f"{key_prefix}AttributeValue", str(value["attribute_value"])))
-
-
 def deserialize_query(el: Element) -> AttributeValueTarget:
     out: AttributeValueTarget = {}  # type: ignore[typeddict-item]
     child_attribute_value = el.find("AttributeValue")

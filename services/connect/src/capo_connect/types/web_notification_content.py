@@ -34,28 +34,3 @@ def serialize_json(value: WebNotificationContent) -> dict:
             value["attributes"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> WebNotificationContent:
-    out: WebNotificationContent = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_connect.types.notification_type
-
-        out["type"] = capo_connect.types.notification_type.deserialize_json(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_connect.types.notification_type.NotificationType", ""
-        )
-    if data.get("ViewArn") is not None:
-        out["view_arn"] = data["ViewArn"]
-    if data.get("Attributes") is not None:
-        import capo_connect.types.content_attributes
-
-        out["attributes"] = capo_connect.types.content_attributes.deserialize_json(
-            data["Attributes"]
-        )
-    return out

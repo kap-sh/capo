@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_customer_profiles.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_customer_profiles.types.integration_config
     import capo_customer_profiles.types.name
@@ -53,55 +51,6 @@ def serialize_json(value: CreateIntegrationWorkflowRequest) -> dict:
         import capo_customer_profiles.types.tag_map
 
         out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateIntegrationWorkflowRequest:
-    out: CreateIntegrationWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("WorkflowType") is not None:
-        import capo_customer_profiles.types.workflow_type
-
-        out["workflow_type"] = (
-            capo_customer_profiles.types.workflow_type.deserialize_json(
-                data["WorkflowType"]
-            )
-        )
-    else:
-        import typing
-
-        out["workflow_type"] = typing.cast(
-            "capo_customer_profiles.types.workflow_type.WorkflowType", ""
-        )
-    if data.get("IntegrationConfig") is not None:
-        import capo_customer_profiles.types.integration_config
-
-        out["integration_config"] = (
-            capo_customer_profiles.types.integration_config.deserialize_json(
-                data["IntegrationConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateIntegrationWorkflowRequest.integration_config required"
-        )
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    else:
-        out["object_type_name"] = ""
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
     return out
 
 

@@ -8,11 +8,6 @@ class DeleteAnalysisTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAnalysisTemplateOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAnalysisTemplateOutput:
     out: DeleteAnalysisTemplateOutput = {}  # type: ignore[typeddict-item]
     return out

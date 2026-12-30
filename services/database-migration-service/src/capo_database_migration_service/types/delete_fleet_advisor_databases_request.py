@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: DeleteFleetAdvisorDatabasesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFleetAdvisorDatabasesRequest:
-    out: DeleteFleetAdvisorDatabasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatabaseIds") is not None:
-        import capo_database_migration_service.types.string_list
-
-        out["database_ids"] = (
-            capo_database_migration_service.types.string_list.deserialize_aws_json_1_1(
-                data["DatabaseIds"]
-            )
-        )
-    else:
-        out["database_ids"] = []
-    return out

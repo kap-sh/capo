@@ -34,32 +34,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> UpdateAgenticConnectorActivationStatusRequest:
-    out: UpdateAgenticConnectorActivationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticConnectorId") is not None:
-        out["agentic_connector_id"] = data["AgenticConnectorId"]
-    else:
-        out["agentic_connector_id"] = ""
-    if data.get("ActivationStatus") is not None:
-        import capo_workspaces.types.agentic_connector_target_activation_status
-
-        out["activation_status"] = (
-            capo_workspaces.types.agentic_connector_target_activation_status.deserialize_aws_json_1_1(
-                data["ActivationStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["activation_status"] = typing.cast(
-            "capo_workspaces.types.agentic_connector_target_activation_status.AgenticConnectorTargetActivationStatus",
-            "",
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateAgenticConnectorActivationStatusRequest) -> dict:
     out: dict = {}
@@ -71,28 +45,4 @@ def serialize_cbor(value: UpdateAgenticConnectorActivationStatusRequest) -> dict
             value["activation_status"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateAgenticConnectorActivationStatusRequest:
-    out: UpdateAgenticConnectorActivationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AgenticConnectorId") is not None:
-        out["agentic_connector_id"] = data["AgenticConnectorId"]
-    else:
-        out["agentic_connector_id"] = ""
-    if data.get("ActivationStatus") is not None:
-        import capo_workspaces.types.agentic_connector_target_activation_status
-
-        out["activation_status"] = (
-            capo_workspaces.types.agentic_connector_target_activation_status.deserialize_cbor(
-                data["ActivationStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["activation_status"] = typing.cast(
-            "capo_workspaces.types.agentic_connector_target_activation_status.AgenticConnectorTargetActivationStatus",
-            "",
-        )
     return out

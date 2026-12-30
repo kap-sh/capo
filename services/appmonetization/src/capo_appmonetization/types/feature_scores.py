@@ -33,24 +33,3 @@ def serialize_json(value: FeatureScores) -> dict:
             value["weights"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> FeatureScores:
-    out: FeatureScores = {}  # type: ignore[typeddict-item]
-    if data.get("appScores") is not None:
-        import capo_appmonetization.types.feature_score_map
-
-        out["app_scores"] = (
-            capo_appmonetization.types.feature_score_map.deserialize_json(
-                data["appScores"]
-            )
-        )
-    else:
-        out["app_scores"] = {}
-    if data.get("weights") is not None:
-        import capo_appmonetization.types.feature_weight_map
-
-        out["weights"] = capo_appmonetization.types.feature_weight_map.deserialize_json(
-            data["weights"]
-        )
-    return out

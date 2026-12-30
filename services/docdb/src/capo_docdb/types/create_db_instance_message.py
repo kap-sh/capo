@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.boolean_optional
     import capo_docdb.types.integer_optional
@@ -117,61 +115,3 @@ def serialize_query(
                 str(value["ca_certificate_identifier"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> CreateDBInstanceMessage:
-    out: CreateDBInstanceMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_db_instance_class = el.find("DBInstanceClass")
-    if child_db_instance_class is not None:
-        out["db_instance_class"] = str(child_db_instance_class.text or "")
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_availability_zone = el.find("AvailabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_preferred_maintenance_window = el.find("PreferredMaintenanceWindow")
-    if child_preferred_maintenance_window is not None:
-        out["preferred_maintenance_window"] = str(
-            child_preferred_maintenance_window.text or ""
-        )
-    child_auto_minor_version_upgrade = el.find("AutoMinorVersionUpgrade")
-    if child_auto_minor_version_upgrade is not None:
-        out["auto_minor_version_upgrade"] = (
-            child_auto_minor_version_upgrade.text or ""
-        ).lower() == "true"
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_docdb.types.tag_list
-
-        out["tags"] = capo_docdb.types.tag_list.deserialize_query(child_tags)
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_copy_tags_to_snapshot = el.find("CopyTagsToSnapshot")
-    if child_copy_tags_to_snapshot is not None:
-        out["copy_tags_to_snapshot"] = (
-            child_copy_tags_to_snapshot.text or ""
-        ).lower() == "true"
-    child_promotion_tier = el.find("PromotionTier")
-    if child_promotion_tier is not None:
-        out["promotion_tier"] = int(child_promotion_tier.text or "")
-    child_enable_performance_insights = el.find("EnablePerformanceInsights")
-    if child_enable_performance_insights is not None:
-        out["enable_performance_insights"] = (
-            child_enable_performance_insights.text or ""
-        ).lower() == "true"
-    child_performance_insights_kms_key_id = el.find("PerformanceInsightsKMSKeyId")
-    if child_performance_insights_kms_key_id is not None:
-        out["performance_insights_kms_key_id"] = str(
-            child_performance_insights_kms_key_id.text or ""
-        )
-    child_ca_certificate_identifier = el.find("CACertificateIdentifier")
-    if child_ca_certificate_identifier is not None:
-        out["ca_certificate_identifier"] = str(
-            child_ca_certificate_identifier.text or ""
-        )
-    return out

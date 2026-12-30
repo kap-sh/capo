@@ -11,19 +11,6 @@ BuyerAgreementApprovalPlanGroups: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BuyerAgreementApprovalPlanGroups) -> list:
-    import capo_marketplace_agreement.types.buyer_agreement_approval_plan_group
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan_group.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalPlanGroups:
     import capo_marketplace_agreement.types.buyer_agreement_approval_plan_group
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalPlanGroups:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuyerAgreementApprovalPlanGroups) -> list:
-    import capo_marketplace_agreement.types.buyer_agreement_approval_plan_group
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_agreement.types.buyer_agreement_approval_plan_group.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> BuyerAgreementApprovalPlanGroups:
     import capo_marketplace_agreement.types.buyer_agreement_approval_plan_group
 

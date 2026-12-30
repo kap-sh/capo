@@ -18,20 +18,6 @@ class DeleteLocalGatewayRouteTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteLocalGatewayRouteTableResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateway_route_table" in value:
-        import capo_ec2.types.local_gateway_route_table
-
-        capo_ec2.types.local_gateway_route_table.serialize_ec2_query(
-            value["local_gateway_route_table"],
-            pairs,
-            f"{key_prefix}LocalGatewayRouteTable",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteLocalGatewayRouteTableResult:
     out: DeleteLocalGatewayRouteTableResult = {}  # type: ignore[typeddict-item]
     child_local_gateway_route_table = el.find("localGatewayRouteTable")

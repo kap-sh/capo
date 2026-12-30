@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_mgn.errors import DeserializationError, SerializationError
+from capo_mgn.errors import SerializationError
 from capo_mgn.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -65,40 +65,6 @@ def serialize_json(value: SegmentOperation) -> dict:
         }
     else:
         raise SerializationError("SegmentOperation: no variant present")
-
-
-def deserialize_json(data: dict) -> SegmentOperation:
-    if data.get("create") is not None:
-        import capo_mgn.types.segment_create_operation
-
-        return {
-            "create": capo_mgn.types.segment_create_operation.deserialize_json(
-                data["create"]
-            )
-        }
-    elif data.get("update") is not None:
-        import capo_mgn.types.segment_update_operation
-
-        return {
-            "update": capo_mgn.types.segment_update_operation.deserialize_json(
-                data["update"]
-            )
-        }
-    elif data.get("delete") is not None:
-        import capo_mgn.types.segment_delete_operation
-
-        return {
-            "delete": capo_mgn.types.segment_delete_operation.deserialize_json(
-                data["delete"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SegmentOperation: no recognized variant key")
 
 
 def redact_sensitive(value: SegmentOperation) -> dict[str, Any]:

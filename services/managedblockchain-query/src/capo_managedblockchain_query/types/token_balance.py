@@ -34,43 +34,6 @@ class TokenBalance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenBalance) -> dict:
-    out: dict = {}
-    if "owner_identifier" in value:
-        import capo_managedblockchain_query.types.owner_identifier
-
-        out["ownerIdentifier"] = (
-            capo_managedblockchain_query.types.owner_identifier.serialize_json(
-                value["owner_identifier"]
-            )
-        )
-    if "token_identifier" in value:
-        import capo_managedblockchain_query.types.token_identifier
-
-        out["tokenIdentifier"] = (
-            capo_managedblockchain_query.types.token_identifier.serialize_json(
-                value["token_identifier"]
-            )
-        )
-    out["balance"] = value["balance"]
-    import capo_managedblockchain_query.types.blockchain_instant
-
-    out["atBlockchainInstant"] = (
-        capo_managedblockchain_query.types.blockchain_instant.serialize_json(
-            value["at_blockchain_instant"]
-        )
-    )
-    if "last_updated_time" in value:
-        import capo_managedblockchain_query.types.blockchain_instant
-
-        out["lastUpdatedTime"] = (
-            capo_managedblockchain_query.types.blockchain_instant.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TokenBalance:
     out: TokenBalance = {}  # type: ignore[typeddict-item]
     if data.get("ownerIdentifier") is not None:

@@ -20,23 +20,6 @@ class AutoMLContainerDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLContainerDefinition) -> dict:
-    out: dict = {}
-    if "image" in value:
-        out["Image"] = value["image"]
-    if "model_data_url" in value:
-        out["ModelDataUrl"] = value["model_data_url"]
-    if "environment" in value:
-        import capo_sagemaker.types.environment_map
-
-        out["Environment"] = (
-            capo_sagemaker.types.environment_map.serialize_aws_json_1_1(
-                value["environment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoMLContainerDefinition:
     out: AutoMLContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Image") is not None:

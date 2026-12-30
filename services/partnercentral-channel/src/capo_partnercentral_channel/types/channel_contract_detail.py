@@ -43,59 +43,6 @@ class ChannelContractDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ChannelContractDetail) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["catalog"] = value["catalog"]
-    import capo_partnercentral_channel.types.channel_contract_type
-
-    out["contractType"] = (
-        capo_partnercentral_channel.types.channel_contract_type.serialize_aws_json_1_0(
-            value["contract_type"]
-        )
-    )
-    import capo_partnercentral_channel.types.channel_contract_status
-
-    out["status"] = (
-        capo_partnercentral_channel.types.channel_contract_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_partnercentral_channel.types.date_time
-
-    out["createdAt"] = (
-        capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    import capo_partnercentral_channel.types.date_time
-
-    out["updatedAt"] = (
-        capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    if "responded_at" in value:
-        import capo_partnercentral_channel.types.date_time
-
-        out["respondedAt"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-                value["responded_at"]
-            )
-        )
-    if "cancellation_reason" in value:
-        out["cancellationReason"] = value["cancellation_reason"]
-    import capo_partnercentral_channel.types.channel_contract_details
-
-    out["details"] = (
-        capo_partnercentral_channel.types.channel_contract_details.serialize_aws_json_1_0(
-            value["details"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ChannelContractDetail:
     out: ChannelContractDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

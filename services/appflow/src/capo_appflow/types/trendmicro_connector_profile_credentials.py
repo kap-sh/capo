@@ -20,15 +20,6 @@ def serialize_json(value: TrendmicroConnectorProfileCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TrendmicroConnectorProfileCredentials:
-    out: TrendmicroConnectorProfileCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("apiSecretKey") is not None:
-        out["api_secret_key"] = data["apiSecretKey"]
-    else:
-        out["api_secret_key"] = ""
-    return out
-
-
 def redact_sensitive(value: TrendmicroConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_secret_key" in value:

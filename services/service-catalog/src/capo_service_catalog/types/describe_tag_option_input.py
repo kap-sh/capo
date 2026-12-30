@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DescribeTagOptionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeTagOptionInput:
-    out: DescribeTagOptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeTagOptionInput) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeTagOptionInput:
-    out: DescribeTagOptionInput = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
     return out

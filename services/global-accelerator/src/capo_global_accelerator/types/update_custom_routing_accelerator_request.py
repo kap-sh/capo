@@ -51,32 +51,3 @@ def serialize_aws_json_1_1(value: UpdateCustomRoutingAcceleratorRequest) -> dict
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCustomRoutingAcceleratorRequest:
-    out: UpdateCustomRoutingAcceleratorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcceleratorArn") is not None:
-        out["accelerator_arn"] = data["AcceleratorArn"]
-    else:
-        out["accelerator_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("IpAddressType") is not None:
-        import capo_global_accelerator.types.ip_address_type
-
-        out["ip_address_type"] = (
-            capo_global_accelerator.types.ip_address_type.deserialize_aws_json_1_1(
-                data["IpAddressType"]
-            )
-        )
-    if data.get("IpAddresses") is not None:
-        import capo_global_accelerator.types.ip_addresses
-
-        out["ip_addresses"] = (
-            capo_global_accelerator.types.ip_addresses.deserialize_aws_json_1_1(
-                data["IpAddresses"]
-            )
-        )
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    return out

@@ -68,53 +68,6 @@ class ReleasePhoneNumberResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReleasePhoneNumberResult) -> dict:
-    out: dict = {}
-    if "phone_number_arn" in value:
-        out["PhoneNumberArn"] = value["phone_number_arn"]
-    if "phone_number_id" in value:
-        out["PhoneNumberId"] = value["phone_number_id"]
-    if "phone_number" in value:
-        out["PhoneNumber"] = value["phone_number"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "iso_country_code" in value:
-        out["IsoCountryCode"] = value["iso_country_code"]
-    if "message_type" in value:
-        out["MessageType"] = value["message_type"]
-    if "number_capabilities" in value:
-        import capo_pinpoint_sms_voice_v2.types.number_capability_list
-
-        out["NumberCapabilities"] = (
-            capo_pinpoint_sms_voice_v2.types.number_capability_list.serialize_aws_json_1_0(
-                value["number_capabilities"]
-            )
-        )
-    if "number_type" in value:
-        out["NumberType"] = value["number_type"]
-    if "monthly_leasing_price" in value:
-        out["MonthlyLeasingPrice"] = value["monthly_leasing_price"]
-    out["TwoWayEnabled"] = value.get("two_way_enabled", False)
-    if "two_way_channel_arn" in value:
-        out["TwoWayChannelArn"] = value["two_way_channel_arn"]
-    if "two_way_channel_role" in value:
-        out["TwoWayChannelRole"] = value["two_way_channel_role"]
-    out["SelfManagedOptOutsEnabled"] = value.get("self_managed_opt_outs_enabled", False)
-    if "opt_out_list_name" in value:
-        out["OptOutListName"] = value["opt_out_list_name"]
-    if "registration_id" in value:
-        out["RegistrationId"] = value["registration_id"]
-    if "created_timestamp" in value:
-        import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReleasePhoneNumberResult:
     out: ReleasePhoneNumberResult = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberArn") is not None:

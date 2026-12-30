@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean_optional
     import capo_elasticache.types.cache_cluster_id_list
@@ -106,70 +104,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
     if "marker" in value:
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
-def deserialize_query(el: Element) -> DescribeUpdateActionsMessage:
-    out: DescribeUpdateActionsMessage = {}  # type: ignore[typeddict-item]
-    child_service_update_name = el.find("ServiceUpdateName")
-    if child_service_update_name is not None:
-        out["service_update_name"] = str(child_service_update_name.text or "")
-    child_replication_group_ids = el.find("ReplicationGroupIds")
-    if child_replication_group_ids is not None:
-        import capo_elasticache.types.replication_group_id_list
-
-        out["replication_group_ids"] = (
-            capo_elasticache.types.replication_group_id_list.deserialize_query(
-                child_replication_group_ids
-            )
-        )
-    child_cache_cluster_ids = el.find("CacheClusterIds")
-    if child_cache_cluster_ids is not None:
-        import capo_elasticache.types.cache_cluster_id_list
-
-        out["cache_cluster_ids"] = (
-            capo_elasticache.types.cache_cluster_id_list.deserialize_query(
-                child_cache_cluster_ids
-            )
-        )
-    child_engine = el.find("Engine")
-    if child_engine is not None:
-        out["engine"] = str(child_engine.text or "")
-    child_service_update_status = el.find("ServiceUpdateStatus")
-    if child_service_update_status is not None:
-        import capo_elasticache.types.service_update_status_list
-
-        out["service_update_status"] = (
-            capo_elasticache.types.service_update_status_list.deserialize_query(
-                child_service_update_status
-            )
-        )
-    child_service_update_time_range = el.find("ServiceUpdateTimeRange")
-    if child_service_update_time_range is not None:
-        import capo_elasticache.types.time_range_filter
-
-        out["service_update_time_range"] = (
-            capo_elasticache.types.time_range_filter.deserialize_query(
-                child_service_update_time_range
-            )
-        )
-    child_update_action_status = el.find("UpdateActionStatus")
-    if child_update_action_status is not None:
-        import capo_elasticache.types.update_action_status_list
-
-        out["update_action_status"] = (
-            capo_elasticache.types.update_action_status_list.deserialize_query(
-                child_update_action_status
-            )
-        )
-    child_show_node_level_update_status = el.find("ShowNodeLevelUpdateStatus")
-    if child_show_node_level_update_status is not None:
-        out["show_node_level_update_status"] = (
-            child_show_node_level_update_status.text or ""
-        ).lower() == "true"
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    return out

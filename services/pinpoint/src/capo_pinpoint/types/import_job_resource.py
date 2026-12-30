@@ -30,29 +30,6 @@ class ImportJobResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportJobResource) -> dict:
-    out: dict = {}
-    if "define_segment" in value:
-        out["DefineSegment"] = value["define_segment"]
-    if "external_id" in value:
-        out["ExternalId"] = value["external_id"]
-    if "format" in value:
-        import capo_pinpoint.types.format
-
-        out["Format"] = capo_pinpoint.types.format.serialize_json(value["format"])
-    if "register_endpoints" in value:
-        out["RegisterEndpoints"] = value["register_endpoints"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "s3_url" in value:
-        out["S3Url"] = value["s3_url"]
-    if "segment_id" in value:
-        out["SegmentId"] = value["segment_id"]
-    if "segment_name" in value:
-        out["SegmentName"] = value["segment_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportJobResource:
     out: ImportJobResource = {}  # type: ignore[typeddict-item]
     if data.get("DefineSegment") is not None:

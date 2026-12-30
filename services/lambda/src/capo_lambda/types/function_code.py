@@ -63,33 +63,6 @@ def serialize_json(value: FunctionCode) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FunctionCode:
-    out: FunctionCode = {}  # type: ignore[typeddict-item]
-    if data.get("ZipFile") is not None:
-        import capo_lambda.types.blob
-
-        out["zip_file"] = capo_lambda.types.blob.deserialize_json(data["ZipFile"])
-    if data.get("S3Bucket") is not None:
-        out["s3_bucket"] = data["S3Bucket"]
-    if data.get("S3Key") is not None:
-        out["s3_key"] = data["S3Key"]
-    if data.get("S3ObjectVersion") is not None:
-        out["s3_object_version"] = data["S3ObjectVersion"]
-    if data.get("S3ObjectStorageMode") is not None:
-        import capo_lambda.types.s3_object_storage_mode
-
-        out["s3_object_storage_mode"] = (
-            capo_lambda.types.s3_object_storage_mode.deserialize_json(
-                data["S3ObjectStorageMode"]
-            )
-        )
-    if data.get("ImageUri") is not None:
-        out["image_uri"] = data["ImageUri"]
-    if data.get("SourceKMSKeyArn") is not None:
-        out["source_kms_key_arn"] = data["SourceKMSKeyArn"]
-    return out
-
-
 def redact_sensitive(value: FunctionCode) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "zip_file" in value:

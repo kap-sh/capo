@@ -17,16 +17,6 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsersResponse) -> dict:
-    out: dict = {}
-    import capo_identitystore.types.users
-
-    out["Users"] = capo_identitystore.types.users.serialize_aws_json_1_1(value["users"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:

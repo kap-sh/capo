@@ -45,33 +45,6 @@ def serialize_aws_json_1_1(value: PutRetentionPolicyRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PutRetentionPolicyRequest:
-    out: PutRetentionPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FolderConfigurations") is not None:
-        import capo_workmail.types.folder_configurations
-
-        out["folder_configurations"] = (
-            capo_workmail.types.folder_configurations.deserialize_aws_json_1_1(
-                data["FolderConfigurations"]
-            )
-        )
-    else:
-        out["folder_configurations"] = []
-    return out
-
-
 def redact_sensitive(value: PutRetentionPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

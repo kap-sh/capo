@@ -19,10 +19,3 @@ def serialize_json(value: ListS3BucketsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListS3BucketsRequest:
-    out: ListS3BucketsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

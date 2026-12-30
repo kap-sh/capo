@@ -16,21 +16,6 @@ class DisableEbsEncryptionByDefaultResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisableEbsEncryptionByDefaultResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ebs_encryption_by_default" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EbsEncryptionByDefault",
-                "true" if value["ebs_encryption_by_default"] else "false",
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DisableEbsEncryptionByDefaultResult:
     out: DisableEbsEncryptionByDefaultResult = {}  # type: ignore[typeddict-item]
     child_ebs_encryption_by_default = el.find("ebsEncryptionByDefault")

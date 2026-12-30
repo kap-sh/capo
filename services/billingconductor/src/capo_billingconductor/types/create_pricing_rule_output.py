@@ -14,13 +14,6 @@ class CreatePricingRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePricingRuleOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePricingRuleOutput:
     out: CreatePricingRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

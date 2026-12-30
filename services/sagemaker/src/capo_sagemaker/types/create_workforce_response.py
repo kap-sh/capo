@@ -14,13 +14,6 @@ class CreateWorkforceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkforceResponse) -> dict:
-    out: dict = {}
-    if "workforce_arn" in value:
-        out["WorkforceArn"] = value["workforce_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateWorkforceResponse:
     out: CreateWorkforceResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkforceArn") is not None:

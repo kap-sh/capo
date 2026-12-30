@@ -16,19 +16,6 @@ class RemoveNotificationChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveNotificationChannelResponse) -> dict:
-    out: dict = {}
-    if "notification_configuration" in value:
-        import capo_codeguruprofiler.types.notification_configuration
-
-        out["notificationConfiguration"] = (
-            capo_codeguruprofiler.types.notification_configuration.serialize_json(
-                value["notification_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RemoveNotificationChannelResponse:
     out: RemoveNotificationChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("notificationConfiguration") is not None:

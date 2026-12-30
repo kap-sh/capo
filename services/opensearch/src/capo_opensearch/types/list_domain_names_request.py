@@ -17,14 +17,3 @@ class ListDomainNamesRequest(TypedDict, closed=True):
 def serialize_json(value: ListDomainNamesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDomainNamesRequest:
-    out: ListDomainNamesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EngineType") is not None:
-        import capo_opensearch.types.engine_type
-
-        out["engine_type"] = capo_opensearch.types.engine_type.deserialize_json(
-            data["EngineType"]
-        )
-    return out

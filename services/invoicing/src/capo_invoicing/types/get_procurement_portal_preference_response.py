@@ -18,18 +18,6 @@ class GetProcurementPortalPreferenceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetProcurementPortalPreferenceResponse) -> dict:
-    out: dict = {}
-    import capo_invoicing.types.procurement_portal_preference
-
-    out["ProcurementPortalPreference"] = (
-        capo_invoicing.types.procurement_portal_preference.serialize_aws_json_1_0(
-            value["procurement_portal_preference"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetProcurementPortalPreferenceResponse:
     out: GetProcurementPortalPreferenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcurementPortalPreference") is not None:

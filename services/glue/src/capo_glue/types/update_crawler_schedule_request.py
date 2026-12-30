@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: UpdateCrawlerScheduleRequest) -> dict:
     if "schedule" in value:
         out["Schedule"] = value["schedule"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCrawlerScheduleRequest:
-    out: UpdateCrawlerScheduleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CrawlerName") is not None:
-        out["crawler_name"] = data["CrawlerName"]
-    else:
-        out["crawler_name"] = ""
-    if data.get("Schedule") is not None:
-        out["schedule"] = data["Schedule"]
-    return out

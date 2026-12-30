@@ -52,52 +52,6 @@ class CreatePrivateConnectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePrivateConnectionOutput) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_securityagent.types.private_connection_type
-
-    out["type"] = capo_securityagent.types.private_connection_type.serialize_json(
-        value["type"]
-    )
-    import capo_securityagent.types.private_connection_status
-
-    out["status"] = capo_securityagent.types.private_connection_status.serialize_json(
-        value["status"]
-    )
-    if "resource_gateway_id" in value:
-        out["resourceGatewayId"] = value["resource_gateway_id"]
-    if "host_address" in value:
-        out["hostAddress"] = value["host_address"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "resource_configuration_id" in value:
-        out["resourceConfigurationId"] = value["resource_configuration_id"]
-    if "certificate_expiry_time" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["certificateExpiryTime"] = (
-            capo_securityagent._protocol.serialize.fmt_date_time(
-                value["certificate_expiry_time"]
-            )
-        )
-    if "dns_resolution" in value:
-        import capo_securityagent.types.resource_config_dns_resolution
-
-        out["dnsResolution"] = (
-            capo_securityagent.types.resource_config_dns_resolution.serialize_json(
-                value["dns_resolution"]
-            )
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "tags" in value:
-        import capo_securityagent.types.tag_map
-
-        out["tags"] = capo_securityagent.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePrivateConnectionOutput:
     out: CreatePrivateConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

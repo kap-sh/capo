@@ -28,32 +28,6 @@ class ListCommentsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCommentsItem) -> dict:
-    out: dict = {}
-    out["commentId"] = value["comment_id"]
-    if "created_date" in value:
-        import capo_security_ir.types._prelude.timestamp
-
-        out["createdDate"] = capo_security_ir.types._prelude.timestamp.serialize_json(
-            value["created_date"]
-        )
-    if "last_updated_date" in value:
-        import capo_security_ir.types._prelude.timestamp
-
-        out["lastUpdatedDate"] = (
-            capo_security_ir.types._prelude.timestamp.serialize_json(
-                value["last_updated_date"]
-            )
-        )
-    if "creator" in value:
-        out["creator"] = value["creator"]
-    if "last_updated_by" in value:
-        out["lastUpdatedBy"] = value["last_updated_by"]
-    if "body" in value:
-        out["body"] = value["body"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCommentsItem:
     out: ListCommentsItem = {}  # type: ignore[typeddict-item]
     if data.get("commentId") is not None:

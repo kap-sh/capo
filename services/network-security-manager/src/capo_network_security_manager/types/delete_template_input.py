@@ -19,12 +19,3 @@ class DeleteTemplateInput(TypedDict, closed=True):
 def serialize_json(value: DeleteTemplateInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTemplateInput:
-    out: DeleteTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("templateIdentifier") is not None:
-        out["template_identifier"] = data["templateIdentifier"]
-    else:
-        out["template_identifier"] = ""
-    return out

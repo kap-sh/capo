@@ -37,26 +37,3 @@ def serialize_json(value: CreateDataLakeRequest) -> dict:
 
         out["tags"] = capo_securitylake.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDataLakeRequest:
-    out: CreateDataLakeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configurations") is not None:
-        import capo_securitylake.types.data_lake_configuration_list
-
-        out["configurations"] = (
-            capo_securitylake.types.data_lake_configuration_list.deserialize_json(
-                data["configurations"]
-            )
-        )
-    else:
-        out["configurations"] = []
-    if data.get("metaStoreManagerRoleArn") is not None:
-        out["meta_store_manager_role_arn"] = data["metaStoreManagerRoleArn"]
-    else:
-        out["meta_store_manager_role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_securitylake.types.tag_list
-
-        out["tags"] = capo_securitylake.types.tag_list.deserialize_json(data["tags"])
-    return out

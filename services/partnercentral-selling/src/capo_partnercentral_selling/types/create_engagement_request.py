@@ -51,31 +51,6 @@ def serialize_aws_json_1_0(value: CreateEngagementRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateEngagementRequest:
-    out: CreateEngagementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Title") is not None:
-        out["title"] = data["Title"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Contexts") is not None:
-        import capo_partnercentral_selling.types.engagement_contexts
-
-        out["contexts"] = (
-            capo_partnercentral_selling.types.engagement_contexts.deserialize_aws_json_1_0(
-                data["Contexts"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateEngagementRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contexts" in value:

@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: DataProviderDescriptorDefinitionList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DataProviderDescriptorDefinitionList:
-    import capo_database_migration_service.types.data_provider_descriptor_definition
-
-    out: DataProviderDescriptorDefinitionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_database_migration_service.types.data_provider_descriptor_definition.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

@@ -50,51 +50,6 @@ class BudgetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BudgetSummary) -> dict:
-    out: dict = {}
-    out["budgetId"] = value["budget_id"]
-    import capo_deadline.types.usage_tracking_resource
-
-    out["usageTrackingResource"] = (
-        capo_deadline.types.usage_tracking_resource.serialize_json(
-            value["usage_tracking_resource"]
-        )
-    )
-    import capo_deadline.types.budget_status
-
-    out["status"] = capo_deadline.types.budget_status.serialize_json(value["status"])
-    out["displayName"] = value["display_name"]
-    out["approximateDollarLimit"] = (
-        "NaN"
-        if value["approximate_dollar_limit"] != value["approximate_dollar_limit"]
-        else "Infinity"
-        if value["approximate_dollar_limit"] == float("inf")
-        else "-Infinity"
-        if value["approximate_dollar_limit"] == float("-inf")
-        else value["approximate_dollar_limit"]
-    )
-    import capo_deadline.types.consumed_usages
-
-    out["usages"] = capo_deadline.types.consumed_usages.serialize_json(value["usages"])
-    out["createdBy"] = value["created_by"]
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> BudgetSummary:
     out: BudgetSummary = {}  # type: ignore[typeddict-item]
     if data.get("budgetId") is not None:

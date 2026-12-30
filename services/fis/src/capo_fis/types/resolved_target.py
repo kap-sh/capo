@@ -24,21 +24,6 @@ class ResolvedTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolvedTarget) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "target_name" in value:
-        out["targetName"] = value["target_name"]
-    if "target_information" in value:
-        import capo_fis.types.target_information_map
-
-        out["targetInformation"] = capo_fis.types.target_information_map.serialize_json(
-            value["target_information"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResolvedTarget:
     out: ResolvedTarget = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

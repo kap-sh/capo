@@ -16,13 +16,6 @@ class CreateDeliveryStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDeliveryStreamOutput) -> dict:
-    out: dict = {}
-    if "delivery_stream_arn" in value:
-        out["DeliveryStreamARN"] = value["delivery_stream_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDeliveryStreamOutput:
     out: CreateDeliveryStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryStreamARN") is not None:

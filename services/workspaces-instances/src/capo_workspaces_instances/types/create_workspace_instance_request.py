@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_workspaces_instances.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_workspaces_instances.types.billing_configuration
     import capo_workspaces_instances.types.client_token
@@ -57,39 +55,6 @@ def serialize_aws_json_1_0(value: CreateWorkspaceInstanceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateWorkspaceInstanceRequest:
-    out: CreateWorkspaceInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_workspaces_instances.types.tag_list
-
-        out["tags"] = capo_workspaces_instances.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    if data.get("ManagedInstance") is not None:
-        import capo_workspaces_instances.types.managed_instance_request
-
-        out["managed_instance"] = (
-            capo_workspaces_instances.types.managed_instance_request.deserialize_aws_json_1_0(
-                data["ManagedInstance"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateWorkspaceInstanceRequest.managed_instance required"
-        )
-    if data.get("BillingConfiguration") is not None:
-        import capo_workspaces_instances.types.billing_configuration
-
-        out["billing_configuration"] = (
-            capo_workspaces_instances.types.billing_configuration.deserialize_aws_json_1_0(
-                data["BillingConfiguration"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateWorkspaceInstanceRequest) -> dict:
     out: dict = {}
@@ -114,39 +79,6 @@ def serialize_cbor(value: CreateWorkspaceInstanceRequest) -> dict:
         out["BillingConfiguration"] = (
             capo_workspaces_instances.types.billing_configuration.serialize_cbor(
                 value["billing_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateWorkspaceInstanceRequest:
-    out: CreateWorkspaceInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_workspaces_instances.types.tag_list
-
-        out["tags"] = capo_workspaces_instances.types.tag_list.deserialize_cbor(
-            data["Tags"]
-        )
-    if data.get("ManagedInstance") is not None:
-        import capo_workspaces_instances.types.managed_instance_request
-
-        out["managed_instance"] = (
-            capo_workspaces_instances.types.managed_instance_request.deserialize_cbor(
-                data["ManagedInstance"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateWorkspaceInstanceRequest.managed_instance required"
-        )
-    if data.get("BillingConfiguration") is not None:
-        import capo_workspaces_instances.types.billing_configuration
-
-        out["billing_configuration"] = (
-            capo_workspaces_instances.types.billing_configuration.deserialize_cbor(
-                data["BillingConfiguration"]
             )
         )
     return out

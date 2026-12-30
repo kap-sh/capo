@@ -21,15 +21,6 @@ class ForbiddenException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForbiddenException_) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ForbiddenException_:
     out: ForbiddenException_ = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

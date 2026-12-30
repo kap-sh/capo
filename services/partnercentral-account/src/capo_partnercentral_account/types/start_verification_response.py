@@ -34,49 +34,6 @@ class StartVerificationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartVerificationResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.verification_type
-
-    out["VerificationType"] = (
-        capo_partnercentral_account.types.verification_type.serialize_aws_json_1_0(
-            value["verification_type"]
-        )
-    )
-    import capo_partnercentral_account.types.verification_status
-
-    out["VerificationStatus"] = (
-        capo_partnercentral_account.types.verification_status.serialize_aws_json_1_0(
-            value["verification_status"]
-        )
-    )
-    if "verification_status_reason" in value:
-        out["VerificationStatusReason"] = value["verification_status_reason"]
-    import capo_partnercentral_account.types.verification_response_details
-
-    out["VerificationResponseDetails"] = (
-        capo_partnercentral_account.types.verification_response_details.serialize_aws_json_1_0(
-            value["verification_response_details"]
-        )
-    )
-    import capo_partnercentral_account.types.date_time
-
-    out["StartedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["started_at"]
-        )
-    )
-    if "completed_at" in value:
-        import capo_partnercentral_account.types.date_time
-
-        out["CompletedAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-                value["completed_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartVerificationResponse:
     out: StartVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("VerificationType") is not None:

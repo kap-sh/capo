@@ -40,33 +40,6 @@ class NetworkMigrationAnalysisJobDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationAnalysisJobDetails) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    if "network_migration_execution_id" in value:
-        out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
-    if "network_migration_definition_id" in value:
-        out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
-    if "created_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["createdAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "ended_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["endedAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_details" in value:
-        out["statusDetails"] = value["status_details"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationAnalysisJobDetails:
     out: NetworkMigrationAnalysisJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:

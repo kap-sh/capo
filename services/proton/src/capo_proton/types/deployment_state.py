@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_proton.errors import DeserializationError, SerializationError
+from capo_proton.errors import DeserializationError
 from capo_proton.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,47 +40,6 @@ DeploymentState: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeploymentState) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DeploymentState: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "serviceInstance" in value:
-        import capo_proton.types.service_instance_state
-
-        return {
-            "serviceInstance": capo_proton.types.service_instance_state.serialize_aws_json_1_0(
-                value["serviceInstance"]
-            )
-        }
-    elif "environment" in value:
-        import capo_proton.types.environment_state
-
-        return {
-            "environment": capo_proton.types.environment_state.serialize_aws_json_1_0(
-                value["environment"]
-            )
-        }
-    elif "servicePipeline" in value:
-        import capo_proton.types.service_pipeline_state
-
-        return {
-            "servicePipeline": capo_proton.types.service_pipeline_state.serialize_aws_json_1_0(
-                value["servicePipeline"]
-            )
-        }
-    elif "component" in value:
-        import capo_proton.types.component_state
-
-        return {
-            "component": capo_proton.types.component_state.serialize_aws_json_1_0(
-                value["component"]
-            )
-        }
-    else:
-        raise SerializationError("DeploymentState: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeploymentState:
     if data.get("serviceInstance") is not None:
         import capo_proton.types.service_instance_state

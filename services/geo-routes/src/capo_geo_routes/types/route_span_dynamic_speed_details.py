@@ -23,30 +23,6 @@ class RouteSpanDynamicSpeedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSpanDynamicSpeedDetails) -> dict:
-    out: dict = {}
-    out["BestCaseSpeed"] = (
-        "NaN"
-        if value.get("best_case_speed", 0) != value.get("best_case_speed", 0)
-        else "Infinity"
-        if value.get("best_case_speed", 0) == float("inf")
-        else "-Infinity"
-        if value.get("best_case_speed", 0) == float("-inf")
-        else value.get("best_case_speed", 0)
-    )
-    out["TurnDuration"] = value.get("turn_duration", 0)
-    out["TypicalSpeed"] = (
-        "NaN"
-        if value.get("typical_speed", 0) != value.get("typical_speed", 0)
-        else "Infinity"
-        if value.get("typical_speed", 0) == float("inf")
-        else "-Infinity"
-        if value.get("typical_speed", 0) == float("-inf")
-        else value.get("typical_speed", 0)
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteSpanDynamicSpeedDetails:
     out: RouteSpanDynamicSpeedDetails = {}  # type: ignore[typeddict-item]
     if data.get("BestCaseSpeed") is not None:

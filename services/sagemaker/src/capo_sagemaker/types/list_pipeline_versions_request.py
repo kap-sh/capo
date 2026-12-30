@@ -57,32 +57,3 @@ def serialize_aws_json_1_1(value: ListPipelineVersionsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPipelineVersionsRequest:
-    out: ListPipelineVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineName") is not None:
-        out["pipeline_name"] = data["PipelineName"]
-    if data.get("CreatedAfter") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["created_after"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-            data["CreatedAfter"]
-        )
-    if data.get("CreatedBefore") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["created_before"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-            data["CreatedBefore"]
-        )
-    if data.get("SortOrder") is not None:
-        import capo_sagemaker.types.sort_order
-
-        out["sort_order"] = capo_sagemaker.types.sort_order.deserialize_aws_json_1_1(
-            data["SortOrder"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

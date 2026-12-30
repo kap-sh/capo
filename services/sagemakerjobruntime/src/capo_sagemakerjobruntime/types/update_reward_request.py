@@ -33,22 +33,3 @@ def serialize_json(value: UpdateRewardRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRewardRequest:
-    out: UpdateRewardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrajectoryId") is not None:
-        out["trajectory_id"] = data["TrajectoryId"]
-    else:
-        out["trajectory_id"] = ""
-    if data.get("Rewards") is not None:
-        import capo_sagemakerjobruntime.types.double_list
-
-        out["rewards"] = capo_sagemakerjobruntime.types.double_list.deserialize_json(
-            data["Rewards"]
-        )
-    else:
-        out["rewards"] = []
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

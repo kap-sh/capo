@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agent.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agent.types.custom_document_identifier
     import capo_bedrock_agent.types.custom_s3_location
@@ -54,51 +52,6 @@ def serialize_json(value: CustomContent) -> dict:
 
         out["inlineContent"] = capo_bedrock_agent.types.inline_content.serialize_json(
             value["inline_content"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CustomContent:
-    out: CustomContent = {}  # type: ignore[typeddict-item]
-    if data.get("customDocumentIdentifier") is not None:
-        import capo_bedrock_agent.types.custom_document_identifier
-
-        out["custom_document_identifier"] = (
-            capo_bedrock_agent.types.custom_document_identifier.deserialize_json(
-                data["customDocumentIdentifier"]
-            )
-        )
-    else:
-        raise DeserializationError("CustomContent.custom_document_identifier required")
-    if data.get("sourceType") is not None:
-        import capo_bedrock_agent.types.custom_source_type
-
-        out["source_type"] = (
-            capo_bedrock_agent.types.custom_source_type.deserialize_json(
-                data["sourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["source_type"] = typing.cast(
-            "capo_bedrock_agent.types.custom_source_type.CustomSourceType", ""
-        )
-    if data.get("s3Location") is not None:
-        import capo_bedrock_agent.types.custom_s3_location
-
-        out["s3_location"] = (
-            capo_bedrock_agent.types.custom_s3_location.deserialize_json(
-                data["s3Location"]
-            )
-        )
-    if data.get("inlineContent") is not None:
-        import capo_bedrock_agent.types.inline_content
-
-        out["inline_content"] = (
-            capo_bedrock_agent.types.inline_content.deserialize_json(
-                data["inlineContent"]
-            )
         )
     return out
 

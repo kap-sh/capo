@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DescribeCostCategoryDefinitionRequest) -> dict
     if "effective_on" in value:
         out["EffectiveOn"] = value["effective_on"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeCostCategoryDefinitionRequest:
-    out: DescribeCostCategoryDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CostCategoryArn") is not None:
-        out["cost_category_arn"] = data["CostCategoryArn"]
-    else:
-        out["cost_category_arn"] = ""
-    if data.get("EffectiveOn") is not None:
-        out["effective_on"] = data["EffectiveOn"]
-    return out

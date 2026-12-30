@@ -19,21 +19,6 @@ class ListEntitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntitiesResponse) -> dict:
-    out: dict = {}
-    if "entity_summaries" in value:
-        import capo_iottwinmaker.types.entity_summaries
-
-        out["entitySummaries"] = (
-            capo_iottwinmaker.types.entity_summaries.serialize_json(
-                value["entity_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEntitiesResponse:
     out: ListEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entitySummaries") is not None:

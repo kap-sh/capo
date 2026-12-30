@@ -22,17 +22,6 @@ class ReactionValueFormats(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReactionValueFormats) -> dict:
-    out: dict = {}
-    if "emoji" in value:
-        out["emoji"] = value["emoji"]
-    if "short_code" in value:
-        out["shortCode"] = value["short_code"]
-    if "unicode" in value:
-        out["unicode"] = value["unicode"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReactionValueFormats:
     out: ReactionValueFormats = {}  # type: ignore[typeddict-item]
     if data.get("emoji") is not None:

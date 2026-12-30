@@ -29,28 +29,6 @@ class IPSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IPSet) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Id"] = value["id"]
-    out["ARN"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_wafv2.types.ip_address_version
-
-    out["IPAddressVersion"] = (
-        capo_wafv2.types.ip_address_version.serialize_aws_json_1_1(
-            value["ip_address_version"]
-        )
-    )
-    import capo_wafv2.types.ip_addresses
-
-    out["Addresses"] = capo_wafv2.types.ip_addresses.serialize_aws_json_1_1(
-        value["addresses"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IPSet:
     out: IPSet = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

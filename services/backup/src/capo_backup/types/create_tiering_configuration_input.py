@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_backup.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_backup.types.creator_request_id
     import capo_backup.types.tags
@@ -41,31 +39,6 @@ def serialize_json(value: CreateTieringConfigurationInput) -> dict:
         )
     if "creator_request_id" in value:
         out["CreatorRequestId"] = value["creator_request_id"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateTieringConfigurationInput:
-    out: CreateTieringConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("TieringConfiguration") is not None:
-        import capo_backup.types.tiering_configuration_input_for_create
-
-        out["tiering_configuration"] = (
-            capo_backup.types.tiering_configuration_input_for_create.deserialize_json(
-                data["TieringConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateTieringConfigurationInput.tiering_configuration required"
-        )
-    if data.get("TieringConfigurationTags") is not None:
-        import capo_backup.types.tags
-
-        out["tiering_configuration_tags"] = capo_backup.types.tags.deserialize_json(
-            data["TieringConfigurationTags"]
-        )
-    if data.get("CreatorRequestId") is not None:
-        out["creator_request_id"] = data["CreatorRequestId"]
     return out
 
 

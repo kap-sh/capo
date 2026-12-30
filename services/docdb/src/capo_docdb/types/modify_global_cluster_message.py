@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.boolean_optional
     import capo_docdb.types.global_cluster_identifier
@@ -52,23 +50,3 @@ def serialize_query(
                 "true" if value["deletion_protection"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> ModifyGlobalClusterMessage:
-    out: ModifyGlobalClusterMessage = {}  # type: ignore[typeddict-item]
-    child_global_cluster_identifier = el.find("GlobalClusterIdentifier")
-    if child_global_cluster_identifier is not None:
-        out["global_cluster_identifier"] = str(
-            child_global_cluster_identifier.text or ""
-        )
-    child_new_global_cluster_identifier = el.find("NewGlobalClusterIdentifier")
-    if child_new_global_cluster_identifier is not None:
-        out["new_global_cluster_identifier"] = str(
-            child_new_global_cluster_identifier.text or ""
-        )
-    child_deletion_protection = el.find("DeletionProtection")
-    if child_deletion_protection is not None:
-        out["deletion_protection"] = (
-            child_deletion_protection.text or ""
-        ).lower() == "true"
-    return out

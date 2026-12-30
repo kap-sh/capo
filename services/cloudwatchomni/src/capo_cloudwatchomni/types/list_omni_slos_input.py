@@ -58,36 +58,3 @@ def serialize_cbor(value: ListOmniSlosInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListOmniSlosInput:
-    out: ListOmniSlosInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("filterCriteria") is not None:
-        import capo_cloudwatchomni.types.slo_filter_criteria
-
-        out["filter_criteria"] = (
-            capo_cloudwatchomni.types.slo_filter_criteria.deserialize_cbor(
-                data["filterCriteria"]
-            )
-        )
-    if data.get("sortBy") is not None:
-        import capo_cloudwatchomni.types.slo_sort_field
-
-        out["sort_by"] = capo_cloudwatchomni.types.slo_sort_field.deserialize_cbor(
-            data["sortBy"]
-        )
-    if data.get("sortOrder") is not None:
-        import capo_cloudwatchomni.types.slo_sort_order
-
-        out["sort_order"] = capo_cloudwatchomni.types.slo_sort_order.deserialize_cbor(
-            data["sortOrder"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

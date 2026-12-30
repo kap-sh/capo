@@ -25,20 +25,3 @@ def serialize_cbor(value: DeleteEvidenceInput) -> dict:
     out["evidenceId"] = value["evidence_id"]
     out["project"] = value["project"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteEvidenceInput:
-    out: DeleteEvidenceInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("evidenceId") is not None:
-        out["evidence_id"] = data["evidenceId"]
-    else:
-        out["evidence_id"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    return out

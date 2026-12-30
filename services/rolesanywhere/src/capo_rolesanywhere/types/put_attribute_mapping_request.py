@@ -29,24 +29,3 @@ def serialize_json(value: PutAttributeMappingRequest) -> dict:
         value["mapping_rules"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutAttributeMappingRequest:
-    out: PutAttributeMappingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("certificateField") is not None:
-        out["certificate_field"] = data["certificateField"]
-    else:
-        out["certificate_field"] = ""
-    if data.get("mappingRules") is not None:
-        import capo_rolesanywhere.types.mapping_rules
-
-        out["mapping_rules"] = capo_rolesanywhere.types.mapping_rules.deserialize_json(
-            data["mappingRules"]
-        )
-    else:
-        out["mapping_rules"] = []
-    return out

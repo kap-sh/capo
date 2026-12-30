@@ -22,27 +22,6 @@ class ResourceInUseException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceInUseException_) -> dict:
-    out: dict = {}
-    if "reference_type" in value:
-        import capo_lex_model_building_service.types.reference_type
-
-        out["referenceType"] = (
-            capo_lex_model_building_service.types.reference_type.serialize_json(
-                value["reference_type"]
-            )
-        )
-    if "example_reference" in value:
-        import capo_lex_model_building_service.types.resource_reference
-
-        out["exampleReference"] = (
-            capo_lex_model_building_service.types.resource_reference.serialize_json(
-                value["example_reference"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceInUseException_:
     out: ResourceInUseException_ = {}  # type: ignore[typeddict-item]
     if data.get("referenceType") is not None:

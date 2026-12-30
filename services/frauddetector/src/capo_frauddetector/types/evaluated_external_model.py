@@ -24,31 +24,6 @@ class EvaluatedExternalModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluatedExternalModel) -> dict:
-    out: dict = {}
-    if "model_endpoint" in value:
-        out["modelEndpoint"] = value["model_endpoint"]
-    if "use_event_variables" in value:
-        out["useEventVariables"] = value["use_event_variables"]
-    if "input_variables" in value:
-        import capo_frauddetector.types.map_of_strings
-
-        out["inputVariables"] = (
-            capo_frauddetector.types.map_of_strings.serialize_aws_json_1_1(
-                value["input_variables"]
-            )
-        )
-    if "output_variables" in value:
-        import capo_frauddetector.types.map_of_strings
-
-        out["outputVariables"] = (
-            capo_frauddetector.types.map_of_strings.serialize_aws_json_1_1(
-                value["output_variables"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvaluatedExternalModel:
     out: EvaluatedExternalModel = {}  # type: ignore[typeddict-item]
     if data.get("modelEndpoint") is not None:

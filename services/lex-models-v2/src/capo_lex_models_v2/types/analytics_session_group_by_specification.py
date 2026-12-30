@@ -22,20 +22,3 @@ def serialize_json(value: AnalyticsSessionGroupBySpecification) -> dict:
         value["name"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AnalyticsSessionGroupBySpecification:
-    out: AnalyticsSessionGroupBySpecification = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_lex_models_v2.types.analytics_session_field
-
-        out["name"] = capo_lex_models_v2.types.analytics_session_field.deserialize_json(
-            data["name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_lex_models_v2.types.analytics_session_field.AnalyticsSessionField", ""
-        )
-    return out

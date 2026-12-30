@@ -19,15 +19,6 @@ class ApplicationOperationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationOperationDescription) -> dict:
-    out: dict = {}
-    if "application_operation_id" in value:
-        out["ApplicationOperationId"] = value["application_operation_id"]
-    if "application_name" in value:
-        out["ApplicationName"] = value["application_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationDescription:
     out: ApplicationOperationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationOperationId") is not None:

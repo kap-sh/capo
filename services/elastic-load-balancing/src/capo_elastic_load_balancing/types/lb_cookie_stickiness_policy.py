@@ -21,21 +21,6 @@ class LBCookieStickinessPolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LBCookieStickinessPolicy, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy_name" in value:
-        pairs.append((f"{key_prefix}PolicyName", str(value["policy_name"])))
-    if "cookie_expiration_period" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CookieExpirationPeriod",
-                str(value["cookie_expiration_period"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> LBCookieStickinessPolicy:
     out: LBCookieStickinessPolicy = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")

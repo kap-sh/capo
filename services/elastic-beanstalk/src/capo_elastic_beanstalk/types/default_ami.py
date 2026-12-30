@@ -21,20 +21,6 @@ class DefaultAmi(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DefaultAmi, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "architecture" in value:
-        import capo_elastic_beanstalk.types.ami_architecture
-
-        capo_elastic_beanstalk.types.ami_architecture.serialize_query(
-            value["architecture"], pairs, f"{key_prefix}Architecture"
-        )
-    if "image_id" in value:
-        pairs.append((f"{key_prefix}ImageId", str(value["image_id"])))
-
-
 def deserialize_query(el: Element) -> DefaultAmi:
     out: DefaultAmi = {}  # type: ignore[typeddict-item]
     child_architecture = el.find("Architecture")

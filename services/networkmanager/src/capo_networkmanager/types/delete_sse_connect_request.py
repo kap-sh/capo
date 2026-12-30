@@ -20,14 +20,3 @@ class DeleteSseConnectRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSseConnectRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSseConnectRequest:
-    out: DeleteSseConnectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SseConnectId") is not None:
-        out["sse_connect_id"] = data["SseConnectId"]
-    else:
-        out["sse_connect_id"] = ""
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

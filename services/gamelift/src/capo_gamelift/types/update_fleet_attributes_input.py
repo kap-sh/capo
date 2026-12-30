@@ -82,49 +82,6 @@ def serialize_aws_json_1_1(value: UpdateFleetAttributesInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateFleetAttributesInput:
-    out: UpdateFleetAttributesInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("NewGameSessionProtectionPolicy") is not None:
-        import capo_gamelift.types.protection_policy
-
-        out["new_game_session_protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_aws_json_1_1(
-                data["NewGameSessionProtectionPolicy"]
-            )
-        )
-    if data.get("ResourceCreationLimitPolicy") is not None:
-        import capo_gamelift.types.resource_creation_limit_policy
-
-        out["resource_creation_limit_policy"] = (
-            capo_gamelift.types.resource_creation_limit_policy.deserialize_aws_json_1_1(
-                data["ResourceCreationLimitPolicy"]
-            )
-        )
-    if data.get("MetricGroups") is not None:
-        import capo_gamelift.types.metric_group_list
-
-        out["metric_groups"] = (
-            capo_gamelift.types.metric_group_list.deserialize_aws_json_1_1(
-                data["MetricGroups"]
-            )
-        )
-    if data.get("AnywhereConfiguration") is not None:
-        import capo_gamelift.types.anywhere_configuration
-
-        out["anywhere_configuration"] = (
-            capo_gamelift.types.anywhere_configuration.deserialize_aws_json_1_1(
-                data["AnywhereConfiguration"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateFleetAttributesInput) -> dict:
     out: dict = {}
@@ -162,47 +119,6 @@ def serialize_cbor(value: UpdateFleetAttributesInput) -> dict:
         out["AnywhereConfiguration"] = (
             capo_gamelift.types.anywhere_configuration.serialize_cbor(
                 value["anywhere_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateFleetAttributesInput:
-    out: UpdateFleetAttributesInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("NewGameSessionProtectionPolicy") is not None:
-        import capo_gamelift.types.protection_policy
-
-        out["new_game_session_protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_cbor(
-                data["NewGameSessionProtectionPolicy"]
-            )
-        )
-    if data.get("ResourceCreationLimitPolicy") is not None:
-        import capo_gamelift.types.resource_creation_limit_policy
-
-        out["resource_creation_limit_policy"] = (
-            capo_gamelift.types.resource_creation_limit_policy.deserialize_cbor(
-                data["ResourceCreationLimitPolicy"]
-            )
-        )
-    if data.get("MetricGroups") is not None:
-        import capo_gamelift.types.metric_group_list
-
-        out["metric_groups"] = capo_gamelift.types.metric_group_list.deserialize_cbor(
-            data["MetricGroups"]
-        )
-    if data.get("AnywhereConfiguration") is not None:
-        import capo_gamelift.types.anywhere_configuration
-
-        out["anywhere_configuration"] = (
-            capo_gamelift.types.anywhere_configuration.deserialize_cbor(
-                data["AnywhereConfiguration"]
             )
         )
     return out

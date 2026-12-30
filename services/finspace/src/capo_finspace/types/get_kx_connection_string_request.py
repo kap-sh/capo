@@ -23,20 +23,3 @@ class GetKxConnectionStringRequest(TypedDict, closed=True):
 def serialize_json(value: GetKxConnectionStringRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetKxConnectionStringRequest:
-    out: GetKxConnectionStringRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userArn") is not None:
-        out["user_arn"] = data["userArn"]
-    else:
-        out["user_arn"] = ""
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    return out

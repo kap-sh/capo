@@ -9,15 +9,6 @@ NameIdentifiers: TypeAlias = list["capo_datazone.types.name_identifier.NameIdent
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NameIdentifiers) -> list:
-    import capo_datazone.types.name_identifier
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.name_identifier.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NameIdentifiers:
     import capo_datazone.types.name_identifier
 

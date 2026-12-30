@@ -17,15 +17,6 @@ class BulkOperationTableDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BulkOperationTableDetail) -> dict:
-    out: dict = {}
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "table_id" in value:
-        out["TableId"] = value["table_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BulkOperationTableDetail:
     out: BulkOperationTableDetail = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:

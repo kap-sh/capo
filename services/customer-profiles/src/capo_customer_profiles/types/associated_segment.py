@@ -22,23 +22,6 @@ class AssociatedSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedSegment) -> dict:
-    out: dict = {}
-    if "segment_name" in value:
-        out["SegmentName"] = value["segment_name"]
-    if "status" in value:
-        import capo_customer_profiles.types.event_subscription_segment_status
-
-        out["Status"] = (
-            capo_customer_profiles.types.event_subscription_segment_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedSegment:
     out: AssociatedSegment = {}  # type: ignore[typeddict-item]
     if data.get("SegmentName") is not None:

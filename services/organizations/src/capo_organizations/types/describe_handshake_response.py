@@ -14,17 +14,6 @@ class DescribeHandshakeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHandshakeResponse) -> dict:
-    out: dict = {}
-    if "handshake" in value:
-        import capo_organizations.types.handshake
-
-        out["Handshake"] = capo_organizations.types.handshake.serialize_aws_json_1_1(
-            value["handshake"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeHandshakeResponse:
     out: DescribeHandshakeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Handshake") is not None:

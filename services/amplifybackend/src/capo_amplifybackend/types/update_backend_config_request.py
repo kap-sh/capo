@@ -30,20 +30,3 @@ def serialize_json(value: UpdateBackendConfigRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBackendConfigRequest:
-    out: UpdateBackendConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppId") is not None:
-        out["app_id"] = data["AppId"]
-    else:
-        out["app_id"] = ""
-    if data.get("loginAuthConfig") is not None:
-        import capo_amplifybackend.types.login_auth_config_req_obj
-
-        out["login_auth_config"] = (
-            capo_amplifybackend.types.login_auth_config_req_obj.deserialize_json(
-                data["loginAuthConfig"]
-            )
-        )
-    return out

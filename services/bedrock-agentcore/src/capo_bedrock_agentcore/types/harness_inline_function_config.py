@@ -24,19 +24,6 @@ def serialize_json(value: HarnessInlineFunctionConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessInlineFunctionConfig:
-    out: HarnessInlineFunctionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    else:
-        out["description"] = ""
-    if data.get("inputSchema") is not None:
-        out["input_schema"] = data["inputSchema"]
-    else:
-        out["input_schema"] = None
-    return out
-
-
 def redact_sensitive(value: HarnessInlineFunctionConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

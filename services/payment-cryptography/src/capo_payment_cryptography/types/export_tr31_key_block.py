@@ -35,23 +35,6 @@ def serialize_aws_json_1_0(value: ExportTr31KeyBlock) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExportTr31KeyBlock:
-    out: ExportTr31KeyBlock = {}  # type: ignore[typeddict-item]
-    if data.get("WrappingKeyIdentifier") is not None:
-        out["wrapping_key_identifier"] = data["WrappingKeyIdentifier"]
-    else:
-        out["wrapping_key_identifier"] = ""
-    if data.get("KeyBlockHeaders") is not None:
-        import capo_payment_cryptography.types.key_block_headers
-
-        out["key_block_headers"] = (
-            capo_payment_cryptography.types.key_block_headers.deserialize_aws_json_1_0(
-                data["KeyBlockHeaders"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ExportTr31KeyBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_block_headers" in value:

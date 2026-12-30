@@ -34,23 +34,6 @@ def serialize_aws_json_1_0(value: UpdateRuleSetRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateRuleSetRequest:
-    out: UpdateRuleSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleSetId") is not None:
-        out["rule_set_id"] = data["RuleSetId"]
-    else:
-        out["rule_set_id"] = ""
-    if data.get("RuleSetName") is not None:
-        out["rule_set_name"] = data["RuleSetName"]
-    if data.get("Rules") is not None:
-        import capo_mailmanager.types.rules
-
-        out["rules"] = capo_mailmanager.types.rules.deserialize_aws_json_1_0(
-            data["Rules"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateRuleSetRequest) -> dict:
     out: dict = {}
@@ -61,21 +44,6 @@ def serialize_cbor(value: UpdateRuleSetRequest) -> dict:
         import capo_mailmanager.types.rules
 
         out["Rules"] = capo_mailmanager.types.rules.serialize_cbor(value["rules"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateRuleSetRequest:
-    out: UpdateRuleSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleSetId") is not None:
-        out["rule_set_id"] = data["RuleSetId"]
-    else:
-        out["rule_set_id"] = ""
-    if data.get("RuleSetName") is not None:
-        out["rule_set_name"] = data["RuleSetName"]
-    if data.get("Rules") is not None:
-        import capo_mailmanager.types.rules
-
-        out["rules"] = capo_mailmanager.types.rules.deserialize_cbor(data["Rules"])
     return out
 
 

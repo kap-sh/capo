@@ -34,28 +34,3 @@ def serialize_aws_json_1_1(value: AgentFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AgentFilter:
-    out: AgentFilter = {}  # type: ignore[typeddict-item]
-    if data.get("agentHealths") is not None:
-        import capo_inspector.types.agent_health_list
-
-        out["agent_healths"] = (
-            capo_inspector.types.agent_health_list.deserialize_aws_json_1_1(
-                data["agentHealths"]
-            )
-        )
-    else:
-        out["agent_healths"] = []
-    if data.get("agentHealthCodes") is not None:
-        import capo_inspector.types.agent_health_code_list
-
-        out["agent_health_codes"] = (
-            capo_inspector.types.agent_health_code_list.deserialize_aws_json_1_1(
-                data["agentHealthCodes"]
-            )
-        )
-    else:
-        out["agent_health_codes"] = []
-    return out

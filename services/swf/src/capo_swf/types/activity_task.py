@@ -31,26 +31,6 @@ class ActivityTask(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivityTask) -> dict:
-    out: dict = {}
-    out["taskToken"] = value["task_token"]
-    out["activityId"] = value["activity_id"]
-    out["startedEventId"] = value.get("started_event_id", 0)
-    import capo_swf.types.workflow_execution
-
-    out["workflowExecution"] = capo_swf.types.workflow_execution.serialize_aws_json_1_0(
-        value["workflow_execution"]
-    )
-    import capo_swf.types.activity_type
-
-    out["activityType"] = capo_swf.types.activity_type.serialize_aws_json_1_0(
-        value["activity_type"]
-    )
-    if "input" in value:
-        out["input"] = value["input"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ActivityTask:
     out: ActivityTask = {}  # type: ignore[typeddict-item]
     if data.get("taskToken") is not None:

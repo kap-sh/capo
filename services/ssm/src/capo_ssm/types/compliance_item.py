@@ -46,47 +46,6 @@ class ComplianceItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceItem) -> dict:
-    out: dict = {}
-    if "compliance_type" in value:
-        out["ComplianceType"] = value["compliance_type"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "status" in value:
-        import capo_ssm.types.compliance_status
-
-        out["Status"] = capo_ssm.types.compliance_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "severity" in value:
-        import capo_ssm.types.compliance_severity
-
-        out["Severity"] = capo_ssm.types.compliance_severity.serialize_aws_json_1_1(
-            value["severity"]
-        )
-    if "execution_summary" in value:
-        import capo_ssm.types.compliance_execution_summary
-
-        out["ExecutionSummary"] = (
-            capo_ssm.types.compliance_execution_summary.serialize_aws_json_1_1(
-                value["execution_summary"]
-            )
-        )
-    if "details" in value:
-        import capo_ssm.types.compliance_item_details
-
-        out["Details"] = capo_ssm.types.compliance_item_details.serialize_aws_json_1_1(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComplianceItem:
     out: ComplianceItem = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceType") is not None:

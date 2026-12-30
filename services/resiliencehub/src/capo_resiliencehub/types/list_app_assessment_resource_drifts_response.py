@@ -17,18 +17,6 @@ class ListAppAssessmentResourceDriftsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppAssessmentResourceDriftsResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehub.types.resource_drift_list
-
-    out["resourceDrifts"] = capo_resiliencehub.types.resource_drift_list.serialize_json(
-        value["resource_drifts"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAppAssessmentResourceDriftsResponse:
     out: ListAppAssessmentResourceDriftsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceDrifts") is not None:

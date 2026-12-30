@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.comparison
     import capo_ec2.types.condition_value_list
@@ -44,29 +42,3 @@ def serialize_ec2_query(
         capo_ec2.types.condition_value_list.serialize_ec2_query(
             value["values"], pairs, f"{key_prefix}Value"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DimensionCondition:
-    out: DimensionCondition = {}  # type: ignore[typeddict-item]
-    child_dimension = el.find("Dimension")
-    if child_dimension is not None:
-        import capo_ec2.types.filter_by_dimension
-
-        out["dimension"] = capo_ec2.types.filter_by_dimension.deserialize_ec2_query(
-            child_dimension
-        )
-    child_comparison = el.find("Comparison")
-    if child_comparison is not None:
-        import capo_ec2.types.comparison
-
-        out["comparison"] = capo_ec2.types.comparison.deserialize_ec2_query(
-            child_comparison
-        )
-    child_values = el.find("Value")
-    if child_values is not None:
-        import capo_ec2.types.condition_value_list
-
-        out["values"] = capo_ec2.types.condition_value_list.deserialize_ec2_query(
-            child_values
-        )
-    return out

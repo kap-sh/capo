@@ -19,21 +19,6 @@ class SearchCampaignTemplatesResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchCampaignTemplatesResponse) -> dict:
-    out: dict = {}
-    out["TotalResults"] = value["total_results"]
-    import capo_partnercentral_marketing.types.campaign_template_summary_list
-
-    out["CampaignTemplates"] = (
-        capo_partnercentral_marketing.types.campaign_template_summary_list.serialize_cbor(
-            value["campaign_templates"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SearchCampaignTemplatesResponse:
     out: SearchCampaignTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TotalResults") is not None:

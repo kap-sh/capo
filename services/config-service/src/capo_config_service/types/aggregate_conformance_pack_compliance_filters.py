@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: AggregateConformancePackComplianceFilters) -> 
     if "aws_region" in value:
         out["AwsRegion"] = value["aws_region"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AggregateConformancePackComplianceFilters:
-    out: AggregateConformancePackComplianceFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ConformancePackName") is not None:
-        out["conformance_pack_name"] = data["ConformancePackName"]
-    if data.get("ComplianceType") is not None:
-        import capo_config_service.types.conformance_pack_compliance_type
-
-        out["compliance_type"] = (
-            capo_config_service.types.conformance_pack_compliance_type.deserialize_aws_json_1_1(
-                data["ComplianceType"]
-            )
-        )
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("AwsRegion") is not None:
-        out["aws_region"] = data["AwsRegion"]
-    return out

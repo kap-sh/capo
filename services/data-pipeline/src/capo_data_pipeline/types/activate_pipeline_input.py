@@ -42,28 +42,3 @@ def serialize_aws_json_1_1(value: ActivatePipelineInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ActivatePipelineInput:
-    out: ActivatePipelineInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("parameterValues") is not None:
-        import capo_data_pipeline.types.parameter_value_list
-
-        out["parameter_values"] = (
-            capo_data_pipeline.types.parameter_value_list.deserialize_aws_json_1_1(
-                data["parameterValues"]
-            )
-        )
-    if data.get("startTimestamp") is not None:
-        import capo_data_pipeline.types.timestamp
-
-        out["start_timestamp"] = (
-            capo_data_pipeline.types.timestamp.deserialize_aws_json_1_1(
-                data["startTimestamp"]
-            )
-        )
-    return out

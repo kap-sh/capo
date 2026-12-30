@@ -17,19 +17,6 @@ class DescribeMLModelsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMLModelsOutput) -> dict:
-    out: dict = {}
-    if "results" in value:
-        import capo_machine_learning.types.ml_models
-
-        out["Results"] = capo_machine_learning.types.ml_models.serialize_aws_json_1_1(
-            value["results"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeMLModelsOutput:
     out: DescribeMLModelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

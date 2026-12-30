@@ -95,67 +95,6 @@ def serialize_aws_json_1_1(value: AdminInitiateAuthRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminInitiateAuthRequest:
-    out: AdminInitiateAuthRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("AuthFlow") is not None:
-        import capo_cognito_identity_provider.types.auth_flow_type
-
-        out["auth_flow"] = (
-            capo_cognito_identity_provider.types.auth_flow_type.deserialize_aws_json_1_1(
-                data["AuthFlow"]
-            )
-        )
-    else:
-        import typing
-
-        out["auth_flow"] = typing.cast(
-            "capo_cognito_identity_provider.types.auth_flow_type.AuthFlowType", ""
-        )
-    if data.get("AuthParameters") is not None:
-        import capo_cognito_identity_provider.types.auth_parameters_type
-
-        out["auth_parameters"] = (
-            capo_cognito_identity_provider.types.auth_parameters_type.deserialize_aws_json_1_1(
-                data["AuthParameters"]
-            )
-        )
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    if data.get("AnalyticsMetadata") is not None:
-        import capo_cognito_identity_provider.types.analytics_metadata_type
-
-        out["analytics_metadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.deserialize_aws_json_1_1(
-                data["AnalyticsMetadata"]
-            )
-        )
-    if data.get("ContextData") is not None:
-        import capo_cognito_identity_provider.types.context_data_type
-
-        out["context_data"] = (
-            capo_cognito_identity_provider.types.context_data_type.deserialize_aws_json_1_1(
-                data["ContextData"]
-            )
-        )
-    if data.get("Session") is not None:
-        out["session"] = data["Session"]
-    return out
-
-
 def redact_sensitive(value: AdminInitiateAuthRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

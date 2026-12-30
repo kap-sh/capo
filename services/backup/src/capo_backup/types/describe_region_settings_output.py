@@ -26,35 +26,6 @@ class DescribeRegionSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRegionSettingsOutput) -> dict:
-    out: dict = {}
-    if "resource_type_opt_in_preference" in value:
-        import capo_backup.types.resource_type_opt_in_preference
-
-        out["ResourceTypeOptInPreference"] = (
-            capo_backup.types.resource_type_opt_in_preference.serialize_json(
-                value["resource_type_opt_in_preference"]
-            )
-        )
-    if "resource_type_management_preference" in value:
-        import capo_backup.types.resource_type_management_preference
-
-        out["ResourceTypeManagementPreference"] = (
-            capo_backup.types.resource_type_management_preference.serialize_json(
-                value["resource_type_management_preference"]
-            )
-        )
-    if "resource_type_opt_in_incremental" in value:
-        import capo_backup.types.resource_type_opt_in_incremental
-
-        out["ResourceTypeOptInIncremental"] = (
-            capo_backup.types.resource_type_opt_in_incremental.serialize_json(
-                value["resource_type_opt_in_incremental"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeRegionSettingsOutput:
     out: DescribeRegionSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceTypeOptInPreference") is not None:

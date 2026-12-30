@@ -18,20 +18,6 @@ class FailureSpanDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureSpanDetail) -> dict:
-    out: dict = {}
-    out["spanId"] = value["span_id"]
-    out["traceId"] = value["trace_id"]
-    import capo_bedrock_agentcore.types.insights_failure_signal_list
-
-    out["signals"] = (
-        capo_bedrock_agentcore.types.insights_failure_signal_list.serialize_json(
-            value["signals"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FailureSpanDetail:
     out: FailureSpanDetail = {}  # type: ignore[typeddict-item]
     if data.get("spanId") is not None:

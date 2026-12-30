@@ -22,16 +22,3 @@ def serialize_json(value: CreateFoundationModelAgreementRequest) -> dict:
     out["offerToken"] = value["offer_token"]
     out["modelId"] = value["model_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateFoundationModelAgreementRequest:
-    out: CreateFoundationModelAgreementRequest = {}  # type: ignore[typeddict-item]
-    if data.get("offerToken") is not None:
-        out["offer_token"] = data["offerToken"]
-    else:
-        out["offer_token"] = ""
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    return out

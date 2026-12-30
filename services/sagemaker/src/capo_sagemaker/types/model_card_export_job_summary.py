@@ -36,39 +36,6 @@ class ModelCardExportJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelCardExportJobSummary) -> dict:
-    out: dict = {}
-    if "model_card_export_job_name" in value:
-        out["ModelCardExportJobName"] = value["model_card_export_job_name"]
-    if "model_card_export_job_arn" in value:
-        out["ModelCardExportJobArn"] = value["model_card_export_job_arn"]
-    if "status" in value:
-        import capo_sagemaker.types.model_card_export_job_status
-
-        out["Status"] = (
-            capo_sagemaker.types.model_card_export_job_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "model_card_name" in value:
-        out["ModelCardName"] = value["model_card_name"]
-    if "model_card_version" in value:
-        out["ModelCardVersion"] = value["model_card_version"]
-    if "created_at" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreatedAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "last_modified_at" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelCardExportJobSummary:
     out: ModelCardExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardExportJobName") is not None:

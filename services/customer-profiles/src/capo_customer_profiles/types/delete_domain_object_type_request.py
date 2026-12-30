@@ -20,16 +20,3 @@ class DeleteDomainObjectTypeRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDomainObjectTypeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDomainObjectTypeRequest:
-    out: DeleteDomainObjectTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    else:
-        out["object_type_name"] = ""
-    return out

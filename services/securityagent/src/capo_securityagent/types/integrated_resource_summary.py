@@ -22,27 +22,6 @@ class IntegratedResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegratedResourceSummary) -> dict:
-    out: dict = {}
-    out["integrationId"] = value["integration_id"]
-    import capo_securityagent.types.integrated_resource_metadata
-
-    out["resource"] = (
-        capo_securityagent.types.integrated_resource_metadata.serialize_json(
-            value["resource"]
-        )
-    )
-    if "capabilities" in value:
-        import capo_securityagent.types.provider_resource_capabilities
-
-        out["capabilities"] = (
-            capo_securityagent.types.provider_resource_capabilities.serialize_json(
-                value["capabilities"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IntegratedResourceSummary:
     out: IntegratedResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:

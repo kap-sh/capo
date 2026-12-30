@@ -20,19 +20,6 @@ class ConfusionMatrix(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfusionMatrix) -> dict:
-    out: dict = {}
-    if "num_true_positives" in value:
-        out["NumTruePositives"] = value["num_true_positives"]
-    if "num_false_positives" in value:
-        out["NumFalsePositives"] = value["num_false_positives"]
-    if "num_true_negatives" in value:
-        out["NumTrueNegatives"] = value["num_true_negatives"]
-    if "num_false_negatives" in value:
-        out["NumFalseNegatives"] = value["num_false_negatives"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfusionMatrix:
     out: ConfusionMatrix = {}  # type: ignore[typeddict-item]
     if data.get("NumTruePositives") is not None:

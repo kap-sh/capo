@@ -17,12 +17,3 @@ class DeleteDataSetRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDataSetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDataSetRequest:
-    out: DeleteDataSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DataSetId") is not None:
-        out["data_set_id"] = data["DataSetId"]
-    else:
-        out["data_set_id"] = ""
-    return out

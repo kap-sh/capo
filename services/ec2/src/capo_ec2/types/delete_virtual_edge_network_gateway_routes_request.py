@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.virtual_edge_network_gateway_destination_cidr_block_list
@@ -61,36 +59,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}Ipv6DestinationCidrBlock",
         )
-
-
-def deserialize_ec2_query(el: Element) -> DeleteVirtualEdgeNetworkGatewayRoutesRequest:
-    out: DeleteVirtualEdgeNetworkGatewayRoutesRequest = {}  # type: ignore[typeddict-item]
-    child_virtual_edge_network_gateway_route_table_id = el.find(
-        "VirtualEdgeNetworkGatewayRouteTableId"
-    )
-    if child_virtual_edge_network_gateway_route_table_id is not None:
-        out["virtual_edge_network_gateway_route_table_id"] = str(
-            child_virtual_edge_network_gateway_route_table_id.text or ""
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipv4_destination_cidr_blocks = el.find("Ipv4DestinationCidrBlock")
-    if child_ipv4_destination_cidr_blocks is not None:
-        import capo_ec2.types.virtual_edge_network_gateway_destination_cidr_block_list
-
-        out["ipv4_destination_cidr_blocks"] = (
-            capo_ec2.types.virtual_edge_network_gateway_destination_cidr_block_list.deserialize_ec2_query(
-                child_ipv4_destination_cidr_blocks
-            )
-        )
-    child_ipv6_destination_cidr_blocks = el.find("Ipv6DestinationCidrBlock")
-    if child_ipv6_destination_cidr_blocks is not None:
-        import capo_ec2.types.virtual_edge_network_gateway_destination_cidr_block_list
-
-        out["ipv6_destination_cidr_blocks"] = (
-            capo_ec2.types.virtual_edge_network_gateway_destination_cidr_block_list.deserialize_ec2_query(
-                child_ipv6_destination_cidr_blocks
-            )
-        )
-    return out

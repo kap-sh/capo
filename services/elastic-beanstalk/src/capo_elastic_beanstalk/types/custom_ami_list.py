@@ -11,20 +11,6 @@ CustomAmiList: TypeAlias = list["capo_elastic_beanstalk.types.custom_ami.CustomA
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CustomAmiList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.custom_ami
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.custom_ami.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> CustomAmiList:
     import capo_elastic_beanstalk.types.custom_ami
 
@@ -32,20 +18,6 @@ def deserialize_query(el: Element) -> CustomAmiList:
     for child in el.findall("member"):
         out.append(capo_elastic_beanstalk.types.custom_ami.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: CustomAmiList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.custom_ami
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.custom_ami.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> CustomAmiList:

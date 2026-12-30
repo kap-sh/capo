@@ -19,20 +19,6 @@ class GetPartnerAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPartnerAccountResponse) -> dict:
-    out: dict = {}
-    if "sidewalk" in value:
-        import capo_iot_wireless.types.sidewalk_account_info_with_fingerprint
-
-        out["Sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_account_info_with_fingerprint.serialize_json(
-                value["sidewalk"]
-            )
-        )
-    out["AccountLinked"] = value.get("account_linked", False)
-    return out
-
-
 def deserialize_json(data: dict) -> GetPartnerAccountResponse:
     out: GetPartnerAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Sidewalk") is not None:

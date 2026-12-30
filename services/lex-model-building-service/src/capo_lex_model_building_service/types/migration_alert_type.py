@@ -9,9 +9,5 @@ MigrationAlertType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationAlertType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MigrationAlertType:
     return cast(MigrationAlertType, data)

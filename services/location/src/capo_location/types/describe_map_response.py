@@ -38,36 +38,6 @@ class DescribeMapResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeMapResponse) -> dict:
-    out: dict = {}
-    out["MapName"] = value["map_name"]
-    out["MapArn"] = value["map_arn"]
-    if "pricing_plan" in value:
-        out["PricingPlan"] = value["pricing_plan"]
-    out["DataSource"] = value["data_source"]
-    import capo_location.types.map_configuration
-
-    out["Configuration"] = capo_location.types.map_configuration.serialize_json(
-        value["configuration"]
-    )
-    out["Description"] = value["description"]
-    if "tags" in value:
-        import capo_location.types.tag_map
-
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    import capo_location.types.timestamp
-
-    out["CreateTime"] = capo_location.types.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeMapResponse:
     out: DescribeMapResponse = {}  # type: ignore[typeddict-item]
     if data.get("MapName") is not None:

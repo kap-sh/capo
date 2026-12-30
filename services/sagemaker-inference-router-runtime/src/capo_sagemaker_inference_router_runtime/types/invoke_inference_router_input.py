@@ -43,25 +43,6 @@ def serialize_json(value: InvokeInferenceRouterInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeInferenceRouterInput:
-    out: InvokeInferenceRouterInput = {}  # type: ignore[typeddict-item]
-    if data.get("InferenceRouterName") is not None:
-        out["inference_router_name"] = data["InferenceRouterName"]
-    else:
-        out["inference_router_name"] = ""
-    if data.get("Body") is not None:
-        import capo_sagemaker_inference_router_runtime.types.inference_router_body_blob
-
-        out["body"] = (
-            capo_sagemaker_inference_router_runtime.types.inference_router_body_blob.deserialize_json(
-                data["Body"]
-            )
-        )
-    else:
-        out["body"] = b""
-    return out
-
-
 def redact_sensitive(value: InvokeInferenceRouterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_attributes" in value:

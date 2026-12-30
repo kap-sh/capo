@@ -19,21 +19,6 @@ class NameServersUpdateState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NameServersUpdateState) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_lightsail.types.name_servers_update_state_code
-
-        out["code"] = (
-            capo_lightsail.types.name_servers_update_state_code.serialize_aws_json_1_1(
-                value["code"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NameServersUpdateState:
     out: NameServersUpdateState = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

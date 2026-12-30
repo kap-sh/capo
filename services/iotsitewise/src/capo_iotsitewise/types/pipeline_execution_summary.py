@@ -32,32 +32,6 @@ class PipelineExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineExecutionSummary) -> dict:
-    out: dict = {}
-    out["pipelineExecutionId"] = value["pipeline_execution_id"]
-    out["pipelineVersion"] = value["pipeline_version"]
-    import capo_iotsitewise.types.pipeline_execution_status
-
-    out["status"] = capo_iotsitewise.types.pipeline_execution_status.serialize_json(
-        value["status"]
-    )
-    if "execution_priority" in value:
-        out["executionPriority"] = value["execution_priority"]
-    if "start_time" in value:
-        import capo_iotsitewise.types.timestamp
-
-        out["startTime"] = capo_iotsitewise.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_iotsitewise.types.timestamp
-
-        out["endTime"] = capo_iotsitewise.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PipelineExecutionSummary:
     out: PipelineExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:

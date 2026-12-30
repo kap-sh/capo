@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.max_days_since_fix_available_value
     import capo_ec2.types.max_days_since_last_finding_scan_value
@@ -94,53 +92,3 @@ def serialize_ec2_query(
                 str(value["max_days_since_critical_fix_available"]),
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> ScanResultConditionRequest:
-    out: ScanResultConditionRequest = {}  # type: ignore[typeddict-item]
-    child_max_days_since_last_finding_scan = el.find("MaxDaysSinceLastFindingScan")
-    if child_max_days_since_last_finding_scan is not None:
-        out["max_days_since_last_finding_scan"] = int(
-            child_max_days_since_last_finding_scan.text or ""
-        )
-    child_maximum_severity_label = el.find("MaximumSeverityLabel")
-    if child_maximum_severity_label is not None:
-        import capo_ec2.types.severity_label
-
-        out["maximum_severity_label"] = (
-            capo_ec2.types.severity_label.deserialize_ec2_query(
-                child_maximum_severity_label
-            )
-        )
-    child_max_days_since_informational_fix_available = el.find(
-        "MaxDaysSinceInformationalFixAvailable"
-    )
-    if child_max_days_since_informational_fix_available is not None:
-        out["max_days_since_informational_fix_available"] = int(
-            child_max_days_since_informational_fix_available.text or ""
-        )
-    child_max_days_since_low_fix_available = el.find("MaxDaysSinceLowFixAvailable")
-    if child_max_days_since_low_fix_available is not None:
-        out["max_days_since_low_fix_available"] = int(
-            child_max_days_since_low_fix_available.text or ""
-        )
-    child_max_days_since_medium_fix_available = el.find(
-        "MaxDaysSinceMediumFixAvailable"
-    )
-    if child_max_days_since_medium_fix_available is not None:
-        out["max_days_since_medium_fix_available"] = int(
-            child_max_days_since_medium_fix_available.text or ""
-        )
-    child_max_days_since_high_fix_available = el.find("MaxDaysSinceHighFixAvailable")
-    if child_max_days_since_high_fix_available is not None:
-        out["max_days_since_high_fix_available"] = int(
-            child_max_days_since_high_fix_available.text or ""
-        )
-    child_max_days_since_critical_fix_available = el.find(
-        "MaxDaysSinceCriticalFixAvailable"
-    )
-    if child_max_days_since_critical_fix_available is not None:
-        out["max_days_since_critical_fix_available"] = int(
-            child_max_days_since_critical_fix_available.text or ""
-        )
-    return out

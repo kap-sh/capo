@@ -19,21 +19,6 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentSummary) -> dict:
-    out: dict = {}
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    if "risk_recommendations" in value:
-        import capo_resiliencehub.types.assessment_risk_recommendation_list
-
-        out["riskRecommendations"] = (
-            capo_resiliencehub.types.assessment_risk_recommendation_list.serialize_json(
-                value["risk_recommendations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:

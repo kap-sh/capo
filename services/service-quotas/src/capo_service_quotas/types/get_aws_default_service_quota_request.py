@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetAWSDefaultServiceQuotaRequest) -> dict:
     out["ServiceCode"] = value["service_code"]
     out["QuotaCode"] = value["quota_code"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAWSDefaultServiceQuotaRequest:
-    out: GetAWSDefaultServiceQuotaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("QuotaCode") is not None:
-        out["quota_code"] = data["QuotaCode"]
-    else:
-        out["quota_code"] = ""
-    return out

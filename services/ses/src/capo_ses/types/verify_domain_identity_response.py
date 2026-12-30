@@ -16,13 +16,6 @@ class VerifyDomainIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: VerifyDomainIdentityResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}VerificationToken", str(value["verification_token"])))
-
-
 def deserialize_query(el: Element) -> VerifyDomainIdentityResponse:
     out: VerifyDomainIdentityResponse = {}  # type: ignore[typeddict-item]
     child_verification_token = el.find("VerificationToken")

@@ -18,21 +18,6 @@ class ListManagedViewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedViewsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "managed_views" in value:
-        import capo_resource_explorer_2.types.managed_view_arn_list
-
-        out["ManagedViews"] = (
-            capo_resource_explorer_2.types.managed_view_arn_list.serialize_json(
-                value["managed_views"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListManagedViewsOutput:
     out: ListManagedViewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

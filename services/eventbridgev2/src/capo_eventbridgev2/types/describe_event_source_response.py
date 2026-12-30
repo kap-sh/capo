@@ -45,55 +45,6 @@ class DescribeEventSourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventSourceResponse) -> dict:
-    out: dict = {}
-    if "event_source_arn" in value:
-        out["EventSourceArn"] = value["event_source_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "event_bus_arn" in value:
-        out["EventBusArn"] = value["event_bus_arn"]
-    if "configuration" in value:
-        import capo_eventbridgev2.types.event_source_configuration
-
-        out["Configuration"] = (
-            capo_eventbridgev2.types.event_source_configuration.serialize_cbor(
-                value["configuration"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "state" in value:
-        import capo_eventbridgev2.types.event_source_state
-
-        out["State"] = capo_eventbridgev2.types.event_source_state.serialize_cbor(
-            value["state"]
-        )
-    if "revoked" in value:
-        out["Revoked"] = value["revoked"]
-    if "event_source_details" in value:
-        import capo_eventbridgev2.types.event_source_details
-
-        out["EventSourceDetails"] = (
-            capo_eventbridgev2.types.event_source_details.serialize_cbor(
-                value["event_source_details"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_eventbridgev2.types.timestamp
-
-        out["CreationTime"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_eventbridgev2.types.timestamp
-
-        out["LastModifiedTime"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEventSourceResponse:
     out: DescribeEventSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventSourceArn") is not None:

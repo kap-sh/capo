@@ -21,10 +21,3 @@ def serialize_json(value: GetTokenVaultRequest) -> dict:
     if "token_vault_id" in value:
         out["tokenVaultId"] = value["token_vault_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetTokenVaultRequest:
-    out: GetTokenVaultRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tokenVaultId") is not None:
-        out["token_vault_id"] = data["tokenVaultId"]
-    return out

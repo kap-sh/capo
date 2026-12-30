@@ -23,24 +23,6 @@ class DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_route_table_associations" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_table_association_list
-
-        capo_ec2.types.virtual_edge_network_gateway_route_table_association_list.serialize_ec2_query(
-            value["virtual_edge_network_gateway_route_table_associations"],
-            pairs,
-            f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableAssociationSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult:

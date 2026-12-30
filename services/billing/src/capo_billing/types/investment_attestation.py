@@ -50,65 +50,6 @@ class InvestmentAttestation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvestmentAttestation) -> dict:
-    out: dict = {}
-    out["attestationId"] = value["attestation_id"]
-    out["investmentName"] = value["investment_name"]
-    out["outcomeDescription"] = value["outcome_description"]
-    out["investmentSummaryId"] = value["investment_summary_id"]
-    out["investmentId"] = value["investment_id"]
-    import capo_billing.types._prelude.timestamp
-
-    out["attestedAt"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["attested_at"]
-    )
-    import capo_billing.types._prelude.timestamp
-
-    out["updatedAt"] = capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    import capo_billing.types.investment_attestation_status
-
-    out["attestationStatus"] = (
-        capo_billing.types.investment_attestation_status.serialize_aws_json_1_0(
-            value["attestation_status"]
-        )
-    )
-    if "investment_disbursed_at" in value:
-        import capo_billing.types._prelude.timestamp
-
-        out["investmentDisbursedAt"] = (
-            capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["investment_disbursed_at"]
-            )
-        )
-    if "attested_value" in value:
-        import capo_billing.types.amount
-
-        out["attestedValue"] = capo_billing.types.amount.serialize_aws_json_1_0(
-            value["attested_value"]
-        )
-    if "investment_distributions" in value:
-        import capo_billing.types.investment_distributions
-
-        out["investmentDistributions"] = (
-            capo_billing.types.investment_distributions.serialize_aws_json_1_0(
-                value["investment_distributions"]
-            )
-        )
-    if "rejection_reasons" in value:
-        import capo_billing.types.rejection_reasons
-
-        out["rejectionReasons"] = (
-            capo_billing.types.rejection_reasons.serialize_aws_json_1_0(
-                value["rejection_reasons"]
-            )
-        )
-    if "is_cancellable" in value:
-        out["isCancellable"] = value["is_cancellable"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvestmentAttestation:
     out: InvestmentAttestation = {}  # type: ignore[typeddict-item]
     if data.get("attestationId") is not None:

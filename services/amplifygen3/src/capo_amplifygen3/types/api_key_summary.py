@@ -23,27 +23,6 @@ class ApiKeySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeySummary) -> dict:
-    out: dict = {}
-    out["ApiKeyId"] = value["api_key_id"]
-    import capo_amplifygen3.types.api_key_status
-
-    out["Status"] = capo_amplifygen3.types.api_key_status.serialize_json(
-        value["status"]
-    )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ApiKeySummary:
     out: ApiKeySummary = {}  # type: ignore[typeddict-item]
     if data.get("ApiKeyId") is not None:

@@ -29,27 +29,6 @@ class StartMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMigrationWorkflowResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "last_start_time" in value:
-        import capo_migrationhuborchestrator.types._prelude.timestamp
-
-        out["lastStartTime"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.serialize_json(
-                value["last_start_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartMigrationWorkflowResponse:
     out: StartMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

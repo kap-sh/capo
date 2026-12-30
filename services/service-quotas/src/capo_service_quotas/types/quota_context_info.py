@@ -29,31 +29,6 @@ class QuotaContextInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QuotaContextInfo) -> dict:
-    out: dict = {}
-    if "context_scope" in value:
-        import capo_service_quotas.types.quota_context_scope
-
-        out["ContextScope"] = (
-            capo_service_quotas.types.quota_context_scope.serialize_aws_json_1_1(
-                value["context_scope"]
-            )
-        )
-    if "context_scope_type" in value:
-        out["ContextScopeType"] = value["context_scope_type"]
-    if "context_id" in value:
-        out["ContextId"] = value["context_id"]
-    if "adjustable_at_level" in value:
-        import capo_service_quotas.types.adjustable_at_level_enum
-
-        out["AdjustableAtLevel"] = (
-            capo_service_quotas.types.adjustable_at_level_enum.serialize_aws_json_1_1(
-                value["adjustable_at_level"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QuotaContextInfo:
     out: QuotaContextInfo = {}  # type: ignore[typeddict-item]
     if data.get("ContextScope") is not None:

@@ -29,42 +29,6 @@ class MedicalResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalResult) -> dict:
-    out: dict = {}
-    if "result_id" in value:
-        out["ResultId"] = value["result_id"]
-    out["StartTime"] = (
-        "NaN"
-        if value.get("start_time", 0) != value.get("start_time", 0)
-        else "Infinity"
-        if value.get("start_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("start_time", 0) == float("-inf")
-        else value.get("start_time", 0)
-    )
-    out["EndTime"] = (
-        "NaN"
-        if value.get("end_time", 0) != value.get("end_time", 0)
-        else "Infinity"
-        if value.get("end_time", 0) == float("inf")
-        else "-Infinity"
-        if value.get("end_time", 0) == float("-inf")
-        else value.get("end_time", 0)
-    )
-    out["IsPartial"] = value.get("is_partial", False)
-    if "alternatives" in value:
-        import capo_transcribe_streaming.types.medical_alternative_list
-
-        out["Alternatives"] = (
-            capo_transcribe_streaming.types.medical_alternative_list.serialize_json(
-                value["alternatives"]
-            )
-        )
-    if "channel_id" in value:
-        out["ChannelId"] = value["channel_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> MedicalResult:
     out: MedicalResult = {}  # type: ignore[typeddict-item]
     if data.get("ResultId") is not None:

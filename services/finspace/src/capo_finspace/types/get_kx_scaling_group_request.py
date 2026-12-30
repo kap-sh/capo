@@ -20,16 +20,3 @@ class GetKxScalingGroupRequest(TypedDict, closed=True):
 def serialize_json(value: GetKxScalingGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetKxScalingGroupRequest:
-    out: GetKxScalingGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("scalingGroupName") is not None:
-        out["scaling_group_name"] = data["scalingGroupName"]
-    else:
-        out["scaling_group_name"] = ""
-    return out

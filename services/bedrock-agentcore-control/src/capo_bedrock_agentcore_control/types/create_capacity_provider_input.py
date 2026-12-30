@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore_control.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.capacity_provider_name
     import capo_bedrock_agentcore_control.types.client_token
@@ -62,47 +60,6 @@ def serialize_json(value: CreateCapacityProviderInput) -> dict:
             value["compute_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCapacityProviderInput:
-    out: CreateCapacityProviderInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("permissionsConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.permissions_configuration
-
-        out["permissions_configuration"] = (
-            capo_bedrock_agentcore_control.types.permissions_configuration.deserialize_json(
-                data["permissionsConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCapacityProviderInput.permissions_configuration required"
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    if data.get("computeConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.compute_configuration
-
-        out["compute_configuration"] = (
-            capo_bedrock_agentcore_control.types.compute_configuration.deserialize_json(
-                data["computeConfiguration"]
-            )
-        )
-    else:
-        out["compute_configuration"] = {"$unknown": {"name": ""}}
     return out
 
 

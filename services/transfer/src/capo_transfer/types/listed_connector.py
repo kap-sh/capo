@@ -20,17 +20,6 @@ class ListedConnector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedConnector) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "connector_id" in value:
-        out["ConnectorId"] = value["connector_id"]
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedConnector:
     out: ListedConnector = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

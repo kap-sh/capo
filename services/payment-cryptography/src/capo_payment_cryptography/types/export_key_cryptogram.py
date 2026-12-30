@@ -41,26 +41,3 @@ def serialize_aws_json_1_0(value: ExportKeyCryptogram) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ExportKeyCryptogram:
-    out: ExportKeyCryptogram = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityPublicKeyIdentifier") is not None:
-        out["certificate_authority_public_key_identifier"] = data[
-            "CertificateAuthorityPublicKeyIdentifier"
-        ]
-    else:
-        out["certificate_authority_public_key_identifier"] = ""
-    if data.get("WrappingKeyCertificate") is not None:
-        out["wrapping_key_certificate"] = data["WrappingKeyCertificate"]
-    else:
-        out["wrapping_key_certificate"] = ""
-    if data.get("WrappingSpec") is not None:
-        import capo_payment_cryptography.types.wrapping_key_spec
-
-        out["wrapping_spec"] = (
-            capo_payment_cryptography.types.wrapping_key_spec.deserialize_aws_json_1_0(
-                data["WrappingSpec"]
-            )
-        )
-    return out

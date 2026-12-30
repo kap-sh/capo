@@ -17,13 +17,6 @@ class Permission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Permission) -> dict:
-    out: dict = {}
-    out["service"] = value["service"]
-    out["operation"] = value["operation"]
-    return out
-
-
 def deserialize_json(data: dict) -> Permission:
     out: Permission = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

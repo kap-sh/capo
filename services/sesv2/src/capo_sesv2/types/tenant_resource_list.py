@@ -9,15 +9,6 @@ TenantResourceList: TypeAlias = list["capo_sesv2.types.tenant_resource.TenantRes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TenantResourceList) -> list:
-    import capo_sesv2.types.tenant_resource
-
-    out: list = []
-    for item in value:
-        out.append(capo_sesv2.types.tenant_resource.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TenantResourceList:
     import capo_sesv2.types.tenant_resource
 

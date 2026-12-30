@@ -35,14 +35,3 @@ def serialize_aws_json_1_0(value: ListGlobalTablesInput) -> dict:
     if "region_name" in value:
         out["RegionName"] = value["region_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListGlobalTablesInput:
-    out: ListGlobalTablesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ExclusiveStartGlobalTableName") is not None:
-        out["exclusive_start_global_table_name"] = data["ExclusiveStartGlobalTableName"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("RegionName") is not None:
-        out["region_name"] = data["RegionName"]
-    return out

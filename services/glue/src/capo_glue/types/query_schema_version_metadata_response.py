@@ -24,23 +24,6 @@ class QuerySchemaVersionMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QuerySchemaVersionMetadataResponse) -> dict:
-    out: dict = {}
-    if "metadata_info_map" in value:
-        import capo_glue.types.metadata_info_map
-
-        out["MetadataInfoMap"] = (
-            capo_glue.types.metadata_info_map.serialize_aws_json_1_1(
-                value["metadata_info_map"]
-            )
-        )
-    if "schema_version_id" in value:
-        out["SchemaVersionId"] = value["schema_version_id"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QuerySchemaVersionMetadataResponse:
     out: QuerySchemaVersionMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetadataInfoMap") is not None:

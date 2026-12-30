@@ -16,14 +16,3 @@ def serialize_json(value: FrameMetrics) -> list:
     for item in value:
         out.append(capo_codeguruprofiler.types.frame_metric.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FrameMetrics:
-    import capo_codeguruprofiler.types.frame_metric
-
-    out: FrameMetrics = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_codeguruprofiler.types.frame_metric.deserialize_json(item))
-    return out

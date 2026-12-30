@@ -23,16 +23,3 @@ def serialize_json(value: InsightTimeRange) -> dict:
     out["From"] = value["from"]
     out["To"] = value["to"]
     return out
-
-
-def deserialize_json(data: dict) -> InsightTimeRange:
-    out: InsightTimeRange = {}  # type: ignore[typeddict-item]
-    if data.get("From") is not None:
-        out["from"] = data["From"]
-    else:
-        out["from"] = 0
-    if data.get("To") is not None:
-        out["to"] = data["To"]
-    else:
-        out["to"] = 0
-    return out

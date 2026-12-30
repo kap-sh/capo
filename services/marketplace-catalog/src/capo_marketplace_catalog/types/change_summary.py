@@ -33,33 +33,6 @@ class ChangeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeSummary) -> dict:
-    out: dict = {}
-    if "change_type" in value:
-        out["ChangeType"] = value["change_type"]
-    if "entity" in value:
-        import capo_marketplace_catalog.types.entity
-
-        out["Entity"] = capo_marketplace_catalog.types.entity.serialize_json(
-            value["entity"]
-        )
-    if "details" in value:
-        out["Details"] = value["details"]
-    if "details_document" in value:
-        out["DetailsDocument"] = value["details_document"]
-    if "error_detail_list" in value:
-        import capo_marketplace_catalog.types.error_detail_list
-
-        out["ErrorDetailList"] = (
-            capo_marketplace_catalog.types.error_detail_list.serialize_json(
-                value["error_detail_list"]
-            )
-        )
-    if "change_name" in value:
-        out["ChangeName"] = value["change_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChangeSummary:
     out: ChangeSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChangeType") is not None:

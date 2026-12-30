@@ -23,19 +23,6 @@ class ArtifactMetadataItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactMetadataItem) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["artifactId"] = value["artifact_id"]
-    out["fileName"] = value["file_name"]
-    import capo_securityagent._protocol.serialize
-
-    out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ArtifactMetadataItem:
     out: ArtifactMetadataItem = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

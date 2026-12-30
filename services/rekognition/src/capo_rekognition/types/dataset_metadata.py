@@ -31,43 +31,6 @@ class DatasetMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetMetadata) -> dict:
-    out: dict = {}
-    if "creation_timestamp" in value:
-        import capo_rekognition.types.date_time
-
-        out["CreationTimestamp"] = (
-            capo_rekognition.types.date_time.serialize_aws_json_1_1(
-                value["creation_timestamp"]
-            )
-        )
-    if "dataset_type" in value:
-        import capo_rekognition.types.dataset_type
-
-        out["DatasetType"] = capo_rekognition.types.dataset_type.serialize_aws_json_1_1(
-            value["dataset_type"]
-        )
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "status" in value:
-        import capo_rekognition.types.dataset_status
-
-        out["Status"] = capo_rekognition.types.dataset_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "status_message_code" in value:
-        import capo_rekognition.types.dataset_status_message_code
-
-        out["StatusMessageCode"] = (
-            capo_rekognition.types.dataset_status_message_code.serialize_aws_json_1_1(
-                value["status_message_code"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetMetadata:
     out: DatasetMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CreationTimestamp") is not None:

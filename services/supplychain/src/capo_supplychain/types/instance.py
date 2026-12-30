@@ -46,50 +46,6 @@ class Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Instance) -> dict:
-    out: dict = {}
-    out["instanceId"] = value["instance_id"]
-    out["awsAccountId"] = value["aws_account_id"]
-    import capo_supplychain.types.instance_state
-
-    out["state"] = capo_supplychain.types.instance_state.serialize_json(value["state"])
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "web_app_dns_domain" in value:
-        out["webAppDnsDomain"] = value["web_app_dns_domain"]
-    if "created_time" in value:
-        import capo_supplychain.types._prelude.timestamp
-
-        out["createdTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_supplychain.types._prelude.timestamp
-
-        out["lastModifiedTime"] = (
-            capo_supplychain.types._prelude.timestamp.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    if "instance_name" in value:
-        out["instanceName"] = value["instance_name"]
-    if "instance_description" in value:
-        out["instanceDescription"] = value["instance_description"]
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "version_number" in value:
-        out["versionNumber"] = (
-            "NaN"
-            if value["version_number"] != value["version_number"]
-            else "Infinity"
-            if value["version_number"] == float("inf")
-            else "-Infinity"
-            if value["version_number"] == float("-inf")
-            else value["version_number"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

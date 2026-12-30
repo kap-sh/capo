@@ -17,12 +17,3 @@ class GetKnowledgeBaseRequest(TypedDict, closed=True):
 def serialize_json(value: GetKnowledgeBaseRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetKnowledgeBaseRequest:
-    out: GetKnowledgeBaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    return out

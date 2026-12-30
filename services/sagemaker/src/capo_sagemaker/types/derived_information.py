@@ -16,13 +16,6 @@ class DerivedInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DerivedInformation) -> dict:
-    out: dict = {}
-    if "derived_data_input_config" in value:
-        out["DerivedDataInputConfig"] = value["derived_data_input_config"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DerivedInformation:
     out: DerivedInformation = {}  # type: ignore[typeddict-item]
     if data.get("DerivedDataInputConfig") is not None:

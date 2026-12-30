@@ -37,41 +37,6 @@ class SupportedInstanceType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupportedInstanceType) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "memory_gb" in value:
-        out["MemoryGB"] = (
-            "NaN"
-            if value["memory_gb"] != value["memory_gb"]
-            else "Infinity"
-            if value["memory_gb"] == float("inf")
-            else "-Infinity"
-            if value["memory_gb"] == float("-inf")
-            else value["memory_gb"]
-        )
-    if "storage_gb" in value:
-        out["StorageGB"] = value["storage_gb"]
-    if "vcpu" in value:
-        out["VCPU"] = value["vcpu"]
-    if "is64_bits_only" in value:
-        out["Is64BitsOnly"] = value["is64_bits_only"]
-    if "instance_family_id" in value:
-        out["InstanceFamilyId"] = value["instance_family_id"]
-    if "ebs_optimized_available" in value:
-        out["EbsOptimizedAvailable"] = value["ebs_optimized_available"]
-    if "ebs_optimized_by_default" in value:
-        out["EbsOptimizedByDefault"] = value["ebs_optimized_by_default"]
-    if "number_of_disks" in value:
-        out["NumberOfDisks"] = value["number_of_disks"]
-    if "ebs_storage_only" in value:
-        out["EbsStorageOnly"] = value["ebs_storage_only"]
-    if "architecture" in value:
-        out["Architecture"] = value["architecture"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SupportedInstanceType:
     out: SupportedInstanceType = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

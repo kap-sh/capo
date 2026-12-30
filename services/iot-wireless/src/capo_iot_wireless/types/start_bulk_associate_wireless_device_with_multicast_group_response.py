@@ -10,13 +10,6 @@ class StartBulkAssociateWirelessDeviceWithMulticastGroupResponse(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: StartBulkAssociateWirelessDeviceWithMulticastGroupResponse,
-) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> StartBulkAssociateWirelessDeviceWithMulticastGroupResponse:

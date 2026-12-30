@@ -11,15 +11,6 @@ DocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentList) -> list:
-    import capo_marketplace_discovery.types.document_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_marketplace_discovery.types.document_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DocumentList:
     import capo_marketplace_discovery.types.document_item
 

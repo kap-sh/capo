@@ -14,17 +14,6 @@ class RestorePhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestorePhoneNumberResponse) -> dict:
-    out: dict = {}
-    if "phone_number" in value:
-        import capo_chime_sdk_voice.types.phone_number
-
-        out["PhoneNumber"] = capo_chime_sdk_voice.types.phone_number.serialize_json(
-            value["phone_number"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RestorePhoneNumberResponse:
     out: RestorePhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumber") is not None:

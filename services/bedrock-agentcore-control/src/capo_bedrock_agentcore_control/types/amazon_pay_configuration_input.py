@@ -74,69 +74,6 @@ def serialize_json(value: AmazonPayConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AmazonPayConfigurationInput:
-    out: AmazonPayConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("merchantId") is not None:
-        out["merchant_id"] = data["merchantId"]
-    else:
-        out["merchant_id"] = ""
-    if data.get("storeId") is not None:
-        out["store_id"] = data["storeId"]
-    else:
-        out["store_id"] = ""
-    if data.get("authorizationToken") is not None:
-        out["authorization_token"] = data["authorizationToken"]
-    else:
-        out["authorization_token"] = ""
-    if data.get("authorizationTokenSource") is not None:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["authorization_token_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
-                data["authorizationTokenSource"]
-            )
-        )
-    if data.get("authorizationTokenConfig") is not None:
-        import capo_bedrock_agentcore_control.types.secret_reference
-
-        out["authorization_token_config"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.deserialize_json(
-                data["authorizationTokenConfig"]
-            )
-        )
-    if data.get("environment") is not None:
-        import capo_bedrock_agentcore_control.types.amazon_pay_environment_type
-
-        out["environment"] = (
-            capo_bedrock_agentcore_control.types.amazon_pay_environment_type.deserialize_json(
-                data["environment"]
-            )
-        )
-    else:
-        import typing
-
-        out["environment"] = typing.cast(
-            "capo_bedrock_agentcore_control.types.amazon_pay_environment_type.AmazonPayEnvironmentType",
-            "",
-        )
-    if data.get("amazonPayRegion") is not None:
-        import capo_bedrock_agentcore_control.types.amazon_pay_region_type
-
-        out["amazon_pay_region"] = (
-            capo_bedrock_agentcore_control.types.amazon_pay_region_type.deserialize_json(
-                data["amazonPayRegion"]
-            )
-        )
-    else:
-        import typing
-
-        out["amazon_pay_region"] = typing.cast(
-            "capo_bedrock_agentcore_control.types.amazon_pay_region_type.AmazonPayRegionType",
-            "",
-        )
-    return out
-
-
 def redact_sensitive(value: AmazonPayConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_token" in value:

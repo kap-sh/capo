@@ -20,17 +20,6 @@ class GetWirelessGatewayCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWirelessGatewayCertificateResponse) -> dict:
-    out: dict = {}
-    if "iot_certificate_id" in value:
-        out["IotCertificateId"] = value["iot_certificate_id"]
-    if "lo_ra_wan_network_server_certificate_id" in value:
-        out["LoRaWANNetworkServerCertificateId"] = value[
-            "lo_ra_wan_network_server_certificate_id"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> GetWirelessGatewayCertificateResponse:
     out: GetWirelessGatewayCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("IotCertificateId") is not None:

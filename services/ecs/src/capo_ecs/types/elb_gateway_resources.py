@@ -21,23 +21,6 @@ class ElbGatewayResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ElbGatewayResources) -> dict:
-    out: dict = {}
-    if "load_balancer_arn" in value:
-        out["loadBalancerArn"] = value["load_balancer_arn"]
-    if "listener_arn" in value:
-        out["listenerArn"] = value["listener_arn"]
-    if "security_group" in value:
-        out["securityGroup"] = value["security_group"]
-    if "gateway_route_arns" in value:
-        import capo_ecs.types.string_list
-
-        out["gatewayRouteArns"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
-            value["gateway_route_arns"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ElbGatewayResources:
     out: ElbGatewayResources = {}  # type: ignore[typeddict-item]
     if data.get("loadBalancerArn") is not None:

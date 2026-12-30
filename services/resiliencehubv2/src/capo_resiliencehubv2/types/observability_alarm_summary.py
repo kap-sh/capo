@@ -24,21 +24,6 @@ class ObservabilityAlarmSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObservabilityAlarmSummary) -> dict:
-    out: dict = {}
-    out["alarmArn"] = value["alarm_arn"]
-    out["alarmName"] = value["alarm_name"]
-    out["region"] = value["region"]
-    out["accountId"] = value["account_id"]
-    if "created_at" in value:
-        import capo_resiliencehubv2.types._prelude.timestamp
-
-        out["createdAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ObservabilityAlarmSummary:
     out: ObservabilityAlarmSummary = {}  # type: ignore[typeddict-item]
     if data.get("alarmArn") is not None:

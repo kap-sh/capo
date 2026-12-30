@@ -20,16 +20,3 @@ def serialize_json(
     for item in value:
         out.append(capo_quicksight.types.put_assignment_entry.serialize_json(item))
     return out
-
-
-def deserialize_json(
-    data: list,
-) -> BatchPutPolicyAssignmentByPolicyRequestAssignmentsList:
-    import capo_quicksight.types.put_assignment_entry
-
-    out: BatchPutPolicyAssignmentByPolicyRequestAssignmentsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.put_assignment_entry.deserialize_json(item))
-    return out

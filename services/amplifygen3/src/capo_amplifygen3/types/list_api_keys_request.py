@@ -26,22 +26,3 @@ class ListApiKeysRequest(TypedDict, closed=True):
 def serialize_json(value: ListApiKeysRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListApiKeysRequest:
-    out: ListApiKeysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BranchArn") is not None:
-        out["branch_arn"] = data["BranchArn"]
-    else:
-        out["branch_arn"] = ""
-    if data.get("Status") is not None:
-        import capo_amplifygen3.types.api_key_status
-
-        out["status"] = capo_amplifygen3.types.api_key_status.deserialize_json(
-            data["Status"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

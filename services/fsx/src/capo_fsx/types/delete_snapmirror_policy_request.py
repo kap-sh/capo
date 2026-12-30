@@ -27,12 +27,3 @@ def serialize_aws_json_1_1(value: DeleteSnapmirrorPolicyRequest) -> dict:
     if "snapmirror_policy_id" in value:
         out["SnapmirrorPolicyId"] = value["snapmirror_policy_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteSnapmirrorPolicyRequest:
-    out: DeleteSnapmirrorPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("SnapmirrorPolicyId") is not None:
-        out["snapmirror_policy_id"] = data["SnapmirrorPolicyId"]
-    return out

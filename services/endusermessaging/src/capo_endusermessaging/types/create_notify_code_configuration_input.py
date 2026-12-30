@@ -62,41 +62,6 @@ def serialize_json(value: CreateNotifyCodeConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateNotifyCodeConfigurationInput:
-    out: CreateNotifyCodeConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("notifyCodeConfigurationName") is not None:
-        out["notify_code_configuration_name"] = data["notifyCodeConfigurationName"]
-    else:
-        out["notify_code_configuration_name"] = ""
-    if data.get("codeConfigurationParameters") is not None:
-        import capo_endusermessaging.types.code_configuration_parameters
-
-        out["code_configuration_parameters"] = (
-            capo_endusermessaging.types.code_configuration_parameters.deserialize_json(
-                data["codeConfigurationParameters"]
-            )
-        )
-    if data.get("channelParameters") is not None:
-        import capo_endusermessaging.types.channel_parameters
-
-        out["channel_parameters"] = (
-            capo_endusermessaging.types.channel_parameters.deserialize_json(
-                data["channelParameters"]
-            )
-        )
-    if data.get("deletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_endusermessaging.types.tag_list
-
-        out["tags"] = capo_endusermessaging.types.tag_list.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateNotifyCodeConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_parameters" in value:

@@ -32,25 +32,6 @@ def serialize_aws_json_1_1(value: DeleteServiceAttributesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteServiceAttributesRequest:
-    out: DeleteServiceAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceId") is not None:
-        out["service_id"] = data["ServiceId"]
-    else:
-        out["service_id"] = ""
-    if data.get("Attributes") is not None:
-        import capo_servicediscovery.types.service_attribute_key_list
-
-        out["attributes"] = (
-            capo_servicediscovery.types.service_attribute_key_list.deserialize_aws_json_1_1(
-                data["Attributes"]
-            )
-        )
-    else:
-        out["attributes"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteServiceAttributesRequest) -> dict:
     out: dict = {}
@@ -62,23 +43,4 @@ def serialize_cbor(value: DeleteServiceAttributesRequest) -> dict:
             value["attributes"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteServiceAttributesRequest:
-    out: DeleteServiceAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceId") is not None:
-        out["service_id"] = data["ServiceId"]
-    else:
-        out["service_id"] = ""
-    if data.get("Attributes") is not None:
-        import capo_servicediscovery.types.service_attribute_key_list
-
-        out["attributes"] = (
-            capo_servicediscovery.types.service_attribute_key_list.deserialize_cbor(
-                data["Attributes"]
-            )
-        )
-    else:
-        out["attributes"] = []
     return out

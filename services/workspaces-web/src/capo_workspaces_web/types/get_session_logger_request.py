@@ -17,12 +17,3 @@ class GetSessionLoggerRequest(TypedDict, closed=True):
 def serialize_json(value: GetSessionLoggerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSessionLoggerRequest:
-    out: GetSessionLoggerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sessionLoggerArn") is not None:
-        out["session_logger_arn"] = data["sessionLoggerArn"]
-    else:
-        out["session_logger_arn"] = ""
-    return out

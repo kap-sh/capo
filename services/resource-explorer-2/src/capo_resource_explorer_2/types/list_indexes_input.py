@@ -36,20 +36,3 @@ def serialize_json(value: ListIndexesInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListIndexesInput:
-    out: ListIndexesInput = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    if data.get("Regions") is not None:
-        import capo_resource_explorer_2.types.region_list
-
-        out["regions"] = capo_resource_explorer_2.types.region_list.deserialize_json(
-            data["Regions"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

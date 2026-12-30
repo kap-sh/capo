@@ -37,39 +37,6 @@ class ModelPackageGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelPackageGroupSummary) -> dict:
-    out: dict = {}
-    if "model_package_group_name" in value:
-        out["ModelPackageGroupName"] = value["model_package_group_name"]
-    if "model_package_group_arn" in value:
-        out["ModelPackageGroupArn"] = value["model_package_group_arn"]
-    if "model_package_group_description" in value:
-        out["ModelPackageGroupDescription"] = value["model_package_group_description"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "model_package_group_status" in value:
-        import capo_sagemaker.types.model_package_group_status
-
-        out["ModelPackageGroupStatus"] = (
-            capo_sagemaker.types.model_package_group_status.serialize_aws_json_1_1(
-                value["model_package_group_status"]
-            )
-        )
-    if "managed_configuration" in value:
-        import capo_sagemaker.types.managed_configuration
-
-        out["ManagedConfiguration"] = (
-            capo_sagemaker.types.managed_configuration.serialize_aws_json_1_1(
-                value["managed_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelPackageGroupSummary:
     out: ModelPackageGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupName") is not None:

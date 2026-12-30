@@ -14,17 +14,6 @@ class StartImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportResponse) -> dict:
-    out: dict = {}
-    if "import_task" in value:
-        import capo_mgn.types.import_task
-
-        out["importTask"] = capo_mgn.types.import_task.serialize_json(
-            value["import_task"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartImportResponse:
     out: StartImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("importTask") is not None:

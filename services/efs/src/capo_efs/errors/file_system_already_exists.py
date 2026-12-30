@@ -20,15 +20,6 @@ class FileSystemAlreadyExists_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSystemAlreadyExists_) -> dict:
-    out: dict = {}
-    out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    out["FileSystemId"] = value["file_system_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> FileSystemAlreadyExists_:
     out: FileSystemAlreadyExists_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

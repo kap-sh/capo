@@ -17,15 +17,6 @@ class EFSIOException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EFSIOException_) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> EFSIOException_:
     out: EFSIOException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

@@ -14,12 +14,6 @@ class ProjectSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectSummary) -> dict:
-    out: dict = {}
-    out["project"] = value["project"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("project") is not None:

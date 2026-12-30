@@ -24,23 +24,6 @@ class Component(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Component) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "component_name" in value:
-        out["componentName"] = value["component_name"]
-    if "latest_version" in value:
-        import capo_greengrassv2.types.component_latest_version
-
-        out["latestVersion"] = (
-            capo_greengrassv2.types.component_latest_version.serialize_json(
-                value["latest_version"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Component:
     out: Component = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

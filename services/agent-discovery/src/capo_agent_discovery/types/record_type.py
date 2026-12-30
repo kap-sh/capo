@@ -13,9 +13,5 @@ RecordType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RecordType:
     return cast(RecordType, data)

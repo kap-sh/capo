@@ -51,39 +51,6 @@ def serialize_json(value: ValidateE911AddressRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ValidateE911AddressRequest:
-    out: ValidateE911AddressRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("StreetNumber") is not None:
-        out["street_number"] = data["StreetNumber"]
-    else:
-        out["street_number"] = ""
-    if data.get("StreetInfo") is not None:
-        out["street_info"] = data["StreetInfo"]
-    else:
-        out["street_info"] = ""
-    if data.get("City") is not None:
-        out["city"] = data["City"]
-    else:
-        out["city"] = ""
-    if data.get("State") is not None:
-        out["state"] = data["State"]
-    else:
-        out["state"] = ""
-    if data.get("Country") is not None:
-        out["country"] = data["Country"]
-    else:
-        out["country"] = ""
-    if data.get("PostalCode") is not None:
-        out["postal_code"] = data["PostalCode"]
-    else:
-        out["postal_code"] = ""
-    return out
-
-
 def redact_sensitive(value: ValidateE911AddressRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "street_number" in value:

@@ -16,13 +16,6 @@ class SetMediaMessageSpendLimitOverrideResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SetMediaMessageSpendLimitOverrideResult) -> dict:
-    out: dict = {}
-    if "monthly_limit" in value:
-        out["MonthlyLimit"] = value["monthly_limit"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SetMediaMessageSpendLimitOverrideResult:
     out: SetMediaMessageSpendLimitOverrideResult = {}  # type: ignore[typeddict-item]
     if data.get("MonthlyLimit") is not None:

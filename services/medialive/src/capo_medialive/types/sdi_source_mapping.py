@@ -19,17 +19,6 @@ class SdiSourceMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SdiSourceMapping) -> dict:
-    out: dict = {}
-    if "card_number" in value:
-        out["cardNumber"] = value["card_number"]
-    if "channel_number" in value:
-        out["channelNumber"] = value["channel_number"]
-    if "sdi_source" in value:
-        out["sdiSource"] = value["sdi_source"]
-    return out
-
-
 def deserialize_json(data: dict) -> SdiSourceMapping:
     out: SdiSourceMapping = {}  # type: ignore[typeddict-item]
     if data.get("cardNumber") is not None:

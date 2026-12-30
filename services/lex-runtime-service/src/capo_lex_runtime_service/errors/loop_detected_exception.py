@@ -16,13 +16,6 @@ class LoopDetectedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoopDetectedException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> LoopDetectedException_:
     out: LoopDetectedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

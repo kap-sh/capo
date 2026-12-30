@@ -32,21 +32,6 @@ def serialize_json(value: CreateUserAccessLoggingSettingsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateUserAccessLoggingSettingsRequest:
-    out: CreateUserAccessLoggingSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("kinesisStreamArn") is not None:
-        out["kinesis_stream_arn"] = data["kinesisStreamArn"]
-    else:
-        out["kinesis_stream_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_workspaces_web.types.tag_list
-
-        out["tags"] = capo_workspaces_web.types.tag_list.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateUserAccessLoggingSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

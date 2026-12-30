@@ -17,12 +17,3 @@ class GetCommandRequest(TypedDict, closed=True):
 def serialize_json(value: GetCommandRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCommandRequest:
-    out: GetCommandRequest = {}  # type: ignore[typeddict-item]
-    if data.get("commandId") is not None:
-        out["command_id"] = data["commandId"]
-    else:
-        out["command_id"] = ""
-    return out

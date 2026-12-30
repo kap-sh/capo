@@ -17,12 +17,3 @@ class DeleteVpcEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteVpcEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteVpcEndpointRequest:
-    out: DeleteVpcEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VpcEndpointId") is not None:
-        out["vpc_endpoint_id"] = data["VpcEndpointId"]
-    else:
-        out["vpc_endpoint_id"] = ""
-    return out

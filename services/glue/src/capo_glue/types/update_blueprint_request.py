@@ -31,18 +31,3 @@ def serialize_aws_json_1_1(value: UpdateBlueprintRequest) -> dict:
         out["Description"] = value["description"]
     out["BlueprintLocation"] = value["blueprint_location"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateBlueprintRequest:
-    out: UpdateBlueprintRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("BlueprintLocation") is not None:
-        out["blueprint_location"] = data["BlueprintLocation"]
-    else:
-        out["blueprint_location"] = ""
-    return out

@@ -44,23 +44,6 @@ def serialize_aws_json_1_1(value: ListDatasetsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListDatasetsRequest:
-    out: ListDatasetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FlywheelArn") is not None:
-        out["flywheel_arn"] = data["FlywheelArn"]
-    if data.get("Filter") is not None:
-        import capo_comprehend.types.dataset_filter
-
-        out["filter"] = capo_comprehend.types.dataset_filter.deserialize_aws_json_1_1(
-            data["Filter"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListDatasetsRequest) -> dict:
     out: dict = {}
@@ -76,21 +59,4 @@ def serialize_cbor(value: ListDatasetsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListDatasetsRequest:
-    out: ListDatasetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FlywheelArn") is not None:
-        out["flywheel_arn"] = data["FlywheelArn"]
-    if data.get("Filter") is not None:
-        import capo_comprehend.types.dataset_filter
-
-        out["filter"] = capo_comprehend.types.dataset_filter.deserialize_cbor(
-            data["Filter"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

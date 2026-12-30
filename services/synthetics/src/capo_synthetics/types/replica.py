@@ -28,39 +28,6 @@ class Replica(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Replica) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "replication_status" in value:
-        import capo_synthetics.types.replication_status
-
-        out["ReplicationStatus"] = (
-            capo_synthetics.types.replication_status.serialize_json(
-                value["replication_status"]
-            )
-        )
-    if "canary_state" in value:
-        import capo_synthetics.types.canary_state
-
-        out["CanaryState"] = capo_synthetics.types.canary_state.serialize_json(
-            value["canary_state"]
-        )
-    if "last_modified" in value:
-        import capo_synthetics.types.timestamp
-
-        out["LastModified"] = capo_synthetics.types.timestamp.serialize_json(
-            value["last_modified"]
-        )
-    if "vpc_config" in value:
-        import capo_synthetics.types.vpc_config_output
-
-        out["VpcConfig"] = capo_synthetics.types.vpc_config_output.serialize_json(
-            value["vpc_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Replica:
     out: Replica = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:

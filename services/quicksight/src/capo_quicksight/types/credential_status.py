@@ -10,9 +10,5 @@ CredentialStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CredentialStatus:
     return cast(CredentialStatus, data)

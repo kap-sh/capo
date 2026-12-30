@@ -36,39 +36,6 @@ class ForecastSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ForecastSummary) -> dict:
-    out: dict = {}
-    if "forecast_arn" in value:
-        out["ForecastArn"] = value["forecast_arn"]
-    if "forecast_name" in value:
-        out["ForecastName"] = value["forecast_name"]
-    if "predictor_arn" in value:
-        out["PredictorArn"] = value["predictor_arn"]
-    if "created_using_auto_predictor" in value:
-        out["CreatedUsingAutoPredictor"] = value["created_using_auto_predictor"]
-    if "dataset_group_arn" in value:
-        out["DatasetGroupArn"] = value["dataset_group_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ForecastSummary:
     out: ForecastSummary = {}  # type: ignore[typeddict-item]
     if data.get("ForecastArn") is not None:

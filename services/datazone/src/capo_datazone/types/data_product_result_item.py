@@ -46,47 +46,6 @@ class DataProductResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductResultItem) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["owningProjectId"] = value["owning_project_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "glossary_terms" in value:
-        import capo_datazone.types.glossary_terms
-
-        out["glossaryTerms"] = capo_datazone.types.glossary_terms.serialize_json(
-            value["glossary_terms"]
-        )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "first_revision_created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["firstRevisionCreatedAt"] = capo_datazone.types.created_at.serialize_json(
-            value["first_revision_created_at"]
-        )
-    if "first_revision_created_by" in value:
-        out["firstRevisionCreatedBy"] = value["first_revision_created_by"]
-    if "additional_attributes" in value:
-        import capo_datazone.types.data_product_item_additional_attributes
-
-        out["additionalAttributes"] = (
-            capo_datazone.types.data_product_item_additional_attributes.serialize_json(
-                value["additional_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataProductResultItem:
     out: DataProductResultItem = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

@@ -23,21 +23,6 @@ class RestoreSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RestoreSummary) -> dict:
-    out: dict = {}
-    if "source_backup_arn" in value:
-        out["SourceBackupArn"] = value["source_backup_arn"]
-    if "source_table_arn" in value:
-        out["SourceTableArn"] = value["source_table_arn"]
-    import capo_dynamodb.types.date
-
-    out["RestoreDateTime"] = capo_dynamodb.types.date.serialize_aws_json_1_0(
-        value["restore_date_time"]
-    )
-    out["RestoreInProgress"] = value["restore_in_progress"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RestoreSummary:
     out: RestoreSummary = {}  # type: ignore[typeddict-item]
     if data.get("SourceBackupArn") is not None:

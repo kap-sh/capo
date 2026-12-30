@@ -20,18 +20,3 @@ def serialize_json(value: DetectorAdditionalConfigurations) -> list:
             capo_guardduty.types.detector_additional_configuration.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> DetectorAdditionalConfigurations:
-    import capo_guardduty.types.detector_additional_configuration
-
-    out: DetectorAdditionalConfigurations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_guardduty.types.detector_additional_configuration.deserialize_json(
-                item
-            )
-        )
-    return out

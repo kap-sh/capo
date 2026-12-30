@@ -45,46 +45,6 @@ class CostCategoryReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategoryReference) -> dict:
-    out: dict = {}
-    if "cost_category_arn" in value:
-        out["CostCategoryArn"] = value["cost_category_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "effective_start" in value:
-        out["EffectiveStart"] = value["effective_start"]
-    if "effective_end" in value:
-        out["EffectiveEnd"] = value["effective_end"]
-    out["NumberOfRules"] = value.get("number_of_rules", 0)
-    if "processing_status" in value:
-        import capo_cost_explorer.types.cost_category_processing_status_list
-
-        out["ProcessingStatus"] = (
-            capo_cost_explorer.types.cost_category_processing_status_list.serialize_aws_json_1_1(
-                value["processing_status"]
-            )
-        )
-    if "values" in value:
-        import capo_cost_explorer.types.cost_category_values_list
-
-        out["Values"] = (
-            capo_cost_explorer.types.cost_category_values_list.serialize_aws_json_1_1(
-                value["values"]
-            )
-        )
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    if "supported_resource_types" in value:
-        import capo_cost_explorer.types.resource_types
-
-        out["SupportedResourceTypes"] = (
-            capo_cost_explorer.types.resource_types.serialize_aws_json_1_1(
-                value["supported_resource_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CostCategoryReference:
     out: CostCategoryReference = {}  # type: ignore[typeddict-item]
     if data.get("CostCategoryArn") is not None:

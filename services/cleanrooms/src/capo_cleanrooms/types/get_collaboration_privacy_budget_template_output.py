@@ -16,18 +16,6 @@ class GetCollaborationPrivacyBudgetTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCollaborationPrivacyBudgetTemplateOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.collaboration_privacy_budget_template
-
-    out["collaborationPrivacyBudgetTemplate"] = (
-        capo_cleanrooms.types.collaboration_privacy_budget_template.serialize_json(
-            value["collaboration_privacy_budget_template"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCollaborationPrivacyBudgetTemplateOutput:
     out: GetCollaborationPrivacyBudgetTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("collaborationPrivacyBudgetTemplate") is not None:

@@ -16,17 +16,6 @@ class GetAnalyzedResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAnalyzedResourceResponse) -> dict:
-    out: dict = {}
-    if "resource" in value:
-        import capo_accessanalyzer.types.analyzed_resource
-
-        out["resource"] = capo_accessanalyzer.types.analyzed_resource.serialize_json(
-            value["resource"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAnalyzedResourceResponse:
     out: GetAnalyzedResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:

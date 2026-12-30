@@ -22,29 +22,6 @@ class SignalCatalogSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalCatalogSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "creation_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_iotfleetwise.types.timestamp
-
-        out["lastModificationTime"] = (
-            capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SignalCatalogSummary:
     out: SignalCatalogSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

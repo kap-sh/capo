@@ -70,36 +70,3 @@ def serialize_aws_json_1_1(value: CreateGlobalInferenceGatewayRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateGlobalInferenceGatewayRequest:
-    out: CreateGlobalInferenceGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Routing") is not None:
-        import capo_sagemaker.types.global_inference_gateway_routing
-
-        out["routing"] = (
-            capo_sagemaker.types.global_inference_gateway_routing.deserialize_aws_json_1_1(
-                data["Routing"]
-            )
-        )
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    if data.get("Gateways") is not None:
-        import capo_sagemaker.types.global_inference_gateway_members
-
-        out["gateways"] = (
-            capo_sagemaker.types.global_inference_gateway_members.deserialize_aws_json_1_1(
-                data["Gateways"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

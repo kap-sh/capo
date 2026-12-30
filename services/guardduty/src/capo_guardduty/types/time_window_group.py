@@ -19,25 +19,6 @@ class TimeWindowGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeWindowGroup) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["startTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["endTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "finding_count" in value:
-        out["findingCount"] = value["finding_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> TimeWindowGroup:
     out: TimeWindowGroup = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

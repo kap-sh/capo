@@ -61,38 +61,3 @@ def serialize_json(value: AnalyticsWidgetSearchCriteria) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AnalyticsWidgetSearchCriteria:
-    out: AnalyticsWidgetSearchCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("OrConditions") is not None:
-        import capo_connect.types.analytics_widget_search_criteria_list
-
-        out["or_conditions"] = (
-            capo_connect.types.analytics_widget_search_criteria_list.deserialize_json(
-                data["OrConditions"]
-            )
-        )
-    if data.get("AndConditions") is not None:
-        import capo_connect.types.analytics_widget_search_criteria_list
-
-        out["and_conditions"] = (
-            capo_connect.types.analytics_widget_search_criteria_list.deserialize_json(
-                data["AndConditions"]
-            )
-        )
-    if data.get("StringCondition") is not None:
-        import capo_connect.types.string_condition
-
-        out["string_condition"] = capo_connect.types.string_condition.deserialize_json(
-            data["StringCondition"]
-        )
-    if data.get("DateTimeCondition") is not None:
-        import capo_connect.types.date_time_condition
-
-        out["date_time_condition"] = (
-            capo_connect.types.date_time_condition.deserialize_json(
-                data["DateTimeCondition"]
-            )
-        )
-    return out

@@ -44,38 +44,3 @@ def serialize_json(value: ListEventLogsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListEventLogsRequest:
-    out: ListEventLogsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spaceName") is not None:
-        out["space_name"] = data["spaceName"]
-    else:
-        out["space_name"] = ""
-    if data.get("startTime") is not None:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromisoformat(
-            data["startTime"].replace("Z", "+00:00")
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("endTime") is not None:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromisoformat(
-            data["endTime"].replace("Z", "+00:00")
-        )
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("eventName") is not None:
-        out["event_name"] = data["eventName"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

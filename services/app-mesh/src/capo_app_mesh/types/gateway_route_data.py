@@ -28,27 +28,6 @@ class GatewayRouteData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayRouteData) -> dict:
-    out: dict = {}
-    out["meshName"] = value["mesh_name"]
-    out["gatewayRouteName"] = value["gateway_route_name"]
-    out["virtualGatewayName"] = value["virtual_gateway_name"]
-    import capo_app_mesh.types.gateway_route_spec
-
-    out["spec"] = capo_app_mesh.types.gateway_route_spec.serialize_json(value["spec"])
-    import capo_app_mesh.types.resource_metadata
-
-    out["metadata"] = capo_app_mesh.types.resource_metadata.serialize_json(
-        value["metadata"]
-    )
-    import capo_app_mesh.types.gateway_route_status
-
-    out["status"] = capo_app_mesh.types.gateway_route_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GatewayRouteData:
     out: GatewayRouteData = {}  # type: ignore[typeddict-item]
     if data.get("meshName") is not None:

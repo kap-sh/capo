@@ -16,19 +16,6 @@ class UpdateResolverDnssecConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResolverDnssecConfigResponse) -> dict:
-    out: dict = {}
-    if "resolver_dnssec_config" in value:
-        import capo_route53resolver.types.resolver_dnssec_config
-
-        out["ResolverDNSSECConfig"] = (
-            capo_route53resolver.types.resolver_dnssec_config.serialize_aws_json_1_1(
-                value["resolver_dnssec_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateResolverDnssecConfigResponse:
     out: UpdateResolverDnssecConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverDNSSECConfig") is not None:

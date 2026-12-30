@@ -17,12 +17,3 @@ class DeleteInputRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteInputRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteInputRequest:
-    out: DeleteInputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inputName") is not None:
-        out["input_name"] = data["inputName"]
-    else:
-        out["input_name"] = ""
-    return out

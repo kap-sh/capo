@@ -9,15 +9,6 @@ Anomalies: TypeAlias = list["capo_codeguruprofiler.types.anomaly.Anomaly"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Anomalies) -> list:
-    import capo_codeguruprofiler.types.anomaly
-
-    out: list = []
-    for item in value:
-        out.append(capo_codeguruprofiler.types.anomaly.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Anomalies:
     import capo_codeguruprofiler.types.anomaly
 

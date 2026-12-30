@@ -23,21 +23,6 @@ class UpdateClusterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterOutput) -> dict:
-    out: dict = {}
-    out["identifier"] = value["identifier"]
-    out["arn"] = value["arn"]
-    import capo_dsql.types.cluster_status
-
-    out["status"] = capo_dsql.types.cluster_status.serialize_json(value["status"])
-    import capo_dsql.types.cluster_creation_time
-
-    out["creationTime"] = capo_dsql.types.cluster_creation_time.serialize_json(
-        value["creation_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateClusterOutput:
     out: UpdateClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

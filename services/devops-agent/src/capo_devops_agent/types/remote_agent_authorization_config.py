@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_devops_agent.errors import DeserializationError, SerializationError
+from capo_devops_agent.errors import SerializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -69,42 +69,6 @@ def serialize_json(value: RemoteAgentAuthorizationConfig) -> dict:
         }
     else:
         raise SerializationError("RemoteAgentAuthorizationConfig: no variant present")
-
-
-def deserialize_json(data: dict) -> RemoteAgentAuthorizationConfig:
-    if data.get("apiKey") is not None:
-        import capo_devops_agent.types.remote_agent_api_key_config
-
-        return {
-            "apiKey": capo_devops_agent.types.remote_agent_api_key_config.deserialize_json(
-                data["apiKey"]
-            )
-        }
-    elif data.get("oAuthClientCredentials") is not None:
-        import capo_devops_agent.types.remote_agent_o_auth_client_credentials_config
-
-        return {
-            "oAuthClientCredentials": capo_devops_agent.types.remote_agent_o_auth_client_credentials_config.deserialize_json(
-                data["oAuthClientCredentials"]
-            )
-        }
-    elif data.get("bearerToken") is not None:
-        import capo_devops_agent.types.remote_agent_bearer_token_config
-
-        return {
-            "bearerToken": capo_devops_agent.types.remote_agent_bearer_token_config.deserialize_json(
-                data["bearerToken"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "RemoteAgentAuthorizationConfig: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: RemoteAgentAuthorizationConfig) -> dict[str, Any]:

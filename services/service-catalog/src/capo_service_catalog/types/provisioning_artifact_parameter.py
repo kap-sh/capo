@@ -33,28 +33,6 @@ class ProvisioningArtifactParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningArtifactParameter) -> dict:
-    out: dict = {}
-    if "parameter_key" in value:
-        out["ParameterKey"] = value["parameter_key"]
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    if "parameter_type" in value:
-        out["ParameterType"] = value["parameter_type"]
-    out["IsNoEcho"] = value.get("is_no_echo", False)
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "parameter_constraints" in value:
-        import capo_service_catalog.types.parameter_constraints
-
-        out["ParameterConstraints"] = (
-            capo_service_catalog.types.parameter_constraints.serialize_aws_json_1_1(
-                value["parameter_constraints"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactParameter:
     out: ProvisioningArtifactParameter = {}  # type: ignore[typeddict-item]
     if data.get("ParameterKey") is not None:
@@ -81,28 +59,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactParameter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningArtifactParameter) -> dict:
-    out: dict = {}
-    if "parameter_key" in value:
-        out["ParameterKey"] = value["parameter_key"]
-    if "default_value" in value:
-        out["DefaultValue"] = value["default_value"]
-    if "parameter_type" in value:
-        out["ParameterType"] = value["parameter_type"]
-    out["IsNoEcho"] = value.get("is_no_echo", False)
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "parameter_constraints" in value:
-        import capo_service_catalog.types.parameter_constraints
-
-        out["ParameterConstraints"] = (
-            capo_service_catalog.types.parameter_constraints.serialize_cbor(
-                value["parameter_constraints"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProvisioningArtifactParameter:
     out: ProvisioningArtifactParameter = {}  # type: ignore[typeddict-item]
     if data.get("ParameterKey") is not None:

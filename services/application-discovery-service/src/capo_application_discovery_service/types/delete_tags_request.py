@@ -35,26 +35,3 @@ def serialize_aws_json_1_1(value: DeleteTagsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteTagsRequest:
-    out: DeleteTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configurationIds") is not None:
-        import capo_application_discovery_service.types.configuration_id_list
-
-        out["configuration_ids"] = (
-            capo_application_discovery_service.types.configuration_id_list.deserialize_aws_json_1_1(
-                data["configurationIds"]
-            )
-        )
-    else:
-        out["configuration_ids"] = []
-    if data.get("tags") is not None:
-        import capo_application_discovery_service.types.tag_set
-
-        out["tags"] = (
-            capo_application_discovery_service.types.tag_set.deserialize_aws_json_1_1(
-                data["tags"]
-            )
-        )
-    return out

@@ -23,25 +23,6 @@ class PublicIpv4PoolRange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PublicIpv4PoolRange, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "first_address" in value:
-        pairs.append((f"{key_prefix}FirstAddress", str(value["first_address"])))
-    if "last_address" in value:
-        pairs.append((f"{key_prefix}LastAddress", str(value["last_address"])))
-    if "address_count" in value:
-        pairs.append((f"{key_prefix}AddressCount", str(value["address_count"])))
-    if "available_address_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AvailableAddressCount",
-                str(value["available_address_count"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PublicIpv4PoolRange:
     out: PublicIpv4PoolRange = {}  # type: ignore[typeddict-item]
     child_first_address = el.find("firstAddress")

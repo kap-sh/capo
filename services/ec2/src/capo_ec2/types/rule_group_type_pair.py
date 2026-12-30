@@ -19,16 +19,6 @@ class RuleGroupTypePair(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RuleGroupTypePair, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rule_group_arn" in value:
-        pairs.append((f"{key_prefix}RuleGroupArn", str(value["rule_group_arn"])))
-    if "rule_group_type" in value:
-        pairs.append((f"{key_prefix}RuleGroupType", str(value["rule_group_type"])))
-
-
 def deserialize_ec2_query(el: Element) -> RuleGroupTypePair:
     out: RuleGroupTypePair = {}  # type: ignore[typeddict-item]
     child_rule_group_arn = el.find("ruleGroupArn")

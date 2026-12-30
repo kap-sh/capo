@@ -43,58 +43,6 @@ class VolumeFailoverInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VolumeFailoverInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "volume_id" in value:
-        pairs.append((f"{key_prefix}VolumeId", str(value["volume_id"])))
-    if "source_active_availability_zone" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SourceActiveAvailabilityZone",
-                str(value["source_active_availability_zone"]),
-            )
-        )
-    if "source_active_availability_zone_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SourceActiveAvailabilityZoneId",
-                str(value["source_active_availability_zone_id"]),
-            )
-        )
-    if "source_standby_availability_zones" in value:
-        import capo_ec2.types.failover_availability_zone_list
-
-        capo_ec2.types.failover_availability_zone_list.serialize_ec2_query(
-            value["source_standby_availability_zones"],
-            pairs,
-            f"{key_prefix}SourceStandbyAvailabilityZoneSet",
-        )
-    if "target_active_availability_zone" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TargetActiveAvailabilityZone",
-                str(value["target_active_availability_zone"]),
-            )
-        )
-    if "target_active_availability_zone_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TargetActiveAvailabilityZoneId",
-                str(value["target_active_availability_zone_id"]),
-            )
-        )
-    if "target_standby_availability_zones" in value:
-        import capo_ec2.types.failover_availability_zone_list
-
-        capo_ec2.types.failover_availability_zone_list.serialize_ec2_query(
-            value["target_standby_availability_zones"],
-            pairs,
-            f"{key_prefix}TargetStandbyAvailabilityZoneSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VolumeFailoverInfo:
     out: VolumeFailoverInfo = {}  # type: ignore[typeddict-item]
     child_volume_id = el.find("volumeId")

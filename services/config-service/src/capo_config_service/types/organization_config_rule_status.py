@@ -27,29 +27,6 @@ class OrganizationConfigRuleStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationConfigRuleStatus) -> dict:
-    out: dict = {}
-    out["OrganizationConfigRuleName"] = value["organization_config_rule_name"]
-    import capo_config_service.types.organization_rule_status
-
-    out["OrganizationRuleStatus"] = (
-        capo_config_service.types.organization_rule_status.serialize_aws_json_1_1(
-            value["organization_rule_status"]
-        )
-    )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "last_update_time" in value:
-        import capo_config_service.types.date
-
-        out["LastUpdateTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["last_update_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRuleStatus:
     out: OrganizationConfigRuleStatus = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationConfigRuleName") is not None:

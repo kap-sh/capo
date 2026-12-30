@@ -25,18 +25,3 @@ def serialize_xml(
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
-
-
-def deserialize_xml(el: Element) -> CreateCidrCollectionRequest:
-    out: CreateCidrCollectionRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_caller_reference = el.find("CallerReference")
-    if child_caller_reference is not None:
-        out["caller_reference"] = str(child_caller_reference.text or "")
-    else:
-        out["caller_reference"] = ""
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_data_automation.errors import DeserializationError, SerializationError
+from capo_bedrock_data_automation.errors import SerializationError
 from capo_bedrock_data_automation.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -55,32 +55,6 @@ def serialize_json(value: InlinePayload) -> dict:
         }
     else:
         raise SerializationError("InlinePayload: no variant present")
-
-
-def deserialize_json(data: dict) -> InlinePayload:
-    if data.get("upsertEntitiesInfo") is not None:
-        import capo_bedrock_data_automation.types.upsert_entities_info
-
-        return {
-            "upsertEntitiesInfo": capo_bedrock_data_automation.types.upsert_entities_info.deserialize_json(
-                data["upsertEntitiesInfo"]
-            )
-        }
-    elif data.get("deleteEntitiesInfo") is not None:
-        import capo_bedrock_data_automation.types.delete_entities_info
-
-        return {
-            "deleteEntitiesInfo": capo_bedrock_data_automation.types.delete_entities_info.deserialize_json(
-                data["deleteEntitiesInfo"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("InlinePayload: no recognized variant key")
 
 
 def redact_sensitive(value: InlinePayload) -> dict[str, Any]:

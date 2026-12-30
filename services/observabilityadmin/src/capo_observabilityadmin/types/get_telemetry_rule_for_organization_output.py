@@ -39,39 +39,6 @@ class GetTelemetryRuleForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTelemetryRuleForOrganizationOutput) -> dict:
-    out: dict = {}
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    if "rule_arn" in value:
-        out["RuleArn"] = value["rule_arn"]
-    if "created_time_stamp" in value:
-        out["CreatedTimeStamp"] = value["created_time_stamp"]
-    if "last_update_time_stamp" in value:
-        out["LastUpdateTimeStamp"] = value["last_update_time_stamp"]
-    if "telemetry_rule" in value:
-        import capo_observabilityadmin.types.telemetry_rule
-
-        out["TelemetryRule"] = (
-            capo_observabilityadmin.types.telemetry_rule.serialize_json(
-                value["telemetry_rule"]
-            )
-        )
-    if "home_region" in value:
-        out["HomeRegion"] = value["home_region"]
-    if "is_replicated" in value:
-        out["IsReplicated"] = value["is_replicated"]
-    if "region_statuses" in value:
-        import capo_observabilityadmin.types.region_statuses
-
-        out["RegionStatuses"] = (
-            capo_observabilityadmin.types.region_statuses.serialize_json(
-                value["region_statuses"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTelemetryRuleForOrganizationOutput:
     out: GetTelemetryRuleForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:

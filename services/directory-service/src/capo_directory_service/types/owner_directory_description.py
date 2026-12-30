@@ -43,63 +43,6 @@ class OwnerDirectoryDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OwnerDirectoryDescription) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "dns_ip_addrs" in value:
-        import capo_directory_service.types.dns_ip_addrs
-
-        out["DnsIpAddrs"] = (
-            capo_directory_service.types.dns_ip_addrs.serialize_aws_json_1_1(
-                value["dns_ip_addrs"]
-            )
-        )
-    if "dns_ipv6_addrs" in value:
-        import capo_directory_service.types.dns_ipv6_addrs
-
-        out["DnsIpv6Addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_aws_json_1_1(
-                value["dns_ipv6_addrs"]
-            )
-        )
-    if "vpc_settings" in value:
-        import capo_directory_service.types.directory_vpc_settings_description
-
-        out["VpcSettings"] = (
-            capo_directory_service.types.directory_vpc_settings_description.serialize_aws_json_1_1(
-                value["vpc_settings"]
-            )
-        )
-    if "radius_settings" in value:
-        import capo_directory_service.types.radius_settings
-
-        out["RadiusSettings"] = (
-            capo_directory_service.types.radius_settings.serialize_aws_json_1_1(
-                value["radius_settings"]
-            )
-        )
-    if "radius_status" in value:
-        import capo_directory_service.types.radius_status
-
-        out["RadiusStatus"] = (
-            capo_directory_service.types.radius_status.serialize_aws_json_1_1(
-                value["radius_status"]
-            )
-        )
-    if "network_type" in value:
-        import capo_directory_service.types.network_type
-
-        out["NetworkType"] = (
-            capo_directory_service.types.network_type.serialize_aws_json_1_1(
-                value["network_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
     out: OwnerDirectoryDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -158,57 +101,6 @@ def deserialize_aws_json_1_1(data: dict) -> OwnerDirectoryDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OwnerDirectoryDescription) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "dns_ip_addrs" in value:
-        import capo_directory_service.types.dns_ip_addrs
-
-        out["DnsIpAddrs"] = capo_directory_service.types.dns_ip_addrs.serialize_cbor(
-            value["dns_ip_addrs"]
-        )
-    if "dns_ipv6_addrs" in value:
-        import capo_directory_service.types.dns_ipv6_addrs
-
-        out["DnsIpv6Addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_cbor(
-                value["dns_ipv6_addrs"]
-            )
-        )
-    if "vpc_settings" in value:
-        import capo_directory_service.types.directory_vpc_settings_description
-
-        out["VpcSettings"] = (
-            capo_directory_service.types.directory_vpc_settings_description.serialize_cbor(
-                value["vpc_settings"]
-            )
-        )
-    if "radius_settings" in value:
-        import capo_directory_service.types.radius_settings
-
-        out["RadiusSettings"] = (
-            capo_directory_service.types.radius_settings.serialize_cbor(
-                value["radius_settings"]
-            )
-        )
-    if "radius_status" in value:
-        import capo_directory_service.types.radius_status
-
-        out["RadiusStatus"] = capo_directory_service.types.radius_status.serialize_cbor(
-            value["radius_status"]
-        )
-    if "network_type" in value:
-        import capo_directory_service.types.network_type
-
-        out["NetworkType"] = capo_directory_service.types.network_type.serialize_cbor(
-            value["network_type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OwnerDirectoryDescription:
     out: OwnerDirectoryDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

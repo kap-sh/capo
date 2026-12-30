@@ -23,20 +23,3 @@ def serialize_json(value: S3PresignedUrl) -> dict:
 
     out["headers"] = capo_socialmessaging.types.headers.serialize_json(value["headers"])
     return out
-
-
-def deserialize_json(data: dict) -> S3PresignedUrl:
-    out: S3PresignedUrl = {}  # type: ignore[typeddict-item]
-    if data.get("url") is not None:
-        out["url"] = data["url"]
-    else:
-        out["url"] = ""
-    if data.get("headers") is not None:
-        import capo_socialmessaging.types.headers
-
-        out["headers"] = capo_socialmessaging.types.headers.deserialize_json(
-            data["headers"]
-        )
-    else:
-        out["headers"] = {}
-    return out

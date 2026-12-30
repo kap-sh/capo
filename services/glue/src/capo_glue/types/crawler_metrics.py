@@ -37,48 +37,6 @@ class CrawlerMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrawlerMetrics) -> dict:
-    out: dict = {}
-    if "crawler_name" in value:
-        out["CrawlerName"] = value["crawler_name"]
-    out["TimeLeftSeconds"] = (
-        "NaN"
-        if value.get("time_left_seconds", 0) != value.get("time_left_seconds", 0)
-        else "Infinity"
-        if value.get("time_left_seconds", 0) == float("inf")
-        else "-Infinity"
-        if value.get("time_left_seconds", 0) == float("-inf")
-        else value.get("time_left_seconds", 0)
-    )
-    out["StillEstimating"] = value.get("still_estimating", False)
-    out["LastRuntimeSeconds"] = (
-        "NaN"
-        if value.get("last_runtime_seconds", 0) != value.get("last_runtime_seconds", 0)
-        else "Infinity"
-        if value.get("last_runtime_seconds", 0) == float("inf")
-        else "-Infinity"
-        if value.get("last_runtime_seconds", 0) == float("-inf")
-        else value.get("last_runtime_seconds", 0)
-    )
-    out["MedianRuntimeSeconds"] = (
-        "NaN"
-        if value.get("median_runtime_seconds", 0)
-        != value.get("median_runtime_seconds", 0)
-        else "Infinity"
-        if value.get("median_runtime_seconds", 0) == float("inf")
-        else "-Infinity"
-        if value.get("median_runtime_seconds", 0) == float("-inf")
-        else value.get("median_runtime_seconds", 0)
-    )
-    out["TablesCreated"] = value.get("tables_created", 0)
-    out["TablesUpdated"] = value.get("tables_updated", 0)
-    out["TablesDeleted"] = value.get("tables_deleted", 0)
-    out["AssetsCreated"] = value.get("assets_created", 0)
-    out["AssetsUpdated"] = value.get("assets_updated", 0)
-    out["AssetsDeleted"] = value.get("assets_deleted", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CrawlerMetrics:
     out: CrawlerMetrics = {}  # type: ignore[typeddict-item]
     if data.get("CrawlerName") is not None:

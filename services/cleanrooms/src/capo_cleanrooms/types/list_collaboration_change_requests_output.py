@@ -17,20 +17,6 @@ class ListCollaborationChangeRequestsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCollaborationChangeRequestsOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.collaboration_change_request_summary_list
-
-    out["collaborationChangeRequestSummaries"] = (
-        capo_cleanrooms.types.collaboration_change_request_summary_list.serialize_json(
-            value["collaboration_change_request_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCollaborationChangeRequestsOutput:
     out: ListCollaborationChangeRequestsOutput = {}  # type: ignore[typeddict-item]
     if data.get("collaborationChangeRequestSummaries") is not None:

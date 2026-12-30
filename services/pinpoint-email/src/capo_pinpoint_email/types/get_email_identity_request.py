@@ -17,12 +17,3 @@ class GetEmailIdentityRequest(TypedDict, closed=True):
 def serialize_json(value: GetEmailIdentityRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEmailIdentityRequest:
-    out: GetEmailIdentityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailIdentity") is not None:
-        out["email_identity"] = data["EmailIdentity"]
-    else:
-        out["email_identity"] = ""
-    return out

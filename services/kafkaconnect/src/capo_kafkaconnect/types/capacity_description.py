@@ -21,27 +21,6 @@ class CapacityDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityDescription) -> dict:
-    out: dict = {}
-    if "auto_scaling" in value:
-        import capo_kafkaconnect.types.auto_scaling_description
-
-        out["autoScaling"] = (
-            capo_kafkaconnect.types.auto_scaling_description.serialize_json(
-                value["auto_scaling"]
-            )
-        )
-    if "provisioned_capacity" in value:
-        import capo_kafkaconnect.types.provisioned_capacity_description
-
-        out["provisionedCapacity"] = (
-            capo_kafkaconnect.types.provisioned_capacity_description.serialize_json(
-                value["provisioned_capacity"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CapacityDescription:
     out: CapacityDescription = {}  # type: ignore[typeddict-item]
     if data.get("autoScaling") is not None:

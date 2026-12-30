@@ -20,16 +20,6 @@ class AssetErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetErrorDetails) -> dict:
-    out: dict = {}
-    out["assetId"] = value["asset_id"]
-    import capo_iotsitewise.types.asset_error_code
-
-    out["code"] = capo_iotsitewise.types.asset_error_code.serialize_json(value["code"])
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssetErrorDetails:
     out: AssetErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:

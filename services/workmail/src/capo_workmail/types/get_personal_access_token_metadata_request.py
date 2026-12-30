@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: GetPersonalAccessTokenMetadataRequest) -> dict
     out["OrganizationId"] = value["organization_id"]
     out["PersonalAccessTokenId"] = value["personal_access_token_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetPersonalAccessTokenMetadataRequest:
-    out: GetPersonalAccessTokenMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("PersonalAccessTokenId") is not None:
-        out["personal_access_token_id"] = data["PersonalAccessTokenId"]
-    else:
-        out["personal_access_token_id"] = ""
-    return out

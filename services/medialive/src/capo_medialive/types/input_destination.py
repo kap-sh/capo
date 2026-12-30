@@ -27,33 +27,6 @@ class InputDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDestination) -> dict:
-    out: dict = {}
-    if "ip" in value:
-        out["ip"] = value["ip"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "vpc" in value:
-        import capo_medialive.types.input_destination_vpc
-
-        out["vpc"] = capo_medialive.types.input_destination_vpc.serialize_json(
-            value["vpc"]
-        )
-    if "network" in value:
-        out["network"] = value["network"]
-    if "network_routes" in value:
-        import capo_medialive.types.__list_of_input_destination_route
-
-        out["networkRoutes"] = (
-            capo_medialive.types.__list_of_input_destination_route.serialize_json(
-                value["network_routes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InputDestination:
     out: InputDestination = {}  # type: ignore[typeddict-item]
     if data.get("ip") is not None:

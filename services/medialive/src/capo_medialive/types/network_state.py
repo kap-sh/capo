@@ -17,9 +17,5 @@ NetworkState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NetworkState:
     return cast(NetworkState, data)

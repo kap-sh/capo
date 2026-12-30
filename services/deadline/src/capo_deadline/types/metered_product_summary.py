@@ -22,15 +22,6 @@ class MeteredProductSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeteredProductSummary) -> dict:
-    out: dict = {}
-    out["productId"] = value["product_id"]
-    out["family"] = value["family"]
-    out["vendor"] = value["vendor"]
-    out["port"] = value["port"]
-    return out
-
-
 def deserialize_json(data: dict) -> MeteredProductSummary:
     out: MeteredProductSummary = {}  # type: ignore[typeddict-item]
     if data.get("productId") is not None:

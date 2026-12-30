@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.behavior_on_mx_failure
     import capo_ses.types.identity
@@ -39,25 +37,3 @@ def serialize_query(
         capo_ses.types.behavior_on_mx_failure.serialize_query(
             value["behavior_on_mx_failure"], pairs, f"{key_prefix}BehaviorOnMXFailure"
         )
-
-
-def deserialize_query(el: Element) -> SetIdentityMailFromDomainRequest:
-    out: SetIdentityMailFromDomainRequest = {}  # type: ignore[typeddict-item]
-    child_identity = el.find("Identity")
-    if child_identity is not None:
-        out["identity"] = str(child_identity.text or "")
-    else:
-        out["identity"] = ""
-    child_mail_from_domain = el.find("MailFromDomain")
-    if child_mail_from_domain is not None:
-        out["mail_from_domain"] = str(child_mail_from_domain.text or "")
-    child_behavior_on_mx_failure = el.find("BehaviorOnMXFailure")
-    if child_behavior_on_mx_failure is not None:
-        import capo_ses.types.behavior_on_mx_failure
-
-        out["behavior_on_mx_failure"] = (
-            capo_ses.types.behavior_on_mx_failure.deserialize_query(
-                child_behavior_on_mx_failure
-            )
-        )
-    return out

@@ -40,43 +40,6 @@ class CloudFormationFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudFormationFulfillmentOption) -> dict:
-    out: dict = {}
-    out["fulfillmentOptionId"] = value["fulfillment_option_id"]
-    out["fulfillmentOptionName"] = value["fulfillment_option_name"]
-    import capo_marketplace_discovery.types.fulfillment_option_type
-
-    out["fulfillmentOptionType"] = (
-        capo_marketplace_discovery.types.fulfillment_option_type.serialize_json(
-            value["fulfillment_option_type"]
-        )
-    )
-    out["fulfillmentOptionDisplayName"] = value["fulfillment_option_display_name"]
-    if "fulfillment_option_version" in value:
-        out["fulfillmentOptionVersion"] = value["fulfillment_option_version"]
-    if "release_notes" in value:
-        out["releaseNotes"] = value["release_notes"]
-    if "usage_instructions" in value:
-        out["usageInstructions"] = value["usage_instructions"]
-    if "available_from_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["availableFromTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["available_from_time"]
-            )
-        )
-    if "architecture_diagram_url" in value:
-        out["architectureDiagramUrl"] = value["architecture_diagram_url"]
-    if "deployment_template_url" in value:
-        out["deploymentTemplateUrl"] = value["deployment_template_url"]
-    if "short_description" in value:
-        out["shortDescription"] = value["short_description"]
-    if "long_description" in value:
-        out["longDescription"] = value["long_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> CloudFormationFulfillmentOption:
     out: CloudFormationFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:

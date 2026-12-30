@@ -22,22 +22,6 @@ class PciId(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PciId, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "device_id" in value:
-        pairs.append((f"{key_prefix}DeviceId", str(value["device_id"])))
-    if "vendor_id" in value:
-        pairs.append((f"{key_prefix}VendorId", str(value["vendor_id"])))
-    if "subsystem_id" in value:
-        pairs.append((f"{key_prefix}SubsystemId", str(value["subsystem_id"])))
-    if "subsystem_vendor_id" in value:
-        pairs.append(
-            (f"{key_prefix}SubsystemVendorId", str(value["subsystem_vendor_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PciId:
     out: PciId = {}  # type: ignore[typeddict-item]
     child_device_id = el.find("DeviceId")

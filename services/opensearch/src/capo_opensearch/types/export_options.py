@@ -39,22 +39,3 @@ def serialize_json(value: ExportOptions) -> dict:
     if "include_references_deep" in value:
         out["includeReferencesDeep"] = value["include_references_deep"]
     return out
-
-
-def deserialize_json(data: dict) -> ExportOptions:
-    out: ExportOptions = {}  # type: ignore[typeddict-item]
-    if data.get("types") is not None:
-        import capo_opensearch.types.string_list
-
-        out["types"] = capo_opensearch.types.string_list.deserialize_json(data["types"])
-    if data.get("objects") is not None:
-        import capo_opensearch.types.saved_object_identifier_list
-
-        out["objects"] = (
-            capo_opensearch.types.saved_object_identifier_list.deserialize_json(
-                data["objects"]
-            )
-        )
-    if data.get("includeReferencesDeep") is not None:
-        out["include_references_deep"] = data["includeReferencesDeep"]
-    return out

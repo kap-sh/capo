@@ -30,32 +30,6 @@ class ResponseOutputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseOutputItem) -> dict:
-    out: dict = {}
-    if "dash_playlist_settings" in value:
-        import capo_mediatailor.types.dash_playlist_settings
-
-        out["DashPlaylistSettings"] = (
-            capo_mediatailor.types.dash_playlist_settings.serialize_json(
-                value["dash_playlist_settings"]
-            )
-        )
-    if "hls_playlist_settings" in value:
-        import capo_mediatailor.types.hls_playlist_settings
-
-        out["HlsPlaylistSettings"] = (
-            capo_mediatailor.types.hls_playlist_settings.serialize_json(
-                value["hls_playlist_settings"]
-            )
-        )
-    out["ManifestName"] = value["manifest_name"]
-    out["PlaybackUrl"] = value["playback_url"]
-    if "dual_stack_playback_url" in value:
-        out["DualStackPlaybackUrl"] = value["dual_stack_playback_url"]
-    out["SourceGroup"] = value["source_group"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResponseOutputItem:
     out: ResponseOutputItem = {}  # type: ignore[typeddict-item]
     if data.get("DashPlaylistSettings") is not None:

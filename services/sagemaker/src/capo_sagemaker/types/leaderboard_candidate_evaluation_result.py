@@ -29,29 +29,6 @@ class LeaderboardCandidateEvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LeaderboardCandidateEvaluationResult) -> dict:
-    out: dict = {}
-    if "criterion_name" in value:
-        out["CriterionName"] = value["criterion_name"]
-    if "metrics" in value:
-        import capo_sagemaker.types.leaderboard_metric_map
-
-        out["Metrics"] = (
-            capo_sagemaker.types.leaderboard_metric_map.serialize_aws_json_1_1(
-                value["metrics"]
-            )
-        )
-    if "source_id" in value:
-        out["SourceId"] = value["source_id"]
-    if "recorded_at" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["RecordedAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["recorded_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateEvaluationResult:
     out: LeaderboardCandidateEvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("CriterionName") is not None:

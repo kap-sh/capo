@@ -17,14 +17,6 @@ class KinesisFirehoseInputDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisFirehoseInputDescription) -> dict:
-    out: dict = {}
-    out["ResourceARN"] = value["resource_arn"]
-    if "role_arn" in value:
-        out["RoleARN"] = value["role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> KinesisFirehoseInputDescription:
     out: KinesisFirehoseInputDescription = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

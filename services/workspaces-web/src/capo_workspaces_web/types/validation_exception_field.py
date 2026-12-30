@@ -17,13 +17,6 @@ class ValidationExceptionField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationExceptionField) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationExceptionField:
     out: ValidationExceptionField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

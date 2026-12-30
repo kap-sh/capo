@@ -21,24 +21,6 @@ class DescribeSecondaryNetworkAclEntriesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeSecondaryNetworkAclEntriesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "secondary_network_acl_entries" in value:
-        import capo_ec2.types.secondary_network_acl_entry_list
-
-        capo_ec2.types.secondary_network_acl_entry_list.serialize_ec2_query(
-            value["secondary_network_acl_entries"],
-            pairs,
-            f"{key_prefix}SecondaryNetworkAclEntrySet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeSecondaryNetworkAclEntriesResult:
     out: DescribeSecondaryNetworkAclEntriesResult = {}  # type: ignore[typeddict-item]
     child_secondary_network_acl_entries = el.find("secondaryNetworkAclEntrySet")

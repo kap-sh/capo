@@ -21,23 +21,6 @@ class AssociateAccessPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateAccessPolicyResponse) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "principal_arn" in value:
-        out["principalArn"] = value["principal_arn"]
-    if "associated_access_policy" in value:
-        import capo_eks.types.associated_access_policy
-
-        out["associatedAccessPolicy"] = (
-            capo_eks.types.associated_access_policy.serialize_json(
-                value["associated_access_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateAccessPolicyResponse:
     out: AssociateAccessPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

@@ -17,16 +17,6 @@ class ListClustersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClustersOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_dsql.types.cluster_list
-
-    out["clusters"] = capo_dsql.types.cluster_list.serialize_json(value["clusters"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListClustersOutput:
     out: ListClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

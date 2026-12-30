@@ -11,15 +11,6 @@ AttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeList) -> list:
-    import capo_connect.types.data_table_attribute
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.data_table_attribute.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AttributeList:
     import capo_connect.types.data_table_attribute
 

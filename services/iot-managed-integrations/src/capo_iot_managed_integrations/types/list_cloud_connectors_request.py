@@ -30,22 +30,3 @@ class ListCloudConnectorsRequest(TypedDict, closed=True):
 def serialize_json(value: ListCloudConnectorsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListCloudConnectorsRequest:
-    out: ListCloudConnectorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_iot_managed_integrations.types.cloud_connector_type
-
-        out["type"] = (
-            capo_iot_managed_integrations.types.cloud_connector_type.deserialize_json(
-                data["Type"]
-            )
-        )
-    if data.get("LambdaArn") is not None:
-        out["lambda_arn"] = data["LambdaArn"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

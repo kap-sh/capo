@@ -11,15 +11,6 @@ AcmeAccountList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmeAccountList) -> list:
-    import capo_acm.types.acme_account_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_acm.types.acme_account_summary.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AcmeAccountList:
     import capo_acm.types.acme_account_summary
 

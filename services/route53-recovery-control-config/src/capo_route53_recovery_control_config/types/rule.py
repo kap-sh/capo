@@ -21,27 +21,6 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rule) -> dict:
-    out: dict = {}
-    if "assertion" in value:
-        import capo_route53_recovery_control_config.types.assertion_rule
-
-        out["ASSERTION"] = (
-            capo_route53_recovery_control_config.types.assertion_rule.serialize_json(
-                value["assertion"]
-            )
-        )
-    if "gating" in value:
-        import capo_route53_recovery_control_config.types.gating_rule
-
-        out["GATING"] = (
-            capo_route53_recovery_control_config.types.gating_rule.serialize_json(
-                value["gating"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("ASSERTION") is not None:

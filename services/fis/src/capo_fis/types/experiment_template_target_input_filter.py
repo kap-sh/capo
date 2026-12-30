@@ -28,22 +28,3 @@ def serialize_json(value: ExperimentTemplateTargetInputFilter) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ExperimentTemplateTargetInputFilter:
-    out: ExperimentTemplateTargetInputFilter = {}  # type: ignore[typeddict-item]
-    if data.get("path") is not None:
-        out["path"] = data["path"]
-    else:
-        out["path"] = ""
-    if data.get("values") is not None:
-        import capo_fis.types.experiment_template_target_filter_values
-
-        out["values"] = (
-            capo_fis.types.experiment_template_target_filter_values.deserialize_json(
-                data["values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out

@@ -22,16 +22,3 @@ def serialize_cbor(value: ImportOntologyTaskConfiguration) -> dict:
         value["ontologies"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> ImportOntologyTaskConfiguration:
-    out: ImportOntologyTaskConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ontologies") is not None:
-        import capo_context.types.ontology_reference_list
-
-        out["ontologies"] = capo_context.types.ontology_reference_list.deserialize_cbor(
-            data["ontologies"]
-        )
-    else:
-        out["ontologies"] = []
-    return out

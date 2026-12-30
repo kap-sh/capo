@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.flex_cost_allocation_network_resource_scope_id_list
     import capo_ec2.types.flex_cost_allocation_network_resource_scope_type
@@ -41,26 +39,3 @@ def serialize_ec2_query(
         capo_ec2.types.flex_cost_allocation_network_resource_scope_id_list.serialize_ec2_query(
             value["resource_ids"], pairs, f"{key_prefix}ResourceIds"
         )
-
-
-def deserialize_ec2_query(el: Element) -> FlexCostAllocationNetworkResourceScope:
-    out: FlexCostAllocationNetworkResourceScope = {}  # type: ignore[typeddict-item]
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        import capo_ec2.types.flex_cost_allocation_network_resource_scope_type
-
-        out["resource_type"] = (
-            capo_ec2.types.flex_cost_allocation_network_resource_scope_type.deserialize_ec2_query(
-                child_resource_type
-            )
-        )
-    child_resource_ids = el.find("ResourceIds")
-    if child_resource_ids is not None:
-        import capo_ec2.types.flex_cost_allocation_network_resource_scope_id_list
-
-        out["resource_ids"] = (
-            capo_ec2.types.flex_cost_allocation_network_resource_scope_id_list.deserialize_ec2_query(
-                child_resource_ids
-            )
-        )
-    return out

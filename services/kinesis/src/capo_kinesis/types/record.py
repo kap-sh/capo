@@ -26,33 +26,6 @@ class Record(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Record) -> dict:
-    out: dict = {}
-    out["SequenceNumber"] = value["sequence_number"]
-    if "approximate_arrival_timestamp" in value:
-        import capo_kinesis.types.timestamp
-
-        out["ApproximateArrivalTimestamp"] = (
-            capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-                value["approximate_arrival_timestamp"]
-            )
-        )
-    import capo_kinesis.types.data
-
-    out["Data"] = capo_kinesis.types.data.serialize_aws_json_1_1(value["data"])
-    if "partition_key" in value:
-        out["PartitionKey"] = value["partition_key"]
-    if "encryption_type" in value:
-        import capo_kinesis.types.encryption_type
-
-        out["EncryptionType"] = (
-            capo_kinesis.types.encryption_type.serialize_aws_json_1_1(
-                value["encryption_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("SequenceNumber") is not None:

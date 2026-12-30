@@ -25,25 +25,6 @@ class TestInvokeAuthorizerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestInvokeAuthorizerResponse) -> dict:
-    out: dict = {}
-    if "is_authenticated" in value:
-        out["isAuthenticated"] = value["is_authenticated"]
-    if "principal_id" in value:
-        out["principalId"] = value["principal_id"]
-    if "policy_documents" in value:
-        import capo_iot.types.policy_documents
-
-        out["policyDocuments"] = capo_iot.types.policy_documents.serialize_json(
-            value["policy_documents"]
-        )
-    if "refresh_after_in_seconds" in value:
-        out["refreshAfterInSeconds"] = value["refresh_after_in_seconds"]
-    if "disconnect_after_in_seconds" in value:
-        out["disconnectAfterInSeconds"] = value["disconnect_after_in_seconds"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestInvokeAuthorizerResponse:
     out: TestInvokeAuthorizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("isAuthenticated") is not None:

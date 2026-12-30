@@ -22,21 +22,6 @@ class EvaluationAcknowledgementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationAcknowledgementSummary) -> dict:
-    out: dict = {}
-    if "acknowledged_time" in value:
-        import capo_connect.types.timestamp
-
-        out["AcknowledgedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["acknowledged_time"]
-        )
-    if "acknowledged_by" in value:
-        out["AcknowledgedBy"] = value["acknowledged_by"]
-    if "acknowledger_comment" in value:
-        out["AcknowledgerComment"] = value["acknowledger_comment"]
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationAcknowledgementSummary:
     out: EvaluationAcknowledgementSummary = {}  # type: ignore[typeddict-item]
     if data.get("AcknowledgedTime") is not None:

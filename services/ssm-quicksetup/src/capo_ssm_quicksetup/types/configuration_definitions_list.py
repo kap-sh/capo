@@ -11,17 +11,6 @@ ConfigurationDefinitionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationDefinitionsList) -> list:
-    import capo_ssm_quicksetup.types.configuration_definition
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ssm_quicksetup.types.configuration_definition.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ConfigurationDefinitionsList:
     import capo_ssm_quicksetup.types.configuration_definition
 

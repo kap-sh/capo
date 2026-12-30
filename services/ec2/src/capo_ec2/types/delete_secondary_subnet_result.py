@@ -19,20 +19,6 @@ class DeleteSecondarySubnetResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteSecondarySubnetResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "secondary_subnet" in value:
-        import capo_ec2.types.secondary_subnet
-
-        capo_ec2.types.secondary_subnet.serialize_ec2_query(
-            value["secondary_subnet"], pairs, f"{key_prefix}SecondarySubnet"
-        )
-    if "client_token" in value:
-        pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DeleteSecondarySubnetResult:
     out: DeleteSecondarySubnetResult = {}  # type: ignore[typeddict-item]
     child_secondary_subnet = el.find("secondarySubnet")

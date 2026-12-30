@@ -28,31 +28,6 @@ class CreateConnectorV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorV2Response) -> dict:
-    out: dict = {}
-    if "connector_arn" in value:
-        out["ConnectorArn"] = value["connector_arn"]
-    if "connector_id" in value:
-        out["ConnectorId"] = value["connector_id"]
-    if "auth_url" in value:
-        out["AuthUrl"] = value["auth_url"]
-    if "connector_status" in value:
-        import capo_securityhub.types.connector_status
-
-        out["ConnectorStatus"] = capo_securityhub.types.connector_status.serialize_json(
-            value["connector_status"]
-        )
-    if "enablement_status" in value:
-        import capo_securityhub.types.enablement_status
-
-        out["EnablementStatus"] = (
-            capo_securityhub.types.enablement_status.serialize_json(
-                value["enablement_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConnectorV2Response:
     out: CreateConnectorV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:

@@ -31,18 +31,3 @@ def serialize_aws_json_1_0(value: ListWorkflowRunsRequest) -> dict:
     if "workflow_version" in value:
         out["WorkflowVersion"] = value["workflow_version"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListWorkflowRunsRequest:
-    out: ListWorkflowRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("WorkflowArn") is not None:
-        out["workflow_arn"] = data["WorkflowArn"]
-    else:
-        out["workflow_arn"] = ""
-    if data.get("WorkflowVersion") is not None:
-        out["workflow_version"] = data["WorkflowVersion"]
-    return out

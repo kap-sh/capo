@@ -17,25 +17,6 @@ class BatchGetAgentEnforcedPolicyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAgentEnforcedPolicyResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agent_enforced_policy_list
-
-    out["Policies"] = (
-        capo_workspaces.types.agent_enforced_policy_list.serialize_aws_json_1_1(
-            value["policies"]
-        )
-    )
-    import capo_workspaces.types.agent_enforced_policy_error_list
-
-    out["Errors"] = (
-        capo_workspaces.types.agent_enforced_policy_error_list.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentEnforcedPolicyResult:
     out: BatchGetAgentEnforcedPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("Policies") is not None:
@@ -62,23 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentEnforcedPolicyResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetAgentEnforcedPolicyResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agent_enforced_policy_list
-
-    out["Policies"] = capo_workspaces.types.agent_enforced_policy_list.serialize_cbor(
-        value["policies"]
-    )
-    import capo_workspaces.types.agent_enforced_policy_error_list
-
-    out["Errors"] = (
-        capo_workspaces.types.agent_enforced_policy_error_list.serialize_cbor(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetAgentEnforcedPolicyResult:
     out: BatchGetAgentEnforcedPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("Policies") is not None:

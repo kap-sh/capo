@@ -9,15 +9,6 @@ DataSources: TypeAlias = list["capo_qbusiness.types.data_source.DataSource"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSources) -> list:
-    import capo_qbusiness.types.data_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_qbusiness.types.data_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataSources:
     import capo_qbusiness.types.data_source
 

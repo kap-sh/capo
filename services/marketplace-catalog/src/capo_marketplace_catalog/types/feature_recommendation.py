@@ -30,34 +30,6 @@ class FeatureRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureRecommendation) -> dict:
-    out: dict = {}
-    import capo_marketplace_catalog.types.recommended_feature_id
-
-    out["FeatureId"] = (
-        capo_marketplace_catalog.types.recommended_feature_id.serialize_json(
-            value["feature_id"]
-        )
-    )
-    out["Action"] = value["action"]
-    out["Rationale"] = value["rationale"]
-    import capo_marketplace_catalog.types.recommendation_severity
-
-    out["Severity"] = (
-        capo_marketplace_catalog.types.recommendation_severity.serialize_json(
-            value["severity"]
-        )
-    )
-    import capo_marketplace_catalog.types.recommended_feature_status
-
-    out["Status"] = (
-        capo_marketplace_catalog.types.recommended_feature_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FeatureRecommendation:
     out: FeatureRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("FeatureId") is not None:

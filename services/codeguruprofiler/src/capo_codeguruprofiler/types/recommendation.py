@@ -28,41 +28,6 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Recommendation) -> dict:
-    out: dict = {}
-    out["allMatchesCount"] = value["all_matches_count"]
-    out["allMatchesSum"] = (
-        "NaN"
-        if value["all_matches_sum"] != value["all_matches_sum"]
-        else "Infinity"
-        if value["all_matches_sum"] == float("inf")
-        else "-Infinity"
-        if value["all_matches_sum"] == float("-inf")
-        else value["all_matches_sum"]
-    )
-    import capo_codeguruprofiler.types.pattern
-
-    out["pattern"] = capo_codeguruprofiler.types.pattern.serialize_json(
-        value["pattern"]
-    )
-    import capo_codeguruprofiler.types.matches
-
-    out["topMatches"] = capo_codeguruprofiler.types.matches.serialize_json(
-        value["top_matches"]
-    )
-    import capo_codeguruprofiler.types.timestamp
-
-    out["startTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-        value["start_time"]
-    )
-    import capo_codeguruprofiler.types.timestamp
-
-    out["endTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-        value["end_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("allMatchesCount") is not None:

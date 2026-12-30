@@ -13,12 +13,3 @@ def serialize_json(value: DeploymentGitSourceRequest) -> dict:
     out: dict = {}
     out["GitRef"] = value["git_ref"]
     return out
-
-
-def deserialize_json(data: dict) -> DeploymentGitSourceRequest:
-    out: DeploymentGitSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GitRef") is not None:
-        out["git_ref"] = data["GitRef"]
-    else:
-        out["git_ref"] = ""
-    return out

@@ -52,49 +52,6 @@ class CollectionGroupDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CollectionGroupDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "standby_replicas" in value:
-        out["standbyReplicas"] = value["standby_replicas"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_opensearchserverless.types.tags
-
-        out["tags"] = capo_opensearchserverless.types.tags.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    if "created_date" in value:
-        out["createdDate"] = value["created_date"]
-    if "capacity_limits" in value:
-        import capo_opensearchserverless.types.collection_group_capacity_limits
-
-        out["capacityLimits"] = (
-            capo_opensearchserverless.types.collection_group_capacity_limits.serialize_aws_json_1_0(
-                value["capacity_limits"]
-            )
-        )
-    if "current_capacity" in value:
-        import capo_opensearchserverless.types.current_capacity
-
-        out["currentCapacity"] = (
-            capo_opensearchserverless.types.current_capacity.serialize_aws_json_1_0(
-                value["current_capacity"]
-            )
-        )
-    if "number_of_collections" in value:
-        out["numberOfCollections"] = value["number_of_collections"]
-    if "generation" in value:
-        out["generation"] = value["generation"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CollectionGroupDetail:
     out: CollectionGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

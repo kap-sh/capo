@@ -31,21 +31,6 @@ class ReplicationPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationPendingModifiedValues) -> dict:
-    out: dict = {}
-    if "replication_instance_class" in value:
-        out["ReplicationInstanceClass"] = value["replication_instance_class"]
-    if "allocated_storage" in value:
-        out["AllocatedStorage"] = value["allocated_storage"]
-    if "multi_az" in value:
-        out["MultiAZ"] = value["multi_az"]
-    if "engine_version" in value:
-        out["EngineVersion"] = value["engine_version"]
-    if "network_type" in value:
-        out["NetworkType"] = value["network_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationPendingModifiedValues:
     out: ReplicationPendingModifiedValues = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationInstanceClass") is not None:

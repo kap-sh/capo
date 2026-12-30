@@ -19,18 +19,6 @@ class MissingRenderingAttributeException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MissingRenderingAttributeException_,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "template_name" in value:
-        pairs.append((f"{key_prefix}TemplateName", str(value["template_name"])))
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> MissingRenderingAttributeException_:
     out: MissingRenderingAttributeException_ = {}  # type: ignore[typeddict-item]
     child_template_name = el.find("TemplateName")

@@ -37,32 +37,6 @@ def serialize_json(value: ZkaDecryptAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ZkaDecryptAttributes:
-    out: ZkaDecryptAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("Mode") is not None:
-        import capo_payment_cryptography_data.types.zka_encryption_mode
-
-        out["mode"] = (
-            capo_payment_cryptography_data.types.zka_encryption_mode.deserialize_json(
-                data["Mode"]
-            )
-        )
-    else:
-        import typing
-
-        out["mode"] = typing.cast(
-            "capo_payment_cryptography_data.types.zka_encryption_mode.ZkaEncryptionMode",
-            "",
-        )
-    if data.get("RandomValue") is not None:
-        out["random_value"] = data["RandomValue"]
-    else:
-        out["random_value"] = ""
-    if data.get("InitializationVector") is not None:
-        out["initialization_vector"] = data["InitializationVector"]
-    return out
-
-
 def redact_sensitive(value: ZkaDecryptAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_value" in value:

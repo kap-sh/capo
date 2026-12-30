@@ -16,19 +16,6 @@ class AddUserPoolClientSecretResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddUserPoolClientSecretResponse) -> dict:
-    out: dict = {}
-    if "client_secret_descriptor" in value:
-        import capo_cognito_identity_provider.types.client_secret_descriptor_type
-
-        out["ClientSecretDescriptor"] = (
-            capo_cognito_identity_provider.types.client_secret_descriptor_type.serialize_aws_json_1_1(
-                value["client_secret_descriptor"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddUserPoolClientSecretResponse:
     out: AddUserPoolClientSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientSecretDescriptor") is not None:

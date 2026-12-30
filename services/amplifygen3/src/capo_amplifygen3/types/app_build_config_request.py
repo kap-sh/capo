@@ -26,16 +26,3 @@ def serialize_json(value: AppBuildConfigRequest) -> dict:
     if "output_directory" in value:
         out["OutputDirectory"] = value["output_directory"]
     return out
-
-
-def deserialize_json(data: dict) -> AppBuildConfigRequest:
-    out: AppBuildConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstallCommand") is not None:
-        out["install_command"] = data["InstallCommand"]
-    if data.get("BuildCommand") is not None:
-        out["build_command"] = data["BuildCommand"]
-    if data.get("RootDirectory") is not None:
-        out["root_directory"] = data["RootDirectory"]
-    if data.get("OutputDirectory") is not None:
-        out["output_directory"] = data["OutputDirectory"]
-    return out

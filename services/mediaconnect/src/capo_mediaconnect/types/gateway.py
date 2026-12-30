@@ -33,45 +33,6 @@ class Gateway(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Gateway) -> dict:
-    out: dict = {}
-    if "egress_cidr_blocks" in value:
-        import capo_mediaconnect.types.__list_of_string
-
-        out["egressCidrBlocks"] = (
-            capo_mediaconnect.types.__list_of_string.serialize_json(
-                value["egress_cidr_blocks"]
-            )
-        )
-    if "gateway_arn" in value:
-        out["gatewayArn"] = value["gateway_arn"]
-    if "gateway_messages" in value:
-        import capo_mediaconnect.types.__list_of_message_detail
-
-        out["gatewayMessages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.serialize_json(
-                value["gateway_messages"]
-            )
-        )
-    if "gateway_state" in value:
-        import capo_mediaconnect.types.gateway_state
-
-        out["gatewayState"] = capo_mediaconnect.types.gateway_state.serialize_json(
-            value["gateway_state"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "networks" in value:
-        import capo_mediaconnect.types.__list_of_gateway_network
-
-        out["networks"] = (
-            capo_mediaconnect.types.__list_of_gateway_network.serialize_json(
-                value["networks"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Gateway:
     out: Gateway = {}  # type: ignore[typeddict-item]
     if data.get("egressCidrBlocks") is not None:

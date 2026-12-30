@@ -16,18 +16,6 @@ class ListLookupsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLookupsResponse) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.lookup_summary_list
-
-    out["items"] = capo_cloudwatchomni.types.lookup_summary_list.serialize_cbor(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListLookupsResponse:
     out: ListLookupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

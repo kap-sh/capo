@@ -15,9 +15,5 @@ OutboundCrossClusterSearchConnectionStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundCrossClusterSearchConnectionStatusCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> OutboundCrossClusterSearchConnectionStatusCode:
     return cast(OutboundCrossClusterSearchConnectionStatusCode, data)

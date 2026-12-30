@@ -16,19 +16,6 @@ class UpdateManagedLoginBrandingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateManagedLoginBrandingResponse) -> dict:
-    out: dict = {}
-    if "managed_login_branding" in value:
-        import capo_cognito_identity_provider.types.managed_login_branding_type
-
-        out["ManagedLoginBranding"] = (
-            capo_cognito_identity_provider.types.managed_login_branding_type.serialize_aws_json_1_1(
-                value["managed_login_branding"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateManagedLoginBrandingResponse:
     out: UpdateManagedLoginBrandingResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedLoginBranding") is not None:

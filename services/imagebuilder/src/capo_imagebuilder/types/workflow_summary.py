@@ -43,41 +43,6 @@ class WorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "change_description" in value:
-        out["changeDescription"] = value["change_description"]
-    if "type" in value:
-        import capo_imagebuilder.types.workflow_type
-
-        out["type"] = capo_imagebuilder.types.workflow_type.serialize_json(
-            value["type"]
-        )
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "state" in value:
-        import capo_imagebuilder.types.workflow_state
-
-        out["state"] = capo_imagebuilder.types.workflow_state.serialize_json(
-            value["state"]
-        )
-    if "date_created" in value:
-        out["dateCreated"] = value["date_created"]
-    if "tags" in value:
-        import capo_imagebuilder.types.tag_map
-
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowSummary:
     out: WorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -17,20 +17,6 @@ class ListFindingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFindingsResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.list_returned_arn_list
-
-    out["findingArns"] = (
-        capo_inspector.types.list_returned_arn_list.serialize_aws_json_1_1(
-            value["finding_arns"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFindingsResponse:
     out: ListFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingArns") is not None:

@@ -32,16 +32,3 @@ def serialize_json(value: PutWhatsAppBusinessPublicKeyInput) -> dict:
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> PutWhatsAppBusinessPublicKeyInput:
-    out: PutWhatsAppBusinessPublicKeyInput = {}  # type: ignore[typeddict-item]
-    if data.get("originationPhoneNumberId") is not None:
-        out["origination_phone_number_id"] = data["originationPhoneNumberId"]
-    else:
-        out["origination_phone_number_id"] = ""
-    if data.get("businessPublicKey") is not None:
-        out["business_public_key"] = data["businessPublicKey"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    return out

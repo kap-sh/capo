@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.cooldown
     import capo_auto_scaling.types.estimated_instance_warmup
@@ -148,70 +146,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}PredictiveScalingConfiguration",
         )
-
-
-def deserialize_query(el: Element) -> PutScalingPolicyType:
-    out: PutScalingPolicyType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_policy_name = el.find("PolicyName")
-    if child_policy_name is not None:
-        out["policy_name"] = str(child_policy_name.text or "")
-    child_policy_type = el.find("PolicyType")
-    if child_policy_type is not None:
-        out["policy_type"] = str(child_policy_type.text or "")
-    child_adjustment_type = el.find("AdjustmentType")
-    if child_adjustment_type is not None:
-        out["adjustment_type"] = str(child_adjustment_type.text or "")
-    child_min_adjustment_step = el.find("MinAdjustmentStep")
-    if child_min_adjustment_step is not None:
-        out["min_adjustment_step"] = int(child_min_adjustment_step.text or "")
-    child_min_adjustment_magnitude = el.find("MinAdjustmentMagnitude")
-    if child_min_adjustment_magnitude is not None:
-        out["min_adjustment_magnitude"] = int(child_min_adjustment_magnitude.text or "")
-    child_scaling_adjustment = el.find("ScalingAdjustment")
-    if child_scaling_adjustment is not None:
-        out["scaling_adjustment"] = int(child_scaling_adjustment.text or "")
-    child_cooldown = el.find("Cooldown")
-    if child_cooldown is not None:
-        out["cooldown"] = int(child_cooldown.text or "")
-    child_metric_aggregation_type = el.find("MetricAggregationType")
-    if child_metric_aggregation_type is not None:
-        out["metric_aggregation_type"] = str(child_metric_aggregation_type.text or "")
-    child_step_adjustments = el.find("StepAdjustments")
-    if child_step_adjustments is not None:
-        import capo_auto_scaling.types.step_adjustments
-
-        out["step_adjustments"] = (
-            capo_auto_scaling.types.step_adjustments.deserialize_query(
-                child_step_adjustments
-            )
-        )
-    child_estimated_instance_warmup = el.find("EstimatedInstanceWarmup")
-    if child_estimated_instance_warmup is not None:
-        out["estimated_instance_warmup"] = int(
-            child_estimated_instance_warmup.text or ""
-        )
-    child_target_tracking_configuration = el.find("TargetTrackingConfiguration")
-    if child_target_tracking_configuration is not None:
-        import capo_auto_scaling.types.target_tracking_configuration
-
-        out["target_tracking_configuration"] = (
-            capo_auto_scaling.types.target_tracking_configuration.deserialize_query(
-                child_target_tracking_configuration
-            )
-        )
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    child_predictive_scaling_configuration = el.find("PredictiveScalingConfiguration")
-    if child_predictive_scaling_configuration is not None:
-        import capo_auto_scaling.types.predictive_scaling_configuration
-
-        out["predictive_scaling_configuration"] = (
-            capo_auto_scaling.types.predictive_scaling_configuration.deserialize_query(
-                child_predictive_scaling_configuration
-            )
-        )
-    return out

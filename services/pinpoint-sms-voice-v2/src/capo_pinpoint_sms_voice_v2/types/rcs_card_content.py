@@ -50,28 +50,3 @@ def serialize_aws_json_1_0(value: RcsCardContent) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsCardContent:
-    out: RcsCardContent = {}  # type: ignore[typeddict-item]
-    if data.get("Title") is not None:
-        out["title"] = data["Title"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Media") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_card_media
-
-        out["media"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_card_media.deserialize_aws_json_1_0(
-                data["Media"]
-            )
-        )
-    if data.get("Suggestions") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_card_suggested_action_list
-
-        out["suggestions"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_card_suggested_action_list.deserialize_aws_json_1_0(
-                data["Suggestions"]
-            )
-        )
-    return out

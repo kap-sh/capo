@@ -41,38 +41,3 @@ def serialize_aws_json_1_0(value: AmendBenefitApplicationInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AmendBenefitApplicationInput:
-    out: AmendBenefitApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Revision") is not None:
-        out["revision"] = data["Revision"]
-    else:
-        out["revision"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("AmendmentReason") is not None:
-        out["amendment_reason"] = data["AmendmentReason"]
-    else:
-        out["amendment_reason"] = ""
-    if data.get("Amendments") is not None:
-        import capo_partnercentral_benefits.types.amendment_list
-
-        out["amendments"] = (
-            capo_partnercentral_benefits.types.amendment_list.deserialize_aws_json_1_0(
-                data["Amendments"]
-            )
-        )
-    else:
-        out["amendments"] = []
-    return out

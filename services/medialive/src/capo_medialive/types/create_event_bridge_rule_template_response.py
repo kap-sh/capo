@@ -52,53 +52,6 @@ class CreateEventBridgeRuleTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventBridgeRuleTemplateResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["createdAt"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["created_at"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "event_targets" in value:
-        import capo_medialive.types.__list_of_event_bridge_rule_template_target
-
-        out["eventTargets"] = (
-            capo_medialive.types.__list_of_event_bridge_rule_template_target.serialize_json(
-                value["event_targets"]
-            )
-        )
-    if "event_type" in value:
-        import capo_medialive.types.event_bridge_rule_template_event_type
-
-        out["eventType"] = (
-            capo_medialive.types.event_bridge_rule_template_event_type.serialize_json(
-                value["event_type"]
-            )
-        )
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "modified_at" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["modifiedAt"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["modified_at"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "tags" in value:
-        import capo_medialive.types.tag_map
-
-        out["tags"] = capo_medialive.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEventBridgeRuleTemplateResponse:
     out: CreateEventBridgeRuleTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

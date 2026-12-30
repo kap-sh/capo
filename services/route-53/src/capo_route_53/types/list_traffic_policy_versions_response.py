@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.page_truncated
@@ -26,24 +26,6 @@ class ListTrafficPolicyVersionsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListTrafficPolicyVersionsResponse, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.traffic_policies
-
-    capo_route_53.types.traffic_policies.serialize_xml(
-        value["traffic_policies"], el, "TrafficPolicies"
-    )
-    SubElement(el, "IsTruncated").text = (
-        "true" if value.get("is_truncated", False) else "false"
-    )
-    SubElement(el, "TrafficPolicyVersionMarker").text = str(
-        value["traffic_policy_version_marker"]
-    )
-    SubElement(el, "MaxItems").text = str(value["max_items"])
-
-
 def deserialize_xml(el: Element) -> ListTrafficPolicyVersionsResponse:
     out: ListTrafficPolicyVersionsResponse = {}  # type: ignore[typeddict-item]
     child_traffic_policies = el.find("TrafficPolicies")

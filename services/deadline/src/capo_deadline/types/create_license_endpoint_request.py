@@ -44,34 +44,3 @@ def serialize_json(value: CreateLicenseEndpointRequest) -> dict:
 
         out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateLicenseEndpointRequest:
-    out: CreateLicenseEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vpcId") is not None:
-        out["vpc_id"] = data["vpcId"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("subnetIds") is not None:
-        import capo_deadline.types.subnet_id_list
-
-        out["subnet_ids"] = capo_deadline.types.subnet_id_list.deserialize_json(
-            data["subnetIds"]
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("securityGroupIds") is not None:
-        import capo_deadline.types.security_group_id_list
-
-        out["security_group_ids"] = (
-            capo_deadline.types.security_group_id_list.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    else:
-        out["security_group_ids"] = []
-    if data.get("tags") is not None:
-        import capo_deadline.types.tags
-
-        out["tags"] = capo_deadline.types.tags.deserialize_json(data["tags"])
-    return out

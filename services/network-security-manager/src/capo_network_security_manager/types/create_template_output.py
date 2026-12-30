@@ -59,50 +59,6 @@ class CreateTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTemplateOutput) -> dict:
-    out: dict = {}
-    out["templateId"] = value["template_id"]
-    out["templateArn"] = value["template_arn"]
-    out["templateName"] = value["template_name"]
-    if "template_description" in value:
-        out["templateDescription"] = value["template_description"]
-    import capo_network_security_manager.types.entity_status
-
-    out["status"] = capo_network_security_manager.types.entity_status.serialize_json(
-        value["status"]
-    )
-    out["version"] = value["version"]
-    import capo_network_security_manager.types.associated_rule_list
-
-    out["associatedRuleList"] = (
-        capo_network_security_manager.types.associated_rule_list.serialize_json(
-            value["associated_rule_list"]
-        )
-    )
-    if "update_token" in value:
-        out["updateToken"] = value["update_token"]
-    if "is_snapshot" in value:
-        out["isSnapshot"] = value["is_snapshot"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    import capo_network_security_manager.types.template_firewall_type
-
-    out["firewallType"] = (
-        capo_network_security_manager.types.template_firewall_type.serialize_json(
-            value["firewall_type"]
-        )
-    )
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTemplateOutput:
     out: CreateTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:

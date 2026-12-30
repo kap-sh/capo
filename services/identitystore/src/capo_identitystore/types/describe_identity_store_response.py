@@ -22,21 +22,6 @@ class DescribeIdentityStoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeIdentityStoreResponse) -> dict:
-    out: dict = {}
-    out["IdentityStoreId"] = value["identity_store_id"]
-    out["IdentityStoreArn"] = value["identity_store_arn"]
-    if "network_configuration" in value:
-        import capo_identitystore.types.network_configuration_details
-
-        out["NetworkConfiguration"] = (
-            capo_identitystore.types.network_configuration_details.serialize_aws_json_1_1(
-                value["network_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeIdentityStoreResponse:
     out: DescribeIdentityStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:

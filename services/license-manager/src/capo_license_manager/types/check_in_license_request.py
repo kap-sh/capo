@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: CheckInLicenseRequest) -> dict:
     if "beneficiary" in value:
         out["Beneficiary"] = value["beneficiary"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CheckInLicenseRequest:
-    out: CheckInLicenseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseConsumptionToken") is not None:
-        out["license_consumption_token"] = data["LicenseConsumptionToken"]
-    else:
-        out["license_consumption_token"] = ""
-    if data.get("Beneficiary") is not None:
-        out["beneficiary"] = data["Beneficiary"]
-    return out

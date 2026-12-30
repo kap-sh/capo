@@ -18,21 +18,6 @@ class ListCasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCasesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "items" in value:
-        import capo_security_ir.types.list_cases_items
-
-        out["items"] = capo_security_ir.types.list_cases_items.serialize_json(
-            value["items"]
-        )
-    if "total" in value:
-        out["total"] = value["total"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCasesResponse:
     out: ListCasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

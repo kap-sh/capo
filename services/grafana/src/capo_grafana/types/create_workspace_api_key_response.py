@@ -20,14 +20,6 @@ class CreateWorkspaceApiKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceApiKeyResponse) -> dict:
-    out: dict = {}
-    out["keyName"] = value["key_name"]
-    out["key"] = value["key"]
-    out["workspaceId"] = value["workspace_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkspaceApiKeyResponse:
     out: CreateWorkspaceApiKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyName") is not None:

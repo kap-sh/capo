@@ -11,19 +11,6 @@ AutomationRulesActionTypeListV2: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesActionTypeListV2) -> list:
-    import capo_securityhub.types.automation_rules_action_type_object_v2
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_securityhub.types.automation_rules_action_type_object_v2.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AutomationRulesActionTypeListV2:
     import capo_securityhub.types.automation_rules_action_type_object_v2
 

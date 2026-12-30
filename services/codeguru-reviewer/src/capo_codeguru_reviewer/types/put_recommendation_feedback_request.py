@@ -30,24 +30,3 @@ def serialize_json(value: PutRecommendationFeedbackRequest) -> dict:
         value["reactions"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutRecommendationFeedbackRequest:
-    out: PutRecommendationFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CodeReviewArn") is not None:
-        out["code_review_arn"] = data["CodeReviewArn"]
-    else:
-        out["code_review_arn"] = ""
-    if data.get("RecommendationId") is not None:
-        out["recommendation_id"] = data["RecommendationId"]
-    else:
-        out["recommendation_id"] = ""
-    if data.get("Reactions") is not None:
-        import capo_codeguru_reviewer.types.reactions
-
-        out["reactions"] = capo_codeguru_reviewer.types.reactions.deserialize_json(
-            data["Reactions"]
-        )
-    else:
-        out["reactions"] = []
-    return out

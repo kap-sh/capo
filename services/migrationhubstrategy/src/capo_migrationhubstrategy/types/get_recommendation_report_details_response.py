@@ -21,21 +21,6 @@ class GetRecommendationReportDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecommendationReportDetailsResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "recommendation_report_details" in value:
-        import capo_migrationhubstrategy.types.recommendation_report_details
-
-        out["recommendationReportDetails"] = (
-            capo_migrationhubstrategy.types.recommendation_report_details.serialize_json(
-                value["recommendation_report_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecommendationReportDetailsResponse:
     out: GetRecommendationReportDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -16,14 +16,6 @@ class InstantiateMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstantiateMetadata) -> dict:
-    out: dict = {}
-    out["nsdInfoId"] = value["nsd_info_id"]
-    if "additional_params_for_ns" in value:
-        out["additionalParamsForNs"] = value["additional_params_for_ns"]
-    return out
-
-
 def deserialize_json(data: dict) -> InstantiateMetadata:
     out: InstantiateMetadata = {}  # type: ignore[typeddict-item]
     if data.get("nsdInfoId") is not None:

@@ -19,20 +19,6 @@ class MetaFlowHealthStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetaFlowHealthStatus) -> dict:
-    out: dict = {}
-    out["canSendMessage"] = value["can_send_message"]
-    if "entities" in value:
-        import capo_socialmessaging.types.meta_flow_health_entity_list
-
-        out["entities"] = (
-            capo_socialmessaging.types.meta_flow_health_entity_list.serialize_json(
-                value["entities"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetaFlowHealthStatus:
     out: MetaFlowHealthStatus = {}  # type: ignore[typeddict-item]
     if data.get("canSendMessage") is not None:

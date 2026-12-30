@@ -33,31 +33,6 @@ class NodeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "status" in value:
-        import capo_managedblockchain.types.node_status
-
-        out["Status"] = capo_managedblockchain.types.node_status.serialize_json(
-            value["status"]
-        )
-    if "creation_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["CreationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> NodeSummary:
     out: NodeSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

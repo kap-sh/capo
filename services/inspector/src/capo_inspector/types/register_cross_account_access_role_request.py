@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RegisterCrossAccountAccessRoleRequest) -> dict
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegisterCrossAccountAccessRoleRequest:
-    out: RegisterCrossAccountAccessRoleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    return out

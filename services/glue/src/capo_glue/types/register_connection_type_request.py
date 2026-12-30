@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.connection_properties_configuration
     import capo_glue.types.connector_authentication_configuration
@@ -69,69 +67,4 @@ def serialize_aws_json_1_1(value: RegisterConnectionTypeRequest) -> dict:
         import capo_glue.types.tags_map
 
         out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegisterConnectionTypeRequest:
-    out: RegisterConnectionTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectionType") is not None:
-        out["connection_type"] = data["ConnectionType"]
-    else:
-        out["connection_type"] = ""
-    if data.get("IntegrationType") is not None:
-        import capo_glue.types.integration_type
-
-        out["integration_type"] = (
-            capo_glue.types.integration_type.deserialize_aws_json_1_1(
-                data["IntegrationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["integration_type"] = typing.cast(
-            "capo_glue.types.integration_type.IntegrationType", ""
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ConnectionProperties") is not None:
-        import capo_glue.types.connection_properties_configuration
-
-        out["connection_properties"] = (
-            capo_glue.types.connection_properties_configuration.deserialize_aws_json_1_1(
-                data["ConnectionProperties"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RegisterConnectionTypeRequest.connection_properties required"
-        )
-    if data.get("ConnectorAuthenticationConfiguration") is not None:
-        import capo_glue.types.connector_authentication_configuration
-
-        out["connector_authentication_configuration"] = (
-            capo_glue.types.connector_authentication_configuration.deserialize_aws_json_1_1(
-                data["ConnectorAuthenticationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RegisterConnectionTypeRequest.connector_authentication_configuration required"
-        )
-    if data.get("RestConfiguration") is not None:
-        import capo_glue.types.rest_configuration
-
-        out["rest_configuration"] = (
-            capo_glue.types.rest_configuration.deserialize_aws_json_1_1(
-                data["RestConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "RegisterConnectionTypeRequest.rest_configuration required"
-        )
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
     return out

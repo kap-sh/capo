@@ -17,13 +17,6 @@ class DeleteWorkspaceApiKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkspaceApiKeyResponse) -> dict:
-    out: dict = {}
-    out["keyName"] = value["key_name"]
-    out["workspaceId"] = value["workspace_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteWorkspaceApiKeyResponse:
     out: DeleteWorkspaceApiKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyName") is not None:

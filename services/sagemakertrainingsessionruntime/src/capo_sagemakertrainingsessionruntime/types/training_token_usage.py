@@ -9,13 +9,6 @@ class TrainingTokenUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainingTokenUsage) -> dict:
-    out: dict = {}
-    if "training_tokens" in value:
-        out["trainingTokens"] = value["training_tokens"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrainingTokenUsage:
     out: TrainingTokenUsage = {}  # type: ignore[typeddict-item]
     if data.get("trainingTokens") is not None:

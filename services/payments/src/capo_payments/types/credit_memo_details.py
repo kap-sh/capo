@@ -19,17 +19,6 @@ class CreditMemoDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreditMemoDetails) -> dict:
-    out: dict = {}
-    out["invoiceId"] = value["invoice_id"]
-    import capo_payments.types.billing_period
-
-    out["billingPeriod"] = capo_payments.types.billing_period.serialize_aws_json_1_0(
-        value["billing_period"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreditMemoDetails:
     out: CreditMemoDetails = {}  # type: ignore[typeddict-item]
     if data.get("invoiceId") is not None:

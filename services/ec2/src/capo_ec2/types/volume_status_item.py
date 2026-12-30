@@ -53,68 +53,6 @@ class VolumeStatusItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VolumeStatusItem, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "actions" in value:
-        import capo_ec2.types.volume_status_actions_list
-
-        capo_ec2.types.volume_status_actions_list.serialize_ec2_query(
-            value["actions"], pairs, f"{key_prefix}ActionsSet"
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "outpost_arn" in value:
-        pairs.append((f"{key_prefix}OutpostArn", str(value["outpost_arn"])))
-    if "events" in value:
-        import capo_ec2.types.volume_status_events_list
-
-        capo_ec2.types.volume_status_events_list.serialize_ec2_query(
-            value["events"], pairs, f"{key_prefix}EventsSet"
-        )
-    if "volume_id" in value:
-        pairs.append((f"{key_prefix}VolumeId", str(value["volume_id"])))
-    if "volume_status" in value:
-        import capo_ec2.types.volume_status_info
-
-        capo_ec2.types.volume_status_info.serialize_ec2_query(
-            value["volume_status"], pairs, f"{key_prefix}VolumeStatus"
-        )
-    if "attachment_statuses" in value:
-        import capo_ec2.types.volume_status_attachment_status_list
-
-        capo_ec2.types.volume_status_attachment_status_list.serialize_ec2_query(
-            value["attachment_statuses"], pairs, f"{key_prefix}AttachmentStatuses"
-        )
-    if "initialization_status_details" in value:
-        import capo_ec2.types.initialization_status_details
-
-        capo_ec2.types.initialization_status_details.serialize_ec2_query(
-            value["initialization_status_details"],
-            pairs,
-            f"{key_prefix}InitializationStatusDetails",
-        )
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "operator" in value:
-        import capo_ec2.types.operator_response
-
-        capo_ec2.types.operator_response.serialize_ec2_query(
-            value["operator"], pairs, f"{key_prefix}Operator"
-        )
-    if "multi_availability_zone_status_details" in value:
-        import capo_ec2.types.multi_availability_zone_status_details
-
-        capo_ec2.types.multi_availability_zone_status_details.serialize_ec2_query(
-            value["multi_availability_zone_status_details"],
-            pairs,
-            f"{key_prefix}MultiAvailabilityZoneStatusDetails",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
     out: VolumeStatusItem = {}  # type: ignore[typeddict-item]
     child_actions = el.find("actionsSet")

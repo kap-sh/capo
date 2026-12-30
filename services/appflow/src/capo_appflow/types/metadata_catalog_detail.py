@@ -26,35 +26,6 @@ class MetadataCatalogDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataCatalogDetail) -> dict:
-    out: dict = {}
-    if "catalog_type" in value:
-        import capo_appflow.types.catalog_type
-
-        out["catalogType"] = capo_appflow.types.catalog_type.serialize_json(
-            value["catalog_type"]
-        )
-    if "table_name" in value:
-        out["tableName"] = value["table_name"]
-    if "table_registration_output" in value:
-        import capo_appflow.types.registration_output
-
-        out["tableRegistrationOutput"] = (
-            capo_appflow.types.registration_output.serialize_json(
-                value["table_registration_output"]
-            )
-        )
-    if "partition_registration_output" in value:
-        import capo_appflow.types.registration_output
-
-        out["partitionRegistrationOutput"] = (
-            capo_appflow.types.registration_output.serialize_json(
-                value["partition_registration_output"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetadataCatalogDetail:
     out: MetadataCatalogDetail = {}  # type: ignore[typeddict-item]
     if data.get("catalogType") is not None:

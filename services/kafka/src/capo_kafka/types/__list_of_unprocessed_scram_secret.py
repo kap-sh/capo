@@ -11,15 +11,6 @@ __listOfUnprocessedScramSecret: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfUnprocessedScramSecret) -> list:
-    import capo_kafka.types.unprocessed_scram_secret
-
-    out: list = []
-    for item in value:
-        out.append(capo_kafka.types.unprocessed_scram_secret.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfUnprocessedScramSecret:
     import capo_kafka.types.unprocessed_scram_secret
 

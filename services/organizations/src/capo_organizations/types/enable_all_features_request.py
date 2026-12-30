@@ -11,8 +11,3 @@ class EnableAllFeaturesRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: EnableAllFeaturesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EnableAllFeaturesRequest:
-    out: EnableAllFeaturesRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: RecommendationJobCompiledOutputConfig) -> dict
     if "s3_output_uri" in value:
         out["S3OutputUri"] = value["s3_output_uri"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobCompiledOutputConfig:
-    out: RecommendationJobCompiledOutputConfig = {}  # type: ignore[typeddict-item]
-    if data.get("S3OutputUri") is not None:
-        out["s3_output_uri"] = data["S3OutputUri"]
-    return out

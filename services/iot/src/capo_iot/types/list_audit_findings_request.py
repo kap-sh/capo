@@ -65,34 +65,3 @@ def serialize_json(value: ListAuditFindingsRequest) -> dict:
     if "list_suppressed_findings" in value:
         out["listSuppressedFindings"] = value["list_suppressed_findings"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAuditFindingsRequest:
-    out: ListAuditFindingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    if data.get("checkName") is not None:
-        out["check_name"] = data["checkName"]
-    if data.get("resourceIdentifier") is not None:
-        import capo_iot.types.resource_identifier
-
-        out["resource_identifier"] = (
-            capo_iot.types.resource_identifier.deserialize_json(
-                data["resourceIdentifier"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("startTime") is not None:
-        import capo_iot.types.timestamp
-
-        out["start_time"] = capo_iot.types.timestamp.deserialize_json(data["startTime"])
-    if data.get("endTime") is not None:
-        import capo_iot.types.timestamp
-
-        out["end_time"] = capo_iot.types.timestamp.deserialize_json(data["endTime"])
-    if data.get("listSuppressedFindings") is not None:
-        out["list_suppressed_findings"] = data["listSuppressedFindings"]
-    return out

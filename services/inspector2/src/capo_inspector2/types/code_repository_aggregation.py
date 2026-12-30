@@ -57,34 +57,3 @@ def serialize_json(value: CodeRepositoryAggregation) -> dict:
             value["resource_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CodeRepositoryAggregation:
-    out: CodeRepositoryAggregation = {}  # type: ignore[typeddict-item]
-    if data.get("projectNames") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["project_names"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
-                data["projectNames"]
-            )
-        )
-    if data.get("providerTypes") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["provider_types"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
-                data["providerTypes"]
-            )
-        )
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    if data.get("resourceIds") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["resource_ids"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["resourceIds"]
-        )
-    return out

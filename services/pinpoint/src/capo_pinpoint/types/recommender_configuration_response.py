@@ -42,39 +42,6 @@ class RecommenderConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderConfigurationResponse) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["Attributes"] = capo_pinpoint.types.map_of__string.serialize_json(
-            value["attributes"]
-        )
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "recommendation_provider_id_type" in value:
-        out["RecommendationProviderIdType"] = value["recommendation_provider_id_type"]
-    if "recommendation_provider_role_arn" in value:
-        out["RecommendationProviderRoleArn"] = value["recommendation_provider_role_arn"]
-    if "recommendation_provider_uri" in value:
-        out["RecommendationProviderUri"] = value["recommendation_provider_uri"]
-    if "recommendation_transformer_uri" in value:
-        out["RecommendationTransformerUri"] = value["recommendation_transformer_uri"]
-    if "recommendations_display_name" in value:
-        out["RecommendationsDisplayName"] = value["recommendations_display_name"]
-    if "recommendations_per_message" in value:
-        out["RecommendationsPerMessage"] = value["recommendations_per_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommenderConfigurationResponse:
     out: RecommenderConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:

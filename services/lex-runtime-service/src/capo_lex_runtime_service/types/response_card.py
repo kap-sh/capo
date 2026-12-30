@@ -22,27 +22,6 @@ class ResponseCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseCard) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["version"] = value["version"]
-    if "content_type" in value:
-        import capo_lex_runtime_service.types.content_type
-
-        out["contentType"] = capo_lex_runtime_service.types.content_type.serialize_json(
-            value["content_type"]
-        )
-    if "generic_attachments" in value:
-        import capo_lex_runtime_service.types.generic_attachment_list
-
-        out["genericAttachments"] = (
-            capo_lex_runtime_service.types.generic_attachment_list.serialize_json(
-                value["generic_attachments"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResponseCard:
     out: ResponseCard = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

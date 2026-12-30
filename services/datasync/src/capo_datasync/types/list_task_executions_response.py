@@ -19,21 +19,6 @@ class ListTaskExecutionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTaskExecutionsResponse) -> dict:
-    out: dict = {}
-    if "task_executions" in value:
-        import capo_datasync.types.task_execution_list
-
-        out["TaskExecutions"] = (
-            capo_datasync.types.task_execution_list.serialize_aws_json_1_1(
-                value["task_executions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTaskExecutionsResponse:
     out: ListTaskExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutions") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListTaskExecutionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTaskExecutionsResponse) -> dict:
-    out: dict = {}
-    if "task_executions" in value:
-        import capo_datasync.types.task_execution_list
-
-        out["TaskExecutions"] = capo_datasync.types.task_execution_list.serialize_cbor(
-            value["task_executions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTaskExecutionsResponse:
     out: ListTaskExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutions") is not None:

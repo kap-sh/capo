@@ -19,21 +19,6 @@ class ListEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEndpointsResponse) -> dict:
-    out: dict = {}
-    if "endpoint_properties_list" in value:
-        import capo_comprehend.types.endpoint_properties_list
-
-        out["EndpointPropertiesList"] = (
-            capo_comprehend.types.endpoint_properties_list.serialize_aws_json_1_1(
-                value["endpoint_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEndpointsResponse:
     out: ListEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointPropertiesList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListEndpointsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEndpointsResponse) -> dict:
-    out: dict = {}
-    if "endpoint_properties_list" in value:
-        import capo_comprehend.types.endpoint_properties_list
-
-        out["EndpointPropertiesList"] = (
-            capo_comprehend.types.endpoint_properties_list.serialize_cbor(
-                value["endpoint_properties_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListEndpointsResponse:
     out: ListEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointPropertiesList") is not None:

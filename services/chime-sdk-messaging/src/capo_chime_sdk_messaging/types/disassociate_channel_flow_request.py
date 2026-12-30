@@ -21,16 +21,3 @@ class DisassociateChannelFlowRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateChannelFlowRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateChannelFlowRequest:
-    out: DisassociateChannelFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelArn") is not None:
-        out["channel_arn"] = data["ChannelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("ChannelFlowArn") is not None:
-        out["channel_flow_arn"] = data["ChannelFlowArn"]
-    else:
-        out["channel_flow_arn"] = ""
-    return out

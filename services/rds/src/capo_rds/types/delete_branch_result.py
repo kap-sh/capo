@@ -15,18 +15,6 @@ class DeleteBranchResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteBranchResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "branch" in value:
-        import capo_rds.types.branch
-
-        capo_rds.types.branch.serialize_query(
-            value["branch"], pairs, f"{key_prefix}Branch"
-        )
-
-
 def deserialize_query(el: Element) -> DeleteBranchResult:
     out: DeleteBranchResult = {}  # type: ignore[typeddict-item]
     child_branch = el.find("Branch")

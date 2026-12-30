@@ -19,20 +19,6 @@ class ListJobParameterDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobParameterDefinitionsResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.job_parameter_definitions
-
-    out["jobParameterDefinitions"] = (
-        capo_deadline.types.job_parameter_definitions.serialize_json(
-            value["job_parameter_definitions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListJobParameterDefinitionsResponse:
     out: ListJobParameterDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobParameterDefinitions") is not None:

@@ -35,43 +35,6 @@ class CspmConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CspmConnectorSummary) -> dict:
-    out: dict = {}
-    if "connector_arn" in value:
-        out["ConnectorArn"] = value["connector_arn"]
-    if "connector_id" in value:
-        out["ConnectorId"] = value["connector_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "provider_summary" in value:
-        import capo_securityhub.types.cspm_provider_summary
-
-        out["ProviderSummary"] = (
-            capo_securityhub.types.cspm_provider_summary.serialize_json(
-                value["provider_summary"]
-            )
-        )
-    if "created_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["CreatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "enablement_status" in value:
-        import capo_securityhub.types.cspm_enablement_status
-
-        out["EnablementStatus"] = (
-            capo_securityhub.types.cspm_enablement_status.serialize_json(
-                value["enablement_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CspmConnectorSummary:
     out: CspmConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:

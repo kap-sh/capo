@@ -49,62 +49,6 @@ class IpamExternalResourceVerificationToken(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamExternalResourceVerificationToken,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_external_resource_verification_token_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamExternalResourceVerificationTokenId",
-                str(value["ipam_external_resource_verification_token_id"]),
-            )
-        )
-    if "ipam_external_resource_verification_token_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamExternalResourceVerificationTokenArn",
-                str(value["ipam_external_resource_verification_token_arn"]),
-            )
-        )
-    if "ipam_id" in value:
-        pairs.append((f"{key_prefix}IpamId", str(value["ipam_id"])))
-    if "ipam_arn" in value:
-        pairs.append((f"{key_prefix}IpamArn", str(value["ipam_arn"])))
-    if "ipam_region" in value:
-        pairs.append((f"{key_prefix}IpamRegion", str(value["ipam_region"])))
-    if "token_value" in value:
-        pairs.append((f"{key_prefix}TokenValue", str(value["token_value"])))
-    if "token_name" in value:
-        pairs.append((f"{key_prefix}TokenName", str(value["token_name"])))
-    if "not_after" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["not_after"], pairs, f"{key_prefix}NotAfter"
-        )
-    if "status" in value:
-        import capo_ec2.types.token_state
-
-        capo_ec2.types.token_state.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "state" in value:
-        import capo_ec2.types.ipam_external_resource_verification_token_state
-
-        capo_ec2.types.ipam_external_resource_verification_token_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamExternalResourceVerificationToken:
     out: IpamExternalResourceVerificationToken = {}  # type: ignore[typeddict-item]
     child_ipam_external_resource_verification_token_id = el.find(

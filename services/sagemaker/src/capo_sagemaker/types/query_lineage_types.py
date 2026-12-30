@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: QueryLineageTypes) -> list:
     for item in value:
         out.append(capo_sagemaker.types.lineage_type.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> QueryLineageTypes:
-    import capo_sagemaker.types.lineage_type
-
-    out: QueryLineageTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sagemaker.types.lineage_type.deserialize_aws_json_1_1(item))
-    return out

@@ -45,39 +45,6 @@ class InboundConnector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundConnector) -> dict:
-    out: dict = {}
-    out["InboundConnectorId"] = value["inbound_connector_id"]
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    import capo_quicksight.types.inbound_connector_status
-
-    out["Status"] = capo_quicksight.types.inbound_connector_status.serialize_json(
-        value["status"]
-    )
-    out["TenantUrl"] = value["tenant_url"]
-    import capo_quicksight.types._prelude.timestamp
-
-    out["CreatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_quicksight.types._prelude.timestamp
-
-    out["LastUpdatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-        value["last_updated_time"]
-    )
-    import capo_quicksight.types.inbound_connector_config
-
-    out["InboundConnectorConfiguration"] = (
-        capo_quicksight.types.inbound_connector_config.serialize_json(
-            value["inbound_connector_configuration"]
-        )
-    )
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> InboundConnector:
     out: InboundConnector = {}  # type: ignore[typeddict-item]
     if data.get("InboundConnectorId") is not None:

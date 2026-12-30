@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auditmanager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_auditmanager.types.assessment_description
     import capo_auditmanager.types.assessment_name
@@ -58,49 +56,6 @@ def serialize_json(value: CreateAssessmentRequest) -> dict:
         import capo_auditmanager.types.tag_map
 
         out["tags"] = capo_auditmanager.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAssessmentRequest:
-    out: CreateAssessmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("assessmentReportsDestination") is not None:
-        import capo_auditmanager.types.assessment_reports_destination
-
-        out["assessment_reports_destination"] = (
-            capo_auditmanager.types.assessment_reports_destination.deserialize_json(
-                data["assessmentReportsDestination"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAssessmentRequest.assessment_reports_destination required"
-        )
-    if data.get("scope") is not None:
-        import capo_auditmanager.types.scope
-
-        out["scope"] = capo_auditmanager.types.scope.deserialize_json(data["scope"])
-    else:
-        raise DeserializationError("CreateAssessmentRequest.scope required")
-    if data.get("roles") is not None:
-        import capo_auditmanager.types.roles
-
-        out["roles"] = capo_auditmanager.types.roles.deserialize_json(data["roles"])
-    else:
-        out["roles"] = []
-    if data.get("frameworkId") is not None:
-        out["framework_id"] = data["frameworkId"]
-    else:
-        out["framework_id"] = ""
-    if data.get("tags") is not None:
-        import capo_auditmanager.types.tag_map
-
-        out["tags"] = capo_auditmanager.types.tag_map.deserialize_json(data["tags"])
     return out
 
 

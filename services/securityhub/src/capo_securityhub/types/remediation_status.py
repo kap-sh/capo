@@ -10,9 +10,5 @@ RemediationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RemediationStatus:
     return cast(RemediationStatus, data)

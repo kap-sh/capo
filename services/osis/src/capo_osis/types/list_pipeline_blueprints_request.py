@@ -11,8 +11,3 @@ class ListPipelineBlueprintsRequest(TypedDict, closed=True):
 def serialize_json(value: ListPipelineBlueprintsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListPipelineBlueprintsRequest:
-    out: ListPipelineBlueprintsRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -33,39 +33,6 @@ class PublisherReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublisherReport) -> dict:
-    out: dict = {}
-    out["reportId"] = value["report_id"]
-    import capo_ecr_public.types.publisher_report_type
-
-    out["reportType"] = (
-        capo_ecr_public.types.publisher_report_type.serialize_aws_json_1_1(
-            value["report_type"]
-        )
-    )
-    import capo_ecr_public.types.publisher_report_granularity
-
-    out["granularity"] = (
-        capo_ecr_public.types.publisher_report_granularity.serialize_aws_json_1_1(
-            value["granularity"]
-        )
-    )
-    import capo_ecr_public.types.publisher_report_period
-
-    out["period"] = (
-        capo_ecr_public.types.publisher_report_period.serialize_aws_json_1_1(
-            value["period"]
-        )
-    )
-    out["sizeInBytes"] = value["size_in_bytes"]
-    import capo_ecr_public.types.creation_timestamp
-
-    out["createdAt"] = capo_ecr_public.types.creation_timestamp.serialize_aws_json_1_1(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PublisherReport:
     out: PublisherReport = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

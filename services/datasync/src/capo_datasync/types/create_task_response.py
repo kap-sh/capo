@@ -14,13 +14,6 @@ class CreateTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTaskResponse) -> dict:
-    out: dict = {}
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateTaskResponse:
     out: CreateTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskArn") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateTaskResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateTaskResponse) -> dict:
-    out: dict = {}
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateTaskResponse:
     out: CreateTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskArn") is not None:

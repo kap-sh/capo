@@ -78,55 +78,6 @@ def serialize_aws_json_1_1(value: AssociateFileSystemInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssociateFileSystemInput:
-    out: AssociateFileSystemInput = {}  # type: ignore[typeddict-item]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    else:
-        out["user_name"] = ""
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    else:
-        out["password"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("LocationARN") is not None:
-        out["location_arn"] = data["LocationARN"]
-    else:
-        out["location_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_storage_gateway.types.tags
-
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("AuditDestinationARN") is not None:
-        out["audit_destination_arn"] = data["AuditDestinationARN"]
-    if data.get("CacheAttributes") is not None:
-        import capo_storage_gateway.types.cache_attributes
-
-        out["cache_attributes"] = (
-            capo_storage_gateway.types.cache_attributes.deserialize_aws_json_1_1(
-                data["CacheAttributes"]
-            )
-        )
-    if data.get("EndpointNetworkConfiguration") is not None:
-        import capo_storage_gateway.types.endpoint_network_configuration
-
-        out["endpoint_network_configuration"] = (
-            capo_storage_gateway.types.endpoint_network_configuration.deserialize_aws_json_1_1(
-                data["EndpointNetworkConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AssociateFileSystemInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

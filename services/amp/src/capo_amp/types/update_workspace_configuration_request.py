@@ -49,30 +49,3 @@ def serialize_json(value: UpdateWorkspaceConfigurationRequest) -> dict:
     if "rule_query_offset_in_seconds" in value:
         out["ruleQueryOffsetInSeconds"] = value["rule_query_offset_in_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWorkspaceConfigurationRequest:
-    out: UpdateWorkspaceConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("limitsPerLabelSet") is not None:
-        import capo_amp.types.limits_per_label_set_list
-
-        out["limits_per_label_set"] = (
-            capo_amp.types.limits_per_label_set_list.deserialize_json(
-                data["limitsPerLabelSet"]
-            )
-        )
-    if data.get("retentionPeriodInDays") is not None:
-        out["retention_period_in_days"] = data["retentionPeriodInDays"]
-    if data.get("outOfOrderTimeWindowInSeconds") is not None:
-        out["out_of_order_time_window_in_seconds"] = data[
-            "outOfOrderTimeWindowInSeconds"
-        ]
-    if data.get("ruleQueryOffsetInSeconds") is not None:
-        out["rule_query_offset_in_seconds"] = data["ruleQueryOffsetInSeconds"]
-    return out

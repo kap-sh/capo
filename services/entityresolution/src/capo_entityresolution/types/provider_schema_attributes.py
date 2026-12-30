@@ -11,17 +11,6 @@ ProviderSchemaAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderSchemaAttributes) -> list:
-    import capo_entityresolution.types.provider_schema_attribute
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_entityresolution.types.provider_schema_attribute.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProviderSchemaAttributes:
     import capo_entityresolution.types.provider_schema_attribute
 

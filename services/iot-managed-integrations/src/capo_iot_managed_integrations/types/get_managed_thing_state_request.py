@@ -19,12 +19,3 @@ class GetManagedThingStateRequest(TypedDict, closed=True):
 def serialize_json(value: GetManagedThingStateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetManagedThingStateRequest:
-    out: GetManagedThingStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ManagedThingId") is not None:
-        out["managed_thing_id"] = data["ManagedThingId"]
-    else:
-        out["managed_thing_id"] = ""
-    return out

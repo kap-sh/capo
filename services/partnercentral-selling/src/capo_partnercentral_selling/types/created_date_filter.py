@@ -39,24 +39,3 @@ def serialize_aws_json_1_0(value: CreatedDateFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreatedDateFilter:
-    out: CreatedDateFilter = {}  # type: ignore[typeddict-item]
-    if data.get("AfterCreatedDate") is not None:
-        import capo_partnercentral_selling.types.date_time
-
-        out["after_created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
-                data["AfterCreatedDate"]
-            )
-        )
-    if data.get("BeforeCreatedDate") is not None:
-        import capo_partnercentral_selling.types.date_time
-
-        out["before_created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
-                data["BeforeCreatedDate"]
-            )
-        )
-    return out

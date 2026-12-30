@@ -22,15 +22,6 @@ class StartDevEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDevEnvironmentResponse) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["id"] = value["id"]
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartDevEnvironmentResponse:
     out: StartDevEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

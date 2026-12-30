@@ -63,36 +63,3 @@ def serialize_aws_json_1_1(value: DeleteFileSystemRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemRequest:
-    out: DeleteFileSystemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("WindowsConfiguration") is not None:
-        import capo_fsx.types.delete_file_system_windows_configuration
-
-        out["windows_configuration"] = (
-            capo_fsx.types.delete_file_system_windows_configuration.deserialize_aws_json_1_1(
-                data["WindowsConfiguration"]
-            )
-        )
-    if data.get("LustreConfiguration") is not None:
-        import capo_fsx.types.delete_file_system_lustre_configuration
-
-        out["lustre_configuration"] = (
-            capo_fsx.types.delete_file_system_lustre_configuration.deserialize_aws_json_1_1(
-                data["LustreConfiguration"]
-            )
-        )
-    if data.get("OpenZFSConfiguration") is not None:
-        import capo_fsx.types.delete_file_system_open_zfs_configuration
-
-        out["open_zfs_configuration"] = (
-            capo_fsx.types.delete_file_system_open_zfs_configuration.deserialize_aws_json_1_1(
-                data["OpenZFSConfiguration"]
-            )
-        )
-    return out

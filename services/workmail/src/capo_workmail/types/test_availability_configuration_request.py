@@ -49,33 +49,6 @@ def serialize_aws_json_1_1(value: TestAvailabilityConfigurationRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TestAvailabilityConfigurationRequest:
-    out: TestAvailabilityConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    if data.get("EwsProvider") is not None:
-        import capo_workmail.types.ews_availability_provider
-
-        out["ews_provider"] = (
-            capo_workmail.types.ews_availability_provider.deserialize_aws_json_1_1(
-                data["EwsProvider"]
-            )
-        )
-    if data.get("LambdaProvider") is not None:
-        import capo_workmail.types.lambda_availability_provider
-
-        out["lambda_provider"] = (
-            capo_workmail.types.lambda_availability_provider.deserialize_aws_json_1_1(
-                data["LambdaProvider"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: TestAvailabilityConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ews_provider" in value:

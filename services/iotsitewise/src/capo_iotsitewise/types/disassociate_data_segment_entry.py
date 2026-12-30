@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.id
     import capo_iotsitewise.types.time_in_nanos
@@ -38,37 +36,4 @@ def serialize_json(value: DisassociateDataSegmentEntry) -> dict:
     out["endTimestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
         value["end_timestamp"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> DisassociateDataSegmentEntry:
-    out: DisassociateDataSegmentEntry = {}  # type: ignore[typeddict-item]
-    if data.get("sourceDatasetId") is not None:
-        out["source_dataset_id"] = data["sourceDatasetId"]
-    else:
-        out["source_dataset_id"] = ""
-    if data.get("timeSeriesId") is not None:
-        out["time_series_id"] = data["timeSeriesId"]
-    else:
-        out["time_series_id"] = ""
-    if data.get("startTimestamp") is not None:
-        import capo_iotsitewise.types.time_in_nanos
-
-        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
-            data["startTimestamp"]
-        )
-    else:
-        raise DeserializationError(
-            "DisassociateDataSegmentEntry.start_timestamp required"
-        )
-    if data.get("endTimestamp") is not None:
-        import capo_iotsitewise.types.time_in_nanos
-
-        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
-            data["endTimestamp"]
-        )
-    else:
-        raise DeserializationError(
-            "DisassociateDataSegmentEntry.end_timestamp required"
-        )
     return out

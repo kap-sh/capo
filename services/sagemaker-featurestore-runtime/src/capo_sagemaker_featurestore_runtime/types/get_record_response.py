@@ -19,19 +19,6 @@ class GetRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecordResponse) -> dict:
-    out: dict = {}
-    if "record" in value:
-        import capo_sagemaker_featurestore_runtime.types.record
-
-        out["Record"] = capo_sagemaker_featurestore_runtime.types.record.serialize_json(
-            value["record"]
-        )
-    if "expires_at" in value:
-        out["ExpiresAt"] = value["expires_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRecordResponse:
     out: GetRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("Record") is not None:

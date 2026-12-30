@@ -20,19 +20,6 @@ class MetricDataError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDataError) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "code" in value:
-        import capo_sesv2.types.query_error_code
-
-        out["Code"] = capo_sesv2.types.query_error_code.serialize_json(value["code"])
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> MetricDataError:
     out: MetricDataError = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

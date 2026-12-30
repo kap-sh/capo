@@ -9,17 +9,6 @@ WorkloadInsightsTopContributorsTimestampsList: TypeAlias = list["datetime.dateti
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadInsightsTopContributorsTimestampsList) -> list:
-    import capo_networkflowmonitor.types._prelude.timestamp
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_networkflowmonitor.types._prelude.timestamp.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> WorkloadInsightsTopContributorsTimestampsList:
     import capo_networkflowmonitor.types._prelude.timestamp
 

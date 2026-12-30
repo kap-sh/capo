@@ -9,9 +9,5 @@ PackageGroupAssociationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupAssociationType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PackageGroupAssociationType:
     return cast(PackageGroupAssociationType, data)

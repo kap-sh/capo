@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eventbridgev2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eventbridgev2.types.event_data
     import capo_eventbridgev2.types.event_metadata_map
@@ -42,33 +40,6 @@ def serialize_cbor(value: PutRawEventsRequestEntry) -> dict:
             value["system_metadata"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutRawEventsRequestEntry:
-    out: PutRawEventsRequestEntry = {}  # type: ignore[typeddict-item]
-    if data.get("Data") is not None:
-        import capo_eventbridgev2.types.event_data
-
-        out["data"] = capo_eventbridgev2.types.event_data.deserialize_cbor(data["Data"])
-    else:
-        out["data"] = b""
-    if data.get("Metadata") is not None:
-        import capo_eventbridgev2.types.event_metadata_map
-
-        out["metadata"] = capo_eventbridgev2.types.event_metadata_map.deserialize_cbor(
-            data["Metadata"]
-        )
-    if data.get("SystemMetadata") is not None:
-        import capo_eventbridgev2.types.put_raw_events_system_metadata
-
-        out["system_metadata"] = (
-            capo_eventbridgev2.types.put_raw_events_system_metadata.deserialize_cbor(
-                data["SystemMetadata"]
-            )
-        )
-    else:
-        raise DeserializationError("PutRawEventsRequestEntry.system_metadata required")
     return out
 
 

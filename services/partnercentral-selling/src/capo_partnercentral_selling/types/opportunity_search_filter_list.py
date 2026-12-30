@@ -24,21 +24,6 @@ def serialize_aws_json_1_0(value: OpportunitySearchFilterList) -> list:
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> OpportunitySearchFilterList:
-    import capo_partnercentral_selling.types.opportunity_search_filter
-
-    out: OpportunitySearchFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_selling.types.opportunity_search_filter.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: OpportunitySearchFilterList) -> list[Any]:
     import capo_partnercentral_selling.types.opportunity_search_filter
 

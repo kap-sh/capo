@@ -17,21 +17,6 @@ class ListImageVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImageVersionsResponse) -> dict:
-    out: dict = {}
-    if "image_versions" in value:
-        import capo_sagemaker.types.image_versions
-
-        out["ImageVersions"] = (
-            capo_sagemaker.types.image_versions.serialize_aws_json_1_1(
-                value["image_versions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListImageVersionsResponse:
     out: ListImageVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImageVersions") is not None:

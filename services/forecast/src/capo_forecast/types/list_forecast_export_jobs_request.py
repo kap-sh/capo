@@ -33,18 +33,3 @@ def serialize_aws_json_1_1(value: ListForecastExportJobsRequest) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListForecastExportJobsRequest:
-    out: ListForecastExportJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_forecast.types.filters
-
-        out["filters"] = capo_forecast.types.filters.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    return out

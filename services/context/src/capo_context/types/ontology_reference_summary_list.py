@@ -11,15 +11,6 @@ OntologyReferenceSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyReferenceSummaryList) -> list:
-    import capo_context.types.ontology_reference_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.ontology_reference_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> OntologyReferenceSummaryList:
     import capo_context.types.ontology_reference_summary
 

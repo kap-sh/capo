@@ -17,19 +17,6 @@ class TableExcerpt(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableExcerpt) -> dict:
-    out: dict = {}
-    if "rows" in value:
-        import capo_kendra.types.table_row_list
-
-        out["Rows"] = capo_kendra.types.table_row_list.serialize_aws_json_1_1(
-            value["rows"]
-        )
-    if "total_number_of_rows" in value:
-        out["TotalNumberOfRows"] = value["total_number_of_rows"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableExcerpt:
     out: TableExcerpt = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:

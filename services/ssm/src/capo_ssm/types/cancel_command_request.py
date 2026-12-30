@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: CancelCommandRequest) -> dict:
             value["instance_ids"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelCommandRequest:
-    out: CancelCommandRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CommandId") is not None:
-        out["command_id"] = data["CommandId"]
-    else:
-        out["command_id"] = ""
-    if data.get("InstanceIds") is not None:
-        import capo_ssm.types.instance_id_list
-
-        out["instance_ids"] = capo_ssm.types.instance_id_list.deserialize_aws_json_1_1(
-            data["InstanceIds"]
-        )
-    return out

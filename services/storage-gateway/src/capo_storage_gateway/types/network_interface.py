@@ -18,17 +18,6 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkInterface) -> dict:
-    out: dict = {}
-    if "ipv4_address" in value:
-        out["Ipv4Address"] = value["ipv4_address"]
-    if "mac_address" in value:
-        out["MacAddress"] = value["mac_address"]
-    if "ipv6_address" in value:
-        out["Ipv6Address"] = value["ipv6_address"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("Ipv4Address") is not None:

@@ -16,19 +16,6 @@ class CustomerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerSummary) -> dict:
-    out: dict = {}
-    if "account" in value:
-        import capo_partnercentral_selling.types.account_summary
-
-        out["Account"] = (
-            capo_partnercentral_selling.types.account_summary.serialize_aws_json_1_0(
-                value["account"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CustomerSummary:
     out: CustomerSummary = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:

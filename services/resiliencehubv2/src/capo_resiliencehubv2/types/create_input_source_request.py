@@ -34,27 +34,6 @@ def serialize_json(value: CreateInputSourceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateInputSourceRequest:
-    out: CreateInputSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("resourceConfiguration") is not None:
-        import capo_resiliencehubv2.types.resource_configuration
-
-        out["resource_configuration"] = (
-            capo_resiliencehubv2.types.resource_configuration.deserialize_json(
-                data["resourceConfiguration"]
-            )
-        )
-    else:
-        out["resource_configuration"] = {"$unknown": {"name": ""}}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateInputSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_configuration" in value:

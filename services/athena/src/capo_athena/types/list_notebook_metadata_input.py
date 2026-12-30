@@ -36,22 +36,3 @@ def serialize_json(value: ListNotebookMetadataInput) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListNotebookMetadataInput:
-    out: ListNotebookMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_athena.types.filter_definition
-
-        out["filters"] = capo_athena.types.filter_definition.deserialize_json(
-            data["Filters"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    return out

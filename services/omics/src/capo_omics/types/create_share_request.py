@@ -25,18 +25,3 @@ def serialize_json(value: CreateShareRequest) -> dict:
     if "share_name" in value:
         out["shareName"] = value["share_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateShareRequest:
-    out: CreateShareRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("principalSubscriber") is not None:
-        out["principal_subscriber"] = data["principalSubscriber"]
-    else:
-        out["principal_subscriber"] = ""
-    if data.get("shareName") is not None:
-        out["share_name"] = data["shareName"]
-    return out

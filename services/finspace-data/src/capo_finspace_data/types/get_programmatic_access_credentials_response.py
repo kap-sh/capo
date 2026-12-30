@@ -19,19 +19,6 @@ class GetProgrammaticAccessCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProgrammaticAccessCredentialsResponse) -> dict:
-    out: dict = {}
-    if "credentials" in value:
-        import capo_finspace_data.types.credentials
-
-        out["credentials"] = capo_finspace_data.types.credentials.serialize_json(
-            value["credentials"]
-        )
-    if "duration_in_minutes" in value:
-        out["durationInMinutes"] = value["duration_in_minutes"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetProgrammaticAccessCredentialsResponse:
     out: GetProgrammaticAccessCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentials") is not None:

@@ -35,37 +35,6 @@ class BrowserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserSummary) -> dict:
-    out: dict = {}
-    out["browserId"] = value["browser_id"]
-    out["browserArn"] = value["browser_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore_control.types.browser_status
-
-    out["status"] = capo_bedrock_agentcore_control.types.browser_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    if "last_updated_at" in value:
-        import capo_bedrock_agentcore_control.types.date_timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BrowserSummary:
     out: BrowserSummary = {}  # type: ignore[typeddict-item]
     if data.get("browserId") is not None:

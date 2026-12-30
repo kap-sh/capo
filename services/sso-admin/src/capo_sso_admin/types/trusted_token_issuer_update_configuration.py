@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_sso_admin.errors import DeserializationError, SerializationError
+from capo_sso_admin.errors import SerializationError
 from capo_sso_admin.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -41,24 +41,4 @@ def serialize_aws_json_1_1(value: TrustedTokenIssuerUpdateConfiguration) -> dict
     else:
         raise SerializationError(
             "TrustedTokenIssuerUpdateConfiguration: no variant present"
-        )
-
-
-def deserialize_aws_json_1_1(data: dict) -> TrustedTokenIssuerUpdateConfiguration:
-    if data.get("OidcJwtConfiguration") is not None:
-        import capo_sso_admin.types.oidc_jwt_update_configuration
-
-        return {
-            "OidcJwtConfiguration": capo_sso_admin.types.oidc_jwt_update_configuration.deserialize_aws_json_1_1(
-                data["OidcJwtConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "TrustedTokenIssuerUpdateConfiguration: no recognized variant key"
         )

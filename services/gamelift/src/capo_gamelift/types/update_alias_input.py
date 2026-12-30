@@ -48,25 +48,6 @@ def serialize_aws_json_1_1(value: UpdateAliasInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateAliasInput:
-    out: UpdateAliasInput = {}  # type: ignore[typeddict-item]
-    if data.get("AliasId") is not None:
-        out["alias_id"] = data["AliasId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoutingStrategy") is not None:
-        import capo_gamelift.types.routing_strategy
-
-        out["routing_strategy"] = (
-            capo_gamelift.types.routing_strategy.deserialize_aws_json_1_1(
-                data["RoutingStrategy"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateAliasInput) -> dict:
     out: dict = {}
@@ -81,22 +62,5 @@ def serialize_cbor(value: UpdateAliasInput) -> dict:
 
         out["RoutingStrategy"] = capo_gamelift.types.routing_strategy.serialize_cbor(
             value["routing_strategy"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateAliasInput:
-    out: UpdateAliasInput = {}  # type: ignore[typeddict-item]
-    if data.get("AliasId") is not None:
-        out["alias_id"] = data["AliasId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoutingStrategy") is not None:
-        import capo_gamelift.types.routing_strategy
-
-        out["routing_strategy"] = capo_gamelift.types.routing_strategy.deserialize_cbor(
-            data["RoutingStrategy"]
         )
     return out

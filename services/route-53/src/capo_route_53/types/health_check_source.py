@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 from capo_route_53.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -39,29 +39,6 @@ class HealthCheckSource(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HealthCheckSource, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "HealthCheckSourceId").text = str(value["health_check_source_id"])
-    import capo_route_53.types.health_check_source_status
-
-    capo_route_53.types.health_check_source_status.serialize_xml(
-        value["health_check_source_status"], el, "HealthCheckSourceStatus"
-    )
-    import capo_route_53.types.health_check_source_config
-
-    capo_route_53.types.health_check_source_config.serialize_xml(
-        value["health_check_source_config"], el, "HealthCheckSourceConfig"
-    )
-    if "status_reason_code" in value:
-        import capo_route_53.types.health_check_source_status_reason_code
-
-        capo_route_53.types.health_check_source_status_reason_code.serialize_xml(
-            value["status_reason_code"], el, "StatusReasonCode"
-        )
-    if "status_reason" in value:
-        SubElement(el, "StatusReason").text = str(value["status_reason"])
-
-
 def deserialize_xml(el: Element) -> HealthCheckSource:
     out: HealthCheckSource = {}  # type: ignore[typeddict-item]
     child_health_check_source_id = el.find("HealthCheckSourceId")

@@ -11,15 +11,6 @@ ComponentTypeSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentTypeSummaries) -> list:
-    import capo_iottwinmaker.types.component_type_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_iottwinmaker.types.component_type_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ComponentTypeSummaries:
     import capo_iottwinmaker.types.component_type_summary
 

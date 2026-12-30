@@ -28,14 +28,3 @@ def serialize_aws_json_1_1(value: DescribeDeviceRequest) -> dict:
     if "device_fleet_name" in value:
         out["DeviceFleetName"] = value["device_fleet_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceRequest:
-    out: DescribeDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("DeviceName") is not None:
-        out["device_name"] = data["DeviceName"]
-    if data.get("DeviceFleetName") is not None:
-        out["device_fleet_name"] = data["DeviceFleetName"]
-    return out

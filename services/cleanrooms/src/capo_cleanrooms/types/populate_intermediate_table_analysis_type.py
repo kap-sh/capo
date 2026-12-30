@@ -9,9 +9,5 @@ PopulateIntermediateTableAnalysisType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PopulateIntermediateTableAnalysisType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PopulateIntermediateTableAnalysisType:
     return cast(PopulateIntermediateTableAnalysisType, data)

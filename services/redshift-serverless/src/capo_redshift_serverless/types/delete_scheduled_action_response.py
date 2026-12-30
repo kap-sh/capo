@@ -16,19 +16,6 @@ class DeleteScheduledActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteScheduledActionResponse) -> dict:
-    out: dict = {}
-    if "scheduled_action" in value:
-        import capo_redshift_serverless.types.scheduled_action_response
-
-        out["scheduledAction"] = (
-            capo_redshift_serverless.types.scheduled_action_response.serialize_aws_json_1_1(
-                value["scheduled_action"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteScheduledActionResponse:
     out: DeleteScheduledActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduledAction") is not None:

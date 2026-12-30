@@ -14,15 +14,6 @@ class StartCutoverResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCutoverResponse) -> dict:
-    out: dict = {}
-    if "job" in value:
-        import capo_mgn.types.job
-
-        out["job"] = capo_mgn.types.job.serialize_json(value["job"])
-    return out
-
-
 def deserialize_json(data: dict) -> StartCutoverResponse:
     out: StartCutoverResponse = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:

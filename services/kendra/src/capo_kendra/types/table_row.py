@@ -14,17 +14,6 @@ class TableRow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableRow) -> dict:
-    out: dict = {}
-    if "cells" in value:
-        import capo_kendra.types.table_cell_list
-
-        out["Cells"] = capo_kendra.types.table_cell_list.serialize_aws_json_1_1(
-            value["cells"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TableRow:
     out: TableRow = {}  # type: ignore[typeddict-item]
     if data.get("Cells") is not None:

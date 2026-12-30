@@ -13,7 +13,3 @@ DetectMitigationActionsToExecuteList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: DetectMitigationActionsToExecuteList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> DetectMitigationActionsToExecuteList:
-    return [item for item in data if item is not None]

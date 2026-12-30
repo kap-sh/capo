@@ -14,13 +14,6 @@ class EndpointStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointStepMetadata) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EndpointStepMetadata:
     out: EndpointStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

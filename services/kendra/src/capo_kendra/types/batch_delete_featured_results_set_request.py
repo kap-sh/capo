@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: BatchDeleteFeaturedResultsSetRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteFeaturedResultsSetRequest:
-    out: BatchDeleteFeaturedResultsSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("FeaturedResultsSetIds") is not None:
-        import capo_kendra.types.featured_results_set_id_list
-
-        out["featured_results_set_ids"] = (
-            capo_kendra.types.featured_results_set_id_list.deserialize_aws_json_1_1(
-                data["FeaturedResultsSetIds"]
-            )
-        )
-    else:
-        out["featured_results_set_ids"] = []
-    return out

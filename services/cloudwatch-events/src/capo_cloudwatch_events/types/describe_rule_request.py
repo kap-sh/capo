@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: DescribeRuleRequest) -> dict:
     if "event_bus_name" in value:
         out["EventBusName"] = value["event_bus_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeRuleRequest:
-    out: DescribeRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    return out

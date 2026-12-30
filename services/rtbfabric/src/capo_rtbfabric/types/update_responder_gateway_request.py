@@ -88,67 +88,6 @@ def serialize_json(value: UpdateResponderGatewayRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateResponderGatewayRequest:
-    out: UpdateResponderGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    if data.get("port") is not None:
-        out["port"] = data["port"]
-    else:
-        out["port"] = 0
-    if data.get("protocol") is not None:
-        import capo_rtbfabric.types.protocol
-
-        out["protocol"] = capo_rtbfabric.types.protocol.deserialize_json(
-            data["protocol"]
-        )
-    else:
-        import typing
-
-        out["protocol"] = typing.cast("capo_rtbfabric.types.protocol.Protocol", "")
-    if data.get("listenerConfig") is not None:
-        import capo_rtbfabric.types.listener_config
-
-        out["listener_config"] = capo_rtbfabric.types.listener_config.deserialize_json(
-            data["listenerConfig"]
-        )
-    if data.get("trustStoreConfiguration") is not None:
-        import capo_rtbfabric.types.trust_store_configuration
-
-        out["trust_store_configuration"] = (
-            capo_rtbfabric.types.trust_store_configuration.deserialize_json(
-                data["trustStoreConfiguration"]
-            )
-        )
-    if data.get("managedEndpointConfiguration") is not None:
-        import capo_rtbfabric.types.managed_endpoint_configuration
-
-        out["managed_endpoint_configuration"] = (
-            capo_rtbfabric.types.managed_endpoint_configuration.deserialize_json(
-                data["managedEndpointConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("gatewayId") is not None:
-        out["gateway_id"] = data["gatewayId"]
-    else:
-        out["gateway_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientRoutingPolicy") is not None:
-        import capo_rtbfabric.types.client_routing_policy
-
-        out["client_routing_policy"] = (
-            capo_rtbfabric.types.client_routing_policy.deserialize_json(
-                data["clientRoutingPolicy"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateResponderGatewayRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trust_store_configuration" in value:

@@ -13,15 +13,6 @@ Annotations: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: Annotations) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_xray.types.values_with_service_ids
-
-        out[key] = capo_xray.types.values_with_service_ids.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> Annotations:
     out: Annotations = {}
     for key, value in data.items():

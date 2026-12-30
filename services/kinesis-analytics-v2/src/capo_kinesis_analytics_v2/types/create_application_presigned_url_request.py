@@ -35,30 +35,3 @@ def serialize_aws_json_1_1(value: CreateApplicationPresignedUrlRequest) -> dict:
             "session_expiration_duration_in_seconds"
         ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateApplicationPresignedUrlRequest:
-    out: CreateApplicationPresignedUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("UrlType") is not None:
-        import capo_kinesis_analytics_v2.types.url_type
-
-        out["url_type"] = (
-            capo_kinesis_analytics_v2.types.url_type.deserialize_aws_json_1_1(
-                data["UrlType"]
-            )
-        )
-    else:
-        import typing
-
-        out["url_type"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.url_type.UrlType", ""
-        )
-    if data.get("SessionExpirationDurationInSeconds") is not None:
-        out["session_expiration_duration_in_seconds"] = data[
-            "SessionExpirationDurationInSeconds"
-        ]
-    return out

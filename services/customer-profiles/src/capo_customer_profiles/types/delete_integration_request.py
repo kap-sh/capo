@@ -21,16 +21,3 @@ def serialize_json(value: DeleteIntegrationRequest) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteIntegrationRequest:
-    out: DeleteIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("Uri") is not None:
-        out["uri"] = data["Uri"]
-    else:
-        out["uri"] = ""
-    return out

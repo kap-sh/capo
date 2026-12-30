@@ -20,16 +20,3 @@ def serialize_json(value: SchemaAnalysisRuleRequestList) -> list:
             capo_cleanrooms.types.schema_analysis_rule_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> SchemaAnalysisRuleRequestList:
-    import capo_cleanrooms.types.schema_analysis_rule_request
-
-    out: SchemaAnalysisRuleRequestList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cleanrooms.types.schema_analysis_rule_request.deserialize_json(item)
-        )
-    return out

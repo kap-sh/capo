@@ -24,16 +24,3 @@ def serialize_aws_json_1_1(value: GetImpersonationRoleRequest) -> dict:
     out["OrganizationId"] = value["organization_id"]
     out["ImpersonationRoleId"] = value["impersonation_role_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetImpersonationRoleRequest:
-    out: GetImpersonationRoleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("ImpersonationRoleId") is not None:
-        out["impersonation_role_id"] = data["ImpersonationRoleId"]
-    else:
-        out["impersonation_role_id"] = ""
-    return out

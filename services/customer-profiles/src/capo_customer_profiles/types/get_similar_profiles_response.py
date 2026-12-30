@@ -31,39 +31,6 @@ class GetSimilarProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSimilarProfilesResponse) -> dict:
-    out: dict = {}
-    if "profile_ids" in value:
-        import capo_customer_profiles.types.profile_id_list
-
-        out["ProfileIds"] = capo_customer_profiles.types.profile_id_list.serialize_json(
-            value["profile_ids"]
-        )
-    if "match_id" in value:
-        out["MatchId"] = value["match_id"]
-    if "match_type" in value:
-        import capo_customer_profiles.types.match_type
-
-        out["MatchType"] = capo_customer_profiles.types.match_type.serialize_json(
-            value["match_type"]
-        )
-    if "rule_level" in value:
-        out["RuleLevel"] = value["rule_level"]
-    if "confidence_score" in value:
-        out["ConfidenceScore"] = (
-            "NaN"
-            if value["confidence_score"] != value["confidence_score"]
-            else "Infinity"
-            if value["confidence_score"] == float("inf")
-            else "-Infinity"
-            if value["confidence_score"] == float("-inf")
-            else value["confidence_score"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetSimilarProfilesResponse:
     out: GetSimilarProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileIds") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: SetRcsMessageSpendLimitOverrideRequest) -> dic
     out: dict = {}
     out["MonthlyLimit"] = value["monthly_limit"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SetRcsMessageSpendLimitOverrideRequest:
-    out: SetRcsMessageSpendLimitOverrideRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MonthlyLimit") is not None:
-        out["monthly_limit"] = data["MonthlyLimit"]
-    else:
-        out["monthly_limit"] = 0
-    return out

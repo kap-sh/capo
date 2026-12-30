@@ -31,37 +31,6 @@ class GetProxyConfigurationContentsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProxyConfigurationContentsResponse) -> dict:
-    out: dict = {}
-    if "configuration_file_contents" in value:
-        import capo_elb_proxy.types.configuration_file_bytes
-
-        out["configurationFileContents"] = (
-            capo_elb_proxy.types.configuration_file_bytes.serialize_cbor(
-                value["configuration_file_contents"]
-            )
-        )
-    if "configuration_archive_contents" in value:
-        import capo_elb_proxy.types.configuration_archive_bytes
-
-        out["configurationArchiveContents"] = (
-            capo_elb_proxy.types.configuration_archive_bytes.serialize_cbor(
-                value["configuration_archive_contents"]
-            )
-        )
-    if "configuration_metadata" in value:
-        import capo_elb_proxy.types.configuration_metadata
-
-        out["configurationMetadata"] = (
-            capo_elb_proxy.types.configuration_metadata.serialize_cbor(
-                value["configuration_metadata"]
-            )
-        )
-    if "customer_kms_key_arn" in value:
-        out["customerKmsKeyArn"] = value["customer_kms_key_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetProxyConfigurationContentsResponse:
     out: GetProxyConfigurationContentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationFileContents") is not None:

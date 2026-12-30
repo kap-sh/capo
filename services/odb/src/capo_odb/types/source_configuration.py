@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_odb.errors import DeserializationError, SerializationError
+from capo_odb.errors import SerializationError
 from capo_odb.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -109,61 +109,3 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         }
     else:
         raise SerializationError("SourceConfiguration: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> SourceConfiguration:
-    if data.get("databaseClone") is not None:
-        import capo_odb.types.database_clone_configuration
-
-        return {
-            "databaseClone": capo_odb.types.database_clone_configuration.deserialize_aws_json_1_0(
-                data["databaseClone"]
-            )
-        }
-    elif data.get("restoreFromBackup") is not None:
-        import capo_odb.types.restore_from_backup_configuration
-
-        return {
-            "restoreFromBackup": capo_odb.types.restore_from_backup_configuration.deserialize_aws_json_1_0(
-                data["restoreFromBackup"]
-            )
-        }
-    elif data.get("pointInTimeRestore") is not None:
-        import capo_odb.types.point_in_time_restore_configuration
-
-        return {
-            "pointInTimeRestore": capo_odb.types.point_in_time_restore_configuration.deserialize_aws_json_1_0(
-                data["pointInTimeRestore"]
-            )
-        }
-    elif data.get("crossRegionDataGuard") is not None:
-        import capo_odb.types.cross_region_data_guard_configuration
-
-        return {
-            "crossRegionDataGuard": capo_odb.types.cross_region_data_guard_configuration.deserialize_aws_json_1_0(
-                data["crossRegionDataGuard"]
-            )
-        }
-    elif data.get("crossRegionDisasterRecovery") is not None:
-        import capo_odb.types.cross_region_disaster_recovery_configuration
-
-        return {
-            "crossRegionDisasterRecovery": capo_odb.types.cross_region_disaster_recovery_configuration.deserialize_aws_json_1_0(
-                data["crossRegionDisasterRecovery"]
-            )
-        }
-    elif data.get("cloneToRefreshable") is not None:
-        import capo_odb.types.clone_to_refreshable_configuration
-
-        return {
-            "cloneToRefreshable": capo_odb.types.clone_to_refreshable_configuration.deserialize_aws_json_1_0(
-                data["cloneToRefreshable"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SourceConfiguration: no recognized variant key")

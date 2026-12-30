@@ -21,22 +21,6 @@ class GetIpamDiscoveredAccountsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetIpamDiscoveredAccountsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_discovered_accounts" in value:
-        import capo_ec2.types.ipam_discovered_account_set
-
-        capo_ec2.types.ipam_discovered_account_set.serialize_ec2_query(
-            value["ipam_discovered_accounts"],
-            pairs,
-            f"{key_prefix}IpamDiscoveredAccountSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetIpamDiscoveredAccountsResult:
     out: GetIpamDiscoveredAccountsResult = {}  # type: ignore[typeddict-item]
     child_ipam_discovered_accounts = el.find("ipamDiscoveredAccountSet")

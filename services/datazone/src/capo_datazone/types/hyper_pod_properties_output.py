@@ -20,20 +20,6 @@ class HyperPodPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HyperPodPropertiesOutput) -> dict:
-    out: dict = {}
-    out["clusterName"] = value["cluster_name"]
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "orchestrator" in value:
-        import capo_datazone.types.hyper_pod_orchestrator
-
-        out["orchestrator"] = capo_datazone.types.hyper_pod_orchestrator.serialize_json(
-            value["orchestrator"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HyperPodPropertiesOutput:
     out: HyperPodPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:

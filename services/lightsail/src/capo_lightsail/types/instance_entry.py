@@ -40,36 +40,3 @@ def serialize_aws_json_1_1(value: InstanceEntry) -> dict:
         out["userData"] = value["user_data"]
     out["availabilityZone"] = value["availability_zone"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InstanceEntry:
-    out: InstanceEntry = {}  # type: ignore[typeddict-item]
-    if data.get("sourceName") is not None:
-        out["source_name"] = data["sourceName"]
-    else:
-        out["source_name"] = ""
-    if data.get("instanceType") is not None:
-        out["instance_type"] = data["instanceType"]
-    else:
-        out["instance_type"] = ""
-    if data.get("portInfoSource") is not None:
-        import capo_lightsail.types.port_info_source_type
-
-        out["port_info_source"] = (
-            capo_lightsail.types.port_info_source_type.deserialize_aws_json_1_1(
-                data["portInfoSource"]
-            )
-        )
-    else:
-        import typing
-
-        out["port_info_source"] = typing.cast(
-            "capo_lightsail.types.port_info_source_type.PortInfoSourceType", ""
-        )
-    if data.get("userData") is not None:
-        out["user_data"] = data["userData"]
-    if data.get("availabilityZone") is not None:
-        out["availability_zone"] = data["availabilityZone"]
-    else:
-        out["availability_zone"] = ""
-    return out

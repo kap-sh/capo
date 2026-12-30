@@ -11,17 +11,6 @@ MessageTemplateSearchResultsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateSearchResultsList) -> list:
-    import capo_qconnect.types.message_template_search_result_data
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_qconnect.types.message_template_search_result_data.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> MessageTemplateSearchResultsList:
     import capo_qconnect.types.message_template_search_result_data
 

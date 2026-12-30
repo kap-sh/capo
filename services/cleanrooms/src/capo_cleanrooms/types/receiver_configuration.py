@@ -19,24 +19,6 @@ class ReceiverConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReceiverConfiguration) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.analysis_type
-
-    out["analysisType"] = capo_cleanrooms.types.analysis_type.serialize_json(
-        value["analysis_type"]
-    )
-    if "configuration_details" in value:
-        import capo_cleanrooms.types.configuration_details
-
-        out["configurationDetails"] = (
-            capo_cleanrooms.types.configuration_details.serialize_json(
-                value["configuration_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReceiverConfiguration:
     out: ReceiverConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("analysisType") is not None:

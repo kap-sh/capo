@@ -34,25 +34,6 @@ def serialize_json(value: PutSipMediaApplicationAlexaSkillConfigurationRequest) 
     return out
 
 
-def deserialize_json(
-    data: dict,
-) -> PutSipMediaApplicationAlexaSkillConfigurationRequest:
-    out: PutSipMediaApplicationAlexaSkillConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SipMediaApplicationId") is not None:
-        out["sip_media_application_id"] = data["SipMediaApplicationId"]
-    else:
-        out["sip_media_application_id"] = ""
-    if data.get("SipMediaApplicationAlexaSkillConfiguration") is not None:
-        import capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration
-
-        out["sip_media_application_alexa_skill_configuration"] = (
-            capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration.deserialize_json(
-                data["SipMediaApplicationAlexaSkillConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: PutSipMediaApplicationAlexaSkillConfigurationRequest,
 ) -> dict[str, Any]:

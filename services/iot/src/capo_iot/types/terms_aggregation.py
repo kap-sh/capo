@@ -19,10 +19,3 @@ def serialize_json(value: TermsAggregation) -> dict:
     if "max_buckets" in value:
         out["maxBuckets"] = value["max_buckets"]
     return out
-
-
-def deserialize_json(data: dict) -> TermsAggregation:
-    out: TermsAggregation = {}  # type: ignore[typeddict-item]
-    if data.get("maxBuckets") is not None:
-        out["max_buckets"] = data["maxBuckets"]
-    return out

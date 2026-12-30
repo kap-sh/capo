@@ -42,24 +42,3 @@ def serialize_aws_json_1_0(value: UpdateCollectionGroupRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateCollectionGroupRequest:
-    out: UpdateCollectionGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("capacityLimits") is not None:
-        import capo_opensearchserverless.types.collection_group_capacity_limits
-
-        out["capacity_limits"] = (
-            capo_opensearchserverless.types.collection_group_capacity_limits.deserialize_aws_json_1_0(
-                data["capacityLimits"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

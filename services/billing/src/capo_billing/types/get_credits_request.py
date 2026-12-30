@@ -37,34 +37,3 @@ def serialize_aws_json_1_0(value: GetCreditsRequest) -> dict:
     if "payer_account_flag" in value:
         out["payerAccountFlag"] = value["payer_account_flag"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetCreditsRequest:
-    out: GetCreditsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("startDate") is not None:
-        import capo_billing.types._prelude.timestamp
-
-        out["start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["startDate"]
-            )
-        )
-    else:
-        import datetime
-
-        out["start_date"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("endDate") is not None:
-        import capo_billing.types._prelude.timestamp
-
-        out["end_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["endDate"]
-            )
-        )
-    if data.get("payerAccountFlag") is not None:
-        out["payer_account_flag"] = data["payerAccountFlag"]
-    return out

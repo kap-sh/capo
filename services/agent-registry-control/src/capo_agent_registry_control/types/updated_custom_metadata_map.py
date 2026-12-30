@@ -23,13 +23,6 @@ def serialize_json(value: UpdatedCustomMetadataMap) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedCustomMetadataMap:
-    out: UpdatedCustomMetadataMap = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        out["optional_value"] = data["optionalValue"]
-    return out
-
-
 def redact_sensitive(value: UpdatedCustomMetadataMap) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:

@@ -23,20 +23,6 @@ class NoSuchEntityException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NoSuchEntityException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_inspector.types.no_such_entity_error_code
-
-    out["errorCode"] = (
-        capo_inspector.types.no_such_entity_error_code.serialize_aws_json_1_1(
-            value["error_code"]
-        )
-    )
-    out["canRetry"] = value["can_retry"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NoSuchEntityException_:
     out: NoSuchEntityException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

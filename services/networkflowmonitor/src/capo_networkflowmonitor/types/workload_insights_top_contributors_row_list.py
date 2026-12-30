@@ -11,19 +11,6 @@ WorkloadInsightsTopContributorsRowList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadInsightsTopContributorsRowList) -> list:
-    import capo_networkflowmonitor.types.workload_insights_top_contributors_row
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_networkflowmonitor.types.workload_insights_top_contributors_row.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> WorkloadInsightsTopContributorsRowList:
     import capo_networkflowmonitor.types.workload_insights_top_contributors_row
 

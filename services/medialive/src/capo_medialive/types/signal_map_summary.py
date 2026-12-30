@@ -46,49 +46,6 @@ class SignalMapSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalMapSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["createdAt"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["created_at"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "modified_at" in value:
-        import capo_medialive.types.__timestamp_iso8601
-
-        out["modifiedAt"] = capo_medialive.types.__timestamp_iso8601.serialize_json(
-            value["modified_at"]
-        )
-    if "monitor_deployment_status" in value:
-        import capo_medialive.types.signal_map_monitor_deployment_status
-
-        out["monitorDeploymentStatus"] = (
-            capo_medialive.types.signal_map_monitor_deployment_status.serialize_json(
-                value["monitor_deployment_status"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        import capo_medialive.types.signal_map_status
-
-        out["status"] = capo_medialive.types.signal_map_status.serialize_json(
-            value["status"]
-        )
-    if "tags" in value:
-        import capo_medialive.types.tag_map
-
-        out["tags"] = capo_medialive.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> SignalMapSummary:
     out: SignalMapSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

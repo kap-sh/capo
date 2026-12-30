@@ -17,19 +17,6 @@ class StartInsightsRefreshResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartInsightsRefreshResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    if "status" in value:
-        import capo_eks.types.insights_refresh_status
-
-        out["status"] = capo_eks.types.insights_refresh_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartInsightsRefreshResponse:
     out: StartInsightsRefreshResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

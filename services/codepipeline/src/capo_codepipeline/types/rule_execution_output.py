@@ -16,19 +16,6 @@ class RuleExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleExecutionOutput) -> dict:
-    out: dict = {}
-    if "execution_result" in value:
-        import capo_codepipeline.types.rule_execution_result
-
-        out["executionResult"] = (
-            capo_codepipeline.types.rule_execution_result.serialize_aws_json_1_1(
-                value["execution_result"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleExecutionOutput:
     out: RuleExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionResult") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleExecutionOutput) -> dict:
-    out: dict = {}
-    if "execution_result" in value:
-        import capo_codepipeline.types.rule_execution_result
-
-        out["executionResult"] = (
-            capo_codepipeline.types.rule_execution_result.serialize_cbor(
-                value["execution_result"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RuleExecutionOutput:
     out: RuleExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionResult") is not None:

@@ -50,57 +50,6 @@ class Session(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Session) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "target" in value:
-        out["Target"] = value["target"]
-    if "status" in value:
-        import capo_ssm.types.session_status
-
-        out["Status"] = capo_ssm.types.session_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "start_date" in value:
-        import capo_ssm.types.date_time
-
-        out["StartDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["start_date"]
-        )
-    if "end_date" in value:
-        import capo_ssm.types.date_time
-
-        out["EndDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["end_date"]
-        )
-    if "document_name" in value:
-        out["DocumentName"] = value["document_name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    if "details" in value:
-        out["Details"] = value["details"]
-    if "output_url" in value:
-        import capo_ssm.types.session_manager_output_url
-
-        out["OutputUrl"] = (
-            capo_ssm.types.session_manager_output_url.serialize_aws_json_1_1(
-                value["output_url"]
-            )
-        )
-    if "max_session_duration" in value:
-        out["MaxSessionDuration"] = value["max_session_duration"]
-    if "access_type" in value:
-        import capo_ssm.types.access_type
-
-        out["AccessType"] = capo_ssm.types.access_type.serialize_aws_json_1_1(
-            value["access_type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

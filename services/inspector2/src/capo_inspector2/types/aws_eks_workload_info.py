@@ -11,13 +11,6 @@ class AwsEksWorkloadInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEksWorkloadInfo) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> AwsEksWorkloadInfo:
     out: AwsEksWorkloadInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

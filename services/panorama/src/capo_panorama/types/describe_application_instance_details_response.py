@@ -46,43 +46,6 @@ class DescribeApplicationInstanceDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeApplicationInstanceDetailsResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "default_runtime_context_device" in value:
-        out["DefaultRuntimeContextDevice"] = value["default_runtime_context_device"]
-    if "manifest_payload" in value:
-        import capo_panorama.types.manifest_payload
-
-        out["ManifestPayload"] = capo_panorama.types.manifest_payload.serialize_json(
-            value["manifest_payload"]
-        )
-    if "manifest_overrides_payload" in value:
-        import capo_panorama.types.manifest_overrides_payload
-
-        out["ManifestOverridesPayload"] = (
-            capo_panorama.types.manifest_overrides_payload.serialize_json(
-                value["manifest_overrides_payload"]
-            )
-        )
-    if "application_instance_id_to_replace" in value:
-        out["ApplicationInstanceIdToReplace"] = value[
-            "application_instance_id_to_replace"
-        ]
-    if "created_time" in value:
-        import capo_panorama.types.time_stamp
-
-        out["CreatedTime"] = capo_panorama.types.time_stamp.serialize_json(
-            value["created_time"]
-        )
-    if "application_instance_id" in value:
-        out["ApplicationInstanceId"] = value["application_instance_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeApplicationInstanceDetailsResponse:
     out: DescribeApplicationInstanceDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

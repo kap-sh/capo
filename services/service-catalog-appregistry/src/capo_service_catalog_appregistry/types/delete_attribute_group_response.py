@@ -16,19 +16,6 @@ class DeleteAttributeGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAttributeGroupResponse) -> dict:
-    out: dict = {}
-    if "attribute_group" in value:
-        import capo_service_catalog_appregistry.types.attribute_group_summary
-
-        out["attributeGroup"] = (
-            capo_service_catalog_appregistry.types.attribute_group_summary.serialize_json(
-                value["attribute_group"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAttributeGroupResponse:
     out: DeleteAttributeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("attributeGroup") is not None:

@@ -21,27 +21,6 @@ class BatchGetEffectiveLifecyclePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetEffectiveLifecyclePolicyResponse) -> dict:
-    out: dict = {}
-    if "effective_lifecycle_policy_details" in value:
-        import capo_opensearchserverless.types.effective_lifecycle_policy_details
-
-        out["effectiveLifecyclePolicyDetails"] = (
-            capo_opensearchserverless.types.effective_lifecycle_policy_details.serialize_aws_json_1_0(
-                value["effective_lifecycle_policy_details"]
-            )
-        )
-    if "effective_lifecycle_policy_error_details" in value:
-        import capo_opensearchserverless.types.effective_lifecycle_policy_error_details
-
-        out["effectiveLifecyclePolicyErrorDetails"] = (
-            capo_opensearchserverless.types.effective_lifecycle_policy_error_details.serialize_aws_json_1_0(
-                value["effective_lifecycle_policy_error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchGetEffectiveLifecyclePolicyResponse:
     out: BatchGetEffectiveLifecyclePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("effectiveLifecyclePolicyDetails") is not None:

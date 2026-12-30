@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.binary
     import capo_sns.types.string
@@ -34,23 +32,3 @@ def serialize_query(
         capo_sns.types.binary.serialize_query(
             value["binary_value"], pairs, f"{key_prefix}BinaryValue"
         )
-
-
-def deserialize_query(el: Element) -> MessageAttributeValue:
-    out: MessageAttributeValue = {}  # type: ignore[typeddict-item]
-    child_data_type = el.find("DataType")
-    if child_data_type is not None:
-        out["data_type"] = str(child_data_type.text or "")
-    else:
-        out["data_type"] = ""
-    child_string_value = el.find("StringValue")
-    if child_string_value is not None:
-        out["string_value"] = str(child_string_value.text or "")
-    child_binary_value = el.find("BinaryValue")
-    if child_binary_value is not None:
-        import capo_sns.types.binary
-
-        out["binary_value"] = capo_sns.types.binary.deserialize_query(
-            child_binary_value
-        )
-    return out

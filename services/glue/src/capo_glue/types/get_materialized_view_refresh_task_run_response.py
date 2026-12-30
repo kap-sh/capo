@@ -16,19 +16,6 @@ class GetMaterializedViewRefreshTaskRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMaterializedViewRefreshTaskRunResponse) -> dict:
-    out: dict = {}
-    if "materialized_view_refresh_task_run" in value:
-        import capo_glue.types.materialized_view_refresh_task_run
-
-        out["MaterializedViewRefreshTaskRun"] = (
-            capo_glue.types.materialized_view_refresh_task_run.serialize_aws_json_1_1(
-                value["materialized_view_refresh_task_run"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMaterializedViewRefreshTaskRunResponse:
     out: GetMaterializedViewRefreshTaskRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("MaterializedViewRefreshTaskRun") is not None:

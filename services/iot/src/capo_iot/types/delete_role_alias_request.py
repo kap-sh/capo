@@ -17,12 +17,3 @@ class DeleteRoleAliasRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRoleAliasRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRoleAliasRequest:
-    out: DeleteRoleAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("roleAlias") is not None:
-        out["role_alias"] = data["roleAlias"]
-    else:
-        out["role_alias"] = ""
-    return out

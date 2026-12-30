@@ -29,31 +29,6 @@ class Campaign(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Campaign) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    out["connectInstanceId"] = value["connect_instance_id"]
-    import capo_connectcampaigns.types.dialer_config
-
-    out["dialerConfig"] = capo_connectcampaigns.types.dialer_config.serialize_json(
-        value["dialer_config"]
-    )
-    import capo_connectcampaigns.types.outbound_call_config
-
-    out["outboundCallConfig"] = (
-        capo_connectcampaigns.types.outbound_call_config.serialize_json(
-            value["outbound_call_config"]
-        )
-    )
-    if "tags" in value:
-        import capo_connectcampaigns.types.tag_map
-
-        out["tags"] = capo_connectcampaigns.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Campaign:
     out: Campaign = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

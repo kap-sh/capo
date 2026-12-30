@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.credentialbroker#GrantType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """An OAuth 2.0 grant type. A credential provider declares the grant types it is allowed to use when it is created, and a token request names the grant to use for that call. Requesting a grant the provider does not allow is rejected."""
 GrantType: TypeAlias = Literal[
@@ -14,7 +14,3 @@ GrantType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GrantType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GrantType:
-    return cast(GrantType, data)

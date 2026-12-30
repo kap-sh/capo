@@ -23,20 +23,6 @@ class DedicatedIp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DedicatedIp) -> dict:
-    out: dict = {}
-    out["Ip"] = value["ip"]
-    import capo_sesv2.types.warmup_status
-
-    out["WarmupStatus"] = capo_sesv2.types.warmup_status.serialize_json(
-        value["warmup_status"]
-    )
-    out["WarmupPercentage"] = value["warmup_percentage"]
-    if "pool_name" in value:
-        out["PoolName"] = value["pool_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DedicatedIp:
     out: DedicatedIp = {}  # type: ignore[typeddict-item]
     if data.get("Ip") is not None:

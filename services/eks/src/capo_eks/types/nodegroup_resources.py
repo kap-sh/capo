@@ -19,21 +19,6 @@ class NodegroupResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodegroupResources) -> dict:
-    out: dict = {}
-    if "auto_scaling_groups" in value:
-        import capo_eks.types.auto_scaling_group_list
-
-        out["autoScalingGroups"] = (
-            capo_eks.types.auto_scaling_group_list.serialize_json(
-                value["auto_scaling_groups"]
-            )
-        )
-    if "remote_access_security_group" in value:
-        out["remoteAccessSecurityGroup"] = value["remote_access_security_group"]
-    return out
-
-
 def deserialize_json(data: dict) -> NodegroupResources:
     out: NodegroupResources = {}  # type: ignore[typeddict-item]
     if data.get("autoScalingGroups") is not None:

@@ -19,19 +19,6 @@ class ListLexiconsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLexiconsOutput) -> dict:
-    out: dict = {}
-    if "lexicons" in value:
-        import capo_polly.types.lexicon_description_list
-
-        out["Lexicons"] = capo_polly.types.lexicon_description_list.serialize_json(
-            value["lexicons"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLexiconsOutput:
     out: ListLexiconsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Lexicons") is not None:

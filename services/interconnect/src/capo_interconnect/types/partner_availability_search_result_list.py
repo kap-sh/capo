@@ -11,19 +11,6 @@ PartnerAvailabilitySearchResultList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartnerAvailabilitySearchResultList) -> list:
-    import capo_interconnect.types.partner_availability_search_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_interconnect.types.partner_availability_search_result.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> PartnerAvailabilitySearchResultList:
     import capo_interconnect.types.partner_availability_search_result
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> PartnerAvailabilitySearchResultList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PartnerAvailabilitySearchResultList) -> list:
-    import capo_interconnect.types.partner_availability_search_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_interconnect.types.partner_availability_search_result.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> PartnerAvailabilitySearchResultList:
     import capo_interconnect.types.partner_availability_search_result
 

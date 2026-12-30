@@ -10,9 +10,5 @@ GradualRolloutStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GradualRolloutStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GradualRolloutStatus:
     return cast(GradualRolloutStatus, data)

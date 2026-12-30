@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: PutPartnerEventsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutPartnerEventsRequest:
-    out: PutPartnerEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Entries") is not None:
-        import capo_eventbridge.types.put_partner_events_request_entry_list
-
-        out["entries"] = (
-            capo_eventbridge.types.put_partner_events_request_entry_list.deserialize_aws_json_1_1(
-                data["Entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

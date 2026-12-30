@@ -33,23 +33,6 @@ def serialize_cbor(value: MarketplaceRevenueShareProductEntry) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> MarketplaceRevenueShareProductEntry:
-    out: MarketplaceRevenueShareProductEntry = {}  # type: ignore[typeddict-item]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    else:
-        out["product_id"] = ""
-    if data.get("Accounts") is not None:
-        import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_entry_list
-
-        out["accounts"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_entry_list.deserialize_cbor(
-                data["Accounts"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MarketplaceRevenueShareProductEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accounts" in value:

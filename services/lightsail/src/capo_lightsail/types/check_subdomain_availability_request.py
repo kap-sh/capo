@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: CheckSubdomainAvailabilityRequest) -> dict:
     if "reserve" in value:
         out["reserve"] = value["reserve"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CheckSubdomainAvailabilityRequest:
-    out: CheckSubdomainAvailabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("subdomainName") is not None:
-        out["subdomain_name"] = data["subdomainName"]
-    else:
-        out["subdomain_name"] = ""
-    if data.get("reserve") is not None:
-        out["reserve"] = data["reserve"]
-    return out

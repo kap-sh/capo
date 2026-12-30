@@ -17,12 +17,3 @@ class DescribeInputRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeInputRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeInputRequest:
-    out: DescribeInputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputId") is not None:
-        out["input_id"] = data["InputId"]
-    else:
-        out["input_id"] = ""
-    return out

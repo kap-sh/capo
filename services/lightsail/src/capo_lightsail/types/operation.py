@@ -44,61 +44,6 @@ class Operation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Operation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "is_terminal" in value:
-        out["isTerminal"] = value["is_terminal"]
-    if "operation_details" in value:
-        out["operationDetails"] = value["operation_details"]
-    if "operation_type" in value:
-        import capo_lightsail.types.operation_type
-
-        out["operationType"] = (
-            capo_lightsail.types.operation_type.serialize_aws_json_1_1(
-                value["operation_type"]
-            )
-        )
-    if "status" in value:
-        import capo_lightsail.types.operation_status
-
-        out["status"] = capo_lightsail.types.operation_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_changed_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["statusChangedAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["status_changed_at"]
-        )
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_details" in value:
-        out["errorDetails"] = value["error_details"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

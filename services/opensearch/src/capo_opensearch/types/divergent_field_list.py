@@ -11,15 +11,6 @@ DivergentFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DivergentFieldList) -> list:
-    import capo_opensearch.types.divergent_field
-
-    out: list = []
-    for item in value:
-        out.append(capo_opensearch.types.divergent_field.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DivergentFieldList:
     import capo_opensearch.types.divergent_field
 

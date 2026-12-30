@@ -17,23 +17,6 @@ class TrendsMetricsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrendsMetricsResult) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_securityhub.types.timestamp
-
-        out["Timestamp"] = capo_securityhub.types.timestamp.serialize_json(
-            value["timestamp"]
-        )
-    if "trends_values" in value:
-        import capo_securityhub.types.trends_values
-
-        out["TrendsValues"] = capo_securityhub.types.trends_values.serialize_json(
-            value["trends_values"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TrendsMetricsResult:
     out: TrendsMetricsResult = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

@@ -49,32 +49,3 @@ def serialize_aws_json_1_1(value: CreateTokenRequest) -> dict:
         )
     out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateTokenRequest:
-    out: CreateTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseArn") is not None:
-        out["license_arn"] = data["LicenseArn"]
-    else:
-        out["license_arn"] = ""
-    if data.get("RoleArns") is not None:
-        import capo_license_manager.types.arn_list
-
-        out["role_arns"] = capo_license_manager.types.arn_list.deserialize_aws_json_1_1(
-            data["RoleArns"]
-        )
-    if data.get("ExpirationInDays") is not None:
-        out["expiration_in_days"] = data["ExpirationInDays"]
-    if data.get("TokenProperties") is not None:
-        import capo_license_manager.types.max_size3_string_list
-
-        out["token_properties"] = (
-            capo_license_manager.types.max_size3_string_list.deserialize_aws_json_1_1(
-                data["TokenProperties"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    return out

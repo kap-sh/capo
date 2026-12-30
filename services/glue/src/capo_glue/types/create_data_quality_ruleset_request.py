@@ -60,36 +60,3 @@ def serialize_aws_json_1_1(value: CreateDataQualityRulesetRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDataQualityRulesetRequest:
-    out: CreateDataQualityRulesetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Ruleset") is not None:
-        out["ruleset"] = data["Ruleset"]
-    else:
-        out["ruleset"] = ""
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("TargetTable") is not None:
-        import capo_glue.types.data_quality_target_table
-
-        out["target_table"] = (
-            capo_glue.types.data_quality_target_table.deserialize_aws_json_1_1(
-                data["TargetTable"]
-            )
-        )
-    if data.get("DataQualitySecurityConfiguration") is not None:
-        out["data_quality_security_configuration"] = data[
-            "DataQualitySecurityConfiguration"
-        ]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

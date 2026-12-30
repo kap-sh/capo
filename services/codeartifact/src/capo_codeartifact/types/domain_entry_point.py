@@ -21,15 +21,6 @@ class DomainEntryPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainEntryPoint) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "external_connection_name" in value:
-        out["externalConnectionName"] = value["external_connection_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DomainEntryPoint:
     out: DomainEntryPoint = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

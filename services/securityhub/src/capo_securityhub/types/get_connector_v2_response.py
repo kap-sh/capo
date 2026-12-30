@@ -44,55 +44,6 @@ class GetConnectorV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorV2Response) -> dict:
-    out: dict = {}
-    if "connector_arn" in value:
-        out["ConnectorArn"] = value["connector_arn"]
-    if "connector_id" in value:
-        out["ConnectorId"] = value["connector_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "created_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["CreatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["LastUpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "health" in value:
-        import capo_securityhub.types.health_check
-
-        out["Health"] = capo_securityhub.types.health_check.serialize_json(
-            value["health"]
-        )
-    if "provider_detail" in value:
-        import capo_securityhub.types.provider_detail
-
-        out["ProviderDetail"] = capo_securityhub.types.provider_detail.serialize_json(
-            value["provider_detail"]
-        )
-    if "enablement_status" in value:
-        import capo_securityhub.types.enablement_status
-
-        out["EnablementStatus"] = (
-            capo_securityhub.types.enablement_status.serialize_json(
-                value["enablement_status"]
-            )
-        )
-    if "enablement_status_reason" in value:
-        out["EnablementStatusReason"] = value["enablement_status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectorV2Response:
     out: GetConnectorV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:

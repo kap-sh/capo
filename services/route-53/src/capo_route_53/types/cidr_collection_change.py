@@ -35,38 +35,3 @@ def serialize_xml(value: CidrCollectionChange, parent: Element, tag: str) -> Non
     import capo_route_53.types.cidr_list
 
     capo_route_53.types.cidr_list.serialize_xml(value["cidr_list"], el, "CidrList")
-
-
-def deserialize_xml(el: Element) -> CidrCollectionChange:
-    out: CidrCollectionChange = {}  # type: ignore[typeddict-item]
-    child_location_name = el.find("LocationName")
-    if child_location_name is not None:
-        out["location_name"] = str(child_location_name.text or "")
-    else:
-        out["location_name"] = ""
-    child_action = el.find("Action")
-    if child_action is not None:
-        import capo_route_53.types.cidr_collection_change_action
-
-        out["action"] = (
-            capo_route_53.types.cidr_collection_change_action.deserialize_xml(
-                child_action
-            )
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_route_53.types.cidr_collection_change_action.CidrCollectionChangeAction",
-            "",
-        )
-    child_cidr_list = el.find("CidrList")
-    if child_cidr_list is not None:
-        import capo_route_53.types.cidr_list
-
-        out["cidr_list"] = capo_route_53.types.cidr_list.deserialize_xml(
-            child_cidr_list
-        )
-    else:
-        out["cidr_list"] = []
-    return out

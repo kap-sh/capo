@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.integer
     import capo_ec2.types.string
@@ -31,17 +29,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}MatchSourceCidr", str(value["match_source_cidr"])))
     if "nat_cidr" in value:
         pairs.append((f"{key_prefix}NatCidr", str(value["nat_cidr"])))
-
-
-def deserialize_ec2_query(el: Element) -> TransitGatewayNatRuleRequest:
-    out: TransitGatewayNatRuleRequest = {}  # type: ignore[typeddict-item]
-    child_rule_number = el.find("RuleNumber")
-    if child_rule_number is not None:
-        out["rule_number"] = int(child_rule_number.text or "")
-    child_match_source_cidr = el.find("MatchSourceCidr")
-    if child_match_source_cidr is not None:
-        out["match_source_cidr"] = str(child_match_source_cidr.text or "")
-    child_nat_cidr = el.find("NatCidr")
-    if child_nat_cidr is not None:
-        out["nat_cidr"] = str(child_nat_cidr.text or "")
-    return out

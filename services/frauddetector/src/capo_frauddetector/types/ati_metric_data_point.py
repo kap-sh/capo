@@ -20,51 +20,6 @@ class ATIMetricDataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ATIMetricDataPoint) -> dict:
-    out: dict = {}
-    if "cr" in value:
-        out["cr"] = (
-            "NaN"
-            if value["cr"] != value["cr"]
-            else "Infinity"
-            if value["cr"] == float("inf")
-            else "-Infinity"
-            if value["cr"] == float("-inf")
-            else value["cr"]
-        )
-    if "adr" in value:
-        out["adr"] = (
-            "NaN"
-            if value["adr"] != value["adr"]
-            else "Infinity"
-            if value["adr"] == float("inf")
-            else "-Infinity"
-            if value["adr"] == float("-inf")
-            else value["adr"]
-        )
-    if "threshold" in value:
-        out["threshold"] = (
-            "NaN"
-            if value["threshold"] != value["threshold"]
-            else "Infinity"
-            if value["threshold"] == float("inf")
-            else "-Infinity"
-            if value["threshold"] == float("-inf")
-            else value["threshold"]
-        )
-    if "atodr" in value:
-        out["atodr"] = (
-            "NaN"
-            if value["atodr"] != value["atodr"]
-            else "Infinity"
-            if value["atodr"] == float("inf")
-            else "-Infinity"
-            if value["atodr"] == float("-inf")
-            else value["atodr"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ATIMetricDataPoint:
     out: ATIMetricDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("cr") is not None:

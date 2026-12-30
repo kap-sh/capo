@@ -51,47 +51,6 @@ class GetQAppOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQAppOutput) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    out["appArn"] = value["app_arn"]
-    out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "initial_prompt" in value:
-        out["initialPrompt"] = value["initial_prompt"]
-    out["appVersion"] = value["app_version"]
-    import capo_qapps.types.app_status
-
-    out["status"] = capo_qapps.types.app_status.serialize_json(value["status"])
-    import capo_qapps.types.q_apps_timestamp
-
-    out["createdAt"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    import capo_qapps.types.q_apps_timestamp
-
-    out["updatedAt"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    out["updatedBy"] = value["updated_by"]
-    if "required_capabilities" in value:
-        import capo_qapps.types.app_required_capabilities
-
-        out["requiredCapabilities"] = (
-            capo_qapps.types.app_required_capabilities.serialize_json(
-                value["required_capabilities"]
-            )
-        )
-    import capo_qapps.types.app_definition
-
-    out["appDefinition"] = capo_qapps.types.app_definition.serialize_json(
-        value["app_definition"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetQAppOutput:
     out: GetQAppOutput = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

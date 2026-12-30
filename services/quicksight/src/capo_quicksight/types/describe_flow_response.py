@@ -21,16 +21,6 @@ class DescribeFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFlowResponse) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.flow_detail
-
-    out["Flow"] = capo_quicksight.types.flow_detail.serialize_json(value["flow"])
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeFlowResponse:
     out: DescribeFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("Flow") is not None:

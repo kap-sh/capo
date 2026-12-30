@@ -48,42 +48,6 @@ def serialize_aws_json_1_1(value: UpdateAuthEventFeedbackRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateAuthEventFeedbackRequest:
-    out: UpdateAuthEventFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("EventId") is not None:
-        out["event_id"] = data["EventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("FeedbackToken") is not None:
-        out["feedback_token"] = data["FeedbackToken"]
-    else:
-        out["feedback_token"] = ""
-    if data.get("FeedbackValue") is not None:
-        import capo_cognito_identity_provider.types.feedback_value_type
-
-        out["feedback_value"] = (
-            capo_cognito_identity_provider.types.feedback_value_type.deserialize_aws_json_1_1(
-                data["FeedbackValue"]
-            )
-        )
-    else:
-        import typing
-
-        out["feedback_value"] = typing.cast(
-            "capo_cognito_identity_provider.types.feedback_value_type.FeedbackValueType",
-            "",
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAuthEventFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

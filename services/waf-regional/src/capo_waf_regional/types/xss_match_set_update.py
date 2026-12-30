@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_waf_regional.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf_regional.types.change_action
     import capo_waf_regional.types.xss_match_tuple
@@ -33,31 +31,4 @@ def serialize_aws_json_1_1(value: XssMatchSetUpdate) -> dict:
             value["xss_match_tuple"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> XssMatchSetUpdate:
-    out: XssMatchSetUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_waf_regional.types.change_action
-
-        out["action"] = capo_waf_regional.types.change_action.deserialize_aws_json_1_1(
-            data["Action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_waf_regional.types.change_action.ChangeAction", ""
-        )
-    if data.get("XssMatchTuple") is not None:
-        import capo_waf_regional.types.xss_match_tuple
-
-        out["xss_match_tuple"] = (
-            capo_waf_regional.types.xss_match_tuple.deserialize_aws_json_1_1(
-                data["XssMatchTuple"]
-            )
-        )
-    else:
-        raise DeserializationError("XssMatchSetUpdate.xss_match_tuple required")
     return out

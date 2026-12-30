@@ -33,19 +33,6 @@ class AnnotationSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnnotationSummary) -> dict:
-    out: dict = {}
-    out["environment"] = value["environment"]
-    out["evidenceId"] = value["evidence_id"]
-    out["evidenceVersion"] = value["evidence_version"]
-    out["project"] = value["project"]
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    out["controlId"] = value["control_id"]
-    out["assessmentId"] = value["assessment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AnnotationSummary:
     out: AnnotationSummary = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

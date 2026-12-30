@@ -23,20 +23,6 @@ class GetBuyerDashboardOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBuyerDashboardOutput) -> dict:
-    out: dict = {}
-    out["embedUrl"] = value["embed_url"]
-    out["dashboardIdentifier"] = value["dashboard_identifier"]
-    import capo_marketplace_reporting.types.embedding_domains
-
-    out["embeddingDomains"] = (
-        capo_marketplace_reporting.types.embedding_domains.serialize_json(
-            value["embedding_domains"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetBuyerDashboardOutput:
     out: GetBuyerDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("embedUrl") is not None:

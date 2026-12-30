@@ -35,31 +35,6 @@ class DescribeMaintenanceStartTimeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMaintenanceStartTimeOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "hour_of_day" in value:
-        out["HourOfDay"] = value["hour_of_day"]
-    if "minute_of_hour" in value:
-        out["MinuteOfHour"] = value["minute_of_hour"]
-    if "day_of_week" in value:
-        out["DayOfWeek"] = value["day_of_week"]
-    if "day_of_month" in value:
-        out["DayOfMonth"] = value["day_of_month"]
-    if "timezone" in value:
-        out["Timezone"] = value["timezone"]
-    if "software_update_preferences" in value:
-        import capo_storage_gateway.types.software_update_preferences
-
-        out["SoftwareUpdatePreferences"] = (
-            capo_storage_gateway.types.software_update_preferences.serialize_aws_json_1_1(
-                value["software_update_preferences"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceStartTimeOutput:
     out: DescribeMaintenanceStartTimeOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

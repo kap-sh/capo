@@ -16,16 +16,6 @@ class UpdateSecurityGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityGroupResponse) -> dict:
-    out: dict = {}
-    import capo_wickr.types.security_group
-
-    out["securityGroup"] = capo_wickr.types.security_group.serialize_json(
-        value["security_group"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSecurityGroupResponse:
     out: UpdateSecurityGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityGroup") is not None:

@@ -17,15 +17,6 @@ class DeleteInboundExternalLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInboundExternalLinkResponse) -> dict:
-    out: dict = {}
-    out["linkId"] = value["link_id"]
-    import capo_rtbfabric.types.link_status
-
-    out["status"] = capo_rtbfabric.types.link_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteInboundExternalLinkResponse:
     out: DeleteInboundExternalLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("linkId") is not None:

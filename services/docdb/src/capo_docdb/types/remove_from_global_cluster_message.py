@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_docdb._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_docdb.types.global_cluster_identifier
     import capo_docdb.types.string
@@ -36,16 +34,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DbClusterIdentifier", str(value["db_cluster_identifier"]))
         )
-
-
-def deserialize_query(el: Element) -> RemoveFromGlobalClusterMessage:
-    out: RemoveFromGlobalClusterMessage = {}  # type: ignore[typeddict-item]
-    child_global_cluster_identifier = el.find("GlobalClusterIdentifier")
-    if child_global_cluster_identifier is not None:
-        out["global_cluster_identifier"] = str(
-            child_global_cluster_identifier.text or ""
-        )
-    child_db_cluster_identifier = el.find("DbClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    return out

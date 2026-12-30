@@ -45,39 +45,6 @@ class ConnectPeerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectPeerSummary) -> dict:
-    out: dict = {}
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "connect_attachment_id" in value:
-        out["ConnectAttachmentId"] = value["connect_attachment_id"]
-    if "connect_peer_id" in value:
-        out["ConnectPeerId"] = value["connect_peer_id"]
-    if "edge_location" in value:
-        out["EdgeLocation"] = value["edge_location"]
-    if "connect_peer_state" in value:
-        import capo_networkmanager.types.connect_peer_state
-
-        out["ConnectPeerState"] = (
-            capo_networkmanager.types.connect_peer_state.serialize_json(
-                value["connect_peer_state"]
-            )
-        )
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    if "subnet_arn" in value:
-        out["SubnetArn"] = value["subnet_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectPeerSummary:
     out: ConnectPeerSummary = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:

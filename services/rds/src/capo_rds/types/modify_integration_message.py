@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.data_filter
     import capo_rds.types.data_rules
@@ -48,23 +46,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Description", str(value["description"])))
     if "data_rules" in value:
         pairs.append((f"{key_prefix}DataRules", str(value["data_rules"])))
-
-
-def deserialize_query(el: Element) -> ModifyIntegrationMessage:
-    out: ModifyIntegrationMessage = {}  # type: ignore[typeddict-item]
-    child_integration_identifier = el.find("IntegrationIdentifier")
-    if child_integration_identifier is not None:
-        out["integration_identifier"] = str(child_integration_identifier.text or "")
-    child_integration_name = el.find("IntegrationName")
-    if child_integration_name is not None:
-        out["integration_name"] = str(child_integration_name.text or "")
-    child_data_filter = el.find("DataFilter")
-    if child_data_filter is not None:
-        out["data_filter"] = str(child_data_filter.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_data_rules = el.find("DataRules")
-    if child_data_rules is not None:
-        out["data_rules"] = str(child_data_rules.text or "")
-    return out

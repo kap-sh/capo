@@ -21,23 +21,6 @@ class AccountAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountAggregationResponse) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    if "exploit_available_count" in value:
-        out["exploitAvailableCount"] = value["exploit_available_count"]
-    if "fix_available_count" in value:
-        out["fixAvailableCount"] = value["fix_available_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountAggregationResponse:
     out: AccountAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

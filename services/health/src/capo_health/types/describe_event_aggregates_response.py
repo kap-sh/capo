@@ -19,21 +19,6 @@ class DescribeEventAggregatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventAggregatesResponse) -> dict:
-    out: dict = {}
-    if "event_aggregates" in value:
-        import capo_health.types.event_aggregate_list
-
-        out["eventAggregates"] = (
-            capo_health.types.event_aggregate_list.serialize_aws_json_1_1(
-                value["event_aggregates"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEventAggregatesResponse:
     out: DescribeEventAggregatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventAggregates") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventAggregatesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventAggregatesResponse) -> dict:
-    out: dict = {}
-    if "event_aggregates" in value:
-        import capo_health.types.event_aggregate_list
-
-        out["eventAggregates"] = capo_health.types.event_aggregate_list.serialize_cbor(
-            value["event_aggregates"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEventAggregatesResponse:
     out: DescribeEventAggregatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventAggregates") is not None:

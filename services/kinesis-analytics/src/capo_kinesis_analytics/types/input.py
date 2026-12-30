@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_analytics.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics.types.in_app_stream_name
     import capo_kinesis_analytics.types.input_parallelism
@@ -81,55 +79,4 @@ def serialize_aws_json_1_1(value: Input) -> dict:
             value["input_schema"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Input:
-    out: Input = {}  # type: ignore[typeddict-item]
-    if data.get("NamePrefix") is not None:
-        out["name_prefix"] = data["NamePrefix"]
-    else:
-        out["name_prefix"] = ""
-    if data.get("InputProcessingConfiguration") is not None:
-        import capo_kinesis_analytics.types.input_processing_configuration
-
-        out["input_processing_configuration"] = (
-            capo_kinesis_analytics.types.input_processing_configuration.deserialize_aws_json_1_1(
-                data["InputProcessingConfiguration"]
-            )
-        )
-    if data.get("KinesisStreamsInput") is not None:
-        import capo_kinesis_analytics.types.kinesis_streams_input
-
-        out["kinesis_streams_input"] = (
-            capo_kinesis_analytics.types.kinesis_streams_input.deserialize_aws_json_1_1(
-                data["KinesisStreamsInput"]
-            )
-        )
-    if data.get("KinesisFirehoseInput") is not None:
-        import capo_kinesis_analytics.types.kinesis_firehose_input
-
-        out["kinesis_firehose_input"] = (
-            capo_kinesis_analytics.types.kinesis_firehose_input.deserialize_aws_json_1_1(
-                data["KinesisFirehoseInput"]
-            )
-        )
-    if data.get("InputParallelism") is not None:
-        import capo_kinesis_analytics.types.input_parallelism
-
-        out["input_parallelism"] = (
-            capo_kinesis_analytics.types.input_parallelism.deserialize_aws_json_1_1(
-                data["InputParallelism"]
-            )
-        )
-    if data.get("InputSchema") is not None:
-        import capo_kinesis_analytics.types.source_schema
-
-        out["input_schema"] = (
-            capo_kinesis_analytics.types.source_schema.deserialize_aws_json_1_1(
-                data["InputSchema"]
-            )
-        )
-    else:
-        raise DeserializationError("Input.input_schema required")
     return out

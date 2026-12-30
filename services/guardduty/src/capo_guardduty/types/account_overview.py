@@ -35,35 +35,6 @@ class AccountOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountOverview) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "account_status" in value:
-        out["accountStatus"] = value["account_status"]
-    if "detector_id" in value:
-        out["detectorId"] = value["detector_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "delegated_admin_account_id" in value:
-        out["delegatedAdminAccountId"] = value["delegated_admin_account_id"]
-    if "total_member_accounts" in value:
-        out["totalMemberAccounts"] = value["total_member_accounts"]
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    if "affected_account_count" in value:
-        out["affectedAccountCount"] = value["affected_account_count"]
-    if "account_rankings" in value:
-        import capo_guardduty.types.member_account_rankings
-
-        out["accountRankings"] = (
-            capo_guardduty.types.member_account_rankings.serialize_json(
-                value["account_rankings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountOverview:
     out: AccountOverview = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

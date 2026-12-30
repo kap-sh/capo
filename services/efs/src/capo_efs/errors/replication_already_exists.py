@@ -18,15 +18,6 @@ class ReplicationAlreadyExists_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationAlreadyExists_) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationAlreadyExists_:
     out: ReplicationAlreadyExists_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

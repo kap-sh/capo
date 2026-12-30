@@ -30,23 +30,6 @@ def serialize_json(value: PutLexiconInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutLexiconInput:
-    out: PutLexiconInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    else:
-        out["content"] = ""
-    if data.get("Tags") is not None:
-        import capo_polly.types.tag_map
-
-        out["tags"] = capo_polly.types.tag_map.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: PutLexiconInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

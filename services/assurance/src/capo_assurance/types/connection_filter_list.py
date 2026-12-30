@@ -18,14 +18,3 @@ def serialize_cbor(value: ConnectionFilterList) -> list:
     for item in value:
         out.append(capo_assurance.types.connection_filter.serialize_cbor(item))
     return out
-
-
-def deserialize_cbor(data: list) -> ConnectionFilterList:
-    import capo_assurance.types.connection_filter
-
-    out: ConnectionFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_assurance.types.connection_filter.deserialize_cbor(item))
-    return out

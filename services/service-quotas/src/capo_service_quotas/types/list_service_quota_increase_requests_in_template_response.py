@@ -19,23 +19,6 @@ class ListServiceQuotaIncreaseRequestsInTemplateResponse(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListServiceQuotaIncreaseRequestsInTemplateResponse,
-) -> dict:
-    out: dict = {}
-    if "service_quota_increase_request_in_template_list" in value:
-        import capo_service_quotas.types.service_quota_increase_request_in_template_list
-
-        out["ServiceQuotaIncreaseRequestInTemplateList"] = (
-            capo_service_quotas.types.service_quota_increase_request_in_template_list.serialize_aws_json_1_1(
-                value["service_quota_increase_request_in_template_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListServiceQuotaIncreaseRequestsInTemplateResponse:

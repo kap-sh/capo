@@ -41,24 +41,3 @@ def serialize_json(value: DescribeSavingsPlanRatesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSavingsPlanRatesRequest:
-    out: DescribeSavingsPlanRatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("savingsPlanId") is not None:
-        out["savings_plan_id"] = data["savingsPlanId"]
-    else:
-        out["savings_plan_id"] = ""
-    if data.get("filters") is not None:
-        import capo_savingsplans.types.savings_plan_rate_filter_list
-
-        out["filters"] = (
-            capo_savingsplans.types.savings_plan_rate_filter_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

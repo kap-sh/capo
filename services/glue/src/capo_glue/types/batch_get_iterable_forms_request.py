@@ -32,26 +32,3 @@ def serialize_aws_json_1_1(value: BatchGetIterableFormsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchGetIterableFormsRequest:
-    out: BatchGetIterableFormsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssetIdentifier") is not None:
-        out["asset_identifier"] = data["AssetIdentifier"]
-    else:
-        out["asset_identifier"] = ""
-    if data.get("IterableFormName") is not None:
-        out["iterable_form_name"] = data["IterableFormName"]
-    else:
-        out["iterable_form_name"] = ""
-    if data.get("ItemIdentifiers") is not None:
-        import capo_glue.types.item_identifier_list
-
-        out["item_identifiers"] = (
-            capo_glue.types.item_identifier_list.deserialize_aws_json_1_1(
-                data["ItemIdentifiers"]
-            )
-        )
-    else:
-        out["item_identifiers"] = []
-    return out

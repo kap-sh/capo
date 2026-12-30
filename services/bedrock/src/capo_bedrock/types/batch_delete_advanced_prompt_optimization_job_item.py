@@ -17,19 +17,6 @@ class BatchDeleteAdvancedPromptOptimizationJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteAdvancedPromptOptimizationJobItem) -> dict:
-    out: dict = {}
-    out["jobIdentifier"] = value["job_identifier"]
-    import capo_bedrock.types.advanced_prompt_optimization_job_status
-
-    out["jobStatus"] = (
-        capo_bedrock.types.advanced_prompt_optimization_job_status.serialize_json(
-            value["job_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteAdvancedPromptOptimizationJobItem:
     out: BatchDeleteAdvancedPromptOptimizationJobItem = {}  # type: ignore[typeddict-item]
     if data.get("jobIdentifier") is not None:

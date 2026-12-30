@@ -45,53 +45,6 @@ class DataLakeResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeResource) -> dict:
-    out: dict = {}
-    out["dataLakeArn"] = value["data_lake_arn"]
-    out["region"] = value["region"]
-    if "s3_bucket_arn" in value:
-        out["s3BucketArn"] = value["s3_bucket_arn"]
-    if "encryption_configuration" in value:
-        import capo_securitylake.types.data_lake_encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_securitylake.types.data_lake_encryption_configuration.serialize_json(
-                value["encryption_configuration"]
-            )
-        )
-    if "lifecycle_configuration" in value:
-        import capo_securitylake.types.data_lake_lifecycle_configuration
-
-        out["lifecycleConfiguration"] = (
-            capo_securitylake.types.data_lake_lifecycle_configuration.serialize_json(
-                value["lifecycle_configuration"]
-            )
-        )
-    if "replication_configuration" in value:
-        import capo_securitylake.types.data_lake_replication_configuration
-
-        out["replicationConfiguration"] = (
-            capo_securitylake.types.data_lake_replication_configuration.serialize_json(
-                value["replication_configuration"]
-            )
-        )
-    if "create_status" in value:
-        import capo_securitylake.types.data_lake_status
-
-        out["createStatus"] = capo_securitylake.types.data_lake_status.serialize_json(
-            value["create_status"]
-        )
-    if "update_status" in value:
-        import capo_securitylake.types.data_lake_update_status
-
-        out["updateStatus"] = (
-            capo_securitylake.types.data_lake_update_status.serialize_json(
-                value["update_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataLakeResource:
     out: DataLakeResource = {}  # type: ignore[typeddict-item]
     if data.get("dataLakeArn") is not None:

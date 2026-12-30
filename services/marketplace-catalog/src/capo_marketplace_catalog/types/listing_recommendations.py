@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_catalog.errors import DeserializationError, SerializationError
+from capo_marketplace_catalog.errors import DeserializationError
 from capo_marketplace_catalog.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -38,39 +38,6 @@ ListingRecommendations: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingRecommendations) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ListingRecommendations: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ProductContentRecommendations" in value:
-        import capo_marketplace_catalog.types.product_content_recommendations
-
-        return {
-            "ProductContentRecommendations": capo_marketplace_catalog.types.product_content_recommendations.serialize_json(
-                value["ProductContentRecommendations"]
-            )
-        }
-    elif "SolutionContentRecommendations" in value:
-        import capo_marketplace_catalog.types.solution_content_recommendations
-
-        return {
-            "SolutionContentRecommendations": capo_marketplace_catalog.types.solution_content_recommendations.serialize_json(
-                value["SolutionContentRecommendations"]
-            )
-        }
-    elif "FeatureRecommendations" in value:
-        import capo_marketplace_catalog.types.feature_recommendations
-
-        return {
-            "FeatureRecommendations": capo_marketplace_catalog.types.feature_recommendations.serialize_json(
-                value["FeatureRecommendations"]
-            )
-        }
-    else:
-        raise SerializationError("ListingRecommendations: no variant present")
-
-
 def deserialize_json(data: dict) -> ListingRecommendations:
     if data.get("ProductContentRecommendations") is not None:
         import capo_marketplace_catalog.types.product_content_recommendations

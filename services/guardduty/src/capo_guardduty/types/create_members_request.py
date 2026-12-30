@@ -28,21 +28,6 @@ def serialize_json(value: CreateMembersRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMembersRequest:
-    out: CreateMembersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("accountDetails") is not None:
-        import capo_guardduty.types.account_details
-
-        out["account_details"] = capo_guardduty.types.account_details.deserialize_json(
-            data["accountDetails"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateMembersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_details" in value:

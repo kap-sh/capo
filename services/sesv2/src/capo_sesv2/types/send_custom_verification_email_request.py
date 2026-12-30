@@ -29,18 +29,3 @@ def serialize_json(value: SendCustomVerificationEmailRequest) -> dict:
     if "configuration_set_name" in value:
         out["ConfigurationSetName"] = value["configuration_set_name"]
     return out
-
-
-def deserialize_json(data: dict) -> SendCustomVerificationEmailRequest:
-    out: SendCustomVerificationEmailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    else:
-        out["email_address"] = ""
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    return out

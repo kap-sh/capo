@@ -31,31 +31,6 @@ class Container(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Container) -> dict:
-    out: dict = {}
-    if "endpoint" in value:
-        out["Endpoint"] = value["endpoint"]
-    if "creation_time" in value:
-        import capo_mediastore.types.time_stamp
-
-        out["CreationTime"] = capo_mediastore.types.time_stamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_mediastore.types.container_status
-
-        out["Status"] = capo_mediastore.types.container_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "access_logging_enabled" in value:
-        out["AccessLoggingEnabled"] = value["access_logging_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:

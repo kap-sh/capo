@@ -29,20 +29,3 @@ def serialize_json(value: PutAgentUpgradeSettingsInput) -> dict:
     if "end_hour_utc" in value:
         out["EndHourUtc"] = value["end_hour_utc"]
     return out
-
-
-def deserialize_json(data: dict) -> PutAgentUpgradeSettingsInput:
-    out: PutAgentUpgradeSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplianceArn") is not None:
-        out["appliance_arn"] = data["ApplianceArn"]
-    else:
-        out["appliance_arn"] = ""
-    if data.get("EnableAutoUpgrade") is not None:
-        out["enable_auto_upgrade"] = data["EnableAutoUpgrade"]
-    else:
-        out["enable_auto_upgrade"] = False
-    if data.get("StartHourUtc") is not None:
-        out["start_hour_utc"] = data["StartHourUtc"]
-    if data.get("EndHourUtc") is not None:
-        out["end_hour_utc"] = data["EndHourUtc"]
-    return out

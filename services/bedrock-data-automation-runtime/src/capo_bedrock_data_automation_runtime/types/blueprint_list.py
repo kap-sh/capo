@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: BlueprintList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> BlueprintList:
-    import capo_bedrock_data_automation_runtime.types.blueprint
-
-    out: BlueprintList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_data_automation_runtime.types.blueprint.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

@@ -11,17 +11,6 @@ ProactiveInsights: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProactiveInsights) -> list:
-    import capo_devops_guru.types.proactive_insight_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_devops_guru.types.proactive_insight_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ProactiveInsights:
     import capo_devops_guru.types.proactive_insight_summary
 

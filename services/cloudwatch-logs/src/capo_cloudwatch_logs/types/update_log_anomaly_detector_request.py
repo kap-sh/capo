@@ -50,28 +50,3 @@ def serialize_aws_json_1_1(value: UpdateLogAnomalyDetectorRequest) -> dict:
         out["anomalyVisibilityTime"] = value["anomaly_visibility_time"]
     out["enabled"] = value["enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateLogAnomalyDetectorRequest:
-    out: UpdateLogAnomalyDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("anomalyDetectorArn") is not None:
-        out["anomaly_detector_arn"] = data["anomalyDetectorArn"]
-    else:
-        out["anomaly_detector_arn"] = ""
-    if data.get("evaluationFrequency") is not None:
-        import capo_cloudwatch_logs.types.evaluation_frequency
-
-        out["evaluation_frequency"] = (
-            capo_cloudwatch_logs.types.evaluation_frequency.deserialize_aws_json_1_1(
-                data["evaluationFrequency"]
-            )
-        )
-    if data.get("filterPattern") is not None:
-        out["filter_pattern"] = data["filterPattern"]
-    if data.get("anomalyVisibilityTime") is not None:
-        out["anomaly_visibility_time"] = data["anomalyVisibilityTime"]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    return out

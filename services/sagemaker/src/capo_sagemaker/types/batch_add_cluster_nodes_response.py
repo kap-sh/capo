@@ -17,25 +17,6 @@ class BatchAddClusterNodesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchAddClusterNodesResponse) -> dict:
-    out: dict = {}
-    import capo_sagemaker.types.node_addition_result_list
-
-    out["Successful"] = (
-        capo_sagemaker.types.node_addition_result_list.serialize_aws_json_1_1(
-            value["successful"]
-        )
-    )
-    import capo_sagemaker.types.batch_add_cluster_nodes_error_list
-
-    out["Failed"] = (
-        capo_sagemaker.types.batch_add_cluster_nodes_error_list.serialize_aws_json_1_1(
-            value["failed"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchAddClusterNodesResponse:
     out: BatchAddClusterNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:

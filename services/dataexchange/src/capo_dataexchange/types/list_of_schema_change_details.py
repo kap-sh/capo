@@ -18,14 +18,3 @@ def serialize_json(value: ListOfSchemaChangeDetails) -> list:
     for item in value:
         out.append(capo_dataexchange.types.schema_change_details.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ListOfSchemaChangeDetails:
-    import capo_dataexchange.types.schema_change_details
-
-    out: ListOfSchemaChangeDetails = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_dataexchange.types.schema_change_details.deserialize_json(item))
-    return out

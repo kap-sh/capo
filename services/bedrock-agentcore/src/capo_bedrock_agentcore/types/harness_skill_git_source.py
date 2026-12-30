@@ -35,22 +35,3 @@ def serialize_json(value: HarnessSkillGitSource) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> HarnessSkillGitSource:
-    out: HarnessSkillGitSource = {}  # type: ignore[typeddict-item]
-    if data.get("url") is not None:
-        out["url"] = data["url"]
-    else:
-        out["url"] = ""
-    if data.get("path") is not None:
-        out["path"] = data["path"]
-    if data.get("auth") is not None:
-        import capo_bedrock_agentcore.types.harness_skill_git_auth
-
-        out["auth"] = (
-            capo_bedrock_agentcore.types.harness_skill_git_auth.deserialize_json(
-                data["auth"]
-            )
-        )
-    return out

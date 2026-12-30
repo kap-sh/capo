@@ -28,29 +28,6 @@ class AttemptContainerDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttemptContainerDetail) -> dict:
-    out: dict = {}
-    if "container_instance_arn" in value:
-        out["containerInstanceArn"] = value["container_instance_arn"]
-    if "task_arn" in value:
-        out["taskArn"] = value["task_arn"]
-    if "exit_code" in value:
-        out["exitCode"] = value["exit_code"]
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "log_stream_name" in value:
-        out["logStreamName"] = value["log_stream_name"]
-    if "network_interfaces" in value:
-        import capo_batch.types.network_interface_list
-
-        out["networkInterfaces"] = (
-            capo_batch.types.network_interface_list.serialize_json(
-                value["network_interfaces"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AttemptContainerDetail:
     out: AttemptContainerDetail = {}  # type: ignore[typeddict-item]
     if data.get("containerInstanceArn") is not None:

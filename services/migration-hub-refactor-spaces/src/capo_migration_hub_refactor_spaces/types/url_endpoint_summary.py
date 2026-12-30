@@ -16,15 +16,6 @@ class UrlEndpointSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UrlEndpointSummary) -> dict:
-    out: dict = {}
-    if "url" in value:
-        out["Url"] = value["url"]
-    if "health_url" in value:
-        out["HealthUrl"] = value["health_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> UrlEndpointSummary:
     out: UrlEndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

@@ -14,12 +14,6 @@ class CreateFarmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFarmResponse) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateFarmResponse:
     out: CreateFarmResponse = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

@@ -26,14 +26,3 @@ def serialize_xml(value: DistributionResourceId, parent: Element, tag: str) -> N
         SubElement(el, "DistributionTenantId").text = str(
             value["distribution_tenant_id"]
         )
-
-
-def deserialize_xml(el: Element) -> DistributionResourceId:
-    out: DistributionResourceId = {}  # type: ignore[typeddict-item]
-    child_distribution_id = el.find("DistributionId")
-    if child_distribution_id is not None:
-        out["distribution_id"] = str(child_distribution_id.text or "")
-    child_distribution_tenant_id = el.find("DistributionTenantId")
-    if child_distribution_tenant_id is not None:
-        out["distribution_tenant_id"] = str(child_distribution_tenant_id.text or "")
-    return out

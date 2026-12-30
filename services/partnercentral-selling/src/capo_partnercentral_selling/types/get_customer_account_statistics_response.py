@@ -18,20 +18,6 @@ class GetCustomerAccountStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCustomerAccountStatisticsResponse) -> dict:
-    out: dict = {}
-    out["TotalCount"] = value["total_count"]
-    if "aggregations" in value:
-        import capo_partnercentral_selling.types.aggregation_result_list
-
-        out["Aggregations"] = (
-            capo_partnercentral_selling.types.aggregation_result_list.serialize_aws_json_1_0(
-                value["aggregations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountStatisticsResponse:
     out: GetCustomerAccountStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TotalCount") is not None:

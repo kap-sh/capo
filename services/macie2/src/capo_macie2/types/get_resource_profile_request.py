@@ -17,10 +17,3 @@ class GetResourceProfileRequest(TypedDict, closed=True):
 def serialize_json(value: GetResourceProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetResourceProfileRequest:
-    out: GetResourceProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    return out

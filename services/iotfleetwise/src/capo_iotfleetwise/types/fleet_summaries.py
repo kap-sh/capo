@@ -9,15 +9,6 @@ fleetSummaries: TypeAlias = list["capo_iotfleetwise.types.fleet_summary.FleetSum
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: fleetSummaries) -> list:
-    import capo_iotfleetwise.types.fleet_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotfleetwise.types.fleet_summary.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> fleetSummaries:
     import capo_iotfleetwise.types.fleet_summary
 

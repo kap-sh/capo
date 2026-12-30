@@ -19,21 +19,6 @@ class ListPullTimeUpdateExclusionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPullTimeUpdateExclusionsResponse) -> dict:
-    out: dict = {}
-    if "pull_time_update_exclusions" in value:
-        import capo_ecr.types.pull_time_update_exclusion_list
-
-        out["pullTimeUpdateExclusions"] = (
-            capo_ecr.types.pull_time_update_exclusion_list.serialize_aws_json_1_1(
-                value["pull_time_update_exclusions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPullTimeUpdateExclusionsResponse:
     out: ListPullTimeUpdateExclusionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("pullTimeUpdateExclusions") is not None:

@@ -24,18 +24,3 @@ def serialize_json(value: DescribeElasticsearchDomainsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeElasticsearchDomainsRequest:
-    out: DescribeElasticsearchDomainsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainNames") is not None:
-        import capo_elasticsearch_service.types.domain_name_list
-
-        out["domain_names"] = (
-            capo_elasticsearch_service.types.domain_name_list.deserialize_json(
-                data["DomainNames"]
-            )
-        )
-    else:
-        out["domain_names"] = []
-    return out

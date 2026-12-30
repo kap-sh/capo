@@ -14,19 +14,6 @@ class CreateUsageLimitResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUsageLimitResponse) -> dict:
-    out: dict = {}
-    if "usage_limit" in value:
-        import capo_redshift_serverless.types.usage_limit
-
-        out["usageLimit"] = (
-            capo_redshift_serverless.types.usage_limit.serialize_aws_json_1_1(
-                value["usage_limit"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateUsageLimitResponse:
     out: CreateUsageLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("usageLimit") is not None:

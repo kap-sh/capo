@@ -24,18 +24,3 @@ def serialize_json(value: PutUseCaseForModelAccessRequest) -> dict:
         value["form_data"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutUseCaseForModelAccessRequest:
-    out: PutUseCaseForModelAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("formData") is not None:
-        import capo_bedrock.types.acknowledgement_form_data_body
-
-        out["form_data"] = (
-            capo_bedrock.types.acknowledgement_form_data_body.deserialize_json(
-                data["formData"]
-            )
-        )
-    else:
-        out["form_data"] = b""
-    return out

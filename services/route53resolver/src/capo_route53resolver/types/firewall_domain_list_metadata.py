@@ -51,43 +51,6 @@ class FirewallDomainListMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallDomainListMetadata) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "managed_owner_name" in value:
-        out["ManagedOwnerName"] = value["managed_owner_name"]
-    if "managed_list_type" in value:
-        import capo_route53resolver.types.domain_list_type
-
-        out["ManagedListType"] = (
-            capo_route53resolver.types.domain_list_type.serialize_aws_json_1_1(
-                value["managed_list_type"]
-            )
-        )
-    if "category" in value:
-        out["Category"] = value["category"]
-    if "firewall_rule_group_id" in value:
-        out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
-    if "firewall_threat_protection_id" in value:
-        out["FirewallThreatProtectionId"] = value["firewall_threat_protection_id"]
-    if "status" in value:
-        import capo_route53resolver.types.firewall_domain_list_status
-
-        out["Status"] = (
-            capo_route53resolver.types.firewall_domain_list_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FirewallDomainListMetadata:
     out: FirewallDomainListMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -19,24 +19,6 @@ class ActivityType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ActivityType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "activity" in value:
-        import capo_auto_scaling.types.activity
-
-        capo_auto_scaling.types.activity.serialize_query(
-            value["activity"], pairs, f"{key_prefix}Activity"
-        )
-    if "activities" in value:
-        import capo_auto_scaling.types.activities
-
-        capo_auto_scaling.types.activities.serialize_query(
-            value["activities"], pairs, f"{key_prefix}Activities"
-        )
-
-
 def deserialize_query(el: Element) -> ActivityType:
     out: ActivityType = {}  # type: ignore[typeddict-item]
     child_activity = el.find("Activity")

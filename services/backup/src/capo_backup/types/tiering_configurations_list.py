@@ -11,17 +11,6 @@ TieringConfigurationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TieringConfigurationsList) -> list:
-    import capo_backup.types.tiering_configurations_list_member
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_backup.types.tiering_configurations_list_member.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TieringConfigurationsList:
     import capo_backup.types.tiering_configurations_list_member
 

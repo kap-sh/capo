@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.arn
     import capo_connect.types.client_token
@@ -51,47 +49,4 @@ def serialize_json(value: CreatePushNotificationRegistrationRequest) -> dict:
             value["contact_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreatePushNotificationRegistrationRequest:
-    out: CreatePushNotificationRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("PinpointAppArn") is not None:
-        out["pinpoint_app_arn"] = data["PinpointAppArn"]
-    else:
-        out["pinpoint_app_arn"] = ""
-    if data.get("DeviceToken") is not None:
-        out["device_token"] = data["DeviceToken"]
-    else:
-        out["device_token"] = ""
-    if data.get("DeviceType") is not None:
-        import capo_connect.types.device_type
-
-        out["device_type"] = capo_connect.types.device_type.deserialize_json(
-            data["DeviceType"]
-        )
-    else:
-        import typing
-
-        out["device_type"] = typing.cast(
-            "capo_connect.types.device_type.DeviceType", ""
-        )
-    if data.get("ContactConfiguration") is not None:
-        import capo_connect.types.contact_configuration
-
-        out["contact_configuration"] = (
-            capo_connect.types.contact_configuration.deserialize_json(
-                data["ContactConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreatePushNotificationRegistrationRequest.contact_configuration required"
-        )
     return out

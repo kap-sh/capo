@@ -13,9 +13,5 @@ ScheduleFrequencyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleFrequencyType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScheduleFrequencyType:
     return cast(ScheduleFrequencyType, data)

@@ -20,19 +20,6 @@ class ListHostKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListHostKeysResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    out["ServerId"] = value["server_id"]
-    import capo_transfer.types.listed_host_keys
-
-    out["HostKeys"] = capo_transfer.types.listed_host_keys.serialize_aws_json_1_1(
-        value["host_keys"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListHostKeysResponse:
     out: ListHostKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

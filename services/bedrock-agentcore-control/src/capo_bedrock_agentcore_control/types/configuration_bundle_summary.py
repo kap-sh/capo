@@ -29,24 +29,6 @@ class ConfigurationBundleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationBundleSummary) -> dict:
-    out: dict = {}
-    out["bundleArn"] = value["bundle_arn"]
-    out["bundleId"] = value["bundle_id"]
-    out["bundleName"] = value["bundle_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-        out["createdAt"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationBundleSummary:
     out: ConfigurationBundleSummary = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:

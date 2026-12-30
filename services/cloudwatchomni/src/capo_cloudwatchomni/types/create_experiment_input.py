@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatchomni.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cloudwatchomni.types.client_token
     import capo_cloudwatchomni.types.description
@@ -63,53 +61,6 @@ def serialize_cbor(value: CreateExperimentInput) -> dict:
         import capo_cloudwatchomni.types.tag_map
 
         out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateExperimentInput:
-    out: CreateExperimentInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("target") is not None:
-        import capo_cloudwatchomni.types.experiment_target
-
-        out["target"] = capo_cloudwatchomni.types.experiment_target.deserialize_cbor(
-            data["target"]
-        )
-    else:
-        raise DeserializationError("CreateExperimentInput.target required")
-    if data.get("experimentType") is not None:
-        import capo_cloudwatchomni.types.experiment_type
-
-        out["experiment_type"] = (
-            capo_cloudwatchomni.types.experiment_type.deserialize_cbor(
-                data["experimentType"]
-            )
-        )
-    else:
-        import typing
-
-        out["experiment_type"] = typing.cast(
-            "capo_cloudwatchomni.types.experiment_type.ExperimentType", ""
-        )
-    if data.get("experimentConfig") is not None:
-        import capo_cloudwatchomni.types.experiment_config
-
-        out["experiment_config"] = (
-            capo_cloudwatchomni.types.experiment_config.deserialize_cbor(
-                data["experimentConfig"]
-            )
-        )
-    else:
-        out["experiment_config"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_cloudwatchomni.types.tag_map
-
-        out["tags"] = capo_cloudwatchomni.types.tag_map.deserialize_cbor(data["tags"])
     return out
 
 

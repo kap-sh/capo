@@ -33,24 +33,3 @@ def serialize_json(value: CreatePrivateConnectionInput) -> dict:
 
         out["tags"] = capo_devops_agent.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePrivateConnectionInput:
-    out: CreatePrivateConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("mode") is not None:
-        import capo_devops_agent.types.private_connection_mode
-
-        out["mode"] = capo_devops_agent.types.private_connection_mode.deserialize_json(
-            data["mode"]
-        )
-    else:
-        out["mode"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_devops_agent.types.tags
-
-        out["tags"] = capo_devops_agent.types.tags.deserialize_json(data["tags"])
-    return out

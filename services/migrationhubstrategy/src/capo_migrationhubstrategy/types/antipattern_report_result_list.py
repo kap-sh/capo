@@ -11,19 +11,6 @@ AntipatternReportResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AntipatternReportResultList) -> list:
-    import capo_migrationhubstrategy.types.antipattern_report_result
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_migrationhubstrategy.types.antipattern_report_result.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AntipatternReportResultList:
     import capo_migrationhubstrategy.types.antipattern_report_result
 

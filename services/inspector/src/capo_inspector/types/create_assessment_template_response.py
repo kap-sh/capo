@@ -14,12 +14,6 @@ class CreateAssessmentTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAssessmentTemplateResponse) -> dict:
-    out: dict = {}
-    out["assessmentTemplateArn"] = value["assessment_template_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAssessmentTemplateResponse:
     out: CreateAssessmentTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentTemplateArn") is not None:

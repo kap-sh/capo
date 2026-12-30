@@ -20,27 +20,6 @@ class ExperienceEntitiesSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExperienceEntitiesSummary) -> dict:
-    out: dict = {}
-    if "entity_id" in value:
-        out["EntityId"] = value["entity_id"]
-    if "entity_type" in value:
-        import capo_kendra.types.entity_type
-
-        out["EntityType"] = capo_kendra.types.entity_type.serialize_aws_json_1_1(
-            value["entity_type"]
-        )
-    if "display_data" in value:
-        import capo_kendra.types.entity_display_data
-
-        out["DisplayData"] = (
-            capo_kendra.types.entity_display_data.serialize_aws_json_1_1(
-                value["display_data"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExperienceEntitiesSummary:
     out: ExperienceEntitiesSummary = {}  # type: ignore[typeddict-item]
     if data.get("EntityId") is not None:

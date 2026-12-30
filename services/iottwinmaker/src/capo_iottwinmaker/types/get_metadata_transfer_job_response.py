@@ -51,53 +51,6 @@ class GetMetadataTransferJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMetadataTransferJobResponse) -> dict:
-    out: dict = {}
-    out["metadataTransferJobId"] = value["metadata_transfer_job_id"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_iottwinmaker.types.source_configurations
-
-    out["sources"] = capo_iottwinmaker.types.source_configurations.serialize_json(
-        value["sources"]
-    )
-    import capo_iottwinmaker.types.destination_configuration
-
-    out["destination"] = (
-        capo_iottwinmaker.types.destination_configuration.serialize_json(
-            value["destination"]
-        )
-    )
-    out["metadataTransferJobRole"] = value["metadata_transfer_job_role"]
-    if "report_url" in value:
-        out["reportUrl"] = value["report_url"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    import capo_iottwinmaker.types.metadata_transfer_job_status
-
-    out["status"] = capo_iottwinmaker.types.metadata_transfer_job_status.serialize_json(
-        value["status"]
-    )
-    if "progress" in value:
-        import capo_iottwinmaker.types.metadata_transfer_job_progress
-
-        out["progress"] = (
-            capo_iottwinmaker.types.metadata_transfer_job_progress.serialize_json(
-                value["progress"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMetadataTransferJobResponse:
     out: GetMetadataTransferJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadataTransferJobId") is not None:

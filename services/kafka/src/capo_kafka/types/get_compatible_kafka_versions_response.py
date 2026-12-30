@@ -16,19 +16,6 @@ class GetCompatibleKafkaVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCompatibleKafkaVersionsResponse) -> dict:
-    out: dict = {}
-    if "compatible_kafka_versions" in value:
-        import capo_kafka.types.__list_of_compatible_kafka_version
-
-        out["compatibleKafkaVersions"] = (
-            capo_kafka.types.__list_of_compatible_kafka_version.serialize_json(
-                value["compatible_kafka_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCompatibleKafkaVersionsResponse:
     out: GetCompatibleKafkaVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("compatibleKafkaVersions") is not None:

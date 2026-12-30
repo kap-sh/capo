@@ -26,31 +26,6 @@ class ScheduledQueryDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduledQueryDestination) -> dict:
-    out: dict = {}
-    if "destination_type" in value:
-        import capo_cloudwatch_logs.types.scheduled_query_destination_type
-
-        out["destinationType"] = (
-            capo_cloudwatch_logs.types.scheduled_query_destination_type.serialize_aws_json_1_1(
-                value["destination_type"]
-            )
-        )
-    if "destination_identifier" in value:
-        out["destinationIdentifier"] = value["destination_identifier"]
-    if "status" in value:
-        import capo_cloudwatch_logs.types.action_status
-
-        out["status"] = capo_cloudwatch_logs.types.action_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "processed_identifier" in value:
-        out["processedIdentifier"] = value["processed_identifier"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScheduledQueryDestination:
     out: ScheduledQueryDestination = {}  # type: ignore[typeddict-item]
     if data.get("destinationType") is not None:

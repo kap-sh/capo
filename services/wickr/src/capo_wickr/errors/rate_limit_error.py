@@ -17,12 +17,6 @@ class RateLimitError_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RateLimitError_) -> dict:
-    out: dict = {}
-    out["message"] = value.get("message", "Too many requests sent")
-    return out
-
-
 def deserialize_json(data: dict) -> RateLimitError_:
     out: RateLimitError_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -15,33 +15,6 @@ class SizingProjection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingProjection) -> dict:
-    out: dict = {}
-    out["Year"] = value["year"]
-    out["RequiredNodeCount"] = value["required_node_count"]
-    out["DataStorageSizeTiBPerNode"] = (
-        "NaN"
-        if value["data_storage_size_ti_b_per_node"]
-        != value["data_storage_size_ti_b_per_node"]
-        else "Infinity"
-        if value["data_storage_size_ti_b_per_node"] == float("inf")
-        else "-Infinity"
-        if value["data_storage_size_ti_b_per_node"] == float("-inf")
-        else value["data_storage_size_ti_b_per_node"]
-    )
-    out["MetadataStorageSizeTiBPerNode"] = (
-        "NaN"
-        if value["metadata_storage_size_ti_b_per_node"]
-        != value["metadata_storage_size_ti_b_per_node"]
-        else "Infinity"
-        if value["metadata_storage_size_ti_b_per_node"] == float("inf")
-        else "-Infinity"
-        if value["metadata_storage_size_ti_b_per_node"] == float("-inf")
-        else value["metadata_storage_size_ti_b_per_node"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SizingProjection:
     out: SizingProjection = {}  # type: ignore[typeddict-item]
     if data.get("Year") is not None:

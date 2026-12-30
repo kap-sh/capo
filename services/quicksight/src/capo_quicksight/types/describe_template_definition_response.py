@@ -39,39 +39,6 @@ class DescribeTemplateDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTemplateDefinitionResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "template_id" in value:
-        out["TemplateId"] = value["template_id"]
-    if "errors" in value:
-        import capo_quicksight.types.template_error_list
-
-        out["Errors"] = capo_quicksight.types.template_error_list.serialize_json(
-            value["errors"]
-        )
-    if "resource_status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["ResourceStatus"] = capo_quicksight.types.resource_status.serialize_json(
-            value["resource_status"]
-        )
-    if "theme_arn" in value:
-        out["ThemeArn"] = value["theme_arn"]
-    if "definition" in value:
-        import capo_quicksight.types.template_version_definition
-
-        out["Definition"] = (
-            capo_quicksight.types.template_version_definition.serialize_json(
-                value["definition"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTemplateDefinitionResponse:
     out: DescribeTemplateDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

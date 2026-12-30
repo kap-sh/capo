@@ -37,29 +37,6 @@ def serialize_json(value: GuardrailTopicPolicyConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailTopicPolicyConfig:
-    out: GuardrailTopicPolicyConfig = {}  # type: ignore[typeddict-item]
-    if data.get("topicsConfig") is not None:
-        import capo_bedrock.types.guardrail_topics_config
-
-        out["topics_config"] = (
-            capo_bedrock.types.guardrail_topics_config.deserialize_json(
-                data["topicsConfig"]
-            )
-        )
-    else:
-        out["topics_config"] = []
-    if data.get("tierConfig") is not None:
-        import capo_bedrock.types.guardrail_topics_tier_config
-
-        out["tier_config"] = (
-            capo_bedrock.types.guardrail_topics_tier_config.deserialize_json(
-                data["tierConfig"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GuardrailTopicPolicyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "topics_config" in value:

@@ -24,28 +24,6 @@ class GlueRunConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueRunConfigurationOutput) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "data_access_role" in value:
-        out["dataAccessRole"] = value["data_access_role"]
-    import capo_datazone.types.relational_filter_configurations
-
-    out["relationalFilterConfigurations"] = (
-        capo_datazone.types.relational_filter_configurations.serialize_json(
-            value["relational_filter_configurations"]
-        )
-    )
-    if "auto_import_data_quality_result" in value:
-        out["autoImportDataQualityResult"] = value["auto_import_data_quality_result"]
-    if "catalog_name" in value:
-        out["catalogName"] = value["catalog_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GlueRunConfigurationOutput:
     out: GlueRunConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

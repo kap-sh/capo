@@ -11,15 +11,6 @@ AssociatedSegmentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedSegmentsList) -> list:
-    import capo_customer_profiles.types.associated_segment
-
-    out: list = []
-    for item in value:
-        out.append(capo_customer_profiles.types.associated_segment.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AssociatedSegmentsList:
     import capo_customer_profiles.types.associated_segment
 

@@ -40,55 +40,6 @@ class GetConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorResponse) -> dict:
-    out: dict = {}
-    if "connector_arn" in value:
-        out["ConnectorArn"] = value["connector_arn"]
-    if "connector_id" in value:
-        out["ConnectorId"] = value["connector_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["CreatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["LastUpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "health" in value:
-        import capo_securityhub.types.cspm_health_check
-
-        out["Health"] = capo_securityhub.types.cspm_health_check.serialize_json(
-            value["health"]
-        )
-    if "provider_detail" in value:
-        import capo_securityhub.types.cspm_provider_detail
-
-        out["ProviderDetail"] = (
-            capo_securityhub.types.cspm_provider_detail.serialize_json(
-                value["provider_detail"]
-            )
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    if "enablement_status" in value:
-        import capo_securityhub.types.cspm_enablement_status
-
-        out["EnablementStatus"] = (
-            capo_securityhub.types.cspm_enablement_status.serialize_json(
-                value["enablement_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectorResponse:
     out: GetConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:

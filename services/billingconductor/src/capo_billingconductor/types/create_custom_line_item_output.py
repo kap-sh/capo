@@ -16,13 +16,6 @@ class CreateCustomLineItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomLineItemOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCustomLineItemOutput:
     out: CreateCustomLineItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

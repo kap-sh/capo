@@ -11,17 +11,6 @@ ObservationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ObservationList) -> list:
-    import capo_application_insights.types.observation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_application_insights.types.observation.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ObservationList:
     import capo_application_insights.types.observation
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> ObservationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObservationList) -> list:
-    import capo_application_insights.types.observation
-
-    out: list = []
-    for item in value:
-        out.append(capo_application_insights.types.observation.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ObservationList:
     import capo_application_insights.types.observation
 

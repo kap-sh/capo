@@ -23,24 +23,6 @@ class RouteWebLink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteWebLink) -> dict:
-    out: dict = {}
-    if "anchor_text" in value:
-        out["AnchorText"] = value["anchor_text"]
-    out["Description"] = value["description"]
-    if "device_type" in value:
-        import capo_geo_routes.types.route_web_link_device_type
-
-        out["DeviceType"] = (
-            capo_geo_routes.types.route_web_link_device_type.serialize_json(
-                value["device_type"]
-            )
-        )
-    if "url" in value:
-        out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteWebLink:
     out: RouteWebLink = {}  # type: ignore[typeddict-item]
     if data.get("AnchorText") is not None:

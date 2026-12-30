@@ -32,17 +32,6 @@ def serialize_aws_json_1_0(value: DescribeTLSInspectionConfigurationRequest) -> 
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DescribeTLSInspectionConfigurationRequest:
-    out: DescribeTLSInspectionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TLSInspectionConfigurationArn") is not None:
-        out["tls_inspection_configuration_arn"] = data["TLSInspectionConfigurationArn"]
-    if data.get("TLSInspectionConfigurationName") is not None:
-        out["tls_inspection_configuration_name"] = data[
-            "TLSInspectionConfigurationName"
-        ]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeTLSInspectionConfigurationRequest) -> dict:
     out: dict = {}
@@ -51,16 +40,5 @@ def serialize_cbor(value: DescribeTLSInspectionConfigurationRequest) -> dict:
     if "tls_inspection_configuration_name" in value:
         out["TLSInspectionConfigurationName"] = value[
             "tls_inspection_configuration_name"
-        ]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeTLSInspectionConfigurationRequest:
-    out: DescribeTLSInspectionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TLSInspectionConfigurationArn") is not None:
-        out["tls_inspection_configuration_arn"] = data["TLSInspectionConfigurationArn"]
-    if data.get("TLSInspectionConfigurationName") is not None:
-        out["tls_inspection_configuration_name"] = data[
-            "TLSInspectionConfigurationName"
         ]
     return out

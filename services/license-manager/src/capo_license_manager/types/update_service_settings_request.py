@@ -56,30 +56,3 @@ def serialize_aws_json_1_1(value: UpdateServiceSettingsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateServiceSettingsRequest:
-    out: UpdateServiceSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("S3BucketArn") is not None:
-        out["s3_bucket_arn"] = data["S3BucketArn"]
-    if data.get("SnsTopicArn") is not None:
-        out["sns_topic_arn"] = data["SnsTopicArn"]
-    if data.get("OrganizationConfiguration") is not None:
-        import capo_license_manager.types.organization_configuration
-
-        out["organization_configuration"] = (
-            capo_license_manager.types.organization_configuration.deserialize_aws_json_1_1(
-                data["OrganizationConfiguration"]
-            )
-        )
-    if data.get("EnableCrossAccountsDiscovery") is not None:
-        out["enable_cross_accounts_discovery"] = data["EnableCrossAccountsDiscovery"]
-    if data.get("EnabledDiscoverySourceRegions") is not None:
-        import capo_license_manager.types.string_list
-
-        out["enabled_discovery_source_regions"] = (
-            capo_license_manager.types.string_list.deserialize_aws_json_1_1(
-                data["EnabledDiscoverySourceRegions"]
-            )
-        )
-    return out

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DataSourceGroup) -> dict:
     out["GroupId"] = value["group_id"]
     out["DataSourceId"] = value["data_source_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DataSourceGroup:
-    out: DataSourceGroup = {}  # type: ignore[typeddict-item]
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    return out

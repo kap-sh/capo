@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.integer
@@ -87,58 +85,3 @@ def serialize_ec2_query(
         capo_ec2.types.tag_specification_list.serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
-
-
-def deserialize_ec2_query(el: Element) -> AllocateIpamPoolCidrRequest:
-    out: AllocateIpamPoolCidrRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_pool_id = el.find("IpamPoolId")
-    if child_ipam_pool_id is not None:
-        out["ipam_pool_id"] = str(child_ipam_pool_id.text or "")
-    child_cidr = el.find("Cidr")
-    if child_cidr is not None:
-        out["cidr"] = str(child_cidr.text or "")
-    child_netmask_length = el.find("NetmaskLength")
-    if child_netmask_length is not None:
-        out["netmask_length"] = int(child_netmask_length.text or "")
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_preview_next_cidr = el.find("PreviewNextCidr")
-    if child_preview_next_cidr is not None:
-        out["preview_next_cidr"] = (
-            child_preview_next_cidr.text or ""
-        ).lower() == "true"
-    child_allowed_cidrs = el.find("AllowedCidr")
-    if child_allowed_cidrs is not None:
-        import capo_ec2.types.ipam_pool_allocation_allowed_cidrs
-
-        out["allowed_cidrs"] = (
-            capo_ec2.types.ipam_pool_allocation_allowed_cidrs.deserialize_ec2_query(
-                child_allowed_cidrs
-            )
-        )
-    child_disallowed_cidrs = el.find("DisallowedCidr")
-    if child_disallowed_cidrs is not None:
-        import capo_ec2.types.ipam_pool_allocation_disallowed_cidrs
-
-        out["disallowed_cidrs"] = (
-            capo_ec2.types.ipam_pool_allocation_disallowed_cidrs.deserialize_ec2_query(
-                child_disallowed_cidrs
-            )
-        )
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    return out

@@ -20,8 +20,3 @@ def serialize_xml(
     value: DeletePublicAccessBlockRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> DeletePublicAccessBlockRequest:
-    out: DeletePublicAccessBlockRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -11,17 +11,6 @@ AccountReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountReferenceList) -> list:
-    import capo_network_security_manager.types.account_reference
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_network_security_manager.types.account_reference.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AccountReferenceList:
     import capo_network_security_manager.types.account_reference
 

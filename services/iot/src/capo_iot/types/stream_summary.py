@@ -23,19 +23,6 @@ class StreamSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamSummary) -> dict:
-    out: dict = {}
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    if "stream_arn" in value:
-        out["streamArn"] = value["stream_arn"]
-    if "stream_version" in value:
-        out["streamVersion"] = value["stream_version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> StreamSummary:
     out: StreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:

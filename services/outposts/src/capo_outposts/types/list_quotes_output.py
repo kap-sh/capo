@@ -19,21 +19,6 @@ class ListQuotesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQuotesOutput) -> dict:
-    out: dict = {}
-    if "quotes" in value:
-        import capo_outposts.types.quote_summary_list_definition
-
-        out["Quotes"] = (
-            capo_outposts.types.quote_summary_list_definition.serialize_json(
-                value["quotes"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQuotesOutput:
     out: ListQuotesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Quotes") is not None:

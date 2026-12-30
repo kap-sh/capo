@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.iam_role_arn
     import capo_rds.types.string
@@ -33,17 +31,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}RoleArn", str(value["role_arn"])))
     if "feature_name" in value:
         pairs.append((f"{key_prefix}FeatureName", str(value["feature_name"])))
-
-
-def deserialize_query(el: Element) -> AddRoleToDBClusterMessage:
-    out: AddRoleToDBClusterMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_role_arn = el.find("RoleArn")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    child_feature_name = el.find("FeatureName")
-    if child_feature_name is not None:
-        out["feature_name"] = str(child_feature_name.text or "")
-    return out

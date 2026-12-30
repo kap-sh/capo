@@ -14,13 +14,6 @@ class StatementOutputData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatementOutputData) -> dict:
-    out: dict = {}
-    if "text_plain" in value:
-        out["TextPlain"] = value["text_plain"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StatementOutputData:
     out: StatementOutputData = {}  # type: ignore[typeddict-item]
     if data.get("TextPlain") is not None:

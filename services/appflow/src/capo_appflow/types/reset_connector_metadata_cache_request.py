@@ -45,22 +45,3 @@ def serialize_json(value: ResetConnectorMetadataCacheRequest) -> dict:
     if "api_version" in value:
         out["apiVersion"] = value["api_version"]
     return out
-
-
-def deserialize_json(data: dict) -> ResetConnectorMetadataCacheRequest:
-    out: ResetConnectorMetadataCacheRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectorProfileName") is not None:
-        out["connector_profile_name"] = data["connectorProfileName"]
-    if data.get("connectorType") is not None:
-        import capo_appflow.types.connector_type
-
-        out["connector_type"] = capo_appflow.types.connector_type.deserialize_json(
-            data["connectorType"]
-        )
-    if data.get("connectorEntityName") is not None:
-        out["connector_entity_name"] = data["connectorEntityName"]
-    if data.get("entitiesPath") is not None:
-        out["entities_path"] = data["entitiesPath"]
-    if data.get("apiVersion") is not None:
-        out["api_version"] = data["apiVersion"]
-    return out

@@ -14,17 +14,6 @@ class ItemResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ItemResponse) -> dict:
-    out: dict = {}
-    if "item" in value:
-        import capo_dynamodb.types.attribute_map
-
-        out["Item"] = capo_dynamodb.types.attribute_map.serialize_aws_json_1_0(
-            value["item"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ItemResponse:
     out: ItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("Item") is not None:

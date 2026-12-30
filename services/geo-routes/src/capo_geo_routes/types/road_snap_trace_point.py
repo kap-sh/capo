@@ -53,29 +53,6 @@ def serialize_json(value: RoadSnapTracePoint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RoadSnapTracePoint:
-    out: RoadSnapTracePoint = {}  # type: ignore[typeddict-item]
-    if data.get("Heading") is not None:
-        out["heading"] = float(data["Heading"])
-    else:
-        out["heading"] = 0
-    if data.get("Position") is not None:
-        import capo_geo_routes.types.position
-
-        out["position"] = capo_geo_routes.types.position.deserialize_json(
-            data["Position"]
-        )
-    else:
-        out["position"] = []
-    if data.get("Speed") is not None:
-        out["speed"] = float(data["Speed"])
-    else:
-        out["speed"] = 0
-    if data.get("Timestamp") is not None:
-        out["timestamp"] = data["Timestamp"]
-    return out
-
-
 def redact_sensitive(value: RoadSnapTracePoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "heading" in value:

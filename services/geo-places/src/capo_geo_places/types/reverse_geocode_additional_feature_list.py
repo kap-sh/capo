@@ -22,18 +22,3 @@ def serialize_json(value: ReverseGeocodeAdditionalFeatureList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> ReverseGeocodeAdditionalFeatureList:
-    import capo_geo_places.types.reverse_geocode_additional_feature
-
-    out: ReverseGeocodeAdditionalFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_places.types.reverse_geocode_additional_feature.deserialize_json(
-                item
-            )
-        )
-    return out

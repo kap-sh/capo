@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: MessageSystemAttributeList) -> list:
             capo_sqs.types.message_system_attribute_name.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> MessageSystemAttributeList:
-    import capo_sqs.types.message_system_attribute_name
-
-    out: MessageSystemAttributeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sqs.types.message_system_attribute_name.deserialize_aws_json_1_0(item)
-        )
-    return out

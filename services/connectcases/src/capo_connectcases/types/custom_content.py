@@ -14,16 +14,6 @@ class CustomContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomContent) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.field_value_list
-
-    out["fields"] = capo_connectcases.types.field_value_list.serialize_json(
-        value["fields"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomContent:
     out: CustomContent = {}  # type: ignore[typeddict-item]
     if data.get("fields") is not None:

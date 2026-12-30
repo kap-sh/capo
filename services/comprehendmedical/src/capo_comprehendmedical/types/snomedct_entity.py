@@ -51,69 +51,6 @@ class SNOMEDCTEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SNOMEDCTEntity) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "category" in value:
-        import capo_comprehendmedical.types.snomedct_entity_category
-
-        out["Category"] = (
-            capo_comprehendmedical.types.snomedct_entity_category.serialize_aws_json_1_1(
-                value["category"]
-            )
-        )
-    if "type" in value:
-        import capo_comprehendmedical.types.snomedct_entity_type
-
-        out["Type"] = (
-            capo_comprehendmedical.types.snomedct_entity_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "attributes" in value:
-        import capo_comprehendmedical.types.snomedct_attribute_list
-
-        out["Attributes"] = (
-            capo_comprehendmedical.types.snomedct_attribute_list.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    if "traits" in value:
-        import capo_comprehendmedical.types.snomedct_trait_list
-
-        out["Traits"] = (
-            capo_comprehendmedical.types.snomedct_trait_list.serialize_aws_json_1_1(
-                value["traits"]
-            )
-        )
-    if "snomedct_concepts" in value:
-        import capo_comprehendmedical.types.snomedct_concept_list
-
-        out["SNOMEDCTConcepts"] = (
-            capo_comprehendmedical.types.snomedct_concept_list.serialize_aws_json_1_1(
-                value["snomedct_concepts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTEntity:
     out: SNOMEDCTEntity = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -170,57 +107,6 @@ def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SNOMEDCTEntity) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "category" in value:
-        import capo_comprehendmedical.types.snomedct_entity_category
-
-        out["Category"] = (
-            capo_comprehendmedical.types.snomedct_entity_category.serialize_cbor(
-                value["category"]
-            )
-        )
-    if "type" in value:
-        import capo_comprehendmedical.types.snomedct_entity_type
-
-        out["Type"] = capo_comprehendmedical.types.snomedct_entity_type.serialize_cbor(
-            value["type"]
-        )
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    if "attributes" in value:
-        import capo_comprehendmedical.types.snomedct_attribute_list
-
-        out["Attributes"] = (
-            capo_comprehendmedical.types.snomedct_attribute_list.serialize_cbor(
-                value["attributes"]
-            )
-        )
-    if "traits" in value:
-        import capo_comprehendmedical.types.snomedct_trait_list
-
-        out["Traits"] = capo_comprehendmedical.types.snomedct_trait_list.serialize_cbor(
-            value["traits"]
-        )
-    if "snomedct_concepts" in value:
-        import capo_comprehendmedical.types.snomedct_concept_list
-
-        out["SNOMEDCTConcepts"] = (
-            capo_comprehendmedical.types.snomedct_concept_list.serialize_cbor(
-                value["snomedct_concepts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SNOMEDCTEntity:
     out: SNOMEDCTEntity = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

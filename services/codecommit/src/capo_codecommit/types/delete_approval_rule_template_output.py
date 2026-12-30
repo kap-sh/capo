@@ -16,12 +16,6 @@ class DeleteApprovalRuleTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteApprovalRuleTemplateOutput) -> dict:
-    out: dict = {}
-    out["approvalRuleTemplateId"] = value["approval_rule_template_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteApprovalRuleTemplateOutput:
     out: DeleteApprovalRuleTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvalRuleTemplateId") is not None:

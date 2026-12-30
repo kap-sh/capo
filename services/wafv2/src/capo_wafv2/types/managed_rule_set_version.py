@@ -27,35 +27,6 @@ class ManagedRuleSetVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedRuleSetVersion) -> dict:
-    out: dict = {}
-    if "associated_rule_group_arn" in value:
-        out["AssociatedRuleGroupArn"] = value["associated_rule_group_arn"]
-    if "capacity" in value:
-        out["Capacity"] = value["capacity"]
-    if "forecasted_lifetime" in value:
-        out["ForecastedLifetime"] = value["forecasted_lifetime"]
-    if "publish_timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["PublishTimestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["publish_timestamp"]
-        )
-    if "last_update_timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["LastUpdateTimestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["last_update_timestamp"]
-        )
-    if "expiry_timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["ExpiryTimestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["expiry_timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedRuleSetVersion:
     out: ManagedRuleSetVersion = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedRuleGroupArn") is not None:

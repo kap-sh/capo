@@ -24,29 +24,6 @@ class CapacityReservationCommitmentInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationCommitmentInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "committed_instance_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CommittedInstanceCount",
-                str(value["committed_instance_count"]),
-            )
-        )
-    if "commitment_end_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["commitment_end_date"], pairs, f"{key_prefix}CommitmentEndDate"
-        )
-    if "commitment_duration" in value:
-        pairs.append(
-            (f"{key_prefix}CommitmentDuration", str(value["commitment_duration"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationCommitmentInfo:
     out: CapacityReservationCommitmentInfo = {}  # type: ignore[typeddict-item]
     child_committed_instance_count = el.find("committedInstanceCount")

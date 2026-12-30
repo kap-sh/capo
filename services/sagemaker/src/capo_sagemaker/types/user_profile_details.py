@@ -30,35 +30,6 @@ class UserProfileDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserProfileDetails) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "user_profile_name" in value:
-        out["UserProfileName"] = value["user_profile_name"]
-    if "status" in value:
-        import capo_sagemaker.types.user_profile_status
-
-        out["Status"] = capo_sagemaker.types.user_profile_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserProfileDetails:
     out: UserProfileDetails = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

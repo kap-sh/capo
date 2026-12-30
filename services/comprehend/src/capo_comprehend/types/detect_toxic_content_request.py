@@ -34,35 +34,6 @@ def serialize_aws_json_1_1(value: DetectToxicContentRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DetectToxicContentRequest:
-    out: DetectToxicContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TextSegments") is not None:
-        import capo_comprehend.types.list_of_text_segments
-
-        out["text_segments"] = (
-            capo_comprehend.types.list_of_text_segments.deserialize_aws_json_1_1(
-                data["TextSegments"]
-            )
-        )
-    else:
-        out["text_segments"] = []
-    if data.get("LanguageCode") is not None:
-        import capo_comprehend.types.language_code
-
-        out["language_code"] = (
-            capo_comprehend.types.language_code.deserialize_aws_json_1_1(
-                data["LanguageCode"]
-            )
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_comprehend.types.language_code.LanguageCode", ""
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DetectToxicContentRequest) -> dict:
     out: dict = {}
@@ -76,33 +47,6 @@ def serialize_cbor(value: DetectToxicContentRequest) -> dict:
     out["LanguageCode"] = capo_comprehend.types.language_code.serialize_cbor(
         value["language_code"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DetectToxicContentRequest:
-    out: DetectToxicContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TextSegments") is not None:
-        import capo_comprehend.types.list_of_text_segments
-
-        out["text_segments"] = (
-            capo_comprehend.types.list_of_text_segments.deserialize_cbor(
-                data["TextSegments"]
-            )
-        )
-    else:
-        out["text_segments"] = []
-    if data.get("LanguageCode") is not None:
-        import capo_comprehend.types.language_code
-
-        out["language_code"] = capo_comprehend.types.language_code.deserialize_cbor(
-            data["LanguageCode"]
-        )
-    else:
-        import typing
-
-        out["language_code"] = typing.cast(
-            "capo_comprehend.types.language_code.LanguageCode", ""
-        )
     return out
 
 

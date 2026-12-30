@@ -27,26 +27,3 @@ def serialize_json(value: RestoreBranchRequest) -> dict:
         value["restore_to_time"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> RestoreBranchRequest:
-    out: RestoreBranchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BranchArn") is not None:
-        out["branch_arn"] = data["BranchArn"]
-    else:
-        out["branch_arn"] = ""
-    if data.get("RestoreToTime") is not None:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["restore_to_time"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
-                data["RestoreToTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["restore_to_time"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    return out

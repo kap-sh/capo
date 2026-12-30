@@ -18,21 +18,6 @@ class ReturnControlResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReturnControlResults) -> dict:
-    out: dict = {}
-    if "invocation_id" in value:
-        out["invocationId"] = value["invocation_id"]
-    if "return_control_invocation_results" in value:
-        import capo_bedrock_agent_runtime.types.return_control_invocation_results
-
-        out["returnControlInvocationResults"] = (
-            capo_bedrock_agent_runtime.types.return_control_invocation_results.serialize_json(
-                value["return_control_invocation_results"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReturnControlResults:
     out: ReturnControlResults = {}  # type: ignore[typeddict-item]
     if data.get("invocationId") is not None:

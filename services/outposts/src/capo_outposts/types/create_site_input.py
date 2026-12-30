@@ -65,43 +65,6 @@ def serialize_json(value: CreateSiteInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSiteInput:
-    out: CreateSiteInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Notes") is not None:
-        out["notes"] = data["Notes"]
-    if data.get("Tags") is not None:
-        import capo_outposts.types.tag_map
-
-        out["tags"] = capo_outposts.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("OperatingAddress") is not None:
-        import capo_outposts.types.address
-
-        out["operating_address"] = capo_outposts.types.address.deserialize_json(
-            data["OperatingAddress"]
-        )
-    if data.get("ShippingAddress") is not None:
-        import capo_outposts.types.address
-
-        out["shipping_address"] = capo_outposts.types.address.deserialize_json(
-            data["ShippingAddress"]
-        )
-    if data.get("RackPhysicalProperties") is not None:
-        import capo_outposts.types.rack_physical_properties
-
-        out["rack_physical_properties"] = (
-            capo_outposts.types.rack_physical_properties.deserialize_json(
-                data["RackPhysicalProperties"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateSiteInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operating_address" in value:

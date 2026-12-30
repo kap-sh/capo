@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.cluster_identifier_list
 
@@ -28,17 +26,3 @@ def serialize_query(
         capo_redshift.types.cluster_identifier_list.serialize_query(
             value["cluster_ids"], pairs, f"{key_prefix}ClusterIds"
         )
-
-
-def deserialize_query(el: Element) -> GetIdentityCenterAuthTokenRequest:
-    out: GetIdentityCenterAuthTokenRequest = {}  # type: ignore[typeddict-item]
-    child_cluster_ids = el.find("ClusterIds")
-    if child_cluster_ids is not None:
-        import capo_redshift.types.cluster_identifier_list
-
-        out["cluster_ids"] = (
-            capo_redshift.types.cluster_identifier_list.deserialize_query(
-                child_cluster_ids
-            )
-        )
-    return out

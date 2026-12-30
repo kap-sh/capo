@@ -48,44 +48,6 @@ class ManagedLoginBrandingType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedLoginBrandingType) -> dict:
-    out: dict = {}
-    if "managed_login_branding_id" in value:
-        out["ManagedLoginBrandingId"] = value["managed_login_branding_id"]
-    if "managed_login_branding_name" in value:
-        out["ManagedLoginBrandingName"] = value["managed_login_branding_name"]
-    if "user_pool_id" in value:
-        out["UserPoolId"] = value["user_pool_id"]
-    out["UseCognitoProvidedValues"] = value.get("use_cognito_provided_values", False)
-    if "settings" in value:
-        out["Settings"] = value["settings"]
-    if "assets" in value:
-        import capo_cognito_identity_provider.types.asset_list_type
-
-        out["Assets"] = (
-            capo_cognito_identity_provider.types.asset_list_type.serialize_aws_json_1_1(
-                value["assets"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CreationDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["LastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingType:
     out: ManagedLoginBrandingType = {}  # type: ignore[typeddict-item]
     if data.get("ManagedLoginBrandingId") is not None:

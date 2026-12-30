@@ -88,53 +88,6 @@ def serialize_aws_json_1_1(value: ConfirmSignUpRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfirmSignUpRequest:
-    out: ConfirmSignUpRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("SecretHash") is not None:
-        out["secret_hash"] = data["SecretHash"]
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("ConfirmationCode") is not None:
-        out["confirmation_code"] = data["ConfirmationCode"]
-    else:
-        out["confirmation_code"] = ""
-    if data.get("ForceAliasCreation") is not None:
-        out["force_alias_creation"] = data["ForceAliasCreation"]
-    if data.get("AnalyticsMetadata") is not None:
-        import capo_cognito_identity_provider.types.analytics_metadata_type
-
-        out["analytics_metadata"] = (
-            capo_cognito_identity_provider.types.analytics_metadata_type.deserialize_aws_json_1_1(
-                data["AnalyticsMetadata"]
-            )
-        )
-    if data.get("UserContextData") is not None:
-        import capo_cognito_identity_provider.types.user_context_data_type
-
-        out["user_context_data"] = (
-            capo_cognito_identity_provider.types.user_context_data_type.deserialize_aws_json_1_1(
-                data["UserContextData"]
-            )
-        )
-    if data.get("ClientMetadata") is not None:
-        import capo_cognito_identity_provider.types.client_metadata_type
-
-        out["client_metadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.deserialize_aws_json_1_1(
-                data["ClientMetadata"]
-            )
-        )
-    if data.get("Session") is not None:
-        out["session"] = data["Session"]
-    return out
-
-
 def redact_sensitive(value: ConfirmSignUpRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:

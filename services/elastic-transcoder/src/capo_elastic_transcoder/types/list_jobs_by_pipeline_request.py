@@ -22,16 +22,3 @@ class ListJobsByPipelineRequest(TypedDict, closed=True):
 def serialize_json(value: ListJobsByPipelineRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListJobsByPipelineRequest:
-    out: ListJobsByPipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineId") is not None:
-        out["pipeline_id"] = data["PipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("Ascending") is not None:
-        out["ascending"] = data["Ascending"]
-    if data.get("PageToken") is not None:
-        out["page_token"] = data["PageToken"]
-    return out

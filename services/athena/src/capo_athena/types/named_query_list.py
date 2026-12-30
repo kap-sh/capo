@@ -9,15 +9,6 @@ NamedQueryList: TypeAlias = list["capo_athena.types.named_query.NamedQuery"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedQueryList) -> list:
-    import capo_athena.types.named_query
-
-    out: list = []
-    for item in value:
-        out.append(capo_athena.types.named_query.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NamedQueryList:
     import capo_athena.types.named_query
 

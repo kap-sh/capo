@@ -19,19 +19,6 @@ class ComplianceByConfigRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceByConfigRule) -> dict:
-    out: dict = {}
-    if "config_rule_name" in value:
-        out["ConfigRuleName"] = value["config_rule_name"]
-    if "compliance" in value:
-        import capo_config_service.types.compliance
-
-        out["Compliance"] = capo_config_service.types.compliance.serialize_aws_json_1_1(
-            value["compliance"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ComplianceByConfigRule:
     out: ComplianceByConfigRule = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:

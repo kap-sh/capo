@@ -38,32 +38,3 @@ def serialize_json(value: PutOriginEndpointPolicyRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PutOriginEndpointPolicyRequest:
-    out: PutOriginEndpointPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelGroupName") is not None:
-        out["channel_group_name"] = data["ChannelGroupName"]
-    else:
-        out["channel_group_name"] = ""
-    if data.get("ChannelName") is not None:
-        out["channel_name"] = data["ChannelName"]
-    else:
-        out["channel_name"] = ""
-    if data.get("OriginEndpointName") is not None:
-        out["origin_endpoint_name"] = data["OriginEndpointName"]
-    else:
-        out["origin_endpoint_name"] = ""
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    else:
-        out["policy"] = ""
-    if data.get("CdnAuthConfiguration") is not None:
-        import capo_mediapackagev2.types.cdn_auth_configuration
-
-        out["cdn_auth_configuration"] = (
-            capo_mediapackagev2.types.cdn_auth_configuration.deserialize_json(
-                data["CdnAuthConfiguration"]
-            )
-        )
-    return out

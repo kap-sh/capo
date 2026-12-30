@@ -85,38 +85,3 @@ def serialize_aws_json_1_1(value: InstanceTypeConfig) -> dict:
             else value["priority"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InstanceTypeConfig:
-    out: InstanceTypeConfig = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceType") is not None:
-        out["instance_type"] = data["InstanceType"]
-    if data.get("WeightedCapacity") is not None:
-        out["weighted_capacity"] = data["WeightedCapacity"]
-    if data.get("BidPrice") is not None:
-        out["bid_price"] = data["BidPrice"]
-    if data.get("BidPriceAsPercentageOfOnDemandPrice") is not None:
-        out["bid_price_as_percentage_of_on_demand_price"] = float(
-            data["BidPriceAsPercentageOfOnDemandPrice"]
-        )
-    if data.get("EbsConfiguration") is not None:
-        import capo_emr.types.ebs_configuration
-
-        out["ebs_configuration"] = (
-            capo_emr.types.ebs_configuration.deserialize_aws_json_1_1(
-                data["EbsConfiguration"]
-            )
-        )
-    if data.get("Configurations") is not None:
-        import capo_emr.types.configuration_list
-
-        out["configurations"] = (
-            capo_emr.types.configuration_list.deserialize_aws_json_1_1(
-                data["Configurations"]
-            )
-        )
-    if data.get("CustomAmiId") is not None:
-        out["custom_ami_id"] = data["CustomAmiId"]
-    if data.get("Priority") is not None:
-        out["priority"] = float(data["Priority"])
-    return out

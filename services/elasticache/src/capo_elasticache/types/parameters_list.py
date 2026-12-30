@@ -11,20 +11,6 @@ ParametersList: TypeAlias = list["capo_elasticache.types.parameter.Parameter"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ParametersList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.parameter
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.parameter.serialize_query(
-            item, pairs, f"{prefix}.Parameter.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ParametersList:
     import capo_elasticache.types.parameter
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> ParametersList:
     for child in el.findall("Parameter"):
         out.append(capo_elasticache.types.parameter.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: ParametersList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.parameter
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.parameter.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ParametersList:

@@ -14,17 +14,6 @@ class UpdatePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageResponse) -> dict:
-    out: dict = {}
-    if "package_details" in value:
-        import capo_opensearch.types.package_details
-
-        out["PackageDetails"] = capo_opensearch.types.package_details.serialize_json(
-            value["package_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePackageResponse:
     out: UpdatePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageDetails") is not None:

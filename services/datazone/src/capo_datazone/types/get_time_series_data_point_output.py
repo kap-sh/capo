@@ -32,31 +32,6 @@ class GetTimeSeriesDataPointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTimeSeriesDataPointOutput) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "entity_id" in value:
-        out["entityId"] = value["entity_id"]
-    if "entity_type" in value:
-        import capo_datazone.types.time_series_entity_type
-
-        out["entityType"] = capo_datazone.types.time_series_entity_type.serialize_json(
-            value["entity_type"]
-        )
-    if "form_name" in value:
-        out["formName"] = value["form_name"]
-    if "form" in value:
-        import capo_datazone.types.time_series_data_point_form_output
-
-        out["form"] = (
-            capo_datazone.types.time_series_data_point_form_output.serialize_json(
-                value["form"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTimeSeriesDataPointOutput:
     out: GetTimeSeriesDataPointOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

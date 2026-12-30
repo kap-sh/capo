@@ -23,16 +23,3 @@ class ListTargetsForSecurityProfileRequest(TypedDict, closed=True):
 def serialize_json(value: ListTargetsForSecurityProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListTargetsForSecurityProfileRequest:
-    out: ListTargetsForSecurityProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("securityProfileName") is not None:
-        out["security_profile_name"] = data["securityProfileName"]
-    else:
-        out["security_profile_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

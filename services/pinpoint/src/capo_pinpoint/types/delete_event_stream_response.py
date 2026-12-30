@@ -13,17 +13,6 @@ class DeleteEventStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEventStreamResponse) -> dict:
-    out: dict = {}
-    if "event_stream" in value:
-        import capo_pinpoint.types.event_stream
-
-        out["EventStream"] = capo_pinpoint.types.event_stream.serialize_json(
-            value["event_stream"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteEventStreamResponse:
     out: DeleteEventStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventStream") is not None:

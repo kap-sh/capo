@@ -43,61 +43,6 @@ class EbsInstanceBlockDevice(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EbsInstanceBlockDevice, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "attach_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["attach_time"], pairs, f"{key_prefix}AttachTime"
-        )
-    if "delete_on_termination" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DeleteOnTermination",
-                "true" if value["delete_on_termination"] else "false",
-            )
-        )
-    if "status" in value:
-        import capo_ec2.types.attachment_status
-
-        capo_ec2.types.attachment_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "volume_id" in value:
-        pairs.append((f"{key_prefix}VolumeId", str(value["volume_id"])))
-    if "associated_resource" in value:
-        pairs.append(
-            (f"{key_prefix}AssociatedResource", str(value["associated_resource"]))
-        )
-    if "volume_owner_id" in value:
-        pairs.append((f"{key_prefix}VolumeOwnerId", str(value["volume_owner_id"])))
-    if "operator" in value:
-        import capo_ec2.types.operator_response
-
-        capo_ec2.types.operator_response.serialize_ec2_query(
-            value["operator"], pairs, f"{key_prefix}Operator"
-        )
-    if "ebs_card_index" in value:
-        pairs.append((f"{key_prefix}EbsCardIndex", str(value["ebs_card_index"])))
-    if "multi_availability_zone_configuration" in value:
-        import capo_ec2.types.multi_availability_zone_volume_configuration
-
-        capo_ec2.types.multi_availability_zone_volume_configuration.serialize_ec2_query(
-            value["multi_availability_zone_configuration"],
-            pairs,
-            f"{key_prefix}MultiAvailabilityZoneConfiguration",
-        )
-    if "trim_state" in value:
-        import capo_ec2.types.trim_state
-
-        capo_ec2.types.trim_state.serialize_ec2_query(
-            value["trim_state"], pairs, f"{key_prefix}TrimState"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> EbsInstanceBlockDevice:
     out: EbsInstanceBlockDevice = {}  # type: ignore[typeddict-item]
     child_attach_time = el.find("attachTime")

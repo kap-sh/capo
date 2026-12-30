@@ -26,29 +26,6 @@ class LinkedIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkedIssue) -> dict:
-    out: dict = {}
-    if "provider" in value:
-        import capo_securityagent.types.provider
-
-        out["provider"] = capo_securityagent.types.provider.serialize_json(
-            value["provider"]
-        )
-    if "integration_id" in value:
-        out["integrationId"] = value["integration_id"]
-    if "project_key" in value:
-        out["projectKey"] = value["project_key"]
-    if "issue_key" in value:
-        out["issueKey"] = value["issue_key"]
-    if "issue_id" in value:
-        out["issueId"] = value["issue_id"]
-    if "issue_url" in value:
-        out["issueUrl"] = value["issue_url"]
-    if "site_url" in value:
-        out["siteUrl"] = value["site_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> LinkedIssue:
     out: LinkedIssue = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:

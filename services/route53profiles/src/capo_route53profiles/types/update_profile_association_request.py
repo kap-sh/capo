@@ -27,16 +27,3 @@ def serialize_json(value: UpdateProfileAssociationRequest) -> dict:
     if "priority" in value:
         out["Priority"] = value["priority"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProfileAssociationRequest:
-    out: UpdateProfileAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileAssociationId") is not None:
-        out["profile_association_id"] = data["ProfileAssociationId"]
-    else:
-        out["profile_association_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Priority") is not None:
-        out["priority"] = data["Priority"]
-    return out

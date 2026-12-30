@@ -25,25 +25,6 @@ class CreateVariantStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVariantStoreResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "reference" in value:
-        import capo_omics.types.reference_item
-
-        out["reference"] = capo_omics.types.reference_item.serialize_json(
-            value["reference"]
-        )
-    out["status"] = value["status"]
-    out["name"] = value["name"]
-    import capo_omics.types.creation_time
-
-    out["creationTime"] = capo_omics.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateVariantStoreResponse:
     out: CreateVariantStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

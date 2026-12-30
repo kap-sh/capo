@@ -11,17 +11,6 @@ DomainVerificationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainVerificationList) -> list:
-    import capo_vpc_lattice.types.domain_verification_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_vpc_lattice.types.domain_verification_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DomainVerificationList:
     import capo_vpc_lattice.types.domain_verification_summary
 

@@ -24,26 +24,6 @@ class GetAllowedImagesSettingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetAllowedImagesSettingsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-    if "image_criteria" in value:
-        import capo_ec2.types.image_criterion_list
-
-        capo_ec2.types.image_criterion_list.serialize_ec2_query(
-            value["image_criteria"], pairs, f"{key_prefix}ImageCriterionSet"
-        )
-    if "managed_by" in value:
-        import capo_ec2.types.managed_by
-
-        capo_ec2.types.managed_by.serialize_ec2_query(
-            value["managed_by"], pairs, f"{key_prefix}ManagedBy"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetAllowedImagesSettingsResult:
     out: GetAllowedImagesSettingsResult = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")

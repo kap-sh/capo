@@ -38,24 +38,3 @@ def serialize_aws_json_1_0(value: InstanceHealthChecksRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> InstanceHealthChecksRequest:
-    out: InstanceHealthChecksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("healthMonitoring") is not None:
-        import capo_pcs.types.health_monitoring
-
-        out["health_monitoring"] = (
-            capo_pcs.types.health_monitoring.deserialize_aws_json_1_0(
-                data["healthMonitoring"]
-            )
-        )
-    if data.get("deepHealthChecks") is not None:
-        import capo_pcs.types.deep_health_checks
-
-        out["deep_health_checks"] = (
-            capo_pcs.types.deep_health_checks.deserialize_aws_json_1_0(
-                data["deepHealthChecks"]
-            )
-        )
-    return out

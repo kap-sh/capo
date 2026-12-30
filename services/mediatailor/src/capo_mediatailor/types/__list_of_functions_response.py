@@ -9,15 +9,6 @@ __listOfFunctionsResponse: TypeAlias = list["capo_mediatailor.types.function.Fun
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfFunctionsResponse) -> list:
-    import capo_mediatailor.types.function
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediatailor.types.function.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfFunctionsResponse:
     import capo_mediatailor.types.function
 

@@ -16,12 +16,6 @@ class DataIntegrationFlowDatasetSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowDatasetSource) -> dict:
-    out: dict = {}
-    out["datasetIdentifier"] = value["dataset_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataIntegrationFlowDatasetSource:
     out: DataIntegrationFlowDatasetSource = {}  # type: ignore[typeddict-item]
     if data.get("datasetIdentifier") is not None:

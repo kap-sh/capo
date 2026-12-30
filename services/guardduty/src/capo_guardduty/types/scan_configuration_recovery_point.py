@@ -21,21 +21,6 @@ class ScanConfigurationRecoveryPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanConfigurationRecoveryPoint) -> dict:
-    out: dict = {}
-    if "backup_vault_name" in value:
-        out["backupVaultName"] = value["backup_vault_name"]
-    if "continuous_scan_details" in value:
-        import capo_guardduty.types.scan_configuration_continuous_scan_details
-
-        out["continuousScanDetails"] = (
-            capo_guardduty.types.scan_configuration_continuous_scan_details.serialize_json(
-                value["continuous_scan_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScanConfigurationRecoveryPoint:
     out: ScanConfigurationRecoveryPoint = {}  # type: ignore[typeddict-item]
     if data.get("backupVaultName") is not None:

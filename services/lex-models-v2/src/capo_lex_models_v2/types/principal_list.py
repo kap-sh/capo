@@ -16,14 +16,3 @@ def serialize_json(value: PrincipalList) -> list:
     for item in value:
         out.append(capo_lex_models_v2.types.principal.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> PrincipalList:
-    import capo_lex_models_v2.types.principal
-
-    out: PrincipalList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lex_models_v2.types.principal.deserialize_json(item))
-    return out

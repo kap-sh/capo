@@ -32,49 +32,6 @@ class ImageScanFindings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageScanFindings) -> dict:
-    out: dict = {}
-    if "image_scan_completed_at" in value:
-        import capo_ecr.types.scan_timestamp
-
-        out["imageScanCompletedAt"] = (
-            capo_ecr.types.scan_timestamp.serialize_aws_json_1_1(
-                value["image_scan_completed_at"]
-            )
-        )
-    if "vulnerability_source_updated_at" in value:
-        import capo_ecr.types.vulnerability_source_update_timestamp
-
-        out["vulnerabilitySourceUpdatedAt"] = (
-            capo_ecr.types.vulnerability_source_update_timestamp.serialize_aws_json_1_1(
-                value["vulnerability_source_updated_at"]
-            )
-        )
-    if "finding_severity_counts" in value:
-        import capo_ecr.types.finding_severity_counts
-
-        out["findingSeverityCounts"] = (
-            capo_ecr.types.finding_severity_counts.serialize_aws_json_1_1(
-                value["finding_severity_counts"]
-            )
-        )
-    if "findings" in value:
-        import capo_ecr.types.image_scan_finding_list
-
-        out["findings"] = capo_ecr.types.image_scan_finding_list.serialize_aws_json_1_1(
-            value["findings"]
-        )
-    if "enhanced_findings" in value:
-        import capo_ecr.types.enhanced_image_scan_finding_list
-
-        out["enhancedFindings"] = (
-            capo_ecr.types.enhanced_image_scan_finding_list.serialize_aws_json_1_1(
-                value["enhanced_findings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageScanFindings:
     out: ImageScanFindings = {}  # type: ignore[typeddict-item]
     if data.get("imageScanCompletedAt") is not None:

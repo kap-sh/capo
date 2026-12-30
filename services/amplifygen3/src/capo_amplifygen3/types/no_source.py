@@ -11,8 +11,3 @@ class NoSource(TypedDict, closed=True):
 def serialize_json(value: NoSource) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> NoSource:
-    out: NoSource = {}  # type: ignore[typeddict-item]
-    return out

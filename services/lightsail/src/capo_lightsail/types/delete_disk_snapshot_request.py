@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteDiskSnapshotRequest) -> dict:
     out: dict = {}
     out["diskSnapshotName"] = value["disk_snapshot_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDiskSnapshotRequest:
-    out: DeleteDiskSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("diskSnapshotName") is not None:
-        out["disk_snapshot_name"] = data["diskSnapshotName"]
-    else:
-        out["disk_snapshot_name"] = ""
-    return out

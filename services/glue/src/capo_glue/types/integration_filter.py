@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: IntegrationFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> IntegrationFilter:
-    out: IntegrationFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Values") is not None:
-        import capo_glue.types.integration_filter_values
-
-        out["values"] = (
-            capo_glue.types.integration_filter_values.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    return out

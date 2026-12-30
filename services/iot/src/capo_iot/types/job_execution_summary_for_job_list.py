@@ -11,15 +11,6 @@ JobExecutionSummaryForJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobExecutionSummaryForJobList) -> list:
-    import capo_iot.types.job_execution_summary_for_job
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot.types.job_execution_summary_for_job.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> JobExecutionSummaryForJobList:
     import capo_iot.types.job_execution_summary_for_job
 

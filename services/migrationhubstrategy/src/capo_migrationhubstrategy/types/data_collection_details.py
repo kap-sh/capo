@@ -35,37 +35,6 @@ class DataCollectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataCollectionDetails) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "servers" in value:
-        out["servers"] = value["servers"]
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    if "success" in value:
-        out["success"] = value["success"]
-    if "in_progress" in value:
-        out["inProgress"] = value["in_progress"]
-    if "start_time" in value:
-        import capo_migrationhubstrategy.types.time_stamp
-
-        out["startTime"] = capo_migrationhubstrategy.types.time_stamp.serialize_json(
-            value["start_time"]
-        )
-    if "completion_time" in value:
-        import capo_migrationhubstrategy.types.time_stamp
-
-        out["completionTime"] = (
-            capo_migrationhubstrategy.types.time_stamp.serialize_json(
-                value["completion_time"]
-            )
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataCollectionDetails:
     out: DataCollectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

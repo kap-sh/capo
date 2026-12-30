@@ -40,20 +40,3 @@ def serialize_aws_json_1_1(value: UpdateLookupTableRequest) -> dict:
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateLookupTableRequest:
-    out: UpdateLookupTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lookupTableArn") is not None:
-        out["lookup_table_arn"] = data["lookupTableArn"]
-    else:
-        out["lookup_table_arn"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tableBody") is not None:
-        out["table_body"] = data["tableBody"]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    return out

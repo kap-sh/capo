@@ -44,49 +44,6 @@ class ProfilingGroupDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfilingGroupDescription) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "agent_orchestration_config" in value:
-        import capo_codeguruprofiler.types.agent_orchestration_config
-
-        out["agentOrchestrationConfig"] = (
-            capo_codeguruprofiler.types.agent_orchestration_config.serialize_json(
-                value["agent_orchestration_config"]
-            )
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["createdAt"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["updatedAt"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "profiling_status" in value:
-        import capo_codeguruprofiler.types.profiling_status
-
-        out["profilingStatus"] = (
-            capo_codeguruprofiler.types.profiling_status.serialize_json(
-                value["profiling_status"]
-            )
-        )
-    if "compute_platform" in value:
-        out["computePlatform"] = value["compute_platform"]
-    if "tags" in value:
-        import capo_codeguruprofiler.types.tags_map
-
-        out["tags"] = capo_codeguruprofiler.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ProfilingGroupDescription:
     out: ProfilingGroupDescription = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

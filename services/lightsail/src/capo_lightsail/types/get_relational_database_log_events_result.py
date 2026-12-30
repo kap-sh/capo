@@ -19,23 +19,6 @@ class GetRelationalDatabaseLogEventsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRelationalDatabaseLogEventsResult) -> dict:
-    out: dict = {}
-    if "resource_log_events" in value:
-        import capo_lightsail.types.log_event_list
-
-        out["resourceLogEvents"] = (
-            capo_lightsail.types.log_event_list.serialize_aws_json_1_1(
-                value["resource_log_events"]
-            )
-        )
-    if "next_backward_token" in value:
-        out["nextBackwardToken"] = value["next_backward_token"]
-    if "next_forward_token" in value:
-        out["nextForwardToken"] = value["next_forward_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseLogEventsResult:
     out: GetRelationalDatabaseLogEventsResult = {}  # type: ignore[typeddict-item]
     if data.get("resourceLogEvents") is not None:

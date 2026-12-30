@@ -20,16 +20,3 @@ def serialize_json(value: CreateAppInstanceAdminRequest) -> dict:
     out: dict = {}
     out["AppInstanceAdminArn"] = value["app_instance_admin_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateAppInstanceAdminRequest:
-    out: CreateAppInstanceAdminRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppInstanceAdminArn") is not None:
-        out["app_instance_admin_arn"] = data["AppInstanceAdminArn"]
-    else:
-        out["app_instance_admin_arn"] = ""
-    if data.get("AppInstanceArn") is not None:
-        out["app_instance_arn"] = data["AppInstanceArn"]
-    else:
-        out["app_instance_arn"] = ""
-    return out

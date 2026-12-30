@@ -13,7 +13,3 @@ KeyFilterValues: TypeAlias = list[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: KeyFilterValues) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> KeyFilterValues:
-    return [item for item in data if item is not None]

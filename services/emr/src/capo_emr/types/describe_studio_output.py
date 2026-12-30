@@ -14,15 +14,6 @@ class DescribeStudioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStudioOutput) -> dict:
-    out: dict = {}
-    if "studio" in value:
-        import capo_emr.types.studio
-
-        out["Studio"] = capo_emr.types.studio.serialize_aws_json_1_1(value["studio"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeStudioOutput:
     out: DescribeStudioOutput = {}  # type: ignore[typeddict-item]
     if data.get("Studio") is not None:

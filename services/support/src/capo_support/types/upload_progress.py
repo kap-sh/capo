@@ -18,15 +18,6 @@ class UploadProgress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UploadProgress) -> dict:
-    out: dict = {}
-    if "total_parts" in value:
-        out["totalParts"] = value["total_parts"]
-    if "completed_parts_count" in value:
-        out["completedPartsCount"] = value["completed_parts_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UploadProgress:
     out: UploadProgress = {}  # type: ignore[typeddict-item]
     if data.get("totalParts") is not None:

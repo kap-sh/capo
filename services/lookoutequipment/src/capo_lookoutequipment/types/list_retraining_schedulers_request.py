@@ -44,22 +44,3 @@ def serialize_aws_json_1_0(value: ListRetrainingSchedulersRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListRetrainingSchedulersRequest:
-    out: ListRetrainingSchedulersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelNameBeginsWith") is not None:
-        out["model_name_begins_with"] = data["ModelNameBeginsWith"]
-    if data.get("Status") is not None:
-        import capo_lookoutequipment.types.retraining_scheduler_status
-
-        out["status"] = (
-            capo_lookoutequipment.types.retraining_scheduler_status.deserialize_aws_json_1_0(
-                data["Status"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

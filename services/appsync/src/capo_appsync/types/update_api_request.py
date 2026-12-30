@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appsync.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appsync.types.api_name
     import capo_appsync.types.event_config
@@ -34,27 +32,4 @@ def serialize_json(value: UpdateApiRequest) -> dict:
     out["eventConfig"] = capo_appsync.types.event_config.serialize_json(
         value["event_config"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateApiRequest:
-    out: UpdateApiRequest = {}  # type: ignore[typeddict-item]
-    if data.get("apiId") is not None:
-        out["api_id"] = data["apiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("ownerContact") is not None:
-        out["owner_contact"] = data["ownerContact"]
-    if data.get("eventConfig") is not None:
-        import capo_appsync.types.event_config
-
-        out["event_config"] = capo_appsync.types.event_config.deserialize_json(
-            data["eventConfig"]
-        )
-    else:
-        raise DeserializationError("UpdateApiRequest.event_config required")
     return out

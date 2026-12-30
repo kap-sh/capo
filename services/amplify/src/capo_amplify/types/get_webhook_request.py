@@ -17,12 +17,3 @@ class GetWebhookRequest(TypedDict, closed=True):
 def serialize_json(value: GetWebhookRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetWebhookRequest:
-    out: GetWebhookRequest = {}  # type: ignore[typeddict-item]
-    if data.get("webhookId") is not None:
-        out["webhook_id"] = data["webhookId"]
-    else:
-        out["webhook_id"] = ""
-    return out

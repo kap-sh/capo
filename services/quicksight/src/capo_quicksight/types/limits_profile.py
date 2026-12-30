@@ -36,32 +36,6 @@ class LimitsProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LimitsProfile) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["arn"] = value["arn"]
-    out["accountId"] = value["account_id"]
-    out["profileName"] = value["profile_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_quicksight.types.resource_limits_map
-
-    out["resourceLimits"] = capo_quicksight.types.resource_limits_map.serialize_json(
-        value["resource_limits"]
-    )
-    import capo_quicksight.types.timestamp
-
-    out["createdAt"] = capo_quicksight.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_quicksight.types.timestamp
-
-    out["updatedAt"] = capo_quicksight.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> LimitsProfile:
     out: LimitsProfile = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

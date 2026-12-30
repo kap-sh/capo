@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeArchiveRequest) -> dict:
     out: dict = {}
     out["ArchiveName"] = value["archive_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeArchiveRequest:
-    out: DescribeArchiveRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ArchiveName") is not None:
-        out["archive_name"] = data["ArchiveName"]
-    else:
-        out["archive_name"] = ""
-    return out

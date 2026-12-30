@@ -19,21 +19,6 @@ class ListModelMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelMetadataResponse) -> dict:
-    out: dict = {}
-    if "model_metadata_summaries" in value:
-        import capo_sagemaker.types.model_metadata_summaries
-
-        out["ModelMetadataSummaries"] = (
-            capo_sagemaker.types.model_metadata_summaries.serialize_aws_json_1_1(
-                value["model_metadata_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListModelMetadataResponse:
     out: ListModelMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelMetadataSummaries") is not None:

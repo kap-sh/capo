@@ -20,14 +20,5 @@ def serialize_json(input_to_serialize: MatterCommands) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MatterCommands:
-    out: MatterCommands = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out
-
-
 def redact_sensitive(value: MatterCommands) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

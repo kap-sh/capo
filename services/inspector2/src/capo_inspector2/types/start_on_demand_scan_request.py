@@ -30,28 +30,3 @@ def serialize_json(value: StartOnDemandScanRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartOnDemandScanRequest:
-    out: StartOnDemandScanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceId") is not None:
-        out["resource_id"] = data["resourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("resourceType") is not None:
-        import capo_inspector2.types.on_demand_resource_type
-
-        out["resource_type"] = (
-            capo_inspector2.types.on_demand_resource_type.deserialize_json(
-                data["resourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_type"] = typing.cast(
-            "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType", ""
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

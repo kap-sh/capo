@@ -22,21 +22,6 @@ class DeploymentBranch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentBranch) -> dict:
-    out: dict = {}
-    out["BranchName"] = value["branch_name"]
-    out["BranchArn"] = value["branch_arn"]
-    if "backend" in value:
-        import capo_amplifygen3.types.deployment_branch_backend
-
-        out["Backend"] = (
-            capo_amplifygen3.types.deployment_branch_backend.serialize_json(
-                value["backend"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentBranch:
     out: DeploymentBranch = {}  # type: ignore[typeddict-item]
     if data.get("BranchName") is not None:

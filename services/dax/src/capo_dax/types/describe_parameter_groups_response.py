@@ -19,21 +19,6 @@ class DescribeParameterGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeParameterGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "parameter_groups" in value:
-        import capo_dax.types.parameter_group_list
-
-        out["ParameterGroups"] = (
-            capo_dax.types.parameter_group_list.serialize_aws_json_1_1(
-                value["parameter_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeParameterGroupsResponse:
     out: DescribeParameterGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

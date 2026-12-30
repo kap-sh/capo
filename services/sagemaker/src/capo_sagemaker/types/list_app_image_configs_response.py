@@ -19,21 +19,6 @@ class ListAppImageConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAppImageConfigsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "app_image_configs" in value:
-        import capo_sagemaker.types.app_image_config_list
-
-        out["AppImageConfigs"] = (
-            capo_sagemaker.types.app_image_config_list.serialize_aws_json_1_1(
-                value["app_image_configs"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAppImageConfigsResponse:
     out: ListAppImageConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

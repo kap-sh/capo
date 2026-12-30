@@ -30,27 +30,6 @@ class RouteTransitSpan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitSpan) -> dict:
-    out: dict = {}
-    if "country" in value:
-        out["Country"] = value["country"]
-    if "distance" in value:
-        out["Distance"] = value["distance"]
-    if "duration" in value:
-        out["Duration"] = value["duration"]
-    if "geometry_offset" in value:
-        out["GeometryOffset"] = value["geometry_offset"]
-    if "names" in value:
-        import capo_geo_routes.types.localized_string_list
-
-        out["Names"] = capo_geo_routes.types.localized_string_list.serialize_json(
-            value["names"]
-        )
-    if "region" in value:
-        out["Region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransitSpan:
     out: RouteTransitSpan = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:

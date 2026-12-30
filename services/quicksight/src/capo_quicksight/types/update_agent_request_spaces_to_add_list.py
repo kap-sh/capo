@@ -11,7 +11,3 @@ UpdateAgentRequestSpacesToAddList: TypeAlias = list["capo_quicksight.types.arn.A
 # --- restJson1 ser/de ---
 def serialize_json(value: UpdateAgentRequestSpacesToAddList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> UpdateAgentRequestSpacesToAddList:
-    return [item for item in data if item is not None]

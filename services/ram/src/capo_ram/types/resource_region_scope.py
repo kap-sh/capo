@@ -9,9 +9,5 @@ ResourceRegionScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceRegionScope) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ResourceRegionScope:
     return cast(ResourceRegionScope, data)

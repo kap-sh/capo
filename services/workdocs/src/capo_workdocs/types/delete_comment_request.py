@@ -30,23 +30,6 @@ def serialize_json(value: DeleteCommentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeleteCommentRequest:
-    out: DeleteCommentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentId") is not None:
-        out["document_id"] = data["DocumentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("VersionId") is not None:
-        out["version_id"] = data["VersionId"]
-    else:
-        out["version_id"] = ""
-    if data.get("CommentId") is not None:
-        out["comment_id"] = data["CommentId"]
-    else:
-        out["comment_id"] = ""
-    return out
-
-
 def redact_sensitive(value: DeleteCommentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

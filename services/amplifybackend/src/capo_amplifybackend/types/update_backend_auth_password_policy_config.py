@@ -40,18 +40,3 @@ def serialize_json(value: UpdateBackendAuthPasswordPolicyConfig) -> dict:
             else value["minimum_length"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBackendAuthPasswordPolicyConfig:
-    out: UpdateBackendAuthPasswordPolicyConfig = {}  # type: ignore[typeddict-item]
-    if data.get("additionalConstraints") is not None:
-        import capo_amplifybackend.types.list_of_additional_constraints_element
-
-        out["additional_constraints"] = (
-            capo_amplifybackend.types.list_of_additional_constraints_element.deserialize_json(
-                data["additionalConstraints"]
-            )
-        )
-    if data.get("minimumLength") is not None:
-        out["minimum_length"] = float(data["minimumLength"])
-    return out

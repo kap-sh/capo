@@ -40,33 +40,6 @@ class DescribeDeviceJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDeviceJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "device_id" in value:
-        out["DeviceId"] = value["device_id"]
-    if "device_arn" in value:
-        out["DeviceArn"] = value["device_arn"]
-    if "device_name" in value:
-        out["DeviceName"] = value["device_name"]
-    if "device_type" in value:
-        out["DeviceType"] = value["device_type"]
-    if "image_version" in value:
-        out["ImageVersion"] = value["image_version"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "created_time" in value:
-        import capo_panorama.types.update_created_time
-
-        out["CreatedTime"] = capo_panorama.types.update_created_time.serialize_json(
-            value["created_time"]
-        )
-    if "job_type" in value:
-        out["JobType"] = value["job_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDeviceJobResponse:
     out: DescribeDeviceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lakeformation#FieldNameString``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FieldNameString: TypeAlias = Literal[
     "RESOURCE_ARN",
@@ -12,7 +12,3 @@ FieldNameString: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FieldNameString) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FieldNameString:
-    return cast(FieldNameString, data)

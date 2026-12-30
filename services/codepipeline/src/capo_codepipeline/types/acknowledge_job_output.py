@@ -14,17 +14,6 @@ class AcknowledgeJobOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcknowledgeJobOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_codepipeline.types.job_status
-
-        out["status"] = capo_codepipeline.types.job_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AcknowledgeJobOutput:
     out: AcknowledgeJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> AcknowledgeJobOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcknowledgeJobOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_codepipeline.types.job_status
-
-        out["status"] = capo_codepipeline.types.job_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AcknowledgeJobOutput:
     out: AcknowledgeJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

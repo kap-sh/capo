@@ -40,39 +40,6 @@ class DescribeGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGatewayResponse) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["gatewayName"] = value["gateway_name"]
-    out["gatewayArn"] = value["gateway_arn"]
-    if "gateway_platform" in value:
-        import capo_iotsitewise.types.gateway_platform
-
-        out["gatewayPlatform"] = capo_iotsitewise.types.gateway_platform.serialize_json(
-            value["gateway_platform"]
-        )
-    if "gateway_version" in value:
-        out["gatewayVersion"] = value["gateway_version"]
-    import capo_iotsitewise.types.gateway_capability_summaries
-
-    out["gatewayCapabilitySummaries"] = (
-        capo_iotsitewise.types.gateway_capability_summaries.serialize_json(
-            value["gateway_capability_summaries"]
-        )
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["creationDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["creation_date"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["lastUpdateDate"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["last_update_date"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGatewayResponse:
     out: DescribeGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

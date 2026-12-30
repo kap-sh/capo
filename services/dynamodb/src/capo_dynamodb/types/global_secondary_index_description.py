@@ -49,63 +49,6 @@ class GlobalSecondaryIndexDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GlobalSecondaryIndexDescription) -> dict:
-    out: dict = {}
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "key_schema" in value:
-        import capo_dynamodb.types.key_schema
-
-        out["KeySchema"] = capo_dynamodb.types.key_schema.serialize_aws_json_1_0(
-            value["key_schema"]
-        )
-    if "projection" in value:
-        import capo_dynamodb.types.projection
-
-        out["Projection"] = capo_dynamodb.types.projection.serialize_aws_json_1_0(
-            value["projection"]
-        )
-    if "index_status" in value:
-        import capo_dynamodb.types.index_status
-
-        out["IndexStatus"] = capo_dynamodb.types.index_status.serialize_aws_json_1_0(
-            value["index_status"]
-        )
-    if "backfilling" in value:
-        out["Backfilling"] = value["backfilling"]
-    if "provisioned_throughput" in value:
-        import capo_dynamodb.types.provisioned_throughput_description
-
-        out["ProvisionedThroughput"] = (
-            capo_dynamodb.types.provisioned_throughput_description.serialize_aws_json_1_0(
-                value["provisioned_throughput"]
-            )
-        )
-    if "index_size_bytes" in value:
-        out["IndexSizeBytes"] = value["index_size_bytes"]
-    if "item_count" in value:
-        out["ItemCount"] = value["item_count"]
-    if "index_arn" in value:
-        out["IndexArn"] = value["index_arn"]
-    if "on_demand_throughput" in value:
-        import capo_dynamodb.types.on_demand_throughput
-
-        out["OnDemandThroughput"] = (
-            capo_dynamodb.types.on_demand_throughput.serialize_aws_json_1_0(
-                value["on_demand_throughput"]
-            )
-        )
-    if "warm_throughput" in value:
-        import capo_dynamodb.types.global_secondary_index_warm_throughput_description
-
-        out["WarmThroughput"] = (
-            capo_dynamodb.types.global_secondary_index_warm_throughput_description.serialize_aws_json_1_0(
-                value["warm_throughput"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GlobalSecondaryIndexDescription:
     out: GlobalSecondaryIndexDescription = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

@@ -14,13 +14,6 @@ class RemoveBackendConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveBackendConfigResponse) -> dict:
-    out: dict = {}
-    if "error" in value:
-        out["error"] = value["error"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemoveBackendConfigResponse:
     out: RemoveBackendConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

@@ -14,13 +14,6 @@ class GroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupSummary) -> dict:
-    out: dict = {}
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupSummary:
     out: GroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("groupName") is not None:

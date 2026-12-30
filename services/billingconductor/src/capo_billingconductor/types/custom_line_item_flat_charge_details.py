@@ -26,12 +26,3 @@ def serialize_json(value: CustomLineItemFlatChargeDetails) -> dict:
         else value["charge_value"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CustomLineItemFlatChargeDetails:
-    out: CustomLineItemFlatChargeDetails = {}  # type: ignore[typeddict-item]
-    if data.get("ChargeValue") is not None:
-        out["charge_value"] = float(data["ChargeValue"])
-    else:
-        out["charge_value"] = 0.0
-    return out

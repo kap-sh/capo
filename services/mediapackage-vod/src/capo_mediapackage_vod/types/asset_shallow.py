@@ -28,29 +28,6 @@ class AssetShallow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetShallow) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "packaging_group_id" in value:
-        out["packagingGroupId"] = value["packaging_group_id"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "source_arn" in value:
-        out["sourceArn"] = value["source_arn"]
-    if "source_role_arn" in value:
-        out["sourceRoleArn"] = value["source_role_arn"]
-    if "tags" in value:
-        import capo_mediapackage_vod.types.tags
-
-        out["tags"] = capo_mediapackage_vod.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> AssetShallow:
     out: AssetShallow = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

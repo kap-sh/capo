@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.otp_code
     import capo_sns.types.phone_number_string
@@ -25,21 +23,6 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}PhoneNumber", str(value["phone_number"])))
     pairs.append((f"{key_prefix}OneTimePassword", str(value["one_time_password"])))
-
-
-def deserialize_query(el: Element) -> VerifySMSSandboxPhoneNumberInput:
-    out: VerifySMSSandboxPhoneNumberInput = {}  # type: ignore[typeddict-item]
-    child_phone_number = el.find("PhoneNumber")
-    if child_phone_number is not None:
-        out["phone_number"] = str(child_phone_number.text or "")
-    else:
-        out["phone_number"] = ""
-    child_one_time_password = el.find("OneTimePassword")
-    if child_one_time_password is not None:
-        out["one_time_password"] = str(child_one_time_password.text or "")
-    else:
-        out["one_time_password"] = ""
-    return out
 
 
 def redact_sensitive(value: VerifySMSSandboxPhoneNumberInput) -> dict[str, Any]:

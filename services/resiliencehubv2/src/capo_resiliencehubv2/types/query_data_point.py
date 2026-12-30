@@ -18,19 +18,6 @@ class QueryDataPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryDataPoint) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["timestamp"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-        value["timestamp"]
-    )
-    out["queryCount"] = value["query_count"]
-    if "attributed_resource_count" in value:
-        out["attributedResourceCount"] = value["attributed_resource_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryDataPoint:
     out: QueryDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:

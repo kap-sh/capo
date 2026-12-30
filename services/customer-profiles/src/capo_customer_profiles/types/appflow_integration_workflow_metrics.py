@@ -18,14 +18,6 @@ class AppflowIntegrationWorkflowMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppflowIntegrationWorkflowMetrics) -> dict:
-    out: dict = {}
-    out["RecordsProcessed"] = value.get("records_processed", 0)
-    out["StepsCompleted"] = value.get("steps_completed", 0)
-    out["TotalSteps"] = value.get("total_steps", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> AppflowIntegrationWorkflowMetrics:
     out: AppflowIntegrationWorkflowMetrics = {}  # type: ignore[typeddict-item]
     if data.get("RecordsProcessed") is not None:

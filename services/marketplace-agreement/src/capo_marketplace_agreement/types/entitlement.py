@@ -9,13 +9,6 @@ class Entitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Entitlement) -> dict:
-    out: dict = {}
-    if "license_arn" in value:
-        out["licenseArn"] = value["license_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("licenseArn") is not None:
@@ -24,13 +17,6 @@ def deserialize_aws_json_1_0(data: dict) -> Entitlement:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Entitlement) -> dict:
-    out: dict = {}
-    if "license_arn" in value:
-        out["licenseArn"] = value["license_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("licenseArn") is not None:

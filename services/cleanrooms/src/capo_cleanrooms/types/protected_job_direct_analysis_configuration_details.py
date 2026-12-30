@@ -16,19 +16,6 @@ class ProtectedJobDirectAnalysisConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobDirectAnalysisConfigurationDetails) -> dict:
-    out: dict = {}
-    if "receiver_account_ids" in value:
-        import capo_cleanrooms.types.protected_job_receiver_account_ids
-
-        out["receiverAccountIds"] = (
-            capo_cleanrooms.types.protected_job_receiver_account_ids.serialize_json(
-                value["receiver_account_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedJobDirectAnalysisConfigurationDetails:
     out: ProtectedJobDirectAnalysisConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("receiverAccountIds") is not None:

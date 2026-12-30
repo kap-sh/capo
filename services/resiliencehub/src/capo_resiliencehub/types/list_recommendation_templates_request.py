@@ -38,28 +38,3 @@ class ListRecommendationTemplatesRequest(TypedDict, closed=True):
 def serialize_json(value: ListRecommendationTemplatesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRecommendationTemplatesRequest:
-    out: ListRecommendationTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentArn") is not None:
-        out["assessment_arn"] = data["assessmentArn"]
-    if data.get("reverseOrder") is not None:
-        out["reverse_order"] = data["reverseOrder"]
-    if data.get("status") is not None:
-        import capo_resiliencehub.types.recommendation_template_status_list
-
-        out["status"] = (
-            capo_resiliencehub.types.recommendation_template_status_list.deserialize_json(
-                data["status"]
-            )
-        )
-    if data.get("recommendationTemplateArn") is not None:
-        out["recommendation_template_arn"] = data["recommendationTemplateArn"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

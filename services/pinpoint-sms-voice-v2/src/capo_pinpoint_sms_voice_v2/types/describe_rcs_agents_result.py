@@ -19,21 +19,6 @@ class DescribeRcsAgentsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRcsAgentsResult) -> dict:
-    out: dict = {}
-    if "rcs_agents" in value:
-        import capo_pinpoint_sms_voice_v2.types.rcs_agent_information_list
-
-        out["RcsAgents"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_agent_information_list.serialize_aws_json_1_0(
-                value["rcs_agents"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeRcsAgentsResult:
     out: DescribeRcsAgentsResult = {}  # type: ignore[typeddict-item]
     if data.get("RcsAgents") is not None:

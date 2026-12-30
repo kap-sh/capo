@@ -22,16 +22,3 @@ class ListMultipartReadSetUploadsRequest(TypedDict, closed=True):
 def serialize_json(value: ListMultipartReadSetUploadsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMultipartReadSetUploadsRequest:
-    out: ListMultipartReadSetUploadsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sequenceStoreId") is not None:
-        out["sequence_store_id"] = data["sequenceStoreId"]
-    else:
-        out["sequence_store_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

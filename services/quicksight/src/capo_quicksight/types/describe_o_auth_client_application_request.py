@@ -22,16 +22,3 @@ class DescribeOAuthClientApplicationRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeOAuthClientApplicationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeOAuthClientApplicationRequest:
-    out: DescribeOAuthClientApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("OAuthClientApplicationId") is not None:
-        out["o_auth_client_application_id"] = data["OAuthClientApplicationId"]
-    else:
-        out["o_auth_client_application_id"] = ""
-    return out

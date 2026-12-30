@@ -30,35 +30,6 @@ class AccessKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessKey) -> dict:
-    out: dict = {}
-    if "access_key_id" in value:
-        out["accessKeyId"] = value["access_key_id"]
-    if "secret_access_key" in value:
-        out["secretAccessKey"] = value["secret_access_key"]
-    if "status" in value:
-        import capo_lightsail.types.status_type
-
-        out["status"] = capo_lightsail.types.status_type.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "last_used" in value:
-        import capo_lightsail.types.access_key_last_used
-
-        out["lastUsed"] = (
-            capo_lightsail.types.access_key_last_used.serialize_aws_json_1_1(
-                value["last_used"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccessKey:
     out: AccessKey = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:

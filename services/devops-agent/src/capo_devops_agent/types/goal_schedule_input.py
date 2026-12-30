@@ -22,20 +22,3 @@ def serialize_json(value: GoalScheduleInput) -> dict:
         value["state"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> GoalScheduleInput:
-    out: GoalScheduleInput = {}  # type: ignore[typeddict-item]
-    if data.get("state") is not None:
-        import capo_devops_agent.types.scheduler_state
-
-        out["state"] = capo_devops_agent.types.scheduler_state.deserialize_json(
-            data["state"]
-        )
-    else:
-        import typing
-
-        out["state"] = typing.cast(
-            "capo_devops_agent.types.scheduler_state.SchedulerState", ""
-        )
-    return out

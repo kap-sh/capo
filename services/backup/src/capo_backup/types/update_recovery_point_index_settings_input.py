@@ -31,26 +31,3 @@ def serialize_json(value: UpdateRecoveryPointIndexSettingsInput) -> dict:
 
     out["Index"] = capo_backup.types.index.serialize_json(value["index"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRecoveryPointIndexSettingsInput:
-    out: UpdateRecoveryPointIndexSettingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("RecoveryPointArn") is not None:
-        out["recovery_point_arn"] = data["RecoveryPointArn"]
-    else:
-        out["recovery_point_arn"] = ""
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("Index") is not None:
-        import capo_backup.types.index
-
-        out["index"] = capo_backup.types.index.deserialize_json(data["Index"])
-    else:
-        import typing
-
-        out["index"] = typing.cast("capo_backup.types.index.Index", "")
-    return out

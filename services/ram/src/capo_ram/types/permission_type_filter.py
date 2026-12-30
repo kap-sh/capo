@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ram#PermissionTypeFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PermissionTypeFilter: TypeAlias = Literal[
     "ALL",
@@ -12,7 +12,3 @@ PermissionTypeFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PermissionTypeFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PermissionTypeFilter:
-    return cast(PermissionTypeFilter, data)

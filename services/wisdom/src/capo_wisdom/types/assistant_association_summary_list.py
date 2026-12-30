@@ -11,15 +11,6 @@ AssistantAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssistantAssociationSummaryList) -> list:
-    import capo_wisdom.types.assistant_association_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_wisdom.types.assistant_association_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AssistantAssociationSummaryList:
     import capo_wisdom.types.assistant_association_summary
 

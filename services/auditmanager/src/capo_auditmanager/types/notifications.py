@@ -9,15 +9,6 @@ Notifications: TypeAlias = list["capo_auditmanager.types.notification.Notificati
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Notifications) -> list:
-    import capo_auditmanager.types.notification
-
-    out: list = []
-    for item in value:
-        out.append(capo_auditmanager.types.notification.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Notifications:
     import capo_auditmanager.types.notification
 

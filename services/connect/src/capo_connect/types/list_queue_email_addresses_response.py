@@ -25,29 +25,6 @@ class ListQueueEmailAddressesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueueEmailAddressesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "email_address_metadata_list" in value:
-        import capo_connect.types.email_address_metadata_list
-
-        out["EmailAddressMetadataList"] = (
-            capo_connect.types.email_address_metadata_list.serialize_json(
-                value["email_address_metadata_list"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListQueueEmailAddressesResponse:
     out: ListQueueEmailAddressesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

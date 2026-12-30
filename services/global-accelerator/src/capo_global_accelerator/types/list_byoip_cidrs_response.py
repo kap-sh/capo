@@ -19,21 +19,6 @@ class ListByoipCidrsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListByoipCidrsResponse) -> dict:
-    out: dict = {}
-    if "byoip_cidrs" in value:
-        import capo_global_accelerator.types.byoip_cidrs
-
-        out["ByoipCidrs"] = (
-            capo_global_accelerator.types.byoip_cidrs.serialize_aws_json_1_1(
-                value["byoip_cidrs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListByoipCidrsResponse:
     out: ListByoipCidrsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ByoipCidrs") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_datazone.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_datazone.types.client_token
     import capo_datazone.types.description
@@ -56,49 +54,6 @@ def serialize_json(value: CreateRuleInput) -> dict:
         out["description"] = value["description"]
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateRuleInput:
-    out: CreateRuleInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("target") is not None:
-        import capo_datazone.types.rule_target
-
-        out["target"] = capo_datazone.types.rule_target.deserialize_json(data["target"])
-    else:
-        out["target"] = {"$unknown": {"name": ""}}
-    if data.get("action") is not None:
-        import capo_datazone.types.rule_action
-
-        out["action"] = capo_datazone.types.rule_action.deserialize_json(data["action"])
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_datazone.types.rule_action.RuleAction", "")
-    if data.get("scope") is not None:
-        import capo_datazone.types.rule_scope
-
-        out["scope"] = capo_datazone.types.rule_scope.deserialize_json(data["scope"])
-    else:
-        raise DeserializationError("CreateRuleInput.scope required")
-    if data.get("detail") is not None:
-        import capo_datazone.types.rule_detail
-
-        out["detail"] = capo_datazone.types.rule_detail.deserialize_json(data["detail"])
-    else:
-        out["detail"] = {"$unknown": {"name": ""}}
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

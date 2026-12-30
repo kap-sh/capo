@@ -24,32 +24,6 @@ class UserTurnInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserTurnInputSpecification) -> dict:
-    out: dict = {}
-    import capo_lex_models_v2.types.utterance_input_specification
-
-    out["utteranceInput"] = (
-        capo_lex_models_v2.types.utterance_input_specification.serialize_json(
-            value["utterance_input"]
-        )
-    )
-    if "request_attributes" in value:
-        import capo_lex_models_v2.types.string_map
-
-        out["requestAttributes"] = capo_lex_models_v2.types.string_map.serialize_json(
-            value["request_attributes"]
-        )
-    if "session_state" in value:
-        import capo_lex_models_v2.types.input_session_state_specification
-
-        out["sessionState"] = (
-            capo_lex_models_v2.types.input_session_state_specification.serialize_json(
-                value["session_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserTurnInputSpecification:
     out: UserTurnInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("utteranceInput") is not None:

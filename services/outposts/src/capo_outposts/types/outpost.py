@@ -56,55 +56,6 @@ class Outpost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Outpost) -> dict:
-    out: dict = {}
-    if "outpost_id" in value:
-        out["OutpostId"] = value["outpost_id"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "outpost_arn" in value:
-        out["OutpostArn"] = value["outpost_arn"]
-    if "site_id" in value:
-        out["SiteId"] = value["site_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "life_cycle_status" in value:
-        out["LifeCycleStatus"] = value["life_cycle_status"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "tags" in value:
-        import capo_outposts.types.tag_map
-
-        out["Tags"] = capo_outposts.types.tag_map.serialize_json(value["tags"])
-    if "site_arn" in value:
-        out["SiteArn"] = value["site_arn"]
-    if "supported_hardware_type" in value:
-        import capo_outposts.types.supported_hardware_type
-
-        out["SupportedHardwareType"] = (
-            capo_outposts.types.supported_hardware_type.serialize_json(
-                value["supported_hardware_type"]
-            )
-        )
-    if "generation" in value:
-        import capo_outposts.types.outpost_generation
-
-        out["Generation"] = capo_outposts.types.outpost_generation.serialize_json(
-            value["generation"]
-        )
-    if "rack_scaling_type" in value:
-        import capo_outposts.types.rack_scaling_type
-
-        out["RackScalingType"] = capo_outposts.types.rack_scaling_type.serialize_json(
-            value["rack_scaling_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Outpost:
     out: Outpost = {}  # type: ignore[typeddict-item]
     if data.get("OutpostId") is not None:

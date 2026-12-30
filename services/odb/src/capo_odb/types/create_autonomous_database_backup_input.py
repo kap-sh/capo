@@ -43,24 +43,3 @@ def serialize_aws_json_1_0(value: CreateAutonomousDatabaseBackupInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateAutonomousDatabaseBackupInput:
-    out: CreateAutonomousDatabaseBackupInput = {}  # type: ignore[typeddict-item]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("retentionPeriodInDays") is not None:
-        out["retention_period_in_days"] = data["retentionPeriodInDays"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_odb.types.request_tag_map
-
-        out["tags"] = capo_odb.types.request_tag_map.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    return out

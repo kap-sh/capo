@@ -42,55 +42,6 @@ class AutomationRulesConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesConfig) -> dict:
-    out: dict = {}
-    if "rule_arn" in value:
-        out["RuleArn"] = value["rule_arn"]
-    if "rule_status" in value:
-        import capo_securityhub.types.rule_status
-
-        out["RuleStatus"] = capo_securityhub.types.rule_status.serialize_json(
-            value["rule_status"]
-        )
-    if "rule_order" in value:
-        out["RuleOrder"] = value["rule_order"]
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "is_terminal" in value:
-        out["IsTerminal"] = value["is_terminal"]
-    if "criteria" in value:
-        import capo_securityhub.types.automation_rules_finding_filters
-
-        out["Criteria"] = (
-            capo_securityhub.types.automation_rules_finding_filters.serialize_json(
-                value["criteria"]
-            )
-        )
-    if "actions" in value:
-        import capo_securityhub.types.action_list
-
-        out["Actions"] = capo_securityhub.types.action_list.serialize_json(
-            value["actions"]
-        )
-    if "created_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["CreatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "created_by" in value:
-        out["CreatedBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutomationRulesConfig:
     out: AutomationRulesConfig = {}  # type: ignore[typeddict-item]
     if data.get("RuleArn") is not None:

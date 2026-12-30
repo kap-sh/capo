@@ -23,23 +23,6 @@ class PriceList(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PriceList) -> dict:
-    out: dict = {}
-    if "price_list_arn" in value:
-        out["PriceListArn"] = value["price_list_arn"]
-    if "region_code" in value:
-        out["RegionCode"] = value["region_code"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    if "file_formats" in value:
-        import capo_pricing.types.file_formats
-
-        out["FileFormats"] = capo_pricing.types.file_formats.serialize_aws_json_1_1(
-            value["file_formats"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PriceList:
     out: PriceList = {}  # type: ignore[typeddict-item]
     if data.get("PriceListArn") is not None:

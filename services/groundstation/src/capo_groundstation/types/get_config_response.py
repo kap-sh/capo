@@ -29,31 +29,6 @@ class GetConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigResponse) -> dict:
-    out: dict = {}
-    out["configId"] = value["config_id"]
-    out["configArn"] = value["config_arn"]
-    out["name"] = value["name"]
-    if "config_type" in value:
-        import capo_groundstation.types.config_capability_type
-
-        out["configType"] = (
-            capo_groundstation.types.config_capability_type.serialize_json(
-                value["config_type"]
-            )
-        )
-    import capo_groundstation.types.config_type_data
-
-    out["configData"] = capo_groundstation.types.config_type_data.serialize_json(
-        value["config_data"]
-    )
-    if "tags" in value:
-        import capo_groundstation.types.tags_map
-
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetConfigResponse:
     out: GetConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("configId") is not None:

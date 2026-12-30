@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: GetMobileDeviceAccessOverrideRequest) -> dict:
     out["UserId"] = value["user_id"]
     out["DeviceId"] = value["device_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetMobileDeviceAccessOverrideRequest:
-    out: GetMobileDeviceAccessOverrideRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    return out

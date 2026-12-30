@@ -17,25 +17,6 @@ class GetExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExportResponse) -> dict:
-    out: dict = {}
-    if "export" in value:
-        import capo_bcm_data_exports.types.export
-
-        out["Export"] = capo_bcm_data_exports.types.export.serialize_aws_json_1_1(
-            value["export"]
-        )
-    if "export_status" in value:
-        import capo_bcm_data_exports.types.export_status
-
-        out["ExportStatus"] = (
-            capo_bcm_data_exports.types.export_status.serialize_aws_json_1_1(
-                value["export_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetExportResponse:
     out: GetExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("Export") is not None:

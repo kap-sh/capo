@@ -18,14 +18,3 @@ def serialize_json(value: SourceCodeList) -> list:
     for item in value:
         out.append(capo_migrationhubstrategy.types.source_code.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SourceCodeList:
-    import capo_migrationhubstrategy.types.source_code
-
-    out: SourceCodeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_migrationhubstrategy.types.source_code.deserialize_json(item))
-    return out

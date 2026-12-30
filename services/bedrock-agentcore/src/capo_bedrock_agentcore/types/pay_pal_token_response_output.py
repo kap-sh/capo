@@ -28,24 +28,6 @@ class PayPalTokenResponseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PayPalTokenResponseOutput) -> dict:
-    out: dict = {}
-    out["bearerToken"] = value["bearer_token"]
-    if "token_expiry" in value:
-        out["tokenExpiry"] = value["token_expiry"]
-    if "scope" in value:
-        out["scope"] = value["scope"]
-    if "environment" in value:
-        import capo_bedrock_agentcore.types.pay_pal_environment_type
-
-        out["environment"] = (
-            capo_bedrock_agentcore.types.pay_pal_environment_type.serialize_json(
-                value["environment"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PayPalTokenResponseOutput:
     out: PayPalTokenResponseOutput = {}  # type: ignore[typeddict-item]
     if data.get("bearerToken") is not None:

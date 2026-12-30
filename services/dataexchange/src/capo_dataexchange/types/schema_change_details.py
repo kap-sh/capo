@@ -26,18 +26,3 @@ def serialize_json(value: SchemaChangeDetails) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> SchemaChangeDetails:
-    out: SchemaChangeDetails = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    else:
-        out["type"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

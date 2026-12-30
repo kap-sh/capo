@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeregisterTaskFromMaintenanceWindowRequest) ->
     out["WindowId"] = value["window_id"]
     out["WindowTaskId"] = value["window_task_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeregisterTaskFromMaintenanceWindowRequest:
-    out: DeregisterTaskFromMaintenanceWindowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WindowId") is not None:
-        out["window_id"] = data["WindowId"]
-    else:
-        out["window_id"] = ""
-    if data.get("WindowTaskId") is not None:
-        out["window_task_id"] = data["WindowTaskId"]
-    else:
-        out["window_task_id"] = ""
-    return out

@@ -30,26 +30,6 @@ class UpdateFolderPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFolderPermissionsResponse) -> dict:
-    out: dict = {}
-    out["Status"] = value.get("status", 0)
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "folder_id" in value:
-        out["FolderId"] = value["folder_id"]
-    if "permissions" in value:
-        import capo_quicksight.types.resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateFolderPermissionsResponse:
     out: UpdateFolderPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

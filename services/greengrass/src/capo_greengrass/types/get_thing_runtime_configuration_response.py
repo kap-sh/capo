@@ -16,19 +16,6 @@ class GetThingRuntimeConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetThingRuntimeConfigurationResponse) -> dict:
-    out: dict = {}
-    if "runtime_configuration" in value:
-        import capo_greengrass.types.runtime_configuration
-
-        out["RuntimeConfiguration"] = (
-            capo_greengrass.types.runtime_configuration.serialize_json(
-                value["runtime_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetThingRuntimeConfigurationResponse:
     out: GetThingRuntimeConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeConfiguration") is not None:

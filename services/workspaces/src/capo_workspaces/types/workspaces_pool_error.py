@@ -19,21 +19,6 @@ class WorkspacesPoolError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspacesPoolError) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        import capo_workspaces.types.workspaces_pool_error_code
-
-        out["ErrorCode"] = (
-            capo_workspaces.types.workspaces_pool_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolError:
     out: WorkspacesPoolError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolError:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspacesPoolError) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        import capo_workspaces.types.workspaces_pool_error_code
-
-        out["ErrorCode"] = (
-            capo_workspaces.types.workspaces_pool_error_code.serialize_cbor(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspacesPoolError:
     out: WorkspacesPoolError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

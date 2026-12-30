@@ -33,18 +33,3 @@ def serialize_json(value: ListDirectoriesRequest) -> dict:
             value["state"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListDirectoriesRequest:
-    out: ListDirectoriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("state") is not None:
-        import capo_clouddirectory.types.directory_state
-
-        out["state"] = capo_clouddirectory.types.directory_state.deserialize_json(
-            data["state"]
-        )
-    return out

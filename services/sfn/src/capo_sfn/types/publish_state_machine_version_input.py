@@ -30,19 +30,6 @@ def serialize_aws_json_1_0(value: PublishStateMachineVersionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PublishStateMachineVersionInput:
-    out: PublishStateMachineVersionInput = {}  # type: ignore[typeddict-item]
-    if data.get("stateMachineArn") is not None:
-        out["state_machine_arn"] = data["stateMachineArn"]
-    else:
-        out["state_machine_arn"] = ""
-    if data.get("revisionId") is not None:
-        out["revision_id"] = data["revisionId"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out
-
-
 def redact_sensitive(value: PublishStateMachineVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

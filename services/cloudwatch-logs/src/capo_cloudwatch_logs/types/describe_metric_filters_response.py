@@ -18,21 +18,6 @@ class DescribeMetricFiltersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMetricFiltersResponse) -> dict:
-    out: dict = {}
-    if "metric_filters" in value:
-        import capo_cloudwatch_logs.types.metric_filters
-
-        out["metricFilters"] = (
-            capo_cloudwatch_logs.types.metric_filters.serialize_aws_json_1_1(
-                value["metric_filters"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeMetricFiltersResponse:
     out: DescribeMetricFiltersResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricFilters") is not None:

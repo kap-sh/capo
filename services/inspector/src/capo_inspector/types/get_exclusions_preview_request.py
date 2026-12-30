@@ -41,26 +41,3 @@ def serialize_aws_json_1_1(value: GetExclusionsPreviewRequest) -> dict:
             value["locale"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetExclusionsPreviewRequest:
-    out: GetExclusionsPreviewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentTemplateArn") is not None:
-        out["assessment_template_arn"] = data["assessmentTemplateArn"]
-    else:
-        out["assessment_template_arn"] = ""
-    if data.get("previewToken") is not None:
-        out["preview_token"] = data["previewToken"]
-    else:
-        out["preview_token"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("locale") is not None:
-        import capo_inspector.types.locale
-
-        out["locale"] = capo_inspector.types.locale.deserialize_aws_json_1_1(
-            data["locale"]
-        )
-    return out

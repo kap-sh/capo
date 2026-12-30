@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing_v2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.ip_address_type
     import capo_elastic_load_balancing_v2.types.load_balancer_arn
@@ -35,20 +33,3 @@ def serialize_query(
         capo_elastic_load_balancing_v2.types.ip_address_type.serialize_query(
             value["ip_address_type"], pairs, f"{key_prefix}IpAddressType"
         )
-
-
-def deserialize_query(el: Element) -> SetIpAddressTypeInput:
-    out: SetIpAddressTypeInput = {}  # type: ignore[typeddict-item]
-    child_load_balancer_arn = el.find("LoadBalancerArn")
-    if child_load_balancer_arn is not None:
-        out["load_balancer_arn"] = str(child_load_balancer_arn.text or "")
-    child_ip_address_type = el.find("IpAddressType")
-    if child_ip_address_type is not None:
-        import capo_elastic_load_balancing_v2.types.ip_address_type
-
-        out["ip_address_type"] = (
-            capo_elastic_load_balancing_v2.types.ip_address_type.deserialize_query(
-                child_ip_address_type
-            )
-        )
-    return out

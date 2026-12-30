@@ -9,12 +9,6 @@ class GuardrailChecksSensitiveInformationUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksSensitiveInformationUsage) -> dict:
-    out: dict = {}
-    out["textUnits"] = value["text_units"]
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailChecksSensitiveInformationUsage:
     out: GuardrailChecksSensitiveInformationUsage = {}  # type: ignore[typeddict-item]
     if data.get("textUnits") is not None:

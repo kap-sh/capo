@@ -38,24 +38,3 @@ def serialize_json(value: ListSecurityRequirementPackFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListSecurityRequirementPackFilter:
-    out: ListSecurityRequirementPackFilter = {}  # type: ignore[typeddict-item]
-    if data.get("managementType") is not None:
-        import capo_securityagent.types.management_type
-
-        out["management_type"] = (
-            capo_securityagent.types.management_type.deserialize_json(
-                data["managementType"]
-            )
-        )
-    if data.get("status") is not None:
-        import capo_securityagent.types.security_requirement_pack_status
-
-        out["status"] = (
-            capo_securityagent.types.security_requirement_pack_status.deserialize_json(
-                data["status"]
-            )
-        )
-    return out

@@ -16,13 +16,6 @@ class UpdateCloudConnectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCloudConnectorResult) -> dict:
-    out: dict = {}
-    if "cloud_connector_id" in value:
-        out["CloudConnectorId"] = value["cloud_connector_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateCloudConnectorResult:
     out: UpdateCloudConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("CloudConnectorId") is not None:

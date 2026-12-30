@@ -13,15 +13,6 @@ DocumentThumbnailUrlMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DocumentThumbnailUrlMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_workdocs.types.document_thumbnail_type
-
-        out[capo_workdocs.types.document_thumbnail_type.serialize_json(key)] = value
-    return out
-
-
 def deserialize_json(data: dict) -> DocumentThumbnailUrlMap:
     out: DocumentThumbnailUrlMap = {}
     for key, value in data.items():

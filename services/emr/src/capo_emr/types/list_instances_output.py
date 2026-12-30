@@ -17,19 +17,6 @@ class ListInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInstancesOutput) -> dict:
-    out: dict = {}
-    if "instances" in value:
-        import capo_emr.types.instance_list
-
-        out["Instances"] = capo_emr.types.instance_list.serialize_aws_json_1_1(
-            value["instances"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListInstancesOutput:
     out: ListInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:

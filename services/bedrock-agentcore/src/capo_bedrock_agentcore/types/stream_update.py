@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -36,21 +36,3 @@ def serialize_json(value: StreamUpdate) -> dict:
         }
     else:
         raise SerializationError("StreamUpdate: no variant present")
-
-
-def deserialize_json(data: dict) -> StreamUpdate:
-    if data.get("automationStreamUpdate") is not None:
-        import capo_bedrock_agentcore.types.automation_stream_update
-
-        return {
-            "automationStreamUpdate": capo_bedrock_agentcore.types.automation_stream_update.deserialize_json(
-                data["automationStreamUpdate"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("StreamUpdate: no recognized variant key")

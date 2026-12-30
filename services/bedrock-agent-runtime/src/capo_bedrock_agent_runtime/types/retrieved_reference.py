@@ -26,35 +26,6 @@ class RetrievedReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievedReference) -> dict:
-    out: dict = {}
-    if "content" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_result_content
-
-        out["content"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_content.serialize_json(
-                value["content"]
-            )
-        )
-    if "location" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_result_location
-
-        out["location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_location.serialize_json(
-                value["location"]
-            )
-        )
-    if "metadata" in value:
-        import capo_bedrock_agent_runtime.types.retrieval_result_metadata
-
-        out["metadata"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_metadata.serialize_json(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievedReference:
     out: RetrievedReference = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

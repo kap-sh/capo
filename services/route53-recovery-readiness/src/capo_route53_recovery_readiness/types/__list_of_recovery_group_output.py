@@ -11,19 +11,6 @@ __listOfRecoveryGroupOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfRecoveryGroupOutput) -> list:
-    import capo_route53_recovery_readiness.types.recovery_group_output
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53_recovery_readiness.types.recovery_group_output.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfRecoveryGroupOutput:
     import capo_route53_recovery_readiness.types.recovery_group_output
 

@@ -14,17 +14,6 @@ class PutEncryptionConfigResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEncryptionConfigResult) -> dict:
-    out: dict = {}
-    if "encryption_config" in value:
-        import capo_xray.types.encryption_config
-
-        out["EncryptionConfig"] = capo_xray.types.encryption_config.serialize_json(
-            value["encryption_config"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutEncryptionConfigResult:
     out: PutEncryptionConfigResult = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionConfig") is not None:

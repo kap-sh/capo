@@ -19,21 +19,6 @@ class ListStoredQueriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStoredQueriesResponse) -> dict:
-    out: dict = {}
-    if "stored_query_metadata" in value:
-        import capo_config_service.types.stored_query_metadata_list
-
-        out["StoredQueryMetadata"] = (
-            capo_config_service.types.stored_query_metadata_list.serialize_aws_json_1_1(
-                value["stored_query_metadata"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListStoredQueriesResponse:
     out: ListStoredQueriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("StoredQueryMetadata") is not None:

@@ -30,39 +30,6 @@ class FetchResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FetchResult) -> dict:
-    out: dict = {}
-    if "item_ids" in value:
-        import capo_guardduty.types.fetch_item_ids
-
-        out["itemIds"] = capo_guardduty.types.fetch_item_ids.serialize_json(
-            value["item_ids"]
-        )
-    if "total_count" in value:
-        out["totalCount"] = value["total_count"]
-    if "features" in value:
-        import capo_guardduty.types.fetch_detector_features
-
-        out["features"] = capo_guardduty.types.fetch_detector_features.serialize_json(
-            value["features"]
-        )
-    if "verdict" in value:
-        import capo_guardduty.types.fetch_verdict
-
-        out["verdict"] = capo_guardduty.types.fetch_verdict.serialize_json(
-            value["verdict"]
-        )
-    if "documentation" in value:
-        import capo_guardduty.types.finding_type_documentation
-
-        out["documentation"] = (
-            capo_guardduty.types.finding_type_documentation.serialize_json(
-                value["documentation"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FetchResult:
     out: FetchResult = {}  # type: ignore[typeddict-item]
     if data.get("itemIds") is not None:

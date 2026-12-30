@@ -13,7 +13,3 @@ __listOf__stringPatternS: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: __listOf__stringPatternS) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> __listOf__stringPatternS:
-    return [item for item in data if item is not None]

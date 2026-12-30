@@ -21,21 +21,6 @@ class ListCustomRoutingAcceleratorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCustomRoutingAcceleratorsResponse) -> dict:
-    out: dict = {}
-    if "accelerators" in value:
-        import capo_global_accelerator.types.custom_routing_accelerators
-
-        out["Accelerators"] = (
-            capo_global_accelerator.types.custom_routing_accelerators.serialize_aws_json_1_1(
-                value["accelerators"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCustomRoutingAcceleratorsResponse:
     out: ListCustomRoutingAcceleratorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Accelerators") is not None:

@@ -9,12 +9,6 @@ class ProtectedQueryS3Output(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryS3Output) -> dict:
-    out: dict = {}
-    out["location"] = value["location"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedQueryS3Output:
     out: ProtectedQueryS3Output = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:

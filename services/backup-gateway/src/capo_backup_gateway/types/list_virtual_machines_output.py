@@ -19,21 +19,6 @@ class ListVirtualMachinesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVirtualMachinesOutput) -> dict:
-    out: dict = {}
-    if "virtual_machines" in value:
-        import capo_backup_gateway.types.virtual_machines
-
-        out["VirtualMachines"] = (
-            capo_backup_gateway.types.virtual_machines.serialize_aws_json_1_0(
-                value["virtual_machines"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListVirtualMachinesOutput:
     out: ListVirtualMachinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("VirtualMachines") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListVirtualMachinesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListVirtualMachinesOutput) -> dict:
-    out: dict = {}
-    if "virtual_machines" in value:
-        import capo_backup_gateway.types.virtual_machines
-
-        out["VirtualMachines"] = (
-            capo_backup_gateway.types.virtual_machines.serialize_cbor(
-                value["virtual_machines"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListVirtualMachinesOutput:
     out: ListVirtualMachinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("VirtualMachines") is not None:

@@ -17,12 +17,3 @@ class GetBlueprintOptimizationStatusRequest(TypedDict, closed=True):
 def serialize_json(value: GetBlueprintOptimizationStatusRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBlueprintOptimizationStatusRequest:
-    out: GetBlueprintOptimizationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("invocationArn") is not None:
-        out["invocation_arn"] = data["invocationArn"]
-    else:
-        out["invocation_arn"] = ""
-    return out

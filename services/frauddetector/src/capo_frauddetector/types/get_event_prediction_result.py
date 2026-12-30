@@ -26,35 +26,6 @@ class GetEventPredictionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventPredictionResult) -> dict:
-    out: dict = {}
-    if "model_scores" in value:
-        import capo_frauddetector.types.list_of_model_scores
-
-        out["modelScores"] = (
-            capo_frauddetector.types.list_of_model_scores.serialize_aws_json_1_1(
-                value["model_scores"]
-            )
-        )
-    if "rule_results" in value:
-        import capo_frauddetector.types.list_of_rule_results
-
-        out["ruleResults"] = (
-            capo_frauddetector.types.list_of_rule_results.serialize_aws_json_1_1(
-                value["rule_results"]
-            )
-        )
-    if "external_model_outputs" in value:
-        import capo_frauddetector.types.list_of_external_model_outputs
-
-        out["externalModelOutputs"] = (
-            capo_frauddetector.types.list_of_external_model_outputs.serialize_aws_json_1_1(
-                value["external_model_outputs"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionResult:
     out: GetEventPredictionResult = {}  # type: ignore[typeddict-item]
     if data.get("modelScores") is not None:

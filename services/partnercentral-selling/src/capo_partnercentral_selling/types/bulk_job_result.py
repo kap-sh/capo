@@ -22,25 +22,6 @@ class BulkJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BulkJobResult) -> dict:
-    out: dict = {}
-    out["RequestId"] = value["request_id"]
-    import capo_partnercentral_selling.types.bulk_record_status
-
-    out["Status"] = (
-        capo_partnercentral_selling.types.bulk_record_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "resource_identifier" in value:
-        out["ResourceIdentifier"] = value["resource_identifier"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BulkJobResult:
     out: BulkJobResult = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

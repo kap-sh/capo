@@ -22,16 +22,3 @@ class DeregisterTransitGatewayRequest(TypedDict, closed=True):
 def serialize_json(value: DeregisterTransitGatewayRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeregisterTransitGatewayRequest:
-    out: DeregisterTransitGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("TransitGatewayArn") is not None:
-        out["transit_gateway_arn"] = data["TransitGatewayArn"]
-    else:
-        out["transit_gateway_arn"] = ""
-    return out

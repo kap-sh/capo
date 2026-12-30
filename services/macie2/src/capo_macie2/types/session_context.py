@@ -19,23 +19,6 @@ class SessionContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionContext) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_macie2.types.session_context_attributes
-
-        out["attributes"] = capo_macie2.types.session_context_attributes.serialize_json(
-            value["attributes"]
-        )
-    if "session_issuer" in value:
-        import capo_macie2.types.session_issuer
-
-        out["sessionIssuer"] = capo_macie2.types.session_issuer.serialize_json(
-            value["session_issuer"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionContext:
     out: SessionContext = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:

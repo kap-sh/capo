@@ -11,15 +11,6 @@ ConfigurableActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurableActionList) -> list:
-    import capo_rtbfabric.types.configurable_action
-
-    out: list = []
-    for item in value:
-        out.append(capo_rtbfabric.types.configurable_action.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ConfigurableActionList:
     import capo_rtbfabric.types.configurable_action
 

@@ -36,41 +36,6 @@ class Playlist(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Playlist) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "format" in value:
-        out["Format"] = value["format"]
-    if "output_keys" in value:
-        import capo_elastic_transcoder.types.output_keys
-
-        out["OutputKeys"] = capo_elastic_transcoder.types.output_keys.serialize_json(
-            value["output_keys"]
-        )
-    if "hls_content_protection" in value:
-        import capo_elastic_transcoder.types.hls_content_protection
-
-        out["HlsContentProtection"] = (
-            capo_elastic_transcoder.types.hls_content_protection.serialize_json(
-                value["hls_content_protection"]
-            )
-        )
-    if "play_ready_drm" in value:
-        import capo_elastic_transcoder.types.play_ready_drm
-
-        out["PlayReadyDrm"] = (
-            capo_elastic_transcoder.types.play_ready_drm.serialize_json(
-                value["play_ready_drm"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "status_detail" in value:
-        out["StatusDetail"] = value["status_detail"]
-    return out
-
-
 def deserialize_json(data: dict) -> Playlist:
     out: Playlist = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

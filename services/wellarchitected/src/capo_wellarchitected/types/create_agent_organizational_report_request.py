@@ -36,20 +36,3 @@ def serialize_json(value: CreateAgentOrganizationalReportRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAgentOrganizationalReportRequest:
-    out: CreateAgentOrganizationalReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("label") is not None:
-        out["label"] = data["label"]
-    if data.get("filters") is not None:
-        import capo_wellarchitected.types.organizational_report_filters
-
-        out["filters"] = (
-            capo_wellarchitected.types.organizational_report_filters.deserialize_json(
-                data["filters"]
-            )
-        )
-    return out

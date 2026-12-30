@@ -17,17 +17,6 @@ class CutoverOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CutoverOptions) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.cutover_target
-
-    out["Target"] = capo_opensearch.types.cutover_target.serialize_json(value["target"])
-    import capo_opensearch.types.cutover_status
-
-    out["Status"] = capo_opensearch.types.cutover_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> CutoverOptions:
     out: CutoverOptions = {}  # type: ignore[typeddict-item]
     if data.get("Target") is not None:

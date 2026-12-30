@@ -20,16 +20,3 @@ class DescribeAnalyticsWidgetRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeAnalyticsWidgetRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAnalyticsWidgetRequest:
-    out: DescribeAnalyticsWidgetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("WidgetId") is not None:
-        out["widget_id"] = data["WidgetId"]
-    else:
-        out["widget_id"] = ""
-    return out

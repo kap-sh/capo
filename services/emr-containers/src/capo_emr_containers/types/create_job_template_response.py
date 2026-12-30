@@ -25,23 +25,6 @@ class CreateJobTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobTemplateResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_emr_containers.types.date
-
-        out["createdAt"] = capo_emr_containers.types.date.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateJobTemplateResponse:
     out: CreateJobTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

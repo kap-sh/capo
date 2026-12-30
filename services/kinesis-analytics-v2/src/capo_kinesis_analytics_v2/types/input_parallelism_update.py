@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: InputParallelismUpdate) -> dict:
     out: dict = {}
     out["CountUpdate"] = value["count_update"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InputParallelismUpdate:
-    out: InputParallelismUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("CountUpdate") is not None:
-        out["count_update"] = data["CountUpdate"]
-    else:
-        out["count_update"] = 0
-    return out

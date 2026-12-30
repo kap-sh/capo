@@ -27,27 +27,6 @@ class RdsLimitlessDbDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsLimitlessDbDetails) -> dict:
-    out: dict = {}
-    if "db_shard_group_identifier" in value:
-        out["dbShardGroupIdentifier"] = value["db_shard_group_identifier"]
-    if "db_shard_group_resource_id" in value:
-        out["dbShardGroupResourceId"] = value["db_shard_group_resource_id"]
-    if "db_shard_group_arn" in value:
-        out["dbShardGroupArn"] = value["db_shard_group_arn"]
-    if "engine" in value:
-        out["engine"] = value["engine"]
-    if "engine_version" in value:
-        out["engineVersion"] = value["engine_version"]
-    if "db_cluster_identifier" in value:
-        out["dbClusterIdentifier"] = value["db_cluster_identifier"]
-    if "tags" in value:
-        import capo_guardduty.types.tags
-
-        out["tags"] = capo_guardduty.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RdsLimitlessDbDetails:
     out: RdsLimitlessDbDetails = {}  # type: ignore[typeddict-item]
     if data.get("dbShardGroupIdentifier") is not None:

@@ -11,7 +11,3 @@ CampaignIdList: TypeAlias = list["capo_connectcampaignsv2.types.campaign_id.Camp
 # --- restJson1 ser/de ---
 def serialize_json(value: CampaignIdList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> CampaignIdList:
-    return [item for item in data if item is not None]

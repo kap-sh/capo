@@ -37,36 +37,6 @@ class SenderIdInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SenderIdInformation) -> dict:
-    out: dict = {}
-    out["SenderIdArn"] = value["sender_id_arn"]
-    out["SenderId"] = value["sender_id"]
-    out["IsoCountryCode"] = value["iso_country_code"]
-    import capo_pinpoint_sms_voice_v2.types.message_type_list
-
-    out["MessageTypes"] = (
-        capo_pinpoint_sms_voice_v2.types.message_type_list.serialize_aws_json_1_0(
-            value["message_types"]
-        )
-    )
-    out["MonthlyLeasingPrice"] = value["monthly_leasing_price"]
-    out["DeletionProtectionEnabled"] = value.get("deletion_protection_enabled", False)
-    out["Registered"] = value.get("registered", False)
-    if "registration_id" in value:
-        out["RegistrationId"] = value["registration_id"]
-    if "messaging_limits" in value:
-        import capo_pinpoint_sms_voice_v2.types.messaging_limits
-
-        out["MessagingLimits"] = (
-            capo_pinpoint_sms_voice_v2.types.messaging_limits.serialize_aws_json_1_0(
-                value["messaging_limits"]
-            )
-        )
-    if "pricing_tier" in value:
-        out["PricingTier"] = value["pricing_tier"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SenderIdInformation:
     out: SenderIdInformation = {}  # type: ignore[typeddict-item]
     if data.get("SenderIdArn") is not None:

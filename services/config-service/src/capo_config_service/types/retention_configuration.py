@@ -19,13 +19,6 @@ class RetentionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetentionConfiguration) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["RetentionPeriodInDays"] = value["retention_period_in_days"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RetentionConfiguration:
     out: RetentionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

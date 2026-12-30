@@ -18,19 +18,6 @@ class ServiceFailureException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceFailureException_) -> dict:
-    out: dict = {}
-    if "code" in value:
-        import capo_chime_sdk_messaging.types.error_code
-
-        out["Code"] = capo_chime_sdk_messaging.types.error_code.serialize_json(
-            value["code"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceFailureException_:
     out: ServiceFailureException_ = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

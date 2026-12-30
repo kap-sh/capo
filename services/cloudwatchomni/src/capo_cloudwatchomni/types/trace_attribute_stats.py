@@ -25,24 +25,6 @@ class TraceAttributeStats(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceAttributeStats) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.trace_attribute_name
-
-    out["name"] = capo_cloudwatchomni.types.trace_attribute_name.serialize_cbor(
-        value["name"]
-    )
-    out["version"] = value["version"]
-    out["distinct"] = value["distinct"]
-    out["valuesHash"] = value["values_hash"]
-    import capo_cloudwatchomni.types.trace_attribute_value_list
-
-    out["values"] = capo_cloudwatchomni.types.trace_attribute_value_list.serialize_cbor(
-        value["values"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TraceAttributeStats:
     out: TraceAttributeStats = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

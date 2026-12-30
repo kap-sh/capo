@@ -14,17 +14,6 @@ class UpdateThemeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThemeResponse) -> dict:
-    out: dict = {}
-    if "entity" in value:
-        import capo_amplifyuibuilder.types.theme
-
-        out["entity"] = capo_amplifyuibuilder.types.theme.serialize_json(
-            value["entity"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateThemeResponse:
     out: UpdateThemeResponse = {}  # type: ignore[typeddict-item]
     if data.get("entity") is not None:

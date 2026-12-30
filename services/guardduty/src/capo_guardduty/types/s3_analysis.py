@@ -47,35 +47,6 @@ class S3Analysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Analysis) -> dict:
-    out: dict = {}
-    if "finding_subtype" in value:
-        out["findingSubtype"] = value["finding_subtype"]
-    if "effective_permission" in value:
-        out["effectivePermission"] = value["effective_permission"]
-    if "block_public_access_settings" in value:
-        out["blockPublicAccessSettings"] = value["block_public_access_settings"]
-    if "exposure" in value:
-        out["exposure"] = value["exposure"]
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    if "user_agent_classification" in value:
-        out["userAgentClassification"] = value["user_agent_classification"]
-    if "source_ip" in value:
-        out["sourceIp"] = value["source_ip"]
-    if "ip_reputation" in value:
-        out["ipReputation"] = value["ip_reputation"]
-    if "actor_assessment" in value:
-        out["actorAssessment"] = value["actor_assessment"]
-    if "s3_api_activity" in value:
-        out["s3ApiActivity"] = value["s3_api_activity"]
-    if "source_context" in value:
-        out["sourceContext"] = value["source_context"]
-    if "authorization_assessment" in value:
-        out["authorizationAssessment"] = value["authorization_assessment"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3Analysis:
     out: S3Analysis = {}  # type: ignore[typeddict-item]
     if data.get("findingSubtype") is not None:

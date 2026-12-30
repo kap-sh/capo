@@ -17,19 +17,6 @@ class ListScramSecretsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListScramSecretsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "secret_arn_list" in value:
-        import capo_kafka.types.__list_of__string
-
-        out["secretArnList"] = capo_kafka.types.__list_of__string.serialize_json(
-            value["secret_arn_list"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListScramSecretsResponse:
     out: ListScramSecretsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -53,67 +53,6 @@ class AppInstanceUserEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceUserEndpoint) -> dict:
-    out: dict = {}
-    if "app_instance_user_arn" in value:
-        out["AppInstanceUserArn"] = value["app_instance_user_arn"]
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_chime_sdk_identity.types.app_instance_user_endpoint_type
-
-        out["Type"] = (
-            capo_chime_sdk_identity.types.app_instance_user_endpoint_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "endpoint_attributes" in value:
-        import capo_chime_sdk_identity.types.endpoint_attributes
-
-        out["EndpointAttributes"] = (
-            capo_chime_sdk_identity.types.endpoint_attributes.serialize_json(
-                value["endpoint_attributes"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_identity.types.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_chime_sdk_identity.types.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.serialize_json(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "allow_messages" in value:
-        import capo_chime_sdk_identity.types.allow_messages
-
-        out["AllowMessages"] = (
-            capo_chime_sdk_identity.types.allow_messages.serialize_json(
-                value["allow_messages"]
-            )
-        )
-    if "endpoint_state" in value:
-        import capo_chime_sdk_identity.types.endpoint_state
-
-        out["EndpointState"] = (
-            capo_chime_sdk_identity.types.endpoint_state.serialize_json(
-                value["endpoint_state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppInstanceUserEndpoint:
     out: AppInstanceUserEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:

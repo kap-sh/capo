@@ -44,45 +44,6 @@ class GetAssessmentReportExportOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAssessmentReportExportOutput) -> dict:
-    out: dict = {}
-    out["exportId"] = value["export_id"]
-    import capo_assurance.types.export_status
-
-    out["status"] = capo_assurance.types.export_status.serialize_cbor(value["status"])
-    out["framework"] = value["framework"]
-    out["frameworkVersion"] = value["framework_version"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_assurance.types._prelude.timestamp
-
-    out["updatedAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "control_ids" in value:
-        import capo_assurance.types.assessment_report_control_id_list
-
-        out["controlIds"] = (
-            capo_assurance.types.assessment_report_control_id_list.serialize_cbor(
-                value["control_ids"]
-            )
-        )
-    if "failure_reason" in value:
-        import capo_assurance.types.export_failure_reason
-
-        out["failureReason"] = (
-            capo_assurance.types.export_failure_reason.serialize_cbor(
-                value["failure_reason"]
-            )
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAssessmentReportExportOutput:
     out: GetAssessmentReportExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:

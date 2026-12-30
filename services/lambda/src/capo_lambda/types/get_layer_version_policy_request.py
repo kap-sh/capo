@@ -20,16 +20,3 @@ class GetLayerVersionPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: GetLayerVersionPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLayerVersionPolicyRequest:
-    out: GetLayerVersionPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LayerName") is not None:
-        out["layer_name"] = data["LayerName"]
-    else:
-        out["layer_name"] = ""
-    if data.get("VersionNumber") is not None:
-        out["version_number"] = data["VersionNumber"]
-    else:
-        out["version_number"] = 0
-    return out

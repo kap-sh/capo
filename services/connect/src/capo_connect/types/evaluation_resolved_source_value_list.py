@@ -11,19 +11,6 @@ EvaluationResolvedSourceValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationResolvedSourceValueList) -> list:
-    import capo_connect.types.evaluation_form_item_enablement_source_value
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_connect.types.evaluation_form_item_enablement_source_value.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EvaluationResolvedSourceValueList:
     import capo_connect.types.evaluation_form_item_enablement_source_value
 

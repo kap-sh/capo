@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_agreement.errors import DeserializationError, SerializationError
+from capo_marketplace_agreement.errors import DeserializationError
 from capo_marketplace_agreement.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ PriceIncrease: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PriceIncrease) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PriceIncrease: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "fixedPercentage" in value:
-        import capo_marketplace_agreement.types.fixed_percentage
-
-        return {
-            "fixedPercentage": capo_marketplace_agreement.types.fixed_percentage.serialize_aws_json_1_0(
-                value["fixedPercentage"]
-            )
-        }
-    elif "percentageRange" in value:
-        import capo_marketplace_agreement.types.percentage_range
-
-        return {
-            "percentageRange": capo_marketplace_agreement.types.percentage_range.serialize_aws_json_1_0(
-                value["percentageRange"]
-            )
-        }
-    else:
-        raise SerializationError("PriceIncrease: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> PriceIncrease:
     if data.get("fixedPercentage") is not None:
         import capo_marketplace_agreement.types.fixed_percentage
@@ -80,31 +55,6 @@ def deserialize_aws_json_1_0(data: dict) -> PriceIncrease:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PriceIncrease) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PriceIncrease: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "fixedPercentage" in value:
-        import capo_marketplace_agreement.types.fixed_percentage
-
-        return {
-            "fixedPercentage": capo_marketplace_agreement.types.fixed_percentage.serialize_cbor(
-                value["fixedPercentage"]
-            )
-        }
-    elif "percentageRange" in value:
-        import capo_marketplace_agreement.types.percentage_range
-
-        return {
-            "percentageRange": capo_marketplace_agreement.types.percentage_range.serialize_cbor(
-                value["percentageRange"]
-            )
-        }
-    else:
-        raise SerializationError("PriceIncrease: no variant present")
-
-
 def deserialize_cbor(data: dict) -> PriceIncrease:
     if data.get("fixedPercentage") is not None:
         import capo_marketplace_agreement.types.fixed_percentage

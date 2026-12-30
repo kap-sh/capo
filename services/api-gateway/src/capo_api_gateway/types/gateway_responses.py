@@ -19,17 +19,6 @@ class GatewayResponses(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayResponses) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_api_gateway.types.list_of_gateway_response
-
-        out["item"] = capo_api_gateway.types.list_of_gateway_response.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GatewayResponses:
     out: GatewayResponses = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:

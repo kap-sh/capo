@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.route_server_bgp_options_request
@@ -61,35 +59,3 @@ def serialize_ec2_query(
         capo_ec2.types.tag_specification_list.serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateRouteServerPeerRequest:
-    out: CreateRouteServerPeerRequest = {}  # type: ignore[typeddict-item]
-    child_route_server_endpoint_id = el.find("RouteServerEndpointId")
-    if child_route_server_endpoint_id is not None:
-        out["route_server_endpoint_id"] = str(child_route_server_endpoint_id.text or "")
-    child_peer_address = el.find("PeerAddress")
-    if child_peer_address is not None:
-        out["peer_address"] = str(child_peer_address.text or "")
-    child_bgp_options = el.find("BgpOptions")
-    if child_bgp_options is not None:
-        import capo_ec2.types.route_server_bgp_options_request
-
-        out["bgp_options"] = (
-            capo_ec2.types.route_server_bgp_options_request.deserialize_ec2_query(
-                child_bgp_options
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    return out

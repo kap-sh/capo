@@ -69,51 +69,6 @@ def serialize_aws_json_1_1(value: ImportCertificateRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImportCertificateRequest:
-    out: ImportCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Usage") is not None:
-        import capo_transfer.types.certificate_usage_type
-
-        out["usage"] = (
-            capo_transfer.types.certificate_usage_type.deserialize_aws_json_1_1(
-                data["Usage"]
-            )
-        )
-    else:
-        import typing
-
-        out["usage"] = typing.cast(
-            "capo_transfer.types.certificate_usage_type.CertificateUsageType", ""
-        )
-    if data.get("Certificate") is not None:
-        out["certificate"] = data["Certificate"]
-    else:
-        out["certificate"] = ""
-    if data.get("CertificateChain") is not None:
-        out["certificate_chain"] = data["CertificateChain"]
-    if data.get("PrivateKey") is not None:
-        out["private_key"] = data["PrivateKey"]
-    if data.get("ActiveDate") is not None:
-        import capo_transfer.types.cert_date
-
-        out["active_date"] = capo_transfer.types.cert_date.deserialize_aws_json_1_1(
-            data["ActiveDate"]
-        )
-    if data.get("InactiveDate") is not None:
-        import capo_transfer.types.cert_date
-
-        out["inactive_date"] = capo_transfer.types.cert_date.deserialize_aws_json_1_1(
-            data["InactiveDate"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_transfer.types.tags
-
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: ImportCertificateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:

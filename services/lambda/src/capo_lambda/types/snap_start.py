@@ -23,14 +23,3 @@ def serialize_json(value: SnapStart) -> dict:
             value["apply_on"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SnapStart:
-    out: SnapStart = {}  # type: ignore[typeddict-item]
-    if data.get("ApplyOn") is not None:
-        import capo_lambda.types.snap_start_apply_on
-
-        out["apply_on"] = capo_lambda.types.snap_start_apply_on.deserialize_json(
-            data["ApplyOn"]
-        )
-    return out

@@ -11,9 +11,5 @@ ModelOutputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelOutputs) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ModelOutputs:
     return [item for item in data if item is not None]

@@ -16,19 +16,6 @@ class GetSnapshotLimitsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSnapshotLimitsResult) -> dict:
-    out: dict = {}
-    if "snapshot_limits" in value:
-        import capo_directory_service.types.snapshot_limits
-
-        out["SnapshotLimits"] = (
-            capo_directory_service.types.snapshot_limits.serialize_aws_json_1_1(
-                value["snapshot_limits"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSnapshotLimitsResult:
     out: GetSnapshotLimitsResult = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotLimits") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetSnapshotLimitsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSnapshotLimitsResult) -> dict:
-    out: dict = {}
-    if "snapshot_limits" in value:
-        import capo_directory_service.types.snapshot_limits
-
-        out["SnapshotLimits"] = (
-            capo_directory_service.types.snapshot_limits.serialize_cbor(
-                value["snapshot_limits"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetSnapshotLimitsResult:
     out: GetSnapshotLimitsResult = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotLimits") is not None:

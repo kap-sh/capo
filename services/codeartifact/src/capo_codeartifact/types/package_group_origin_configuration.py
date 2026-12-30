@@ -16,19 +16,6 @@ class PackageGroupOriginConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupOriginConfiguration) -> dict:
-    out: dict = {}
-    if "restrictions" in value:
-        import capo_codeartifact.types.package_group_origin_restrictions
-
-        out["restrictions"] = (
-            capo_codeartifact.types.package_group_origin_restrictions.serialize_json(
-                value["restrictions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageGroupOriginConfiguration:
     out: PackageGroupOriginConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("restrictions") is not None:

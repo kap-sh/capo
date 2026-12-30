@@ -14,13 +14,6 @@ class MapRunStartedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MapRunStartedEventDetails) -> dict:
-    out: dict = {}
-    if "map_run_arn" in value:
-        out["mapRunArn"] = value["map_run_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MapRunStartedEventDetails:
     out: MapRunStartedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("mapRunArn") is not None:

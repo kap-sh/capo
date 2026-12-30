@@ -26,31 +26,6 @@ class VpnAdditionalKeyExchange(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpnAdditionalKeyExchange, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "additional_key_exchange_round" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AdditionalKeyExchangeRound",
-                str(value["additional_key_exchange_round"]),
-            )
-        )
-    if "key_exchange_methods" in value:
-        import capo_ec2.types.additional_key_exchange_methods_list
-
-        capo_ec2.types.additional_key_exchange_methods_list.serialize_ec2_query(
-            value["key_exchange_methods"], pairs, f"{key_prefix}KeyExchangeMethodSet"
-        )
-    if "requirement" in value:
-        import capo_ec2.types.additional_key_exchange_requirement
-
-        capo_ec2.types.additional_key_exchange_requirement.serialize_ec2_query(
-            value["requirement"], pairs, f"{key_prefix}Requirement"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpnAdditionalKeyExchange:
     out: VpnAdditionalKeyExchange = {}  # type: ignore[typeddict-item]
     child_additional_key_exchange_round = el.find("additionalKeyExchangeRound")

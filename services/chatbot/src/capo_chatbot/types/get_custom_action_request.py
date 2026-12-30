@@ -18,12 +18,3 @@ def serialize_json(value: GetCustomActionRequest) -> dict:
     out: dict = {}
     out["CustomActionArn"] = value["custom_action_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetCustomActionRequest:
-    out: GetCustomActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CustomActionArn") is not None:
-        out["custom_action_arn"] = data["CustomActionArn"]
-    else:
-        out["custom_action_arn"] = ""
-    return out

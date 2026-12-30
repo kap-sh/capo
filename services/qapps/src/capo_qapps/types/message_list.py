@@ -18,14 +18,3 @@ def serialize_json(value: MessageList) -> list:
     for item in value:
         out.append(capo_qapps.types.conversation_message.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MessageList:
-    import capo_qapps.types.conversation_message
-
-    out: MessageList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_qapps.types.conversation_message.deserialize_json(item))
-    return out

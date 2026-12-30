@@ -26,15 +26,6 @@ def serialize_aws_json_1_1(value: AssociateApplicationFleetRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssociateApplicationFleetRequest:
-    out: AssociateApplicationFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FleetName") is not None:
-        out["fleet_name"] = data["FleetName"]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AssociateApplicationFleetRequest) -> dict:
     out: dict = {}
@@ -42,13 +33,4 @@ def serialize_cbor(value: AssociateApplicationFleetRequest) -> dict:
         out["FleetName"] = value["fleet_name"]
     if "application_arn" in value:
         out["ApplicationArn"] = value["application_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> AssociateApplicationFleetRequest:
-    out: AssociateApplicationFleetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FleetName") is not None:
-        out["fleet_name"] = data["FleetName"]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
     return out

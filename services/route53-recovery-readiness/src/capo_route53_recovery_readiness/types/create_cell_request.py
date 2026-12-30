@@ -40,24 +40,3 @@ def serialize_json(value: CreateCellRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateCellRequest:
-    out: CreateCellRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cellName") is not None:
-        out["cell_name"] = data["cellName"]
-    if data.get("cells") is not None:
-        import capo_route53_recovery_readiness.types.__list_of__string
-
-        out["cells"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.deserialize_json(
-                data["cells"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_route53_recovery_readiness.types.tags
-
-        out["tags"] = capo_route53_recovery_readiness.types.tags.deserialize_json(
-            data["tags"]
-        )
-    return out

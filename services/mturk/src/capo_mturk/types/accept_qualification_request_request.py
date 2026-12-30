@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: AcceptQualificationRequestRequest) -> dict:
     if "integer_value" in value:
         out["IntegerValue"] = value["integer_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AcceptQualificationRequestRequest:
-    out: AcceptQualificationRequestRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QualificationRequestId") is not None:
-        out["qualification_request_id"] = data["QualificationRequestId"]
-    else:
-        out["qualification_request_id"] = ""
-    if data.get("IntegerValue") is not None:
-        out["integer_value"] = data["IntegerValue"]
-    return out

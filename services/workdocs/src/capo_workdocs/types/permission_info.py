@@ -17,21 +17,6 @@ class PermissionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionInfo) -> dict:
-    out: dict = {}
-    if "role" in value:
-        import capo_workdocs.types.role_type
-
-        out["Role"] = capo_workdocs.types.role_type.serialize_json(value["role"])
-    if "type" in value:
-        import capo_workdocs.types.role_permission_type
-
-        out["Type"] = capo_workdocs.types.role_permission_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PermissionInfo:
     out: PermissionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Role") is not None:

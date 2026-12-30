@@ -17,13 +17,6 @@ class CompatibleEnvironmentTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CompatibleEnvironmentTemplate) -> dict:
-    out: dict = {}
-    out["templateName"] = value["template_name"]
-    out["majorVersion"] = value["major_version"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CompatibleEnvironmentTemplate:
     out: CompatibleEnvironmentTemplate = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:

@@ -11,7 +11,3 @@ IpAddressList: TypeAlias = list["capo_groundstation.types.ip_v4_address.IpV4Addr
 # --- restJson1 ser/de ---
 def serialize_json(value: IpAddressList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> IpAddressList:
-    return [item for item in data if item is not None]

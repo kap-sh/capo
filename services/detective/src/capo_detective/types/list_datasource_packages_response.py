@@ -19,21 +19,6 @@ class ListDatasourcePackagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasourcePackagesResponse) -> dict:
-    out: dict = {}
-    if "datasource_packages" in value:
-        import capo_detective.types.datasource_package_ingest_details
-
-        out["DatasourcePackages"] = (
-            capo_detective.types.datasource_package_ingest_details.serialize_json(
-                value["datasource_packages"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDatasourcePackagesResponse:
     out: ListDatasourcePackagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasourcePackages") is not None:

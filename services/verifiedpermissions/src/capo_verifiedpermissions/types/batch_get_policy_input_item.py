@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: BatchGetPolicyInputItem) -> dict:
     out["policyStoreId"] = value["policy_store_id"]
     out["policyId"] = value["policy_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyInputItem:
-    out: BatchGetPolicyInputItem = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("policyId") is not None:
-        out["policy_id"] = data["policyId"]
-    else:
-        out["policy_id"] = ""
-    return out

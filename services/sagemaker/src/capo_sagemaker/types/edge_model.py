@@ -22,27 +22,6 @@ class EdgeModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgeModel) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_version" in value:
-        out["ModelVersion"] = value["model_version"]
-    if "latest_sample_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LatestSampleTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["latest_sample_time"]
-        )
-    if "latest_inference" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LatestInference"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["latest_inference"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EdgeModel:
     out: EdgeModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

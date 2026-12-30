@@ -75,51 +75,6 @@ def serialize_aws_json_1_1(value: RouteFilters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RouteFilters:
-    out: RouteFilters = {}  # type: ignore[typeddict-item]
-    if data.get("routeDirection") is not None:
-        import capo_direct_connect.types.route_direction
-
-        out["route_direction"] = (
-            capo_direct_connect.types.route_direction.deserialize_aws_json_1_1(
-                data["routeDirection"]
-            )
-        )
-    if data.get("addressFamily") is not None:
-        import capo_direct_connect.types.address_family
-
-        out["address_family"] = (
-            capo_direct_connect.types.address_family.deserialize_aws_json_1_1(
-                data["addressFamily"]
-            )
-        )
-    if data.get("cidrs") is not None:
-        import capo_direct_connect.types.route_filter_cidr_string_list
-
-        out["cidrs"] = (
-            capo_direct_connect.types.route_filter_cidr_string_list.deserialize_aws_json_1_1(
-                data["cidrs"]
-            )
-        )
-    if data.get("asPath") is not None:
-        import capo_direct_connect.types.as_path_list
-
-        out["as_path"] = (
-            capo_direct_connect.types.as_path_list.deserialize_aws_json_1_1(
-                data["asPath"]
-            )
-        )
-    if data.get("communities") is not None:
-        import capo_direct_connect.types.community_list
-
-        out["communities"] = (
-            capo_direct_connect.types.community_list.deserialize_aws_json_1_1(
-                data["communities"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RouteFilters) -> dict:
     out: dict = {}
@@ -156,46 +111,5 @@ def serialize_cbor(value: RouteFilters) -> dict:
 
         out["communities"] = capo_direct_connect.types.community_list.serialize_cbor(
             value["communities"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> RouteFilters:
-    out: RouteFilters = {}  # type: ignore[typeddict-item]
-    if data.get("routeDirection") is not None:
-        import capo_direct_connect.types.route_direction
-
-        out["route_direction"] = (
-            capo_direct_connect.types.route_direction.deserialize_cbor(
-                data["routeDirection"]
-            )
-        )
-    if data.get("addressFamily") is not None:
-        import capo_direct_connect.types.address_family
-
-        out["address_family"] = (
-            capo_direct_connect.types.address_family.deserialize_cbor(
-                data["addressFamily"]
-            )
-        )
-    if data.get("cidrs") is not None:
-        import capo_direct_connect.types.route_filter_cidr_string_list
-
-        out["cidrs"] = (
-            capo_direct_connect.types.route_filter_cidr_string_list.deserialize_cbor(
-                data["cidrs"]
-            )
-        )
-    if data.get("asPath") is not None:
-        import capo_direct_connect.types.as_path_list
-
-        out["as_path"] = capo_direct_connect.types.as_path_list.deserialize_cbor(
-            data["asPath"]
-        )
-    if data.get("communities") is not None:
-        import capo_direct_connect.types.community_list
-
-        out["communities"] = capo_direct_connect.types.community_list.deserialize_cbor(
-            data["communities"]
         )
     return out

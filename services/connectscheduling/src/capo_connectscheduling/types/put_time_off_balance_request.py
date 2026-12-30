@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connectscheduling.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connectscheduling.types.duration
     import capo_connectscheduling.types.instance_id_or_arn
@@ -34,29 +32,4 @@ def serialize_json(value: PutTimeOffBalanceRequest) -> dict:
     out["Balance"] = capo_connectscheduling.types.duration.serialize_json(
         value["balance"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> PutTimeOffBalanceRequest:
-    out: PutTimeOffBalanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("ShiftActivityId") is not None:
-        out["shift_activity_id"] = data["ShiftActivityId"]
-    else:
-        out["shift_activity_id"] = ""
-    if data.get("Balance") is not None:
-        import capo_connectscheduling.types.duration
-
-        out["balance"] = capo_connectscheduling.types.duration.deserialize_json(
-            data["Balance"]
-        )
-    else:
-        raise DeserializationError("PutTimeOffBalanceRequest.balance required")
     return out

@@ -22,17 +22,6 @@ class RedactChannelMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactChannelMessageResponse) -> dict:
-    out: dict = {}
-    if "channel_arn" in value:
-        out["ChannelArn"] = value["channel_arn"]
-    if "message_id" in value:
-        out["MessageId"] = value["message_id"]
-    if "sub_channel_id" in value:
-        out["SubChannelId"] = value["sub_channel_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RedactChannelMessageResponse:
     out: RedactChannelMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:

@@ -35,24 +35,3 @@ def serialize_aws_json_1_1(value: PutDetectorRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutDetectorRequest:
-    out: PutDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectorId") is not None:
-        out["detector_id"] = data["detectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("eventTypeName") is not None:
-        out["event_type_name"] = data["eventTypeName"]
-    else:
-        out["event_type_name"] = ""
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

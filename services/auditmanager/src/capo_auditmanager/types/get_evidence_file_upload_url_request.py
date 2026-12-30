@@ -19,15 +19,6 @@ def serialize_json(value: GetEvidenceFileUploadUrlRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetEvidenceFileUploadUrlRequest:
-    out: GetEvidenceFileUploadUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fileName") is not None:
-        out["file_name"] = data["fileName"]
-    else:
-        out["file_name"] = ""
-    return out
-
-
 def redact_sensitive(value: GetEvidenceFileUploadUrlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_name" in value:

@@ -28,35 +28,6 @@ class PendingDeploymentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PendingDeploymentSummary) -> dict:
-    out: dict = {}
-    if "endpoint_config_name" in value:
-        out["EndpointConfigName"] = value["endpoint_config_name"]
-    if "production_variants" in value:
-        import capo_sagemaker.types.pending_production_variant_summary_list
-
-        out["ProductionVariants"] = (
-            capo_sagemaker.types.pending_production_variant_summary_list.serialize_aws_json_1_1(
-                value["production_variants"]
-            )
-        )
-    if "start_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["StartTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "shadow_production_variants" in value:
-        import capo_sagemaker.types.pending_production_variant_summary_list
-
-        out["ShadowProductionVariants"] = (
-            capo_sagemaker.types.pending_production_variant_summary_list.serialize_aws_json_1_1(
-                value["shadow_production_variants"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PendingDeploymentSummary:
     out: PendingDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("EndpointConfigName") is not None:

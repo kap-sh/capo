@@ -29,49 +29,6 @@ class Problem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Problem) -> dict:
-    out: dict = {}
-    if "run" in value:
-        import capo_device_farm.types.problem_detail
-
-        out["run"] = capo_device_farm.types.problem_detail.serialize_aws_json_1_1(
-            value["run"]
-        )
-    if "job" in value:
-        import capo_device_farm.types.problem_detail
-
-        out["job"] = capo_device_farm.types.problem_detail.serialize_aws_json_1_1(
-            value["job"]
-        )
-    if "suite" in value:
-        import capo_device_farm.types.problem_detail
-
-        out["suite"] = capo_device_farm.types.problem_detail.serialize_aws_json_1_1(
-            value["suite"]
-        )
-    if "test" in value:
-        import capo_device_farm.types.problem_detail
-
-        out["test"] = capo_device_farm.types.problem_detail.serialize_aws_json_1_1(
-            value["test"]
-        )
-    if "device" in value:
-        import capo_device_farm.types.device
-
-        out["device"] = capo_device_farm.types.device.serialize_aws_json_1_1(
-            value["device"]
-        )
-    if "result" in value:
-        import capo_device_farm.types.execution_result
-
-        out["result"] = capo_device_farm.types.execution_result.serialize_aws_json_1_1(
-            value["result"]
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Problem:
     out: Problem = {}  # type: ignore[typeddict-item]
     if data.get("run") is not None:

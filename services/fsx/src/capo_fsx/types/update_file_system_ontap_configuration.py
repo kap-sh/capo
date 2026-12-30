@@ -98,51 +98,6 @@ def serialize_aws_json_1_1(value: UpdateFileSystemOntapConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateFileSystemOntapConfiguration:
-    out: UpdateFileSystemOntapConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("AutomaticBackupRetentionDays") is not None:
-        out["automatic_backup_retention_days"] = data["AutomaticBackupRetentionDays"]
-    if data.get("DailyAutomaticBackupStartTime") is not None:
-        out["daily_automatic_backup_start_time"] = data["DailyAutomaticBackupStartTime"]
-    if data.get("FsxAdminPassword") is not None:
-        out["fsx_admin_password"] = data["FsxAdminPassword"]
-    if data.get("WeeklyMaintenanceStartTime") is not None:
-        out["weekly_maintenance_start_time"] = data["WeeklyMaintenanceStartTime"]
-    if data.get("DiskIopsConfiguration") is not None:
-        import capo_fsx.types.disk_iops_configuration
-
-        out["disk_iops_configuration"] = (
-            capo_fsx.types.disk_iops_configuration.deserialize_aws_json_1_1(
-                data["DiskIopsConfiguration"]
-            )
-        )
-    if data.get("ThroughputCapacity") is not None:
-        out["throughput_capacity"] = data["ThroughputCapacity"]
-    if data.get("AddRouteTableIds") is not None:
-        import capo_fsx.types.route_table_ids
-
-        out["add_route_table_ids"] = (
-            capo_fsx.types.route_table_ids.deserialize_aws_json_1_1(
-                data["AddRouteTableIds"]
-            )
-        )
-    if data.get("RemoveRouteTableIds") is not None:
-        import capo_fsx.types.route_table_ids
-
-        out["remove_route_table_ids"] = (
-            capo_fsx.types.route_table_ids.deserialize_aws_json_1_1(
-                data["RemoveRouteTableIds"]
-            )
-        )
-    if data.get("ThroughputCapacityPerHAPair") is not None:
-        out["throughput_capacity_per_ha_pair"] = data["ThroughputCapacityPerHAPair"]
-    if data.get("HAPairs") is not None:
-        out["ha_pairs"] = data["HAPairs"]
-    if data.get("EndpointIpv6AddressRange") is not None:
-        out["endpoint_ipv6_address_range"] = data["EndpointIpv6AddressRange"]
-    return out
-
-
 def redact_sensitive(value: UpdateFileSystemOntapConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fsx_admin_password" in value:

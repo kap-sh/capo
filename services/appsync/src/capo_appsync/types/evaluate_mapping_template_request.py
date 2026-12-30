@@ -22,16 +22,3 @@ def serialize_json(value: EvaluateMappingTemplateRequest) -> dict:
     out["template"] = value["template"]
     out["context"] = value["context"]
     return out
-
-
-def deserialize_json(data: dict) -> EvaluateMappingTemplateRequest:
-    out: EvaluateMappingTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("template") is not None:
-        out["template"] = data["template"]
-    else:
-        out["template"] = ""
-    if data.get("context") is not None:
-        out["context"] = data["context"]
-    else:
-        out["context"] = ""
-    return out

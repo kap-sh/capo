@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.integer
 
@@ -26,11 +24,3 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}TargetResourceCount", str(value["target_resource_count"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> FastLaunchSnapshotConfigurationRequest:
-    out: FastLaunchSnapshotConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_target_resource_count = el.find("TargetResourceCount")
-    if child_target_resource_count is not None:
-        out["target_resource_count"] = int(child_target_resource_count.text or "")
-    return out

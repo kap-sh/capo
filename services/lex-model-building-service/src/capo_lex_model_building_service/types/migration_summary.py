@@ -48,53 +48,6 @@ class MigrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationSummary) -> dict:
-    out: dict = {}
-    if "migration_id" in value:
-        out["migrationId"] = value["migration_id"]
-    if "v1_bot_name" in value:
-        out["v1BotName"] = value["v1_bot_name"]
-    if "v1_bot_version" in value:
-        out["v1BotVersion"] = value["v1_bot_version"]
-    if "v1_bot_locale" in value:
-        import capo_lex_model_building_service.types.locale
-
-        out["v1BotLocale"] = (
-            capo_lex_model_building_service.types.locale.serialize_json(
-                value["v1_bot_locale"]
-            )
-        )
-    if "v2_bot_id" in value:
-        out["v2BotId"] = value["v2_bot_id"]
-    if "v2_bot_role" in value:
-        out["v2BotRole"] = value["v2_bot_role"]
-    if "migration_status" in value:
-        import capo_lex_model_building_service.types.migration_status
-
-        out["migrationStatus"] = (
-            capo_lex_model_building_service.types.migration_status.serialize_json(
-                value["migration_status"]
-            )
-        )
-    if "migration_strategy" in value:
-        import capo_lex_model_building_service.types.migration_strategy
-
-        out["migrationStrategy"] = (
-            capo_lex_model_building_service.types.migration_strategy.serialize_json(
-                value["migration_strategy"]
-            )
-        )
-    if "migration_timestamp" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["migrationTimestamp"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["migration_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MigrationSummary:
     out: MigrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:

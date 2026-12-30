@@ -53,49 +53,6 @@ class TargetGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetGroupSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "port" in value:
-        out["port"] = value["port"]
-    if "protocol" in value:
-        out["protocol"] = value["protocol"]
-    if "ip_address_type" in value:
-        out["ipAddressType"] = value["ip_address_type"]
-    if "vpc_identifier" in value:
-        out["vpcIdentifier"] = value["vpc_identifier"]
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "service_arns" in value:
-        import capo_vpc_lattice.types.service_arn_list
-
-        out["serviceArns"] = capo_vpc_lattice.types.service_arn_list.serialize_json(
-            value["service_arns"]
-        )
-    if "lambda_event_structure_version" in value:
-        out["lambdaEventStructureVersion"] = value["lambda_event_structure_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> TargetGroupSummary:
     out: TargetGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

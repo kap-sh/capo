@@ -38,42 +38,6 @@ class GetApiKeyCredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApiKeyCredentialProviderResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.secret
-
-    out["apiKeySecretArn"] = capo_bedrock_agentcore_control.types.secret.serialize_json(
-        value["api_key_secret_arn"]
-    )
-    if "api_key_secret_json_key" in value:
-        out["apiKeySecretJsonKey"] = value["api_key_secret_json_key"]
-    if "api_key_secret_source" in value:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["apiKeySecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
-                value["api_key_secret_source"]
-            )
-        )
-    out["name"] = value["name"]
-    out["credentialProviderArn"] = value["credential_provider_arn"]
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdTime"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_time"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["lastUpdatedTime"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApiKeyCredentialProviderResponse:
     out: GetApiKeyCredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiKeySecretArn") is not None:

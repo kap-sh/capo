@@ -75,47 +75,6 @@ def serialize_json(value: UpdateTemplateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateTemplateRequest:
-    out: UpdateTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("TemplateId") is not None:
-        out["template_id"] = data["TemplateId"]
-    else:
-        out["template_id"] = ""
-    if data.get("SourceEntity") is not None:
-        import capo_quicksight.types.template_source_entity
-
-        out["source_entity"] = (
-            capo_quicksight.types.template_source_entity.deserialize_json(
-                data["SourceEntity"]
-            )
-        )
-    if data.get("VersionDescription") is not None:
-        out["version_description"] = data["VersionDescription"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Definition") is not None:
-        import capo_quicksight.types.template_version_definition
-
-        out["definition"] = (
-            capo_quicksight.types.template_version_definition.deserialize_json(
-                data["Definition"]
-            )
-        )
-    if data.get("ValidationStrategy") is not None:
-        import capo_quicksight.types.validation_strategy
-
-        out["validation_strategy"] = (
-            capo_quicksight.types.validation_strategy.deserialize_json(
-                data["ValidationStrategy"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

@@ -97,63 +97,6 @@ def serialize_json(value: UpdateAppPaymentRegistrationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAppPaymentRegistrationRequest:
-    out: UpdateAppPaymentRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("paymentRegistrationId") is not None:
-        out["payment_registration_id"] = data["paymentRegistrationId"]
-    if data.get("legalName") is not None:
-        out["legal_name"] = data["legalName"]
-    if data.get("developerAddress") is not None:
-        import capo_appmonetization.types.developer_address
-
-        out["developer_address"] = (
-            capo_appmonetization.types.developer_address.deserialize_json(
-                data["developerAddress"]
-            )
-        )
-    if data.get("taxRegistrationNumber") is not None:
-        out["tax_registration_number"] = data["taxRegistrationNumber"]
-    if data.get("email") is not None:
-        out["email"] = data["email"]
-    if data.get("supportEmail") is not None:
-        out["support_email"] = data["supportEmail"]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("supportPhone") is not None:
-        out["support_phone"] = data["supportPhone"]
-    if data.get("invoiceLogo") is not None:
-        import capo_appmonetization.types.invoice_logo
-
-        out["invoice_logo"] = capo_appmonetization.types.invoice_logo.deserialize_json(
-            data["invoiceLogo"]
-        )
-    if data.get("taxRegistrations") is not None:
-        import capo_appmonetization.types.tax_registration_list
-
-        out["tax_registrations"] = (
-            capo_appmonetization.types.tax_registration_list.deserialize_json(
-                data["taxRegistrations"]
-            )
-        )
-    if data.get("scope") is not None:
-        import capo_appmonetization.types.request_scope
-
-        out["scope"] = capo_appmonetization.types.request_scope.deserialize_json(
-            data["scope"]
-        )
-    else:
-        import typing
-
-        out["scope"] = typing.cast(
-            "capo_appmonetization.types.request_scope.RequestScope", ""
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateAppPaymentRegistrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_name" in value:

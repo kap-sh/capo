@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
     import capo_redshift.types.subnet_identifier_list
@@ -42,25 +40,3 @@ def serialize_query(
         capo_redshift.types.subnet_identifier_list.serialize_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetIds"
         )
-
-
-def deserialize_query(el: Element) -> ModifyClusterSubnetGroupMessage:
-    out: ModifyClusterSubnetGroupMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_subnet_group_name = el.find("ClusterSubnetGroupName")
-    if child_cluster_subnet_group_name is not None:
-        out["cluster_subnet_group_name"] = str(
-            child_cluster_subnet_group_name.text or ""
-        )
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_subnet_ids = el.find("SubnetIds")
-    if child_subnet_ids is not None:
-        import capo_redshift.types.subnet_identifier_list
-
-        out["subnet_ids"] = (
-            capo_redshift.types.subnet_identifier_list.deserialize_query(
-                child_subnet_ids
-            )
-        )
-    return out

@@ -22,35 +22,6 @@ class IdentityDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityDescription) -> dict:
-    out: dict = {}
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    if "logins" in value:
-        import capo_cognito_identity.types.logins_list
-
-        out["Logins"] = capo_cognito_identity.types.logins_list.serialize_aws_json_1_1(
-            value["logins"]
-        )
-    if "creation_date" in value:
-        import capo_cognito_identity.types.date_type
-
-        out["CreationDate"] = (
-            capo_cognito_identity.types.date_type.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_cognito_identity.types.date_type
-
-        out["LastModifiedDate"] = (
-            capo_cognito_identity.types.date_type.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IdentityDescription:
     out: IdentityDescription = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:

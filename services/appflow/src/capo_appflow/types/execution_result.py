@@ -25,27 +25,6 @@ class ExecutionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionResult) -> dict:
-    out: dict = {}
-    if "error_info" in value:
-        import capo_appflow.types.error_info
-
-        out["errorInfo"] = capo_appflow.types.error_info.serialize_json(
-            value["error_info"]
-        )
-    if "bytes_processed" in value:
-        out["bytesProcessed"] = value["bytes_processed"]
-    if "bytes_written" in value:
-        out["bytesWritten"] = value["bytes_written"]
-    if "records_processed" in value:
-        out["recordsProcessed"] = value["records_processed"]
-    if "num_parallel_processes" in value:
-        out["numParallelProcesses"] = value["num_parallel_processes"]
-    if "max_page_size" in value:
-        out["maxPageSize"] = value["max_page_size"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionResult:
     out: ExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("errorInfo") is not None:

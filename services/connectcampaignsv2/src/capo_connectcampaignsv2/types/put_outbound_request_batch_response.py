@@ -19,27 +19,6 @@ class PutOutboundRequestBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutOutboundRequestBatchResponse) -> dict:
-    out: dict = {}
-    if "successful_requests" in value:
-        import capo_connectcampaignsv2.types.successful_request_list
-
-        out["successfulRequests"] = (
-            capo_connectcampaignsv2.types.successful_request_list.serialize_json(
-                value["successful_requests"]
-            )
-        )
-    if "failed_requests" in value:
-        import capo_connectcampaignsv2.types.failed_request_list
-
-        out["failedRequests"] = (
-            capo_connectcampaignsv2.types.failed_request_list.serialize_json(
-                value["failed_requests"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PutOutboundRequestBatchResponse:
     out: PutOutboundRequestBatchResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulRequests") is not None:

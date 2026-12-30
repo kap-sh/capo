@@ -13,22 +13,6 @@ class Progress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Progress) -> dict:
-    out: dict = {}
-    out["stepsCompleted"] = value["steps_completed"]
-    out["totalSteps"] = value["total_steps"]
-    out["completionPercentage"] = (
-        "NaN"
-        if value["completion_percentage"] != value["completion_percentage"]
-        else "Infinity"
-        if value["completion_percentage"] == float("inf")
-        else "-Infinity"
-        if value["completion_percentage"] == float("-inf")
-        else value["completion_percentage"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Progress:
     out: Progress = {}  # type: ignore[typeddict-item]
     if data.get("stepsCompleted") is not None:

@@ -45,55 +45,6 @@ class SpeakerSearchTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpeakerSearchTask) -> dict:
-    out: dict = {}
-    if "speaker_search_task_id" in value:
-        out["SpeakerSearchTaskId"] = value["speaker_search_task_id"]
-    if "speaker_search_task_status" in value:
-        out["SpeakerSearchTaskStatus"] = value["speaker_search_task_status"]
-    if "call_details" in value:
-        import capo_chime_sdk_voice.types.call_details
-
-        out["CallDetails"] = capo_chime_sdk_voice.types.call_details.serialize_json(
-            value["call_details"]
-        )
-    if "speaker_search_details" in value:
-        import capo_chime_sdk_voice.types.speaker_search_details
-
-        out["SpeakerSearchDetails"] = (
-            capo_chime_sdk_voice.types.speaker_search_details.serialize_json(
-                value["speaker_search_details"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    if "started_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["StartedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["started_timestamp"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpeakerSearchTask:
     out: SpeakerSearchTask = {}  # type: ignore[typeddict-item]
     if data.get("SpeakerSearchTaskId") is not None:

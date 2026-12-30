@@ -20,18 +20,5 @@ def serialize_json(value: DatumList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> DatumList:
-    import capo_sagemakertrainingsessionruntime.types.datum
-
-    out: DatumList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemakertrainingsessionruntime.types.datum.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: DatumList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

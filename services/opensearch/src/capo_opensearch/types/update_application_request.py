@@ -48,32 +48,3 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("dataSources") is not None:
-        import capo_opensearch.types.data_sources
-
-        out["data_sources"] = capo_opensearch.types.data_sources.deserialize_json(
-            data["dataSources"]
-        )
-    if data.get("appConfigs") is not None:
-        import capo_opensearch.types.app_configs
-
-        out["app_configs"] = capo_opensearch.types.app_configs.deserialize_json(
-            data["appConfigs"]
-        )
-    if data.get("iamIdentityCenterOptions") is not None:
-        import capo_opensearch.types.iam_identity_center_options_input
-
-        out["iam_identity_center_options"] = (
-            capo_opensearch.types.iam_identity_center_options_input.deserialize_json(
-                data["iamIdentityCenterOptions"]
-            )
-        )
-    return out

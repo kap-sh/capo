@@ -14,19 +14,6 @@ class PutIndexPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutIndexPolicyResponse) -> dict:
-    out: dict = {}
-    if "index_policy" in value:
-        import capo_cloudwatch_logs.types.index_policy
-
-        out["indexPolicy"] = (
-            capo_cloudwatch_logs.types.index_policy.serialize_aws_json_1_1(
-                value["index_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutIndexPolicyResponse:
     out: PutIndexPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("indexPolicy") is not None:

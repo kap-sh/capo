@@ -38,24 +38,3 @@ def serialize_json(value: UpdateArgoCdConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateArgoCdConfig:
-    out: UpdateArgoCdConfig = {}  # type: ignore[typeddict-item]
-    if data.get("rbacRoleMappings") is not None:
-        import capo_eks.types.update_role_mappings
-
-        out["rbac_role_mappings"] = (
-            capo_eks.types.update_role_mappings.deserialize_json(
-                data["rbacRoleMappings"]
-            )
-        )
-    if data.get("networkAccess") is not None:
-        import capo_eks.types.argo_cd_network_access_config_request
-
-        out["network_access"] = (
-            capo_eks.types.argo_cd_network_access_config_request.deserialize_json(
-                data["networkAccess"]
-            )
-        )
-    return out

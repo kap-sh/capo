@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.accelerated_recovery_status
@@ -38,40 +38,6 @@ class HostedZoneFeatures(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HostedZoneFeatures, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "accelerated_recovery_status" in value:
-        import capo_route_53.types.accelerated_recovery_status
-
-        capo_route_53.types.accelerated_recovery_status.serialize_xml(
-            value["accelerated_recovery_status"], el, "AcceleratedRecoveryStatus"
-        )
-    if "public_dns_fallback_status" in value:
-        import capo_route_53.types.feature_status
-
-        capo_route_53.types.feature_status.serialize_xml(
-            value["public_dns_fallback_status"], el, "PublicDNSFallbackStatus"
-        )
-    if "change_history" in value:
-        import capo_route_53.types.change_history_feature
-
-        capo_route_53.types.change_history_feature.serialize_xml(
-            value["change_history"], el, "ChangeHistory"
-        )
-    if "failure_reasons" in value:
-        import capo_route_53.types.hosted_zone_failure_reasons
-
-        capo_route_53.types.hosted_zone_failure_reasons.serialize_xml(
-            value["failure_reasons"], el, "FailureReasons"
-        )
-    if "change_guardrails" in value:
-        import capo_route_53.types.change_guardrails
-
-        capo_route_53.types.change_guardrails.serialize_xml(
-            value["change_guardrails"], el, "ChangeGuardrails"
-        )
-
-
 def deserialize_xml(el: Element) -> HostedZoneFeatures:
     out: HostedZoneFeatures = {}  # type: ignore[typeddict-item]
     child_accelerated_recovery_status = el.find("AcceleratedRecoveryStatus")

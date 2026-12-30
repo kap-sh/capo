@@ -22,14 +22,3 @@ class DescribeManagedJobTemplateRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeManagedJobTemplateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeManagedJobTemplateRequest:
-    out: DescribeManagedJobTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("templateVersion") is not None:
-        out["template_version"] = data["templateVersion"]
-    return out

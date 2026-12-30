@@ -14,13 +14,6 @@ class DimensionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DimensionDetail) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DimensionDetail:
     out: DimensionDetail = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> DimensionDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DimensionDetail) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DimensionDetail:
     out: DimensionDetail = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

@@ -22,21 +22,6 @@ class PutRecordBatchOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRecordBatchOutput) -> dict:
-    out: dict = {}
-    out["FailedPutCount"] = value["failed_put_count"]
-    if "encrypted" in value:
-        out["Encrypted"] = value["encrypted"]
-    import capo_firehose.types.put_record_batch_response_entry_list
-
-    out["RequestResponses"] = (
-        capo_firehose.types.put_record_batch_response_entry_list.serialize_aws_json_1_1(
-            value["request_responses"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutRecordBatchOutput:
     out: PutRecordBatchOutput = {}  # type: ignore[typeddict-item]
     if data.get("FailedPutCount") is not None:

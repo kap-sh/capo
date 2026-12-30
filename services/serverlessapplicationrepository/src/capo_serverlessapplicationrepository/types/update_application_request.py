@@ -58,30 +58,3 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
     if "readme_url" in value:
         out["readmeUrl"] = value["readme_url"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("author") is not None:
-        out["author"] = data["author"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("homePageUrl") is not None:
-        out["home_page_url"] = data["homePageUrl"]
-    if data.get("labels") is not None:
-        import capo_serverlessapplicationrepository.types.__list_of__string
-
-        out["labels"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.deserialize_json(
-                data["labels"]
-            )
-        )
-    if data.get("readmeBody") is not None:
-        out["readme_body"] = data["readmeBody"]
-    if data.get("readmeUrl") is not None:
-        out["readme_url"] = data["readmeUrl"]
-    return out

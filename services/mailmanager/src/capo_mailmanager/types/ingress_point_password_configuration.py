@@ -18,23 +18,6 @@ class IngressPointPasswordConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressPointPasswordConfiguration) -> dict:
-    out: dict = {}
-    if "smtp_password_version" in value:
-        out["SmtpPasswordVersion"] = value["smtp_password_version"]
-    if "previous_smtp_password_version" in value:
-        out["PreviousSmtpPasswordVersion"] = value["previous_smtp_password_version"]
-    if "previous_smtp_password_expiry_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["PreviousSmtpPasswordExpiryTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["previous_smtp_password_expiry_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IngressPointPasswordConfiguration:
     out: IngressPointPasswordConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SmtpPasswordVersion") is not None:
@@ -53,23 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> IngressPointPasswordConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IngressPointPasswordConfiguration) -> dict:
-    out: dict = {}
-    if "smtp_password_version" in value:
-        out["SmtpPasswordVersion"] = value["smtp_password_version"]
-    if "previous_smtp_password_version" in value:
-        out["PreviousSmtpPasswordVersion"] = value["previous_smtp_password_version"]
-    if "previous_smtp_password_expiry_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["PreviousSmtpPasswordExpiryTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["previous_smtp_password_expiry_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> IngressPointPasswordConfiguration:
     out: IngressPointPasswordConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SmtpPasswordVersion") is not None:

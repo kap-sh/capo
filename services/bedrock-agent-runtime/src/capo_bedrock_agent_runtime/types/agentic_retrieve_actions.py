@@ -11,19 +11,6 @@ AgenticRetrieveActions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveActions) -> list:
-    import capo_bedrock_agent_runtime.types.agentic_retrieve_action
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_action.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AgenticRetrieveActions:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_action
 

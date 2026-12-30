@@ -16,13 +16,6 @@ class GetDASHStreamingSessionURLOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDASHStreamingSessionURLOutput) -> dict:
-    out: dict = {}
-    if "dash_streaming_session_url" in value:
-        out["DASHStreamingSessionURL"] = value["dash_streaming_session_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDASHStreamingSessionURLOutput:
     out: GetDASHStreamingSessionURLOutput = {}  # type: ignore[typeddict-item]
     if data.get("DASHStreamingSessionURL") is not None:

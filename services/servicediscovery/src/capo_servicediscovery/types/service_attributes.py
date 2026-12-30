@@ -24,23 +24,6 @@ class ServiceAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceAttributes) -> dict:
-    out: dict = {}
-    if "service_arn" in value:
-        out["ServiceArn"] = value["service_arn"]
-    if "resource_owner" in value:
-        out["ResourceOwner"] = value["resource_owner"]
-    if "attributes" in value:
-        import capo_servicediscovery.types.service_attributes_map
-
-        out["Attributes"] = (
-            capo_servicediscovery.types.service_attributes_map.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceAttributes:
     out: ServiceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ServiceArn") is not None:
@@ -59,23 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceAttributes) -> dict:
-    out: dict = {}
-    if "service_arn" in value:
-        out["ServiceArn"] = value["service_arn"]
-    if "resource_owner" in value:
-        out["ResourceOwner"] = value["resource_owner"]
-    if "attributes" in value:
-        import capo_servicediscovery.types.service_attributes_map
-
-        out["Attributes"] = (
-            capo_servicediscovery.types.service_attributes_map.serialize_cbor(
-                value["attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceAttributes:
     out: ServiceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ServiceArn") is not None:

@@ -41,46 +41,6 @@ class GetSolFunctionPackageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolFunctionPackageOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_tnb.types.onboarding_state
-
-    out["onboardingState"] = capo_tnb.types.onboarding_state.serialize_json(
-        value["onboarding_state"]
-    )
-    import capo_tnb.types.operational_state
-
-    out["operationalState"] = capo_tnb.types.operational_state.serialize_json(
-        value["operational_state"]
-    )
-    import capo_tnb.types.usage_state
-
-    out["usageState"] = capo_tnb.types.usage_state.serialize_json(value["usage_state"])
-    if "vnfd_id" in value:
-        out["vnfdId"] = value["vnfd_id"]
-    if "vnf_provider" in value:
-        out["vnfProvider"] = value["vnf_provider"]
-    if "vnf_product_name" in value:
-        out["vnfProductName"] = value["vnf_product_name"]
-    if "vnfd_version" in value:
-        out["vnfdVersion"] = value["vnfd_version"]
-    if "metadata" in value:
-        import capo_tnb.types.get_sol_function_package_metadata
-
-        out["metadata"] = (
-            capo_tnb.types.get_sol_function_package_metadata.serialize_json(
-                value["metadata"]
-            )
-        )
-    if "tags" in value:
-        import capo_tnb.types.tag_map
-
-        out["tags"] = capo_tnb.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolFunctionPackageOutput:
     out: GetSolFunctionPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

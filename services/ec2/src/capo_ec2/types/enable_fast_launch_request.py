@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.fast_launch_launch_template_specification_request
@@ -61,38 +59,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> EnableFastLaunchRequest:
-    out: EnableFastLaunchRequest = {}  # type: ignore[typeddict-item]
-    child_image_id = el.find("ImageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        out["resource_type"] = str(child_resource_type.text or "")
-    child_snapshot_configuration = el.find("SnapshotConfiguration")
-    if child_snapshot_configuration is not None:
-        import capo_ec2.types.fast_launch_snapshot_configuration_request
-
-        out["snapshot_configuration"] = (
-            capo_ec2.types.fast_launch_snapshot_configuration_request.deserialize_ec2_query(
-                child_snapshot_configuration
-            )
-        )
-    child_launch_template = el.find("LaunchTemplate")
-    if child_launch_template is not None:
-        import capo_ec2.types.fast_launch_launch_template_specification_request
-
-        out["launch_template"] = (
-            capo_ec2.types.fast_launch_launch_template_specification_request.deserialize_ec2_query(
-                child_launch_template
-            )
-        )
-    child_max_parallel_launches = el.find("MaxParallelLaunches")
-    if child_max_parallel_launches is not None:
-        out["max_parallel_launches"] = int(child_max_parallel_launches.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

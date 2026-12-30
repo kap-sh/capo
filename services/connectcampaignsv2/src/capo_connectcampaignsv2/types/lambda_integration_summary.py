@@ -13,12 +13,6 @@ class LambdaIntegrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaIntegrationSummary) -> dict:
-    out: dict = {}
-    out["functionArn"] = value["function_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> LambdaIntegrationSummary:
     out: LambdaIntegrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("functionArn") is not None:

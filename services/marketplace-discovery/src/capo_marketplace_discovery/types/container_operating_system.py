@@ -11,13 +11,6 @@ class ContainerOperatingSystem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerOperatingSystem) -> dict:
-    out: dict = {}
-    out["operatingSystemFamilyName"] = value["operating_system_family_name"]
-    out["operatingSystemName"] = value["operating_system_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerOperatingSystem:
     out: ContainerOperatingSystem = {}  # type: ignore[typeddict-item]
     if data.get("operatingSystemFamilyName") is not None:

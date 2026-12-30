@@ -24,29 +24,6 @@ class LDAPSSettingInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LDAPSSettingInfo) -> dict:
-    out: dict = {}
-    if "ldaps_status" in value:
-        import capo_directory_service.types.ldaps_status
-
-        out["LDAPSStatus"] = (
-            capo_directory_service.types.ldaps_status.serialize_aws_json_1_1(
-                value["ldaps_status"]
-            )
-        )
-    if "ldaps_status_reason" in value:
-        out["LDAPSStatusReason"] = value["ldaps_status_reason"]
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_aws_json_1_1(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LDAPSSettingInfo:
     out: LDAPSSettingInfo = {}  # type: ignore[typeddict-item]
     if data.get("LDAPSStatus") is not None:
@@ -71,27 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> LDAPSSettingInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LDAPSSettingInfo) -> dict:
-    out: dict = {}
-    if "ldaps_status" in value:
-        import capo_directory_service.types.ldaps_status
-
-        out["LDAPSStatus"] = capo_directory_service.types.ldaps_status.serialize_cbor(
-            value["ldaps_status"]
-        )
-    if "ldaps_status_reason" in value:
-        out["LDAPSStatusReason"] = value["ldaps_status_reason"]
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_cbor(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LDAPSSettingInfo:
     out: LDAPSSettingInfo = {}  # type: ignore[typeddict-item]
     if data.get("LDAPSStatus") is not None:

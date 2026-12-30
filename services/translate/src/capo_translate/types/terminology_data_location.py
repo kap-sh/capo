@@ -16,13 +16,6 @@ class TerminologyDataLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TerminologyDataLocation) -> dict:
-    out: dict = {}
-    out["RepositoryType"] = value["repository_type"]
-    out["Location"] = value["location"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TerminologyDataLocation:
     out: TerminologyDataLocation = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryType") is not None:
@@ -37,13 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> TerminologyDataLocation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TerminologyDataLocation) -> dict:
-    out: dict = {}
-    out["RepositoryType"] = value["repository_type"]
-    out["Location"] = value["location"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TerminologyDataLocation:
     out: TerminologyDataLocation = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryType") is not None:

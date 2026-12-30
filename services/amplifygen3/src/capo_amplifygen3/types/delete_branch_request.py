@@ -23,20 +23,3 @@ class DeleteBranchRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteBranchRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBranchRequest:
-    out: DeleteBranchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    if data.get("EnvironmentName") is not None:
-        out["environment_name"] = data["EnvironmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("BranchName") is not None:
-        out["branch_name"] = data["BranchName"]
-    else:
-        out["branch_name"] = ""
-    return out

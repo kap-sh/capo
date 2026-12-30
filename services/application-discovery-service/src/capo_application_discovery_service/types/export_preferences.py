@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_application_discovery_service.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_application_discovery_service.types._unknown import UnknownUnionMember
@@ -39,21 +38,3 @@ def serialize_aws_json_1_1(value: ExportPreferences) -> dict:
         }
     else:
         raise SerializationError("ExportPreferences: no variant present")
-
-
-def deserialize_aws_json_1_1(data: dict) -> ExportPreferences:
-    if data.get("ec2RecommendationsPreferences") is not None:
-        import capo_application_discovery_service.types.ec2_recommendations_export_preferences
-
-        return {
-            "ec2RecommendationsPreferences": capo_application_discovery_service.types.ec2_recommendations_export_preferences.deserialize_aws_json_1_1(
-                data["ec2RecommendationsPreferences"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ExportPreferences: no recognized variant key")

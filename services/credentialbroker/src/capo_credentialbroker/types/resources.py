@@ -11,7 +11,3 @@ Resources: TypeAlias = list["capo_credentialbroker.types.resource_value.Resource
 # --- restJson1 ser/de ---
 def serialize_json(value: Resources) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> Resources:
-    return [item for item in data if item is not None]

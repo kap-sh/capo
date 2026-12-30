@@ -16,19 +16,6 @@ class UpdateDirectoryConfigResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDirectoryConfigResult) -> dict:
-    out: dict = {}
-    if "directory_config" in value:
-        import capo_appstream.types.directory_config
-
-        out["DirectoryConfig"] = (
-            capo_appstream.types.directory_config.serialize_aws_json_1_1(
-                value["directory_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateDirectoryConfigResult:
     out: UpdateDirectoryConfigResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryConfig") is not None:
@@ -43,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateDirectoryConfigResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDirectoryConfigResult) -> dict:
-    out: dict = {}
-    if "directory_config" in value:
-        import capo_appstream.types.directory_config
-
-        out["DirectoryConfig"] = capo_appstream.types.directory_config.serialize_cbor(
-            value["directory_config"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateDirectoryConfigResult:
     out: UpdateDirectoryConfigResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryConfig") is not None:

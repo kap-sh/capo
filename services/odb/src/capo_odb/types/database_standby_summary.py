@@ -34,53 +34,6 @@ class DatabaseStandbySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatabaseStandbySummary) -> dict:
-    out: dict = {}
-    if "availability_domain" in value:
-        out["availabilityDomain"] = value["availability_domain"]
-    if "lag_time_in_seconds" in value:
-        out["lagTimeInSeconds"] = value["lag_time_in_seconds"]
-    if "status" in value:
-        import capo_odb.types.autonomous_database_resource_status
-
-        out["status"] = (
-            capo_odb.types.autonomous_database_resource_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "maintenance_target_component" in value:
-        out["maintenanceTargetComponent"] = value["maintenance_target_component"]
-    if "time_data_guard_role_changed" in value:
-        import capo_odb._protocol.serialize
-
-        out["timeDataGuardRoleChanged"] = capo_odb._protocol.serialize.fmt_date_time(
-            value["time_data_guard_role_changed"]
-        )
-    if "time_disaster_recovery_role_changed" in value:
-        import capo_odb._protocol.serialize
-
-        out["timeDisasterRecoveryRoleChanged"] = (
-            capo_odb._protocol.serialize.fmt_date_time(
-                value["time_disaster_recovery_role_changed"]
-            )
-        )
-    if "time_maintenance_begin" in value:
-        import capo_odb._protocol.serialize
-
-        out["timeMaintenanceBegin"] = capo_odb._protocol.serialize.fmt_date_time(
-            value["time_maintenance_begin"]
-        )
-    if "time_maintenance_end" in value:
-        import capo_odb._protocol.serialize
-
-        out["timeMaintenanceEnd"] = capo_odb._protocol.serialize.fmt_date_time(
-            value["time_maintenance_end"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DatabaseStandbySummary:
     out: DatabaseStandbySummary = {}  # type: ignore[typeddict-item]
     if data.get("availabilityDomain") is not None:

@@ -9,15 +9,6 @@ LogGroupSummaries: TypeAlias = list["capo_m2.types.log_group_summary.LogGroupSum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogGroupSummaries) -> list:
-    import capo_m2.types.log_group_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_m2.types.log_group_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LogGroupSummaries:
     import capo_m2.types.log_group_summary
 

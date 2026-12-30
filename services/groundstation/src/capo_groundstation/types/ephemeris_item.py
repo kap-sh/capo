@@ -37,45 +37,6 @@ class EphemerisItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisItem) -> dict:
-    out: dict = {}
-    if "ephemeris_id" in value:
-        out["ephemerisId"] = value["ephemeris_id"]
-    if "ephemeris_type" in value:
-        import capo_groundstation.types.ephemeris_type
-
-        out["ephemerisType"] = capo_groundstation.types.ephemeris_type.serialize_json(
-            value["ephemeris_type"]
-        )
-    if "status" in value:
-        import capo_groundstation.types.ephemeris_status
-
-        out["status"] = capo_groundstation.types.ephemeris_status.serialize_json(
-            value["status"]
-        )
-    if "priority" in value:
-        out["priority"] = value["priority"]
-    if "enabled" in value:
-        out["enabled"] = value["enabled"]
-    if "creation_time" in value:
-        import capo_groundstation.types._prelude.timestamp
-
-        out["creationTime"] = (
-            capo_groundstation.types._prelude.timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "source_s3_object" in value:
-        import capo_groundstation.types.s3_object
-
-        out["sourceS3Object"] = capo_groundstation.types.s3_object.serialize_json(
-            value["source_s3_object"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EphemerisItem:
     out: EphemerisItem = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:

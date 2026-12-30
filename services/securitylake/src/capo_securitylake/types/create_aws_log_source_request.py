@@ -24,18 +24,3 @@ def serialize_json(value: CreateAwsLogSourceRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAwsLogSourceRequest:
-    out: CreateAwsLogSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sources") is not None:
-        import capo_securitylake.types.aws_log_source_configuration_list
-
-        out["sources"] = (
-            capo_securitylake.types.aws_log_source_configuration_list.deserialize_json(
-                data["sources"]
-            )
-        )
-    else:
-        out["sources"] = []
-    return out

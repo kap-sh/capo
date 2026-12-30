@@ -42,46 +42,6 @@ class ExecutionListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecutionListItem) -> dict:
-    out: dict = {}
-    out["executionArn"] = value["execution_arn"]
-    out["stateMachineArn"] = value["state_machine_arn"]
-    out["name"] = value["name"]
-    import capo_sfn.types.execution_status
-
-    out["status"] = capo_sfn.types.execution_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    import capo_sfn.types.timestamp
-
-    out["startDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["start_date"]
-    )
-    if "stop_date" in value:
-        import capo_sfn.types.timestamp
-
-        out["stopDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-            value["stop_date"]
-        )
-    if "map_run_arn" in value:
-        out["mapRunArn"] = value["map_run_arn"]
-    if "item_count" in value:
-        out["itemCount"] = value["item_count"]
-    if "state_machine_version_arn" in value:
-        out["stateMachineVersionArn"] = value["state_machine_version_arn"]
-    if "state_machine_alias_arn" in value:
-        out["stateMachineAliasArn"] = value["state_machine_alias_arn"]
-    if "redrive_count" in value:
-        out["redriveCount"] = value["redrive_count"]
-    if "redrive_date" in value:
-        import capo_sfn.types.timestamp
-
-        out["redriveDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-            value["redrive_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExecutionListItem:
     out: ExecutionListItem = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:

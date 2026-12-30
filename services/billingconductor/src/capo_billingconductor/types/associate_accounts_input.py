@@ -26,22 +26,3 @@ def serialize_json(value: AssociateAccountsInput) -> dict:
         value["account_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AssociateAccountsInput:
-    out: AssociateAccountsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("AccountIds") is not None:
-        import capo_billingconductor.types.account_id_list
-
-        out["account_ids"] = (
-            capo_billingconductor.types.account_id_list.deserialize_json(
-                data["AccountIds"]
-            )
-        )
-    else:
-        out["account_ids"] = []
-    return out

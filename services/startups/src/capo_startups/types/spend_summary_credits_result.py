@@ -19,14 +19,6 @@ class SpendSummaryCreditsResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpendSummaryCreditsResult) -> dict:
-    out: dict = {}
-    out["balance"] = value["balance"]
-    if "estimated_exhaustion_date" in value:
-        out["estimatedExhaustionDate"] = value["estimated_exhaustion_date"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SpendSummaryCreditsResult:
     out: SpendSummaryCreditsResult = {}  # type: ignore[typeddict-item]
     if data.get("balance") is not None:

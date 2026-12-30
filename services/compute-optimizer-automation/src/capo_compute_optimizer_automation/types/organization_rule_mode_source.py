@@ -16,20 +16,6 @@ class OrganizationRuleModeSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationRuleModeSource) -> dict:
-    out: dict = {}
-    import capo_compute_optimizer_automation.types.organization_rule_mode_source_type
-
-    out["sourceType"] = (
-        capo_compute_optimizer_automation.types.organization_rule_mode_source_type.serialize_aws_json_1_0(
-            value["source_type"]
-        )
-    )
-    if "source_target_id" in value:
-        out["sourceTargetId"] = value["source_target_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OrganizationRuleModeSource:
     out: OrganizationRuleModeSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:
@@ -53,20 +39,6 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationRuleModeSource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationRuleModeSource) -> dict:
-    out: dict = {}
-    import capo_compute_optimizer_automation.types.organization_rule_mode_source_type
-
-    out["sourceType"] = (
-        capo_compute_optimizer_automation.types.organization_rule_mode_source_type.serialize_cbor(
-            value["source_type"]
-        )
-    )
-    if "source_target_id" in value:
-        out["sourceTargetId"] = value["source_target_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationRuleModeSource:
     out: OrganizationRuleModeSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.max_items_list_origination_numbers
     import capo_sns.types.next_token
@@ -29,14 +27,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "max_results" in value:
         pairs.append((f"{key_prefix}MaxResults", str(value["max_results"])))
-
-
-def deserialize_query(el: Element) -> ListOriginationNumbersRequest:
-    out: ListOriginationNumbersRequest = {}  # type: ignore[typeddict-item]
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    return out

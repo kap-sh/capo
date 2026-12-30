@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iot.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot.types.audit_check_to_actions_mapping
     import capo_iot.types.audit_mitigation_actions_task_target
@@ -42,39 +40,4 @@ def serialize_json(value: StartAuditMitigationActionsTaskRequest) -> dict:
         )
     )
     out["clientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartAuditMitigationActionsTaskRequest:
-    out: StartAuditMitigationActionsTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("taskId") is not None:
-        out["task_id"] = data["taskId"]
-    else:
-        out["task_id"] = ""
-    if data.get("target") is not None:
-        import capo_iot.types.audit_mitigation_actions_task_target
-
-        out["target"] = (
-            capo_iot.types.audit_mitigation_actions_task_target.deserialize_json(
-                data["target"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartAuditMitigationActionsTaskRequest.target required"
-        )
-    if data.get("auditCheckToActionsMapping") is not None:
-        import capo_iot.types.audit_check_to_actions_mapping
-
-        out["audit_check_to_actions_mapping"] = (
-            capo_iot.types.audit_check_to_actions_mapping.deserialize_json(
-                data["auditCheckToActionsMapping"]
-            )
-        )
-    else:
-        out["audit_check_to_actions_mapping"] = {}
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    else:
-        out["client_request_token"] = ""
     return out

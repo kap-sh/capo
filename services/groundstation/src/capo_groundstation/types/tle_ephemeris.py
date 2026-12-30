@@ -32,20 +32,3 @@ def serialize_json(value: TLEEphemeris) -> dict:
             value["tle_data"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> TLEEphemeris:
-    out: TLEEphemeris = {}  # type: ignore[typeddict-item]
-    if data.get("s3Object") is not None:
-        import capo_groundstation.types.s3_object
-
-        out["s3_object"] = capo_groundstation.types.s3_object.deserialize_json(
-            data["s3Object"]
-        )
-    if data.get("tleData") is not None:
-        import capo_groundstation.types.tle_data_list
-
-        out["tle_data"] = capo_groundstation.types.tle_data_list.deserialize_json(
-            data["tleData"]
-        )
-    return out

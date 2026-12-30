@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.access_key_id
@@ -27,22 +27,6 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Credentials, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "access_key_id" in value:
-        SubElement(el, "AccessKeyId").text = str(value["access_key_id"])
-    if "secret_access_key" in value:
-        SubElement(el, "SecretAccessKey").text = str(value["secret_access_key"])
-    if "session_token" in value:
-        SubElement(el, "SessionToken").text = str(value["session_token"])
-    if "expiration" in value:
-        import capo_s3_control.types.expiration
-
-        capo_s3_control.types.expiration.serialize_xml(
-            value["expiration"], el, "Expiration"
-        )
-
-
 def deserialize_xml(el: Element) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     child_access_key_id = el.find("AccessKeyId")

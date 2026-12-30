@@ -11,17 +11,6 @@ ReservedInstanceOfferingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservedInstanceOfferingList) -> list:
-    import capo_opensearch.types.reserved_instance_offering
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_opensearch.types.reserved_instance_offering.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ReservedInstanceOfferingList:
     import capo_opensearch.types.reserved_instance_offering
 

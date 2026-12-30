@@ -16,16 +16,6 @@ class UpdateBrowserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrowserSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_workspaces_web.types.browser_settings
-
-    out["browserSettings"] = capo_workspaces_web.types.browser_settings.serialize_json(
-        value["browser_settings"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBrowserSettingsResponse:
     out: UpdateBrowserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserSettings") is not None:

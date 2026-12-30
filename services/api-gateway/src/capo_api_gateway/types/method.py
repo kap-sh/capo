@@ -50,61 +50,6 @@ class Method(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Method) -> dict:
-    out: dict = {}
-    if "http_method" in value:
-        out["httpMethod"] = value["http_method"]
-    if "authorization_type" in value:
-        out["authorizationType"] = value["authorization_type"]
-    if "authorizer_id" in value:
-        out["authorizerId"] = value["authorizer_id"]
-    if "api_key_required" in value:
-        out["apiKeyRequired"] = value["api_key_required"]
-    if "request_validator_id" in value:
-        out["requestValidatorId"] = value["request_validator_id"]
-    if "operation_name" in value:
-        out["operationName"] = value["operation_name"]
-    if "request_parameters" in value:
-        import capo_api_gateway.types.map_of_string_to_boolean
-
-        out["requestParameters"] = (
-            capo_api_gateway.types.map_of_string_to_boolean.serialize_json(
-                value["request_parameters"]
-            )
-        )
-    if "request_models" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["requestModels"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
-                value["request_models"]
-            )
-        )
-    if "method_responses" in value:
-        import capo_api_gateway.types.map_of_method_response
-
-        out["methodResponses"] = (
-            capo_api_gateway.types.map_of_method_response.serialize_json(
-                value["method_responses"]
-            )
-        )
-    if "method_integration" in value:
-        import capo_api_gateway.types.integration
-
-        out["methodIntegration"] = capo_api_gateway.types.integration.serialize_json(
-            value["method_integration"]
-        )
-    if "authorization_scopes" in value:
-        import capo_api_gateway.types.list_of_string
-
-        out["authorizationScopes"] = (
-            capo_api_gateway.types.list_of_string.serialize_json(
-                value["authorization_scopes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Method:
     out: Method = {}  # type: ignore[typeddict-item]
     if data.get("httpMethod") is not None:

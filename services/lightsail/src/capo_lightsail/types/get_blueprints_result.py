@@ -17,19 +17,6 @@ class GetBlueprintsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlueprintsResult) -> dict:
-    out: dict = {}
-    if "blueprints" in value:
-        import capo_lightsail.types.blueprint_list
-
-        out["blueprints"] = capo_lightsail.types.blueprint_list.serialize_aws_json_1_1(
-            value["blueprints"]
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBlueprintsResult:
     out: GetBlueprintsResult = {}  # type: ignore[typeddict-item]
     if data.get("blueprints") is not None:

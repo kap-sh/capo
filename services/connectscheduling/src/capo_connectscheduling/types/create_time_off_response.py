@@ -14,12 +14,6 @@ class CreateTimeOffResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTimeOffResponse) -> dict:
-    out: dict = {}
-    out["TimeOffId"] = value["time_off_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTimeOffResponse:
     out: CreateTimeOffResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeOffId") is not None:

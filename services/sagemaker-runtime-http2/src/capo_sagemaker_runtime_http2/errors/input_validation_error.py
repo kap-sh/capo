@@ -14,15 +14,6 @@ class InputValidationError_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputValidationError_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> InputValidationError_:
     out: InputValidationError_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

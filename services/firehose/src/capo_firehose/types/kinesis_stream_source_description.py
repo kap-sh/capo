@@ -24,23 +24,6 @@ class KinesisStreamSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisStreamSourceDescription) -> dict:
-    out: dict = {}
-    if "kinesis_stream_arn" in value:
-        out["KinesisStreamARN"] = value["kinesis_stream_arn"]
-    if "role_arn" in value:
-        out["RoleARN"] = value["role_arn"]
-    if "delivery_start_timestamp" in value:
-        import capo_firehose.types.delivery_start_timestamp
-
-        out["DeliveryStartTimestamp"] = (
-            capo_firehose.types.delivery_start_timestamp.serialize_aws_json_1_1(
-                value["delivery_start_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> KinesisStreamSourceDescription:
     out: KinesisStreamSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("KinesisStreamARN") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: CancelTraceRetrievalRequest) -> dict:
     out: dict = {}
     out["RetrievalToken"] = value["retrieval_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelTraceRetrievalRequest:
-    out: CancelTraceRetrievalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RetrievalToken") is not None:
-        out["retrieval_token"] = data["RetrievalToken"]
-    else:
-        out["retrieval_token"] = ""
-    return out

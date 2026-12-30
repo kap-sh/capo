@@ -22,25 +22,6 @@ class BridgeFlowSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BridgeFlowSource) -> dict:
-    out: dict = {}
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    if "flow_vpc_interface_attachment" in value:
-        import capo_mediaconnect.types.vpc_interface_attachment
-
-        out["flowVpcInterfaceAttachment"] = (
-            capo_mediaconnect.types.vpc_interface_attachment.serialize_json(
-                value["flow_vpc_interface_attachment"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "output_arn" in value:
-        out["outputArn"] = value["output_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> BridgeFlowSource:
     out: BridgeFlowSource = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:

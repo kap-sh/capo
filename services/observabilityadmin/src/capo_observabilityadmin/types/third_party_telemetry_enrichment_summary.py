@@ -26,29 +26,6 @@ class ThirdPartyTelemetryEnrichmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThirdPartyTelemetryEnrichmentSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "telemetry_source" in value:
-        import capo_observabilityadmin.types.third_party_telemetry_source
-
-        out["TelemetrySource"] = (
-            capo_observabilityadmin.types.third_party_telemetry_source.serialize_json(
-                value["telemetry_source"]
-            )
-        )
-    if "status" in value:
-        import capo_observabilityadmin.types.third_party_telemetry_enrichment_status
-
-        out["Status"] = (
-            capo_observabilityadmin.types.third_party_telemetry_enrichment_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ThirdPartyTelemetryEnrichmentSummary:
     out: ThirdPartyTelemetryEnrichmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

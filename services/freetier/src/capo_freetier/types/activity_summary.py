@@ -23,23 +23,6 @@ class ActivitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivitySummary) -> dict:
-    out: dict = {}
-    out["activityId"] = value["activity_id"]
-    out["title"] = value["title"]
-    import capo_freetier.types.activity_reward
-
-    out["reward"] = capo_freetier.types.activity_reward.serialize_aws_json_1_0(
-        value["reward"]
-    )
-    import capo_freetier.types.activity_status
-
-    out["status"] = capo_freetier.types.activity_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ActivitySummary:
     out: ActivitySummary = {}  # type: ignore[typeddict-item]
     if data.get("activityId") is not None:

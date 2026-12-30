@@ -11,15 +11,6 @@ CodeReviewJobTaskList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeReviewJobTaskList) -> list:
-    import capo_securityagent.types.code_review_job_task
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityagent.types.code_review_job_task.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CodeReviewJobTaskList:
     import capo_securityagent.types.code_review_job_task
 

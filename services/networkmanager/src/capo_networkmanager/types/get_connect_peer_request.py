@@ -17,12 +17,3 @@ class GetConnectPeerRequest(TypedDict, closed=True):
 def serialize_json(value: GetConnectPeerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetConnectPeerRequest:
-    out: GetConnectPeerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectPeerId") is not None:
-        out["connect_peer_id"] = data["ConnectPeerId"]
-    else:
-        out["connect_peer_id"] = ""
-    return out

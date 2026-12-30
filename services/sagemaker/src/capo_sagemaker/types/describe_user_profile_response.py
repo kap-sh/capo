@@ -52,51 +52,6 @@ class DescribeUserProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeUserProfileResponse) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "user_profile_arn" in value:
-        out["UserProfileArn"] = value["user_profile_arn"]
-    if "user_profile_name" in value:
-        out["UserProfileName"] = value["user_profile_name"]
-    if "home_efs_file_system_uid" in value:
-        out["HomeEfsFileSystemUid"] = value["home_efs_file_system_uid"]
-    if "status" in value:
-        import capo_sagemaker.types.user_profile_status
-
-        out["Status"] = capo_sagemaker.types.user_profile_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.last_modified_time
-
-        out["LastModifiedTime"] = (
-            capo_sagemaker.types.last_modified_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.creation_time
-
-        out["CreationTime"] = capo_sagemaker.types.creation_time.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "single_sign_on_user_identifier" in value:
-        out["SingleSignOnUserIdentifier"] = value["single_sign_on_user_identifier"]
-    if "single_sign_on_user_value" in value:
-        out["SingleSignOnUserValue"] = value["single_sign_on_user_value"]
-    if "user_settings" in value:
-        import capo_sagemaker.types.user_settings
-
-        out["UserSettings"] = capo_sagemaker.types.user_settings.serialize_aws_json_1_1(
-            value["user_settings"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeUserProfileResponse:
     out: DescribeUserProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

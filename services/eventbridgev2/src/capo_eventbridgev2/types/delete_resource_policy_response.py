@@ -16,13 +16,6 @@ class DeleteResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteResourcePolicyResponse) -> dict:
-    out: dict = {}
-    if "revision_id" in value:
-        out["RevisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteResourcePolicyResponse:
     out: DeleteResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("RevisionId") is not None:

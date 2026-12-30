@@ -17,19 +17,6 @@ class ListDevicePoolsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDevicePoolsResult) -> dict:
-    out: dict = {}
-    if "device_pools" in value:
-        import capo_device_farm.types.device_pools
-
-        out["devicePools"] = capo_device_farm.types.device_pools.serialize_aws_json_1_1(
-            value["device_pools"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDevicePoolsResult:
     out: ListDevicePoolsResult = {}  # type: ignore[typeddict-item]
     if data.get("devicePools") is not None:

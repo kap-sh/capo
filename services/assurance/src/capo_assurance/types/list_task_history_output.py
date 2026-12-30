@@ -17,18 +17,6 @@ class ListTaskHistoryOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTaskHistoryOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.task_history_entry_list
-
-    out["history"] = capo_assurance.types.task_history_entry_list.serialize_cbor(
-        value["history"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListTaskHistoryOutput:
     out: ListTaskHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("history") is not None:

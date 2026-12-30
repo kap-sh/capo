@@ -32,27 +32,6 @@ class ModifyVolumeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ModifyVolumeResponse) -> dict:
-    out: dict = {}
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    if "target_size" in value:
-        out["TargetSize"] = value["target_size"]
-    if "target_volume_type" in value:
-        import capo_workspaces_instances.types.volume_type_enum
-
-        out["TargetVolumeType"] = (
-            capo_workspaces_instances.types.volume_type_enum.serialize_aws_json_1_0(
-                value["target_volume_type"]
-            )
-        )
-    if "target_iops" in value:
-        out["TargetIops"] = value["target_iops"]
-    if "target_throughput" in value:
-        out["TargetThroughput"] = value["target_throughput"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ModifyVolumeResponse:
     out: ModifyVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:
@@ -75,27 +54,6 @@ def deserialize_aws_json_1_0(data: dict) -> ModifyVolumeResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyVolumeResponse) -> dict:
-    out: dict = {}
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    if "target_size" in value:
-        out["TargetSize"] = value["target_size"]
-    if "target_volume_type" in value:
-        import capo_workspaces_instances.types.volume_type_enum
-
-        out["TargetVolumeType"] = (
-            capo_workspaces_instances.types.volume_type_enum.serialize_cbor(
-                value["target_volume_type"]
-            )
-        )
-    if "target_iops" in value:
-        out["TargetIops"] = value["target_iops"]
-    if "target_throughput" in value:
-        out["TargetThroughput"] = value["target_throughput"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ModifyVolumeResponse:
     out: ModifyVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:

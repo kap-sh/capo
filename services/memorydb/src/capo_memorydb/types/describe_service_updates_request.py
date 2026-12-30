@@ -54,33 +54,6 @@ def serialize_aws_json_1_1(value: DescribeServiceUpdatesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeServiceUpdatesRequest:
-    out: DescribeServiceUpdatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceUpdateName") is not None:
-        out["service_update_name"] = data["ServiceUpdateName"]
-    if data.get("ClusterNames") is not None:
-        import capo_memorydb.types.cluster_name_list
-
-        out["cluster_names"] = (
-            capo_memorydb.types.cluster_name_list.deserialize_aws_json_1_1(
-                data["ClusterNames"]
-            )
-        )
-    if data.get("Status") is not None:
-        import capo_memorydb.types.service_update_status_list
-
-        out["status"] = (
-            capo_memorydb.types.service_update_status_list.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeServiceUpdatesRequest) -> dict:
     out: dict = {}
@@ -102,27 +75,4 @@ def serialize_cbor(value: DescribeServiceUpdatesRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeServiceUpdatesRequest:
-    out: DescribeServiceUpdatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceUpdateName") is not None:
-        out["service_update_name"] = data["ServiceUpdateName"]
-    if data.get("ClusterNames") is not None:
-        import capo_memorydb.types.cluster_name_list
-
-        out["cluster_names"] = capo_memorydb.types.cluster_name_list.deserialize_cbor(
-            data["ClusterNames"]
-        )
-    if data.get("Status") is not None:
-        import capo_memorydb.types.service_update_status_list
-
-        out["status"] = capo_memorydb.types.service_update_status_list.deserialize_cbor(
-            data["Status"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

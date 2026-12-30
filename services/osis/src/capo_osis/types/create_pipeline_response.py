@@ -14,15 +14,6 @@ class CreatePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePipelineResponse) -> dict:
-    out: dict = {}
-    if "pipeline" in value:
-        import capo_osis.types.pipeline
-
-        out["Pipeline"] = capo_osis.types.pipeline.serialize_json(value["pipeline"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePipelineResponse:
     out: CreatePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipeline") is not None:

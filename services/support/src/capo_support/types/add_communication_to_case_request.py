@@ -57,32 +57,3 @@ def serialize_aws_json_1_1(value: AddCommunicationToCaseRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddCommunicationToCaseRequest:
-    out: AddCommunicationToCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    if data.get("communicationBody") is not None:
-        out["communication_body"] = data["communicationBody"]
-    else:
-        out["communication_body"] = ""
-    if data.get("ccEmailAddresses") is not None:
-        import capo_support.types.cc_email_address_list
-
-        out["cc_email_addresses"] = (
-            capo_support.types.cc_email_address_list.deserialize_aws_json_1_1(
-                data["ccEmailAddresses"]
-            )
-        )
-    if data.get("attachmentSetId") is not None:
-        out["attachment_set_id"] = data["attachmentSetId"]
-    if data.get("uploadIds") is not None:
-        import capo_support.types.upload_ids
-
-        out["upload_ids"] = capo_support.types.upload_ids.deserialize_aws_json_1_1(
-            data["uploadIds"]
-        )
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

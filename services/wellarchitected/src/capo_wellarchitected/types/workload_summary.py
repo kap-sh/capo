@@ -39,59 +39,6 @@ class WorkloadSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadSummary) -> dict:
-    out: dict = {}
-    if "workload_id" in value:
-        out["WorkloadId"] = value["workload_id"]
-    if "workload_arn" in value:
-        out["WorkloadArn"] = value["workload_arn"]
-    if "workload_name" in value:
-        out["WorkloadName"] = value["workload_name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "updated_at" in value:
-        import capo_wellarchitected.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_wellarchitected.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "lenses" in value:
-        import capo_wellarchitected.types.workload_lenses
-
-        out["Lenses"] = capo_wellarchitected.types.workload_lenses.serialize_json(
-            value["lenses"]
-        )
-    if "risk_counts" in value:
-        import capo_wellarchitected.types.risk_counts
-
-        out["RiskCounts"] = capo_wellarchitected.types.risk_counts.serialize_json(
-            value["risk_counts"]
-        )
-    if "improvement_status" in value:
-        import capo_wellarchitected.types.workload_improvement_status
-
-        out["ImprovementStatus"] = (
-            capo_wellarchitected.types.workload_improvement_status.serialize_json(
-                value["improvement_status"]
-            )
-        )
-    if "profiles" in value:
-        import capo_wellarchitected.types.workload_profiles
-
-        out["Profiles"] = capo_wellarchitected.types.workload_profiles.serialize_json(
-            value["profiles"]
-        )
-    if "prioritized_risk_counts" in value:
-        import capo_wellarchitected.types.risk_counts
-
-        out["PrioritizedRiskCounts"] = (
-            capo_wellarchitected.types.risk_counts.serialize_json(
-                value["prioritized_risk_counts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkloadSummary:
     out: WorkloadSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:

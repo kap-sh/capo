@@ -14,17 +14,6 @@ class ConditionStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConditionStepMetadata) -> dict:
-    out: dict = {}
-    if "outcome" in value:
-        import capo_sagemaker.types.condition_outcome
-
-        out["Outcome"] = capo_sagemaker.types.condition_outcome.serialize_aws_json_1_1(
-            value["outcome"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConditionStepMetadata:
     out: ConditionStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Outcome") is not None:

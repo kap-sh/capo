@@ -16,27 +16,6 @@ class SlotMigration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SlotMigration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "progress_percentage" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ProgressPercentage",
-                (
-                    "NaN"
-                    if value["progress_percentage"] != value["progress_percentage"]
-                    else "Infinity"
-                    if value["progress_percentage"] == float("inf")
-                    else "-Infinity"
-                    if value["progress_percentage"] == float("-inf")
-                    else str(value["progress_percentage"])
-                ),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> SlotMigration:
     out: SlotMigration = {}  # type: ignore[typeddict-item]
     child_progress_percentage = el.find("ProgressPercentage")

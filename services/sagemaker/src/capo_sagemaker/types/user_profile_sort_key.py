@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#UserProfileSortKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UserProfileSortKey: TypeAlias = Literal[
     "CreationTime",
@@ -11,7 +11,3 @@ UserProfileSortKey: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: UserProfileSortKey) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> UserProfileSortKey:
-    return cast(UserProfileSortKey, data)

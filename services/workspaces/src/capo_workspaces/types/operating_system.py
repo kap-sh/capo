@@ -14,19 +14,6 @@ class OperatingSystem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OperatingSystem) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_workspaces.types.operating_system_type
-
-        out["Type"] = (
-            capo_workspaces.types.operating_system_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OperatingSystem:
     out: OperatingSystem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -41,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> OperatingSystem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OperatingSystem) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_workspaces.types.operating_system_type
-
-        out["Type"] = capo_workspaces.types.operating_system_type.serialize_cbor(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OperatingSystem:
     out: OperatingSystem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

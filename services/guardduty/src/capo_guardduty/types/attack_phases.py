@@ -9,15 +9,6 @@ AttackPhases: TypeAlias = list["capo_guardduty.types.attack_phase.AttackPhase"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttackPhases) -> list:
-    import capo_guardduty.types.attack_phase
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.attack_phase.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AttackPhases:
     import capo_guardduty.types.attack_phase
 

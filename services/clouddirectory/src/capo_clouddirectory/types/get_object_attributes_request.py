@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.arn
     import capo_clouddirectory.types.attribute_name_list
@@ -49,39 +47,4 @@ def serialize_json(value: GetObjectAttributesRequest) -> dict:
             value["attribute_names"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> GetObjectAttributesRequest:
-    out: GetObjectAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ObjectReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["object_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["ObjectReference"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetObjectAttributesRequest.object_reference required"
-        )
-    if data.get("SchemaFacet") is not None:
-        import capo_clouddirectory.types.schema_facet
-
-        out["schema_facet"] = capo_clouddirectory.types.schema_facet.deserialize_json(
-            data["SchemaFacet"]
-        )
-    else:
-        raise DeserializationError("GetObjectAttributesRequest.schema_facet required")
-    if data.get("AttributeNames") is not None:
-        import capo_clouddirectory.types.attribute_name_list
-
-        out["attribute_names"] = (
-            capo_clouddirectory.types.attribute_name_list.deserialize_json(
-                data["AttributeNames"]
-            )
-        )
-    else:
-        out["attribute_names"] = []
     return out

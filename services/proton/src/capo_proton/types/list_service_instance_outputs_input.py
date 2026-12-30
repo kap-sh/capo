@@ -31,20 +31,3 @@ def serialize_aws_json_1_0(value: ListServiceInstanceOutputsInput) -> dict:
     if "deployment_id" in value:
         out["deploymentId"] = value["deployment_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListServiceInstanceOutputsInput:
-    out: ListServiceInstanceOutputsInput = {}  # type: ignore[typeddict-item]
-    if data.get("serviceInstanceName") is not None:
-        out["service_instance_name"] = data["serviceInstanceName"]
-    else:
-        out["service_instance_name"] = ""
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    else:
-        out["service_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("deploymentId") is not None:
-        out["deployment_id"] = data["deploymentId"]
-    return out

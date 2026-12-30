@@ -25,35 +25,6 @@ class ProfilingStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfilingStatus) -> dict:
-    out: dict = {}
-    if "latest_agent_profile_reported_at" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["latestAgentProfileReportedAt"] = (
-            capo_codeguruprofiler.types.timestamp.serialize_json(
-                value["latest_agent_profile_reported_at"]
-            )
-        )
-    if "latest_aggregated_profile" in value:
-        import capo_codeguruprofiler.types.aggregated_profile_time
-
-        out["latestAggregatedProfile"] = (
-            capo_codeguruprofiler.types.aggregated_profile_time.serialize_json(
-                value["latest_aggregated_profile"]
-            )
-        )
-    if "latest_agent_orchestrated_at" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["latestAgentOrchestratedAt"] = (
-            capo_codeguruprofiler.types.timestamp.serialize_json(
-                value["latest_agent_orchestrated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProfilingStatus:
     out: ProfilingStatus = {}  # type: ignore[typeddict-item]
     if data.get("latestAgentProfileReportedAt") is not None:

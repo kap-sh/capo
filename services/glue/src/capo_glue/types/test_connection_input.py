@@ -47,43 +47,6 @@ def serialize_aws_json_1_1(value: TestConnectionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TestConnectionInput:
-    out: TestConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectionType") is not None:
-        import capo_glue.types.connection_type
-
-        out["connection_type"] = (
-            capo_glue.types.connection_type.deserialize_aws_json_1_1(
-                data["ConnectionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["connection_type"] = typing.cast(
-            "capo_glue.types.connection_type.ConnectionType", ""
-        )
-    if data.get("ConnectionProperties") is not None:
-        import capo_glue.types.connection_properties
-
-        out["connection_properties"] = (
-            capo_glue.types.connection_properties.deserialize_aws_json_1_1(
-                data["ConnectionProperties"]
-            )
-        )
-    else:
-        out["connection_properties"] = {}
-    if data.get("AuthenticationConfiguration") is not None:
-        import capo_glue.types.authentication_configuration_input
-
-        out["authentication_configuration"] = (
-            capo_glue.types.authentication_configuration_input.deserialize_aws_json_1_1(
-                data["AuthenticationConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: TestConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_configuration" in value:

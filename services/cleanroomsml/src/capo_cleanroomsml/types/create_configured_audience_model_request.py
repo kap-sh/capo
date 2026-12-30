@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cleanroomsml.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cleanroomsml.types.audience_model_arn
     import capo_cleanroomsml.types.audience_size_config
@@ -86,65 +84,6 @@ def serialize_json(value: CreateConfiguredAudienceModelRequest) -> dict:
         out["childResourceTagOnCreatePolicy"] = (
             capo_cleanroomsml.types.tag_on_create_policy.serialize_json(
                 value["child_resource_tag_on_create_policy"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateConfiguredAudienceModelRequest:
-    out: CreateConfiguredAudienceModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("audienceModelArn") is not None:
-        out["audience_model_arn"] = data["audienceModelArn"]
-    else:
-        out["audience_model_arn"] = ""
-    if data.get("outputConfig") is not None:
-        import capo_cleanroomsml.types.configured_audience_model_output_config
-
-        out["output_config"] = (
-            capo_cleanroomsml.types.configured_audience_model_output_config.deserialize_json(
-                data["outputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateConfiguredAudienceModelRequest.output_config required"
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("sharedAudienceMetrics") is not None:
-        import capo_cleanroomsml.types.metrics_list
-
-        out["shared_audience_metrics"] = (
-            capo_cleanroomsml.types.metrics_list.deserialize_json(
-                data["sharedAudienceMetrics"]
-            )
-        )
-    else:
-        out["shared_audience_metrics"] = []
-    if data.get("minMatchingSeedSize") is not None:
-        out["min_matching_seed_size"] = data["minMatchingSeedSize"]
-    if data.get("audienceSizeConfig") is not None:
-        import capo_cleanroomsml.types.audience_size_config
-
-        out["audience_size_config"] = (
-            capo_cleanroomsml.types.audience_size_config.deserialize_json(
-                data["audienceSizeConfig"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
-    if data.get("childResourceTagOnCreatePolicy") is not None:
-        import capo_cleanroomsml.types.tag_on_create_policy
-
-        out["child_resource_tag_on_create_policy"] = (
-            capo_cleanroomsml.types.tag_on_create_policy.deserialize_json(
-                data["childResourceTagOnCreatePolicy"]
             )
         )
     return out

@@ -19,21 +19,6 @@ class GetCustomEntityTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCustomEntityTypeResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "regex_string" in value:
-        out["RegexString"] = value["regex_string"]
-    if "context_words" in value:
-        import capo_glue.types.context_words
-
-        out["ContextWords"] = capo_glue.types.context_words.serialize_aws_json_1_1(
-            value["context_words"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCustomEntityTypeResponse:
     out: GetCustomEntityTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

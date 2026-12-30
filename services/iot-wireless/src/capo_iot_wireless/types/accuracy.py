@@ -21,31 +21,6 @@ class Accuracy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Accuracy) -> dict:
-    out: dict = {}
-    if "horizontal_accuracy" in value:
-        out["HorizontalAccuracy"] = (
-            "NaN"
-            if value["horizontal_accuracy"] != value["horizontal_accuracy"]
-            else "Infinity"
-            if value["horizontal_accuracy"] == float("inf")
-            else "-Infinity"
-            if value["horizontal_accuracy"] == float("-inf")
-            else value["horizontal_accuracy"]
-        )
-    if "vertical_accuracy" in value:
-        out["VerticalAccuracy"] = (
-            "NaN"
-            if value["vertical_accuracy"] != value["vertical_accuracy"]
-            else "Infinity"
-            if value["vertical_accuracy"] == float("inf")
-            else "-Infinity"
-            if value["vertical_accuracy"] == float("-inf")
-            else value["vertical_accuracy"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Accuracy:
     out: Accuracy = {}  # type: ignore[typeddict-item]
     if data.get("HorizontalAccuracy") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(input_to_serialize: ContextMap) -> dict:
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ContextMap:
-    out: ContextMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        out[key] = value
-    return out

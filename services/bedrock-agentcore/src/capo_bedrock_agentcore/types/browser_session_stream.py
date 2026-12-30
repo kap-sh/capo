@@ -21,26 +21,6 @@ class BrowserSessionStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserSessionStream) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.automation_stream
-
-    out["automationStream"] = (
-        capo_bedrock_agentcore.types.automation_stream.serialize_json(
-            value["automation_stream"]
-        )
-    )
-    if "live_view_stream" in value:
-        import capo_bedrock_agentcore.types.live_view_stream
-
-        out["liveViewStream"] = (
-            capo_bedrock_agentcore.types.live_view_stream.serialize_json(
-                value["live_view_stream"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BrowserSessionStream:
     out: BrowserSessionStream = {}  # type: ignore[typeddict-item]
     if data.get("automationStream") is not None:

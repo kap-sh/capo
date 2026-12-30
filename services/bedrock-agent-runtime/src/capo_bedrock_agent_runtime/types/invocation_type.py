@@ -12,9 +12,5 @@ InvocationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InvocationType:
     return cast(InvocationType, data)

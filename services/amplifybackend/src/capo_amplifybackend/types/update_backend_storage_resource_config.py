@@ -36,22 +36,3 @@ def serialize_json(value: UpdateBackendStorageResourceConfig) -> dict:
             value["service_name"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBackendStorageResourceConfig:
-    out: UpdateBackendStorageResourceConfig = {}  # type: ignore[typeddict-item]
-    if data.get("permissions") is not None:
-        import capo_amplifybackend.types.backend_storage_permissions
-
-        out["permissions"] = (
-            capo_amplifybackend.types.backend_storage_permissions.deserialize_json(
-                data["permissions"]
-            )
-        )
-    if data.get("serviceName") is not None:
-        import capo_amplifybackend.types.service_name
-
-        out["service_name"] = capo_amplifybackend.types.service_name.deserialize_json(
-            data["serviceName"]
-        )
-    return out

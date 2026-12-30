@@ -41,55 +41,6 @@ class UserNotificationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserNotificationSummary) -> dict:
-    out: dict = {}
-    if "notification_id" in value:
-        out["NotificationId"] = value["notification_id"]
-    if "notification_status" in value:
-        import capo_connect.types.notification_status
-
-        out["NotificationStatus"] = (
-            capo_connect.types.notification_status.serialize_json(
-                value["notification_status"]
-            )
-        )
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "recipient_id" in value:
-        out["RecipientId"] = value["recipient_id"]
-    if "content" in value:
-        import capo_connect.types.notification_content
-
-        out["Content"] = capo_connect.types.notification_content.serialize_json(
-            value["content"]
-        )
-    if "priority" in value:
-        import capo_connect.types.notification_priority
-
-        out["Priority"] = capo_connect.types.notification_priority.serialize_json(
-            value["priority"]
-        )
-    if "source" in value:
-        import capo_connect.types.notification_source
-
-        out["Source"] = capo_connect.types.notification_source.serialize_json(
-            value["source"]
-        )
-    if "created_at" in value:
-        import capo_connect.types.timestamp
-
-        out["CreatedAt"] = capo_connect.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "expires_at" in value:
-        import capo_connect.types.timestamp
-
-        out["ExpiresAt"] = capo_connect.types.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserNotificationSummary:
     out: UserNotificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("NotificationId") is not None:

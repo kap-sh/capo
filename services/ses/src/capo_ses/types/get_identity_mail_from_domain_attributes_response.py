@@ -18,21 +18,6 @@ class GetIdentityMailFromDomainAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetIdentityMailFromDomainAttributesResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_ses.types.mail_from_domain_attributes
-
-    capo_ses.types.mail_from_domain_attributes.serialize_query(
-        value["mail_from_domain_attributes"],
-        pairs,
-        f"{key_prefix}MailFromDomainAttributes",
-    )
-
-
 def deserialize_query(el: Element) -> GetIdentityMailFromDomainAttributesResponse:
     out: GetIdentityMailFromDomainAttributesResponse = {}  # type: ignore[typeddict-item]
     child_mail_from_domain_attributes = el.find("MailFromDomainAttributes")

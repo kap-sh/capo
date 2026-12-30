@@ -26,22 +26,3 @@ def serialize_aws_json_1_1(value: DeleteApplicationGrantRequest) -> dict:
         value["grant_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteApplicationGrantRequest:
-    out: DeleteApplicationGrantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("GrantType") is not None:
-        import capo_sso_admin.types.grant_type
-
-        out["grant_type"] = capo_sso_admin.types.grant_type.deserialize_aws_json_1_1(
-            data["GrantType"]
-        )
-    else:
-        import typing
-
-        out["grant_type"] = typing.cast("capo_sso_admin.types.grant_type.GrantType", "")
-    return out

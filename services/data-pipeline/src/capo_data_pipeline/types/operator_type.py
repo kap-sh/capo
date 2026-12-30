@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datapipeline#OperatorType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OperatorType: TypeAlias = Literal[
     "EQ",
@@ -14,7 +14,3 @@ OperatorType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: OperatorType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> OperatorType:
-    return cast(OperatorType, data)

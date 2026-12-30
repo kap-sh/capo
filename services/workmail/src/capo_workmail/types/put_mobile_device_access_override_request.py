@@ -43,37 +43,3 @@ def serialize_aws_json_1_1(value: PutMobileDeviceAccessOverrideRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutMobileDeviceAccessOverrideRequest:
-    out: PutMobileDeviceAccessOverrideRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("DeviceId") is not None:
-        out["device_id"] = data["DeviceId"]
-    else:
-        out["device_id"] = ""
-    if data.get("Effect") is not None:
-        import capo_workmail.types.mobile_device_access_rule_effect
-
-        out["effect"] = (
-            capo_workmail.types.mobile_device_access_rule_effect.deserialize_aws_json_1_1(
-                data["Effect"]
-            )
-        )
-    else:
-        import typing
-
-        out["effect"] = typing.cast(
-            "capo_workmail.types.mobile_device_access_rule_effect.MobileDeviceAccessRuleEffect",
-            "",
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

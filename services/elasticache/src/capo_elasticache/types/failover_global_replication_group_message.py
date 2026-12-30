@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.string
 
@@ -42,21 +40,3 @@ def serialize_query(
                 str(value["primary_replication_group_id"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> FailoverGlobalReplicationGroupMessage:
-    out: FailoverGlobalReplicationGroupMessage = {}  # type: ignore[typeddict-item]
-    child_global_replication_group_id = el.find("GlobalReplicationGroupId")
-    if child_global_replication_group_id is not None:
-        out["global_replication_group_id"] = str(
-            child_global_replication_group_id.text or ""
-        )
-    child_primary_region = el.find("PrimaryRegion")
-    if child_primary_region is not None:
-        out["primary_region"] = str(child_primary_region.text or "")
-    child_primary_replication_group_id = el.find("PrimaryReplicationGroupId")
-    if child_primary_replication_group_id is not None:
-        out["primary_replication_group_id"] = str(
-            child_primary_replication_group_id.text or ""
-        )
-    return out

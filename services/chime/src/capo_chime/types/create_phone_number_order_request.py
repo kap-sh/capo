@@ -32,35 +32,6 @@ def serialize_json(value: CreatePhoneNumberOrderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePhoneNumberOrderRequest:
-    out: CreatePhoneNumberOrderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProductType") is not None:
-        import capo_chime.types.phone_number_product_type
-
-        out["product_type"] = (
-            capo_chime.types.phone_number_product_type.deserialize_json(
-                data["ProductType"]
-            )
-        )
-    else:
-        import typing
-
-        out["product_type"] = typing.cast(
-            "capo_chime.types.phone_number_product_type.PhoneNumberProductType", ""
-        )
-    if data.get("E164PhoneNumbers") is not None:
-        import capo_chime.types.e164_phone_number_list
-
-        out["e164_phone_numbers"] = (
-            capo_chime.types.e164_phone_number_list.deserialize_json(
-                data["E164PhoneNumbers"]
-            )
-        )
-    else:
-        out["e164_phone_numbers"] = []
-    return out
-
-
 def redact_sensitive(value: CreatePhoneNumberOrderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "e164_phone_numbers" in value:

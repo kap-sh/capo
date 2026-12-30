@@ -14,13 +14,6 @@ class DataProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProperties) -> dict:
-    out: dict = {}
-    if "language_code" in value:
-        out["languageCode"] = value["language_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataProperties:
     out: DataProperties = {}  # type: ignore[typeddict-item]
     if data.get("languageCode") is not None:

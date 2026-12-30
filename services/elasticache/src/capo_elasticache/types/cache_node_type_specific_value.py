@@ -18,16 +18,6 @@ class CacheNodeTypeSpecificValue(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CacheNodeTypeSpecificValue, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cache_node_type" in value:
-        pairs.append((f"{key_prefix}CacheNodeType", str(value["cache_node_type"])))
-    if "value" in value:
-        pairs.append((f"{key_prefix}Value", str(value["value"])))
-
-
 def deserialize_query(el: Element) -> CacheNodeTypeSpecificValue:
     out: CacheNodeTypeSpecificValue = {}  # type: ignore[typeddict-item]
     child_cache_node_type = el.find("CacheNodeType")

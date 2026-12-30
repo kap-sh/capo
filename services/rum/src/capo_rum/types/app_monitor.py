@@ -55,63 +55,6 @@ class AppMonitor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppMonitor) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "domain_list" in value:
-        import capo_rum.types.app_monitor_domain_list
-
-        out["DomainList"] = capo_rum.types.app_monitor_domain_list.serialize_json(
-            value["domain_list"]
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "created" in value:
-        out["Created"] = value["created"]
-    if "last_modified" in value:
-        out["LastModified"] = value["last_modified"]
-    if "tags" in value:
-        import capo_rum.types.tag_map
-
-        out["Tags"] = capo_rum.types.tag_map.serialize_json(value["tags"])
-    if "state" in value:
-        out["State"] = value["state"]
-    if "app_monitor_configuration" in value:
-        import capo_rum.types.app_monitor_configuration
-
-        out["AppMonitorConfiguration"] = (
-            capo_rum.types.app_monitor_configuration.serialize_json(
-                value["app_monitor_configuration"]
-            )
-        )
-    if "data_storage" in value:
-        import capo_rum.types.data_storage
-
-        out["DataStorage"] = capo_rum.types.data_storage.serialize_json(
-            value["data_storage"]
-        )
-    if "custom_events" in value:
-        import capo_rum.types.custom_events
-
-        out["CustomEvents"] = capo_rum.types.custom_events.serialize_json(
-            value["custom_events"]
-        )
-    if "deobfuscation_configuration" in value:
-        import capo_rum.types.deobfuscation_configuration
-
-        out["DeobfuscationConfiguration"] = (
-            capo_rum.types.deobfuscation_configuration.serialize_json(
-                value["deobfuscation_configuration"]
-            )
-        )
-    if "platform" in value:
-        out["Platform"] = value["platform"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppMonitor:
     out: AppMonitor = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

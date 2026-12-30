@@ -21,20 +21,6 @@ class ProductCode(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ProductCode, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "product_code_id" in value:
-        pairs.append((f"{key_prefix}ProductCode", str(value["product_code_id"])))
-    if "product_code_type" in value:
-        import capo_ec2.types.product_code_values
-
-        capo_ec2.types.product_code_values.serialize_ec2_query(
-            value["product_code_type"], pairs, f"{key_prefix}Type"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ProductCode:
     out: ProductCode = {}  # type: ignore[typeddict-item]
     child_product_code_id = el.find("productCode")

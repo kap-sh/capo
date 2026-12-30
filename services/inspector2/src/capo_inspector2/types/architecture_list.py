@@ -9,9 +9,5 @@ ArchitectureList: TypeAlias = list["capo_inspector2.types.architecture.Architect
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchitectureList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ArchitectureList:
     return [item for item in data if item is not None]

@@ -37,44 +37,6 @@ class GetRelayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRelayResponse) -> dict:
-    out: dict = {}
-    out["RelayId"] = value["relay_id"]
-    if "relay_arn" in value:
-        out["RelayArn"] = value["relay_arn"]
-    if "relay_name" in value:
-        out["RelayName"] = value["relay_name"]
-    if "server_name" in value:
-        out["ServerName"] = value["server_name"]
-    if "server_port" in value:
-        out["ServerPort"] = value["server_port"]
-    if "authentication" in value:
-        import capo_mailmanager.types.relay_authentication
-
-        out["Authentication"] = (
-            capo_mailmanager.types.relay_authentication.serialize_aws_json_1_0(
-                value["authentication"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_timestamp"]
-            )
-        )
-    if "last_modified_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["LastModifiedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["last_modified_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRelayResponse:
     out: GetRelayResponse = {}  # type: ignore[typeddict-item]
     if data.get("RelayId") is not None:
@@ -117,44 +79,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetRelayResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRelayResponse) -> dict:
-    out: dict = {}
-    out["RelayId"] = value["relay_id"]
-    if "relay_arn" in value:
-        out["RelayArn"] = value["relay_arn"]
-    if "relay_name" in value:
-        out["RelayName"] = value["relay_name"]
-    if "server_name" in value:
-        out["ServerName"] = value["server_name"]
-    if "server_port" in value:
-        out["ServerPort"] = value["server_port"]
-    if "authentication" in value:
-        import capo_mailmanager.types.relay_authentication
-
-        out["Authentication"] = (
-            capo_mailmanager.types.relay_authentication.serialize_cbor(
-                value["authentication"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["created_timestamp"]
-            )
-        )
-    if "last_modified_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["LastModifiedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["last_modified_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetRelayResponse:
     out: GetRelayResponse = {}  # type: ignore[typeddict-item]
     if data.get("RelayId") is not None:

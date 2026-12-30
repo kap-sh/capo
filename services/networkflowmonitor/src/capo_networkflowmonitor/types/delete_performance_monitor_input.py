@@ -17,12 +17,3 @@ class DeletePerformanceMonitorInput(TypedDict, closed=True):
 def serialize_json(value: DeletePerformanceMonitorInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeletePerformanceMonitorInput:
-    out: DeletePerformanceMonitorInput = {}  # type: ignore[typeddict-item]
-    if data.get("monitorName") is not None:
-        out["monitor_name"] = data["monitorName"]
-    else:
-        out["monitor_name"] = ""
-    return out

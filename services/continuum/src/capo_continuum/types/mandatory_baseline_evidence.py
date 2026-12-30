@@ -19,20 +19,6 @@ class MandatoryBaselineEvidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MandatoryBaselineEvidence) -> dict:
-    out: dict = {}
-    out["baselineArn"] = value["baseline_arn"]
-    if "vulnerability_ids" in value:
-        import capo_continuum.types.vulnerability_id_list
-
-        out["vulnerabilityIds"] = (
-            capo_continuum.types.vulnerability_id_list.serialize_json(
-                value["vulnerability_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MandatoryBaselineEvidence:
     out: MandatoryBaselineEvidence = {}  # type: ignore[typeddict-item]
     if data.get("baselineArn") is not None:

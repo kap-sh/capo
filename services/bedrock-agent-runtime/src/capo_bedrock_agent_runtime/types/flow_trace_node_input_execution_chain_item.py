@@ -19,21 +19,6 @@ class FlowTraceNodeInputExecutionChainItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowTraceNodeInputExecutionChainItem) -> dict:
-    out: dict = {}
-    out["nodeName"] = value["node_name"]
-    if "index" in value:
-        out["index"] = value["index"]
-    import capo_bedrock_agent_runtime.types.flow_control_node_type
-
-    out["type"] = (
-        capo_bedrock_agent_runtime.types.flow_control_node_type.serialize_json(
-            value["type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowTraceNodeInputExecutionChainItem:
     out: FlowTraceNodeInputExecutionChainItem = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:

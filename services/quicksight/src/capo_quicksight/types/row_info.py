@@ -18,17 +18,6 @@ class RowInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowInfo) -> dict:
-    out: dict = {}
-    if "rows_ingested" in value:
-        out["RowsIngested"] = value["rows_ingested"]
-    if "rows_dropped" in value:
-        out["RowsDropped"] = value["rows_dropped"]
-    if "total_rows_in_dataset" in value:
-        out["TotalRowsInDataset"] = value["total_rows_in_dataset"]
-    return out
-
-
 def deserialize_json(data: dict) -> RowInfo:
     out: RowInfo = {}  # type: ignore[typeddict-item]
     if data.get("RowsIngested") is not None:

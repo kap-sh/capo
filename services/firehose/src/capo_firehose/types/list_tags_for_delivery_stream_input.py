@@ -30,16 +30,3 @@ def serialize_aws_json_1_1(value: ListTagsForDeliveryStreamInput) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForDeliveryStreamInput:
-    out: ListTagsForDeliveryStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryStreamName") is not None:
-        out["delivery_stream_name"] = data["DeliveryStreamName"]
-    else:
-        out["delivery_stream_name"] = ""
-    if data.get("ExclusiveStartTagKey") is not None:
-        out["exclusive_start_tag_key"] = data["ExclusiveStartTagKey"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

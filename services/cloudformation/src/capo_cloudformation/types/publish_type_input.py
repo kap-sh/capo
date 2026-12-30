@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.private_type_arn
     import capo_cloudformation.types.public_version_number
@@ -45,24 +43,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}PublicVersionNumber", str(value["public_version_number"]))
         )
-
-
-def deserialize_query(el: Element) -> PublishTypeInput:
-    out: PublishTypeInput = {}  # type: ignore[typeddict-item]
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_cloudformation.types.third_party_type
-
-        out["type"] = capo_cloudformation.types.third_party_type.deserialize_query(
-            child_type
-        )
-    child_arn = el.find("Arn")
-    if child_arn is not None:
-        out["arn"] = str(child_arn.text or "")
-    child_type_name = el.find("TypeName")
-    if child_type_name is not None:
-        out["type_name"] = str(child_type_name.text or "")
-    child_public_version_number = el.find("PublicVersionNumber")
-    if child_public_version_number is not None:
-        out["public_version_number"] = str(child_public_version_number.text or "")
-    return out

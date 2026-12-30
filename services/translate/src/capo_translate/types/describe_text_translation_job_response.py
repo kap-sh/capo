@@ -16,19 +16,6 @@ class DescribeTextTranslationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTextTranslationJobResponse) -> dict:
-    out: dict = {}
-    if "text_translation_job_properties" in value:
-        import capo_translate.types.text_translation_job_properties
-
-        out["TextTranslationJobProperties"] = (
-            capo_translate.types.text_translation_job_properties.serialize_aws_json_1_1(
-                value["text_translation_job_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTextTranslationJobResponse:
     out: DescribeTextTranslationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TextTranslationJobProperties") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTextTranslationJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTextTranslationJobResponse) -> dict:
-    out: dict = {}
-    if "text_translation_job_properties" in value:
-        import capo_translate.types.text_translation_job_properties
-
-        out["TextTranslationJobProperties"] = (
-            capo_translate.types.text_translation_job_properties.serialize_cbor(
-                value["text_translation_job_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeTextTranslationJobResponse:
     out: DescribeTextTranslationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TextTranslationJobProperties") is not None:

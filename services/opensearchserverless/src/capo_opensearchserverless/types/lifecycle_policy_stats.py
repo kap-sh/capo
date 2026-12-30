@@ -9,13 +9,6 @@ class LifecyclePolicyStats(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LifecyclePolicyStats) -> dict:
-    out: dict = {}
-    if "retention_policy_count" in value:
-        out["RetentionPolicyCount"] = value["retention_policy_count"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LifecyclePolicyStats:
     out: LifecyclePolicyStats = {}  # type: ignore[typeddict-item]
     if data.get("RetentionPolicyCount") is not None:

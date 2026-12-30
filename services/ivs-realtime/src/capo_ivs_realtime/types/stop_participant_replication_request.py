@@ -25,20 +25,3 @@ def serialize_json(value: StopParticipantReplicationRequest) -> dict:
     out["destinationStageArn"] = value["destination_stage_arn"]
     out["participantId"] = value["participant_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StopParticipantReplicationRequest:
-    out: StopParticipantReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceStageArn") is not None:
-        out["source_stage_arn"] = data["sourceStageArn"]
-    else:
-        out["source_stage_arn"] = ""
-    if data.get("destinationStageArn") is not None:
-        out["destination_stage_arn"] = data["destinationStageArn"]
-    else:
-        out["destination_stage_arn"] = ""
-    if data.get("participantId") is not None:
-        out["participant_id"] = data["participantId"]
-    else:
-        out["participant_id"] = ""
-    return out

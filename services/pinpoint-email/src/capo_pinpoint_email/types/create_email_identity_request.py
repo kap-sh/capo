@@ -25,16 +25,3 @@ def serialize_json(value: CreateEmailIdentityRequest) -> dict:
 
         out["Tags"] = capo_pinpoint_email.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateEmailIdentityRequest:
-    out: CreateEmailIdentityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailIdentity") is not None:
-        out["email_identity"] = data["EmailIdentity"]
-    else:
-        out["email_identity"] = ""
-    if data.get("Tags") is not None:
-        import capo_pinpoint_email.types.tag_list
-
-        out["tags"] = capo_pinpoint_email.types.tag_list.deserialize_json(data["Tags"])
-    return out

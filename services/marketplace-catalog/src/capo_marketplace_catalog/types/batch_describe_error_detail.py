@@ -21,15 +21,6 @@ class BatchDescribeErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDescribeErrorDetail) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDescribeErrorDetail:
     out: BatchDescribeErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

@@ -17,22 +17,6 @@ class DnsSetupRecordsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsSetupRecordsResult) -> dict:
-    out: dict = {}
-    import capo_sesv2.types.dns_setup_records_outcome
-
-    out["Outcome"] = capo_sesv2.types.dns_setup_records_outcome.serialize_json(
-        value["outcome"]
-    )
-    if "reason" in value:
-        import capo_sesv2.types.dns_setup_skip_reason
-
-        out["Reason"] = capo_sesv2.types.dns_setup_skip_reason.serialize_json(
-            value["reason"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DnsSetupRecordsResult:
     out: DnsSetupRecordsResult = {}  # type: ignore[typeddict-item]
     if data.get("Outcome") is not None:

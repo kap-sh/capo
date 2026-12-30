@@ -18,22 +18,6 @@ class DeleteInstanceConnectEndpointResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteInstanceConnectEndpointResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_connect_endpoint" in value:
-        import capo_ec2.types.ec2_instance_connect_endpoint
-
-        capo_ec2.types.ec2_instance_connect_endpoint.serialize_ec2_query(
-            value["instance_connect_endpoint"],
-            pairs,
-            f"{key_prefix}InstanceConnectEndpoint",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteInstanceConnectEndpointResult:
     out: DeleteInstanceConnectEndpointResult = {}  # type: ignore[typeddict-item]
     child_instance_connect_endpoint = el.find("instanceConnectEndpoint")

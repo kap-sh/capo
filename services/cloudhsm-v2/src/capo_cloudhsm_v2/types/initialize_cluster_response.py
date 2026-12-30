@@ -17,19 +17,6 @@ class InitializeClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InitializeClusterResponse) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_cloudhsm_v2.types.cluster_state
-
-        out["State"] = capo_cloudhsm_v2.types.cluster_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "state_message" in value:
-        out["StateMessage"] = value["state_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InitializeClusterResponse:
     out: InitializeClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> InitializeClusterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InitializeClusterResponse) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_cloudhsm_v2.types.cluster_state
-
-        out["State"] = capo_cloudhsm_v2.types.cluster_state.serialize_cbor(
-            value["state"]
-        )
-    if "state_message" in value:
-        out["StateMessage"] = value["state_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InitializeClusterResponse:
     out: InitializeClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

@@ -13,15 +13,6 @@ MediaResourceMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MediaResourceMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_medialive.types.media_resource
-
-        out[key] = capo_medialive.types.media_resource.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> MediaResourceMap:
     out: MediaResourceMap = {}
     for key, value in data.items():

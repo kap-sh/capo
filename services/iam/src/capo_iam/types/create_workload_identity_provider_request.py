@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.tag_list_type
     import capo_iam.types.workload_identity_domain_type
@@ -70,49 +68,3 @@ def serialize_query(
         capo_iam.types.tag_list_type.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateWorkloadIdentityProviderRequest:
-    out: CreateWorkloadIdentityProviderRequest = {}  # type: ignore[typeddict-item]
-    child_provider_name = el.find("ProviderName")
-    if child_provider_name is not None:
-        out["provider_name"] = str(child_provider_name.text or "")
-    else:
-        out["provider_name"] = ""
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_scheme = el.find("Scheme")
-    if child_scheme is not None:
-        import capo_iam.types.workload_identity_provider_scheme_type
-
-        out["scheme"] = (
-            capo_iam.types.workload_identity_provider_scheme_type.deserialize_query(
-                child_scheme
-            )
-        )
-    else:
-        import typing
-
-        out["scheme"] = typing.cast(
-            "capo_iam.types.workload_identity_provider_scheme_type.workloadIdentityProviderSchemeType",
-            "",
-        )
-    child_workload_identity_domain = el.find("WorkloadIdentityDomain")
-    if child_workload_identity_domain is not None:
-        out["workload_identity_domain"] = str(child_workload_identity_domain.text or "")
-    child_resource_scope = el.find("ResourceScope")
-    if child_resource_scope is not None:
-        import capo_iam.types.workload_identity_provider_scope_type
-
-        out["resource_scope"] = (
-            capo_iam.types.workload_identity_provider_scope_type.deserialize_query(
-                child_resource_scope
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_iam.types.tag_list_type
-
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
-    return out

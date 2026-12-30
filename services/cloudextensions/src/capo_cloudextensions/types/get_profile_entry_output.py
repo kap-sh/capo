@@ -75,66 +75,6 @@ class GetProfileEntryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProfileEntryOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    out["profileId"] = value["profile_id"]
-    out["profileName"] = value["profile_name"]
-    out["extensionId"] = value["extension_id"]
-    out["extensionDisplayName"] = value["extension_display_name"]
-    if "version_policy" in value:
-        import capo_cloudextensions.types.version_policy
-
-        out["versionPolicy"] = capo_cloudextensions.types.version_policy.serialize_json(
-            value["version_policy"]
-        )
-    if "resolved_version" in value:
-        out["resolvedVersion"] = value["resolved_version"]
-    if "latest_version" in value:
-        out["latestVersion"] = value["latest_version"]
-    import capo_cloudextensions.types.iso_timestamp
-
-    out["createdAt"] = capo_cloudextensions.types.iso_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_cloudextensions.types.iso_timestamp
-
-    out["updatedAt"] = capo_cloudextensions.types.iso_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "execution_role" in value:
-        out["executionRole"] = value["execution_role"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "effective_settings" in value:
-        out["effectiveSettings"] = value["effective_settings"]
-    if "approved_capabilities" in value:
-        import capo_cloudextensions.types.approved_capabilities
-
-        out["approvedCapabilities"] = (
-            capo_cloudextensions.types.approved_capabilities.serialize_json(
-                value["approved_capabilities"]
-            )
-        )
-    if "inherited" in value:
-        import capo_cloudextensions.types.extension_defaults
-
-        out["inherited"] = capo_cloudextensions.types.extension_defaults.serialize_json(
-            value["inherited"]
-        )
-    if "interfaces" in value:
-        import capo_cloudextensions.types.interface_options_map
-
-        out["interfaces"] = (
-            capo_cloudextensions.types.interface_options_map.serialize_json(
-                value["interfaces"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetProfileEntryOutput:
     out: GetProfileEntryOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

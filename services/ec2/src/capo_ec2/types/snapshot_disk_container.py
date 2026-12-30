@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.sensitive_url
     import capo_ec2.types.string
@@ -40,27 +38,6 @@ def serialize_ec2_query(
         capo_ec2.types.user_bucket.serialize_ec2_query(
             value["user_bucket"], pairs, f"{key_prefix}UserBucket"
         )
-
-
-def deserialize_ec2_query(el: Element) -> SnapshotDiskContainer:
-    out: SnapshotDiskContainer = {}  # type: ignore[typeddict-item]
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_format = el.find("Format")
-    if child_format is not None:
-        out["format"] = str(child_format.text or "")
-    child_url = el.find("Url")
-    if child_url is not None:
-        out["url"] = str(child_url.text or "")
-    child_user_bucket = el.find("UserBucket")
-    if child_user_bucket is not None:
-        import capo_ec2.types.user_bucket
-
-        out["user_bucket"] = capo_ec2.types.user_bucket.deserialize_ec2_query(
-            child_user_bucket
-        )
-    return out
 
 
 def redact_sensitive(value: SnapshotDiskContainer) -> dict[str, Any]:

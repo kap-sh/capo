@@ -17,15 +17,6 @@ class NodeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeDetails) -> dict:
-    out: dict = {}
-    if "node_index" in value:
-        out["nodeIndex"] = value["node_index"]
-    if "is_main_node" in value:
-        out["isMainNode"] = value["is_main_node"]
-    return out
-
-
 def deserialize_json(data: dict) -> NodeDetails:
     out: NodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("nodeIndex") is not None:

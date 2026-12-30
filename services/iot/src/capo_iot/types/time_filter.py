@@ -23,12 +23,3 @@ def serialize_json(value: TimeFilter) -> dict:
     if "before" in value:
         out["before"] = value["before"]
     return out
-
-
-def deserialize_json(data: dict) -> TimeFilter:
-    out: TimeFilter = {}  # type: ignore[typeddict-item]
-    if data.get("after") is not None:
-        out["after"] = data["after"]
-    if data.get("before") is not None:
-        out["before"] = data["before"]
-    return out

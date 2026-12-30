@@ -32,38 +32,6 @@ class LaunchTemplateSpotMarketOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LaunchTemplateSpotMarketOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "max_price" in value:
-        pairs.append((f"{key_prefix}MaxPrice", str(value["max_price"])))
-    if "spot_instance_type" in value:
-        import capo_ec2.types.spot_instance_type
-
-        capo_ec2.types.spot_instance_type.serialize_ec2_query(
-            value["spot_instance_type"], pairs, f"{key_prefix}SpotInstanceType"
-        )
-    if "block_duration_minutes" in value:
-        pairs.append(
-            (f"{key_prefix}BlockDurationMinutes", str(value["block_duration_minutes"]))
-        )
-    if "valid_until" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["valid_until"], pairs, f"{key_prefix}ValidUntil"
-        )
-    if "instance_interruption_behavior" in value:
-        import capo_ec2.types.instance_interruption_behavior
-
-        capo_ec2.types.instance_interruption_behavior.serialize_ec2_query(
-            value["instance_interruption_behavior"],
-            pairs,
-            f"{key_prefix}InstanceInterruptionBehavior",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> LaunchTemplateSpotMarketOptions:
     out: LaunchTemplateSpotMarketOptions = {}  # type: ignore[typeddict-item]
     child_max_price = el.find("maxPrice")

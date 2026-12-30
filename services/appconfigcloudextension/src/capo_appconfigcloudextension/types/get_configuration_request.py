@@ -25,20 +25,3 @@ def serialize_aws_json_1_1(value: GetConfigurationRequest) -> dict:
     out["environment"] = value["environment"]
     out["configuration"] = value["configuration"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetConfigurationRequest:
-    out: GetConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("application") is not None:
-        out["application"] = data["application"]
-    else:
-        out["application"] = ""
-    if data.get("environment") is not None:
-        out["environment"] = data["environment"]
-    else:
-        out["environment"] = ""
-    if data.get("configuration") is not None:
-        out["configuration"] = data["configuration"]
-    else:
-        out["configuration"] = ""
-    return out

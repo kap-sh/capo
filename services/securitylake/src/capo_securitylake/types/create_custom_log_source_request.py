@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_securitylake.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_securitylake.types.custom_log_source_configuration
     import capo_securitylake.types.custom_log_source_name
@@ -49,35 +47,4 @@ def serialize_json(value: CreateCustomLogSourceRequest) -> dict:
             value["configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCustomLogSourceRequest:
-    out: CreateCustomLogSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceName") is not None:
-        out["source_name"] = data["sourceName"]
-    else:
-        out["source_name"] = ""
-    if data.get("sourceVersion") is not None:
-        out["source_version"] = data["sourceVersion"]
-    if data.get("eventClasses") is not None:
-        import capo_securitylake.types.ocsf_event_class_list
-
-        out["event_classes"] = (
-            capo_securitylake.types.ocsf_event_class_list.deserialize_json(
-                data["eventClasses"]
-            )
-        )
-    if data.get("configuration") is not None:
-        import capo_securitylake.types.custom_log_source_configuration
-
-        out["configuration"] = (
-            capo_securitylake.types.custom_log_source_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCustomLogSourceRequest.configuration required"
-        )
     return out

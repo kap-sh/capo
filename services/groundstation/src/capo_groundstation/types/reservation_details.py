@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_groundstation.errors import DeserializationError, SerializationError
+from capo_groundstation.errors import DeserializationError
 from capo_groundstation.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ ReservationDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReservationDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ReservationDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "maintenance" in value:
-        import capo_groundstation.types.maintenance_reservation_details
-
-        return {
-            "maintenance": capo_groundstation.types.maintenance_reservation_details.serialize_json(
-                value["maintenance"]
-            )
-        }
-    elif "contact" in value:
-        import capo_groundstation.types.contact_reservation_details
-
-        return {
-            "contact": capo_groundstation.types.contact_reservation_details.serialize_json(
-                value["contact"]
-            )
-        }
-    else:
-        raise SerializationError("ReservationDetails: no variant present")
-
-
 def deserialize_json(data: dict) -> ReservationDetails:
     if data.get("maintenance") is not None:
         import capo_groundstation.types.maintenance_reservation_details

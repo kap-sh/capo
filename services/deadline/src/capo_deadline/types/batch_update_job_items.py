@@ -20,17 +20,6 @@ def serialize_json(value: BatchUpdateJobItems) -> list:
     return out
 
 
-def deserialize_json(data: list) -> BatchUpdateJobItems:
-    import capo_deadline.types.batch_update_job_item
-
-    out: BatchUpdateJobItems = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_deadline.types.batch_update_job_item.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: BatchUpdateJobItems) -> list[Any]:
     import capo_deadline.types.batch_update_job_item
 

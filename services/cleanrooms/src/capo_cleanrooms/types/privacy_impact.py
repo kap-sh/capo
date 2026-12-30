@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import DeserializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ PrivacyImpact: TypeAlias = PrivacyImpactDifferentialPrivacyMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyImpact) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"PrivacyImpact: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "differentialPrivacy" in value:
-        import capo_cleanrooms.types.differential_privacy_privacy_impact
-
-        return {
-            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_privacy_impact.serialize_json(
-                value["differentialPrivacy"]
-            )
-        }
-    else:
-        raise SerializationError("PrivacyImpact: no variant present")
-
-
 def deserialize_json(data: dict) -> PrivacyImpact:
     if data.get("differentialPrivacy") is not None:
         import capo_cleanrooms.types.differential_privacy_privacy_impact

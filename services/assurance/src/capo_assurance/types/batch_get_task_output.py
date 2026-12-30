@@ -17,19 +17,6 @@ class BatchGetTaskOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetTaskOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.task_list
-
-    out["tasks"] = capo_assurance.types.task_list.serialize_cbor(value["tasks"])
-    import capo_assurance.types.batch_get_task_error_list
-
-    out["errors"] = capo_assurance.types.batch_get_task_error_list.serialize_cbor(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetTaskOutput:
     out: BatchGetTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:

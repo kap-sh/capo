@@ -40,24 +40,3 @@ def serialize_json(value: UpdateFrameworkInput) -> dict:
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFrameworkInput:
-    out: UpdateFrameworkInput = {}  # type: ignore[typeddict-item]
-    if data.get("FrameworkName") is not None:
-        out["framework_name"] = data["FrameworkName"]
-    else:
-        out["framework_name"] = ""
-    if data.get("FrameworkDescription") is not None:
-        out["framework_description"] = data["FrameworkDescription"]
-    if data.get("FrameworkControls") is not None:
-        import capo_backup.types.framework_controls
-
-        out["framework_controls"] = (
-            capo_backup.types.framework_controls.deserialize_json(
-                data["FrameworkControls"]
-            )
-        )
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
-    return out

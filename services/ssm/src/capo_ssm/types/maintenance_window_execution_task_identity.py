@@ -56,63 +56,6 @@ class MaintenanceWindowExecutionTaskIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowExecutionTaskIdentity) -> dict:
-    out: dict = {}
-    if "window_execution_id" in value:
-        out["WindowExecutionId"] = value["window_execution_id"]
-    if "task_execution_id" in value:
-        out["TaskExecutionId"] = value["task_execution_id"]
-    if "status" in value:
-        import capo_ssm.types.maintenance_window_execution_status
-
-        out["Status"] = (
-            capo_ssm.types.maintenance_window_execution_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    if "start_time" in value:
-        import capo_ssm.types.date_time
-
-        out["StartTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ssm.types.date_time
-
-        out["EndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    if "task_type" in value:
-        import capo_ssm.types.maintenance_window_task_type
-
-        out["TaskType"] = (
-            capo_ssm.types.maintenance_window_task_type.serialize_aws_json_1_1(
-                value["task_type"]
-            )
-        )
-    if "alarm_configuration" in value:
-        import capo_ssm.types.alarm_configuration
-
-        out["AlarmConfiguration"] = (
-            capo_ssm.types.alarm_configuration.serialize_aws_json_1_1(
-                value["alarm_configuration"]
-            )
-        )
-    if "triggered_alarms" in value:
-        import capo_ssm.types.alarm_state_information_list
-
-        out["TriggeredAlarms"] = (
-            capo_ssm.types.alarm_state_information_list.serialize_aws_json_1_1(
-                value["triggered_alarms"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowExecutionTaskIdentity:
     out: MaintenanceWindowExecutionTaskIdentity = {}  # type: ignore[typeddict-item]
     if data.get("WindowExecutionId") is not None:

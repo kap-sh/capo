@@ -16,19 +16,6 @@ class DescribeDaemonTaskDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDaemonTaskDefinitionResponse) -> dict:
-    out: dict = {}
-    if "daemon_task_definition" in value:
-        import capo_ecs.types.daemon_task_definition
-
-        out["daemonTaskDefinition"] = (
-            capo_ecs.types.daemon_task_definition.serialize_aws_json_1_1(
-                value["daemon_task_definition"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDaemonTaskDefinitionResponse:
     out: DescribeDaemonTaskDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("daemonTaskDefinition") is not None:

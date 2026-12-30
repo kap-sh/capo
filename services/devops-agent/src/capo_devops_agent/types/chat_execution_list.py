@@ -11,15 +11,6 @@ ChatExecutionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatExecutionList) -> list:
-    import capo_devops_agent.types.chat_execution
-
-    out: list = []
-    for item in value:
-        out.append(capo_devops_agent.types.chat_execution.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ChatExecutionList:
     import capo_devops_agent.types.chat_execution
 

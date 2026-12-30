@@ -17,12 +17,3 @@ class DeleteDedicatedIpPoolRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDedicatedIpPoolRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDedicatedIpPoolRequest:
-    out: DeleteDedicatedIpPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolName") is not None:
-        out["pool_name"] = data["PoolName"]
-    else:
-        out["pool_name"] = ""
-    return out

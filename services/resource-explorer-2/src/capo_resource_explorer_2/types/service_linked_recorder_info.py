@@ -20,17 +20,6 @@ class ServiceLinkedRecorderInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLinkedRecorderInfo) -> dict:
-    out: dict = {}
-    if "service_principal" in value:
-        out["ServicePrincipal"] = value["service_principal"]
-    if "recorder_name" in value:
-        out["RecorderName"] = value["recorder_name"]
-    if "recorder_type" in value:
-        out["RecorderType"] = value["recorder_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceLinkedRecorderInfo:
     out: ServiceLinkedRecorderInfo = {}  # type: ignore[typeddict-item]
     if data.get("ServicePrincipal") is not None:

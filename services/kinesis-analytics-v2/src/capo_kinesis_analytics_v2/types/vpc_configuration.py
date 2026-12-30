@@ -36,28 +36,3 @@ def serialize_aws_json_1_1(value: VpcConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> VpcConfiguration:
-    out: VpcConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("SubnetIds") is not None:
-        import capo_kinesis_analytics_v2.types.subnet_ids
-
-        out["subnet_ids"] = (
-            capo_kinesis_analytics_v2.types.subnet_ids.deserialize_aws_json_1_1(
-                data["SubnetIds"]
-            )
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("SecurityGroupIds") is not None:
-        import capo_kinesis_analytics_v2.types.security_group_ids
-
-        out["security_group_ids"] = (
-            capo_kinesis_analytics_v2.types.security_group_ids.deserialize_aws_json_1_1(
-                data["SecurityGroupIds"]
-            )
-        )
-    else:
-        out["security_group_ids"] = []
-    return out

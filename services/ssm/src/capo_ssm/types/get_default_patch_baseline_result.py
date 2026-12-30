@@ -17,19 +17,6 @@ class GetDefaultPatchBaselineResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDefaultPatchBaselineResult) -> dict:
-    out: dict = {}
-    if "baseline_id" in value:
-        out["BaselineId"] = value["baseline_id"]
-    if "operating_system" in value:
-        import capo_ssm.types.operating_system
-
-        out["OperatingSystem"] = capo_ssm.types.operating_system.serialize_aws_json_1_1(
-            value["operating_system"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDefaultPatchBaselineResult:
     out: GetDefaultPatchBaselineResult = {}  # type: ignore[typeddict-item]
     if data.get("BaselineId") is not None:

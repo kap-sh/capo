@@ -30,41 +30,6 @@ class ApplicationSettingsResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSettingsResource) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "campaign_hook" in value:
-        import capo_pinpoint.types.campaign_hook
-
-        out["CampaignHook"] = capo_pinpoint.types.campaign_hook.serialize_json(
-            value["campaign_hook"]
-        )
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "limits" in value:
-        import capo_pinpoint.types.campaign_limits
-
-        out["Limits"] = capo_pinpoint.types.campaign_limits.serialize_json(
-            value["limits"]
-        )
-    if "quiet_time" in value:
-        import capo_pinpoint.types.quiet_time
-
-        out["QuietTime"] = capo_pinpoint.types.quiet_time.serialize_json(
-            value["quiet_time"]
-        )
-    if "journey_limits" in value:
-        import capo_pinpoint.types.application_settings_journey_limits
-
-        out["JourneyLimits"] = (
-            capo_pinpoint.types.application_settings_journey_limits.serialize_json(
-                value["journey_limits"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationSettingsResource:
     out: ApplicationSettingsResource = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

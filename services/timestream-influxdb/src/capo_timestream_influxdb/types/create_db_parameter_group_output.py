@@ -25,24 +25,6 @@ class CreateDbParameterGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDbParameterGroupOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "parameters" in value:
-        import capo_timestream_influxdb.types.parameters
-
-        out["parameters"] = (
-            capo_timestream_influxdb.types.parameters.serialize_aws_json_1_0(
-                value["parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateDbParameterGroupOutput:
     out: CreateDbParameterGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

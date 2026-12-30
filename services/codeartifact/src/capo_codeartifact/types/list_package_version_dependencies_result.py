@@ -36,35 +36,6 @@ class ListPackageVersionDependenciesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPackageVersionDependenciesResult) -> dict:
-    out: dict = {}
-    if "format" in value:
-        import capo_codeartifact.types.package_format
-
-        out["format"] = capo_codeartifact.types.package_format.serialize_json(
-            value["format"]
-        )
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    if "package" in value:
-        out["package"] = value["package"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "version_revision" in value:
-        out["versionRevision"] = value["version_revision"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "dependencies" in value:
-        import capo_codeartifact.types.package_dependency_list
-
-        out["dependencies"] = (
-            capo_codeartifact.types.package_dependency_list.serialize_json(
-                value["dependencies"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListPackageVersionDependenciesResult:
     out: ListPackageVersionDependenciesResult = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:

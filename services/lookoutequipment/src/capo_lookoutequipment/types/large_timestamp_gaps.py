@@ -25,22 +25,6 @@ class LargeTimestampGaps(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LargeTimestampGaps) -> dict:
-    out: dict = {}
-    import capo_lookoutequipment.types.statistical_issue_status
-
-    out["Status"] = (
-        capo_lookoutequipment.types.statistical_issue_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "number_of_large_timestamp_gaps" in value:
-        out["NumberOfLargeTimestampGaps"] = value["number_of_large_timestamp_gaps"]
-    if "max_timestamp_gap_in_days" in value:
-        out["MaxTimestampGapInDays"] = value["max_timestamp_gap_in_days"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LargeTimestampGaps:
     out: LargeTimestampGaps = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

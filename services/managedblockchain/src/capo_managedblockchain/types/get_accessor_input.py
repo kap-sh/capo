@@ -17,12 +17,3 @@ class GetAccessorInput(TypedDict, closed=True):
 def serialize_json(value: GetAccessorInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccessorInput:
-    out: GetAccessorInput = {}  # type: ignore[typeddict-item]
-    if data.get("AccessorId") is not None:
-        out["accessor_id"] = data["AccessorId"]
-    else:
-        out["accessor_id"] = ""
-    return out

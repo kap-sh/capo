@@ -43,50 +43,6 @@ class VpcBlockPublicAccessOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcBlockPublicAccessOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "aws_account_id" in value:
-        pairs.append((f"{key_prefix}AwsAccountId", str(value["aws_account_id"])))
-    if "aws_region" in value:
-        pairs.append((f"{key_prefix}AwsRegion", str(value["aws_region"])))
-    if "state" in value:
-        import capo_ec2.types.vpc_block_public_access_state
-
-        capo_ec2.types.vpc_block_public_access_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "internet_gateway_block_mode" in value:
-        import capo_ec2.types.internet_gateway_block_mode
-
-        capo_ec2.types.internet_gateway_block_mode.serialize_ec2_query(
-            value["internet_gateway_block_mode"],
-            pairs,
-            f"{key_prefix}InternetGatewayBlockMode",
-        )
-    if "reason" in value:
-        pairs.append((f"{key_prefix}Reason", str(value["reason"])))
-    if "last_update_timestamp" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["last_update_timestamp"], pairs, f"{key_prefix}LastUpdateTimestamp"
-        )
-    if "managed_by" in value:
-        import capo_ec2.types.managed_by
-
-        capo_ec2.types.managed_by.serialize_ec2_query(
-            value["managed_by"], pairs, f"{key_prefix}ManagedBy"
-        )
-    if "exclusions_allowed" in value:
-        import capo_ec2.types.vpc_block_public_access_exclusions_allowed
-
-        capo_ec2.types.vpc_block_public_access_exclusions_allowed.serialize_ec2_query(
-            value["exclusions_allowed"], pairs, f"{key_prefix}ExclusionsAllowed"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessOptions:
     out: VpcBlockPublicAccessOptions = {}  # type: ignore[typeddict-item]
     child_aws_account_id = el.find("awsAccountId")

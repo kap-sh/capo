@@ -16,18 +16,6 @@ class SecondaryInterfacePrivateIpAddressSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SecondaryInterfacePrivateIpAddressSpecification,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "private_ip_address" in value:
-        pairs.append(
-            (f"{key_prefix}PrivateIpAddress", str(value["private_ip_address"]))
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> SecondaryInterfacePrivateIpAddressSpecification:

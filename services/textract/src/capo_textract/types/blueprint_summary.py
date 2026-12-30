@@ -30,35 +30,6 @@ class BlueprintSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlueprintSummary) -> dict:
-    out: dict = {}
-    out["BlueprintArn"] = value["blueprint_arn"]
-    if "blueprint_name" in value:
-        out["BlueprintName"] = value["blueprint_name"]
-    if "blueprint_version" in value:
-        out["BlueprintVersion"] = value["blueprint_version"]
-    if "resource_owner" in value:
-        import capo_textract.types.resource_owner
-
-        out["ResourceOwner"] = (
-            capo_textract.types.resource_owner.serialize_aws_json_1_1(
-                value["resource_owner"]
-            )
-        )
-    import capo_textract.types.date_time
-
-    out["CreationTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-        value["creation_time"]
-    )
-    if "last_modified_time" in value:
-        import capo_textract.types.date_time
-
-        out["LastModifiedTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BlueprintSummary:
     out: BlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:
@@ -101,33 +72,6 @@ def deserialize_aws_json_1_1(data: dict) -> BlueprintSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BlueprintSummary) -> dict:
-    out: dict = {}
-    out["BlueprintArn"] = value["blueprint_arn"]
-    if "blueprint_name" in value:
-        out["BlueprintName"] = value["blueprint_name"]
-    if "blueprint_version" in value:
-        out["BlueprintVersion"] = value["blueprint_version"]
-    if "resource_owner" in value:
-        import capo_textract.types.resource_owner
-
-        out["ResourceOwner"] = capo_textract.types.resource_owner.serialize_cbor(
-            value["resource_owner"]
-        )
-    import capo_textract.types.date_time
-
-    out["CreationTime"] = capo_textract.types.date_time.serialize_cbor(
-        value["creation_time"]
-    )
-    if "last_modified_time" in value:
-        import capo_textract.types.date_time
-
-        out["LastModifiedTime"] = capo_textract.types.date_time.serialize_cbor(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BlueprintSummary:
     out: BlueprintSummary = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintArn") is not None:

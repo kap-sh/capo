@@ -24,23 +24,6 @@ class Limitation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Limitation) -> dict:
-    out: dict = {}
-    if "database_id" in value:
-        out["DatabaseId"] = value["database_id"]
-    if "engine_name" in value:
-        out["EngineName"] = value["engine_name"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "impact" in value:
-        out["Impact"] = value["impact"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Limitation:
     out: Limitation = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseId") is not None:

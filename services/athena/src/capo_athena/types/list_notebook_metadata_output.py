@@ -19,21 +19,6 @@ class ListNotebookMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotebookMetadataOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "notebook_metadata_list" in value:
-        import capo_athena.types.notebook_metadata_array
-
-        out["NotebookMetadataList"] = (
-            capo_athena.types.notebook_metadata_array.serialize_json(
-                value["notebook_metadata_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListNotebookMetadataOutput:
     out: ListNotebookMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

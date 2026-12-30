@@ -32,49 +32,6 @@ class AutomatedReasoningPolicyDefinitionQualityReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDefinitionQualityReport) -> dict:
-    out: dict = {}
-    out["typeCount"] = value["type_count"]
-    out["variableCount"] = value["variable_count"]
-    out["ruleCount"] = value["rule_count"]
-    import capo_bedrock.types.automated_reasoning_policy_definition_type_name_list
-
-    out["unusedTypes"] = (
-        capo_bedrock.types.automated_reasoning_policy_definition_type_name_list.serialize_json(
-            value["unused_types"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair_list
-
-    out["unusedTypeValues"] = (
-        capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair_list.serialize_json(
-            value["unused_type_values"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list
-
-    out["unusedVariables"] = (
-        capo_bedrock.types.automated_reasoning_policy_definition_variable_name_list.serialize_json(
-            value["unused_variables"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_conflicted_rule_id_list
-
-    out["conflictingRules"] = (
-        capo_bedrock.types.automated_reasoning_policy_conflicted_rule_id_list.serialize_json(
-            value["conflicting_rules"]
-        )
-    )
-    import capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set_list
-
-    out["disjointRuleSets"] = (
-        capo_bedrock.types.automated_reasoning_policy_disjoint_rule_set_list.serialize_json(
-            value["disjoint_rule_sets"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionQualityReport:
     out: AutomatedReasoningPolicyDefinitionQualityReport = {}  # type: ignore[typeddict-item]
     if data.get("typeCount") is not None:

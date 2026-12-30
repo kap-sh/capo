@@ -56,62 +56,6 @@ class Place(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Place) -> dict:
-    out: dict = {}
-    if "label" in value:
-        out["Label"] = value["label"]
-    import capo_location.types.place_geometry
-
-    out["Geometry"] = capo_location.types.place_geometry.serialize_json(
-        value["geometry"]
-    )
-    if "address_number" in value:
-        out["AddressNumber"] = value["address_number"]
-    if "street" in value:
-        out["Street"] = value["street"]
-    if "neighborhood" in value:
-        out["Neighborhood"] = value["neighborhood"]
-    if "municipality" in value:
-        out["Municipality"] = value["municipality"]
-    if "sub_region" in value:
-        out["SubRegion"] = value["sub_region"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "country" in value:
-        out["Country"] = value["country"]
-    if "postal_code" in value:
-        out["PostalCode"] = value["postal_code"]
-    if "interpolated" in value:
-        out["Interpolated"] = value["interpolated"]
-    if "time_zone" in value:
-        import capo_location.types.time_zone
-
-        out["TimeZone"] = capo_location.types.time_zone.serialize_json(
-            value["time_zone"]
-        )
-    if "unit_type" in value:
-        out["UnitType"] = value["unit_type"]
-    if "unit_number" in value:
-        out["UnitNumber"] = value["unit_number"]
-    if "categories" in value:
-        import capo_location.types.place_category_list
-
-        out["Categories"] = capo_location.types.place_category_list.serialize_json(
-            value["categories"]
-        )
-    if "supplemental_categories" in value:
-        import capo_location.types.place_supplemental_category_list
-
-        out["SupplementalCategories"] = (
-            capo_location.types.place_supplemental_category_list.serialize_json(
-                value["supplemental_categories"]
-            )
-        )
-    if "sub_municipality" in value:
-        out["SubMunicipality"] = value["sub_municipality"]
-    return out
-
-
 def deserialize_json(data: dict) -> Place:
     out: Place = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:

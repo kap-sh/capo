@@ -40,45 +40,6 @@ class Queue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Queue) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["clusterId"] = value["cluster_id"]
-    import capo_pcs._protocol.serialize
-
-    out["createdAt"] = capo_pcs._protocol.serialize.fmt_date_time(value["created_at"])
-    import capo_pcs._protocol.serialize
-
-    out["modifiedAt"] = capo_pcs._protocol.serialize.fmt_date_time(value["modified_at"])
-    import capo_pcs.types.queue_status
-
-    out["status"] = capo_pcs.types.queue_status.serialize_aws_json_1_0(value["status"])
-    import capo_pcs.types.compute_node_group_configuration_list
-
-    out["computeNodeGroupConfigurations"] = (
-        capo_pcs.types.compute_node_group_configuration_list.serialize_aws_json_1_0(
-            value["compute_node_group_configurations"]
-        )
-    )
-    if "slurm_configuration" in value:
-        import capo_pcs.types.queue_slurm_configuration
-
-        out["slurmConfiguration"] = (
-            capo_pcs.types.queue_slurm_configuration.serialize_aws_json_1_0(
-                value["slurm_configuration"]
-            )
-        )
-    if "error_info" in value:
-        import capo_pcs.types.error_info_list
-
-        out["errorInfo"] = capo_pcs.types.error_info_list.serialize_aws_json_1_0(
-            value["error_info"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Queue:
     out: Queue = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

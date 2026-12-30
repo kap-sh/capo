@@ -63,38 +63,3 @@ def serialize_aws_json_1_1(value: DescribeConfigurationTemplatesRequest) -> dict
     if "limit" in value:
         out["limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationTemplatesRequest:
-    out: DescribeConfigurationTemplatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    if data.get("logTypes") is not None:
-        import capo_cloudwatch_logs.types.log_types
-
-        out["log_types"] = (
-            capo_cloudwatch_logs.types.log_types.deserialize_aws_json_1_1(
-                data["logTypes"]
-            )
-        )
-    if data.get("resourceTypes") is not None:
-        import capo_cloudwatch_logs.types.resource_types
-
-        out["resource_types"] = (
-            capo_cloudwatch_logs.types.resource_types.deserialize_aws_json_1_1(
-                data["resourceTypes"]
-            )
-        )
-    if data.get("deliveryDestinationTypes") is not None:
-        import capo_cloudwatch_logs.types.delivery_destination_types
-
-        out["delivery_destination_types"] = (
-            capo_cloudwatch_logs.types.delivery_destination_types.deserialize_aws_json_1_1(
-                data["deliveryDestinationTypes"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

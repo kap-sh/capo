@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DeleteInstanceAccessControlAttributeConfigurationRequest:
-    out: DeleteInstanceAccessControlAttributeConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceArn") is not None:
-        out["instance_arn"] = data["InstanceArn"]
-    else:
-        out["instance_arn"] = ""
-    return out

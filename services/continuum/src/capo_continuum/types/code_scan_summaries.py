@@ -11,15 +11,6 @@ CodeScanSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeScanSummaries) -> list:
-    import capo_continuum.types.code_scan_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_continuum.types.code_scan_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CodeScanSummaries:
     import capo_continuum.types.code_scan_summary
 

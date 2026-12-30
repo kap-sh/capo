@@ -20,17 +20,6 @@ def serialize_json(value: TopicSearchFilterList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> TopicSearchFilterList:
-    import capo_quicksight.types.topic_search_filter
-
-    out: TopicSearchFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.topic_search_filter.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: TopicSearchFilterList) -> list[Any]:
     import capo_quicksight.types.topic_search_filter
 

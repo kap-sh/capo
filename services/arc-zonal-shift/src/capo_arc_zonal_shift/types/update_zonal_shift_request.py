@@ -29,16 +29,3 @@ def serialize_json(value: UpdateZonalShiftRequest) -> dict:
     if "expires_in" in value:
         out["expiresIn"] = value["expires_in"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateZonalShiftRequest:
-    out: UpdateZonalShiftRequest = {}  # type: ignore[typeddict-item]
-    if data.get("zonalShiftId") is not None:
-        out["zonal_shift_id"] = data["zonalShiftId"]
-    else:
-        out["zonal_shift_id"] = ""
-    if data.get("comment") is not None:
-        out["comment"] = data["comment"]
-    if data.get("expiresIn") is not None:
-        out["expires_in"] = data["expiresIn"]
-    return out

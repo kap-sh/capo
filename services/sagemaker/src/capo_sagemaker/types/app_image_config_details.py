@@ -41,51 +41,6 @@ class AppImageConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppImageConfigDetails) -> dict:
-    out: dict = {}
-    if "app_image_config_arn" in value:
-        out["AppImageConfigArn"] = value["app_image_config_arn"]
-    if "app_image_config_name" in value:
-        out["AppImageConfigName"] = value["app_image_config_name"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "kernel_gateway_image_config" in value:
-        import capo_sagemaker.types.kernel_gateway_image_config
-
-        out["KernelGatewayImageConfig"] = (
-            capo_sagemaker.types.kernel_gateway_image_config.serialize_aws_json_1_1(
-                value["kernel_gateway_image_config"]
-            )
-        )
-    if "jupyter_lab_app_image_config" in value:
-        import capo_sagemaker.types.jupyter_lab_app_image_config
-
-        out["JupyterLabAppImageConfig"] = (
-            capo_sagemaker.types.jupyter_lab_app_image_config.serialize_aws_json_1_1(
-                value["jupyter_lab_app_image_config"]
-            )
-        )
-    if "code_editor_app_image_config" in value:
-        import capo_sagemaker.types.code_editor_app_image_config
-
-        out["CodeEditorAppImageConfig"] = (
-            capo_sagemaker.types.code_editor_app_image_config.serialize_aws_json_1_1(
-                value["code_editor_app_image_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AppImageConfigDetails:
     out: AppImageConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("AppImageConfigArn") is not None:

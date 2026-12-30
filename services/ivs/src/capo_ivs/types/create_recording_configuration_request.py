@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ivs.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ivs.types.destination_configuration
     import capo_ivs.types.recording_configuration_name
@@ -71,51 +69,6 @@ def serialize_json(value: CreateRecordingConfigurationRequest) -> dict:
         out["renditionConfiguration"] = (
             capo_ivs.types.rendition_configuration.serialize_json(
                 value["rendition_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateRecordingConfigurationRequest:
-    out: CreateRecordingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("destinationConfiguration") is not None:
-        import capo_ivs.types.destination_configuration
-
-        out["destination_configuration"] = (
-            capo_ivs.types.destination_configuration.deserialize_json(
-                data["destinationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateRecordingConfigurationRequest.destination_configuration required"
-        )
-    if data.get("tags") is not None:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
-    if data.get("thumbnailConfiguration") is not None:
-        import capo_ivs.types.thumbnail_configuration
-
-        out["thumbnail_configuration"] = (
-            capo_ivs.types.thumbnail_configuration.deserialize_json(
-                data["thumbnailConfiguration"]
-            )
-        )
-    if data.get("recordingReconnectWindowSeconds") is not None:
-        out["recording_reconnect_window_seconds"] = data[
-            "recordingReconnectWindowSeconds"
-        ]
-    else:
-        out["recording_reconnect_window_seconds"] = 0
-    if data.get("renditionConfiguration") is not None:
-        import capo_ivs.types.rendition_configuration
-
-        out["rendition_configuration"] = (
-            capo_ivs.types.rendition_configuration.deserialize_json(
-                data["renditionConfiguration"]
             )
         )
     return out

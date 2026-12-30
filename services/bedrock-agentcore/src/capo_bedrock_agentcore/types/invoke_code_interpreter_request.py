@@ -42,31 +42,6 @@ def serialize_json(value: InvokeCodeInterpreterRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InvokeCodeInterpreterRequest:
-    out: InvokeCodeInterpreterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("codeInterpreterIdentifier") is not None:
-        out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
-    else:
-        out["code_interpreter_identifier"] = ""
-    if data.get("name") is not None:
-        import capo_bedrock_agentcore.types.tool_name
-
-        out["name"] = capo_bedrock_agentcore.types.tool_name.deserialize_json(
-            data["name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast("capo_bedrock_agentcore.types.tool_name.ToolName", "")
-    if data.get("arguments") is not None:
-        import capo_bedrock_agentcore.types.tool_arguments
-
-        out["arguments"] = capo_bedrock_agentcore.types.tool_arguments.deserialize_json(
-            data["arguments"]
-        )
-    return out
-
-
 def redact_sensitive(value: InvokeCodeInterpreterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "arguments" in value:

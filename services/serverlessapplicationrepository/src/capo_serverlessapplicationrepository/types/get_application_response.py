@@ -61,49 +61,6 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "author" in value:
-        out["author"] = value["author"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "home_page_url" in value:
-        out["homePageUrl"] = value["home_page_url"]
-    if "is_verified_author" in value:
-        out["isVerifiedAuthor"] = value["is_verified_author"]
-    if "labels" in value:
-        import capo_serverlessapplicationrepository.types.__list_of__string
-
-        out["labels"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
-                value["labels"]
-            )
-        )
-    if "license_url" in value:
-        out["licenseUrl"] = value["license_url"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "readme_url" in value:
-        out["readmeUrl"] = value["readme_url"]
-    if "spdx_license_id" in value:
-        out["spdxLicenseId"] = value["spdx_license_id"]
-    if "verified_author_url" in value:
-        out["verifiedAuthorUrl"] = value["verified_author_url"]
-    if "version" in value:
-        import capo_serverlessapplicationrepository.types.version
-
-        out["version"] = (
-            capo_serverlessapplicationrepository.types.version.serialize_json(
-                value["version"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

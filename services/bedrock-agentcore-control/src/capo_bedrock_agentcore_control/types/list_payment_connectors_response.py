@@ -17,20 +17,6 @@ class ListPaymentConnectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPaymentConnectorsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.payment_connector_summaries
-
-    out["paymentConnectors"] = (
-        capo_bedrock_agentcore_control.types.payment_connector_summaries.serialize_json(
-            value["payment_connectors"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPaymentConnectorsResponse:
     out: ListPaymentConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentConnectors") is not None:

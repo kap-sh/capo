@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_observabilityadmin.errors import DeserializationError, SerializationError
+from capo_observabilityadmin.errors import DeserializationError
 from capo_observabilityadmin.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -56,63 +56,6 @@ AzureConnectorQueryResults: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureConnectorQueryResults) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AzureConnectorQueryResults: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ManagementGroups" in value:
-        import capo_observabilityadmin.types.azure_management_group_summaries
-
-        return {
-            "ManagementGroups": capo_observabilityadmin.types.azure_management_group_summaries.serialize_json(
-                value["ManagementGroups"]
-            )
-        }
-    elif "Subscriptions" in value:
-        import capo_observabilityadmin.types.azure_subscription_summaries
-
-        return {
-            "Subscriptions": capo_observabilityadmin.types.azure_subscription_summaries.serialize_json(
-                value["Subscriptions"]
-            )
-        }
-    elif "ResourceTypes" in value:
-        import capo_observabilityadmin.types.azure_resource_type_list
-
-        return {
-            "ResourceTypes": capo_observabilityadmin.types.azure_resource_type_list.serialize_json(
-                value["ResourceTypes"]
-            )
-        }
-    elif "Regions" in value:
-        import capo_observabilityadmin.types.azure_region_list
-
-        return {
-            "Regions": capo_observabilityadmin.types.azure_region_list.serialize_json(
-                value["Regions"]
-            )
-        }
-    elif "ResourceIds" in value:
-        import capo_observabilityadmin.types.azure_resource_identifier_summaries
-
-        return {
-            "ResourceIds": capo_observabilityadmin.types.azure_resource_identifier_summaries.serialize_json(
-                value["ResourceIds"]
-            )
-        }
-    elif "EventHubs" in value:
-        import capo_observabilityadmin.types.azure_event_hub_summaries
-
-        return {
-            "EventHubs": capo_observabilityadmin.types.azure_event_hub_summaries.serialize_json(
-                value["EventHubs"]
-            )
-        }
-    else:
-        raise SerializationError("AzureConnectorQueryResults: no variant present")
-
-
 def deserialize_json(data: dict) -> AzureConnectorQueryResults:
     if data.get("ManagementGroups") is not None:
         import capo_observabilityadmin.types.azure_management_group_summaries

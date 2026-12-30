@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: ActionTypeList) -> list:
             capo_cost_optimization_hub.types.action_type.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ActionTypeList:
-    import capo_cost_optimization_hub.types.action_type
-
-    out: ActionTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cost_optimization_hub.types.action_type.deserialize_aws_json_1_0(item)
-        )
-    return out

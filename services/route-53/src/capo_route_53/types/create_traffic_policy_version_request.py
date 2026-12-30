@@ -31,21 +31,3 @@ def serialize_xml(
     SubElement(el, "Document").text = str(value["document"])
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])
-
-
-def deserialize_xml(el: Element) -> CreateTrafficPolicyVersionRequest:
-    out: CreateTrafficPolicyVersionRequest = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    child_document = el.find("Document")
-    if child_document is not None:
-        out["document"] = str(child_document.text or "")
-    else:
-        out["document"] = ""
-    child_comment = el.find("Comment")
-    if child_comment is not None:
-        out["comment"] = str(child_comment.text or "")
-    return out

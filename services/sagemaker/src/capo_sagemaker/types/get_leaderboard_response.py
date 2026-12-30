@@ -36,43 +36,6 @@ class GetLeaderboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLeaderboardResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_sagemaker.types.leaderboard_type
-
-        out["Type"] = capo_sagemaker.types.leaderboard_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "required_metrics" in value:
-        import capo_sagemaker.types.leaderboard_required_metric_list
-
-        out["RequiredMetrics"] = (
-            capo_sagemaker.types.leaderboard_required_metric_list.serialize_aws_json_1_1(
-                value["required_metrics"]
-            )
-        )
-    if "tags" in value:
-        import capo_sagemaker.types.tag_list
-
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLeaderboardResponse:
     out: GetLeaderboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

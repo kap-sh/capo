@@ -43,26 +43,3 @@ def serialize_aws_json_1_0(value: ImportDatasetRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ImportDatasetRequest:
-    out: ImportDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceDatasetArn") is not None:
-        out["source_dataset_arn"] = data["SourceDatasetArn"]
-    else:
-        out["source_dataset_arn"] = ""
-    if data.get("DatasetName") is not None:
-        out["dataset_name"] = data["DatasetName"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("ServerSideKmsKeyId") is not None:
-        out["server_side_kms_key_id"] = data["ServerSideKmsKeyId"]
-    if data.get("Tags") is not None:
-        import capo_lookoutequipment.types.tag_list
-
-        out["tags"] = capo_lookoutequipment.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out

@@ -18,14 +18,6 @@ class RecordsIngested(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RecordsIngested) -> dict:
-    out: dict = {}
-    out["Total"] = value.get("total", 0)
-    out["MemoryStore"] = value.get("memory_store", 0)
-    out["MagneticStore"] = value.get("magnetic_store", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RecordsIngested:
     out: RecordsIngested = {}  # type: ignore[typeddict-item]
     if data.get("Total") is not None:

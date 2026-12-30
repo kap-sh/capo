@@ -52,28 +52,3 @@ def serialize_aws_json_1_1(value: DescribeInstanceInformationRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceInformationRequest:
-    out: DescribeInstanceInformationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceInformationFilterList") is not None:
-        import capo_ssm.types.instance_information_filter_list
-
-        out["instance_information_filter_list"] = (
-            capo_ssm.types.instance_information_filter_list.deserialize_aws_json_1_1(
-                data["InstanceInformationFilterList"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_ssm.types.instance_information_string_filter_list
-
-        out["filters"] = (
-            capo_ssm.types.instance_information_string_filter_list.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

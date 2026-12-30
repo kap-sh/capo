@@ -23,27 +23,6 @@ class ExecutionAttempt(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionAttempt) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_glue.types.execution_status
-
-        out["Status"] = capo_glue.types.execution_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "column_statistics_task_run_id" in value:
-        out["ColumnStatisticsTaskRunId"] = value["column_statistics_task_run_id"]
-    if "execution_timestamp" in value:
-        import capo_glue.types.timestamp
-
-        out["ExecutionTimestamp"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["execution_timestamp"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecutionAttempt:
     out: ExecutionAttempt = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

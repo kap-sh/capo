@@ -40,51 +40,6 @@ class GatewayDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GatewayDetails) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayArn"] = value["gateway_arn"]
-    if "gateway_display_name" in value:
-        out["GatewayDisplayName"] = value["gateway_display_name"]
-    if "gateway_type" in value:
-        out["GatewayType"] = value["gateway_type"]
-    if "hypervisor_id" in value:
-        out["HypervisorId"] = value["hypervisor_id"]
-    if "last_seen_time" in value:
-        import capo_backup_gateway.types.time
-
-        out["LastSeenTime"] = capo_backup_gateway.types.time.serialize_aws_json_1_0(
-            value["last_seen_time"]
-        )
-    if "maintenance_start_time" in value:
-        import capo_backup_gateway.types.maintenance_start_time
-
-        out["MaintenanceStartTime"] = (
-            capo_backup_gateway.types.maintenance_start_time.serialize_aws_json_1_0(
-                value["maintenance_start_time"]
-            )
-        )
-    if "next_update_availability_time" in value:
-        import capo_backup_gateway.types.time
-
-        out["NextUpdateAvailabilityTime"] = (
-            capo_backup_gateway.types.time.serialize_aws_json_1_0(
-                value["next_update_availability_time"]
-            )
-        )
-    if "vpc_endpoint" in value:
-        out["VpcEndpoint"] = value["vpc_endpoint"]
-    if "deprecation_date" in value:
-        import capo_backup_gateway.types.time
-
-        out["DeprecationDate"] = capo_backup_gateway.types.time.serialize_aws_json_1_0(
-            value["deprecation_date"]
-        )
-    if "software_version" in value:
-        out["SoftwareVersion"] = value["software_version"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GatewayDetails:
     out: GatewayDetails = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
@@ -133,51 +88,6 @@ def deserialize_aws_json_1_0(data: dict) -> GatewayDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GatewayDetails) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayArn"] = value["gateway_arn"]
-    if "gateway_display_name" in value:
-        out["GatewayDisplayName"] = value["gateway_display_name"]
-    if "gateway_type" in value:
-        out["GatewayType"] = value["gateway_type"]
-    if "hypervisor_id" in value:
-        out["HypervisorId"] = value["hypervisor_id"]
-    if "last_seen_time" in value:
-        import capo_backup_gateway.types.time
-
-        out["LastSeenTime"] = capo_backup_gateway.types.time.serialize_cbor(
-            value["last_seen_time"]
-        )
-    if "maintenance_start_time" in value:
-        import capo_backup_gateway.types.maintenance_start_time
-
-        out["MaintenanceStartTime"] = (
-            capo_backup_gateway.types.maintenance_start_time.serialize_cbor(
-                value["maintenance_start_time"]
-            )
-        )
-    if "next_update_availability_time" in value:
-        import capo_backup_gateway.types.time
-
-        out["NextUpdateAvailabilityTime"] = (
-            capo_backup_gateway.types.time.serialize_cbor(
-                value["next_update_availability_time"]
-            )
-        )
-    if "vpc_endpoint" in value:
-        out["VpcEndpoint"] = value["vpc_endpoint"]
-    if "deprecation_date" in value:
-        import capo_backup_gateway.types.time
-
-        out["DeprecationDate"] = capo_backup_gateway.types.time.serialize_cbor(
-            value["deprecation_date"]
-        )
-    if "software_version" in value:
-        out["SoftwareVersion"] = value["software_version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GatewayDetails:
     out: GatewayDetails = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:

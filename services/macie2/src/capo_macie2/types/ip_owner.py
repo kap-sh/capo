@@ -20,19 +20,6 @@ class IpOwner(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpOwner) -> dict:
-    out: dict = {}
-    if "asn" in value:
-        out["asn"] = value["asn"]
-    if "asn_org" in value:
-        out["asnOrg"] = value["asn_org"]
-    if "isp" in value:
-        out["isp"] = value["isp"]
-    if "org" in value:
-        out["org"] = value["org"]
-    return out
-
-
 def deserialize_json(data: dict) -> IpOwner:
     out: IpOwner = {}  # type: ignore[typeddict-item]
     if data.get("asn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_wafv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wafv2.types.capacity_unit
     import capo_wafv2.types.custom_response_bodies
@@ -80,63 +78,6 @@ def serialize_aws_json_1_1(value: CreateRuleGroupRequest) -> dict:
         out["MonetizationConfig"] = (
             capo_wafv2.types.monetization_config.serialize_aws_json_1_1(
                 value["monetization_config"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRuleGroupRequest:
-    out: CreateRuleGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("Capacity") is not None:
-        out["capacity"] = data["Capacity"]
-    else:
-        out["capacity"] = 0
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Rules") is not None:
-        import capo_wafv2.types.rules
-
-        out["rules"] = capo_wafv2.types.rules.deserialize_aws_json_1_1(data["Rules"])
-    if data.get("VisibilityConfig") is not None:
-        import capo_wafv2.types.visibility_config
-
-        out["visibility_config"] = (
-            capo_wafv2.types.visibility_config.deserialize_aws_json_1_1(
-                data["VisibilityConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateRuleGroupRequest.visibility_config required")
-    if data.get("Tags") is not None:
-        import capo_wafv2.types.tag_list
-
-        out["tags"] = capo_wafv2.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("CustomResponseBodies") is not None:
-        import capo_wafv2.types.custom_response_bodies
-
-        out["custom_response_bodies"] = (
-            capo_wafv2.types.custom_response_bodies.deserialize_aws_json_1_1(
-                data["CustomResponseBodies"]
-            )
-        )
-    if data.get("MonetizationConfig") is not None:
-        import capo_wafv2.types.monetization_config
-
-        out["monetization_config"] = (
-            capo_wafv2.types.monetization_config.deserialize_aws_json_1_1(
-                data["MonetizationConfig"]
             )
         )
     return out

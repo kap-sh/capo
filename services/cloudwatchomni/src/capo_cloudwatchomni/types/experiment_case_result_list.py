@@ -22,19 +22,6 @@ def serialize_cbor(value: ExperimentCaseResultList) -> list:
     return out
 
 
-def deserialize_cbor(data: list) -> ExperimentCaseResultList:
-    import capo_cloudwatchomni.types.experiment_case_result
-
-    out: ExperimentCaseResultList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_cloudwatchomni.types.experiment_case_result.deserialize_cbor(item)
-        )
-    return out
-
-
 def redact_sensitive(value: ExperimentCaseResultList) -> list[Any]:
     import capo_cloudwatchomni.types.experiment_case_result
 

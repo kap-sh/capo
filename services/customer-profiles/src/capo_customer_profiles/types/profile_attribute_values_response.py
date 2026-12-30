@@ -27,23 +27,6 @@ class ProfileAttributeValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileAttributeValuesResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "attribute_name" in value:
-        out["AttributeName"] = value["attribute_name"]
-    if "items" in value:
-        import capo_customer_profiles.types.attribute_value_item_list
-
-        out["Items"] = (
-            capo_customer_profiles.types.attribute_value_item_list.serialize_json(
-                value["items"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileAttributeValuesResponse:
     out: ProfileAttributeValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

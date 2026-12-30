@@ -24,18 +24,3 @@ def serialize_json(value: AuthChallengeResponse) -> dict:
         value["response_map"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AuthChallengeResponse:
-    out: AuthChallengeResponse = {}  # type: ignore[typeddict-item]
-    if data.get("responseMap") is not None:
-        import capo_qbusiness.types.authorization_response_map
-
-        out["response_map"] = (
-            capo_qbusiness.types.authorization_response_map.deserialize_json(
-                data["responseMap"]
-            )
-        )
-    else:
-        out["response_map"] = {}
-    return out

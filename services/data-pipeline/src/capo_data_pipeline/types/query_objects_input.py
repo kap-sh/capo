@@ -40,26 +40,3 @@ def serialize_aws_json_1_1(value: QueryObjectsInput) -> dict:
     if "limit" in value:
         out["limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> QueryObjectsInput:
-    out: QueryObjectsInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("query") is not None:
-        import capo_data_pipeline.types.query
-
-        out["query"] = capo_data_pipeline.types.query.deserialize_aws_json_1_1(
-            data["query"]
-        )
-    if data.get("sphere") is not None:
-        out["sphere"] = data["sphere"]
-    else:
-        out["sphere"] = ""
-    if data.get("marker") is not None:
-        out["marker"] = data["marker"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

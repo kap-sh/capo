@@ -21,17 +21,6 @@ class GetAutoMergingPreviewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAutoMergingPreviewResponse) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    out["NumberOfMatchesInSample"] = value.get("number_of_matches_in_sample", 0)
-    out["NumberOfProfilesInSample"] = value.get("number_of_profiles_in_sample", 0)
-    out["NumberOfProfilesWillBeMerged"] = value.get(
-        "number_of_profiles_will_be_merged", 0
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAutoMergingPreviewResponse:
     out: GetAutoMergingPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

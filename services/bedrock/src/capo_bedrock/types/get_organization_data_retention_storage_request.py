@@ -17,23 +17,3 @@ class GetOrganizationDataRetentionStorageRequest(TypedDict, closed=True):
 def serialize_json(value: GetOrganizationDataRetentionStorageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetOrganizationDataRetentionStorageRequest:
-    out: GetOrganizationDataRetentionStorageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelProvider") is not None:
-        import capo_bedrock.types.data_retention_storage_model_provider
-
-        out["model_provider"] = (
-            capo_bedrock.types.data_retention_storage_model_provider.deserialize_json(
-                data["modelProvider"]
-            )
-        )
-    else:
-        import typing
-
-        out["model_provider"] = typing.cast(
-            "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
-            "",
-        )
-    return out

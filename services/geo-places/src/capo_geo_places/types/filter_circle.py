@@ -24,18 +24,3 @@ def serialize_json(value: FilterCircle) -> dict:
     out["Center"] = capo_geo_places.types.position.serialize_json(value["center"])
     out["Radius"] = value["radius"]
     return out
-
-
-def deserialize_json(data: dict) -> FilterCircle:
-    out: FilterCircle = {}  # type: ignore[typeddict-item]
-    if data.get("Center") is not None:
-        import capo_geo_places.types.position
-
-        out["center"] = capo_geo_places.types.position.deserialize_json(data["Center"])
-    else:
-        out["center"] = []
-    if data.get("Radius") is not None:
-        out["radius"] = data["Radius"]
-    else:
-        out["radius"] = 0
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.boxed_integer
@@ -52,32 +50,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}MaxRules", str(value["max_rules"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateSecurityGroupRequest:
-    out: CreateSecurityGroupRequest = {}  # type: ignore[typeddict-item]
-    child_description = el.find("GroupDescription")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_group_name = el.find("GroupName")
-    if child_group_name is not None:
-        out["group_name"] = str(child_group_name.text or "")
-    child_vpc_id = el.find("VpcId")
-    if child_vpc_id is not None:
-        out["vpc_id"] = str(child_vpc_id.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_max_rules = el.find("MaxRules")
-    if child_max_rules is not None:
-        out["max_rules"] = int(child_max_rules.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

@@ -21,12 +21,3 @@ def serialize_json(value: RulesConfiguration) -> dict:
 
         out["Behavior"] = capo_connect.types.behavior.serialize_json(value["behavior"])
     return out
-
-
-def deserialize_json(data: dict) -> RulesConfiguration:
-    out: RulesConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Behavior") is not None:
-        import capo_connect.types.behavior
-
-        out["behavior"] = capo_connect.types.behavior.deserialize_json(data["Behavior"])
-    return out

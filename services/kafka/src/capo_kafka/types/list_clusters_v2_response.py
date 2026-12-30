@@ -17,19 +17,6 @@ class ListClustersV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClustersV2Response) -> dict:
-    out: dict = {}
-    if "cluster_info_list" in value:
-        import capo_kafka.types.__list_of_cluster
-
-        out["clusterInfoList"] = capo_kafka.types.__list_of_cluster.serialize_json(
-            value["cluster_info_list"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListClustersV2Response:
     out: ListClustersV2Response = {}  # type: ignore[typeddict-item]
     if data.get("clusterInfoList") is not None:

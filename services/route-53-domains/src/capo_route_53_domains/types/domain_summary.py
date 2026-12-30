@@ -22,23 +22,6 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainSummary) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "auto_renew" in value:
-        out["AutoRenew"] = value["auto_renew"]
-    if "transfer_lock" in value:
-        out["TransferLock"] = value["transfer_lock"]
-    if "expiry" in value:
-        import capo_route_53_domains.types.timestamp
-
-        out["Expiry"] = capo_route_53_domains.types.timestamp.serialize_aws_json_1_1(
-            value["expiry"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainSummary) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "auto_renew" in value:
-        out["AutoRenew"] = value["auto_renew"]
-    if "transfer_lock" in value:
-        out["TransferLock"] = value["transfer_lock"]
-    if "expiry" in value:
-        import capo_route_53_domains.types.timestamp
-
-        out["Expiry"] = capo_route_53_domains.types.timestamp.serialize_cbor(
-            value["expiry"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

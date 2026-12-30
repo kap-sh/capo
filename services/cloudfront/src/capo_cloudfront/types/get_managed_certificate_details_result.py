@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.managed_certificate_details
@@ -18,18 +18,6 @@ class GetManagedCertificateDetailsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetManagedCertificateDetailsResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "managed_certificate_details" in value:
-        import capo_cloudfront.types.managed_certificate_details
-
-        capo_cloudfront.types.managed_certificate_details.serialize_xml(
-            value["managed_certificate_details"], el, "ManagedCertificateDetails"
-        )
-
-
 def deserialize_xml(el: Element) -> GetManagedCertificateDetailsResult:
     out: GetManagedCertificateDetailsResult = {}  # type: ignore[typeddict-item]
     child_managed_certificate_details = el.find("ManagedCertificateDetails")

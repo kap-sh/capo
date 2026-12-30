@@ -32,42 +32,6 @@ class WorkflowExecutionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionDetail) -> dict:
-    out: dict = {}
-    import capo_swf.types.workflow_execution_info
-
-    out["executionInfo"] = (
-        capo_swf.types.workflow_execution_info.serialize_aws_json_1_0(
-            value["execution_info"]
-        )
-    )
-    import capo_swf.types.workflow_execution_configuration
-
-    out["executionConfiguration"] = (
-        capo_swf.types.workflow_execution_configuration.serialize_aws_json_1_0(
-            value["execution_configuration"]
-        )
-    )
-    import capo_swf.types.workflow_execution_open_counts
-
-    out["openCounts"] = (
-        capo_swf.types.workflow_execution_open_counts.serialize_aws_json_1_0(
-            value["open_counts"]
-        )
-    )
-    if "latest_activity_task_timestamp" in value:
-        import capo_swf.types.timestamp
-
-        out["latestActivityTaskTimestamp"] = (
-            capo_swf.types.timestamp.serialize_aws_json_1_0(
-                value["latest_activity_task_timestamp"]
-            )
-        )
-    if "latest_execution_context" in value:
-        out["latestExecutionContext"] = value["latest_execution_context"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionDetail:
     out: WorkflowExecutionDetail = {}  # type: ignore[typeddict-item]
     if data.get("executionInfo") is not None:

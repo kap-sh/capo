@@ -26,23 +26,6 @@ class ClusterInstanceTypeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterInstanceTypeDetail) -> dict:
-    out: dict = {}
-    if "instance_type" in value:
-        import capo_sagemaker.types.cluster_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.cluster_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "current_count" in value:
-        out["CurrentCount"] = value["current_count"]
-    if "threads_per_core" in value:
-        out["ThreadsPerCore"] = value["threads_per_core"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterInstanceTypeDetail:
     out: ClusterInstanceTypeDetail = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:

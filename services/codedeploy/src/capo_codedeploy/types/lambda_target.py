@@ -36,45 +36,6 @@ class LambdaTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LambdaTarget) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "target_id" in value:
-        out["targetId"] = value["target_id"]
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "status" in value:
-        import capo_codedeploy.types.target_status
-
-        out["status"] = capo_codedeploy.types.target_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "last_updated_at" in value:
-        import capo_codedeploy.types.time
-
-        out["lastUpdatedAt"] = capo_codedeploy.types.time.serialize_aws_json_1_1(
-            value["last_updated_at"]
-        )
-    if "lifecycle_events" in value:
-        import capo_codedeploy.types.lifecycle_event_list
-
-        out["lifecycleEvents"] = (
-            capo_codedeploy.types.lifecycle_event_list.serialize_aws_json_1_1(
-                value["lifecycle_events"]
-            )
-        )
-    if "lambda_function_info" in value:
-        import capo_codedeploy.types.lambda_function_info
-
-        out["lambdaFunctionInfo"] = (
-            capo_codedeploy.types.lambda_function_info.serialize_aws_json_1_1(
-                value["lambda_function_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LambdaTarget:
     out: LambdaTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
@@ -115,45 +76,6 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaTarget) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["deploymentId"] = value["deployment_id"]
-    if "target_id" in value:
-        out["targetId"] = value["target_id"]
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "status" in value:
-        import capo_codedeploy.types.target_status
-
-        out["status"] = capo_codedeploy.types.target_status.serialize_cbor(
-            value["status"]
-        )
-    if "last_updated_at" in value:
-        import capo_codedeploy.types.time
-
-        out["lastUpdatedAt"] = capo_codedeploy.types.time.serialize_cbor(
-            value["last_updated_at"]
-        )
-    if "lifecycle_events" in value:
-        import capo_codedeploy.types.lifecycle_event_list
-
-        out["lifecycleEvents"] = (
-            capo_codedeploy.types.lifecycle_event_list.serialize_cbor(
-                value["lifecycle_events"]
-            )
-        )
-    if "lambda_function_info" in value:
-        import capo_codedeploy.types.lambda_function_info
-
-        out["lambdaFunctionInfo"] = (
-            capo_codedeploy.types.lambda_function_info.serialize_cbor(
-                value["lambda_function_info"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LambdaTarget:
     out: LambdaTarget = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

@@ -16,15 +16,6 @@ class Resolution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Resolution) -> dict:
-    out: dict = {}
-    if "width" in value:
-        out["width"] = value["width"]
-    if "height" in value:
-        out["height"] = value["height"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Resolution:
     out: Resolution = {}  # type: ignore[typeddict-item]
     if data.get("width") is not None:

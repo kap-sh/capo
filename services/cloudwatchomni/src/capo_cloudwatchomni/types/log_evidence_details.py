@@ -11,15 +11,6 @@ class LogEvidenceDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogEvidenceDetails) -> dict:
-    out: dict = {}
-    if "status_class" in value:
-        out["statusClass"] = value["status_class"]
-    if "status_code_field" in value:
-        out["statusCodeField"] = value["status_code_field"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> LogEvidenceDetails:
     out: LogEvidenceDetails = {}  # type: ignore[typeddict-item]
     if data.get("statusClass") is not None:

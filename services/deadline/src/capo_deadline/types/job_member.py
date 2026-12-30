@@ -34,26 +34,6 @@ class JobMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobMember) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["queueId"] = value["queue_id"]
-    out["jobId"] = value["job_id"]
-    out["principalId"] = value["principal_id"]
-    import capo_deadline.types.deadline_principal_type
-
-    out["principalType"] = capo_deadline.types.deadline_principal_type.serialize_json(
-        value["principal_type"]
-    )
-    out["identityStoreId"] = value["identity_store_id"]
-    import capo_deadline.types.membership_level
-
-    out["membershipLevel"] = capo_deadline.types.membership_level.serialize_json(
-        value["membership_level"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> JobMember:
     out: JobMember = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

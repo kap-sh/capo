@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_invoicing.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_invoicing.types.account_id_string
     import capo_invoicing.types.basic_string_without_space
@@ -63,39 +61,4 @@ def serialize_aws_json_1_0(value: CreateInvoiceUnitRequest) -> dict:
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateInvoiceUnitRequest:
-    out: CreateInvoiceUnitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("InvoiceReceiver") is not None:
-        out["invoice_receiver"] = data["InvoiceReceiver"]
-    else:
-        out["invoice_receiver"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("TaxInheritanceDisabled") is not None:
-        out["tax_inheritance_disabled"] = data["TaxInheritanceDisabled"]
-    if data.get("Rule") is not None:
-        import capo_invoicing.types.invoice_unit_rule
-
-        out["rule"] = capo_invoicing.types.invoice_unit_rule.deserialize_aws_json_1_0(
-            data["Rule"]
-        )
-    else:
-        raise DeserializationError("CreateInvoiceUnitRequest.rule required")
-    if data.get("ResourceTags") is not None:
-        import capo_invoicing.types.resource_tag_list
-
-        out["resource_tags"] = (
-            capo_invoicing.types.resource_tag_list.deserialize_aws_json_1_0(
-                data["ResourceTags"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

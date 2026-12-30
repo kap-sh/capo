@@ -34,18 +34,3 @@ def serialize_json(value: CreateLensVersionInput) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateLensVersionInput:
-    out: CreateLensVersionInput = {}  # type: ignore[typeddict-item]
-    if data.get("LensAlias") is not None:
-        out["lens_alias"] = data["LensAlias"]
-    else:
-        out["lens_alias"] = ""
-    if data.get("LensVersion") is not None:
-        out["lens_version"] = data["LensVersion"]
-    if data.get("IsMajorVersion") is not None:
-        out["is_major_version"] = data["IsMajorVersion"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

@@ -18,16 +18,3 @@ def serialize_json(value: SpaceResourceOperations) -> list:
     for item in value:
         out.append(capo_quicksight.types.space_resource_operation.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SpaceResourceOperations:
-    import capo_quicksight.types.space_resource_operation
-
-    out: SpaceResourceOperations = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_quicksight.types.space_resource_operation.deserialize_json(item)
-        )
-    return out

@@ -20,15 +20,6 @@ class InvoicingEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvoicingEntity) -> dict:
-    out: dict = {}
-    if "legal_name" in value:
-        out["legalName"] = value["legal_name"]
-    if "branch_name" in value:
-        out["branchName"] = value["branch_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InvoicingEntity:
     out: InvoicingEntity = {}  # type: ignore[typeddict-item]
     if data.get("legalName") is not None:
@@ -39,15 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> InvoicingEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvoicingEntity) -> dict:
-    out: dict = {}
-    if "legal_name" in value:
-        out["legalName"] = value["legal_name"]
-    if "branch_name" in value:
-        out["branchName"] = value["branch_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvoicingEntity:
     out: InvoicingEntity = {}  # type: ignore[typeddict-item]
     if data.get("legalName") is not None:

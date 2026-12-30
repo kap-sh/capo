@@ -29,18 +29,3 @@ def serialize_json(value: ListWorkflowDefinitionsRequest) -> dict:
             value["sort_order"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListWorkflowDefinitionsRequest:
-    out: ListWorkflowDefinitionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sortOrder") is not None:
-        import capo_nova_act.types.sort_order
-
-        out["sort_order"] = capo_nova_act.types.sort_order.deserialize_json(
-            data["sortOrder"]
-        )
-    return out

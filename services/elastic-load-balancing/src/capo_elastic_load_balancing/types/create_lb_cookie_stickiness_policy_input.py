@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_load_balancing._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_load_balancing.types.access_point_name
     import capo_elastic_load_balancing.types.cookie_expiration_period
@@ -41,21 +39,3 @@ def serialize_query(
                 str(value["cookie_expiration_period"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> CreateLBCookieStickinessPolicyInput:
-    out: CreateLBCookieStickinessPolicyInput = {}  # type: ignore[typeddict-item]
-    child_load_balancer_name = el.find("LoadBalancerName")
-    if child_load_balancer_name is not None:
-        out["load_balancer_name"] = str(child_load_balancer_name.text or "")
-    else:
-        out["load_balancer_name"] = ""
-    child_policy_name = el.find("PolicyName")
-    if child_policy_name is not None:
-        out["policy_name"] = str(child_policy_name.text or "")
-    else:
-        out["policy_name"] = ""
-    child_cookie_expiration_period = el.find("CookieExpirationPeriod")
-    if child_cookie_expiration_period is not None:
-        out["cookie_expiration_period"] = int(child_cookie_expiration_period.text or "")
-    return out

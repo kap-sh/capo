@@ -37,20 +37,3 @@ def serialize_json(value: UpdateImageGenerationConfigurationInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateImageGenerationConfigurationInput:
-    out: UpdateImageGenerationConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("ImageGenerationConfiguration") is not None:
-        import capo_kinesis_video.types.image_generation_configuration
-
-        out["image_generation_configuration"] = (
-            capo_kinesis_video.types.image_generation_configuration.deserialize_json(
-                data["ImageGenerationConfiguration"]
-            )
-        )
-    return out

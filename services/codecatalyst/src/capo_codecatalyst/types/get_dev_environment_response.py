@@ -53,47 +53,6 @@ class GetDevEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDevEnvironmentResponse) -> dict:
-    out: dict = {}
-    out["spaceName"] = value["space_name"]
-    out["projectName"] = value["project_name"]
-    out["id"] = value["id"]
-    import capo_codecatalyst._protocol.serialize
-
-    out["lastUpdatedTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-        value["last_updated_time"]
-    )
-    out["creatorId"] = value["creator_id"]
-    out["status"] = value["status"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_codecatalyst.types.dev_environment_repository_summaries
-
-    out["repositories"] = (
-        capo_codecatalyst.types.dev_environment_repository_summaries.serialize_json(
-            value["repositories"]
-        )
-    )
-    if "alias" in value:
-        out["alias"] = value["alias"]
-    if "ides" in value:
-        import capo_codecatalyst.types.ides
-
-        out["ides"] = capo_codecatalyst.types.ides.serialize_json(value["ides"])
-    out["instanceType"] = value["instance_type"]
-    out["inactivityTimeoutMinutes"] = value.get("inactivity_timeout_minutes", 0)
-    import capo_codecatalyst.types.persistent_storage
-
-    out["persistentStorage"] = (
-        capo_codecatalyst.types.persistent_storage.serialize_json(
-            value["persistent_storage"]
-        )
-    )
-    if "vpc_connection_name" in value:
-        out["vpcConnectionName"] = value["vpc_connection_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDevEnvironmentResponse:
     out: GetDevEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceName") is not None:

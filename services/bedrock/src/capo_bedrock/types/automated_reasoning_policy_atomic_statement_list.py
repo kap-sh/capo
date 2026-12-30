@@ -11,19 +11,6 @@ AutomatedReasoningPolicyAtomicStatementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAtomicStatementList) -> list:
-    import capo_bedrock.types.automated_reasoning_policy_atomic_statement
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock.types.automated_reasoning_policy_atomic_statement.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AutomatedReasoningPolicyAtomicStatementList:
     import capo_bedrock.types.automated_reasoning_policy_atomic_statement
 

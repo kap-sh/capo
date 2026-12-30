@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ssm_contacts.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ssm_contacts.types.channel_name
     import capo_ssm_contacts.types.channel_type
@@ -57,45 +55,4 @@ def serialize_aws_json_1_1(value: CreateContactChannelRequest) -> dict:
         out["DeferActivation"] = value["defer_activation"]
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateContactChannelRequest:
-    out: CreateContactChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Type") is not None:
-        import capo_ssm_contacts.types.channel_type
-
-        out["type"] = capo_ssm_contacts.types.channel_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_ssm_contacts.types.channel_type.ChannelType", ""
-        )
-    if data.get("DeliveryAddress") is not None:
-        import capo_ssm_contacts.types.contact_channel_address
-
-        out["delivery_address"] = (
-            capo_ssm_contacts.types.contact_channel_address.deserialize_aws_json_1_1(
-                data["DeliveryAddress"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateContactChannelRequest.delivery_address required"
-        )
-    if data.get("DeferActivation") is not None:
-        out["defer_activation"] = data["DeferActivation"]
-    if data.get("IdempotencyToken") is not None:
-        out["idempotency_token"] = data["IdempotencyToken"]
     return out

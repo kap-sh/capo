@@ -14,17 +14,6 @@ class GetSipRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSipRuleResponse) -> dict:
-    out: dict = {}
-    if "sip_rule" in value:
-        import capo_chime_sdk_voice.types.sip_rule
-
-        out["SipRule"] = capo_chime_sdk_voice.types.sip_rule.serialize_json(
-            value["sip_rule"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSipRuleResponse:
     out: GetSipRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("SipRule") is not None:

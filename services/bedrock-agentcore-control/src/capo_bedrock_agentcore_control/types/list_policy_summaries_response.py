@@ -19,20 +19,6 @@ class ListPolicySummariesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPolicySummariesResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore_control.types.policy_summary_list
-
-    out["policies"] = (
-        capo_bedrock_agentcore_control.types.policy_summary_list.serialize_json(
-            value["policies"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPolicySummariesResponse:
     out: ListPolicySummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:

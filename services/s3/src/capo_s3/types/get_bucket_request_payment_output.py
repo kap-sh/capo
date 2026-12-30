@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.payer
@@ -16,16 +16,6 @@ class GetBucketRequestPaymentOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetBucketRequestPaymentOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "payer" in value:
-        import capo_s3.types.payer
-
-        capo_s3.types.payer.serialize_xml(value["payer"], el, "Payer")
-
-
 def deserialize_xml(el: Element) -> GetBucketRequestPaymentOutput:
     out: GetBucketRequestPaymentOutput = {}  # type: ignore[typeddict-item]
     child_payer = el.find("Payer")

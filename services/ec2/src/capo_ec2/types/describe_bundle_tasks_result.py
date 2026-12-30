@@ -16,18 +16,6 @@ class DescribeBundleTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeBundleTasksResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "bundle_tasks" in value:
-        import capo_ec2.types.bundle_task_list
-
-        capo_ec2.types.bundle_task_list.serialize_ec2_query(
-            value["bundle_tasks"], pairs, f"{key_prefix}BundleInstanceTasksSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeBundleTasksResult:
     out: DescribeBundleTasksResult = {}  # type: ignore[typeddict-item]
     child_bundle_tasks = el.find("bundleInstanceTasksSet")

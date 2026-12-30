@@ -26,16 +26,3 @@ def serialize_cbor(value: GetProxyConfigurationContentsRequest) -> dict:
     if "include_config_archive" in value:
         out["includeConfigArchive"] = value["include_config_archive"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetProxyConfigurationContentsRequest:
-    out: GetProxyConfigurationContentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("proxyIdentifier") is not None:
-        out["proxy_identifier"] = data["proxyIdentifier"]
-    else:
-        out["proxy_identifier"] = ""
-    if data.get("includeConfigFile") is not None:
-        out["include_config_file"] = data["includeConfigFile"]
-    if data.get("includeConfigArchive") is not None:
-        out["include_config_archive"] = data["includeConfigArchive"]
-    return out

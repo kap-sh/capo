@@ -21,20 +21,6 @@ class SubmissionRequirementException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmissionRequirementException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "unmet_requirements" in value:
-        import capo_abuse_signal.types.submission_requirement_list
-
-        out["unmetRequirements"] = (
-            capo_abuse_signal.types.submission_requirement_list.serialize_json(
-                value["unmet_requirements"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubmissionRequirementException_:
     out: SubmissionRequirementException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

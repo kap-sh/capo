@@ -50,50 +50,6 @@ class TemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateSummary) -> dict:
-    out: dict = {}
-    out["templateId"] = value["template_id"]
-    out["templateArn"] = value["template_arn"]
-    out["templateName"] = value["template_name"]
-    if "template_owner" in value:
-        import capo_network_security_manager.types.template_owner
-
-        out["templateOwner"] = (
-            capo_network_security_manager.types.template_owner.serialize_json(
-                value["template_owner"]
-            )
-        )
-    if "status" in value:
-        import capo_network_security_manager.types.entity_status
-
-        out["status"] = (
-            capo_network_security_manager.types.entity_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    if "has_published_version" in value:
-        out["hasPublishedVersion"] = value["has_published_version"]
-    if "firewall_type" in value:
-        import capo_network_security_manager.types.template_firewall_type
-
-        out["firewallType"] = (
-            capo_network_security_manager.types.template_firewall_type.serialize_json(
-                value["firewall_type"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TemplateSummary:
     out: TemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:

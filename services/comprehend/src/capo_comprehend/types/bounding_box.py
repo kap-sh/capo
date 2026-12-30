@@ -20,51 +20,6 @@ class BoundingBox(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BoundingBox) -> dict:
-    out: dict = {}
-    if "height" in value:
-        out["Height"] = (
-            "NaN"
-            if value["height"] != value["height"]
-            else "Infinity"
-            if value["height"] == float("inf")
-            else "-Infinity"
-            if value["height"] == float("-inf")
-            else value["height"]
-        )
-    if "left" in value:
-        out["Left"] = (
-            "NaN"
-            if value["left"] != value["left"]
-            else "Infinity"
-            if value["left"] == float("inf")
-            else "-Infinity"
-            if value["left"] == float("-inf")
-            else value["left"]
-        )
-    if "top" in value:
-        out["Top"] = (
-            "NaN"
-            if value["top"] != value["top"]
-            else "Infinity"
-            if value["top"] == float("inf")
-            else "-Infinity"
-            if value["top"] == float("-inf")
-            else value["top"]
-        )
-    if "width" in value:
-        out["Width"] = (
-            "NaN"
-            if value["width"] != value["width"]
-            else "Infinity"
-            if value["width"] == float("inf")
-            else "-Infinity"
-            if value["width"] == float("-inf")
-            else value["width"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BoundingBox:
     out: BoundingBox = {}  # type: ignore[typeddict-item]
     if data.get("Height") is not None:
@@ -79,19 +34,6 @@ def deserialize_aws_json_1_1(data: dict) -> BoundingBox:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BoundingBox) -> dict:
-    out: dict = {}
-    if "height" in value:
-        out["Height"] = value["height"]
-    if "left" in value:
-        out["Left"] = value["left"]
-    if "top" in value:
-        out["Top"] = value["top"]
-    if "width" in value:
-        out["Width"] = value["width"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BoundingBox:
     out: BoundingBox = {}  # type: ignore[typeddict-item]
     if data.get("Height") is not None:

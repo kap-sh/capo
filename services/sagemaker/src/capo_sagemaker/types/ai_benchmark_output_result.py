@@ -22,29 +22,6 @@ class AIBenchmarkOutputResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIBenchmarkOutputResult) -> dict:
-    out: dict = {}
-    if "s3_output_location" in value:
-        out["S3OutputLocation"] = value["s3_output_location"]
-    if "cloud_watch_logs" in value:
-        import capo_sagemaker.types.ai_cloud_watch_logs_list
-
-        out["CloudWatchLogs"] = (
-            capo_sagemaker.types.ai_cloud_watch_logs_list.serialize_aws_json_1_1(
-                value["cloud_watch_logs"]
-            )
-        )
-    if "mlflow_config" in value:
-        import capo_sagemaker.types.ai_mlflow_config
-
-        out["MlflowConfig"] = (
-            capo_sagemaker.types.ai_mlflow_config.serialize_aws_json_1_1(
-                value["mlflow_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkOutputResult:
     out: AIBenchmarkOutputResult = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputLocation") is not None:

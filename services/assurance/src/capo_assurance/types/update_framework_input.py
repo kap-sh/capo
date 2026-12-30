@@ -38,24 +38,3 @@ def serialize_cbor(value: UpdateFrameworkInput) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateFrameworkInput:
-    out: UpdateFrameworkInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("framework") is not None:
-        out["framework"] = data["framework"]
-    else:
-        out["framework"] = ""
-    if data.get("frameworkVersion") is not None:
-        out["framework_version"] = data["frameworkVersion"]
-    else:
-        out["framework_version"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

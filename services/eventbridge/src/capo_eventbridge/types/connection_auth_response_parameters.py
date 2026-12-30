@@ -36,51 +36,6 @@ class ConnectionAuthResponseParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionAuthResponseParameters) -> dict:
-    out: dict = {}
-    if "basic_auth_parameters" in value:
-        import capo_eventbridge.types.connection_basic_auth_response_parameters
-
-        out["BasicAuthParameters"] = (
-            capo_eventbridge.types.connection_basic_auth_response_parameters.serialize_aws_json_1_1(
-                value["basic_auth_parameters"]
-            )
-        )
-    if "o_auth_parameters" in value:
-        import capo_eventbridge.types.connection_o_auth_response_parameters
-
-        out["OAuthParameters"] = (
-            capo_eventbridge.types.connection_o_auth_response_parameters.serialize_aws_json_1_1(
-                value["o_auth_parameters"]
-            )
-        )
-    if "api_key_auth_parameters" in value:
-        import capo_eventbridge.types.connection_api_key_auth_response_parameters
-
-        out["ApiKeyAuthParameters"] = (
-            capo_eventbridge.types.connection_api_key_auth_response_parameters.serialize_aws_json_1_1(
-                value["api_key_auth_parameters"]
-            )
-        )
-    if "invocation_http_parameters" in value:
-        import capo_eventbridge.types.connection_http_parameters
-
-        out["InvocationHttpParameters"] = (
-            capo_eventbridge.types.connection_http_parameters.serialize_aws_json_1_1(
-                value["invocation_http_parameters"]
-            )
-        )
-    if "connectivity_parameters" in value:
-        import capo_eventbridge.types.describe_connection_connectivity_parameters
-
-        out["ConnectivityParameters"] = (
-            capo_eventbridge.types.describe_connection_connectivity_parameters.serialize_aws_json_1_1(
-                value["connectivity_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConnectionAuthResponseParameters:
     out: ConnectionAuthResponseParameters = {}  # type: ignore[typeddict-item]
     if data.get("BasicAuthParameters") is not None:

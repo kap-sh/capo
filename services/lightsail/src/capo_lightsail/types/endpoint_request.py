@@ -35,24 +35,3 @@ def serialize_aws_json_1_1(value: EndpointRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EndpointRequest:
-    out: EndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("containerName") is not None:
-        out["container_name"] = data["containerName"]
-    else:
-        out["container_name"] = ""
-    if data.get("containerPort") is not None:
-        out["container_port"] = data["containerPort"]
-    else:
-        out["container_port"] = 0
-    if data.get("healthCheck") is not None:
-        import capo_lightsail.types.container_service_health_check_config
-
-        out["health_check"] = (
-            capo_lightsail.types.container_service_health_check_config.deserialize_aws_json_1_1(
-                data["healthCheck"]
-            )
-        )
-    return out

@@ -16,19 +16,6 @@ class GetComplianceSummaryByConfigRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComplianceSummaryByConfigRuleResponse) -> dict:
-    out: dict = {}
-    if "compliance_summary" in value:
-        import capo_config_service.types.compliance_summary
-
-        out["ComplianceSummary"] = (
-            capo_config_service.types.compliance_summary.serialize_aws_json_1_1(
-                value["compliance_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryByConfigRuleResponse:
     out: GetComplianceSummaryByConfigRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceSummary") is not None:

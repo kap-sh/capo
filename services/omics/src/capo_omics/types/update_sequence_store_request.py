@@ -63,34 +63,3 @@ def serialize_json(value: UpdateSequenceStoreRequest) -> dict:
             value["s3_access_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSequenceStoreRequest:
-    out: UpdateSequenceStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("fallbackLocation") is not None:
-        out["fallback_location"] = data["fallbackLocation"]
-    if data.get("propagatedSetLevelTags") is not None:
-        import capo_omics.types.propagated_set_level_tags
-
-        out["propagated_set_level_tags"] = (
-            capo_omics.types.propagated_set_level_tags.deserialize_json(
-                data["propagatedSetLevelTags"]
-            )
-        )
-    if data.get("s3AccessConfig") is not None:
-        import capo_omics.types.s3_access_config
-
-        out["s3_access_config"] = capo_omics.types.s3_access_config.deserialize_json(
-            data["s3AccessConfig"]
-        )
-    return out

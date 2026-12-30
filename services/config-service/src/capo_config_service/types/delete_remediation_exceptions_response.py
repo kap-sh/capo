@@ -16,19 +16,6 @@ class DeleteRemediationExceptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRemediationExceptionsResponse) -> dict:
-    out: dict = {}
-    if "failed_batches" in value:
-        import capo_config_service.types.failed_delete_remediation_exceptions_batches
-
-        out["FailedBatches"] = (
-            capo_config_service.types.failed_delete_remediation_exceptions_batches.serialize_aws_json_1_1(
-                value["failed_batches"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteRemediationExceptionsResponse:
     out: DeleteRemediationExceptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedBatches") is not None:

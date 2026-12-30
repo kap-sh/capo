@@ -44,68 +44,6 @@ class TransitGatewayPeeringAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayPeeringAttachment, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_attachment_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayAttachmentId",
-                str(value["transit_gateway_attachment_id"]),
-            )
-        )
-    if "accepter_transit_gateway_attachment_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AccepterTransitGatewayAttachmentId",
-                str(value["accepter_transit_gateway_attachment_id"]),
-            )
-        )
-    if "requester_tgw_info" in value:
-        import capo_ec2.types.peering_tgw_info
-
-        capo_ec2.types.peering_tgw_info.serialize_ec2_query(
-            value["requester_tgw_info"], pairs, f"{key_prefix}RequesterTgwInfo"
-        )
-    if "accepter_tgw_info" in value:
-        import capo_ec2.types.peering_tgw_info
-
-        capo_ec2.types.peering_tgw_info.serialize_ec2_query(
-            value["accepter_tgw_info"], pairs, f"{key_prefix}AccepterTgwInfo"
-        )
-    if "options" in value:
-        import capo_ec2.types.transit_gateway_peering_attachment_options
-
-        capo_ec2.types.transit_gateway_peering_attachment_options.serialize_ec2_query(
-            value["options"], pairs, f"{key_prefix}Options"
-        )
-    if "status" in value:
-        import capo_ec2.types.peering_attachment_status
-
-        capo_ec2.types.peering_attachment_status.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_attachment_state
-
-        capo_ec2.types.transit_gateway_attachment_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "creation_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["creation_time"], pairs, f"{key_prefix}CreationTime"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachment:
     out: TransitGatewayPeeringAttachment = {}  # type: ignore[typeddict-item]
     child_transit_gateway_attachment_id = el.find("transitGatewayAttachmentId")

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotmanagedintegrations#ConnectorEventOperation``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ConnectorEventOperation: TypeAlias = Literal[
     "DEVICE_COMMAND_RESPONSE",
@@ -13,7 +13,3 @@ ConnectorEventOperation: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ConnectorEventOperation) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ConnectorEventOperation:
-    return cast(ConnectorEventOperation, data)

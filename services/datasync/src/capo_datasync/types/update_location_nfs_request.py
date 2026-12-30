@@ -48,35 +48,6 @@ def serialize_aws_json_1_1(value: UpdateLocationNfsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateLocationNfsRequest:
-    out: UpdateLocationNfsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LocationArn") is not None:
-        out["location_arn"] = data["LocationArn"]
-    else:
-        out["location_arn"] = ""
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
-    if data.get("ServerHostname") is not None:
-        out["server_hostname"] = data["ServerHostname"]
-    if data.get("OnPremConfig") is not None:
-        import capo_datasync.types.on_prem_config
-
-        out["on_prem_config"] = (
-            capo_datasync.types.on_prem_config.deserialize_aws_json_1_1(
-                data["OnPremConfig"]
-            )
-        )
-    if data.get("MountOptions") is not None:
-        import capo_datasync.types.nfs_mount_options
-
-        out["mount_options"] = (
-            capo_datasync.types.nfs_mount_options.deserialize_aws_json_1_1(
-                data["MountOptions"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateLocationNfsRequest) -> dict:
     out: dict = {}
@@ -96,30 +67,5 @@ def serialize_cbor(value: UpdateLocationNfsRequest) -> dict:
 
         out["MountOptions"] = capo_datasync.types.nfs_mount_options.serialize_cbor(
             value["mount_options"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateLocationNfsRequest:
-    out: UpdateLocationNfsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LocationArn") is not None:
-        out["location_arn"] = data["LocationArn"]
-    else:
-        out["location_arn"] = ""
-    if data.get("Subdirectory") is not None:
-        out["subdirectory"] = data["Subdirectory"]
-    if data.get("ServerHostname") is not None:
-        out["server_hostname"] = data["ServerHostname"]
-    if data.get("OnPremConfig") is not None:
-        import capo_datasync.types.on_prem_config
-
-        out["on_prem_config"] = capo_datasync.types.on_prem_config.deserialize_cbor(
-            data["OnPremConfig"]
-        )
-    if data.get("MountOptions") is not None:
-        import capo_datasync.types.nfs_mount_options
-
-        out["mount_options"] = capo_datasync.types.nfs_mount_options.deserialize_cbor(
-            data["MountOptions"]
         )
     return out

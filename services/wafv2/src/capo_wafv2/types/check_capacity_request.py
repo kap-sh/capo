@@ -26,22 +26,3 @@ def serialize_aws_json_1_1(value: CheckCapacityRequest) -> dict:
 
     out["Rules"] = capo_wafv2.types.rules.serialize_aws_json_1_1(value["rules"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CheckCapacityRequest:
-    out: CheckCapacityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("Rules") is not None:
-        import capo_wafv2.types.rules
-
-        out["rules"] = capo_wafv2.types.rules.deserialize_aws_json_1_1(data["Rules"])
-    else:
-        out["rules"] = []
-    return out

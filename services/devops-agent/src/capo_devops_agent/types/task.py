@@ -50,55 +50,6 @@ class Task(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Task) -> dict:
-    out: dict = {}
-    out["agentSpaceId"] = value["agent_space_id"]
-    out["taskId"] = value["task_id"]
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "reference" in value:
-        import capo_devops_agent.types.reference_output
-
-        out["reference"] = capo_devops_agent.types.reference_output.serialize_json(
-            value["reference"]
-        )
-    import capo_devops_agent.types.task_type
-
-    out["taskType"] = capo_devops_agent.types.task_type.serialize_json(
-        value["task_type"]
-    )
-    import capo_devops_agent.types.priority
-
-    out["priority"] = capo_devops_agent.types.priority.serialize_json(value["priority"])
-    import capo_devops_agent.types.task_status
-
-    out["status"] = capo_devops_agent.types.task_status.serialize_json(value["status"])
-    import capo_devops_agent.types.back_log_timestamp
-
-    out["createdAt"] = capo_devops_agent.types.back_log_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_devops_agent.types.back_log_timestamp
-
-    out["updatedAt"] = capo_devops_agent.types.back_log_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    out["version"] = value["version"]
-    if "support_metadata" in value:
-        out["supportMetadata"] = value["support_metadata"]
-    if "metadata" in value:
-        out["metadata"] = value["metadata"]
-    if "primary_task_id" in value:
-        out["primaryTaskId"] = value["primary_task_id"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    out["hasLinkedTasks"] = value.get("has_linked_tasks", False)
-    return out
-
-
 def deserialize_json(data: dict) -> Task:
     out: Task = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:

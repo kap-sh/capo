@@ -41,27 +41,6 @@ def serialize_json(value: ListDevicePositionsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ListDevicePositionsRequest:
-    out: ListDevicePositionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrackerName") is not None:
-        out["tracker_name"] = data["TrackerName"]
-    else:
-        out["tracker_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("FilterGeometry") is not None:
-        import capo_location.types.tracking_filter_geometry
-
-        out["filter_geometry"] = (
-            capo_location.types.tracking_filter_geometry.deserialize_json(
-                data["FilterGeometry"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ListDevicePositionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_geometry" in value:

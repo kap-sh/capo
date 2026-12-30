@@ -9,9 +9,5 @@ Highlights: TypeAlias = list["capo_wellarchitected.types.highlight.Highlight"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Highlights) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> Highlights:
     return [item for item in data if item is not None]

@@ -32,16 +32,3 @@ def serialize_json(value: GCMChannelRequest) -> dict:
     if "service_json" in value:
         out["ServiceJson"] = value["service_json"]
     return out
-
-
-def deserialize_json(data: dict) -> GCMChannelRequest:
-    out: GCMChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiKey") is not None:
-        out["api_key"] = data["ApiKey"]
-    if data.get("DefaultAuthenticationMethod") is not None:
-        out["default_authentication_method"] = data["DefaultAuthenticationMethod"]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("ServiceJson") is not None:
-        out["service_json"] = data["ServiceJson"]
-    return out

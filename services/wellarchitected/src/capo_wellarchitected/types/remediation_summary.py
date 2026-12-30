@@ -16,17 +16,6 @@ class RemediationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationSummary) -> dict:
-    out: dict = {}
-    out["recommendation"] = value["recommendation"]
-    import capo_wellarchitected.types.recommended_fix_steps
-
-    out["steps"] = capo_wellarchitected.types.recommended_fix_steps.serialize_json(
-        value["steps"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationSummary:
     out: RemediationSummary = {}  # type: ignore[typeddict-item]
     if data.get("recommendation") is not None:

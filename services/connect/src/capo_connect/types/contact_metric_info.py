@@ -20,20 +20,3 @@ def serialize_json(value: ContactMetricInfo) -> dict:
 
     out["Name"] = capo_connect.types.contact_metric_name.serialize_json(value["name"])
     return out
-
-
-def deserialize_json(data: dict) -> ContactMetricInfo:
-    out: ContactMetricInfo = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_connect.types.contact_metric_name
-
-        out["name"] = capo_connect.types.contact_metric_name.deserialize_json(
-            data["Name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_connect.types.contact_metric_name.ContactMetricName", ""
-        )
-    return out

@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DataSourceFilter) -> dict:
     if "type" in value:
         out["type"] = value["type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DataSourceFilter:
-    out: DataSourceFilter = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    return out

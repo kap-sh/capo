@@ -33,37 +33,6 @@ class CreateBotVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBotVersionResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "bot_version_locale_specification" in value:
-        import capo_lex_models_v2.types.bot_version_locale_specification
-
-        out["botVersionLocaleSpecification"] = (
-            capo_lex_models_v2.types.bot_version_locale_specification.serialize_json(
-                value["bot_version_locale_specification"]
-            )
-        )
-    if "bot_status" in value:
-        import capo_lex_models_v2.types.bot_status
-
-        out["botStatus"] = capo_lex_models_v2.types.bot_status.serialize_json(
-            value["bot_status"]
-        )
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBotVersionResponse:
     out: CreateBotVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

@@ -17,18 +17,6 @@ class ListContainersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContainersOutput) -> dict:
-    out: dict = {}
-    import capo_mediastore.types.container_list
-
-    out["Containers"] = capo_mediastore.types.container_list.serialize_aws_json_1_1(
-        value["containers"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListContainersOutput:
     out: ListContainersOutput = {}  # type: ignore[typeddict-item]
     if data.get("Containers") is not None:

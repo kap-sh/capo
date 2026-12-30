@@ -47,36 +47,6 @@ class ConnectionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectionSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["description"] = value["description"]
-    out["bandwidth"] = value["bandwidth"]
-    import capo_interconnect.types.attach_point
-
-    out["attachPoint"] = capo_interconnect.types.attach_point.serialize_aws_json_1_0(
-        value["attach_point"]
-    )
-    out["environmentId"] = value["environment_id"]
-    import capo_interconnect.types.provider
-
-    out["provider"] = capo_interconnect.types.provider.serialize_aws_json_1_0(
-        value["provider"]
-    )
-    out["location"] = value["location"]
-    out["type"] = value["type"]
-    import capo_interconnect.types.connection_state
-
-    out["state"] = capo_interconnect.types.connection_state.serialize_aws_json_1_0(
-        value["state"]
-    )
-    out["sharedId"] = value["shared_id"]
-    if "billing_tier" in value:
-        out["billingTier"] = value["billing_tier"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
     out: ConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -149,34 +119,6 @@ def deserialize_aws_json_1_0(data: dict) -> ConnectionSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["description"] = value["description"]
-    out["bandwidth"] = value["bandwidth"]
-    import capo_interconnect.types.attach_point
-
-    out["attachPoint"] = capo_interconnect.types.attach_point.serialize_cbor(
-        value["attach_point"]
-    )
-    out["environmentId"] = value["environment_id"]
-    import capo_interconnect.types.provider
-
-    out["provider"] = capo_interconnect.types.provider.serialize_cbor(value["provider"])
-    out["location"] = value["location"]
-    out["type"] = value["type"]
-    import capo_interconnect.types.connection_state
-
-    out["state"] = capo_interconnect.types.connection_state.serialize_cbor(
-        value["state"]
-    )
-    out["sharedId"] = value["shared_id"]
-    if "billing_tier" in value:
-        out["billingTier"] = value["billing_tier"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConnectionSummary:
     out: ConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

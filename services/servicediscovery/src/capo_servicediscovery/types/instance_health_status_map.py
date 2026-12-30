@@ -13,17 +13,6 @@ InstanceHealthStatusMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: InstanceHealthStatusMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_servicediscovery.types.health_status
-
-        out[key] = capo_servicediscovery.types.health_status.serialize_aws_json_1_1(
-            value
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceHealthStatusMap:
     out: InstanceHealthStatusMap = {}
     for key, value in data.items():
@@ -38,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceHealthStatusMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: InstanceHealthStatusMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_servicediscovery.types.health_status
-
-        out[key] = capo_servicediscovery.types.health_status.serialize_cbor(value)
-    return out
-
-
 def deserialize_cbor(data: dict) -> InstanceHealthStatusMap:
     out: InstanceHealthStatusMap = {}
     for key, value in data.items():

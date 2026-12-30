@@ -17,13 +17,6 @@ class SqlInjectionMatchSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlInjectionMatchSetSummary) -> dict:
-    out: dict = {}
-    out["SqlInjectionMatchSetId"] = value["sql_injection_match_set_id"]
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SqlInjectionMatchSetSummary:
     out: SqlInjectionMatchSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("SqlInjectionMatchSetId") is not None:

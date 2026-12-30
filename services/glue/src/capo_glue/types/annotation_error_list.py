@@ -11,15 +11,6 @@ AnnotationErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnnotationErrorList) -> list:
-    import capo_glue.types.annotation_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_glue.types.annotation_error.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AnnotationErrorList:
     import capo_glue.types.annotation_error
 

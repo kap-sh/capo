@@ -26,35 +26,6 @@ class GetConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationResponse) -> dict:
-    out: dict = {}
-    if "ecr_configuration" in value:
-        import capo_inspector2.types.ecr_configuration_state
-
-        out["ecrConfiguration"] = (
-            capo_inspector2.types.ecr_configuration_state.serialize_json(
-                value["ecr_configuration"]
-            )
-        )
-    if "ec2_configuration" in value:
-        import capo_inspector2.types.ec2_configuration_state
-
-        out["ec2Configuration"] = (
-            capo_inspector2.types.ec2_configuration_state.serialize_json(
-                value["ec2_configuration"]
-            )
-        )
-    if "ami_configuration" in value:
-        import capo_inspector2.types.ami_configuration_state
-
-        out["amiConfiguration"] = (
-            capo_inspector2.types.ami_configuration_state.serialize_json(
-                value["ami_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetConfigurationResponse:
     out: GetConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ecrConfiguration") is not None:

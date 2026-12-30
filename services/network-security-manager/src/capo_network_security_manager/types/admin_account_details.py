@@ -27,29 +27,6 @@ class AdminAccountDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminAccountDetails) -> dict:
-    out: dict = {}
-    out["adminAccount"] = value["admin_account"]
-    out["priority"] = value["priority"]
-    if "admin_scope" in value:
-        import capo_network_security_manager.types.admin_scope
-
-        out["adminScope"] = (
-            capo_network_security_manager.types.admin_scope.serialize_json(
-                value["admin_scope"]
-            )
-        )
-    if "status" in value:
-        import capo_network_security_manager.types.admin_account_status
-
-        out["status"] = (
-            capo_network_security_manager.types.admin_account_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AdminAccountDetails:
     out: AdminAccountDetails = {}  # type: ignore[typeddict-item]
     if data.get("adminAccount") is not None:

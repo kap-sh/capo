@@ -11,15 +11,6 @@ ProcurementPortals: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProcurementPortals) -> list:
-    import capo_invoicing.types.procurement_portal
-
-    out: list = []
-    for item in value:
-        out.append(capo_invoicing.types.procurement_portal.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ProcurementPortals:
     import capo_invoicing.types.procurement_portal
 

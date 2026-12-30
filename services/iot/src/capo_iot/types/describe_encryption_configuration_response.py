@@ -30,35 +30,6 @@ class DescribeEncryptionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEncryptionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "encryption_type" in value:
-        import capo_iot.types.encryption_type
-
-        out["encryptionType"] = capo_iot.types.encryption_type.serialize_json(
-            value["encryption_type"]
-        )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "kms_access_role_arn" in value:
-        out["kmsAccessRoleArn"] = value["kms_access_role_arn"]
-    if "configuration_details" in value:
-        import capo_iot.types.configuration_details
-
-        out["configurationDetails"] = (
-            capo_iot.types.configuration_details.serialize_json(
-                value["configuration_details"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.date_type
-
-        out["lastModifiedDate"] = capo_iot.types.date_type.serialize_json(
-            value["last_modified_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeEncryptionConfigurationResponse:
     out: DescribeEncryptionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:

@@ -41,30 +41,3 @@ def serialize_aws_json_1_1(value: RequestWidget) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RequestWidget:
-    out: RequestWidget = {}  # type: ignore[typeddict-item]
-    if data.get("QueryStatement") is not None:
-        out["query_statement"] = data["QueryStatement"]
-    else:
-        out["query_statement"] = ""
-    if data.get("QueryParameters") is not None:
-        import capo_cloudtrail.types.query_parameters
-
-        out["query_parameters"] = (
-            capo_cloudtrail.types.query_parameters.deserialize_aws_json_1_1(
-                data["QueryParameters"]
-            )
-        )
-    if data.get("ViewProperties") is not None:
-        import capo_cloudtrail.types.view_properties_map
-
-        out["view_properties"] = (
-            capo_cloudtrail.types.view_properties_map.deserialize_aws_json_1_1(
-                data["ViewProperties"]
-            )
-        )
-    else:
-        out["view_properties"] = {}
-    return out

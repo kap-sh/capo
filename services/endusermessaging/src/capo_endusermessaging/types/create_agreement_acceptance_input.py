@@ -25,18 +25,3 @@ def serialize_json(value: CreateAgreementAcceptanceInput) -> dict:
 
         out["tags"] = capo_endusermessaging.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAgreementAcceptanceInput:
-    out: CreateAgreementAcceptanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementName") is not None:
-        out["agreement_name"] = data["agreementName"]
-    else:
-        out["agreement_name"] = ""
-    if data.get("tags") is not None:
-        import capo_endusermessaging.types.tag_list
-
-        out["tags"] = capo_endusermessaging.types.tag_list.deserialize_json(
-            data["tags"]
-        )
-    return out

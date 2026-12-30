@@ -19,21 +19,6 @@ class ListApplicationAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationAssociationsResponse) -> dict:
-    out: dict = {}
-    if "application_associations" in value:
-        import capo_appintegrations.types.application_associations_list
-
-        out["ApplicationAssociations"] = (
-            capo_appintegrations.types.application_associations_list.serialize_json(
-                value["application_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApplicationAssociationsResponse:
     out: ListApplicationAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationAssociations") is not None:

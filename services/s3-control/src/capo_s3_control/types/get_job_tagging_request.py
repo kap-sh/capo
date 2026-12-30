@@ -21,13 +21,3 @@ class GetJobTaggingRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: GetJobTaggingRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetJobTaggingRequest:
-    out: GetJobTaggingRequest = {}  # type: ignore[typeddict-item]
-    child_job_id = el.find("JobId")
-    if child_job_id is not None:
-        out["job_id"] = str(child_job_id.text or "")
-    else:
-        out["job_id"] = ""
-    return out

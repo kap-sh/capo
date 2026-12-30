@@ -18,12 +18,3 @@ def serialize_json(value: OutgoingTr31KeyBlock) -> dict:
     out: dict = {}
     out["WrappingKeyIdentifier"] = value["wrapping_key_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> OutgoingTr31KeyBlock:
-    out: OutgoingTr31KeyBlock = {}  # type: ignore[typeddict-item]
-    if data.get("WrappingKeyIdentifier") is not None:
-        out["wrapping_key_identifier"] = data["WrappingKeyIdentifier"]
-    else:
-        out["wrapping_key_identifier"] = ""
-    return out

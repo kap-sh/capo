@@ -37,36 +37,6 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationSummary) -> dict:
-    out: dict = {}
-    out["ApplicationName"] = value["application_name"]
-    out["ApplicationARN"] = value["application_arn"]
-    import capo_kinesis_analytics_v2.types.application_status
-
-    out["ApplicationStatus"] = (
-        capo_kinesis_analytics_v2.types.application_status.serialize_aws_json_1_1(
-            value["application_status"]
-        )
-    )
-    out["ApplicationVersionId"] = value["application_version_id"]
-    import capo_kinesis_analytics_v2.types.runtime_environment
-
-    out["RuntimeEnvironment"] = (
-        capo_kinesis_analytics_v2.types.runtime_environment.serialize_aws_json_1_1(
-            value["runtime_environment"]
-        )
-    )
-    if "application_mode" in value:
-        import capo_kinesis_analytics_v2.types.application_mode
-
-        out["ApplicationMode"] = (
-            capo_kinesis_analytics_v2.types.application_mode.serialize_aws_json_1_1(
-                value["application_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationName") is not None:

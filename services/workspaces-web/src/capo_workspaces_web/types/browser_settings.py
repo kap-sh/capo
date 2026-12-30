@@ -35,38 +35,6 @@ class BrowserSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserSettings) -> dict:
-    out: dict = {}
-    out["browserSettingsArn"] = value["browser_settings_arn"]
-    if "associated_portal_arns" in value:
-        import capo_workspaces_web.types.arn_list
-
-        out["associatedPortalArns"] = capo_workspaces_web.types.arn_list.serialize_json(
-            value["associated_portal_arns"]
-        )
-    if "browser_policy" in value:
-        out["browserPolicy"] = value["browser_policy"]
-    if "customer_managed_key" in value:
-        out["customerManagedKey"] = value["customer_managed_key"]
-    if "additional_encryption_context" in value:
-        import capo_workspaces_web.types.encryption_context_map
-
-        out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
-                value["additional_encryption_context"]
-            )
-        )
-    if "web_content_filtering_policy" in value:
-        import capo_workspaces_web.types.web_content_filtering_policy
-
-        out["webContentFilteringPolicy"] = (
-            capo_workspaces_web.types.web_content_filtering_policy.serialize_json(
-                value["web_content_filtering_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BrowserSettings:
     out: BrowserSettings = {}  # type: ignore[typeddict-item]
     if data.get("browserSettingsArn") is not None:

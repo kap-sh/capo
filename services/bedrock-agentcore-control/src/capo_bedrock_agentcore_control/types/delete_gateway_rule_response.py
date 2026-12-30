@@ -17,19 +17,6 @@ class DeleteGatewayRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGatewayRuleResponse) -> dict:
-    out: dict = {}
-    out["ruleId"] = value["rule_id"]
-    import capo_bedrock_agentcore_control.types.gateway_rule_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.gateway_rule_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteGatewayRuleResponse:
     out: DeleteGatewayRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:

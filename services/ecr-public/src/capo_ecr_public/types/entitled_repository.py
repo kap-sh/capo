@@ -38,29 +38,6 @@ class EntitledRepository(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntitledRepository) -> dict:
-    out: dict = {}
-    if "registry_alias" in value:
-        out["registryAlias"] = value["registry_alias"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "repository_arn" in value:
-        out["repositoryArn"] = value["repository_arn"]
-    if "repository_uri" in value:
-        out["repositoryUri"] = value["repository_uri"]
-    if "state" in value:
-        import capo_ecr_public.types.repository_state
-
-        out["state"] = capo_ecr_public.types.repository_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "entitled_via_product_id" in value:
-        out["entitledViaProductId"] = value["entitled_via_product_id"]
-    if "registry_display_name" in value:
-        out["registryDisplayName"] = value["registry_display_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EntitledRepository:
     out: EntitledRepository = {}  # type: ignore[typeddict-item]
     if data.get("registryAlias") is not None:

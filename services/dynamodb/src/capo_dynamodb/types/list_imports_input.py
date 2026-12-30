@@ -31,14 +31,3 @@ def serialize_aws_json_1_0(value: ListImportsInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListImportsInput:
-    out: ListImportsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TableArn") is not None:
-        out["table_arn"] = data["TableArn"]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

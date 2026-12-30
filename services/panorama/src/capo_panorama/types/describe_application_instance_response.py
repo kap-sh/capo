@@ -74,61 +74,6 @@ class DescribeApplicationInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeApplicationInstanceResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "default_runtime_context_device" in value:
-        out["DefaultRuntimeContextDevice"] = value["default_runtime_context_device"]
-    if "default_runtime_context_device_name" in value:
-        out["DefaultRuntimeContextDeviceName"] = value[
-            "default_runtime_context_device_name"
-        ]
-    if "application_instance_id_to_replace" in value:
-        out["ApplicationInstanceIdToReplace"] = value[
-            "application_instance_id_to_replace"
-        ]
-    if "runtime_role_arn" in value:
-        out["RuntimeRoleArn"] = value["runtime_role_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "health_status" in value:
-        out["HealthStatus"] = value["health_status"]
-    if "status_description" in value:
-        out["StatusDescription"] = value["status_description"]
-    if "created_time" in value:
-        import capo_panorama.types.time_stamp
-
-        out["CreatedTime"] = capo_panorama.types.time_stamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_panorama.types.time_stamp
-
-        out["LastUpdatedTime"] = capo_panorama.types.time_stamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "application_instance_id" in value:
-        out["ApplicationInstanceId"] = value["application_instance_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "tags" in value:
-        import capo_panorama.types.tag_map
-
-        out["Tags"] = capo_panorama.types.tag_map.serialize_json(value["tags"])
-    if "runtime_context_states" in value:
-        import capo_panorama.types.reported_runtime_context_states
-
-        out["RuntimeContextStates"] = (
-            capo_panorama.types.reported_runtime_context_states.serialize_json(
-                value["runtime_context_states"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeApplicationInstanceResponse:
     out: DescribeApplicationInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

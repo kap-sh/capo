@@ -19,21 +19,6 @@ class GetAttributeValuesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAttributeValuesResponse) -> dict:
-    out: dict = {}
-    if "attribute_values" in value:
-        import capo_pricing.types.attribute_value_list
-
-        out["AttributeValues"] = (
-            capo_pricing.types.attribute_value_list.serialize_aws_json_1_1(
-                value["attribute_values"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAttributeValuesResponse:
     out: GetAttributeValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttributeValues") is not None:

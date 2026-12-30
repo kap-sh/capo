@@ -26,34 +26,6 @@ class IdpAuthorizingConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdpAuthorizingConfigSummary) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.idp_authorizing_type
-
-    out["IdpAuthorizingType"] = (
-        capo_quicksight.types.idp_authorizing_type.serialize_json(
-            value["idp_authorizing_type"]
-        )
-    )
-    if "idp_authorizing_configuration_summary_detail" in value:
-        import capo_quicksight.types.idp_authorizing_configuration_summary_detail
-
-        out["IdpAuthorizingConfigurationSummaryDetail"] = (
-            capo_quicksight.types.idp_authorizing_configuration_summary_detail.serialize_json(
-                value["idp_authorizing_configuration_summary_detail"]
-            )
-        )
-    if "idc_trusted_token_issuer_configuration" in value:
-        import capo_quicksight.types.idc_trusted_token_issuer_config
-
-        out["IdcTrustedTokenIssuerConfiguration"] = (
-            capo_quicksight.types.idc_trusted_token_issuer_config.serialize_json(
-                value["idc_trusted_token_issuer_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IdpAuthorizingConfigSummary:
     out: IdpAuthorizingConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("IdpAuthorizingType") is not None:

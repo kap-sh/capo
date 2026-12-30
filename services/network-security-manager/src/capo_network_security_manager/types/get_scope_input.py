@@ -19,12 +19,3 @@ class GetScopeInput(TypedDict, closed=True):
 def serialize_json(value: GetScopeInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetScopeInput:
-    out: GetScopeInput = {}  # type: ignore[typeddict-item]
-    if data.get("scopeIdentifier") is not None:
-        out["scope_identifier"] = data["scopeIdentifier"]
-    else:
-        out["scope_identifier"] = ""
-    return out

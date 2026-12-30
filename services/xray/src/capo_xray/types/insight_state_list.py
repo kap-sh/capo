@@ -16,14 +16,3 @@ def serialize_json(value: InsightStateList) -> list:
     for item in value:
         out.append(capo_xray.types.insight_state.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> InsightStateList:
-    import capo_xray.types.insight_state
-
-    out: InsightStateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_xray.types.insight_state.deserialize_json(item))
-    return out

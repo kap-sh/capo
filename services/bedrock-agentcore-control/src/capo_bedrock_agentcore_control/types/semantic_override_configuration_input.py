@@ -42,27 +42,6 @@ def serialize_json(value: SemanticOverrideConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SemanticOverrideConfigurationInput:
-    out: SemanticOverrideConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("extraction") is not None:
-        import capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input
-
-        out["extraction"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input.deserialize_json(
-                data["extraction"]
-            )
-        )
-    if data.get("consolidation") is not None:
-        import capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input
-
-        out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input.deserialize_json(
-                data["consolidation"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SemanticOverrideConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extraction" in value:

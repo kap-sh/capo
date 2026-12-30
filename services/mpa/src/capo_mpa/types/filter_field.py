@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mpa#FilterField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FilterField: TypeAlias = Literal[
     "ActionName",
@@ -15,7 +15,3 @@ FilterField: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FilterField) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FilterField:
-    return cast(FilterField, data)

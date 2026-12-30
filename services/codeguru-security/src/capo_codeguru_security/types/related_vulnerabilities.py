@@ -6,9 +6,5 @@ RelatedVulnerabilities: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedVulnerabilities) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> RelatedVulnerabilities:
     return [item for item in data if item is not None]

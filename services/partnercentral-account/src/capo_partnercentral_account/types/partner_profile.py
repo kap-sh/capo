@@ -49,48 +49,6 @@ class PartnerProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartnerProfile) -> dict:
-    out: dict = {}
-    out["DisplayName"] = value["display_name"]
-    out["Description"] = value["description"]
-    out["WebsiteUrl"] = value["website_url"]
-    out["LogoUrl"] = value["logo_url"]
-    import capo_partnercentral_account.types.primary_solution_type
-
-    out["PrimarySolutionType"] = (
-        capo_partnercentral_account.types.primary_solution_type.serialize_aws_json_1_0(
-            value["primary_solution_type"]
-        )
-    )
-    import capo_partnercentral_account.types.industry_segment_list
-
-    out["IndustrySegments"] = (
-        capo_partnercentral_account.types.industry_segment_list.serialize_aws_json_1_0(
-            value["industry_segments"]
-        )
-    )
-    out["TranslationSourceLocale"] = value["translation_source_locale"]
-    if "localized_contents" in value:
-        import capo_partnercentral_account.types.localized_content_list
-
-        out["LocalizedContents"] = (
-            capo_partnercentral_account.types.localized_content_list.serialize_aws_json_1_0(
-                value["localized_contents"]
-            )
-        )
-    if "headquarters" in value:
-        import capo_partnercentral_account.types.headquarters
-
-        out["Headquarters"] = (
-            capo_partnercentral_account.types.headquarters.serialize_aws_json_1_0(
-                value["headquarters"]
-            )
-        )
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PartnerProfile:
     out: PartnerProfile = {}  # type: ignore[typeddict-item]
     if data.get("DisplayName") is not None:

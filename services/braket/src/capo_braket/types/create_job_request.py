@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_braket.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_braket.types.algorithm_specification
     import capo_braket.types.associations
@@ -123,96 +121,5 @@ def serialize_json(value: CreateJobRequest) -> dict:
 
         out["associations"] = capo_braket.types.associations.serialize_json(
             value["associations"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateJobRequest:
-    out: CreateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("algorithmSpecification") is not None:
-        import capo_braket.types.algorithm_specification
-
-        out["algorithm_specification"] = (
-            capo_braket.types.algorithm_specification.deserialize_json(
-                data["algorithmSpecification"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateJobRequest.algorithm_specification required")
-    if data.get("inputDataConfig") is not None:
-        import capo_braket.types.input_config_list
-
-        out["input_data_config"] = capo_braket.types.input_config_list.deserialize_json(
-            data["inputDataConfig"]
-        )
-    if data.get("outputDataConfig") is not None:
-        import capo_braket.types.job_output_data_config
-
-        out["output_data_config"] = (
-            capo_braket.types.job_output_data_config.deserialize_json(
-                data["outputDataConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateJobRequest.output_data_config required")
-    if data.get("checkpointConfig") is not None:
-        import capo_braket.types.job_checkpoint_config
-
-        out["checkpoint_config"] = (
-            capo_braket.types.job_checkpoint_config.deserialize_json(
-                data["checkpointConfig"]
-            )
-        )
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("stoppingCondition") is not None:
-        import capo_braket.types.job_stopping_condition
-
-        out["stopping_condition"] = (
-            capo_braket.types.job_stopping_condition.deserialize_json(
-                data["stoppingCondition"]
-            )
-        )
-    if data.get("instanceConfig") is not None:
-        import capo_braket.types.instance_config
-
-        out["instance_config"] = capo_braket.types.instance_config.deserialize_json(
-            data["instanceConfig"]
-        )
-    else:
-        raise DeserializationError("CreateJobRequest.instance_config required")
-    if data.get("hyperParameters") is not None:
-        import capo_braket.types.hyper_parameters
-
-        out["hyper_parameters"] = capo_braket.types.hyper_parameters.deserialize_json(
-            data["hyperParameters"]
-        )
-    if data.get("deviceConfig") is not None:
-        import capo_braket.types.device_config
-
-        out["device_config"] = capo_braket.types.device_config.deserialize_json(
-            data["deviceConfig"]
-        )
-    else:
-        raise DeserializationError("CreateJobRequest.device_config required")
-    if data.get("tags") is not None:
-        import capo_braket.types.tags_map
-
-        out["tags"] = capo_braket.types.tags_map.deserialize_json(data["tags"])
-    if data.get("associations") is not None:
-        import capo_braket.types.associations
-
-        out["associations"] = capo_braket.types.associations.deserialize_json(
-            data["associations"]
         )
     return out

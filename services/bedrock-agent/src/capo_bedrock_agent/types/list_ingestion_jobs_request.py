@@ -51,36 +51,3 @@ def serialize_json(value: ListIngestionJobsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListIngestionJobsRequest:
-    out: ListIngestionJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("dataSourceId") is not None:
-        out["data_source_id"] = data["dataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    if data.get("filters") is not None:
-        import capo_bedrock_agent.types.ingestion_job_filters
-
-        out["filters"] = (
-            capo_bedrock_agent.types.ingestion_job_filters.deserialize_json(
-                data["filters"]
-            )
-        )
-    if data.get("sortBy") is not None:
-        import capo_bedrock_agent.types.ingestion_job_sort_by
-
-        out["sort_by"] = (
-            capo_bedrock_agent.types.ingestion_job_sort_by.deserialize_json(
-                data["sortBy"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

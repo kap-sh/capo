@@ -9,9 +9,5 @@ DatabaseConnectionMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseConnectionMethod) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DatabaseConnectionMethod:
     return cast(DatabaseConnectionMethod, data)

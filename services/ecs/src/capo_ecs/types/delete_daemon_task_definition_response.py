@@ -14,13 +14,6 @@ class DeleteDaemonTaskDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDaemonTaskDefinitionResponse) -> dict:
-    out: dict = {}
-    if "daemon_task_definition_arn" in value:
-        out["daemonTaskDefinitionArn"] = value["daemon_task_definition_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteDaemonTaskDefinitionResponse:
     out: DeleteDaemonTaskDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("daemonTaskDefinitionArn") is not None:

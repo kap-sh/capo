@@ -37,23 +37,6 @@ class InsightRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InsightRule) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "schema" in value:
-        out["Schema"] = value["schema"]
-    if "definition" in value:
-        out["Definition"] = value["definition"]
-    if "managed_rule" in value:
-        out["ManagedRule"] = value["managed_rule"]
-    if "apply_on_transformed_logs" in value:
-        out["ApplyOnTransformedLogs"] = value["apply_on_transformed_logs"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InsightRule:
     out: InsightRule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -72,31 +55,6 @@ def deserialize_aws_json_1_0(data: dict) -> InsightRule:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InsightRule, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-    if "schema" in value:
-        pairs.append((f"{key_prefix}Schema", str(value["schema"])))
-    if "definition" in value:
-        pairs.append((f"{key_prefix}Definition", str(value["definition"])))
-    if "managed_rule" in value:
-        pairs.append(
-            (f"{key_prefix}ManagedRule", "true" if value["managed_rule"] else "false")
-        )
-    if "apply_on_transformed_logs" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ApplyOnTransformedLogs",
-                "true" if value["apply_on_transformed_logs"] else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> InsightRule:
     out: InsightRule = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
@@ -123,23 +81,6 @@ def deserialize_query(el: Element) -> InsightRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InsightRule) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "schema" in value:
-        out["Schema"] = value["schema"]
-    if "definition" in value:
-        out["Definition"] = value["definition"]
-    if "managed_rule" in value:
-        out["ManagedRule"] = value["managed_rule"]
-    if "apply_on_transformed_logs" in value:
-        out["ApplyOnTransformedLogs"] = value["apply_on_transformed_logs"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InsightRule:
     out: InsightRule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_marketplace_catalog.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_marketplace_catalog.types.change_name
     import capo_marketplace_catalog.types.change_type
@@ -53,33 +51,4 @@ def serialize_json(value: Change) -> dict:
         out["DetailsDocument"] = value["details_document"]
     if "change_name" in value:
         out["ChangeName"] = value["change_name"]
-    return out
-
-
-def deserialize_json(data: dict) -> Change:
-    out: Change = {}  # type: ignore[typeddict-item]
-    if data.get("ChangeType") is not None:
-        out["change_type"] = data["ChangeType"]
-    else:
-        out["change_type"] = ""
-    if data.get("Entity") is not None:
-        import capo_marketplace_catalog.types.entity
-
-        out["entity"] = capo_marketplace_catalog.types.entity.deserialize_json(
-            data["Entity"]
-        )
-    else:
-        raise DeserializationError("Change.entity required")
-    if data.get("EntityTags") is not None:
-        import capo_marketplace_catalog.types.tag_list
-
-        out["entity_tags"] = capo_marketplace_catalog.types.tag_list.deserialize_json(
-            data["EntityTags"]
-        )
-    if data.get("Details") is not None:
-        out["details"] = data["Details"]
-    if data.get("DetailsDocument") is not None:
-        out["details_document"] = data["DetailsDocument"]
-    if data.get("ChangeName") is not None:
-        out["change_name"] = data["ChangeName"]
     return out

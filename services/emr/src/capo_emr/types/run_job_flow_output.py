@@ -17,15 +17,6 @@ class RunJobFlowOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunJobFlowOutput) -> dict:
-    out: dict = {}
-    if "job_flow_id" in value:
-        out["JobFlowId"] = value["job_flow_id"]
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RunJobFlowOutput:
     out: RunJobFlowOutput = {}  # type: ignore[typeddict-item]
     if data.get("JobFlowId") is not None:

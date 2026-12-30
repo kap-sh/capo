@@ -27,22 +27,6 @@ class CreateAccountAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccountAssociationResponse) -> dict:
-    out: dict = {}
-    out["OAuthAuthorizationUrl"] = value.get("o_auth_authorization_url", "")
-    out["AccountAssociationId"] = value["account_association_id"]
-    import capo_iot_managed_integrations.types.association_state
-
-    out["AssociationState"] = (
-        capo_iot_managed_integrations.types.association_state.serialize_json(
-            value["association_state"]
-        )
-    )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccountAssociationResponse:
     out: CreateAccountAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OAuthAuthorizationUrl") is not None:

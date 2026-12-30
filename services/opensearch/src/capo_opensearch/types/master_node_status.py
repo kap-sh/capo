@@ -9,9 +9,5 @@ MasterNodeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MasterNodeStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MasterNodeStatus:
     return cast(MasterNodeStatus, data)

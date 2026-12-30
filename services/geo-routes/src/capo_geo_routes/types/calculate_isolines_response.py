@@ -33,37 +33,6 @@ class CalculateIsolinesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateIsolinesResponse) -> dict:
-    out: dict = {}
-    if "arrival_time" in value:
-        out["ArrivalTime"] = value["arrival_time"]
-    if "departure_time" in value:
-        out["DepartureTime"] = value["departure_time"]
-    import capo_geo_routes.types.geometry_format
-
-    out["IsolineGeometryFormat"] = capo_geo_routes.types.geometry_format.serialize_json(
-        value["isoline_geometry_format"]
-    )
-    import capo_geo_routes.types.isoline_list
-
-    out["Isolines"] = capo_geo_routes.types.isoline_list.serialize_json(
-        value["isolines"]
-    )
-    if "snapped_destination" in value:
-        import capo_geo_routes.types.position
-
-        out["SnappedDestination"] = capo_geo_routes.types.position.serialize_json(
-            value["snapped_destination"]
-        )
-    if "snapped_origin" in value:
-        import capo_geo_routes.types.position
-
-        out["SnappedOrigin"] = capo_geo_routes.types.position.serialize_json(
-            value["snapped_origin"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CalculateIsolinesResponse:
     out: CalculateIsolinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArrivalTime") is not None:

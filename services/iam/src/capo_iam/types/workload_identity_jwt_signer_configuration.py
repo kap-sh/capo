@@ -16,15 +16,6 @@ class WorkloadIdentityJwtSignerConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: WorkloadIdentityJwtSignerConfiguration,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}KeyAlgorithm", str(value["key_algorithm"])))
-
-
 def deserialize_query(el: Element) -> WorkloadIdentityJwtSignerConfiguration:
     out: WorkloadIdentityJwtSignerConfiguration = {}  # type: ignore[typeddict-item]
     child_key_algorithm = el.find("KeyAlgorithm")

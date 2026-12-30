@@ -45,31 +45,6 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSummary) -> dict:
-    out: dict = {}
-    out["applicationId"] = value["application_id"]
-    out["sessionId"] = value["session_id"]
-    out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["state"] = value["state"]
-    out["stateDetails"] = value["state_details"]
-    out["releaseLabel"] = value["release_label"]
-    out["executionRoleArn"] = value["execution_role_arn"]
-    out["createdBy"] = value["created_by"]
-    import capo_emr_serverless.types.date
-
-    out["createdAt"] = capo_emr_serverless.types.date.serialize_json(
-        value["created_at"]
-    )
-    import capo_emr_serverless.types.date
-
-    out["updatedAt"] = capo_emr_serverless.types.date.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

@@ -19,16 +19,3 @@ class FlushStageCacheRequest(TypedDict, closed=True):
 def serialize_json(value: FlushStageCacheRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> FlushStageCacheRequest:
-    out: FlushStageCacheRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("stageName") is not None:
-        out["stage_name"] = data["stageName"]
-    else:
-        out["stage_name"] = ""
-    return out

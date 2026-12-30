@@ -54,63 +54,6 @@ class FindingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    if "principal" in value:
-        import capo_accessanalyzer.types.principal_map
-
-        out["principal"] = capo_accessanalyzer.types.principal_map.serialize_json(
-            value["principal"]
-        )
-    if "action" in value:
-        import capo_accessanalyzer.types.action_list
-
-        out["action"] = capo_accessanalyzer.types.action_list.serialize_json(
-            value["action"]
-        )
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "is_public" in value:
-        out["isPublic"] = value["is_public"]
-    out["resourceType"] = value["resource_type"]
-    import capo_accessanalyzer.types.condition_key_map
-
-    out["condition"] = capo_accessanalyzer.types.condition_key_map.serialize_json(
-        value["condition"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["createdAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["analyzedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["analyzed_at"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["updatedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    out["status"] = value["status"]
-    out["resourceOwnerAccount"] = value["resource_owner_account"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "sources" in value:
-        import capo_accessanalyzer.types.finding_source_list
-
-        out["sources"] = capo_accessanalyzer.types.finding_source_list.serialize_json(
-            value["sources"]
-        )
-    if "resource_control_policy_restriction" in value:
-        out["resourceControlPolicyRestriction"] = value[
-            "resource_control_policy_restriction"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingSummary:
     out: FindingSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

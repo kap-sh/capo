@@ -19,10 +19,3 @@ def serialize_json(value: ConnectCaseFilter) -> dict:
     if "case_id" in value:
         out["caseId"] = value["case_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ConnectCaseFilter:
-    out: ConnectCaseFilter = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    return out

@@ -19,20 +19,6 @@ class SnapshotMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SnapshotMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "snapshots" in value:
-        import capo_redshift.types.snapshot_list
-
-        capo_redshift.types.snapshot_list.serialize_query(
-            value["snapshots"], pairs, f"{key_prefix}Snapshots"
-        )
-
-
 def deserialize_query(el: Element) -> SnapshotMessage:
     out: SnapshotMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

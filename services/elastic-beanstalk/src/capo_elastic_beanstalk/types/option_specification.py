@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.configuration_option_name
     import capo_elastic_beanstalk.types.option_namespace
@@ -38,17 +36,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Namespace", str(value["namespace"])))
     if "option_name" in value:
         pairs.append((f"{key_prefix}OptionName", str(value["option_name"])))
-
-
-def deserialize_query(el: Element) -> OptionSpecification:
-    out: OptionSpecification = {}  # type: ignore[typeddict-item]
-    child_resource_name = el.find("ResourceName")
-    if child_resource_name is not None:
-        out["resource_name"] = str(child_resource_name.text or "")
-    child_namespace = el.find("Namespace")
-    if child_namespace is not None:
-        out["namespace"] = str(child_namespace.text or "")
-    child_option_name = el.find("OptionName")
-    if child_option_name is not None:
-        out["option_name"] = str(child_option_name.text or "")
-    return out

@@ -19,21 +19,6 @@ class ListPluginTypeMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPluginTypeMetadataResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "items" in value:
-        import capo_qbusiness.types.list_plugin_type_metadata_summaries
-
-        out["items"] = (
-            capo_qbusiness.types.list_plugin_type_metadata_summaries.serialize_json(
-                value["items"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListPluginTypeMetadataResponse:
     out: ListPluginTypeMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -24,31 +24,6 @@ class ShardDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShardDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "configuration" in value:
-        import capo_memorydb.types.shard_configuration
-
-        out["Configuration"] = (
-            capo_memorydb.types.shard_configuration.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    if "size" in value:
-        out["Size"] = value["size"]
-    if "snapshot_creation_time" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["SnapshotCreationTime"] = (
-            capo_memorydb.types.t_stamp.serialize_aws_json_1_1(
-                value["snapshot_creation_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ShardDetail:
     out: ShardDetail = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -75,27 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> ShardDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ShardDetail) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "configuration" in value:
-        import capo_memorydb.types.shard_configuration
-
-        out["Configuration"] = capo_memorydb.types.shard_configuration.serialize_cbor(
-            value["configuration"]
-        )
-    if "size" in value:
-        out["Size"] = value["size"]
-    if "snapshot_creation_time" in value:
-        import capo_memorydb.types.t_stamp
-
-        out["SnapshotCreationTime"] = capo_memorydb.types.t_stamp.serialize_cbor(
-            value["snapshot_creation_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ShardDetail:
     out: ShardDetail = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

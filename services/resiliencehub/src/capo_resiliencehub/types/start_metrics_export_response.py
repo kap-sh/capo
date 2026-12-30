@@ -19,17 +19,6 @@ class StartMetricsExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMetricsExportResponse) -> dict:
-    out: dict = {}
-    out["metricsExportId"] = value["metrics_export_id"]
-    import capo_resiliencehub.types.metrics_export_status_type
-
-    out["status"] = capo_resiliencehub.types.metrics_export_status_type.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartMetricsExportResponse:
     out: StartMetricsExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricsExportId") is not None:

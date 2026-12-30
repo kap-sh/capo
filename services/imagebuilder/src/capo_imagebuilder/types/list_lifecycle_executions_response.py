@@ -19,21 +19,6 @@ class ListLifecycleExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLifecycleExecutionsResponse) -> dict:
-    out: dict = {}
-    if "lifecycle_executions" in value:
-        import capo_imagebuilder.types.lifecycle_executions_list
-
-        out["lifecycleExecutions"] = (
-            capo_imagebuilder.types.lifecycle_executions_list.serialize_json(
-                value["lifecycle_executions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListLifecycleExecutionsResponse:
     out: ListLifecycleExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleExecutions") is not None:

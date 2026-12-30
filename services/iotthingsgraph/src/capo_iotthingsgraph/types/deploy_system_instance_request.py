@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DeploySystemInstanceRequest) -> dict:
     if "id" in value:
         out["id"] = value["id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeploySystemInstanceRequest:
-    out: DeploySystemInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    return out

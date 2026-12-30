@@ -29,27 +29,6 @@ class ListGroupsForMemberResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupsForMemberResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "realm" in value:
-        out["Realm"] = value["realm"]
-    if "member_realm" in value:
-        out["MemberRealm"] = value["member_realm"]
-    if "groups" in value:
-        import capo_directory_service_data.types.group_summary_list
-
-        out["Groups"] = (
-            capo_directory_service_data.types.group_summary_list.serialize_json(
-                value["groups"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroupsForMemberResult:
     out: ListGroupsForMemberResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

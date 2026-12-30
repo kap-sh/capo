@@ -62,41 +62,6 @@ def serialize_json(value: UpdateBackendAuthResourceConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBackendAuthResourceConfig:
-    out: UpdateBackendAuthResourceConfig = {}  # type: ignore[typeddict-item]
-    if data.get("authResources") is not None:
-        import capo_amplifybackend.types.auth_resources
-
-        out["auth_resources"] = (
-            capo_amplifybackend.types.auth_resources.deserialize_json(
-                data["authResources"]
-            )
-        )
-    if data.get("identityPoolConfigs") is not None:
-        import capo_amplifybackend.types.update_backend_auth_identity_pool_config
-
-        out["identity_pool_configs"] = (
-            capo_amplifybackend.types.update_backend_auth_identity_pool_config.deserialize_json(
-                data["identityPoolConfigs"]
-            )
-        )
-    if data.get("service") is not None:
-        import capo_amplifybackend.types.service
-
-        out["service"] = capo_amplifybackend.types.service.deserialize_json(
-            data["service"]
-        )
-    if data.get("userPoolConfigs") is not None:
-        import capo_amplifybackend.types.update_backend_auth_user_pool_config
-
-        out["user_pool_configs"] = (
-            capo_amplifybackend.types.update_backend_auth_user_pool_config.deserialize_json(
-                data["userPoolConfigs"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBackendAuthResourceConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_pool_configs" in value:

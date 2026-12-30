@@ -14,17 +14,6 @@ class GetOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOperationOutput) -> dict:
-    out: dict = {}
-    if "operation" in value:
-        import capo_ssm_sap.types.operation
-
-        out["Operation"] = capo_ssm_sap.types.operation.serialize_json(
-            value["operation"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetOperationOutput:
     out: GetOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:

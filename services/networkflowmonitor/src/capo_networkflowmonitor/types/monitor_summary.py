@@ -20,18 +20,6 @@ class MonitorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorSummary) -> dict:
-    out: dict = {}
-    out["monitorArn"] = value["monitor_arn"]
-    out["monitorName"] = value["monitor_name"]
-    import capo_networkflowmonitor.types.monitor_status
-
-    out["monitorStatus"] = capo_networkflowmonitor.types.monitor_status.serialize_json(
-        value["monitor_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MonitorSummary:
     out: MonitorSummary = {}  # type: ignore[typeddict-item]
     if data.get("monitorArn") is not None:

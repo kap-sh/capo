@@ -20,17 +20,6 @@ class EffectivePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EffectivePolicy) -> dict:
-    out: dict = {}
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    if "policy_document" in value:
-        out["policyDocument"] = value["policy_document"]
-    return out
-
-
 def deserialize_json(data: dict) -> EffectivePolicy:
     out: EffectivePolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:

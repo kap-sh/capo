@@ -22,18 +22,3 @@ def serialize_cbor(value: BatchCreateCampaignAssetEntries) -> list:
             )
         )
     return out
-
-
-def deserialize_cbor(data: list) -> BatchCreateCampaignAssetEntries:
-    import capo_partnercentral_marketing.types.batch_create_campaign_asset_entry
-
-    out: BatchCreateCampaignAssetEntries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_marketing.types.batch_create_campaign_asset_entry.deserialize_cbor(
-                item
-            )
-        )
-    return out

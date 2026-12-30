@@ -10,9 +10,5 @@ InteractionStage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InteractionStage) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> InteractionStage:
     return cast(InteractionStage, data)

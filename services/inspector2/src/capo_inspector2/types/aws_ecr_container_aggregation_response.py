@@ -36,40 +36,6 @@ class AwsEcrContainerAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcrContainerAggregationResponse) -> dict:
-    out: dict = {}
-    out["resourceId"] = value["resource_id"]
-    if "image_sha" in value:
-        out["imageSha"] = value["image_sha"]
-    if "repository" in value:
-        out["repository"] = value["repository"]
-    if "architecture" in value:
-        out["architecture"] = value["architecture"]
-    if "image_tags" in value:
-        import capo_inspector2.types.string_list
-
-        out["imageTags"] = capo_inspector2.types.string_list.serialize_json(
-            value["image_tags"]
-        )
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "severity_counts" in value:
-        import capo_inspector2.types.severity_counts
-
-        out["severityCounts"] = capo_inspector2.types.severity_counts.serialize_json(
-            value["severity_counts"]
-        )
-    if "last_in_use_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["lastInUseAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["last_in_use_at"]
-        )
-    if "in_use_count" in value:
-        out["inUseCount"] = value["in_use_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> AwsEcrContainerAggregationResponse:
     out: AwsEcrContainerAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

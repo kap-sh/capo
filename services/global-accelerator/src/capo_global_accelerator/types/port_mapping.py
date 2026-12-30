@@ -40,41 +40,6 @@ class PortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PortMapping) -> dict:
-    out: dict = {}
-    if "accelerator_port" in value:
-        out["AcceleratorPort"] = value["accelerator_port"]
-    if "endpoint_group_arn" in value:
-        out["EndpointGroupArn"] = value["endpoint_group_arn"]
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    if "destination_socket_address" in value:
-        import capo_global_accelerator.types.socket_address
-
-        out["DestinationSocketAddress"] = (
-            capo_global_accelerator.types.socket_address.serialize_aws_json_1_1(
-                value["destination_socket_address"]
-            )
-        )
-    if "protocols" in value:
-        import capo_global_accelerator.types.custom_routing_protocols
-
-        out["Protocols"] = (
-            capo_global_accelerator.types.custom_routing_protocols.serialize_aws_json_1_1(
-                value["protocols"]
-            )
-        )
-    if "destination_traffic_state" in value:
-        import capo_global_accelerator.types.custom_routing_destination_traffic_state
-
-        out["DestinationTrafficState"] = (
-            capo_global_accelerator.types.custom_routing_destination_traffic_state.serialize_aws_json_1_1(
-                value["destination_traffic_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PortMapping:
     out: PortMapping = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorPort") is not None:

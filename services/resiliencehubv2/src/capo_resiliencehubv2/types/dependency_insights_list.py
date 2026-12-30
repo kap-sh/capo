@@ -11,15 +11,6 @@ DependencyInsightsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyInsightsList) -> list:
-    import capo_resiliencehubv2.types.dependency_insight
-
-    out: list = []
-    for item in value:
-        out.append(capo_resiliencehubv2.types.dependency_insight.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DependencyInsightsList:
     import capo_resiliencehubv2.types.dependency_insight
 

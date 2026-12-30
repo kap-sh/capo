@@ -61,30 +61,3 @@ def serialize_json(value: NewAssertionRule) -> dict:
     if "wait_period_ms" in value:
         out["WaitPeriodMs"] = value["wait_period_ms"]
     return out
-
-
-def deserialize_json(data: dict) -> NewAssertionRule:
-    out: NewAssertionRule = {}  # type: ignore[typeddict-item]
-    if data.get("AssertedControls") is not None:
-        import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
-
-        out["asserted_controls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.deserialize_json(
-                data["AssertedControls"]
-            )
-        )
-    if data.get("ControlPanelArn") is not None:
-        out["control_panel_arn"] = data["ControlPanelArn"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("RuleConfig") is not None:
-        import capo_route53_recovery_control_config.types.rule_config
-
-        out["rule_config"] = (
-            capo_route53_recovery_control_config.types.rule_config.deserialize_json(
-                data["RuleConfig"]
-            )
-        )
-    if data.get("WaitPeriodMs") is not None:
-        out["wait_period_ms"] = data["WaitPeriodMs"]
-    return out

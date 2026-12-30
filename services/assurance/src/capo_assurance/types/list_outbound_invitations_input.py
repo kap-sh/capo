@@ -37,22 +37,3 @@ def serialize_cbor(value: ListOutboundInvitationsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListOutboundInvitationsInput:
-    out: ListOutboundInvitationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("status") is not None:
-        import capo_assurance.types.invitation_status
-
-        out["status"] = capo_assurance.types.invitation_status.deserialize_cbor(
-            data["status"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -72,65 +72,6 @@ class Control(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Control) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        import capo_auditmanager.types.control_type
-
-        out["type"] = capo_auditmanager.types.control_type.serialize_json(value["type"])
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "testing_information" in value:
-        out["testingInformation"] = value["testing_information"]
-    if "action_plan_title" in value:
-        out["actionPlanTitle"] = value["action_plan_title"]
-    if "action_plan_instructions" in value:
-        out["actionPlanInstructions"] = value["action_plan_instructions"]
-    if "control_sources" in value:
-        out["controlSources"] = value["control_sources"]
-    if "control_mapping_sources" in value:
-        import capo_auditmanager.types.control_mapping_sources
-
-        out["controlMappingSources"] = (
-            capo_auditmanager.types.control_mapping_sources.serialize_json(
-                value["control_mapping_sources"]
-            )
-        )
-    if "created_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["createdAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["lastUpdatedAt"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "last_updated_by" in value:
-        out["lastUpdatedBy"] = value["last_updated_by"]
-    if "tags" in value:
-        import capo_auditmanager.types.tag_map
-
-        out["tags"] = capo_auditmanager.types.tag_map.serialize_json(value["tags"])
-    if "state" in value:
-        import capo_auditmanager.types.control_state
-
-        out["state"] = capo_auditmanager.types.control_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Control:
     out: Control = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

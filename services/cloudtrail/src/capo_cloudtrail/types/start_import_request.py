@@ -60,38 +60,3 @@ def serialize_aws_json_1_1(value: StartImportRequest) -> dict:
     if "import_id" in value:
         out["ImportId"] = value["import_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartImportRequest:
-    out: StartImportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Destinations") is not None:
-        import capo_cloudtrail.types.import_destinations
-
-        out["destinations"] = (
-            capo_cloudtrail.types.import_destinations.deserialize_aws_json_1_1(
-                data["Destinations"]
-            )
-        )
-    if data.get("ImportSource") is not None:
-        import capo_cloudtrail.types.import_source
-
-        out["import_source"] = (
-            capo_cloudtrail.types.import_source.deserialize_aws_json_1_1(
-                data["ImportSource"]
-            )
-        )
-    if data.get("StartEventTime") is not None:
-        import capo_cloudtrail.types.date
-
-        out["start_event_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
-            data["StartEventTime"]
-        )
-    if data.get("EndEventTime") is not None:
-        import capo_cloudtrail.types.date
-
-        out["end_event_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
-            data["EndEventTime"]
-        )
-    if data.get("ImportId") is not None:
-        out["import_id"] = data["ImportId"]
-    return out

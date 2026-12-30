@@ -16,20 +16,6 @@ class SearchOpportunitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchOpportunitiesResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.opportunity_search_summaries
-
-    out["OpportunitySearchSummaries"] = (
-        capo_partnercentral_selling.types.opportunity_search_summaries.serialize_aws_json_1_0(
-            value["opportunity_search_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SearchOpportunitiesResponse:
     out: SearchOpportunitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("OpportunitySearchSummaries") is not None:

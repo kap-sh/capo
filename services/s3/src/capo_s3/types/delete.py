@@ -28,19 +28,3 @@ def serialize_xml(value: Delete, parent: Element, tag: str) -> None:
     )
     if "quiet" in value:
         SubElement(el, "Quiet").text = "true" if value["quiet"] else "false"
-
-
-def deserialize_xml(el: Element) -> Delete:
-    out: Delete = {}  # type: ignore[typeddict-item]
-    if el.find("Object") is not None:
-        import capo_s3.types.object_identifier_list
-
-        out["objects"] = capo_s3.types.object_identifier_list.deserialize_xml_flat(
-            el, "Object"
-        )
-    else:
-        out["objects"] = []
-    child_quiet = el.find("Quiet")
-    if child_quiet is not None:
-        out["quiet"] = (child_quiet.text or "").lower() == "true"
-    return out

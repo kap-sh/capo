@@ -27,12 +27,3 @@ def serialize_json(value: DescribeRecoverySnapshotsRequestFilters) -> dict:
     if "to_date_time" in value:
         out["toDateTime"] = value["to_date_time"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeRecoverySnapshotsRequestFilters:
-    out: DescribeRecoverySnapshotsRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("fromDateTime") is not None:
-        out["from_date_time"] = data["fromDateTime"]
-    if data.get("toDateTime") is not None:
-        out["to_date_time"] = data["toDateTime"]
-    return out

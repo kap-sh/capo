@@ -18,23 +18,6 @@ class ResourceProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProperty) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "last_reported_at" in value:
-        import capo_resource_explorer_2._protocol.serialize
-
-        out["LastReportedAt"] = (
-            capo_resource_explorer_2._protocol.serialize.fmt_date_time(
-                value["last_reported_at"]
-            )
-        )
-    if "data" in value:
-        out["Data"] = value["data"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceProperty:
     out: ResourceProperty = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

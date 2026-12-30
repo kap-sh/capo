@@ -50,55 +50,6 @@ class EventLogEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventLogEntry) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["eventName"] = value["event_name"]
-    out["eventType"] = value["event_type"]
-    out["eventCategory"] = value["event_category"]
-    out["eventSource"] = value["event_source"]
-    import capo_codecatalyst._protocol.serialize
-
-    out["eventTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-        value["event_time"]
-    )
-    out["operationType"] = value["operation_type"]
-    import capo_codecatalyst.types.user_identity
-
-    out["userIdentity"] = capo_codecatalyst.types.user_identity.serialize_json(
-        value["user_identity"]
-    )
-    if "project_information" in value:
-        import capo_codecatalyst.types.project_information
-
-        out["projectInformation"] = (
-            capo_codecatalyst.types.project_information.serialize_json(
-                value["project_information"]
-            )
-        )
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "request_payload" in value:
-        import capo_codecatalyst.types.event_payload
-
-        out["requestPayload"] = capo_codecatalyst.types.event_payload.serialize_json(
-            value["request_payload"]
-        )
-    if "response_payload" in value:
-        import capo_codecatalyst.types.event_payload
-
-        out["responsePayload"] = capo_codecatalyst.types.event_payload.serialize_json(
-            value["response_payload"]
-        )
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "source_ip_address" in value:
-        out["sourceIpAddress"] = value["source_ip_address"]
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventLogEntry:
     out: EventLogEntry = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

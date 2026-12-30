@@ -16,19 +16,6 @@ class GetAgreementApprovalOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAgreementApprovalOutput) -> dict:
-    out: dict = {}
-    if "buyer_agreement_approval" in value:
-        import capo_marketplace_agreement.types.buyer_agreement_approval
-
-        out["buyerAgreementApproval"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval.serialize_aws_json_1_0(
-                value["buyer_agreement_approval"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAgreementApprovalOutput:
     out: GetAgreementApprovalOutput = {}  # type: ignore[typeddict-item]
     if data.get("buyerAgreementApproval") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetAgreementApprovalOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgreementApprovalOutput) -> dict:
-    out: dict = {}
-    if "buyer_agreement_approval" in value:
-        import capo_marketplace_agreement.types.buyer_agreement_approval
-
-        out["buyerAgreementApproval"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval.serialize_cbor(
-                value["buyer_agreement_approval"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAgreementApprovalOutput:
     out: GetAgreementApprovalOutput = {}  # type: ignore[typeddict-item]
     if data.get("buyerAgreementApproval") is not None:

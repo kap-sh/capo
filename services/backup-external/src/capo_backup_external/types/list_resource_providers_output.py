@@ -16,18 +16,6 @@ class ListResourceProvidersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceProvidersOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_backup_external.types.resource_provider_list
-
-    out["Items"] = capo_backup_external.types.resource_provider_list.serialize_json(
-        value["items"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourceProvidersOutput:
     out: ListResourceProvidersOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

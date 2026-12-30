@@ -38,59 +38,6 @@ class ServiceScoreEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceScoreEvent) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["timestamp"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-        value["timestamp"]
-    )
-    out["serviceArn"] = value["service_arn"]
-    import capo_resiliencehubv2.types.service_score_event_type
-
-    out["eventType"] = (
-        capo_resiliencehubv2.types.service_score_event_type.serialize_json(
-            value["event_type"]
-        )
-    )
-    if "old_score" in value:
-        out["oldScore"] = (
-            "NaN"
-            if value["old_score"] != value["old_score"]
-            else "Infinity"
-            if value["old_score"] == float("inf")
-            else "-Infinity"
-            if value["old_score"] == float("-inf")
-            else value["old_score"]
-        )
-    if "new_score" in value:
-        out["newScore"] = (
-            "NaN"
-            if value["new_score"] != value["new_score"]
-            else "Infinity"
-            if value["new_score"] == float("inf")
-            else "-Infinity"
-            if value["new_score"] == float("-inf")
-            else value["new_score"]
-        )
-    if "band" in value:
-        import capo_resiliencehubv2.types.score_band
-
-        out["band"] = capo_resiliencehubv2.types.score_band.serialize_json(
-            value["band"]
-        )
-    if "event_details" in value:
-        import capo_resiliencehubv2.types.service_score_event_details
-
-        out["eventDetails"] = (
-            capo_resiliencehubv2.types.service_score_event_details.serialize_json(
-                value["event_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceScoreEvent:
     out: ServiceScoreEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

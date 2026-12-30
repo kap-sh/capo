@@ -24,27 +24,6 @@ class UpdateFirewallEncryptionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: UpdateFirewallEncryptionConfigurationResponse,
-) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    if "encryption_configuration" in value:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> UpdateFirewallEncryptionConfigurationResponse:
@@ -67,25 +46,6 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFirewallEncryptionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    if "encryption_configuration" in value:
-        import capo_network_firewall.types.encryption_configuration
-
-        out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateFirewallEncryptionConfigurationResponse:
     out: UpdateFirewallEncryptionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:

@@ -9,15 +9,6 @@ ChoiceAnswers: TypeAlias = list["capo_wellarchitected.types.choice_answer.Choice
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChoiceAnswers) -> list:
-    import capo_wellarchitected.types.choice_answer
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.choice_answer.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ChoiceAnswers:
     import capo_wellarchitected.types.choice_answer
 

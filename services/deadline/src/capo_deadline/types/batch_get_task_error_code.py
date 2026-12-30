@@ -12,9 +12,5 @@ BatchGetTaskErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTaskErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BatchGetTaskErrorCode:
     return cast(BatchGetTaskErrorCode, data)

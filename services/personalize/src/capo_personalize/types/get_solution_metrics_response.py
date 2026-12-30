@@ -17,19 +17,6 @@ class GetSolutionMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSolutionMetricsResponse) -> dict:
-    out: dict = {}
-    if "solution_version_arn" in value:
-        out["solutionVersionArn"] = value["solution_version_arn"]
-    if "metrics" in value:
-        import capo_personalize.types.metrics
-
-        out["metrics"] = capo_personalize.types.metrics.serialize_aws_json_1_1(
-            value["metrics"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSolutionMetricsResponse:
     out: GetSolutionMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("solutionVersionArn") is not None:

@@ -11,7 +11,3 @@ QueueIds: TypeAlias = list["capo_deadline.types.queue_id.QueueId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: QueueIds) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> QueueIds:
-    return [item for item in data if item is not None]

@@ -19,21 +19,6 @@ class GetCloudFormationStackRecordsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCloudFormationStackRecordsResult) -> dict:
-    out: dict = {}
-    if "cloud_formation_stack_records" in value:
-        import capo_lightsail.types.cloud_formation_stack_record_list
-
-        out["cloudFormationStackRecords"] = (
-            capo_lightsail.types.cloud_formation_stack_record_list.serialize_aws_json_1_1(
-                value["cloud_formation_stack_records"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCloudFormationStackRecordsResult:
     out: GetCloudFormationStackRecordsResult = {}  # type: ignore[typeddict-item]
     if data.get("cloudFormationStackRecords") is not None:

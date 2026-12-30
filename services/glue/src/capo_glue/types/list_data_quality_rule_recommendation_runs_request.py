@@ -44,26 +44,3 @@ def serialize_aws_json_1_1(value: ListDataQualityRuleRecommendationRunsRequest) 
 
         out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> ListDataQualityRuleRecommendationRunsRequest:
-    out: ListDataQualityRuleRecommendationRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filter") is not None:
-        import capo_glue.types.data_quality_rule_recommendation_run_filter
-
-        out["filter"] = (
-            capo_glue.types.data_quality_rule_recommendation_run_filter.deserialize_aws_json_1_1(
-                data["Filter"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Tags") is not None:
-        import capo_glue.types.tags_map
-
-        out["tags"] = capo_glue.types.tags_map.deserialize_aws_json_1_1(data["Tags"])
-    return out

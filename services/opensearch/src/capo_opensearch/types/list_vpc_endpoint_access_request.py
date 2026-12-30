@@ -20,14 +20,3 @@ class ListVpcEndpointAccessRequest(TypedDict, closed=True):
 def serialize_json(value: ListVpcEndpointAccessRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListVpcEndpointAccessRequest:
-    out: ListVpcEndpointAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

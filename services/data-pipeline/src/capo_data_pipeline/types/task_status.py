@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datapipeline#TaskStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TaskStatus: TypeAlias = Literal[
     "FINISHED",
@@ -12,7 +12,3 @@ TaskStatus: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: TaskStatus) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> TaskStatus:
-    return cast(TaskStatus, data)

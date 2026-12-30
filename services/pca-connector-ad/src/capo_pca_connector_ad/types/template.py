@@ -46,57 +46,6 @@ class Template(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Template) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "connector_arn" in value:
-        out["ConnectorArn"] = value["connector_arn"]
-    if "definition" in value:
-        import capo_pca_connector_ad.types.template_definition
-
-        out["Definition"] = (
-            capo_pca_connector_ad.types.template_definition.serialize_json(
-                value["definition"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "object_identifier" in value:
-        out["ObjectIdentifier"] = value["object_identifier"]
-    if "policy_schema" in value:
-        out["PolicySchema"] = value["policy_schema"]
-    if "status" in value:
-        import capo_pca_connector_ad.types.template_status
-
-        out["Status"] = capo_pca_connector_ad.types.template_status.serialize_json(
-            value["status"]
-        )
-    if "revision" in value:
-        import capo_pca_connector_ad.types.template_revision
-
-        out["Revision"] = capo_pca_connector_ad.types.template_revision.serialize_json(
-            value["revision"]
-        )
-    if "created_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_pca_connector_ad.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_pca_connector_ad.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Template:
     out: Template = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

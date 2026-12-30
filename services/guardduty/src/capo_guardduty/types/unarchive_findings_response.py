@@ -8,11 +8,6 @@ class UnarchiveFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnarchiveFindingsResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UnarchiveFindingsResponse:
     out: UnarchiveFindingsResponse = {}  # type: ignore[typeddict-item]
     return out

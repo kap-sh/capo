@@ -27,36 +27,6 @@ class SnapToRoadsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapToRoadsResponse) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.road_snap_notice_list
-
-    out["Notices"] = capo_geo_routes.types.road_snap_notice_list.serialize_json(
-        value["notices"]
-    )
-    if "snapped_geometry" in value:
-        import capo_geo_routes.types.road_snap_snapped_geometry
-
-        out["SnappedGeometry"] = (
-            capo_geo_routes.types.road_snap_snapped_geometry.serialize_json(
-                value["snapped_geometry"]
-            )
-        )
-    import capo_geo_routes.types.geometry_format
-
-    out["SnappedGeometryFormat"] = capo_geo_routes.types.geometry_format.serialize_json(
-        value["snapped_geometry_format"]
-    )
-    import capo_geo_routes.types.road_snap_snapped_trace_point_list
-
-    out["SnappedTracePoints"] = (
-        capo_geo_routes.types.road_snap_snapped_trace_point_list.serialize_json(
-            value["snapped_trace_points"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SnapToRoadsResponse:
     out: SnapToRoadsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Notices") is not None:

@@ -13,17 +13,6 @@ class PlanningStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanningStats) -> dict:
-    out: dict = {}
-    if "objects_scanned" in value:
-        out["objectsScanned"] = value["objects_scanned"]
-    if "objects_planned" in value:
-        out["objectsPlanned"] = value["objects_planned"]
-    if "partition_count" in value:
-        out["partitionCount"] = value["partition_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> PlanningStats:
     out: PlanningStats = {}  # type: ignore[typeddict-item]
     if data.get("objectsScanned") is not None:

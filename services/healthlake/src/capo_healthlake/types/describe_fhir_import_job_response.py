@@ -18,18 +18,6 @@ class DescribeFHIRImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeFHIRImportJobResponse) -> dict:
-    out: dict = {}
-    import capo_healthlake.types.import_job_properties
-
-    out["ImportJobProperties"] = (
-        capo_healthlake.types.import_job_properties.serialize_aws_json_1_0(
-            value["import_job_properties"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeFHIRImportJobResponse:
     out: DescribeFHIRImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportJobProperties") is not None:

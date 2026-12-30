@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetFileUploadURLRequest) -> dict:
     out["AssignmentId"] = value["assignment_id"]
     out["QuestionIdentifier"] = value["question_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetFileUploadURLRequest:
-    out: GetFileUploadURLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssignmentId") is not None:
-        out["assignment_id"] = data["AssignmentId"]
-    else:
-        out["assignment_id"] = ""
-    if data.get("QuestionIdentifier") is not None:
-        out["question_identifier"] = data["QuestionIdentifier"]
-    else:
-        out["question_identifier"] = ""
-    return out

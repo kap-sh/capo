@@ -41,24 +41,3 @@ def serialize_json(value: CreateConfigurationRequest) -> dict:
             value["server_properties"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateConfigurationRequest:
-    out: CreateConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("kafkaVersions") is not None:
-        import capo_kafka.types.__list_of__string
-
-        out["kafka_versions"] = capo_kafka.types.__list_of__string.deserialize_json(
-            data["kafkaVersions"]
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("serverProperties") is not None:
-        import capo_kafka.types.__blob
-
-        out["server_properties"] = capo_kafka.types.__blob.deserialize_json(
-            data["serverProperties"]
-        )
-    return out

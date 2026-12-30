@@ -11,9 +11,5 @@ LayoutFormat: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LayoutFormat) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> LayoutFormat:
     return cast(LayoutFormat, data)

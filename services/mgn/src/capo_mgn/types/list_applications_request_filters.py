@@ -38,24 +38,3 @@ def serialize_json(value: ListApplicationsRequestFilters) -> dict:
             value["wave_i_ds"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListApplicationsRequestFilters:
-    out: ListApplicationsRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("applicationIDs") is not None:
-        import capo_mgn.types.application_i_ds_filter
-
-        out["application_i_ds"] = (
-            capo_mgn.types.application_i_ds_filter.deserialize_json(
-                data["applicationIDs"]
-            )
-        )
-    if data.get("isArchived") is not None:
-        out["is_archived"] = data["isArchived"]
-    if data.get("waveIDs") is not None:
-        import capo_mgn.types.wave_i_ds_filter
-
-        out["wave_i_ds"] = capo_mgn.types.wave_i_ds_filter.deserialize_json(
-            data["waveIDs"]
-        )
-    return out

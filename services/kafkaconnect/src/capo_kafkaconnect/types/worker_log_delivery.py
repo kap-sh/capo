@@ -45,28 +45,3 @@ def serialize_json(value: WorkerLogDelivery) -> dict:
 
         out["s3"] = capo_kafkaconnect.types.s3_log_delivery.serialize_json(value["s3"])
     return out
-
-
-def deserialize_json(data: dict) -> WorkerLogDelivery:
-    out: WorkerLogDelivery = {}  # type: ignore[typeddict-item]
-    if data.get("cloudWatchLogs") is not None:
-        import capo_kafkaconnect.types.cloud_watch_logs_log_delivery
-
-        out["cloud_watch_logs"] = (
-            capo_kafkaconnect.types.cloud_watch_logs_log_delivery.deserialize_json(
-                data["cloudWatchLogs"]
-            )
-        )
-    if data.get("firehose") is not None:
-        import capo_kafkaconnect.types.firehose_log_delivery
-
-        out["firehose"] = (
-            capo_kafkaconnect.types.firehose_log_delivery.deserialize_json(
-                data["firehose"]
-            )
-        )
-    if data.get("s3") is not None:
-        import capo_kafkaconnect.types.s3_log_delivery
-
-        out["s3"] = capo_kafkaconnect.types.s3_log_delivery.deserialize_json(data["s3"])
-    return out

@@ -29,31 +29,6 @@ class TestStateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestStateOutput) -> dict:
-    out: dict = {}
-    if "output" in value:
-        out["output"] = value["output"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "cause" in value:
-        out["cause"] = value["cause"]
-    if "inspection_data" in value:
-        import capo_sfn.types.inspection_data
-
-        out["inspectionData"] = capo_sfn.types.inspection_data.serialize_aws_json_1_0(
-            value["inspection_data"]
-        )
-    if "next_state" in value:
-        out["nextState"] = value["next_state"]
-    if "status" in value:
-        import capo_sfn.types.test_execution_status
-
-        out["status"] = capo_sfn.types.test_execution_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TestStateOutput:
     out: TestStateOutput = {}  # type: ignore[typeddict-item]
     if data.get("output") is not None:

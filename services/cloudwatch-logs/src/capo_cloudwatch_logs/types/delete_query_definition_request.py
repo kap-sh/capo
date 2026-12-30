@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteQueryDefinitionRequest) -> dict:
     out: dict = {}
     out["queryDefinitionId"] = value["query_definition_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteQueryDefinitionRequest:
-    out: DeleteQueryDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("queryDefinitionId") is not None:
-        out["query_definition_id"] = data["queryDefinitionId"]
-    else:
-        out["query_definition_id"] = ""
-    return out

@@ -38,43 +38,6 @@ class AssociatedPermission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedPermission) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "permission_version" in value:
-        out["permissionVersion"] = value["permission_version"]
-    if "default_version" in value:
-        out["defaultVersion"] = value["default_version"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "feature_set" in value:
-        import capo_ram.types.permission_feature_set
-
-        out["featureSet"] = capo_ram.types.permission_feature_set.serialize_json(
-            value["feature_set"]
-        )
-    if "last_updated_time" in value:
-        import capo_ram.types.date_time
-
-        out["lastUpdatedTime"] = capo_ram.types.date_time.serialize_json(
-            value["last_updated_time"]
-        )
-    if "resource_share_arn" in value:
-        out["resourceShareArn"] = value["resource_share_arn"]
-    if "permission_template_parameters" in value:
-        import capo_ram.types.permission_template_parameter_list
-
-        out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_template_parameter_list.serialize_json(
-                value["permission_template_parameters"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatedPermission:
     out: AssociatedPermission = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

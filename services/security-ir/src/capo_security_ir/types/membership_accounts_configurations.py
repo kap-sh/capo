@@ -18,21 +18,6 @@ class MembershipAccountsConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipAccountsConfigurations) -> dict:
-    out: dict = {}
-    if "cover_entire_organization" in value:
-        out["coverEntireOrganization"] = value["cover_entire_organization"]
-    if "organizational_units" in value:
-        import capo_security_ir.types.organizational_units
-
-        out["organizationalUnits"] = (
-            capo_security_ir.types.organizational_units.serialize_json(
-                value["organizational_units"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MembershipAccountsConfigurations:
     out: MembershipAccountsConfigurations = {}  # type: ignore[typeddict-item]
     if data.get("coverEntireOrganization") is not None:

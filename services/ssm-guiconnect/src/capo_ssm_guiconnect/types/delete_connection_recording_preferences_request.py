@@ -19,10 +19,3 @@ def serialize_json(value: DeleteConnectionRecordingPreferencesRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteConnectionRecordingPreferencesRequest:
-    out: DeleteConnectionRecordingPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

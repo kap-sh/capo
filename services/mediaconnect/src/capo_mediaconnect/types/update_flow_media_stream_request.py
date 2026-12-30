@@ -57,38 +57,3 @@ def serialize_json(value: UpdateFlowMediaStreamRequest) -> dict:
     if "video_format" in value:
         out["videoFormat"] = value["video_format"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFlowMediaStreamRequest:
-    out: UpdateFlowMediaStreamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("attributes") is not None:
-        import capo_mediaconnect.types.media_stream_attributes_request
-
-        out["attributes"] = (
-            capo_mediaconnect.types.media_stream_attributes_request.deserialize_json(
-                data["attributes"]
-            )
-        )
-    if data.get("clockRate") is not None:
-        out["clock_rate"] = data["clockRate"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("FlowArn") is not None:
-        out["flow_arn"] = data["FlowArn"]
-    else:
-        out["flow_arn"] = ""
-    if data.get("MediaStreamName") is not None:
-        out["media_stream_name"] = data["MediaStreamName"]
-    else:
-        out["media_stream_name"] = ""
-    if data.get("mediaStreamType") is not None:
-        import capo_mediaconnect.types.media_stream_type
-
-        out["media_stream_type"] = (
-            capo_mediaconnect.types.media_stream_type.deserialize_json(
-                data["mediaStreamType"]
-            )
-        )
-    if data.get("videoFormat") is not None:
-        out["video_format"] = data["videoFormat"]
-    return out

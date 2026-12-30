@@ -46,42 +46,6 @@ class SubStatementData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubStatementData) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Duration"] = value.get("duration", 0)
-    if "error" in value:
-        out["Error"] = value["error"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "created_at" in value:
-        import capo_redshift_data.types._prelude.timestamp
-
-        out["CreatedAt"] = (
-            capo_redshift_data.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["created_at"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_redshift_data.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_redshift_data.types._prelude.timestamp.serialize_aws_json_1_1(
-                value["updated_at"]
-            )
-        )
-    if "query_string" in value:
-        out["QueryString"] = value["query_string"]
-    out["ResultRows"] = value.get("result_rows", 0)
-    out["ResultSize"] = value.get("result_size", 0)
-    out["RedshiftQueryId"] = value.get("redshift_query_id", 0)
-    if "redshift_query_uuid" in value:
-        out["RedshiftQueryUuid"] = value["redshift_query_uuid"]
-    if "has_result_set" in value:
-        out["HasResultSet"] = value["has_result_set"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubStatementData:
     out: SubStatementData = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

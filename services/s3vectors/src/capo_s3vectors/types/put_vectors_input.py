@@ -39,22 +39,3 @@ def serialize_json(value: PutVectorsInput) -> dict:
         value["vectors"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutVectorsInput:
-    out: PutVectorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("vectorBucketName") is not None:
-        out["vector_bucket_name"] = data["vectorBucketName"]
-    if data.get("indexName") is not None:
-        out["index_name"] = data["indexName"]
-    if data.get("indexArn") is not None:
-        out["index_arn"] = data["indexArn"]
-    if data.get("vectors") is not None:
-        import capo_s3vectors.types.put_vectors_input_list
-
-        out["vectors"] = capo_s3vectors.types.put_vectors_input_list.deserialize_json(
-            data["vectors"]
-        )
-    else:
-        out["vectors"] = []
-    return out

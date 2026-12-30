@@ -16,13 +16,6 @@ class PutConformancePackResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutConformancePackResponse) -> dict:
-    out: dict = {}
-    if "conformance_pack_arn" in value:
-        out["ConformancePackArn"] = value["conformance_pack_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutConformancePackResponse:
     out: PutConformancePackResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackArn") is not None:

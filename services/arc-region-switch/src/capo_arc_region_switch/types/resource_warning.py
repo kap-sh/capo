@@ -35,39 +35,6 @@ class ResourceWarning(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceWarning) -> dict:
-    out: dict = {}
-    if "workflow" in value:
-        import capo_arc_region_switch.types.minimal_workflow
-
-        out["workflow"] = (
-            capo_arc_region_switch.types.minimal_workflow.serialize_aws_json_1_0(
-                value["workflow"]
-            )
-        )
-    out["version"] = value["version"]
-    if "step_name" in value:
-        out["stepName"] = value["step_name"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    import capo_arc_region_switch.types.resource_warning_status
-
-    out["warningStatus"] = (
-        capo_arc_region_switch.types.resource_warning_status.serialize_aws_json_1_0(
-            value["warning_status"]
-        )
-    )
-    import capo_arc_region_switch.types._prelude.timestamp
-
-    out["warningUpdatedTime"] = (
-        capo_arc_region_switch.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["warning_updated_time"]
-        )
-    )
-    out["warningMessage"] = value["warning_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceWarning:
     out: ResourceWarning = {}  # type: ignore[typeddict-item]
     if data.get("workflow") is not None:
@@ -123,37 +90,6 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceWarning:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceWarning) -> dict:
-    out: dict = {}
-    if "workflow" in value:
-        import capo_arc_region_switch.types.minimal_workflow
-
-        out["workflow"] = capo_arc_region_switch.types.minimal_workflow.serialize_cbor(
-            value["workflow"]
-        )
-    out["version"] = value["version"]
-    if "step_name" in value:
-        out["stepName"] = value["step_name"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    import capo_arc_region_switch.types.resource_warning_status
-
-    out["warningStatus"] = (
-        capo_arc_region_switch.types.resource_warning_status.serialize_cbor(
-            value["warning_status"]
-        )
-    )
-    import capo_arc_region_switch.types._prelude.timestamp
-
-    out["warningUpdatedTime"] = (
-        capo_arc_region_switch.types._prelude.timestamp.serialize_cbor(
-            value["warning_updated_time"]
-        )
-    )
-    out["warningMessage"] = value["warning_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ResourceWarning:
     out: ResourceWarning = {}  # type: ignore[typeddict-item]
     if data.get("workflow") is not None:

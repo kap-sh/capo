@@ -8,11 +8,6 @@ class StopChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopChannelResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StopChannelResponse:
     out: StopChannelResponse = {}  # type: ignore[typeddict-item]
     return out

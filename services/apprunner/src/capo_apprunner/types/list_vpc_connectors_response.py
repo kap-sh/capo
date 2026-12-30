@@ -17,18 +17,6 @@ class ListVpcConnectorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVpcConnectorsResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.vpc_connectors
-
-    out["VpcConnectors"] = capo_apprunner.types.vpc_connectors.serialize_aws_json_1_0(
-        value["vpc_connectors"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListVpcConnectorsResponse:
     out: ListVpcConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcConnectors") is not None:

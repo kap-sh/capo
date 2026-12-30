@@ -24,21 +24,6 @@ class ParentStepDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParentStepDetails) -> dict:
-    out: dict = {}
-    if "step_execution_id" in value:
-        out["StepExecutionId"] = value["step_execution_id"]
-    if "step_name" in value:
-        out["StepName"] = value["step_name"]
-    if "action" in value:
-        out["Action"] = value["action"]
-    if "iteration" in value:
-        out["Iteration"] = value["iteration"]
-    if "iterator_value" in value:
-        out["IteratorValue"] = value["iterator_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ParentStepDetails:
     out: ParentStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("StepExecutionId") is not None:

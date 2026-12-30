@@ -24,20 +24,3 @@ def serialize_json(value: UpdateDomainReplicaDefinitionRequest) -> dict:
     out: dict = {}
     out["DeadLetterQueueUrl"] = value["dead_letter_queue_url"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDomainReplicaDefinitionRequest:
-    out: UpdateDomainReplicaDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("Region") is not None:
-        out["region"] = data["Region"]
-    else:
-        out["region"] = ""
-    if data.get("DeadLetterQueueUrl") is not None:
-        out["dead_letter_queue_url"] = data["DeadLetterQueueUrl"]
-    else:
-        out["dead_letter_queue_url"] = ""
-    return out

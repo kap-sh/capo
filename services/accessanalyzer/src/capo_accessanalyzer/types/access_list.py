@@ -16,14 +16,3 @@ def serialize_json(value: AccessList) -> list:
     for item in value:
         out.append(capo_accessanalyzer.types.access.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AccessList:
-    import capo_accessanalyzer.types.access
-
-    out: AccessList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_accessanalyzer.types.access.deserialize_json(item))
-    return out

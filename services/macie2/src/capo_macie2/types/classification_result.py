@@ -33,37 +33,6 @@ class ClassificationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClassificationResult) -> dict:
-    out: dict = {}
-    if "additional_occurrences" in value:
-        out["additionalOccurrences"] = value["additional_occurrences"]
-    if "custom_data_identifiers" in value:
-        import capo_macie2.types.custom_data_identifiers
-
-        out["customDataIdentifiers"] = (
-            capo_macie2.types.custom_data_identifiers.serialize_json(
-                value["custom_data_identifiers"]
-            )
-        )
-    if "mime_type" in value:
-        out["mimeType"] = value["mime_type"]
-    if "sensitive_data" in value:
-        import capo_macie2.types.sensitive_data
-
-        out["sensitiveData"] = capo_macie2.types.sensitive_data.serialize_json(
-            value["sensitive_data"]
-        )
-    if "size_classified" in value:
-        out["sizeClassified"] = value["size_classified"]
-    if "status" in value:
-        import capo_macie2.types.classification_result_status
-
-        out["status"] = capo_macie2.types.classification_result_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClassificationResult:
     out: ClassificationResult = {}  # type: ignore[typeddict-item]
     if data.get("additionalOccurrences") is not None:

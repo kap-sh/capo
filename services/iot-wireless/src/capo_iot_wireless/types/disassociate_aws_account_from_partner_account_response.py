@@ -8,11 +8,6 @@ class DisassociateAwsAccountFromPartnerAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateAwsAccountFromPartnerAccountResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateAwsAccountFromPartnerAccountResponse:
     out: DisassociateAwsAccountFromPartnerAccountResponse = {}  # type: ignore[typeddict-item]
     return out

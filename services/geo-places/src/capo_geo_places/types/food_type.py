@@ -19,16 +19,6 @@ class FoodType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FoodType) -> dict:
-    out: dict = {}
-    out["LocalizedName"] = value["localized_name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "primary" in value:
-        out["Primary"] = value["primary"]
-    return out
-
-
 def deserialize_json(data: dict) -> FoodType:
     out: FoodType = {}  # type: ignore[typeddict-item]
     if data.get("LocalizedName") is not None:

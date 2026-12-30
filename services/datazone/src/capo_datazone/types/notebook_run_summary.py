@@ -50,56 +50,6 @@ class NotebookRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotebookRunSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["domainId"] = value["domain_id"]
-    out["owningProjectId"] = value["owning_project_id"]
-    out["notebookId"] = value["notebook_id"]
-    if "schedule_id" in value:
-        out["scheduleId"] = value["schedule_id"]
-    import capo_datazone.types.notebook_run_status
-
-    out["status"] = capo_datazone.types.notebook_run_status.serialize_json(
-        value["status"]
-    )
-    if "trigger_source" in value:
-        import capo_datazone.types.trigger_source
-
-        out["triggerSource"] = capo_datazone.types.trigger_source.serialize_json(
-            value["trigger_source"]
-        )
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "started_at" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["startedAt"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "completed_at" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["completedAt"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["completed_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NotebookRunSummary:
     out: NotebookRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

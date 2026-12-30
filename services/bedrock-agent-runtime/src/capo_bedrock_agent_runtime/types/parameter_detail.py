@@ -33,24 +33,3 @@ def serialize_json(value: ParameterDetail) -> dict:
     if "required" in value:
         out["required"] = value["required"]
     return out
-
-
-def deserialize_json(data: dict) -> ParameterDetail:
-    out: ParameterDetail = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("type") is not None:
-        import capo_bedrock_agent_runtime.types.parameter_type
-
-        out["type"] = capo_bedrock_agent_runtime.types.parameter_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.parameter_type.ParameterType", ""
-        )
-    if data.get("required") is not None:
-        out["required"] = data["required"]
-    return out

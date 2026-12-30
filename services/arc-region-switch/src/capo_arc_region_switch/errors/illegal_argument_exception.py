@@ -11,12 +11,6 @@ class IllegalArgumentException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IllegalArgumentException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IllegalArgumentException_:
     out: IllegalArgumentException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
@@ -27,12 +21,6 @@ def deserialize_aws_json_1_0(data: dict) -> IllegalArgumentException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IllegalArgumentException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> IllegalArgumentException_:
     out: IllegalArgumentException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

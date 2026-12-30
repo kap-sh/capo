@@ -30,45 +30,6 @@ class DeauthorizeConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeauthorizeConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection_arn" in value:
-        out["ConnectionArn"] = value["connection_arn"]
-    if "connection_state" in value:
-        import capo_cloudwatch_events.types.connection_state
-
-        out["ConnectionState"] = (
-            capo_cloudwatch_events.types.connection_state.serialize_aws_json_1_1(
-                value["connection_state"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["CreationTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["creation_time"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "last_authorized_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["LastAuthorizedTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["last_authorized_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeauthorizeConnectionResponse:
     out: DeauthorizeConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:

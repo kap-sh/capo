@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.signing_key_integer
@@ -60,54 +60,6 @@ class KeySigningKey(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: KeySigningKey, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "name" in value:
-        SubElement(el, "Name").text = str(value["name"])
-    if "kms_arn" in value:
-        SubElement(el, "KmsArn").text = str(value["kms_arn"])
-    SubElement(el, "Flag").text = str(value.get("flag", 0))
-    if "signing_algorithm_mnemonic" in value:
-        SubElement(el, "SigningAlgorithmMnemonic").text = str(
-            value["signing_algorithm_mnemonic"]
-        )
-    SubElement(el, "SigningAlgorithmType").text = str(
-        value.get("signing_algorithm_type", 0)
-    )
-    if "digest_algorithm_mnemonic" in value:
-        SubElement(el, "DigestAlgorithmMnemonic").text = str(
-            value["digest_algorithm_mnemonic"]
-        )
-    SubElement(el, "DigestAlgorithmType").text = str(
-        value.get("digest_algorithm_type", 0)
-    )
-    SubElement(el, "KeyTag").text = str(value.get("key_tag", 0))
-    if "digest_value" in value:
-        SubElement(el, "DigestValue").text = str(value["digest_value"])
-    if "public_key" in value:
-        SubElement(el, "PublicKey").text = str(value["public_key"])
-    if "ds_record" in value:
-        SubElement(el, "DSRecord").text = str(value["ds_record"])
-    if "dnskey_record" in value:
-        SubElement(el, "DNSKEYRecord").text = str(value["dnskey_record"])
-    if "status" in value:
-        SubElement(el, "Status").text = str(value["status"])
-    if "status_message" in value:
-        SubElement(el, "StatusMessage").text = str(value["status_message"])
-    if "created_date" in value:
-        import capo_route_53.types.time_stamp
-
-        capo_route_53.types.time_stamp.serialize_xml(
-            value["created_date"], el, "CreatedDate"
-        )
-    if "last_modified_date" in value:
-        import capo_route_53.types.time_stamp
-
-        capo_route_53.types.time_stamp.serialize_xml(
-            value["last_modified_date"], el, "LastModifiedDate"
-        )
-
-
 def deserialize_xml(el: Element) -> KeySigningKey:
     out: KeySigningKey = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

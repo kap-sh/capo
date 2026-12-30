@@ -8,11 +8,6 @@ class DisassociateWirelessDeviceFromMulticastGroupResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateWirelessDeviceFromMulticastGroupResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> DisassociateWirelessDeviceFromMulticastGroupResponse:

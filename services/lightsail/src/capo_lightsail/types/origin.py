@@ -38,45 +38,6 @@ class Origin(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Origin) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "region_name" in value:
-        import capo_lightsail.types.region_name
-
-        out["regionName"] = capo_lightsail.types.region_name.serialize_aws_json_1_1(
-            value["region_name"]
-        )
-    if "protocol_policy" in value:
-        import capo_lightsail.types.origin_protocol_policy_enum
-
-        out["protocolPolicy"] = (
-            capo_lightsail.types.origin_protocol_policy_enum.serialize_aws_json_1_1(
-                value["protocol_policy"]
-            )
-        )
-    if "response_timeout" in value:
-        out["responseTimeout"] = value["response_timeout"]
-    if "ip_address_type" in value:
-        import capo_lightsail.types.origin_ip_address_type_enum
-
-        out["ipAddressType"] = (
-            capo_lightsail.types.origin_ip_address_type_enum.serialize_aws_json_1_1(
-                value["ip_address_type"]
-            )
-        )
-    if "is_private_origin_access_enabled" in value:
-        out["isPrivateOriginAccessEnabled"] = value["is_private_origin_access_enabled"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Origin:
     out: Origin = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -55,69 +55,6 @@ class GetDataSourceRunOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataSourceRunOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["dataSourceId"] = value["data_source_id"]
-    out["id"] = value["id"]
-    out["projectId"] = value["project_id"]
-    import capo_datazone.types.data_source_run_status
-
-    out["status"] = capo_datazone.types.data_source_run_status.serialize_json(
-        value["status"]
-    )
-    import capo_datazone.types.data_source_run_type
-
-    out["type"] = capo_datazone.types.data_source_run_type.serialize_json(value["type"])
-    if "data_source_configuration_snapshot" in value:
-        out["dataSourceConfigurationSnapshot"] = value[
-            "data_source_configuration_snapshot"
-        ]
-    if "run_statistics_for_assets" in value:
-        import capo_datazone.types.run_statistics_for_assets
-
-        out["runStatisticsForAssets"] = (
-            capo_datazone.types.run_statistics_for_assets.serialize_json(
-                value["run_statistics_for_assets"]
-            )
-        )
-    if "lineage_summary" in value:
-        import capo_datazone.types.data_source_run_lineage_summary
-
-        out["lineageSummary"] = (
-            capo_datazone.types.data_source_run_lineage_summary.serialize_json(
-                value["lineage_summary"]
-            )
-        )
-    if "error_message" in value:
-        import capo_datazone.types.data_source_error_message
-
-        out["errorMessage"] = (
-            capo_datazone.types.data_source_error_message.serialize_json(
-                value["error_message"]
-            )
-        )
-    import capo_datazone.types.date_time
-
-    out["createdAt"] = capo_datazone.types.date_time.serialize_json(value["created_at"])
-    import capo_datazone.types.date_time
-
-    out["updatedAt"] = capo_datazone.types.date_time.serialize_json(value["updated_at"])
-    if "started_at" in value:
-        import capo_datazone.types.date_time
-
-        out["startedAt"] = capo_datazone.types.date_time.serialize_json(
-            value["started_at"]
-        )
-    if "stopped_at" in value:
-        import capo_datazone.types.date_time
-
-        out["stoppedAt"] = capo_datazone.types.date_time.serialize_json(
-            value["stopped_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataSourceRunOutput:
     out: GetDataSourceRunOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

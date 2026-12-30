@@ -14,13 +14,6 @@ class CreateGraphResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGraphResponse) -> dict:
-    out: dict = {}
-    if "graph_arn" in value:
-        out["GraphArn"] = value["graph_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateGraphResponse:
     out: CreateGraphResponse = {}  # type: ignore[typeddict-item]
     if data.get("GraphArn") is not None:

@@ -22,16 +22,3 @@ class DisassociateMemberFromFarmRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateMemberFromFarmRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateMemberFromFarmRequest:
-    out: DisassociateMemberFromFarmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("principalId") is not None:
-        out["principal_id"] = data["principalId"]
-    else:
-        out["principal_id"] = ""
-    return out

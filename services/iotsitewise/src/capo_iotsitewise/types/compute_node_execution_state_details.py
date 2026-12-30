@@ -19,23 +19,6 @@ class ComputeNodeExecutionStateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeNodeExecutionStateDetails) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.compute_node_error_code
-
-    out["code"] = capo_iotsitewise.types.compute_node_error_code.serialize_json(
-        value["code"]
-    )
-    out["message"] = value["message"]
-    if "details" in value:
-        import capo_iotsitewise.types.detailed_error_list
-
-        out["details"] = capo_iotsitewise.types.detailed_error_list.serialize_json(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ComputeNodeExecutionStateDetails:
     out: ComputeNodeExecutionStateDetails = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

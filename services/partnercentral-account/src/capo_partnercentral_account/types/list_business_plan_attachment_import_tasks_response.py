@@ -17,22 +17,6 @@ class ListBusinessPlanAttachmentImportTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: ListBusinessPlanAttachmentImportTasksResponse,
-) -> dict:
-    out: dict = {}
-    import capo_partnercentral_account.types.business_plan_attachment_import_task_list
-
-    out["Tasks"] = (
-        capo_partnercentral_account.types.business_plan_attachment_import_task_list.serialize_aws_json_1_0(
-            value["tasks"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> ListBusinessPlanAttachmentImportTasksResponse:

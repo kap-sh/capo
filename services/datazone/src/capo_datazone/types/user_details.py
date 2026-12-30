@@ -9,12 +9,6 @@ class UserDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserDetails) -> dict:
-    out: dict = {}
-    out["userId"] = value["user_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserDetails:
     out: UserDetails = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

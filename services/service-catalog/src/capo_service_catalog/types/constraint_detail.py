@@ -29,23 +29,6 @@ class ConstraintDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConstraintDetail) -> dict:
-    out: dict = {}
-    if "constraint_id" in value:
-        out["ConstraintId"] = value["constraint_id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "portfolio_id" in value:
-        out["PortfolioId"] = value["portfolio_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConstraintDetail:
     out: ConstraintDetail = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintId") is not None:
@@ -64,23 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> ConstraintDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConstraintDetail) -> dict:
-    out: dict = {}
-    if "constraint_id" in value:
-        out["ConstraintId"] = value["constraint_id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "portfolio_id" in value:
-        out["PortfolioId"] = value["portfolio_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConstraintDetail:
     out: ConstraintDetail = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintId") is not None:

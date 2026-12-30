@@ -18,12 +18,3 @@ def serialize_json(value: GuardrailCrossRegionConfig) -> dict:
     out: dict = {}
     out["guardrailProfileIdentifier"] = value["guardrail_profile_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailCrossRegionConfig:
-    out: GuardrailCrossRegionConfig = {}  # type: ignore[typeddict-item]
-    if data.get("guardrailProfileIdentifier") is not None:
-        out["guardrail_profile_identifier"] = data["guardrailProfileIdentifier"]
-    else:
-        out["guardrail_profile_identifier"] = ""
-    return out

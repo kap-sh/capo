@@ -20,21 +20,6 @@ class GeoMatchSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeoMatchSet) -> dict:
-    out: dict = {}
-    out["GeoMatchSetId"] = value["geo_match_set_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    import capo_waf.types.geo_match_constraints
-
-    out["GeoMatchConstraints"] = (
-        capo_waf.types.geo_match_constraints.serialize_aws_json_1_1(
-            value["geo_match_constraints"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GeoMatchSet:
     out: GeoMatchSet = {}  # type: ignore[typeddict-item]
     if data.get("GeoMatchSetId") is not None:

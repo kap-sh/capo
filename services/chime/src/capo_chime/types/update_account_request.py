@@ -31,20 +31,3 @@ def serialize_json(value: UpdateAccountRequest) -> dict:
             value["default_license"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountRequest:
-    out: UpdateAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("DefaultLicense") is not None:
-        import capo_chime.types.license
-
-        out["default_license"] = capo_chime.types.license.deserialize_json(
-            data["DefaultLicense"]
-        )
-    return out

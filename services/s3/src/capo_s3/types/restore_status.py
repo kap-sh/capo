@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.is_restore_in_progress
@@ -23,20 +23,6 @@ class RestoreStatus(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RestoreStatus, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "is_restore_in_progress" in value:
-        SubElement(el, "IsRestoreInProgress").text = (
-            "true" if value["is_restore_in_progress"] else "false"
-        )
-    if "restore_expiry_date" in value:
-        import capo_s3.types.restore_expiry_date
-
-        capo_s3.types.restore_expiry_date.serialize_xml(
-            value["restore_expiry_date"], el, "RestoreExpiryDate"
-        )
-
-
 def deserialize_xml(el: Element) -> RestoreStatus:
     out: RestoreStatus = {}  # type: ignore[typeddict-item]
     child_is_restore_in_progress = el.find("IsRestoreInProgress")

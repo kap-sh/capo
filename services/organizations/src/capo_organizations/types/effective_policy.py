@@ -25,31 +25,6 @@ class EffectivePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EffectivePolicy) -> dict:
-    out: dict = {}
-    if "policy_content" in value:
-        out["PolicyContent"] = value["policy_content"]
-    if "last_updated_timestamp" in value:
-        import capo_organizations.types.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "target_id" in value:
-        out["TargetId"] = value["target_id"]
-    if "policy_type" in value:
-        import capo_organizations.types.effective_policy_type
-
-        out["PolicyType"] = (
-            capo_organizations.types.effective_policy_type.serialize_aws_json_1_1(
-                value["policy_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EffectivePolicy:
     out: EffectivePolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyContent") is not None:

@@ -21,16 +21,3 @@ def serialize_aws_json_1_1(value: UpdateSMBFileShareVisibilityInput) -> dict:
     out["GatewayARN"] = value["gateway_arn"]
     out["FileSharesVisible"] = value["file_shares_visible"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSMBFileShareVisibilityInput:
-    out: UpdateSMBFileShareVisibilityInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("FileSharesVisible") is not None:
-        out["file_shares_visible"] = data["FileSharesVisible"]
-    else:
-        out["file_shares_visible"] = False
-    return out

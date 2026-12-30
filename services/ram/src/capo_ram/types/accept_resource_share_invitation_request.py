@@ -22,14 +22,3 @@ def serialize_json(value: AcceptResourceShareInvitationRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AcceptResourceShareInvitationRequest:
-    out: AcceptResourceShareInvitationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceShareInvitationArn") is not None:
-        out["resource_share_invitation_arn"] = data["resourceShareInvitationArn"]
-    else:
-        out["resource_share_invitation_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -11,19 +11,6 @@ DatabaseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseList) -> list:
-    import capo_database_migration_service.types.database_response
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_database_migration_service.types.database_response.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> DatabaseList:
     import capo_database_migration_service.types.database_response
 

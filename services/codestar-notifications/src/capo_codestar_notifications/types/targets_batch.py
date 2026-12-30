@@ -11,17 +11,6 @@ TargetsBatch: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetsBatch) -> list:
-    import capo_codestar_notifications.types.target_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codestar_notifications.types.target_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TargetsBatch:
     import capo_codestar_notifications.types.target_summary
 

@@ -58,19 +58,6 @@ def serialize_json(value: TruckDimensions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TruckDimensions:
-    out: TruckDimensions = {}  # type: ignore[typeddict-item]
-    if data.get("Length") is not None:
-        out["length"] = float(data["Length"])
-    if data.get("Height") is not None:
-        out["height"] = float(data["Height"])
-    if data.get("Width") is not None:
-        out["width"] = float(data["Width"])
-    if data.get("Unit") is not None:
-        out["unit"] = data["Unit"]
-    return out
-
-
 def redact_sensitive(value: TruckDimensions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "length" in value:

@@ -38,23 +38,6 @@ def serialize_aws_json_1_0(value: CreateAddonInstanceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateAddonInstanceRequest:
-    out: CreateAddonInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AddonSubscriptionId") is not None:
-        out["addon_subscription_id"] = data["AddonSubscriptionId"]
-    else:
-        out["addon_subscription_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateAddonInstanceRequest) -> dict:
     out: dict = {}
@@ -65,19 +48,4 @@ def serialize_cbor(value: CreateAddonInstanceRequest) -> dict:
         import capo_mailmanager.types.tag_list
 
         out["Tags"] = capo_mailmanager.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateAddonInstanceRequest:
-    out: CreateAddonInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AddonSubscriptionId") is not None:
-        out["addon_subscription_id"] = data["AddonSubscriptionId"]
-    else:
-        out["addon_subscription_id"] = ""
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_cbor(data["Tags"])
     return out

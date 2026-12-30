@@ -34,49 +34,6 @@ class GetSegmentSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentSubscriptionResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_customer_profiles.types.segment_subscription_status
-
-        out["Status"] = (
-            capo_customer_profiles.types.segment_subscription_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "schedule_configuration" in value:
-        import capo_customer_profiles.types.schedule_configuration
-
-        out["ScheduleConfiguration"] = (
-            capo_customer_profiles.types.schedule_configuration.serialize_json(
-                value["schedule_configuration"]
-            )
-        )
-    if "scheduled_executions" in value:
-        import capo_customer_profiles.types.scheduled_executions
-
-        out["ScheduledExecutions"] = (
-            capo_customer_profiles.types.scheduled_executions.serialize_json(
-                value["scheduled_executions"]
-            )
-        )
-    if "started_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["StartedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSegmentSubscriptionResponse:
     out: GetSegmentSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

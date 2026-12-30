@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.instance_refresh_ids
     import capo_auto_scaling.types.max_records
@@ -47,26 +45,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
     if "max_records" in value:
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
-
-
-def deserialize_query(el: Element) -> DescribeInstanceRefreshesType:
-    out: DescribeInstanceRefreshesType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_instance_refresh_ids = el.find("InstanceRefreshIds")
-    if child_instance_refresh_ids is not None:
-        import capo_auto_scaling.types.instance_refresh_ids
-
-        out["instance_refresh_ids"] = (
-            capo_auto_scaling.types.instance_refresh_ids.deserialize_query(
-                child_instance_refresh_ids
-            )
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    return out

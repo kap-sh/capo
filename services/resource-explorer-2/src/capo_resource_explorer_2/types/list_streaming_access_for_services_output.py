@@ -16,20 +16,6 @@ class ListStreamingAccessForServicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamingAccessForServicesOutput) -> dict:
-    out: dict = {}
-    import capo_resource_explorer_2.types.streaming_access_details_list
-
-    out["StreamingAccessForServices"] = (
-        capo_resource_explorer_2.types.streaming_access_details_list.serialize_json(
-            value["streaming_access_for_services"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListStreamingAccessForServicesOutput:
     out: ListStreamingAccessForServicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamingAccessForServices") is not None:

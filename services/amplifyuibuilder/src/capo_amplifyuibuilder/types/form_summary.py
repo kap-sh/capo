@@ -29,25 +29,6 @@ class FormSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormSummary) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    import capo_amplifyuibuilder.types.form_data_type_config
-
-    out["dataType"] = capo_amplifyuibuilder.types.form_data_type_config.serialize_json(
-        value["data_type"]
-    )
-    out["environmentName"] = value["environment_name"]
-    import capo_amplifyuibuilder.types.form_action_type
-
-    out["formActionType"] = capo_amplifyuibuilder.types.form_action_type.serialize_json(
-        value["form_action_type"]
-    )
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> FormSummary:
     out: FormSummary = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

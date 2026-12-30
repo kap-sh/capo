@@ -19,21 +19,6 @@ class ListCallAnalyticsCategoriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCallAnalyticsCategoriesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "categories" in value:
-        import capo_transcribe.types.category_properties_list
-
-        out["Categories"] = (
-            capo_transcribe.types.category_properties_list.serialize_aws_json_1_1(
-                value["categories"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsCategoriesResponse:
     out: ListCallAnalyticsCategoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsCategoriesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCallAnalyticsCategoriesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "categories" in value:
-        import capo_transcribe.types.category_properties_list
-
-        out["Categories"] = (
-            capo_transcribe.types.category_properties_list.serialize_cbor(
-                value["categories"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListCallAnalyticsCategoriesResponse:
     out: ListCallAnalyticsCategoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

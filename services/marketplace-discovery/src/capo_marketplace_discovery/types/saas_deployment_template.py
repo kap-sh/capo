@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_discovery.errors import DeserializationError, SerializationError
+from capo_marketplace_discovery.errors import DeserializationError
 from capo_marketplace_discovery.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -23,23 +23,6 @@ SaasDeploymentTemplate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaasDeploymentTemplate) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SaasDeploymentTemplate: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "cloudFormationDeploymentTemplate" in value:
-        import capo_marketplace_discovery.types.saas_cloud_formation_deployment_template
-
-        return {
-            "cloudFormationDeploymentTemplate": capo_marketplace_discovery.types.saas_cloud_formation_deployment_template.serialize_json(
-                value["cloudFormationDeploymentTemplate"]
-            )
-        }
-    else:
-        raise SerializationError("SaasDeploymentTemplate: no variant present")
-
-
 def deserialize_json(data: dict) -> SaasDeploymentTemplate:
     if data.get("cloudFormationDeploymentTemplate") is not None:
         import capo_marketplace_discovery.types.saas_cloud_formation_deployment_template

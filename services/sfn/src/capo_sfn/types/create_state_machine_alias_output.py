@@ -17,17 +17,6 @@ class CreateStateMachineAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateStateMachineAliasOutput) -> dict:
-    out: dict = {}
-    out["stateMachineAliasArn"] = value["state_machine_alias_arn"]
-    import capo_sfn.types.timestamp
-
-    out["creationDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["creation_date"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateStateMachineAliasOutput:
     out: CreateStateMachineAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineAliasArn") is not None:

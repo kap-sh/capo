@@ -30,24 +30,3 @@ def serialize_aws_json_1_1(value: UpdateEventLabelRequest) -> dict:
     out["assignedLabel"] = value["assigned_label"]
     out["labelTimestamp"] = value["label_timestamp"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateEventLabelRequest:
-    out: UpdateEventLabelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("eventTypeName") is not None:
-        out["event_type_name"] = data["eventTypeName"]
-    else:
-        out["event_type_name"] = ""
-    if data.get("assignedLabel") is not None:
-        out["assigned_label"] = data["assignedLabel"]
-    else:
-        out["assigned_label"] = ""
-    if data.get("labelTimestamp") is not None:
-        out["label_timestamp"] = data["labelTimestamp"]
-    else:
-        out["label_timestamp"] = ""
-    return out

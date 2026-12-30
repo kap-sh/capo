@@ -34,41 +34,6 @@ class Tenant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tenant) -> dict:
-    out: dict = {}
-    if "tenant_name" in value:
-        out["TenantName"] = value["tenant_name"]
-    if "tenant_id" in value:
-        out["TenantId"] = value["tenant_id"]
-    if "tenant_arn" in value:
-        out["TenantArn"] = value["tenant_arn"]
-    if "created_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CreatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "tags" in value:
-        import capo_sesv2.types.tag_list
-
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
-    if "sending_status" in value:
-        import capo_sesv2.types.sending_status
-
-        out["SendingStatus"] = capo_sesv2.types.sending_status.serialize_json(
-            value["sending_status"]
-        )
-    if "suppression_attributes" in value:
-        import capo_sesv2.types.tenant_suppression_attributes
-
-        out["SuppressionAttributes"] = (
-            capo_sesv2.types.tenant_suppression_attributes.serialize_json(
-                value["suppression_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Tenant:
     out: Tenant = {}  # type: ignore[typeddict-item]
     if data.get("TenantName") is not None:

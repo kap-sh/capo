@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.access_advisor_usage_granularity_type
     import capo_iam.types.arn_type
@@ -34,22 +32,3 @@ def serialize_query(
         capo_iam.types.access_advisor_usage_granularity_type.serialize_query(
             value["granularity"], pairs, f"{key_prefix}Granularity"
         )
-
-
-def deserialize_query(el: Element) -> GenerateServiceLastAccessedDetailsRequest:
-    out: GenerateServiceLastAccessedDetailsRequest = {}  # type: ignore[typeddict-item]
-    child_arn = el.find("Arn")
-    if child_arn is not None:
-        out["arn"] = str(child_arn.text or "")
-    else:
-        out["arn"] = ""
-    child_granularity = el.find("Granularity")
-    if child_granularity is not None:
-        import capo_iam.types.access_advisor_usage_granularity_type
-
-        out["granularity"] = (
-            capo_iam.types.access_advisor_usage_granularity_type.deserialize_query(
-                child_granularity
-            )
-        )
-    return out

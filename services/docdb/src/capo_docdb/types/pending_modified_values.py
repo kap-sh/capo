@@ -49,62 +49,6 @@ class PendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PendingModifiedValues, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_instance_class" in value:
-        pairs.append((f"{key_prefix}DBInstanceClass", str(value["db_instance_class"])))
-    if "allocated_storage" in value:
-        pairs.append((f"{key_prefix}AllocatedStorage", str(value["allocated_storage"])))
-    if "master_user_password" in value:
-        pairs.append(
-            (f"{key_prefix}MasterUserPassword", str(value["master_user_password"]))
-        )
-    if "port" in value:
-        pairs.append((f"{key_prefix}Port", str(value["port"])))
-    if "backup_retention_period" in value:
-        pairs.append(
-            (
-                f"{key_prefix}BackupRetentionPeriod",
-                str(value["backup_retention_period"]),
-            )
-        )
-    if "multi_az" in value:
-        pairs.append((f"{key_prefix}MultiAZ", "true" if value["multi_az"] else "false"))
-    if "engine_version" in value:
-        pairs.append((f"{key_prefix}EngineVersion", str(value["engine_version"])))
-    if "license_model" in value:
-        pairs.append((f"{key_prefix}LicenseModel", str(value["license_model"])))
-    if "iops" in value:
-        pairs.append((f"{key_prefix}Iops", str(value["iops"])))
-    if "db_instance_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}DBInstanceIdentifier", str(value["db_instance_identifier"]))
-        )
-    if "storage_type" in value:
-        pairs.append((f"{key_prefix}StorageType", str(value["storage_type"])))
-    if "ca_certificate_identifier" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CACertificateIdentifier",
-                str(value["ca_certificate_identifier"]),
-            )
-        )
-    if "db_subnet_group_name" in value:
-        pairs.append(
-            (f"{key_prefix}DBSubnetGroupName", str(value["db_subnet_group_name"]))
-        )
-    if "pending_cloudwatch_logs_exports" in value:
-        import capo_docdb.types.pending_cloudwatch_logs_exports
-
-        capo_docdb.types.pending_cloudwatch_logs_exports.serialize_query(
-            value["pending_cloudwatch_logs_exports"],
-            pairs,
-            f"{key_prefix}PendingCloudwatchLogsExports",
-        )
-
-
 def deserialize_query(el: Element) -> PendingModifiedValues:
     out: PendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_db_instance_class = el.find("DBInstanceClass")

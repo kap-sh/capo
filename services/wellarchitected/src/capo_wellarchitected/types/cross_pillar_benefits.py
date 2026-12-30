@@ -11,15 +11,6 @@ CrossPillarBenefits: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossPillarBenefits) -> list:
-    import capo_wellarchitected.types.cross_pillar_benefit
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.cross_pillar_benefit.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CrossPillarBenefits:
     import capo_wellarchitected.types.cross_pillar_benefit
 

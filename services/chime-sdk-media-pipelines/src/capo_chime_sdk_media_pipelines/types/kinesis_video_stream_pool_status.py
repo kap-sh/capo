@@ -12,9 +12,5 @@ KinesisVideoStreamPoolStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisVideoStreamPoolStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> KinesisVideoStreamPoolStatus:
     return cast(KinesisVideoStreamPoolStatus, data)

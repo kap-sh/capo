@@ -28,32 +28,6 @@ class ExecuteStatementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteStatementResponse) -> dict:
-    out: dict = {}
-    if "records" in value:
-        import capo_rds_data.types.sql_records
-
-        out["records"] = capo_rds_data.types.sql_records.serialize_json(
-            value["records"]
-        )
-    if "column_metadata" in value:
-        import capo_rds_data.types.metadata
-
-        out["columnMetadata"] = capo_rds_data.types.metadata.serialize_json(
-            value["column_metadata"]
-        )
-    out["numberOfRecordsUpdated"] = value.get("number_of_records_updated", 0)
-    if "generated_fields" in value:
-        import capo_rds_data.types.field_list
-
-        out["generatedFields"] = capo_rds_data.types.field_list.serialize_json(
-            value["generated_fields"]
-        )
-    if "formatted_records" in value:
-        out["formattedRecords"] = value["formatted_records"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecuteStatementResponse:
     out: ExecuteStatementResponse = {}  # type: ignore[typeddict-item]
     if data.get("records") is not None:

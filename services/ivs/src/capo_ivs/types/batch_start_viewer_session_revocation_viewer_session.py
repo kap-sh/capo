@@ -30,22 +30,3 @@ def serialize_json(value: BatchStartViewerSessionRevocationViewerSession) -> dic
         "viewer_session_versions_less_than_or_equal_to", 0
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchStartViewerSessionRevocationViewerSession:
-    out: BatchStartViewerSessionRevocationViewerSession = {}  # type: ignore[typeddict-item]
-    if data.get("channelArn") is not None:
-        out["channel_arn"] = data["channelArn"]
-    else:
-        out["channel_arn"] = ""
-    if data.get("viewerId") is not None:
-        out["viewer_id"] = data["viewerId"]
-    else:
-        out["viewer_id"] = ""
-    if data.get("viewerSessionVersionsLessThanOrEqualTo") is not None:
-        out["viewer_session_versions_less_than_or_equal_to"] = data[
-            "viewerSessionVersionsLessThanOrEqualTo"
-        ]
-    else:
-        out["viewer_session_versions_less_than_or_equal_to"] = 0
-    return out

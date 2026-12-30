@@ -33,24 +33,3 @@ def serialize_aws_json_1_1(value: CompleteAttachmentUploadRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CompleteAttachmentUploadRequest:
-    out: CompleteAttachmentUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("uploadId") is not None:
-        out["upload_id"] = data["uploadId"]
-    else:
-        out["upload_id"] = ""
-    if data.get("completedUploads") is not None:
-        import capo_support.types.completed_upload_list
-
-        out["completed_uploads"] = (
-            capo_support.types.completed_upload_list.deserialize_aws_json_1_1(
-                data["completedUploads"]
-            )
-        )
-    else:
-        out["completed_uploads"] = []
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribePipelineExecutionRequest) -> dict:
     if "pipeline_execution_arn" in value:
         out["PipelineExecutionArn"] = value["pipeline_execution_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionRequest:
-    out: DescribePipelineExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineExecutionArn") is not None:
-        out["pipeline_execution_arn"] = data["PipelineExecutionArn"]
-    return out

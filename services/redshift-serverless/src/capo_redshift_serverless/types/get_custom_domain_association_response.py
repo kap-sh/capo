@@ -30,25 +30,6 @@ class GetCustomDomainAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCustomDomainAssociationResponse) -> dict:
-    out: dict = {}
-    if "custom_domain_name" in value:
-        out["customDomainName"] = value["custom_domain_name"]
-    if "workgroup_name" in value:
-        out["workgroupName"] = value["workgroup_name"]
-    if "custom_domain_certificate_arn" in value:
-        out["customDomainCertificateArn"] = value["custom_domain_certificate_arn"]
-    if "custom_domain_certificate_expiry_time" in value:
-        import capo_redshift_serverless._protocol.serialize
-
-        out["customDomainCertificateExpiryTime"] = (
-            capo_redshift_serverless._protocol.serialize.fmt_date_time(
-                value["custom_domain_certificate_expiry_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetCustomDomainAssociationResponse:
     out: GetCustomDomainAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("customDomainName") is not None:

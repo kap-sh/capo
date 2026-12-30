@@ -43,49 +43,6 @@ class CoverageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageSummary) -> dict:
-    out: dict = {}
-    out["totalAccountsInScope"] = value["total_accounts_in_scope"]
-    out["accountsWithProfile"] = value["accounts_with_profile"]
-    out["accountsWithoutProfile"] = value["accounts_without_profile"]
-    out["failedAccountCount"] = value["failed_account_count"]
-    out["totalProfiles"] = value["total_profiles"]
-    out["totalRecommendations"] = value["total_recommendations"]
-    if "recommendation_count_by_pillar" in value:
-        import capo_wellarchitected.types.pillar_count_list
-
-        out["recommendationCountByPillar"] = (
-            capo_wellarchitected.types.pillar_count_list.serialize_json(
-                value["recommendation_count_by_pillar"]
-            )
-        )
-    if "recommendation_count_by_priority" in value:
-        import capo_wellarchitected.types.priority_count_list
-
-        out["recommendationCountByPriority"] = (
-            capo_wellarchitected.types.priority_count_list.serialize_json(
-                value["recommendation_count_by_priority"]
-            )
-        )
-    if "failed_accounts" in value:
-        import capo_wellarchitected.types.failed_account_list
-
-        out["failedAccounts"] = (
-            capo_wellarchitected.types.failed_account_list.serialize_json(
-                value["failed_accounts"]
-            )
-        )
-    if "failed_organizational_units" in value:
-        import capo_wellarchitected.types.failed_organizational_unit_list
-
-        out["failedOrganizationalUnits"] = (
-            capo_wellarchitected.types.failed_organizational_unit_list.serialize_json(
-                value["failed_organizational_units"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CoverageSummary:
     out: CoverageSummary = {}  # type: ignore[typeddict-item]
     if data.get("totalAccountsInScope") is not None:

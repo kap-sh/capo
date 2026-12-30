@@ -32,51 +32,6 @@ class TaxExemption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxExemption) -> dict:
-    out: dict = {}
-    import capo_taxsettings.types.authority
-
-    out["authority"] = capo_taxsettings.types.authority.serialize_json(
-        value["authority"]
-    )
-    import capo_taxsettings.types.tax_exemption_type
-
-    out["taxExemptionType"] = capo_taxsettings.types.tax_exemption_type.serialize_json(
-        value["tax_exemption_type"]
-    )
-    if "effective_date" in value:
-        import capo_taxsettings.types._prelude.timestamp
-
-        out["effectiveDate"] = capo_taxsettings.types._prelude.timestamp.serialize_json(
-            value["effective_date"]
-        )
-    if "expiration_date" in value:
-        import capo_taxsettings.types._prelude.timestamp
-
-        out["expirationDate"] = (
-            capo_taxsettings.types._prelude.timestamp.serialize_json(
-                value["expiration_date"]
-            )
-        )
-    if "system_effective_date" in value:
-        import capo_taxsettings.types._prelude.timestamp
-
-        out["systemEffectiveDate"] = (
-            capo_taxsettings.types._prelude.timestamp.serialize_json(
-                value["system_effective_date"]
-            )
-        )
-    if "status" in value:
-        import capo_taxsettings.types.entity_exemption_account_status
-
-        out["status"] = (
-            capo_taxsettings.types.entity_exemption_account_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaxExemption:
     out: TaxExemption = {}  # type: ignore[typeddict-item]
     if data.get("authority") is not None:

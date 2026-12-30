@@ -19,29 +19,6 @@ class ExpenseDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpenseDetection) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "geometry" in value:
-        import capo_textract.types.geometry
-
-        out["Geometry"] = capo_textract.types.geometry.serialize_aws_json_1_1(
-            value["geometry"]
-        )
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExpenseDetection:
     out: ExpenseDetection = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
@@ -58,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseDetection:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExpenseDetection) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["Text"] = value["text"]
-    if "geometry" in value:
-        import capo_textract.types.geometry
-
-        out["Geometry"] = capo_textract.types.geometry.serialize_cbor(value["geometry"])
-    if "confidence" in value:
-        out["Confidence"] = value["confidence"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExpenseDetection:
     out: ExpenseDetection = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:

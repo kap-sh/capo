@@ -33,27 +33,6 @@ class AddonInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AddonInstance) -> dict:
-    out: dict = {}
-    if "addon_instance_id" in value:
-        out["AddonInstanceId"] = value["addon_instance_id"]
-    if "addon_subscription_id" in value:
-        out["AddonSubscriptionId"] = value["addon_subscription_id"]
-    if "addon_name" in value:
-        out["AddonName"] = value["addon_name"]
-    if "addon_instance_arn" in value:
-        out["AddonInstanceArn"] = value["addon_instance_arn"]
-    if "created_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AddonInstance:
     out: AddonInstance = {}  # type: ignore[typeddict-item]
     if data.get("AddonInstanceId") is not None:
@@ -76,27 +55,6 @@ def deserialize_aws_json_1_0(data: dict) -> AddonInstance:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddonInstance) -> dict:
-    out: dict = {}
-    if "addon_instance_id" in value:
-        out["AddonInstanceId"] = value["addon_instance_id"]
-    if "addon_subscription_id" in value:
-        out["AddonSubscriptionId"] = value["addon_subscription_id"]
-    if "addon_name" in value:
-        out["AddonName"] = value["addon_name"]
-    if "addon_instance_arn" in value:
-        out["AddonInstanceArn"] = value["addon_instance_arn"]
-    if "created_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-                value["created_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AddonInstance:
     out: AddonInstance = {}  # type: ignore[typeddict-item]
     if data.get("AddonInstanceId") is not None:

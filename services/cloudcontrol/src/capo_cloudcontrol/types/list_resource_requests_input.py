@@ -37,20 +37,3 @@ def serialize_aws_json_1_0(value: ListResourceRequestsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListResourceRequestsInput:
-    out: ListResourceRequestsInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ResourceRequestStatusFilter") is not None:
-        import capo_cloudcontrol.types.resource_request_status_filter
-
-        out["resource_request_status_filter"] = (
-            capo_cloudcontrol.types.resource_request_status_filter.deserialize_aws_json_1_0(
-                data["ResourceRequestStatusFilter"]
-            )
-        )
-    return out

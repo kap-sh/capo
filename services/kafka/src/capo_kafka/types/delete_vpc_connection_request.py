@@ -17,12 +17,3 @@ class DeleteVpcConnectionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteVpcConnectionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteVpcConnectionRequest:
-    out: DeleteVpcConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

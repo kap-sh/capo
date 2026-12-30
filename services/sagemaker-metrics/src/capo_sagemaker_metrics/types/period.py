@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemakermetrics#Period``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 Period: TypeAlias = Literal[
     "OneMinute",
@@ -13,7 +13,3 @@ Period: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: Period) -> str:
     return value
-
-
-def deserialize_json(data: str) -> Period:
-    return cast(Period, data)

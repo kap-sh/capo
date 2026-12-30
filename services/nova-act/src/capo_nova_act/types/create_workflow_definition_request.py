@@ -43,27 +43,6 @@ def serialize_json(value: CreateWorkflowDefinitionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateWorkflowDefinitionRequest:
-    out: CreateWorkflowDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("exportConfig") is not None:
-        import capo_nova_act.types.workflow_export_config
-
-        out["export_config"] = (
-            capo_nova_act.types.workflow_export_config.deserialize_json(
-                data["exportConfig"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateWorkflowDefinitionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

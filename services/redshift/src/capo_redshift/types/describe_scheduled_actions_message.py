@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.integer_optional
@@ -77,50 +75,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
     if "max_records" in value:
         pairs.append((f"{key_prefix}MaxRecords", str(value["max_records"])))
-
-
-def deserialize_query(el: Element) -> DescribeScheduledActionsMessage:
-    out: DescribeScheduledActionsMessage = {}  # type: ignore[typeddict-item]
-    child_scheduled_action_name = el.find("ScheduledActionName")
-    if child_scheduled_action_name is not None:
-        out["scheduled_action_name"] = str(child_scheduled_action_name.text or "")
-    child_target_action_type = el.find("TargetActionType")
-    if child_target_action_type is not None:
-        import capo_redshift.types.scheduled_action_type_values
-
-        out["target_action_type"] = (
-            capo_redshift.types.scheduled_action_type_values.deserialize_query(
-                child_target_action_type
-            )
-        )
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_redshift.types.t_stamp
-
-        out["start_time"] = capo_redshift.types.t_stamp.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_redshift.types.t_stamp
-
-        out["end_time"] = capo_redshift.types.t_stamp.deserialize_query(child_end_time)
-    child_active = el.find("Active")
-    if child_active is not None:
-        out["active"] = (child_active.text or "").lower() == "true"
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_redshift.types.scheduled_action_filter_list
-
-        out["filters"] = (
-            capo_redshift.types.scheduled_action_filter_list.deserialize_query(
-                child_filters
-            )
-        )
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    return out

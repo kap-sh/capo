@@ -21,19 +21,6 @@ class AutoMLJobArtifacts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLJobArtifacts) -> dict:
-    out: dict = {}
-    if "candidate_definition_notebook_location" in value:
-        out["CandidateDefinitionNotebookLocation"] = value[
-            "candidate_definition_notebook_location"
-        ]
-    if "data_exploration_notebook_location" in value:
-        out["DataExplorationNotebookLocation"] = value[
-            "data_exploration_notebook_location"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoMLJobArtifacts:
     out: AutoMLJobArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("CandidateDefinitionNotebookLocation") is not None:

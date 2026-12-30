@@ -38,24 +38,3 @@ def serialize_aws_json_1_0(value: GetStreamInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetStreamInput:
-    out: GetStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("streamArn") is not None:
-        out["stream_arn"] = data["streamArn"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("shardFilter") is not None:
-        import capo_keyspacesstreams.types.shard_filter
-
-        out["shard_filter"] = (
-            capo_keyspacesstreams.types.shard_filter.deserialize_aws_json_1_0(
-                data["shardFilter"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

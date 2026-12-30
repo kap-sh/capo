@@ -16,18 +16,6 @@ class ExportAutomatedReasoningPolicyVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportAutomatedReasoningPolicyVersionResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_definition
-
-    out["policyDefinition"] = (
-        capo_bedrock.types.automated_reasoning_policy_definition.serialize_json(
-            value["policy_definition"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ExportAutomatedReasoningPolicyVersionResponse:
     out: ExportAutomatedReasoningPolicyVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyDefinition") is not None:

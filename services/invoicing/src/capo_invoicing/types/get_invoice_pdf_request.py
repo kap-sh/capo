@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetInvoicePDFRequest) -> dict:
     out: dict = {}
     out["InvoiceId"] = value["invoice_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetInvoicePDFRequest:
-    out: GetInvoicePDFRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InvoiceId") is not None:
-        out["invoice_id"] = data["InvoiceId"]
-    else:
-        out["invoice_id"] = ""
-    return out

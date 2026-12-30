@@ -44,24 +44,3 @@ def serialize_aws_json_1_0(value: CreateAutoScalingConfigurationRequest) -> dict
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateAutoScalingConfigurationRequest:
-    out: CreateAutoScalingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AutoScalingConfigurationName") is not None:
-        out["auto_scaling_configuration_name"] = data["AutoScalingConfigurationName"]
-    else:
-        out["auto_scaling_configuration_name"] = ""
-    if data.get("MaxConcurrency") is not None:
-        out["max_concurrency"] = data["MaxConcurrency"]
-    if data.get("MinSize") is not None:
-        out["min_size"] = data["MinSize"]
-    if data.get("MaxSize") is not None:
-        out["max_size"] = data["MaxSize"]
-    if data.get("Tags") is not None:
-        import capo_apprunner.types.tag_list
-
-        out["tags"] = capo_apprunner.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out

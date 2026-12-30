@@ -30,18 +30,3 @@ def serialize_json(value: EndpointConfigurationRequest) -> dict:
 
         out["none"] = capo_apigatewayv2.types.none.serialize_json(value["none"])
     return out
-
-
-def deserialize_json(data: dict) -> EndpointConfigurationRequest:
-    out: EndpointConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("acmManaged") is not None:
-        import capo_apigatewayv2.types.acm_managed
-
-        out["acm_managed"] = capo_apigatewayv2.types.acm_managed.deserialize_json(
-            data["acmManaged"]
-        )
-    if data.get("none") is not None:
-        import capo_apigatewayv2.types.none
-
-        out["none"] = capo_apigatewayv2.types.none.deserialize_json(data["none"])
-    return out

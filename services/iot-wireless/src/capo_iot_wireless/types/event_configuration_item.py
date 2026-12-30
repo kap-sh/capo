@@ -28,35 +28,6 @@ class EventConfigurationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventConfigurationItem) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "identifier_type" in value:
-        import capo_iot_wireless.types.identifier_type
-
-        out["IdentifierType"] = capo_iot_wireless.types.identifier_type.serialize_json(
-            value["identifier_type"]
-        )
-    if "partner_type" in value:
-        import capo_iot_wireless.types.event_notification_partner_type
-
-        out["PartnerType"] = (
-            capo_iot_wireless.types.event_notification_partner_type.serialize_json(
-                value["partner_type"]
-            )
-        )
-    if "events" in value:
-        import capo_iot_wireless.types.event_notification_item_configurations
-
-        out["Events"] = (
-            capo_iot_wireless.types.event_notification_item_configurations.serialize_json(
-                value["events"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EventConfigurationItem:
     out: EventConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:

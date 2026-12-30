@@ -52,51 +52,6 @@ class GetDataAccessorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataAccessorResponse) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "data_accessor_id" in value:
-        out["dataAccessorId"] = value["data_accessor_id"]
-    if "data_accessor_arn" in value:
-        out["dataAccessorArn"] = value["data_accessor_arn"]
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "idc_application_arn" in value:
-        out["idcApplicationArn"] = value["idc_application_arn"]
-    if "principal" in value:
-        out["principal"] = value["principal"]
-    if "action_configurations" in value:
-        import capo_qbusiness.types.action_configuration_list
-
-        out["actionConfigurations"] = (
-            capo_qbusiness.types.action_configuration_list.serialize_json(
-                value["action_configurations"]
-            )
-        )
-    if "authentication_detail" in value:
-        import capo_qbusiness.types.data_accessor_authentication_detail
-
-        out["authenticationDetail"] = (
-            capo_qbusiness.types.data_accessor_authentication_detail.serialize_json(
-                value["authentication_detail"]
-            )
-        )
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataAccessorResponse:
     out: GetDataAccessorResponse = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

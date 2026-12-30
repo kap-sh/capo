@@ -35,21 +35,6 @@ def serialize_aws_json_1_1(value: DescribeImageBuildersRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageBuildersRequest:
-    out: DescribeImageBuildersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_appstream.types.string_list
-
-        out["names"] = capo_appstream.types.string_list.deserialize_aws_json_1_1(
-            data["Names"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeImageBuildersRequest) -> dict:
     out: dict = {}
@@ -61,17 +46,4 @@ def serialize_cbor(value: DescribeImageBuildersRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeImageBuildersRequest:
-    out: DescribeImageBuildersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Names") is not None:
-        import capo_appstream.types.string_list
-
-        out["names"] = capo_appstream.types.string_list.deserialize_cbor(data["Names"])
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

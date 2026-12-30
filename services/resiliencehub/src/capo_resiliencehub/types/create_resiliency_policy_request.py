@@ -68,51 +68,6 @@ def serialize_json(value: CreateResiliencyPolicyRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateResiliencyPolicyRequest:
-    out: CreateResiliencyPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("policyDescription") is not None:
-        out["policy_description"] = data["policyDescription"]
-    if data.get("dataLocationConstraint") is not None:
-        import capo_resiliencehub.types.data_location_constraint
-
-        out["data_location_constraint"] = (
-            capo_resiliencehub.types.data_location_constraint.deserialize_json(
-                data["dataLocationConstraint"]
-            )
-        )
-    if data.get("tier") is not None:
-        import capo_resiliencehub.types.resiliency_policy_tier
-
-        out["tier"] = capo_resiliencehub.types.resiliency_policy_tier.deserialize_json(
-            data["tier"]
-        )
-    else:
-        import typing
-
-        out["tier"] = typing.cast(
-            "capo_resiliencehub.types.resiliency_policy_tier.ResiliencyPolicyTier", ""
-        )
-    if data.get("policy") is not None:
-        import capo_resiliencehub.types.disruption_policy
-
-        out["policy"] = capo_resiliencehub.types.disruption_policy.deserialize_json(
-            data["policy"]
-        )
-    else:
-        out["policy"] = {}
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_resiliencehub.types.tag_map
-
-        out["tags"] = capo_resiliencehub.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateResiliencyPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

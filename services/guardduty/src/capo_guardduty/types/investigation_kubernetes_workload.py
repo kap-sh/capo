@@ -22,21 +22,6 @@ class InvestigationKubernetesWorkload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationKubernetesWorkload) -> dict:
-    out: dict = {}
-    if "workload_type" in value:
-        out["workloadType"] = value["workload_type"]
-    if "workload_name" in value:
-        out["workloadName"] = value["workload_name"]
-    if "containers" in value:
-        out["containers"] = value["containers"]
-    if "volumes" in value:
-        out["volumes"] = value["volumes"]
-    if "security_context" in value:
-        out["securityContext"] = value["security_context"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationKubernetesWorkload:
     out: InvestigationKubernetesWorkload = {}  # type: ignore[typeddict-item]
     if data.get("workloadType") is not None:

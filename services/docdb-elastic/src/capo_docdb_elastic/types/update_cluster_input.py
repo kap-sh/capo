@@ -77,47 +77,6 @@ def serialize_json(value: UpdateClusterInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateClusterInput:
-    out: UpdateClusterInput = {}  # type: ignore[typeddict-item]
-    if data.get("clusterArn") is not None:
-        out["cluster_arn"] = data["clusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("authType") is not None:
-        out["auth_type"] = data["authType"]
-    if data.get("shardCapacity") is not None:
-        out["shard_capacity"] = data["shardCapacity"]
-    if data.get("shardCount") is not None:
-        out["shard_count"] = data["shardCount"]
-    if data.get("vpcSecurityGroupIds") is not None:
-        import capo_docdb_elastic.types.string_list
-
-        out["vpc_security_group_ids"] = (
-            capo_docdb_elastic.types.string_list.deserialize_json(
-                data["vpcSecurityGroupIds"]
-            )
-        )
-    if data.get("subnetIds") is not None:
-        import capo_docdb_elastic.types.string_list
-
-        out["subnet_ids"] = capo_docdb_elastic.types.string_list.deserialize_json(
-            data["subnetIds"]
-        )
-    if data.get("adminUserPassword") is not None:
-        out["admin_user_password"] = data["adminUserPassword"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("preferredMaintenanceWindow") is not None:
-        out["preferred_maintenance_window"] = data["preferredMaintenanceWindow"]
-    if data.get("backupRetentionPeriod") is not None:
-        out["backup_retention_period"] = data["backupRetentionPeriod"]
-    if data.get("preferredBackupWindow") is not None:
-        out["preferred_backup_window"] = data["preferredBackupWindow"]
-    if data.get("shardInstanceCount") is not None:
-        out["shard_instance_count"] = data["shardInstanceCount"]
-    return out
-
-
 def redact_sensitive(value: UpdateClusterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_user_password" in value:

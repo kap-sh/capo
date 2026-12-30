@@ -16,12 +16,6 @@ class PermissionAlreadyExistsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionAlreadyExistsException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> PermissionAlreadyExistsException_:
     out: PermissionAlreadyExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

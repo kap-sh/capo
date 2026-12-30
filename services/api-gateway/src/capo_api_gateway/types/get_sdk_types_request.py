@@ -20,12 +20,3 @@ class GetSdkTypesRequest(TypedDict, closed=True):
 def serialize_json(value: GetSdkTypesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSdkTypesRequest:
-    out: GetSdkTypesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("position") is not None:
-        out["position"] = data["position"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    return out

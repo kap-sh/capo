@@ -11,7 +11,3 @@ LaunchActionIds: TypeAlias = list["capo_drs.types.launch_action_id.LaunchActionI
 # --- restJson1 ser/de ---
 def serialize_json(value: LaunchActionIds) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> LaunchActionIds:
-    return [item for item in data if item is not None]

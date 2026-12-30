@@ -30,25 +30,6 @@ class IndexPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IndexPolicy) -> dict:
-    out: dict = {}
-    if "log_group_identifier" in value:
-        out["logGroupIdentifier"] = value["log_group_identifier"]
-    if "last_update_time" in value:
-        out["lastUpdateTime"] = value["last_update_time"]
-    if "policy_document" in value:
-        out["policyDocument"] = value["policy_document"]
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "source" in value:
-        import capo_cloudwatch_logs.types.index_source
-
-        out["source"] = capo_cloudwatch_logs.types.index_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IndexPolicy:
     out: IndexPolicy = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifier") is not None:

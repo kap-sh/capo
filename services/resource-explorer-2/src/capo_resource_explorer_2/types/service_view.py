@@ -34,40 +34,6 @@ class ServiceView(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceView) -> dict:
-    out: dict = {}
-    out["ServiceViewArn"] = value["service_view_arn"]
-    if "service_view_name" in value:
-        out["ServiceViewName"] = value["service_view_name"]
-    if "filters" in value:
-        import capo_resource_explorer_2.types.search_filter
-
-        out["Filters"] = capo_resource_explorer_2.types.search_filter.serialize_json(
-            value["filters"]
-        )
-    if "included_properties" in value:
-        import capo_resource_explorer_2.types.included_property_list
-
-        out["IncludedProperties"] = (
-            capo_resource_explorer_2.types.included_property_list.serialize_json(
-                value["included_properties"]
-            )
-        )
-    if "streaming_access_for_service" in value:
-        out["StreamingAccessForService"] = value["streaming_access_for_service"]
-    if "scope_type" in value:
-        out["ScopeType"] = value["scope_type"]
-    if "service_linked_recorder" in value:
-        import capo_resource_explorer_2.types.service_linked_recorder_info
-
-        out["ServiceLinkedRecorder"] = (
-            capo_resource_explorer_2.types.service_linked_recorder_info.serialize_json(
-                value["service_linked_recorder"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceView:
     out: ServiceView = {}  # type: ignore[typeddict-item]
     if data.get("ServiceViewArn") is not None:

@@ -18,17 +18,6 @@ def serialize_json(value: SessionTagList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> SessionTagList:
-    import capo_quicksight.types.session_tag
-
-    out: SessionTagList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.session_tag.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: SessionTagList) -> list[Any]:
     import capo_quicksight.types.session_tag
 

@@ -19,21 +19,6 @@ class ListSchemaMappingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSchemaMappingsOutput) -> dict:
-    out: dict = {}
-    if "schema_list" in value:
-        import capo_entityresolution.types.schema_mapping_list
-
-        out["schemaList"] = (
-            capo_entityresolution.types.schema_mapping_list.serialize_json(
-                value["schema_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSchemaMappingsOutput:
     out: ListSchemaMappingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("schemaList") is not None:

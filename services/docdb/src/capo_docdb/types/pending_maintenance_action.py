@@ -27,36 +27,6 @@ class PendingMaintenanceAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PendingMaintenanceAction, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "action" in value:
-        pairs.append((f"{key_prefix}Action", str(value["action"])))
-    if "auto_applied_after_date" in value:
-        import capo_docdb.types.t_stamp
-
-        capo_docdb.types.t_stamp.serialize_query(
-            value["auto_applied_after_date"], pairs, f"{key_prefix}AutoAppliedAfterDate"
-        )
-    if "forced_apply_date" in value:
-        import capo_docdb.types.t_stamp
-
-        capo_docdb.types.t_stamp.serialize_query(
-            value["forced_apply_date"], pairs, f"{key_prefix}ForcedApplyDate"
-        )
-    if "opt_in_status" in value:
-        pairs.append((f"{key_prefix}OptInStatus", str(value["opt_in_status"])))
-    if "current_apply_date" in value:
-        import capo_docdb.types.t_stamp
-
-        capo_docdb.types.t_stamp.serialize_query(
-            value["current_apply_date"], pairs, f"{key_prefix}CurrentApplyDate"
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
 def deserialize_query(el: Element) -> PendingMaintenanceAction:
     out: PendingMaintenanceAction = {}  # type: ignore[typeddict-item]
     child_action = el.find("Action")

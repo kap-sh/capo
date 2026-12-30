@@ -20,18 +20,6 @@ class SearchContactsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContactsResponse) -> dict:
-    out: dict = {}
-    import capo_connect.types.contacts
-
-    out["Contacts"] = capo_connect.types.contacts.serialize_json(value["contacts"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "total_count" in value:
-        out["TotalCount"] = value["total_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchContactsResponse:
     out: SearchContactsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Contacts") is not None:

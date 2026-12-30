@@ -16,16 +16,6 @@ class CreateAgentContextResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentContextResponse) -> dict:
-    out: dict = {}
-    import capo_wellarchitected.types.context_summary
-
-    out["context"] = capo_wellarchitected.types.context_summary.serialize_json(
-        value["context"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAgentContextResponse:
     out: CreateAgentContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("context") is not None:

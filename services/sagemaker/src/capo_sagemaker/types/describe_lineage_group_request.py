@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DescribeLineageGroupRequest) -> dict:
     if "lineage_group_name" in value:
         out["LineageGroupName"] = value["lineage_group_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeLineageGroupRequest:
-    out: DescribeLineageGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LineageGroupName") is not None:
-        out["lineage_group_name"] = data["LineageGroupName"]
-    return out

@@ -19,21 +19,6 @@ class ListEventLogConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventLogConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "event_log_configuration_list" in value:
-        import capo_iot_managed_integrations.types.event_log_configuration_list_definition
-
-        out["EventLogConfigurationList"] = (
-            capo_iot_managed_integrations.types.event_log_configuration_list_definition.serialize_json(
-                value["event_log_configuration_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEventLogConfigurationsResponse:
     out: ListEventLogConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventLogConfigurationList") is not None:

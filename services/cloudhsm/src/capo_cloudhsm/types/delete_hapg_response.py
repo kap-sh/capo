@@ -14,12 +14,6 @@ class DeleteHapgResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteHapgResponse) -> dict:
-    out: dict = {}
-    out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteHapgResponse:
     out: DeleteHapgResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

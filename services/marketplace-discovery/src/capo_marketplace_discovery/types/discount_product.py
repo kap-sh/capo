@@ -17,13 +17,6 @@ class DiscountProduct(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscountProduct) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["productName"] = value["product_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DiscountProduct:
     out: DiscountProduct = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

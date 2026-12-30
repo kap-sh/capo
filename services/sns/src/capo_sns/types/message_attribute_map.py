@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.message_attribute_value
     import capo_sns.types.string
@@ -27,21 +25,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> MessageAttributeMap:
-    out: MessageAttributeMap = {}
-    for entry in el.findall("entry"):
-        key_element = entry.find("Name")
-        value_element = entry.find("Value")
-        if key_element is None or value_element is None:
-            continue
-        key = str(key_element.text or "")
-        import capo_sns.types.message_attribute_value
-
-        value = capo_sns.types.message_attribute_value.deserialize_query(value_element)
-        out[key] = value
-    return out
-
-
 def serialize_query_flat(
     input_to_serialize: MessageAttributeMap, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -52,18 +35,3 @@ def serialize_query_flat(
         capo_sns.types.message_attribute_value.serialize_query(
             value, pairs, f"{prefix}.{n}.Value"
         )
-
-
-def deserialize_query_flat(parent: Element, tag: str) -> MessageAttributeMap:
-    out: MessageAttributeMap = {}
-    for entry in parent.findall(tag):
-        key_element = entry.find("Name")
-        value_element = entry.find("Value")
-        if key_element is None or value_element is None:
-            continue
-        key = str(key_element.text or "")
-        import capo_sns.types.message_attribute_value
-
-        value = capo_sns.types.message_attribute_value.deserialize_query(value_element)
-        out[key] = value
-    return out

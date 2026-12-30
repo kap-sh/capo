@@ -28,19 +28,6 @@ class InvalidRequestRegionException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidRequestRegionException_) -> dict:
-    out: dict = {}
-    if "error" in value:
-        out["error"] = value["error"]
-    if "error_description" in value:
-        out["error_description"] = value["error_description"]
-    if "endpoint" in value:
-        out["endpoint"] = value["endpoint"]
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidRequestRegionException_:
     out: InvalidRequestRegionException_ = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

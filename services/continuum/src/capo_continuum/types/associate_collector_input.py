@@ -36,22 +36,3 @@ def serialize_json(value: AssociateCollectorInput) -> dict:
     out["collectorArn"] = value["collector_arn"]
     out["collectorDataAccessRoleArn"] = value["collector_data_access_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateCollectorInput:
-    out: AssociateCollectorInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("collectorArn") is not None:
-        out["collector_arn"] = data["collectorArn"]
-    else:
-        out["collector_arn"] = ""
-    if data.get("collectorDataAccessRoleArn") is not None:
-        out["collector_data_access_role_arn"] = data["collectorDataAccessRoleArn"]
-    else:
-        out["collector_data_access_role_arn"] = ""
-    return out

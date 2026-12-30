@@ -26,18 +26,3 @@ def serialize_json(value: PostToConnectionRequest) -> dict:
             value["data"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> PostToConnectionRequest:
-    out: PostToConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Data") is not None:
-        import capo_apigatewaymanagementapi.types.data
-
-        out["data"] = capo_apigatewaymanagementapi.types.data.deserialize_json(
-            data["Data"]
-        )
-    if data.get("ConnectionId") is not None:
-        out["connection_id"] = data["ConnectionId"]
-    else:
-        out["connection_id"] = ""
-    return out

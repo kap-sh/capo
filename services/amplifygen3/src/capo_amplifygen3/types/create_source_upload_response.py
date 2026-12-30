@@ -23,22 +23,6 @@ class CreateSourceUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSourceUploadResponse) -> dict:
-    out: dict = {}
-    out["SourceUploadId"] = value["source_upload_id"]
-    import capo_amplifygen3.types.zip_upload
-
-    out["ZipUpload"] = capo_amplifygen3.types.zip_upload.serialize_json(
-        value["zip_upload"]
-    )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["UploadExpiresAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["upload_expires_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSourceUploadResponse:
     out: CreateSourceUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceUploadId") is not None:

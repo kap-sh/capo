@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.availability_zone_id
     import capo_ec2.types.boolean
@@ -91,56 +89,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}MaxResults", str(value["max_results"])))
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
-def deserialize_ec2_query(el: Element) -> DescribeSpotPriceHistoryRequest:
-    out: DescribeSpotPriceHistoryRequest = {}  # type: ignore[typeddict-item]
-    child_availability_zone_id = el.find("AvailabilityZoneId")
-    if child_availability_zone_id is not None:
-        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_start_time = el.find("startTime")
-    if child_start_time is not None:
-        import capo_ec2.types.date_time
-
-        out["start_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_start_time
-        )
-    child_end_time = el.find("endTime")
-    if child_end_time is not None:
-        import capo_ec2.types.date_time
-
-        out["end_time"] = capo_ec2.types.date_time.deserialize_ec2_query(child_end_time)
-    child_instance_types = el.find("InstanceType")
-    if child_instance_types is not None:
-        import capo_ec2.types.instance_type_list
-
-        out["instance_types"] = capo_ec2.types.instance_type_list.deserialize_ec2_query(
-            child_instance_types
-        )
-    child_product_descriptions = el.find("ProductDescription")
-    if child_product_descriptions is not None:
-        import capo_ec2.types.product_description_list
-
-        out["product_descriptions"] = (
-            capo_ec2.types.product_description_list.deserialize_ec2_query(
-                child_product_descriptions
-            )
-        )
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    child_availability_zone = el.find("availabilityZone")
-    if child_availability_zone is not None:
-        out["availability_zone"] = str(child_availability_zone.text or "")
-    child_max_results = el.find("maxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_next_token = el.find("nextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    return out

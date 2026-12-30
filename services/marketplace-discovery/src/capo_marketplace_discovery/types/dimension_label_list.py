@@ -11,17 +11,6 @@ DimensionLabelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionLabelList) -> list:
-    import capo_marketplace_discovery.types.dimension_label
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_discovery.types.dimension_label.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DimensionLabelList:
     import capo_marketplace_discovery.types.dimension_label
 

@@ -39,62 +39,6 @@ class CacheNodeUpdateStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CacheNodeUpdateStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cache_node_id" in value:
-        pairs.append((f"{key_prefix}CacheNodeId", str(value["cache_node_id"])))
-    if "node_update_status" in value:
-        import capo_elasticache.types.node_update_status
-
-        capo_elasticache.types.node_update_status.serialize_query(
-            value["node_update_status"], pairs, f"{key_prefix}NodeUpdateStatus"
-        )
-    if "node_deletion_date" in value:
-        import capo_elasticache.types.t_stamp
-
-        capo_elasticache.types.t_stamp.serialize_query(
-            value["node_deletion_date"], pairs, f"{key_prefix}NodeDeletionDate"
-        )
-    if "node_update_start_date" in value:
-        import capo_elasticache.types.t_stamp
-
-        capo_elasticache.types.t_stamp.serialize_query(
-            value["node_update_start_date"], pairs, f"{key_prefix}NodeUpdateStartDate"
-        )
-    if "node_update_end_date" in value:
-        import capo_elasticache.types.t_stamp
-
-        capo_elasticache.types.t_stamp.serialize_query(
-            value["node_update_end_date"], pairs, f"{key_prefix}NodeUpdateEndDate"
-        )
-    if "node_update_initiated_by" in value:
-        import capo_elasticache.types.node_update_initiated_by
-
-        capo_elasticache.types.node_update_initiated_by.serialize_query(
-            value["node_update_initiated_by"],
-            pairs,
-            f"{key_prefix}NodeUpdateInitiatedBy",
-        )
-    if "node_update_initiated_date" in value:
-        import capo_elasticache.types.t_stamp
-
-        capo_elasticache.types.t_stamp.serialize_query(
-            value["node_update_initiated_date"],
-            pairs,
-            f"{key_prefix}NodeUpdateInitiatedDate",
-        )
-    if "node_update_status_modified_date" in value:
-        import capo_elasticache.types.t_stamp
-
-        capo_elasticache.types.t_stamp.serialize_query(
-            value["node_update_status_modified_date"],
-            pairs,
-            f"{key_prefix}NodeUpdateStatusModifiedDate",
-        )
-
-
 def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
     out: CacheNodeUpdateStatus = {}  # type: ignore[typeddict-item]
     child_cache_node_id = el.find("CacheNodeId")

@@ -32,16 +32,3 @@ def serialize_aws_json_1_1(value: CloudWatchLogsUpdateInput) -> dict:
     if "log_stream_name" in value:
         out["LogStreamName"] = value["log_stream_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchLogsUpdateInput:
-    out: CloudWatchLogsUpdateInput = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    else:
-        out["enabled"] = False
-    if data.get("LogGroupName") is not None:
-        out["log_group_name"] = data["LogGroupName"]
-    if data.get("LogStreamName") is not None:
-        out["log_stream_name"] = data["LogStreamName"]
-    return out

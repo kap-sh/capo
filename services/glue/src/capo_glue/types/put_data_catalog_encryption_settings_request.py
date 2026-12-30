@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.catalog_id_string
     import capo_glue.types.data_catalog_encryption_settings
@@ -32,23 +30,4 @@ def serialize_aws_json_1_1(value: PutDataCatalogEncryptionSettingsRequest) -> di
             value["data_catalog_encryption_settings"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutDataCatalogEncryptionSettingsRequest:
-    out: PutDataCatalogEncryptionSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DataCatalogEncryptionSettings") is not None:
-        import capo_glue.types.data_catalog_encryption_settings
-
-        out["data_catalog_encryption_settings"] = (
-            capo_glue.types.data_catalog_encryption_settings.deserialize_aws_json_1_1(
-                data["DataCatalogEncryptionSettings"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutDataCatalogEncryptionSettingsRequest.data_catalog_encryption_settings required"
-        )
     return out

@@ -23,27 +23,6 @@ class SourceCredentialsInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceCredentialsInfo) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "server_type" in value:
-        import capo_codebuild.types.server_type
-
-        out["serverType"] = capo_codebuild.types.server_type.serialize_aws_json_1_1(
-            value["server_type"]
-        )
-    if "auth_type" in value:
-        import capo_codebuild.types.auth_type
-
-        out["authType"] = capo_codebuild.types.auth_type.serialize_aws_json_1_1(
-            value["auth_type"]
-        )
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SourceCredentialsInfo:
     out: SourceCredentialsInfo = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
@@ -66,27 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> SourceCredentialsInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceCredentialsInfo) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "server_type" in value:
-        import capo_codebuild.types.server_type
-
-        out["serverType"] = capo_codebuild.types.server_type.serialize_cbor(
-            value["server_type"]
-        )
-    if "auth_type" in value:
-        import capo_codebuild.types.auth_type
-
-        out["authType"] = capo_codebuild.types.auth_type.serialize_cbor(
-            value["auth_type"]
-        )
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SourceCredentialsInfo:
     out: SourceCredentialsInfo = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

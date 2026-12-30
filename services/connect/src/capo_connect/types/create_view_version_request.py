@@ -34,20 +34,3 @@ def serialize_json(value: CreateViewVersionRequest) -> dict:
     if "view_content_sha256" in value:
         out["ViewContentSha256"] = value["view_content_sha256"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateViewVersionRequest:
-    out: CreateViewVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ViewId") is not None:
-        out["view_id"] = data["ViewId"]
-    else:
-        out["view_id"] = ""
-    if data.get("VersionDescription") is not None:
-        out["version_description"] = data["VersionDescription"]
-    if data.get("ViewContentSha256") is not None:
-        out["view_content_sha256"] = data["ViewContentSha256"]
-    return out

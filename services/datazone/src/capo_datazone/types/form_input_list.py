@@ -16,14 +16,3 @@ def serialize_json(value: FormInputList) -> list:
     for item in value:
         out.append(capo_datazone.types.form_input.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FormInputList:
-    import capo_datazone.types.form_input
-
-    out: FormInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_datazone.types.form_input.deserialize_json(item))
-    return out

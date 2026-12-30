@@ -43,61 +43,6 @@ class GetExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExportJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "export_source_type" in value:
-        import capo_sesv2.types.export_source_type
-
-        out["ExportSourceType"] = capo_sesv2.types.export_source_type.serialize_json(
-            value["export_source_type"]
-        )
-    if "job_status" in value:
-        import capo_sesv2.types.job_status
-
-        out["JobStatus"] = capo_sesv2.types.job_status.serialize_json(
-            value["job_status"]
-        )
-    if "export_destination" in value:
-        import capo_sesv2.types.export_destination
-
-        out["ExportDestination"] = capo_sesv2.types.export_destination.serialize_json(
-            value["export_destination"]
-        )
-    if "export_data_source" in value:
-        import capo_sesv2.types.export_data_source
-
-        out["ExportDataSource"] = capo_sesv2.types.export_data_source.serialize_json(
-            value["export_data_source"]
-        )
-    if "created_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CreatedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "completed_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["CompletedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["completed_timestamp"]
-        )
-    if "failure_info" in value:
-        import capo_sesv2.types.failure_info
-
-        out["FailureInfo"] = capo_sesv2.types.failure_info.serialize_json(
-            value["failure_info"]
-        )
-    if "statistics" in value:
-        import capo_sesv2.types.export_statistics
-
-        out["Statistics"] = capo_sesv2.types.export_statistics.serialize_json(
-            value["statistics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetExportJobResponse:
     out: GetExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

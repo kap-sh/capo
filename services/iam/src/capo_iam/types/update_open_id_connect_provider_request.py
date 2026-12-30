@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
     import capo_iam.types.boolean_type
@@ -68,37 +66,3 @@ def serialize_query(
                 "true" if value["remove_identity_center_instance"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> UpdateOpenIDConnectProviderRequest:
-    out: UpdateOpenIDConnectProviderRequest = {}  # type: ignore[typeddict-item]
-    child_open_id_connect_provider_arn = el.find("OpenIDConnectProviderArn")
-    if child_open_id_connect_provider_arn is not None:
-        out["open_id_connect_provider_arn"] = str(
-            child_open_id_connect_provider_arn.text or ""
-        )
-    else:
-        out["open_id_connect_provider_arn"] = ""
-    child_context_provider = el.find("ContextProvider")
-    if child_context_provider is not None:
-        import capo_iam.types.context_provider
-
-        out["context_provider"] = capo_iam.types.context_provider.deserialize_query(
-            child_context_provider
-        )
-    child_identity_center_instance_arn = el.find("IdentityCenterInstanceArn")
-    if child_identity_center_instance_arn is not None:
-        out["identity_center_instance_arn"] = str(
-            child_identity_center_instance_arn.text or ""
-        )
-    child_remove_context_provider = el.find("RemoveContextProvider")
-    if child_remove_context_provider is not None:
-        out["remove_context_provider"] = (
-            child_remove_context_provider.text or ""
-        ).lower() == "true"
-    child_remove_identity_center_instance = el.find("RemoveIdentityCenterInstance")
-    if child_remove_identity_center_instance is not None:
-        out["remove_identity_center_instance"] = (
-            child_remove_identity_center_instance.text or ""
-        ).lower() == "true"
-    return out

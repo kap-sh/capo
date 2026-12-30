@@ -26,29 +26,6 @@ class RequiredTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequiredTag) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "cloud_formation_resource_types" in value:
-        import capo_resource_groups_tagging_api.types.cloud_formation_resource_types
-
-        out["CloudFormationResourceTypes"] = (
-            capo_resource_groups_tagging_api.types.cloud_formation_resource_types.serialize_aws_json_1_1(
-                value["cloud_formation_resource_types"]
-            )
-        )
-    if "reporting_tag_keys" in value:
-        import capo_resource_groups_tagging_api.types.reporting_tag_keys
-
-        out["ReportingTagKeys"] = (
-            capo_resource_groups_tagging_api.types.reporting_tag_keys.serialize_aws_json_1_1(
-                value["reporting_tag_keys"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RequiredTag:
     out: RequiredTag = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
@@ -73,29 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> RequiredTag:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RequiredTag) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "cloud_formation_resource_types" in value:
-        import capo_resource_groups_tagging_api.types.cloud_formation_resource_types
-
-        out["CloudFormationResourceTypes"] = (
-            capo_resource_groups_tagging_api.types.cloud_formation_resource_types.serialize_cbor(
-                value["cloud_formation_resource_types"]
-            )
-        )
-    if "reporting_tag_keys" in value:
-        import capo_resource_groups_tagging_api.types.reporting_tag_keys
-
-        out["ReportingTagKeys"] = (
-            capo_resource_groups_tagging_api.types.reporting_tag_keys.serialize_cbor(
-                value["reporting_tag_keys"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RequiredTag:
     out: RequiredTag = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

@@ -37,49 +37,6 @@ class LocalGatewayRouteTableVpcAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LocalGatewayRouteTableVpcAssociation,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "local_gateway_route_table_vpc_association_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}LocalGatewayRouteTableVpcAssociationId",
-                str(value["local_gateway_route_table_vpc_association_id"]),
-            )
-        )
-    if "local_gateway_route_table_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}LocalGatewayRouteTableId",
-                str(value["local_gateway_route_table_id"]),
-            )
-        )
-    if "local_gateway_route_table_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}LocalGatewayRouteTableArn",
-                str(value["local_gateway_route_table_arn"]),
-            )
-        )
-    if "local_gateway_id" in value:
-        pairs.append((f"{key_prefix}LocalGatewayId", str(value["local_gateway_id"])))
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> LocalGatewayRouteTableVpcAssociation:
     out: LocalGatewayRouteTableVpcAssociation = {}  # type: ignore[typeddict-item]
     child_local_gateway_route_table_vpc_association_id = el.find(

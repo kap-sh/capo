@@ -54,41 +54,6 @@ def serialize_json(value: CreateIntegrationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateIntegrationInput:
-    out: CreateIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("provider") is not None:
-        import capo_securityagent.types.provider
-
-        out["provider"] = capo_securityagent.types.provider.deserialize_json(
-            data["provider"]
-        )
-    else:
-        import typing
-
-        out["provider"] = typing.cast("capo_securityagent.types.provider.Provider", "")
-    if data.get("input") is not None:
-        import capo_securityagent.types.provider_input
-
-        out["input"] = capo_securityagent.types.provider_input.deserialize_json(
-            data["input"]
-        )
-    else:
-        out["input"] = {"$unknown": {"name": ""}}
-    if data.get("integrationDisplayName") is not None:
-        out["integration_display_name"] = data["integrationDisplayName"]
-    else:
-        out["integration_display_name"] = ""
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_securityagent.types.tag_map
-
-        out["tags"] = capo_securityagent.types.tag_map.deserialize_json(data["tags"])
-    if data.get("privateConnectionName") is not None:
-        out["private_connection_name"] = data["privateConnectionName"]
-    return out
-
-
 def redact_sensitive(value: CreateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:

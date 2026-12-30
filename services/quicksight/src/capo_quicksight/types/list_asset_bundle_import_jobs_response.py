@@ -25,23 +25,6 @@ class ListAssetBundleImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssetBundleImportJobsResponse) -> dict:
-    out: dict = {}
-    if "asset_bundle_import_job_summary_list" in value:
-        import capo_quicksight.types.asset_bundle_import_job_summary_list
-
-        out["AssetBundleImportJobSummaryList"] = (
-            capo_quicksight.types.asset_bundle_import_job_summary_list.serialize_json(
-                value["asset_bundle_import_job_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssetBundleImportJobsResponse:
     out: ListAssetBundleImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssetBundleImportJobSummaryList") is not None:

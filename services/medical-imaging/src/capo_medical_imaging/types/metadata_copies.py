@@ -22,15 +22,6 @@ def serialize_json(value: MetadataCopies) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetadataCopies:
-    out: MetadataCopies = {}  # type: ignore[typeddict-item]
-    if data.get("copiableAttributes") is not None:
-        out["copiable_attributes"] = data["copiableAttributes"]
-    else:
-        out["copiable_attributes"] = ""
-    return out
-
-
 def redact_sensitive(value: MetadataCopies) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "copiable_attributes" in value:

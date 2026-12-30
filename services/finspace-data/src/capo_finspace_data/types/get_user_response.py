@@ -46,42 +46,6 @@ class GetUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUserResponse) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "status" in value:
-        import capo_finspace_data.types.user_status
-
-        out["status"] = capo_finspace_data.types.user_status.serialize_json(
-            value["status"]
-        )
-    if "first_name" in value:
-        out["firstName"] = value["first_name"]
-    if "last_name" in value:
-        out["lastName"] = value["last_name"]
-    if "email_address" in value:
-        out["emailAddress"] = value["email_address"]
-    if "type" in value:
-        import capo_finspace_data.types.user_type
-
-        out["type"] = capo_finspace_data.types.user_type.serialize_json(value["type"])
-    if "api_access" in value:
-        import capo_finspace_data.types.api_access
-
-        out["apiAccess"] = capo_finspace_data.types.api_access.serialize_json(
-            value["api_access"]
-        )
-    if "api_access_principal_arn" in value:
-        out["apiAccessPrincipalArn"] = value["api_access_principal_arn"]
-    out["createTime"] = value.get("create_time", 0)
-    out["lastEnabledTime"] = value.get("last_enabled_time", 0)
-    out["lastDisabledTime"] = value.get("last_disabled_time", 0)
-    out["lastModifiedTime"] = value.get("last_modified_time", 0)
-    out["lastLoginTime"] = value.get("last_login_time", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> GetUserResponse:
     out: GetUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

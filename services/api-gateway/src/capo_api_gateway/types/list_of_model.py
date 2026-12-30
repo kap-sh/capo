@@ -9,15 +9,6 @@ ListOfModel: TypeAlias = list["capo_api_gateway.types.model.Model"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfModel) -> list:
-    import capo_api_gateway.types.model
-
-    out: list = []
-    for item in value:
-        out.append(capo_api_gateway.types.model.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListOfModel:
     import capo_api_gateway.types.model
 

@@ -18,18 +18,6 @@ class ModifyServerlessCacheResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyServerlessCacheResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "serverless_cache" in value:
-        import capo_elasticache.types.serverless_cache
-
-        capo_elasticache.types.serverless_cache.serialize_query(
-            value["serverless_cache"], pairs, f"{key_prefix}ServerlessCache"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyServerlessCacheResponse:
     out: ModifyServerlessCacheResponse = {}  # type: ignore[typeddict-item]
     child_serverless_cache = el.find("ServerlessCache")

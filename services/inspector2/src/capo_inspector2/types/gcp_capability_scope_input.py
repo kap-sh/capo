@@ -33,28 +33,3 @@ def serialize_json(value: GcpCapabilityScopeInput) -> dict:
             value["scope_values"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GcpCapabilityScopeInput:
-    out: GcpCapabilityScopeInput = {}  # type: ignore[typeddict-item]
-    if data.get("scopeType") is not None:
-        import capo_inspector2.types.scope_type
-
-        out["scope_type"] = capo_inspector2.types.scope_type.deserialize_json(
-            data["scopeType"]
-        )
-    else:
-        import typing
-
-        out["scope_type"] = typing.cast(
-            "capo_inspector2.types.scope_type.ScopeType", ""
-        )
-    if data.get("scopeValues") is not None:
-        import capo_inspector2.types.gcp_scope_value_list
-
-        out["scope_values"] = (
-            capo_inspector2.types.gcp_scope_value_list.deserialize_json(
-                data["scopeValues"]
-            )
-        )
-    return out

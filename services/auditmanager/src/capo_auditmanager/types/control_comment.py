@@ -22,21 +22,6 @@ class ControlComment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlComment) -> dict:
-    out: dict = {}
-    if "author_name" in value:
-        out["authorName"] = value["author_name"]
-    if "comment_body" in value:
-        out["commentBody"] = value["comment_body"]
-    if "posted_date" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["postedDate"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["posted_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlComment:
     out: ControlComment = {}  # type: ignore[typeddict-item]
     if data.get("authorName") is not None:

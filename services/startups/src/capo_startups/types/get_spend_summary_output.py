@@ -26,30 +26,6 @@ class GetSpendSummaryOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSpendSummaryOutput) -> dict:
-    out: dict = {}
-    import capo_startups.types.currency_unit
-
-    out["currencyUnit"] = capo_startups.types.currency_unit.serialize_cbor(
-        value["currency_unit"]
-    )
-    out["asOfDate"] = value["as_of_date"]
-    import capo_startups.types.spend_summary_credits
-
-    out["credits"] = capo_startups.types.spend_summary_credits.serialize_cbor(
-        value["credits"]
-    )
-    import capo_startups.types.spend_summary_cost
-
-    out["cost"] = capo_startups.types.spend_summary_cost.serialize_cbor(value["cost"])
-    import capo_startups.types.spend_summary_forecast
-
-    out["forecast"] = capo_startups.types.spend_summary_forecast.serialize_cbor(
-        value["forecast"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetSpendSummaryOutput:
     out: GetSpendSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("currencyUnit") is not None:

@@ -19,21 +19,6 @@ class ListCodeSecurityScanConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeSecurityScanConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "configurations" in value:
-        import capo_inspector2.types.code_security_scan_configuration_summaries
-
-        out["configurations"] = (
-            capo_inspector2.types.code_security_scan_configuration_summaries.serialize_json(
-                value["configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCodeSecurityScanConfigurationsResponse:
     out: ListCodeSecurityScanConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurations") is not None:

@@ -19,24 +19,6 @@ class TrustedExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedExecutionSummary) -> dict:
-    out: dict = {}
-    import capo_ecs.types.isolation_mode
-
-    out["isolationMode"] = capo_ecs.types.isolation_mode.serialize_aws_json_1_1(
-        value["isolation_mode"]
-    )
-    if "attestation_policy_status" in value:
-        import capo_ecs.types.attestation_policy_status
-
-        out["attestationPolicyStatus"] = (
-            capo_ecs.types.attestation_policy_status.serialize_aws_json_1_1(
-                value["attestation_policy_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedExecutionSummary:
     out: TrustedExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("isolationMode") is not None:

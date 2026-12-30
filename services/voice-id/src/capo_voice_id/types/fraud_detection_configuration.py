@@ -17,15 +17,6 @@ class FraudDetectionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FraudDetectionConfiguration) -> dict:
-    out: dict = {}
-    if "risk_threshold" in value:
-        out["RiskThreshold"] = value["risk_threshold"]
-    if "watchlist_id" in value:
-        out["WatchlistId"] = value["watchlist_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FraudDetectionConfiguration:
     out: FraudDetectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RiskThreshold") is not None:

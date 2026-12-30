@@ -19,21 +19,6 @@ class ListPartnerEventSourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPartnerEventSourcesResponse) -> dict:
-    out: dict = {}
-    if "partner_event_sources" in value:
-        import capo_eventbridge.types.partner_event_source_list
-
-        out["PartnerEventSources"] = (
-            capo_eventbridge.types.partner_event_source_list.serialize_aws_json_1_1(
-                value["partner_event_sources"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPartnerEventSourcesResponse:
     out: ListPartnerEventSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PartnerEventSources") is not None:

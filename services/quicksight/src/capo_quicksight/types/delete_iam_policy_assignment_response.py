@@ -22,15 +22,6 @@ class DeleteIAMPolicyAssignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIAMPolicyAssignmentResponse) -> dict:
-    out: dict = {}
-    if "assignment_name" in value:
-        out["AssignmentName"] = value["assignment_name"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteIAMPolicyAssignmentResponse:
     out: DeleteIAMPolicyAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssignmentName") is not None:

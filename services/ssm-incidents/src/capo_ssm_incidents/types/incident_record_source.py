@@ -24,17 +24,6 @@ class IncidentRecordSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncidentRecordSource) -> dict:
-    out: dict = {}
-    out["createdBy"] = value["created_by"]
-    if "invoked_by" in value:
-        out["invokedBy"] = value["invoked_by"]
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    out["source"] = value["source"]
-    return out
-
-
 def deserialize_json(data: dict) -> IncidentRecordSource:
     out: IncidentRecordSource = {}  # type: ignore[typeddict-item]
     if data.get("createdBy") is not None:

@@ -17,13 +17,6 @@ class CreateMetricResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMetricResponse) -> dict:
-    out: dict = {}
-    out["MetricArn"] = value["metric_arn"]
-    out["MetricId"] = value["metric_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMetricResponse:
     out: CreateMetricResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetricArn") is not None:

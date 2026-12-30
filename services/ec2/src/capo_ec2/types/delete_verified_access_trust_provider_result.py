@@ -18,22 +18,6 @@ class DeleteVerifiedAccessTrustProviderResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteVerifiedAccessTrustProviderResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "verified_access_trust_provider" in value:
-        import capo_ec2.types.verified_access_trust_provider
-
-        capo_ec2.types.verified_access_trust_provider.serialize_ec2_query(
-            value["verified_access_trust_provider"],
-            pairs,
-            f"{key_prefix}VerifiedAccessTrustProvider",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteVerifiedAccessTrustProviderResult:
     out: DeleteVerifiedAccessTrustProviderResult = {}  # type: ignore[typeddict-item]
     child_verified_access_trust_provider = el.find("verifiedAccessTrustProvider")

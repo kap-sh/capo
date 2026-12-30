@@ -34,33 +34,6 @@ def serialize_aws_json_1_1(value: UpdateInstanceCustomHealthStatusRequest) -> di
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateInstanceCustomHealthStatusRequest:
-    out: UpdateInstanceCustomHealthStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceId") is not None:
-        out["service_id"] = data["ServiceId"]
-    else:
-        out["service_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Status") is not None:
-        import capo_servicediscovery.types.custom_health_status
-
-        out["status"] = (
-            capo_servicediscovery.types.custom_health_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_servicediscovery.types.custom_health_status.CustomHealthStatus", ""
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateInstanceCustomHealthStatusRequest) -> dict:
     out: dict = {}
@@ -71,31 +44,4 @@ def serialize_cbor(value: UpdateInstanceCustomHealthStatusRequest) -> dict:
     out["Status"] = capo_servicediscovery.types.custom_health_status.serialize_cbor(
         value["status"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateInstanceCustomHealthStatusRequest:
-    out: UpdateInstanceCustomHealthStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceId") is not None:
-        out["service_id"] = data["ServiceId"]
-    else:
-        out["service_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Status") is not None:
-        import capo_servicediscovery.types.custom_health_status
-
-        out["status"] = (
-            capo_servicediscovery.types.custom_health_status.deserialize_cbor(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_servicediscovery.types.custom_health_status.CustomHealthStatus", ""
-        )
     return out

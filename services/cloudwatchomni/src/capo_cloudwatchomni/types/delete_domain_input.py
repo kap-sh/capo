@@ -18,12 +18,3 @@ def serialize_cbor(value: DeleteDomainInput) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteDomainInput:
-    out: DeleteDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    return out

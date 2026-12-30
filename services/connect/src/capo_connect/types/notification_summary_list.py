@@ -11,15 +11,6 @@ NotificationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationSummaryList) -> list:
-    import capo_connect.types.notification
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.notification.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> NotificationSummaryList:
     import capo_connect.types.notification
 

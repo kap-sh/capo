@@ -18,22 +18,6 @@ class DescribeLoadBalancerPolicyTypesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeLoadBalancerPolicyTypesOutput,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy_type_descriptions" in value:
-        import capo_elastic_load_balancing.types.policy_type_descriptions
-
-        capo_elastic_load_balancing.types.policy_type_descriptions.serialize_query(
-            value["policy_type_descriptions"],
-            pairs,
-            f"{key_prefix}PolicyTypeDescriptions",
-        )
-
-
 def deserialize_query(el: Element) -> DescribeLoadBalancerPolicyTypesOutput:
     out: DescribeLoadBalancerPolicyTypesOutput = {}  # type: ignore[typeddict-item]
     child_policy_type_descriptions = el.find("PolicyTypeDescriptions")

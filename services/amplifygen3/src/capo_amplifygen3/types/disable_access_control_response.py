@@ -8,11 +8,6 @@ class DisableAccessControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableAccessControlResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DisableAccessControlResponse:
     out: DisableAccessControlResponse = {}  # type: ignore[typeddict-item]
     return out

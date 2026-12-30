@@ -45,24 +45,3 @@ def serialize_aws_json_1_1(value: UpdateSolutionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSolutionRequest:
-    out: UpdateSolutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("solutionArn") is not None:
-        out["solution_arn"] = data["solutionArn"]
-    else:
-        out["solution_arn"] = ""
-    if data.get("performAutoTraining") is not None:
-        out["perform_auto_training"] = data["performAutoTraining"]
-    if data.get("performIncrementalUpdate") is not None:
-        out["perform_incremental_update"] = data["performIncrementalUpdate"]
-    if data.get("solutionUpdateConfig") is not None:
-        import capo_personalize.types.solution_update_config
-
-        out["solution_update_config"] = (
-            capo_personalize.types.solution_update_config.deserialize_aws_json_1_1(
-                data["solutionUpdateConfig"]
-            )
-        )
-    return out

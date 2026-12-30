@@ -22,18 +22,3 @@ class DescribeVirtualRouterInput(TypedDict, closed=True):
 def serialize_json(value: DescribeVirtualRouterInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeVirtualRouterInput:
-    out: DescribeVirtualRouterInput = {}  # type: ignore[typeddict-item]
-    if data.get("virtualRouterName") is not None:
-        out["virtual_router_name"] = data["virtualRouterName"]
-    else:
-        out["virtual_router_name"] = ""
-    if data.get("meshName") is not None:
-        out["mesh_name"] = data["meshName"]
-    else:
-        out["mesh_name"] = ""
-    if data.get("meshOwner") is not None:
-        out["mesh_owner"] = data["meshOwner"]
-    return out

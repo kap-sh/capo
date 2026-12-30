@@ -17,19 +17,6 @@ class TraceUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceUser) -> dict:
-    out: dict = {}
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "service_ids" in value:
-        import capo_xray.types.service_ids
-
-        out["ServiceIds"] = capo_xray.types.service_ids.serialize_json(
-            value["service_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TraceUser:
     out: TraceUser = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:

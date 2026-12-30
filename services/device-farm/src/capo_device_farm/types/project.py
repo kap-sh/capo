@@ -38,39 +38,6 @@ class Project(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Project) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "default_job_timeout_minutes" in value:
-        out["defaultJobTimeoutMinutes"] = value["default_job_timeout_minutes"]
-    if "created" in value:
-        import capo_device_farm.types.date_time
-
-        out["created"] = capo_device_farm.types.date_time.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "vpc_config" in value:
-        import capo_device_farm.types.vpc_config
-
-        out["vpcConfig"] = capo_device_farm.types.vpc_config.serialize_aws_json_1_1(
-            value["vpc_config"]
-        )
-    if "environment_variables" in value:
-        import capo_device_farm.types.environment_variables
-
-        out["environmentVariables"] = (
-            capo_device_farm.types.environment_variables.serialize_aws_json_1_1(
-                value["environment_variables"]
-            )
-        )
-    if "execution_role_arn" in value:
-        out["executionRoleArn"] = value["execution_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Project:
     out: Project = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

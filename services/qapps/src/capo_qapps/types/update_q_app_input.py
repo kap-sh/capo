@@ -42,22 +42,3 @@ def serialize_json(value: UpdateQAppInput) -> dict:
             value["app_definition"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateQAppInput:
-    out: UpdateQAppInput = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("appDefinition") is not None:
-        import capo_qapps.types.app_definition_input
-
-        out["app_definition"] = capo_qapps.types.app_definition_input.deserialize_json(
-            data["appDefinition"]
-        )
-    return out

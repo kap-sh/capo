@@ -18,16 +18,6 @@ class GetAgentUpgradeSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentUpgradeSettingsOutput) -> dict:
-    out: dict = {}
-    out["EnableAutoUpgrade"] = value["enable_auto_upgrade"]
-    if "start_hour_utc" in value:
-        out["StartHourUtc"] = value["start_hour_utc"]
-    if "end_hour_utc" in value:
-        out["EndHourUtc"] = value["end_hour_utc"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAgentUpgradeSettingsOutput:
     out: GetAgentUpgradeSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EnableAutoUpgrade") is not None:

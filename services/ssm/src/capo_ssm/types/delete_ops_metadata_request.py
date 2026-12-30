@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteOpsMetadataRequest) -> dict:
     out: dict = {}
     out["OpsMetadataArn"] = value["ops_metadata_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteOpsMetadataRequest:
-    out: DeleteOpsMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OpsMetadataArn") is not None:
-        out["ops_metadata_arn"] = data["OpsMetadataArn"]
-    else:
-        out["ops_metadata_arn"] = ""
-    return out

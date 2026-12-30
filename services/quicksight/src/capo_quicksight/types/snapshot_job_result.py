@@ -21,27 +21,6 @@ class SnapshotJobResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotJobResult) -> dict:
-    out: dict = {}
-    if "anonymous_users" in value:
-        import capo_quicksight.types.anonymous_user_snapshot_job_result_list
-
-        out["AnonymousUsers"] = (
-            capo_quicksight.types.anonymous_user_snapshot_job_result_list.serialize_json(
-                value["anonymous_users"]
-            )
-        )
-    if "registered_users" in value:
-        import capo_quicksight.types.registered_user_snapshot_job_result_list
-
-        out["RegisteredUsers"] = (
-            capo_quicksight.types.registered_user_snapshot_job_result_list.serialize_json(
-                value["registered_users"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SnapshotJobResult:
     out: SnapshotJobResult = {}  # type: ignore[typeddict-item]
     if data.get("AnonymousUsers") is not None:

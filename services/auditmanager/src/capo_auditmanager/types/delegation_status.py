@@ -10,9 +10,5 @@ DelegationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DelegationStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DelegationStatus:
     return cast(DelegationStatus, data)

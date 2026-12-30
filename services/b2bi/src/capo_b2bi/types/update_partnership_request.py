@@ -49,30 +49,3 @@ def serialize_aws_json_1_0(value: UpdatePartnershipRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdatePartnershipRequest:
-    out: UpdatePartnershipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("partnershipId") is not None:
-        out["partnership_id"] = data["partnershipId"]
-    else:
-        out["partnership_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("capabilities") is not None:
-        import capo_b2bi.types.partnership_capabilities
-
-        out["capabilities"] = (
-            capo_b2bi.types.partnership_capabilities.deserialize_aws_json_1_0(
-                data["capabilities"]
-            )
-        )
-    if data.get("capabilityOptions") is not None:
-        import capo_b2bi.types.capability_options
-
-        out["capability_options"] = (
-            capo_b2bi.types.capability_options.deserialize_aws_json_1_0(
-                data["capabilityOptions"]
-            )
-        )
-    return out

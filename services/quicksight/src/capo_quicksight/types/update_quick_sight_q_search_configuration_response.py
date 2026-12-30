@@ -20,19 +20,6 @@ class UpdateQuickSightQSearchConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQuickSightQSearchConfigurationResponse) -> dict:
-    out: dict = {}
-    if "q_search_status" in value:
-        import capo_quicksight.types.q_search_status
-
-        out["QSearchStatus"] = capo_quicksight.types.q_search_status.serialize_json(
-            value["q_search_status"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateQuickSightQSearchConfigurationResponse:
     out: UpdateQuickSightQSearchConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("QSearchStatus") is not None:

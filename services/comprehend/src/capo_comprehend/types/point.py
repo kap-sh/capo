@@ -16,31 +16,6 @@ class Point(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Point) -> dict:
-    out: dict = {}
-    if "x" in value:
-        out["X"] = (
-            "NaN"
-            if value["x"] != value["x"]
-            else "Infinity"
-            if value["x"] == float("inf")
-            else "-Infinity"
-            if value["x"] == float("-inf")
-            else value["x"]
-        )
-    if "y" in value:
-        out["Y"] = (
-            "NaN"
-            if value["y"] != value["y"]
-            else "Infinity"
-            if value["y"] == float("inf")
-            else "-Infinity"
-            if value["y"] == float("-inf")
-            else value["y"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Point:
     out: Point = {}  # type: ignore[typeddict-item]
     if data.get("X") is not None:
@@ -51,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> Point:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Point) -> dict:
-    out: dict = {}
-    if "x" in value:
-        out["X"] = value["x"]
-    if "y" in value:
-        out["Y"] = value["y"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Point:
     out: Point = {}  # type: ignore[typeddict-item]
     if data.get("X") is not None:

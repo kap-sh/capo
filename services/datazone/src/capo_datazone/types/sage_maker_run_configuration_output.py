@@ -18,20 +18,6 @@ class SageMakerRunConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SageMakerRunConfigurationOutput) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    import capo_datazone.types.tracking_assets
-
-    out["trackingAssets"] = capo_datazone.types.tracking_assets.serialize_json(
-        value["tracking_assets"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SageMakerRunConfigurationOutput:
     out: SageMakerRunConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

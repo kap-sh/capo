@@ -13,7 +13,3 @@ CreateAgentRequestActionConnectorsList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: CreateAgentRequestActionConnectorsList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> CreateAgentRequestActionConnectorsList:
-    return [item for item in data if item is not None]

@@ -14,17 +14,6 @@ class Transcript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Transcript) -> dict:
-    out: dict = {}
-    if "results" in value:
-        import capo_transcribe_streaming.types.result_list
-
-        out["Results"] = capo_transcribe_streaming.types.result_list.serialize_json(
-            value["results"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Transcript:
     out: Transcript = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:

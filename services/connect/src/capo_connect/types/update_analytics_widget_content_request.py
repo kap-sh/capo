@@ -54,30 +54,3 @@ def serialize_json(value: UpdateAnalyticsWidgetContentRequest) -> dict:
     if "template_version" in value:
         out["TemplateVersion"] = value["template_version"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAnalyticsWidgetContentRequest:
-    out: UpdateAnalyticsWidgetContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("WidgetId") is not None:
-        out["widget_id"] = data["WidgetId"]
-    else:
-        out["widget_id"] = ""
-    if data.get("Presentation") is not None:
-        out["presentation"] = data["Presentation"]
-    if data.get("MetricConfiguration") is not None:
-        import capo_connect.types.analytics_widget_metric_configuration
-
-        out["metric_configuration"] = (
-            capo_connect.types.analytics_widget_metric_configuration.deserialize_json(
-                data["MetricConfiguration"]
-            )
-        )
-    if data.get("TemplateType") is not None:
-        out["template_type"] = data["TemplateType"]
-    if data.get("TemplateVersion") is not None:
-        out["template_version"] = data["TemplateVersion"]
-    return out

@@ -16,13 +16,6 @@ class RegisterTaskWithMaintenanceWindowResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterTaskWithMaintenanceWindowResult) -> dict:
-    out: dict = {}
-    if "window_task_id" in value:
-        out["WindowTaskId"] = value["window_task_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterTaskWithMaintenanceWindowResult:
     out: RegisterTaskWithMaintenanceWindowResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowTaskId") is not None:

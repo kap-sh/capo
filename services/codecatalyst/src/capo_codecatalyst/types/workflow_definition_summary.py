@@ -9,12 +9,6 @@ class WorkflowDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowDefinitionSummary) -> dict:
-    out: dict = {}
-    out["path"] = value["path"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowDefinitionSummary:
     out: WorkflowDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:

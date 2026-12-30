@@ -27,41 +27,6 @@ class SampledSequence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampledSequence) -> dict:
-    out: dict = {}
-    import capo_sagemakertrainingsessionruntime.types.stop_reason
-
-    out["stopReason"] = (
-        capo_sagemakertrainingsessionruntime.types.stop_reason.serialize_json(
-            value["stop_reason"]
-        )
-    )
-    import capo_sagemakertrainingsessionruntime.types.integer_list
-
-    out["tokens"] = (
-        capo_sagemakertrainingsessionruntime.types.integer_list.serialize_json(
-            value["tokens"]
-        )
-    )
-    if "logprobs" in value:
-        import capo_sagemakertrainingsessionruntime.types.double_list
-
-        out["logprobs"] = (
-            capo_sagemakertrainingsessionruntime.types.double_list.serialize_json(
-                value["logprobs"]
-            )
-        )
-    if "token_usage" in value:
-        import capo_sagemakertrainingsessionruntime.types.sample_token_usage
-
-        out["tokenUsage"] = (
-            capo_sagemakertrainingsessionruntime.types.sample_token_usage.serialize_json(
-                value["token_usage"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SampledSequence:
     out: SampledSequence = {}  # type: ignore[typeddict-item]
     if data.get("stopReason") is not None:

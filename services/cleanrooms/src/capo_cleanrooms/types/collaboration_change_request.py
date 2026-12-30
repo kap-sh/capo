@@ -33,38 +33,6 @@ class CollaborationChangeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationChangeRequest) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["collaborationId"] = value["collaboration_id"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    import capo_cleanrooms.types.change_request_status
-
-    out["status"] = capo_cleanrooms.types.change_request_status.serialize_json(
-        value["status"]
-    )
-    out["isAutoApproved"] = value["is_auto_approved"]
-    import capo_cleanrooms.types.change_list
-
-    out["changes"] = capo_cleanrooms.types.change_list.serialize_json(value["changes"])
-    if "approvals" in value:
-        import capo_cleanrooms.types.approval_statuses
-
-        out["approvals"] = capo_cleanrooms.types.approval_statuses.serialize_json(
-            value["approvals"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CollaborationChangeRequest:
     out: CollaborationChangeRequest = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

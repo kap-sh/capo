@@ -52,48 +52,6 @@ class PrivateConnectionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateConnectionSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_devops_agent.types.private_connection_type
-
-    out["type"] = capo_devops_agent.types.private_connection_type.serialize_json(
-        value["type"]
-    )
-    if "resource_gateway_id" in value:
-        out["resourceGatewayId"] = value["resource_gateway_id"]
-    if "host_address" in value:
-        out["hostAddress"] = value["host_address"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "resource_configuration_id" in value:
-        out["resourceConfigurationId"] = value["resource_configuration_id"]
-    import capo_devops_agent.types.private_connection_status
-
-    out["status"] = capo_devops_agent.types.private_connection_status.serialize_json(
-        value["status"]
-    )
-    if "certificate_expiry_time" in value:
-        import capo_devops_agent._protocol.serialize
-
-        out["certificateExpiryTime"] = (
-            capo_devops_agent._protocol.serialize.fmt_date_time(
-                value["certificate_expiry_time"]
-            )
-        )
-    if "dns_resolution" in value:
-        import capo_devops_agent.types.resource_config_dns_resolution
-
-        out["dnsResolution"] = (
-            capo_devops_agent.types.resource_config_dns_resolution.serialize_json(
-                value["dns_resolution"]
-            )
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> PrivateConnectionSummary:
     out: PrivateConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

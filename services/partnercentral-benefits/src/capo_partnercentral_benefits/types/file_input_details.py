@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: FileInputDetails) -> list:
             capo_partnercentral_benefits.types.file_input.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> FileInputDetails:
-    import capo_partnercentral_benefits.types.file_input
-
-    out: FileInputDetails = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_benefits.types.file_input.deserialize_aws_json_1_0(item)
-        )
-    return out

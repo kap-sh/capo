@@ -22,14 +22,3 @@ def serialize_json(value: CreateBotVersionRequest) -> dict:
     if "checksum" in value:
         out["checksum"] = value["checksum"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateBotVersionRequest:
-    out: CreateBotVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("checksum") is not None:
-        out["checksum"] = data["checksum"]
-    return out

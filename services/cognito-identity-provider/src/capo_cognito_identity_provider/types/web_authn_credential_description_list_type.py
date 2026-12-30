@@ -11,19 +11,6 @@ WebAuthnCredentialDescriptionListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebAuthnCredentialDescriptionListType) -> list:
-    import capo_cognito_identity_provider.types.web_authn_credential_description
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cognito_identity_provider.types.web_authn_credential_description.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> WebAuthnCredentialDescriptionListType:
     import capo_cognito_identity_provider.types.web_authn_credential_description
 

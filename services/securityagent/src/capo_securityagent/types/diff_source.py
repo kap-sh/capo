@@ -4,7 +4,7 @@ from typing import TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securityagent.errors import DeserializationError, SerializationError
+from capo_securityagent.errors import SerializationError
 from capo_securityagent.types._unknown import UnknownUnionMember
 
 
@@ -25,15 +25,3 @@ def serialize_json(value: DiffSource) -> dict:
         return {"s3Uri": value["s3Uri"]}
     else:
         raise SerializationError("DiffSource: no variant present")
-
-
-def deserialize_json(data: dict) -> DiffSource:
-    if data.get("s3Uri") is not None:
-        return {"s3Uri": data["s3Uri"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("DiffSource: no recognized variant key")

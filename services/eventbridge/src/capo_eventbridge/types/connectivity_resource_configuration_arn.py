@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: ConnectivityResourceConfigurationArn) -> dict:
     out: dict = {}
     out["ResourceConfigurationArn"] = value["resource_configuration_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ConnectivityResourceConfigurationArn:
-    out: ConnectivityResourceConfigurationArn = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceConfigurationArn") is not None:
-        out["resource_configuration_arn"] = data["ResourceConfigurationArn"]
-    else:
-        out["resource_configuration_arn"] = ""
-    return out

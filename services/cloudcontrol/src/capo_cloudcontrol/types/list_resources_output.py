@@ -24,23 +24,6 @@ class ListResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListResourcesOutput) -> dict:
-    out: dict = {}
-    if "type_name" in value:
-        out["TypeName"] = value["type_name"]
-    if "resource_descriptions" in value:
-        import capo_cloudcontrol.types.resource_descriptions
-
-        out["ResourceDescriptions"] = (
-            capo_cloudcontrol.types.resource_descriptions.serialize_aws_json_1_0(
-                value["resource_descriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListResourcesOutput:
     out: ListResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:

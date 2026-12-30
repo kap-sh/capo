@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: DescribeAcmeExternalAccountBindingRequest) -> 
     out: dict = {}
     out["AcmeExternalAccountBindingArn"] = value["acme_external_account_binding_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeAcmeExternalAccountBindingRequest:
-    out: DescribeAcmeExternalAccountBindingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcmeExternalAccountBindingArn") is not None:
-        out["acme_external_account_binding_arn"] = data["AcmeExternalAccountBindingArn"]
-    else:
-        out["acme_external_account_binding_arn"] = ""
-    return out

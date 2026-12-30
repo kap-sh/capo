@@ -15,18 +15,6 @@ class InventoryAggregateGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryAggregateGroup) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["Value"] = value["value"]
-    out["Count"] = value["count"]
-    if "min_days" in value:
-        out["MinDays"] = value["min_days"]
-    if "max_days" in value:
-        out["MaxDays"] = value["max_days"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryAggregateGroup:
     out: InventoryAggregateGroup = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

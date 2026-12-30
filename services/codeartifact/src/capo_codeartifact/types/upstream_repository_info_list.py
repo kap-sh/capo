@@ -11,17 +11,6 @@ UpstreamRepositoryInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpstreamRepositoryInfoList) -> list:
-    import capo_codeartifact.types.upstream_repository_info
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codeartifact.types.upstream_repository_info.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> UpstreamRepositoryInfoList:
     import capo_codeartifact.types.upstream_repository_info
 

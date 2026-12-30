@@ -16,18 +16,6 @@ class TransitGatewayConnectOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayConnectOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "protocol" in value:
-        import capo_ec2.types.protocol_value
-
-        capo_ec2.types.protocol_value.serialize_ec2_query(
-            value["protocol"], pairs, f"{key_prefix}Protocol"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayConnectOptions:
     out: TransitGatewayConnectOptions = {}  # type: ignore[typeddict-item]
     child_protocol = el.find("protocol")

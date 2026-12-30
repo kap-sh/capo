@@ -42,35 +42,6 @@ class ContextStore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextStore) -> dict:
-    out: dict = {}
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "context_store_id" in value:
-        out["ContextStoreId"] = value["context_store_id"]
-    if "context_store_arn" in value:
-        out["ContextStoreArn"] = value["context_store_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "state" in value:
-        import capo_networkmanager.types.context_store_state
-
-        out["State"] = capo_networkmanager.types.context_store_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ContextStore:
     out: ContextStore = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:

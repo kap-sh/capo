@@ -9,9 +9,5 @@ S3ObjectUids: TypeAlias = list["capo_guardduty.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ObjectUids) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> S3ObjectUids:
     return [item for item in data if item is not None]

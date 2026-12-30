@@ -19,20 +19,6 @@ class PutTargetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutTargetsResponse) -> dict:
-    out: dict = {}
-    out["FailedEntryCount"] = value.get("failed_entry_count", 0)
-    if "failed_entries" in value:
-        import capo_eventbridge.types.put_targets_result_entry_list
-
-        out["FailedEntries"] = (
-            capo_eventbridge.types.put_targets_result_entry_list.serialize_aws_json_1_1(
-                value["failed_entries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutTargetsResponse:
     out: PutTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedEntryCount") is not None:

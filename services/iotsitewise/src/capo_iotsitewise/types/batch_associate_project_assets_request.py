@@ -28,22 +28,3 @@ def serialize_json(value: BatchAssociateProjectAssetsRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchAssociateProjectAssetsRequest:
-    out: BatchAssociateProjectAssetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectId") is not None:
-        out["project_id"] = data["projectId"]
-    else:
-        out["project_id"] = ""
-    if data.get("assetIds") is not None:
-        import capo_iotsitewise.types.i_ds
-
-        out["asset_ids"] = capo_iotsitewise.types.i_ds.deserialize_json(
-            data["assetIds"]
-        )
-    else:
-        out["asset_ids"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

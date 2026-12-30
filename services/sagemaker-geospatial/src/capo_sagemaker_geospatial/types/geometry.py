@@ -16,17 +16,6 @@ class Geometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Geometry) -> dict:
-    out: dict = {}
-    out["Type"] = value["type"]
-    import capo_sagemaker_geospatial.types.linear_rings
-
-    out["Coordinates"] = capo_sagemaker_geospatial.types.linear_rings.serialize_json(
-        value["coordinates"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Geometry:
     out: Geometry = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

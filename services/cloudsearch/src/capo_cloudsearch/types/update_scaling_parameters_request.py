@@ -4,9 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cloudsearch._protocol.xml import Element
-from capo_cloudsearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cloudsearch.types.domain_name
     import capo_cloudsearch.types.scaling_parameters
@@ -28,26 +25,3 @@ def serialize_query(
     capo_cloudsearch.types.scaling_parameters.serialize_query(
         value["scaling_parameters"], pairs, f"{key_prefix}ScalingParameters"
     )
-
-
-def deserialize_query(el: Element) -> UpdateScalingParametersRequest:
-    out: UpdateScalingParametersRequest = {}  # type: ignore[typeddict-item]
-    child_domain_name = el.find("DomainName")
-    if child_domain_name is not None:
-        out["domain_name"] = str(child_domain_name.text or "")
-    else:
-        out["domain_name"] = ""
-    child_scaling_parameters = el.find("ScalingParameters")
-    if child_scaling_parameters is not None:
-        import capo_cloudsearch.types.scaling_parameters
-
-        out["scaling_parameters"] = (
-            capo_cloudsearch.types.scaling_parameters.deserialize_query(
-                child_scaling_parameters
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateScalingParametersRequest.scaling_parameters required"
-        )
-    return out

@@ -24,20 +24,3 @@ def serialize_json(value: UpdateFolderRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFolderRequest:
-    out: UpdateFolderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("FolderId") is not None:
-        out["folder_id"] = data["FolderId"]
-    else:
-        out["folder_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    return out

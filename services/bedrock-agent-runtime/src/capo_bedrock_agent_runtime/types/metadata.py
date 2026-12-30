@@ -29,35 +29,6 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Metadata) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_bedrock_agent_runtime._protocol.serialize
-
-        out["startTime"] = capo_bedrock_agent_runtime._protocol.serialize.fmt_date_time(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_bedrock_agent_runtime._protocol.serialize
-
-        out["endTime"] = capo_bedrock_agent_runtime._protocol.serialize.fmt_date_time(
-            value["end_time"]
-        )
-    if "total_time_ms" in value:
-        out["totalTimeMs"] = value["total_time_ms"]
-    if "operation_total_time_ms" in value:
-        out["operationTotalTimeMs"] = value["operation_total_time_ms"]
-    if "client_request_id" in value:
-        out["clientRequestId"] = value["client_request_id"]
-    if "usage" in value:
-        import capo_bedrock_agent_runtime.types.usage
-
-        out["usage"] = capo_bedrock_agent_runtime.types.usage.serialize_json(
-            value["usage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:

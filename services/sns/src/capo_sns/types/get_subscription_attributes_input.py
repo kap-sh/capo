@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.subscription_arn
 
@@ -21,13 +19,3 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}SubscriptionArn", str(value["subscription_arn"])))
-
-
-def deserialize_query(el: Element) -> GetSubscriptionAttributesInput:
-    out: GetSubscriptionAttributesInput = {}  # type: ignore[typeddict-item]
-    child_subscription_arn = el.find("SubscriptionArn")
-    if child_subscription_arn is not None:
-        out["subscription_arn"] = str(child_subscription_arn.text or "")
-    else:
-        out["subscription_arn"] = ""
-    return out

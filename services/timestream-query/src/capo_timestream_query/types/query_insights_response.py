@@ -34,39 +34,6 @@ class QueryInsightsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryInsightsResponse) -> dict:
-    out: dict = {}
-    if "query_spatial_coverage" in value:
-        import capo_timestream_query.types.query_spatial_coverage
-
-        out["QuerySpatialCoverage"] = (
-            capo_timestream_query.types.query_spatial_coverage.serialize_aws_json_1_0(
-                value["query_spatial_coverage"]
-            )
-        )
-    if "query_temporal_range" in value:
-        import capo_timestream_query.types.query_temporal_range
-
-        out["QueryTemporalRange"] = (
-            capo_timestream_query.types.query_temporal_range.serialize_aws_json_1_0(
-                value["query_temporal_range"]
-            )
-        )
-    if "query_table_count" in value:
-        out["QueryTableCount"] = value["query_table_count"]
-    if "output_rows" in value:
-        out["OutputRows"] = value["output_rows"]
-    if "output_bytes" in value:
-        out["OutputBytes"] = value["output_bytes"]
-    if "unload_partition_count" in value:
-        out["UnloadPartitionCount"] = value["unload_partition_count"]
-    if "unload_written_rows" in value:
-        out["UnloadWrittenRows"] = value["unload_written_rows"]
-    if "unload_written_bytes" in value:
-        out["UnloadWrittenBytes"] = value["unload_written_bytes"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> QueryInsightsResponse:
     out: QueryInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuerySpatialCoverage") is not None:

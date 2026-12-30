@@ -11,13 +11,6 @@ class DestinationEndpointMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationEndpointMessage) -> dict:
-    out: dict = {}
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DestinationEndpointMessage:
     out: DestinationEndpointMessage = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

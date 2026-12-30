@@ -27,21 +27,6 @@ def serialize_json(value: CreateCaseCommentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateCaseCommentRequest:
-    out: CreateCaseCommentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    else:
-        out["body"] = ""
-    return out
-
-
 def redact_sensitive(value: CreateCaseCommentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

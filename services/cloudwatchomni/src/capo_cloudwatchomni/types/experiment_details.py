@@ -54,56 +54,6 @@ class ExperimentDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentDetails) -> dict:
-    out: dict = {}
-    out["experimentId"] = value["experiment_id"]
-    out["experimentArn"] = value["experiment_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cloudwatchomni.types.experiment_target
-
-    out["target"] = capo_cloudwatchomni.types.experiment_target.serialize_cbor(
-        value["target"]
-    )
-    import capo_cloudwatchomni.types.experiment_type
-
-    out["experimentType"] = capo_cloudwatchomni.types.experiment_type.serialize_cbor(
-        value["experiment_type"]
-    )
-    import capo_cloudwatchomni.types.experiment_config
-
-    out["experimentConfig"] = (
-        capo_cloudwatchomni.types.experiment_config.serialize_cbor(
-            value["experiment_config"]
-        )
-    )
-    out["runCount"] = value["run_count"]
-    out["targetRunCount"] = value["target_run_count"]
-    if "latest_run" in value:
-        import capo_cloudwatchomni.types.experiment_run_summary
-
-        out["latestRun"] = (
-            capo_cloudwatchomni.types.experiment_run_summary.serialize_cbor(
-                value["latest_run"]
-            )
-        )
-    if "baseline_run_id" in value:
-        out["baselineRunId"] = value["baseline_run_id"]
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_cloudwatchomni.types._prelude.timestamp
-
-    out["updatedAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ExperimentDetails:
     out: ExperimentDetails = {}  # type: ignore[typeddict-item]
     if data.get("experimentId") is not None:

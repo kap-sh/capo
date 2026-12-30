@@ -21,16 +21,6 @@ class RestorePreviewType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestorePreviewType) -> dict:
-    out: dict = {}
-    if "entity" in value:
-        out["Entity"] = value["entity"]
-    out["CreateCount"] = value.get("create_count", 0)
-    out["UpdateCount"] = value.get("update_count", 0)
-    out["DeleteCount"] = value.get("delete_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RestorePreviewType:
     out: RestorePreviewType = {}  # type: ignore[typeddict-item]
     if data.get("Entity") is not None:

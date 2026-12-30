@@ -39,51 +39,6 @@ class ReportDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportDefinition) -> dict:
-    out: dict = {}
-    if "report_id" in value:
-        out["reportId"] = value["report_id"]
-    if "report_description" in value:
-        out["reportDescription"] = value["report_description"]
-    if "report_frequency" in value:
-        import capo_applicationcostprofiler.types.report_frequency
-
-        out["reportFrequency"] = (
-            capo_applicationcostprofiler.types.report_frequency.serialize_json(
-                value["report_frequency"]
-            )
-        )
-    if "format" in value:
-        import capo_applicationcostprofiler.types.format
-
-        out["format"] = capo_applicationcostprofiler.types.format.serialize_json(
-            value["format"]
-        )
-    if "destination_s3_location" in value:
-        import capo_applicationcostprofiler.types.s3_location
-
-        out["destinationS3Location"] = (
-            capo_applicationcostprofiler.types.s3_location.serialize_json(
-                value["destination_s3_location"]
-            )
-        )
-    if "created_at" in value:
-        import capo_applicationcostprofiler.types.timestamp
-
-        out["createdAt"] = capo_applicationcostprofiler.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_applicationcostprofiler.types.timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_applicationcostprofiler.types.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReportDefinition:
     out: ReportDefinition = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

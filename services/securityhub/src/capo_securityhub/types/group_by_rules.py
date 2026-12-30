@@ -16,14 +16,3 @@ def serialize_json(value: GroupByRules) -> list:
     for item in value:
         out.append(capo_securityhub.types.group_by_rule.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> GroupByRules:
-    import capo_securityhub.types.group_by_rule
-
-    out: GroupByRules = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_securityhub.types.group_by_rule.deserialize_json(item))
-    return out

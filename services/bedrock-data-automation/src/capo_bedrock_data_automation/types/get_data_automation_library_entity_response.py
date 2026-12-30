@@ -16,19 +16,6 @@ class GetDataAutomationLibraryEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataAutomationLibraryEntityResponse) -> dict:
-    out: dict = {}
-    if "entity" in value:
-        import capo_bedrock_data_automation.types.entity_details
-
-        out["entity"] = (
-            capo_bedrock_data_automation.types.entity_details.serialize_json(
-                value["entity"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataAutomationLibraryEntityResponse:
     out: GetDataAutomationLibraryEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("entity") is not None:

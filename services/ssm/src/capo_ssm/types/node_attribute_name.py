@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#NodeAttributeName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 NodeAttributeName: TypeAlias = Literal[
     "AgentVersion",
@@ -17,7 +17,3 @@ NodeAttributeName: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: NodeAttributeName) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> NodeAttributeName:
-    return cast(NodeAttributeName, data)

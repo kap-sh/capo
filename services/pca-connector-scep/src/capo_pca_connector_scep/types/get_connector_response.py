@@ -14,17 +14,6 @@ class GetConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorResponse) -> dict:
-    out: dict = {}
-    if "connector" in value:
-        import capo_pca_connector_scep.types.connector
-
-        out["Connector"] = capo_pca_connector_scep.types.connector.serialize_json(
-            value["connector"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectorResponse:
     out: GetConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connector") is not None:

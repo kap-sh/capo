@@ -36,24 +36,3 @@ def serialize_aws_json_1_1(value: DescribeObjectsInput) -> dict:
     if "marker" in value:
         out["marker"] = value["marker"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeObjectsInput:
-    out: DescribeObjectsInput = {}  # type: ignore[typeddict-item]
-    if data.get("pipelineId") is not None:
-        out["pipeline_id"] = data["pipelineId"]
-    else:
-        out["pipeline_id"] = ""
-    if data.get("objectIds") is not None:
-        import capo_data_pipeline.types.id_list
-
-        out["object_ids"] = capo_data_pipeline.types.id_list.deserialize_aws_json_1_1(
-            data["objectIds"]
-        )
-    else:
-        out["object_ids"] = []
-    if data.get("evaluateExpressions") is not None:
-        out["evaluate_expressions"] = data["evaluateExpressions"]
-    if data.get("marker") is not None:
-        out["marker"] = data["marker"]
-    return out

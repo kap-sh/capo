@@ -33,39 +33,6 @@ class CreateSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSchemaResponse) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "last_modified" in value:
-        import capo_schemas.types.__timestamp_iso8601
-
-        out["LastModified"] = capo_schemas.types.__timestamp_iso8601.serialize_json(
-            value["last_modified"]
-        )
-    if "schema_arn" in value:
-        out["SchemaArn"] = value["schema_arn"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "schema_version" in value:
-        out["SchemaVersion"] = value["schema_version"]
-    if "tags" in value:
-        import capo_schemas.types.tags
-
-        out["tags"] = capo_schemas.types.tags.serialize_json(value["tags"])
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "version_created_date" in value:
-        import capo_schemas.types.__timestamp_iso8601
-
-        out["VersionCreatedDate"] = (
-            capo_schemas.types.__timestamp_iso8601.serialize_json(
-                value["version_created_date"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSchemaResponse:
     out: CreateSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

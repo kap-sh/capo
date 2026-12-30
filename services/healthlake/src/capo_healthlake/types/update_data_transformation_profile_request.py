@@ -37,27 +37,6 @@ def serialize_aws_json_1_0(value: UpdateDataTransformationProfileRequest) -> dic
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateDataTransformationProfileRequest:
-    out: UpdateDataTransformationProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("ProfileMapping") is not None:
-        import capo_healthlake.types.profile_mapping
-
-        out["profile_mapping"] = (
-            capo_healthlake.types.profile_mapping.deserialize_aws_json_1_0(
-                data["ProfileMapping"]
-            )
-        )
-    else:
-        out["profile_mapping"] = {}
-    if data.get("ChangeDescription") is not None:
-        out["change_description"] = data["ChangeDescription"]
-    return out
-
-
 def redact_sensitive(value: UpdateDataTransformationProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profile_mapping" in value:

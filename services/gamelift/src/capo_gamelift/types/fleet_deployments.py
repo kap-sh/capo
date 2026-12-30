@@ -11,15 +11,6 @@ FleetDeployments: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetDeployments) -> list:
-    import capo_gamelift.types.fleet_deployment
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.fleet_deployment.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> FleetDeployments:
     import capo_gamelift.types.fleet_deployment
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> FleetDeployments:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetDeployments) -> list:
-    import capo_gamelift.types.fleet_deployment
-
-    out: list = []
-    for item in value:
-        out.append(capo_gamelift.types.fleet_deployment.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> FleetDeployments:
     import capo_gamelift.types.fleet_deployment
 

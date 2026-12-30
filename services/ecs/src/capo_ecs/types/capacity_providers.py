@@ -9,15 +9,6 @@ CapacityProviders: TypeAlias = list["capo_ecs.types.capacity_provider.CapacityPr
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityProviders) -> list:
-    import capo_ecs.types.capacity_provider
-
-    out: list = []
-    for item in value:
-        out.append(capo_ecs.types.capacity_provider.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CapacityProviders:
     import capo_ecs.types.capacity_provider
 

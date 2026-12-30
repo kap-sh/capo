@@ -57,67 +57,6 @@ class Field(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Field) -> dict:
-    out: dict = {}
-    if "field_name" in value:
-        out["FieldName"] = value["field_name"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "field_type" in value:
-        import capo_glue.types.field_data_type
-
-        out["FieldType"] = capo_glue.types.field_data_type.serialize_aws_json_1_1(
-            value["field_type"]
-        )
-    if "is_primary_key" in value:
-        out["IsPrimaryKey"] = value["is_primary_key"]
-    if "is_nullable" in value:
-        out["IsNullable"] = value["is_nullable"]
-    if "is_retrievable" in value:
-        out["IsRetrievable"] = value["is_retrievable"]
-    if "is_filterable" in value:
-        out["IsFilterable"] = value["is_filterable"]
-    if "is_partitionable" in value:
-        out["IsPartitionable"] = value["is_partitionable"]
-    if "is_createable" in value:
-        out["IsCreateable"] = value["is_createable"]
-    if "is_updateable" in value:
-        out["IsUpdateable"] = value["is_updateable"]
-    if "is_upsertable" in value:
-        out["IsUpsertable"] = value["is_upsertable"]
-    if "is_default_on_create" in value:
-        out["IsDefaultOnCreate"] = value["is_default_on_create"]
-    if "supported_values" in value:
-        import capo_glue.types.list_of_string
-
-        out["SupportedValues"] = capo_glue.types.list_of_string.serialize_aws_json_1_1(
-            value["supported_values"]
-        )
-    if "supported_filter_operators" in value:
-        import capo_glue.types.field_filter_operators_list
-
-        out["SupportedFilterOperators"] = (
-            capo_glue.types.field_filter_operators_list.serialize_aws_json_1_1(
-                value["supported_filter_operators"]
-            )
-        )
-    if "parent_field" in value:
-        out["ParentField"] = value["parent_field"]
-    if "native_data_type" in value:
-        out["NativeDataType"] = value["native_data_type"]
-    if "custom_properties" in value:
-        import capo_glue.types.custom_properties
-
-        out["CustomProperties"] = (
-            capo_glue.types.custom_properties.serialize_aws_json_1_1(
-                value["custom_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Field:
     out: Field = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:

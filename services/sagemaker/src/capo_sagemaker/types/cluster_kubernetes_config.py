@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: ClusterKubernetesConfig) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClusterKubernetesConfig:
-    out: ClusterKubernetesConfig = {}  # type: ignore[typeddict-item]
-    if data.get("Labels") is not None:
-        import capo_sagemaker.types.cluster_kubernetes_labels
-
-        out["labels"] = (
-            capo_sagemaker.types.cluster_kubernetes_labels.deserialize_aws_json_1_1(
-                data["Labels"]
-            )
-        )
-    if data.get("Taints") is not None:
-        import capo_sagemaker.types.cluster_kubernetes_taints
-
-        out["taints"] = (
-            capo_sagemaker.types.cluster_kubernetes_taints.deserialize_aws_json_1_1(
-                data["Taints"]
-            )
-        )
-    return out

@@ -17,13 +17,6 @@ class UpdateSPICECapacityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSPICECapacityConfigurationResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSPICECapacityConfigurationResponse:
     out: UpdateSPICECapacityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

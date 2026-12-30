@@ -17,19 +17,6 @@ class ListMailDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMailDomainsResponse) -> dict:
-    out: dict = {}
-    if "mail_domains" in value:
-        import capo_workmail.types.mail_domains
-
-        out["MailDomains"] = capo_workmail.types.mail_domains.serialize_aws_json_1_1(
-            value["mail_domains"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMailDomainsResponse:
     out: ListMailDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MailDomains") is not None:

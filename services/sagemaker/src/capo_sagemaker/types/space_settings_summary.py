@@ -22,33 +22,6 @@ class SpaceSettingsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpaceSettingsSummary) -> dict:
-    out: dict = {}
-    if "app_type" in value:
-        import capo_sagemaker.types.app_type
-
-        out["AppType"] = capo_sagemaker.types.app_type.serialize_aws_json_1_1(
-            value["app_type"]
-        )
-    if "remote_access" in value:
-        import capo_sagemaker.types.feature_status
-
-        out["RemoteAccess"] = (
-            capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
-                value["remote_access"]
-            )
-        )
-    if "space_storage_settings" in value:
-        import capo_sagemaker.types.space_storage_settings
-
-        out["SpaceStorageSettings"] = (
-            capo_sagemaker.types.space_storage_settings.serialize_aws_json_1_1(
-                value["space_storage_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SpaceSettingsSummary:
     out: SpaceSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppType") is not None:

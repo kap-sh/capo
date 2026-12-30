@@ -26,34 +26,6 @@ class DataSetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetSummary) -> dict:
-    out: dict = {}
-    out["dataSetName"] = value["data_set_name"]
-    if "data_set_org" in value:
-        out["dataSetOrg"] = value["data_set_org"]
-    if "format" in value:
-        out["format"] = value["format"]
-    if "creation_time" in value:
-        import capo_m2.types.timestamp
-
-        out["creationTime"] = capo_m2.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_m2.types.timestamp
-
-        out["lastUpdatedTime"] = capo_m2.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "last_referenced_time" in value:
-        import capo_m2.types.timestamp
-
-        out["lastReferencedTime"] = capo_m2.types.timestamp.serialize_json(
-            value["last_referenced_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSetSummary:
     out: DataSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataSetName") is not None:

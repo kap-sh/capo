@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptographydata#MacAlgorithm``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MacAlgorithm: TypeAlias = Literal[
     "ISO9797_ALGORITHM1",
@@ -18,7 +18,3 @@ MacAlgorithm: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MacAlgorithm) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MacAlgorithm:
-    return cast(MacAlgorithm, data)

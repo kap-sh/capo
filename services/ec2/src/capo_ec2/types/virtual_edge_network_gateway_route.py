@@ -48,57 +48,6 @@ class VirtualEdgeNetworkGatewayRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VirtualEdgeNetworkGatewayRoute, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "virtual_edge_network_gateway_route_table_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VirtualEdgeNetworkGatewayRouteTableId",
-                str(value["virtual_edge_network_gateway_route_table_id"]),
-            )
-        )
-    if "ipv4_destination_cidr_block" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Ipv4DestinationCidrBlock",
-                str(value["ipv4_destination_cidr_block"]),
-            )
-        )
-    if "ipv6_destination_cidr_block" in value:
-        pairs.append(
-            (
-                f"{key_prefix}Ipv6DestinationCidrBlock",
-                str(value["ipv6_destination_cidr_block"]),
-            )
-        )
-    if "target_type" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_target_type
-
-        capo_ec2.types.virtual_edge_network_gateway_route_target_type.serialize_ec2_query(
-            value["target_type"], pairs, f"{key_prefix}TargetType"
-        )
-    if "targets" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_target_list
-
-        capo_ec2.types.virtual_edge_network_gateway_route_target_list.serialize_ec2_query(
-            value["targets"], pairs, f"{key_prefix}TargetSet"
-        )
-    if "reachability_scopes" in value:
-        import capo_ec2.types.virtual_edge_network_gateway_route_reachability_scope_list
-
-        capo_ec2.types.virtual_edge_network_gateway_route_reachability_scope_list.serialize_ec2_query(
-            value["reachability_scopes"], pairs, f"{key_prefix}ReachabilityScopeSet"
-        )
-    if "route_preference" in value:
-        pairs.append((f"{key_prefix}RoutePreference", str(value["route_preference"])))
-    if "mtu" in value:
-        pairs.append((f"{key_prefix}Mtu", str(value["mtu"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRoute:
     out: VirtualEdgeNetworkGatewayRoute = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway_route_table_id = el.find(

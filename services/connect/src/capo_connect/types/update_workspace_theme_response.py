@@ -8,11 +8,6 @@ class UpdateWorkspaceThemeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceThemeResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateWorkspaceThemeResponse:
     out: UpdateWorkspaceThemeResponse = {}  # type: ignore[typeddict-item]
     return out

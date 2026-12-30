@@ -19,27 +19,6 @@ class BatchAssociateApprovalRuleTemplateWithRepositoriesOutput(TypedDict, closed
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: BatchAssociateApprovalRuleTemplateWithRepositoriesOutput,
-) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.repository_name_list
-
-    out["associatedRepositoryNames"] = (
-        capo_codecommit.types.repository_name_list.serialize_aws_json_1_1(
-            value["associated_repository_names"]
-        )
-    )
-    import capo_codecommit.types.batch_associate_approval_rule_template_with_repositories_errors_list
-
-    out["errors"] = (
-        capo_codecommit.types.batch_associate_approval_rule_template_with_repositories_errors_list.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> BatchAssociateApprovalRuleTemplateWithRepositoriesOutput:

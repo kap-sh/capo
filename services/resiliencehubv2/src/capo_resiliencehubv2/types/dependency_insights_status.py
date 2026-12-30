@@ -10,9 +10,5 @@ DependencyInsightsStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyInsightsStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DependencyInsightsStatus:
     return cast(DependencyInsightsStatus, data)

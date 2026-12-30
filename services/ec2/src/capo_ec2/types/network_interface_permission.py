@@ -32,39 +32,6 @@ class NetworkInterfacePermission(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NetworkInterfacePermission, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_interface_permission_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}NetworkInterfacePermissionId",
-                str(value["network_interface_permission_id"]),
-            )
-        )
-    if "network_interface_id" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkInterfaceId", str(value["network_interface_id"]))
-        )
-    if "aws_account_id" in value:
-        pairs.append((f"{key_prefix}AwsAccountId", str(value["aws_account_id"])))
-    if "aws_service" in value:
-        pairs.append((f"{key_prefix}AwsService", str(value["aws_service"])))
-    if "permission" in value:
-        import capo_ec2.types.interface_permission_type
-
-        capo_ec2.types.interface_permission_type.serialize_ec2_query(
-            value["permission"], pairs, f"{key_prefix}Permission"
-        )
-    if "permission_state" in value:
-        import capo_ec2.types.network_interface_permission_state
-
-        capo_ec2.types.network_interface_permission_state.serialize_ec2_query(
-            value["permission_state"], pairs, f"{key_prefix}PermissionState"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> NetworkInterfacePermission:
     out: NetworkInterfacePermission = {}  # type: ignore[typeddict-item]
     child_network_interface_permission_id = el.find("networkInterfacePermissionId")

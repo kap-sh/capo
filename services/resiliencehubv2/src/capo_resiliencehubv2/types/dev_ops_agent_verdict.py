@@ -9,9 +9,5 @@ DevOpsAgentVerdict: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevOpsAgentVerdict) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DevOpsAgentVerdict:
     return cast(DevOpsAgentVerdict, data)

@@ -29,33 +29,6 @@ class Standard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Standard) -> dict:
-    out: dict = {}
-    if "standards_arn" in value:
-        out["StandardsArn"] = value["standards_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "enabled_by_default" in value:
-        out["EnabledByDefault"] = value["enabled_by_default"]
-    if "provider" in value:
-        import capo_securityhub.types.standards_provider
-
-        out["Provider"] = capo_securityhub.types.standards_provider.serialize_json(
-            value["provider"]
-        )
-    if "standards_managed_by" in value:
-        import capo_securityhub.types.standards_managed_by
-
-        out["StandardsManagedBy"] = (
-            capo_securityhub.types.standards_managed_by.serialize_json(
-                value["standards_managed_by"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Standard:
     out: Standard = {}  # type: ignore[typeddict-item]
     if data.get("StandardsArn") is not None:

@@ -22,18 +22,3 @@ def serialize_json(value: UpdateIpAddressList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> UpdateIpAddressList:
-    import capo_route53globalresolver.types.update_ip_address_entry
-
-    out: UpdateIpAddressList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_route53globalresolver.types.update_ip_address_entry.deserialize_json(
-                item
-            )
-        )
-    return out

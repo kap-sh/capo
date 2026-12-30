@@ -18,22 +18,6 @@ class RejectTransitGatewayVpcAttachmentResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RejectTransitGatewayVpcAttachmentResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_vpc_attachment" in value:
-        import capo_ec2.types.transit_gateway_vpc_attachment
-
-        capo_ec2.types.transit_gateway_vpc_attachment.serialize_ec2_query(
-            value["transit_gateway_vpc_attachment"],
-            pairs,
-            f"{key_prefix}TransitGatewayVpcAttachment",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RejectTransitGatewayVpcAttachmentResult:
     out: RejectTransitGatewayVpcAttachmentResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_vpc_attachment = el.find("transitGatewayVpcAttachment")

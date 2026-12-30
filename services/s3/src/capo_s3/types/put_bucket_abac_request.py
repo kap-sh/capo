@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.abac_status
@@ -36,22 +35,3 @@ def serialize_xml(value: PutBucketAbacRequest, parent: Element, tag: str) -> Non
     import capo_s3.types.abac_status
 
     capo_s3.types.abac_status.serialize_xml(value["abac_status"], el, "AbacStatus")
-
-
-def deserialize_xml(el: Element) -> PutBucketAbacRequest:
-    out: PutBucketAbacRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_abac_status = el.find("AbacStatus")
-    if child_abac_status is not None:
-        import capo_s3.types.abac_status
-
-        out["abac_status"] = capo_s3.types.abac_status.deserialize_xml(
-            child_abac_status
-        )
-    else:
-        raise DeserializationError("PutBucketAbacRequest.abac_status required")
-    return out

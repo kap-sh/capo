@@ -20,16 +20,3 @@ class GetEncryptionKeyRequest(TypedDict, closed=True):
 def serialize_json(value: GetEncryptionKeyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEncryptionKeyRequest:
-    out: GetEncryptionKeyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanType") is not None:
-        out["scan_type"] = data["scanType"]
-    else:
-        out["scan_type"] = ""
-    if data.get("resourceType") is not None:
-        out["resource_type"] = data["resourceType"]
-    else:
-        out["resource_type"] = ""
-    return out

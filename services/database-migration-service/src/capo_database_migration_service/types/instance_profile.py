@@ -49,43 +49,6 @@ class InstanceProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceProfile) -> dict:
-    out: dict = {}
-    if "instance_profile_arn" in value:
-        out["InstanceProfileArn"] = value["instance_profile_arn"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "publicly_accessible" in value:
-        out["PubliclyAccessible"] = value["publicly_accessible"]
-    if "network_type" in value:
-        out["NetworkType"] = value["network_type"]
-    if "instance_profile_name" in value:
-        out["InstanceProfileName"] = value["instance_profile_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "instance_profile_creation_time" in value:
-        import capo_database_migration_service.types.iso8601_date_time
-
-        out["InstanceProfileCreationTime"] = (
-            capo_database_migration_service.types.iso8601_date_time.serialize_aws_json_1_1(
-                value["instance_profile_creation_time"]
-            )
-        )
-    if "subnet_group_identifier" in value:
-        out["SubnetGroupIdentifier"] = value["subnet_group_identifier"]
-    if "vpc_security_groups" in value:
-        import capo_database_migration_service.types.string_list
-
-        out["VpcSecurityGroups"] = (
-            capo_database_migration_service.types.string_list.serialize_aws_json_1_1(
-                value["vpc_security_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
     out: InstanceProfile = {}  # type: ignore[typeddict-item]
     if data.get("InstanceProfileArn") is not None:

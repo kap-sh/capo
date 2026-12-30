@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.marketplacecommerceanalytics#SupportDataSetType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SupportDataSetType: TypeAlias = Literal[
     "customer_support_contacts_data",
@@ -11,7 +11,3 @@ SupportDataSetType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: SupportDataSetType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> SupportDataSetType:
-    return cast(SupportDataSetType, data)

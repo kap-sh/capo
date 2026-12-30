@@ -21,27 +21,6 @@ class AdminPasswordSourceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AdminPasswordSourceSummary) -> dict:
-    out: dict = {}
-    if "admin_password_source" in value:
-        import capo_odb.types.admin_password_source
-
-        out["adminPasswordSource"] = (
-            capo_odb.types.admin_password_source.serialize_aws_json_1_0(
-                value["admin_password_source"]
-            )
-        )
-    if "admin_password_source_configuration" in value:
-        import capo_odb.types.admin_password_source_configuration
-
-        out["adminPasswordSourceConfiguration"] = (
-            capo_odb.types.admin_password_source_configuration.serialize_aws_json_1_0(
-                value["admin_password_source_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AdminPasswordSourceSummary:
     out: AdminPasswordSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("adminPasswordSource") is not None:

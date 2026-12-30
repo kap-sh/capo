@@ -71,48 +71,6 @@ StartSpeechSynthesisStreamEventStream: TypeAlias = AnyIterator[
 ]
 
 
-def serialize_event_json(value: _StartSpeechSynthesisStreamEventStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"StartSpeechSynthesisStreamEventStream: cannot serialize unknown event {name!r}"
-            )
-        case {"AudioEvent": payload}:
-            import capo_polly.types.audio_event
-
-            return capo_polly.types.audio_event.serialize_event_json(payload)
-        case {"StreamClosedEvent": payload}:
-            import capo_polly.types.stream_closed_event
-
-            return capo_polly.types.stream_closed_event.serialize_event_json(payload)
-        case {"ValidationException": payload}:
-            import capo_polly.errors.validation_exception
-
-            return capo_polly.errors.validation_exception.serialize_event_json(payload)
-        case {"ServiceQuotaExceededException": payload}:
-            import capo_polly.errors.service_quota_exceeded_exception
-
-            return (
-                capo_polly.errors.service_quota_exceeded_exception.serialize_event_json(
-                    payload
-                )
-            )
-        case {"ServiceFailureException": payload}:
-            import capo_polly.errors.service_failure_exception
-
-            return capo_polly.errors.service_failure_exception.serialize_event_json(
-                payload
-            )
-        case {"ThrottlingException": payload}:
-            import capo_polly.errors.throttling_exception
-
-            return capo_polly.errors.throttling_exception.serialize_event_json(payload)
-        case _:
-            raise ValueError(
-                f"StartSpeechSynthesisStreamEventStream: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _StartSpeechSynthesisStreamEventStream:

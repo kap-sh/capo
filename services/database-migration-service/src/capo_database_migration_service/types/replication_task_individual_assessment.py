@@ -31,31 +31,6 @@ class ReplicationTaskIndividualAssessment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationTaskIndividualAssessment) -> dict:
-    out: dict = {}
-    if "replication_task_individual_assessment_arn" in value:
-        out["ReplicationTaskIndividualAssessmentArn"] = value[
-            "replication_task_individual_assessment_arn"
-        ]
-    if "replication_task_assessment_run_arn" in value:
-        out["ReplicationTaskAssessmentRunArn"] = value[
-            "replication_task_assessment_run_arn"
-        ]
-    if "individual_assessment_name" in value:
-        out["IndividualAssessmentName"] = value["individual_assessment_name"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "replication_task_individual_assessment_start_date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["ReplicationTaskIndividualAssessmentStartDate"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["replication_task_individual_assessment_start_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskIndividualAssessment:
     out: ReplicationTaskIndividualAssessment = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskIndividualAssessmentArn") is not None:

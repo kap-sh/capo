@@ -20,21 +20,6 @@ class UpdateReportPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReportPlanOutput) -> dict:
-    out: dict = {}
-    if "report_plan_name" in value:
-        out["ReportPlanName"] = value["report_plan_name"]
-    if "report_plan_arn" in value:
-        out["ReportPlanArn"] = value["report_plan_arn"]
-    if "creation_time" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationTime"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateReportPlanOutput:
     out: UpdateReportPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("ReportPlanName") is not None:

@@ -34,40 +34,6 @@ class GetIntegrationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntegrationConfigurationResponse) -> dict:
-    out: dict = {}
-    out["IntegrationName"] = value["integration_name"]
-    out["IntegrationArn"] = value["integration_arn"]
-    out["IntegrationTypeId"] = value["integration_type_id"]
-    if "resource_configuration" in value:
-        import capo_amplifygen3.types.resource_configuration
-
-        out["ResourceConfiguration"] = (
-            capo_amplifygen3.types.resource_configuration.serialize_json(
-                value["resource_configuration"]
-            )
-        )
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    import capo_amplifygen3.types.integration_environment_variable_list
-
-    out["EnvironmentVariables"] = (
-        capo_amplifygen3.types.integration_environment_variable_list.serialize_json(
-            value["environment_variables"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetIntegrationConfigurationResponse:
     out: GetIntegrationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationName") is not None:

@@ -24,17 +24,6 @@ class RouteAnalysisEndpointOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAnalysisEndpointOptions) -> dict:
-    out: dict = {}
-    if "transit_gateway_attachment_arn" in value:
-        out["TransitGatewayAttachmentArn"] = value["transit_gateway_attachment_arn"]
-    if "transit_gateway_arn" in value:
-        out["TransitGatewayArn"] = value["transit_gateway_arn"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteAnalysisEndpointOptions:
     out: RouteAnalysisEndpointOptions = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayAttachmentArn") is not None:

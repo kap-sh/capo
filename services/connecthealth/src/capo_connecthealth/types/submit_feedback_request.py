@@ -62,45 +62,6 @@ def serialize_json(value: SubmitFeedbackRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SubmitFeedbackRequest:
-    out: SubmitFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("artifactSourceId") is not None:
-        out["artifact_source_id"] = data["artifactSourceId"]
-    else:
-        out["artifact_source_id"] = ""
-    if data.get("subscriptionId") is not None:
-        out["subscription_id"] = data["subscriptionId"]
-    if data.get("artifactType") is not None:
-        import capo_connecthealth.types.feedback_artifact_type
-
-        out["artifact_type"] = (
-            capo_connecthealth.types.feedback_artifact_type.deserialize_json(
-                data["artifactType"]
-            )
-        )
-    else:
-        import typing
-
-        out["artifact_type"] = typing.cast(
-            "capo_connecthealth.types.feedback_artifact_type.FeedbackArtifactType", ""
-        )
-    if data.get("signedArtifactS3Uri") is not None:
-        out["signed_artifact_s3_uri"] = data["signedArtifactS3Uri"]
-    else:
-        out["signed_artifact_s3_uri"] = ""
-    if data.get("generatedArtifactS3Uri") is not None:
-        out["generated_artifact_s3_uri"] = data["generatedArtifactS3Uri"]
-    if data.get("comments") is not None:
-        out["comments"] = data["comments"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: SubmitFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comments" in value:

@@ -30,37 +30,6 @@ class EBSResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EBSResultItem) -> dict:
-    out: dict = {}
-    if "backup_resource_arn" in value:
-        out["BackupResourceArn"] = value["backup_resource_arn"]
-    if "source_resource_arn" in value:
-        out["SourceResourceArn"] = value["source_resource_arn"]
-    if "backup_vault_name" in value:
-        out["BackupVaultName"] = value["backup_vault_name"]
-    if "file_system_identifier" in value:
-        out["FileSystemIdentifier"] = value["file_system_identifier"]
-    if "file_path" in value:
-        out["FilePath"] = value["file_path"]
-    if "file_size" in value:
-        out["FileSize"] = value["file_size"]
-    if "creation_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["CreationTime"] = capo_backupsearch.types._prelude.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_backupsearch.types._prelude.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_backupsearch.types._prelude.timestamp.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EBSResultItem:
     out: EBSResultItem = {}  # type: ignore[typeddict-item]
     if data.get("BackupResourceArn") is not None:

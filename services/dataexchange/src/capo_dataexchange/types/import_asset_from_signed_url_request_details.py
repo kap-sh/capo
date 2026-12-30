@@ -29,24 +29,3 @@ def serialize_json(value: ImportAssetFromSignedUrlRequestDetails) -> dict:
     out["Md5Hash"] = value["md5_hash"]
     out["RevisionId"] = value["revision_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ImportAssetFromSignedUrlRequestDetails:
-    out: ImportAssetFromSignedUrlRequestDetails = {}  # type: ignore[typeddict-item]
-    if data.get("AssetName") is not None:
-        out["asset_name"] = data["AssetName"]
-    else:
-        out["asset_name"] = ""
-    if data.get("DataSetId") is not None:
-        out["data_set_id"] = data["DataSetId"]
-    else:
-        out["data_set_id"] = ""
-    if data.get("Md5Hash") is not None:
-        out["md5_hash"] = data["Md5Hash"]
-    else:
-        out["md5_hash"] = ""
-    if data.get("RevisionId") is not None:
-        out["revision_id"] = data["RevisionId"]
-    else:
-        out["revision_id"] = ""
-    return out

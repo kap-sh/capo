@@ -22,26 +22,6 @@ class DeleteCodeInterpreterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCodeInterpreterResponse) -> dict:
-    out: dict = {}
-    out["codeInterpreterId"] = value["code_interpreter_id"]
-    import capo_bedrock_agentcore_control.types.code_interpreter_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.code_interpreter_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCodeInterpreterResponse:
     out: DeleteCodeInterpreterResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterId") is not None:

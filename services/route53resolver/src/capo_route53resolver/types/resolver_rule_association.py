@@ -31,29 +31,6 @@ class ResolverRuleAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolverRuleAssociation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "resolver_rule_id" in value:
-        out["ResolverRuleId"] = value["resolver_rule_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "vpc_id" in value:
-        out["VPCId"] = value["vpc_id"]
-    if "status" in value:
-        import capo_route53resolver.types.resolver_rule_association_status
-
-        out["Status"] = (
-            capo_route53resolver.types.resolver_rule_association_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolverRuleAssociation:
     out: ResolverRuleAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

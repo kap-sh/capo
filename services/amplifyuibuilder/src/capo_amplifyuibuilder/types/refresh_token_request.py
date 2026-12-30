@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_amplifyuibuilder.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_amplifyuibuilder.types.refresh_token_request_body
     import capo_amplifyuibuilder.types.token_providers
@@ -30,25 +28,6 @@ def serialize_json(value: RefreshTokenRequest) -> dict:
             value["refresh_token_body"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> RefreshTokenRequest:
-    out: RefreshTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("provider") is not None:
-        out["provider"] = data["provider"]
-    else:
-        out["provider"] = ""
-    if data.get("refreshTokenBody") is not None:
-        import capo_amplifyuibuilder.types.refresh_token_request_body
-
-        out["refresh_token_body"] = (
-            capo_amplifyuibuilder.types.refresh_token_request_body.deserialize_json(
-                data["refreshTokenBody"]
-            )
-        )
-    else:
-        raise DeserializationError("RefreshTokenRequest.refresh_token_body required")
     return out
 
 

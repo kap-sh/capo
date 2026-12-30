@@ -11,19 +11,6 @@ InstrumentationStatusEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstrumentationStatusEventList) -> list:
-    import capo_application_signals.types.instrumentation_status_event
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_application_signals.types.instrumentation_status_event.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> InstrumentationStatusEventList:
     import capo_application_signals.types.instrumentation_status_event
 

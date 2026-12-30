@@ -22,17 +22,6 @@ class GetEndpointPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEndpointPolicyResponse) -> dict:
-    out: dict = {}
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "endpoint_arn" in value:
-        out["EndpointArn"] = value["endpoint_arn"]
-    if "resource_policy" in value:
-        out["ResourcePolicy"] = value["resource_policy"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetEndpointPolicyResponse:
     out: GetEndpointPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:

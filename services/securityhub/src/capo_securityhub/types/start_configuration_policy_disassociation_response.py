@@ -8,11 +8,6 @@ class StartConfigurationPolicyDisassociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartConfigurationPolicyDisassociationResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StartConfigurationPolicyDisassociationResponse:
     out: StartConfigurationPolicyDisassociationResponse = {}  # type: ignore[typeddict-item]
     return out

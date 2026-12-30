@@ -19,21 +19,6 @@ class ListTypedLinkFacetAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTypedLinkFacetAttributesResponse) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_clouddirectory.types.typed_link_attribute_definition_list
-
-        out["Attributes"] = (
-            capo_clouddirectory.types.typed_link_attribute_definition_list.serialize_json(
-                value["attributes"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTypedLinkFacetAttributesResponse:
     out: ListTypedLinkFacetAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:

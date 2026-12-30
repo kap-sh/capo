@@ -25,14 +25,3 @@ def serialize_json(value: DeleteRemoteSourceActionRequest) -> dict:
     if "account_id" in value:
         out["accountID"] = value["account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRemoteSourceActionRequest:
-    out: DeleteRemoteSourceActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("remoteSourceActionID") is not None:
-        out["remote_source_action_id"] = data["remoteSourceActionID"]
-    else:
-        out["remote_source_action_id"] = ""
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out

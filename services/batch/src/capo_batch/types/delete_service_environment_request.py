@@ -19,10 +19,3 @@ def serialize_json(value: DeleteServiceEnvironmentRequest) -> dict:
     if "service_environment" in value:
         out["serviceEnvironment"] = value["service_environment"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteServiceEnvironmentRequest:
-    out: DeleteServiceEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceEnvironment") is not None:
-        out["service_environment"] = data["serviceEnvironment"]
-    return out

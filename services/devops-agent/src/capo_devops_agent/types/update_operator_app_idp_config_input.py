@@ -26,17 +26,6 @@ def serialize_json(value: UpdateOperatorAppIdpConfigInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateOperatorAppIdpConfigInput:
-    out: UpdateOperatorAppIdpConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("idpClientSecret") is not None:
-        out["idp_client_secret"] = data["idpClientSecret"]
-    return out
-
-
 def redact_sensitive(value: UpdateOperatorAppIdpConfigInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "idp_client_secret" in value:

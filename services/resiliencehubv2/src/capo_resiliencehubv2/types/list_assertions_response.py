@@ -16,18 +16,6 @@ class ListAssertionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssertionsResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.assertion_list
-
-    out["assertions"] = capo_resiliencehubv2.types.assertion_list.serialize_json(
-        value["assertions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssertionsResponse:
     out: ListAssertionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assertions") is not None:

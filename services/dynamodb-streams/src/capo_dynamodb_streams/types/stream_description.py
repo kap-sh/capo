@@ -42,59 +42,6 @@ class StreamDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StreamDescription) -> dict:
-    out: dict = {}
-    if "stream_arn" in value:
-        out["StreamArn"] = value["stream_arn"]
-    if "stream_label" in value:
-        out["StreamLabel"] = value["stream_label"]
-    if "stream_status" in value:
-        import capo_dynamodb_streams.types.stream_status
-
-        out["StreamStatus"] = (
-            capo_dynamodb_streams.types.stream_status.serialize_aws_json_1_0(
-                value["stream_status"]
-            )
-        )
-    if "stream_view_type" in value:
-        import capo_dynamodb_streams.types.stream_view_type
-
-        out["StreamViewType"] = (
-            capo_dynamodb_streams.types.stream_view_type.serialize_aws_json_1_0(
-                value["stream_view_type"]
-            )
-        )
-    if "creation_request_date_time" in value:
-        import capo_dynamodb_streams.types.date
-
-        out["CreationRequestDateTime"] = (
-            capo_dynamodb_streams.types.date.serialize_aws_json_1_0(
-                value["creation_request_date_time"]
-            )
-        )
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "key_schema" in value:
-        import capo_dynamodb_streams.types.key_schema
-
-        out["KeySchema"] = (
-            capo_dynamodb_streams.types.key_schema.serialize_aws_json_1_0(
-                value["key_schema"]
-            )
-        )
-    if "shards" in value:
-        import capo_dynamodb_streams.types.shard_description_list
-
-        out["Shards"] = (
-            capo_dynamodb_streams.types.shard_description_list.serialize_aws_json_1_0(
-                value["shards"]
-            )
-        )
-    if "last_evaluated_shard_id" in value:
-        out["LastEvaluatedShardId"] = value["last_evaluated_shard_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StreamDescription:
     out: StreamDescription = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:

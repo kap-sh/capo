@@ -60,38 +60,3 @@ def serialize_json(value: Repository) -> dict:
             value["s3_bucket"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> Repository:
-    out: Repository = {}  # type: ignore[typeddict-item]
-    if data.get("CodeCommit") is not None:
-        import capo_codeguru_reviewer.types.code_commit_repository
-
-        out["code_commit"] = (
-            capo_codeguru_reviewer.types.code_commit_repository.deserialize_json(
-                data["CodeCommit"]
-            )
-        )
-    if data.get("Bitbucket") is not None:
-        import capo_codeguru_reviewer.types.third_party_source_repository
-
-        out["bitbucket"] = (
-            capo_codeguru_reviewer.types.third_party_source_repository.deserialize_json(
-                data["Bitbucket"]
-            )
-        )
-    if data.get("GitHubEnterpriseServer") is not None:
-        import capo_codeguru_reviewer.types.third_party_source_repository
-
-        out["git_hub_enterprise_server"] = (
-            capo_codeguru_reviewer.types.third_party_source_repository.deserialize_json(
-                data["GitHubEnterpriseServer"]
-            )
-        )
-    if data.get("S3Bucket") is not None:
-        import capo_codeguru_reviewer.types.s3_repository
-
-        out["s3_bucket"] = capo_codeguru_reviewer.types.s3_repository.deserialize_json(
-            data["S3Bucket"]
-        )
-    return out

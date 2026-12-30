@@ -16,12 +16,6 @@ class UpdateCustomModelDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomModelDeploymentResponse) -> dict:
-    out: dict = {}
-    out["customModelDeploymentArn"] = value["custom_model_deployment_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCustomModelDeploymentResponse:
     out: UpdateCustomModelDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("customModelDeploymentArn") is not None:

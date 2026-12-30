@@ -38,41 +38,6 @@ class DescribeIpRestrictionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeIpRestrictionResponse) -> dict:
-    out: dict = {}
-    if "aws_account_id" in value:
-        out["AwsAccountId"] = value["aws_account_id"]
-    if "ip_restriction_rule_map" in value:
-        import capo_quicksight.types.ip_restriction_rule_map
-
-        out["IpRestrictionRuleMap"] = (
-            capo_quicksight.types.ip_restriction_rule_map.serialize_json(
-                value["ip_restriction_rule_map"]
-            )
-        )
-    if "vpc_id_restriction_rule_map" in value:
-        import capo_quicksight.types.vpc_id_restriction_rule_map
-
-        out["VpcIdRestrictionRuleMap"] = (
-            capo_quicksight.types.vpc_id_restriction_rule_map.serialize_json(
-                value["vpc_id_restriction_rule_map"]
-            )
-        )
-    if "vpc_endpoint_id_restriction_rule_map" in value:
-        import capo_quicksight.types.vpc_endpoint_id_restriction_rule_map
-
-        out["VpcEndpointIdRestrictionRuleMap"] = (
-            capo_quicksight.types.vpc_endpoint_id_restriction_rule_map.serialize_json(
-                value["vpc_endpoint_id_restriction_rule_map"]
-            )
-        )
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeIpRestrictionResponse:
     out: DescribeIpRestrictionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:

@@ -10,9 +10,5 @@ Visibility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Visibility) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> Visibility:
     return cast(Visibility, data)

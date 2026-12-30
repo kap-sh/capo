@@ -9,15 +9,6 @@ __listOfHarvestJob: TypeAlias = list["capo_mediapackage.types.harvest_job.Harves
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfHarvestJob) -> list:
-    import capo_mediapackage.types.harvest_job
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediapackage.types.harvest_job.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfHarvestJob:
     import capo_mediapackage.types.harvest_job
 

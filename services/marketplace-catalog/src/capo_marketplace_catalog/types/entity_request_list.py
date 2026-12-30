@@ -18,14 +18,3 @@ def serialize_json(value: EntityRequestList) -> list:
     for item in value:
         out.append(capo_marketplace_catalog.types.entity_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EntityRequestList:
-    import capo_marketplace_catalog.types.entity_request
-
-    out: EntityRequestList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_marketplace_catalog.types.entity_request.deserialize_json(item))
-    return out

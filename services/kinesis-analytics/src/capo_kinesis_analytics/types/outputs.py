@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: Outputs) -> list:
     for item in value:
         out.append(capo_kinesis_analytics.types.output.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> Outputs:
-    import capo_kinesis_analytics.types.output
-
-    out: Outputs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_kinesis_analytics.types.output.deserialize_aws_json_1_1(item))
-    return out

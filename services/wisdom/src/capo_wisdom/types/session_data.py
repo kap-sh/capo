@@ -31,28 +31,6 @@ class SessionData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionData) -> dict:
-    out: dict = {}
-    out["sessionArn"] = value["session_arn"]
-    out["sessionId"] = value["session_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_wisdom.types.tags
-
-        out["tags"] = capo_wisdom.types.tags.serialize_json(value["tags"])
-    if "integration_configuration" in value:
-        import capo_wisdom.types.session_integration_configuration
-
-        out["integrationConfiguration"] = (
-            capo_wisdom.types.session_integration_configuration.serialize_json(
-                value["integration_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionData:
     out: SessionData = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:

@@ -32,22 +32,6 @@ class BatchGetTaskError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTaskError) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["queueId"] = value["queue_id"]
-    out["jobId"] = value["job_id"]
-    out["stepId"] = value["step_id"]
-    out["taskId"] = value["task_id"]
-    import capo_deadline.types.batch_get_task_error_code
-
-    out["code"] = capo_deadline.types.batch_get_task_error_code.serialize_json(
-        value["code"]
-    )
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetTaskError:
     out: BatchGetTaskError = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

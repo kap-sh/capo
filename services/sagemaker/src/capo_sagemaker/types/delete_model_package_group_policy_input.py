@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DeleteModelPackageGroupPolicyInput) -> dict:
     if "model_package_group_name" in value:
         out["ModelPackageGroupName"] = value["model_package_group_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteModelPackageGroupPolicyInput:
-    out: DeleteModelPackageGroupPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ModelPackageGroupName") is not None:
-        out["model_package_group_name"] = data["ModelPackageGroupName"]
-    return out

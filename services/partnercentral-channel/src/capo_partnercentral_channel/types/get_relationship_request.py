@@ -28,22 +28,3 @@ def serialize_aws_json_1_0(value: GetRelationshipRequest) -> dict:
     ]
     out["identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetRelationshipRequest:
-    out: GetRelationshipRequest = {}  # type: ignore[typeddict-item]
-    if data.get("catalog") is not None:
-        out["catalog"] = data["catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("programManagementAccountIdentifier") is not None:
-        out["program_management_account_identifier"] = data[
-            "programManagementAccountIdentifier"
-        ]
-    else:
-        out["program_management_account_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

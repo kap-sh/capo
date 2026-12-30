@@ -30,14 +30,3 @@ def serialize_aws_json_1_1(
     if "arn" in value:
         out["Arn"] = value["arn"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DeleteServiceLinkedConfigurationRecorderRequest:
-    out: DeleteServiceLinkedConfigurationRecorderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServicePrincipal") is not None:
-        out["service_principal"] = data["ServicePrincipal"]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    return out

@@ -20,23 +20,6 @@ class CreateDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDatasetResponse) -> dict:
-    out: dict = {}
-    if "dataset_name" in value:
-        out["DatasetName"] = value["dataset_name"]
-    if "dataset_arn" in value:
-        out["DatasetArn"] = value["dataset_arn"]
-    if "status" in value:
-        import capo_lookoutequipment.types.dataset_status
-
-        out["Status"] = (
-            capo_lookoutequipment.types.dataset_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateDatasetResponse:
     out: CreateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetName") is not None:

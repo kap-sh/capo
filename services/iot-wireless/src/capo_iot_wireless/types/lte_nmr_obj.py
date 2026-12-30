@@ -44,24 +44,3 @@ def serialize_json(value: LteNmrObj) -> dict:
             else value["rsrq"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> LteNmrObj:
-    out: LteNmrObj = {}  # type: ignore[typeddict-item]
-    if data.get("Pci") is not None:
-        out["pci"] = data["Pci"]
-    else:
-        out["pci"] = 0
-    if data.get("Earfcn") is not None:
-        out["earfcn"] = data["Earfcn"]
-    else:
-        out["earfcn"] = 0
-    if data.get("EutranCid") is not None:
-        out["eutran_cid"] = data["EutranCid"]
-    else:
-        out["eutran_cid"] = 0
-    if data.get("Rsrp") is not None:
-        out["rsrp"] = data["Rsrp"]
-    if data.get("Rsrq") is not None:
-        out["rsrq"] = float(data["Rsrq"])
-    return out

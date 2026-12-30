@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.receipt_rule_set_name
 
@@ -26,18 +24,3 @@ def serialize_query(
     pairs.append(
         (f"{key_prefix}OriginalRuleSetName", str(value["original_rule_set_name"]))
     )
-
-
-def deserialize_query(el: Element) -> CloneReceiptRuleSetRequest:
-    out: CloneReceiptRuleSetRequest = {}  # type: ignore[typeddict-item]
-    child_rule_set_name = el.find("RuleSetName")
-    if child_rule_set_name is not None:
-        out["rule_set_name"] = str(child_rule_set_name.text or "")
-    else:
-        out["rule_set_name"] = ""
-    child_original_rule_set_name = el.find("OriginalRuleSetName")
-    if child_original_rule_set_name is not None:
-        out["original_rule_set_name"] = str(child_original_rule_set_name.text or "")
-    else:
-        out["original_rule_set_name"] = ""
-    return out

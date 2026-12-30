@@ -23,25 +23,6 @@ class CaseEditItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseEditItem) -> dict:
-    out: dict = {}
-    if "event_timestamp" in value:
-        import capo_security_ir.types._prelude.timestamp
-
-        out["eventTimestamp"] = (
-            capo_security_ir.types._prelude.timestamp.serialize_json(
-                value["event_timestamp"]
-            )
-        )
-    if "principal" in value:
-        out["principal"] = value["principal"]
-    if "action" in value:
-        out["action"] = value["action"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CaseEditItem:
     out: CaseEditItem = {}  # type: ignore[typeddict-item]
     if data.get("eventTimestamp") is not None:

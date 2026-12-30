@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.customerprofiles#TriggerType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TriggerType: TypeAlias = Literal[
     "Scheduled",
@@ -12,7 +12,3 @@ TriggerType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TriggerType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TriggerType:
-    return cast(TriggerType, data)

@@ -14,13 +14,6 @@ class MergeDeveloperIdentitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeDeveloperIdentitiesResponse) -> dict:
-    out: dict = {}
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MergeDeveloperIdentitiesResponse:
     out: MergeDeveloperIdentitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:

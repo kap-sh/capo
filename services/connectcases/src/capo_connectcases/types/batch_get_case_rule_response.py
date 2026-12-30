@@ -22,31 +22,6 @@ class BatchGetCaseRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCaseRuleResponse) -> dict:
-    out: dict = {}
-    import capo_connectcases.types.batch_get_case_rule_list
-
-    out["caseRules"] = capo_connectcases.types.batch_get_case_rule_list.serialize_json(
-        value["case_rules"]
-    )
-    import capo_connectcases.types.batch_get_case_rule_error_list
-
-    out["errors"] = (
-        capo_connectcases.types.batch_get_case_rule_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    if "unprocessed_case_rules" in value:
-        import capo_connectcases.types.batch_get_case_rule_unprocessed_list
-
-        out["unprocessedCaseRules"] = (
-            capo_connectcases.types.batch_get_case_rule_unprocessed_list.serialize_json(
-                value["unprocessed_case_rules"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetCaseRuleResponse:
     out: BatchGetCaseRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseRules") is not None:

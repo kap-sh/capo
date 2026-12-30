@@ -24,18 +24,6 @@ class CreateCustomPluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomPluginResponse) -> dict:
-    out: dict = {}
-    if "custom_plugin_arn" in value:
-        out["customPluginArn"] = value["custom_plugin_arn"]
-    if "custom_plugin_state" in value:
-        out["customPluginState"] = value["custom_plugin_state"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["revision"] = value.get("revision", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCustomPluginResponse:
     out: CreateCustomPluginResponse = {}  # type: ignore[typeddict-item]
     if data.get("customPluginArn") is not None:

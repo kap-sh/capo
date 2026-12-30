@@ -9,15 +9,6 @@ AliasList: TypeAlias = list["capo_lambda.types.alias_configuration.AliasConfigur
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AliasList) -> list:
-    import capo_lambda.types.alias_configuration
-
-    out: list = []
-    for item in value:
-        out.append(capo_lambda.types.alias_configuration.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AliasList:
     import capo_lambda.types.alias_configuration
 

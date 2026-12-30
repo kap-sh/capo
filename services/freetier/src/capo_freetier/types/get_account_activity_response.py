@@ -37,47 +37,6 @@ class GetAccountActivityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAccountActivityResponse) -> dict:
-    out: dict = {}
-    out["activityId"] = value["activity_id"]
-    out["title"] = value["title"]
-    out["description"] = value["description"]
-    import capo_freetier.types.activity_status
-
-    out["status"] = capo_freetier.types.activity_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    out["instructionsUrl"] = value["instructions_url"]
-    import capo_freetier.types.activity_reward
-
-    out["reward"] = capo_freetier.types.activity_reward.serialize_aws_json_1_0(
-        value["reward"]
-    )
-    if "estimated_time_to_complete_in_minutes" in value:
-        out["estimatedTimeToCompleteInMinutes"] = value[
-            "estimated_time_to_complete_in_minutes"
-        ]
-    if "expires_at" in value:
-        import capo_freetier._protocol.serialize
-
-        out["expiresAt"] = capo_freetier._protocol.serialize.fmt_date_time(
-            value["expires_at"]
-        )
-    if "started_at" in value:
-        import capo_freetier._protocol.serialize
-
-        out["startedAt"] = capo_freetier._protocol.serialize.fmt_date_time(
-            value["started_at"]
-        )
-    if "completed_at" in value:
-        import capo_freetier._protocol.serialize
-
-        out["completedAt"] = capo_freetier._protocol.serialize.fmt_date_time(
-            value["completed_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAccountActivityResponse:
     out: GetAccountActivityResponse = {}  # type: ignore[typeddict-item]
     if data.get("activityId") is not None:

@@ -30,27 +30,3 @@ def serialize_aws_json_1_1(value: GetApplicationAuthenticationMethodRequest) -> 
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetApplicationAuthenticationMethodRequest:
-    out: GetApplicationAuthenticationMethodRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("AuthenticationMethodType") is not None:
-        import capo_sso_admin.types.authentication_method_type
-
-        out["authentication_method_type"] = (
-            capo_sso_admin.types.authentication_method_type.deserialize_aws_json_1_1(
-                data["AuthenticationMethodType"]
-            )
-        )
-    else:
-        import typing
-
-        out["authentication_method_type"] = typing.cast(
-            "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
-            "",
-        )
-    return out

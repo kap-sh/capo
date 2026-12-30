@@ -8,11 +8,6 @@ class UpdateCommentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateCommentOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateCommentOutput:
     out: UpdateCommentOutput = {}  # type: ignore[typeddict-item]
     return out

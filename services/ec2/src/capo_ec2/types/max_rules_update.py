@@ -24,22 +24,6 @@ class MaxRulesUpdate(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: MaxRulesUpdate, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "value" in value:
-        pairs.append((f"{key_prefix}Value", str(value["value"])))
-    if "status" in value:
-        import capo_ec2.types.max_rules_update_status_code
-
-        capo_ec2.types.max_rules_update_status_code.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "message" in value:
-        pairs.append((f"{key_prefix}Message", str(value["message"])))
-
-
 def deserialize_ec2_query(el: Element) -> MaxRulesUpdate:
     out: MaxRulesUpdate = {}  # type: ignore[typeddict-item]
     child_value = el.find("value")

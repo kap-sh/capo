@@ -21,27 +21,6 @@ class BatchCreateWorkloadEstimateUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchCreateWorkloadEstimateUsageResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_items
-
-        out["items"] = (
-            capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_items.serialize_aws_json_1_0(
-                value["items"]
-            )
-        )
-    if "errors" in value:
-        import capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_errors
-
-        out["errors"] = (
-            capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_errors.serialize_aws_json_1_0(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchCreateWorkloadEstimateUsageResponse:
     out: BatchCreateWorkloadEstimateUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

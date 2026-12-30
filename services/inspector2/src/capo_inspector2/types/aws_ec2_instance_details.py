@@ -44,43 +44,6 @@ class AwsEc2InstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2InstanceDetails) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "image_id" in value:
-        out["imageId"] = value["image_id"]
-    if "ip_v4_addresses" in value:
-        import capo_inspector2.types.ip_v4_address_list
-
-        out["ipV4Addresses"] = capo_inspector2.types.ip_v4_address_list.serialize_json(
-            value["ip_v4_addresses"]
-        )
-    if "ip_v6_addresses" in value:
-        import capo_inspector2.types.ip_v6_address_list
-
-        out["ipV6Addresses"] = capo_inspector2.types.ip_v6_address_list.serialize_json(
-            value["ip_v6_addresses"]
-        )
-    if "key_name" in value:
-        out["keyName"] = value["key_name"]
-    if "iam_instance_profile_arn" in value:
-        out["iamInstanceProfileArn"] = value["iam_instance_profile_arn"]
-    if "vpc_id" in value:
-        out["vpcId"] = value["vpc_id"]
-    if "subnet_id" in value:
-        out["subnetId"] = value["subnet_id"]
-    if "launched_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["launchedAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["launched_at"]
-        )
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    return out
-
-
 def deserialize_json(data: dict) -> AwsEc2InstanceDetails:
     out: AwsEc2InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

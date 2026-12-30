@@ -13,9 +13,5 @@ RouteSpanPedestrianAccessAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSpanPedestrianAccessAttribute) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteSpanPedestrianAccessAttribute:
     return cast(RouteSpanPedestrianAccessAttribute, data)

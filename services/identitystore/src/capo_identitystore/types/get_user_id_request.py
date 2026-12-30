@@ -32,25 +32,6 @@ def serialize_aws_json_1_1(value: GetUserIdRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetUserIdRequest:
-    out: GetUserIdRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityStoreId") is not None:
-        out["identity_store_id"] = data["IdentityStoreId"]
-    else:
-        out["identity_store_id"] = ""
-    if data.get("AlternateIdentifier") is not None:
-        import capo_identitystore.types.alternate_identifier
-
-        out["alternate_identifier"] = (
-            capo_identitystore.types.alternate_identifier.deserialize_aws_json_1_1(
-                data["AlternateIdentifier"]
-            )
-        )
-    else:
-        out["alternate_identifier"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: GetUserIdRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alternate_identifier" in value:

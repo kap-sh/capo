@@ -30,16 +30,3 @@ def serialize_json(value: UpdateRetrievalConfiguration) -> dict:
     if "role_name" in value:
         out["roleName"] = value["role_name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRetrievalConfiguration:
-    out: UpdateRetrievalConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("retrievalMode") is not None:
-        import capo_macie2.types.retrieval_mode
-
-        out["retrieval_mode"] = capo_macie2.types.retrieval_mode.deserialize_json(
-            data["retrievalMode"]
-        )
-    if data.get("roleName") is not None:
-        out["role_name"] = data["roleName"]
-    return out

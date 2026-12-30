@@ -38,47 +38,6 @@ class ResourceShareAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceShareAssociation) -> dict:
-    out: dict = {}
-    if "resource_share_arn" in value:
-        out["resourceShareArn"] = value["resource_share_arn"]
-    if "resource_share_name" in value:
-        out["resourceShareName"] = value["resource_share_name"]
-    if "associated_entity" in value:
-        out["associatedEntity"] = value["associated_entity"]
-    if "association_type" in value:
-        import capo_ram.types.resource_share_association_type
-
-        out["associationType"] = (
-            capo_ram.types.resource_share_association_type.serialize_json(
-                value["association_type"]
-            )
-        )
-    if "status" in value:
-        import capo_ram.types.resource_share_association_status
-
-        out["status"] = capo_ram.types.resource_share_association_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "creation_time" in value:
-        import capo_ram.types.date_time
-
-        out["creationTime"] = capo_ram.types.date_time.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_ram.types.date_time
-
-        out["lastUpdatedTime"] = capo_ram.types.date_time.serialize_json(
-            value["last_updated_time"]
-        )
-    if "external" in value:
-        out["external"] = value["external"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceShareAssociation:
     out: ResourceShareAssociation = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareArn") is not None:

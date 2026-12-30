@@ -17,12 +17,3 @@ class ScalarCrlRequest(TypedDict, closed=True):
 def serialize_json(value: ScalarCrlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ScalarCrlRequest:
-    out: ScalarCrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("crlId") is not None:
-        out["crl_id"] = data["crlId"]
-    else:
-        out["crl_id"] = ""
-    return out

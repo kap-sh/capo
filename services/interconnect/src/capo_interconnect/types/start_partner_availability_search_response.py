@@ -19,17 +19,6 @@ class StartPartnerAvailabilitySearchResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartPartnerAvailabilitySearchResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_interconnect.types.address
-
-    out["canonicalAddress"] = capo_interconnect.types.address.serialize_aws_json_1_0(
-        value["canonical_address"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartPartnerAvailabilitySearchResponse:
     out: StartPartnerAvailabilitySearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -52,17 +41,6 @@ def deserialize_aws_json_1_0(data: dict) -> StartPartnerAvailabilitySearchRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartPartnerAvailabilitySearchResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_interconnect.types.address
-
-    out["canonicalAddress"] = capo_interconnect.types.address.serialize_cbor(
-        value["canonical_address"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartPartnerAvailabilitySearchResponse:
     out: StartPartnerAvailabilitySearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

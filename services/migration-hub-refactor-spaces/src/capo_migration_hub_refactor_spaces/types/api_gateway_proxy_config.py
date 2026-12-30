@@ -40,25 +40,6 @@ class ApiGatewayProxyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiGatewayProxyConfig) -> dict:
-    out: dict = {}
-    if "proxy_url" in value:
-        out["ProxyUrl"] = value["proxy_url"]
-    if "api_gateway_id" in value:
-        out["ApiGatewayId"] = value["api_gateway_id"]
-    if "vpc_link_id" in value:
-        out["VpcLinkId"] = value["vpc_link_id"]
-    if "nlb_arn" in value:
-        out["NlbArn"] = value["nlb_arn"]
-    if "nlb_name" in value:
-        out["NlbName"] = value["nlb_name"]
-    if "endpoint_type" in value:
-        out["EndpointType"] = value["endpoint_type"]
-    if "stage_name" in value:
-        out["StageName"] = value["stage_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApiGatewayProxyConfig:
     out: ApiGatewayProxyConfig = {}  # type: ignore[typeddict-item]
     if data.get("ProxyUrl") is not None:

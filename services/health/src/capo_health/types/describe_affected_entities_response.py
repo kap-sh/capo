@@ -17,19 +17,6 @@ class DescribeAffectedEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAffectedEntitiesResponse) -> dict:
-    out: dict = {}
-    if "entities" in value:
-        import capo_health.types.entity_list
-
-        out["entities"] = capo_health.types.entity_list.serialize_aws_json_1_1(
-            value["entities"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAffectedEntitiesResponse:
     out: DescribeAffectedEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAffectedEntitiesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAffectedEntitiesResponse) -> dict:
-    out: dict = {}
-    if "entities" in value:
-        import capo_health.types.entity_list
-
-        out["entities"] = capo_health.types.entity_list.serialize_cbor(
-            value["entities"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAffectedEntitiesResponse:
     out: DescribeAffectedEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:

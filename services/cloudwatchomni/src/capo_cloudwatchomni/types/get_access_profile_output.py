@@ -16,16 +16,6 @@ class GetAccessProfileOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAccessProfileOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.access_profile
-
-    out["accessProfile"] = capo_cloudwatchomni.types.access_profile.serialize_cbor(
-        value["access_profile"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAccessProfileOutput:
     out: GetAccessProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("accessProfile") is not None:

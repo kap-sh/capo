@@ -24,21 +24,6 @@ def serialize_json(value: AutomatedReasoningPolicyBuildWorkflowDocumentList) -> 
     return out
 
 
-def deserialize_json(data: list) -> AutomatedReasoningPolicyBuildWorkflowDocumentList:
-    import capo_bedrock.types.automated_reasoning_policy_build_workflow_document
-
-    out: AutomatedReasoningPolicyBuildWorkflowDocumentList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_document.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: AutomatedReasoningPolicyBuildWorkflowDocumentList,
 ) -> list[Any]:

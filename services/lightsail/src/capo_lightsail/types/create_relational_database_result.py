@@ -14,17 +14,6 @@ class CreateRelationalDatabaseResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRelationalDatabaseResult) -> dict:
-    out: dict = {}
-    if "operations" in value:
-        import capo_lightsail.types.operation_list
-
-        out["operations"] = capo_lightsail.types.operation_list.serialize_aws_json_1_1(
-            value["operations"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateRelationalDatabaseResult:
     out: CreateRelationalDatabaseResult = {}  # type: ignore[typeddict-item]
     if data.get("operations") is not None:

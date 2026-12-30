@@ -11,7 +11,3 @@ RepositoryNames: TypeAlias = list["capo_codeguru_reviewer.types.name.Name"]
 # --- restJson1 ser/de ---
 def serialize_json(value: RepositoryNames) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> RepositoryNames:
-    return [item for item in data if item is not None]

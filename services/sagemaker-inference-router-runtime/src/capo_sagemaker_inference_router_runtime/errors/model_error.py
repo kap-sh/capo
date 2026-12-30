@@ -18,19 +18,6 @@ class ModelError_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelError_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "original_status_code" in value:
-        out["OriginalStatusCode"] = value["original_status_code"]
-    if "original_message" in value:
-        out["OriginalMessage"] = value["original_message"]
-    if "log_stream_arn" in value:
-        out["LogStreamArn"] = value["log_stream_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ModelError_:
     out: ModelError_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

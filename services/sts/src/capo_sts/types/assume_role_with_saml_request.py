@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.arn_type
     import capo_sts.types.minimum_session_token_size_type
@@ -64,46 +62,6 @@ def serialize_query(
                 str(value["minimum_session_token_size"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> AssumeRoleWithSAMLRequest:
-    out: AssumeRoleWithSAMLRequest = {}  # type: ignore[typeddict-item]
-    child_role_arn = el.find("RoleArn")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    else:
-        out["role_arn"] = ""
-    child_principal_arn = el.find("PrincipalArn")
-    if child_principal_arn is not None:
-        out["principal_arn"] = str(child_principal_arn.text or "")
-    else:
-        out["principal_arn"] = ""
-    child_saml_assertion = el.find("SAMLAssertion")
-    if child_saml_assertion is not None:
-        out["saml_assertion"] = str(child_saml_assertion.text or "")
-    else:
-        out["saml_assertion"] = ""
-    child_policy_arns = el.find("PolicyArns")
-    if child_policy_arns is not None:
-        import capo_sts.types.policy_descriptor_list_type
-
-        out["policy_arns"] = (
-            capo_sts.types.policy_descriptor_list_type.deserialize_query(
-                child_policy_arns
-            )
-        )
-    child_policy = el.find("Policy")
-    if child_policy is not None:
-        out["policy"] = str(child_policy.text or "")
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_minimum_session_token_size = el.find("MinimumSessionTokenSize")
-    if child_minimum_session_token_size is not None:
-        out["minimum_session_token_size"] = int(
-            child_minimum_session_token_size.text or ""
-        )
-    return out
 
 
 def redact_sensitive(value: AssumeRoleWithSAMLRequest) -> dict[str, Any]:

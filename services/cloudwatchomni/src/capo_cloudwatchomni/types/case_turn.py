@@ -45,25 +45,6 @@ def serialize_cbor(value: CaseTurn) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CaseTurn:
-    out: CaseTurn = {}  # type: ignore[typeddict-item]
-    if data.get("traceId") is not None:
-        out["trace_id"] = data["traceId"]
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    if data.get("output") is not None:
-        out["output"] = data["output"]
-    if data.get("truncated") is not None:
-        import capo_cloudwatchomni.types.truncated_field_list
-
-        out["truncated"] = (
-            capo_cloudwatchomni.types.truncated_field_list.deserialize_cbor(
-                data["truncated"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CaseTurn) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:

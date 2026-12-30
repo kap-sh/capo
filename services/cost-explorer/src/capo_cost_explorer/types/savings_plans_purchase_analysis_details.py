@@ -95,69 +95,6 @@ class SavingsPlansPurchaseAnalysisDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansPurchaseAnalysisDetails) -> dict:
-    out: dict = {}
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    if "lookback_period_in_hours" in value:
-        out["LookbackPeriodInHours"] = value["lookback_period_in_hours"]
-    if "current_average_coverage" in value:
-        out["CurrentAverageCoverage"] = value["current_average_coverage"]
-    if "current_average_hourly_on_demand_spend" in value:
-        out["CurrentAverageHourlyOnDemandSpend"] = value[
-            "current_average_hourly_on_demand_spend"
-        ]
-    if "current_maximum_hourly_on_demand_spend" in value:
-        out["CurrentMaximumHourlyOnDemandSpend"] = value[
-            "current_maximum_hourly_on_demand_spend"
-        ]
-    if "current_minimum_hourly_on_demand_spend" in value:
-        out["CurrentMinimumHourlyOnDemandSpend"] = value[
-            "current_minimum_hourly_on_demand_spend"
-        ]
-    if "current_on_demand_spend" in value:
-        out["CurrentOnDemandSpend"] = value["current_on_demand_spend"]
-    if "existing_hourly_commitment" in value:
-        out["ExistingHourlyCommitment"] = value["existing_hourly_commitment"]
-    if "hourly_commitment_to_purchase" in value:
-        out["HourlyCommitmentToPurchase"] = value["hourly_commitment_to_purchase"]
-    if "estimated_average_coverage" in value:
-        out["EstimatedAverageCoverage"] = value["estimated_average_coverage"]
-    if "estimated_average_utilization" in value:
-        out["EstimatedAverageUtilization"] = value["estimated_average_utilization"]
-    if "estimated_monthly_savings_amount" in value:
-        out["EstimatedMonthlySavingsAmount"] = value["estimated_monthly_savings_amount"]
-    if "estimated_on_demand_cost" in value:
-        out["EstimatedOnDemandCost"] = value["estimated_on_demand_cost"]
-    if "estimated_on_demand_cost_with_current_commitment" in value:
-        out["EstimatedOnDemandCostWithCurrentCommitment"] = value[
-            "estimated_on_demand_cost_with_current_commitment"
-        ]
-    if "estimated_roi" in value:
-        out["EstimatedROI"] = value["estimated_roi"]
-    if "estimated_savings_amount" in value:
-        out["EstimatedSavingsAmount"] = value["estimated_savings_amount"]
-    if "estimated_savings_percentage" in value:
-        out["EstimatedSavingsPercentage"] = value["estimated_savings_percentage"]
-    if "estimated_commitment_cost" in value:
-        out["EstimatedCommitmentCost"] = value["estimated_commitment_cost"]
-    if "latest_usage_timestamp" in value:
-        out["LatestUsageTimestamp"] = value["latest_usage_timestamp"]
-    if "upfront_cost" in value:
-        out["UpfrontCost"] = value["upfront_cost"]
-    if "additional_metadata" in value:
-        out["AdditionalMetadata"] = value["additional_metadata"]
-    if "metrics_over_lookback_period" in value:
-        import capo_cost_explorer.types.metrics_over_lookback_period
-
-        out["MetricsOverLookbackPeriod"] = (
-            capo_cost_explorer.types.metrics_over_lookback_period.serialize_aws_json_1_1(
-                value["metrics_over_lookback_period"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansPurchaseAnalysisDetails:
     out: SavingsPlansPurchaseAnalysisDetails = {}  # type: ignore[typeddict-item]
     if data.get("CurrencyCode") is not None:

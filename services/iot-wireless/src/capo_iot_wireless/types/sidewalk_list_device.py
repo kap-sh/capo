@@ -42,43 +42,6 @@ class SidewalkListDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkListDevice) -> dict:
-    out: dict = {}
-    if "amazon_id" in value:
-        out["AmazonId"] = value["amazon_id"]
-    if "sidewalk_id" in value:
-        out["SidewalkId"] = value["sidewalk_id"]
-    if "sidewalk_manufacturing_sn" in value:
-        out["SidewalkManufacturingSn"] = value["sidewalk_manufacturing_sn"]
-    if "device_certificates" in value:
-        import capo_iot_wireless.types.device_certificate_list
-
-        out["DeviceCertificates"] = (
-            capo_iot_wireless.types.device_certificate_list.serialize_json(
-                value["device_certificates"]
-            )
-        )
-    if "device_profile_id" in value:
-        out["DeviceProfileId"] = value["device_profile_id"]
-    if "status" in value:
-        import capo_iot_wireless.types.wireless_device_sidewalk_status
-
-        out["Status"] = (
-            capo_iot_wireless.types.wireless_device_sidewalk_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "positioning" in value:
-        import capo_iot_wireless.types.sidewalk_positioning
-
-        out["Positioning"] = (
-            capo_iot_wireless.types.sidewalk_positioning.serialize_json(
-                value["positioning"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SidewalkListDevice:
     out: SidewalkListDevice = {}  # type: ignore[typeddict-item]
     if data.get("AmazonId") is not None:

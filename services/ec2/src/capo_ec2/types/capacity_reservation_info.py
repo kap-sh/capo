@@ -31,26 +31,6 @@ class CapacityReservationInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityReservationInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_type" in value:
-        pairs.append((f"{key_prefix}InstanceType", str(value["instance_type"])))
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "tenancy" in value:
-        import capo_ec2.types.capacity_reservation_tenancy
-
-        capo_ec2.types.capacity_reservation_tenancy.serialize_ec2_query(
-            value["tenancy"], pairs, f"{key_prefix}Tenancy"
-        )
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityReservationInfo:
     out: CapacityReservationInfo = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")

@@ -13,22 +13,6 @@ CacheNodeTypeSpecificParametersList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CacheNodeTypeSpecificParametersList,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_elasticache.types.cache_node_type_specific_parameter
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.cache_node_type_specific_parameter.serialize_query(
-            item, pairs, f"{prefix}.CacheNodeTypeSpecificParameter.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> CacheNodeTypeSpecificParametersList:
     import capo_elasticache.types.cache_node_type_specific_parameter
 
@@ -40,22 +24,6 @@ def deserialize_query(el: Element) -> CacheNodeTypeSpecificParametersList:
             )
         )
     return out
-
-
-def serialize_query_flat(
-    value: CacheNodeTypeSpecificParametersList,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    import capo_elasticache.types.cache_node_type_specific_parameter
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.cache_node_type_specific_parameter.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

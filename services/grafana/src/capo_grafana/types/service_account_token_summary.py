@@ -22,29 +22,6 @@ class ServiceAccountTokenSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceAccountTokenSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_grafana.types._prelude.timestamp
-
-    out["createdAt"] = capo_grafana.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_grafana.types._prelude.timestamp
-
-    out["expiresAt"] = capo_grafana.types._prelude.timestamp.serialize_json(
-        value["expires_at"]
-    )
-    if "last_used_at" in value:
-        import capo_grafana.types._prelude.timestamp
-
-        out["lastUsedAt"] = capo_grafana.types._prelude.timestamp.serialize_json(
-            value["last_used_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceAccountTokenSummary:
     out: ServiceAccountTokenSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

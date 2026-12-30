@@ -24,20 +24,3 @@ def serialize_json(value: UpdateRoutingProfileDefaultOutboundQueueRequest) -> di
     out: dict = {}
     out["DefaultOutboundQueueId"] = value["default_outbound_queue_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRoutingProfileDefaultOutboundQueueRequest:
-    out: UpdateRoutingProfileDefaultOutboundQueueRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("RoutingProfileId") is not None:
-        out["routing_profile_id"] = data["RoutingProfileId"]
-    else:
-        out["routing_profile_id"] = ""
-    if data.get("DefaultOutboundQueueId") is not None:
-        out["default_outbound_queue_id"] = data["DefaultOutboundQueueId"]
-    else:
-        out["default_outbound_queue_id"] = ""
-    return out

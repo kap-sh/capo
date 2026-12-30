@@ -30,18 +30,3 @@ def serialize_json(value: EventTriggerContext) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EventTriggerContext:
-    out: EventTriggerContext = {}  # type: ignore[typeddict-item]
-    if data.get("sourceEvent") is not None:
-        out["source_event"] = data["sourceEvent"]
-    if data.get("channelContext") is not None:
-        import capo_connectcampaignsv2.types.channel_context
-
-        out["channel_context"] = (
-            capo_connectcampaignsv2.types.channel_context.deserialize_json(
-                data["channelContext"]
-            )
-        )
-    return out

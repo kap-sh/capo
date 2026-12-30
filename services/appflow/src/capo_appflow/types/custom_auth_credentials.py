@@ -31,21 +31,6 @@ def serialize_json(value: CustomAuthCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomAuthCredentials:
-    out: CustomAuthCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("customAuthenticationType") is not None:
-        out["custom_authentication_type"] = data["customAuthenticationType"]
-    else:
-        out["custom_authentication_type"] = ""
-    if data.get("credentialsMap") is not None:
-        import capo_appflow.types.credentials_map
-
-        out["credentials_map"] = capo_appflow.types.credentials_map.deserialize_json(
-            data["credentialsMap"]
-        )
-    return out
-
-
 def redact_sensitive(value: CustomAuthCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials_map" in value:

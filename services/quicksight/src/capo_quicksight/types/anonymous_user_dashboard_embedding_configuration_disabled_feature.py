@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#AnonymousUserDashboardEmbeddingConfigurationDisabledFeature``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AnonymousUserDashboardEmbeddingConfigurationDisabledFeature: TypeAlias = Literal[
     "SHARED_VIEW",
@@ -12,9 +12,3 @@ def serialize_json(
     value: AnonymousUserDashboardEmbeddingConfigurationDisabledFeature,
 ) -> str:
     return value
-
-
-def deserialize_json(
-    data: str,
-) -> AnonymousUserDashboardEmbeddingConfigurationDisabledFeature:
-    return cast(AnonymousUserDashboardEmbeddingConfigurationDisabledFeature, data)

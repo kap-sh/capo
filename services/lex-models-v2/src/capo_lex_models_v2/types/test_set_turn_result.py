@@ -17,23 +17,6 @@ class TestSetTurnResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetTurnResult) -> dict:
-    out: dict = {}
-    if "agent" in value:
-        import capo_lex_models_v2.types.agent_turn_result
-
-        out["agent"] = capo_lex_models_v2.types.agent_turn_result.serialize_json(
-            value["agent"]
-        )
-    if "user" in value:
-        import capo_lex_models_v2.types.user_turn_result
-
-        out["user"] = capo_lex_models_v2.types.user_turn_result.serialize_json(
-            value["user"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestSetTurnResult:
     out: TestSetTurnResult = {}  # type: ignore[typeddict-item]
     if data.get("agent") is not None:

@@ -28,23 +28,6 @@ def serialize_aws_json_1_1(value: UntagResourceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UntagResourceRequest:
-    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_shield.types.tag_key_list
-
-        out["tag_keys"] = capo_shield.types.tag_key_list.deserialize_aws_json_1_1(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UntagResourceRequest) -> dict:
     out: dict = {}
@@ -52,21 +35,4 @@ def serialize_cbor(value: UntagResourceRequest) -> dict:
     import capo_shield.types.tag_key_list
 
     out["TagKeys"] = capo_shield.types.tag_key_list.serialize_cbor(value["tag_keys"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> UntagResourceRequest:
-    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_shield.types.tag_key_list
-
-        out["tag_keys"] = capo_shield.types.tag_key_list.deserialize_cbor(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
     return out

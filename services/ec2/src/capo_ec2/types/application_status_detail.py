@@ -46,55 +46,6 @@ class ApplicationStatusDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ApplicationStatusDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "application_status_check_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}ApplicationStatusCheckId",
-                str(value["application_status_check_id"]),
-            )
-        )
-    if "check_update_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["check_update_time"], pairs, f"{key_prefix}CheckUpdateTime"
-        )
-    if "aggregation" in value:
-        import capo_ec2.types.aggregation_status_enum
-
-        capo_ec2.types.aggregation_status_enum.serialize_ec2_query(
-            value["aggregation"], pairs, f"{key_prefix}Aggregation"
-        )
-    if "status" in value:
-        import capo_ec2.types.application_status_check_enum
-
-        capo_ec2.types.application_status_check_enum.serialize_ec2_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "status_time_stamp" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["status_time_stamp"], pairs, f"{key_prefix}StatusTimeStamp"
-        )
-    if "status_since" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["status_since"], pairs, f"{key_prefix}StatusSince"
-        )
-    if "reason" in value:
-        import capo_ec2.types.application_status_reason
-
-        capo_ec2.types.application_status_reason.serialize_ec2_query(
-            value["reason"], pairs, f"{key_prefix}Reason"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
     out: ApplicationStatusDetail = {}  # type: ignore[typeddict-item]
     child_application_status_check_id = el.find("applicationStatusCheckId")

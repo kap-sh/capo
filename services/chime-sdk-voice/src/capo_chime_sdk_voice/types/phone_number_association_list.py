@@ -11,17 +11,6 @@ PhoneNumberAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberAssociationList) -> list:
-    import capo_chime_sdk_voice.types.phone_number_association
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_chime_sdk_voice.types.phone_number_association.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> PhoneNumberAssociationList:
     import capo_chime_sdk_voice.types.phone_number_association
 

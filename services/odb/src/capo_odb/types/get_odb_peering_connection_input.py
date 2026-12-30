@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetOdbPeeringConnectionInput) -> dict:
     out: dict = {}
     out["odbPeeringConnectionId"] = value["odb_peering_connection_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetOdbPeeringConnectionInput:
-    out: GetOdbPeeringConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("odbPeeringConnectionId") is not None:
-        out["odb_peering_connection_id"] = data["odbPeeringConnectionId"]
-    else:
-        out["odb_peering_connection_id"] = ""
-    return out

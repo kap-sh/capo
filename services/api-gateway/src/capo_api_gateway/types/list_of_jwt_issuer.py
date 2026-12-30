@@ -9,15 +9,6 @@ ListOfJwtIssuer: TypeAlias = list["capo_api_gateway.types.jwt_issuer.JwtIssuer"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfJwtIssuer) -> list:
-    import capo_api_gateway.types.jwt_issuer
-
-    out: list = []
-    for item in value:
-        out.append(capo_api_gateway.types.jwt_issuer.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListOfJwtIssuer:
     import capo_api_gateway.types.jwt_issuer
 

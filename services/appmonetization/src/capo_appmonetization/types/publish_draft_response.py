@@ -16,14 +16,6 @@ class PublishDraftResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishDraftResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.app
-
-    out["app"] = capo_appmonetization.types.app.serialize_json(value["app"])
-    return out
-
-
 def deserialize_json(data: dict) -> PublishDraftResponse:
     out: PublishDraftResponse = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:

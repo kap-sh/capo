@@ -35,53 +35,6 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobSummary) -> dict:
-    out: dict = {}
-    if "job_arn" in value:
-        out["JobArn"] = value["job_arn"]
-    if "job_name" in value:
-        out["JobName"] = value["job_name"]
-    if "job_category" in value:
-        import capo_sagemaker.types.job_category
-
-        out["JobCategory"] = capo_sagemaker.types.job_category.serialize_aws_json_1_1(
-            value["job_category"]
-        )
-    if "job_status" in value:
-        import capo_sagemaker.types.job_status
-
-        out["JobStatus"] = capo_sagemaker.types.job_status.serialize_aws_json_1_1(
-            value["job_status"]
-        )
-    if "job_secondary_status" in value:
-        import capo_sagemaker.types.job_secondary_status
-
-        out["JobSecondaryStatus"] = (
-            capo_sagemaker.types.job_secondary_status.serialize_aws_json_1_1(
-                value["job_secondary_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobArn") is not None:

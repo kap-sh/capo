@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.hosted_zones
@@ -26,22 +26,6 @@ class ListHostedZonesResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListHostedZonesResponse, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    import capo_route_53.types.hosted_zones
-
-    capo_route_53.types.hosted_zones.serialize_xml(
-        value["hosted_zones"], el, "HostedZones"
-    )
-    SubElement(el, "Marker").text = str(value["marker"])
-    SubElement(el, "IsTruncated").text = (
-        "true" if value.get("is_truncated", False) else "false"
-    )
-    if "next_marker" in value:
-        SubElement(el, "NextMarker").text = str(value["next_marker"])
-    SubElement(el, "MaxItems").text = str(value["max_items"])
-
-
 def deserialize_xml(el: Element) -> ListHostedZonesResponse:
     out: ListHostedZonesResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zones = el.find("HostedZones")

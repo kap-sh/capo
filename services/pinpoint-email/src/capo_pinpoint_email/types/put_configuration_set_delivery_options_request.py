@@ -35,20 +35,3 @@ def serialize_json(value: PutConfigurationSetDeliveryOptionsRequest) -> dict:
     if "sending_pool_name" in value:
         out["SendingPoolName"] = value["sending_pool_name"]
     return out
-
-
-def deserialize_json(data: dict) -> PutConfigurationSetDeliveryOptionsRequest:
-    out: PutConfigurationSetDeliveryOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("TlsPolicy") is not None:
-        import capo_pinpoint_email.types.tls_policy
-
-        out["tls_policy"] = capo_pinpoint_email.types.tls_policy.deserialize_json(
-            data["TlsPolicy"]
-        )
-    if data.get("SendingPoolName") is not None:
-        out["sending_pool_name"] = data["SendingPoolName"]
-    return out

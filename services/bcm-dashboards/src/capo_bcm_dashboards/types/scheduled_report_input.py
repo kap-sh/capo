@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bcm_dashboards.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bcm_dashboards.types.dashboard_arn
     import capo_bcm_dashboards.types.date_time_range
@@ -68,53 +66,6 @@ def serialize_aws_json_1_0(value: ScheduledReportInput) -> dict:
         out["widgetDateRangeOverride"] = (
             capo_bcm_dashboards.types.date_time_range.serialize_aws_json_1_0(
                 value["widget_date_range_override"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ScheduledReportInput:
-    out: ScheduledReportInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("dashboardArn") is not None:
-        out["dashboard_arn"] = data["dashboardArn"]
-    else:
-        out["dashboard_arn"] = ""
-    if data.get("scheduledReportExecutionRoleArn") is not None:
-        out["scheduled_report_execution_role_arn"] = data[
-            "scheduledReportExecutionRoleArn"
-        ]
-    else:
-        out["scheduled_report_execution_role_arn"] = ""
-    if data.get("scheduleConfig") is not None:
-        import capo_bcm_dashboards.types.schedule_config
-
-        out["schedule_config"] = (
-            capo_bcm_dashboards.types.schedule_config.deserialize_aws_json_1_0(
-                data["scheduleConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("ScheduledReportInput.schedule_config required")
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("widgetIds") is not None:
-        import capo_bcm_dashboards.types.widget_id_list
-
-        out["widget_ids"] = (
-            capo_bcm_dashboards.types.widget_id_list.deserialize_aws_json_1_0(
-                data["widgetIds"]
-            )
-        )
-    if data.get("widgetDateRangeOverride") is not None:
-        import capo_bcm_dashboards.types.date_time_range
-
-        out["widget_date_range_override"] = (
-            capo_bcm_dashboards.types.date_time_range.deserialize_aws_json_1_0(
-                data["widgetDateRangeOverride"]
             )
         )
     return out

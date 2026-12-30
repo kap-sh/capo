@@ -16,13 +16,6 @@ class FailedAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedAccount) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedAccount:
     out: FailedAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

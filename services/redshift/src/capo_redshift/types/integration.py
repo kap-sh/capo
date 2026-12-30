@@ -54,56 +54,6 @@ class Integration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: Integration, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "integration_arn" in value:
-        pairs.append((f"{key_prefix}IntegrationArn", str(value["integration_arn"])))
-    if "integration_name" in value:
-        pairs.append((f"{key_prefix}IntegrationName", str(value["integration_name"])))
-    if "source_arn" in value:
-        pairs.append((f"{key_prefix}SourceArn", str(value["source_arn"])))
-    if "target_arn" in value:
-        pairs.append((f"{key_prefix}TargetArn", str(value["target_arn"])))
-    if "status" in value:
-        import capo_redshift.types.zero_etl_integration_status
-
-        capo_redshift.types.zero_etl_integration_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "errors" in value:
-        import capo_redshift.types.integration_error_list
-
-        capo_redshift.types.integration_error_list.serialize_query(
-            value["errors"], pairs, f"{key_prefix}Errors"
-        )
-    if "create_time" in value:
-        import capo_redshift.types.t_stamp
-
-        capo_redshift.types.t_stamp.serialize_query(
-            value["create_time"], pairs, f"{key_prefix}CreateTime"
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KMSKeyId", str(value["kms_key_id"])))
-    if "additional_encryption_context" in value:
-        import capo_redshift.types.encryption_context_map
-
-        capo_redshift.types.encryption_context_map.serialize_query(
-            value["additional_encryption_context"],
-            pairs,
-            f"{key_prefix}AdditionalEncryptionContext",
-        )
-    if "tags" in value:
-        import capo_redshift.types.tag_list
-
-        capo_redshift.types.tag_list.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     child_integration_arn = el.find("IntegrationArn")

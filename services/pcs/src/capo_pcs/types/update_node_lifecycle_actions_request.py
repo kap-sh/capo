@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_pcs.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_pcs.types.node_lifecycle_stages
     import capo_pcs.types.script_caching_policy
@@ -33,27 +31,4 @@ def serialize_aws_json_1_0(value: UpdateNodeLifecycleActionsRequest) -> dict:
             value.get("script_caching_policy", "CACHE_ONCE")
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateNodeLifecycleActionsRequest:
-    out: UpdateNodeLifecycleActionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("stages") is not None:
-        import capo_pcs.types.node_lifecycle_stages
-
-        out["stages"] = capo_pcs.types.node_lifecycle_stages.deserialize_aws_json_1_0(
-            data["stages"]
-        )
-    else:
-        raise DeserializationError("UpdateNodeLifecycleActionsRequest.stages required")
-    if data.get("scriptCachingPolicy") is not None:
-        import capo_pcs.types.script_caching_policy
-
-        out["script_caching_policy"] = (
-            capo_pcs.types.script_caching_policy.deserialize_aws_json_1_0(
-                data["scriptCachingPolicy"]
-            )
-        )
-    else:
-        out["script_caching_policy"] = "CACHE_ONCE"
     return out

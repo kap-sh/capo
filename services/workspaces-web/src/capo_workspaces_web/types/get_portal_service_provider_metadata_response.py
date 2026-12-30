@@ -19,14 +19,6 @@ class GetPortalServiceProviderMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPortalServiceProviderMetadataResponse) -> dict:
-    out: dict = {}
-    out["portalArn"] = value["portal_arn"]
-    if "service_provider_saml_metadata" in value:
-        out["serviceProviderSamlMetadata"] = value["service_provider_saml_metadata"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPortalServiceProviderMetadataResponse:
     out: GetPortalServiceProviderMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:

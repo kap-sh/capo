@@ -39,30 +39,3 @@ def serialize_aws_json_1_1(value: ApplicationCodeConfiguration) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ApplicationCodeConfiguration:
-    out: ApplicationCodeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("CodeContent") is not None:
-        import capo_kinesis_analytics_v2.types.code_content
-
-        out["code_content"] = (
-            capo_kinesis_analytics_v2.types.code_content.deserialize_aws_json_1_1(
-                data["CodeContent"]
-            )
-        )
-    if data.get("CodeContentType") is not None:
-        import capo_kinesis_analytics_v2.types.code_content_type
-
-        out["code_content_type"] = (
-            capo_kinesis_analytics_v2.types.code_content_type.deserialize_aws_json_1_1(
-                data["CodeContentType"]
-            )
-        )
-    else:
-        import typing
-
-        out["code_content_type"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.code_content_type.CodeContentType", ""
-        )
-    return out

@@ -14,19 +14,6 @@ class DescribeTermsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTermsResponse) -> dict:
-    out: dict = {}
-    if "terms" in value:
-        import capo_cognito_identity_provider.types.terms_type
-
-        out["Terms"] = (
-            capo_cognito_identity_provider.types.terms_type.serialize_aws_json_1_1(
-                value["terms"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTermsResponse:
     out: DescribeTermsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Terms") is not None:

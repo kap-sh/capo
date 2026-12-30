@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.phone_number
 
@@ -21,16 +19,6 @@ def serialize_query(
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}phoneNumber", str(value["phone_number"])))
-
-
-def deserialize_query(el: Element) -> OptInPhoneNumberInput:
-    out: OptInPhoneNumberInput = {}  # type: ignore[typeddict-item]
-    child_phone_number = el.find("phoneNumber")
-    if child_phone_number is not None:
-        out["phone_number"] = str(child_phone_number.text or "")
-    else:
-        out["phone_number"] = ""
-    return out
 
 
 def redact_sensitive(value: OptInPhoneNumberInput) -> dict[str, Any]:

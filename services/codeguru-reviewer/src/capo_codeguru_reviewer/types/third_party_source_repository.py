@@ -26,20 +26,3 @@ def serialize_json(value: ThirdPartySourceRepository) -> dict:
     out["ConnectionArn"] = value["connection_arn"]
     out["Owner"] = value["owner"]
     return out
-
-
-def deserialize_json(data: dict) -> ThirdPartySourceRepository:
-    out: ThirdPartySourceRepository = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ConnectionArn") is not None:
-        out["connection_arn"] = data["ConnectionArn"]
-    else:
-        out["connection_arn"] = ""
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    else:
-        out["owner"] = ""
-    return out

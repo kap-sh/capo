@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: RemoveRegionsFromReplicationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveRegionsFromReplicationRequest:
-    out: RemoveRegionsFromReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SecretId") is not None:
-        out["secret_id"] = data["SecretId"]
-    else:
-        out["secret_id"] = ""
-    if data.get("RemoveReplicaRegions") is not None:
-        import capo_secrets_manager.types.remove_replica_region_list_type
-
-        out["remove_replica_regions"] = (
-            capo_secrets_manager.types.remove_replica_region_list_type.deserialize_aws_json_1_1(
-                data["RemoveReplicaRegions"]
-            )
-        )
-    else:
-        out["remove_replica_regions"] = []
-    return out

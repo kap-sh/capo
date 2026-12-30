@@ -9,15 +9,6 @@ OutputFiles: TypeAlias = list["capo_bedrock_agent_runtime.types.output_file.Outp
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputFiles) -> list:
-    import capo_bedrock_agent_runtime.types.output_file
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock_agent_runtime.types.output_file.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> OutputFiles:
     import capo_bedrock_agent_runtime.types.output_file
 

@@ -42,26 +42,3 @@ def serialize_json(value: AuthorizeVpcEndpointAccessRequest) -> dict:
             value["service_options"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AuthorizeVpcEndpointAccessRequest:
-    out: AuthorizeVpcEndpointAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("Account") is not None:
-        out["account"] = data["Account"]
-    if data.get("Service") is not None:
-        import capo_opensearch.types.aws_service_principal
-
-        out["service"] = capo_opensearch.types.aws_service_principal.deserialize_json(
-            data["Service"]
-        )
-    if data.get("ServiceOptions") is not None:
-        import capo_opensearch.types.service_options
-
-        out["service_options"] = capo_opensearch.types.service_options.deserialize_json(
-            data["ServiceOptions"]
-        )
-    return out

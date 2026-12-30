@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agent_runtime._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_bedrock_agent_runtime.types.flow_output_content
@@ -23,24 +23,6 @@ class FlowOutputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowOutputEvent) -> dict:
-    out: dict = {}
-    out["nodeName"] = value["node_name"]
-    import capo_bedrock_agent_runtime.types.node_type
-
-    out["nodeType"] = capo_bedrock_agent_runtime.types.node_type.serialize_json(
-        value["node_type"]
-    )
-    import capo_bedrock_agent_runtime.types.flow_output_content
-
-    out["content"] = (
-        capo_bedrock_agent_runtime.types.flow_output_content.serialize_json(
-            value["content"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowOutputEvent:
     out: FlowOutputEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
@@ -70,17 +52,6 @@ def deserialize_json(data: dict) -> FlowOutputEvent:
     else:
         out["content"] = {"$unknown": {"name": ""}}
     return out
-
-
-def serialize_event_json(value: FlowOutputEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "flowOutputEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> FlowOutputEvent:

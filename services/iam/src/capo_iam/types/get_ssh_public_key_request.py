@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.encoding_type
     import capo_iam.types.public_key_id_type
@@ -33,27 +31,3 @@ def serialize_query(
     capo_iam.types.encoding_type.serialize_query(
         value["encoding"], pairs, f"{key_prefix}Encoding"
     )
-
-
-def deserialize_query(el: Element) -> GetSSHPublicKeyRequest:
-    out: GetSSHPublicKeyRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    else:
-        out["user_name"] = ""
-    child_ssh_public_key_id = el.find("SSHPublicKeyId")
-    if child_ssh_public_key_id is not None:
-        out["ssh_public_key_id"] = str(child_ssh_public_key_id.text or "")
-    else:
-        out["ssh_public_key_id"] = ""
-    child_encoding = el.find("Encoding")
-    if child_encoding is not None:
-        import capo_iam.types.encoding_type
-
-        out["encoding"] = capo_iam.types.encoding_type.deserialize_query(child_encoding)
-    else:
-        import typing
-
-        out["encoding"] = typing.cast("capo_iam.types.encoding_type.encodingType", "")
-    return out

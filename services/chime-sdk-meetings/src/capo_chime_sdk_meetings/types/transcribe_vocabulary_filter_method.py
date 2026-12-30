@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmeetings#TranscribeVocabularyFilterMethod``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TranscribeVocabularyFilterMethod: TypeAlias = Literal[
     "remove",
@@ -12,7 +12,3 @@ TranscribeVocabularyFilterMethod: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TranscribeVocabularyFilterMethod) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TranscribeVocabularyFilterMethod:
-    return cast(TranscribeVocabularyFilterMethod, data)

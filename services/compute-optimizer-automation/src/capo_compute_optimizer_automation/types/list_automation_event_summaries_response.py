@@ -21,21 +21,6 @@ class ListAutomationEventSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutomationEventSummariesResponse) -> dict:
-    out: dict = {}
-    if "automation_event_summaries" in value:
-        import capo_compute_optimizer_automation.types.automation_event_summary_list
-
-        out["automationEventSummaries"] = (
-            capo_compute_optimizer_automation.types.automation_event_summary_list.serialize_aws_json_1_0(
-                value["automation_event_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAutomationEventSummariesResponse:
     out: ListAutomationEventSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationEventSummaries") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutomationEventSummariesResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAutomationEventSummariesResponse) -> dict:
-    out: dict = {}
-    if "automation_event_summaries" in value:
-        import capo_compute_optimizer_automation.types.automation_event_summary_list
-
-        out["automationEventSummaries"] = (
-            capo_compute_optimizer_automation.types.automation_event_summary_list.serialize_cbor(
-                value["automation_event_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAutomationEventSummariesResponse:
     out: ListAutomationEventSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationEventSummaries") is not None:

@@ -64,47 +64,6 @@ def serialize_json(value: CreateMigrationWorkflowRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateMigrationWorkflowRequest:
-    out: CreateMigrationWorkflowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("templateId") is not None:
-        out["template_id"] = data["templateId"]
-    else:
-        out["template_id"] = ""
-    if data.get("applicationConfigurationId") is not None:
-        out["application_configuration_id"] = data["applicationConfigurationId"]
-    if data.get("inputParameters") is not None:
-        import capo_migrationhuborchestrator.types.step_input_parameters
-
-        out["input_parameters"] = (
-            capo_migrationhuborchestrator.types.step_input_parameters.deserialize_json(
-                data["inputParameters"]
-            )
-        )
-    else:
-        out["input_parameters"] = {}
-    if data.get("stepTargets") is not None:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["step_targets"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
-                data["stepTargets"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_migrationhuborchestrator.types.string_map
-
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateMigrationWorkflowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_parameters" in value:

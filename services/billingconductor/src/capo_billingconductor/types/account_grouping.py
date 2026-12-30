@@ -35,22 +35,3 @@ def serialize_json(value: AccountGrouping) -> dict:
     if "responsibility_transfer_arn" in value:
         out["ResponsibilityTransferArn"] = value["responsibility_transfer_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> AccountGrouping:
-    out: AccountGrouping = {}  # type: ignore[typeddict-item]
-    if data.get("LinkedAccountIds") is not None:
-        import capo_billingconductor.types.account_id_list
-
-        out["linked_account_ids"] = (
-            capo_billingconductor.types.account_id_list.deserialize_json(
-                data["LinkedAccountIds"]
-            )
-        )
-    else:
-        out["linked_account_ids"] = []
-    if data.get("AutoAssociate") is not None:
-        out["auto_associate"] = data["AutoAssociate"]
-    if data.get("ResponsibilityTransferArn") is not None:
-        out["responsibility_transfer_arn"] = data["ResponsibilityTransferArn"]
-    return out

@@ -22,35 +22,6 @@ class VerificationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerificationInfo) -> dict:
-    out: dict = {}
-    if "last_checked_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastCheckedTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_checked_timestamp"]
-        )
-    if "last_success_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastSuccessTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_success_timestamp"]
-        )
-    if "error_type" in value:
-        import capo_sesv2.types.verification_error
-
-        out["ErrorType"] = capo_sesv2.types.verification_error.serialize_json(
-            value["error_type"]
-        )
-    if "soa_record" in value:
-        import capo_sesv2.types.soa_record
-
-        out["SOARecord"] = capo_sesv2.types.soa_record.serialize_json(
-            value["soa_record"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VerificationInfo:
     out: VerificationInfo = {}  # type: ignore[typeddict-item]
     if data.get("LastCheckedTimestamp") is not None:

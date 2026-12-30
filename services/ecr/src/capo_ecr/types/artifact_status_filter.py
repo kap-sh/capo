@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ecr#ArtifactStatusFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ArtifactStatusFilter: TypeAlias = Literal[
     "ACTIVE",
@@ -13,7 +13,3 @@ ArtifactStatusFilter: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ArtifactStatusFilter) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ArtifactStatusFilter:
-    return cast(ArtifactStatusFilter, data)

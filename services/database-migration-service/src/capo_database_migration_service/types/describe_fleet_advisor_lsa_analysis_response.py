@@ -19,21 +19,6 @@ class DescribeFleetAdvisorLsaAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFleetAdvisorLsaAnalysisResponse) -> dict:
-    out: dict = {}
-    if "analysis" in value:
-        import capo_database_migration_service.types.fleet_advisor_lsa_analysis_response_list
-
-        out["Analysis"] = (
-            capo_database_migration_service.types.fleet_advisor_lsa_analysis_response_list.serialize_aws_json_1_1(
-                value["analysis"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFleetAdvisorLsaAnalysisResponse:
     out: DescribeFleetAdvisorLsaAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("Analysis") is not None:

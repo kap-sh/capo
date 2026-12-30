@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.instance_id_string_list
@@ -46,26 +44,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> TerminateInstancesRequest:
-    out: TerminateInstancesRequest = {}  # type: ignore[typeddict-item]
-    child_instance_ids = el.find("InstanceId")
-    if child_instance_ids is not None:
-        import capo_ec2.types.instance_id_string_list
-
-        out["instance_ids"] = (
-            capo_ec2.types.instance_id_string_list.deserialize_ec2_query(
-                child_instance_ids
-            )
-        )
-    child_force = el.find("Force")
-    if child_force is not None:
-        out["force"] = (child_force.text or "").lower() == "true"
-    child_skip_os_shutdown = el.find("SkipOsShutdown")
-    if child_skip_os_shutdown is not None:
-        out["skip_os_shutdown"] = (child_skip_os_shutdown.text or "").lower() == "true"
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

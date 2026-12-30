@@ -24,19 +24,6 @@ def serialize_json(value: MemberFabricConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MemberFabricConfiguration:
-    out: MemberFabricConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("AdminUsername") is not None:
-        out["admin_username"] = data["AdminUsername"]
-    else:
-        out["admin_username"] = ""
-    if data.get("AdminPassword") is not None:
-        out["admin_password"] = data["AdminPassword"]
-    else:
-        out["admin_password"] = ""
-    return out
-
-
 def redact_sensitive(value: MemberFabricConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_password" in value:

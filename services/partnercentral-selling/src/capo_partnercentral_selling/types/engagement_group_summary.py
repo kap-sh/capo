@@ -44,38 +44,6 @@ class EngagementGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementGroupSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "catalog" in value:
-        out["Catalog"] = value["catalog"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "count" in value:
-        out["Count"] = value["count"]
-    if "readiness_level" in value:
-        import capo_partnercentral_selling.types.readiness_level
-
-        out["ReadinessLevel"] = (
-            capo_partnercentral_selling.types.readiness_level.serialize_aws_json_1_0(
-                value["readiness_level"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["UpdatedAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EngagementGroupSummary:
     out: EngagementGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

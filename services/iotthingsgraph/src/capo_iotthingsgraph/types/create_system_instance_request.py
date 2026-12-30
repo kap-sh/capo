@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotthingsgraph.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotthingsgraph.types.definition_document
     import capo_iotthingsgraph.types.deployment_target
@@ -68,53 +66,4 @@ def serialize_aws_json_1_1(value: CreateSystemInstanceRequest) -> dict:
         )
     if "flow_actions_role_arn" in value:
         out["flowActionsRoleArn"] = value["flow_actions_role_arn"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSystemInstanceRequest:
-    out: CreateSystemInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tags") is not None:
-        import capo_iotthingsgraph.types.tag_list
-
-        out["tags"] = capo_iotthingsgraph.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    if data.get("definition") is not None:
-        import capo_iotthingsgraph.types.definition_document
-
-        out["definition"] = (
-            capo_iotthingsgraph.types.definition_document.deserialize_aws_json_1_1(
-                data["definition"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateSystemInstanceRequest.definition required")
-    if data.get("target") is not None:
-        import capo_iotthingsgraph.types.deployment_target
-
-        out["target"] = (
-            capo_iotthingsgraph.types.deployment_target.deserialize_aws_json_1_1(
-                data["target"]
-            )
-        )
-    else:
-        import typing
-
-        out["target"] = typing.cast(
-            "capo_iotthingsgraph.types.deployment_target.DeploymentTarget", ""
-        )
-    if data.get("greengrassGroupName") is not None:
-        out["greengrass_group_name"] = data["greengrassGroupName"]
-    if data.get("s3BucketName") is not None:
-        out["s3_bucket_name"] = data["s3BucketName"]
-    if data.get("metricsConfiguration") is not None:
-        import capo_iotthingsgraph.types.metrics_configuration
-
-        out["metrics_configuration"] = (
-            capo_iotthingsgraph.types.metrics_configuration.deserialize_aws_json_1_1(
-                data["metricsConfiguration"]
-            )
-        )
-    if data.get("flowActionsRoleArn") is not None:
-        out["flow_actions_role_arn"] = data["flowActionsRoleArn"]
     return out

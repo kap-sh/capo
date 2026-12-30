@@ -26,31 +26,6 @@ class PortProbeDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortProbeDetail) -> dict:
-    out: dict = {}
-    if "local_port_details" in value:
-        import capo_guardduty.types.local_port_details
-
-        out["localPortDetails"] = (
-            capo_guardduty.types.local_port_details.serialize_json(
-                value["local_port_details"]
-            )
-        )
-    if "local_ip_details" in value:
-        import capo_guardduty.types.local_ip_details
-
-        out["localIpDetails"] = capo_guardduty.types.local_ip_details.serialize_json(
-            value["local_ip_details"]
-        )
-    if "remote_ip_details" in value:
-        import capo_guardduty.types.remote_ip_details
-
-        out["remoteIpDetails"] = capo_guardduty.types.remote_ip_details.serialize_json(
-            value["remote_ip_details"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PortProbeDetail:
     out: PortProbeDetail = {}  # type: ignore[typeddict-item]
     if data.get("localPortDetails") is not None:

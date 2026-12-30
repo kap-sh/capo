@@ -9,15 +9,6 @@ LogSourceList: TypeAlias = list["capo_securitylake.types.log_source.LogSource"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogSourceList) -> list:
-    import capo_securitylake.types.log_source
-
-    out: list = []
-    for item in value:
-        out.append(capo_securitylake.types.log_source.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> LogSourceList:
     import capo_securitylake.types.log_source
 

@@ -48,9 +48,5 @@ StateReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StateReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> StateReasonCode:
     return cast(StateReasonCode, data)

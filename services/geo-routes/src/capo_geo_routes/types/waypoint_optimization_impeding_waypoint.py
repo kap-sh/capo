@@ -20,22 +20,6 @@ class WaypointOptimizationImpedingWaypoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationImpedingWaypoint) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.waypoint_optimization_failed_constraint_list
-
-    out["FailedConstraints"] = (
-        capo_geo_routes.types.waypoint_optimization_failed_constraint_list.serialize_json(
-            value["failed_constraints"]
-        )
-    )
-    out["Id"] = value["id"]
-    import capo_geo_routes.types.position
-
-    out["Position"] = capo_geo_routes.types.position.serialize_json(value["position"])
-    return out
-
-
 def deserialize_json(data: dict) -> WaypointOptimizationImpedingWaypoint:
     out: WaypointOptimizationImpedingWaypoint = {}  # type: ignore[typeddict-item]
     if data.get("FailedConstraints") is not None:

@@ -17,15 +17,6 @@ class RoutedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutedResource) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RoutedResource:
     out: RoutedResource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

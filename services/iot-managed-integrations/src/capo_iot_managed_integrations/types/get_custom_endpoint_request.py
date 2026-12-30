@@ -11,8 +11,3 @@ class GetCustomEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: GetCustomEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCustomEndpointRequest:
-    out: GetCustomEndpointRequest = {}  # type: ignore[typeddict-item]
-    return out

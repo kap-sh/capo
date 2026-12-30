@@ -36,22 +36,3 @@ def serialize_json(value: PrincipalOfferSort) -> dict:
             value["sort_order"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> PrincipalOfferSort:
-    out: PrincipalOfferSort = {}  # type: ignore[typeddict-item]
-    if data.get("SortBy") is not None:
-        import capo_marketplace_catalog.types.principal_offer_sort_by
-
-        out["sort_by"] = (
-            capo_marketplace_catalog.types.principal_offer_sort_by.deserialize_json(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_marketplace_catalog.types.sort_order
-
-        out["sort_order"] = capo_marketplace_catalog.types.sort_order.deserialize_json(
-            data["SortOrder"]
-        )
-    return out

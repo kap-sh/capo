@@ -17,19 +17,6 @@ class RegisteredGrafanaServerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredGrafanaServerDetails) -> dict:
-    out: dict = {}
-    out["endpoint"] = value["endpoint"]
-    import capo_devops_agent.types.mcp_server_authorization_method
-
-    out["authorizationMethod"] = (
-        capo_devops_agent.types.mcp_server_authorization_method.serialize_json(
-            value["authorization_method"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredGrafanaServerDetails:
     out: RegisteredGrafanaServerDetails = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:

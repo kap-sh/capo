@@ -17,22 +17,6 @@ class DescribeDefaultClusterParametersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDefaultClusterParametersResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "default_cluster_parameters" in value:
-        import capo_redshift.types.default_cluster_parameters
-
-        capo_redshift.types.default_cluster_parameters.serialize_query(
-            value["default_cluster_parameters"],
-            pairs,
-            f"{key_prefix}DefaultClusterParameters",
-        )
-
-
 def deserialize_query(el: Element) -> DescribeDefaultClusterParametersResult:
     out: DescribeDefaultClusterParametersResult = {}  # type: ignore[typeddict-item]
     child_default_cluster_parameters = el.find("DefaultClusterParameters")

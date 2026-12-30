@@ -18,18 +18,6 @@ class NitroTpmInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NitroTpmInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "supported_versions" in value:
-        import capo_ec2.types.nitro_tpm_supported_versions_list
-
-        capo_ec2.types.nitro_tpm_supported_versions_list.serialize_ec2_query(
-            value["supported_versions"], pairs, f"{key_prefix}SupportedVersions"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> NitroTpmInfo:
     out: NitroTpmInfo = {}  # type: ignore[typeddict-item]
     child_supported_versions = el.find("supportedVersions")

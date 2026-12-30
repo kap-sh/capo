@@ -19,15 +19,6 @@ class DeleteScraperResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteScraperResponse) -> dict:
-    out: dict = {}
-    out["scraperId"] = value["scraper_id"]
-    import capo_amp.types.scraper_status
-
-    out["status"] = capo_amp.types.scraper_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteScraperResponse:
     out: DeleteScraperResponse = {}  # type: ignore[typeddict-item]
     if data.get("scraperId") is not None:

@@ -31,30 +31,6 @@ class UpdateDependencyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDependencyResponse) -> dict:
-    out: dict = {}
-    out["dependencyId"] = value["dependency_id"]
-    out["dependencyName"] = value["dependency_name"]
-    out["location"] = value["location"]
-    import capo_resiliencehubv2.types.dependency_criticality
-
-    out["criticality"] = (
-        capo_resiliencehubv2.types.dependency_criticality.serialize_json(
-            value["criticality"]
-        )
-    )
-    if "comment" in value:
-        out["comment"] = value["comment"]
-    if "provider" in value:
-        out["provider"] = value["provider"]
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["updatedAt"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDependencyResponse:
     out: UpdateDependencyResponse = {}  # type: ignore[typeddict-item]
     if data.get("dependencyId") is not None:

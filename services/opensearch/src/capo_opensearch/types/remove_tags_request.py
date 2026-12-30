@@ -24,20 +24,3 @@ def serialize_json(value: RemoveTagsRequest) -> dict:
 
     out["TagKeys"] = capo_opensearch.types.string_list.serialize_json(value["tag_keys"])
     return out
-
-
-def deserialize_json(data: dict) -> RemoveTagsRequest:
-    out: RemoveTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ARN") is not None:
-        out["arn"] = data["ARN"]
-    else:
-        out["arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_opensearch.types.string_list
-
-        out["tag_keys"] = capo_opensearch.types.string_list.deserialize_json(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out

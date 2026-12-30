@@ -36,16 +36,3 @@ def serialize_json(value: ListRecoveryPlanExecutionsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListRecoveryPlanExecutionsRequest:
-    out: ListRecoveryPlanExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPlanArn") is not None:
-        out["recovery_plan_arn"] = data["recoveryPlanArn"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

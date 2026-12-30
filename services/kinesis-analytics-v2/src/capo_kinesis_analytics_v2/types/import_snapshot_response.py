@@ -25,27 +25,6 @@ class ImportSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportSnapshotResponse) -> dict:
-    out: dict = {}
-    out["SnapshotArn"] = value["snapshot_arn"]
-    import capo_kinesis_analytics_v2.types.snapshot_status
-
-    out["SnapshotStatus"] = (
-        capo_kinesis_analytics_v2.types.snapshot_status.serialize_aws_json_1_1(
-            value["snapshot_status"]
-        )
-    )
-    out["SnapshotOperationId"] = value["snapshot_operation_id"]
-    import capo_kinesis_analytics_v2.types.snapshot_operation_status
-
-    out["SnapshotOperationStatus"] = (
-        capo_kinesis_analytics_v2.types.snapshot_operation_status.serialize_aws_json_1_1(
-            value["snapshot_operation_status"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportSnapshotResponse:
     out: ImportSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotArn") is not None:

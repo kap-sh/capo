@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: GetDistributionsRequest) -> dict:
     if "page_token" in value:
         out["pageToken"] = value["page_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDistributionsRequest:
-    out: GetDistributionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("distributionName") is not None:
-        out["distribution_name"] = data["distributionName"]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    return out

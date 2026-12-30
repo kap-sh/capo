@@ -28,23 +28,6 @@ def serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UntagResourceRequest:
-    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("TagKeys") is not None:
-        import capo_voice_id.types.tag_key_list
-
-        out["tag_keys"] = capo_voice_id.types.tag_key_list.deserialize_aws_json_1_0(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    return out
-
-
 def redact_sensitive(value: UntagResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tag_keys" in value:

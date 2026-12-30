@@ -36,27 +36,6 @@ class LogStream(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogStream) -> dict:
-    out: dict = {}
-    if "log_stream_name" in value:
-        out["logStreamName"] = value["log_stream_name"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "first_event_timestamp" in value:
-        out["firstEventTimestamp"] = value["first_event_timestamp"]
-    if "last_event_timestamp" in value:
-        out["lastEventTimestamp"] = value["last_event_timestamp"]
-    if "last_ingestion_time" in value:
-        out["lastIngestionTime"] = value["last_ingestion_time"]
-    if "upload_sequence_token" in value:
-        out["uploadSequenceToken"] = value["upload_sequence_token"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "stored_bytes" in value:
-        out["storedBytes"] = value["stored_bytes"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogStream:
     out: LogStream = {}  # type: ignore[typeddict-item]
     if data.get("logStreamName") is not None:

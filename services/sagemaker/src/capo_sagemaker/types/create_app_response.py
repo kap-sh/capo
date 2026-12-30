@@ -14,13 +14,6 @@ class CreateAppResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAppResponse) -> dict:
-    out: dict = {}
-    if "app_arn" in value:
-        out["AppArn"] = value["app_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAppResponse:
     out: CreateAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppArn") is not None:

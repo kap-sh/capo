@@ -25,20 +25,3 @@ def serialize_aws_json_1_0(value: GetTaskInstanceRequest) -> dict:
     out["TaskInstanceId"] = value["task_instance_id"]
     out["RunId"] = value["run_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetTaskInstanceRequest:
-    out: GetTaskInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkflowArn") is not None:
-        out["workflow_arn"] = data["WorkflowArn"]
-    else:
-        out["workflow_arn"] = ""
-    if data.get("TaskInstanceId") is not None:
-        out["task_instance_id"] = data["TaskInstanceId"]
-    else:
-        out["task_instance_id"] = ""
-    if data.get("RunId") is not None:
-        out["run_id"] = data["RunId"]
-    else:
-        out["run_id"] = ""
-    return out

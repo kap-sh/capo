@@ -9,15 +9,6 @@ StreamEvents: TypeAlias = list["capo_ivs.types.stream_event.StreamEvent"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamEvents) -> list:
-    import capo_ivs.types.stream_event
-
-    out: list = []
-    for item in value:
-        out.append(capo_ivs.types.stream_event.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> StreamEvents:
     import capo_ivs.types.stream_event
 

@@ -51,65 +51,6 @@ class ResourceCoverageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceCoverageSummary) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "entity_type" in value:
-        import capo_network_security_manager.types.service_resource_type
-
-        out["entityType"] = (
-            capo_network_security_manager.types.service_resource_type.serialize_json(
-                value["entity_type"]
-            )
-        )
-    if "entity_arn" in value:
-        out["entityArn"] = value["entity_arn"]
-    if "resource_owner_account_id" in value:
-        out["resourceOwnerAccountId"] = value["resource_owner_account_id"]
-    if "resource_type" in value:
-        import capo_network_security_manager.types.scope_resource_type
-
-        out["resourceType"] = (
-            capo_network_security_manager.types.scope_resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "firewall_type" in value:
-        import capo_network_security_manager.types.policy_firewall_type
-
-        out["firewallType"] = (
-            capo_network_security_manager.types.policy_firewall_type.serialize_json(
-                value["firewall_type"]
-            )
-        )
-    if "coverage_status" in value:
-        import capo_network_security_manager.types.coverage_status
-
-        out["coverageStatus"] = (
-            capo_network_security_manager.types.coverage_status.serialize_json(
-                value["coverage_status"]
-            )
-        )
-    if "deployment_arns" in value:
-        import capo_network_security_manager.types.deployment_arn_set
-
-        out["deploymentArns"] = (
-            capo_network_security_manager.types.deployment_arn_set.serialize_json(
-                value["deployment_arns"]
-            )
-        )
-    if "updated_at" in value:
-        import capo_network_security_manager.types.date_timestamp
-
-        out["updatedAt"] = (
-            capo_network_security_manager.types.date_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceCoverageSummary:
     out: ResourceCoverageSummary = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

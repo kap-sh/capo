@@ -8,11 +8,6 @@ class UpdateMemberSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMemberSessionResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateMemberSessionResponse:
     out: UpdateMemberSessionResponse = {}  # type: ignore[typeddict-item]
     return out

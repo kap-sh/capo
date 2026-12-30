@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import DeserializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,39 +40,6 @@ DataSourceConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfigurationOutput) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DataSourceConfigurationOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "glueRunConfiguration" in value:
-        import capo_datazone.types.glue_run_configuration_output
-
-        return {
-            "glueRunConfiguration": capo_datazone.types.glue_run_configuration_output.serialize_json(
-                value["glueRunConfiguration"]
-            )
-        }
-    elif "redshiftRunConfiguration" in value:
-        import capo_datazone.types.redshift_run_configuration_output
-
-        return {
-            "redshiftRunConfiguration": capo_datazone.types.redshift_run_configuration_output.serialize_json(
-                value["redshiftRunConfiguration"]
-            )
-        }
-    elif "sageMakerRunConfiguration" in value:
-        import capo_datazone.types.sage_maker_run_configuration_output
-
-        return {
-            "sageMakerRunConfiguration": capo_datazone.types.sage_maker_run_configuration_output.serialize_json(
-                value["sageMakerRunConfiguration"]
-            )
-        }
-    else:
-        raise SerializationError("DataSourceConfigurationOutput: no variant present")
-
-
 def deserialize_json(data: dict) -> DataSourceConfigurationOutput:
     if data.get("glueRunConfiguration") is not None:
         import capo_datazone.types.glue_run_configuration_output

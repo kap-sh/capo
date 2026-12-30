@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: DescribeManagedProductsByVendorRequest) -> dic
 
     out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeManagedProductsByVendorRequest:
-    out: DescribeManagedProductsByVendorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VendorName") is not None:
-        out["vendor_name"] = data["VendorName"]
-    else:
-        out["vendor_name"] = ""
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    return out

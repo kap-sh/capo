@@ -22,19 +22,6 @@ def serialize_json(value: Functions) -> list:
     return out
 
 
-def deserialize_json(data: list) -> Functions:
-    import capo_bedrock_agent_runtime.types.function_definition
-
-    out: Functions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.function_definition.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: Functions) -> list[Any]:
     import capo_bedrock_agent_runtime.types.function_definition
 

@@ -41,24 +41,3 @@ def serialize_json(value: DescribeSourceServersRequestFilters) -> dict:
             value["staging_account_i_ds"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSourceServersRequestFilters:
-    out: DescribeSourceServersRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerIDs") is not None:
-        import capo_drs.types.describe_source_servers_request_filters_i_ds
-
-        out["source_server_i_ds"] = (
-            capo_drs.types.describe_source_servers_request_filters_i_ds.deserialize_json(
-                data["sourceServerIDs"]
-            )
-        )
-    if data.get("hardwareId") is not None:
-        out["hardware_id"] = data["hardwareId"]
-    if data.get("stagingAccountIDs") is not None:
-        import capo_drs.types.account_i_ds
-
-        out["staging_account_i_ds"] = capo_drs.types.account_i_ds.deserialize_json(
-            data["stagingAccountIDs"]
-        )
-    return out

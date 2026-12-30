@@ -19,12 +19,3 @@ class GetVoiceConnectorGroupRequest(TypedDict, closed=True):
 def serialize_json(value: GetVoiceConnectorGroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetVoiceConnectorGroupRequest:
-    out: GetVoiceConnectorGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VoiceConnectorGroupId") is not None:
-        out["voice_connector_group_id"] = data["VoiceConnectorGroupId"]
-    else:
-        out["voice_connector_group_id"] = ""
-    return out

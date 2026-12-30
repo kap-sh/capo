@@ -32,18 +32,3 @@ def serialize_json(value: PermissionArnAndTemplateParameters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> PermissionArnAndTemplateParameters:
-    out: PermissionArnAndTemplateParameters = {}  # type: ignore[typeddict-item]
-    if data.get("permissionArn") is not None:
-        out["permission_arn"] = data["permissionArn"]
-    if data.get("permissionTemplateParameters") is not None:
-        import capo_ram.types.permission_template_parameter_input_list
-
-        out["permission_template_parameters"] = (
-            capo_ram.types.permission_template_parameter_input_list.deserialize_json(
-                data["permissionTemplateParameters"]
-            )
-        )
-    return out

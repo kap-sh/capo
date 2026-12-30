@@ -30,23 +30,6 @@ def serialize_json(value: AgenticRetriever) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgenticRetriever:
-    out: AgenticRetriever = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("configuration") is not None:
-        import capo_bedrock_agent_runtime.types.retriever_configuration
-
-        out["configuration"] = (
-            capo_bedrock_agent_runtime.types.retriever_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: AgenticRetriever) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:

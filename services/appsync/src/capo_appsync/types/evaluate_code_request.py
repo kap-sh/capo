@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_appsync.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_appsync.types.app_sync_runtime
     import capo_appsync.types.code
@@ -36,27 +34,4 @@ def serialize_json(value: EvaluateCodeRequest) -> dict:
     out["context"] = value["context"]
     if "function" in value:
         out["function"] = value["function"]
-    return out
-
-
-def deserialize_json(data: dict) -> EvaluateCodeRequest:
-    out: EvaluateCodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("runtime") is not None:
-        import capo_appsync.types.app_sync_runtime
-
-        out["runtime"] = capo_appsync.types.app_sync_runtime.deserialize_json(
-            data["runtime"]
-        )
-    else:
-        raise DeserializationError("EvaluateCodeRequest.runtime required")
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    if data.get("context") is not None:
-        out["context"] = data["context"]
-    else:
-        out["context"] = ""
-    if data.get("function") is not None:
-        out["function"] = data["function"]
     return out

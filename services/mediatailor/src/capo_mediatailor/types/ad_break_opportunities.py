@@ -11,15 +11,6 @@ AdBreakOpportunities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdBreakOpportunities) -> list:
-    import capo_mediatailor.types.ad_break_opportunity
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediatailor.types.ad_break_opportunity.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AdBreakOpportunities:
     import capo_mediatailor.types.ad_break_opportunity
 

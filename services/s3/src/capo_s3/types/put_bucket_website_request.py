@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -38,26 +37,3 @@ def serialize_xml(value: PutBucketWebsiteRequest, parent: Element, tag: str) -> 
     capo_s3.types.website_configuration.serialize_xml(
         value["website_configuration"], el, "WebsiteConfiguration"
     )
-
-
-def deserialize_xml(el: Element) -> PutBucketWebsiteRequest:
-    out: PutBucketWebsiteRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_website_configuration = el.find("WebsiteConfiguration")
-    if child_website_configuration is not None:
-        import capo_s3.types.website_configuration
-
-        out["website_configuration"] = (
-            capo_s3.types.website_configuration.deserialize_xml(
-                child_website_configuration
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutBucketWebsiteRequest.website_configuration required"
-        )
-    return out

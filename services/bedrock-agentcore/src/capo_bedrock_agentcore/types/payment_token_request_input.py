@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -79,50 +79,6 @@ def serialize_json(value: PaymentTokenRequestInput) -> dict:
         }
     else:
         raise SerializationError("PaymentTokenRequestInput: no variant present")
-
-
-def deserialize_json(data: dict) -> PaymentTokenRequestInput:
-    if data.get("coinbaseCdpTokenRequest") is not None:
-        import capo_bedrock_agentcore.types.coinbase_cdp_token_request_input
-
-        return {
-            "coinbaseCdpTokenRequest": capo_bedrock_agentcore.types.coinbase_cdp_token_request_input.deserialize_json(
-                data["coinbaseCdpTokenRequest"]
-            )
-        }
-    elif data.get("stripePrivyTokenRequest") is not None:
-        import capo_bedrock_agentcore.types.stripe_privy_token_request_input
-
-        return {
-            "stripePrivyTokenRequest": capo_bedrock_agentcore.types.stripe_privy_token_request_input.deserialize_json(
-                data["stripePrivyTokenRequest"]
-            )
-        }
-    elif data.get("stripeTokenRequest") is not None:
-        import capo_bedrock_agentcore.types.stripe_token_request_input
-
-        return {
-            "stripeTokenRequest": capo_bedrock_agentcore.types.stripe_token_request_input.deserialize_json(
-                data["stripeTokenRequest"]
-            )
-        }
-    elif data.get("payPalTokenRequest") is not None:
-        import capo_bedrock_agentcore.types.pay_pal_token_request_input
-
-        return {
-            "payPalTokenRequest": capo_bedrock_agentcore.types.pay_pal_token_request_input.deserialize_json(
-                data["payPalTokenRequest"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "PaymentTokenRequestInput: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: PaymentTokenRequestInput) -> dict[str, Any]:

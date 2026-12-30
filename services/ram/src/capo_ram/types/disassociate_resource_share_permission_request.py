@@ -25,18 +25,3 @@ def serialize_json(value: DisassociateResourceSharePermissionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateResourceSharePermissionRequest:
-    out: DisassociateResourceSharePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceShareArn") is not None:
-        out["resource_share_arn"] = data["resourceShareArn"]
-    else:
-        out["resource_share_arn"] = ""
-    if data.get("permissionArn") is not None:
-        out["permission_arn"] = data["permissionArn"]
-    else:
-        out["permission_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

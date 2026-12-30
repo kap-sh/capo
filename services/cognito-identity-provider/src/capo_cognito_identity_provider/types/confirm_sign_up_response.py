@@ -16,13 +16,6 @@ class ConfirmSignUpResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmSignUpResponse) -> dict:
-    out: dict = {}
-    if "session" in value:
-        out["Session"] = value["session"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConfirmSignUpResponse:
     out: ConfirmSignUpResponse = {}  # type: ignore[typeddict-item]
     if data.get("Session") is not None:

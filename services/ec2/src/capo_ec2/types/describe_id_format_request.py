@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.string
 
@@ -22,11 +20,3 @@ def serialize_ec2_query(
     key_prefix = f"{prefix}." if prefix else ""
     if "resource" in value:
         pairs.append((f"{key_prefix}Resource", str(value["resource"])))
-
-
-def deserialize_ec2_query(el: Element) -> DescribeIdFormatRequest:
-    out: DescribeIdFormatRequest = {}  # type: ignore[typeddict-item]
-    child_resource = el.find("Resource")
-    if child_resource is not None:
-        out["resource"] = str(child_resource.text or "")
-    return out

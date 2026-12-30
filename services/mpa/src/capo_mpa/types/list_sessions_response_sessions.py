@@ -11,15 +11,6 @@ ListSessionsResponseSessions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsResponseSessions) -> list:
-    import capo_mpa.types.list_sessions_response_session
-
-    out: list = []
-    for item in value:
-        out.append(capo_mpa.types.list_sessions_response_session.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListSessionsResponseSessions:
     import capo_mpa.types.list_sessions_response_session
 

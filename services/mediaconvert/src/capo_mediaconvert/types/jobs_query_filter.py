@@ -34,22 +34,3 @@ def serialize_json(value: JobsQueryFilter) -> dict:
             value["values"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> JobsQueryFilter:
-    out: JobsQueryFilter = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        import capo_mediaconvert.types.jobs_query_filter_key
-
-        out["key"] = capo_mediaconvert.types.jobs_query_filter_key.deserialize_json(
-            data["key"]
-        )
-    if data.get("values") is not None:
-        import capo_mediaconvert.types.__list_of__string_max100
-
-        out["values"] = (
-            capo_mediaconvert.types.__list_of__string_max100.deserialize_json(
-                data["values"]
-            )
-        )
-    return out

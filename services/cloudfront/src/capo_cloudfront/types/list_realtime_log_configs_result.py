@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.realtime_log_configs
@@ -18,18 +18,6 @@ class ListRealtimeLogConfigsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListRealtimeLogConfigsResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "realtime_log_configs" in value:
-        import capo_cloudfront.types.realtime_log_configs
-
-        capo_cloudfront.types.realtime_log_configs.serialize_xml(
-            value["realtime_log_configs"], el, "RealtimeLogConfigs"
-        )
-
-
 def deserialize_xml(el: Element) -> ListRealtimeLogConfigsResult:
     out: ListRealtimeLogConfigsResult = {}  # type: ignore[typeddict-item]
     child_realtime_log_configs = el.find("RealtimeLogConfigs")

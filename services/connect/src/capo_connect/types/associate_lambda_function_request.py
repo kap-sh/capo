@@ -26,18 +26,3 @@ def serialize_json(value: AssociateLambdaFunctionRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateLambdaFunctionRequest:
-    out: AssociateLambdaFunctionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("FunctionArn") is not None:
-        out["function_arn"] = data["FunctionArn"]
-    else:
-        out["function_arn"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

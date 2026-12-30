@@ -46,33 +46,6 @@ def serialize_json(value: CreateRecommenderFilterRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateRecommenderFilterRequest:
-    out: CreateRecommenderFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("RecommenderFilterName") is not None:
-        out["recommender_filter_name"] = data["RecommenderFilterName"]
-    else:
-        out["recommender_filter_name"] = ""
-    if data.get("RecommenderFilterExpression") is not None:
-        out["recommender_filter_expression"] = data["RecommenderFilterExpression"]
-    else:
-        out["recommender_filter_expression"] = ""
-    if data.get("RecommenderSchemaName") is not None:
-        out["recommender_schema_name"] = data["RecommenderSchemaName"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateRecommenderFilterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommender_filter_expression" in value:

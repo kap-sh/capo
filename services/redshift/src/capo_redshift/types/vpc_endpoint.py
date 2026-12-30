@@ -23,22 +23,6 @@ class VpcEndpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: VpcEndpoint, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_endpoint_id" in value:
-        pairs.append((f"{key_prefix}VpcEndpointId", str(value["vpc_endpoint_id"])))
-    if "vpc_id" in value:
-        pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
-    if "network_interfaces" in value:
-        import capo_redshift.types.network_interface_list
-
-        capo_redshift.types.network_interface_list.serialize_query(
-            value["network_interfaces"], pairs, f"{key_prefix}NetworkInterfaces"
-        )
-
-
 def deserialize_query(el: Element) -> VpcEndpoint:
     out: VpcEndpoint = {}  # type: ignore[typeddict-item]
     child_vpc_endpoint_id = el.find("VpcEndpointId")

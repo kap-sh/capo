@@ -41,61 +41,6 @@ class ThreatSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatSummary) -> dict:
-    out: dict = {}
-    if "threat_id" in value:
-        out["threatId"] = value["threat_id"]
-    if "threat_job_id" in value:
-        out["threatJobId"] = value["threat_job_id"]
-    if "title" in value:
-        out["title"] = value["title"]
-    if "statement" in value:
-        out["statement"] = value["statement"]
-    if "severity" in value:
-        import capo_securityagent.types.threat_severity
-
-        out["severity"] = capo_securityagent.types.threat_severity.serialize_json(
-            value["severity"]
-        )
-    if "status" in value:
-        import capo_securityagent.types.threat_status
-
-        out["status"] = capo_securityagent.types.threat_status.serialize_json(
-            value["status"]
-        )
-    if "stride" in value:
-        import capo_securityagent.types.stride_category_list
-
-        out["stride"] = capo_securityagent.types.stride_category_list.serialize_json(
-            value["stride"]
-        )
-    if "created_by" in value:
-        import capo_securityagent.types.threat_actor
-
-        out["createdBy"] = capo_securityagent.types.threat_actor.serialize_json(
-            value["created_by"]
-        )
-    if "updated_by" in value:
-        import capo_securityagent.types.threat_actor
-
-        out["updatedBy"] = capo_securityagent.types.threat_actor.serialize_json(
-            value["updated_by"]
-        )
-    if "created_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityagent._protocol.serialize
-
-        out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ThreatSummary:
     out: ThreatSummary = {}  # type: ignore[typeddict-item]
     if data.get("threatId") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.string
 
@@ -26,14 +24,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Cidr", str(value["cidr"])))
     if "description" in value:
         pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
-def deserialize_ec2_query(el: Element) -> AddPrefixListEntry:
-    out: AddPrefixListEntry = {}  # type: ignore[typeddict-item]
-    child_cidr = el.find("Cidr")
-    if child_cidr is not None:
-        out["cidr"] = str(child_cidr.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    return out

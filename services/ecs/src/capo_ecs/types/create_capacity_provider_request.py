@@ -55,34 +55,3 @@ def serialize_aws_json_1_1(value: CreateCapacityProviderRequest) -> dict:
 
         out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateCapacityProviderRequest:
-    out: CreateCapacityProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("autoScalingGroupProvider") is not None:
-        import capo_ecs.types.auto_scaling_group_provider
-
-        out["auto_scaling_group_provider"] = (
-            capo_ecs.types.auto_scaling_group_provider.deserialize_aws_json_1_1(
-                data["autoScalingGroupProvider"]
-            )
-        )
-    if data.get("managedInstancesProvider") is not None:
-        import capo_ecs.types.create_managed_instances_provider_configuration
-
-        out["managed_instances_provider"] = (
-            capo_ecs.types.create_managed_instances_provider_configuration.deserialize_aws_json_1_1(
-                data["managedInstancesProvider"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_ecs.types.tags
-
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
-    return out

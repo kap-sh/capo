@@ -37,42 +37,6 @@ class GetStorageProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStorageProfileResponse) -> dict:
-    out: dict = {}
-    out["storageProfileId"] = value["storage_profile_id"]
-    out["displayName"] = value["display_name"]
-    import capo_deadline.types.storage_profile_operating_system_family
-
-    out["osFamily"] = (
-        capo_deadline.types.storage_profile_operating_system_family.serialize_json(
-            value["os_family"]
-        )
-    )
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "file_system_locations" in value:
-        import capo_deadline.types.file_system_locations_list
-
-        out["fileSystemLocations"] = (
-            capo_deadline.types.file_system_locations_list.serialize_json(
-                value["file_system_locations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetStorageProfileResponse:
     out: GetStorageProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageProfileId") is not None:

@@ -19,21 +19,6 @@ class ListCisScanResultsAggregatedByTargetResourceResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCisScanResultsAggregatedByTargetResourceResponse) -> dict:
-    out: dict = {}
-    if "target_resource_aggregations" in value:
-        import capo_inspector2.types.cis_target_resource_aggregation_list
-
-        out["targetResourceAggregations"] = (
-            capo_inspector2.types.cis_target_resource_aggregation_list.serialize_json(
-                value["target_resource_aggregations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> ListCisScanResultsAggregatedByTargetResourceResponse:

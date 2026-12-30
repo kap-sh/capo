@@ -12,9 +12,5 @@ CostCoverStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CostCoverStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CostCoverStatus:
     return cast(CostCoverStatus, data)

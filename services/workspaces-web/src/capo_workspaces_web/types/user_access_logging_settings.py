@@ -22,20 +22,6 @@ class UserAccessLoggingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAccessLoggingSettings) -> dict:
-    out: dict = {}
-    out["userAccessLoggingSettingsArn"] = value["user_access_logging_settings_arn"]
-    if "associated_portal_arns" in value:
-        import capo_workspaces_web.types.arn_list
-
-        out["associatedPortalArns"] = capo_workspaces_web.types.arn_list.serialize_json(
-            value["associated_portal_arns"]
-        )
-    if "kinesis_stream_arn" in value:
-        out["kinesisStreamArn"] = value["kinesis_stream_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserAccessLoggingSettings:
     out: UserAccessLoggingSettings = {}  # type: ignore[typeddict-item]
     if data.get("userAccessLoggingSettingsArn") is not None:

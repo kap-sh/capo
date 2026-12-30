@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_account.errors import DeserializationError, SerializationError
+from capo_partnercentral_account.errors import DeserializationError
 from capo_partnercentral_account.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -32,31 +32,6 @@ VerificationResponseDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VerificationResponseDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"VerificationResponseDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "BusinessVerificationResponse" in value:
-        import capo_partnercentral_account.types.business_verification_response
-
-        return {
-            "BusinessVerificationResponse": capo_partnercentral_account.types.business_verification_response.serialize_aws_json_1_0(
-                value["BusinessVerificationResponse"]
-            )
-        }
-    elif "RegistrantVerificationResponse" in value:
-        import capo_partnercentral_account.types.registrant_verification_response
-
-        return {
-            "RegistrantVerificationResponse": capo_partnercentral_account.types.registrant_verification_response.serialize_aws_json_1_0(
-                value["RegistrantVerificationResponse"]
-            )
-        }
-    else:
-        raise SerializationError("VerificationResponseDetails: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> VerificationResponseDetails:
     if data.get("BusinessVerificationResponse") is not None:
         import capo_partnercentral_account.types.business_verification_response

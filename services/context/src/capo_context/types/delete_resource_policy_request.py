@@ -25,14 +25,3 @@ def serialize_cbor(value: DeleteResourcePolicyRequest) -> dict:
     if "expected_revision_id" in value:
         out["expectedRevisionId"] = value["expected_revision_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteResourcePolicyRequest:
-    out: DeleteResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("expectedRevisionId") is not None:
-        out["expected_revision_id"] = data["expectedRevisionId"]
-    return out

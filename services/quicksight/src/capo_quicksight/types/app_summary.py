@@ -27,35 +27,6 @@ class AppSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppSummary) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["AppId"] = value["app_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "visibility" in value:
-        import capo_quicksight.types.app_visibility
-
-        out["Visibility"] = capo_quicksight.types.app_visibility.serialize_json(
-            value["visibility"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppSummary:
     out: AppSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppId") is not None:

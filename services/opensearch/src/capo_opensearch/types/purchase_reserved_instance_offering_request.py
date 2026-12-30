@@ -27,18 +27,3 @@ def serialize_json(value: PurchaseReservedInstanceOfferingRequest) -> dict:
     if "instance_count" in value:
         out["InstanceCount"] = value["instance_count"]
     return out
-
-
-def deserialize_json(data: dict) -> PurchaseReservedInstanceOfferingRequest:
-    out: PurchaseReservedInstanceOfferingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ReservedInstanceOfferingId") is not None:
-        out["reserved_instance_offering_id"] = data["ReservedInstanceOfferingId"]
-    else:
-        out["reserved_instance_offering_id"] = ""
-    if data.get("ReservationName") is not None:
-        out["reservation_name"] = data["ReservationName"]
-    else:
-        out["reservation_name"] = ""
-    if data.get("InstanceCount") is not None:
-        out["instance_count"] = data["InstanceCount"]
-    return out

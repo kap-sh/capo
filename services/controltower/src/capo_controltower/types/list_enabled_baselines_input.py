@@ -43,22 +43,3 @@ def serialize_json(value: ListEnabledBaselinesInput) -> dict:
     if "include_children" in value:
         out["includeChildren"] = value["include_children"]
     return out
-
-
-def deserialize_json(data: dict) -> ListEnabledBaselinesInput:
-    out: ListEnabledBaselinesInput = {}  # type: ignore[typeddict-item]
-    if data.get("filter") is not None:
-        import capo_controltower.types.enabled_baseline_filter
-
-        out["filter"] = (
-            capo_controltower.types.enabled_baseline_filter.deserialize_json(
-                data["filter"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("includeChildren") is not None:
-        out["include_children"] = data["includeChildren"]
-    return out

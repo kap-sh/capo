@@ -26,14 +26,3 @@ def serialize_json(value: CustomLineItemBillingPeriodRange) -> dict:
     if "exclusive_end_billing_period" in value:
         out["ExclusiveEndBillingPeriod"] = value["exclusive_end_billing_period"]
     return out
-
-
-def deserialize_json(data: dict) -> CustomLineItemBillingPeriodRange:
-    out: CustomLineItemBillingPeriodRange = {}  # type: ignore[typeddict-item]
-    if data.get("InclusiveStartBillingPeriod") is not None:
-        out["inclusive_start_billing_period"] = data["InclusiveStartBillingPeriod"]
-    else:
-        out["inclusive_start_billing_period"] = ""
-    if data.get("ExclusiveEndBillingPeriod") is not None:
-        out["exclusive_end_billing_period"] = data["ExclusiveEndBillingPeriod"]
-    return out

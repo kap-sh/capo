@@ -20,17 +20,6 @@ def serialize_json(value: ContactAttributeExpressions) -> list:
     return out
 
 
-def deserialize_json(data: list) -> ContactAttributeExpressions:
-    import capo_sesv2.types.contact_attribute_expression
-
-    out: ContactAttributeExpressions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_sesv2.types.contact_attribute_expression.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: ContactAttributeExpressions) -> list[Any]:
     import capo_sesv2.types.contact_attribute_expression
 

@@ -34,33 +34,6 @@ def serialize_json(value: GuardrailChecksMessage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailChecksMessage:
-    out: GuardrailChecksMessage = {}  # type: ignore[typeddict-item]
-    if data.get("role") is not None:
-        import capo_bedrock_runtime.types.guardrail_checks_role
-
-        out["role"] = capo_bedrock_runtime.types.guardrail_checks_role.deserialize_json(
-            data["role"]
-        )
-    else:
-        import typing
-
-        out["role"] = typing.cast(
-            "capo_bedrock_runtime.types.guardrail_checks_role.GuardrailChecksRole", ""
-        )
-    if data.get("content") is not None:
-        import capo_bedrock_runtime.types.guardrail_checks_content_block_list
-
-        out["content"] = (
-            capo_bedrock_runtime.types.guardrail_checks_content_block_list.deserialize_json(
-                data["content"]
-            )
-        )
-    else:
-        out["content"] = []
-    return out
-
-
 def redact_sensitive(value: GuardrailChecksMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

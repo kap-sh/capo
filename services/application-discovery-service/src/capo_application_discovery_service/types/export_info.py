@@ -42,46 +42,6 @@ class ExportInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportInfo) -> dict:
-    out: dict = {}
-    out["exportId"] = value["export_id"]
-    import capo_application_discovery_service.types.export_status
-
-    out["exportStatus"] = (
-        capo_application_discovery_service.types.export_status.serialize_aws_json_1_1(
-            value["export_status"]
-        )
-    )
-    out["statusMessage"] = value["status_message"]
-    if "configurations_download_url" in value:
-        out["configurationsDownloadUrl"] = value["configurations_download_url"]
-    import capo_application_discovery_service.types.export_request_time
-
-    out["exportRequestTime"] = (
-        capo_application_discovery_service.types.export_request_time.serialize_aws_json_1_1(
-            value["export_request_time"]
-        )
-    )
-    out["isTruncated"] = value.get("is_truncated", False)
-    if "requested_start_time" in value:
-        import capo_application_discovery_service.types.time_stamp
-
-        out["requestedStartTime"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
-                value["requested_start_time"]
-            )
-        )
-    if "requested_end_time" in value:
-        import capo_application_discovery_service.types.time_stamp
-
-        out["requestedEndTime"] = (
-            capo_application_discovery_service.types.time_stamp.serialize_aws_json_1_1(
-                value["requested_end_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExportInfo:
     out: ExportInfo = {}  # type: ignore[typeddict-item]
     if data.get("exportId") is not None:

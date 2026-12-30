@@ -23,16 +23,3 @@ class ListVersionsByFunctionRequest(TypedDict, closed=True):
 def serialize_json(value: ListVersionsByFunctionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListVersionsByFunctionRequest:
-    out: ListVersionsByFunctionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    return out

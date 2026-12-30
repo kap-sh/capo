@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_backup_external.errors import DeserializationError, SerializationError
+from capo_backup_external.errors import DeserializationError
 from capo_backup_external.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -46,55 +46,6 @@ ResourceTargetMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResourceTargetMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "MssqlDatabase" in value:
-        import capo_backup_external.types.resource_target_metadata_for_mssql_database
-
-        return {
-            "MssqlDatabase": capo_backup_external.types.resource_target_metadata_for_mssql_database.serialize_json(
-                value["MssqlDatabase"]
-            )
-        }
-    elif "NasFilesystem" in value:
-        import capo_backup_external.types.resource_target_metadata_for_nas_filesystem
-
-        return {
-            "NasFilesystem": capo_backup_external.types.resource_target_metadata_for_nas_filesystem.serialize_json(
-                value["NasFilesystem"]
-            )
-        }
-    elif "OracledbDatabase" in value:
-        import capo_backup_external.types.resource_target_metadata_for_oracledb_database
-
-        return {
-            "OracledbDatabase": capo_backup_external.types.resource_target_metadata_for_oracledb_database.serialize_json(
-                value["OracledbDatabase"]
-            )
-        }
-    elif "ServerFilesystem" in value:
-        import capo_backup_external.types.resource_target_metadata_for_server_filesystem
-
-        return {
-            "ServerFilesystem": capo_backup_external.types.resource_target_metadata_for_server_filesystem.serialize_json(
-                value["ServerFilesystem"]
-            )
-        }
-    elif "VmwareVm" in value:
-        import capo_backup_external.types.resource_target_metadata_for_vmware_vm
-
-        return {
-            "VmwareVm": capo_backup_external.types.resource_target_metadata_for_vmware_vm.serialize_json(
-                value["VmwareVm"]
-            )
-        }
-    else:
-        raise SerializationError("ResourceTargetMetadata: no variant present")
-
-
 def deserialize_json(data: dict) -> ResourceTargetMetadata:
     if data.get("MssqlDatabase") is not None:
         import capo_backup_external.types.resource_target_metadata_for_mssql_database

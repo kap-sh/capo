@@ -14,15 +14,6 @@ class GetWebACLResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWebACLResponse) -> dict:
-    out: dict = {}
-    if "web_acl" in value:
-        import capo_waf.types.web_acl
-
-        out["WebACL"] = capo_waf.types.web_acl.serialize_aws_json_1_1(value["web_acl"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetWebACLResponse:
     out: GetWebACLResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebACL") is not None:

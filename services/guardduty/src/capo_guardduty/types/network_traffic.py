@@ -16,15 +16,6 @@ class NetworkTraffic(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkTraffic) -> dict:
-    out: dict = {}
-    if "bytes_sent" in value:
-        out["bytesSent"] = value["bytes_sent"]
-    if "bytes_received" in value:
-        out["bytesReceived"] = value["bytes_received"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkTraffic:
     out: NetworkTraffic = {}  # type: ignore[typeddict-item]
     if data.get("bytesSent") is not None:

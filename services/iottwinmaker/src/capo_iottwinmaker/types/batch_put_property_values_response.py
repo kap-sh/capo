@@ -14,16 +14,6 @@ class BatchPutPropertyValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutPropertyValuesResponse) -> dict:
-    out: dict = {}
-    import capo_iottwinmaker.types.error_entries
-
-    out["errorEntries"] = capo_iottwinmaker.types.error_entries.serialize_json(
-        value["error_entries"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutPropertyValuesResponse:
     out: BatchPutPropertyValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("errorEntries") is not None:

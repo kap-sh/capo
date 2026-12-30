@@ -30,22 +30,3 @@ def serialize_json(value: BatchDisassociateAnalyticsDataSetRequest) -> dict:
     if "target_account_id" in value:
         out["TargetAccountId"] = value["target_account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchDisassociateAnalyticsDataSetRequest:
-    out: BatchDisassociateAnalyticsDataSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("DataSetIds") is not None:
-        import capo_connect.types.data_set_ids
-
-        out["data_set_ids"] = capo_connect.types.data_set_ids.deserialize_json(
-            data["DataSetIds"]
-        )
-    else:
-        out["data_set_ids"] = []
-    if data.get("TargetAccountId") is not None:
-        out["target_account_id"] = data["TargetAccountId"]
-    return out

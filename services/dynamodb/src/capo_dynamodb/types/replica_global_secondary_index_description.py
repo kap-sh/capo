@@ -29,37 +29,6 @@ class ReplicaGlobalSecondaryIndexDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndexDescription) -> dict:
-    out: dict = {}
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "provisioned_throughput_override" in value:
-        import capo_dynamodb.types.provisioned_throughput_override
-
-        out["ProvisionedThroughputOverride"] = (
-            capo_dynamodb.types.provisioned_throughput_override.serialize_aws_json_1_0(
-                value["provisioned_throughput_override"]
-            )
-        )
-    if "on_demand_throughput_override" in value:
-        import capo_dynamodb.types.on_demand_throughput_override
-
-        out["OnDemandThroughputOverride"] = (
-            capo_dynamodb.types.on_demand_throughput_override.serialize_aws_json_1_0(
-                value["on_demand_throughput_override"]
-            )
-        )
-    if "warm_throughput" in value:
-        import capo_dynamodb.types.global_secondary_index_warm_throughput_description
-
-        out["WarmThroughput"] = (
-            capo_dynamodb.types.global_secondary_index_warm_throughput_description.serialize_aws_json_1_0(
-                value["warm_throughput"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ReplicaGlobalSecondaryIndexDescription:
     out: ReplicaGlobalSecondaryIndexDescription = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

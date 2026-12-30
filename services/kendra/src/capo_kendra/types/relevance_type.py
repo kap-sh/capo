@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kendra#RelevanceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RelevanceType: TypeAlias = Literal[
     "RELEVANT",
@@ -11,7 +11,3 @@ RelevanceType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: RelevanceType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> RelevanceType:
-    return cast(RelevanceType, data)

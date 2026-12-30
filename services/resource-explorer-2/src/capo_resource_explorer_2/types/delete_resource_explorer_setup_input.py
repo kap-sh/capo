@@ -27,18 +27,3 @@ def serialize_json(value: DeleteResourceExplorerSetupInput) -> dict:
     if "delete_in_all_regions" in value:
         out["DeleteInAllRegions"] = value["delete_in_all_regions"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResourceExplorerSetupInput:
-    out: DeleteResourceExplorerSetupInput = {}  # type: ignore[typeddict-item]
-    if data.get("RegionList") is not None:
-        import capo_resource_explorer_2.types.region_list
-
-        out["region_list"] = (
-            capo_resource_explorer_2.types.region_list.deserialize_json(
-                data["RegionList"]
-            )
-        )
-    if data.get("DeleteInAllRegions") is not None:
-        out["delete_in_all_regions"] = data["DeleteInAllRegions"]
-    return out

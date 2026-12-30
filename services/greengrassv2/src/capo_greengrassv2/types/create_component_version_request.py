@@ -50,28 +50,3 @@ def serialize_json(value: CreateComponentVersionRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateComponentVersionRequest:
-    out: CreateComponentVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("inlineRecipe") is not None:
-        import capo_greengrassv2.types.recipe_blob
-
-        out["inline_recipe"] = capo_greengrassv2.types.recipe_blob.deserialize_json(
-            data["inlineRecipe"]
-        )
-    if data.get("lambdaFunction") is not None:
-        import capo_greengrassv2.types.lambda_function_recipe_source
-
-        out["lambda_function"] = (
-            capo_greengrassv2.types.lambda_function_recipe_source.deserialize_json(
-                data["lambdaFunction"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_greengrassv2.types.tag_map
-
-        out["tags"] = capo_greengrassv2.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

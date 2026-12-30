@@ -11,9 +11,5 @@ EstimatedCostTier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EstimatedCostTier) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EstimatedCostTier:
     return cast(EstimatedCostTier, data)

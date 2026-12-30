@@ -11,13 +11,6 @@ class EnabledControlParameterSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledControlParameterSummary) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> EnabledControlParameterSummary:
     out: EnabledControlParameterSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

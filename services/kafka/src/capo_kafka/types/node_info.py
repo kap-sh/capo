@@ -34,41 +34,6 @@ class NodeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeInfo) -> dict:
-    out: dict = {}
-    if "added_to_cluster_time" in value:
-        out["addedToClusterTime"] = value["added_to_cluster_time"]
-    if "broker_node_info" in value:
-        import capo_kafka.types.broker_node_info
-
-        out["brokerNodeInfo"] = capo_kafka.types.broker_node_info.serialize_json(
-            value["broker_node_info"]
-        )
-    if "controller_node_info" in value:
-        import capo_kafka.types.controller_node_info
-
-        out["controllerNodeInfo"] = (
-            capo_kafka.types.controller_node_info.serialize_json(
-                value["controller_node_info"]
-            )
-        )
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "node_arn" in value:
-        out["nodeARN"] = value["node_arn"]
-    if "node_type" in value:
-        import capo_kafka.types.node_type
-
-        out["nodeType"] = capo_kafka.types.node_type.serialize_json(value["node_type"])
-    if "zookeeper_node_info" in value:
-        import capo_kafka.types.zookeeper_node_info
-
-        out["zookeeperNodeInfo"] = capo_kafka.types.zookeeper_node_info.serialize_json(
-            value["zookeeper_node_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NodeInfo:
     out: NodeInfo = {}  # type: ignore[typeddict-item]
     if data.get("addedToClusterTime") is not None:

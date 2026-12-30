@@ -17,13 +17,6 @@ class ReadClientCredentialsGrantDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadClientCredentialsGrantDetails) -> dict:
-    out: dict = {}
-    out["ClientId"] = value["client_id"]
-    out["TokenEndpoint"] = value["token_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReadClientCredentialsGrantDetails:
     out: ReadClientCredentialsGrantDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:

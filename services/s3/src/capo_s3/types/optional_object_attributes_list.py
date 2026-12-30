@@ -23,15 +23,6 @@ def serialize_xml(
         capo_s3.types.optional_object_attributes.serialize_xml(item, el, "member")
 
 
-def deserialize_xml(el: Element) -> OptionalObjectAttributesList:
-    import capo_s3.types.optional_object_attributes
-
-    out: OptionalObjectAttributesList = []
-    for child in el.findall("member"):
-        out.append(capo_s3.types.optional_object_attributes.deserialize_xml(child))
-    return out
-
-
 def serialize_xml_flat(
     value: OptionalObjectAttributesList, parent: Element, tag: str
 ) -> None:
@@ -40,12 +31,3 @@ def serialize_xml_flat(
         import capo_s3.types.optional_object_attributes
 
         capo_s3.types.optional_object_attributes.serialize_xml(item, parent, tag)
-
-
-def deserialize_xml_flat(parent: Element, tag: str) -> OptionalObjectAttributesList:
-    import capo_s3.types.optional_object_attributes
-
-    out: OptionalObjectAttributesList = []
-    for child in parent.findall(tag):
-        out.append(capo_s3.types.optional_object_attributes.deserialize_xml(child))
-    return out

@@ -19,15 +19,6 @@ class RegistryRecordArtifactDownload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordArtifactDownload) -> dict:
-    out: dict = {}
-    if "sha256" in value:
-        out["sha256"] = value["sha256"]
-    if "download_url" in value:
-        out["downloadUrl"] = value["download_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegistryRecordArtifactDownload:
     out: RegistryRecordArtifactDownload = {}  # type: ignore[typeddict-item]
     if data.get("sha256") is not None:

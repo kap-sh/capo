@@ -17,17 +17,6 @@ class CheckoutRedirect(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckoutRedirect) -> dict:
-    out: dict = {}
-    out["checkoutUrl"] = value["checkout_url"]
-    import capo_appmonetization.types.timestamp
-
-    out["expiresAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["expires_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CheckoutRedirect:
     out: CheckoutRedirect = {}  # type: ignore[typeddict-item]
     if data.get("checkoutUrl") is not None:

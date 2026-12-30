@@ -8,11 +8,6 @@ class PutDataExportConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDataExportConfigurationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutDataExportConfigurationOutput:
     out: PutDataExportConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

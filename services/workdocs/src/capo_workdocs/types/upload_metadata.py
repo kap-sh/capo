@@ -17,19 +17,6 @@ class UploadMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UploadMetadata) -> dict:
-    out: dict = {}
-    if "upload_url" in value:
-        out["UploadUrl"] = value["upload_url"]
-    if "signed_headers" in value:
-        import capo_workdocs.types.signed_header_map
-
-        out["SignedHeaders"] = capo_workdocs.types.signed_header_map.serialize_json(
-            value["signed_headers"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UploadMetadata:
     out: UploadMetadata = {}  # type: ignore[typeddict-item]
     if data.get("UploadUrl") is not None:

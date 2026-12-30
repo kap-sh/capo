@@ -28,37 +28,6 @@ class DeployActionExecutionTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeployActionExecutionTarget) -> dict:
-    out: dict = {}
-    if "target_id" in value:
-        out["targetId"] = value["target_id"]
-    if "target_type" in value:
-        out["targetType"] = value["target_type"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "start_time" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["startTime"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["endTime"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "events" in value:
-        import capo_codepipeline.types.deploy_target_event_list
-
-        out["events"] = (
-            capo_codepipeline.types.deploy_target_event_list.serialize_aws_json_1_1(
-                value["events"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeployActionExecutionTarget:
     out: DeployActionExecutionTarget = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
@@ -91,35 +60,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeployActionExecutionTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeployActionExecutionTarget) -> dict:
-    out: dict = {}
-    if "target_id" in value:
-        out["targetId"] = value["target_id"]
-    if "target_type" in value:
-        out["targetType"] = value["target_type"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "start_time" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["startTime"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["endTime"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["end_time"]
-        )
-    if "events" in value:
-        import capo_codepipeline.types.deploy_target_event_list
-
-        out["events"] = capo_codepipeline.types.deploy_target_event_list.serialize_cbor(
-            value["events"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeployActionExecutionTarget:
     out: DeployActionExecutionTarget = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:

@@ -24,18 +24,3 @@ def serialize_aws_json_1_0(value: BatchGetEffectiveLifecyclePolicyRequest) -> di
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchGetEffectiveLifecyclePolicyRequest:
-    out: BatchGetEffectiveLifecyclePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceIdentifiers") is not None:
-        import capo_opensearchserverless.types.lifecycle_policy_resource_identifiers
-
-        out["resource_identifiers"] = (
-            capo_opensearchserverless.types.lifecycle_policy_resource_identifiers.deserialize_aws_json_1_0(
-                data["resourceIdentifiers"]
-            )
-        )
-    else:
-        out["resource_identifiers"] = []
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_analytics_v2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics_v2.types.application_name
     import capo_kinesis_analytics_v2.types.application_version_id
@@ -43,31 +41,4 @@ def serialize_aws_json_1_1(value: AddApplicationCloudWatchLoggingOptionRequest) 
     )
     if "conditional_token" in value:
         out["ConditionalToken"] = value["conditional_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> AddApplicationCloudWatchLoggingOptionRequest:
-    out: AddApplicationCloudWatchLoggingOptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("CurrentApplicationVersionId") is not None:
-        out["current_application_version_id"] = data["CurrentApplicationVersionId"]
-    if data.get("CloudWatchLoggingOption") is not None:
-        import capo_kinesis_analytics_v2.types.cloud_watch_logging_option
-
-        out["cloud_watch_logging_option"] = (
-            capo_kinesis_analytics_v2.types.cloud_watch_logging_option.deserialize_aws_json_1_1(
-                data["CloudWatchLoggingOption"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AddApplicationCloudWatchLoggingOptionRequest.cloud_watch_logging_option required"
-        )
-    if data.get("ConditionalToken") is not None:
-        out["conditional_token"] = data["ConditionalToken"]
     return out

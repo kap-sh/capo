@@ -11,15 +11,6 @@ WithEdgeOverridesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WithEdgeOverridesList) -> list:
-    import capo_networkmanager.types.edge_override
-
-    out: list = []
-    for item in value:
-        out.append(capo_networkmanager.types.edge_override.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> WithEdgeOverridesList:
     import capo_networkmanager.types.edge_override
 

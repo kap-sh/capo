@@ -9,15 +9,6 @@ ListOfResultRow: TypeAlias = list["capo_pinpoint.types.result_row.ResultRow"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfResultRow) -> list:
-    import capo_pinpoint.types.result_row
-
-    out: list = []
-    for item in value:
-        out.append(capo_pinpoint.types.result_row.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListOfResultRow:
     import capo_pinpoint.types.result_row
 

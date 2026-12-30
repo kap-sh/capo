@@ -22,21 +22,6 @@ class RetrievedContextContent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetrievedContextContent) -> dict:
-    out: dict = {}
-    if "byte_content" in value:
-        import capo_context.types.retrieved_byte_content
-
-        out["byteContent"] = capo_context.types.retrieved_byte_content.serialize_cbor(
-            value["byte_content"]
-        )
-    if "text" in value:
-        out["text"] = value["text"]
-    if "mime_type" in value:
-        out["mimeType"] = value["mime_type"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RetrievedContextContent:
     out: RetrievedContextContent = {}  # type: ignore[typeddict-item]
     if data.get("byteContent") is not None:

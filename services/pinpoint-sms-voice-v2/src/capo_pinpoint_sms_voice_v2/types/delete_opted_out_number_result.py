@@ -29,26 +29,6 @@ class DeleteOptedOutNumberResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteOptedOutNumberResult) -> dict:
-    out: dict = {}
-    if "opt_out_list_arn" in value:
-        out["OptOutListArn"] = value["opt_out_list_arn"]
-    if "opt_out_list_name" in value:
-        out["OptOutListName"] = value["opt_out_list_name"]
-    if "opted_out_number" in value:
-        out["OptedOutNumber"] = value["opted_out_number"]
-    if "opted_out_timestamp" in value:
-        import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-        out["OptedOutTimestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["opted_out_timestamp"]
-            )
-        )
-    out["EndUserOptedOut"] = value.get("end_user_opted_out", False)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteOptedOutNumberResult:
     out: DeleteOptedOutNumberResult = {}  # type: ignore[typeddict-item]
     if data.get("OptOutListArn") is not None:

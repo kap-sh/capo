@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: ListComponentProvisionedResourcesInput) -> dic
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListComponentProvisionedResourcesInput:
-    out: ListComponentProvisionedResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("componentName") is not None:
-        out["component_name"] = data["componentName"]
-    else:
-        out["component_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

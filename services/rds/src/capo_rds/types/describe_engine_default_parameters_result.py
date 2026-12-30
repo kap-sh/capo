@@ -15,20 +15,6 @@ class DescribeEngineDefaultParametersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeEngineDefaultParametersResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "engine_defaults" in value:
-        import capo_rds.types.engine_defaults
-
-        capo_rds.types.engine_defaults.serialize_query(
-            value["engine_defaults"], pairs, f"{key_prefix}EngineDefaults"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeEngineDefaultParametersResult:
     out: DescribeEngineDefaultParametersResult = {}  # type: ignore[typeddict-item]
     child_engine_defaults = el.find("EngineDefaults")

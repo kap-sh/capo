@@ -24,29 +24,6 @@ class CreateTestSetDiscrepancyReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTestSetDiscrepancyReportResponse) -> dict:
-    out: dict = {}
-    if "test_set_discrepancy_report_id" in value:
-        out["testSetDiscrepancyReportId"] = value["test_set_discrepancy_report_id"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "test_set_id" in value:
-        out["testSetId"] = value["test_set_id"]
-    if "target" in value:
-        import capo_lex_models_v2.types.test_set_discrepancy_report_resource_target
-
-        out["target"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_report_resource_target.serialize_json(
-                value["target"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateTestSetDiscrepancyReportResponse:
     out: CreateTestSetDiscrepancyReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("testSetDiscrepancyReportId") is not None:

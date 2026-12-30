@@ -16,19 +16,6 @@ class DescribeRemediationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRemediationConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "remediation_configurations" in value:
-        import capo_config_service.types.remediation_configurations
-
-        out["RemediationConfigurations"] = (
-            capo_config_service.types.remediation_configurations.serialize_aws_json_1_1(
-                value["remediation_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeRemediationConfigurationsResponse:
     out: DescribeRemediationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RemediationConfigurations") is not None:

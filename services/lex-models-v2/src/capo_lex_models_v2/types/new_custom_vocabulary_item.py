@@ -27,16 +27,3 @@ def serialize_json(value: NewCustomVocabularyItem) -> dict:
     if "display_as" in value:
         out["displayAs"] = value["display_as"]
     return out
-
-
-def deserialize_json(data: dict) -> NewCustomVocabularyItem:
-    out: NewCustomVocabularyItem = {}  # type: ignore[typeddict-item]
-    if data.get("phrase") is not None:
-        out["phrase"] = data["phrase"]
-    else:
-        out["phrase"] = ""
-    if data.get("weight") is not None:
-        out["weight"] = data["weight"]
-    if data.get("displayAs") is not None:
-        out["display_as"] = data["displayAs"]
-    return out

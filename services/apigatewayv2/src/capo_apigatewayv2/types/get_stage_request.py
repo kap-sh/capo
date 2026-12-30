@@ -19,16 +19,3 @@ class GetStageRequest(TypedDict, closed=True):
 def serialize_json(value: GetStageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetStageRequest:
-    out: GetStageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiId") is not None:
-        out["api_id"] = data["ApiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("StageName") is not None:
-        out["stage_name"] = data["StageName"]
-    else:
-        out["stage_name"] = ""
-    return out

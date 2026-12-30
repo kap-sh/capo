@@ -28,25 +28,6 @@ class DescribeActionConnectorPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeActionConnectorPermissionsResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "action_connector_id" in value:
-        out["ActionConnectorId"] = value["action_connector_id"]
-    if "permissions" in value:
-        import capo_quicksight.types.resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeActionConnectorPermissionsResponse:
     out: DescribeActionConnectorPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

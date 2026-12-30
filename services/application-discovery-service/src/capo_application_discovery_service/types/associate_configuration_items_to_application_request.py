@@ -32,24 +32,3 @@ def serialize_aws_json_1_1(
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> AssociateConfigurationItemsToApplicationRequest:
-    out: AssociateConfigurationItemsToApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationConfigurationId") is not None:
-        out["application_configuration_id"] = data["applicationConfigurationId"]
-    else:
-        out["application_configuration_id"] = ""
-    if data.get("configurationIds") is not None:
-        import capo_application_discovery_service.types.configuration_id_list
-
-        out["configuration_ids"] = (
-            capo_application_discovery_service.types.configuration_id_list.deserialize_aws_json_1_1(
-                data["configurationIds"]
-            )
-        )
-    else:
-        out["configuration_ids"] = []
-    return out

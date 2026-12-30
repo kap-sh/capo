@@ -19,25 +19,6 @@ class VariableImpactExplanation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VariableImpactExplanation) -> dict:
-    out: dict = {}
-    if "event_variable_name" in value:
-        out["eventVariableName"] = value["event_variable_name"]
-    if "relative_impact" in value:
-        out["relativeImpact"] = value["relative_impact"]
-    if "log_odds_impact" in value:
-        out["logOddsImpact"] = (
-            "NaN"
-            if value["log_odds_impact"] != value["log_odds_impact"]
-            else "Infinity"
-            if value["log_odds_impact"] == float("inf")
-            else "-Infinity"
-            if value["log_odds_impact"] == float("-inf")
-            else value["log_odds_impact"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VariableImpactExplanation:
     out: VariableImpactExplanation = {}  # type: ignore[typeddict-item]
     if data.get("eventVariableName") is not None:

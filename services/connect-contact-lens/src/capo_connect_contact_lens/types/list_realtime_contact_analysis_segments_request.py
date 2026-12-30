@@ -47,24 +47,3 @@ def serialize_json(value: ListRealtimeContactAnalysisSegmentsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListRealtimeContactAnalysisSegmentsRequest:
-    out: ListRealtimeContactAnalysisSegmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("ListFilter") is not None:
-        import capo_connect_contact_lens.types.real_time_contact_analysis_segments_filter
-
-        out["list_filter"] = (
-            capo_connect_contact_lens.types.real_time_contact_analysis_segments_filter.deserialize_json(
-                data["ListFilter"]
-            )
-        )
-    return out

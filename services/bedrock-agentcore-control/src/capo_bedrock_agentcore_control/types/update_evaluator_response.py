@@ -24,27 +24,6 @@ class UpdateEvaluatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEvaluatorResponse) -> dict:
-    out: dict = {}
-    out["evaluatorArn"] = value["evaluator_arn"]
-    out["evaluatorId"] = value["evaluator_id"]
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.evaluator_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.evaluator_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateEvaluatorResponse:
     out: UpdateEvaluatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorArn") is not None:

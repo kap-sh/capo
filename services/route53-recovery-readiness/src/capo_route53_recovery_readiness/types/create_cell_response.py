@@ -33,37 +33,6 @@ class CreateCellResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCellResponse) -> dict:
-    out: dict = {}
-    if "cell_arn" in value:
-        out["cellArn"] = value["cell_arn"]
-    if "cell_name" in value:
-        out["cellName"] = value["cell_name"]
-    if "cells" in value:
-        import capo_route53_recovery_readiness.types.__list_of__string
-
-        out["cells"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.serialize_json(
-                value["cells"]
-            )
-        )
-    if "parent_readiness_scopes" in value:
-        import capo_route53_recovery_readiness.types.__list_of__string
-
-        out["parentReadinessScopes"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.serialize_json(
-                value["parent_readiness_scopes"]
-            )
-        )
-    if "tags" in value:
-        import capo_route53_recovery_readiness.types.tags
-
-        out["tags"] = capo_route53_recovery_readiness.types.tags.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCellResponse:
     out: CreateCellResponse = {}  # type: ignore[typeddict-item]
     if data.get("cellArn") is not None:

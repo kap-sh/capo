@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: DeleteQuerySuggestionsBlockListRequest) -> dic
     out["IndexId"] = value["index_id"]
     out["Id"] = value["id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteQuerySuggestionsBlockListRequest:
-    out: DeleteQuerySuggestionsBlockListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

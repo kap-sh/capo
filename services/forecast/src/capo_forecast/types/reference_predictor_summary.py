@@ -17,17 +17,6 @@ class ReferencePredictorSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReferencePredictorSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "state" in value:
-        import capo_forecast.types.state
-
-        out["State"] = capo_forecast.types.state.serialize_aws_json_1_1(value["state"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReferencePredictorSummary:
     out: ReferencePredictorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

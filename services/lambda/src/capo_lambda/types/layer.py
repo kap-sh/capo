@@ -22,18 +22,6 @@ class Layer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Layer) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    out["CodeSize"] = value.get("code_size", 0)
-    if "signing_profile_version_arn" in value:
-        out["SigningProfileVersionArn"] = value["signing_profile_version_arn"]
-    if "signing_job_arn" in value:
-        out["SigningJobArn"] = value["signing_job_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Layer:
     out: Layer = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

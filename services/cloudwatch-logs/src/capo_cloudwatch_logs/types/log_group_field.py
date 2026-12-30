@@ -17,14 +17,6 @@ class LogGroupField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogGroupField) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    out["percent"] = value.get("percent", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogGroupField:
     out: LogGroupField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

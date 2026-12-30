@@ -16,15 +16,6 @@ class GetServiceIndexOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceIndexOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceIndexOutput:
     out: GetServiceIndexOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

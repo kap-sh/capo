@@ -24,18 +24,3 @@ def serialize_json(value: BatchAcknowledgeAlarmRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchAcknowledgeAlarmRequest:
-    out: BatchAcknowledgeAlarmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("acknowledgeActionRequests") is not None:
-        import capo_iot_events_data.types.acknowledge_alarm_action_requests
-
-        out["acknowledge_action_requests"] = (
-            capo_iot_events_data.types.acknowledge_alarm_action_requests.deserialize_json(
-                data["acknowledgeActionRequests"]
-            )
-        )
-    else:
-        out["acknowledge_action_requests"] = []
-    return out

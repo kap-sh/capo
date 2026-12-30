@@ -28,25 +28,6 @@ class GetFileOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFileOutput) -> dict:
-    out: dict = {}
-    out["commitId"] = value["commit_id"]
-    out["blobId"] = value["blob_id"]
-    out["filePath"] = value["file_path"]
-    import capo_codecommit.types.file_mode_type_enum
-
-    out["fileMode"] = capo_codecommit.types.file_mode_type_enum.serialize_aws_json_1_1(
-        value["file_mode"]
-    )
-    out["fileSize"] = value.get("file_size", 0)
-    import capo_codecommit.types.file_content
-
-    out["fileContent"] = capo_codecommit.types.file_content.serialize_aws_json_1_1(
-        value["file_content"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetFileOutput:
     out: GetFileOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:

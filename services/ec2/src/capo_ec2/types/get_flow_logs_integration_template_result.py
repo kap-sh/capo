@@ -16,16 +16,6 @@ class GetFlowLogsIntegrationTemplateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetFlowLogsIntegrationTemplateResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "result" in value:
-        pairs.append((f"{key_prefix}Result", str(value["result"])))
-
-
 def deserialize_ec2_query(el: Element) -> GetFlowLogsIntegrationTemplateResult:
     out: GetFlowLogsIntegrationTemplateResult = {}  # type: ignore[typeddict-item]
     child_result = el.find("result")

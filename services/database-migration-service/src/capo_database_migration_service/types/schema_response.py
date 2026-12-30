@@ -46,55 +46,6 @@ class SchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaResponse) -> dict:
-    out: dict = {}
-    if "code_line_count" in value:
-        out["CodeLineCount"] = value["code_line_count"]
-    if "code_size" in value:
-        out["CodeSize"] = value["code_size"]
-    if "complexity" in value:
-        out["Complexity"] = value["complexity"]
-    if "server" in value:
-        import capo_database_migration_service.types.server_short_info_response
-
-        out["Server"] = (
-            capo_database_migration_service.types.server_short_info_response.serialize_aws_json_1_1(
-                value["server"]
-            )
-        )
-    if "database_instance" in value:
-        import capo_database_migration_service.types.database_short_info_response
-
-        out["DatabaseInstance"] = (
-            capo_database_migration_service.types.database_short_info_response.serialize_aws_json_1_1(
-                value["database_instance"]
-            )
-        )
-    if "schema_id" in value:
-        out["SchemaId"] = value["schema_id"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "original_schema" in value:
-        import capo_database_migration_service.types.schema_short_info_response
-
-        out["OriginalSchema"] = (
-            capo_database_migration_service.types.schema_short_info_response.serialize_aws_json_1_1(
-                value["original_schema"]
-            )
-        )
-    if "similarity" in value:
-        out["Similarity"] = (
-            "NaN"
-            if value["similarity"] != value["similarity"]
-            else "Infinity"
-            if value["similarity"] == float("inf")
-            else "-Infinity"
-            if value["similarity"] == float("-inf")
-            else value["similarity"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SchemaResponse:
     out: SchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeLineCount") is not None:

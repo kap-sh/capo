@@ -47,32 +47,3 @@ def serialize_aws_json_1_0(value: Expression) -> dict:
             value["dimensions"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> Expression:
-    out: Expression = {}  # type: ignore[typeddict-item]
-    if data.get("Or") is not None:
-        import capo_freetier.types.expressions
-
-        out["or"] = capo_freetier.types.expressions.deserialize_aws_json_1_0(data["Or"])
-    if data.get("And") is not None:
-        import capo_freetier.types.expressions
-
-        out["and"] = capo_freetier.types.expressions.deserialize_aws_json_1_0(
-            data["And"]
-        )
-    if data.get("Not") is not None:
-        import capo_freetier.types.expression
-
-        out["not"] = capo_freetier.types.expression.deserialize_aws_json_1_0(
-            data["Not"]
-        )
-    if data.get("Dimensions") is not None:
-        import capo_freetier.types.dimension_values
-
-        out["dimensions"] = (
-            capo_freetier.types.dimension_values.deserialize_aws_json_1_0(
-                data["Dimensions"]
-            )
-        )
-    return out

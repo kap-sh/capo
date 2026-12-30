@@ -18,12 +18,3 @@ def serialize_json(value: FirehoseLogDestinationParameters) -> dict:
     out: dict = {}
     out["DeliveryStreamArn"] = value["delivery_stream_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> FirehoseLogDestinationParameters:
-    out: FirehoseLogDestinationParameters = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryStreamArn") is not None:
-        out["delivery_stream_arn"] = data["DeliveryStreamArn"]
-    else:
-        out["delivery_stream_arn"] = ""
-    return out

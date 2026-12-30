@@ -22,18 +22,3 @@ def serialize_json(value: UpdateNetworkConfigurationInput) -> dict:
         value["security_group_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNetworkConfigurationInput:
-    out: UpdateNetworkConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("SecurityGroupIds") is not None:
-        import capo_mwaa.types.security_group_list
-
-        out["security_group_ids"] = (
-            capo_mwaa.types.security_group_list.deserialize_json(
-                data["SecurityGroupIds"]
-            )
-        )
-    else:
-        out["security_group_ids"] = []
-    return out

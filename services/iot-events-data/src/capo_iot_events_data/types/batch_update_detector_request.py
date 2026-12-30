@@ -26,18 +26,3 @@ def serialize_json(value: BatchUpdateDetectorRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchUpdateDetectorRequest:
-    out: BatchUpdateDetectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("detectors") is not None:
-        import capo_iot_events_data.types.update_detector_requests
-
-        out["detectors"] = (
-            capo_iot_events_data.types.update_detector_requests.deserialize_json(
-                data["detectors"]
-            )
-        )
-    else:
-        out["detectors"] = []
-    return out

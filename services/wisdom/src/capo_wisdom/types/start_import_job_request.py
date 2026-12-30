@@ -52,36 +52,3 @@ def serialize_json(value: StartImportJobRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartImportJobRequest:
-    out: StartImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("importJobType") is not None:
-        out["import_job_type"] = data["importJobType"]
-    else:
-        out["import_job_type"] = ""
-    if data.get("uploadId") is not None:
-        out["upload_id"] = data["uploadId"]
-    else:
-        out["upload_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("metadata") is not None:
-        import capo_wisdom.types.content_metadata
-
-        out["metadata"] = capo_wisdom.types.content_metadata.deserialize_json(
-            data["metadata"]
-        )
-    if data.get("externalSourceConfiguration") is not None:
-        import capo_wisdom.types.external_source_configuration
-
-        out["external_source_configuration"] = (
-            capo_wisdom.types.external_source_configuration.deserialize_json(
-                data["externalSourceConfiguration"]
-            )
-        )
-    return out

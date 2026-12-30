@@ -49,26 +49,3 @@ def serialize_aws_json_1_1(value: SearchAssetsInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchAssetsInput:
-    out: SearchAssetsInput = {}  # type: ignore[typeddict-item]
-    if data.get("SearchText") is not None:
-        out["search_text"] = data["SearchText"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Sort") is not None:
-        import capo_glue.types.search_sort
-
-        out["sort"] = capo_glue.types.search_sort.deserialize_aws_json_1_1(data["Sort"])
-    if data.get("FilterClause") is not None:
-        import capo_glue.types.search_filter_clause
-
-        out["filter_clause"] = (
-            capo_glue.types.search_filter_clause.deserialize_aws_json_1_1(
-                data["FilterClause"]
-            )
-        )
-    return out

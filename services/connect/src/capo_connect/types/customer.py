@@ -18,25 +18,6 @@ class Customer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Customer) -> dict:
-    out: dict = {}
-    if "device_info" in value:
-        import capo_connect.types.device_info
-
-        out["DeviceInfo"] = capo_connect.types.device_info.serialize_json(
-            value["device_info"]
-        )
-    if "capabilities" in value:
-        import capo_connect.types.participant_capabilities
-
-        out["Capabilities"] = (
-            capo_connect.types.participant_capabilities.serialize_json(
-                value["capabilities"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Customer:
     out: Customer = {}  # type: ignore[typeddict-item]
     if data.get("DeviceInfo") is not None:

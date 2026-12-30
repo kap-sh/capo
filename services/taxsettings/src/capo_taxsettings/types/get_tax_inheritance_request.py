@@ -11,8 +11,3 @@ class GetTaxInheritanceRequest(TypedDict, closed=True):
 def serialize_json(value: GetTaxInheritanceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTaxInheritanceRequest:
-    out: GetTaxInheritanceRequest = {}  # type: ignore[typeddict-item]
-    return out

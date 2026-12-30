@@ -16,13 +16,6 @@ class GetChallengePasswordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChallengePasswordResponse) -> dict:
-    out: dict = {}
-    if "password" in value:
-        out["Password"] = value["password"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetChallengePasswordResponse:
     out: GetChallengePasswordResponse = {}  # type: ignore[typeddict-item]
     if data.get("Password") is not None:

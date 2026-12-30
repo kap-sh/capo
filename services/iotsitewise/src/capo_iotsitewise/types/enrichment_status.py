@@ -9,9 +9,5 @@ EnrichmentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrichmentStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EnrichmentStatus:
     return cast(EnrichmentStatus, data)

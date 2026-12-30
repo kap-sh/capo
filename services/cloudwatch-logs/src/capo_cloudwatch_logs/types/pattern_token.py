@@ -30,26 +30,6 @@ class PatternToken(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatternToken) -> dict:
-    out: dict = {}
-    out["dynamicTokenPosition"] = value.get("dynamic_token_position", 0)
-    if "is_dynamic" in value:
-        out["isDynamic"] = value["is_dynamic"]
-    if "token_string" in value:
-        out["tokenString"] = value["token_string"]
-    if "enumerations" in value:
-        import capo_cloudwatch_logs.types.enumerations
-
-        out["enumerations"] = (
-            capo_cloudwatch_logs.types.enumerations.serialize_aws_json_1_1(
-                value["enumerations"]
-            )
-        )
-    if "inferred_token_name" in value:
-        out["inferredTokenName"] = value["inferred_token_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PatternToken:
     out: PatternToken = {}  # type: ignore[typeddict-item]
     if data.get("dynamicTokenPosition") is not None:

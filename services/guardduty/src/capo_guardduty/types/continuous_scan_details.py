@@ -28,24 +28,3 @@ def serialize_json(value: ContinuousScanDetails) -> dict:
 
     out["endTime"] = capo_guardduty.types.timestamp.serialize_json(value["end_time"])
     return out
-
-
-def deserialize_json(data: dict) -> ContinuousScanDetails:
-    out: ContinuousScanDetails = {}  # type: ignore[typeddict-item]
-    if data.get("startTime") is not None:
-        import capo_guardduty.types.timestamp
-
-        out["start_time"] = capo_guardduty.types.timestamp.deserialize_json(
-            data["startTime"]
-        )
-    if data.get("endTime") is not None:
-        import capo_guardduty.types.timestamp
-
-        out["end_time"] = capo_guardduty.types.timestamp.deserialize_json(
-            data["endTime"]
-        )
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    return out

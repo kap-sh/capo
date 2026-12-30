@@ -19,17 +19,6 @@ class Session(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Session) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "stream_url" in value:
-        out["streamUrl"] = value["stream_url"]
-    if "token_value" in value:
-        out["tokenValue"] = value["token_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

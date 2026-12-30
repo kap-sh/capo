@@ -48,37 +48,6 @@ class CreateCurationPolicyVersionResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCurationPolicyVersionResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    if "last_published_version" in value:
-        out["lastPublishedVersion"] = value["last_published_version"]
-    out["revisionId"] = value["revision_id"]
-    import capo_context.types._prelude.timestamp
-
-    out["createdAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    import capo_context.types._prelude.timestamp
-
-    out["updatedAt"] = capo_context.types._prelude.timestamp.serialize_cbor(
-        value["updated_at"]
-    )
-    if "auto_reject_after_seconds" in value:
-        out["autoRejectAfterSeconds"] = value["auto_reject_after_seconds"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["policyDocument"] = value["policy_document"]
-    import capo_context.types.curation_policy_status
-
-    out["status"] = capo_context.types.curation_policy_status.serialize_cbor(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateCurationPolicyVersionResponse:
     out: CreateCurationPolicyVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -33,45 +33,6 @@ class AwsOpportunityInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsOpportunityInsights) -> dict:
-    out: dict = {}
-    if "next_best_actions" in value:
-        out["NextBestActions"] = value["next_best_actions"]
-    if "engagement_score" in value:
-        import capo_partnercentral_selling.types.engagement_score
-
-        out["EngagementScore"] = (
-            capo_partnercentral_selling.types.engagement_score.serialize_aws_json_1_0(
-                value["engagement_score"]
-            )
-        )
-    if "aws_products_spend_insights_by_source" in value:
-        import capo_partnercentral_selling.types.aws_products_spend_insights_by_source
-
-        out["AwsProductsSpendInsightsBySource"] = (
-            capo_partnercentral_selling.types.aws_products_spend_insights_by_source.serialize_aws_json_1_0(
-                value["aws_products_spend_insights_by_source"]
-            )
-        )
-    if "opportunity_quality" in value:
-        import capo_partnercentral_selling.types.opportunity_quality
-
-        out["OpportunityQuality"] = (
-            capo_partnercentral_selling.types.opportunity_quality.serialize_aws_json_1_0(
-                value["opportunity_quality"]
-            )
-        )
-    if "recommendations" in value:
-        import capo_partnercentral_selling.types.recommendation_list
-
-        out["Recommendations"] = (
-            capo_partnercentral_selling.types.recommendation_list.serialize_aws_json_1_0(
-                value["recommendations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityInsights:
     out: AwsOpportunityInsights = {}  # type: ignore[typeddict-item]
     if data.get("NextBestActions") is not None:

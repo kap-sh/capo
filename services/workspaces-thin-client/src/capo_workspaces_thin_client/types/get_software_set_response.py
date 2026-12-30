@@ -16,19 +16,6 @@ class GetSoftwareSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSoftwareSetResponse) -> dict:
-    out: dict = {}
-    if "software_set" in value:
-        import capo_workspaces_thin_client.types.software_set
-
-        out["softwareSet"] = (
-            capo_workspaces_thin_client.types.software_set.serialize_json(
-                value["software_set"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSoftwareSetResponse:
     out: GetSoftwareSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("softwareSet") is not None:

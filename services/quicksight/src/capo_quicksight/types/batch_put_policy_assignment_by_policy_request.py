@@ -31,26 +31,3 @@ def serialize_json(value: BatchPutPolicyAssignmentByPolicyRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchPutPolicyAssignmentByPolicyRequest:
-    out: BatchPutPolicyAssignmentByPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("PolicyArn") is not None:
-        out["policy_arn"] = data["PolicyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("Assignments") is not None:
-        import capo_quicksight.types.batch_put_policy_assignment_by_policy_request_assignments_list
-
-        out["assignments"] = (
-            capo_quicksight.types.batch_put_policy_assignment_by_policy_request_assignments_list.deserialize_json(
-                data["Assignments"]
-            )
-        )
-    else:
-        out["assignments"] = []
-    return out

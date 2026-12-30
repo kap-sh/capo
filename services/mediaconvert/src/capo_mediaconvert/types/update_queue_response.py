@@ -14,15 +14,6 @@ class UpdateQueueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueResponse) -> dict:
-    out: dict = {}
-    if "queue" in value:
-        import capo_mediaconvert.types.queue
-
-        out["queue"] = capo_mediaconvert.types.queue.serialize_json(value["queue"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateQueueResponse:
     out: UpdateQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("queue") is not None:

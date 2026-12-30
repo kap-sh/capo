@@ -17,12 +17,3 @@ class GetFixtureRequest(TypedDict, closed=True):
 def serialize_json(value: GetFixtureRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetFixtureRequest:
-    out: GetFixtureRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fixtureId") is not None:
-        out["fixture_id"] = data["fixtureId"]
-    else:
-        out["fixture_id"] = ""
-    return out

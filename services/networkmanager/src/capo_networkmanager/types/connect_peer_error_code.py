@@ -15,9 +15,5 @@ ConnectPeerErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectPeerErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ConnectPeerErrorCode:
     return cast(ConnectPeerErrorCode, data)

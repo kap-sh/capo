@@ -21,15 +21,6 @@ class ScheduledActionAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduledActionAssociation) -> dict:
-    out: dict = {}
-    if "namespace_name" in value:
-        out["namespaceName"] = value["namespace_name"]
-    if "scheduled_action_name" in value:
-        out["scheduledActionName"] = value["scheduled_action_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScheduledActionAssociation:
     out: ScheduledActionAssociation = {}  # type: ignore[typeddict-item]
     if data.get("namespaceName") is not None:

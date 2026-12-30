@@ -14,17 +14,6 @@ class FlowLogsConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowLogsConfigurationResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_guardduty.types.data_source_status
-
-        out["status"] = capo_guardduty.types.data_source_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FlowLogsConfigurationResult:
     out: FlowLogsConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

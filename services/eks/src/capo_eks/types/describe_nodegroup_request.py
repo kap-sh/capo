@@ -19,16 +19,3 @@ class DescribeNodegroupRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeNodegroupRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeNodegroupRequest:
-    out: DescribeNodegroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("nodegroupName") is not None:
-        out["nodegroup_name"] = data["nodegroupName"]
-    else:
-        out["nodegroup_name"] = ""
-    return out

@@ -23,28 +23,6 @@ class SettingsDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SettingsDetail) -> dict:
-    out: dict = {}
-    import capo_coda.types.session_context_mapping
-
-    out["SessionContextMapping"] = (
-        capo_coda.types.session_context_mapping.serialize_aws_json_1_0(
-            value["session_context_mapping"]
-        )
-    )
-    import capo_coda.types.timestamp
-
-    out["CreatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_coda.types.timestamp
-
-    out["UpdatedAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SettingsDetail:
     out: SettingsDetail = {}  # type: ignore[typeddict-item]
     if data.get("SessionContextMapping") is not None:

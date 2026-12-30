@@ -24,25 +24,6 @@ class WarmPoolStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WarmPoolStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sagemaker.types.warm_pool_resource_status
-
-        out["Status"] = (
-            capo_sagemaker.types.warm_pool_resource_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "resource_retained_billable_time_in_seconds" in value:
-        out["ResourceRetainedBillableTimeInSeconds"] = value[
-            "resource_retained_billable_time_in_seconds"
-        ]
-    if "reused_by_job" in value:
-        out["ReusedByJob"] = value["reused_by_job"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WarmPoolStatus:
     out: WarmPoolStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

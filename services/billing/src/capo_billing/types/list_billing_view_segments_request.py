@@ -44,22 +44,3 @@ def serialize_aws_json_1_0(value: ListBillingViewSegmentsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListBillingViewSegmentsRequest:
-    out: ListBillingViewSegmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("timeRange") is not None:
-        import capo_billing.types.billing_view_segment_time_range
-
-        out["time_range"] = (
-            capo_billing.types.billing_view_segment_time_range.deserialize_aws_json_1_0(
-                data["timeRange"]
-            )
-        )
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

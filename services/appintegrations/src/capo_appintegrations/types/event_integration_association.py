@@ -35,31 +35,6 @@ class EventIntegrationAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventIntegrationAssociation) -> dict:
-    out: dict = {}
-    if "event_integration_association_arn" in value:
-        out["EventIntegrationAssociationArn"] = value[
-            "event_integration_association_arn"
-        ]
-    if "event_integration_association_id" in value:
-        out["EventIntegrationAssociationId"] = value["event_integration_association_id"]
-    if "event_integration_name" in value:
-        out["EventIntegrationName"] = value["event_integration_name"]
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    if "event_bridge_rule_name" in value:
-        out["EventBridgeRuleName"] = value["event_bridge_rule_name"]
-    if "client_association_metadata" in value:
-        import capo_appintegrations.types.client_association_metadata
-
-        out["ClientAssociationMetadata"] = (
-            capo_appintegrations.types.client_association_metadata.serialize_json(
-                value["client_association_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EventIntegrationAssociation:
     out: EventIntegrationAssociation = {}  # type: ignore[typeddict-item]
     if data.get("EventIntegrationAssociationArn") is not None:

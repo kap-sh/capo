@@ -19,21 +19,6 @@ class ListApplicationAuthenticationMethodsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationAuthenticationMethodsResponse) -> dict:
-    out: dict = {}
-    if "authentication_methods" in value:
-        import capo_sso_admin.types.authentication_methods
-
-        out["AuthenticationMethods"] = (
-            capo_sso_admin.types.authentication_methods.serialize_aws_json_1_1(
-                value["authentication_methods"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListApplicationAuthenticationMethodsResponse:

@@ -40,34 +40,6 @@ class WorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowSummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["sourceRepositoryName"] = value["source_repository_name"]
-    out["sourceBranchName"] = value["source_branch_name"]
-    import capo_codecatalyst.types.workflow_definition_summary
-
-    out["definition"] = (
-        capo_codecatalyst.types.workflow_definition_summary.serialize_json(
-            value["definition"]
-        )
-    )
-    import capo_codecatalyst._protocol.serialize
-
-    out["createdTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-        value["created_time"]
-    )
-    import capo_codecatalyst._protocol.serialize
-
-    out["lastUpdatedTime"] = capo_codecatalyst._protocol.serialize.fmt_date_time(
-        value["last_updated_time"]
-    )
-    out["runMode"] = value["run_mode"]
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowSummary:
     out: WorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

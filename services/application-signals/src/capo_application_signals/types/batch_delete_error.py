@@ -18,18 +18,6 @@ class BatchDeleteError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteError) -> dict:
-    out: dict = {}
-    out["ResourceArn"] = value["resource_arn"]
-    import capo_application_signals.types.batch_delete_error_code
-
-    out["Code"] = capo_application_signals.types.batch_delete_error_code.serialize_json(
-        value["code"]
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDeleteError:
     out: BatchDeleteError = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

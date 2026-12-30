@@ -41,47 +41,6 @@ class StartNotebookSyncOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNotebookSyncOutput) -> dict:
-    out: dict = {}
-    if "notebook_id" in value:
-        out["notebookId"] = value["notebook_id"]
-    if "status" in value:
-        import capo_datazone.types.notebook_status
-
-        out["status"] = capo_datazone.types.notebook_status.serialize_json(
-            value["status"]
-        )
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "owning_project_id" in value:
-        out["owningProjectId"] = value["owning_project_id"]
-    if "source_location" in value:
-        import capo_datazone.types.source_location
-
-        out["sourceLocation"] = capo_datazone.types.source_location.serialize_json(
-            value["source_location"]
-        )
-    if "git_metadata" in value:
-        import capo_datazone.types.git_metadata
-
-        out["gitMetadata"] = capo_datazone.types.git_metadata.serialize_json(
-            value["git_metadata"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartNotebookSyncOutput:
     out: StartNotebookSyncOutput = {}  # type: ignore[typeddict-item]
     if data.get("notebookId") is not None:

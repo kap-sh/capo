@@ -34,32 +34,3 @@ def serialize_json(value: GetInsightImpactGraphRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetInsightImpactGraphRequest:
-    out: GetInsightImpactGraphRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InsightId") is not None:
-        out["insight_id"] = data["InsightId"]
-    else:
-        out["insight_id"] = ""
-    if data.get("StartTime") is not None:
-        import capo_xray.types.timestamp
-
-        out["start_time"] = capo_xray.types.timestamp.deserialize_json(
-            data["StartTime"]
-        )
-    else:
-        import datetime
-
-        out["start_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("EndTime") is not None:
-        import capo_xray.types.timestamp
-
-        out["end_time"] = capo_xray.types.timestamp.deserialize_json(data["EndTime"])
-    else:
-        import datetime
-
-        out["end_time"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

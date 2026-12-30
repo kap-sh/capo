@@ -16,17 +16,6 @@ class DependencyInsight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyInsight) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.insights_category
-
-    out["category"] = capo_resiliencehubv2.types.insights_category.serialize_json(
-        value["category"]
-    )
-    out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> DependencyInsight:
     out: DependencyInsight = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:

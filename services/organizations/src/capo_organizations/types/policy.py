@@ -17,21 +17,6 @@ class Policy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Policy) -> dict:
-    out: dict = {}
-    if "policy_summary" in value:
-        import capo_organizations.types.policy_summary
-
-        out["PolicySummary"] = (
-            capo_organizations.types.policy_summary.serialize_aws_json_1_1(
-                value["policy_summary"]
-            )
-        )
-    if "content" in value:
-        out["Content"] = value["content"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     if data.get("PolicySummary") is not None:

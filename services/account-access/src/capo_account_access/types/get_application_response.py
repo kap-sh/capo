@@ -32,43 +32,6 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApplicationResponse) -> dict:
-    out: dict = {}
-    import capo_account_access.types.identity_source_details
-
-    out["identitySource"] = (
-        capo_account_access.types.identity_source_details.serialize_json(
-            value["identity_source"]
-        )
-    )
-    import capo_account_access.types.status
-
-    out["status"] = capo_account_access.types.status.serialize_json(value["status"])
-    if "tenant_id" in value:
-        out["tenantId"] = value["tenant_id"]
-    import capo_account_access.types.date_time
-
-    out["createdAt"] = capo_account_access.types.date_time.serialize_json(
-        value["created_at"]
-    )
-    import capo_account_access.types.date_time
-
-    out["updatedAt"] = capo_account_access.types.date_time.serialize_json(
-        value["updated_at"]
-    )
-    if "tags" in value:
-        import capo_account_access.types.tags_map
-
-        out["tags"] = capo_account_access.types.tags_map.serialize_json(value["tags"])
-    if "error" in value:
-        import capo_account_access.types.error_details
-
-        out["error"] = capo_account_access.types.error_details.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("identitySource") is not None:

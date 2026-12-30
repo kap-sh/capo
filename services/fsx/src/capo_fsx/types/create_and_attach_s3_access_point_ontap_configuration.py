@@ -34,20 +34,3 @@ def serialize_aws_json_1_1(
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> CreateAndAttachS3AccessPointOntapConfiguration:
-    out: CreateAndAttachS3AccessPointOntapConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    if data.get("FileSystemIdentity") is not None:
-        import capo_fsx.types.ontap_file_system_identity
-
-        out["file_system_identity"] = (
-            capo_fsx.types.ontap_file_system_identity.deserialize_aws_json_1_1(
-                data["FileSystemIdentity"]
-            )
-        )
-    return out

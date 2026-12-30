@@ -50,63 +50,6 @@ class DomainPackageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainPackageDetails) -> dict:
-    out: dict = {}
-    if "package_id" in value:
-        out["PackageID"] = value["package_id"]
-    if "package_name" in value:
-        out["PackageName"] = value["package_name"]
-    if "package_type" in value:
-        import capo_opensearch.types.package_type
-
-        out["PackageType"] = capo_opensearch.types.package_type.serialize_json(
-            value["package_type"]
-        )
-    if "last_updated" in value:
-        import capo_opensearch.types.last_updated
-
-        out["LastUpdated"] = capo_opensearch.types.last_updated.serialize_json(
-            value["last_updated"]
-        )
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "domain_package_status" in value:
-        import capo_opensearch.types.domain_package_status
-
-        out["DomainPackageStatus"] = (
-            capo_opensearch.types.domain_package_status.serialize_json(
-                value["domain_package_status"]
-            )
-        )
-    if "package_version" in value:
-        out["PackageVersion"] = value["package_version"]
-    if "prerequisite_package_id_list" in value:
-        import capo_opensearch.types.package_id_list
-
-        out["PrerequisitePackageIDList"] = (
-            capo_opensearch.types.package_id_list.serialize_json(
-                value["prerequisite_package_id_list"]
-            )
-        )
-    if "reference_path" in value:
-        out["ReferencePath"] = value["reference_path"]
-    if "error_details" in value:
-        import capo_opensearch.types.error_details
-
-        out["ErrorDetails"] = capo_opensearch.types.error_details.serialize_json(
-            value["error_details"]
-        )
-    if "association_configuration" in value:
-        import capo_opensearch.types.package_association_configuration
-
-        out["AssociationConfiguration"] = (
-            capo_opensearch.types.package_association_configuration.serialize_json(
-                value["association_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DomainPackageDetails:
     out: DomainPackageDetails = {}  # type: ignore[typeddict-item]
     if data.get("PackageID") is not None:

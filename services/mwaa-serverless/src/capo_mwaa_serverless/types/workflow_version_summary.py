@@ -42,49 +42,6 @@ class WorkflowVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowVersionSummary) -> dict:
-    out: dict = {}
-    out["WorkflowVersion"] = value["workflow_version"]
-    out["WorkflowArn"] = value["workflow_arn"]
-    if "is_latest_version" in value:
-        out["IsLatestVersion"] = value["is_latest_version"]
-    if "created_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["CreatedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["created_at"]
-            )
-        )
-    if "modified_at" in value:
-        import capo_mwaa_serverless.types.timestamp_value
-
-        out["ModifiedAt"] = (
-            capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-                value["modified_at"]
-            )
-        )
-    if "definition_s3_location" in value:
-        import capo_mwaa_serverless.types.definition_s3_location
-
-        out["DefinitionS3Location"] = (
-            capo_mwaa_serverless.types.definition_s3_location.serialize_aws_json_1_0(
-                value["definition_s3_location"]
-            )
-        )
-    if "schedule_configuration" in value:
-        import capo_mwaa_serverless.types.schedule_configuration
-
-        out["ScheduleConfiguration"] = (
-            capo_mwaa_serverless.types.schedule_configuration.serialize_aws_json_1_0(
-                value["schedule_configuration"]
-            )
-        )
-    if "trigger_mode" in value:
-        out["TriggerMode"] = value["trigger_mode"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowVersionSummary:
     out: WorkflowVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowVersion") is not None:

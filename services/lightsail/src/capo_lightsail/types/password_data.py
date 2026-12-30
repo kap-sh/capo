@@ -17,15 +17,6 @@ class PasswordData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PasswordData) -> dict:
-    out: dict = {}
-    if "ciphertext" in value:
-        out["ciphertext"] = value["ciphertext"]
-    if "key_pair_name" in value:
-        out["keyPairName"] = value["key_pair_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PasswordData:
     out: PasswordData = {}  # type: ignore[typeddict-item]
     if data.get("ciphertext") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.logical_resource_id
     import capo_cloudformation.types.resource_identifier_properties
@@ -42,23 +40,3 @@ def serialize_query(
         capo_cloudformation.types.resource_identifier_properties.serialize_query(
             value["resource_identifier"], pairs, f"{key_prefix}ResourceIdentifier"
         )
-
-
-def deserialize_query(el: Element) -> ResourceDefinition:
-    out: ResourceDefinition = {}  # type: ignore[typeddict-item]
-    child_resource_type = el.find("ResourceType")
-    if child_resource_type is not None:
-        out["resource_type"] = str(child_resource_type.text or "")
-    child_logical_resource_id = el.find("LogicalResourceId")
-    if child_logical_resource_id is not None:
-        out["logical_resource_id"] = str(child_logical_resource_id.text or "")
-    child_resource_identifier = el.find("ResourceIdentifier")
-    if child_resource_identifier is not None:
-        import capo_cloudformation.types.resource_identifier_properties
-
-        out["resource_identifier"] = (
-            capo_cloudformation.types.resource_identifier_properties.deserialize_query(
-                child_resource_identifier
-            )
-        )
-    return out

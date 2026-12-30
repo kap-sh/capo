@@ -16,17 +16,6 @@ class InsightFeedbackResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightFeedbackResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_opensearch.types.insight_response_status
-
-        out["Status"] = capo_opensearch.types.insight_response_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InsightFeedbackResponse:
     out: InsightFeedbackResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

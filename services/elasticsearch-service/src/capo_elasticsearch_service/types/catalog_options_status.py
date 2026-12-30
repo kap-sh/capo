@@ -19,25 +19,6 @@ class CatalogOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CatalogOptionsStatus) -> dict:
-    out: dict = {}
-    if "options" in value:
-        import capo_elasticsearch_service.types.catalog_options
-
-        out["Options"] = (
-            capo_elasticsearch_service.types.catalog_options.serialize_json(
-                value["options"]
-            )
-        )
-    if "status" in value:
-        import capo_elasticsearch_service.types.option_status
-
-        out["Status"] = capo_elasticsearch_service.types.option_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CatalogOptionsStatus:
     out: CatalogOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:

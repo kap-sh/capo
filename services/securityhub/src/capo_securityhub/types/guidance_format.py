@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityhub#GuidanceFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 GuidanceFormat: TypeAlias = Literal[
     "All",
@@ -18,7 +18,3 @@ GuidanceFormat: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GuidanceFormat) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GuidanceFormat:
-    return cast(GuidanceFormat, data)

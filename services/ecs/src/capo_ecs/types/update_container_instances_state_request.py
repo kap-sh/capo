@@ -35,34 +35,3 @@ def serialize_aws_json_1_1(value: UpdateContainerInstancesStateRequest) -> dict:
         value["status"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateContainerInstancesStateRequest:
-    out: UpdateContainerInstancesStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("containerInstances") is not None:
-        import capo_ecs.types.string_list
-
-        out["container_instances"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
-                data["containerInstances"]
-            )
-        )
-    else:
-        out["container_instances"] = []
-    if data.get("status") is not None:
-        import capo_ecs.types.container_instance_status
-
-        out["status"] = (
-            capo_ecs.types.container_instance_status.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_ecs.types.container_instance_status.ContainerInstanceStatus", ""
-        )
-    return out

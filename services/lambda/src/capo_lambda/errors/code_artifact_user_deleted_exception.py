@@ -19,15 +19,6 @@ class CodeArtifactUserDeletedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeArtifactUserDeletedException_) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeArtifactUserDeletedException_:
     out: CodeArtifactUserDeletedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

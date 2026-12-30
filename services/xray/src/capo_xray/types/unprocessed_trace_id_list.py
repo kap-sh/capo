@@ -9,9 +9,5 @@ UnprocessedTraceIdList: TypeAlias = list["capo_xray.types.trace_id.TraceId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedTraceIdList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> UnprocessedTraceIdList:
     return [item for item in data if item is not None]

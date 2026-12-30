@@ -34,37 +34,6 @@ class GetHostedZoneAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHostedZoneAssociationOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["resourceArn"] = value["resource_arn"]
-    out["hostedZoneId"] = value["hosted_zone_id"]
-    out["hostedZoneName"] = value["hosted_zone_name"]
-    out["name"] = value["name"]
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["createdAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["updatedAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["updated_at"]
-        )
-    )
-    import capo_route53globalresolver.types.hosted_zone_association_status
-
-    out["status"] = (
-        capo_route53globalresolver.types.hosted_zone_association_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetHostedZoneAssociationOutput:
     out: GetHostedZoneAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

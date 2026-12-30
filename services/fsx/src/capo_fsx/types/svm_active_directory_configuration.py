@@ -18,21 +18,6 @@ class SvmActiveDirectoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SvmActiveDirectoryConfiguration) -> dict:
-    out: dict = {}
-    if "net_bios_name" in value:
-        out["NetBiosName"] = value["net_bios_name"]
-    if "self_managed_active_directory_configuration" in value:
-        import capo_fsx.types.self_managed_active_directory_attributes
-
-        out["SelfManagedActiveDirectoryConfiguration"] = (
-            capo_fsx.types.self_managed_active_directory_attributes.serialize_aws_json_1_1(
-                value["self_managed_active_directory_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SvmActiveDirectoryConfiguration:
     out: SvmActiveDirectoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("NetBiosName") is not None:

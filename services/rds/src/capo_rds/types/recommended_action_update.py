@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
 
@@ -26,14 +24,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}ActionId", str(value["action_id"])))
     if "status" in value:
         pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
-def deserialize_query(el: Element) -> RecommendedActionUpdate:
-    out: RecommendedActionUpdate = {}  # type: ignore[typeddict-item]
-    child_action_id = el.find("ActionId")
-    if child_action_id is not None:
-        out["action_id"] = str(child_action_id.text or "")
-    child_status = el.find("Status")
-    if child_status is not None:
-        out["status"] = str(child_status.text or "")
-    return out

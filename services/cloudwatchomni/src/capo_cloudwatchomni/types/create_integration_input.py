@@ -68,53 +68,6 @@ def serialize_cbor(value: CreateIntegrationInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CreateIntegrationInput:
-    out: CreateIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("integrationType") is not None:
-        import capo_cloudwatchomni.types.integration_type
-
-        out["integration_type"] = (
-            capo_cloudwatchomni.types.integration_type.deserialize_cbor(
-                data["integrationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["integration_type"] = typing.cast(
-            "capo_cloudwatchomni.types.integration_type.IntegrationType", ""
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("credential") is not None:
-        import capo_cloudwatchomni.types.integration_credential
-
-        out["credential"] = (
-            capo_cloudwatchomni.types.integration_credential.deserialize_cbor(
-                data["credential"]
-            )
-        )
-    if data.get("integrationAttributes") is not None:
-        import capo_cloudwatchomni.types.string_map
-
-        out["integration_attributes"] = (
-            capo_cloudwatchomni.types.string_map.deserialize_cbor(
-                data["integrationAttributes"]
-            )
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("tags") is not None:
-        import capo_cloudwatchomni.types.tag_map
-
-        out["tags"] = capo_cloudwatchomni.types.tag_map.deserialize_cbor(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:

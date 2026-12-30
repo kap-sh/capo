@@ -42,33 +42,6 @@ def serialize_json(value: SearchUserProfilesInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchUserProfilesInput:
-    out: SearchUserProfilesInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("userType") is not None:
-        import capo_datazone.types.user_search_type
-
-        out["user_type"] = capo_datazone.types.user_search_type.deserialize_json(
-            data["userType"]
-        )
-    else:
-        import typing
-
-        out["user_type"] = typing.cast(
-            "capo_datazone.types.user_search_type.UserSearchType", ""
-        )
-    if data.get("searchText") is not None:
-        out["search_text"] = data["searchText"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out
-
-
 def redact_sensitive(value: SearchUserProfilesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_text" in value:

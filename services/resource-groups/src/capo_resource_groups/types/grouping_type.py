@@ -9,9 +9,5 @@ GroupingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GroupingType:
     return cast(GroupingType, data)

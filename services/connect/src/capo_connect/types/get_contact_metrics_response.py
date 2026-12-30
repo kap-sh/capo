@@ -22,21 +22,6 @@ class GetContactMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContactMetricsResponse) -> dict:
-    out: dict = {}
-    if "metric_results" in value:
-        import capo_connect.types.contact_metric_results
-
-        out["MetricResults"] = capo_connect.types.contact_metric_results.serialize_json(
-            value["metric_results"]
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetContactMetricsResponse:
     out: GetContactMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetricResults") is not None:

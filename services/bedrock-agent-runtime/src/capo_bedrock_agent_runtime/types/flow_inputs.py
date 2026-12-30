@@ -18,17 +18,6 @@ def serialize_json(value: FlowInputs) -> list:
     return out
 
 
-def deserialize_json(data: list) -> FlowInputs:
-    import capo_bedrock_agent_runtime.types.flow_input
-
-    out: FlowInputs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_bedrock_agent_runtime.types.flow_input.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: FlowInputs) -> list[Any]:
     import capo_bedrock_agent_runtime.types.flow_input
 

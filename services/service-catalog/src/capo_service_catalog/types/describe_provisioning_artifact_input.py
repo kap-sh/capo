@@ -60,27 +60,6 @@ def serialize_aws_json_1_1(value: DescribeProvisioningArtifactInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeProvisioningArtifactInput:
-    out: DescribeProvisioningArtifactInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProvisioningArtifactId") is not None:
-        out["provisioning_artifact_id"] = data["ProvisioningArtifactId"]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    if data.get("ProvisioningArtifactName") is not None:
-        out["provisioning_artifact_name"] = data["ProvisioningArtifactName"]
-    if data.get("ProductName") is not None:
-        out["product_name"] = data["ProductName"]
-    if data.get("Verbose") is not None:
-        out["verbose"] = data["Verbose"]
-    if data.get("IncludeProvisioningArtifactParameters") is not None:
-        out["include_provisioning_artifact_parameters"] = data[
-            "IncludeProvisioningArtifactParameters"
-        ]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeProvisioningArtifactInput) -> dict:
     out: dict = {}
@@ -99,26 +78,5 @@ def serialize_cbor(value: DescribeProvisioningArtifactInput) -> dict:
     if "include_provisioning_artifact_parameters" in value:
         out["IncludeProvisioningArtifactParameters"] = value[
             "include_provisioning_artifact_parameters"
-        ]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeProvisioningArtifactInput:
-    out: DescribeProvisioningArtifactInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProvisioningArtifactId") is not None:
-        out["provisioning_artifact_id"] = data["ProvisioningArtifactId"]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    if data.get("ProvisioningArtifactName") is not None:
-        out["provisioning_artifact_name"] = data["ProvisioningArtifactName"]
-    if data.get("ProductName") is not None:
-        out["product_name"] = data["ProductName"]
-    if data.get("Verbose") is not None:
-        out["verbose"] = data["Verbose"]
-    if data.get("IncludeProvisioningArtifactParameters") is not None:
-        out["include_provisioning_artifact_parameters"] = data[
-            "IncludeProvisioningArtifactParameters"
         ]
     return out

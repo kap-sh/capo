@@ -11,15 +11,6 @@ SubResourceSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubResourceSummaryList) -> list:
-    import capo_shield.types.sub_resource_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_shield.types.sub_resource_summary.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SubResourceSummaryList:
     import capo_shield.types.sub_resource_summary
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> SubResourceSummaryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SubResourceSummaryList) -> list:
-    import capo_shield.types.sub_resource_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_shield.types.sub_resource_summary.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SubResourceSummaryList:
     import capo_shield.types.sub_resource_summary
 

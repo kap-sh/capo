@@ -17,19 +17,6 @@ class ListForecastsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListForecastsResponse) -> dict:
-    out: dict = {}
-    if "forecasts" in value:
-        import capo_forecast.types.forecasts
-
-        out["Forecasts"] = capo_forecast.types.forecasts.serialize_aws_json_1_1(
-            value["forecasts"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListForecastsResponse:
     out: ListForecastsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Forecasts") is not None:

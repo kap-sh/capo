@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_emr_containers.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_emr_containers.types.boolean
     import capo_emr_containers.types.client_token
@@ -63,47 +61,6 @@ def serialize_json(value: CreateVirtualClusterRequest) -> dict:
         out["schedulerConfiguration"] = (
             capo_emr_containers.types.scheduler_configuration.serialize_json(
                 value["scheduler_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateVirtualClusterRequest:
-    out: CreateVirtualClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("containerProvider") is not None:
-        import capo_emr_containers.types.container_provider
-
-        out["container_provider"] = (
-            capo_emr_containers.types.container_provider.deserialize_json(
-                data["containerProvider"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateVirtualClusterRequest.container_provider required"
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("tags") is not None:
-        import capo_emr_containers.types.tag_map
-
-        out["tags"] = capo_emr_containers.types.tag_map.deserialize_json(data["tags"])
-    if data.get("securityConfigurationId") is not None:
-        out["security_configuration_id"] = data["securityConfigurationId"]
-    if data.get("sessionEnabled") is not None:
-        out["session_enabled"] = data["sessionEnabled"]
-    if data.get("schedulerConfiguration") is not None:
-        import capo_emr_containers.types.scheduler_configuration
-
-        out["scheduler_configuration"] = (
-            capo_emr_containers.types.scheduler_configuration.deserialize_json(
-                data["schedulerConfiguration"]
             )
         )
     return out

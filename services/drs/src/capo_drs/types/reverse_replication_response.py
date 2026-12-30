@@ -16,15 +16,6 @@ class ReverseReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReverseReplicationResponse) -> dict:
-    out: dict = {}
-    if "reversed_direction_source_server_arn" in value:
-        out["reversedDirectionSourceServerArn"] = value[
-            "reversed_direction_source_server_arn"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ReverseReplicationResponse:
     out: ReverseReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("reversedDirectionSourceServerArn") is not None:

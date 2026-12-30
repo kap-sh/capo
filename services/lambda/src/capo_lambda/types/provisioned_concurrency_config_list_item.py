@@ -39,37 +39,6 @@ class ProvisionedConcurrencyConfigListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedConcurrencyConfigListItem) -> dict:
-    out: dict = {}
-    if "function_arn" in value:
-        out["FunctionArn"] = value["function_arn"]
-    if "requested_provisioned_concurrent_executions" in value:
-        out["RequestedProvisionedConcurrentExecutions"] = value[
-            "requested_provisioned_concurrent_executions"
-        ]
-    if "available_provisioned_concurrent_executions" in value:
-        out["AvailableProvisionedConcurrentExecutions"] = value[
-            "available_provisioned_concurrent_executions"
-        ]
-    if "allocated_provisioned_concurrent_executions" in value:
-        out["AllocatedProvisionedConcurrentExecutions"] = value[
-            "allocated_provisioned_concurrent_executions"
-        ]
-    if "status" in value:
-        import capo_lambda.types.provisioned_concurrency_status_enum
-
-        out["Status"] = (
-            capo_lambda.types.provisioned_concurrency_status_enum.serialize_json(
-                value["status"]
-            )
-        )
-    if "status_reason" in value:
-        out["StatusReason"] = value["status_reason"]
-    if "last_modified" in value:
-        out["LastModified"] = value["last_modified"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProvisionedConcurrencyConfigListItem:
     out: ProvisionedConcurrencyConfigListItem = {}  # type: ignore[typeddict-item]
     if data.get("FunctionArn") is not None:

@@ -19,35 +19,6 @@ class RecurringCharge(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RecurringCharge, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "recurring_charge_amount" in value:
-        pairs.append(
-            (
-                f"{key_prefix}RecurringChargeAmount",
-                (
-                    "NaN"
-                    if value["recurring_charge_amount"]
-                    != value["recurring_charge_amount"]
-                    else "Infinity"
-                    if value["recurring_charge_amount"] == float("inf")
-                    else "-Infinity"
-                    if value["recurring_charge_amount"] == float("-inf")
-                    else str(value["recurring_charge_amount"])
-                ),
-            )
-        )
-    if "recurring_charge_frequency" in value:
-        pairs.append(
-            (
-                f"{key_prefix}RecurringChargeFrequency",
-                str(value["recurring_charge_frequency"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> RecurringCharge:
     out: RecurringCharge = {}  # type: ignore[typeddict-item]
     child_recurring_charge_amount = el.find("RecurringChargeAmount")

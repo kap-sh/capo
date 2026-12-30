@@ -34,37 +34,3 @@ def serialize_aws_json_1_0(value: RevokeServicePeriodTypeSort) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RevokeServicePeriodTypeSort:
-    out: RevokeServicePeriodTypeSort = {}  # type: ignore[typeddict-item]
-    if data.get("sortOrder") is not None:
-        import capo_partnercentral_channel.types.sort_order
-
-        out["sort_order"] = (
-            capo_partnercentral_channel.types.sort_order.deserialize_aws_json_1_0(
-                data["sortOrder"]
-            )
-        )
-    else:
-        import typing
-
-        out["sort_order"] = typing.cast(
-            "capo_partnercentral_channel.types.sort_order.SortOrder", ""
-        )
-    if data.get("sortBy") is not None:
-        import capo_partnercentral_channel.types.revoke_service_period_type_sort_name
-
-        out["sort_by"] = (
-            capo_partnercentral_channel.types.revoke_service_period_type_sort_name.deserialize_aws_json_1_0(
-                data["sortBy"]
-            )
-        )
-    else:
-        import typing
-
-        out["sort_by"] = typing.cast(
-            "capo_partnercentral_channel.types.revoke_service_period_type_sort_name.RevokeServicePeriodTypeSortName",
-            "",
-        )
-    return out

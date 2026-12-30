@@ -24,31 +24,6 @@ class FailoverState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: FailoverState, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_rds.types.failover_status
-
-        capo_rds.types.failover_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-    if "from_db_cluster_arn" in value:
-        pairs.append(
-            (f"{key_prefix}FromDbClusterArn", str(value["from_db_cluster_arn"]))
-        )
-    if "to_db_cluster_arn" in value:
-        pairs.append((f"{key_prefix}ToDbClusterArn", str(value["to_db_cluster_arn"])))
-    if "is_data_loss_allowed" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IsDataLossAllowed",
-                "true" if value["is_data_loss_allowed"] else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> FailoverState:
     out: FailoverState = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

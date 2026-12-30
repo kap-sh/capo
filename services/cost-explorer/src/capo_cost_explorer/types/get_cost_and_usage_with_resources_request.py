@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cost_explorer.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cost_explorer.types.billing_view_arn
     import capo_cost_explorer.types.date_interval
@@ -73,63 +71,4 @@ def serialize_aws_json_1_1(value: GetCostAndUsageWithResourcesRequest) -> dict:
         out["BillingViewArn"] = value["billing_view_arn"]
     if "next_page_token" in value:
         out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageWithResourcesRequest:
-    out: GetCostAndUsageWithResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TimePeriod") is not None:
-        import capo_cost_explorer.types.date_interval
-
-        out["time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
-                data["TimePeriod"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetCostAndUsageWithResourcesRequest.time_period required"
-        )
-    if data.get("Granularity") is not None:
-        import capo_cost_explorer.types.granularity
-
-        out["granularity"] = (
-            capo_cost_explorer.types.granularity.deserialize_aws_json_1_1(
-                data["Granularity"]
-            )
-        )
-    else:
-        import typing
-
-        out["granularity"] = typing.cast(
-            "capo_cost_explorer.types.granularity.Granularity", ""
-        )
-    if data.get("Filter") is not None:
-        import capo_cost_explorer.types.expression
-
-        out["filter"] = capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
-            data["Filter"]
-        )
-    else:
-        raise DeserializationError(
-            "GetCostAndUsageWithResourcesRequest.filter required"
-        )
-    if data.get("Metrics") is not None:
-        import capo_cost_explorer.types.metric_names
-
-        out["metrics"] = capo_cost_explorer.types.metric_names.deserialize_aws_json_1_1(
-            data["Metrics"]
-        )
-    if data.get("GroupBy") is not None:
-        import capo_cost_explorer.types.group_definitions
-
-        out["group_by"] = (
-            capo_cost_explorer.types.group_definitions.deserialize_aws_json_1_1(
-                data["GroupBy"]
-            )
-        )
-    if data.get("BillingViewArn") is not None:
-        out["billing_view_arn"] = data["BillingViewArn"]
-    if data.get("NextPageToken") is not None:
-        out["next_page_token"] = data["NextPageToken"]
     return out

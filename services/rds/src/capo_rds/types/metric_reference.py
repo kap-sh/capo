@@ -19,20 +19,6 @@ class MetricReference(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MetricReference, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "name" in value:
-        pairs.append((f"{key_prefix}Name", str(value["name"])))
-    if "reference_details" in value:
-        import capo_rds.types.reference_details
-
-        capo_rds.types.reference_details.serialize_query(
-            value["reference_details"], pairs, f"{key_prefix}ReferenceDetails"
-        )
-
-
 def deserialize_query(el: Element) -> MetricReference:
     out: MetricReference = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")

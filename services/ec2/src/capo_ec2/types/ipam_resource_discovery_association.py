@@ -52,65 +52,6 @@ class IpamResourceDiscoveryAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: IpamResourceDiscoveryAssociation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "ipam_resource_discovery_association_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamResourceDiscoveryAssociationId",
-                str(value["ipam_resource_discovery_association_id"]),
-            )
-        )
-    if "ipam_resource_discovery_association_arn" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamResourceDiscoveryAssociationArn",
-                str(value["ipam_resource_discovery_association_arn"]),
-            )
-        )
-    if "ipam_resource_discovery_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}IpamResourceDiscoveryId",
-                str(value["ipam_resource_discovery_id"]),
-            )
-        )
-    if "ipam_id" in value:
-        pairs.append((f"{key_prefix}IpamId", str(value["ipam_id"])))
-    if "ipam_arn" in value:
-        pairs.append((f"{key_prefix}IpamArn", str(value["ipam_arn"])))
-    if "ipam_region" in value:
-        pairs.append((f"{key_prefix}IpamRegion", str(value["ipam_region"])))
-    if "is_default" in value:
-        pairs.append(
-            (f"{key_prefix}IsDefault", "true" if value["is_default"] else "false")
-        )
-    if "resource_discovery_status" in value:
-        import capo_ec2.types.ipam_associated_resource_discovery_status
-
-        capo_ec2.types.ipam_associated_resource_discovery_status.serialize_ec2_query(
-            value["resource_discovery_status"],
-            pairs,
-            f"{key_prefix}ResourceDiscoveryStatus",
-        )
-    if "state" in value:
-        import capo_ec2.types.ipam_resource_discovery_association_state
-
-        capo_ec2.types.ipam_resource_discovery_association_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> IpamResourceDiscoveryAssociation:
     out: IpamResourceDiscoveryAssociation = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")

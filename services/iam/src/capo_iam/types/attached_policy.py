@@ -18,16 +18,6 @@ class AttachedPolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AttachedPolicy, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "policy_name" in value:
-        pairs.append((f"{key_prefix}PolicyName", str(value["policy_name"])))
-    if "policy_arn" in value:
-        pairs.append((f"{key_prefix}PolicyArn", str(value["policy_arn"])))
-
-
 def deserialize_query(el: Element) -> AttachedPolicy:
     out: AttachedPolicy = {}  # type: ignore[typeddict-item]
     child_policy_name = el.find("PolicyName")

@@ -28,35 +28,6 @@ class ClientCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCertificate) -> dict:
-    out: dict = {}
-    if "client_certificate_id" in value:
-        out["clientCertificateId"] = value["client_certificate_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "pem_encoded_certificate" in value:
-        out["pemEncodedCertificate"] = value["pem_encoded_certificate"]
-    if "created_date" in value:
-        import capo_api_gateway.types.timestamp
-
-        out["createdDate"] = capo_api_gateway.types.timestamp.serialize_json(
-            value["created_date"]
-        )
-    if "expiration_date" in value:
-        import capo_api_gateway.types.timestamp
-
-        out["expirationDate"] = capo_api_gateway.types.timestamp.serialize_json(
-            value["expiration_date"]
-        )
-    if "tags" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClientCertificate:
     out: ClientCertificate = {}  # type: ignore[typeddict-item]
     if data.get("clientCertificateId") is not None:

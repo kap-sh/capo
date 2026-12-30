@@ -16,15 +16,6 @@ class CreateProfileShareOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileShareOutput) -> dict:
-    out: dict = {}
-    if "share_id" in value:
-        out["ShareId"] = value["share_id"]
-    if "profile_arn" in value:
-        out["ProfileArn"] = value["profile_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProfileShareOutput:
     out: CreateProfileShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShareId") is not None:

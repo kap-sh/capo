@@ -32,30 +32,6 @@ class CreateVerifiedDestinationNumberResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVerifiedDestinationNumberResult) -> dict:
-    out: dict = {}
-    out["VerifiedDestinationNumberArn"] = value["verified_destination_number_arn"]
-    out["VerifiedDestinationNumberId"] = value["verified_destination_number_id"]
-    out["DestinationPhoneNumber"] = value["destination_phone_number"]
-    out["Status"] = value["status"]
-    if "rcs_agent_id" in value:
-        out["RcsAgentId"] = value["rcs_agent_id"]
-    if "tags" in value:
-        import capo_pinpoint_sms_voice_v2.types.tag_list
-
-        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateVerifiedDestinationNumberResult:
     out: CreateVerifiedDestinationNumberResult = {}  # type: ignore[typeddict-item]
     if data.get("VerifiedDestinationNumberArn") is not None:

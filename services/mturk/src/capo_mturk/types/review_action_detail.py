@@ -31,35 +31,6 @@ class ReviewActionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReviewActionDetail) -> dict:
-    out: dict = {}
-    if "action_id" in value:
-        out["ActionId"] = value["action_id"]
-    if "action_name" in value:
-        out["ActionName"] = value["action_name"]
-    if "target_id" in value:
-        out["TargetId"] = value["target_id"]
-    if "target_type" in value:
-        out["TargetType"] = value["target_type"]
-    if "status" in value:
-        import capo_mturk.types.review_action_status
-
-        out["Status"] = capo_mturk.types.review_action_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "complete_time" in value:
-        import capo_mturk.types.timestamp
-
-        out["CompleteTime"] = capo_mturk.types.timestamp.serialize_aws_json_1_1(
-            value["complete_time"]
-        )
-    if "result" in value:
-        out["Result"] = value["result"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReviewActionDetail:
     out: ReviewActionDetail = {}  # type: ignore[typeddict-item]
     if data.get("ActionId") is not None:

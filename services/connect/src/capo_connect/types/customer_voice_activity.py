@@ -16,23 +16,6 @@ class CustomerVoiceActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerVoiceActivity) -> dict:
-    out: dict = {}
-    if "greeting_start_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["GreetingStartTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["greeting_start_timestamp"]
-        )
-    if "greeting_end_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["GreetingEndTimestamp"] = capo_connect.types.timestamp.serialize_json(
-            value["greeting_end_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomerVoiceActivity:
     out: CustomerVoiceActivity = {}  # type: ignore[typeddict-item]
     if data.get("GreetingStartTimestamp") is not None:

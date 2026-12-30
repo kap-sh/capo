@@ -14,12 +14,6 @@ class DeleteProfileObjectTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProfileObjectTypeResponse) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteProfileObjectTypeResponse:
     out: DeleteProfileObjectTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

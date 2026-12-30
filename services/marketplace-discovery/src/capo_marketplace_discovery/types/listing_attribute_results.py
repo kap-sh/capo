@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_discovery.errors import DeserializationError, SerializationError
+from capo_marketplace_discovery.errors import DeserializationError
 from capo_marketplace_discovery.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -70,79 +70,6 @@ ListingAttributeResults: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingAttributeResults) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ListingAttributeResults: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "caseStudy" in value:
-        import capo_marketplace_discovery.types.case_study
-
-        return {
-            "caseStudy": capo_marketplace_discovery.types.case_study.serialize_json(
-                value["caseStudy"]
-            )
-        }
-    elif "specializationDetail" in value:
-        import capo_marketplace_discovery.types.specialization_detail
-
-        return {
-            "specializationDetail": capo_marketplace_discovery.types.specialization_detail.serialize_json(
-                value["specializationDetail"]
-            )
-        }
-    elif "trustCenterSource" in value:
-        import capo_marketplace_discovery.types.trust_center_source
-
-        return {
-            "trustCenterSource": capo_marketplace_discovery.types.trust_center_source.serialize_json(
-                value["trustCenterSource"]
-            )
-        }
-    elif "trustCenterCertification" in value:
-        import capo_marketplace_discovery.types.trust_center_certification_attribute
-
-        return {
-            "trustCenterCertification": capo_marketplace_discovery.types.trust_center_certification_attribute.serialize_json(
-                value["trustCenterCertification"]
-            )
-        }
-    elif "trustCenterDocument" in value:
-        import capo_marketplace_discovery.types.trust_center_document_attribute
-
-        return {
-            "trustCenterDocument": capo_marketplace_discovery.types.trust_center_document_attribute.serialize_json(
-                value["trustCenterDocument"]
-            )
-        }
-    elif "trustCenterControl" in value:
-        import capo_marketplace_discovery.types.trust_center_control
-
-        return {
-            "trustCenterControl": capo_marketplace_discovery.types.trust_center_control.serialize_json(
-                value["trustCenterControl"]
-            )
-        }
-    elif "trustCenterFaq" in value:
-        import capo_marketplace_discovery.types.trust_center_faq_attribute
-
-        return {
-            "trustCenterFaq": capo_marketplace_discovery.types.trust_center_faq_attribute.serialize_json(
-                value["trustCenterFaq"]
-            )
-        }
-    elif "trustCenterUpdate" in value:
-        import capo_marketplace_discovery.types.trust_center_update_attribute
-
-        return {
-            "trustCenterUpdate": capo_marketplace_discovery.types.trust_center_update_attribute.serialize_json(
-                value["trustCenterUpdate"]
-            )
-        }
-    else:
-        raise SerializationError("ListingAttributeResults: no variant present")
-
-
 def deserialize_json(data: dict) -> ListingAttributeResults:
     if data.get("caseStudy") is not None:
         import capo_marketplace_discovery.types.case_study

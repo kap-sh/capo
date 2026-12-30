@@ -22,16 +22,3 @@ def serialize_json(value: EmailAttachment) -> dict:
     out["FileName"] = value["file_name"]
     out["S3Url"] = value["s3_url"]
     return out
-
-
-def deserialize_json(data: dict) -> EmailAttachment:
-    out: EmailAttachment = {}  # type: ignore[typeddict-item]
-    if data.get("FileName") is not None:
-        out["file_name"] = data["FileName"]
-    else:
-        out["file_name"] = ""
-    if data.get("S3Url") is not None:
-        out["s3_url"] = data["S3Url"]
-    else:
-        out["s3_url"] = ""
-    return out

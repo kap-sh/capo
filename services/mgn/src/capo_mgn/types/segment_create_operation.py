@@ -39,25 +39,6 @@ def serialize_json(value: SegmentCreateOperation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SegmentCreateOperation:
-    out: SegmentCreateOperation = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("targetAccount") is not None:
-        out["target_account"] = data["targetAccount"]
-    if data.get("scopeTags") is not None:
-        import capo_mgn.types.scope_tags_map
-
-        out["scope_tags"] = capo_mgn.types.scope_tags_map.deserialize_json(
-            data["scopeTags"]
-        )
-    return out
-
-
 def redact_sensitive(value: SegmentCreateOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "scope_tags" in value:

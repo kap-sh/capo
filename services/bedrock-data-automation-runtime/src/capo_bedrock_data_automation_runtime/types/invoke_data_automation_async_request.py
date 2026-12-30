@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_data_automation_runtime.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_data_automation_runtime.types.blueprint_list
     import capo_bedrock_data_automation_runtime.types.data_automation_configuration
@@ -107,81 +105,6 @@ def serialize_aws_json_1_1(value: InvokeDataAutomationAsyncRequest) -> dict:
         out["tags"] = (
             capo_bedrock_data_automation_runtime.types.tag_list.serialize_aws_json_1_1(
                 value["tags"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InvokeDataAutomationAsyncRequest:
-    out: InvokeDataAutomationAsyncRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("inputConfiguration") is not None:
-        import capo_bedrock_data_automation_runtime.types.input_configuration
-
-        out["input_configuration"] = (
-            capo_bedrock_data_automation_runtime.types.input_configuration.deserialize_aws_json_1_1(
-                data["inputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "InvokeDataAutomationAsyncRequest.input_configuration required"
-        )
-    if data.get("outputConfiguration") is not None:
-        import capo_bedrock_data_automation_runtime.types.output_configuration
-
-        out["output_configuration"] = (
-            capo_bedrock_data_automation_runtime.types.output_configuration.deserialize_aws_json_1_1(
-                data["outputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "InvokeDataAutomationAsyncRequest.output_configuration required"
-        )
-    if data.get("dataAutomationConfiguration") is not None:
-        import capo_bedrock_data_automation_runtime.types.data_automation_configuration
-
-        out["data_automation_configuration"] = (
-            capo_bedrock_data_automation_runtime.types.data_automation_configuration.deserialize_aws_json_1_1(
-                data["dataAutomationConfiguration"]
-            )
-        )
-    if data.get("encryptionConfiguration") is not None:
-        import capo_bedrock_data_automation_runtime.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_bedrock_data_automation_runtime.types.encryption_configuration.deserialize_aws_json_1_1(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("notificationConfiguration") is not None:
-        import capo_bedrock_data_automation_runtime.types.notification_configuration
-
-        out["notification_configuration"] = (
-            capo_bedrock_data_automation_runtime.types.notification_configuration.deserialize_aws_json_1_1(
-                data["notificationConfiguration"]
-            )
-        )
-    if data.get("blueprints") is not None:
-        import capo_bedrock_data_automation_runtime.types.blueprint_list
-
-        out["blueprints"] = (
-            capo_bedrock_data_automation_runtime.types.blueprint_list.deserialize_aws_json_1_1(
-                data["blueprints"]
-            )
-        )
-    if data.get("dataAutomationProfileArn") is not None:
-        out["data_automation_profile_arn"] = data["dataAutomationProfileArn"]
-    else:
-        out["data_automation_profile_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_bedrock_data_automation_runtime.types.tag_list
-
-        out["tags"] = (
-            capo_bedrock_data_automation_runtime.types.tag_list.deserialize_aws_json_1_1(
-                data["tags"]
             )
         )
     return out

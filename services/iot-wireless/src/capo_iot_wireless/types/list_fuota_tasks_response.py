@@ -18,19 +18,6 @@ class ListFuotaTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFuotaTasksResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "fuota_task_list" in value:
-        import capo_iot_wireless.types.fuota_task_list
-
-        out["FuotaTaskList"] = capo_iot_wireless.types.fuota_task_list.serialize_json(
-            value["fuota_task_list"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListFuotaTasksResponse:
     out: ListFuotaTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

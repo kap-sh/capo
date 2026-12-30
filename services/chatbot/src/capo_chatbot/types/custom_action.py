@@ -32,29 +32,6 @@ class CustomAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomAction) -> dict:
-    out: dict = {}
-    out["CustomActionArn"] = value["custom_action_arn"]
-    import capo_chatbot.types.custom_action_definition
-
-    out["Definition"] = capo_chatbot.types.custom_action_definition.serialize_json(
-        value["definition"]
-    )
-    if "alias_name" in value:
-        out["AliasName"] = value["alias_name"]
-    if "attachments" in value:
-        import capo_chatbot.types.custom_action_attachment_list
-
-        out["Attachments"] = (
-            capo_chatbot.types.custom_action_attachment_list.serialize_json(
-                value["attachments"]
-            )
-        )
-    if "action_name" in value:
-        out["ActionName"] = value["action_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CustomAction:
     out: CustomAction = {}  # type: ignore[typeddict-item]
     if data.get("CustomActionArn") is not None:

@@ -22,27 +22,6 @@ class Preview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Preview) -> dict:
-    out: dict = {}
-    if "preview_status" in value:
-        import capo_apigatewayv2.types.preview_status
-
-        out["previewStatus"] = capo_apigatewayv2.types.preview_status.serialize_json(
-            value["preview_status"]
-        )
-    if "preview_url" in value:
-        out["previewUrl"] = value["preview_url"]
-    if "status_exception" in value:
-        import capo_apigatewayv2.types.status_exception
-
-        out["statusException"] = (
-            capo_apigatewayv2.types.status_exception.serialize_json(
-                value["status_exception"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Preview:
     out: Preview = {}  # type: ignore[typeddict-item]
     if data.get("previewStatus") is not None:

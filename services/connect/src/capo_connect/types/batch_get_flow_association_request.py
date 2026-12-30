@@ -42,30 +42,3 @@ def serialize_json(value: BatchGetFlowAssociationRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetFlowAssociationRequest:
-    out: BatchGetFlowAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ResourceIds") is not None:
-        import capo_connect.types.resource_arn_list_max_limit100
-
-        out["resource_ids"] = (
-            capo_connect.types.resource_arn_list_max_limit100.deserialize_json(
-                data["ResourceIds"]
-            )
-        )
-    else:
-        out["resource_ids"] = []
-    if data.get("ResourceType") is not None:
-        import capo_connect.types.list_flow_association_resource_type
-
-        out["resource_type"] = (
-            capo_connect.types.list_flow_association_resource_type.deserialize_json(
-                data["ResourceType"]
-            )
-        )
-    return out

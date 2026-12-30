@@ -28,30 +28,6 @@ class ListMembershipItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMembershipItem) -> dict:
-    out: dict = {}
-    out["membershipId"] = value["membership_id"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "region" in value:
-        import capo_security_ir.types.aws_region
-
-        out["region"] = capo_security_ir.types.aws_region.serialize_json(
-            value["region"]
-        )
-    if "membership_arn" in value:
-        out["membershipArn"] = value["membership_arn"]
-    if "membership_status" in value:
-        import capo_security_ir.types.membership_status
-
-        out["membershipStatus"] = (
-            capo_security_ir.types.membership_status.serialize_json(
-                value["membership_status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListMembershipItem:
     out: ListMembershipItem = {}  # type: ignore[typeddict-item]
     if data.get("membershipId") is not None:

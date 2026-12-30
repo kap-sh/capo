@@ -13,17 +13,6 @@ class Issue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Issue) -> dict:
-    out: dict = {}
-    if "severity" in value:
-        out["Severity"] = value["severity"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Issue:
     out: Issue = {}  # type: ignore[typeddict-item]
     if data.get("Severity") is not None:

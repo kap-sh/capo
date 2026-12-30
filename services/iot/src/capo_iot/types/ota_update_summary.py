@@ -20,21 +20,6 @@ class OTAUpdateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OTAUpdateSummary) -> dict:
-    out: dict = {}
-    if "ota_update_id" in value:
-        out["otaUpdateId"] = value["ota_update_id"]
-    if "ota_update_arn" in value:
-        out["otaUpdateArn"] = value["ota_update_arn"]
-    if "creation_date" in value:
-        import capo_iot.types.date_type
-
-        out["creationDate"] = capo_iot.types.date_type.serialize_json(
-            value["creation_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OTAUpdateSummary:
     out: OTAUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("otaUpdateId") is not None:

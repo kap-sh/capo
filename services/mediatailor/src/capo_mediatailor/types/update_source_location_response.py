@@ -48,67 +48,6 @@ class UpdateSourceLocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSourceLocationResponse) -> dict:
-    out: dict = {}
-    if "access_configuration" in value:
-        import capo_mediatailor.types.access_configuration
-
-        out["AccessConfiguration"] = (
-            capo_mediatailor.types.access_configuration.serialize_json(
-                value["access_configuration"]
-            )
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_time" in value:
-        import capo_mediatailor.types.__timestamp_unix
-
-        out["CreationTime"] = capo_mediatailor.types.__timestamp_unix.serialize_json(
-            value["creation_time"]
-        )
-    if "default_segment_delivery_configuration" in value:
-        import capo_mediatailor.types.default_segment_delivery_configuration
-
-        out["DefaultSegmentDeliveryConfiguration"] = (
-            capo_mediatailor.types.default_segment_delivery_configuration.serialize_json(
-                value["default_segment_delivery_configuration"]
-            )
-        )
-    if "http_configuration" in value:
-        import capo_mediatailor.types.http_configuration
-
-        out["HttpConfiguration"] = (
-            capo_mediatailor.types.http_configuration.serialize_json(
-                value["http_configuration"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_mediatailor.types.__timestamp_unix
-
-        out["LastModifiedTime"] = (
-            capo_mediatailor.types.__timestamp_unix.serialize_json(
-                value["last_modified_time"]
-            )
-        )
-    if "segment_delivery_configurations" in value:
-        import capo_mediatailor.types.__list_of_segment_delivery_configuration
-
-        out["SegmentDeliveryConfigurations"] = (
-            capo_mediatailor.types.__list_of_segment_delivery_configuration.serialize_json(
-                value["segment_delivery_configurations"]
-            )
-        )
-    if "source_location_name" in value:
-        out["SourceLocationName"] = value["source_location_name"]
-    if "tags" in value:
-        import capo_mediatailor.types.__map_of__string
-
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSourceLocationResponse:
     out: UpdateSourceLocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessConfiguration") is not None:

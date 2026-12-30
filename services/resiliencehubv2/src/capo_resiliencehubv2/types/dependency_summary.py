@@ -50,54 +50,6 @@ class DependencySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencySummary) -> dict:
-    out: dict = {}
-    out["dependencyId"] = value["dependency_id"]
-    out["serviceArn"] = value["service_arn"]
-    out["dependencyName"] = value["dependency_name"]
-    out["dnsName"] = value["dns_name"]
-    out["location"] = value["location"]
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["lastDetectedTime"] = (
-        capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-            value["last_detected_time"]
-        )
-    )
-    import capo_resiliencehubv2.types.region_list
-
-    out["sourceRegions"] = capo_resiliencehubv2.types.region_list.serialize_json(
-        value["source_regions"]
-    )
-    if "provider" in value:
-        out["provider"] = value["provider"]
-    import capo_resiliencehubv2.types.query_range
-
-    out["queryRange"] = capo_resiliencehubv2.types.query_range.serialize_json(
-        value["query_range"]
-    )
-    import capo_resiliencehubv2.types.dependency_criticality
-
-    out["criticality"] = (
-        capo_resiliencehubv2.types.dependency_criticality.serialize_json(
-            value["criticality"]
-        )
-    )
-    if "comment" in value:
-        out["comment"] = value["comment"]
-    if "top_attributed_resources" in value:
-        import capo_resiliencehubv2.types.top_attributed_resource_list
-
-        out["topAttributedResources"] = (
-            capo_resiliencehubv2.types.top_attributed_resource_list.serialize_json(
-                value["top_attributed_resources"]
-            )
-        )
-    if "attributed_resource_count" in value:
-        out["attributedResourceCount"] = value["attributed_resource_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> DependencySummary:
     out: DependencySummary = {}  # type: ignore[typeddict-item]
     if data.get("dependencyId") is not None:

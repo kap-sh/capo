@@ -58,34 +58,3 @@ def serialize_json(value: FmtpRequest) -> dict:
 
         out["tcs"] = capo_mediaconnect.types.tcs.serialize_json(value["tcs"])
     return out
-
-
-def deserialize_json(data: dict) -> FmtpRequest:
-    out: FmtpRequest = {}  # type: ignore[typeddict-item]
-    if data.get("channelOrder") is not None:
-        out["channel_order"] = data["channelOrder"]
-    if data.get("colorimetry") is not None:
-        import capo_mediaconnect.types.colorimetry
-
-        out["colorimetry"] = capo_mediaconnect.types.colorimetry.deserialize_json(
-            data["colorimetry"]
-        )
-    if data.get("exactFramerate") is not None:
-        out["exact_framerate"] = data["exactFramerate"]
-    if data.get("par") is not None:
-        out["par"] = data["par"]
-    if data.get("range") is not None:
-        import capo_mediaconnect.types.range
-
-        out["range"] = capo_mediaconnect.types.range.deserialize_json(data["range"])
-    if data.get("scanMode") is not None:
-        import capo_mediaconnect.types.scan_mode
-
-        out["scan_mode"] = capo_mediaconnect.types.scan_mode.deserialize_json(
-            data["scanMode"]
-        )
-    if data.get("tcs") is not None:
-        import capo_mediaconnect.types.tcs
-
-        out["tcs"] = capo_mediaconnect.types.tcs.deserialize_json(data["tcs"])
-    return out

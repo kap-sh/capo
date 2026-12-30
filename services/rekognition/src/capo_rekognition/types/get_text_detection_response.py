@@ -38,51 +38,6 @@ class GetTextDetectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTextDetectionResponse) -> dict:
-    out: dict = {}
-    if "job_status" in value:
-        import capo_rekognition.types.video_job_status
-
-        out["JobStatus"] = (
-            capo_rekognition.types.video_job_status.serialize_aws_json_1_1(
-                value["job_status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "video_metadata" in value:
-        import capo_rekognition.types.video_metadata
-
-        out["VideoMetadata"] = (
-            capo_rekognition.types.video_metadata.serialize_aws_json_1_1(
-                value["video_metadata"]
-            )
-        )
-    if "text_detections" in value:
-        import capo_rekognition.types.text_detection_results
-
-        out["TextDetections"] = (
-            capo_rekognition.types.text_detection_results.serialize_aws_json_1_1(
-                value["text_detections"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "text_model_version" in value:
-        out["TextModelVersion"] = value["text_model_version"]
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "video" in value:
-        import capo_rekognition.types.video
-
-        out["Video"] = capo_rekognition.types.video.serialize_aws_json_1_1(
-            value["video"]
-        )
-    if "job_tag" in value:
-        out["JobTag"] = value["job_tag"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTextDetectionResponse:
     out: GetTextDetectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:

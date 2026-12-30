@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.b2bi#ConversionSourceFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ConversionSourceFormat: TypeAlias = Literal[
     "JSON",
@@ -11,7 +11,3 @@ ConversionSourceFormat: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ConversionSourceFormat) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> ConversionSourceFormat:
-    return cast(ConversionSourceFormat, data)

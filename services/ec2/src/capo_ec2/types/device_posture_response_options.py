@@ -18,18 +18,6 @@ class DevicePostureResponseOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DevicePostureResponseOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "trust_providers" in value:
-        import capo_ec2.types.client_vpn_trust_provider_set
-
-        capo_ec2.types.client_vpn_trust_provider_set.serialize_ec2_query(
-            value["trust_providers"], pairs, f"{key_prefix}TrustProviderSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DevicePostureResponseOptions:
     out: DevicePostureResponseOptions = {}  # type: ignore[typeddict-item]
     child_trust_providers = el.find("trustProviderSet")

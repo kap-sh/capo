@@ -35,22 +35,3 @@ def serialize_json(value: FindingsTrendsStringFilter) -> dict:
             value["filter"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> FindingsTrendsStringFilter:
-    out: FindingsTrendsStringFilter = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        import capo_securityhub.types.findings_trends_string_field
-
-        out["field_name"] = (
-            capo_securityhub.types.findings_trends_string_field.deserialize_json(
-                data["FieldName"]
-            )
-        )
-    if data.get("Filter") is not None:
-        import capo_securityhub.types.string_filter
-
-        out["filter"] = capo_securityhub.types.string_filter.deserialize_json(
-            data["Filter"]
-        )
-    return out

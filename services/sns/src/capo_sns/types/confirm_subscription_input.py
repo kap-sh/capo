@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.authenticate_on_unsubscribe
     import capo_sns.types.token
@@ -37,23 +35,3 @@ def serialize_query(
                 str(value["authenticate_on_unsubscribe"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> ConfirmSubscriptionInput:
-    out: ConfirmSubscriptionInput = {}  # type: ignore[typeddict-item]
-    child_topic_arn = el.find("TopicArn")
-    if child_topic_arn is not None:
-        out["topic_arn"] = str(child_topic_arn.text or "")
-    else:
-        out["topic_arn"] = ""
-    child_token = el.find("Token")
-    if child_token is not None:
-        out["token"] = str(child_token.text or "")
-    else:
-        out["token"] = ""
-    child_authenticate_on_unsubscribe = el.find("AuthenticateOnUnsubscribe")
-    if child_authenticate_on_unsubscribe is not None:
-        out["authenticate_on_unsubscribe"] = str(
-            child_authenticate_on_unsubscribe.text or ""
-        )
-    return out

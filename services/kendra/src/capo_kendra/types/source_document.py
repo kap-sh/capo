@@ -24,29 +24,6 @@ class SourceDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceDocument) -> dict:
-    out: dict = {}
-    if "document_id" in value:
-        out["DocumentId"] = value["document_id"]
-    if "suggestion_attributes" in value:
-        import capo_kendra.types.document_attribute_key_list
-
-        out["SuggestionAttributes"] = (
-            capo_kendra.types.document_attribute_key_list.serialize_aws_json_1_1(
-                value["suggestion_attributes"]
-            )
-        )
-    if "additional_attributes" in value:
-        import capo_kendra.types.document_attribute_list
-
-        out["AdditionalAttributes"] = (
-            capo_kendra.types.document_attribute_list.serialize_aws_json_1_1(
-                value["additional_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SourceDocument:
     out: SourceDocument = {}  # type: ignore[typeddict-item]
     if data.get("DocumentId") is not None:

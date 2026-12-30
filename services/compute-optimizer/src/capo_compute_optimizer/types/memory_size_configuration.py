@@ -19,15 +19,6 @@ class MemorySizeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MemorySizeConfiguration) -> dict:
-    out: dict = {}
-    if "memory" in value:
-        out["memory"] = value["memory"]
-    if "memory_reservation" in value:
-        out["memoryReservation"] = value["memory_reservation"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> MemorySizeConfiguration:
     out: MemorySizeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_0(data: dict) -> MemorySizeConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MemorySizeConfiguration) -> dict:
-    out: dict = {}
-    if "memory" in value:
-        out["memory"] = value["memory"]
-    if "memory_reservation" in value:
-        out["memoryReservation"] = value["memory_reservation"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> MemorySizeConfiguration:
     out: MemorySizeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:

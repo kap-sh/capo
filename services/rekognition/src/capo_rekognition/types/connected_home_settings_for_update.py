@@ -40,18 +40,3 @@ def serialize_aws_json_1_1(value: ConnectedHomeSettingsForUpdate) -> dict:
             else value["min_confidence"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ConnectedHomeSettingsForUpdate:
-    out: ConnectedHomeSettingsForUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Labels") is not None:
-        import capo_rekognition.types.connected_home_labels
-
-        out["labels"] = (
-            capo_rekognition.types.connected_home_labels.deserialize_aws_json_1_1(
-                data["Labels"]
-            )
-        )
-    if data.get("MinConfidence") is not None:
-        out["min_confidence"] = float(data["MinConfidence"])
-    return out

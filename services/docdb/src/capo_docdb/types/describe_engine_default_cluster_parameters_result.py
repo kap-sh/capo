@@ -15,20 +15,6 @@ class DescribeEngineDefaultClusterParametersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeEngineDefaultClusterParametersResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "engine_defaults" in value:
-        import capo_docdb.types.engine_defaults
-
-        capo_docdb.types.engine_defaults.serialize_query(
-            value["engine_defaults"], pairs, f"{key_prefix}EngineDefaults"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeEngineDefaultClusterParametersResult:
     out: DescribeEngineDefaultClusterParametersResult = {}  # type: ignore[typeddict-item]
     child_engine_defaults = el.find("EngineDefaults")

@@ -22,33 +22,6 @@ class ValidationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidationConfiguration) -> dict:
-    out: dict = {}
-    if "validation_method" in value:
-        import capo_acm.types.validation_method
-
-        out["ValidationMethod"] = (
-            capo_acm.types.validation_method.serialize_aws_json_1_1(
-                value["validation_method"]
-            )
-        )
-    if "validation_challenge" in value:
-        import capo_acm.types.validation_challenge
-
-        out["ValidationChallenge"] = (
-            capo_acm.types.validation_challenge.serialize_aws_json_1_1(
-                value["validation_challenge"]
-            )
-        )
-    if "validation_status" in value:
-        import capo_acm.types.domain_status
-
-        out["ValidationStatus"] = capo_acm.types.domain_status.serialize_aws_json_1_1(
-            value["validation_status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidationConfiguration:
     out: ValidationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ValidationMethod") is not None:

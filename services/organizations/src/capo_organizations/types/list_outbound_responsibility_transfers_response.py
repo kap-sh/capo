@@ -19,21 +19,6 @@ class ListOutboundResponsibilityTransfersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOutboundResponsibilityTransfersResponse) -> dict:
-    out: dict = {}
-    if "responsibility_transfers" in value:
-        import capo_organizations.types.responsibility_transfers
-
-        out["ResponsibilityTransfers"] = (
-            capo_organizations.types.responsibility_transfers.serialize_aws_json_1_1(
-                value["responsibility_transfers"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListOutboundResponsibilityTransfersResponse:
     out: ListOutboundResponsibilityTransfersResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResponsibilityTransfers") is not None:

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetTestGridProjectRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetTestGridProjectRequest:
-    out: GetTestGridProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectArn") is not None:
-        out["project_arn"] = data["projectArn"]
-    else:
-        out["project_arn"] = ""
-    return out

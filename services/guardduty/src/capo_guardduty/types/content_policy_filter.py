@@ -24,31 +24,6 @@ class ContentPolicyFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentPolicyFilter) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_guardduty.types.content_policy_filter_type
-
-        out["type"] = capo_guardduty.types.content_policy_filter_type.serialize_json(
-            value["type"]
-        )
-    if "confidence" in value:
-        import capo_guardduty.types.confidence_level
-
-        out["confidence"] = capo_guardduty.types.confidence_level.serialize_json(
-            value["confidence"]
-        )
-    if "action" in value:
-        import capo_guardduty.types.content_policy_filter_action
-
-        out["action"] = (
-            capo_guardduty.types.content_policy_filter_action.serialize_json(
-                value["action"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContentPolicyFilter:
     out: ContentPolicyFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

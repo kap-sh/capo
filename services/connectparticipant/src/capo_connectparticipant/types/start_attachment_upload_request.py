@@ -37,24 +37,3 @@ def serialize_json(value: StartAttachmentUploadRequest) -> dict:
     out["AttachmentName"] = value["attachment_name"]
     out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartAttachmentUploadRequest:
-    out: StartAttachmentUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    else:
-        out["content_type"] = ""
-    if data.get("AttachmentSizeInBytes") is not None:
-        out["attachment_size_in_bytes"] = data["AttachmentSizeInBytes"]
-    else:
-        out["attachment_size_in_bytes"] = 0
-    if data.get("AttachmentName") is not None:
-        out["attachment_name"] = data["AttachmentName"]
-    else:
-        out["attachment_name"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    return out

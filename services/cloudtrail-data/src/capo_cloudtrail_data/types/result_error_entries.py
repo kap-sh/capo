@@ -11,15 +11,6 @@ ResultErrorEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultErrorEntries) -> list:
-    import capo_cloudtrail_data.types.result_error_entry
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudtrail_data.types.result_error_entry.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ResultErrorEntries:
     import capo_cloudtrail_data.types.result_error_entry
 

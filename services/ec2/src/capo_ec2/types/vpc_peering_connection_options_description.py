@@ -31,54 +31,6 @@ class VpcPeeringConnectionOptionsDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcPeeringConnectionOptionsDescription,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "allow_dns_resolution_from_remote_vpc" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AllowDnsResolutionFromRemoteVpc",
-                "true" if value["allow_dns_resolution_from_remote_vpc"] else "false",
-            )
-        )
-    if "allow_egress_from_local_classic_link_to_remote_vpc" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AllowEgressFromLocalClassicLinkToRemoteVpc",
-                "true"
-                if value["allow_egress_from_local_classic_link_to_remote_vpc"]
-                else "false",
-            )
-        )
-    if "allow_egress_from_local_vpc_to_remote_classic_link" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AllowEgressFromLocalVpcToRemoteClassicLink",
-                "true"
-                if value["allow_egress_from_local_vpc_to_remote_classic_link"]
-                else "false",
-            )
-        )
-    if "allow_multipath_resilience" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AllowMultipathResilience",
-                "true" if value["allow_multipath_resilience"] else "false",
-            )
-        )
-    if "multipath_resilience_mode" in value:
-        import capo_ec2.types.multipath_resilience_mode
-
-        capo_ec2.types.multipath_resilience_mode.serialize_ec2_query(
-            value["multipath_resilience_mode"],
-            pairs,
-            f"{key_prefix}MultipathResilienceMode",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VpcPeeringConnectionOptionsDescription:
     out: VpcPeeringConnectionOptionsDescription = {}  # type: ignore[typeddict-item]
     child_allow_dns_resolution_from_remote_vpc = el.find(

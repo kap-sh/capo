@@ -21,23 +21,6 @@ class ListCustomerManagedPolicyReferencesInPermissionSetResponse(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListCustomerManagedPolicyReferencesInPermissionSetResponse,
-) -> dict:
-    out: dict = {}
-    if "customer_managed_policy_references" in value:
-        import capo_sso_admin.types.customer_managed_policy_reference_list
-
-        out["CustomerManagedPolicyReferences"] = (
-            capo_sso_admin.types.customer_managed_policy_reference_list.serialize_aws_json_1_1(
-                value["customer_managed_policy_references"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListCustomerManagedPolicyReferencesInPermissionSetResponse:

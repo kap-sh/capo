@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: updateVehicleRequestItems) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> updateVehicleRequestItems:
-    import capo_iotfleetwise.types.update_vehicle_request_item
-
-    out: updateVehicleRequestItems = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iotfleetwise.types.update_vehicle_request_item.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

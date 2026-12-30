@@ -17,13 +17,6 @@ class InvalidS3PrefixException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidS3PrefixException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidS3PrefixException_:
     out: InvalidS3PrefixException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

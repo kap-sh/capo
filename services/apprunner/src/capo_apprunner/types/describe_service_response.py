@@ -16,16 +16,6 @@ class DescribeServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeServiceResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.service
-
-    out["Service"] = capo_apprunner.types.service.serialize_aws_json_1_0(
-        value["service"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeServiceResponse:
     out: DescribeServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

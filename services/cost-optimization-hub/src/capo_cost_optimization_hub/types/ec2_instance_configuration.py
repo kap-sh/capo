@@ -16,19 +16,6 @@ class Ec2InstanceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ec2InstanceConfiguration) -> dict:
-    out: dict = {}
-    if "instance" in value:
-        import capo_cost_optimization_hub.types.instance_configuration
-
-        out["instance"] = (
-            capo_cost_optimization_hub.types.instance_configuration.serialize_aws_json_1_0(
-                value["instance"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Ec2InstanceConfiguration:
     out: Ec2InstanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("instance") is not None:

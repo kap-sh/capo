@@ -34,25 +34,6 @@ def serialize_json(value: CreateSolNetworkInstanceInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSolNetworkInstanceInput:
-    out: CreateSolNetworkInstanceInput = {}  # type: ignore[typeddict-item]
-    if data.get("nsdInfoId") is not None:
-        out["nsd_info_id"] = data["nsdInfoId"]
-    else:
-        out["nsd_info_id"] = ""
-    if data.get("nsName") is not None:
-        out["ns_name"] = data["nsName"]
-    else:
-        out["ns_name"] = ""
-    if data.get("nsDescription") is not None:
-        out["ns_description"] = data["nsDescription"]
-    if data.get("tags") is not None:
-        import capo_tnb.types.tag_map
-
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateSolNetworkInstanceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

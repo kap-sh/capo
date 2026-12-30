@@ -41,45 +41,6 @@ class RestoreTestingSelectionForGet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreTestingSelectionForGet) -> dict:
-    out: dict = {}
-    import capo_backup.types._prelude.timestamp
-
-    out["CreationTime"] = capo_backup.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    out["IamRoleArn"] = value["iam_role_arn"]
-    if "protected_resource_arns" in value:
-        import capo_backup.types.string_list
-
-        out["ProtectedResourceArns"] = capo_backup.types.string_list.serialize_json(
-            value["protected_resource_arns"]
-        )
-    if "protected_resource_conditions" in value:
-        import capo_backup.types.protected_resource_conditions
-
-        out["ProtectedResourceConditions"] = (
-            capo_backup.types.protected_resource_conditions.serialize_json(
-                value["protected_resource_conditions"]
-            )
-        )
-    out["ProtectedResourceType"] = value["protected_resource_type"]
-    if "restore_metadata_overrides" in value:
-        import capo_backup.types.sensitive_string_map
-
-        out["RestoreMetadataOverrides"] = (
-            capo_backup.types.sensitive_string_map.serialize_json(
-                value["restore_metadata_overrides"]
-            )
-        )
-    out["RestoreTestingPlanName"] = value["restore_testing_plan_name"]
-    out["RestoreTestingSelectionName"] = value["restore_testing_selection_name"]
-    out["ValidationWindowHours"] = value.get("validation_window_hours", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> RestoreTestingSelectionForGet:
     out: RestoreTestingSelectionForGet = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

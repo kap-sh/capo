@@ -16,14 +16,6 @@ class UpdateTriggerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTriggerResponse) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.trigger
-
-    out["trigger"] = capo_devops_agent.types.trigger.serialize_json(value["trigger"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateTriggerResponse:
     out: UpdateTriggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("trigger") is not None:

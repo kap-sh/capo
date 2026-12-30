@@ -14,13 +14,6 @@ class CreateGatewayOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateGatewayOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayArn"] = value["gateway_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateGatewayOutput:
     out: CreateGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateGatewayOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateGatewayOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayArn"] = value["gateway_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateGatewayOutput:
     out: CreateGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:

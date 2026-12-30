@@ -26,29 +26,6 @@ class SseConnectRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseConnectRoute) -> dict:
-    out: dict = {}
-    if "destination_cidr_block" in value:
-        out["DestinationCidrBlock"] = value["destination_cidr_block"]
-    if "destinations" in value:
-        import capo_networkmanager.types.sse_connect_route_destination_list
-
-        out["Destinations"] = (
-            capo_networkmanager.types.sse_connect_route_destination_list.serialize_json(
-                value["destinations"]
-            )
-        )
-    if "source" in value:
-        import capo_networkmanager.types.sse_connect_route_source
-
-        out["Source"] = (
-            capo_networkmanager.types.sse_connect_route_source.serialize_json(
-                value["source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SseConnectRoute:
     out: SseConnectRoute = {}  # type: ignore[typeddict-item]
     if data.get("DestinationCidrBlock") is not None:

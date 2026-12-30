@@ -43,62 +43,6 @@ class VolumeAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VolumeAttachment, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "delete_on_termination" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DeleteOnTermination",
-                "true" if value["delete_on_termination"] else "false",
-            )
-        )
-    if "associated_resource" in value:
-        pairs.append(
-            (f"{key_prefix}AssociatedResource", str(value["associated_resource"]))
-        )
-    if "instance_owning_service" in value:
-        pairs.append(
-            (
-                f"{key_prefix}InstanceOwningService",
-                str(value["instance_owning_service"]),
-            )
-        )
-    if "ebs_card_index" in value:
-        pairs.append((f"{key_prefix}EbsCardIndex", str(value["ebs_card_index"])))
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "trim_state" in value:
-        import capo_ec2.types.trim_state
-
-        capo_ec2.types.trim_state.serialize_ec2_query(
-            value["trim_state"], pairs, f"{key_prefix}TrimState"
-        )
-    if "volume_id" in value:
-        pairs.append((f"{key_prefix}VolumeId", str(value["volume_id"])))
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "device" in value:
-        pairs.append((f"{key_prefix}Device", str(value["device"])))
-    if "state" in value:
-        import capo_ec2.types.volume_attachment_state
-
-        capo_ec2.types.volume_attachment_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}Status"
-        )
-    if "attach_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["attach_time"], pairs, f"{key_prefix}AttachTime"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VolumeAttachment:
     out: VolumeAttachment = {}  # type: ignore[typeddict-item]
     child_delete_on_termination = el.find("deleteOnTermination")

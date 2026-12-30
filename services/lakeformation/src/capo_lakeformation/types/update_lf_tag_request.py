@@ -48,30 +48,3 @@ def serialize_json(value: UpdateLFTagRequest) -> dict:
             value["tag_values_to_add"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateLFTagRequest:
-    out: UpdateLFTagRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("TagKey") is not None:
-        out["tag_key"] = data["TagKey"]
-    else:
-        out["tag_key"] = ""
-    if data.get("TagValuesToDelete") is not None:
-        import capo_lakeformation.types.tag_value_list
-
-        out["tag_values_to_delete"] = (
-            capo_lakeformation.types.tag_value_list.deserialize_json(
-                data["TagValuesToDelete"]
-            )
-        )
-    if data.get("TagValuesToAdd") is not None:
-        import capo_lakeformation.types.tag_value_list
-
-        out["tag_values_to_add"] = (
-            capo_lakeformation.types.tag_value_list.deserialize_json(
-                data["TagValuesToAdd"]
-            )
-        )
-    return out

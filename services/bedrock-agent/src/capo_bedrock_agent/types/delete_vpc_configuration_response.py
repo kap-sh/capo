@@ -19,17 +19,6 @@ class DeleteVpcConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVpcConfigurationResponse) -> dict:
-    out: dict = {}
-    out["vpcConfigurationId"] = value["vpc_configuration_id"]
-    import capo_bedrock_agent.types.vpc_configuration_status
-
-    out["status"] = capo_bedrock_agent.types.vpc_configuration_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteVpcConfigurationResponse:
     out: DeleteVpcConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcConfigurationId") is not None:

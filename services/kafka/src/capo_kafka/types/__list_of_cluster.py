@@ -9,15 +9,6 @@ __listOfCluster: TypeAlias = list["capo_kafka.types.cluster.Cluster"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfCluster) -> list:
-    import capo_kafka.types.cluster
-
-    out: list = []
-    for item in value:
-        out.append(capo_kafka.types.cluster.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfCluster:
     import capo_kafka.types.cluster
 

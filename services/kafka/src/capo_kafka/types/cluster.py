@@ -43,57 +43,6 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cluster) -> dict:
-    out: dict = {}
-    if "active_operation_arn" in value:
-        out["activeOperationArn"] = value["active_operation_arn"]
-    if "cluster_type" in value:
-        import capo_kafka.types.cluster_type
-
-        out["clusterType"] = capo_kafka.types.cluster_type.serialize_json(
-            value["cluster_type"]
-        )
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "current_version" in value:
-        out["currentVersion"] = value["current_version"]
-    if "state" in value:
-        import capo_kafka.types.cluster_state
-
-        out["state"] = capo_kafka.types.cluster_state.serialize_json(value["state"])
-    if "state_info" in value:
-        import capo_kafka.types.state_info
-
-        out["stateInfo"] = capo_kafka.types.state_info.serialize_json(
-            value["state_info"]
-        )
-    if "tags" in value:
-        import capo_kafka.types.__map_of__string
-
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
-    if "provisioned" in value:
-        import capo_kafka.types.provisioned
-
-        out["provisioned"] = capo_kafka.types.provisioned.serialize_json(
-            value["provisioned"]
-        )
-    if "serverless" in value:
-        import capo_kafka.types.serverless
-
-        out["serverless"] = capo_kafka.types.serverless.serialize_json(
-            value["serverless"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("activeOperationArn") is not None:

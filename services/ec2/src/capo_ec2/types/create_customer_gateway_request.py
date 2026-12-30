@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.gateway_type
@@ -69,43 +67,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}BgpAsnExtended", str(value["bgp_asn_extended"])))
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CreateCustomerGatewayRequest:
-    out: CreateCustomerGatewayRequest = {}  # type: ignore[typeddict-item]
-    child_bgp_asn = el.find("BgpAsn")
-    if child_bgp_asn is not None:
-        out["bgp_asn"] = int(child_bgp_asn.text or "")
-    child_public_ip = el.find("PublicIp")
-    if child_public_ip is not None:
-        out["public_ip"] = str(child_public_ip.text or "")
-    child_certificate_arn = el.find("CertificateArn")
-    if child_certificate_arn is not None:
-        out["certificate_arn"] = str(child_certificate_arn.text or "")
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_ec2.types.gateway_type
-
-        out["type"] = capo_ec2.types.gateway_type.deserialize_ec2_query(child_type)
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_device_name = el.find("DeviceName")
-    if child_device_name is not None:
-        out["device_name"] = str(child_device_name.text or "")
-    child_ip_address = el.find("IpAddress")
-    if child_ip_address is not None:
-        out["ip_address"] = str(child_ip_address.text or "")
-    child_bgp_asn_extended = el.find("BgpAsnExtended")
-    if child_bgp_asn_extended is not None:
-        out["bgp_asn_extended"] = int(child_bgp_asn_extended.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

@@ -18,15 +18,6 @@ class ListBillingGroupAccountGrouping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBillingGroupAccountGrouping) -> dict:
-    out: dict = {}
-    if "auto_associate" in value:
-        out["AutoAssociate"] = value["auto_associate"]
-    if "responsibility_transfer_arn" in value:
-        out["ResponsibilityTransferArn"] = value["responsibility_transfer_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBillingGroupAccountGrouping:
     out: ListBillingGroupAccountGrouping = {}  # type: ignore[typeddict-item]
     if data.get("AutoAssociate") is not None:

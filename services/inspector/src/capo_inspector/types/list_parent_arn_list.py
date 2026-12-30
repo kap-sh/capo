@@ -11,7 +11,3 @@ ListParentArnList: TypeAlias = list["capo_inspector.types.arn.Arn"]
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ListParentArnList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> ListParentArnList:
-    return [item for item in data if item is not None]

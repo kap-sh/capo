@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.networkflowmonitor#MonitorMetric``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MonitorMetric: TypeAlias = Literal[
     "ROUND_TRIP_TIME",
@@ -13,7 +13,3 @@ MonitorMetric: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MonitorMetric) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MonitorMetric:
-    return cast(MonitorMetric, data)

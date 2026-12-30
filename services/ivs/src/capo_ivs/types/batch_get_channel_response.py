@@ -32,19 +32,6 @@ class BatchGetChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetChannelResponse) -> dict:
-    out: dict = {}
-    if "channels" in value:
-        import capo_ivs.types.channels
-
-        out["channels"] = capo_ivs.types.channels.serialize_json(value["channels"])
-    if "errors" in value:
-        import capo_ivs.types.batch_errors
-
-        out["errors"] = capo_ivs.types.batch_errors.serialize_json(value["errors"])
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetChannelResponse:
     out: BatchGetChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:

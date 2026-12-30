@@ -19,21 +19,6 @@ class ListFlywheelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFlywheelsResponse) -> dict:
-    out: dict = {}
-    if "flywheel_summary_list" in value:
-        import capo_comprehend.types.flywheel_summary_list
-
-        out["FlywheelSummaryList"] = (
-            capo_comprehend.types.flywheel_summary_list.serialize_aws_json_1_1(
-                value["flywheel_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListFlywheelsResponse:
     out: ListFlywheelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelSummaryList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListFlywheelsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFlywheelsResponse) -> dict:
-    out: dict = {}
-    if "flywheel_summary_list" in value:
-        import capo_comprehend.types.flywheel_summary_list
-
-        out["FlywheelSummaryList"] = (
-            capo_comprehend.types.flywheel_summary_list.serialize_cbor(
-                value["flywheel_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListFlywheelsResponse:
     out: ListFlywheelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelSummaryList") is not None:

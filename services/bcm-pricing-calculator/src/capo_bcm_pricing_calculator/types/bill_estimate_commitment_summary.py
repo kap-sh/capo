@@ -42,47 +42,6 @@ class BillEstimateCommitmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillEstimateCommitmentSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "purchase_agreement_type" in value:
-        import capo_bcm_pricing_calculator.types.purchase_agreement_type
-
-        out["purchaseAgreementType"] = (
-            capo_bcm_pricing_calculator.types.purchase_agreement_type.serialize_aws_json_1_0(
-                value["purchase_agreement_type"]
-            )
-        )
-    if "offering_id" in value:
-        out["offeringId"] = value["offering_id"]
-    if "usage_account_id" in value:
-        out["usageAccountId"] = value["usage_account_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "term_length" in value:
-        out["termLength"] = value["term_length"]
-    if "payment_option" in value:
-        out["paymentOption"] = value["payment_option"]
-    if "upfront_payment" in value:
-        import capo_bcm_pricing_calculator.types.cost_amount
-
-        out["upfrontPayment"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.serialize_aws_json_1_0(
-                value["upfront_payment"]
-            )
-        )
-    if "monthly_payment" in value:
-        import capo_bcm_pricing_calculator.types.cost_amount
-
-        out["monthlyPayment"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.serialize_aws_json_1_0(
-                value["monthly_payment"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillEstimateCommitmentSummary:
     out: BillEstimateCommitmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

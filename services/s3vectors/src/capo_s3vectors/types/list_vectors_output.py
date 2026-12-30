@@ -19,18 +19,6 @@ class ListVectorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVectorsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_s3vectors.types.list_vectors_output_list
-
-    out["vectors"] = capo_s3vectors.types.list_vectors_output_list.serialize_json(
-        value["vectors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListVectorsOutput:
     out: ListVectorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

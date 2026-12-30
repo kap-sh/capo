@@ -11,7 +11,3 @@ NonEmptyStringList: TypeAlias = list["capo_chime_sdk_voice.types.string.String"]
 # --- restJson1 ser/de ---
 def serialize_json(value: NonEmptyStringList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> NonEmptyStringList:
-    return [item for item in data if item is not None]

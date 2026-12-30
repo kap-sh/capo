@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: UsageSourceMap) -> dict:
 
         out[key] = capo_appmonetization.types.usage_source.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> UsageSourceMap:
-    out: UsageSourceMap = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_appmonetization.types.usage_source
-
-        out[key] = capo_appmonetization.types.usage_source.deserialize_json(value)
-    return out

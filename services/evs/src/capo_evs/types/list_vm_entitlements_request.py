@@ -40,34 +40,3 @@ def serialize_aws_json_1_0(value: ListVmEntitlementsRequest) -> dict:
         value["entitlement_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListVmEntitlementsRequest:
-    out: ListVmEntitlementsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("connectorId") is not None:
-        out["connector_id"] = data["connectorId"]
-    else:
-        out["connector_id"] = ""
-    if data.get("entitlementType") is not None:
-        import capo_evs.types.entitlement_type
-
-        out["entitlement_type"] = (
-            capo_evs.types.entitlement_type.deserialize_aws_json_1_0(
-                data["entitlementType"]
-            )
-        )
-    else:
-        import typing
-
-        out["entitlement_type"] = typing.cast(
-            "capo_evs.types.entitlement_type.EntitlementType", ""
-        )
-    return out

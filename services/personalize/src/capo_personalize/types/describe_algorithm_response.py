@@ -14,17 +14,6 @@ class DescribeAlgorithmResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAlgorithmResponse) -> dict:
-    out: dict = {}
-    if "algorithm" in value:
-        import capo_personalize.types.algorithm
-
-        out["algorithm"] = capo_personalize.types.algorithm.serialize_aws_json_1_1(
-            value["algorithm"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAlgorithmResponse:
     out: DescribeAlgorithmResponse = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:

@@ -16,19 +16,6 @@ class StartElasticsearchServiceSoftwareUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartElasticsearchServiceSoftwareUpdateResponse) -> dict:
-    out: dict = {}
-    if "service_software_options" in value:
-        import capo_elasticsearch_service.types.service_software_options
-
-        out["ServiceSoftwareOptions"] = (
-            capo_elasticsearch_service.types.service_software_options.serialize_json(
-                value["service_software_options"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartElasticsearchServiceSoftwareUpdateResponse:
     out: StartElasticsearchServiceSoftwareUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSoftwareOptions") is not None:

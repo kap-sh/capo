@@ -40,24 +40,3 @@ def serialize_aws_json_1_0(value: VectorIndexUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> VectorIndexUpdate:
-    out: VectorIndexUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Create") is not None:
-        import capo_dynamodb.types.create_vector_index_action
-
-        out["create"] = (
-            capo_dynamodb.types.create_vector_index_action.deserialize_aws_json_1_0(
-                data["Create"]
-            )
-        )
-    if data.get("Delete") is not None:
-        import capo_dynamodb.types.delete_vector_index_action
-
-        out["delete"] = (
-            capo_dynamodb.types.delete_vector_index_action.deserialize_aws_json_1_0(
-                data["Delete"]
-            )
-        )
-    return out

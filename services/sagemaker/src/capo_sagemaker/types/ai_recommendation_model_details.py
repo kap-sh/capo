@@ -26,23 +26,6 @@ class AIRecommendationModelDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationModelDetails) -> dict:
-    out: dict = {}
-    if "model_package_arn" in value:
-        out["ModelPackageArn"] = value["model_package_arn"]
-    if "inference_specification_name" in value:
-        out["InferenceSpecificationName"] = value["inference_specification_name"]
-    if "instance_details" in value:
-        import capo_sagemaker.types.ai_recommendation_instance_detail_list
-
-        out["InstanceDetails"] = (
-            capo_sagemaker.types.ai_recommendation_instance_detail_list.serialize_aws_json_1_1(
-                value["instance_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationModelDetails:
     out: AIRecommendationModelDetails = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageArn") is not None:

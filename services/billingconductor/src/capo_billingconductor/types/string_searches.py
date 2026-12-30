@@ -18,14 +18,3 @@ def serialize_json(value: StringSearches) -> list:
     for item in value:
         out.append(capo_billingconductor.types.string_search.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> StringSearches:
-    import capo_billingconductor.types.string_search
-
-    out: StringSearches = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_billingconductor.types.string_search.deserialize_json(item))
-    return out

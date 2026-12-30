@@ -44,52 +44,6 @@ class DataIntegrationFlowExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowExecution) -> dict:
-    out: dict = {}
-    out["instanceId"] = value["instance_id"]
-    out["flowName"] = value["flow_name"]
-    out["executionId"] = value["execution_id"]
-    if "status" in value:
-        import capo_supplychain.types.data_integration_flow_execution_status
-
-        out["status"] = (
-            capo_supplychain.types.data_integration_flow_execution_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "source_info" in value:
-        import capo_supplychain.types.data_integration_flow_execution_source_info
-
-        out["sourceInfo"] = (
-            capo_supplychain.types.data_integration_flow_execution_source_info.serialize_json(
-                value["source_info"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    if "start_time" in value:
-        import capo_supplychain.types._prelude.timestamp
-
-        out["startTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_supplychain.types._prelude.timestamp
-
-        out["endTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "output_metadata" in value:
-        import capo_supplychain.types.data_integration_flow_execution_output_metadata
-
-        out["outputMetadata"] = (
-            capo_supplychain.types.data_integration_flow_execution_output_metadata.serialize_json(
-                value["output_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataIntegrationFlowExecution:
     out: DataIntegrationFlowExecution = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

@@ -19,20 +19,6 @@ class DescribeRouteTablesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeRouteTablesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "route_tables" in value:
-        import capo_ec2.types.route_table_list
-
-        capo_ec2.types.route_table_list.serialize_ec2_query(
-            value["route_tables"], pairs, f"{key_prefix}RouteTableSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeRouteTablesResult:
     out: DescribeRouteTablesResult = {}  # type: ignore[typeddict-item]
     child_route_tables = el.find("routeTableSet")

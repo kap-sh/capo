@@ -62,51 +62,6 @@ def serialize_json(value: CreateApprovalTeamRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateApprovalTeamRequest:
-    out: CreateApprovalTeamRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ApprovalStrategy") is not None:
-        import capo_mpa.types.approval_strategy
-
-        out["approval_strategy"] = capo_mpa.types.approval_strategy.deserialize_json(
-            data["ApprovalStrategy"]
-        )
-    else:
-        out["approval_strategy"] = {"$unknown": {"name": ""}}
-    if data.get("Approvers") is not None:
-        import capo_mpa.types.approval_team_request_approvers
-
-        out["approvers"] = (
-            capo_mpa.types.approval_team_request_approvers.deserialize_json(
-                data["Approvers"]
-            )
-        )
-    else:
-        out["approvers"] = []
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("Policies") is not None:
-        import capo_mpa.types.policies_references
-
-        out["policies"] = capo_mpa.types.policies_references.deserialize_json(
-            data["Policies"]
-        )
-    else:
-        out["policies"] = []
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_mpa.types.tags
-
-        out["tags"] = capo_mpa.types.tags.deserialize_json(data["Tags"])
-    return out
-
-
 def redact_sensitive(value: CreateApprovalTeamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

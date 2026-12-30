@@ -28,41 +28,6 @@ class CreditCode(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreditCode) -> dict:
-    out: dict = {}
-    out["AwsAccountId"] = value["aws_account_id"]
-    import capo_partnercentral_benefits.types.monetary_value
-
-    out["Value"] = (
-        capo_partnercentral_benefits.types.monetary_value.serialize_aws_json_1_0(
-            value["value"]
-        )
-    )
-    out["AwsCreditCode"] = value["aws_credit_code"]
-    import capo_partnercentral_benefits.types.benefit_allocation_status
-
-    out["Status"] = (
-        capo_partnercentral_benefits.types.benefit_allocation_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_partnercentral_benefits.types.timestamp
-
-    out["IssuedAt"] = (
-        capo_partnercentral_benefits.types.timestamp.serialize_aws_json_1_0(
-            value["issued_at"]
-        )
-    )
-    import capo_partnercentral_benefits.types.timestamp
-
-    out["ExpiresAt"] = (
-        capo_partnercentral_benefits.types.timestamp.serialize_aws_json_1_0(
-            value["expires_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreditCode:
     out: CreditCode = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:

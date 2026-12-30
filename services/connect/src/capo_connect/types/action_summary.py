@@ -14,16 +14,6 @@ class ActionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionSummary) -> dict:
-    out: dict = {}
-    import capo_connect.types.action_type
-
-    out["ActionType"] = capo_connect.types.action_type.serialize_json(
-        value["action_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ActionSummary:
     out: ActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ActionType") is not None:

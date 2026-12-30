@@ -18,13 +18,6 @@ class BatchExecuteStatementException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchExecuteStatementException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    out["StatementId"] = value["statement_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchExecuteStatementException_:
     out: BatchExecuteStatementException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

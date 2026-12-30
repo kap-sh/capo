@@ -16,21 +16,6 @@ class DeleteDirectConnectGatewayAssociationProposalResult(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DeleteDirectConnectGatewayAssociationProposalResult,
-) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_association_proposal" in value:
-        import capo_direct_connect.types.direct_connect_gateway_association_proposal
-
-        out["directConnectGatewayAssociationProposal"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_proposal.serialize_aws_json_1_1(
-                value["direct_connect_gateway_association_proposal"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DeleteDirectConnectGatewayAssociationProposalResult:
@@ -47,19 +32,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDirectConnectGatewayAssociationProposalResult) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_association_proposal" in value:
-        import capo_direct_connect.types.direct_connect_gateway_association_proposal
-
-        out["directConnectGatewayAssociationProposal"] = (
-            capo_direct_connect.types.direct_connect_gateway_association_proposal.serialize_cbor(
-                value["direct_connect_gateway_association_proposal"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteDirectConnectGatewayAssociationProposalResult:
     out: DeleteDirectConnectGatewayAssociationProposalResult = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayAssociationProposal") is not None:

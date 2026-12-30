@@ -48,67 +48,6 @@ class Subdomain(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Subdomain) -> dict:
-    out: dict = {}
-    if "subdomain_name" in value:
-        out["subdomainName"] = value["subdomain_name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "fqdn" in value:
-        out["fqdn"] = value["fqdn"]
-    if "depth" in value:
-        out["depth"] = value["depth"]
-    if "state" in value:
-        import capo_lightsail.types.subdomain_state
-
-        out["state"] = capo_lightsail.types.subdomain_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "attached_resource" in value:
-        import capo_lightsail.types.subdomain_attachable_resource
-
-        out["attachedResource"] = (
-            capo_lightsail.types.subdomain_attachable_resource.serialize_aws_json_1_1(
-                value["attached_resource"]
-            )
-        )
-    if "attaching_resource" in value:
-        import capo_lightsail.types.subdomain_attachable_resource
-
-        out["attachingResource"] = (
-            capo_lightsail.types.subdomain_attachable_resource.serialize_aws_json_1_1(
-                value["attaching_resource"]
-            )
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "parent_fqdn" in value:
-        out["parentFqdn"] = value["parent_fqdn"]
-    if "children" in value:
-        import capo_lightsail.types.subdomain_list
-
-        out["children"] = capo_lightsail.types.subdomain_list.serialize_aws_json_1_1(
-            value["children"]
-        )
-    if "tags" in value:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Subdomain:
     out: Subdomain = {}  # type: ignore[typeddict-item]
     if data.get("subdomainName") is not None:

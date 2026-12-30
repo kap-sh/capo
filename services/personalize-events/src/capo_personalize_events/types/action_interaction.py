@@ -71,49 +71,6 @@ def serialize_json(value: ActionInteraction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActionInteraction:
-    out: ActionInteraction = {}  # type: ignore[typeddict-item]
-    if data.get("actionId") is not None:
-        out["action_id"] = data["actionId"]
-    else:
-        out["action_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("timestamp") is not None:
-        import capo_personalize_events.types.date
-
-        out["timestamp"] = capo_personalize_events.types.date.deserialize_json(
-            data["timestamp"]
-        )
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("eventType") is not None:
-        out["event_type"] = data["eventType"]
-    else:
-        out["event_type"] = ""
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    if data.get("recommendationId") is not None:
-        out["recommendation_id"] = data["recommendationId"]
-    if data.get("impression") is not None:
-        import capo_personalize_events.types.action_impression
-
-        out["impression"] = (
-            capo_personalize_events.types.action_impression.deserialize_json(
-                data["impression"]
-            )
-        )
-    if data.get("properties") is not None:
-        out["properties"] = data["properties"]
-    return out
-
-
 def redact_sensitive(value: ActionInteraction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_id" in value:

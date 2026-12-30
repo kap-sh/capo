@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.qbusiness#ChatMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ChatMode: TypeAlias = Literal[
     "RETRIEVAL_MODE",
@@ -12,7 +12,3 @@ ChatMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ChatMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ChatMode:
-    return cast(ChatMode, data)

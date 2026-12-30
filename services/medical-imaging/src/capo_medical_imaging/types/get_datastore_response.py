@@ -18,18 +18,6 @@ class GetDatastoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDatastoreResponse) -> dict:
-    out: dict = {}
-    import capo_medical_imaging.types.datastore_properties
-
-    out["datastoreProperties"] = (
-        capo_medical_imaging.types.datastore_properties.serialize_json(
-            value["datastore_properties"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDatastoreResponse:
     out: GetDatastoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreProperties") is not None:

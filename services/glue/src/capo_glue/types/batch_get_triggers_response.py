@@ -17,25 +17,6 @@ class BatchGetTriggersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetTriggersResponse) -> dict:
-    out: dict = {}
-    if "triggers" in value:
-        import capo_glue.types.trigger_list
-
-        out["Triggers"] = capo_glue.types.trigger_list.serialize_aws_json_1_1(
-            value["triggers"]
-        )
-    if "triggers_not_found" in value:
-        import capo_glue.types.trigger_name_list
-
-        out["TriggersNotFound"] = (
-            capo_glue.types.trigger_name_list.serialize_aws_json_1_1(
-                value["triggers_not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetTriggersResponse:
     out: BatchGetTriggersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Triggers") is not None:

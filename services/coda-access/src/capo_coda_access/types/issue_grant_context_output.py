@@ -16,16 +16,6 @@ class IssueGrantContextOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IssueGrantContextOutput) -> dict:
-    out: dict = {}
-    import capo_coda_access.types.grant_context
-
-    out["GrantContext"] = capo_coda_access.types.grant_context.serialize_aws_json_1_0(
-        value["grant_context"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IssueGrantContextOutput:
     out: IssueGrantContextOutput = {}  # type: ignore[typeddict-item]
     if data.get("GrantContext") is not None:

@@ -45,67 +45,6 @@ class RegionDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionDescription) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "region_name" in value:
-        out["RegionName"] = value["region_name"]
-    if "region_type" in value:
-        import capo_directory_service.types.region_type
-
-        out["RegionType"] = (
-            capo_directory_service.types.region_type.serialize_aws_json_1_1(
-                value["region_type"]
-            )
-        )
-    if "status" in value:
-        import capo_directory_service.types.directory_stage
-
-        out["Status"] = (
-            capo_directory_service.types.directory_stage.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "vpc_settings" in value:
-        import capo_directory_service.types.directory_vpc_settings
-
-        out["VpcSettings"] = (
-            capo_directory_service.types.directory_vpc_settings.serialize_aws_json_1_1(
-                value["vpc_settings"]
-            )
-        )
-    if "desired_number_of_domain_controllers" in value:
-        out["DesiredNumberOfDomainControllers"] = value[
-            "desired_number_of_domain_controllers"
-        ]
-    if "launch_time" in value:
-        import capo_directory_service.types.launch_time
-
-        out["LaunchTime"] = (
-            capo_directory_service.types.launch_time.serialize_aws_json_1_1(
-                value["launch_time"]
-            )
-        )
-    if "status_last_updated_date_time" in value:
-        import capo_directory_service.types.state_last_updated_date_time
-
-        out["StatusLastUpdatedDateTime"] = (
-            capo_directory_service.types.state_last_updated_date_time.serialize_aws_json_1_1(
-                value["status_last_updated_date_time"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_aws_json_1_1(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
     out: RegionDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -168,61 +107,6 @@ def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegionDescription) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "region_name" in value:
-        out["RegionName"] = value["region_name"]
-    if "region_type" in value:
-        import capo_directory_service.types.region_type
-
-        out["RegionType"] = capo_directory_service.types.region_type.serialize_cbor(
-            value["region_type"]
-        )
-    if "status" in value:
-        import capo_directory_service.types.directory_stage
-
-        out["Status"] = capo_directory_service.types.directory_stage.serialize_cbor(
-            value["status"]
-        )
-    if "vpc_settings" in value:
-        import capo_directory_service.types.directory_vpc_settings
-
-        out["VpcSettings"] = (
-            capo_directory_service.types.directory_vpc_settings.serialize_cbor(
-                value["vpc_settings"]
-            )
-        )
-    if "desired_number_of_domain_controllers" in value:
-        out["DesiredNumberOfDomainControllers"] = value[
-            "desired_number_of_domain_controllers"
-        ]
-    if "launch_time" in value:
-        import capo_directory_service.types.launch_time
-
-        out["LaunchTime"] = capo_directory_service.types.launch_time.serialize_cbor(
-            value["launch_time"]
-        )
-    if "status_last_updated_date_time" in value:
-        import capo_directory_service.types.state_last_updated_date_time
-
-        out["StatusLastUpdatedDateTime"] = (
-            capo_directory_service.types.state_last_updated_date_time.serialize_cbor(
-                value["status_last_updated_date_time"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_cbor(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RegionDescription:
     out: RegionDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

@@ -18,17 +18,6 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkInterface) -> dict:
-    out: dict = {}
-    if "attachment_id" in value:
-        out["attachmentId"] = value["attachment_id"]
-    if "ipv6_address" in value:
-        out["ipv6Address"] = value["ipv6_address"]
-    if "private_ipv4_address" in value:
-        out["privateIpv4Address"] = value["private_ipv4_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:

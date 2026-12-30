@@ -36,15 +36,6 @@ class HostedConfigurationVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HostedConfigurationVersion) -> dict:
-    out: dict = {}
-    if "content" in value:
-        import capo_appconfig.types.blob
-
-        out["Content"] = capo_appconfig.types.blob.serialize_json(value["content"])
-    return out
-
-
 def deserialize_json(data: dict) -> HostedConfigurationVersion:
     out: HostedConfigurationVersion = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:

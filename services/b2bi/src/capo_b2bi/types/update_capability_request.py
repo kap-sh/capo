@@ -49,30 +49,3 @@ def serialize_aws_json_1_0(value: UpdateCapabilityRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateCapabilityRequest:
-    out: UpdateCapabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("capabilityId") is not None:
-        out["capability_id"] = data["capabilityId"]
-    else:
-        out["capability_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("configuration") is not None:
-        import capo_b2bi.types.capability_configuration
-
-        out["configuration"] = (
-            capo_b2bi.types.capability_configuration.deserialize_aws_json_1_0(
-                data["configuration"]
-            )
-        )
-    if data.get("instructionsDocuments") is not None:
-        import capo_b2bi.types.instructions_documents
-
-        out["instructions_documents"] = (
-            capo_b2bi.types.instructions_documents.deserialize_aws_json_1_0(
-                data["instructionsDocuments"]
-            )
-        )
-    return out

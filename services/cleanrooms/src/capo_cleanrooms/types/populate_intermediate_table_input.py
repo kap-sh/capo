@@ -51,35 +51,6 @@ def serialize_json(value: PopulateIntermediateTableInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PopulateIntermediateTableInput:
-    out: PopulateIntermediateTableInput = {}  # type: ignore[typeddict-item]
-    if data.get("intermediateTableIdentifier") is not None:
-        out["intermediate_table_identifier"] = data["intermediateTableIdentifier"]
-    else:
-        out["intermediate_table_identifier"] = ""
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("parameters") is not None:
-        import capo_cleanrooms.types.parameter_map
-
-        out["parameters"] = capo_cleanrooms.types.parameter_map.deserialize_json(
-            data["parameters"]
-        )
-    if data.get("computeConfiguration") is not None:
-        import capo_cleanrooms.types.intermediate_table_compute_configuration
-
-        out["compute_configuration"] = (
-            capo_cleanrooms.types.intermediate_table_compute_configuration.deserialize_json(
-                data["computeConfiguration"]
-            )
-        )
-    if data.get("analysisPayerAccountId") is not None:
-        out["analysis_payer_account_id"] = data["analysisPayerAccountId"]
-    return out
-
-
 def redact_sensitive(value: PopulateIntermediateTableInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:

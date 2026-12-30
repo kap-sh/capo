@@ -29,29 +29,6 @@ class DatabaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseSummary) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "component_id" in value:
-        out["ComponentId"] = value["component_id"]
-    if "database_id" in value:
-        out["DatabaseId"] = value["database_id"]
-    if "database_type" in value:
-        import capo_ssm_sap.types.database_type
-
-        out["DatabaseType"] = capo_ssm_sap.types.database_type.serialize_json(
-            value["database_type"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "tags" in value:
-        import capo_ssm_sap.types.tag_map
-
-        out["Tags"] = capo_ssm_sap.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DatabaseSummary:
     out: DatabaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

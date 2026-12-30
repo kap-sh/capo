@@ -11,15 +11,6 @@ SubscriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionList) -> list:
-    import capo_iot_data_plane.types.subscription_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_iot_data_plane.types.subscription_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SubscriptionList:
     import capo_iot_data_plane.types.subscription_summary
 

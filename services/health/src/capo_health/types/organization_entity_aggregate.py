@@ -25,28 +25,6 @@ class OrganizationEntityAggregate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationEntityAggregate) -> dict:
-    out: dict = {}
-    if "event_arn" in value:
-        out["eventArn"] = value["event_arn"]
-    out["count"] = value.get("count", 0)
-    if "statuses" in value:
-        import capo_health.types.entity_statuses
-
-        out["statuses"] = capo_health.types.entity_statuses.serialize_aws_json_1_1(
-            value["statuses"]
-        )
-    if "accounts" in value:
-        import capo_health.types.account_entity_aggregates_list
-
-        out["accounts"] = (
-            capo_health.types.account_entity_aggregates_list.serialize_aws_json_1_1(
-                value["accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrganizationEntityAggregate:
     out: OrganizationEntityAggregate = {}  # type: ignore[typeddict-item]
     if data.get("eventArn") is not None:
@@ -73,28 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEntityAggregate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationEntityAggregate) -> dict:
-    out: dict = {}
-    if "event_arn" in value:
-        out["eventArn"] = value["event_arn"]
-    out["count"] = value.get("count", 0)
-    if "statuses" in value:
-        import capo_health.types.entity_statuses
-
-        out["statuses"] = capo_health.types.entity_statuses.serialize_cbor(
-            value["statuses"]
-        )
-    if "accounts" in value:
-        import capo_health.types.account_entity_aggregates_list
-
-        out["accounts"] = (
-            capo_health.types.account_entity_aggregates_list.serialize_cbor(
-                value["accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationEntityAggregate:
     out: OrganizationEntityAggregate = {}  # type: ignore[typeddict-item]
     if data.get("eventArn") is not None:

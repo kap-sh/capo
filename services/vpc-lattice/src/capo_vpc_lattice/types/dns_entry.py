@@ -11,15 +11,6 @@ class DnsEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsEntry) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "hosted_zone_id" in value:
-        out["hostedZoneId"] = value["hosted_zone_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DnsEntry:
     out: DnsEntry = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:

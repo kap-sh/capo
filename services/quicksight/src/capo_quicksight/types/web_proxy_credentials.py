@@ -22,16 +22,3 @@ def serialize_json(value: WebProxyCredentials) -> dict:
     out["WebProxyUsername"] = value["web_proxy_username"]
     out["WebProxyPassword"] = value["web_proxy_password"]
     return out
-
-
-def deserialize_json(data: dict) -> WebProxyCredentials:
-    out: WebProxyCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("WebProxyUsername") is not None:
-        out["web_proxy_username"] = data["WebProxyUsername"]
-    else:
-        out["web_proxy_username"] = ""
-    if data.get("WebProxyPassword") is not None:
-        out["web_proxy_password"] = data["WebProxyPassword"]
-    else:
-        out["web_proxy_password"] = ""
-    return out

@@ -31,26 +31,3 @@ def serialize_json(value: PutSuppressedDestinationRequest) -> dict:
     if "tenant_name" in value:
         out["TenantName"] = value["tenant_name"]
     return out
-
-
-def deserialize_json(data: dict) -> PutSuppressedDestinationRequest:
-    out: PutSuppressedDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailAddress") is not None:
-        out["email_address"] = data["EmailAddress"]
-    else:
-        out["email_address"] = ""
-    if data.get("Reason") is not None:
-        import capo_sesv2.types.suppression_list_reason
-
-        out["reason"] = capo_sesv2.types.suppression_list_reason.deserialize_json(
-            data["Reason"]
-        )
-    else:
-        import typing
-
-        out["reason"] = typing.cast(
-            "capo_sesv2.types.suppression_list_reason.SuppressionListReason", ""
-        )
-    if data.get("TenantName") is not None:
-        out["tenant_name"] = data["TenantName"]
-    return out

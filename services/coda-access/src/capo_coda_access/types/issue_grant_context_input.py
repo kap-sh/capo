@@ -24,16 +24,3 @@ def serialize_aws_json_1_0(value: IssueGrantContextInput) -> dict:
     out["AccessGroupArn"] = value["access_group_arn"]
     out["CapabilityGrantArn"] = value["capability_grant_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> IssueGrantContextInput:
-    out: IssueGrantContextInput = {}  # type: ignore[typeddict-item]
-    if data.get("AccessGroupArn") is not None:
-        out["access_group_arn"] = data["AccessGroupArn"]
-    else:
-        out["access_group_arn"] = ""
-    if data.get("CapabilityGrantArn") is not None:
-        out["capability_grant_arn"] = data["CapabilityGrantArn"]
-    else:
-        out["capability_grant_arn"] = ""
-    return out

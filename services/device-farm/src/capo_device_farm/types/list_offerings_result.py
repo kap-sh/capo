@@ -17,19 +17,6 @@ class ListOfferingsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOfferingsResult) -> dict:
-    out: dict = {}
-    if "offerings" in value:
-        import capo_device_farm.types.offerings
-
-        out["offerings"] = capo_device_farm.types.offerings.serialize_aws_json_1_1(
-            value["offerings"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListOfferingsResult:
     out: ListOfferingsResult = {}  # type: ignore[typeddict-item]
     if data.get("offerings") is not None:

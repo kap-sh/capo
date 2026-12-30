@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.external_authority_configuration
@@ -56,33 +54,3 @@ def serialize_ec2_query(
                 "true" if value["remove_external_authority_configuration"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyIpamScopeRequest:
-    out: ModifyIpamScopeRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_scope_id = el.find("IpamScopeId")
-    if child_ipam_scope_id is not None:
-        out["ipam_scope_id"] = str(child_ipam_scope_id.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_external_authority_configuration = el.find("ExternalAuthorityConfiguration")
-    if child_external_authority_configuration is not None:
-        import capo_ec2.types.external_authority_configuration
-
-        out["external_authority_configuration"] = (
-            capo_ec2.types.external_authority_configuration.deserialize_ec2_query(
-                child_external_authority_configuration
-            )
-        )
-    child_remove_external_authority_configuration = el.find(
-        "RemoveExternalAuthorityConfiguration"
-    )
-    if child_remove_external_authority_configuration is not None:
-        out["remove_external_authority_configuration"] = (
-            child_remove_external_authority_configuration.text or ""
-        ).lower() == "true"
-    return out

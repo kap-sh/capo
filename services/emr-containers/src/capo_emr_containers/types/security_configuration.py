@@ -40,37 +40,6 @@ class SecurityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityConfiguration) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_emr_containers.types.date
-
-        out["createdAt"] = capo_emr_containers.types.date.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "security_configuration_data" in value:
-        import capo_emr_containers.types.security_configuration_data
-
-        out["securityConfigurationData"] = (
-            capo_emr_containers.types.security_configuration_data.serialize_json(
-                value["security_configuration_data"]
-            )
-        )
-    if "tags" in value:
-        import capo_emr_containers.types.tag_map
-
-        out["tags"] = capo_emr_containers.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityConfiguration:
     out: SecurityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

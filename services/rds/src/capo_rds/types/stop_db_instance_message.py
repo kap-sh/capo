@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.string
@@ -42,21 +40,3 @@ def serialize_query(
                 "true" if value["detach_from_db_capacity_reservation"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> StopDBInstanceMessage:
-    out: StopDBInstanceMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_db_snapshot_identifier = el.find("DBSnapshotIdentifier")
-    if child_db_snapshot_identifier is not None:
-        out["db_snapshot_identifier"] = str(child_db_snapshot_identifier.text or "")
-    child_detach_from_db_capacity_reservation = el.find(
-        "DetachFromDBCapacityReservation"
-    )
-    if child_detach_from_db_capacity_reservation is not None:
-        out["detach_from_db_capacity_reservation"] = (
-            child_detach_from_db_capacity_reservation.text or ""
-        ).lower() == "true"
-    return out

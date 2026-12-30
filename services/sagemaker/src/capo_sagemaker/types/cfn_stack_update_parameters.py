@@ -20,18 +20,3 @@ def serialize_aws_json_1_1(value: CfnStackUpdateParameters) -> list:
             capo_sagemaker.types.cfn_stack_update_parameter.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> CfnStackUpdateParameters:
-    import capo_sagemaker.types.cfn_stack_update_parameter
-
-    out: CfnStackUpdateParameters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.cfn_stack_update_parameter.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

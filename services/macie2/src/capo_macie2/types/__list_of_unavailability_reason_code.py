@@ -11,15 +11,6 @@ __listOfUnavailabilityReasonCode: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfUnavailabilityReasonCode) -> list:
-    import capo_macie2.types.unavailability_reason_code
-
-    out: list = []
-    for item in value:
-        out.append(capo_macie2.types.unavailability_reason_code.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfUnavailabilityReasonCode:
     import capo_macie2.types.unavailability_reason_code
 

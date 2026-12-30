@@ -11,15 +11,6 @@ ServiceGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceGroups) -> list:
-    import capo_application_signals.types.service_group
-
-    out: list = []
-    for item in value:
-        out.append(capo_application_signals.types.service_group.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ServiceGroups:
     import capo_application_signals.types.service_group
 

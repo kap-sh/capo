@@ -43,29 +43,6 @@ def serialize_json(value: SearchCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchCriteria:
-    out: SearchCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("searchQuery") is not None:
-        out["search_query"] = data["searchQuery"]
-    else:
-        out["search_query"] = ""
-    if data.get("memoryStrategyId") is not None:
-        out["memory_strategy_id"] = data["memoryStrategyId"]
-    if data.get("topK") is not None:
-        out["top_k"] = data["topK"]
-    else:
-        out["top_k"] = 10
-    if data.get("metadataFilters") is not None:
-        import capo_bedrock_agentcore.types.memory_metadata_filter_list
-
-        out["metadata_filters"] = (
-            capo_bedrock_agentcore.types.memory_metadata_filter_list.deserialize_json(
-                data["metadataFilters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SearchCriteria) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_query" in value:

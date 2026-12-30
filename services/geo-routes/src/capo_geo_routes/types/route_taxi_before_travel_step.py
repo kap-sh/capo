@@ -20,21 +20,6 @@ class RouteTaxiBeforeTravelStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTaxiBeforeTravelStep) -> dict:
-    out: dict = {}
-    out["Duration"] = value["duration"]
-    if "instruction" in value:
-        out["Instruction"] = value["instruction"]
-    import capo_geo_routes.types.route_taxi_before_travel_step_type
-
-    out["Type"] = (
-        capo_geo_routes.types.route_taxi_before_travel_step_type.serialize_json(
-            value["type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTaxiBeforeTravelStep:
     out: RouteTaxiBeforeTravelStep = {}  # type: ignore[typeddict-item]
     if data.get("Duration") is not None:

@@ -40,43 +40,6 @@ class ActionGroupInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionGroupInvocationInput) -> dict:
-    out: dict = {}
-    if "action_group_name" in value:
-        out["actionGroupName"] = value["action_group_name"]
-    if "verb" in value:
-        out["verb"] = value["verb"]
-    if "api_path" in value:
-        out["apiPath"] = value["api_path"]
-    if "parameters" in value:
-        import capo_bedrock_agent_runtime.types.parameters
-
-        out["parameters"] = capo_bedrock_agent_runtime.types.parameters.serialize_json(
-            value["parameters"]
-        )
-    if "request_body" in value:
-        import capo_bedrock_agent_runtime.types.request_body
-
-        out["requestBody"] = (
-            capo_bedrock_agent_runtime.types.request_body.serialize_json(
-                value["request_body"]
-            )
-        )
-    if "function" in value:
-        out["function"] = value["function"]
-    if "execution_type" in value:
-        import capo_bedrock_agent_runtime.types.execution_type
-
-        out["executionType"] = (
-            capo_bedrock_agent_runtime.types.execution_type.serialize_json(
-                value["execution_type"]
-            )
-        )
-    if "invocation_id" in value:
-        out["invocationId"] = value["invocation_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActionGroupInvocationInput:
     out: ActionGroupInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("actionGroupName") is not None:

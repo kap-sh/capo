@@ -18,18 +18,6 @@ class GetCampaignTemplateResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCampaignTemplateResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_marketing.types.campaign_template
-
-    out["CampaignTemplate"] = (
-        capo_partnercentral_marketing.types.campaign_template.serialize_cbor(
-            value["campaign_template"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetCampaignTemplateResponse:
     out: GetCampaignTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("CampaignTemplate") is not None:

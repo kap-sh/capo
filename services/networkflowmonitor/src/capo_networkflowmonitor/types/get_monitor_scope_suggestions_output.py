@@ -26,33 +26,6 @@ class GetMonitorScopeSuggestionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMonitorScopeSuggestionsOutput) -> dict:
-    out: dict = {}
-    import capo_networkflowmonitor.types.scope_coverage_status
-
-    out["status"] = capo_networkflowmonitor.types.scope_coverage_status.serialize_json(
-        value["status"]
-    )
-    import capo_networkflowmonitor.types.account_to_add_list
-
-    out["accountsToAdd"] = (
-        capo_networkflowmonitor.types.account_to_add_list.serialize_json(
-            value["accounts_to_add"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "updated_at" in value:
-        import capo_networkflowmonitor.types.iso8601_timestamp
-
-        out["updatedAt"] = (
-            capo_networkflowmonitor.types.iso8601_timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMonitorScopeSuggestionsOutput:
     out: GetMonitorScopeSuggestionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

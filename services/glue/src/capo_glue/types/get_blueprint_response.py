@@ -14,17 +14,6 @@ class GetBlueprintResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlueprintResponse) -> dict:
-    out: dict = {}
-    if "blueprint" in value:
-        import capo_glue.types.blueprint
-
-        out["Blueprint"] = capo_glue.types.blueprint.serialize_aws_json_1_1(
-            value["blueprint"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBlueprintResponse:
     out: GetBlueprintResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprint") is not None:

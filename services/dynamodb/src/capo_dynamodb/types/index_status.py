@@ -11,9 +11,5 @@ IndexStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IndexStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> IndexStatus:
     return cast(IndexStatus, data)

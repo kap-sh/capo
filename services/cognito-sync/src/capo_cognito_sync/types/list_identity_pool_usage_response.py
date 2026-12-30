@@ -24,23 +24,6 @@ class ListIdentityPoolUsageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdentityPoolUsageResponse) -> dict:
-    out: dict = {}
-    if "identity_pool_usages" in value:
-        import capo_cognito_sync.types.identity_pool_usage_list
-
-        out["IdentityPoolUsages"] = (
-            capo_cognito_sync.types.identity_pool_usage_list.serialize_json(
-                value["identity_pool_usages"]
-            )
-        )
-    out["MaxResults"] = value.get("max_results", 0)
-    out["Count"] = value.get("count", 0)
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIdentityPoolUsageResponse:
     out: ListIdentityPoolUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolUsages") is not None:

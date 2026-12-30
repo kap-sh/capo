@@ -11,17 +11,6 @@ ExperimentRunSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentRunSummaryList) -> list:
-    import capo_cloudwatchomni.types.experiment_run_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cloudwatchomni.types.experiment_run_summary.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ExperimentRunSummaryList:
     import capo_cloudwatchomni.types.experiment_run_summary
 

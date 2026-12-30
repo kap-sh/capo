@@ -21,28 +21,6 @@ class ListGroupingAttributeDefinitionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupingAttributeDefinitionsOutput) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.grouping_attribute_definitions
-
-    out["GroupingAttributeDefinitions"] = (
-        capo_application_signals.types.grouping_attribute_definitions.serialize_json(
-            value["grouping_attribute_definitions"]
-        )
-    )
-    if "updated_at" in value:
-        import capo_application_signals.types._prelude.timestamp
-
-        out["UpdatedAt"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
-                value["updated_at"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroupingAttributeDefinitionsOutput:
     out: ListGroupingAttributeDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GroupingAttributeDefinitions") is not None:

@@ -32,37 +32,6 @@ class CommandExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandExecutionSummary) -> dict:
-    out: dict = {}
-    if "command_arn" in value:
-        out["commandArn"] = value["command_arn"]
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "target_arn" in value:
-        out["targetArn"] = value["target_arn"]
-    if "status" in value:
-        import capo_iot.types.command_execution_status
-
-        out["status"] = capo_iot.types.command_execution_status.serialize_json(
-            value["status"]
-        )
-    if "created_at" in value:
-        import capo_iot.types.date_type
-
-        out["createdAt"] = capo_iot.types.date_type.serialize_json(value["created_at"])
-    if "started_at" in value:
-        import capo_iot.types.date_type
-
-        out["startedAt"] = capo_iot.types.date_type.serialize_json(value["started_at"])
-    if "completed_at" in value:
-        import capo_iot.types.date_type
-
-        out["completedAt"] = capo_iot.types.date_type.serialize_json(
-            value["completed_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CommandExecutionSummary:
     out: CommandExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("commandArn") is not None:

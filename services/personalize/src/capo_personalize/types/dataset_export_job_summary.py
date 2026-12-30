@@ -28,31 +28,6 @@ class DatasetExportJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetExportJobSummary) -> dict:
-    out: dict = {}
-    if "dataset_export_job_arn" in value:
-        out["datasetExportJobArn"] = value["dataset_export_job_arn"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_date_time" in value:
-        import capo_personalize.types.date
-
-        out["creationDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_personalize.types.date
-
-        out["lastUpdatedDateTime"] = capo_personalize.types.date.serialize_aws_json_1_1(
-            value["last_updated_date_time"]
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DatasetExportJobSummary:
     out: DatasetExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("datasetExportJobArn") is not None:

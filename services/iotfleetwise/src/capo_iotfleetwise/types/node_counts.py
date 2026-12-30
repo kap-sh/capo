@@ -26,18 +26,6 @@ class NodeCounts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NodeCounts) -> dict:
-    out: dict = {}
-    out["totalNodes"] = value.get("total_nodes", 0)
-    out["totalBranches"] = value.get("total_branches", 0)
-    out["totalSensors"] = value.get("total_sensors", 0)
-    out["totalAttributes"] = value.get("total_attributes", 0)
-    out["totalActuators"] = value.get("total_actuators", 0)
-    out["totalStructs"] = value.get("total_structs", 0)
-    out["totalProperties"] = value.get("total_properties", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> NodeCounts:
     out: NodeCounts = {}  # type: ignore[typeddict-item]
     if data.get("totalNodes") is not None:

@@ -25,17 +25,6 @@ class ListRulesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRulesOutput) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "rule_description" in value:
-        out["ruleDescription"] = value["rule_description"]
-    if "rule_id" in value:
-        out["ruleId"] = value["rule_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRulesOutput:
     out: ListRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

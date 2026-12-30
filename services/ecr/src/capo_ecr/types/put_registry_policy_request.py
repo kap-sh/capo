@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: PutRegistryPolicyRequest) -> dict:
     out: dict = {}
     out["policyText"] = value["policy_text"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRegistryPolicyRequest:
-    out: PutRegistryPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyText") is not None:
-        out["policy_text"] = data["policyText"]
-    else:
-        out["policy_text"] = ""
-    return out

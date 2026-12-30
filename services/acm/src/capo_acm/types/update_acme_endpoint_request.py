@@ -53,34 +53,3 @@ def serialize_aws_json_1_1(value: UpdateAcmeEndpointRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAcmeEndpointRequest:
-    out: UpdateAcmeEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcmeEndpointArn") is not None:
-        out["acme_endpoint_arn"] = data["AcmeEndpointArn"]
-    else:
-        out["acme_endpoint_arn"] = ""
-    if data.get("AuthorizationBehavior") is not None:
-        import capo_acm.types.acme_authorization_behavior
-
-        out["authorization_behavior"] = (
-            capo_acm.types.acme_authorization_behavior.deserialize_aws_json_1_1(
-                data["AuthorizationBehavior"]
-            )
-        )
-    if data.get("Contact") is not None:
-        import capo_acm.types.acme_contact
-
-        out["contact"] = capo_acm.types.acme_contact.deserialize_aws_json_1_1(
-            data["Contact"]
-        )
-    if data.get("CertificateAuthority") is not None:
-        import capo_acm.types.certificate_authority
-
-        out["certificate_authority"] = (
-            capo_acm.types.certificate_authority.deserialize_aws_json_1_1(
-                data["CertificateAuthority"]
-            )
-        )
-    return out

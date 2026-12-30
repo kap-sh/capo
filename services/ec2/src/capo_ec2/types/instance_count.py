@@ -19,20 +19,6 @@ class InstanceCount(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: InstanceCount, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_count" in value:
-        pairs.append((f"{key_prefix}InstanceCount", str(value["instance_count"])))
-    if "state" in value:
-        import capo_ec2.types.listing_state
-
-        capo_ec2.types.listing_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> InstanceCount:
     out: InstanceCount = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")

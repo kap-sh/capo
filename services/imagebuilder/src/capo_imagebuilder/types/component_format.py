@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.imagebuilder#ComponentFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ComponentFormat: TypeAlias = Literal["SHELL",]
 
@@ -8,7 +8,3 @@ ComponentFormat: TypeAlias = Literal["SHELL",]
 # --- restJson1 ser/de ---
 def serialize_json(value: ComponentFormat) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ComponentFormat:
-    return cast(ComponentFormat, data)

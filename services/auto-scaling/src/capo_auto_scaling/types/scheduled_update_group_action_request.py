@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.auto_scaling_group_desired_capacity
     import capo_auto_scaling.types.auto_scaling_group_max_size
@@ -76,40 +74,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}DesiredCapacity", str(value["desired_capacity"])))
     if "time_zone" in value:
         pairs.append((f"{key_prefix}TimeZone", str(value["time_zone"])))
-
-
-def deserialize_query(el: Element) -> ScheduledUpdateGroupActionRequest:
-    out: ScheduledUpdateGroupActionRequest = {}  # type: ignore[typeddict-item]
-    child_scheduled_action_name = el.find("ScheduledActionName")
-    if child_scheduled_action_name is not None:
-        out["scheduled_action_name"] = str(child_scheduled_action_name.text or "")
-    child_start_time = el.find("StartTime")
-    if child_start_time is not None:
-        import capo_auto_scaling.types.timestamp_type
-
-        out["start_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
-            child_start_time
-        )
-    child_end_time = el.find("EndTime")
-    if child_end_time is not None:
-        import capo_auto_scaling.types.timestamp_type
-
-        out["end_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
-            child_end_time
-        )
-    child_recurrence = el.find("Recurrence")
-    if child_recurrence is not None:
-        out["recurrence"] = str(child_recurrence.text or "")
-    child_min_size = el.find("MinSize")
-    if child_min_size is not None:
-        out["min_size"] = int(child_min_size.text or "")
-    child_max_size = el.find("MaxSize")
-    if child_max_size is not None:
-        out["max_size"] = int(child_max_size.text or "")
-    child_desired_capacity = el.find("DesiredCapacity")
-    if child_desired_capacity is not None:
-        out["desired_capacity"] = int(child_desired_capacity.text or "")
-    child_time_zone = el.find("TimeZone")
-    if child_time_zone is not None:
-        out["time_zone"] = str(child_time_zone.text or "")
-    return out

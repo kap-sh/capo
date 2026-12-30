@@ -20,19 +20,6 @@ class AIRecommendationPerformanceMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationPerformanceMetric) -> dict:
-    out: dict = {}
-    if "metric" in value:
-        out["Metric"] = value["metric"]
-    if "stat" in value:
-        out["Stat"] = value["stat"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "unit" in value:
-        out["Unit"] = value["unit"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationPerformanceMetric:
     out: AIRecommendationPerformanceMetric = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:

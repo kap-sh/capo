@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.integer_optional
     import capo_rds.types.operator_sensitive_string
@@ -69,34 +67,6 @@ def serialize_query(
         )
     if "init_query" in value:
         pairs.append((f"{key_prefix}InitQuery", str(value["init_query"])))
-
-
-def deserialize_query(el: Element) -> ConnectionPoolConfiguration:
-    out: ConnectionPoolConfiguration = {}  # type: ignore[typeddict-item]
-    child_max_connections_percent = el.find("MaxConnectionsPercent")
-    if child_max_connections_percent is not None:
-        out["max_connections_percent"] = int(child_max_connections_percent.text or "")
-    child_max_idle_connections_percent = el.find("MaxIdleConnectionsPercent")
-    if child_max_idle_connections_percent is not None:
-        out["max_idle_connections_percent"] = int(
-            child_max_idle_connections_percent.text or ""
-        )
-    child_connection_borrow_timeout = el.find("ConnectionBorrowTimeout")
-    if child_connection_borrow_timeout is not None:
-        out["connection_borrow_timeout"] = int(
-            child_connection_borrow_timeout.text or ""
-        )
-    child_session_pinning_filters = el.find("SessionPinningFilters")
-    if child_session_pinning_filters is not None:
-        import capo_rds.types.string_list
-
-        out["session_pinning_filters"] = capo_rds.types.string_list.deserialize_query(
-            child_session_pinning_filters
-        )
-    child_init_query = el.find("InitQuery")
-    if child_init_query is not None:
-        out["init_query"] = str(child_init_query.text or "")
-    return out
 
 
 def redact_sensitive(value: ConnectionPoolConfiguration) -> dict[str, Any]:

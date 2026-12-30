@@ -14,17 +14,6 @@ class HoneycodeMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoneycodeMetadata) -> dict:
-    out: dict = {}
-    if "o_auth_scopes" in value:
-        import capo_appflow.types.o_auth_scope_list
-
-        out["oAuthScopes"] = capo_appflow.types.o_auth_scope_list.serialize_json(
-            value["o_auth_scopes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HoneycodeMetadata:
     out: HoneycodeMetadata = {}  # type: ignore[typeddict-item]
     if data.get("oAuthScopes") is not None:

@@ -9,15 +9,6 @@ SymbolicLinkList: TypeAlias = list["capo_codecommit.types.symbolic_link.Symbolic
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SymbolicLinkList) -> list:
-    import capo_codecommit.types.symbolic_link
-
-    out: list = []
-    for item in value:
-        out.append(capo_codecommit.types.symbolic_link.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SymbolicLinkList:
     import capo_codecommit.types.symbolic_link
 

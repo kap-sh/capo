@@ -40,53 +40,6 @@ class S3Bucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Bucket) -> dict:
-    out: dict = {}
-    if "allows_unencrypted_object_uploads" in value:
-        import capo_macie2.types.allows_unencrypted_object_uploads
-
-        out["allowsUnencryptedObjectUploads"] = (
-            capo_macie2.types.allows_unencrypted_object_uploads.serialize_json(
-                value["allows_unencrypted_object_uploads"]
-            )
-        )
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["createdAt"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["created_at"]
-        )
-    if "default_server_side_encryption" in value:
-        import capo_macie2.types.server_side_encryption
-
-        out["defaultServerSideEncryption"] = (
-            capo_macie2.types.server_side_encryption.serialize_json(
-                value["default_server_side_encryption"]
-            )
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "owner" in value:
-        import capo_macie2.types.s3_bucket_owner
-
-        out["owner"] = capo_macie2.types.s3_bucket_owner.serialize_json(value["owner"])
-    if "public_access" in value:
-        import capo_macie2.types.bucket_public_access
-
-        out["publicAccess"] = capo_macie2.types.bucket_public_access.serialize_json(
-            value["public_access"]
-        )
-    if "tags" in value:
-        import capo_macie2.types.key_value_pair_list
-
-        out["tags"] = capo_macie2.types.key_value_pair_list.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> S3Bucket:
     out: S3Bucket = {}  # type: ignore[typeddict-item]
     if data.get("allowsUnencryptedObjectUploads") is not None:

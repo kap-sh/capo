@@ -38,24 +38,3 @@ def serialize_json(value: WebSearchFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> WebSearchFilters:
-    out: WebSearchFilters = {}  # type: ignore[typeddict-item]
-    if data.get("domainFilter") is not None:
-        import capo_bedrock_agentcore.types.domain_filter
-
-        out["domain_filter"] = (
-            capo_bedrock_agentcore.types.domain_filter.deserialize_json(
-                data["domainFilter"]
-            )
-        )
-    if data.get("publishedDateFilter") is not None:
-        import capo_bedrock_agentcore.types.published_date_filter
-
-        out["published_date_filter"] = (
-            capo_bedrock_agentcore.types.published_date_filter.deserialize_json(
-                data["publishedDateFilter"]
-            )
-        )
-    return out

@@ -14,18 +14,6 @@ class StartTrustedAccessProgramProjectApplicationResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTrustedAccessProgramProjectApplicationResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.trusted_access_program_application_result
-
-    out["result"] = (
-        capo_bedrock.types.trusted_access_program_application_result.serialize_json(
-            value["result"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartTrustedAccessProgramProjectApplicationResponse:
     out: StartTrustedAccessProgramProjectApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:

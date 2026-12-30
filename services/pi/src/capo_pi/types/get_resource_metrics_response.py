@@ -27,35 +27,6 @@ class GetResourceMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourceMetricsResponse) -> dict:
-    out: dict = {}
-    if "aligned_start_time" in value:
-        import capo_pi.types.iso_timestamp
-
-        out["AlignedStartTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
-            value["aligned_start_time"]
-        )
-    if "aligned_end_time" in value:
-        import capo_pi.types.iso_timestamp
-
-        out["AlignedEndTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
-            value["aligned_end_time"]
-        )
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "metric_list" in value:
-        import capo_pi.types.metric_key_data_points_list
-
-        out["MetricList"] = (
-            capo_pi.types.metric_key_data_points_list.serialize_aws_json_1_1(
-                value["metric_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetResourceMetricsResponse:
     out: GetResourceMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AlignedStartTime") is not None:
@@ -88,33 +59,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceMetricsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetResourceMetricsResponse) -> dict:
-    out: dict = {}
-    if "aligned_start_time" in value:
-        import capo_pi.types.iso_timestamp
-
-        out["AlignedStartTime"] = capo_pi.types.iso_timestamp.serialize_cbor(
-            value["aligned_start_time"]
-        )
-    if "aligned_end_time" in value:
-        import capo_pi.types.iso_timestamp
-
-        out["AlignedEndTime"] = capo_pi.types.iso_timestamp.serialize_cbor(
-            value["aligned_end_time"]
-        )
-    if "identifier" in value:
-        out["Identifier"] = value["identifier"]
-    if "metric_list" in value:
-        import capo_pi.types.metric_key_data_points_list
-
-        out["MetricList"] = capo_pi.types.metric_key_data_points_list.serialize_cbor(
-            value["metric_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetResourceMetricsResponse:
     out: GetResourceMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AlignedStartTime") is not None:

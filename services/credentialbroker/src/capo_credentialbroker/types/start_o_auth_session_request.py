@@ -73,47 +73,6 @@ def serialize_json(value: StartOAuthSessionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartOAuthSessionRequest:
-    out: StartOAuthSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("credentialProviderArn") is not None:
-        out["credential_provider_arn"] = data["credentialProviderArn"]
-    else:
-        out["credential_provider_arn"] = ""
-    if data.get("scopes") is not None:
-        import capo_credentialbroker.types.scopes
-
-        out["scopes"] = capo_credentialbroker.types.scopes.deserialize_json(
-            data["scopes"]
-        )
-    if data.get("sessionBindingUrl") is not None:
-        out["session_binding_url"] = data["sessionBindingUrl"]
-    else:
-        out["session_binding_url"] = ""
-    if data.get("resources") is not None:
-        import capo_credentialbroker.types.resources
-
-        out["resources"] = capo_credentialbroker.types.resources.deserialize_json(
-            data["resources"]
-        )
-    if data.get("audiences") is not None:
-        import capo_credentialbroker.types.audiences
-
-        out["audiences"] = capo_credentialbroker.types.audiences.deserialize_json(
-            data["audiences"]
-        )
-    if data.get("customParameters") is not None:
-        import capo_credentialbroker.types.custom_parameters
-
-        out["custom_parameters"] = (
-            capo_credentialbroker.types.custom_parameters.deserialize_json(
-                data["customParameters"]
-            )
-        )
-    if data.get("customState") is not None:
-        out["custom_state"] = data["customState"]
-    return out
-
-
 def redact_sensitive(value: StartOAuthSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_parameters" in value:

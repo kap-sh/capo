@@ -54,35 +54,3 @@ def serialize_xml(
         )
     if "dry_run" in value:
         SubElement(el, "DryRun").text = "true" if value["dry_run"] else "false"
-
-
-def deserialize_xml(el: Element) -> UpdateHostedZoneFeaturesRequest:
-    out: UpdateHostedZoneFeaturesRequest = {}  # type: ignore[typeddict-item]
-    child_hosted_zone_id = el.find("HostedZoneId")
-    if child_hosted_zone_id is not None:
-        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
-    else:
-        out["hosted_zone_id"] = ""
-    child_enable_accelerated_recovery = el.find("EnableAcceleratedRecovery")
-    if child_enable_accelerated_recovery is not None:
-        out["enable_accelerated_recovery"] = (
-            child_enable_accelerated_recovery.text or ""
-        ).lower() == "true"
-    child_enable_public_dns_fallback = el.find("EnablePublicDNSFallback")
-    if child_enable_public_dns_fallback is not None:
-        out["enable_public_dns_fallback"] = (
-            child_enable_public_dns_fallback.text or ""
-        ).lower() == "true"
-    child_change_guardrails = el.find("ChangeGuardrails")
-    if child_change_guardrails is not None:
-        import capo_route_53.types.change_guardrails
-
-        out["change_guardrails"] = (
-            capo_route_53.types.change_guardrails.deserialize_xml(
-                child_change_guardrails
-            )
-        )
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

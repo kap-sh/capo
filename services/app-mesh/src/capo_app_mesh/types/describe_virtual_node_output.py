@@ -16,16 +16,6 @@ class DescribeVirtualNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeVirtualNodeOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.virtual_node_data
-
-    out["virtualNode"] = capo_app_mesh.types.virtual_node_data.serialize_json(
-        value["virtual_node"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeVirtualNodeOutput:
     out: DescribeVirtualNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualNode") is not None:

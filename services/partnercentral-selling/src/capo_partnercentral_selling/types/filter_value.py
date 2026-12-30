@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError, SerializationError
+from capo_partnercentral_selling.errors import SerializationError
 from capo_partnercentral_selling.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -65,33 +65,3 @@ def serialize_aws_json_1_0(value: FilterValue) -> dict:
         }
     else:
         raise SerializationError("FilterValue: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> FilterValue:
-    if data.get("StringValue") is not None:
-        return {"StringValue": data["StringValue"]}
-    elif data.get("StringListValue") is not None:
-        import capo_partnercentral_selling.types.account_filter_string_list
-
-        return {
-            "StringListValue": capo_partnercentral_selling.types.account_filter_string_list.deserialize_aws_json_1_0(
-                data["StringListValue"]
-            )
-        }
-    elif data.get("LongValue") is not None:
-        return {"LongValue": data["LongValue"]}
-    elif data.get("DateValue") is not None:
-        import capo_partnercentral_selling.types.date_time
-
-        return {
-            "DateValue": capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
-                data["DateValue"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("FilterValue: no recognized variant key")

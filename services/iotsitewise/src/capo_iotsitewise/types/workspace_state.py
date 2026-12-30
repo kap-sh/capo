@@ -13,9 +13,5 @@ WorkspaceState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> WorkspaceState:
     return cast(WorkspaceState, data)

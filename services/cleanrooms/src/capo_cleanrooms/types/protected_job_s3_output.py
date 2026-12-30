@@ -9,12 +9,6 @@ class ProtectedJobS3Output(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobS3Output) -> dict:
-    out: dict = {}
-    out["location"] = value["location"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProtectedJobS3Output:
     out: ProtectedJobS3Output = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:

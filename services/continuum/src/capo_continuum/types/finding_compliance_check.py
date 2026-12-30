@@ -21,17 +21,6 @@ class FindingComplianceCheck(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingComplianceCheck) -> dict:
-    out: dict = {}
-    if "uid" in value:
-        out["uid"] = value["uid"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> FindingComplianceCheck:
     out: FindingComplianceCheck = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:

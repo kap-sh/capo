@@ -40,24 +40,3 @@ def serialize_json(value: ListNetworkMigrationMapperSegmentConstructsFilters) ->
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListNetworkMigrationMapperSegmentConstructsFilters:
-    out: ListNetworkMigrationMapperSegmentConstructsFilters = {}  # type: ignore[typeddict-item]
-    if data.get("constructIDs") is not None:
-        import capo_mgn.types.list_network_migration_mapper_segment_constructs_i_ds_filter
-
-        out["construct_i_ds"] = (
-            capo_mgn.types.list_network_migration_mapper_segment_constructs_i_ds_filter.deserialize_json(
-                data["constructIDs"]
-            )
-        )
-    if data.get("constructTypes") is not None:
-        import capo_mgn.types.list_network_migration_mapper_segment_construct_types_filter
-
-        out["construct_types"] = (
-            capo_mgn.types.list_network_migration_mapper_segment_construct_types_filter.deserialize_json(
-                data["constructTypes"]
-            )
-        )
-    return out

@@ -17,12 +17,3 @@ class GetSearchResultExportJobInput(TypedDict, closed=True):
 def serialize_json(value: GetSearchResultExportJobInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSearchResultExportJobInput:
-    out: GetSearchResultExportJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("ExportJobIdentifier") is not None:
-        out["export_job_identifier"] = data["ExportJobIdentifier"]
-    else:
-        out["export_job_identifier"] = ""
-    return out

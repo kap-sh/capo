@@ -14,19 +14,6 @@ class UpdateResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateResourceOutput) -> dict:
-    out: dict = {}
-    if "progress_event" in value:
-        import capo_cloudcontrol.types.progress_event
-
-        out["ProgressEvent"] = (
-            capo_cloudcontrol.types.progress_event.serialize_aws_json_1_0(
-                value["progress_event"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateResourceOutput:
     out: UpdateResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProgressEvent") is not None:

@@ -31,25 +31,6 @@ class EnableFrameworkOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnableFrameworkOutput) -> dict:
-    out: dict = {}
-    out["environment"] = value["environment"]
-    out["framework"] = value["framework"]
-    if "framework_version" in value:
-        out["frameworkVersion"] = value["framework_version"]
-    out["project"] = value["project"]
-    import capo_assurance.types.framework_type
-
-    out["type"] = capo_assurance.types.framework_type.serialize_cbor(value["type"])
-    if "assessment_mode" in value:
-        import capo_assurance.types.assessment_mode
-
-        out["assessmentMode"] = capo_assurance.types.assessment_mode.serialize_cbor(
-            value["assessment_mode"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EnableFrameworkOutput:
     out: EnableFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:

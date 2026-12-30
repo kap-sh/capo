@@ -27,35 +27,6 @@ class AssessmentFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentFinding) -> dict:
-    out: dict = {}
-    if "category" in value:
-        import capo_kafka.types.finding_category
-
-        out["category"] = capo_kafka.types.finding_category.serialize_json(
-            value["category"]
-        )
-    if "finding_id" in value:
-        out["findingId"] = value["finding_id"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "remediation" in value:
-        import capo_kafka.types.finding_remediation
-
-        out["remediation"] = capo_kafka.types.finding_remediation.serialize_json(
-            value["remediation"]
-        )
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    if "severity" in value:
-        import capo_kafka.types.finding_severity
-
-        out["severity"] = capo_kafka.types.finding_severity.serialize_json(
-            value["severity"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentFinding:
     out: AssessmentFinding = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:

@@ -47,57 +47,6 @@ class Service(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Service) -> dict:
-    out: dict = {}
-    if "reference_id" in value:
-        out["ReferenceId"] = value["reference_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "names" in value:
-        import capo_xray.types.service_names
-
-        out["Names"] = capo_xray.types.service_names.serialize_json(value["names"])
-    if "root" in value:
-        out["Root"] = value["root"]
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "start_time" in value:
-        import capo_xray.types.timestamp
-
-        out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_xray.types.timestamp
-
-        out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
-    if "edges" in value:
-        import capo_xray.types.edge_list
-
-        out["Edges"] = capo_xray.types.edge_list.serialize_json(value["edges"])
-    if "summary_statistics" in value:
-        import capo_xray.types.service_statistics
-
-        out["SummaryStatistics"] = capo_xray.types.service_statistics.serialize_json(
-            value["summary_statistics"]
-        )
-    if "duration_histogram" in value:
-        import capo_xray.types.histogram
-
-        out["DurationHistogram"] = capo_xray.types.histogram.serialize_json(
-            value["duration_histogram"]
-        )
-    if "response_time_histogram" in value:
-        import capo_xray.types.histogram
-
-        out["ResponseTimeHistogram"] = capo_xray.types.histogram.serialize_json(
-            value["response_time_histogram"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceId") is not None:

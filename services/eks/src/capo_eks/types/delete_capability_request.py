@@ -19,16 +19,3 @@ class DeleteCapabilityRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCapabilityRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCapabilityRequest:
-    out: DeleteCapabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("capabilityName") is not None:
-        out["capability_name"] = data["capabilityName"]
-    else:
-        out["capability_name"] = ""
-    return out

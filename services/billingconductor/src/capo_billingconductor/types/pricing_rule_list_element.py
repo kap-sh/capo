@@ -60,56 +60,6 @@ class PricingRuleListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingRuleListElement) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "scope" in value:
-        import capo_billingconductor.types.pricing_rule_scope
-
-        out["Scope"] = capo_billingconductor.types.pricing_rule_scope.serialize_json(
-            value["scope"]
-        )
-    if "type" in value:
-        import capo_billingconductor.types.pricing_rule_type
-
-        out["Type"] = capo_billingconductor.types.pricing_rule_type.serialize_json(
-            value["type"]
-        )
-    if "modifier_percentage" in value:
-        out["ModifierPercentage"] = (
-            "NaN"
-            if value["modifier_percentage"] != value["modifier_percentage"]
-            else "Infinity"
-            if value["modifier_percentage"] == float("inf")
-            else "-Infinity"
-            if value["modifier_percentage"] == float("-inf")
-            else value["modifier_percentage"]
-        )
-    if "service" in value:
-        out["Service"] = value["service"]
-    out["AssociatedPricingPlanCount"] = value.get("associated_pricing_plan_count", 0)
-    out["CreationTime"] = value.get("creation_time", 0)
-    out["LastModifiedTime"] = value.get("last_modified_time", 0)
-    if "billing_entity" in value:
-        out["BillingEntity"] = value["billing_entity"]
-    if "tiering" in value:
-        import capo_billingconductor.types.tiering
-
-        out["Tiering"] = capo_billingconductor.types.tiering.serialize_json(
-            value["tiering"]
-        )
-    if "usage_type" in value:
-        out["UsageType"] = value["usage_type"]
-    if "operation" in value:
-        out["Operation"] = value["operation"]
-    return out
-
-
 def deserialize_json(data: dict) -> PricingRuleListElement:
     out: PricingRuleListElement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

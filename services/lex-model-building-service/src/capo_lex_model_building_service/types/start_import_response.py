@@ -40,53 +40,6 @@ class StartImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "resource_type" in value:
-        import capo_lex_model_building_service.types.resource_type
-
-        out["resourceType"] = (
-            capo_lex_model_building_service.types.resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "merge_strategy" in value:
-        import capo_lex_model_building_service.types.merge_strategy
-
-        out["mergeStrategy"] = (
-            capo_lex_model_building_service.types.merge_strategy.serialize_json(
-                value["merge_strategy"]
-            )
-        )
-    if "import_id" in value:
-        out["importId"] = value["import_id"]
-    if "import_status" in value:
-        import capo_lex_model_building_service.types.import_status
-
-        out["importStatus"] = (
-            capo_lex_model_building_service.types.import_status.serialize_json(
-                value["import_status"]
-            )
-        )
-    if "tags" in value:
-        import capo_lex_model_building_service.types.tag_list
-
-        out["tags"] = capo_lex_model_building_service.types.tag_list.serialize_json(
-            value["tags"]
-        )
-    if "created_date" in value:
-        import capo_lex_model_building_service.types.timestamp
-
-        out["createdDate"] = (
-            capo_lex_model_building_service.types.timestamp.serialize_json(
-                value["created_date"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartImportResponse:
     out: StartImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

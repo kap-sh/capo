@@ -39,39 +39,6 @@ class NetworkSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "framework" in value:
-        import capo_managedblockchain.types.framework
-
-        out["Framework"] = capo_managedblockchain.types.framework.serialize_json(
-            value["framework"]
-        )
-    if "framework_version" in value:
-        out["FrameworkVersion"] = value["framework_version"]
-    if "status" in value:
-        import capo_managedblockchain.types.network_status
-
-        out["Status"] = capo_managedblockchain.types.network_status.serialize_json(
-            value["status"]
-        )
-    if "creation_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["CreationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkSummary:
     out: NetworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

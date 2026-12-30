@@ -28,21 +28,6 @@ def serialize_json(value: CreateWhatsAppMessageTemplateMediaInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateWhatsAppMessageTemplateMediaInput:
-    out: CreateWhatsAppMessageTemplateMediaInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("sourceS3File") is not None:
-        import capo_socialmessaging.types.s3_file
-
-        out["source_s3_file"] = capo_socialmessaging.types.s3_file.deserialize_json(
-            data["sourceS3File"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateWhatsAppMessageTemplateMediaInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_s3_file" in value:

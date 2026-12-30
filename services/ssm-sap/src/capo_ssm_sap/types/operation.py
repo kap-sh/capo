@@ -44,53 +44,6 @@ class Operation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Operation) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "status" in value:
-        import capo_ssm_sap.types.operation_status
-
-        out["Status"] = capo_ssm_sap.types.operation_status.serialize_json(
-            value["status"]
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "properties" in value:
-        import capo_ssm_sap.types.operation_properties
-
-        out["Properties"] = capo_ssm_sap.types.operation_properties.serialize_json(
-            value["properties"]
-        )
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "start_time" in value:
-        import capo_ssm_sap.types._prelude.timestamp
-
-        out["StartTime"] = capo_ssm_sap.types._prelude.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_ssm_sap.types._prelude.timestamp
-
-        out["EndTime"] = capo_ssm_sap.types._prelude.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_ssm_sap.types._prelude.timestamp
-
-        out["LastUpdatedTime"] = capo_ssm_sap.types._prelude.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

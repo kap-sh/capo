@@ -24,21 +24,6 @@ def serialize_aws_json_1_1(value: NotificationWithSubscribersList) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> NotificationWithSubscribersList:
-    import capo_budgets.types.notification_with_subscribers
-
-    out: NotificationWithSubscribersList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_budgets.types.notification_with_subscribers.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: NotificationWithSubscribersList) -> list[Any]:
     import capo_budgets.types.notification_with_subscribers
 

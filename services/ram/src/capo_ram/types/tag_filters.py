@@ -16,14 +16,3 @@ def serialize_json(value: TagFilters) -> list:
     for item in value:
         out.append(capo_ram.types.tag_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TagFilters:
-    import capo_ram.types.tag_filter
-
-    out: TagFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_ram.types.tag_filter.deserialize_json(item))
-    return out

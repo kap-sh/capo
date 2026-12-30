@@ -17,25 +17,6 @@ class DescribeServiceRevisionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeServiceRevisionsResponse) -> dict:
-    out: dict = {}
-    if "service_revisions" in value:
-        import capo_ecs.types.service_revisions
-
-        out["serviceRevisions"] = (
-            capo_ecs.types.service_revisions.serialize_aws_json_1_1(
-                value["service_revisions"]
-            )
-        )
-    if "failures" in value:
-        import capo_ecs.types.failures
-
-        out["failures"] = capo_ecs.types.failures.serialize_aws_json_1_1(
-            value["failures"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeServiceRevisionsResponse:
     out: DescribeServiceRevisionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceRevisions") is not None:

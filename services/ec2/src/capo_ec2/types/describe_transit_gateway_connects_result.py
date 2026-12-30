@@ -21,24 +21,6 @@ class DescribeTransitGatewayConnectsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeTransitGatewayConnectsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_connects" in value:
-        import capo_ec2.types.transit_gateway_connect_list
-
-        capo_ec2.types.transit_gateway_connect_list.serialize_ec2_query(
-            value["transit_gateway_connects"],
-            pairs,
-            f"{key_prefix}TransitGatewayConnectSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeTransitGatewayConnectsResult:
     out: DescribeTransitGatewayConnectsResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_connects = el.find("transitGatewayConnectSet")

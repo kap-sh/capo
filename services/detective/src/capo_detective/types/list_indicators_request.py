@@ -43,26 +43,3 @@ def serialize_json(value: ListIndicatorsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListIndicatorsRequest:
-    out: ListIndicatorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("InvestigationId") is not None:
-        out["investigation_id"] = data["InvestigationId"]
-    else:
-        out["investigation_id"] = ""
-    if data.get("IndicatorType") is not None:
-        import capo_detective.types.indicator_type
-
-        out["indicator_type"] = capo_detective.types.indicator_type.deserialize_json(
-            data["IndicatorType"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -19,12 +19,3 @@ class GetManagedFirewallDomainListInput(TypedDict, closed=True):
 def serialize_json(value: GetManagedFirewallDomainListInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetManagedFirewallDomainListInput:
-    out: GetManagedFirewallDomainListInput = {}  # type: ignore[typeddict-item]
-    if data.get("managedFirewallDomainListId") is not None:
-        out["managed_firewall_domain_list_id"] = data["managedFirewallDomainListId"]
-    else:
-        out["managed_firewall_domain_list_id"] = ""
-    return out

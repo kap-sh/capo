@@ -27,20 +27,3 @@ class DeleteRouteRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteRouteRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteRouteRequest:
-    out: DeleteRouteRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EnvironmentIdentifier") is not None:
-        out["environment_identifier"] = data["EnvironmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    if data.get("ApplicationIdentifier") is not None:
-        out["application_identifier"] = data["ApplicationIdentifier"]
-    else:
-        out["application_identifier"] = ""
-    if data.get("RouteIdentifier") is not None:
-        out["route_identifier"] = data["RouteIdentifier"]
-    else:
-        out["route_identifier"] = ""
-    return out

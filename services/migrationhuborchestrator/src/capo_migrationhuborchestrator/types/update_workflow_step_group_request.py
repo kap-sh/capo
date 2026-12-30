@@ -55,34 +55,3 @@ def serialize_json(value: UpdateWorkflowStepGroupRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWorkflowStepGroupRequest:
-    out: UpdateWorkflowStepGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workflowId") is not None:
-        out["workflow_id"] = data["workflowId"]
-    else:
-        out["workflow_id"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("next") is not None:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["next"] = capo_migrationhuborchestrator.types.string_list.deserialize_json(
-            data["next"]
-        )
-    if data.get("previous") is not None:
-        import capo_migrationhuborchestrator.types.string_list
-
-        out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
-                data["previous"]
-            )
-        )
-    return out

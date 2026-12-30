@@ -14,12 +14,6 @@ class UpdateProfileJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileJobResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateProfileJobResponse:
     out: UpdateProfileJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

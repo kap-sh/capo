@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetDownloadUrlForPublisherReportRequest) -> di
     out: dict = {}
     out["reportId"] = value["report_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDownloadUrlForPublisherReportRequest:
-    out: GetDownloadUrlForPublisherReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("reportId") is not None:
-        out["report_id"] = data["reportId"]
-    else:
-        out["report_id"] = ""
-    return out

@@ -22,16 +22,3 @@ class GetIdMappingTableInput(TypedDict, closed=True):
 def serialize_json(value: GetIdMappingTableInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIdMappingTableInput:
-    out: GetIdMappingTableInput = {}  # type: ignore[typeddict-item]
-    if data.get("idMappingTableIdentifier") is not None:
-        out["id_mapping_table_identifier"] = data["idMappingTableIdentifier"]
-    else:
-        out["id_mapping_table_identifier"] = ""
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    return out

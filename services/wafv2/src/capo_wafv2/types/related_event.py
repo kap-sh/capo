@@ -29,35 +29,6 @@ class RelatedEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelatedEvent) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["EventId"] = value["event_id"]
-    if "start_time" in value:
-        import capo_wafv2.types.timestamp
-
-        out["StartTime"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "category" in value:
-        out["Category"] = value["category"]
-    if "confidence" in value:
-        import capo_wafv2.types.confidence
-
-        out["Confidence"] = capo_wafv2.types.confidence.serialize_aws_json_1_1(
-            value["confidence"]
-        )
-    if "api_patterns" in value:
-        import capo_wafv2.types.api_pattern_list
-
-        out["ApiPatterns"] = capo_wafv2.types.api_pattern_list.serialize_aws_json_1_1(
-            value["api_patterns"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelatedEvent:
     out: RelatedEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

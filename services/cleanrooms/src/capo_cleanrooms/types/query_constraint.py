@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import DeserializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ QueryConstraint: TypeAlias = QueryConstraintRequireOverlapMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryConstraint) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"QueryConstraint: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "requireOverlap" in value:
-        import capo_cleanrooms.types.query_constraint_require_overlap
-
-        return {
-            "requireOverlap": capo_cleanrooms.types.query_constraint_require_overlap.serialize_json(
-                value["requireOverlap"]
-            )
-        }
-    else:
-        raise SerializationError("QueryConstraint: no variant present")
-
-
 def deserialize_json(data: dict) -> QueryConstraint:
     if data.get("requireOverlap") is not None:
         import capo_cleanrooms.types.query_constraint_require_overlap

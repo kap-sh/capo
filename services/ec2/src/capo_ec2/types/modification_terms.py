@@ -18,18 +18,6 @@ class ModificationTerms(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModificationTerms, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reservation_update" in value:
-        import capo_ec2.types.modification_reservation_update
-
-        capo_ec2.types.modification_reservation_update.serialize_ec2_query(
-            value["reservation_update"], pairs, f"{key_prefix}ReservationUpdate"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModificationTerms:
     out: ModificationTerms = {}  # type: ignore[typeddict-item]
     child_reservation_update = el.find("reservationUpdate")

@@ -41,32 +41,3 @@ def serialize_aws_json_1_0(value: GetShardIteratorInput) -> dict:
     if "sequence_number" in value:
         out["sequenceNumber"] = value["sequence_number"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetShardIteratorInput:
-    out: GetShardIteratorInput = {}  # type: ignore[typeddict-item]
-    if data.get("streamArn") is not None:
-        out["stream_arn"] = data["streamArn"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("shardId") is not None:
-        out["shard_id"] = data["shardId"]
-    else:
-        out["shard_id"] = ""
-    if data.get("shardIteratorType") is not None:
-        import capo_keyspacesstreams.types.shard_iterator_type
-
-        out["shard_iterator_type"] = (
-            capo_keyspacesstreams.types.shard_iterator_type.deserialize_aws_json_1_0(
-                data["shardIteratorType"]
-            )
-        )
-    else:
-        import typing
-
-        out["shard_iterator_type"] = typing.cast(
-            "capo_keyspacesstreams.types.shard_iterator_type.ShardIteratorType", ""
-        )
-    if data.get("sequenceNumber") is not None:
-        out["sequence_number"] = data["sequenceNumber"]
-    return out

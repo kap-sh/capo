@@ -17,12 +17,3 @@ class DeleteBackupVaultInput(TypedDict, closed=True):
 def serialize_json(value: DeleteBackupVaultInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBackupVaultInput:
-    out: DeleteBackupVaultInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    return out

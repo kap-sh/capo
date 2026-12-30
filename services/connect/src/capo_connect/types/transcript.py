@@ -35,27 +35,6 @@ def serialize_json(value: Transcript) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Transcript:
-    out: Transcript = {}  # type: ignore[typeddict-item]
-    if data.get("Criteria") is not None:
-        import capo_connect.types.transcript_criteria_list
-
-        out["criteria"] = capo_connect.types.transcript_criteria_list.deserialize_json(
-            data["Criteria"]
-        )
-    else:
-        out["criteria"] = []
-    if data.get("MatchType") is not None:
-        import capo_connect.types.search_contacts_match_type
-
-        out["match_type"] = (
-            capo_connect.types.search_contacts_match_type.deserialize_json(
-                data["MatchType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: Transcript) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "criteria" in value:

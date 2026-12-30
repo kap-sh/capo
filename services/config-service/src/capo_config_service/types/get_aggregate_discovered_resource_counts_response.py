@@ -27,24 +27,6 @@ class GetAggregateDiscoveredResourceCountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAggregateDiscoveredResourceCountsResponse) -> dict:
-    out: dict = {}
-    out["TotalDiscoveredResources"] = value.get("total_discovered_resources", 0)
-    if "group_by_key" in value:
-        out["GroupByKey"] = value["group_by_key"]
-    if "grouped_resource_counts" in value:
-        import capo_config_service.types.grouped_resource_count_list
-
-        out["GroupedResourceCounts"] = (
-            capo_config_service.types.grouped_resource_count_list.serialize_aws_json_1_1(
-                value["grouped_resource_counts"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetAggregateDiscoveredResourceCountsResponse:

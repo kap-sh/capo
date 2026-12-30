@@ -26,23 +26,6 @@ class GetMpaConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMpaConfigurationResponse) -> dict:
-    out: dict = {}
-    if "mpa_approval_team_arn" in value:
-        out["MpaApprovalTeamArn"] = value["mpa_approval_team_arn"]
-    if "protected_actions_version" in value:
-        out["ProtectedActionsVersion"] = value["protected_actions_version"]
-    if "configuration_request" in value:
-        import capo_account.types.configuration_request_details
-
-        out["ConfigurationRequest"] = (
-            capo_account.types.configuration_request_details.serialize_json(
-                value["configuration_request"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMpaConfigurationResponse:
     out: GetMpaConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("MpaApprovalTeamArn") is not None:

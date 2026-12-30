@@ -14,19 +14,6 @@ class CreateFirewallRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFirewallRuleResponse) -> dict:
-    out: dict = {}
-    if "firewall_rule" in value:
-        import capo_route53resolver.types.firewall_rule
-
-        out["FirewallRule"] = (
-            capo_route53resolver.types.firewall_rule.serialize_aws_json_1_1(
-                value["firewall_rule"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateFirewallRuleResponse:
     out: CreateFirewallRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRule") is not None:

@@ -35,37 +35,6 @@ class HierarchyGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyGroup) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "level_id" in value:
-        out["LevelId"] = value["level_id"]
-    if "hierarchy_path" in value:
-        import capo_connect.types.hierarchy_path
-
-        out["HierarchyPath"] = capo_connect.types.hierarchy_path.serialize_json(
-            value["hierarchy_path"]
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> HierarchyGroup:
     out: HierarchyGroup = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

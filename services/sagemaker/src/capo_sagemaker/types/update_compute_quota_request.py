@@ -72,38 +72,3 @@ def serialize_aws_json_1_1(value: UpdateComputeQuotaRequest) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateComputeQuotaRequest:
-    out: UpdateComputeQuotaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ComputeQuotaId") is not None:
-        out["compute_quota_id"] = data["ComputeQuotaId"]
-    if data.get("TargetVersion") is not None:
-        out["target_version"] = data["TargetVersion"]
-    if data.get("ComputeQuotaConfig") is not None:
-        import capo_sagemaker.types.compute_quota_config
-
-        out["compute_quota_config"] = (
-            capo_sagemaker.types.compute_quota_config.deserialize_aws_json_1_1(
-                data["ComputeQuotaConfig"]
-            )
-        )
-    if data.get("ComputeQuotaTarget") is not None:
-        import capo_sagemaker.types.compute_quota_target
-
-        out["compute_quota_target"] = (
-            capo_sagemaker.types.compute_quota_target.deserialize_aws_json_1_1(
-                data["ComputeQuotaTarget"]
-            )
-        )
-    if data.get("ActivationState") is not None:
-        import capo_sagemaker.types.activation_state
-
-        out["activation_state"] = (
-            capo_sagemaker.types.activation_state.deserialize_aws_json_1_1(
-                data["ActivationState"]
-            )
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    return out

@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: ClusterPeerFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ClusterPeerFilter:
-    out: ClusterPeerFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_fsx.types.cluster_peer_filter_name
-
-        out["name"] = capo_fsx.types.cluster_peer_filter_name.deserialize_aws_json_1_1(
-            data["Name"]
-        )
-    if data.get("Values") is not None:
-        import capo_fsx.types.cluster_peer_filter_values
-
-        out["values"] = (
-            capo_fsx.types.cluster_peer_filter_values.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    return out

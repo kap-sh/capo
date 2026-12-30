@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_codecatalyst.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_codecatalyst.types.client_token
     import capo_codecatalyst.types.ide_configuration_list
@@ -76,55 +74,4 @@ def serialize_json(value: CreateDevEnvironmentRequest) -> dict:
     )
     if "vpc_connection_name" in value:
         out["vpcConnectionName"] = value["vpc_connection_name"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDevEnvironmentRequest:
-    out: CreateDevEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spaceName") is not None:
-        out["space_name"] = data["spaceName"]
-    else:
-        out["space_name"] = ""
-    if data.get("projectName") is not None:
-        out["project_name"] = data["projectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("repositories") is not None:
-        import capo_codecatalyst.types.repositories_input
-
-        out["repositories"] = (
-            capo_codecatalyst.types.repositories_input.deserialize_json(
-                data["repositories"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("alias") is not None:
-        out["alias"] = data["alias"]
-    if data.get("ides") is not None:
-        import capo_codecatalyst.types.ide_configuration_list
-
-        out["ides"] = capo_codecatalyst.types.ide_configuration_list.deserialize_json(
-            data["ides"]
-        )
-    if data.get("instanceType") is not None:
-        out["instance_type"] = data["instanceType"]
-    else:
-        out["instance_type"] = ""
-    if data.get("inactivityTimeoutMinutes") is not None:
-        out["inactivity_timeout_minutes"] = data["inactivityTimeoutMinutes"]
-    if data.get("persistentStorage") is not None:
-        import capo_codecatalyst.types.persistent_storage_configuration
-
-        out["persistent_storage"] = (
-            capo_codecatalyst.types.persistent_storage_configuration.deserialize_json(
-                data["persistentStorage"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDevEnvironmentRequest.persistent_storage required"
-        )
-    if data.get("vpcConnectionName") is not None:
-        out["vpc_connection_name"] = data["vpcConnectionName"]
     return out

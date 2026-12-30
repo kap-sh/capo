@@ -19,21 +19,6 @@ class ListTrustedEntitySetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrustedEntitySetsResponse) -> dict:
-    out: dict = {}
-    if "trusted_entity_set_ids" in value:
-        import capo_guardduty.types.trusted_entity_set_ids
-
-        out["trustedEntitySetIds"] = (
-            capo_guardduty.types.trusted_entity_set_ids.serialize_json(
-                value["trusted_entity_set_ids"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTrustedEntitySetsResponse:
     out: ListTrustedEntitySetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustedEntitySetIds") is not None:

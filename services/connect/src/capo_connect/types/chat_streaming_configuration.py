@@ -20,12 +20,3 @@ def serialize_json(value: ChatStreamingConfiguration) -> dict:
     out: dict = {}
     out["StreamingEndpointArn"] = value["streaming_endpoint_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ChatStreamingConfiguration:
-    out: ChatStreamingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("StreamingEndpointArn") is not None:
-        out["streaming_endpoint_arn"] = data["StreamingEndpointArn"]
-    else:
-        out["streaming_endpoint_arn"] = ""
-    return out

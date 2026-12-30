@@ -33,27 +33,6 @@ class PermissionSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PermissionSet) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "permission_set_arn" in value:
-        out["PermissionSetArn"] = value["permission_set_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_date" in value:
-        import capo_sso_admin.types.date
-
-        out["CreatedDate"] = capo_sso_admin.types.date.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    if "session_duration" in value:
-        out["SessionDuration"] = value["session_duration"]
-    if "relay_state" in value:
-        out["RelayState"] = value["relay_state"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PermissionSet:
     out: PermissionSet = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

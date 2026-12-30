@@ -21,21 +21,6 @@ class DescribeAlarmContributorsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeAlarmContributorsOutput) -> dict:
-    out: dict = {}
-    if "alarm_contributors" in value:
-        import capo_cloudwatch.types.alarm_contributors
-
-        out["AlarmContributors"] = (
-            capo_cloudwatch.types.alarm_contributors.serialize_aws_json_1_0(
-                value["alarm_contributors"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmContributorsOutput:
     out: DescribeAlarmContributorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmContributors") is not None:
@@ -52,20 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmContributorsOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeAlarmContributorsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "alarm_contributors" in value:
-        import capo_cloudwatch.types.alarm_contributors
-
-        capo_cloudwatch.types.alarm_contributors.serialize_query(
-            value["alarm_contributors"], pairs, f"{key_prefix}AlarmContributors"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeAlarmContributorsOutput:
     out: DescribeAlarmContributorsOutput = {}  # type: ignore[typeddict-item]
     child_alarm_contributors = el.find("AlarmContributors")
@@ -84,21 +55,6 @@ def deserialize_query(el: Element) -> DescribeAlarmContributorsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAlarmContributorsOutput) -> dict:
-    out: dict = {}
-    if "alarm_contributors" in value:
-        import capo_cloudwatch.types.alarm_contributors
-
-        out["AlarmContributors"] = (
-            capo_cloudwatch.types.alarm_contributors.serialize_cbor(
-                value["alarm_contributors"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAlarmContributorsOutput:
     out: DescribeAlarmContributorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmContributors") is not None:

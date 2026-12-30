@@ -17,18 +17,6 @@ class ListAddressListsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAddressListsResponse) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.address_lists
-
-    out["AddressLists"] = capo_mailmanager.types.address_lists.serialize_aws_json_1_0(
-        value["address_lists"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAddressListsResponse:
     out: ListAddressListsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddressLists") is not None:
@@ -47,18 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAddressListsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAddressListsResponse) -> dict:
-    out: dict = {}
-    import capo_mailmanager.types.address_lists
-
-    out["AddressLists"] = capo_mailmanager.types.address_lists.serialize_cbor(
-        value["address_lists"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAddressListsResponse:
     out: ListAddressListsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddressLists") is not None:

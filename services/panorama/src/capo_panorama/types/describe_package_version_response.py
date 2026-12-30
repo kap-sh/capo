@@ -47,29 +47,6 @@ class DescribePackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePackageVersionResponse) -> dict:
-    out: dict = {}
-    if "owner_account" in value:
-        out["OwnerAccount"] = value["owner_account"]
-    out["PackageId"] = value["package_id"]
-    if "package_arn" in value:
-        out["PackageArn"] = value["package_arn"]
-    out["PackageName"] = value["package_name"]
-    out["PackageVersion"] = value["package_version"]
-    out["PatchVersion"] = value["patch_version"]
-    out["IsLatestPatch"] = value.get("is_latest_patch", False)
-    out["Status"] = value["status"]
-    if "status_description" in value:
-        out["StatusDescription"] = value["status_description"]
-    if "registered_time" in value:
-        import capo_panorama.types.time_stamp
-
-        out["RegisteredTime"] = capo_panorama.types.time_stamp.serialize_json(
-            value["registered_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePackageVersionResponse:
     out: DescribePackageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("OwnerAccount") is not None:

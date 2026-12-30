@@ -17,18 +17,6 @@ class ListPublicKeysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPublicKeysResponse) -> dict:
-    out: dict = {}
-    import capo_ivs_realtime.types.public_key_list
-
-    out["publicKeys"] = capo_ivs_realtime.types.public_key_list.serialize_json(
-        value["public_keys"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPublicKeysResponse:
     out: ListPublicKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("publicKeys") is not None:

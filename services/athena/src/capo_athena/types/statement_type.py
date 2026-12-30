@@ -10,9 +10,5 @@ StatementType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatementType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> StatementType:
     return cast(StatementType, data)

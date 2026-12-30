@@ -58,38 +58,3 @@ def serialize_json(value: CreateGatewayRateLimitRequest) -> dict:
         value["entries"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateGatewayRateLimitRequest:
-    out: CreateGatewayRateLimitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gatewayIdentifier") is not None:
-        out["gateway_identifier"] = data["gatewayIdentifier"]
-    else:
-        out["gateway_identifier"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("rateLimitId") is not None:
-        out["rate_limit_id"] = data["rateLimitId"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("dimensionKeys") is not None:
-        import capo_bedrock_agentcore_control.types.dimension_keys
-
-        out["dimension_keys"] = (
-            capo_bedrock_agentcore_control.types.dimension_keys.deserialize_json(
-                data["dimensionKeys"]
-            )
-        )
-    else:
-        out["dimension_keys"] = []
-    if data.get("entries") is not None:
-        import capo_bedrock_agentcore_control.types.limit_entries
-
-        out["entries"] = (
-            capo_bedrock_agentcore_control.types.limit_entries.deserialize_json(
-                data["entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

@@ -18,17 +18,6 @@ class GatewayOperationError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayOperationError) -> dict:
-    out: dict = {}
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "code" in value:
-        out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GatewayOperationError:
     out: GatewayOperationError = {}  # type: ignore[typeddict-item]
     if data.get("operation") is not None:

@@ -17,17 +17,6 @@ class Selector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Selector) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.selector_type
-
-    out["type"] = capo_marketplace_discovery.types.selector_type.serialize_json(
-        value["type"]
-    )
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> Selector:
     out: Selector = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

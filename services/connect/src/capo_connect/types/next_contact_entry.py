@@ -19,23 +19,6 @@ class NextContactEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NextContactEntry) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_connect.types.next_contact_type
-
-        out["Type"] = capo_connect.types.next_contact_type.serialize_json(value["type"])
-    if "next_contact_metadata" in value:
-        import capo_connect.types.next_contact_metadata
-
-        out["NextContactMetadata"] = (
-            capo_connect.types.next_contact_metadata.serialize_json(
-                value["next_contact_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NextContactEntry:
     out: NextContactEntry = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

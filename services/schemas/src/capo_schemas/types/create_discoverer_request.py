@@ -40,18 +40,3 @@ def serialize_json(value: CreateDiscovererRequest) -> dict:
 
         out["tags"] = capo_schemas.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateDiscovererRequest:
-    out: CreateDiscovererRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SourceArn") is not None:
-        out["source_arn"] = data["SourceArn"]
-    if data.get("CrossAccount") is not None:
-        out["cross_account"] = data["CrossAccount"]
-    if data.get("tags") is not None:
-        import capo_schemas.types.tags
-
-        out["tags"] = capo_schemas.types.tags.deserialize_json(data["tags"])
-    return out

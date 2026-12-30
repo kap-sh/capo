@@ -16,13 +16,6 @@ class CreateNotebookInstanceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNotebookInstanceOutput) -> dict:
-    out: dict = {}
-    if "notebook_instance_arn" in value:
-        out["NotebookInstanceArn"] = value["notebook_instance_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateNotebookInstanceOutput:
     out: CreateNotebookInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceArn") is not None:

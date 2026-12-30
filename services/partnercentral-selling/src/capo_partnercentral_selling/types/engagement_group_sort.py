@@ -34,37 +34,3 @@ def serialize_aws_json_1_0(value: EngagementGroupSort) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> EngagementGroupSort:
-    out: EngagementGroupSort = {}  # type: ignore[typeddict-item]
-    if data.get("SortBy") is not None:
-        import capo_partnercentral_selling.types.engagement_group_sort_name
-
-        out["sort_by"] = (
-            capo_partnercentral_selling.types.engagement_group_sort_name.deserialize_aws_json_1_0(
-                data["SortBy"]
-            )
-        )
-    else:
-        import typing
-
-        out["sort_by"] = typing.cast(
-            "capo_partnercentral_selling.types.engagement_group_sort_name.EngagementGroupSortName",
-            "",
-        )
-    if data.get("SortOrder") is not None:
-        import capo_partnercentral_selling.types.sort_order
-
-        out["sort_order"] = (
-            capo_partnercentral_selling.types.sort_order.deserialize_aws_json_1_0(
-                data["SortOrder"]
-            )
-        )
-    else:
-        import typing
-
-        out["sort_order"] = typing.cast(
-            "capo_partnercentral_selling.types.sort_order.SortOrder", ""
-        )
-    return out

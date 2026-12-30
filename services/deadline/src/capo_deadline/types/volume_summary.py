@@ -32,21 +32,6 @@ class VolumeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VolumeSummary) -> dict:
-    out: dict = {}
-    out["volumeId"] = value["volume_id"]
-    out["farmId"] = value["farm_id"]
-    out["fleetId"] = value["fleet_id"]
-    import capo_deadline.types.volume_state
-
-    out["state"] = capo_deadline.types.volume_state.serialize_json(value["state"])
-    out["sizeGiB"] = value["size_gi_b"]
-    out["availabilityZoneId"] = value["availability_zone_id"]
-    if "attached_worker_id" in value:
-        out["attachedWorkerId"] = value["attached_worker_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> VolumeSummary:
     out: VolumeSummary = {}  # type: ignore[typeddict-item]
     if data.get("volumeId") is not None:

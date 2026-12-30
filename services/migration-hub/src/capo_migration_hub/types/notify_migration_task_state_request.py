@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_migration_hub.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_migration_hub.types.dry_run
     import capo_migration_hub.types.migration_task_name
@@ -54,45 +52,4 @@ def serialize_aws_json_1_1(value: NotifyMigrationTaskStateRequest) -> dict:
     out["NextUpdateSeconds"] = value["next_update_seconds"]
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> NotifyMigrationTaskStateRequest:
-    out: NotifyMigrationTaskStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProgressUpdateStream") is not None:
-        out["progress_update_stream"] = data["ProgressUpdateStream"]
-    else:
-        out["progress_update_stream"] = ""
-    if data.get("MigrationTaskName") is not None:
-        out["migration_task_name"] = data["MigrationTaskName"]
-    else:
-        out["migration_task_name"] = ""
-    if data.get("Task") is not None:
-        import capo_migration_hub.types.task
-
-        out["task"] = capo_migration_hub.types.task.deserialize_aws_json_1_1(
-            data["Task"]
-        )
-    else:
-        raise DeserializationError("NotifyMigrationTaskStateRequest.task required")
-    if data.get("UpdateDateTime") is not None:
-        import capo_migration_hub.types.update_date_time
-
-        out["update_date_time"] = (
-            capo_migration_hub.types.update_date_time.deserialize_aws_json_1_1(
-                data["UpdateDateTime"]
-            )
-        )
-    else:
-        import datetime
-
-        out["update_date_time"] = datetime.datetime.fromtimestamp(
-            0, tz=datetime.timezone.utc
-        )
-    if data.get("NextUpdateSeconds") is not None:
-        out["next_update_seconds"] = data["NextUpdateSeconds"]
-    else:
-        out["next_update_seconds"] = 0
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
     return out

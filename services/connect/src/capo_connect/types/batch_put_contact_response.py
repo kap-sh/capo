@@ -21,27 +21,6 @@ class BatchPutContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutContactResponse) -> dict:
-    out: dict = {}
-    if "successful_request_list" in value:
-        import capo_connect.types.successful_request_list
-
-        out["SuccessfulRequestList"] = (
-            capo_connect.types.successful_request_list.serialize_json(
-                value["successful_request_list"]
-            )
-        )
-    if "failed_request_list" in value:
-        import capo_connect.types.failed_request_list
-
-        out["FailedRequestList"] = (
-            capo_connect.types.failed_request_list.serialize_json(
-                value["failed_request_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutContactResponse:
     out: BatchPutContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfulRequestList") is not None:

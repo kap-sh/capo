@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideo#UpdateDataRetentionOperation``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UpdateDataRetentionOperation: TypeAlias = Literal[
     "INCREASE_DATA_RETENTION",
@@ -11,7 +11,3 @@ UpdateDataRetentionOperation: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UpdateDataRetentionOperation) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UpdateDataRetentionOperation:
-    return cast(UpdateDataRetentionOperation, data)

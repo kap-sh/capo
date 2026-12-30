@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#AgenticRetrieveMemoryMetadataFilterOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Specifies the relationship that a metadata key and value must have for a memory record to match a filter expression.</p>"""
 AgenticRetrieveMemoryMetadataFilterOperator: TypeAlias = Literal[
@@ -20,7 +20,3 @@ AgenticRetrieveMemoryMetadataFilterOperator: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AgenticRetrieveMemoryMetadataFilterOperator) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AgenticRetrieveMemoryMetadataFilterOperator:
-    return cast(AgenticRetrieveMemoryMetadataFilterOperator, data)

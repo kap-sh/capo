@@ -53,59 +53,6 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskSummary) -> dict:
-    out: dict = {}
-    out["taskId"] = value["task_id"]
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    import capo_deadline.types.task_run_status
-
-    out["runStatus"] = capo_deadline.types.task_run_status.serialize_json(
-        value["run_status"]
-    )
-    if "target_run_status" in value:
-        import capo_deadline.types.task_target_run_status
-
-        out["targetRunStatus"] = (
-            capo_deadline.types.task_target_run_status.serialize_json(
-                value["target_run_status"]
-            )
-        )
-    if "failure_retry_count" in value:
-        out["failureRetryCount"] = value["failure_retry_count"]
-    if "started_at" in value:
-        import capo_deadline.types.started_at
-
-        out["startedAt"] = capo_deadline.types.started_at.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_deadline.types.ended_at
-
-        out["endedAt"] = capo_deadline.types.ended_at.serialize_json(value["ended_at"])
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    if "latest_session_action_id" in value:
-        out["latestSessionActionId"] = value["latest_session_action_id"]
-    if "parameters" in value:
-        import capo_deadline.types.task_parameters
-
-        out["parameters"] = capo_deadline.types.task_parameters.serialize_json(
-            value["parameters"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

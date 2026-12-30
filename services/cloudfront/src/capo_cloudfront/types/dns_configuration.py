@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.dns_configuration_status
@@ -21,18 +21,6 @@ class DnsConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DnsConfiguration, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Domain").text = str(value["domain"])
-    import capo_cloudfront.types.dns_configuration_status
-
-    capo_cloudfront.types.dns_configuration_status.serialize_xml(
-        value["status"], el, "Status"
-    )
-    if "reason" in value:
-        SubElement(el, "Reason").text = str(value["reason"])
-
-
 def deserialize_xml(el: Element) -> DnsConfiguration:
     out: DnsConfiguration = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")

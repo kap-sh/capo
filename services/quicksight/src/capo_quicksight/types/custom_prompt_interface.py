@@ -40,26 +40,6 @@ class CustomPromptInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPromptInterface) -> dict:
-    out: dict = {}
-    out["ModelProfileId"] = value["model_profile_id"]
-    out["SubscriptionId"] = value["subscription_id"]
-    out["QbsAwsAccountId"] = value["qbs_aws_account_id"]
-    if "response_length" in value:
-        out["ResponseLength"] = value["response_length"]
-    if "output_style" in value:
-        out["OutputStyle"] = value["output_style"]
-    if "identity" in value:
-        out["Identity"] = value["identity"]
-    if "tone" in value:
-        out["Tone"] = value["tone"]
-    if "custom_instructions" in value:
-        out["CustomInstructions"] = value["custom_instructions"]
-    if "prompt_summary" in value:
-        out["promptSummary"] = value["prompt_summary"]
-    return out
-
-
 def deserialize_json(data: dict) -> CustomPromptInterface:
     out: CustomPromptInterface = {}  # type: ignore[typeddict-item]
     if data.get("ModelProfileId") is not None:

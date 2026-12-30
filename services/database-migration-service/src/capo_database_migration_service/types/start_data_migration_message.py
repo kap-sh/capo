@@ -28,27 +28,3 @@ def serialize_aws_json_1_1(value: StartDataMigrationMessage) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartDataMigrationMessage:
-    out: StartDataMigrationMessage = {}  # type: ignore[typeddict-item]
-    if data.get("DataMigrationIdentifier") is not None:
-        out["data_migration_identifier"] = data["DataMigrationIdentifier"]
-    else:
-        out["data_migration_identifier"] = ""
-    if data.get("StartType") is not None:
-        import capo_database_migration_service.types.start_replication_migration_type_value
-
-        out["start_type"] = (
-            capo_database_migration_service.types.start_replication_migration_type_value.deserialize_aws_json_1_1(
-                data["StartType"]
-            )
-        )
-    else:
-        import typing
-
-        out["start_type"] = typing.cast(
-            "capo_database_migration_service.types.start_replication_migration_type_value.StartReplicationMigrationTypeValue",
-            "",
-        )
-    return out

@@ -24,37 +24,6 @@ ResourceState = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceState) -> dict:
-    out: dict = {}
-    import capo_inspector2.types.state
-
-    out["ec2"] = capo_inspector2.types.state.serialize_json(value["ec2"])
-    import capo_inspector2.types.state
-
-    out["ecr"] = capo_inspector2.types.state.serialize_json(value["ecr"])
-    if "lambda" in value:
-        import capo_inspector2.types.state
-
-        out["lambda"] = capo_inspector2.types.state.serialize_json(value["lambda"])
-    if "lambda_code" in value:
-        import capo_inspector2.types.state
-
-        out["lambdaCode"] = capo_inspector2.types.state.serialize_json(
-            value["lambda_code"]
-        )
-    if "code_repository" in value:
-        import capo_inspector2.types.state
-
-        out["codeRepository"] = capo_inspector2.types.state.serialize_json(
-            value["code_repository"]
-        )
-    if "ami" in value:
-        import capo_inspector2.types.state
-
-        out["ami"] = capo_inspector2.types.state.serialize_json(value["ami"])
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceState:
     out: ResourceState = {}  # type: ignore[typeddict-item]
     if data.get("ec2") is not None:

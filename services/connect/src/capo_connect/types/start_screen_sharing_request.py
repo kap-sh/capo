@@ -27,18 +27,3 @@ def serialize_json(value: StartScreenSharingRequest) -> dict:
     out["InstanceId"] = value["instance_id"]
     out["ContactId"] = value["contact_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StartScreenSharingRequest:
-    out: StartScreenSharingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    return out

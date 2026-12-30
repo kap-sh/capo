@@ -26,22 +26,6 @@ class EventDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EventDetail) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    out["spaceId"] = value["space_id"]
-    out["actorId"] = value["actor_id"]
-    out["sessionId"] = value["session_id"]
-    import capo_opensearchmemory.types.event_timestamp
-
-    out["eventTimestamp"] = (
-        capo_opensearchmemory.types.event_timestamp.serialize_aws_json_1_0(
-            value["event_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EventDetail:
     out: EventDetail = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

@@ -30,27 +30,6 @@ class ViewRepresentation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ViewRepresentation) -> dict:
-    out: dict = {}
-    if "dialect" in value:
-        import capo_glue.types.view_dialect
-
-        out["Dialect"] = capo_glue.types.view_dialect.serialize_aws_json_1_1(
-            value["dialect"]
-        )
-    if "dialect_version" in value:
-        out["DialectVersion"] = value["dialect_version"]
-    if "view_original_text" in value:
-        out["ViewOriginalText"] = value["view_original_text"]
-    if "view_expanded_text" in value:
-        out["ViewExpandedText"] = value["view_expanded_text"]
-    if "validation_connection" in value:
-        out["ValidationConnection"] = value["validation_connection"]
-    if "is_stale" in value:
-        out["IsStale"] = value["is_stale"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ViewRepresentation:
     out: ViewRepresentation = {}  # type: ignore[typeddict-item]
     if data.get("Dialect") is not None:

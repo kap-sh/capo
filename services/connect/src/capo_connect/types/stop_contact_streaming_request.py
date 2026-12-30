@@ -26,20 +26,3 @@ def serialize_json(value: StopContactStreamingRequest) -> dict:
     out["ContactId"] = value["contact_id"]
     out["StreamingId"] = value["streaming_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StopContactStreamingRequest:
-    out: StopContactStreamingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("StreamingId") is not None:
-        out["streaming_id"] = data["StreamingId"]
-    else:
-        out["streaming_id"] = ""
-    return out

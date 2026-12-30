@@ -22,17 +22,6 @@ class FirewallMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallMetadata) -> dict:
-    out: dict = {}
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "transit_gateway_attachment_id" in value:
-        out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FirewallMetadata:
     out: FirewallMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FirewallName") is not None:
@@ -45,17 +34,6 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallMetadata) -> dict:
-    out: dict = {}
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "transit_gateway_attachment_id" in value:
-        out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FirewallMetadata:
     out: FirewallMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FirewallName") is not None:

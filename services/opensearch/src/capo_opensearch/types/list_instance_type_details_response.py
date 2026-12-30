@@ -19,21 +19,6 @@ class ListInstanceTypeDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInstanceTypeDetailsResponse) -> dict:
-    out: dict = {}
-    if "instance_type_details" in value:
-        import capo_opensearch.types.instance_type_details_list
-
-        out["InstanceTypeDetails"] = (
-            capo_opensearch.types.instance_type_details_list.serialize_json(
-                value["instance_type_details"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInstanceTypeDetailsResponse:
     out: ListInstanceTypeDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypeDetails") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.access_grants_locations_list
@@ -23,20 +23,6 @@ class ListAccessGrantsLocationsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListAccessGrantsLocationsResult, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "next_token" in value:
-        SubElement(el, "NextToken").text = str(value["next_token"])
-    if "access_grants_locations_list" in value:
-        import capo_s3_control.types.access_grants_locations_list
-
-        capo_s3_control.types.access_grants_locations_list.serialize_xml(
-            value["access_grants_locations_list"], el, "AccessGrantsLocationsList"
-        )
-
-
 def deserialize_xml(el: Element) -> ListAccessGrantsLocationsResult:
     out: ListAccessGrantsLocationsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")

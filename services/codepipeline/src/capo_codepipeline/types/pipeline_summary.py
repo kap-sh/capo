@@ -28,43 +28,6 @@ class PipelineSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "pipeline_type" in value:
-        import capo_codepipeline.types.pipeline_type
-
-        out["pipelineType"] = (
-            capo_codepipeline.types.pipeline_type.serialize_aws_json_1_1(
-                value["pipeline_type"]
-            )
-        )
-    if "execution_mode" in value:
-        import capo_codepipeline.types.execution_mode
-
-        out["executionMode"] = (
-            capo_codepipeline.types.execution_mode.serialize_aws_json_1_1(
-                value["execution_mode"]
-            )
-        )
-    if "created" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["created"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["created"]
-        )
-    if "updated" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["updated"] = capo_codepipeline.types.timestamp.serialize_aws_json_1_1(
-            value["updated"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PipelineSummary:
     out: PipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -103,39 +66,6 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "pipeline_type" in value:
-        import capo_codepipeline.types.pipeline_type
-
-        out["pipelineType"] = capo_codepipeline.types.pipeline_type.serialize_cbor(
-            value["pipeline_type"]
-        )
-    if "execution_mode" in value:
-        import capo_codepipeline.types.execution_mode
-
-        out["executionMode"] = capo_codepipeline.types.execution_mode.serialize_cbor(
-            value["execution_mode"]
-        )
-    if "created" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["created"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["created"]
-        )
-    if "updated" in value:
-        import capo_codepipeline.types.timestamp
-
-        out["updated"] = capo_codepipeline.types.timestamp.serialize_cbor(
-            value["updated"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PipelineSummary:
     out: PipelineSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

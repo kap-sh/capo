@@ -17,20 +17,6 @@ class ListDbBackupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDbBackupsOutput) -> dict:
-    out: dict = {}
-    import capo_timestream_influxdb.types.db_backup_summary_list
-
-    out["items"] = (
-        capo_timestream_influxdb.types.db_backup_summary_list.serialize_aws_json_1_0(
-            value["items"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListDbBackupsOutput:
     out: ListDbBackupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

@@ -23,25 +23,6 @@ class ViewStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "view" in value:
-        import capo_resource_explorer_2.types.view
-
-        out["View"] = capo_resource_explorer_2.types.view.serialize_json(value["view"])
-    if "error_details" in value:
-        import capo_resource_explorer_2.types.error_details
-
-        out["ErrorDetails"] = (
-            capo_resource_explorer_2.types.error_details.serialize_json(
-                value["error_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ViewStatus:
     out: ViewStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

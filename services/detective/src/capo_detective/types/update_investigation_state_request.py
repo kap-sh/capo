@@ -28,24 +28,3 @@ def serialize_json(value: UpdateInvestigationStateRequest) -> dict:
 
     out["State"] = capo_detective.types.state.serialize_json(value["state"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateInvestigationStateRequest:
-    out: UpdateInvestigationStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("InvestigationId") is not None:
-        out["investigation_id"] = data["InvestigationId"]
-    else:
-        out["investigation_id"] = ""
-    if data.get("State") is not None:
-        import capo_detective.types.state
-
-        out["state"] = capo_detective.types.state.deserialize_json(data["State"])
-    else:
-        import typing
-
-        out["state"] = typing.cast("capo_detective.types.state.State", "")
-    return out

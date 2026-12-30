@@ -16,17 +16,6 @@ class UserReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserReference) -> dict:
-    out: dict = {}
-    out["userId"] = value["user_id"]
-    import capo_devops_agent.types.user_type
-
-    out["userType"] = capo_devops_agent.types.user_type.serialize_json(
-        value["user_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UserReference:
     out: UserReference = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

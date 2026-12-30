@@ -19,20 +19,6 @@ class ListComputationModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComputationModelsResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.computation_model_summaries
-
-    out["computationModelSummaries"] = (
-        capo_iotsitewise.types.computation_model_summaries.serialize_json(
-            value["computation_model_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListComputationModelsResponse:
     out: ListComputationModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("computationModelSummaries") is not None:

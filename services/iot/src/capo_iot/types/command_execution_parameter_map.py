@@ -13,15 +13,6 @@ CommandExecutionParameterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CommandExecutionParameterMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_iot.types.command_parameter_value
-
-        out[key] = capo_iot.types.command_parameter_value.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> CommandExecutionParameterMap:
     out: CommandExecutionParameterMap = {}
     for key, value in data.items():

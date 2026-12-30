@@ -28,18 +28,3 @@ def serialize_json(value: UpdateWorkspaceConfigurationRequest) -> dict:
     if "grafana_version" in value:
         out["grafanaVersion"] = value["grafana_version"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWorkspaceConfigurationRequest:
-    out: UpdateWorkspaceConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configuration") is not None:
-        out["configuration"] = data["configuration"]
-    else:
-        out["configuration"] = ""
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("grafanaVersion") is not None:
-        out["grafana_version"] = data["grafanaVersion"]
-    return out

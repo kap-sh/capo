@@ -14,17 +14,6 @@ class GetSuiteResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSuiteResult) -> dict:
-    out: dict = {}
-    if "suite" in value:
-        import capo_device_farm.types.suite
-
-        out["suite"] = capo_device_farm.types.suite.serialize_aws_json_1_1(
-            value["suite"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSuiteResult:
     out: GetSuiteResult = {}  # type: ignore[typeddict-item]
     if data.get("suite") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.global_endpoint_token_version
 
@@ -31,24 +29,3 @@ def serialize_query(
         pairs,
         f"{key_prefix}GlobalEndpointTokenVersion",
     )
-
-
-def deserialize_query(el: Element) -> SetSecurityTokenServicePreferencesRequest:
-    out: SetSecurityTokenServicePreferencesRequest = {}  # type: ignore[typeddict-item]
-    child_global_endpoint_token_version = el.find("GlobalEndpointTokenVersion")
-    if child_global_endpoint_token_version is not None:
-        import capo_iam.types.global_endpoint_token_version
-
-        out["global_endpoint_token_version"] = (
-            capo_iam.types.global_endpoint_token_version.deserialize_query(
-                child_global_endpoint_token_version
-            )
-        )
-    else:
-        import typing
-
-        out["global_endpoint_token_version"] = typing.cast(
-            "capo_iam.types.global_endpoint_token_version.globalEndpointTokenVersion",
-            "",
-        )
-    return out

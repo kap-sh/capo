@@ -8,11 +8,6 @@ class DeleteProjectMembershipOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProjectMembershipOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteProjectMembershipOutput:
     out: DeleteProjectMembershipOutput = {}  # type: ignore[typeddict-item]
     return out

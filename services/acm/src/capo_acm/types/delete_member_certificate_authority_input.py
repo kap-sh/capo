@@ -24,14 +24,3 @@ def serialize_aws_json_1_1(value: DeleteMemberCertificateAuthorityInput) -> dict
     if "permanent_deletion_time_in_days" in value:
         out["PermanentDeletionTimeInDays"] = value["permanent_deletion_time_in_days"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteMemberCertificateAuthorityInput:
-    out: DeleteMemberCertificateAuthorityInput = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityArn") is not None:
-        out["certificate_authority_arn"] = data["CertificateAuthorityArn"]
-    else:
-        out["certificate_authority_arn"] = ""
-    if data.get("PermanentDeletionTimeInDays") is not None:
-        out["permanent_deletion_time_in_days"] = data["PermanentDeletionTimeInDays"]
-    return out

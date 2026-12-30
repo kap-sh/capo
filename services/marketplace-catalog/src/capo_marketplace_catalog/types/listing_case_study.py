@@ -20,14 +20,6 @@ class ListingCaseStudy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingCaseStudy) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Title"] = value["title"]
-    out["Rationale"] = value["rationale"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListingCaseStudy:
     out: ListingCaseStudy = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

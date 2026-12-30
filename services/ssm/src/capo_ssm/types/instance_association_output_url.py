@@ -14,17 +14,6 @@ class InstanceAssociationOutputUrl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceAssociationOutputUrl) -> dict:
-    out: dict = {}
-    if "s3_output_url" in value:
-        import capo_ssm.types.s3_output_url
-
-        out["S3OutputUrl"] = capo_ssm.types.s3_output_url.serialize_aws_json_1_1(
-            value["s3_output_url"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceAssociationOutputUrl:
     out: InstanceAssociationOutputUrl = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputUrl") is not None:

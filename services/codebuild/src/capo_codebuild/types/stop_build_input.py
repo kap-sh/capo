@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: StopBuildInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StopBuildInput:
-    out: StopBuildInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StopBuildInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> StopBuildInput:
-    out: StopBuildInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
     return out

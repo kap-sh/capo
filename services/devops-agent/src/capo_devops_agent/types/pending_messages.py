@@ -11,15 +11,6 @@ PendingMessages: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PendingMessages) -> list:
-    import capo_devops_agent.types.pending_message
-
-    out: list = []
-    for item in value:
-        out.append(capo_devops_agent.types.pending_message.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PendingMessages:
     import capo_devops_agent.types.pending_message
 

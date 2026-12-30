@@ -18,17 +18,6 @@ class IamIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IamIdentity) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "source_identity" in value:
-        out["SourceIdentity"] = value["source_identity"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> IamIdentity:
     out: IamIdentity = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

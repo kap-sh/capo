@@ -19,20 +19,6 @@ class StopFlowExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopFlowExecutionResponse) -> dict:
-    out: dict = {}
-    if "execution_arn" in value:
-        out["executionArn"] = value["execution_arn"]
-    import capo_bedrock_agent_runtime.types.flow_execution_status
-
-    out["status"] = (
-        capo_bedrock_agent_runtime.types.flow_execution_status.serialize_json(
-            value["status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StopFlowExecutionResponse:
     out: StopFlowExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:

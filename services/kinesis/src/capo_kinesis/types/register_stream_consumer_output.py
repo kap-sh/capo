@@ -16,16 +16,6 @@ class RegisterStreamConsumerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterStreamConsumerOutput) -> dict:
-    out: dict = {}
-    import capo_kinesis.types.consumer
-
-    out["Consumer"] = capo_kinesis.types.consumer.serialize_aws_json_1_1(
-        value["consumer"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterStreamConsumerOutput:
     out: RegisterStreamConsumerOutput = {}  # type: ignore[typeddict-item]
     if data.get("Consumer") is not None:

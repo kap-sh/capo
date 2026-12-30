@@ -19,15 +19,6 @@ class ReportConfigurationS3Output(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportConfigurationS3Output) -> dict:
-    out: dict = {}
-    if "bucket_name" in value:
-        out["bucketName"] = value["bucket_name"]
-    if "prefix" in value:
-        out["prefix"] = value["prefix"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReportConfigurationS3Output:
     out: ReportConfigurationS3Output = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:

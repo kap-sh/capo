@@ -22,26 +22,6 @@ class InvocationCompletedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationCompletedDetails) -> dict:
-    out: dict = {}
-    import capo_lambda.types.execution_timestamp
-
-    out["StartTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-        value["start_timestamp"]
-    )
-    import capo_lambda.types.execution_timestamp
-
-    out["EndTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-        value["end_timestamp"]
-    )
-    out["RequestId"] = value["request_id"]
-    if "error" in value:
-        import capo_lambda.types.event_error
-
-        out["Error"] = capo_lambda.types.event_error.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> InvocationCompletedDetails:
     out: InvocationCompletedDetails = {}  # type: ignore[typeddict-item]
     if data.get("StartTimestamp") is not None:

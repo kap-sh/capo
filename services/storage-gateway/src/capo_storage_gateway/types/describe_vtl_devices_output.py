@@ -19,23 +19,6 @@ class DescribeVTLDevicesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeVTLDevicesOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    if "vtl_devices" in value:
-        import capo_storage_gateway.types.vtl_devices
-
-        out["VTLDevices"] = (
-            capo_storage_gateway.types.vtl_devices.serialize_aws_json_1_1(
-                value["vtl_devices"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeVTLDevicesOutput:
     out: DescribeVTLDevicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

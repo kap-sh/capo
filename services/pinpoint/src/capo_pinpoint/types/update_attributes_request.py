@@ -23,14 +23,3 @@ def serialize_json(value: UpdateAttributesRequest) -> dict:
             value["blacklist"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAttributesRequest:
-    out: UpdateAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Blacklist") is not None:
-        import capo_pinpoint.types.list_of__string
-
-        out["blacklist"] = capo_pinpoint.types.list_of__string.deserialize_json(
-            data["Blacklist"]
-        )
-    return out

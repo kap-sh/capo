@@ -20,17 +20,6 @@ class CreatePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageResponse) -> dict:
-    out: dict = {}
-    if "package_name" in value:
-        out["packageName"] = value["package_name"]
-    if "package_arn" in value:
-        out["packageArn"] = value["package_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePackageResponse:
     out: CreatePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageName") is not None:

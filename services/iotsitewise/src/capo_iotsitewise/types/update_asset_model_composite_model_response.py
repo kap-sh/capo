@@ -21,25 +21,6 @@ class UpdateAssetModelCompositeModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetModelCompositeModelResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.asset_model_composite_model_path
-
-    out["assetModelCompositeModelPath"] = (
-        capo_iotsitewise.types.asset_model_composite_model_path.serialize_json(
-            value["asset_model_composite_model_path"]
-        )
-    )
-    import capo_iotsitewise.types.asset_model_status
-
-    out["assetModelStatus"] = capo_iotsitewise.types.asset_model_status.serialize_json(
-        value["asset_model_status"]
-    )
-    if "asset_model_id" in value:
-        out["assetModelId"] = value["asset_model_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAssetModelCompositeModelResponse:
     out: UpdateAssetModelCompositeModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetModelCompositeModelPath") is not None:

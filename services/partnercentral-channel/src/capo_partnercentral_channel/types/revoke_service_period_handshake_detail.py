@@ -29,39 +29,6 @@ class RevokeServicePeriodHandshakeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RevokeServicePeriodHandshakeDetail) -> dict:
-    out: dict = {}
-    if "note" in value:
-        out["note"] = value["note"]
-    if "service_period_type" in value:
-        import capo_partnercentral_channel.types.service_period_type
-
-        out["servicePeriodType"] = (
-            capo_partnercentral_channel.types.service_period_type.serialize_aws_json_1_0(
-                value["service_period_type"]
-            )
-        )
-    if "minimum_notice_days" in value:
-        out["minimumNoticeDays"] = value["minimum_notice_days"]
-    if "start_date" in value:
-        import capo_partnercentral_channel.types.date_time
-
-        out["startDate"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-                value["start_date"]
-            )
-        )
-    if "end_date" in value:
-        import capo_partnercentral_channel.types.date_time
-
-        out["endDate"] = (
-            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
-                value["end_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RevokeServicePeriodHandshakeDetail:
     out: RevokeServicePeriodHandshakeDetail = {}  # type: ignore[typeddict-item]
     if data.get("note") is not None:

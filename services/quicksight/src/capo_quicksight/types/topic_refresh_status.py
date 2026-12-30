@@ -12,9 +12,5 @@ TopicRefreshStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRefreshStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TopicRefreshStatus:
     return cast(TopicRefreshStatus, data)

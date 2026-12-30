@@ -10,9 +10,5 @@ SafetyLeverStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SafetyLeverStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SafetyLeverStatus:
     return cast(SafetyLeverStatus, data)

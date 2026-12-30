@@ -19,13 +19,6 @@ class GroupedResourceCount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupedResourceCount) -> dict:
-    out: dict = {}
-    out["GroupName"] = value["group_name"]
-    out["ResourceCount"] = value.get("resource_count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GroupedResourceCount:
     out: GroupedResourceCount = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:

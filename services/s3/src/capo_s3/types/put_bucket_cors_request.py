@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -38,22 +37,3 @@ def serialize_xml(value: PutBucketCorsRequest, parent: Element, tag: str) -> Non
     capo_s3.types.cors_configuration.serialize_xml(
         value["cors_configuration"], el, "CORSConfiguration"
     )
-
-
-def deserialize_xml(el: Element) -> PutBucketCorsRequest:
-    out: PutBucketCorsRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_cors_configuration = el.find("CORSConfiguration")
-    if child_cors_configuration is not None:
-        import capo_s3.types.cors_configuration
-
-        out["cors_configuration"] = capo_s3.types.cors_configuration.deserialize_xml(
-            child_cors_configuration
-        )
-    else:
-        raise DeserializationError("PutBucketCorsRequest.cors_configuration required")
-    return out

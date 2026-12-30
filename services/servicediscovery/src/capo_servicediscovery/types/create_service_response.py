@@ -14,17 +14,6 @@ class CreateServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateServiceResponse) -> dict:
-    out: dict = {}
-    if "service" in value:
-        import capo_servicediscovery.types.service
-
-        out["Service"] = capo_servicediscovery.types.service.serialize_aws_json_1_1(
-            value["service"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateServiceResponse:
     out: CreateServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateServiceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateServiceResponse) -> dict:
-    out: dict = {}
-    if "service" in value:
-        import capo_servicediscovery.types.service
-
-        out["Service"] = capo_servicediscovery.types.service.serialize_cbor(
-            value["service"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateServiceResponse:
     out: CreateServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:

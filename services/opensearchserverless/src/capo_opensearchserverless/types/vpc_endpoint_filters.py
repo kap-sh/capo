@@ -21,10 +21,3 @@ def serialize_aws_json_1_0(value: VpcEndpointFilters) -> dict:
     if "status" in value:
         out["status"] = value["status"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> VpcEndpointFilters:
-    out: VpcEndpointFilters = {}  # type: ignore[typeddict-item]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    return out

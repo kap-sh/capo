@@ -14,7 +14,3 @@ def serialize_aws_json_1_1(value: EarlierTime) -> float:
         else value.replace(tzinfo=datetime.timezone.utc)
     )
     return value.timestamp()
-
-
-def deserialize_aws_json_1_1(data: float) -> EarlierTime:
-    return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

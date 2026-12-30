@@ -11,9 +11,5 @@ NotebookExportStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotebookExportStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> NotebookExportStatus:
     return cast(NotebookExportStatus, data)

@@ -16,14 +16,6 @@ class PublishTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PublishTypeOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "public_type_arn" in value:
-        pairs.append((f"{key_prefix}PublicTypeArn", str(value["public_type_arn"])))
-
-
 def deserialize_query(el: Element) -> PublishTypeOutput:
     out: PublishTypeOutput = {}  # type: ignore[typeddict-item]
     child_public_type_arn = el.find("PublicTypeArn")

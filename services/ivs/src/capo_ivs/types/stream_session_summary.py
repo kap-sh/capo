@@ -22,22 +22,6 @@ class StreamSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamSessionSummary) -> dict:
-    out: dict = {}
-    if "stream_id" in value:
-        out["streamId"] = value["stream_id"]
-    if "start_time" in value:
-        import capo_ivs.types.time
-
-        out["startTime"] = capo_ivs.types.time.serialize_json(value["start_time"])
-    if "end_time" in value:
-        import capo_ivs.types.time
-
-        out["endTime"] = capo_ivs.types.time.serialize_json(value["end_time"])
-    out["hasErrorEvent"] = value.get("has_error_event", False)
-    return out
-
-
 def deserialize_json(data: dict) -> StreamSessionSummary:
     out: StreamSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:

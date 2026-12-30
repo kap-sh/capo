@@ -14,17 +14,6 @@ class DescribeStreamOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeStreamOutput) -> dict:
-    out: dict = {}
-    if "stream_info" in value:
-        import capo_kinesis_video.types.stream_info
-
-        out["StreamInfo"] = capo_kinesis_video.types.stream_info.serialize_json(
-            value["stream_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeStreamOutput:
     out: DescribeStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamInfo") is not None:

@@ -11,9 +11,5 @@ CaptureStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptureStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CaptureStatus:
     return cast(CaptureStatus, data)

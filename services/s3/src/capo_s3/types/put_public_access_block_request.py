@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -42,26 +41,3 @@ def serialize_xml(
     capo_s3.types.public_access_block_configuration.serialize_xml(
         value["public_access_block_configuration"], el, "PublicAccessBlockConfiguration"
     )
-
-
-def deserialize_xml(el: Element) -> PutPublicAccessBlockRequest:
-    out: PutPublicAccessBlockRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_public_access_block_configuration = el.find("PublicAccessBlockConfiguration")
-    if child_public_access_block_configuration is not None:
-        import capo_s3.types.public_access_block_configuration
-
-        out["public_access_block_configuration"] = (
-            capo_s3.types.public_access_block_configuration.deserialize_xml(
-                child_public_access_block_configuration
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutPublicAccessBlockRequest.public_access_block_configuration required"
-        )
-    return out

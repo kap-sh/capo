@@ -19,15 +19,6 @@ class SnapshotOperationS3PrefixLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotOperationS3PrefixLocation) -> dict:
-    out: dict = {}
-    out["BucketARN"] = value["bucket_arn"]
-    out["KeyPrefix"] = value["key_prefix"]
-    if "exported_prefix" in value:
-        out["ExportedPrefix"] = value["exported_prefix"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationS3PrefixLocation:
     out: SnapshotOperationS3PrefixLocation = {}  # type: ignore[typeddict-item]
     if data.get("BucketARN") is not None:

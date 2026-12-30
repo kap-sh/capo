@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeFilterRequest) -> dict:
     out: dict = {}
     out["filterArn"] = value["filter_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeFilterRequest:
-    out: DescribeFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("filterArn") is not None:
-        out["filter_arn"] = data["filterArn"]
-    else:
-        out["filter_arn"] = ""
-    return out

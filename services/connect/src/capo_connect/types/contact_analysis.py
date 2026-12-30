@@ -25,17 +25,6 @@ def serialize_json(value: ContactAnalysis) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ContactAnalysis:
-    out: ContactAnalysis = {}  # type: ignore[typeddict-item]
-    if data.get("Transcript") is not None:
-        import capo_connect.types.transcript
-
-        out["transcript"] = capo_connect.types.transcript.deserialize_json(
-            data["Transcript"]
-        )
-    return out
-
-
 def redact_sensitive(value: ContactAnalysis) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transcript" in value:

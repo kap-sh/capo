@@ -11,15 +11,6 @@ __listOfQueueTransition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfQueueTransition) -> list:
-    import capo_mediaconvert.types.queue_transition
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediaconvert.types.queue_transition.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfQueueTransition:
     import capo_mediaconvert.types.queue_transition
 

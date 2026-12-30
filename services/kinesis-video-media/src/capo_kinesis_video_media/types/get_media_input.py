@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_video_media.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_video_media.types.resource_arn
     import capo_kinesis_video_media.types.start_selector
@@ -33,23 +31,4 @@ def serialize_json(value: GetMediaInput) -> dict:
     out["StartSelector"] = capo_kinesis_video_media.types.start_selector.serialize_json(
         value["start_selector"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> GetMediaInput:
-    out: GetMediaInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StartSelector") is not None:
-        import capo_kinesis_video_media.types.start_selector
-
-        out["start_selector"] = (
-            capo_kinesis_video_media.types.start_selector.deserialize_json(
-                data["StartSelector"]
-            )
-        )
-    else:
-        raise DeserializationError("GetMediaInput.start_selector required")
     return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetDiskRequest) -> dict:
     out: dict = {}
     out["diskName"] = value["disk_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDiskRequest:
-    out: GetDiskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("diskName") is not None:
-        out["disk_name"] = data["diskName"]
-    else:
-        out["disk_name"] = ""
-    return out

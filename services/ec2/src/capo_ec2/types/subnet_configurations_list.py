@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.subnet_configuration
 
@@ -24,21 +22,3 @@ def serialize_ec2_query(
         capo_ec2.types.subnet_configuration.serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_ec2_query(el: Element) -> SubnetConfigurationsList:
-    import capo_ec2.types.subnet_configuration
-
-    out: SubnetConfigurationsList = []
-    for child in el.findall("item"):
-        out.append(capo_ec2.types.subnet_configuration.deserialize_ec2_query(child))
-    return out
-
-
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SubnetConfigurationsList:
-    import capo_ec2.types.subnet_configuration
-
-    out: SubnetConfigurationsList = []
-    for child in parent.findall(tag):
-        out.append(capo_ec2.types.subnet_configuration.deserialize_ec2_query(child))
-    return out

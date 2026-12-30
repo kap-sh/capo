@@ -11,7 +11,3 @@ ArtifactIds: TypeAlias = list["capo_securityagent.types.artifact_id.ArtifactId"]
 # --- restJson1 ser/de ---
 def serialize_json(value: ArtifactIds) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ArtifactIds:
-    return [item for item in data if item is not None]

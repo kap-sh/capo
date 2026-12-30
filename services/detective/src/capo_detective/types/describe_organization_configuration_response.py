@@ -14,12 +14,6 @@ class DescribeOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOrganizationConfigurationResponse) -> dict:
-    out: dict = {}
-    out["AutoEnable"] = value.get("auto_enable", False)
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
     out: DescribeOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoEnable") is not None:

@@ -79,37 +79,6 @@ def serialize_json(value: HarnessOpenAiModelConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessOpenAiModelConfig:
-    out: HarnessOpenAiModelConfig = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("apiKeyArn") is not None:
-        out["api_key_arn"] = data["apiKeyArn"]
-    else:
-        out["api_key_arn"] = ""
-    if data.get("apiBase") is not None:
-        out["api_base"] = data["apiBase"]
-    if data.get("maxTokens") is not None:
-        out["max_tokens"] = data["maxTokens"]
-    if data.get("temperature") is not None:
-        out["temperature"] = float(data["temperature"])
-    if data.get("topP") is not None:
-        out["top_p"] = float(data["topP"])
-    if data.get("apiFormat") is not None:
-        import capo_bedrock_agentcore.types.harness_open_ai_api_format
-
-        out["api_format"] = (
-            capo_bedrock_agentcore.types.harness_open_ai_api_format.deserialize_json(
-                data["apiFormat"]
-            )
-        )
-    if data.get("additionalParams") is not None:
-        out["additional_params"] = data["additionalParams"]
-    return out
-
-
 def redact_sensitive(value: HarnessOpenAiModelConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_base" in value:

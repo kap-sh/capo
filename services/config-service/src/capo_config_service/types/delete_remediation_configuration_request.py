@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DeleteRemediationConfigurationRequest) -> dict
     if "resource_type" in value:
         out["ResourceType"] = value["resource_type"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteRemediationConfigurationRequest:
-    out: DeleteRemediationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleName") is not None:
-        out["config_rule_name"] = data["ConfigRuleName"]
-    else:
-        out["config_rule_name"] = ""
-    if data.get("ResourceType") is not None:
-        out["resource_type"] = data["ResourceType"]
-    return out

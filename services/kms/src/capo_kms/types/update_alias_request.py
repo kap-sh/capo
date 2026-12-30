@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateAliasRequest) -> dict:
     out["AliasName"] = value["alias_name"]
     out["TargetKeyId"] = value["target_key_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAliasRequest:
-    out: UpdateAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AliasName") is not None:
-        out["alias_name"] = data["AliasName"]
-    else:
-        out["alias_name"] = ""
-    if data.get("TargetKeyId") is not None:
-        out["target_key_id"] = data["TargetKeyId"]
-    else:
-        out["target_key_id"] = ""
-    return out

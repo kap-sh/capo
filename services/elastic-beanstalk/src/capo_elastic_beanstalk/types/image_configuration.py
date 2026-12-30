@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elastic_beanstalk._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elastic_beanstalk.types.image_build_configuration
     import capo_elastic_beanstalk.types.image_source
@@ -37,24 +35,3 @@ def serialize_query(
         capo_elastic_beanstalk.types.image_build_configuration.serialize_query(
             value["build"], pairs, f"{key_prefix}Build"
         )
-
-
-def deserialize_query(el: Element) -> ImageConfiguration:
-    out: ImageConfiguration = {}  # type: ignore[typeddict-item]
-    child_source = el.find("Source")
-    if child_source is not None:
-        import capo_elastic_beanstalk.types.image_source
-
-        out["source"] = capo_elastic_beanstalk.types.image_source.deserialize_query(
-            child_source
-        )
-    child_build = el.find("Build")
-    if child_build is not None:
-        import capo_elastic_beanstalk.types.image_build_configuration
-
-        out["build"] = (
-            capo_elastic_beanstalk.types.image_build_configuration.deserialize_query(
-                child_build
-            )
-        )
-    return out

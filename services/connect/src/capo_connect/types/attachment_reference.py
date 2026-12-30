@@ -23,23 +23,6 @@ class AttachmentReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentReference) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "status" in value:
-        import capo_connect.types.reference_status
-
-        out["Status"] = capo_connect.types.reference_status.serialize_json(
-            value["status"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AttachmentReference:
     out: AttachmentReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

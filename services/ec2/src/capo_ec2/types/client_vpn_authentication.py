@@ -33,38 +33,6 @@ class ClientVpnAuthentication(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ClientVpnAuthentication, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "type" in value:
-        import capo_ec2.types.client_vpn_authentication_type
-
-        capo_ec2.types.client_vpn_authentication_type.serialize_ec2_query(
-            value["type"], pairs, f"{key_prefix}Type"
-        )
-    if "active_directory" in value:
-        import capo_ec2.types.directory_service_authentication
-
-        capo_ec2.types.directory_service_authentication.serialize_ec2_query(
-            value["active_directory"], pairs, f"{key_prefix}ActiveDirectory"
-        )
-    if "mutual_authentication" in value:
-        import capo_ec2.types.certificate_authentication
-
-        capo_ec2.types.certificate_authentication.serialize_ec2_query(
-            value["mutual_authentication"], pairs, f"{key_prefix}MutualAuthentication"
-        )
-    if "federated_authentication" in value:
-        import capo_ec2.types.federated_authentication
-
-        capo_ec2.types.federated_authentication.serialize_ec2_query(
-            value["federated_authentication"],
-            pairs,
-            f"{key_prefix}FederatedAuthentication",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ClientVpnAuthentication:
     out: ClientVpnAuthentication = {}  # type: ignore[typeddict-item]
     child_type = el.find("type")

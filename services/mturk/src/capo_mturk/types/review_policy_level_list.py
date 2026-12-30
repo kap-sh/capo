@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: ReviewPolicyLevelList) -> list:
     for item in value:
         out.append(capo_mturk.types.review_policy_level.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ReviewPolicyLevelList:
-    import capo_mturk.types.review_policy_level
-
-    out: ReviewPolicyLevelList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mturk.types.review_policy_level.deserialize_aws_json_1_1(item))
-    return out

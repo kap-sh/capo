@@ -26,19 +26,6 @@ def serialize_aws_json_1_1(value: AdminDeleteSoftwareTokenRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminDeleteSoftwareTokenRequest:
-    out: AdminDeleteSoftwareTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    return out
-
-
 def redact_sensitive(value: AdminDeleteSoftwareTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

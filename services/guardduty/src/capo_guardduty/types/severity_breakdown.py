@@ -22,21 +22,6 @@ class SeverityBreakdown(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SeverityBreakdown) -> dict:
-    out: dict = {}
-    if "critical" in value:
-        out["critical"] = value["critical"]
-    if "high" in value:
-        out["high"] = value["high"]
-    if "medium" in value:
-        out["medium"] = value["medium"]
-    if "low" in value:
-        out["low"] = value["low"]
-    if "info" in value:
-        out["info"] = value["info"]
-    return out
-
-
 def deserialize_json(data: dict) -> SeverityBreakdown:
     out: SeverityBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("critical") is not None:

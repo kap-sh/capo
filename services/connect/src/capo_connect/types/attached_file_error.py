@@ -20,17 +20,6 @@ class AttachedFileError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachedFileError) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "file_id" in value:
-        out["FileId"] = value["file_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> AttachedFileError:
     out: AttachedFileError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:

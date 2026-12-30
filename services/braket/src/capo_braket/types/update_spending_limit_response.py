@@ -8,11 +8,6 @@ class UpdateSpendingLimitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSpendingLimitResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSpendingLimitResponse:
     out: UpdateSpendingLimitResponse = {}  # type: ignore[typeddict-item]
     return out

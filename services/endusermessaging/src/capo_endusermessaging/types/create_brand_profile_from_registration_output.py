@@ -14,16 +14,6 @@ class CreateBrandProfileFromRegistrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBrandProfileFromRegistrationOutput) -> dict:
-    out: dict = {}
-    import capo_endusermessaging.types.job_results
-
-    out["results"] = capo_endusermessaging.types.job_results.serialize_json(
-        value["results"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBrandProfileFromRegistrationOutput:
     out: CreateBrandProfileFromRegistrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:

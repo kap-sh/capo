@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: RedeemCreditsRequest) -> dict:
     out: dict = {}
     out["promoCode"] = value["promo_code"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RedeemCreditsRequest:
-    out: RedeemCreditsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("promoCode") is not None:
-        out["promo_code"] = data["promoCode"]
-    else:
-        out["promo_code"] = ""
-    return out

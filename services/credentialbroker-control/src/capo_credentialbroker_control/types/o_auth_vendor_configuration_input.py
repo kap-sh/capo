@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_credentialbroker_control.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_credentialbroker_control.types._unknown import UnknownUnionMember
@@ -168,98 +167,6 @@ def serialize_json(value: OAuthVendorConfigurationInput) -> dict:
         }
     else:
         raise SerializationError("OAuthVendorConfigurationInput: no variant present")
-
-
-def deserialize_json(data: dict) -> OAuthVendorConfigurationInput:
-    if data.get("githubConfiguration") is not None:
-        import capo_credentialbroker_control.types.github_o_auth_configuration_input
-
-        return {
-            "githubConfiguration": capo_credentialbroker_control.types.github_o_auth_configuration_input.deserialize_json(
-                data["githubConfiguration"]
-            )
-        }
-    elif data.get("googleConfiguration") is not None:
-        import capo_credentialbroker_control.types.google_o_auth_configuration_input
-
-        return {
-            "googleConfiguration": capo_credentialbroker_control.types.google_o_auth_configuration_input.deserialize_json(
-                data["googleConfiguration"]
-            )
-        }
-    elif data.get("cognitoConfiguration") is not None:
-        import capo_credentialbroker_control.types.cognito_o_auth_configuration_input
-
-        return {
-            "cognitoConfiguration": capo_credentialbroker_control.types.cognito_o_auth_configuration_input.deserialize_json(
-                data["cognitoConfiguration"]
-            )
-        }
-    elif data.get("microsoftConfiguration") is not None:
-        import capo_credentialbroker_control.types.microsoft_o_auth_configuration_input
-
-        return {
-            "microsoftConfiguration": capo_credentialbroker_control.types.microsoft_o_auth_configuration_input.deserialize_json(
-                data["microsoftConfiguration"]
-            )
-        }
-    elif data.get("atlassianConfiguration") is not None:
-        import capo_credentialbroker_control.types.atlassian_o_auth_configuration_input
-
-        return {
-            "atlassianConfiguration": capo_credentialbroker_control.types.atlassian_o_auth_configuration_input.deserialize_json(
-                data["atlassianConfiguration"]
-            )
-        }
-    elif data.get("oktaConfiguration") is not None:
-        import capo_credentialbroker_control.types.okta_o_auth_configuration_input
-
-        return {
-            "oktaConfiguration": capo_credentialbroker_control.types.okta_o_auth_configuration_input.deserialize_json(
-                data["oktaConfiguration"]
-            )
-        }
-    elif data.get("slackConfiguration") is not None:
-        import capo_credentialbroker_control.types.slack_o_auth_configuration_input
-
-        return {
-            "slackConfiguration": capo_credentialbroker_control.types.slack_o_auth_configuration_input.deserialize_json(
-                data["slackConfiguration"]
-            )
-        }
-    elif data.get("salesforceConfiguration") is not None:
-        import capo_credentialbroker_control.types.salesforce_o_auth_configuration_input
-
-        return {
-            "salesforceConfiguration": capo_credentialbroker_control.types.salesforce_o_auth_configuration_input.deserialize_json(
-                data["salesforceConfiguration"]
-            )
-        }
-    elif data.get("linkedinConfiguration") is not None:
-        import capo_credentialbroker_control.types.linkedin_o_auth_configuration_input
-
-        return {
-            "linkedinConfiguration": capo_credentialbroker_control.types.linkedin_o_auth_configuration_input.deserialize_json(
-                data["linkedinConfiguration"]
-            )
-        }
-    elif data.get("customConfiguration") is not None:
-        import capo_credentialbroker_control.types.custom_o_auth_configuration_input
-
-        return {
-            "customConfiguration": capo_credentialbroker_control.types.custom_o_auth_configuration_input.deserialize_json(
-                data["customConfiguration"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "OAuthVendorConfigurationInput: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: OAuthVendorConfigurationInput) -> dict[str, Any]:

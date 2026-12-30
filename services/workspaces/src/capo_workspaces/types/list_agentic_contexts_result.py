@@ -19,20 +19,6 @@ class ListAgenticContextsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAgenticContextsResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_context_summary_page
-
-    out["AgenticContextSummaries"] = (
-        capo_workspaces.types.agentic_context_summary_page.serialize_aws_json_1_1(
-            value["agentic_context_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAgenticContextsResult:
     out: ListAgenticContextsResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextSummaries") is not None:
@@ -51,20 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAgenticContextsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgenticContextsResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_context_summary_page
-
-    out["AgenticContextSummaries"] = (
-        capo_workspaces.types.agentic_context_summary_page.serialize_cbor(
-            value["agentic_context_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAgenticContextsResult:
     out: ListAgenticContextsResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContextSummaries") is not None:

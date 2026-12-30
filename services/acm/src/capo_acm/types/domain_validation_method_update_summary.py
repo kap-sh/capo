@@ -18,21 +18,6 @@ DomainValidationMethodUpdateSummary = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainValidationMethodUpdateSummary) -> dict:
-    out: dict = {}
-    if "from" in value:
-        import capo_acm.types.validation_method
-
-        out["From"] = capo_acm.types.validation_method.serialize_aws_json_1_1(
-            value["from"]
-        )
-    if "to" in value:
-        import capo_acm.types.validation_method
-
-        out["To"] = capo_acm.types.validation_method.serialize_aws_json_1_1(value["to"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainValidationMethodUpdateSummary:
     out: DomainValidationMethodUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("From") is not None:

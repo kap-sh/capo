@@ -16,19 +16,6 @@ class TargetDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TargetDestination) -> dict:
-    out: dict = {}
-    if "timestream_destination" in value:
-        import capo_timestream_query.types.timestream_destination
-
-        out["TimestreamDestination"] = (
-            capo_timestream_query.types.timestream_destination.serialize_aws_json_1_0(
-                value["timestream_destination"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TargetDestination:
     out: TargetDestination = {}  # type: ignore[typeddict-item]
     if data.get("TimestreamDestination") is not None:

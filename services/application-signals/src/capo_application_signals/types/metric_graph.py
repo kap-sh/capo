@@ -22,35 +22,6 @@ class MetricGraph(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricGraph) -> dict:
-    out: dict = {}
-    if "metric_data_queries" in value:
-        import capo_application_signals.types.metric_data_queries
-
-        out["MetricDataQueries"] = (
-            capo_application_signals.types.metric_data_queries.serialize_json(
-                value["metric_data_queries"]
-            )
-        )
-    if "start_time" in value:
-        import capo_application_signals.types._prelude.timestamp
-
-        out["StartTime"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
-                value["start_time"]
-            )
-        )
-    if "end_time" in value:
-        import capo_application_signals.types._prelude.timestamp
-
-        out["EndTime"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
-                value["end_time"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MetricGraph:
     out: MetricGraph = {}  # type: ignore[typeddict-item]
     if data.get("MetricDataQueries") is not None:

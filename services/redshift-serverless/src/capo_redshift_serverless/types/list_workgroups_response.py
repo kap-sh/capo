@@ -16,20 +16,6 @@ class ListWorkgroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListWorkgroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_redshift_serverless.types.workgroup_list
-
-    out["workgroups"] = (
-        capo_redshift_serverless.types.workgroup_list.serialize_aws_json_1_1(
-            value["workgroups"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListWorkgroupsResponse:
     out: ListWorkgroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

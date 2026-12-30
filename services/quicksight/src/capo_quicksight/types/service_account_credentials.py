@@ -28,23 +28,6 @@ def serialize_json(value: ServiceAccountCredentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServiceAccountCredentials:
-    out: ServiceAccountCredentials = {}  # type: ignore[typeddict-item]
-    if data.get("AdminAccountEmail") is not None:
-        out["admin_account_email"] = data["AdminAccountEmail"]
-    else:
-        out["admin_account_email"] = ""
-    if data.get("ServiceAccountPrivateKey") is not None:
-        out["service_account_private_key"] = data["ServiceAccountPrivateKey"]
-    else:
-        out["service_account_private_key"] = ""
-    if data.get("ClientEmail") is not None:
-        out["client_email"] = data["ClientEmail"]
-    else:
-        out["client_email"] = ""
-    return out
-
-
 def redact_sensitive(value: ServiceAccountCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_account_private_key" in value:

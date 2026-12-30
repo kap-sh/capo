@@ -47,51 +47,6 @@ class GetDataIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataIntegrationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "kms_key" in value:
-        out["KmsKey"] = value["kms_key"]
-    if "source_uri" in value:
-        out["SourceURI"] = value["source_uri"]
-    if "schedule_configuration" in value:
-        import capo_appintegrations.types.schedule_configuration
-
-        out["ScheduleConfiguration"] = (
-            capo_appintegrations.types.schedule_configuration.serialize_json(
-                value["schedule_configuration"]
-            )
-        )
-    if "tags" in value:
-        import capo_appintegrations.types.tag_map
-
-        out["Tags"] = capo_appintegrations.types.tag_map.serialize_json(value["tags"])
-    if "file_configuration" in value:
-        import capo_appintegrations.types.file_configuration
-
-        out["FileConfiguration"] = (
-            capo_appintegrations.types.file_configuration.serialize_json(
-                value["file_configuration"]
-            )
-        )
-    if "object_configuration" in value:
-        import capo_appintegrations.types.object_configuration
-
-        out["ObjectConfiguration"] = (
-            capo_appintegrations.types.object_configuration.serialize_json(
-                value["object_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataIntegrationResponse:
     out: GetDataIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

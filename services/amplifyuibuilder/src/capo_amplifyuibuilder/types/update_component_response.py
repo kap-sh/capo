@@ -14,17 +14,6 @@ class UpdateComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateComponentResponse) -> dict:
-    out: dict = {}
-    if "entity" in value:
-        import capo_amplifyuibuilder.types.component
-
-        out["entity"] = capo_amplifyuibuilder.types.component.serialize_json(
-            value["entity"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateComponentResponse:
     out: UpdateComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("entity") is not None:

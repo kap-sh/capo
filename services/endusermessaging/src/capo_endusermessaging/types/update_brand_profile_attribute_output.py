@@ -42,39 +42,6 @@ class UpdateBrandProfileAttributeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrandProfileAttributeOutput) -> dict:
-    out: dict = {}
-    out["attributeName"] = value["attribute_name"]
-    import capo_endusermessaging.types.brand_profile_attribute_type
-
-    out["attributeType"] = (
-        capo_endusermessaging.types.brand_profile_attribute_type.serialize_json(
-            value["attribute_type"]
-        )
-    )
-    if "attribute_value" in value:
-        out["attributeValue"] = value["attribute_value"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "category" in value:
-        out["category"] = value["category"]
-    if "media_content_type" in value:
-        out["mediaContentType"] = value["media_content_type"]
-    if "media_size_bytes" in value:
-        out["mediaSizeBytes"] = value["media_size_bytes"]
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["createdAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_endusermessaging.types._prelude.timestamp
-
-    out["updatedAt"] = capo_endusermessaging.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateBrandProfileAttributeOutput:
     out: UpdateBrandProfileAttributeOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributeName") is not None:

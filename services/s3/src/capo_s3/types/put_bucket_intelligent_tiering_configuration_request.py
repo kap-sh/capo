@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -37,31 +36,3 @@ def serialize_xml(
         el,
         "IntelligentTieringConfiguration",
     )
-
-
-def deserialize_xml(el: Element) -> PutBucketIntelligentTieringConfigurationRequest:
-    out: PutBucketIntelligentTieringConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    child_intelligent_tiering_configuration = el.find("IntelligentTieringConfiguration")
-    if child_intelligent_tiering_configuration is not None:
-        import capo_s3.types.intelligent_tiering_configuration
-
-        out["intelligent_tiering_configuration"] = (
-            capo_s3.types.intelligent_tiering_configuration.deserialize_xml(
-                child_intelligent_tiering_configuration
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutBucketIntelligentTieringConfigurationRequest.intelligent_tiering_configuration required"
-        )
-    return out

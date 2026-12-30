@@ -31,26 +31,3 @@ def serialize_aws_json_1_1(value: ListArtifactsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListArtifactsRequest:
-    out: ListArtifactsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("type") is not None:
-        import capo_device_farm.types.artifact_category
-
-        out["type"] = capo_device_farm.types.artifact_category.deserialize_aws_json_1_1(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_device_farm.types.artifact_category.ArtifactCategory", ""
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

@@ -47,69 +47,6 @@ class AuthEventType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthEventType) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["EventId"] = value["event_id"]
-    if "event_type" in value:
-        import capo_cognito_identity_provider.types.event_type
-
-        out["EventType"] = (
-            capo_cognito_identity_provider.types.event_type.serialize_aws_json_1_1(
-                value["event_type"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CreationDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "event_response" in value:
-        import capo_cognito_identity_provider.types.event_response_type
-
-        out["EventResponse"] = (
-            capo_cognito_identity_provider.types.event_response_type.serialize_aws_json_1_1(
-                value["event_response"]
-            )
-        )
-    if "event_risk" in value:
-        import capo_cognito_identity_provider.types.event_risk_type
-
-        out["EventRisk"] = (
-            capo_cognito_identity_provider.types.event_risk_type.serialize_aws_json_1_1(
-                value["event_risk"]
-            )
-        )
-    if "challenge_responses" in value:
-        import capo_cognito_identity_provider.types.challenge_response_list_type
-
-        out["ChallengeResponses"] = (
-            capo_cognito_identity_provider.types.challenge_response_list_type.serialize_aws_json_1_1(
-                value["challenge_responses"]
-            )
-        )
-    if "event_context_data" in value:
-        import capo_cognito_identity_provider.types.event_context_data_type
-
-        out["EventContextData"] = (
-            capo_cognito_identity_provider.types.event_context_data_type.serialize_aws_json_1_1(
-                value["event_context_data"]
-            )
-        )
-    if "event_feedback" in value:
-        import capo_cognito_identity_provider.types.event_feedback_type
-
-        out["EventFeedback"] = (
-            capo_cognito_identity_provider.types.event_feedback_type.serialize_aws_json_1_1(
-                value["event_feedback"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
     out: AuthEventType = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

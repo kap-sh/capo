@@ -33,26 +33,6 @@ class SecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroup) -> dict:
-    out: dict = {}
-    out["activeMembers"] = value["active_members"]
-    out["botMembers"] = value["bot_members"]
-    if "active_directory_guid" in value:
-        out["activeDirectoryGuid"] = value["active_directory_guid"]
-    out["id"] = value["id"]
-    out["isDefault"] = value["is_default"]
-    out["name"] = value["name"]
-    out["modified"] = value["modified"]
-    import capo_wickr.types.security_group_settings
-
-    out["securityGroupSettings"] = (
-        capo_wickr.types.security_group_settings.serialize_json(
-            value["security_group_settings"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityGroup:
     out: SecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("activeMembers") is not None:

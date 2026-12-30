@@ -62,38 +62,3 @@ def serialize_json(value: DescribeSourceServersRequestFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSourceServersRequestFilters:
-    out: DescribeSourceServersRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerIDs") is not None:
-        import capo_mgn.types.describe_source_servers_request_filters_i_ds
-
-        out["source_server_i_ds"] = (
-            capo_mgn.types.describe_source_servers_request_filters_i_ds.deserialize_json(
-                data["sourceServerIDs"]
-            )
-        )
-    if data.get("isArchived") is not None:
-        out["is_archived"] = data["isArchived"]
-    if data.get("replicationTypes") is not None:
-        import capo_mgn.types.replication_types
-
-        out["replication_types"] = capo_mgn.types.replication_types.deserialize_json(
-            data["replicationTypes"]
-        )
-    if data.get("lifeCycleStates") is not None:
-        import capo_mgn.types.life_cycle_states
-
-        out["life_cycle_states"] = capo_mgn.types.life_cycle_states.deserialize_json(
-            data["lifeCycleStates"]
-        )
-    if data.get("applicationIDs") is not None:
-        import capo_mgn.types.describe_source_servers_request_application_i_ds
-
-        out["application_i_ds"] = (
-            capo_mgn.types.describe_source_servers_request_application_i_ds.deserialize_json(
-                data["applicationIDs"]
-            )
-        )
-    return out

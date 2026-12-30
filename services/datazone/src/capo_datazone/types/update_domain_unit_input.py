@@ -34,23 +34,6 @@ def serialize_json(value: UpdateDomainUnitInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDomainUnitInput:
-    out: UpdateDomainUnitInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out
-
-
 def redact_sensitive(value: UpdateDomainUnitInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

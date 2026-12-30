@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: ConfigurationSetFilter) -> dict:
 
         out[capo_sesv2.types.configuration_set_filter_key.serialize_json(key)] = value
     return out
-
-
-def deserialize_json(data: dict) -> ConfigurationSetFilter:
-    out: ConfigurationSetFilter = {}
-    for key, value in data.items():
-        import capo_sesv2.types.configuration_set_filter_key
-
-        if value is None:
-            continue
-        out[capo_sesv2.types.configuration_set_filter_key.deserialize_json(key)] = value
-    return out

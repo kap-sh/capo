@@ -24,21 +24,6 @@ def serialize_aws_json_1_1(value: WorkSpaceAssociatedResourceTypeList) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> WorkSpaceAssociatedResourceTypeList:
-    import capo_workspaces.types.work_space_associated_resource_type
-
-    out: WorkSpaceAssociatedResourceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_workspaces.types.work_space_associated_resource_type.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: WorkSpaceAssociatedResourceTypeList) -> list:
     import capo_workspaces.types.work_space_associated_resource_type
@@ -47,21 +32,6 @@ def serialize_cbor(value: WorkSpaceAssociatedResourceTypeList) -> list:
     for item in value:
         out.append(
             capo_workspaces.types.work_space_associated_resource_type.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: list) -> WorkSpaceAssociatedResourceTypeList:
-    import capo_workspaces.types.work_space_associated_resource_type
-
-    out: WorkSpaceAssociatedResourceTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_workspaces.types.work_space_associated_resource_type.deserialize_cbor(
                 item
             )
         )

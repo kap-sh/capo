@@ -20,16 +20,3 @@ def serialize_json(value: ImageScanFindingsFilterList) -> list:
             capo_imagebuilder.types.image_scan_findings_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ImageScanFindingsFilterList:
-    import capo_imagebuilder.types.image_scan_findings_filter
-
-    out: ImageScanFindingsFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_imagebuilder.types.image_scan_findings_filter.deserialize_json(item)
-        )
-    return out

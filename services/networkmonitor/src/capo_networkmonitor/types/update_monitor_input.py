@@ -21,16 +21,3 @@ def serialize_json(value: UpdateMonitorInput) -> dict:
     out: dict = {}
     out["aggregationPeriod"] = value["aggregation_period"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateMonitorInput:
-    out: UpdateMonitorInput = {}  # type: ignore[typeddict-item]
-    if data.get("monitorName") is not None:
-        out["monitor_name"] = data["monitorName"]
-    else:
-        out["monitor_name"] = ""
-    if data.get("aggregationPeriod") is not None:
-        out["aggregation_period"] = data["aggregationPeriod"]
-    else:
-        out["aggregation_period"] = 0
-    return out

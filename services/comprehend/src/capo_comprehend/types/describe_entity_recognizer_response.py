@@ -16,19 +16,6 @@ class DescribeEntityRecognizerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntityRecognizerResponse) -> dict:
-    out: dict = {}
-    if "entity_recognizer_properties" in value:
-        import capo_comprehend.types.entity_recognizer_properties
-
-        out["EntityRecognizerProperties"] = (
-            capo_comprehend.types.entity_recognizer_properties.serialize_aws_json_1_1(
-                value["entity_recognizer_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEntityRecognizerResponse:
     out: DescribeEntityRecognizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerProperties") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEntityRecognizerResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEntityRecognizerResponse) -> dict:
-    out: dict = {}
-    if "entity_recognizer_properties" in value:
-        import capo_comprehend.types.entity_recognizer_properties
-
-        out["EntityRecognizerProperties"] = (
-            capo_comprehend.types.entity_recognizer_properties.serialize_cbor(
-                value["entity_recognizer_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEntityRecognizerResponse:
     out: DescribeEntityRecognizerResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerProperties") is not None:

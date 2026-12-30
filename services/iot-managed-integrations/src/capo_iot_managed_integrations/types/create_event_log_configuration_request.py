@@ -40,30 +40,3 @@ def serialize_json(value: CreateEventLogConfigurationRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateEventLogConfigurationRequest:
-    out: CreateEventLogConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        out["resource_type"] = data["ResourceType"]
-    else:
-        out["resource_type"] = ""
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    if data.get("EventLogLevel") is not None:
-        import capo_iot_managed_integrations.types.log_level
-
-        out["event_log_level"] = (
-            capo_iot_managed_integrations.types.log_level.deserialize_json(
-                data["EventLogLevel"]
-            )
-        )
-    else:
-        import typing
-
-        out["event_log_level"] = typing.cast(
-            "capo_iot_managed_integrations.types.log_level.LogLevel", ""
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

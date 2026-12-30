@@ -54,32 +54,3 @@ def serialize_json(value: ListMetricsRequest) -> dict:
 
         out["sorts"] = capo_resiliencehub.types.sort_list.serialize_json(value["sorts"])
     return out
-
-
-def deserialize_json(data: dict) -> ListMetricsRequest:
-    out: ListMetricsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("fields") is not None:
-        import capo_resiliencehub.types.field_list
-
-        out["fields"] = capo_resiliencehub.types.field_list.deserialize_json(
-            data["fields"]
-        )
-    if data.get("dataSource") is not None:
-        out["data_source"] = data["dataSource"]
-    if data.get("conditions") is not None:
-        import capo_resiliencehub.types.condition_list
-
-        out["conditions"] = capo_resiliencehub.types.condition_list.deserialize_json(
-            data["conditions"]
-        )
-    if data.get("sorts") is not None:
-        import capo_resiliencehub.types.sort_list
-
-        out["sorts"] = capo_resiliencehub.types.sort_list.deserialize_json(
-            data["sorts"]
-        )
-    return out

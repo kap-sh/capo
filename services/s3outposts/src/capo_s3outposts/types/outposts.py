@@ -9,15 +9,6 @@ Outposts: TypeAlias = list["capo_s3outposts.types.outpost.Outpost"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Outposts) -> list:
-    import capo_s3outposts.types.outpost
-
-    out: list = []
-    for item in value:
-        out.append(capo_s3outposts.types.outpost.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> Outposts:
     import capo_s3outposts.types.outpost
 

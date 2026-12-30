@@ -29,30 +29,6 @@ class AgentEnforcedPolicyAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentEnforcedPolicyAssociation) -> dict:
-    out: dict = {}
-    out["PolicyId"] = value["policy_id"]
-    if "sync_status" in value:
-        import capo_workspaces.types.enforced_policy_sync_status
-
-        out["SyncStatus"] = (
-            capo_workspaces.types.enforced_policy_sync_status.serialize_aws_json_1_1(
-                value["sync_status"]
-            )
-        )
-    if "error_code" in value:
-        import capo_workspaces.types.enforced_policy_error_code
-
-        out["ErrorCode"] = (
-            capo_workspaces.types.enforced_policy_error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentEnforcedPolicyAssociation:
     out: AgentEnforcedPolicyAssociation = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
@@ -81,30 +57,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgentEnforcedPolicyAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentEnforcedPolicyAssociation) -> dict:
-    out: dict = {}
-    out["PolicyId"] = value["policy_id"]
-    if "sync_status" in value:
-        import capo_workspaces.types.enforced_policy_sync_status
-
-        out["SyncStatus"] = (
-            capo_workspaces.types.enforced_policy_sync_status.serialize_cbor(
-                value["sync_status"]
-            )
-        )
-    if "error_code" in value:
-        import capo_workspaces.types.enforced_policy_error_code
-
-        out["ErrorCode"] = (
-            capo_workspaces.types.enforced_policy_error_code.serialize_cbor(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgentEnforcedPolicyAssociation:
     out: AgentEnforcedPolicyAssociation = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:

@@ -25,29 +25,6 @@ class KxUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxUser) -> dict:
-    out: dict = {}
-    if "user_arn" in value:
-        out["userArn"] = value["user_arn"]
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    if "iam_role" in value:
-        out["iamRole"] = value["iam_role"]
-    if "create_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["create_timestamp"]
-        )
-    if "update_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["updateTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["update_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KxUser:
     out: KxUser = {}  # type: ignore[typeddict-item]
     if data.get("userArn") is not None:

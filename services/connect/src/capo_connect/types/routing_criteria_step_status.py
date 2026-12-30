@@ -11,9 +11,5 @@ RoutingCriteriaStepStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingCriteriaStepStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RoutingCriteriaStepStatus:
     return cast(RoutingCriteriaStepStatus, data)

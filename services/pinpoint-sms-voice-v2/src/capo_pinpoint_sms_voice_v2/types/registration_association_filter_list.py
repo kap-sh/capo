@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: RegistrationAssociationFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> RegistrationAssociationFilterList:
-    import capo_pinpoint_sms_voice_v2.types.registration_association_filter
-
-    out: RegistrationAssociationFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_pinpoint_sms_voice_v2.types.registration_association_filter.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

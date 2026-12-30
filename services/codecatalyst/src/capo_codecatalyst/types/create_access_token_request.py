@@ -27,18 +27,3 @@ def serialize_json(value: CreateAccessTokenRequest) -> dict:
             value["expires_time"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAccessTokenRequest:
-    out: CreateAccessTokenRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("expiresTime") is not None:
-        import datetime
-
-        out["expires_time"] = datetime.datetime.fromisoformat(
-            data["expiresTime"].replace("Z", "+00:00")
-        )
-    return out

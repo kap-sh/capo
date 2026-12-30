@@ -43,49 +43,6 @@ class UpdateBusinessPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateBusinessPlanResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    out["Catalog"] = value["catalog"]
-    out["Name"] = value["name"]
-    import capo_partnercentral_account.types.date_time
-
-    out["EndedAt"] = capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-        value["ended_at"]
-    )
-    import capo_partnercentral_account.types.business_plan_location
-
-    out["Location"] = (
-        capo_partnercentral_account.types.business_plan_location.serialize_aws_json_1_0(
-            value["location"]
-        )
-    )
-    out["AnalysisDocument"] = value["analysis_document"]
-    import capo_partnercentral_account.types.business_plan_status
-
-    out["Status"] = (
-        capo_partnercentral_account.types.business_plan_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    import capo_partnercentral_account.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    import capo_partnercentral_account.types.date_time
-
-    out["UpdatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateBusinessPlanResponse:
     out: UpdateBusinessPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

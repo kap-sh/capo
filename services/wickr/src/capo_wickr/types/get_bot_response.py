@@ -33,33 +33,6 @@ class GetBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBotResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "username" in value:
-        out["username"] = value["username"]
-    if "uname" in value:
-        out["uname"] = value["uname"]
-    if "pubkey" in value:
-        out["pubkey"] = value["pubkey"]
-    if "status" in value:
-        import capo_wickr.types.bot_status
-
-        out["status"] = capo_wickr.types.bot_status.serialize_json(value["status"])
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    if "has_challenge" in value:
-        out["hasChallenge"] = value["has_challenge"]
-    if "suspended" in value:
-        out["suspended"] = value["suspended"]
-    if "last_login" in value:
-        out["lastLogin"] = value["last_login"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBotResponse:
     out: GetBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

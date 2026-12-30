@@ -25,27 +25,6 @@ class GetBackendAuthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendAuthResponse) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "backend_environment_name" in value:
-        out["backendEnvironmentName"] = value["backend_environment_name"]
-    if "error" in value:
-        out["error"] = value["error"]
-    if "resource_config" in value:
-        import capo_amplifybackend.types.create_backend_auth_resource_config
-
-        out["resourceConfig"] = (
-            capo_amplifybackend.types.create_backend_auth_resource_config.serialize_json(
-                value["resource_config"]
-            )
-        )
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBackendAuthResponse:
     out: GetBackendAuthResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

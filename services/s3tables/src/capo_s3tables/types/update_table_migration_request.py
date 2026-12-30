@@ -36,28 +36,3 @@ def serialize_json(value: UpdateTableMigrationRequest) -> dict:
     if "update_description" in value:
         out["updateDescription"] = value["update_description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTableMigrationRequest:
-    out: UpdateTableMigrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableARN") is not None:
-        out["table_arn"] = data["tableARN"]
-    if data.get("migrationId") is not None:
-        out["migration_id"] = data["migrationId"]
-    if data.get("requestedState") is not None:
-        import capo_s3tables.types.migration_requested_state
-
-        out["requested_state"] = (
-            capo_s3tables.types.migration_requested_state.deserialize_json(
-                data["requestedState"]
-            )
-        )
-    else:
-        import typing
-
-        out["requested_state"] = typing.cast(
-            "capo_s3tables.types.migration_requested_state.MigrationRequestedState", ""
-        )
-    if data.get("updateDescription") is not None:
-        out["update_description"] = data["updateDescription"]
-    return out

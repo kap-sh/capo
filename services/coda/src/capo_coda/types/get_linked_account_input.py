@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetLinkedAccountInput) -> dict:
     out: dict = {}
     out["LinkedAccountArn"] = value["linked_account_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetLinkedAccountInput:
-    out: GetLinkedAccountInput = {}  # type: ignore[typeddict-item]
-    if data.get("LinkedAccountArn") is not None:
-        out["linked_account_arn"] = data["LinkedAccountArn"]
-    else:
-        out["linked_account_arn"] = ""
-    return out

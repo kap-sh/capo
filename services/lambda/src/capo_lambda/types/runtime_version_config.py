@@ -19,19 +19,6 @@ class RuntimeVersionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeVersionConfig) -> dict:
-    out: dict = {}
-    if "runtime_version_arn" in value:
-        out["RuntimeVersionArn"] = value["runtime_version_arn"]
-    if "error" in value:
-        import capo_lambda.types.runtime_version_error
-
-        out["Error"] = capo_lambda.types.runtime_version_error.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RuntimeVersionConfig:
     out: RuntimeVersionConfig = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeVersionArn") is not None:

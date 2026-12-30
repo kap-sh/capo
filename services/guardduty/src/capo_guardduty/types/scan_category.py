@@ -9,9 +9,5 @@ ScanCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanCategory) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScanCategory:
     return cast(ScanCategory, data)

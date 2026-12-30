@@ -26,24 +26,6 @@ class GetAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountResponse) -> dict:
-    out: dict = {}
-    if "send_quota" in value:
-        import capo_pinpoint_email.types.send_quota
-
-        out["SendQuota"] = capo_pinpoint_email.types.send_quota.serialize_json(
-            value["send_quota"]
-        )
-    out["SendingEnabled"] = value.get("sending_enabled", False)
-    out["DedicatedIpAutoWarmupEnabled"] = value.get(
-        "dedicated_ip_auto_warmup_enabled", False
-    )
-    if "enforcement_status" in value:
-        out["EnforcementStatus"] = value["enforcement_status"]
-    out["ProductionAccessEnabled"] = value.get("production_access_enabled", False)
-    return out
-
-
 def deserialize_json(data: dict) -> GetAccountResponse:
     out: GetAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("SendQuota") is not None:

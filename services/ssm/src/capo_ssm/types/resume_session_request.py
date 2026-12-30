@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: ResumeSessionRequest) -> dict:
     out: dict = {}
     out["SessionId"] = value["session_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ResumeSessionRequest:
-    out: ResumeSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    return out

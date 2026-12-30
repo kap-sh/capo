@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.glue#FieldName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FieldName: TypeAlias = Literal[
     "CRAWL_ID",
@@ -14,7 +14,3 @@ FieldName: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: FieldName) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> FieldName:
-    return cast(FieldName, data)

@@ -20,18 +20,6 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Member) -> dict:
-    out: dict = {}
-    out["SID"] = value["sid"]
-    out["SAMAccountName"] = value["sam_account_name"]
-    import capo_directory_service_data.types.member_type
-
-    out["MemberType"] = capo_directory_service_data.types.member_type.serialize_json(
-        value["member_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("SID") is not None:

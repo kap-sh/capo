@@ -28,26 +28,6 @@ class ListPartsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPartsOutput) -> dict:
-    out: dict = {}
-    if "multipart_upload_id" in value:
-        out["MultipartUploadId"] = value["multipart_upload_id"]
-    if "vault_arn" in value:
-        out["VaultARN"] = value["vault_arn"]
-    if "archive_description" in value:
-        out["ArchiveDescription"] = value["archive_description"]
-    out["PartSizeInBytes"] = value.get("part_size_in_bytes", 0)
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "parts" in value:
-        import capo_glacier.types.part_list
-
-        out["Parts"] = capo_glacier.types.part_list.serialize_json(value["parts"])
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPartsOutput:
     out: ListPartsOutput = {}  # type: ignore[typeddict-item]
     if data.get("MultipartUploadId") is not None:

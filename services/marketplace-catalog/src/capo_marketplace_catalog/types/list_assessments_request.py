@@ -61,34 +61,3 @@ def serialize_json(value: ListAssessmentsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAssessmentsRequest:
-    out: ListAssessmentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("FrameworkId") is not None:
-        out["framework_id"] = data["FrameworkId"]
-    if data.get("AssessmentTargetFilter") is not None:
-        import capo_marketplace_catalog.types.assessment_target_filter
-
-        out["assessment_target_filter"] = (
-            capo_marketplace_catalog.types.assessment_target_filter.deserialize_json(
-                data["AssessmentTargetFilter"]
-            )
-        )
-    if data.get("FrameworkFilters") is not None:
-        import capo_marketplace_catalog.types.framework_filters
-
-        out["framework_filters"] = (
-            capo_marketplace_catalog.types.framework_filters.deserialize_json(
-                data["FrameworkFilters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

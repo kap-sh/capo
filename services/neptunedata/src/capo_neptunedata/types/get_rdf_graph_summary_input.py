@@ -17,14 +17,3 @@ class GetRDFGraphSummaryInput(TypedDict, closed=True):
 def serialize_json(value: GetRDFGraphSummaryInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetRDFGraphSummaryInput:
-    out: GetRDFGraphSummaryInput = {}  # type: ignore[typeddict-item]
-    if data.get("mode") is not None:
-        import capo_neptunedata.types.graph_summary_type
-
-        out["mode"] = capo_neptunedata.types.graph_summary_type.deserialize_json(
-            data["mode"]
-        )
-    return out

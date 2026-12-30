@@ -62,38 +62,3 @@ def serialize_json(value: CreateContactFlowModuleRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateContactFlowModuleRequest:
-    out: CreateContactFlowModuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Content") is not None:
-        out["content"] = data["Content"]
-    else:
-        out["content"] = ""
-    if data.get("Tags") is not None:
-        import capo_connect.types.tag_map
-
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Settings") is not None:
-        out["settings"] = data["Settings"]
-    if data.get("ExternalInvocationConfiguration") is not None:
-        import capo_connect.types.external_invocation_configuration
-
-        out["external_invocation_configuration"] = (
-            capo_connect.types.external_invocation_configuration.deserialize_json(
-                data["ExternalInvocationConfiguration"]
-            )
-        )
-    return out

@@ -29,16 +29,3 @@ def serialize_aws_json_1_0(value: StartMessageMoveTaskRequest) -> dict:
     if "max_number_of_messages_per_second" in value:
         out["MaxNumberOfMessagesPerSecond"] = value["max_number_of_messages_per_second"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> StartMessageMoveTaskRequest:
-    out: StartMessageMoveTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceArn") is not None:
-        out["source_arn"] = data["SourceArn"]
-    else:
-        out["source_arn"] = ""
-    if data.get("DestinationArn") is not None:
-        out["destination_arn"] = data["DestinationArn"]
-    if data.get("MaxNumberOfMessagesPerSecond") is not None:
-        out["max_number_of_messages_per_second"] = data["MaxNumberOfMessagesPerSecond"]
-    return out

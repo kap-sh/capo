@@ -16,16 +16,6 @@ class SubnetOutpost(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SubnetOutpost, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subnet_outpost_arn" in value:
-        pairs.append(
-            (f"{key_prefix}SubnetOutpostArn", str(value["subnet_outpost_arn"]))
-        )
-
-
 def deserialize_query(el: Element) -> SubnetOutpost:
     out: SubnetOutpost = {}  # type: ignore[typeddict-item]
     child_subnet_outpost_arn = el.find("SubnetOutpostArn")

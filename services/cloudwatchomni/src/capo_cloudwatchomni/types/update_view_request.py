@@ -30,16 +30,3 @@ def serialize_cbor(value: UpdateViewRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateViewRequest:
-    out: UpdateViewRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("definition") is not None:
-        out["definition"] = data["definition"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

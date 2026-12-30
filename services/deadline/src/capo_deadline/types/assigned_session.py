@@ -30,29 +30,6 @@ class AssignedSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssignedSession) -> dict:
-    out: dict = {}
-    out["queueId"] = value["queue_id"]
-    out["jobId"] = value["job_id"]
-    import capo_deadline.types.assigned_session_actions
-
-    out["sessionActions"] = capo_deadline.types.assigned_session_actions.serialize_json(
-        value["session_actions"]
-    )
-    import capo_deadline.types.log_configuration
-
-    out["logConfiguration"] = capo_deadline.types.log_configuration.serialize_json(
-        value["log_configuration"]
-    )
-    if "metadata" in value:
-        import capo_deadline.types.session_metadata
-
-        out["metadata"] = capo_deadline.types.session_metadata.serialize_json(
-            value["metadata"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssignedSession:
     out: AssignedSession = {}  # type: ignore[typeddict-item]
     if data.get("queueId") is not None:

@@ -9,9 +9,5 @@ MatchIdList: TypeAlias = list["capo_customer_profiles.types.string1_to255.string
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchIdList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> MatchIdList:
     return [item for item in data if item is not None]

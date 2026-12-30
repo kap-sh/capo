@@ -39,37 +39,6 @@ class DescribeTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTaskResponse) -> dict:
-    out: dict = {}
-    out["workspaceName"] = value["workspace_name"]
-    out["taskName"] = value["task_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["taskArn"] = value["task_arn"]
-    out["version"] = value["version"]
-    import capo_iotsitewise.types.task_configuration
-
-    out["taskConfiguration"] = capo_iotsitewise.types.task_configuration.serialize_json(
-        value["task_configuration"]
-    )
-    import capo_iotsitewise.types.resource_status
-
-    out["status"] = capo_iotsitewise.types.resource_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["updatedAt"] = capo_iotsitewise.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTaskResponse:
     out: DescribeTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceName") is not None:

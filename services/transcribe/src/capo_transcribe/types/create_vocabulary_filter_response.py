@@ -22,29 +22,6 @@ class CreateVocabularyFilterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateVocabularyFilterResponse) -> dict:
-    out: dict = {}
-    if "vocabulary_filter_name" in value:
-        out["VocabularyFilterName"] = value["vocabulary_filter_name"]
-    if "language_code" in value:
-        import capo_transcribe.types.language_code
-
-        out["LanguageCode"] = (
-            capo_transcribe.types.language_code.serialize_aws_json_1_1(
-                value["language_code"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastModifiedTime"] = (
-            capo_transcribe.types.date_time.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateVocabularyFilterResponse:
     out: CreateVocabularyFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyFilterName") is not None:
@@ -69,25 +46,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateVocabularyFilterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateVocabularyFilterResponse) -> dict:
-    out: dict = {}
-    if "vocabulary_filter_name" in value:
-        out["VocabularyFilterName"] = value["vocabulary_filter_name"]
-    if "language_code" in value:
-        import capo_transcribe.types.language_code
-
-        out["LanguageCode"] = capo_transcribe.types.language_code.serialize_cbor(
-            value["language_code"]
-        )
-    if "last_modified_time" in value:
-        import capo_transcribe.types.date_time
-
-        out["LastModifiedTime"] = capo_transcribe.types.date_time.serialize_cbor(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateVocabularyFilterResponse:
     out: CreateVocabularyFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyFilterName") is not None:

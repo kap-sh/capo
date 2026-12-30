@@ -17,25 +17,6 @@ class BatchUpdateExclusionWindowsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateExclusionWindowsOutput) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.service_level_objective_ids
-
-    out["SloIds"] = (
-        capo_application_signals.types.service_level_objective_ids.serialize_json(
-            value["slo_ids"]
-        )
-    )
-    import capo_application_signals.types.batch_update_exclusion_windows_errors
-
-    out["Errors"] = (
-        capo_application_signals.types.batch_update_exclusion_windows_errors.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateExclusionWindowsOutput:
     out: BatchUpdateExclusionWindowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("SloIds") is not None:

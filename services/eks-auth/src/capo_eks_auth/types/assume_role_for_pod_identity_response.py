@@ -31,34 +31,6 @@ class AssumeRoleForPodIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssumeRoleForPodIdentityResponse) -> dict:
-    out: dict = {}
-    import capo_eks_auth.types.subject
-
-    out["subject"] = capo_eks_auth.types.subject.serialize_json(value["subject"])
-    out["audience"] = value["audience"]
-    import capo_eks_auth.types.pod_identity_association
-
-    out["podIdentityAssociation"] = (
-        capo_eks_auth.types.pod_identity_association.serialize_json(
-            value["pod_identity_association"]
-        )
-    )
-    import capo_eks_auth.types.assumed_role_user
-
-    out["assumedRoleUser"] = capo_eks_auth.types.assumed_role_user.serialize_json(
-        value["assumed_role_user"]
-    )
-    import capo_eks_auth.types.credentials
-
-    out["credentials"] = capo_eks_auth.types.credentials.serialize_json(
-        value["credentials"]
-    )
-    if "workload_identity_provider_arn" in value:
-        out["workloadIdentityProviderArn"] = value["workload_identity_provider_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssumeRoleForPodIdentityResponse:
     out: AssumeRoleForPodIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("subject") is not None:

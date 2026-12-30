@@ -16,9 +16,5 @@ FindingSeverityId: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingSeverityId) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> FindingSeverityId:
     return cast(FindingSeverityId, data)

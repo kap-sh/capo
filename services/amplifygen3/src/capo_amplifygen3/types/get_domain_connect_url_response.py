@@ -29,22 +29,6 @@ class GetDomainConnectUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDomainConnectUrlResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.domain_connect_status
-
-    out["Status"] = capo_amplifygen3.types.domain_connect_status.serialize_json(
-        value["status"]
-    )
-    if "signed_redirect_url" in value:
-        out["SignedRedirectUrl"] = value["signed_redirect_url"]
-    if "provider_id" in value:
-        out["ProviderId"] = value["provider_id"]
-    if "provider_display_name" in value:
-        out["ProviderDisplayName"] = value["provider_display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDomainConnectUrlResponse:
     out: GetDomainConnectUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

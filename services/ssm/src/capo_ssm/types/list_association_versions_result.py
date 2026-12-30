@@ -19,21 +19,6 @@ class ListAssociationVersionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssociationVersionsResult) -> dict:
-    out: dict = {}
-    if "association_versions" in value:
-        import capo_ssm.types.association_version_list
-
-        out["AssociationVersions"] = (
-            capo_ssm.types.association_version_list.serialize_aws_json_1_1(
-                value["association_versions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAssociationVersionsResult:
     out: ListAssociationVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociationVersions") is not None:

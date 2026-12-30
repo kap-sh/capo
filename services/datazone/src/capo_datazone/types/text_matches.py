@@ -9,15 +9,6 @@ TextMatches: TypeAlias = list["capo_datazone.types.text_match_item.TextMatchItem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextMatches) -> list:
-    import capo_datazone.types.text_match_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.text_match_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TextMatches:
     import capo_datazone.types.text_match_item
 

@@ -27,19 +27,6 @@ def serialize_json(value: BatchUpdateJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchUpdateJobRequest:
-    out: BatchUpdateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobs") is not None:
-        import capo_deadline.types.batch_update_job_items
-
-        out["jobs"] = capo_deadline.types.batch_update_job_items.deserialize_json(
-            data["jobs"]
-        )
-    else:
-        out["jobs"] = []
-    return out
-
-
 def redact_sensitive(value: BatchUpdateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "jobs" in value:

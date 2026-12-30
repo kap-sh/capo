@@ -30,19 +30,6 @@ def serialize_json(value: ViewInputContent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ViewInputContent:
-    out: ViewInputContent = {}  # type: ignore[typeddict-item]
-    if data.get("Template") is not None:
-        out["template"] = data["Template"]
-    if data.get("Actions") is not None:
-        import capo_connect.types.view_actions
-
-        out["actions"] = capo_connect.types.view_actions.deserialize_json(
-            data["Actions"]
-        )
-    return out
-
-
 def redact_sensitive(value: ViewInputContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:

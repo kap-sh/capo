@@ -18,18 +18,6 @@ class DeletePlatformVersionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeletePlatformVersionResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "platform_summary" in value:
-        import capo_elastic_beanstalk.types.platform_summary
-
-        capo_elastic_beanstalk.types.platform_summary.serialize_query(
-            value["platform_summary"], pairs, f"{key_prefix}PlatformSummary"
-        )
-
-
 def deserialize_query(el: Element) -> DeletePlatformVersionResult:
     out: DeletePlatformVersionResult = {}  # type: ignore[typeddict-item]
     child_platform_summary = el.find("PlatformSummary")

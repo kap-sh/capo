@@ -17,15 +17,6 @@ class EventItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventItemResponse) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "status_code" in value:
-        out["StatusCode"] = value["status_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventItemResponse:
     out: EventItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.arn
     import capo_rds.types.boolean
@@ -126,81 +124,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}TargetConnectionNetworkType",
         )
-
-
-def deserialize_query(el: Element) -> CreateDBProxyRequest:
-    out: CreateDBProxyRequest = {}  # type: ignore[typeddict-item]
-    child_db_proxy_name = el.find("DBProxyName")
-    if child_db_proxy_name is not None:
-        out["db_proxy_name"] = str(child_db_proxy_name.text or "")
-    child_engine_family = el.find("EngineFamily")
-    if child_engine_family is not None:
-        import capo_rds.types.engine_family
-
-        out["engine_family"] = capo_rds.types.engine_family.deserialize_query(
-            child_engine_family
-        )
-    child_default_auth_scheme = el.find("DefaultAuthScheme")
-    if child_default_auth_scheme is not None:
-        import capo_rds.types.default_auth_scheme
-
-        out["default_auth_scheme"] = (
-            capo_rds.types.default_auth_scheme.deserialize_query(
-                child_default_auth_scheme
-            )
-        )
-    child_auth = el.find("Auth")
-    if child_auth is not None:
-        import capo_rds.types.user_auth_config_list
-
-        out["auth"] = capo_rds.types.user_auth_config_list.deserialize_query(child_auth)
-    child_role_arn = el.find("RoleArn")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    child_vpc_subnet_ids = el.find("VpcSubnetIds")
-    if child_vpc_subnet_ids is not None:
-        import capo_rds.types.string_list
-
-        out["vpc_subnet_ids"] = capo_rds.types.string_list.deserialize_query(
-            child_vpc_subnet_ids
-        )
-    child_vpc_security_group_ids = el.find("VpcSecurityGroupIds")
-    if child_vpc_security_group_ids is not None:
-        import capo_rds.types.string_list
-
-        out["vpc_security_group_ids"] = capo_rds.types.string_list.deserialize_query(
-            child_vpc_security_group_ids
-        )
-    child_require_tls = el.find("RequireTLS")
-    if child_require_tls is not None:
-        out["require_tls"] = (child_require_tls.text or "").lower() == "true"
-    child_idle_client_timeout = el.find("IdleClientTimeout")
-    if child_idle_client_timeout is not None:
-        out["idle_client_timeout"] = int(child_idle_client_timeout.text or "")
-    child_debug_logging = el.find("DebugLogging")
-    if child_debug_logging is not None:
-        out["debug_logging"] = (child_debug_logging.text or "").lower() == "true"
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    child_endpoint_network_type = el.find("EndpointNetworkType")
-    if child_endpoint_network_type is not None:
-        import capo_rds.types.endpoint_network_type
-
-        out["endpoint_network_type"] = (
-            capo_rds.types.endpoint_network_type.deserialize_query(
-                child_endpoint_network_type
-            )
-        )
-    child_target_connection_network_type = el.find("TargetConnectionNetworkType")
-    if child_target_connection_network_type is not None:
-        import capo_rds.types.target_connection_network_type
-
-        out["target_connection_network_type"] = (
-            capo_rds.types.target_connection_network_type.deserialize_query(
-                child_target_connection_network_type
-            )
-        )
-    return out

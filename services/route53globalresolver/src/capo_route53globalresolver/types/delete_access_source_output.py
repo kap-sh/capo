@@ -48,52 +48,6 @@ class DeleteAccessSourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAccessSourceOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["cidr"] = value.get("cidr", "")
-    if "core_network_endpoint_id" in value:
-        out["coreNetworkEndpointId"] = value["core_network_endpoint_id"]
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["createdAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["created_at"]
-        )
-    )
-    out["id"] = value["id"]
-    import capo_route53globalresolver.types.ip_address_type
-
-    out["ipAddressType"] = (
-        capo_route53globalresolver.types.ip_address_type.serialize_json(
-            value.get("ip_address_type", "NONE")
-        )
-    )
-    if "name" in value:
-        out["name"] = value["name"]
-    out["dnsViewId"] = value["dns_view_id"]
-    import capo_route53globalresolver.types.dns_protocol
-
-    out["protocol"] = capo_route53globalresolver.types.dns_protocol.serialize_json(
-        value["protocol"]
-    )
-    if "segment" in value:
-        out["segment"] = value["segment"]
-    import capo_route53globalresolver.types.cr_resource_status
-
-    out["status"] = capo_route53globalresolver.types.cr_resource_status.serialize_json(
-        value["status"]
-    )
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["updatedAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAccessSourceOutput:
     out: DeleteAccessSourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

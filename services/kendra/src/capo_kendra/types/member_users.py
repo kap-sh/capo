@@ -16,14 +16,3 @@ def serialize_aws_json_1_1(value: MemberUsers) -> list:
     for item in value:
         out.append(capo_kendra.types.member_user.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> MemberUsers:
-    import capo_kendra.types.member_user
-
-    out: MemberUsers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_kendra.types.member_user.deserialize_aws_json_1_1(item))
-    return out

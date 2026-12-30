@@ -64,38 +64,3 @@ def serialize_json(value: Ec2InstanceAggregation) -> dict:
     if "sort_by" in value:
         out["sortBy"] = value["sort_by"]
     return out
-
-
-def deserialize_json(data: dict) -> Ec2InstanceAggregation:
-    out: Ec2InstanceAggregation = {}  # type: ignore[typeddict-item]
-    if data.get("amis") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["amis"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["amis"]
-        )
-    if data.get("operatingSystems") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["operating_systems"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
-                data["operatingSystems"]
-            )
-        )
-    if data.get("instanceIds") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["instance_ids"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["instanceIds"]
-        )
-    if data.get("instanceTags") is not None:
-        import capo_inspector2.types.map_filter_list
-
-        out["instance_tags"] = capo_inspector2.types.map_filter_list.deserialize_json(
-            data["instanceTags"]
-        )
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    return out

@@ -24,23 +24,6 @@ class DescribeRegistrationFieldValuesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRegistrationFieldValuesResult) -> dict:
-    out: dict = {}
-    out["RegistrationArn"] = value["registration_arn"]
-    out["RegistrationId"] = value["registration_id"]
-    out["VersionNumber"] = value["version_number"]
-    import capo_pinpoint_sms_voice_v2.types.registration_field_value_information_list
-
-    out["RegistrationFieldValues"] = (
-        capo_pinpoint_sms_voice_v2.types.registration_field_value_information_list.serialize_aws_json_1_0(
-            value["registration_field_values"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeRegistrationFieldValuesResult:
     out: DescribeRegistrationFieldValuesResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:

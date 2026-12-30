@@ -40,20 +40,3 @@ def serialize_aws_json_1_1(value: SearchFacesRequest) -> dict:
             else value["face_match_threshold"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchFacesRequest:
-    out: SearchFacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionId") is not None:
-        out["collection_id"] = data["CollectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("FaceId") is not None:
-        out["face_id"] = data["FaceId"]
-    else:
-        out["face_id"] = ""
-    if data.get("MaxFaces") is not None:
-        out["max_faces"] = data["MaxFaces"]
-    if data.get("FaceMatchThreshold") is not None:
-        out["face_match_threshold"] = float(data["FaceMatchThreshold"])
-    return out

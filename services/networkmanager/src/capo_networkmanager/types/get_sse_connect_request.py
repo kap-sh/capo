@@ -17,12 +17,3 @@ class GetSseConnectRequest(TypedDict, closed=True):
 def serialize_json(value: GetSseConnectRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSseConnectRequest:
-    out: GetSseConnectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SseConnectId") is not None:
-        out["sse_connect_id"] = data["SseConnectId"]
-    else:
-        out["sse_connect_id"] = ""
-    return out

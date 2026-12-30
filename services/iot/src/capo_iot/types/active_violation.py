@@ -50,55 +50,6 @@ class ActiveViolation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveViolation) -> dict:
-    out: dict = {}
-    if "violation_id" in value:
-        out["violationId"] = value["violation_id"]
-    if "thing_name" in value:
-        out["thingName"] = value["thing_name"]
-    if "security_profile_name" in value:
-        out["securityProfileName"] = value["security_profile_name"]
-    if "behavior" in value:
-        import capo_iot.types.behavior
-
-        out["behavior"] = capo_iot.types.behavior.serialize_json(value["behavior"])
-    if "last_violation_value" in value:
-        import capo_iot.types.metric_value
-
-        out["lastViolationValue"] = capo_iot.types.metric_value.serialize_json(
-            value["last_violation_value"]
-        )
-    if "violation_event_additional_info" in value:
-        import capo_iot.types.violation_event_additional_info
-
-        out["violationEventAdditionalInfo"] = (
-            capo_iot.types.violation_event_additional_info.serialize_json(
-                value["violation_event_additional_info"]
-            )
-        )
-    if "verification_state" in value:
-        import capo_iot.types.verification_state
-
-        out["verificationState"] = capo_iot.types.verification_state.serialize_json(
-            value["verification_state"]
-        )
-    if "verification_state_description" in value:
-        out["verificationStateDescription"] = value["verification_state_description"]
-    if "last_violation_time" in value:
-        import capo_iot.types.timestamp
-
-        out["lastViolationTime"] = capo_iot.types.timestamp.serialize_json(
-            value["last_violation_time"]
-        )
-    if "violation_start_time" in value:
-        import capo_iot.types.timestamp
-
-        out["violationStartTime"] = capo_iot.types.timestamp.serialize_json(
-            value["violation_start_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActiveViolation:
     out: ActiveViolation = {}  # type: ignore[typeddict-item]
     if data.get("violationId") is not None:

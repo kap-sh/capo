@@ -23,19 +23,6 @@ class UserAccessTaskItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserAccessTaskItem) -> dict:
-    out: dict = {}
-    out["app"] = value["app"]
-    out["tenantId"] = value["tenant_id"]
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "error" in value:
-        import capo_appfabric.types.task_error
-
-        out["error"] = capo_appfabric.types.task_error.serialize_json(value["error"])
-    return out
-
-
 def deserialize_json(data: dict) -> UserAccessTaskItem:
     out: UserAccessTaskItem = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:

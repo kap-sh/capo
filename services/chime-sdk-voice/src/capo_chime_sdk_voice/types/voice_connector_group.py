@@ -43,49 +43,6 @@ class VoiceConnectorGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceConnectorGroup) -> dict:
-    out: dict = {}
-    if "voice_connector_group_id" in value:
-        out["VoiceConnectorGroupId"] = value["voice_connector_group_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "voice_connector_items" in value:
-        import capo_chime_sdk_voice.types.voice_connector_item_list
-
-        out["VoiceConnectorItems"] = (
-            capo_chime_sdk_voice.types.voice_connector_item_list.serialize_json(
-                value["voice_connector_items"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    if "voice_connector_group_arn" in value:
-        out["VoiceConnectorGroupArn"] = value["voice_connector_group_arn"]
-    if "call_distribution_type" in value:
-        import capo_chime_sdk_voice.types.call_distribution_type
-
-        out["CallDistributionType"] = (
-            capo_chime_sdk_voice.types.call_distribution_type.serialize_json(
-                value["call_distribution_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VoiceConnectorGroup:
     out: VoiceConnectorGroup = {}  # type: ignore[typeddict-item]
     if data.get("VoiceConnectorGroupId") is not None:

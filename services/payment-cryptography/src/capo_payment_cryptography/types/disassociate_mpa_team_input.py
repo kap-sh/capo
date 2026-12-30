@@ -33,27 +33,6 @@ def serialize_aws_json_1_0(value: DisassociateMpaTeamInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DisassociateMpaTeamInput:
-    out: DisassociateMpaTeamInput = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_payment_cryptography.types.mpa_operation
-
-        out["action"] = (
-            capo_payment_cryptography.types.mpa_operation.deserialize_aws_json_1_0(
-                data["Action"]
-            )
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_payment_cryptography.types.mpa_operation.MpaOperation", ""
-        )
-    if data.get("RequesterComment") is not None:
-        out["requester_comment"] = data["RequesterComment"]
-    return out
-
-
 def redact_sensitive(value: DisassociateMpaTeamInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "requester_comment" in value:

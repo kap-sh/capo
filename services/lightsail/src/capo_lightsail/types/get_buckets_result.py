@@ -22,27 +22,6 @@ class GetBucketsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBucketsResult) -> dict:
-    out: dict = {}
-    if "buckets" in value:
-        import capo_lightsail.types.bucket_list
-
-        out["buckets"] = capo_lightsail.types.bucket_list.serialize_aws_json_1_1(
-            value["buckets"]
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    if "account_level_bpa_sync" in value:
-        import capo_lightsail.types.account_level_bpa_sync
-
-        out["accountLevelBpaSync"] = (
-            capo_lightsail.types.account_level_bpa_sync.serialize_aws_json_1_1(
-                value["account_level_bpa_sync"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBucketsResult:
     out: GetBucketsResult = {}  # type: ignore[typeddict-item]
     if data.get("buckets") is not None:

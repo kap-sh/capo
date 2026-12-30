@@ -17,12 +17,3 @@ class GetConfiguredModelAlgorithmRequest(TypedDict, closed=True):
 def serialize_json(value: GetConfiguredModelAlgorithmRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetConfiguredModelAlgorithmRequest:
-    out: GetConfiguredModelAlgorithmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configuredModelAlgorithmArn") is not None:
-        out["configured_model_algorithm_arn"] = data["configuredModelAlgorithmArn"]
-    else:
-        out["configured_model_algorithm_arn"] = ""
-    return out

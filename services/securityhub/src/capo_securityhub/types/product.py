@@ -40,41 +40,6 @@ class Product(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Product) -> dict:
-    out: dict = {}
-    if "product_arn" in value:
-        out["ProductArn"] = value["product_arn"]
-    if "product_name" in value:
-        out["ProductName"] = value["product_name"]
-    if "company_name" in value:
-        out["CompanyName"] = value["company_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "categories" in value:
-        import capo_securityhub.types.category_list
-
-        out["Categories"] = capo_securityhub.types.category_list.serialize_json(
-            value["categories"]
-        )
-    if "integration_types" in value:
-        import capo_securityhub.types.integration_type_list
-
-        out["IntegrationTypes"] = (
-            capo_securityhub.types.integration_type_list.serialize_json(
-                value["integration_types"]
-            )
-        )
-    if "marketplace_url" in value:
-        out["MarketplaceUrl"] = value["marketplace_url"]
-    if "activation_url" in value:
-        out["ActivationUrl"] = value["activation_url"]
-    if "product_subscription_resource_policy" in value:
-        out["ProductSubscriptionResourcePolicy"] = value[
-            "product_subscription_resource_policy"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> Product:
     out: Product = {}  # type: ignore[typeddict-item]
     if data.get("ProductArn") is not None:

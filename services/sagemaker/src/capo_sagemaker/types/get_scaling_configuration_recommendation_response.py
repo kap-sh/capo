@@ -42,47 +42,6 @@ class GetScalingConfigurationRecommendationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetScalingConfigurationRecommendationResponse,
-) -> dict:
-    out: dict = {}
-    if "inference_recommendations_job_name" in value:
-        out["InferenceRecommendationsJobName"] = value[
-            "inference_recommendations_job_name"
-        ]
-    if "recommendation_id" in value:
-        out["RecommendationId"] = value["recommendation_id"]
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "target_cpu_utilization_per_core" in value:
-        out["TargetCpuUtilizationPerCore"] = value["target_cpu_utilization_per_core"]
-    if "scaling_policy_objective" in value:
-        import capo_sagemaker.types.scaling_policy_objective
-
-        out["ScalingPolicyObjective"] = (
-            capo_sagemaker.types.scaling_policy_objective.serialize_aws_json_1_1(
-                value["scaling_policy_objective"]
-            )
-        )
-    if "metric" in value:
-        import capo_sagemaker.types.scaling_policy_metric
-
-        out["Metric"] = (
-            capo_sagemaker.types.scaling_policy_metric.serialize_aws_json_1_1(
-                value["metric"]
-            )
-        )
-    if "dynamic_scaling_configuration" in value:
-        import capo_sagemaker.types.dynamic_scaling_configuration
-
-        out["DynamicScalingConfiguration"] = (
-            capo_sagemaker.types.dynamic_scaling_configuration.serialize_aws_json_1_1(
-                value["dynamic_scaling_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetScalingConfigurationRecommendationResponse:

@@ -36,27 +36,6 @@ class VTLDevice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VTLDevice) -> dict:
-    out: dict = {}
-    if "vtl_device_arn" in value:
-        out["VTLDeviceARN"] = value["vtl_device_arn"]
-    if "vtl_device_type" in value:
-        out["VTLDeviceType"] = value["vtl_device_type"]
-    if "vtl_device_vendor" in value:
-        out["VTLDeviceVendor"] = value["vtl_device_vendor"]
-    if "vtl_device_product_identifier" in value:
-        out["VTLDeviceProductIdentifier"] = value["vtl_device_product_identifier"]
-    if "devicei_scsi_attributes" in value:
-        import capo_storage_gateway.types.devicei_scsi_attributes
-
-        out["DeviceiSCSIAttributes"] = (
-            capo_storage_gateway.types.devicei_scsi_attributes.serialize_aws_json_1_1(
-                value["devicei_scsi_attributes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VTLDevice:
     out: VTLDevice = {}  # type: ignore[typeddict-item]
     if data.get("VTLDeviceARN") is not None:

@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: GetDepotUrlRequest) -> dict:
     if "rotate" in value:
         out["rotate"] = value["rotate"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetDepotUrlRequest:
-    out: GetDepotUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("rotate") is not None:
-        out["rotate"] = data["rotate"]
-    return out

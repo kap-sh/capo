@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.access_control_application_authentication_type
     import capo_quicksight.types.access_control_application_description
@@ -78,70 +76,4 @@ def serialize_json(value: CreateAccessControlApplicationRequest) -> dict:
         import capo_quicksight.types.tag_list
 
         out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAccessControlApplicationRequest:
-    out: CreateAccessControlApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    else:
-        out["namespace"] = ""
-    if data.get("AuthenticationType") is not None:
-        import capo_quicksight.types.access_control_application_authentication_type
-
-        out["authentication_type"] = (
-            capo_quicksight.types.access_control_application_authentication_type.deserialize_json(
-                data["AuthenticationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["authentication_type"] = typing.cast(
-            "capo_quicksight.types.access_control_application_authentication_type.AccessControlApplicationAuthenticationType",
-            "",
-        )
-    if data.get("IdpAuthorizingConfiguration") is not None:
-        import capo_quicksight.types.idp_authorizing_config_input
-
-        out["idp_authorizing_configuration"] = (
-            capo_quicksight.types.idp_authorizing_config_input.deserialize_json(
-                data["IdpAuthorizingConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAccessControlApplicationRequest.idp_authorizing_configuration required"
-        )
-    if data.get("QuickAuthenticationConfiguration") is not None:
-        import capo_quicksight.types.quick_authentication_config_input
-
-        out["quick_authentication_configuration"] = (
-            capo_quicksight.types.quick_authentication_config_input.deserialize_json(
-                data["QuickAuthenticationConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateAccessControlApplicationRequest.quick_authentication_configuration required"
-        )
-    if data.get("Tags") is not None:
-        import capo_quicksight.types.tag_list
-
-        out["tags"] = capo_quicksight.types.tag_list.deserialize_json(data["Tags"])
     return out

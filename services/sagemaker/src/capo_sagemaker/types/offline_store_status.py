@@ -19,21 +19,6 @@ class OfflineStoreStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OfflineStoreStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_sagemaker.types.offline_store_status_value
-
-        out["Status"] = (
-            capo_sagemaker.types.offline_store_status_value.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "blocked_reason" in value:
-        out["BlockedReason"] = value["blocked_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OfflineStoreStatus:
     out: OfflineStoreStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

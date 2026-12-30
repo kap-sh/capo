@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_medical_imaging.errors import DeserializationError, SerializationError
+from capo_medical_imaging.errors import SerializationError
 from capo_medical_imaging.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -45,26 +45,6 @@ def serialize_json(value: MetadataUpdates) -> dict:
         return {"revertToVersionId": value["revertToVersionId"]}
     else:
         raise SerializationError("MetadataUpdates: no variant present")
-
-
-def deserialize_json(data: dict) -> MetadataUpdates:
-    if data.get("DICOMUpdates") is not None:
-        import capo_medical_imaging.types.dicom_updates
-
-        return {
-            "DICOMUpdates": capo_medical_imaging.types.dicom_updates.deserialize_json(
-                data["DICOMUpdates"]
-            )
-        }
-    elif data.get("revertToVersionId") is not None:
-        return {"revertToVersionId": data["revertToVersionId"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("MetadataUpdates: no recognized variant key")
 
 
 def redact_sensitive(value: MetadataUpdates) -> dict[str, Any]:

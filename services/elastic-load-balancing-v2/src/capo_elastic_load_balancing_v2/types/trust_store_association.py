@@ -18,14 +18,6 @@ class TrustStoreAssociation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TrustStoreAssociation, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_arn" in value:
-        pairs.append((f"{key_prefix}ResourceArn", str(value["resource_arn"])))
-
-
 def deserialize_query(el: Element) -> TrustStoreAssociation:
     out: TrustStoreAssociation = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")

@@ -30,20 +30,3 @@ def serialize_json(value: S3LogDestinationParameters) -> dict:
     if "prefix" in value:
         out["Prefix"] = value["prefix"]
     return out
-
-
-def deserialize_json(data: dict) -> S3LogDestinationParameters:
-    out: S3LogDestinationParameters = {}  # type: ignore[typeddict-item]
-    if data.get("BucketName") is not None:
-        out["bucket_name"] = data["BucketName"]
-    else:
-        out["bucket_name"] = ""
-    if data.get("BucketOwner") is not None:
-        out["bucket_owner"] = data["BucketOwner"]
-    else:
-        out["bucket_owner"] = ""
-    if data.get("OutputFormat") is not None:
-        out["output_format"] = data["OutputFormat"]
-    if data.get("Prefix") is not None:
-        out["prefix"] = data["Prefix"]
-    return out

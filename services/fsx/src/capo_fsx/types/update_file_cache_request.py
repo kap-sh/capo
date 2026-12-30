@@ -38,20 +38,3 @@ def serialize_aws_json_1_1(value: UpdateFileCacheRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateFileCacheRequest:
-    out: UpdateFileCacheRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FileCacheId") is not None:
-        out["file_cache_id"] = data["FileCacheId"]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("LustreConfiguration") is not None:
-        import capo_fsx.types.update_file_cache_lustre_configuration
-
-        out["lustre_configuration"] = (
-            capo_fsx.types.update_file_cache_lustre_configuration.deserialize_aws_json_1_1(
-                data["LustreConfiguration"]
-            )
-        )
-    return out

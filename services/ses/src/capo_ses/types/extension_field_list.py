@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.extension_field
 
@@ -25,15 +23,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> ExtensionFieldList:
-    import capo_ses.types.extension_field
-
-    out: ExtensionFieldList = []
-    for child in el.findall("member"):
-        out.append(capo_ses.types.extension_field.deserialize_query(child))
-    return out
-
-
 def serialize_query_flat(
     value: ExtensionFieldList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -44,12 +33,3 @@ def serialize_query_flat(
         return
     for n, item in enumerate(value, 1):
         capo_ses.types.extension_field.serialize_query(item, pairs, f"{prefix}.{n}")
-
-
-def deserialize_query_flat(parent: Element, tag: str) -> ExtensionFieldList:
-    import capo_ses.types.extension_field
-
-    out: ExtensionFieldList = []
-    for child in parent.findall(tag):
-        out.append(capo_ses.types.extension_field.deserialize_query(child))
-    return out

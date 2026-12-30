@@ -18,21 +18,6 @@ class ListServiceTopologyEdgesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceTopologyEdgesResponse) -> dict:
-    out: dict = {}
-    if "service_topology_edge_summaries" in value:
-        import capo_resiliencehubv2.types.service_topology_edge_summary_list
-
-        out["serviceTopologyEdgeSummaries"] = (
-            capo_resiliencehubv2.types.service_topology_edge_summary_list.serialize_json(
-                value["service_topology_edge_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListServiceTopologyEdgesResponse:
     out: ListServiceTopologyEdgesResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceTopologyEdgeSummaries") is not None:

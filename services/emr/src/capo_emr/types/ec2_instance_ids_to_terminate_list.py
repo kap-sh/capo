@@ -11,7 +11,3 @@ EC2InstanceIdsToTerminateList: TypeAlias = list["capo_emr.types.instance_id.Inst
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: EC2InstanceIdsToTerminateList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> EC2InstanceIdsToTerminateList:
-    return [item for item in data if item is not None]

@@ -21,10 +21,3 @@ def serialize_json(value: StopHumanLoopRequest) -> dict:
     if "human_loop_name" in value:
         out["HumanLoopName"] = value["human_loop_name"]
     return out
-
-
-def deserialize_json(data: dict) -> StopHumanLoopRequest:
-    out: StopHumanLoopRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HumanLoopName") is not None:
-        out["human_loop_name"] = data["HumanLoopName"]
-    return out

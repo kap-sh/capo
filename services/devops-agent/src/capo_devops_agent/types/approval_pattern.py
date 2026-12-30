@@ -26,22 +26,3 @@ def serialize_json(value: ApprovalPattern) -> dict:
         value["argument_pins"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ApprovalPattern:
-    out: ApprovalPattern = {}  # type: ignore[typeddict-item]
-    if data.get("tool") is not None:
-        out["tool"] = data["tool"]
-    else:
-        out["tool"] = ""
-    if data.get("argumentPins") is not None:
-        import capo_devops_agent.types.approval_argument_pins
-
-        out["argument_pins"] = (
-            capo_devops_agent.types.approval_argument_pins.deserialize_json(
-                data["argumentPins"]
-            )
-        )
-    else:
-        out["argument_pins"] = {}
-    return out

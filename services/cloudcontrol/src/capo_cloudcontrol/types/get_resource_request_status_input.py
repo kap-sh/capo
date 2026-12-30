@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetResourceRequestStatusInput) -> dict:
     out: dict = {}
     out["RequestToken"] = value["request_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetResourceRequestStatusInput:
-    out: GetResourceRequestStatusInput = {}  # type: ignore[typeddict-item]
-    if data.get("RequestToken") is not None:
-        out["request_token"] = data["RequestToken"]
-    else:
-        out["request_token"] = ""
-    return out

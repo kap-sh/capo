@@ -43,32 +43,3 @@ def serialize_json(value: CreateThemeData) -> dict:
 
         out["tags"] = capo_amplifyuibuilder.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateThemeData:
-    out: CreateThemeData = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("values") is not None:
-        import capo_amplifyuibuilder.types.theme_values_list
-
-        out["values"] = capo_amplifyuibuilder.types.theme_values_list.deserialize_json(
-            data["values"]
-        )
-    else:
-        out["values"] = []
-    if data.get("overrides") is not None:
-        import capo_amplifyuibuilder.types.theme_values_list
-
-        out["overrides"] = (
-            capo_amplifyuibuilder.types.theme_values_list.deserialize_json(
-                data["overrides"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_amplifyuibuilder.types.tags
-
-        out["tags"] = capo_amplifyuibuilder.types.tags.deserialize_json(data["tags"])
-    return out

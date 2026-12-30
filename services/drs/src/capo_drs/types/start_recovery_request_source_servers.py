@@ -20,16 +20,3 @@ def serialize_json(value: StartRecoveryRequestSourceServers) -> list:
             capo_drs.types.start_recovery_request_source_server.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> StartRecoveryRequestSourceServers:
-    import capo_drs.types.start_recovery_request_source_server
-
-    out: StartRecoveryRequestSourceServers = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_drs.types.start_recovery_request_source_server.deserialize_json(item)
-        )
-    return out

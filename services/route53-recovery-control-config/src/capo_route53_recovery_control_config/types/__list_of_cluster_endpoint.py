@@ -11,19 +11,6 @@ __listOfClusterEndpoint: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfClusterEndpoint) -> list:
-    import capo_route53_recovery_control_config.types.cluster_endpoint
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_route53_recovery_control_config.types.cluster_endpoint.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfClusterEndpoint:
     import capo_route53_recovery_control_config.types.cluster_endpoint
 

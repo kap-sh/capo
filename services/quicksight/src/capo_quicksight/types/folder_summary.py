@@ -33,41 +33,6 @@ class FolderSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FolderSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "folder_id" in value:
-        out["FolderId"] = value["folder_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "folder_type" in value:
-        import capo_quicksight.types.folder_type
-
-        out["FolderType"] = capo_quicksight.types.folder_type.serialize_json(
-            value["folder_type"]
-        )
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "sharing_model" in value:
-        import capo_quicksight.types.sharing_model
-
-        out["SharingModel"] = capo_quicksight.types.sharing_model.serialize_json(
-            value["sharing_model"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> FolderSummary:
     out: FolderSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

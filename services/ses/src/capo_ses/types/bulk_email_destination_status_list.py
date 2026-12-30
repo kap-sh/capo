@@ -13,20 +13,6 @@ BulkEmailDestinationStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: BulkEmailDestinationStatusList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_ses.types.bulk_email_destination_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_ses.types.bulk_email_destination_status.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> BulkEmailDestinationStatusList:
     import capo_ses.types.bulk_email_destination_status
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> BulkEmailDestinationStatusList:
             capo_ses.types.bulk_email_destination_status.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: BulkEmailDestinationStatusList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_ses.types.bulk_email_destination_status
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_ses.types.bulk_email_destination_status.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> BulkEmailDestinationStatusList:

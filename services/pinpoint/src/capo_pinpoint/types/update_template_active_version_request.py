@@ -31,24 +31,3 @@ def serialize_json(value: UpdateTemplateActiveVersionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTemplateActiveVersionRequest:
-    out: UpdateTemplateActiveVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateActiveVersionRequest") is not None:
-        import capo_pinpoint.types.template_active_version_request
-
-        out["template_active_version_request"] = (
-            capo_pinpoint.types.template_active_version_request.deserialize_json(
-                data["TemplateActiveVersionRequest"]
-            )
-        )
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("TemplateType") is not None:
-        out["template_type"] = data["TemplateType"]
-    else:
-        out["template_type"] = ""
-    return out

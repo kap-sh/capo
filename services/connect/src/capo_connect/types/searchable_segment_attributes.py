@@ -37,29 +37,6 @@ def serialize_json(value: SearchableSegmentAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SearchableSegmentAttributes:
-    out: SearchableSegmentAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("Criteria") is not None:
-        import capo_connect.types.searchable_segment_attributes_criteria_list
-
-        out["criteria"] = (
-            capo_connect.types.searchable_segment_attributes_criteria_list.deserialize_json(
-                data["Criteria"]
-            )
-        )
-    else:
-        out["criteria"] = []
-    if data.get("MatchType") is not None:
-        import capo_connect.types.search_contacts_match_type
-
-        out["match_type"] = (
-            capo_connect.types.search_contacts_match_type.deserialize_json(
-                data["MatchType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SearchableSegmentAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "criteria" in value:

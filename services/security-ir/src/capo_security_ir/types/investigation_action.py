@@ -35,35 +35,6 @@ class InvestigationAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationAction) -> dict:
-    out: dict = {}
-    out["investigationId"] = value["investigation_id"]
-    import capo_security_ir.types.action_type
-
-    out["actionType"] = capo_security_ir.types.action_type.serialize_json(
-        value["action_type"]
-    )
-    out["title"] = value["title"]
-    out["content"] = value["content"]
-    import capo_security_ir.types.execution_status
-
-    out["status"] = capo_security_ir.types.execution_status.serialize_json(
-        value["status"]
-    )
-    import capo_security_ir.types._prelude.timestamp
-
-    out["lastUpdated"] = capo_security_ir.types._prelude.timestamp.serialize_json(
-        value["last_updated"]
-    )
-    if "feedback" in value:
-        import capo_security_ir.types.investigation_feedback
-
-        out["feedback"] = capo_security_ir.types.investigation_feedback.serialize_json(
-            value["feedback"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationAction:
     out: InvestigationAction = {}  # type: ignore[typeddict-item]
     if data.get("investigationId") is not None:

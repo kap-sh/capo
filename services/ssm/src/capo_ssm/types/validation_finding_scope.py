@@ -19,21 +19,6 @@ class ValidationFindingScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidationFindingScope) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_ssm.types.validation_finding_scope_type
-
-        out["Type"] = (
-            capo_ssm.types.validation_finding_scope_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidationFindingScope:
     out: ValidationFindingScope = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

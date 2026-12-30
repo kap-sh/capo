@@ -18,20 +18,6 @@ class ApplySecurityGroupsToLoadBalancerOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ApplySecurityGroupsToLoadBalancerOutput,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "security_groups" in value:
-        import capo_elastic_load_balancing.types.security_groups
-
-        capo_elastic_load_balancing.types.security_groups.serialize_query(
-            value["security_groups"], pairs, f"{key_prefix}SecurityGroups"
-        )
-
-
 def deserialize_query(el: Element) -> ApplySecurityGroupsToLoadBalancerOutput:
     out: ApplySecurityGroupsToLoadBalancerOutput = {}  # type: ignore[typeddict-item]
     child_security_groups = el.find("SecurityGroups")

@@ -17,20 +17,6 @@ class ListPullRequestsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPullRequestsOutput) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.pull_request_id_list
-
-    out["pullRequestIds"] = (
-        capo_codecommit.types.pull_request_id_list.serialize_aws_json_1_1(
-            value["pull_request_ids"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPullRequestsOutput:
     out: ListPullRequestsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestIds") is not None:

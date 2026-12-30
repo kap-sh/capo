@@ -20,16 +20,3 @@ class DeleteLimitsProfileRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteLimitsProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteLimitsProfileRequest:
-    out: DeleteLimitsProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    return out

@@ -19,20 +19,6 @@ class RemediationActionWithOrder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationActionWithOrder) -> dict:
-    out: dict = {}
-    if "remediation_action" in value:
-        import capo_fms.types.remediation_action
-
-        out["RemediationAction"] = (
-            capo_fms.types.remediation_action.serialize_aws_json_1_1(
-                value["remediation_action"]
-            )
-        )
-    out["Order"] = value.get("order", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RemediationActionWithOrder:
     out: RemediationActionWithOrder = {}  # type: ignore[typeddict-item]
     if data.get("RemediationAction") is not None:
@@ -51,18 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationActionWithOrder:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RemediationActionWithOrder) -> dict:
-    out: dict = {}
-    if "remediation_action" in value:
-        import capo_fms.types.remediation_action
-
-        out["RemediationAction"] = capo_fms.types.remediation_action.serialize_cbor(
-            value["remediation_action"]
-        )
-    out["Order"] = value.get("order", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> RemediationActionWithOrder:
     out: RemediationActionWithOrder = {}  # type: ignore[typeddict-item]
     if data.get("RemediationAction") is not None:

@@ -16,16 +16,3 @@ def serialize_json(value: S3File) -> dict:
     out["bucketName"] = value["bucket_name"]
     out["key"] = value["key"]
     return out
-
-
-def deserialize_json(data: dict) -> S3File:
-    out: S3File = {}  # type: ignore[typeddict-item]
-    if data.get("bucketName") is not None:
-        out["bucket_name"] = data["bucketName"]
-    else:
-        out["bucket_name"] = ""
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    return out

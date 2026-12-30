@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sustainability.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sustainability.types.dimension_list
     import capo_sustainability.types.max_results
@@ -41,31 +39,4 @@ def serialize_json(value: GetEstimatedCarbonEmissionsDimensionValuesRequest) -> 
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> GetEstimatedCarbonEmissionsDimensionValuesRequest:
-    out: GetEstimatedCarbonEmissionsDimensionValuesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TimePeriod") is not None:
-        import capo_sustainability.types.time_period
-
-        out["time_period"] = capo_sustainability.types.time_period.deserialize_json(
-            data["TimePeriod"]
-        )
-    else:
-        raise DeserializationError(
-            "GetEstimatedCarbonEmissionsDimensionValuesRequest.time_period required"
-        )
-    if data.get("Dimensions") is not None:
-        import capo_sustainability.types.dimension_list
-
-        out["dimensions"] = capo_sustainability.types.dimension_list.deserialize_json(
-            data["Dimensions"]
-        )
-    else:
-        out["dimensions"] = []
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

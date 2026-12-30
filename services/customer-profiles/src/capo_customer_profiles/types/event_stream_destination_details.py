@@ -23,27 +23,6 @@ class EventStreamDestinationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventStreamDestinationDetails) -> dict:
-    out: dict = {}
-    out["Uri"] = value["uri"]
-    import capo_customer_profiles.types.event_stream_destination_status
-
-    out["Status"] = (
-        capo_customer_profiles.types.event_stream_destination_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "unhealthy_since" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["UnhealthySince"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["unhealthy_since"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventStreamDestinationDetails:
     out: EventStreamDestinationDetails = {}  # type: ignore[typeddict-item]
     if data.get("Uri") is not None:

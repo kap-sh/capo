@@ -19,21 +19,6 @@ class ListSubPackageGroupsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSubPackageGroupsResult) -> dict:
-    out: dict = {}
-    if "package_groups" in value:
-        import capo_codeartifact.types.package_group_summary_list
-
-        out["packageGroups"] = (
-            capo_codeartifact.types.package_group_summary_list.serialize_json(
-                value["package_groups"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSubPackageGroupsResult:
     out: ListSubPackageGroupsResult = {}  # type: ignore[typeddict-item]
     if data.get("packageGroups") is not None:

@@ -24,18 +24,3 @@ def serialize_aws_json_1_0(value: BatchGetPolicyInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyInput:
-    out: BatchGetPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("requests") is not None:
-        import capo_verifiedpermissions.types.batch_get_policy_input_list
-
-        out["requests"] = (
-            capo_verifiedpermissions.types.batch_get_policy_input_list.deserialize_aws_json_1_0(
-                data["requests"]
-            )
-        )
-    else:
-        out["requests"] = []
-    return out

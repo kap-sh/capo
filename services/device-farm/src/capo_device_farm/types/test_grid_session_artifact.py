@@ -22,23 +22,6 @@ class TestGridSessionArtifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestGridSessionArtifact) -> dict:
-    out: dict = {}
-    if "filename" in value:
-        out["filename"] = value["filename"]
-    if "type" in value:
-        import capo_device_farm.types.test_grid_session_artifact_type
-
-        out["type"] = (
-            capo_device_farm.types.test_grid_session_artifact_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "url" in value:
-        out["url"] = value["url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestGridSessionArtifact:
     out: TestGridSessionArtifact = {}  # type: ignore[typeddict-item]
     if data.get("filename") is not None:

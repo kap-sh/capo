@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.job_creation_time
@@ -45,43 +45,6 @@ class JobListDescriptor(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobListDescriptor, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "job_id" in value:
-        SubElement(el, "JobId").text = str(value["job_id"])
-    if "description" in value:
-        SubElement(el, "Description").text = str(value["description"])
-    if "operation" in value:
-        import capo_s3_control.types.operation_name
-
-        capo_s3_control.types.operation_name.serialize_xml(
-            value["operation"], el, "Operation"
-        )
-    SubElement(el, "Priority").text = str(value.get("priority", 0))
-    if "status" in value:
-        import capo_s3_control.types.job_status
-
-        capo_s3_control.types.job_status.serialize_xml(value["status"], el, "Status")
-    if "creation_time" in value:
-        import capo_s3_control.types.job_creation_time
-
-        capo_s3_control.types.job_creation_time.serialize_xml(
-            value["creation_time"], el, "CreationTime"
-        )
-    if "termination_date" in value:
-        import capo_s3_control.types.job_termination_date
-
-        capo_s3_control.types.job_termination_date.serialize_xml(
-            value["termination_date"], el, "TerminationDate"
-        )
-    if "progress_summary" in value:
-        import capo_s3_control.types.job_progress_summary
-
-        capo_s3_control.types.job_progress_summary.serialize_xml(
-            value["progress_summary"], el, "ProgressSummary"
-        )
-
-
 def deserialize_xml(el: Element) -> JobListDescriptor:
     out: JobListDescriptor = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")

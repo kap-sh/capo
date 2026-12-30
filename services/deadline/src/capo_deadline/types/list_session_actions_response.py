@@ -19,18 +19,6 @@ class ListSessionActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionActionsResponse) -> dict:
-    out: dict = {}
-    import capo_deadline.types.session_action_summaries
-
-    out["sessionActions"] = capo_deadline.types.session_action_summaries.serialize_json(
-        value["session_actions"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSessionActionsResponse:
     out: ListSessionActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionActions") is not None:

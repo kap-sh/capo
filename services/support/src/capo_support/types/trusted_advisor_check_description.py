@@ -23,20 +23,6 @@ class TrustedAdvisorCheckDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedAdvisorCheckDescription) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    out["category"] = value["category"]
-    import capo_support.types.string_list
-
-    out["metadata"] = capo_support.types.string_list.serialize_aws_json_1_1(
-        value["metadata"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCheckDescription:
     out: TrustedAdvisorCheckDescription = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

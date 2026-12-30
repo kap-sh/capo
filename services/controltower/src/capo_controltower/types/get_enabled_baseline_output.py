@@ -16,19 +16,6 @@ class GetEnabledBaselineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnabledBaselineOutput) -> dict:
-    out: dict = {}
-    if "enabled_baseline_details" in value:
-        import capo_controltower.types.enabled_baseline_details
-
-        out["enabledBaselineDetails"] = (
-            capo_controltower.types.enabled_baseline_details.serialize_json(
-                value["enabled_baseline_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEnabledBaselineOutput:
     out: GetEnabledBaselineOutput = {}  # type: ignore[typeddict-item]
     if data.get("enabledBaselineDetails") is not None:

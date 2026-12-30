@@ -17,13 +17,6 @@ class CancelJobRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelJobRunResponse) -> dict:
-    out: dict = {}
-    out["applicationId"] = value["application_id"]
-    out["jobRunId"] = value["job_run_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CancelJobRunResponse:
     out: CancelJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

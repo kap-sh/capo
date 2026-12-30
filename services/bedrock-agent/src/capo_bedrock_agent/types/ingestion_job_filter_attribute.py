@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagent#IngestionJobFilterAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 IngestionJobFilterAttribute: TypeAlias = Literal["STATUS",]
 
@@ -8,7 +8,3 @@ IngestionJobFilterAttribute: TypeAlias = Literal["STATUS",]
 # --- restJson1 ser/de ---
 def serialize_json(value: IngestionJobFilterAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IngestionJobFilterAttribute:
-    return cast(IngestionJobFilterAttribute, data)

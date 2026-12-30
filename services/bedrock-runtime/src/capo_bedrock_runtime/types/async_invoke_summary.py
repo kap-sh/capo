@@ -42,47 +42,6 @@ class AsyncInvokeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AsyncInvokeSummary) -> dict:
-    out: dict = {}
-    out["invocationArn"] = value["invocation_arn"]
-    out["modelArn"] = value["model_arn"]
-    if "client_request_token" in value:
-        out["clientRequestToken"] = value["client_request_token"]
-    if "status" in value:
-        import capo_bedrock_runtime.types.async_invoke_status
-
-        out["status"] = capo_bedrock_runtime.types.async_invoke_status.serialize_json(
-            value["status"]
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    import capo_bedrock_runtime.types.timestamp
-
-    out["submitTime"] = capo_bedrock_runtime.types.timestamp.serialize_json(
-        value["submit_time"]
-    )
-    if "last_modified_time" in value:
-        import capo_bedrock_runtime.types.timestamp
-
-        out["lastModifiedTime"] = capo_bedrock_runtime.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "end_time" in value:
-        import capo_bedrock_runtime.types.timestamp
-
-        out["endTime"] = capo_bedrock_runtime.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    import capo_bedrock_runtime.types.async_invoke_output_data_config
-
-    out["outputDataConfig"] = (
-        capo_bedrock_runtime.types.async_invoke_output_data_config.serialize_json(
-            value["output_data_config"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AsyncInvokeSummary:
     out: AsyncInvokeSummary = {}  # type: ignore[typeddict-item]
     if data.get("invocationArn") is not None:

@@ -42,49 +42,6 @@ class ExportSnapshotRecordSourceInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportSnapshotRecordSourceInfo) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        import capo_lightsail.types.export_snapshot_record_source_type
-
-        out["resourceType"] = (
-            capo_lightsail.types.export_snapshot_record_source_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "from_resource_name" in value:
-        out["fromResourceName"] = value["from_resource_name"]
-    if "from_resource_arn" in value:
-        out["fromResourceArn"] = value["from_resource_arn"]
-    if "instance_snapshot_info" in value:
-        import capo_lightsail.types.instance_snapshot_info
-
-        out["instanceSnapshotInfo"] = (
-            capo_lightsail.types.instance_snapshot_info.serialize_aws_json_1_1(
-                value["instance_snapshot_info"]
-            )
-        )
-    if "disk_snapshot_info" in value:
-        import capo_lightsail.types.disk_snapshot_info
-
-        out["diskSnapshotInfo"] = (
-            capo_lightsail.types.disk_snapshot_info.serialize_aws_json_1_1(
-                value["disk_snapshot_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExportSnapshotRecordSourceInfo:
     out: ExportSnapshotRecordSourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

@@ -63,36 +63,3 @@ def serialize_aws_json_1_1(value: SearchCertificatesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchCertificatesRequest:
-    out: SearchCertificatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FilterStatement") is not None:
-        import capo_acm.types.certificate_filter_statement
-
-        out["filter_statement"] = (
-            capo_acm.types.certificate_filter_statement.deserialize_aws_json_1_1(
-                data["FilterStatement"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("SortBy") is not None:
-        import capo_acm.types.search_certificates_sort_by
-
-        out["sort_by"] = (
-            capo_acm.types.search_certificates_sort_by.deserialize_aws_json_1_1(
-                data["SortBy"]
-            )
-        )
-    if data.get("SortOrder") is not None:
-        import capo_acm.types.search_certificates_sort_order
-
-        out["sort_order"] = (
-            capo_acm.types.search_certificates_sort_order.deserialize_aws_json_1_1(
-                data["SortOrder"]
-            )
-        )
-    return out

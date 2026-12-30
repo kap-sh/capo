@@ -19,21 +19,6 @@ class DescribeMetadataModelImportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMetadataModelImportsResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "requests" in value:
-        import capo_database_migration_service.types.schema_conversion_request_list
-
-        out["Requests"] = (
-            capo_database_migration_service.types.schema_conversion_request_list.serialize_aws_json_1_1(
-                value["requests"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelImportsResponse:
     out: DescribeMetadataModelImportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

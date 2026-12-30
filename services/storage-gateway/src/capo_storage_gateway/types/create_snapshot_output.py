@@ -17,15 +17,6 @@ class CreateSnapshotOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotOutput) -> dict:
-    out: dict = {}
-    if "volume_arn" in value:
-        out["VolumeARN"] = value["volume_arn"]
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotOutput:
     out: CreateSnapshotOutput = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:

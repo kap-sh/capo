@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: IpAddressesRequest) -> list:
             capo_route53resolver.types.ip_address_request.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> IpAddressesRequest:
-    import capo_route53resolver.types.ip_address_request
-
-    out: IpAddressesRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_route53resolver.types.ip_address_request.deserialize_aws_json_1_1(item)
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean_optional
     import capo_elasticache.types.integer_optional
@@ -50,22 +48,3 @@ def serialize_query(
                 "true" if value["show_member_info"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> DescribeGlobalReplicationGroupsMessage:
-    out: DescribeGlobalReplicationGroupsMessage = {}  # type: ignore[typeddict-item]
-    child_global_replication_group_id = el.find("GlobalReplicationGroupId")
-    if child_global_replication_group_id is not None:
-        out["global_replication_group_id"] = str(
-            child_global_replication_group_id.text or ""
-        )
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_show_member_info = el.find("ShowMemberInfo")
-    if child_show_member_info is not None:
-        out["show_member_info"] = (child_show_member_info.text or "").lower() == "true"
-    return out

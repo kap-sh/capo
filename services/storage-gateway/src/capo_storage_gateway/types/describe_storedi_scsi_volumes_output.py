@@ -16,19 +16,6 @@ class DescribeStorediSCSIVolumesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStorediSCSIVolumesOutput) -> dict:
-    out: dict = {}
-    if "storedi_scsi_volumes" in value:
-        import capo_storage_gateway.types.storedi_scsi_volumes
-
-        out["StorediSCSIVolumes"] = (
-            capo_storage_gateway.types.storedi_scsi_volumes.serialize_aws_json_1_1(
-                value["storedi_scsi_volumes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeStorediSCSIVolumesOutput:
     out: DescribeStorediSCSIVolumesOutput = {}  # type: ignore[typeddict-item]
     if data.get("StorediSCSIVolumes") is not None:

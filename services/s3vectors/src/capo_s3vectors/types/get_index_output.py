@@ -16,14 +16,6 @@ class GetIndexOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIndexOutput) -> dict:
-    out: dict = {}
-    import capo_s3vectors.types.index
-
-    out["index"] = capo_s3vectors.types.index.serialize_json(value["index"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetIndexOutput:
     out: GetIndexOutput = {}  # type: ignore[typeddict-item]
     if data.get("index") is not None:

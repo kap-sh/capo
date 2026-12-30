@@ -14,12 +14,6 @@ class StartAccountAssociationRefreshResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAccountAssociationRefreshResponse) -> dict:
-    out: dict = {}
-    out["OAuthAuthorizationUrl"] = value.get("o_auth_authorization_url", "")
-    return out
-
-
 def deserialize_json(data: dict) -> StartAccountAssociationRefreshResponse:
     out: StartAccountAssociationRefreshResponse = {}  # type: ignore[typeddict-item]
     if data.get("OAuthAuthorizationUrl") is not None:

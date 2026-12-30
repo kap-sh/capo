@@ -37,20 +37,3 @@ def serialize_aws_json_1_1(value: DescribeConfigRuleEvaluationStatusRequest) -> 
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigRuleEvaluationStatusRequest:
-    out: DescribeConfigRuleEvaluationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleNames") is not None:
-        import capo_config_service.types.config_rule_names
-
-        out["config_rule_names"] = (
-            capo_config_service.types.config_rule_names.deserialize_aws_json_1_1(
-                data["ConfigRuleNames"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_benefits.errors import DeserializationError, SerializationError
+from capo_partnercentral_benefits.errors import DeserializationError
 from capo_partnercentral_benefits.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -44,47 +44,6 @@ FulfillmentDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FulfillmentDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"FulfillmentDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "DisbursementDetails" in value:
-        import capo_partnercentral_benefits.types.disbursement_details
-
-        return {
-            "DisbursementDetails": capo_partnercentral_benefits.types.disbursement_details.serialize_aws_json_1_0(
-                value["DisbursementDetails"]
-            )
-        }
-    elif "ConsumableDetails" in value:
-        import capo_partnercentral_benefits.types.consumable_details
-
-        return {
-            "ConsumableDetails": capo_partnercentral_benefits.types.consumable_details.serialize_aws_json_1_0(
-                value["ConsumableDetails"]
-            )
-        }
-    elif "CreditDetails" in value:
-        import capo_partnercentral_benefits.types.credit_details
-
-        return {
-            "CreditDetails": capo_partnercentral_benefits.types.credit_details.serialize_aws_json_1_0(
-                value["CreditDetails"]
-            )
-        }
-    elif "AccessDetails" in value:
-        import capo_partnercentral_benefits.types.access_details
-
-        return {
-            "AccessDetails": capo_partnercentral_benefits.types.access_details.serialize_aws_json_1_0(
-                value["AccessDetails"]
-            )
-        }
-    else:
-        raise SerializationError("FulfillmentDetails: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> FulfillmentDetails:
     if data.get("DisbursementDetails") is not None:
         import capo_partnercentral_benefits.types.disbursement_details

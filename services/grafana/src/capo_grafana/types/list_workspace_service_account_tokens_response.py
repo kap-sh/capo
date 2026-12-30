@@ -24,22 +24,6 @@ class ListWorkspaceServiceAccountTokensResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkspaceServiceAccountTokensResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_grafana.types.service_account_token_list
-
-    out["serviceAccountTokens"] = (
-        capo_grafana.types.service_account_token_list.serialize_json(
-            value["service_account_tokens"]
-        )
-    )
-    out["serviceAccountId"] = value["service_account_id"]
-    out["workspaceId"] = value["workspace_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkspaceServiceAccountTokensResponse:
     out: ListWorkspaceServiceAccountTokensResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

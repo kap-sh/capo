@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.context#TraversalDirection``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TraversalDirection: TypeAlias = Literal[
     "OUTGOING",
@@ -12,7 +12,3 @@ TraversalDirection: TypeAlias = Literal[
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TraversalDirection) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> TraversalDirection:
-    return cast(TraversalDirection, data)

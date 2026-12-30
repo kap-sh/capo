@@ -41,53 +41,6 @@ class KxVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxVolume) -> dict:
-    out: dict = {}
-    if "volume_name" in value:
-        out["volumeName"] = value["volume_name"]
-    if "volume_type" in value:
-        import capo_finspace.types.kx_volume_type
-
-        out["volumeType"] = capo_finspace.types.kx_volume_type.serialize_json(
-            value["volume_type"]
-        )
-    if "status" in value:
-        import capo_finspace.types.kx_volume_status
-
-        out["status"] = capo_finspace.types.kx_volume_status.serialize_json(
-            value["status"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "az_mode" in value:
-        import capo_finspace.types.kx_az_mode
-
-        out["azMode"] = capo_finspace.types.kx_az_mode.serialize_json(value["az_mode"])
-    if "availability_zone_ids" in value:
-        import capo_finspace.types.availability_zone_ids
-
-        out["availabilityZoneIds"] = (
-            capo_finspace.types.availability_zone_ids.serialize_json(
-                value["availability_zone_ids"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "last_modified_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["last_modified_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KxVolume:
     out: KxVolume = {}  # type: ignore[typeddict-item]
     if data.get("volumeName") is not None:

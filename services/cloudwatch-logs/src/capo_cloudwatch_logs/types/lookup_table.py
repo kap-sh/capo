@@ -39,33 +39,6 @@ class LookupTable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LookupTable) -> dict:
-    out: dict = {}
-    if "lookup_table_arn" in value:
-        out["lookupTableArn"] = value["lookup_table_arn"]
-    if "lookup_table_name" in value:
-        out["lookupTableName"] = value["lookup_table_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "table_fields" in value:
-        import capo_cloudwatch_logs.types.table_fields
-
-        out["tableFields"] = (
-            capo_cloudwatch_logs.types.table_fields.serialize_aws_json_1_1(
-                value["table_fields"]
-            )
-        )
-    if "records_count" in value:
-        out["recordsCount"] = value["records_count"]
-    if "size_bytes" in value:
-        out["sizeBytes"] = value["size_bytes"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LookupTable:
     out: LookupTable = {}  # type: ignore[typeddict-item]
     if data.get("lookupTableArn") is not None:

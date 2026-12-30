@@ -22,17 +22,6 @@ class LambdaFunctionFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaFunctionFailedEventAttributes) -> dict:
-    out: dict = {}
-    out["scheduledEventId"] = value.get("scheduled_event_id", 0)
-    out["startedEventId"] = value.get("started_event_id", 0)
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "details" in value:
-        out["details"] = value["details"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionFailedEventAttributes:
     out: LambdaFunctionFailedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("scheduledEventId") is not None:

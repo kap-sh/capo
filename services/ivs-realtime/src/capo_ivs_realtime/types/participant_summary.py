@@ -57,37 +57,6 @@ class ParticipantSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantSummary) -> dict:
-    out: dict = {}
-    if "participant_id" in value:
-        out["participantId"] = value["participant_id"]
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "state" in value:
-        out["state"] = value["state"]
-    if "first_join_time" in value:
-        import capo_ivs_realtime.types.time
-
-        out["firstJoinTime"] = capo_ivs_realtime.types.time.serialize_json(
-            value["first_join_time"]
-        )
-    out["published"] = value.get("published", False)
-    if "recording_state" in value:
-        out["recordingState"] = value["recording_state"]
-    if "replication_type" in value:
-        out["replicationType"] = value["replication_type"]
-    if "replication_state" in value:
-        out["replicationState"] = value["replication_state"]
-    if "source_stage_arn" in value:
-        out["sourceStageArn"] = value["source_stage_arn"]
-    if "source_session_id" in value:
-        out["sourceSessionId"] = value["source_session_id"]
-    out["redundantIngest"] = value.get("redundant_ingest", False)
-    if "ingest_configuration_arn" in value:
-        out["ingestConfigurationArn"] = value["ingest_configuration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ParticipantSummary:
     out: ParticipantSummary = {}  # type: ignore[typeddict-item]
     if data.get("participantId") is not None:

@@ -9,9 +9,5 @@ CanaryRunStateReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryRunStateReasonCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CanaryRunStateReasonCode:
     return cast(CanaryRunStateReasonCode, data)

@@ -38,24 +38,3 @@ def serialize_aws_json_1_1(value: CreatePullRequestInput) -> dict:
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePullRequestInput:
-    out: CreatePullRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    else:
-        out["title"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("targets") is not None:
-        import capo_codecommit.types.target_list
-
-        out["targets"] = capo_codecommit.types.target_list.deserialize_aws_json_1_1(
-            data["targets"]
-        )
-    else:
-        out["targets"] = []
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out

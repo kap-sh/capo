@@ -30,27 +30,6 @@ class SampledHTTPRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SampledHTTPRequest) -> dict:
-    out: dict = {}
-    import capo_waf_regional.types.http_request
-
-    out["Request"] = capo_waf_regional.types.http_request.serialize_aws_json_1_1(
-        value["request"]
-    )
-    out["Weight"] = value.get("weight", 0)
-    if "timestamp" in value:
-        import capo_waf_regional.types.timestamp
-
-        out["Timestamp"] = capo_waf_regional.types.timestamp.serialize_aws_json_1_1(
-            value["timestamp"]
-        )
-    if "action" in value:
-        out["Action"] = value["action"]
-    if "rule_within_rule_group" in value:
-        out["RuleWithinRuleGroup"] = value["rule_within_rule_group"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SampledHTTPRequest:
     out: SampledHTTPRequest = {}  # type: ignore[typeddict-item]
     if data.get("Request") is not None:

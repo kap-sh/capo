@@ -37,30 +37,3 @@ def serialize_json(value: Message) -> dict:
             value["timestamp"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> Message:
-    out: Message = {}  # type: ignore[typeddict-item]
-    if data.get("messageId") is not None:
-        out["message_id"] = data["messageId"]
-    else:
-        out["message_id"] = ""
-    if data.get("inputName") is not None:
-        out["input_name"] = data["inputName"]
-    else:
-        out["input_name"] = ""
-    if data.get("payload") is not None:
-        import capo_iot_events_data.types.payload
-
-        out["payload"] = capo_iot_events_data.types.payload.deserialize_json(
-            data["payload"]
-        )
-    else:
-        out["payload"] = b""
-    if data.get("timestamp") is not None:
-        import capo_iot_events_data.types.timestamp_value
-
-        out["timestamp"] = capo_iot_events_data.types.timestamp_value.deserialize_json(
-            data["timestamp"]
-        )
-    return out

@@ -11,8 +11,3 @@ class GetDataLakeOrganizationConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataLakeOrganizationConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataLakeOrganizationConfigurationRequest:
-    out: GetDataLakeOrganizationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

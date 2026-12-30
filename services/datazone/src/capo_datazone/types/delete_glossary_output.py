@@ -8,11 +8,6 @@ class DeleteGlossaryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGlossaryOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteGlossaryOutput:
     out: DeleteGlossaryOutput = {}  # type: ignore[typeddict-item]
     return out

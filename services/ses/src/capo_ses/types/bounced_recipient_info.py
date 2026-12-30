@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.address
     import capo_ses.types.amazon_resource_name
@@ -46,32 +44,3 @@ def serialize_query(
         capo_ses.types.recipient_dsn_fields.serialize_query(
             value["recipient_dsn_fields"], pairs, f"{key_prefix}RecipientDsnFields"
         )
-
-
-def deserialize_query(el: Element) -> BouncedRecipientInfo:
-    out: BouncedRecipientInfo = {}  # type: ignore[typeddict-item]
-    child_recipient = el.find("Recipient")
-    if child_recipient is not None:
-        out["recipient"] = str(child_recipient.text or "")
-    else:
-        out["recipient"] = ""
-    child_recipient_arn = el.find("RecipientArn")
-    if child_recipient_arn is not None:
-        out["recipient_arn"] = str(child_recipient_arn.text or "")
-    child_bounce_type = el.find("BounceType")
-    if child_bounce_type is not None:
-        import capo_ses.types.bounce_type
-
-        out["bounce_type"] = capo_ses.types.bounce_type.deserialize_query(
-            child_bounce_type
-        )
-    child_recipient_dsn_fields = el.find("RecipientDsnFields")
-    if child_recipient_dsn_fields is not None:
-        import capo_ses.types.recipient_dsn_fields
-
-        out["recipient_dsn_fields"] = (
-            capo_ses.types.recipient_dsn_fields.deserialize_query(
-                child_recipient_dsn_fields
-            )
-        )
-    return out

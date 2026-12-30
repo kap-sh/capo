@@ -11,7 +11,3 @@ ValueList: TypeAlias = list["capo_connect.types.string.String"]
 # --- restJson1 ser/de ---
 def serialize_json(value: ValueList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> ValueList:
-    return [item for item in data if item is not None]

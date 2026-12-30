@@ -37,31 +37,3 @@ def serialize_json(value: TextToSqlConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TextToSqlConfiguration:
-    out: TextToSqlConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock_agent_runtime.types.text_to_sql_configuration_type
-
-        out["type"] = (
-            capo_bedrock_agent_runtime.types.text_to_sql_configuration_type.deserialize_json(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock_agent_runtime.types.text_to_sql_configuration_type.TextToSqlConfigurationType",
-            "",
-        )
-    if data.get("knowledgeBaseConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.text_to_sql_knowledge_base_configuration
-
-        out["knowledge_base_configuration"] = (
-            capo_bedrock_agent_runtime.types.text_to_sql_knowledge_base_configuration.deserialize_json(
-                data["knowledgeBaseConfiguration"]
-            )
-        )
-    return out

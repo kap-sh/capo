@@ -24,29 +24,6 @@ class DescribeAccountAuditConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccountAuditConfigurationResponse) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "audit_notification_target_configurations" in value:
-        import capo_iot.types.audit_notification_target_configurations
-
-        out["auditNotificationTargetConfigurations"] = (
-            capo_iot.types.audit_notification_target_configurations.serialize_json(
-                value["audit_notification_target_configurations"]
-            )
-        )
-    if "audit_check_configurations" in value:
-        import capo_iot.types.audit_check_configurations
-
-        out["auditCheckConfigurations"] = (
-            capo_iot.types.audit_check_configurations.serialize_json(
-                value["audit_check_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAccountAuditConfigurationResponse:
     out: DescribeAccountAuditConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:

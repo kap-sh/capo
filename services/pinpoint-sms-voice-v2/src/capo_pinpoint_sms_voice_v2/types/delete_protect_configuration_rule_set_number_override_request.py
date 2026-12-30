@@ -26,18 +26,3 @@ def serialize_aws_json_1_0(
     out["ProtectConfigurationId"] = value["protect_configuration_id"]
     out["DestinationPhoneNumber"] = value["destination_phone_number"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> DeleteProtectConfigurationRuleSetNumberOverrideRequest:
-    out: DeleteProtectConfigurationRuleSetNumberOverrideRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProtectConfigurationId") is not None:
-        out["protect_configuration_id"] = data["ProtectConfigurationId"]
-    else:
-        out["protect_configuration_id"] = ""
-    if data.get("DestinationPhoneNumber") is not None:
-        out["destination_phone_number"] = data["DestinationPhoneNumber"]
-    else:
-        out["destination_phone_number"] = ""
-    return out

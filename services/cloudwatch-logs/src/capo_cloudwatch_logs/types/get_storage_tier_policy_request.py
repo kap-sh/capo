@@ -11,8 +11,3 @@ class GetStorageTierPolicyRequest(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: GetStorageTierPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetStorageTierPolicyRequest:
-    out: GetStorageTierPolicyRequest = {}  # type: ignore[typeddict-item]
-    return out

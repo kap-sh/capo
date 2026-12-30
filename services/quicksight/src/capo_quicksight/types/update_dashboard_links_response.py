@@ -25,21 +25,6 @@ class UpdateDashboardLinksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardLinksResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "dashboard_arn" in value:
-        out["DashboardArn"] = value["dashboard_arn"]
-    if "link_entities" in value:
-        import capo_quicksight.types.link_entity_arn_list
-
-        out["LinkEntities"] = capo_quicksight.types.link_entity_arn_list.serialize_json(
-            value["link_entities"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDashboardLinksResponse:
     out: UpdateDashboardLinksResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

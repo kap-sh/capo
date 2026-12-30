@@ -26,19 +26,6 @@ def serialize_json(value: UpdatePrivateConnectionCertificateInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePrivateConnectionCertificateInput:
-    out: UpdatePrivateConnectionCertificateInput = {}  # type: ignore[typeddict-item]
-    if data.get("privateConnectionName") is not None:
-        out["private_connection_name"] = data["privateConnectionName"]
-    else:
-        out["private_connection_name"] = ""
-    if data.get("certificate") is not None:
-        out["certificate"] = data["certificate"]
-    else:
-        out["certificate"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdatePrivateConnectionCertificateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:

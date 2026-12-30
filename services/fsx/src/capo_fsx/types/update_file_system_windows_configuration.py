@@ -96,51 +96,6 @@ def serialize_aws_json_1_1(value: UpdateFileSystemWindowsConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateFileSystemWindowsConfiguration:
-    out: UpdateFileSystemWindowsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("WeeklyMaintenanceStartTime") is not None:
-        out["weekly_maintenance_start_time"] = data["WeeklyMaintenanceStartTime"]
-    if data.get("DailyAutomaticBackupStartTime") is not None:
-        out["daily_automatic_backup_start_time"] = data["DailyAutomaticBackupStartTime"]
-    if data.get("AutomaticBackupRetentionDays") is not None:
-        out["automatic_backup_retention_days"] = data["AutomaticBackupRetentionDays"]
-    if data.get("ThroughputCapacity") is not None:
-        out["throughput_capacity"] = data["ThroughputCapacity"]
-    if data.get("SelfManagedActiveDirectoryConfiguration") is not None:
-        import capo_fsx.types.self_managed_active_directory_configuration_updates
-
-        out["self_managed_active_directory_configuration"] = (
-            capo_fsx.types.self_managed_active_directory_configuration_updates.deserialize_aws_json_1_1(
-                data["SelfManagedActiveDirectoryConfiguration"]
-            )
-        )
-    if data.get("AuditLogConfiguration") is not None:
-        import capo_fsx.types.windows_audit_log_create_configuration
-
-        out["audit_log_configuration"] = (
-            capo_fsx.types.windows_audit_log_create_configuration.deserialize_aws_json_1_1(
-                data["AuditLogConfiguration"]
-            )
-        )
-    if data.get("DiskIopsConfiguration") is not None:
-        import capo_fsx.types.disk_iops_configuration
-
-        out["disk_iops_configuration"] = (
-            capo_fsx.types.disk_iops_configuration.deserialize_aws_json_1_1(
-                data["DiskIopsConfiguration"]
-            )
-        )
-    if data.get("FsrmConfiguration") is not None:
-        import capo_fsx.types.windows_fsrm_configuration
-
-        out["fsrm_configuration"] = (
-            capo_fsx.types.windows_fsrm_configuration.deserialize_aws_json_1_1(
-                data["FsrmConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateFileSystemWindowsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "self_managed_active_directory_configuration" in value:

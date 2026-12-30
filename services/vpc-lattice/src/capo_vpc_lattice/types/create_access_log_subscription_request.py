@@ -43,24 +43,3 @@ def serialize_json(value: CreateAccessLogSubscriptionRequest) -> dict:
 
         out["tags"] = capo_vpc_lattice.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAccessLogSubscriptionRequest:
-    out: CreateAccessLogSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("resourceIdentifier") is not None:
-        out["resource_identifier"] = data["resourceIdentifier"]
-    else:
-        out["resource_identifier"] = ""
-    if data.get("destinationArn") is not None:
-        out["destination_arn"] = data["destinationArn"]
-    else:
-        out["destination_arn"] = ""
-    if data.get("serviceNetworkLogType") is not None:
-        out["service_network_log_type"] = data["serviceNetworkLogType"]
-    if data.get("tags") is not None:
-        import capo_vpc_lattice.types.tag_map
-
-        out["tags"] = capo_vpc_lattice.types.tag_map.deserialize_json(data["tags"])
-    return out

@@ -20,16 +20,3 @@ class ArchiveMetricRequest(TypedDict, closed=True):
 def serialize_json(value: ArchiveMetricRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ArchiveMetricRequest:
-    out: ArchiveMetricRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("metricId") is not None:
-        out["metric_id"] = data["metricId"]
-    else:
-        out["metric_id"] = ""
-    return out

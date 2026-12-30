@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.codebuild#SortOrderType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortOrderType: TypeAlias = Literal[
     "ASCENDING",
@@ -13,14 +13,6 @@ def serialize_aws_json_1_1(value: SortOrderType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SortOrderType:
-    return cast(SortOrderType, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SortOrderType) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> SortOrderType:
-    return cast(SortOrderType, data)

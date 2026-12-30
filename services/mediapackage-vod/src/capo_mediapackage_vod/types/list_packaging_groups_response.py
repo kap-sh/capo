@@ -19,21 +19,6 @@ class ListPackagingGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPackagingGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "packaging_groups" in value:
-        import capo_mediapackage_vod.types.__list_of_packaging_group
-
-        out["packagingGroups"] = (
-            capo_mediapackage_vod.types.__list_of_packaging_group.serialize_json(
-                value["packaging_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListPackagingGroupsResponse:
     out: ListPackagingGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

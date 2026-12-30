@@ -17,19 +17,6 @@ class ListTablesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTablesResponse) -> dict:
-    out: dict = {}
-    if "tables" in value:
-        import capo_bcm_data_exports.types.table_list
-
-        out["Tables"] = capo_bcm_data_exports.types.table_list.serialize_aws_json_1_1(
-            value["tables"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTablesResponse:
     out: ListTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tables") is not None:

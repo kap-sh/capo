@@ -24,20 +24,6 @@ class ResetOriginEndpointStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetOriginEndpointStateResponse) -> dict:
-    out: dict = {}
-    out["ChannelGroupName"] = value["channel_group_name"]
-    out["ChannelName"] = value["channel_name"]
-    out["OriginEndpointName"] = value["origin_endpoint_name"]
-    out["Arn"] = value["arn"]
-    import capo_mediapackagev2.types._prelude.timestamp
-
-    out["ResetAt"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
-        value["reset_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ResetOriginEndpointStateResponse:
     out: ResetOriginEndpointStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:

@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: DeviceSelectionConfiguration) -> dict:
     )
     out["maxDevices"] = value["max_devices"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeviceSelectionConfiguration:
-    out: DeviceSelectionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("filters") is not None:
-        import capo_device_farm.types.device_filters
-
-        out["filters"] = capo_device_farm.types.device_filters.deserialize_aws_json_1_1(
-            data["filters"]
-        )
-    else:
-        out["filters"] = []
-    if data.get("maxDevices") is not None:
-        out["max_devices"] = data["maxDevices"]
-    else:
-        out["max_devices"] = 0
-    return out

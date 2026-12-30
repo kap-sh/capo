@@ -15,15 +15,6 @@ class SystemPolicyDisassociatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemPolicyDisassociatedMetadata) -> dict:
-    out: dict = {}
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "policy_arn" in value:
-        out["policyArn"] = value["policy_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> SystemPolicyDisassociatedMetadata:
     out: SystemPolicyDisassociatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:

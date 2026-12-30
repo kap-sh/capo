@@ -32,24 +32,3 @@ def serialize_json(value: CreateRuntimeVersionRequest) -> dict:
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateRuntimeVersionRequest:
-    out: CreateRuntimeVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuntimeName") is not None:
-        out["runtime_name"] = data["RuntimeName"]
-    else:
-        out["runtime_name"] = ""
-    if data.get("ImageUri") is not None:
-        out["image_uri"] = data["ImageUri"]
-    else:
-        out["image_uri"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("ReleaseNotes") is not None:
-        out["release_notes"] = data["ReleaseNotes"]
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out

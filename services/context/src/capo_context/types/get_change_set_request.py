@@ -24,16 +24,3 @@ def serialize_cbor(value: GetChangeSetRequest) -> dict:
     out["changeSetId"] = value["change_set_id"]
     out["agentContextId"] = value["agent_context_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetChangeSetRequest:
-    out: GetChangeSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("changeSetId") is not None:
-        out["change_set_id"] = data["changeSetId"]
-    else:
-        out["change_set_id"] = ""
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    return out

@@ -23,18 +23,3 @@ def serialize_json(value: TagResourceInput) -> dict:
 
     out["tags"] = capo_securityagent.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> TagResourceInput:
-    out: TagResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_securityagent.types.tag_map
-
-        out["tags"] = capo_securityagent.types.tag_map.deserialize_json(data["tags"])
-    else:
-        out["tags"] = {}
-    return out

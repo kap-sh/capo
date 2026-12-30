@@ -14,13 +14,6 @@ class UpdateHypervisorOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateHypervisorOutput) -> dict:
-    out: dict = {}
-    if "hypervisor_arn" in value:
-        out["HypervisorArn"] = value["hypervisor_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateHypervisorOutput:
     out: UpdateHypervisorOutput = {}  # type: ignore[typeddict-item]
     if data.get("HypervisorArn") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateHypervisorOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateHypervisorOutput) -> dict:
-    out: dict = {}
-    if "hypervisor_arn" in value:
-        out["HypervisorArn"] = value["hypervisor_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateHypervisorOutput:
     out: UpdateHypervisorOutput = {}  # type: ignore[typeddict-item]
     if data.get("HypervisorArn") is not None:

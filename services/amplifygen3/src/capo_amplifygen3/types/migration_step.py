@@ -29,44 +29,6 @@ class MigrationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationStep) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.deployment_step_status
-
-    out["Status"] = capo_amplifygen3.types.deployment_step_status.serialize_json(
-        value["status"]
-    )
-    if "started_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["StartedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["EndedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    if "applied_migration_names" in value:
-        import capo_amplifygen3.types.migration_name_list
-
-        out["AppliedMigrationNames"] = (
-            capo_amplifygen3.types.migration_name_list.serialize_json(
-                value["applied_migration_names"]
-            )
-        )
-    if "skipped_migration_names" in value:
-        import capo_amplifygen3.types.migration_name_list
-
-        out["SkippedMigrationNames"] = (
-            capo_amplifygen3.types.migration_name_list.serialize_json(
-                value["skipped_migration_names"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MigrationStep:
     out: MigrationStep = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

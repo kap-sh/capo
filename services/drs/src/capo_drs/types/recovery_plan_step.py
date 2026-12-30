@@ -27,23 +27,6 @@ class RecoveryPlanStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanStep) -> dict:
-    out: dict = {}
-    out["recoveryPlanStepArn"] = value["recovery_plan_step_arn"]
-    out["stepOrder"] = value["step_order"]
-    out["stepName"] = value["step_name"]
-    import capo_drs.types.recovery_plan_step_configuration
-
-    out["configuration"] = (
-        capo_drs.types.recovery_plan_step_configuration.serialize_json(
-            value["configuration"]
-        )
-    )
-    out["createdAt"] = value["created_at"]
-    out["updatedAt"] = value["updated_at"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryPlanStep:
     out: RecoveryPlanStep = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanStepArn") is not None:

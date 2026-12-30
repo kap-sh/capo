@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(
     out["CurrentApplicationVersionId"] = value["current_application_version_id"]
     out["CloudWatchLoggingOptionId"] = value["cloud_watch_logging_option_id"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DeleteApplicationCloudWatchLoggingOptionRequest:
-    out: DeleteApplicationCloudWatchLoggingOptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("CurrentApplicationVersionId") is not None:
-        out["current_application_version_id"] = data["CurrentApplicationVersionId"]
-    else:
-        out["current_application_version_id"] = 0
-    if data.get("CloudWatchLoggingOptionId") is not None:
-        out["cloud_watch_logging_option_id"] = data["CloudWatchLoggingOptionId"]
-    else:
-        out["cloud_watch_logging_option_id"] = ""
-    return out

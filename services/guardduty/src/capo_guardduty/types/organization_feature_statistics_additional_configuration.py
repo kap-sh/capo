@@ -19,21 +19,6 @@ class OrganizationFeatureStatisticsAdditionalConfiguration(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationFeatureStatisticsAdditionalConfiguration) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_guardduty.types.org_feature_additional_configuration
-
-        out["name"] = (
-            capo_guardduty.types.org_feature_additional_configuration.serialize_json(
-                value["name"]
-            )
-        )
-    if "enabled_accounts_count" in value:
-        out["enabledAccountsCount"] = value["enabled_accounts_count"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> OrganizationFeatureStatisticsAdditionalConfiguration:

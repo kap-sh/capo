@@ -23,23 +23,6 @@ class PendingCreateStandbyWorkspacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PendingCreateStandbyWorkspacesRequest) -> dict:
-    out: dict = {}
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "state" in value:
-        import capo_workspaces.types.workspace_state
-
-        out["State"] = capo_workspaces.types.workspace_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "workspace_id" in value:
-        out["WorkspaceId"] = value["workspace_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PendingCreateStandbyWorkspacesRequest:
     out: PendingCreateStandbyWorkspacesRequest = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:
@@ -58,23 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> PendingCreateStandbyWorkspacesReques
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PendingCreateStandbyWorkspacesRequest) -> dict:
-    out: dict = {}
-    if "user_name" in value:
-        out["UserName"] = value["user_name"]
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "state" in value:
-        import capo_workspaces.types.workspace_state
-
-        out["State"] = capo_workspaces.types.workspace_state.serialize_cbor(
-            value["state"]
-        )
-    if "workspace_id" in value:
-        out["WorkspaceId"] = value["workspace_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PendingCreateStandbyWorkspacesRequest:
     out: PendingCreateStandbyWorkspacesRequest = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:

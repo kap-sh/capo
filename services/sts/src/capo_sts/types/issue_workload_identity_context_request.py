@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.arn_type
     import capo_sts.types.attestation_document_type
@@ -63,27 +61,3 @@ def serialize_query(
                 str(value["session_duration_seconds"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> IssueWorkloadIdentityContextRequest:
-    out: IssueWorkloadIdentityContextRequest = {}  # type: ignore[typeddict-item]
-    child_workload_identity_template_arn = el.find("WorkloadIdentityTemplateArn")
-    if child_workload_identity_template_arn is not None:
-        out["workload_identity_template_arn"] = str(
-            child_workload_identity_template_arn.text or ""
-        )
-    child_attestation_document = el.find("AttestationDocument")
-    if child_attestation_document is not None:
-        out["attestation_document"] = str(child_attestation_document.text or "")
-    else:
-        out["attestation_document"] = ""
-    child_target_role_arn = el.find("TargetRoleArn")
-    if child_target_role_arn is not None:
-        out["target_role_arn"] = str(child_target_role_arn.text or "")
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_session_duration_seconds = el.find("SessionDurationSeconds")
-    if child_session_duration_seconds is not None:
-        out["session_duration_seconds"] = int(child_session_duration_seconds.text or "")
-    return out

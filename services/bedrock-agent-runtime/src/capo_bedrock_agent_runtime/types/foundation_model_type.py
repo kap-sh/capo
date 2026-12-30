@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#FoundationModelType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The type of foundation model.</p>"""
 FoundationModelType: TypeAlias = Literal[
@@ -12,7 +12,3 @@ FoundationModelType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FoundationModelType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FoundationModelType:
-    return cast(FoundationModelType, data)

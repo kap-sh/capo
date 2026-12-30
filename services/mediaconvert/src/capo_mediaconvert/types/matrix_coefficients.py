@@ -26,9 +26,5 @@ MatrixCoefficients: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatrixCoefficients) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> MatrixCoefficients:
     return cast(MatrixCoefficients, data)

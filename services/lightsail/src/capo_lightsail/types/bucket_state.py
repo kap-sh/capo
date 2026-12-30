@@ -17,15 +17,6 @@ class BucketState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BucketState) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BucketState:
     out: BucketState = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

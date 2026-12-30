@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityhub#ResourcesTrendsStringField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResourcesTrendsStringField: TypeAlias = Literal[
     "account_id",
@@ -17,7 +17,3 @@ ResourcesTrendsStringField: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourcesTrendsStringField) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourcesTrendsStringField:
-    return cast(ResourcesTrendsStringField, data)

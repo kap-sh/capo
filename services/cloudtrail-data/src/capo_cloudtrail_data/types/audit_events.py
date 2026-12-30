@@ -16,14 +16,3 @@ def serialize_json(value: AuditEvents) -> list:
     for item in value:
         out.append(capo_cloudtrail_data.types.audit_event.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AuditEvents:
-    import capo_cloudtrail_data.types.audit_event
-
-    out: AuditEvents = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cloudtrail_data.types.audit_event.deserialize_json(item))
-    return out

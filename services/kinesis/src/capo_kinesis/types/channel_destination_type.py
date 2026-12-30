@@ -9,9 +9,5 @@ ChannelDestinationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelDestinationType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> ChannelDestinationType:
     return cast(ChannelDestinationType, data)

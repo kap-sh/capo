@@ -21,15 +21,6 @@ class CreateWebExperienceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWebExperienceResponse) -> dict:
-    out: dict = {}
-    if "web_experience_id" in value:
-        out["webExperienceId"] = value["web_experience_id"]
-    if "web_experience_arn" in value:
-        out["webExperienceArn"] = value["web_experience_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWebExperienceResponse:
     out: CreateWebExperienceResponse = {}  # type: ignore[typeddict-item]
     if data.get("webExperienceId") is not None:

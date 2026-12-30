@@ -11,15 +11,6 @@ QuotaShareCapacityUsageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaShareCapacityUsageList) -> list:
-    import capo_batch.types.quota_share_capacity_usage
-
-    out: list = []
-    for item in value:
-        out.append(capo_batch.types.quota_share_capacity_usage.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> QuotaShareCapacityUsageList:
     import capo_batch.types.quota_share_capacity_usage
 

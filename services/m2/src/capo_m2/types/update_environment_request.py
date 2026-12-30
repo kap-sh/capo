@@ -45,28 +45,3 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
     )
     out["forceUpdate"] = value.get("force_update", False)
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEnvironmentRequest:
-    out: UpdateEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("environmentId") is not None:
-        out["environment_id"] = data["environmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("desiredCapacity") is not None:
-        out["desired_capacity"] = data["desiredCapacity"]
-    if data.get("instanceType") is not None:
-        out["instance_type"] = data["instanceType"]
-    if data.get("engineVersion") is not None:
-        out["engine_version"] = data["engineVersion"]
-    if data.get("preferredMaintenanceWindow") is not None:
-        out["preferred_maintenance_window"] = data["preferredMaintenanceWindow"]
-    if data.get("applyDuringMaintenanceWindow") is not None:
-        out["apply_during_maintenance_window"] = data["applyDuringMaintenanceWindow"]
-    else:
-        out["apply_during_maintenance_window"] = False
-    if data.get("forceUpdate") is not None:
-        out["force_update"] = data["forceUpdate"]
-    else:
-        out["force_update"] = False
-    return out

@@ -44,24 +44,3 @@ def serialize_aws_json_1_1(value: ListDevicesRequest) -> dict:
     if "device_fleet_name" in value:
         out["DeviceFleetName"] = value["device_fleet_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDevicesRequest:
-    out: ListDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("LatestHeartbeatAfter") is not None:
-        import capo_sagemaker.types.timestamp
-
-        out["latest_heartbeat_after"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-                data["LatestHeartbeatAfter"]
-            )
-        )
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    if data.get("DeviceFleetName") is not None:
-        out["device_fleet_name"] = data["DeviceFleetName"]
-    return out

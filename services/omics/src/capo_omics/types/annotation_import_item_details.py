@@ -11,15 +11,6 @@ AnnotationImportItemDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnnotationImportItemDetails) -> list:
-    import capo_omics.types.annotation_import_item_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_omics.types.annotation_import_item_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AnnotationImportItemDetails:
     import capo_omics.types.annotation_import_item_detail
 

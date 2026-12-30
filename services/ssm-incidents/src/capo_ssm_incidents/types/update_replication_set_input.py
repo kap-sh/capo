@@ -31,22 +31,3 @@ def serialize_json(value: UpdateReplicationSetInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateReplicationSetInput:
-    out: UpdateReplicationSetInput = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("actions") is not None:
-        import capo_ssm_incidents.types.update_action_list
-
-        out["actions"] = capo_ssm_incidents.types.update_action_list.deserialize_json(
-            data["actions"]
-        )
-    else:
-        out["actions"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

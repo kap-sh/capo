@@ -17,18 +17,6 @@ class ListIncidentFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIncidentFindingsOutput) -> dict:
-    out: dict = {}
-    import capo_ssm_incidents.types.finding_summary_list
-
-    out["findings"] = capo_ssm_incidents.types.finding_summary_list.serialize_json(
-        value["findings"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIncidentFindingsOutput:
     out: ListIncidentFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:

@@ -19,23 +19,6 @@ class BotRecommendationResultStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotRecommendationResultStatistics) -> dict:
-    out: dict = {}
-    if "intents" in value:
-        import capo_lex_models_v2.types.intent_statistics
-
-        out["intents"] = capo_lex_models_v2.types.intent_statistics.serialize_json(
-            value["intents"]
-        )
-    if "slot_types" in value:
-        import capo_lex_models_v2.types.slot_type_statistics
-
-        out["slotTypes"] = capo_lex_models_v2.types.slot_type_statistics.serialize_json(
-            value["slot_types"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BotRecommendationResultStatistics:
     out: BotRecommendationResultStatistics = {}  # type: ignore[typeddict-item]
     if data.get("intents") is not None:

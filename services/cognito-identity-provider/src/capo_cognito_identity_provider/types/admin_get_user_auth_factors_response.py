@@ -29,30 +29,6 @@ class AdminGetUserAuthFactorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminGetUserAuthFactorsResponse) -> dict:
-    out: dict = {}
-    out["Username"] = value["username"]
-    if "preferred_mfa_setting" in value:
-        out["PreferredMfaSetting"] = value["preferred_mfa_setting"]
-    if "user_mfa_setting_list" in value:
-        import capo_cognito_identity_provider.types.user_mfa_setting_list_type
-
-        out["UserMFASettingList"] = (
-            capo_cognito_identity_provider.types.user_mfa_setting_list_type.serialize_aws_json_1_1(
-                value["user_mfa_setting_list"]
-            )
-        )
-    if "configured_user_auth_factors" in value:
-        import capo_cognito_identity_provider.types.configured_user_auth_factors_list_type
-
-        out["ConfiguredUserAuthFactors"] = (
-            capo_cognito_identity_provider.types.configured_user_auth_factors_list_type.serialize_aws_json_1_1(
-                value["configured_user_auth_factors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminGetUserAuthFactorsResponse:
     out: AdminGetUserAuthFactorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:

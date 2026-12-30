@@ -14,17 +14,6 @@ class StorageConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageConfigResponse) -> dict:
-    out: dict = {}
-    if "block_storage" in value:
-        import capo_eks.types.block_storage
-
-        out["blockStorage"] = capo_eks.types.block_storage.serialize_json(
-            value["block_storage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StorageConfigResponse:
     out: StorageConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("blockStorage") is not None:

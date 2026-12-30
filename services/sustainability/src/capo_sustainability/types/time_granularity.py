@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sustainability#TimeGranularity``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Specifies the time period over which environmental impact data is aggregated.</p>"""
 TimeGranularity: TypeAlias = Literal[
@@ -15,7 +15,3 @@ TimeGranularity: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TimeGranularity) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TimeGranularity:
-    return cast(TimeGranularity, data)

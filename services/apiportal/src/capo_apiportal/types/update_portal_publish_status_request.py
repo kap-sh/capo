@@ -31,26 +31,3 @@ def serialize_json(value: UpdatePortalPublishStatusRequest) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePortalPublishStatusRequest:
-    out: UpdatePortalPublishStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portalId") is not None:
-        out["portal_id"] = data["portalId"]
-    else:
-        out["portal_id"] = ""
-    if data.get("status") is not None:
-        import capo_apiportal.types.desired_publish_status
-
-        out["status"] = capo_apiportal.types.desired_publish_status.deserialize_json(
-            data["status"]
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_apiportal.types.desired_publish_status.DesiredPublishStatus", ""
-        )
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

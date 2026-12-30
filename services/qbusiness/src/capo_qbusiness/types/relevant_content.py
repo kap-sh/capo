@@ -33,33 +33,6 @@ class RelevantContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelevantContent) -> dict:
-    out: dict = {}
-    if "content" in value:
-        out["content"] = value["content"]
-    if "document_id" in value:
-        out["documentId"] = value["document_id"]
-    if "document_title" in value:
-        out["documentTitle"] = value["document_title"]
-    if "document_uri" in value:
-        out["documentUri"] = value["document_uri"]
-    if "document_attributes" in value:
-        import capo_qbusiness.types.document_attributes
-
-        out["documentAttributes"] = (
-            capo_qbusiness.types.document_attributes.serialize_json(
-                value["document_attributes"]
-            )
-        )
-    if "score_attributes" in value:
-        import capo_qbusiness.types.score_attributes
-
-        out["scoreAttributes"] = capo_qbusiness.types.score_attributes.serialize_json(
-            value["score_attributes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RelevantContent:
     out: RelevantContent = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

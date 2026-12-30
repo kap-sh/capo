@@ -22,31 +22,6 @@ class DaemonRollback(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonRollback) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "started_at" in value:
-        import capo_ecs.types.timestamp
-
-        out["startedAt"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(
-            value["started_at"]
-        )
-    if "rollback_target_daemon_revision_arn" in value:
-        out["rollbackTargetDaemonRevisionArn"] = value[
-            "rollback_target_daemon_revision_arn"
-        ]
-    if "rollback_capacity_providers" in value:
-        import capo_ecs.types.string_list
-
-        out["rollbackCapacityProviders"] = (
-            capo_ecs.types.string_list.serialize_aws_json_1_1(
-                value["rollback_capacity_providers"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DaemonRollback:
     out: DaemonRollback = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:

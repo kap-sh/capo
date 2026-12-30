@@ -19,17 +19,6 @@ class GroupQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupQuery) -> dict:
-    out: dict = {}
-    out["GroupName"] = value["group_name"]
-    import capo_resource_groups.types.resource_query
-
-    out["ResourceQuery"] = capo_resource_groups.types.resource_query.serialize_json(
-        value["resource_query"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GroupQuery:
     out: GroupQuery = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:

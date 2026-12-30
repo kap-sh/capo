@@ -17,13 +17,6 @@ class CaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseSummary) -> dict:
-    out: dict = {}
-    out["caseId"] = value["case_id"]
-    out["templateId"] = value["template_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CaseSummary:
     out: CaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:

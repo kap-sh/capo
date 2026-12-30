@@ -11,15 +11,6 @@ DescribeRecoveryInstancesItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRecoveryInstancesItems) -> list:
-    import capo_drs.types.recovery_instance
-
-    out: list = []
-    for item in value:
-        out.append(capo_drs.types.recovery_instance.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DescribeRecoveryInstancesItems:
     import capo_drs.types.recovery_instance
 

@@ -17,21 +17,6 @@ class CreateByteMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateByteMatchSetResponse) -> dict:
-    out: dict = {}
-    if "byte_match_set" in value:
-        import capo_waf_regional.types.byte_match_set
-
-        out["ByteMatchSet"] = (
-            capo_waf_regional.types.byte_match_set.serialize_aws_json_1_1(
-                value["byte_match_set"]
-            )
-        )
-    if "change_token" in value:
-        out["ChangeToken"] = value["change_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateByteMatchSetResponse:
     out: CreateByteMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ByteMatchSet") is not None:

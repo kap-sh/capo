@@ -26,35 +26,6 @@ class GetPipelineDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPipelineDefinitionOutput) -> dict:
-    out: dict = {}
-    if "pipeline_objects" in value:
-        import capo_data_pipeline.types.pipeline_object_list
-
-        out["pipelineObjects"] = (
-            capo_data_pipeline.types.pipeline_object_list.serialize_aws_json_1_1(
-                value["pipeline_objects"]
-            )
-        )
-    if "parameter_objects" in value:
-        import capo_data_pipeline.types.parameter_object_list
-
-        out["parameterObjects"] = (
-            capo_data_pipeline.types.parameter_object_list.serialize_aws_json_1_1(
-                value["parameter_objects"]
-            )
-        )
-    if "parameter_values" in value:
-        import capo_data_pipeline.types.parameter_value_list
-
-        out["parameterValues"] = (
-            capo_data_pipeline.types.parameter_value_list.serialize_aws_json_1_1(
-                value["parameter_values"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPipelineDefinitionOutput:
     out: GetPipelineDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineObjects") is not None:

@@ -9,15 +9,6 @@ ChildCredits: TypeAlias = list["capo_billing.types.child_credit.ChildCredit"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ChildCredits) -> list:
-    import capo_billing.types.child_credit
-
-    out: list = []
-    for item in value:
-        out.append(capo_billing.types.child_credit.serialize_aws_json_1_0(item))
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ChildCredits:
     import capo_billing.types.child_credit
 

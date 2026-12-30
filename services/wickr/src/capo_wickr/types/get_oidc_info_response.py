@@ -17,23 +17,6 @@ class GetOidcInfoResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOidcInfoResponse) -> dict:
-    out: dict = {}
-    if "openid_connect_info" in value:
-        import capo_wickr.types.oidc_config_info
-
-        out["openidConnectInfo"] = capo_wickr.types.oidc_config_info.serialize_json(
-            value["openid_connect_info"]
-        )
-    if "token_info" in value:
-        import capo_wickr.types.oidc_token_info
-
-        out["tokenInfo"] = capo_wickr.types.oidc_token_info.serialize_json(
-            value["token_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetOidcInfoResponse:
     out: GetOidcInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("openidConnectInfo") is not None:

@@ -17,15 +17,6 @@ class BuildNotDeleted(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BuildNotDeleted) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BuildNotDeleted:
     out: BuildNotDeleted = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_1(data: dict) -> BuildNotDeleted:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuildNotDeleted) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status_code" in value:
-        out["statusCode"] = value["status_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BuildNotDeleted:
     out: BuildNotDeleted = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

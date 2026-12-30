@@ -21,16 +21,3 @@ def serialize_json(value: InvocationConfigurationInput) -> dict:
     out["topicArn"] = value["topic_arn"]
     out["payloadDeliveryBucketName"] = value["payload_delivery_bucket_name"]
     return out
-
-
-def deserialize_json(data: dict) -> InvocationConfigurationInput:
-    out: InvocationConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("topicArn") is not None:
-        out["topic_arn"] = data["topicArn"]
-    else:
-        out["topic_arn"] = ""
-    if data.get("payloadDeliveryBucketName") is not None:
-        out["payload_delivery_bucket_name"] = data["payloadDeliveryBucketName"]
-    else:
-        out["payload_delivery_bucket_name"] = ""
-    return out

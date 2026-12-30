@@ -51,61 +51,6 @@ class DescribeMapRunOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeMapRunOutput) -> dict:
-    out: dict = {}
-    out["mapRunArn"] = value["map_run_arn"]
-    out["executionArn"] = value["execution_arn"]
-    import capo_sfn.types.map_run_status
-
-    out["status"] = capo_sfn.types.map_run_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    import capo_sfn.types.timestamp
-
-    out["startDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["start_date"]
-    )
-    if "stop_date" in value:
-        import capo_sfn.types.timestamp
-
-        out["stopDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-            value["stop_date"]
-        )
-    out["maxConcurrency"] = value.get("max_concurrency", 0)
-    out["toleratedFailurePercentage"] = (
-        "NaN"
-        if value.get("tolerated_failure_percentage", 0)
-        != value.get("tolerated_failure_percentage", 0)
-        else "Infinity"
-        if value.get("tolerated_failure_percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("tolerated_failure_percentage", 0) == float("-inf")
-        else value.get("tolerated_failure_percentage", 0)
-    )
-    out["toleratedFailureCount"] = value.get("tolerated_failure_count", 0)
-    import capo_sfn.types.map_run_item_counts
-
-    out["itemCounts"] = capo_sfn.types.map_run_item_counts.serialize_aws_json_1_0(
-        value["item_counts"]
-    )
-    import capo_sfn.types.map_run_execution_counts
-
-    out["executionCounts"] = (
-        capo_sfn.types.map_run_execution_counts.serialize_aws_json_1_0(
-            value["execution_counts"]
-        )
-    )
-    if "redrive_count" in value:
-        out["redriveCount"] = value["redrive_count"]
-    if "redrive_date" in value:
-        import capo_sfn.types.timestamp
-
-        out["redriveDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-            value["redrive_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeMapRunOutput:
     out: DescribeMapRunOutput = {}  # type: ignore[typeddict-item]
     if data.get("mapRunArn") is not None:

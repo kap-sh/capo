@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: ReplicationGroupUpdateList) -> list:
             capo_dynamodb.types.replication_group_update.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> ReplicationGroupUpdateList:
-    import capo_dynamodb.types.replication_group_update
-
-    out: ReplicationGroupUpdateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_dynamodb.types.replication_group_update.deserialize_aws_json_1_0(item)
-        )
-    return out

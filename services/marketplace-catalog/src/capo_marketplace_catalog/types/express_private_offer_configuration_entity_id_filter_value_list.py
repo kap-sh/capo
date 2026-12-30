@@ -15,9 +15,3 @@ def serialize_json(
     value: ExpressPrivateOfferConfigurationEntityIdFilterValueList,
 ) -> list:
     return list(value)
-
-
-def deserialize_json(
-    data: list,
-) -> ExpressPrivateOfferConfigurationEntityIdFilterValueList:
-    return [item for item in data if item is not None]

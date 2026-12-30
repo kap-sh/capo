@@ -27,24 +27,6 @@ class CreateIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationOutput) -> dict:
-    out: dict = {}
-    out["integrationId"] = value["integration_id"]
-    out["integrationArn"] = value["integration_arn"]
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "kms_key_id" in value:
-        out["kmsKeyId"] = value["kms_key_id"]
-    if "tags" in value:
-        import capo_continuum.types.tag_map
-
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateIntegrationOutput:
     out: CreateIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:

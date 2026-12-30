@@ -56,54 +56,6 @@ class StreamUrlSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamUrlSummary) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    if "stream_url_id" in value:
-        out["StreamUrlId"] = value["stream_url_id"]
-    if "stream_url" in value:
-        out["StreamUrl"] = value["stream_url"]
-    if "status" in value:
-        import capo_gameliftstreams.types.stream_url_status
-
-        out["Status"] = capo_gameliftstreams.types.stream_url_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        import capo_gameliftstreams.types.stream_url_status_reason
-
-        out["StatusReason"] = (
-            capo_gameliftstreams.types.stream_url_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    if "expires_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["ExpiresAt"] = capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    if "created_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "usage_limit" in value:
-        out["UsageLimit"] = value["usage_limit"]
-    if "remaining_uses" in value:
-        out["RemainingUses"] = value["remaining_uses"]
-    if "stream_group_arn" in value:
-        out["StreamGroupArn"] = value["stream_group_arn"]
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    if "session_length_seconds" in value:
-        out["SessionLengthSeconds"] = value["session_length_seconds"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> StreamUrlSummary:
     out: StreamUrlSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

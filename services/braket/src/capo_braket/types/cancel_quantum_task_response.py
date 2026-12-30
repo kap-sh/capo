@@ -17,13 +17,6 @@ class CancelQuantumTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelQuantumTaskResponse) -> dict:
-    out: dict = {}
-    out["quantumTaskArn"] = value["quantum_task_arn"]
-    out["cancellationStatus"] = value["cancellation_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> CancelQuantumTaskResponse:
     out: CancelQuantumTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("quantumTaskArn") is not None:

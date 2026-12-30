@@ -19,17 +19,6 @@ class UpdateCodeSecurityIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCodeSecurityIntegrationResponse) -> dict:
-    out: dict = {}
-    out["integrationArn"] = value["integration_arn"]
-    import capo_inspector2.types.integration_status
-
-    out["status"] = capo_inspector2.types.integration_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCodeSecurityIntegrationResponse:
     out: UpdateCodeSecurityIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:

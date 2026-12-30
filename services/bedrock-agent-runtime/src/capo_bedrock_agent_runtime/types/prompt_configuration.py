@@ -94,57 +94,6 @@ def serialize_json(value: PromptConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PromptConfiguration:
-    out: PromptConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("promptType") is not None:
-        import capo_bedrock_agent_runtime.types.prompt_type
-
-        out["prompt_type"] = (
-            capo_bedrock_agent_runtime.types.prompt_type.deserialize_json(
-                data["promptType"]
-            )
-        )
-    if data.get("promptCreationMode") is not None:
-        import capo_bedrock_agent_runtime.types.creation_mode
-
-        out["prompt_creation_mode"] = (
-            capo_bedrock_agent_runtime.types.creation_mode.deserialize_json(
-                data["promptCreationMode"]
-            )
-        )
-    if data.get("promptState") is not None:
-        import capo_bedrock_agent_runtime.types.prompt_state
-
-        out["prompt_state"] = (
-            capo_bedrock_agent_runtime.types.prompt_state.deserialize_json(
-                data["promptState"]
-            )
-        )
-    if data.get("basePromptTemplate") is not None:
-        out["base_prompt_template"] = data["basePromptTemplate"]
-    if data.get("inferenceConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.inference_configuration
-
-        out["inference_configuration"] = (
-            capo_bedrock_agent_runtime.types.inference_configuration.deserialize_json(
-                data["inferenceConfiguration"]
-            )
-        )
-    if data.get("parserMode") is not None:
-        import capo_bedrock_agent_runtime.types.creation_mode
-
-        out["parser_mode"] = (
-            capo_bedrock_agent_runtime.types.creation_mode.deserialize_json(
-                data["parserMode"]
-            )
-        )
-    if data.get("foundationModel") is not None:
-        out["foundation_model"] = data["foundationModel"]
-    if data.get("additionalModelRequestFields") is not None:
-        out["additional_model_request_fields"] = data["additionalModelRequestFields"]
-    return out
-
-
 def redact_sensitive(value: PromptConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "base_prompt_template" in value:

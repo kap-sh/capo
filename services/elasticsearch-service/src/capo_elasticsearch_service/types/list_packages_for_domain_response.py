@@ -19,21 +19,6 @@ class ListPackagesForDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPackagesForDomainResponse) -> dict:
-    out: dict = {}
-    if "domain_package_details_list" in value:
-        import capo_elasticsearch_service.types.domain_package_details_list
-
-        out["DomainPackageDetailsList"] = (
-            capo_elasticsearch_service.types.domain_package_details_list.serialize_json(
-                value["domain_package_details_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPackagesForDomainResponse:
     out: ListPackagesForDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainPackageDetailsList") is not None:

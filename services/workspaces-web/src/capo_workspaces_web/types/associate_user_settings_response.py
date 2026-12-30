@@ -16,13 +16,6 @@ class AssociateUserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateUserSettingsResponse) -> dict:
-    out: dict = {}
-    out["portalArn"] = value["portal_arn"]
-    out["userSettingsArn"] = value["user_settings_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociateUserSettingsResponse:
     out: AssociateUserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:

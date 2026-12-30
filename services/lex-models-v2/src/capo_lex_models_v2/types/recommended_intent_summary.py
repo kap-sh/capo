@@ -22,17 +22,6 @@ class RecommendedIntentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendedIntentSummary) -> dict:
-    out: dict = {}
-    if "intent_id" in value:
-        out["intentId"] = value["intent_id"]
-    if "intent_name" in value:
-        out["intentName"] = value["intent_name"]
-    if "sample_utterances_count" in value:
-        out["sampleUtterancesCount"] = value["sample_utterances_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendedIntentSummary:
     out: RecommendedIntentSummary = {}  # type: ignore[typeddict-item]
     if data.get("intentId") is not None:

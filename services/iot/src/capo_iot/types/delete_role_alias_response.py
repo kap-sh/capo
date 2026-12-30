@@ -8,11 +8,6 @@ class DeleteRoleAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRoleAliasResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteRoleAliasResponse:
     out: DeleteRoleAliasResponse = {}  # type: ignore[typeddict-item]
     return out

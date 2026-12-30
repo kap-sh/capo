@@ -17,15 +17,6 @@ class MaintenanceWindowIdentityForTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowIdentityForTarget) -> dict:
-    out: dict = {}
-    if "window_id" in value:
-        out["WindowId"] = value["window_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowIdentityForTarget:
     out: MaintenanceWindowIdentityForTarget = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:

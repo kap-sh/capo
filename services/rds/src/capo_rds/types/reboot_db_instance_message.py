@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.string
@@ -34,14 +32,3 @@ def serialize_query(
                 "true" if value["force_failover"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> RebootDBInstanceMessage:
-    out: RebootDBInstanceMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_force_failover = el.find("ForceFailover")
-    if child_force_failover is not None:
-        out["force_failover"] = (child_force_failover.text or "").lower() == "true"
-    return out

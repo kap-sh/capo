@@ -6,9 +6,5 @@ LambdaFunctionTimeoutType: TypeAlias = Literal["START_TO_CLOSE",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaFunctionTimeoutType) -> str:
-    return value
-
-
 def deserialize_aws_json_1_0(data: str) -> LambdaFunctionTimeoutType:
     return cast(LambdaFunctionTimeoutType, data)

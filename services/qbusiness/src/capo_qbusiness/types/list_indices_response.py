@@ -17,17 +17,6 @@ class ListIndicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIndicesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "indices" in value:
-        import capo_qbusiness.types.indices
-
-        out["indices"] = capo_qbusiness.types.indices.serialize_json(value["indices"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListIndicesResponse:
     out: ListIndicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -9,15 +9,6 @@ RuleSummaryList: TypeAlias = list["capo_rbin.types.rule_summary.RuleSummary"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleSummaryList) -> list:
-    import capo_rbin.types.rule_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_rbin.types.rule_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RuleSummaryList:
     import capo_rbin.types.rule_summary
 

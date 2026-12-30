@@ -18,14 +18,3 @@ def serialize_json(value: TreatmentInputList) -> list:
     for item in value:
         out.append(capo_appconfig.types.treatment_input.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TreatmentInputList:
-    import capo_appconfig.types.treatment_input
-
-    out: TreatmentInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_appconfig.types.treatment_input.deserialize_json(item))
-    return out

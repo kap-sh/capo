@@ -17,19 +17,6 @@ class DescribeStandardsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeStandardsResponse) -> dict:
-    out: dict = {}
-    if "standards" in value:
-        import capo_securityhub.types.standards
-
-        out["Standards"] = capo_securityhub.types.standards.serialize_json(
-            value["standards"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeStandardsResponse:
     out: DescribeStandardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Standards") is not None:

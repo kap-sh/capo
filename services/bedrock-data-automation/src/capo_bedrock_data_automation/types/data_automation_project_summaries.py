@@ -11,19 +11,6 @@ DataAutomationProjectSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationProjectSummaries) -> list:
-    import capo_bedrock_data_automation.types.data_automation_project_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_data_automation.types.data_automation_project_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DataAutomationProjectSummaries:
     import capo_bedrock_data_automation.types.data_automation_project_summary
 

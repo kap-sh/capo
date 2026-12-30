@@ -11,9 +11,5 @@ ResourceResolutionStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceResolutionStatusType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ResourceResolutionStatusType:
     return cast(ResourceResolutionStatusType, data)

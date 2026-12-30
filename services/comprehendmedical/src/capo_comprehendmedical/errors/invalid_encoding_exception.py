@@ -16,13 +16,6 @@ class InvalidEncodingException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidEncodingException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidEncodingException_:
     out: InvalidEncodingException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidEncodingException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvalidEncodingException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> InvalidEncodingException_:
     out: InvalidEncodingException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

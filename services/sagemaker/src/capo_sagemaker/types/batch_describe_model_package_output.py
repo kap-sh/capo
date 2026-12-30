@@ -21,27 +21,6 @@ class BatchDescribeModelPackageOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDescribeModelPackageOutput) -> dict:
-    out: dict = {}
-    if "model_package_summaries" in value:
-        import capo_sagemaker.types.model_package_summaries
-
-        out["ModelPackageSummaries"] = (
-            capo_sagemaker.types.model_package_summaries.serialize_aws_json_1_1(
-                value["model_package_summaries"]
-            )
-        )
-    if "batch_describe_model_package_error_map" in value:
-        import capo_sagemaker.types.batch_describe_model_package_error_map
-
-        out["BatchDescribeModelPackageErrorMap"] = (
-            capo_sagemaker.types.batch_describe_model_package_error_map.serialize_aws_json_1_1(
-                value["batch_describe_model_package_error_map"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageOutput:
     out: BatchDescribeModelPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageSummaries") is not None:

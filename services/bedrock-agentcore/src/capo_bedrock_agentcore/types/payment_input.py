@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore.errors import DeserializationError, SerializationError
+from capo_bedrock_agentcore.errors import SerializationError
 from capo_bedrock_agentcore.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -67,40 +67,6 @@ def serialize_json(value: PaymentInput) -> dict:
         }
     else:
         raise SerializationError("PaymentInput: no variant present")
-
-
-def deserialize_json(data: dict) -> PaymentInput:
-    if data.get("cryptoX402") is not None:
-        import capo_bedrock_agentcore.types.crypto_x402_payment_input
-
-        return {
-            "cryptoX402": capo_bedrock_agentcore.types.crypto_x402_payment_input.deserialize_json(
-                data["cryptoX402"]
-            )
-        }
-    elif data.get("mpp") is not None:
-        import capo_bedrock_agentcore.types.mpp_payment_input
-
-        return {
-            "mpp": capo_bedrock_agentcore.types.mpp_payment_input.deserialize_json(
-                data["mpp"]
-            )
-        }
-    elif data.get("awsBillingX402") is not None:
-        import capo_bedrock_agentcore.types.aws_billing_x402_payment_input
-
-        return {
-            "awsBillingX402": capo_bedrock_agentcore.types.aws_billing_x402_payment_input.deserialize_json(
-                data["awsBillingX402"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("PaymentInput: no recognized variant key")
 
 
 def redact_sensitive(value: PaymentInput) -> dict[str, Any]:

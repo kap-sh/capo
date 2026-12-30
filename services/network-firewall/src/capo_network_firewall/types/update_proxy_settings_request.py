@@ -44,25 +44,6 @@ def serialize_aws_json_1_0(value: UpdateProxySettingsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateProxySettingsRequest:
-    out: UpdateProxySettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("ProxySettings") is not None:
-        import capo_network_firewall.types.proxy_settings
-
-        out["proxy_settings"] = (
-            capo_network_firewall.types.proxy_settings.deserialize_aws_json_1_0(
-                data["ProxySettings"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateProxySettingsRequest) -> dict:
     out: dict = {}
@@ -78,25 +59,6 @@ def serialize_cbor(value: UpdateProxySettingsRequest) -> dict:
         out["ProxySettings"] = (
             capo_network_firewall.types.proxy_settings.serialize_cbor(
                 value["proxy_settings"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateProxySettingsRequest:
-    out: UpdateProxySettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallArn") is not None:
-        out["firewall_arn"] = data["FirewallArn"]
-    if data.get("FirewallName") is not None:
-        out["firewall_name"] = data["FirewallName"]
-    if data.get("UpdateToken") is not None:
-        out["update_token"] = data["UpdateToken"]
-    if data.get("ProxySettings") is not None:
-        import capo_network_firewall.types.proxy_settings
-
-        out["proxy_settings"] = (
-            capo_network_firewall.types.proxy_settings.deserialize_cbor(
-                data["ProxySettings"]
             )
         )
     return out

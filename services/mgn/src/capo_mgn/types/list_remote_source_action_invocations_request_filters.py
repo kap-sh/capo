@@ -53,32 +53,3 @@ def serialize_json(value: ListRemoteSourceActionInvocationsRequestFilters) -> di
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListRemoteSourceActionInvocationsRequestFilters:
-    out: ListRemoteSourceActionInvocationsRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerArns") is not None:
-        import capo_mgn.types.source_server_arns_filter
-
-        out["source_server_arns"] = (
-            capo_mgn.types.source_server_arns_filter.deserialize_json(
-                data["sourceServerArns"]
-            )
-        )
-    if data.get("remoteSourceActionArns") is not None:
-        import capo_mgn.types.remote_source_action_arns_filter
-
-        out["remote_source_action_arns"] = (
-            capo_mgn.types.remote_source_action_arns_filter.deserialize_json(
-                data["remoteSourceActionArns"]
-            )
-        )
-    if data.get("statuses") is not None:
-        import capo_mgn.types.remote_source_action_invocation_statuses_filter
-
-        out["statuses"] = (
-            capo_mgn.types.remote_source_action_invocation_statuses_filter.deserialize_json(
-                data["statuses"]
-            )
-        )
-    return out

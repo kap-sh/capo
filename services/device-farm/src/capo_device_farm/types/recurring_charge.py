@@ -19,25 +19,6 @@ class RecurringCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecurringCharge) -> dict:
-    out: dict = {}
-    if "cost" in value:
-        import capo_device_farm.types.monetary_amount
-
-        out["cost"] = capo_device_farm.types.monetary_amount.serialize_aws_json_1_1(
-            value["cost"]
-        )
-    if "frequency" in value:
-        import capo_device_farm.types.recurring_charge_frequency
-
-        out["frequency"] = (
-            capo_device_farm.types.recurring_charge_frequency.serialize_aws_json_1_1(
-                value["frequency"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecurringCharge:
     out: RecurringCharge = {}  # type: ignore[typeddict-item]
     if data.get("cost") is not None:

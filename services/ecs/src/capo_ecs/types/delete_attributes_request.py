@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: DeleteAttributesRequest) -> dict:
         value["attributes"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAttributesRequest:
-    out: DeleteAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("attributes") is not None:
-        import capo_ecs.types.attributes
-
-        out["attributes"] = capo_ecs.types.attributes.deserialize_aws_json_1_1(
-            data["attributes"]
-        )
-    else:
-        out["attributes"] = []
-    return out

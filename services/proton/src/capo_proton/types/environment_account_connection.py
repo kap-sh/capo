@@ -42,32 +42,6 @@ class EnvironmentAccountConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnvironmentAccountConnection) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["managementAccountId"] = value["management_account_id"]
-    out["environmentAccountId"] = value["environment_account_id"]
-    out["roleArn"] = value["role_arn"]
-    out["environmentName"] = value["environment_name"]
-    import capo_proton.types._prelude.timestamp
-
-    out["requestedAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["requested_at"]
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastModifiedAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["last_modified_at"]
-    )
-    out["status"] = value["status"]
-    if "component_role_arn" in value:
-        out["componentRoleArn"] = value["component_role_arn"]
-    if "codebuild_role_arn" in value:
-        out["codebuildRoleArn"] = value["codebuild_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EnvironmentAccountConnection:
     out: EnvironmentAccountConnection = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

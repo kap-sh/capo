@@ -17,18 +17,6 @@ class ListExportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExportsResponse) -> dict:
-    out: dict = {}
-    import capo_simpledbv2.types.export_summaries
-
-    out["exportSummaries"] = capo_simpledbv2.types.export_summaries.serialize_json(
-        value["export_summaries"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListExportsResponse:
     out: ListExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportSummaries") is not None:

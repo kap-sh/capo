@@ -16,19 +16,6 @@ class ProxyConfigurationUpdateDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyConfigurationUpdateDetails) -> dict:
-    out: dict = {}
-    if "new_configuration_metadata" in value:
-        import capo_elb_proxy.types.configuration_metadata
-
-        out["newConfigurationMetadata"] = (
-            capo_elb_proxy.types.configuration_metadata.serialize_cbor(
-                value["new_configuration_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProxyConfigurationUpdateDetails:
     out: ProxyConfigurationUpdateDetails = {}  # type: ignore[typeddict-item]
     if data.get("newConfigurationMetadata") is not None:

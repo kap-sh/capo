@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteLabelGroupRequest) -> dict:
     out: dict = {}
     out["LabelGroupName"] = value["label_group_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteLabelGroupRequest:
-    out: DeleteLabelGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LabelGroupName") is not None:
-        out["label_group_name"] = data["LabelGroupName"]
-    else:
-        out["label_group_name"] = ""
-    return out

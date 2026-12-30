@@ -47,59 +47,6 @@ class Distribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Distribution) -> dict:
-    out: dict = {}
-    if "dimension" in value:
-        import capo_guardduty.types.distribution_dimension
-
-        out["dimension"] = capo_guardduty.types.distribution_dimension.serialize_json(
-            value["dimension"]
-        )
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    if "severity_breakdown" in value:
-        import capo_guardduty.types.severity_breakdown
-
-        out["severityBreakdown"] = (
-            capo_guardduty.types.severity_breakdown.serialize_json(
-                value["severity_breakdown"]
-            )
-        )
-    if "finding_types" in value:
-        import capo_guardduty.types.type_distributions
-
-        out["findingTypes"] = capo_guardduty.types.type_distributions.serialize_json(
-            value["finding_types"]
-        )
-    if "top_finding_types" in value:
-        import capo_guardduty.types.finding_type_counts
-
-        out["topFindingTypes"] = (
-            capo_guardduty.types.finding_type_counts.serialize_json(
-                value["top_finding_types"]
-            )
-        )
-    if "resources" in value:
-        import capo_guardduty.types.resource_distributions
-
-        out["resources"] = capo_guardduty.types.resource_distributions.serialize_json(
-            value["resources"]
-        )
-    if "attack_vectors" in value:
-        import capo_guardduty.types.tactic_coverages
-
-        out["attackVectors"] = capo_guardduty.types.tactic_coverages.serialize_json(
-            value["attack_vectors"]
-        )
-    if "archive" in value:
-        import capo_guardduty.types.archive_distribution
-
-        out["archive"] = capo_guardduty.types.archive_distribution.serialize_json(
-            value["archive"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Distribution:
     out: Distribution = {}  # type: ignore[typeddict-item]
     if data.get("dimension") is not None:

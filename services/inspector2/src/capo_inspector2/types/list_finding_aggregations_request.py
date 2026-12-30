@@ -54,30 +54,3 @@ def serialize_json(value: ListFindingAggregationsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListFindingAggregationsRequest:
-    out: ListFindingAggregationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("aggregationType") is not None:
-        out["aggregation_type"] = data["aggregationType"]
-    else:
-        out["aggregation_type"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("accountIds") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["account_ids"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["accountIds"]
-        )
-    if data.get("aggregationRequest") is not None:
-        import capo_inspector2.types.aggregation_request
-
-        out["aggregation_request"] = (
-            capo_inspector2.types.aggregation_request.deserialize_json(
-                data["aggregationRequest"]
-            )
-        )
-    return out

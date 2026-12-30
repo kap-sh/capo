@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lakeformation#PermissionType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PermissionType: TypeAlias = Literal[
     "COLUMN_PERMISSION",
@@ -13,7 +13,3 @@ PermissionType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PermissionType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PermissionType:
-    return cast(PermissionType, data)

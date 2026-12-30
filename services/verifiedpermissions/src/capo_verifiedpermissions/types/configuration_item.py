@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError, SerializationError
+from capo_verifiedpermissions.errors import DeserializationError
 from capo_verifiedpermissions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ ConfigurationItem: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConfigurationItem) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ConfigurationItem: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "cognitoUserPoolConfiguration" in value:
-        import capo_verifiedpermissions.types.cognito_user_pool_configuration_item
-
-        return {
-            "cognitoUserPoolConfiguration": capo_verifiedpermissions.types.cognito_user_pool_configuration_item.serialize_aws_json_1_0(
-                value["cognitoUserPoolConfiguration"]
-            )
-        }
-    elif "openIdConnectConfiguration" in value:
-        import capo_verifiedpermissions.types.open_id_connect_configuration_item
-
-        return {
-            "openIdConnectConfiguration": capo_verifiedpermissions.types.open_id_connect_configuration_item.serialize_aws_json_1_0(
-                value["openIdConnectConfiguration"]
-            )
-        }
-    else:
-        raise SerializationError("ConfigurationItem: no variant present")
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConfigurationItem:
     if data.get("cognitoUserPoolConfiguration") is not None:
         import capo_verifiedpermissions.types.cognito_user_pool_configuration_item

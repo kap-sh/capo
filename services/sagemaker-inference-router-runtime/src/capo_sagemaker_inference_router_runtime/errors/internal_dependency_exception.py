@@ -12,13 +12,6 @@ class InternalDependencyException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalDependencyException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InternalDependencyException_:
     out: InternalDependencyException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

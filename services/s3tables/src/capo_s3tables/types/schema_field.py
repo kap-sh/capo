@@ -23,22 +23,3 @@ def serialize_json(value: SchemaField) -> dict:
     out["type"] = value["type"]
     out["required"] = value.get("required", False)
     return out
-
-
-def deserialize_json(data: dict) -> SchemaField:
-    out: SchemaField = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("required") is not None:
-        out["required"] = data["required"]
-    else:
-        out["required"] = False
-    return out

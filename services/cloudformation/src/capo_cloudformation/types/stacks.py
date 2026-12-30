@@ -11,18 +11,6 @@ Stacks: TypeAlias = list["capo_cloudformation.types.stack.Stack"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Stacks, pairs: list[tuple[str, str]], prefix: str) -> None:
-    import capo_cloudformation.types.stack
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.stack.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> Stacks:
     import capo_cloudformation.types.stack
 
@@ -30,18 +18,6 @@ def deserialize_query(el: Element) -> Stacks:
     for child in el.findall("member"):
         out.append(capo_cloudformation.types.stack.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: Stacks, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.stack
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.stack.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> Stacks:

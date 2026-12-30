@@ -21,13 +21,3 @@ def serialize_xml(
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ResourceArn").text = str(value["resource_arn"])
-
-
-def deserialize_xml(el: Element) -> DeleteResourcePolicyRequest:
-    out: DeleteResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    child_resource_arn = el.find("ResourceArn")
-    if child_resource_arn is not None:
-        out["resource_arn"] = str(child_resource_arn.text or "")
-    else:
-        out["resource_arn"] = ""
-    return out

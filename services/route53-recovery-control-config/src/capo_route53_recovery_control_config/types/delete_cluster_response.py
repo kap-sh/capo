@@ -8,11 +8,6 @@ class DeleteClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteClusterResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteClusterResponse:
     out: DeleteClusterResponse = {}  # type: ignore[typeddict-item]
     return out

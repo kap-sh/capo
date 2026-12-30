@@ -26,25 +26,6 @@ class OidcTokenInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OidcTokenInfo) -> dict:
-    out: dict = {}
-    if "code_verifier" in value:
-        out["codeVerifier"] = value["code_verifier"]
-    if "code_challenge" in value:
-        out["codeChallenge"] = value["code_challenge"]
-    if "access_token" in value:
-        out["accessToken"] = value["access_token"]
-    if "id_token" in value:
-        out["idToken"] = value["id_token"]
-    if "refresh_token" in value:
-        out["refreshToken"] = value["refresh_token"]
-    if "token_type" in value:
-        out["tokenType"] = value["token_type"]
-    if "expires_in" in value:
-        out["expiresIn"] = value["expires_in"]
-    return out
-
-
 def deserialize_json(data: dict) -> OidcTokenInfo:
     out: OidcTokenInfo = {}  # type: ignore[typeddict-item]
     if data.get("codeVerifier") is not None:

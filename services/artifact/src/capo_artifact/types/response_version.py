@@ -17,17 +17,6 @@ class ResponseVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseVersion) -> dict:
-    out: dict = {}
-    out["responseText"] = value["response_text"]
-    import capo_artifact.types.timestamp_attribute
-
-    out["timestamp"] = capo_artifact.types.timestamp_attribute.serialize_json(
-        value["timestamp"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ResponseVersion:
     out: ResponseVersion = {}  # type: ignore[typeddict-item]
     if data.get("responseText") is not None:

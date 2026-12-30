@@ -28,29 +28,6 @@ class DescribeAuditSuppressionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAuditSuppressionResponse) -> dict:
-    out: dict = {}
-    if "check_name" in value:
-        out["checkName"] = value["check_name"]
-    if "resource_identifier" in value:
-        import capo_iot.types.resource_identifier
-
-        out["resourceIdentifier"] = capo_iot.types.resource_identifier.serialize_json(
-            value["resource_identifier"]
-        )
-    if "expiration_date" in value:
-        import capo_iot.types.timestamp
-
-        out["expirationDate"] = capo_iot.types.timestamp.serialize_json(
-            value["expiration_date"]
-        )
-    if "suppress_indefinitely" in value:
-        out["suppressIndefinitely"] = value["suppress_indefinitely"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAuditSuppressionResponse:
     out: DescribeAuditSuppressionResponse = {}  # type: ignore[typeddict-item]
     if data.get("checkName") is not None:

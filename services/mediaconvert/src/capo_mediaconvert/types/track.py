@@ -38,55 +38,6 @@ class Track(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Track) -> dict:
-    out: dict = {}
-    if "audio_properties" in value:
-        import capo_mediaconvert.types.audio_properties
-
-        out["audioProperties"] = (
-            capo_mediaconvert.types.audio_properties.serialize_json(
-                value["audio_properties"]
-            )
-        )
-    if "codec" in value:
-        import capo_mediaconvert.types.codec
-
-        out["codec"] = capo_mediaconvert.types.codec.serialize_json(value["codec"])
-    if "data_properties" in value:
-        import capo_mediaconvert.types.data_properties
-
-        out["dataProperties"] = capo_mediaconvert.types.data_properties.serialize_json(
-            value["data_properties"]
-        )
-    if "duration" in value:
-        out["duration"] = (
-            "NaN"
-            if value["duration"] != value["duration"]
-            else "Infinity"
-            if value["duration"] == float("inf")
-            else "-Infinity"
-            if value["duration"] == float("-inf")
-            else value["duration"]
-        )
-    if "index" in value:
-        out["index"] = value["index"]
-    if "track_type" in value:
-        import capo_mediaconvert.types.track_type
-
-        out["trackType"] = capo_mediaconvert.types.track_type.serialize_json(
-            value["track_type"]
-        )
-    if "video_properties" in value:
-        import capo_mediaconvert.types.video_properties
-
-        out["videoProperties"] = (
-            capo_mediaconvert.types.video_properties.serialize_json(
-                value["video_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Track:
     out: Track = {}  # type: ignore[typeddict-item]
     if data.get("audioProperties") is not None:

@@ -17,12 +17,3 @@ class GetLayerRequest(TypedDict, closed=True):
 def serialize_json(value: GetLayerRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLayerRequest:
-    out: GetLayerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LayerName") is not None:
-        out["layer_name"] = data["LayerName"]
-    else:
-        out["layer_name"] = ""
-    return out

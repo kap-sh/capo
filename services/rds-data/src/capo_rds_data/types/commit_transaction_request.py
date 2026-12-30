@@ -25,20 +25,3 @@ def serialize_json(value: CommitTransactionRequest) -> dict:
     out["secretArn"] = value["secret_arn"]
     out["transactionId"] = value["transaction_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CommitTransactionRequest:
-    out: CommitTransactionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    else:
-        out["secret_arn"] = ""
-    if data.get("transactionId") is not None:
-        out["transaction_id"] = data["transactionId"]
-    else:
-        out["transaction_id"] = ""
-    return out

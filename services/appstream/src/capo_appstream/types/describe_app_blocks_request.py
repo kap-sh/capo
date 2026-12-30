@@ -35,21 +35,6 @@ def serialize_aws_json_1_1(value: DescribeAppBlocksRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeAppBlocksRequest:
-    out: DescribeAppBlocksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arns") is not None:
-        import capo_appstream.types.arn_list
-
-        out["arns"] = capo_appstream.types.arn_list.deserialize_aws_json_1_1(
-            data["Arns"]
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeAppBlocksRequest) -> dict:
     out: dict = {}
@@ -61,17 +46,4 @@ def serialize_cbor(value: DescribeAppBlocksRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeAppBlocksRequest:
-    out: DescribeAppBlocksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arns") is not None:
-        import capo_appstream.types.arn_list
-
-        out["arns"] = capo_appstream.types.arn_list.deserialize_cbor(data["Arns"])
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

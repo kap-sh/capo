@@ -11,7 +11,3 @@ GroupingsV2: TypeAlias = list["capo_connect.types.grouping_v2.GroupingV2"]
 # --- restJson1 ser/de ---
 def serialize_json(value: GroupingsV2) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> GroupingsV2:
-    return [item for item in data if item is not None]

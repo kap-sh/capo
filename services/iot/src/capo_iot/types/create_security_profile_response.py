@@ -21,15 +21,6 @@ class CreateSecurityProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSecurityProfileResponse) -> dict:
-    out: dict = {}
-    if "security_profile_name" in value:
-        out["securityProfileName"] = value["security_profile_name"]
-    if "security_profile_arn" in value:
-        out["securityProfileArn"] = value["security_profile_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSecurityProfileResponse:
     out: CreateSecurityProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityProfileName") is not None:

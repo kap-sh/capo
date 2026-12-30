@@ -28,14 +28,3 @@ def serialize_json(value: PlainTextMessageType) -> dict:
     if "voice_id" in value:
         out["VoiceId"] = value["voice_id"]
     return out
-
-
-def deserialize_json(data: dict) -> PlainTextMessageType:
-    out: PlainTextMessageType = {}  # type: ignore[typeddict-item]
-    if data.get("LanguageCode") is not None:
-        out["language_code"] = data["LanguageCode"]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    if data.get("VoiceId") is not None:
-        out["voice_id"] = data["VoiceId"]
-    return out

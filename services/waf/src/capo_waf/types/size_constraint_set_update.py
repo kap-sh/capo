@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_waf.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_waf.types.change_action
     import capo_waf.types.size_constraint
@@ -29,29 +27,4 @@ def serialize_aws_json_1_1(value: SizeConstraintSetUpdate) -> dict:
     out["SizeConstraint"] = capo_waf.types.size_constraint.serialize_aws_json_1_1(
         value["size_constraint"]
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SizeConstraintSetUpdate:
-    out: SizeConstraintSetUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_waf.types.change_action
-
-        out["action"] = capo_waf.types.change_action.deserialize_aws_json_1_1(
-            data["Action"]
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast("capo_waf.types.change_action.ChangeAction", "")
-    if data.get("SizeConstraint") is not None:
-        import capo_waf.types.size_constraint
-
-        out["size_constraint"] = (
-            capo_waf.types.size_constraint.deserialize_aws_json_1_1(
-                data["SizeConstraint"]
-            )
-        )
-    else:
-        raise DeserializationError("SizeConstraintSetUpdate.size_constraint required")
     return out

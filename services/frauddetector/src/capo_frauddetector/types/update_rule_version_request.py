@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_frauddetector.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_frauddetector.types.description
     import capo_frauddetector.types.language
@@ -56,51 +54,6 @@ def serialize_aws_json_1_1(value: UpdateRuleVersionRequest) -> dict:
 
         out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateRuleVersionRequest:
-    out: UpdateRuleVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("rule") is not None:
-        import capo_frauddetector.types.rule
-
-        out["rule"] = capo_frauddetector.types.rule.deserialize_aws_json_1_1(
-            data["rule"]
-        )
-    else:
-        raise DeserializationError("UpdateRuleVersionRequest.rule required")
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("expression") is not None:
-        out["expression"] = data["expression"]
-    else:
-        out["expression"] = ""
-    if data.get("language") is not None:
-        import capo_frauddetector.types.language
-
-        out["language"] = capo_frauddetector.types.language.deserialize_aws_json_1_1(
-            data["language"]
-        )
-    else:
-        import typing
-
-        out["language"] = typing.cast("capo_frauddetector.types.language.Language", "")
-    if data.get("outcomes") is not None:
-        import capo_frauddetector.types.non_empty_list_of_strings
-
-        out["outcomes"] = (
-            capo_frauddetector.types.non_empty_list_of_strings.deserialize_aws_json_1_1(
-                data["outcomes"]
-            )
-        )
-    else:
-        out["outcomes"] = []
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
         )
     return out
 

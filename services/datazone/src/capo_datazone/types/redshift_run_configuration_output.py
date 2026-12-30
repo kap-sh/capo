@@ -26,37 +26,6 @@ class RedshiftRunConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftRunConfigurationOutput) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "data_access_role" in value:
-        out["dataAccessRole"] = value["data_access_role"]
-    import capo_datazone.types.relational_filter_configurations
-
-    out["relationalFilterConfigurations"] = (
-        capo_datazone.types.relational_filter_configurations.serialize_json(
-            value["relational_filter_configurations"]
-        )
-    )
-    if "redshift_credential_configuration" in value:
-        import capo_datazone.types.redshift_credential_configuration
-
-        out["redshiftCredentialConfiguration"] = (
-            capo_datazone.types.redshift_credential_configuration.serialize_json(
-                value["redshift_credential_configuration"]
-            )
-        )
-    import capo_datazone.types.redshift_storage
-
-    out["redshiftStorage"] = capo_datazone.types.redshift_storage.serialize_json(
-        value["redshift_storage"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RedshiftRunConfigurationOutput:
     out: RedshiftRunConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

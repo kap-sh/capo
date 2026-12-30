@@ -65,36 +65,3 @@ def serialize_aws_json_1_1(value: ListCostAllocationTagsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListCostAllocationTagsRequest:
-    out: ListCostAllocationTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_cost_explorer.types.cost_allocation_tag_status
-
-        out["status"] = (
-            capo_cost_explorer.types.cost_allocation_tag_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
-        )
-    if data.get("TagKeys") is not None:
-        import capo_cost_explorer.types.cost_allocation_tag_key_list
-
-        out["tag_keys"] = (
-            capo_cost_explorer.types.cost_allocation_tag_key_list.deserialize_aws_json_1_1(
-                data["TagKeys"]
-            )
-        )
-    if data.get("Type") is not None:
-        import capo_cost_explorer.types.cost_allocation_tag_type
-
-        out["type"] = (
-            capo_cost_explorer.types.cost_allocation_tag_type.deserialize_aws_json_1_1(
-                data["Type"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

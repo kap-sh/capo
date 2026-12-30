@@ -16,19 +16,6 @@ class GetContainerAPIMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContainerAPIMetadataResult) -> dict:
-    out: dict = {}
-    if "metadata" in value:
-        import capo_lightsail.types.container_service_metadata_entry_list
-
-        out["metadata"] = (
-            capo_lightsail.types.container_service_metadata_entry_list.serialize_aws_json_1_1(
-                value["metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContainerAPIMetadataResult:
     out: GetContainerAPIMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("metadata") is not None:

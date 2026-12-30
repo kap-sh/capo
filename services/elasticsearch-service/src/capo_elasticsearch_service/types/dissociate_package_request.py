@@ -20,16 +20,3 @@ class DissociatePackageRequest(TypedDict, closed=True):
 def serialize_json(value: DissociatePackageRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DissociatePackageRequest:
-    out: DissociatePackageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageID") is not None:
-        out["package_id"] = data["PackageID"]
-    else:
-        out["package_id"] = ""
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

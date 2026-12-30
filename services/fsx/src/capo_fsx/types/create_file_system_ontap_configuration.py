@@ -113,55 +113,6 @@ def serialize_aws_json_1_1(value: CreateFileSystemOntapConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateFileSystemOntapConfiguration:
-    out: CreateFileSystemOntapConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("AutomaticBackupRetentionDays") is not None:
-        out["automatic_backup_retention_days"] = data["AutomaticBackupRetentionDays"]
-    if data.get("DailyAutomaticBackupStartTime") is not None:
-        out["daily_automatic_backup_start_time"] = data["DailyAutomaticBackupStartTime"]
-    if data.get("DeploymentType") is not None:
-        import capo_fsx.types.ontap_deployment_type
-
-        out["deployment_type"] = (
-            capo_fsx.types.ontap_deployment_type.deserialize_aws_json_1_1(
-                data["DeploymentType"]
-            )
-        )
-    if data.get("EndpointIpAddressRange") is not None:
-        out["endpoint_ip_address_range"] = data["EndpointIpAddressRange"]
-    if data.get("FsxAdminPassword") is not None:
-        out["fsx_admin_password"] = data["FsxAdminPassword"]
-    if data.get("DiskIopsConfiguration") is not None:
-        import capo_fsx.types.disk_iops_configuration
-
-        out["disk_iops_configuration"] = (
-            capo_fsx.types.disk_iops_configuration.deserialize_aws_json_1_1(
-                data["DiskIopsConfiguration"]
-            )
-        )
-    if data.get("PreferredSubnetId") is not None:
-        out["preferred_subnet_id"] = data["PreferredSubnetId"]
-    if data.get("RouteTableIds") is not None:
-        import capo_fsx.types.route_table_ids
-
-        out["route_table_ids"] = (
-            capo_fsx.types.route_table_ids.deserialize_aws_json_1_1(
-                data["RouteTableIds"]
-            )
-        )
-    if data.get("ThroughputCapacity") is not None:
-        out["throughput_capacity"] = data["ThroughputCapacity"]
-    if data.get("WeeklyMaintenanceStartTime") is not None:
-        out["weekly_maintenance_start_time"] = data["WeeklyMaintenanceStartTime"]
-    if data.get("HAPairs") is not None:
-        out["ha_pairs"] = data["HAPairs"]
-    if data.get("ThroughputCapacityPerHAPair") is not None:
-        out["throughput_capacity_per_ha_pair"] = data["ThroughputCapacityPerHAPair"]
-    if data.get("EndpointIpv6AddressRange") is not None:
-        out["endpoint_ipv6_address_range"] = data["EndpointIpv6AddressRange"]
-    return out
-
-
 def redact_sensitive(value: CreateFileSystemOntapConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fsx_admin_password" in value:

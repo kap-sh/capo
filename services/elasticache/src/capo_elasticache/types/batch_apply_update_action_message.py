@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.cache_cluster_id_list
     import capo_elasticache.types.replication_group_id_list
@@ -46,29 +44,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}ServiceUpdateName", str(value["service_update_name"]))
         )
-
-
-def deserialize_query(el: Element) -> BatchApplyUpdateActionMessage:
-    out: BatchApplyUpdateActionMessage = {}  # type: ignore[typeddict-item]
-    child_replication_group_ids = el.find("ReplicationGroupIds")
-    if child_replication_group_ids is not None:
-        import capo_elasticache.types.replication_group_id_list
-
-        out["replication_group_ids"] = (
-            capo_elasticache.types.replication_group_id_list.deserialize_query(
-                child_replication_group_ids
-            )
-        )
-    child_cache_cluster_ids = el.find("CacheClusterIds")
-    if child_cache_cluster_ids is not None:
-        import capo_elasticache.types.cache_cluster_id_list
-
-        out["cache_cluster_ids"] = (
-            capo_elasticache.types.cache_cluster_id_list.deserialize_query(
-                child_cache_cluster_ids
-            )
-        )
-    child_service_update_name = el.find("ServiceUpdateName")
-    if child_service_update_name is not None:
-        out["service_update_name"] = str(child_service_update_name.text or "")
-    return out

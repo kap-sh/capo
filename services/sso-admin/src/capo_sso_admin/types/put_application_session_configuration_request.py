@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: PutApplicationSessionConfigurationRequest) -> 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutApplicationSessionConfigurationRequest:
-    out: PutApplicationSessionConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationArn") is not None:
-        out["application_arn"] = data["ApplicationArn"]
-    else:
-        out["application_arn"] = ""
-    if data.get("UserBackgroundSessionApplicationStatus") is not None:
-        import capo_sso_admin.types.user_background_session_application_status
-
-        out["user_background_session_application_status"] = (
-            capo_sso_admin.types.user_background_session_application_status.deserialize_aws_json_1_1(
-                data["UserBackgroundSessionApplicationStatus"]
-            )
-        )
-    return out

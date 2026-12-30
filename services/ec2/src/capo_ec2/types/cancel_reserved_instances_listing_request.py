@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.reserved_instances_listing_id
 
@@ -31,13 +29,3 @@ def serialize_ec2_query(
                 str(value["reserved_instances_listing_id"]),
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> CancelReservedInstancesListingRequest:
-    out: CancelReservedInstancesListingRequest = {}  # type: ignore[typeddict-item]
-    child_reserved_instances_listing_id = el.find("reservedInstancesListingId")
-    if child_reserved_instances_listing_id is not None:
-        out["reserved_instances_listing_id"] = str(
-            child_reserved_instances_listing_id.text or ""
-        )
-    return out

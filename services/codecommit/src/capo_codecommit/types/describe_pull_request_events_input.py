@@ -46,26 +46,3 @@ def serialize_aws_json_1_1(value: DescribePullRequestEventsInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribePullRequestEventsInput:
-    out: DescribePullRequestEventsInput = {}  # type: ignore[typeddict-item]
-    if data.get("pullRequestId") is not None:
-        out["pull_request_id"] = data["pullRequestId"]
-    else:
-        out["pull_request_id"] = ""
-    if data.get("pullRequestEventType") is not None:
-        import capo_codecommit.types.pull_request_event_type
-
-        out["pull_request_event_type"] = (
-            capo_codecommit.types.pull_request_event_type.deserialize_aws_json_1_1(
-                data["pullRequestEventType"]
-            )
-        )
-    if data.get("actorArn") is not None:
-        out["actor_arn"] = data["actorArn"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

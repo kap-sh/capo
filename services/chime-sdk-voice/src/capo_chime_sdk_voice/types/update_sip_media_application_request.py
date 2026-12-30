@@ -41,25 +41,6 @@ def serialize_json(value: UpdateSipMediaApplicationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateSipMediaApplicationRequest:
-    out: UpdateSipMediaApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SipMediaApplicationId") is not None:
-        out["sip_media_application_id"] = data["SipMediaApplicationId"]
-    else:
-        out["sip_media_application_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Endpoints") is not None:
-        import capo_chime_sdk_voice.types.sip_media_application_endpoint_list
-
-        out["endpoints"] = (
-            capo_chime_sdk_voice.types.sip_media_application_endpoint_list.deserialize_json(
-                data["Endpoints"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateSipMediaApplicationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:

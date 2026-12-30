@@ -24,29 +24,6 @@ class GetBackupSelectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackupSelectionOutput) -> dict:
-    out: dict = {}
-    if "backup_selection" in value:
-        import capo_backup.types.backup_selection
-
-        out["BackupSelection"] = capo_backup.types.backup_selection.serialize_json(
-            value["backup_selection"]
-        )
-    if "selection_id" in value:
-        out["SelectionId"] = value["selection_id"]
-    if "backup_plan_id" in value:
-        out["BackupPlanId"] = value["backup_plan_id"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBackupSelectionOutput:
     out: GetBackupSelectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupSelection") is not None:

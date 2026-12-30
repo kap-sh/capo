@@ -56,36 +56,3 @@ def serialize_json(value: UpdateBridgeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBridgeRequest:
-    out: UpdateBridgeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BridgeArn") is not None:
-        out["bridge_arn"] = data["BridgeArn"]
-    else:
-        out["bridge_arn"] = ""
-    if data.get("egressGatewayBridge") is not None:
-        import capo_mediaconnect.types.update_egress_gateway_bridge_request
-
-        out["egress_gateway_bridge"] = (
-            capo_mediaconnect.types.update_egress_gateway_bridge_request.deserialize_json(
-                data["egressGatewayBridge"]
-            )
-        )
-    if data.get("ingressGatewayBridge") is not None:
-        import capo_mediaconnect.types.update_ingress_gateway_bridge_request
-
-        out["ingress_gateway_bridge"] = (
-            capo_mediaconnect.types.update_ingress_gateway_bridge_request.deserialize_json(
-                data["ingressGatewayBridge"]
-            )
-        )
-    if data.get("sourceFailoverConfig") is not None:
-        import capo_mediaconnect.types.update_failover_config
-
-        out["source_failover_config"] = (
-            capo_mediaconnect.types.update_failover_config.deserialize_json(
-                data["sourceFailoverConfig"]
-            )
-        )
-    return out

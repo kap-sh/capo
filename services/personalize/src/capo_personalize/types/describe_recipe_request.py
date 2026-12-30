@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeRecipeRequest) -> dict:
     out: dict = {}
     out["recipeArn"] = value["recipe_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeRecipeRequest:
-    out: DescribeRecipeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recipeArn") is not None:
-        out["recipe_arn"] = data["recipeArn"]
-    else:
-        out["recipe_arn"] = ""
-    return out

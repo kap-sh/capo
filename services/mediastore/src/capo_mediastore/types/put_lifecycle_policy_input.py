@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: PutLifecyclePolicyInput) -> dict:
     out["ContainerName"] = value["container_name"]
     out["LifecyclePolicy"] = value["lifecycle_policy"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutLifecyclePolicyInput:
-    out: PutLifecyclePolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    else:
-        out["container_name"] = ""
-    if data.get("LifecyclePolicy") is not None:
-        out["lifecycle_policy"] = data["LifecyclePolicy"]
-    else:
-        out["lifecycle_policy"] = ""
-    return out

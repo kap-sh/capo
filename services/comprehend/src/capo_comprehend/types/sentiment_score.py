@@ -20,51 +20,6 @@ class SentimentScore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SentimentScore) -> dict:
-    out: dict = {}
-    if "positive" in value:
-        out["Positive"] = (
-            "NaN"
-            if value["positive"] != value["positive"]
-            else "Infinity"
-            if value["positive"] == float("inf")
-            else "-Infinity"
-            if value["positive"] == float("-inf")
-            else value["positive"]
-        )
-    if "negative" in value:
-        out["Negative"] = (
-            "NaN"
-            if value["negative"] != value["negative"]
-            else "Infinity"
-            if value["negative"] == float("inf")
-            else "-Infinity"
-            if value["negative"] == float("-inf")
-            else value["negative"]
-        )
-    if "neutral" in value:
-        out["Neutral"] = (
-            "NaN"
-            if value["neutral"] != value["neutral"]
-            else "Infinity"
-            if value["neutral"] == float("inf")
-            else "-Infinity"
-            if value["neutral"] == float("-inf")
-            else value["neutral"]
-        )
-    if "mixed" in value:
-        out["Mixed"] = (
-            "NaN"
-            if value["mixed"] != value["mixed"]
-            else "Infinity"
-            if value["mixed"] == float("inf")
-            else "-Infinity"
-            if value["mixed"] == float("-inf")
-            else value["mixed"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SentimentScore:
     out: SentimentScore = {}  # type: ignore[typeddict-item]
     if data.get("Positive") is not None:
@@ -79,19 +34,6 @@ def deserialize_aws_json_1_1(data: dict) -> SentimentScore:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SentimentScore) -> dict:
-    out: dict = {}
-    if "positive" in value:
-        out["Positive"] = value["positive"]
-    if "negative" in value:
-        out["Negative"] = value["negative"]
-    if "neutral" in value:
-        out["Neutral"] = value["neutral"]
-    if "mixed" in value:
-        out["Mixed"] = value["mixed"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SentimentScore:
     out: SentimentScore = {}  # type: ignore[typeddict-item]
     if data.get("Positive") is not None:

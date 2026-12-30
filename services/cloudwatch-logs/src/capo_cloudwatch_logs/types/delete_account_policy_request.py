@@ -31,28 +31,3 @@ def serialize_aws_json_1_1(value: DeleteAccountPolicyRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAccountPolicyRequest:
-    out: DeleteAccountPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyName") is not None:
-        out["policy_name"] = data["policyName"]
-    else:
-        out["policy_name"] = ""
-    if data.get("policyType") is not None:
-        import capo_cloudwatch_logs.types.policy_type
-
-        out["policy_type"] = (
-            capo_cloudwatch_logs.types.policy_type.deserialize_aws_json_1_1(
-                data["policyType"]
-            )
-        )
-    else:
-        import typing
-
-        out["policy_type"] = typing.cast(
-            "capo_cloudwatch_logs.types.policy_type.PolicyType", ""
-        )
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

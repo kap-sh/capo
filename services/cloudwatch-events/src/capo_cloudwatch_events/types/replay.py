@@ -38,63 +38,6 @@ class Replay(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Replay) -> dict:
-    out: dict = {}
-    if "replay_name" in value:
-        out["ReplayName"] = value["replay_name"]
-    if "event_source_arn" in value:
-        out["EventSourceArn"] = value["event_source_arn"]
-    if "state" in value:
-        import capo_cloudwatch_events.types.replay_state
-
-        out["State"] = capo_cloudwatch_events.types.replay_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "event_start_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["EventStartTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["event_start_time"]
-            )
-        )
-    if "event_end_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["EventEndTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["event_end_time"]
-            )
-        )
-    if "event_last_replayed_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["EventLastReplayedTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["event_last_replayed_time"]
-            )
-        )
-    if "replay_start_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["ReplayStartTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["replay_start_time"]
-            )
-        )
-    if "replay_end_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["ReplayEndTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["replay_end_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Replay:
     out: Replay = {}  # type: ignore[typeddict-item]
     if data.get("ReplayName") is not None:

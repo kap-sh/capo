@@ -20,16 +20,3 @@ def serialize_json(value: ListComponentTypesFilters) -> list:
             capo_iottwinmaker.types.list_component_types_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ListComponentTypesFilters:
-    import capo_iottwinmaker.types.list_component_types_filter
-
-    out: ListComponentTypesFilters = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iottwinmaker.types.list_component_types_filter.deserialize_json(item)
-        )
-    return out

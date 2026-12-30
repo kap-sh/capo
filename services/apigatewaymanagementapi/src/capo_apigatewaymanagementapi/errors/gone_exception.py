@@ -11,11 +11,6 @@ class GoneException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoneException_) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> GoneException_:
     out: GoneException_ = {}  # type: ignore[typeddict-item]
     return out

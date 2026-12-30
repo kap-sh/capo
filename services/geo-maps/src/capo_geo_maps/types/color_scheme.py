@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geomaps#ColorScheme``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ColorScheme: TypeAlias = Literal[
     "Light",
@@ -11,7 +11,3 @@ ColorScheme: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ColorScheme) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ColorScheme:
-    return cast(ColorScheme, data)

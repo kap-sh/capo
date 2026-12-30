@@ -41,59 +41,6 @@ class ClusterOperationV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterOperationV2) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "cluster_type" in value:
-        import capo_kafka.types.cluster_type
-
-        out["clusterType"] = capo_kafka.types.cluster_type.serialize_json(
-            value["cluster_type"]
-        )
-    if "start_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["startTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["endTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["end_time"]
-        )
-    if "error_info" in value:
-        import capo_kafka.types.error_info
-
-        out["errorInfo"] = capo_kafka.types.error_info.serialize_json(
-            value["error_info"]
-        )
-    if "operation_arn" in value:
-        out["operationArn"] = value["operation_arn"]
-    if "operation_state" in value:
-        out["operationState"] = value["operation_state"]
-    if "operation_type" in value:
-        out["operationType"] = value["operation_type"]
-    if "provisioned" in value:
-        import capo_kafka.types.cluster_operation_v2_provisioned
-
-        out["provisioned"] = (
-            capo_kafka.types.cluster_operation_v2_provisioned.serialize_json(
-                value["provisioned"]
-            )
-        )
-    if "serverless" in value:
-        import capo_kafka.types.cluster_operation_v2_serverless
-
-        out["serverless"] = (
-            capo_kafka.types.cluster_operation_v2_serverless.serialize_json(
-                value["serverless"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterOperationV2:
     out: ClusterOperationV2 = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:

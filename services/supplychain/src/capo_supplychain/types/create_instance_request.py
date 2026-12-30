@@ -50,22 +50,3 @@ def serialize_json(value: CreateInstanceRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateInstanceRequest:
-    out: CreateInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    if data.get("instanceDescription") is not None:
-        out["instance_description"] = data["instanceDescription"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("webAppDnsDomain") is not None:
-        out["web_app_dns_domain"] = data["webAppDnsDomain"]
-    if data.get("tags") is not None:
-        import capo_supplychain.types.tag_map
-
-        out["tags"] = capo_supplychain.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

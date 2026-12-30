@@ -20,16 +20,3 @@ def serialize_aws_json_1_0(value: AmendmentList) -> list:
             capo_partnercentral_benefits.types.amendment.serialize_aws_json_1_0(item)
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> AmendmentList:
-    import capo_partnercentral_benefits.types.amendment
-
-    out: AmendmentList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_benefits.types.amendment.deserialize_aws_json_1_0(item)
-        )
-    return out

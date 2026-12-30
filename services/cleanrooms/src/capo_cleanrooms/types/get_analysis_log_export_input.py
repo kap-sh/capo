@@ -22,16 +22,3 @@ class GetAnalysisLogExportInput(TypedDict, closed=True):
 def serialize_json(value: GetAnalysisLogExportInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAnalysisLogExportInput:
-    out: GetAnalysisLogExportInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("analysisLogExportIdentifier") is not None:
-        out["analysis_log_export_identifier"] = data["analysisLogExportIdentifier"]
-    else:
-        out["analysis_log_export_identifier"] = ""
-    return out

@@ -29,22 +29,3 @@ def serialize_json(value: UpdateAssetOwnerInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAssetOwnerInput:
-    out: UpdateAssetOwnerInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("targetProjectIdentifier") is not None:
-        out["target_project_identifier"] = data["targetProjectIdentifier"]
-    else:
-        out["target_project_identifier"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

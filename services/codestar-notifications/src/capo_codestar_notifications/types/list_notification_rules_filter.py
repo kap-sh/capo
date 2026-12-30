@@ -28,27 +28,3 @@ def serialize_json(value: ListNotificationRulesFilter) -> dict:
     )
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> ListNotificationRulesFilter:
-    out: ListNotificationRulesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_codestar_notifications.types.list_notification_rules_filter_name
-
-        out["name"] = (
-            capo_codestar_notifications.types.list_notification_rules_filter_name.deserialize_json(
-                data["Name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_codestar_notifications.types.list_notification_rules_filter_name.ListNotificationRulesFilterName",
-            "",
-        )
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

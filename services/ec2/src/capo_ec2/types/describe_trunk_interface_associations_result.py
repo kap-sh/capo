@@ -21,24 +21,6 @@ class DescribeTrunkInterfaceAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeTrunkInterfaceAssociationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "interface_associations" in value:
-        import capo_ec2.types.trunk_interface_association_list
-
-        capo_ec2.types.trunk_interface_association_list.serialize_ec2_query(
-            value["interface_associations"],
-            pairs,
-            f"{key_prefix}InterfaceAssociationSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeTrunkInterfaceAssociationsResult:
     out: DescribeTrunkInterfaceAssociationsResult = {}  # type: ignore[typeddict-item]
     child_interface_associations = el.find("interfaceAssociationSet")

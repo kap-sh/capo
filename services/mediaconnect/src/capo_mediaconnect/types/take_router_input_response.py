@@ -28,24 +28,6 @@ class TakeRouterInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TakeRouterInputResponse) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.router_output_routed_state
-
-    out["routedState"] = (
-        capo_mediaconnect.types.router_output_routed_state.serialize_json(
-            value["routed_state"]
-        )
-    )
-    out["routerOutputArn"] = value["router_output_arn"]
-    out["routerOutputName"] = value["router_output_name"]
-    if "router_input_arn" in value:
-        out["routerInputArn"] = value["router_input_arn"]
-    if "router_input_name" in value:
-        out["routerInputName"] = value["router_input_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> TakeRouterInputResponse:
     out: TakeRouterInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("routedState") is not None:

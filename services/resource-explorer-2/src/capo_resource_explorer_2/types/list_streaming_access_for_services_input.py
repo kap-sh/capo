@@ -18,12 +18,3 @@ def serialize_json(value: ListStreamingAccessForServicesInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListStreamingAccessForServicesInput:
-    out: ListStreamingAccessForServicesInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

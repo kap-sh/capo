@@ -24,18 +24,3 @@ def serialize_json(value: RemoteAgentSigV4AuthorizationConfig) -> dict:
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> RemoteAgentSigV4AuthorizationConfig:
-    out: RemoteAgentSigV4AuthorizationConfig = {}  # type: ignore[typeddict-item]
-    if data.get("region") is not None:
-        out["region"] = data["region"]
-    else:
-        out["region"] = ""
-    if data.get("service") is not None:
-        out["service"] = data["service"]
-    else:
-        out["service"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    return out

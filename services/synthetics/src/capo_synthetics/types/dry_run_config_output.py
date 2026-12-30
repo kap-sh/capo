@@ -17,15 +17,6 @@ class DryRunConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DryRunConfigOutput) -> dict:
-    out: dict = {}
-    if "dry_run_id" in value:
-        out["DryRunId"] = value["dry_run_id"]
-    if "last_dry_run_execution_status" in value:
-        out["LastDryRunExecutionStatus"] = value["last_dry_run_execution_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> DryRunConfigOutput:
     out: DryRunConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("DryRunId") is not None:

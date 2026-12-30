@@ -30,20 +30,3 @@ def serialize_aws_json_1_1(value: UpdateEndpointAccessRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateEndpointAccessRequest:
-    out: UpdateEndpointAccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endpointName") is not None:
-        out["endpoint_name"] = data["endpointName"]
-    else:
-        out["endpoint_name"] = ""
-    if data.get("vpcSecurityGroupIds") is not None:
-        import capo_redshift_serverless.types.vpc_security_group_id_list
-
-        out["vpc_security_group_ids"] = (
-            capo_redshift_serverless.types.vpc_security_group_id_list.deserialize_aws_json_1_1(
-                data["vpcSecurityGroupIds"]
-            )
-        )
-    return out

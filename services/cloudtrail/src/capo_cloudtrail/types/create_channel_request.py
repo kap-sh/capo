@@ -38,32 +38,3 @@ def serialize_aws_json_1_1(value: CreateChannelRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateChannelRequest:
-    out: CreateChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Source") is not None:
-        out["source"] = data["Source"]
-    else:
-        out["source"] = ""
-    if data.get("Destinations") is not None:
-        import capo_cloudtrail.types.destinations
-
-        out["destinations"] = (
-            capo_cloudtrail.types.destinations.deserialize_aws_json_1_1(
-                data["Destinations"]
-            )
-        )
-    else:
-        out["destinations"] = []
-    if data.get("Tags") is not None:
-        import capo_cloudtrail.types.tags_list
-
-        out["tags"] = capo_cloudtrail.types.tags_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

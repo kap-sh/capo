@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.any_printable_ascii_string_max_len4000
     import capo_auto_scaling.types.ascii_string_max_len255
@@ -77,29 +75,3 @@ def serialize_query(
         )
     if "role_arn" in value:
         pairs.append((f"{key_prefix}RoleARN", str(value["role_arn"])))
-
-
-def deserialize_query(el: Element) -> LifecycleHookSpecification:
-    out: LifecycleHookSpecification = {}  # type: ignore[typeddict-item]
-    child_lifecycle_hook_name = el.find("LifecycleHookName")
-    if child_lifecycle_hook_name is not None:
-        out["lifecycle_hook_name"] = str(child_lifecycle_hook_name.text or "")
-    child_lifecycle_transition = el.find("LifecycleTransition")
-    if child_lifecycle_transition is not None:
-        out["lifecycle_transition"] = str(child_lifecycle_transition.text or "")
-    child_notification_metadata = el.find("NotificationMetadata")
-    if child_notification_metadata is not None:
-        out["notification_metadata"] = str(child_notification_metadata.text or "")
-    child_heartbeat_timeout = el.find("HeartbeatTimeout")
-    if child_heartbeat_timeout is not None:
-        out["heartbeat_timeout"] = int(child_heartbeat_timeout.text or "")
-    child_default_result = el.find("DefaultResult")
-    if child_default_result is not None:
-        out["default_result"] = str(child_default_result.text or "")
-    child_notification_target_arn = el.find("NotificationTargetARN")
-    if child_notification_target_arn is not None:
-        out["notification_target_arn"] = str(child_notification_target_arn.text or "")
-    child_role_arn = el.find("RoleARN")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    return out

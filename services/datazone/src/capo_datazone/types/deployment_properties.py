@@ -11,15 +11,6 @@ class DeploymentProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentProperties) -> dict:
-    out: dict = {}
-    if "start_timeout_minutes" in value:
-        out["startTimeoutMinutes"] = value["start_timeout_minutes"]
-    if "end_timeout_minutes" in value:
-        out["endTimeoutMinutes"] = value["end_timeout_minutes"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentProperties:
     out: DeploymentProperties = {}  # type: ignore[typeddict-item]
     if data.get("startTimeoutMinutes") is not None:

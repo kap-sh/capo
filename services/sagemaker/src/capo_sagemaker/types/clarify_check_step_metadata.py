@@ -34,29 +34,6 @@ class ClarifyCheckStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClarifyCheckStepMetadata) -> dict:
-    out: dict = {}
-    if "check_type" in value:
-        out["CheckType"] = value["check_type"]
-    if "baseline_used_for_drift_check_constraints" in value:
-        out["BaselineUsedForDriftCheckConstraints"] = value[
-            "baseline_used_for_drift_check_constraints"
-        ]
-    if "calculated_baseline_constraints" in value:
-        out["CalculatedBaselineConstraints"] = value["calculated_baseline_constraints"]
-    if "model_package_group_name" in value:
-        out["ModelPackageGroupName"] = value["model_package_group_name"]
-    if "violation_report" in value:
-        out["ViolationReport"] = value["violation_report"]
-    if "check_job_arn" in value:
-        out["CheckJobArn"] = value["check_job_arn"]
-    if "skip_check" in value:
-        out["SkipCheck"] = value["skip_check"]
-    if "register_new_baseline" in value:
-        out["RegisterNewBaseline"] = value["register_new_baseline"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClarifyCheckStepMetadata:
     out: ClarifyCheckStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CheckType") is not None:

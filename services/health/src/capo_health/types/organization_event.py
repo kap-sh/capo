@@ -49,73 +49,6 @@ class OrganizationEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationEvent) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "service" in value:
-        out["service"] = value["service"]
-    if "event_type_code" in value:
-        out["eventTypeCode"] = value["event_type_code"]
-    if "event_type_category" in value:
-        import capo_health.types.event_type_category
-
-        out["eventTypeCategory"] = (
-            capo_health.types.event_type_category.serialize_aws_json_1_1(
-                value["event_type_category"]
-            )
-        )
-    if "event_scope_code" in value:
-        import capo_health.types.event_scope_code
-
-        out["eventScopeCode"] = (
-            capo_health.types.event_scope_code.serialize_aws_json_1_1(
-                value["event_scope_code"]
-            )
-        )
-    if "region" in value:
-        out["region"] = value["region"]
-    if "start_time" in value:
-        import capo_health.types.timestamp
-
-        out["startTime"] = capo_health.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_health.types.timestamp
-
-        out["endTime"] = capo_health.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_health.types.timestamp
-
-        out["lastUpdatedTime"] = capo_health.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_time"]
-        )
-    if "status_code" in value:
-        import capo_health.types.event_status_code
-
-        out["statusCode"] = capo_health.types.event_status_code.serialize_aws_json_1_1(
-            value["status_code"]
-        )
-    if "actionability" in value:
-        import capo_health.types.event_actionability
-
-        out["actionability"] = (
-            capo_health.types.event_actionability.serialize_aws_json_1_1(
-                value["actionability"]
-            )
-        )
-    if "personas" in value:
-        import capo_health.types.event_persona_list
-
-        out["personas"] = capo_health.types.event_persona_list.serialize_aws_json_1_1(
-            value["personas"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrganizationEvent:
     out: OrganizationEvent = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
@@ -186,65 +119,6 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationEvent) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "service" in value:
-        out["service"] = value["service"]
-    if "event_type_code" in value:
-        out["eventTypeCode"] = value["event_type_code"]
-    if "event_type_category" in value:
-        import capo_health.types.event_type_category
-
-        out["eventTypeCategory"] = capo_health.types.event_type_category.serialize_cbor(
-            value["event_type_category"]
-        )
-    if "event_scope_code" in value:
-        import capo_health.types.event_scope_code
-
-        out["eventScopeCode"] = capo_health.types.event_scope_code.serialize_cbor(
-            value["event_scope_code"]
-        )
-    if "region" in value:
-        out["region"] = value["region"]
-    if "start_time" in value:
-        import capo_health.types.timestamp
-
-        out["startTime"] = capo_health.types.timestamp.serialize_cbor(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_health.types.timestamp
-
-        out["endTime"] = capo_health.types.timestamp.serialize_cbor(value["end_time"])
-    if "last_updated_time" in value:
-        import capo_health.types.timestamp
-
-        out["lastUpdatedTime"] = capo_health.types.timestamp.serialize_cbor(
-            value["last_updated_time"]
-        )
-    if "status_code" in value:
-        import capo_health.types.event_status_code
-
-        out["statusCode"] = capo_health.types.event_status_code.serialize_cbor(
-            value["status_code"]
-        )
-    if "actionability" in value:
-        import capo_health.types.event_actionability
-
-        out["actionability"] = capo_health.types.event_actionability.serialize_cbor(
-            value["actionability"]
-        )
-    if "personas" in value:
-        import capo_health.types.event_persona_list
-
-        out["personas"] = capo_health.types.event_persona_list.serialize_cbor(
-            value["personas"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> OrganizationEvent:
     out: OrganizationEvent = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

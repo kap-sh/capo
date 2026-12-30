@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_kinesis_analytics.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics.types.destination_schema
     import capo_kinesis_analytics.types.in_app_stream_name
@@ -70,47 +68,4 @@ def serialize_aws_json_1_1(value: Output) -> dict:
             value["destination_schema"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Output:
-    out: Output = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("KinesisStreamsOutput") is not None:
-        import capo_kinesis_analytics.types.kinesis_streams_output
-
-        out["kinesis_streams_output"] = (
-            capo_kinesis_analytics.types.kinesis_streams_output.deserialize_aws_json_1_1(
-                data["KinesisStreamsOutput"]
-            )
-        )
-    if data.get("KinesisFirehoseOutput") is not None:
-        import capo_kinesis_analytics.types.kinesis_firehose_output
-
-        out["kinesis_firehose_output"] = (
-            capo_kinesis_analytics.types.kinesis_firehose_output.deserialize_aws_json_1_1(
-                data["KinesisFirehoseOutput"]
-            )
-        )
-    if data.get("LambdaOutput") is not None:
-        import capo_kinesis_analytics.types.lambda_output
-
-        out["lambda_output"] = (
-            capo_kinesis_analytics.types.lambda_output.deserialize_aws_json_1_1(
-                data["LambdaOutput"]
-            )
-        )
-    if data.get("DestinationSchema") is not None:
-        import capo_kinesis_analytics.types.destination_schema
-
-        out["destination_schema"] = (
-            capo_kinesis_analytics.types.destination_schema.deserialize_aws_json_1_1(
-                data["DestinationSchema"]
-            )
-        )
-    else:
-        raise DeserializationError("Output.destination_schema required")
     return out

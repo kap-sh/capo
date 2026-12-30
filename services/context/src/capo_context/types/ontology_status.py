@@ -10,9 +10,5 @@ OntologyStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> OntologyStatus:
     return cast(OntologyStatus, data)

@@ -22,19 +22,6 @@ class PutExperimentRunResultsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutExperimentRunResultsOutput) -> dict:
-    out: dict = {}
-    out["experimentId"] = value["experiment_id"]
-    out["runId"] = value["run_id"]
-    import capo_cloudwatchomni.types.case_write_result_list
-
-    out["caseWrites"] = capo_cloudwatchomni.types.case_write_result_list.serialize_cbor(
-        value["case_writes"]
-    )
-    out["runCreated"] = value["run_created"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PutExperimentRunResultsOutput:
     out: PutExperimentRunResultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("experimentId") is not None:

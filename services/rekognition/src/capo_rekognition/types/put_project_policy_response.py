@@ -16,13 +16,6 @@ class PutProjectPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutProjectPolicyResponse) -> dict:
-    out: dict = {}
-    if "policy_revision_id" in value:
-        out["PolicyRevisionId"] = value["policy_revision_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutProjectPolicyResponse:
     out: PutProjectPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyRevisionId") is not None:

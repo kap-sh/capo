@@ -36,22 +36,3 @@ def serialize_json(value: ListWebFunctionEndpointsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListWebFunctionEndpointsRequest:
-    out: ListWebFunctionEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("functionName") is not None:
-        out["function_name"] = data["functionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("filters") is not None:
-        import capo_lambda_web.types.filter_list
-
-        out["filters"] = capo_lambda_web.types.filter_list.deserialize_json(
-            data["filters"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

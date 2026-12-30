@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_mediatailor.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_mediatailor.types.__list_of_ad_break
     import capo_mediatailor.types.__list_of_audience_media
@@ -82,64 +80,5 @@ def serialize_json(value: CreateProgramRequest) -> dict:
 
         out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateProgramRequest:
-    out: CreateProgramRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AdBreaks") is not None:
-        import capo_mediatailor.types.__list_of_ad_break
-
-        out["ad_breaks"] = capo_mediatailor.types.__list_of_ad_break.deserialize_json(
-            data["AdBreaks"]
-        )
-    if data.get("ChannelName") is not None:
-        out["channel_name"] = data["ChannelName"]
-    else:
-        out["channel_name"] = ""
-    if data.get("LiveSourceName") is not None:
-        out["live_source_name"] = data["LiveSourceName"]
-    if data.get("ProgramName") is not None:
-        out["program_name"] = data["ProgramName"]
-    else:
-        out["program_name"] = ""
-    if data.get("ScheduleConfiguration") is not None:
-        import capo_mediatailor.types.schedule_configuration
-
-        out["schedule_configuration"] = (
-            capo_mediatailor.types.schedule_configuration.deserialize_json(
-                data["ScheduleConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateProgramRequest.schedule_configuration required"
-        )
-    if data.get("SourceLocationName") is not None:
-        out["source_location_name"] = data["SourceLocationName"]
-    else:
-        out["source_location_name"] = ""
-    if data.get("VodSourceName") is not None:
-        out["vod_source_name"] = data["VodSourceName"]
-    if data.get("AudienceMedia") is not None:
-        import capo_mediatailor.types.__list_of_audience_media
-
-        out["audience_media"] = (
-            capo_mediatailor.types.__list_of_audience_media.deserialize_json(
-                data["AudienceMedia"]
-            )
-        )
-    if data.get("Scte35Markers") is not None:
-        import capo_mediatailor.types.scte35_markers
-
-        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
-            data["Scte35Markers"]
-        )
-    if data.get("tags") is not None:
-        import capo_mediatailor.types.__map_of__string
-
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
-            data["tags"]
         )
     return out

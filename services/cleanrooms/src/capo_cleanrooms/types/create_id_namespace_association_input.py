@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cleanrooms.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cleanrooms.types.generic_resource_name
     import capo_cleanrooms.types.id_mapping_config
@@ -58,44 +56,5 @@ def serialize_json(value: CreateIdNamespaceAssociationInput) -> dict:
 
         out["idMappingConfig"] = capo_cleanrooms.types.id_mapping_config.serialize_json(
             value["id_mapping_config"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateIdNamespaceAssociationInput:
-    out: CreateIdNamespaceAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("membershipIdentifier") is not None:
-        out["membership_identifier"] = data["membershipIdentifier"]
-    else:
-        out["membership_identifier"] = ""
-    if data.get("inputReferenceConfig") is not None:
-        import capo_cleanrooms.types.id_namespace_association_input_reference_config
-
-        out["input_reference_config"] = (
-            capo_cleanrooms.types.id_namespace_association_input_reference_config.deserialize_json(
-                data["inputReferenceConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateIdNamespaceAssociationInput.input_reference_config required"
-        )
-    if data.get("tags") is not None:
-        import capo_cleanrooms.types.tag_map
-
-        out["tags"] = capo_cleanrooms.types.tag_map.deserialize_json(data["tags"])
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("idMappingConfig") is not None:
-        import capo_cleanrooms.types.id_mapping_config
-
-        out["id_mapping_config"] = (
-            capo_cleanrooms.types.id_mapping_config.deserialize_json(
-                data["idMappingConfig"]
-            )
         )
     return out

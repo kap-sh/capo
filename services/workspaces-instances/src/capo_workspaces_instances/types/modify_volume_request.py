@@ -60,31 +60,6 @@ def serialize_aws_json_1_0(value: ModifyVolumeRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ModifyVolumeRequest:
-    out: ModifyVolumeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    else:
-        out["volume_id"] = ""
-    if data.get("SizeInGB") is not None:
-        out["size_in_gb"] = data["SizeInGB"]
-    if data.get("VolumeType") is not None:
-        import capo_workspaces_instances.types.volume_type_enum
-
-        out["volume_type"] = (
-            capo_workspaces_instances.types.volume_type_enum.deserialize_aws_json_1_0(
-                data["VolumeType"]
-            )
-        )
-    if data.get("Iops") is not None:
-        out["iops"] = data["Iops"]
-    if data.get("Throughput") is not None:
-        out["throughput"] = data["Throughput"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ModifyVolumeRequest) -> dict:
     out: dict = {}
@@ -105,31 +80,6 @@ def serialize_cbor(value: ModifyVolumeRequest) -> dict:
         out["Throughput"] = value["throughput"]
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ModifyVolumeRequest:
-    out: ModifyVolumeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    else:
-        out["volume_id"] = ""
-    if data.get("SizeInGB") is not None:
-        out["size_in_gb"] = data["SizeInGB"]
-    if data.get("VolumeType") is not None:
-        import capo_workspaces_instances.types.volume_type_enum
-
-        out["volume_type"] = (
-            capo_workspaces_instances.types.volume_type_enum.deserialize_cbor(
-                data["VolumeType"]
-            )
-        )
-    if data.get("Iops") is not None:
-        out["iops"] = data["Iops"]
-    if data.get("Throughput") is not None:
-        out["throughput"] = data["Throughput"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out
 
 

@@ -15,18 +15,8 @@ OperationType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: OperationType) -> str:
-    return value
-
-
 def from_query_text(text: str) -> OperationType:
     return cast(OperationType, text)
-
-
-def serialize_query(
-    value: OperationType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_query_text(value)))
 
 
 def deserialize_query(el: Element) -> OperationType:

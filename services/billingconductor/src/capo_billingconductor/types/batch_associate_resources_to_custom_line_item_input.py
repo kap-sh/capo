@@ -40,30 +40,3 @@ def serialize_json(value: BatchAssociateResourcesToCustomLineItemInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchAssociateResourcesToCustomLineItemInput:
-    out: BatchAssociateResourcesToCustomLineItemInput = {}  # type: ignore[typeddict-item]
-    if data.get("TargetArn") is not None:
-        out["target_arn"] = data["TargetArn"]
-    else:
-        out["target_arn"] = ""
-    if data.get("ResourceArns") is not None:
-        import capo_billingconductor.types.custom_line_item_batch_associations_list
-
-        out["resource_arns"] = (
-            capo_billingconductor.types.custom_line_item_batch_associations_list.deserialize_json(
-                data["ResourceArns"]
-            )
-        )
-    else:
-        out["resource_arns"] = []
-    if data.get("BillingPeriodRange") is not None:
-        import capo_billingconductor.types.custom_line_item_billing_period_range
-
-        out["billing_period_range"] = (
-            capo_billingconductor.types.custom_line_item_billing_period_range.deserialize_json(
-                data["BillingPeriodRange"]
-            )
-        )
-    return out

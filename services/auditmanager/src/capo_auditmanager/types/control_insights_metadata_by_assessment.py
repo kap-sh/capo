@@ -11,19 +11,6 @@ ControlInsightsMetadataByAssessment: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlInsightsMetadataByAssessment) -> list:
-    import capo_auditmanager.types.control_insights_metadata_by_assessment_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_auditmanager.types.control_insights_metadata_by_assessment_item.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ControlInsightsMetadataByAssessment:
     import capo_auditmanager.types.control_insights_metadata_by_assessment_item
 

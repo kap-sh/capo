@@ -29,20 +29,3 @@ def serialize_json(value: CreatePushTemplateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreatePushTemplateRequest:
-    out: CreatePushTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PushNotificationTemplateRequest") is not None:
-        import capo_pinpoint.types.push_notification_template_request
-
-        out["push_notification_template_request"] = (
-            capo_pinpoint.types.push_notification_template_request.deserialize_json(
-                data["PushNotificationTemplateRequest"]
-            )
-        )
-    if data.get("TemplateName") is not None:
-        out["template_name"] = data["TemplateName"]
-    else:
-        out["template_name"] = ""
-    return out

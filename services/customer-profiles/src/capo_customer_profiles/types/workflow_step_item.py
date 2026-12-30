@@ -16,19 +16,6 @@ class WorkflowStepItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowStepItem) -> dict:
-    out: dict = {}
-    if "appflow_integration" in value:
-        import capo_customer_profiles.types.appflow_integration_workflow_step
-
-        out["AppflowIntegration"] = (
-            capo_customer_profiles.types.appflow_integration_workflow_step.serialize_json(
-                value["appflow_integration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowStepItem:
     out: WorkflowStepItem = {}  # type: ignore[typeddict-item]
     if data.get("AppflowIntegration") is not None:

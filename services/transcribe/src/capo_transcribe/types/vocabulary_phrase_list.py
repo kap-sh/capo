@@ -20,19 +20,6 @@ def serialize_aws_json_1_1(value: VocabularyPhraseList) -> list:
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> VocabularyPhraseList:
-    import capo_transcribe.types.vocabulary_phrase
-
-    out: VocabularyPhraseList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_transcribe.types.vocabulary_phrase.deserialize_aws_json_1_1(item)
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: VocabularyPhraseList) -> list:
     import capo_transcribe.types.vocabulary_phrase
@@ -40,15 +27,4 @@ def serialize_cbor(value: VocabularyPhraseList) -> list:
     out: list = []
     for item in value:
         out.append(capo_transcribe.types.vocabulary_phrase.serialize_cbor(item))
-    return out
-
-
-def deserialize_cbor(data: list) -> VocabularyPhraseList:
-    import capo_transcribe.types.vocabulary_phrase
-
-    out: VocabularyPhraseList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_transcribe.types.vocabulary_phrase.deserialize_cbor(item))
     return out

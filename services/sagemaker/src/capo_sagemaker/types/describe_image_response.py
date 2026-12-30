@@ -39,41 +39,6 @@ class DescribeImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImageResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "image_arn" in value:
-        out["ImageArn"] = value["image_arn"]
-    if "image_name" in value:
-        out["ImageName"] = value["image_name"]
-    if "image_status" in value:
-        import capo_sagemaker.types.image_status
-
-        out["ImageStatus"] = capo_sagemaker.types.image_status.serialize_aws_json_1_1(
-            value["image_status"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeImageResponse:
     out: DescribeImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

@@ -9,15 +9,6 @@ CitationList: TypeAlias = list["capo_context.types.citation.Citation"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CitationList) -> list:
-    import capo_context.types.citation
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.citation.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> CitationList:
     import capo_context.types.citation
 

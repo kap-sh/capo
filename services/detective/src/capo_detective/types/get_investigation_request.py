@@ -22,16 +22,3 @@ def serialize_json(value: GetInvestigationRequest) -> dict:
     out["GraphArn"] = value["graph_arn"]
     out["InvestigationId"] = value["investigation_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetInvestigationRequest:
-    out: GetInvestigationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("InvestigationId") is not None:
-        out["investigation_id"] = data["InvestigationId"]
-    else:
-        out["investigation_id"] = ""
-    return out

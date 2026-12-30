@@ -36,22 +36,3 @@ def serialize_json(value: RoutingCriteriaInputStep) -> dict:
             value["expression"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> RoutingCriteriaInputStep:
-    out: RoutingCriteriaInputStep = {}  # type: ignore[typeddict-item]
-    if data.get("Expiry") is not None:
-        import capo_connect.types.routing_criteria_input_step_expiry
-
-        out["expiry"] = (
-            capo_connect.types.routing_criteria_input_step_expiry.deserialize_json(
-                data["Expiry"]
-            )
-        )
-    if data.get("Expression") is not None:
-        import capo_connect.types.expression
-
-        out["expression"] = capo_connect.types.expression.deserialize_json(
-            data["Expression"]
-        )
-    return out

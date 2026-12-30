@@ -55,36 +55,3 @@ def serialize_aws_json_1_0(value: UpdateGlobalSecondaryIndexAction) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateGlobalSecondaryIndexAction:
-    out: UpdateGlobalSecondaryIndexAction = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("ProvisionedThroughput") is not None:
-        import capo_dynamodb.types.provisioned_throughput
-
-        out["provisioned_throughput"] = (
-            capo_dynamodb.types.provisioned_throughput.deserialize_aws_json_1_0(
-                data["ProvisionedThroughput"]
-            )
-        )
-    if data.get("OnDemandThroughput") is not None:
-        import capo_dynamodb.types.on_demand_throughput
-
-        out["on_demand_throughput"] = (
-            capo_dynamodb.types.on_demand_throughput.deserialize_aws_json_1_0(
-                data["OnDemandThroughput"]
-            )
-        )
-    if data.get("WarmThroughput") is not None:
-        import capo_dynamodb.types.warm_throughput
-
-        out["warm_throughput"] = (
-            capo_dynamodb.types.warm_throughput.deserialize_aws_json_1_0(
-                data["WarmThroughput"]
-            )
-        )
-    return out

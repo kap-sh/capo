@@ -16,19 +16,6 @@ class GetServicePrincipalNameResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServicePrincipalNameResponse) -> dict:
-    out: dict = {}
-    if "service_principal_name" in value:
-        import capo_pca_connector_ad.types.service_principal_name
-
-        out["ServicePrincipalName"] = (
-            capo_pca_connector_ad.types.service_principal_name.serialize_json(
-                value["service_principal_name"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetServicePrincipalNameResponse:
     out: GetServicePrincipalNameResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServicePrincipalName") is not None:

@@ -40,61 +40,6 @@ class AnalysisRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRecord) -> dict:
-    out: dict = {}
-    if "analysis_type" in value:
-        import capo_guardduty.types.analysis_type
-
-        out["analysisType"] = capo_guardduty.types.analysis_type.serialize_json(
-            value["analysis_type"]
-        )
-    if "threat_assessment" in value:
-        import capo_guardduty.types.investigation_threat_assessment
-
-        out["threatAssessment"] = (
-            capo_guardduty.types.investigation_threat_assessment.serialize_json(
-                value["threat_assessment"]
-            )
-        )
-    if "kubernetes_policy_violation" in value:
-        import capo_guardduty.types.kubernetes_policy_violation
-
-        out["kubernetesPolicyViolation"] = (
-            capo_guardduty.types.kubernetes_policy_violation.serialize_json(
-                value["kubernetes_policy_violation"]
-            )
-        )
-    if "s3_analysis" in value:
-        import capo_guardduty.types.s3_analysis
-
-        out["s3Analysis"] = capo_guardduty.types.s3_analysis.serialize_json(
-            value["s3_analysis"]
-        )
-    if "processes" in value:
-        import capo_guardduty.types.processes
-
-        out["processes"] = capo_guardduty.types.processes.serialize_json(
-            value["processes"]
-        )
-    if "account_analysis" in value:
-        import capo_guardduty.types.investigation_account_analysis
-
-        out["accountAnalysis"] = (
-            capo_guardduty.types.investigation_account_analysis.serialize_json(
-                value["account_analysis"]
-            )
-        )
-    if "indicators" in value:
-        import capo_guardduty.types.investigation_indicators
-
-        out["indicators"] = (
-            capo_guardduty.types.investigation_indicators.serialize_json(
-                value["indicators"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnalysisRecord:
     out: AnalysisRecord = {}  # type: ignore[typeddict-item]
     if data.get("analysisType") is not None:

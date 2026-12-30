@@ -30,35 +30,6 @@ class TrialComponentSimpleSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrialComponentSimpleSummary) -> dict:
-    out: dict = {}
-    if "trial_component_name" in value:
-        out["TrialComponentName"] = value["trial_component_name"]
-    if "trial_component_arn" in value:
-        out["TrialComponentArn"] = value["trial_component_arn"]
-    if "trial_component_source" in value:
-        import capo_sagemaker.types.trial_component_source
-
-        out["TrialComponentSource"] = (
-            capo_sagemaker.types.trial_component_source.serialize_aws_json_1_1(
-                value["trial_component_source"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "created_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["CreatedBy"] = capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrialComponentSimpleSummary:
     out: TrialComponentSimpleSummary = {}  # type: ignore[typeddict-item]
     if data.get("TrialComponentName") is not None:

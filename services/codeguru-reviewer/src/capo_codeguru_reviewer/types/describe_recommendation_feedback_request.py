@@ -23,18 +23,3 @@ class DescribeRecommendationFeedbackRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeRecommendationFeedbackRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeRecommendationFeedbackRequest:
-    out: DescribeRecommendationFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CodeReviewArn") is not None:
-        out["code_review_arn"] = data["CodeReviewArn"]
-    else:
-        out["code_review_arn"] = ""
-    if data.get("RecommendationId") is not None:
-        out["recommendation_id"] = data["RecommendationId"]
-    else:
-        out["recommendation_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    return out

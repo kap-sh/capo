@@ -28,91 +28,6 @@ class ClassifierEvaluationMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClassifierEvaluationMetrics) -> dict:
-    out: dict = {}
-    if "accuracy" in value:
-        out["Accuracy"] = (
-            "NaN"
-            if value["accuracy"] != value["accuracy"]
-            else "Infinity"
-            if value["accuracy"] == float("inf")
-            else "-Infinity"
-            if value["accuracy"] == float("-inf")
-            else value["accuracy"]
-        )
-    if "precision" in value:
-        out["Precision"] = (
-            "NaN"
-            if value["precision"] != value["precision"]
-            else "Infinity"
-            if value["precision"] == float("inf")
-            else "-Infinity"
-            if value["precision"] == float("-inf")
-            else value["precision"]
-        )
-    if "recall" in value:
-        out["Recall"] = (
-            "NaN"
-            if value["recall"] != value["recall"]
-            else "Infinity"
-            if value["recall"] == float("inf")
-            else "-Infinity"
-            if value["recall"] == float("-inf")
-            else value["recall"]
-        )
-    if "f1_score" in value:
-        out["F1Score"] = (
-            "NaN"
-            if value["f1_score"] != value["f1_score"]
-            else "Infinity"
-            if value["f1_score"] == float("inf")
-            else "-Infinity"
-            if value["f1_score"] == float("-inf")
-            else value["f1_score"]
-        )
-    if "micro_precision" in value:
-        out["MicroPrecision"] = (
-            "NaN"
-            if value["micro_precision"] != value["micro_precision"]
-            else "Infinity"
-            if value["micro_precision"] == float("inf")
-            else "-Infinity"
-            if value["micro_precision"] == float("-inf")
-            else value["micro_precision"]
-        )
-    if "micro_recall" in value:
-        out["MicroRecall"] = (
-            "NaN"
-            if value["micro_recall"] != value["micro_recall"]
-            else "Infinity"
-            if value["micro_recall"] == float("inf")
-            else "-Infinity"
-            if value["micro_recall"] == float("-inf")
-            else value["micro_recall"]
-        )
-    if "micro_f1_score" in value:
-        out["MicroF1Score"] = (
-            "NaN"
-            if value["micro_f1_score"] != value["micro_f1_score"]
-            else "Infinity"
-            if value["micro_f1_score"] == float("inf")
-            else "-Infinity"
-            if value["micro_f1_score"] == float("-inf")
-            else value["micro_f1_score"]
-        )
-    if "hamming_loss" in value:
-        out["HammingLoss"] = (
-            "NaN"
-            if value["hamming_loss"] != value["hamming_loss"]
-            else "Infinity"
-            if value["hamming_loss"] == float("inf")
-            else "-Infinity"
-            if value["hamming_loss"] == float("-inf")
-            else value["hamming_loss"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClassifierEvaluationMetrics:
     out: ClassifierEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Accuracy") is not None:
@@ -135,27 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> ClassifierEvaluationMetrics:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClassifierEvaluationMetrics) -> dict:
-    out: dict = {}
-    if "accuracy" in value:
-        out["Accuracy"] = value["accuracy"]
-    if "precision" in value:
-        out["Precision"] = value["precision"]
-    if "recall" in value:
-        out["Recall"] = value["recall"]
-    if "f1_score" in value:
-        out["F1Score"] = value["f1_score"]
-    if "micro_precision" in value:
-        out["MicroPrecision"] = value["micro_precision"]
-    if "micro_recall" in value:
-        out["MicroRecall"] = value["micro_recall"]
-    if "micro_f1_score" in value:
-        out["MicroF1Score"] = value["micro_f1_score"]
-    if "hamming_loss" in value:
-        out["HammingLoss"] = value["hamming_loss"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ClassifierEvaluationMetrics:
     out: ClassifierEvaluationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Accuracy") is not None:

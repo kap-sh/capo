@@ -42,55 +42,6 @@ class GetAssetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAssetOutput) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_glue.types.created_at
-
-        out["CreatedAt"] = capo_glue.types.created_at.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_glue.types.updated_at
-
-        out["UpdatedAt"] = capo_glue.types.updated_at.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    out["AssetTypeId"] = value["asset_type_id"]
-    if "glossary_terms" in value:
-        import capo_glue.types.glossary_term_id_output_list
-
-        out["GlossaryTerms"] = (
-            capo_glue.types.glossary_term_id_output_list.serialize_aws_json_1_1(
-                value["glossary_terms"]
-            )
-        )
-    if "forms" in value:
-        import capo_glue.types.asset_form_map
-
-        out["Forms"] = capo_glue.types.asset_form_map.serialize_aws_json_1_1(
-            value["forms"]
-        )
-    if "attachments" in value:
-        import capo_glue.types.asset_form_map
-
-        out["Attachments"] = capo_glue.types.asset_form_map.serialize_aws_json_1_1(
-            value["attachments"]
-        )
-    if "iterable_forms" in value:
-        import capo_glue.types.iterable_form_map
-
-        out["IterableForms"] = capo_glue.types.iterable_form_map.serialize_aws_json_1_1(
-            value["iterable_forms"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAssetOutput:
     out: GetAssetOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

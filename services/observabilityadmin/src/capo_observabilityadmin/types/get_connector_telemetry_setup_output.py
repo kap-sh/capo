@@ -29,39 +29,6 @@ class GetConnectorTelemetrySetupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorTelemetrySetupOutput) -> dict:
-    out: dict = {}
-    import capo_observabilityadmin.types.setup_artifact_list
-
-    out["Artifacts"] = capo_observabilityadmin.types.setup_artifact_list.serialize_json(
-        value["artifacts"]
-    )
-    if "required_permissions_to_apply" in value:
-        import capo_observabilityadmin.types.permission_list
-
-        out["RequiredPermissionsToApply"] = (
-            capo_observabilityadmin.types.permission_list.serialize_json(
-                value["required_permissions_to_apply"]
-            )
-        )
-    import capo_observabilityadmin.types.setup_format
-
-    out["Format"] = capo_observabilityadmin.types.setup_format.serialize_json(
-        value["format"]
-    )
-    if "provider" in value:
-        import capo_observabilityadmin.types.connector_provider
-
-        out["Provider"] = (
-            capo_observabilityadmin.types.connector_provider.serialize_json(
-                value["provider"]
-            )
-        )
-    if "manifest_version" in value:
-        out["ManifestVersion"] = value["manifest_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectorTelemetrySetupOutput:
     out: GetConnectorTelemetrySetupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Artifacts") is not None:

@@ -16,18 +16,6 @@ class ModifyListenerOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyListenerOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "listeners" in value:
-        import capo_elastic_load_balancing_v2.types.listeners
-
-        capo_elastic_load_balancing_v2.types.listeners.serialize_query(
-            value["listeners"], pairs, f"{key_prefix}Listeners"
-        )
-
-
 def deserialize_query(el: Element) -> ModifyListenerOutput:
     out: ModifyListenerOutput = {}  # type: ignore[typeddict-item]
     child_listeners = el.find("Listeners")

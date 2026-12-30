@@ -108,61 +108,6 @@ def serialize_json(value: UpdateUserSettingsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateUserSettingsRequest:
-    out: UpdateUserSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("userSettingsArn") is not None:
-        out["user_settings_arn"] = data["userSettingsArn"]
-    else:
-        out["user_settings_arn"] = ""
-    if data.get("copyAllowed") is not None:
-        out["copy_allowed"] = data["copyAllowed"]
-    if data.get("pasteAllowed") is not None:
-        out["paste_allowed"] = data["pasteAllowed"]
-    if data.get("downloadAllowed") is not None:
-        out["download_allowed"] = data["downloadAllowed"]
-    if data.get("uploadAllowed") is not None:
-        out["upload_allowed"] = data["uploadAllowed"]
-    if data.get("printAllowed") is not None:
-        out["print_allowed"] = data["printAllowed"]
-    if data.get("disconnectTimeoutInMinutes") is not None:
-        out["disconnect_timeout_in_minutes"] = data["disconnectTimeoutInMinutes"]
-    if data.get("idleDisconnectTimeoutInMinutes") is not None:
-        out["idle_disconnect_timeout_in_minutes"] = data[
-            "idleDisconnectTimeoutInMinutes"
-        ]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("cookieSynchronizationConfiguration") is not None:
-        import capo_workspaces_web.types.cookie_synchronization_configuration
-
-        out["cookie_synchronization_configuration"] = (
-            capo_workspaces_web.types.cookie_synchronization_configuration.deserialize_json(
-                data["cookieSynchronizationConfiguration"]
-            )
-        )
-    if data.get("deepLinkAllowed") is not None:
-        out["deep_link_allowed"] = data["deepLinkAllowed"]
-    if data.get("toolbarConfiguration") is not None:
-        import capo_workspaces_web.types.toolbar_configuration
-
-        out["toolbar_configuration"] = (
-            capo_workspaces_web.types.toolbar_configuration.deserialize_json(
-                data["toolbarConfiguration"]
-            )
-        )
-    if data.get("brandingConfigurationInput") is not None:
-        import capo_workspaces_web.types.branding_configuration_update_input
-
-        out["branding_configuration_input"] = (
-            capo_workspaces_web.types.branding_configuration_update_input.deserialize_json(
-                data["brandingConfigurationInput"]
-            )
-        )
-    if data.get("webAuthnAllowed") is not None:
-        out["web_authn_allowed"] = data["webAuthnAllowed"]
-    return out
-
-
 def redact_sensitive(value: UpdateUserSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cookie_synchronization_configuration" in value:

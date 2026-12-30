@@ -11,15 +11,6 @@ AlternateSoftwares: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlternateSoftwares) -> list:
-    import capo_panorama.types.alternate_software_metadata
-
-    out: list = []
-    for item in value:
-        out.append(capo_panorama.types.alternate_software_metadata.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AlternateSoftwares:
     import capo_panorama.types.alternate_software_metadata
 

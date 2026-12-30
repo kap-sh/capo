@@ -22,14 +22,3 @@ def serialize_aws_json_1_1(value: DeleteReplicationSubnetGroupMessage) -> dict:
         "replication_subnet_group_identifier"
     ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteReplicationSubnetGroupMessage:
-    out: DeleteReplicationSubnetGroupMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationSubnetGroupIdentifier") is not None:
-        out["replication_subnet_group_identifier"] = data[
-            "ReplicationSubnetGroupIdentifier"
-        ]
-    else:
-        out["replication_subnet_group_identifier"] = ""
-    return out

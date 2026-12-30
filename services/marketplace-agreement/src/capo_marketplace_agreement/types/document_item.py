@@ -20,17 +20,6 @@ class DocumentItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DocumentItem) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DocumentItem:
     out: DocumentItem = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -43,17 +32,6 @@ def deserialize_aws_json_1_0(data: dict) -> DocumentItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentItem) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "url" in value:
-        out["url"] = value["url"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DocumentItem:
     out: DocumentItem = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

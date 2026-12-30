@@ -23,14 +23,3 @@ def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
     if "auto_enable" in value:
         out["AutoEnable"] = value["auto_enable"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateOrganizationConfigurationRequest:
-    out: UpdateOrganizationConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GraphArn") is not None:
-        out["graph_arn"] = data["GraphArn"]
-    else:
-        out["graph_arn"] = ""
-    if data.get("AutoEnable") is not None:
-        out["auto_enable"] = data["AutoEnable"]
-    return out

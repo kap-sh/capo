@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.parameters_list
     import capo_redshift.types.string
@@ -33,18 +31,3 @@ def serialize_query(
         capo_redshift.types.parameters_list.serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )
-
-
-def deserialize_query(el: Element) -> ModifyClusterParameterGroupMessage:
-    out: ModifyClusterParameterGroupMessage = {}  # type: ignore[typeddict-item]
-    child_parameter_group_name = el.find("ParameterGroupName")
-    if child_parameter_group_name is not None:
-        out["parameter_group_name"] = str(child_parameter_group_name.text or "")
-    child_parameters = el.find("Parameters")
-    if child_parameters is not None:
-        import capo_redshift.types.parameters_list
-
-        out["parameters"] = capo_redshift.types.parameters_list.deserialize_query(
-            child_parameters
-        )
-    return out

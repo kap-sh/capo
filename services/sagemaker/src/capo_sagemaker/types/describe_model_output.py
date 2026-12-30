@@ -49,63 +49,6 @@ class DescribeModelOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeModelOutput) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "primary_container" in value:
-        import capo_sagemaker.types.container_definition
-
-        out["PrimaryContainer"] = (
-            capo_sagemaker.types.container_definition.serialize_aws_json_1_1(
-                value["primary_container"]
-            )
-        )
-    if "containers" in value:
-        import capo_sagemaker.types.container_definition_list
-
-        out["Containers"] = (
-            capo_sagemaker.types.container_definition_list.serialize_aws_json_1_1(
-                value["containers"]
-            )
-        )
-    if "inference_execution_config" in value:
-        import capo_sagemaker.types.inference_execution_config
-
-        out["InferenceExecutionConfig"] = (
-            capo_sagemaker.types.inference_execution_config.serialize_aws_json_1_1(
-                value["inference_execution_config"]
-            )
-        )
-    if "execution_role_arn" in value:
-        out["ExecutionRoleArn"] = value["execution_role_arn"]
-    if "vpc_config" in value:
-        import capo_sagemaker.types.vpc_config
-
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
-            value["vpc_config"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    if "enable_network_isolation" in value:
-        out["EnableNetworkIsolation"] = value["enable_network_isolation"]
-    if "deployment_recommendation" in value:
-        import capo_sagemaker.types.deployment_recommendation
-
-        out["DeploymentRecommendation"] = (
-            capo_sagemaker.types.deployment_recommendation.serialize_aws_json_1_1(
-                value["deployment_recommendation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeModelOutput:
     out: DescribeModelOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

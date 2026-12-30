@@ -31,18 +31,3 @@ def serialize_json(value: UpdateResourceShareRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateResourceShareRequest:
-    out: UpdateResourceShareRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceShareArn") is not None:
-        out["resource_share_arn"] = data["resourceShareArn"]
-    else:
-        out["resource_share_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("allowExternalPrincipals") is not None:
-        out["allow_external_principals"] = data["allowExternalPrincipals"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

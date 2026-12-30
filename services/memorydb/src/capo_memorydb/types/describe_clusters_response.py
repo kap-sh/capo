@@ -17,19 +17,6 @@ class DescribeClustersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClustersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "clusters" in value:
-        import capo_memorydb.types.cluster_list
-
-        out["Clusters"] = capo_memorydb.types.cluster_list.serialize_aws_json_1_1(
-            value["clusters"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeClustersResponse:
     out: DescribeClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClustersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeClustersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "clusters" in value:
-        import capo_memorydb.types.cluster_list
-
-        out["Clusters"] = capo_memorydb.types.cluster_list.serialize_cbor(
-            value["clusters"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeClustersResponse:
     out: DescribeClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

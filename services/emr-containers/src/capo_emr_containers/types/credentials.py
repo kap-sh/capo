@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_emr_containers.errors import DeserializationError, SerializationError
+from capo_emr_containers.errors import DeserializationError
 from capo_emr_containers.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,17 +19,6 @@ Credentials: TypeAlias = CredentialsTokenMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Credentials) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"Credentials: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "token" in value:
-        return {"token": value["token"]}
-    else:
-        raise SerializationError("Credentials: no variant present")
-
-
 def deserialize_json(data: dict) -> Credentials:
     if data.get("token") is not None:
         return {"token": data["token"]}

@@ -51,65 +51,6 @@ class Workteam(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Workteam) -> dict:
-    out: dict = {}
-    if "workteam_name" in value:
-        out["WorkteamName"] = value["workteam_name"]
-    if "member_definitions" in value:
-        import capo_sagemaker.types.member_definitions
-
-        out["MemberDefinitions"] = (
-            capo_sagemaker.types.member_definitions.serialize_aws_json_1_1(
-                value["member_definitions"]
-            )
-        )
-    if "workteam_arn" in value:
-        out["WorkteamArn"] = value["workteam_arn"]
-    if "workforce_arn" in value:
-        out["WorkforceArn"] = value["workforce_arn"]
-    if "product_listing_ids" in value:
-        import capo_sagemaker.types.product_listings
-
-        out["ProductListingIds"] = (
-            capo_sagemaker.types.product_listings.serialize_aws_json_1_1(
-                value["product_listing_ids"]
-            )
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "sub_domain" in value:
-        out["SubDomain"] = value["sub_domain"]
-    if "create_date" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreateDate"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["create_date"]
-        )
-    if "last_updated_date" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastUpdatedDate"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated_date"]
-        )
-    if "notification_configuration" in value:
-        import capo_sagemaker.types.notification_configuration
-
-        out["NotificationConfiguration"] = (
-            capo_sagemaker.types.notification_configuration.serialize_aws_json_1_1(
-                value["notification_configuration"]
-            )
-        )
-    if "worker_access_configuration" in value:
-        import capo_sagemaker.types.worker_access_configuration
-
-        out["WorkerAccessConfiguration"] = (
-            capo_sagemaker.types.worker_access_configuration.serialize_aws_json_1_1(
-                value["worker_access_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Workteam:
     out: Workteam = {}  # type: ignore[typeddict-item]
     if data.get("WorkteamName") is not None:

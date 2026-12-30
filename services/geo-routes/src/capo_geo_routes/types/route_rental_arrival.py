@@ -21,18 +21,6 @@ class RouteRentalArrival(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteRentalArrival) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.route_rental_place
-
-    out["Place"] = capo_geo_routes.types.route_rental_place.serialize_json(
-        value["place"]
-    )
-    if "time" in value:
-        out["Time"] = value["time"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteRentalArrival:
     out: RouteRentalArrival = {}  # type: ignore[typeddict-item]
     if data.get("Place") is not None:

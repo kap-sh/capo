@@ -14,15 +14,6 @@ class DeleteImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteImageResult) -> dict:
-    out: dict = {}
-    if "image" in value:
-        import capo_appstream.types.image
-
-        out["Image"] = capo_appstream.types.image.serialize_aws_json_1_1(value["image"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteImageResult:
     out: DeleteImageResult = {}  # type: ignore[typeddict-item]
     if data.get("Image") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteImageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteImageResult) -> dict:
-    out: dict = {}
-    if "image" in value:
-        import capo_appstream.types.image
-
-        out["Image"] = capo_appstream.types.image.serialize_cbor(value["image"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteImageResult:
     out: DeleteImageResult = {}  # type: ignore[typeddict-item]
     if data.get("Image") is not None:

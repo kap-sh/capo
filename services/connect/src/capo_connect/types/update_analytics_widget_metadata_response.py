@@ -8,11 +8,6 @@ class UpdateAnalyticsWidgetMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalyticsWidgetMetadataResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAnalyticsWidgetMetadataResponse:
     out: UpdateAnalyticsWidgetMetadataResponse = {}  # type: ignore[typeddict-item]
     return out

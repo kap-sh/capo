@@ -23,21 +23,6 @@ class CreateKeysAndCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKeysAndCertificateResponse) -> dict:
-    out: dict = {}
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    if "certificate_id" in value:
-        out["certificateId"] = value["certificate_id"]
-    if "certificate_pem" in value:
-        out["certificatePem"] = value["certificate_pem"]
-    if "key_pair" in value:
-        import capo_iot.types.key_pair
-
-        out["keyPair"] = capo_iot.types.key_pair.serialize_json(value["key_pair"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateKeysAndCertificateResponse:
     out: CreateKeysAndCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:

@@ -40,24 +40,3 @@ def serialize_json(value: UpdateAccountSettingsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAccountSettingsRequest:
-    out: UpdateAccountSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeletionProtection") is not None:
-        import capo_appconfig.types.deletion_protection_settings
-
-        out["deletion_protection"] = (
-            capo_appconfig.types.deletion_protection_settings.deserialize_json(
-                data["DeletionProtection"]
-            )
-        )
-    if data.get("VendedMetrics") is not None:
-        import capo_appconfig.types.vended_metrics_settings
-
-        out["vended_metrics"] = (
-            capo_appconfig.types.vended_metrics_settings.deserialize_json(
-                data["VendedMetrics"]
-            )
-        )
-    return out

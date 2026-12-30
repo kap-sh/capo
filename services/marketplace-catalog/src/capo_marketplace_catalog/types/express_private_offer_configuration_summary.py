@@ -21,21 +21,6 @@ class ExpressPrivateOfferConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpressPrivateOfferConfigurationSummary) -> dict:
-    out: dict = {}
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "state" in value:
-        import capo_marketplace_catalog.types.express_private_offer_configuration_state_string
-
-        out["State"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_state_string.serialize_json(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExpressPrivateOfferConfigurationSummary:
     out: ExpressPrivateOfferConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProductId") is not None:

@@ -20,16 +20,3 @@ class DescribeQuickConnectRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeQuickConnectRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeQuickConnectRequest:
-    out: DescribeQuickConnectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("QuickConnectId") is not None:
-        out["quick_connect_id"] = data["QuickConnectId"]
-    else:
-        out["quick_connect_id"] = ""
-    return out

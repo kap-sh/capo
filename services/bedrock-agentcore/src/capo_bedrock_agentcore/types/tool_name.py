@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#ToolName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ToolName: TypeAlias = Literal[
     "executeCode",
@@ -18,7 +18,3 @@ ToolName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ToolName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ToolName:
-    return cast(ToolName, data)

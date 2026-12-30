@@ -2,8 +2,6 @@
 
 from typing_extensions import TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 
 class GetOTelEnrichmentInput(TypedDict, closed=True):
     pass
@@ -15,11 +13,6 @@ def serialize_aws_json_1_0(value: GetOTelEnrichmentInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GetOTelEnrichmentInput:
-    out: GetOTelEnrichmentInput = {}  # type: ignore[typeddict-item]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: GetOTelEnrichmentInput, pairs: list[tuple[str, str]], prefix: str
@@ -27,17 +20,7 @@ def serialize_query(
     pass
 
 
-def deserialize_query(el: Element) -> GetOTelEnrichmentInput:
-    out: GetOTelEnrichmentInput = {}  # type: ignore[typeddict-item]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetOTelEnrichmentInput) -> dict:
     out: dict = {}
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetOTelEnrichmentInput:
-    out: GetOTelEnrichmentInput = {}  # type: ignore[typeddict-item]
     return out

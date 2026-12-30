@@ -20,16 +20,3 @@ def serialize_json(value: __listOfAutomatedDiscoveryAccountUpdate) -> list:
             capo_macie2.types.automated_discovery_account_update.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfAutomatedDiscoveryAccountUpdate:
-    import capo_macie2.types.automated_discovery_account_update
-
-    out: __listOfAutomatedDiscoveryAccountUpdate = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_macie2.types.automated_discovery_account_update.deserialize_json(item)
-        )
-    return out

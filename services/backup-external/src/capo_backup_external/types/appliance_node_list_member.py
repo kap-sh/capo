@@ -47,57 +47,6 @@ class ApplianceNodeListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplianceNodeListMember) -> dict:
-    out: dict = {}
-    out["ApplianceArn"] = value["appliance_arn"]
-    out["NodeArn"] = value["node_arn"]
-    out["IpAddress"] = value["ip_address"]
-    import capo_backup_external.types.appliance_environment_type
-
-    out["EnvironmentType"] = (
-        capo_backup_external.types.appliance_environment_type.serialize_json(
-            value["environment_type"]
-        )
-    )
-    import capo_backup_external.types.node_management_status
-
-    out["NodeManagementStatus"] = (
-        capo_backup_external.types.node_management_status.serialize_json(
-            value["node_management_status"]
-        )
-    )
-    if "health_status" in value:
-        import capo_backup_external.types.node_health_status
-
-        out["HealthStatus"] = (
-            capo_backup_external.types.node_health_status.serialize_json(
-                value["health_status"]
-            )
-        )
-    if "notifications" in value:
-        import capo_backup_external.types.notification_list
-
-        out["Notifications"] = (
-            capo_backup_external.types.notification_list.serialize_json(
-                value["notifications"]
-            )
-        )
-    import capo_backup_external.types._prelude.timestamp
-
-    out["CreatedAt"] = capo_backup_external.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "deleted_at" in value:
-        import capo_backup_external.types._prelude.timestamp
-
-        out["DeletedAt"] = capo_backup_external.types._prelude.timestamp.serialize_json(
-            value["deleted_at"]
-        )
-    if "software_version" in value:
-        out["SoftwareVersion"] = value["software_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplianceNodeListMember:
     out: ApplianceNodeListMember = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:

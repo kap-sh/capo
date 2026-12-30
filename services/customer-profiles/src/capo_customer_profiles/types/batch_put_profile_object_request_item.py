@@ -24,19 +24,6 @@ def serialize_json(value: BatchPutProfileObjectRequestItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchPutProfileObjectRequestItem:
-    out: BatchPutProfileObjectRequestItem = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Object") is not None:
-        out["object"] = data["Object"]
-    else:
-        out["object"] = ""
-    return out
-
-
 def redact_sensitive(value: BatchPutProfileObjectRequestItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "object" in value:

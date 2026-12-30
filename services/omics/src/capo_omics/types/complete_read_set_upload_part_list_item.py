@@ -24,20 +24,3 @@ def serialize_json(value: CompleteReadSetUploadPartListItem) -> dict:
     out["partSource"] = value["part_source"]
     out["checksum"] = value["checksum"]
     return out
-
-
-def deserialize_json(data: dict) -> CompleteReadSetUploadPartListItem:
-    out: CompleteReadSetUploadPartListItem = {}  # type: ignore[typeddict-item]
-    if data.get("partNumber") is not None:
-        out["part_number"] = data["partNumber"]
-    else:
-        out["part_number"] = 0
-    if data.get("partSource") is not None:
-        out["part_source"] = data["partSource"]
-    else:
-        out["part_source"] = ""
-    if data.get("checksum") is not None:
-        out["checksum"] = data["checksum"]
-    else:
-        out["checksum"] = ""
-    return out

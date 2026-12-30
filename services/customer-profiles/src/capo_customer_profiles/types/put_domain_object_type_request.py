@@ -55,39 +55,6 @@ def serialize_json(value: PutDomainObjectTypeRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutDomainObjectTypeRequest:
-    out: PutDomainObjectTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("ObjectTypeName") is not None:
-        out["object_type_name"] = data["ObjectTypeName"]
-    else:
-        out["object_type_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EncryptionKey") is not None:
-        out["encryption_key"] = data["EncryptionKey"]
-    if data.get("Fields") is not None:
-        import capo_customer_profiles.types.domain_object_type_fields
-
-        out["fields"] = (
-            capo_customer_profiles.types.domain_object_type_fields.deserialize_json(
-                data["Fields"]
-            )
-        )
-    else:
-        out["fields"] = {}
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: PutDomainObjectTypeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

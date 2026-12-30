@@ -46,27 +46,6 @@ def serialize_aws_json_1_0(value: NotifyResourceDeploymentStatusChangeInput) -> 
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NotifyResourceDeploymentStatusChangeInput:
-    out: NotifyResourceDeploymentStatusChangeInput = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("outputs") is not None:
-        import capo_proton.types.outputs_list
-
-        out["outputs"] = capo_proton.types.outputs_list.deserialize_aws_json_1_0(
-            data["outputs"]
-        )
-    if data.get("deploymentId") is not None:
-        out["deployment_id"] = data["deploymentId"]
-    if data.get("statusMessage") is not None:
-        out["status_message"] = data["statusMessage"]
-    return out
-
-
 def redact_sensitive(
     value: NotifyResourceDeploymentStatusChangeInput,
 ) -> dict[str, Any]:

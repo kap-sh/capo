@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.dynamodb#ComparisonOperator``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ComparisonOperator: TypeAlias = Literal[
     "EQ",
@@ -22,7 +22,3 @@ ComparisonOperator: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ComparisonOperator) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> ComparisonOperator:
-    return cast(ComparisonOperator, data)

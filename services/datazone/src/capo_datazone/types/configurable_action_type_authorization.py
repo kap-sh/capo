@@ -9,9 +9,5 @@ ConfigurableActionTypeAuthorization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurableActionTypeAuthorization) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ConfigurableActionTypeAuthorization:
     return cast(ConfigurableActionTypeAuthorization, data)

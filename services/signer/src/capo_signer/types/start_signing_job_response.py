@@ -17,15 +17,6 @@ class StartSigningJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSigningJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "job_owner" in value:
-        out["jobOwner"] = value["job_owner"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartSigningJobResponse:
     out: StartSigningJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

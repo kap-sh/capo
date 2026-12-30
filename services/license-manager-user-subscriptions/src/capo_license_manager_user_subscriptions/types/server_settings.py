@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_license_manager_user_subscriptions.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_license_manager_user_subscriptions.types._unknown import UnknownUnionMember
@@ -39,21 +38,3 @@ def serialize_json(value: ServerSettings) -> dict:
         }
     else:
         raise SerializationError("ServerSettings: no variant present")
-
-
-def deserialize_json(data: dict) -> ServerSettings:
-    if data.get("RdsSalSettings") is not None:
-        import capo_license_manager_user_subscriptions.types.rds_sal_settings
-
-        return {
-            "RdsSalSettings": capo_license_manager_user_subscriptions.types.rds_sal_settings.deserialize_json(
-                data["RdsSalSettings"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ServerSettings: no recognized variant key")

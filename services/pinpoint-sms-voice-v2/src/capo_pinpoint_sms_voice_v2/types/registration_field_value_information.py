@@ -31,28 +31,6 @@ class RegistrationFieldValueInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationFieldValueInformation) -> dict:
-    out: dict = {}
-    out["FieldPath"] = value["field_path"]
-    if "select_choices" in value:
-        import capo_pinpoint_sms_voice_v2.types.select_choice_list
-
-        out["SelectChoices"] = (
-            capo_pinpoint_sms_voice_v2.types.select_choice_list.serialize_aws_json_1_0(
-                value["select_choices"]
-            )
-        )
-    if "text_value" in value:
-        out["TextValue"] = value["text_value"]
-    if "registration_attachment_id" in value:
-        out["RegistrationAttachmentId"] = value["registration_attachment_id"]
-    if "denied_reason" in value:
-        out["DeniedReason"] = value["denied_reason"]
-    if "feedback" in value:
-        out["Feedback"] = value["feedback"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldValueInformation:
     out: RegistrationFieldValueInformation = {}  # type: ignore[typeddict-item]
     if data.get("FieldPath") is not None:

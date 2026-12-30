@@ -61,38 +61,3 @@ def serialize_json(value: MetricDatum) -> dict:
             value["statistic_values"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> MetricDatum:
-    out: MetricDatum = {}  # type: ignore[typeddict-item]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    else:
-        out["metric_name"] = ""
-    if data.get("Timestamp") is not None:
-        import capo_mwaa.types._prelude.timestamp
-
-        out["timestamp"] = capo_mwaa.types._prelude.timestamp.deserialize_json(
-            data["Timestamp"]
-        )
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("Dimensions") is not None:
-        import capo_mwaa.types.dimensions
-
-        out["dimensions"] = capo_mwaa.types.dimensions.deserialize_json(
-            data["Dimensions"]
-        )
-    if data.get("Value") is not None:
-        out["value"] = float(data["Value"])
-    if data.get("Unit") is not None:
-        out["unit"] = data["Unit"]
-    if data.get("StatisticValues") is not None:
-        import capo_mwaa.types.statistic_set
-
-        out["statistic_values"] = capo_mwaa.types.statistic_set.deserialize_json(
-            data["StatisticValues"]
-        )
-    return out

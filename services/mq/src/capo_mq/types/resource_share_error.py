@@ -18,17 +18,6 @@ class ResourceShareError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceShareError) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "resource_share_arn" in value:
-        out["resourceShareArn"] = value["resource_share_arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceShareError:
     out: ResourceShareError = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

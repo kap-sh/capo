@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.assertion_encryption_mode_type
     import capo_iam.types.context_provider
@@ -77,50 +75,6 @@ def serialize_query(
                 str(value["identity_center_instance_arn"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> CreateSAMLProviderRequest:
-    out: CreateSAMLProviderRequest = {}  # type: ignore[typeddict-item]
-    child_saml_metadata_document = el.find("SAMLMetadataDocument")
-    if child_saml_metadata_document is not None:
-        out["saml_metadata_document"] = str(child_saml_metadata_document.text or "")
-    else:
-        out["saml_metadata_document"] = ""
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_iam.types.tag_list_type
-
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
-    child_assertion_encryption_mode = el.find("AssertionEncryptionMode")
-    if child_assertion_encryption_mode is not None:
-        import capo_iam.types.assertion_encryption_mode_type
-
-        out["assertion_encryption_mode"] = (
-            capo_iam.types.assertion_encryption_mode_type.deserialize_query(
-                child_assertion_encryption_mode
-            )
-        )
-    child_add_private_key = el.find("AddPrivateKey")
-    if child_add_private_key is not None:
-        out["add_private_key"] = str(child_add_private_key.text or "")
-    child_context_provider = el.find("ContextProvider")
-    if child_context_provider is not None:
-        import capo_iam.types.context_provider
-
-        out["context_provider"] = capo_iam.types.context_provider.deserialize_query(
-            child_context_provider
-        )
-    child_identity_center_instance_arn = el.find("IdentityCenterInstanceArn")
-    if child_identity_center_instance_arn is not None:
-        out["identity_center_instance_arn"] = str(
-            child_identity_center_instance_arn.text or ""
-        )
-    return out
 
 
 def redact_sensitive(value: CreateSAMLProviderRequest) -> dict[str, Any]:

@@ -60,65 +60,6 @@ class GetPackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPackageVersionResponse) -> dict:
-    out: dict = {}
-    if "package_version_arn" in value:
-        out["packageVersionArn"] = value["package_version_arn"]
-    if "package_name" in value:
-        out["packageName"] = value["package_name"]
-    if "version_name" in value:
-        out["versionName"] = value["version_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "attributes" in value:
-        import capo_iot.types.resource_attributes
-
-        out["attributes"] = capo_iot.types.resource_attributes.serialize_json(
-            value["attributes"]
-        )
-    if "artifact" in value:
-        import capo_iot.types.package_version_artifact
-
-        out["artifact"] = capo_iot.types.package_version_artifact.serialize_json(
-            value["artifact"]
-        )
-    if "status" in value:
-        import capo_iot.types.package_version_status
-
-        out["status"] = capo_iot.types.package_version_status.serialize_json(
-            value["status"]
-        )
-    if "error_reason" in value:
-        out["errorReason"] = value["error_reason"]
-    if "creation_date" in value:
-        import capo_iot.types.creation_date
-
-        out["creationDate"] = capo_iot.types.creation_date.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.last_modified_date
-
-        out["lastModifiedDate"] = capo_iot.types.last_modified_date.serialize_json(
-            value["last_modified_date"]
-        )
-    if "sbom" in value:
-        import capo_iot.types.sbom
-
-        out["sbom"] = capo_iot.types.sbom.serialize_json(value["sbom"])
-    if "sbom_validation_status" in value:
-        import capo_iot.types.sbom_validation_status
-
-        out["sbomValidationStatus"] = (
-            capo_iot.types.sbom_validation_status.serialize_json(
-                value["sbom_validation_status"]
-            )
-        )
-    if "recipe" in value:
-        out["recipe"] = value["recipe"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPackageVersionResponse:
     out: GetPackageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageVersionArn") is not None:

@@ -28,21 +28,6 @@ def serialize_json(value: BatchDeleteEvaluationJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchDeleteEvaluationJobRequest:
-    out: BatchDeleteEvaluationJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobIdentifiers") is not None:
-        import capo_bedrock.types.evaluation_job_identifiers
-
-        out["job_identifiers"] = (
-            capo_bedrock.types.evaluation_job_identifiers.deserialize_json(
-                data["jobIdentifiers"]
-            )
-        )
-    else:
-        out["job_identifiers"] = []
-    return out
-
-
 def redact_sensitive(value: BatchDeleteEvaluationJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_identifiers" in value:

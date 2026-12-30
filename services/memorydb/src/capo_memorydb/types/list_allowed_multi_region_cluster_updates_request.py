@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: ListAllowedMultiRegionClusterUpdatesRequest) -
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListAllowedMultiRegionClusterUpdatesRequest:
-    out: ListAllowedMultiRegionClusterUpdatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiRegionClusterName") is not None:
-        out["multi_region_cluster_name"] = data["MultiRegionClusterName"]
-    else:
-        out["multi_region_cluster_name"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListAllowedMultiRegionClusterUpdatesRequest) -> dict:
     out: dict = {}
     out["MultiRegionClusterName"] = value["multi_region_cluster_name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListAllowedMultiRegionClusterUpdatesRequest:
-    out: ListAllowedMultiRegionClusterUpdatesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiRegionClusterName") is not None:
-        out["multi_region_cluster_name"] = data["MultiRegionClusterName"]
-    else:
-        out["multi_region_cluster_name"] = ""
     return out

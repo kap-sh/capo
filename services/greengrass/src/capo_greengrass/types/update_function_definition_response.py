@@ -8,11 +8,6 @@ class UpdateFunctionDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFunctionDefinitionResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateFunctionDefinitionResponse:
     out: UpdateFunctionDefinitionResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -16,19 +16,6 @@ class GetContainerServiceDeploymentsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContainerServiceDeploymentsResult) -> dict:
-    out: dict = {}
-    if "deployments" in value:
-        import capo_lightsail.types.container_service_deployment_list
-
-        out["deployments"] = (
-            capo_lightsail.types.container_service_deployment_list.serialize_aws_json_1_1(
-                value["deployments"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContainerServiceDeploymentsResult:
     out: GetContainerServiceDeploymentsResult = {}  # type: ignore[typeddict-item]
     if data.get("deployments") is not None:

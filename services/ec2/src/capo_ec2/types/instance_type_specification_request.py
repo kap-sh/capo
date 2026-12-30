@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.supported_instance_type_request_set
     import capo_ec2.types.unsupported_instance_type_request_set
@@ -43,26 +41,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}UnsupportedInstanceType",
         )
-
-
-def deserialize_ec2_query(el: Element) -> InstanceTypeSpecificationRequest:
-    out: InstanceTypeSpecificationRequest = {}  # type: ignore[typeddict-item]
-    child_supported_instance_types = el.find("SupportedInstanceType")
-    if child_supported_instance_types is not None:
-        import capo_ec2.types.supported_instance_type_request_set
-
-        out["supported_instance_types"] = (
-            capo_ec2.types.supported_instance_type_request_set.deserialize_ec2_query(
-                child_supported_instance_types
-            )
-        )
-    child_unsupported_instance_types = el.find("UnsupportedInstanceType")
-    if child_unsupported_instance_types is not None:
-        import capo_ec2.types.unsupported_instance_type_request_set
-
-        out["unsupported_instance_types"] = (
-            capo_ec2.types.unsupported_instance_type_request_set.deserialize_ec2_query(
-                child_unsupported_instance_types
-            )
-        )
-    return out

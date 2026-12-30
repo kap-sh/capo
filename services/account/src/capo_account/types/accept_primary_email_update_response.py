@@ -19,15 +19,6 @@ class AcceptPrimaryEmailUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptPrimaryEmailUpdateResponse) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "mpa_session_arn" in value:
-        out["MpaSessionArn"] = value["mpa_session_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> AcceptPrimaryEmailUpdateResponse:
     out: AcceptPrimaryEmailUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

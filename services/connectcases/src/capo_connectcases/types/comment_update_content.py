@@ -22,16 +22,3 @@ def serialize_json(value: CommentUpdateContent) -> dict:
     out["body"] = value["body"]
     out["contentType"] = value["content_type"]
     return out
-
-
-def deserialize_json(data: dict) -> CommentUpdateContent:
-    out: CommentUpdateContent = {}  # type: ignore[typeddict-item]
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    else:
-        out["body"] = ""
-    if data.get("contentType") is not None:
-        out["content_type"] = data["contentType"]
-    else:
-        out["content_type"] = ""
-    return out

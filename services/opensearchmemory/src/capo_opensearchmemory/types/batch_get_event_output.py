@@ -19,23 +19,6 @@ class BatchGetEventOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetEventOutput) -> dict:
-    out: dict = {}
-    import capo_opensearchmemory.types.event_list
-
-    out["events"] = capo_opensearchmemory.types.event_list.serialize_aws_json_1_0(
-        value["events"]
-    )
-    import capo_opensearchmemory.types.batch_get_event_error_list
-
-    out["errors"] = (
-        capo_opensearchmemory.types.batch_get_event_error_list.serialize_aws_json_1_0(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchGetEventOutput:
     out: BatchGetEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:

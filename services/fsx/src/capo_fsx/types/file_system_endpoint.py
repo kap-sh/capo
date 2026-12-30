@@ -22,29 +22,6 @@ class FileSystemEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemEndpoint) -> dict:
-    out: dict = {}
-    if "dns_name" in value:
-        out["DNSName"] = value["dns_name"]
-    if "ip_addresses" in value:
-        import capo_fsx.types.ontap_endpoint_ip_addresses
-
-        out["IpAddresses"] = (
-            capo_fsx.types.ontap_endpoint_ip_addresses.serialize_aws_json_1_1(
-                value["ip_addresses"]
-            )
-        )
-    if "ipv6_addresses" in value:
-        import capo_fsx.types.ontap_endpoint_ip_addresses
-
-        out["Ipv6Addresses"] = (
-            capo_fsx.types.ontap_endpoint_ip_addresses.serialize_aws_json_1_1(
-                value["ipv6_addresses"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FileSystemEndpoint:
     out: FileSystemEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("DNSName") is not None:

@@ -20,23 +20,6 @@ class GetEnvironmentCredentialsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentCredentialsOutput) -> dict:
-    out: dict = {}
-    if "access_key_id" in value:
-        out["accessKeyId"] = value["access_key_id"]
-    if "secret_access_key" in value:
-        out["secretAccessKey"] = value["secret_access_key"]
-    if "session_token" in value:
-        out["sessionToken"] = value["session_token"]
-    if "expiration" in value:
-        import capo_datazone._protocol.serialize
-
-        out["expiration"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["expiration"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEnvironmentCredentialsOutput:
     out: GetEnvironmentCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: DeleteApiKeyCredentialProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteApiKeyCredentialProviderRequest:
-    out: DeleteApiKeyCredentialProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    return out

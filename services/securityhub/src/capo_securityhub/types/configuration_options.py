@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securityhub.errors import DeserializationError, SerializationError
+from capo_securityhub.errors import DeserializationError
 from capo_securityhub.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -68,79 +68,6 @@ ConfigurationOptions: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationOptions) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ConfigurationOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "Integer" in value:
-        import capo_securityhub.types.integer_configuration_options
-
-        return {
-            "Integer": capo_securityhub.types.integer_configuration_options.serialize_json(
-                value["Integer"]
-            )
-        }
-    elif "IntegerList" in value:
-        import capo_securityhub.types.integer_list_configuration_options
-
-        return {
-            "IntegerList": capo_securityhub.types.integer_list_configuration_options.serialize_json(
-                value["IntegerList"]
-            )
-        }
-    elif "Double" in value:
-        import capo_securityhub.types.double_configuration_options
-
-        return {
-            "Double": capo_securityhub.types.double_configuration_options.serialize_json(
-                value["Double"]
-            )
-        }
-    elif "String" in value:
-        import capo_securityhub.types.string_configuration_options
-
-        return {
-            "String": capo_securityhub.types.string_configuration_options.serialize_json(
-                value["String"]
-            )
-        }
-    elif "StringList" in value:
-        import capo_securityhub.types.string_list_configuration_options
-
-        return {
-            "StringList": capo_securityhub.types.string_list_configuration_options.serialize_json(
-                value["StringList"]
-            )
-        }
-    elif "Boolean" in value:
-        import capo_securityhub.types.boolean_configuration_options
-
-        return {
-            "Boolean": capo_securityhub.types.boolean_configuration_options.serialize_json(
-                value["Boolean"]
-            )
-        }
-    elif "Enum" in value:
-        import capo_securityhub.types.enum_configuration_options
-
-        return {
-            "Enum": capo_securityhub.types.enum_configuration_options.serialize_json(
-                value["Enum"]
-            )
-        }
-    elif "EnumList" in value:
-        import capo_securityhub.types.enum_list_configuration_options
-
-        return {
-            "EnumList": capo_securityhub.types.enum_list_configuration_options.serialize_json(
-                value["EnumList"]
-            )
-        }
-    else:
-        raise SerializationError("ConfigurationOptions: no variant present")
-
-
 def deserialize_json(data: dict) -> ConfigurationOptions:
     if data.get("Integer") is not None:
         import capo_securityhub.types.integer_configuration_options

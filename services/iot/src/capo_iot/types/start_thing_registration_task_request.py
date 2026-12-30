@@ -30,24 +30,3 @@ def serialize_json(value: StartThingRegistrationTaskRequest) -> dict:
     out["inputFileKey"] = value["input_file_key"]
     out["roleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> StartThingRegistrationTaskRequest:
-    out: StartThingRegistrationTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("templateBody") is not None:
-        out["template_body"] = data["templateBody"]
-    else:
-        out["template_body"] = ""
-    if data.get("inputFileBucket") is not None:
-        out["input_file_bucket"] = data["inputFileBucket"]
-    else:
-        out["input_file_bucket"] = ""
-    if data.get("inputFileKey") is not None:
-        out["input_file_key"] = data["inputFileKey"]
-    else:
-        out["input_file_key"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    return out

@@ -48,32 +48,3 @@ def serialize_aws_json_1_1(value: SearchEntitiesRequest) -> dict:
     if "namespace_version" in value:
         out["namespaceVersion"] = value["namespace_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SearchEntitiesRequest:
-    out: SearchEntitiesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("entityTypes") is not None:
-        import capo_iotthingsgraph.types.entity_types
-
-        out["entity_types"] = (
-            capo_iotthingsgraph.types.entity_types.deserialize_aws_json_1_1(
-                data["entityTypes"]
-            )
-        )
-    else:
-        out["entity_types"] = []
-    if data.get("filters") is not None:
-        import capo_iotthingsgraph.types.entity_filters
-
-        out["filters"] = (
-            capo_iotthingsgraph.types.entity_filters.deserialize_aws_json_1_1(
-                data["filters"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("namespaceVersion") is not None:
-        out["namespace_version"] = data["namespaceVersion"]
-    return out

@@ -46,38 +46,6 @@ class MetricFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricFilter) -> dict:
-    out: dict = {}
-    if "filter_name" in value:
-        out["filterName"] = value["filter_name"]
-    if "filter_pattern" in value:
-        out["filterPattern"] = value["filter_pattern"]
-    if "metric_transformations" in value:
-        import capo_cloudwatch_logs.types.metric_transformations
-
-        out["metricTransformations"] = (
-            capo_cloudwatch_logs.types.metric_transformations.serialize_aws_json_1_1(
-                value["metric_transformations"]
-            )
-        )
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "log_group_name" in value:
-        out["logGroupName"] = value["log_group_name"]
-    out["applyOnTransformedLogs"] = value.get("apply_on_transformed_logs", False)
-    if "field_selection_criteria" in value:
-        out["fieldSelectionCriteria"] = value["field_selection_criteria"]
-    if "emit_system_field_dimensions" in value:
-        import capo_cloudwatch_logs.types.emit_system_fields
-
-        out["emitSystemFieldDimensions"] = (
-            capo_cloudwatch_logs.types.emit_system_fields.serialize_aws_json_1_1(
-                value["emit_system_field_dimensions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricFilter:
     out: MetricFilter = {}  # type: ignore[typeddict-item]
     if data.get("filterName") is not None:

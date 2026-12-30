@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: ConformancePackComplianceFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ConformancePackComplianceFilters:
-    out: ConformancePackComplianceFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigRuleNames") is not None:
-        import capo_config_service.types.conformance_pack_config_rule_names
-
-        out["config_rule_names"] = (
-            capo_config_service.types.conformance_pack_config_rule_names.deserialize_aws_json_1_1(
-                data["ConfigRuleNames"]
-            )
-        )
-    if data.get("ComplianceType") is not None:
-        import capo_config_service.types.conformance_pack_compliance_type
-
-        out["compliance_type"] = (
-            capo_config_service.types.conformance_pack_compliance_type.deserialize_aws_json_1_1(
-                data["ComplianceType"]
-            )
-        )
-    return out

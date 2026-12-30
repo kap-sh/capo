@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.account_attribute_name
 
@@ -24,23 +22,3 @@ def serialize_ec2_query(
         capo_ec2.types.account_attribute_name.serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_ec2_query(el: Element) -> AccountAttributeNameStringList:
-    import capo_ec2.types.account_attribute_name
-
-    out: AccountAttributeNameStringList = []
-    for child in el.findall("attributeName"):
-        out.append(capo_ec2.types.account_attribute_name.deserialize_ec2_query(child))
-    return out
-
-
-def deserialize_ec2_query_flat(
-    parent: Element, tag: str
-) -> AccountAttributeNameStringList:
-    import capo_ec2.types.account_attribute_name
-
-    out: AccountAttributeNameStringList = []
-    for child in parent.findall(tag):
-        out.append(capo_ec2.types.account_attribute_name.deserialize_ec2_query(child))
-    return out

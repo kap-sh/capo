@@ -27,33 +27,6 @@ class GetSavingsPlansUtilizationDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSavingsPlansUtilizationDetailsResponse) -> dict:
-    out: dict = {}
-    import capo_cost_explorer.types.savings_plans_utilization_details
-
-    out["SavingsPlansUtilizationDetails"] = (
-        capo_cost_explorer.types.savings_plans_utilization_details.serialize_aws_json_1_1(
-            value["savings_plans_utilization_details"]
-        )
-    )
-    if "total" in value:
-        import capo_cost_explorer.types.savings_plans_utilization_aggregates
-
-        out["Total"] = (
-            capo_cost_explorer.types.savings_plans_utilization_aggregates.serialize_aws_json_1_1(
-                value["total"]
-            )
-        )
-    import capo_cost_explorer.types.date_interval
-
-    out["TimePeriod"] = capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
-        value["time_period"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSavingsPlansUtilizationDetailsResponse:
     out: GetSavingsPlansUtilizationDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansUtilizationDetails") is not None:

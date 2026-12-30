@@ -36,33 +36,6 @@ class UpdateGlobalInferenceGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGlobalInferenceGatewayResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_sagemaker.types.global_inference_gateway_status
-
-        out["Status"] = (
-            capo_sagemaker.types.global_inference_gateway_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "routing" in value:
-        import capo_sagemaker.types.global_inference_gateway_routing
-
-        out["Routing"] = (
-            capo_sagemaker.types.global_inference_gateway_routing.serialize_aws_json_1_1(
-                value["routing"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateGlobalInferenceGatewayResponse:
     out: UpdateGlobalInferenceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

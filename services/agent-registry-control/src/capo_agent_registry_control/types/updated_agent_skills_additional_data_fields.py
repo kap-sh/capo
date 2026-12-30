@@ -68,43 +68,6 @@ def serialize_json(value: UpdatedAgentSkillsAdditionalDataFields) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedAgentSkillsAdditionalDataFields:
-    out: UpdatedAgentSkillsAdditionalDataFields = {}  # type: ignore[typeddict-item]
-    if data.get("skillMd") is not None:
-        import capo_agent_registry_control.types.updated_agent_skills_md_descriptor
-
-        out["skill_md"] = (
-            capo_agent_registry_control.types.updated_agent_skills_md_descriptor.deserialize_json(
-                data["skillMd"]
-            )
-        )
-    if data.get("skillPackage") is not None:
-        import capo_agent_registry_control.types.updated_agent_skills_package_descriptor
-
-        out["skill_package"] = (
-            capo_agent_registry_control.types.updated_agent_skills_package_descriptor.deserialize_json(
-                data["skillPackage"]
-            )
-        )
-    if data.get("repositoryProvider") is not None:
-        import capo_agent_registry_control.types.updated_agent_skills_repository_provider
-
-        out["repository_provider"] = (
-            capo_agent_registry_control.types.updated_agent_skills_repository_provider.deserialize_json(
-                data["repositoryProvider"]
-            )
-        )
-    if data.get("sourceConfiguration") is not None:
-        import capo_agent_registry_control.types.updated_agent_skills_source_configuration
-
-        out["source_configuration"] = (
-            capo_agent_registry_control.types.updated_agent_skills_source_configuration.deserialize_json(
-                data["sourceConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedAgentSkillsAdditionalDataFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "skill_md" in value:

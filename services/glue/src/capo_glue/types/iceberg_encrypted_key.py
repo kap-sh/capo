@@ -39,26 +39,3 @@ def serialize_aws_json_1_1(value: IcebergEncryptedKey) -> dict:
             value["properties"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> IcebergEncryptedKey:
-    out: IcebergEncryptedKey = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("EncryptedKeyMetadata") is not None:
-        out["encrypted_key_metadata"] = data["EncryptedKeyMetadata"]
-    else:
-        out["encrypted_key_metadata"] = ""
-    if data.get("EncryptedById") is not None:
-        out["encrypted_by_id"] = data["EncryptedById"]
-    if data.get("Properties") is not None:
-        import capo_glue.types.string_to_string_map
-
-        out["properties"] = (
-            capo_glue.types.string_to_string_map.deserialize_aws_json_1_1(
-                data["Properties"]
-            )
-        )
-    return out

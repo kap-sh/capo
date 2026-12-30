@@ -60,45 +60,6 @@ def serialize_json(value: CreateNodeFromTemplateJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateNodeFromTemplateJobRequest:
-    out: CreateNodeFromTemplateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TemplateType") is not None:
-        out["template_type"] = data["TemplateType"]
-    else:
-        out["template_type"] = ""
-    if data.get("OutputPackageName") is not None:
-        out["output_package_name"] = data["OutputPackageName"]
-    else:
-        out["output_package_name"] = ""
-    if data.get("OutputPackageVersion") is not None:
-        out["output_package_version"] = data["OutputPackageVersion"]
-    else:
-        out["output_package_version"] = ""
-    if data.get("NodeName") is not None:
-        out["node_name"] = data["NodeName"]
-    else:
-        out["node_name"] = ""
-    if data.get("NodeDescription") is not None:
-        out["node_description"] = data["NodeDescription"]
-    if data.get("TemplateParameters") is not None:
-        import capo_panorama.types.template_parameters_map
-
-        out["template_parameters"] = (
-            capo_panorama.types.template_parameters_map.deserialize_json(
-                data["TemplateParameters"]
-            )
-        )
-    else:
-        out["template_parameters"] = {}
-    if data.get("JobTags") is not None:
-        import capo_panorama.types.job_tags_list
-
-        out["job_tags"] = capo_panorama.types.job_tags_list.deserialize_json(
-            data["JobTags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateNodeFromTemplateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_parameters" in value:

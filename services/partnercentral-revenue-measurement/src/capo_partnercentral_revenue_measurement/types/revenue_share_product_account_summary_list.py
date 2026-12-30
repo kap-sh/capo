@@ -11,19 +11,6 @@ RevenueShareProductAccountSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueShareProductAccountSummaryList) -> list:
-    import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_summary.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> RevenueShareProductAccountSummaryList:
     import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_summary
 

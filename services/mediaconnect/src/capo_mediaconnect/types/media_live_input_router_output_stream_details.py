@@ -8,11 +8,6 @@ class MediaLiveInputRouterOutputStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaLiveInputRouterOutputStreamDetails) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> MediaLiveInputRouterOutputStreamDetails:
     out: MediaLiveInputRouterOutputStreamDetails = {}  # type: ignore[typeddict-item]
     return out

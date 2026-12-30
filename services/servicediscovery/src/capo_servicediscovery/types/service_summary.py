@@ -58,63 +58,6 @@ class ServiceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "resource_owner" in value:
-        out["ResourceOwner"] = value["resource_owner"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_servicediscovery.types.service_type
-
-        out["Type"] = capo_servicediscovery.types.service_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "instance_count" in value:
-        out["InstanceCount"] = value["instance_count"]
-    if "dns_config" in value:
-        import capo_servicediscovery.types.dns_config
-
-        out["DnsConfig"] = (
-            capo_servicediscovery.types.dns_config.serialize_aws_json_1_1(
-                value["dns_config"]
-            )
-        )
-    if "health_check_config" in value:
-        import capo_servicediscovery.types.health_check_config
-
-        out["HealthCheckConfig"] = (
-            capo_servicediscovery.types.health_check_config.serialize_aws_json_1_1(
-                value["health_check_config"]
-            )
-        )
-    if "health_check_custom_config" in value:
-        import capo_servicediscovery.types.health_check_custom_config
-
-        out["HealthCheckCustomConfig"] = (
-            capo_servicediscovery.types.health_check_custom_config.serialize_aws_json_1_1(
-                value["health_check_custom_config"]
-            )
-        )
-    if "create_date" in value:
-        import capo_servicediscovery.types.timestamp
-
-        out["CreateDate"] = (
-            capo_servicediscovery.types.timestamp.serialize_aws_json_1_1(
-                value["create_date"]
-            )
-        )
-    if "created_by_account" in value:
-        out["CreatedByAccount"] = value["created_by_account"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -173,59 +116,6 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "resource_owner" in value:
-        out["ResourceOwner"] = value["resource_owner"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_servicediscovery.types.service_type
-
-        out["Type"] = capo_servicediscovery.types.service_type.serialize_cbor(
-            value["type"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "instance_count" in value:
-        out["InstanceCount"] = value["instance_count"]
-    if "dns_config" in value:
-        import capo_servicediscovery.types.dns_config
-
-        out["DnsConfig"] = capo_servicediscovery.types.dns_config.serialize_cbor(
-            value["dns_config"]
-        )
-    if "health_check_config" in value:
-        import capo_servicediscovery.types.health_check_config
-
-        out["HealthCheckConfig"] = (
-            capo_servicediscovery.types.health_check_config.serialize_cbor(
-                value["health_check_config"]
-            )
-        )
-    if "health_check_custom_config" in value:
-        import capo_servicediscovery.types.health_check_custom_config
-
-        out["HealthCheckCustomConfig"] = (
-            capo_servicediscovery.types.health_check_custom_config.serialize_cbor(
-                value["health_check_custom_config"]
-            )
-        )
-    if "create_date" in value:
-        import capo_servicediscovery.types.timestamp
-
-        out["CreateDate"] = capo_servicediscovery.types.timestamp.serialize_cbor(
-            value["create_date"]
-        )
-    if "created_by_account" in value:
-        out["CreatedByAccount"] = value["created_by_account"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

@@ -19,21 +19,6 @@ class ListGatewayRoutesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGatewayRoutesResponse) -> dict:
-    out: dict = {}
-    if "gateway_routes" in value:
-        import capo_ecs.types.gateway_route_summary_list
-
-        out["gatewayRoutes"] = (
-            capo_ecs.types.gateway_route_summary_list.serialize_aws_json_1_1(
-                value["gateway_routes"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGatewayRoutesResponse:
     out: ListGatewayRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayRoutes") is not None:

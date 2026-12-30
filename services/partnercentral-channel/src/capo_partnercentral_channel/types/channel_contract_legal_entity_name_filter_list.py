@@ -15,9 +15,5 @@ def serialize_aws_json_1_0(value: ChannelContractLegalEntityNameFilterList) -> l
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> ChannelContractLegalEntityNameFilterList:
-    return [item for item in data if item is not None]
-
-
 def redact_sensitive(value: ChannelContractLegalEntityNameFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

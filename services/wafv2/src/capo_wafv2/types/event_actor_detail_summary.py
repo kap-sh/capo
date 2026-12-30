@@ -41,30 +41,6 @@ class EventActorDetailSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventActorDetailSummary) -> dict:
-    out: dict = {}
-    out["EventActorId"] = value["event_actor_id"]
-    if "client_ip" in value:
-        out["ClientIp"] = value["client_ip"]
-    if "tls_fingerprint" in value:
-        out["TlsFingerprint"] = value["tls_fingerprint"]
-    if "asn" in value:
-        out["Asn"] = value["asn"]
-    if "asn_organization" in value:
-        out["AsnOrganization"] = value["asn_organization"]
-    if "country" in value:
-        out["Country"] = value["country"]
-    if "auth_fingerprint" in value:
-        out["AuthFingerprint"] = value["auth_fingerprint"]
-    if "created_at" in value:
-        import capo_wafv2.types.timestamp
-
-        out["CreatedAt"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventActorDetailSummary:
     out: EventActorDetailSummary = {}  # type: ignore[typeddict-item]
     if data.get("EventActorId") is not None:

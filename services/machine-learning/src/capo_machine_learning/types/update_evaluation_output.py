@@ -14,13 +14,6 @@ class UpdateEvaluationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEvaluationOutput) -> dict:
-    out: dict = {}
-    if "evaluation_id" in value:
-        out["EvaluationId"] = value["evaluation_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateEvaluationOutput:
     out: UpdateEvaluationOutput = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:

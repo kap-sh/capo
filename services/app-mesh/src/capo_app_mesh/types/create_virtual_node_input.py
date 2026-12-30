@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_app_mesh.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_app_mesh.types.account_id
     import capo_app_mesh.types.resource_name
@@ -41,33 +39,4 @@ def serialize_json(value: CreateVirtualNodeInput) -> dict:
         out["tags"] = capo_app_mesh.types.tag_list.serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateVirtualNodeInput:
-    out: CreateVirtualNodeInput = {}  # type: ignore[typeddict-item]
-    if data.get("virtualNodeName") is not None:
-        out["virtual_node_name"] = data["virtualNodeName"]
-    else:
-        out["virtual_node_name"] = ""
-    if data.get("meshName") is not None:
-        out["mesh_name"] = data["meshName"]
-    else:
-        out["mesh_name"] = ""
-    if data.get("spec") is not None:
-        import capo_app_mesh.types.virtual_node_spec
-
-        out["spec"] = capo_app_mesh.types.virtual_node_spec.deserialize_json(
-            data["spec"]
-        )
-    else:
-        raise DeserializationError("CreateVirtualNodeInput.spec required")
-    if data.get("tags") is not None:
-        import capo_app_mesh.types.tag_list
-
-        out["tags"] = capo_app_mesh.types.tag_list.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("meshOwner") is not None:
-        out["mesh_owner"] = data["meshOwner"]
     return out

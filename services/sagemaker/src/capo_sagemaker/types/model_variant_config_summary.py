@@ -27,31 +27,6 @@ class ModelVariantConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelVariantConfigSummary) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "variant_name" in value:
-        out["VariantName"] = value["variant_name"]
-    if "infrastructure_config" in value:
-        import capo_sagemaker.types.model_infrastructure_config
-
-        out["InfrastructureConfig"] = (
-            capo_sagemaker.types.model_infrastructure_config.serialize_aws_json_1_1(
-                value["infrastructure_config"]
-            )
-        )
-    if "status" in value:
-        import capo_sagemaker.types.model_variant_status
-
-        out["Status"] = (
-            capo_sagemaker.types.model_variant_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelVariantConfigSummary:
     out: ModelVariantConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

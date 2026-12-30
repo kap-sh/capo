@@ -23,17 +23,6 @@ class NamespaceAlreadyExists_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NamespaceAlreadyExists_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "namespace_id" in value:
-        out["NamespaceId"] = value["namespace_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NamespaceAlreadyExists_:
     out: NamespaceAlreadyExists_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -46,17 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> NamespaceAlreadyExists_:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NamespaceAlreadyExists_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "namespace_id" in value:
-        out["NamespaceId"] = value["namespace_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> NamespaceAlreadyExists_:
     out: NamespaceAlreadyExists_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

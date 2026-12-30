@@ -13,19 +13,6 @@ ScheduledInstanceAvailabilitySet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ScheduledInstanceAvailabilitySet, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.scheduled_instance_availability
-
-        capo_ec2.types.scheduled_instance_availability.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ScheduledInstanceAvailabilitySet:
     import capo_ec2.types.scheduled_instance_availability
 

@@ -23,23 +23,6 @@ class UpdateKxDatabaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKxDatabaseResponse) -> dict:
-    out: dict = {}
-    if "database_name" in value:
-        out["databaseName"] = value["database_name"]
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "last_modified_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["last_modified_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateKxDatabaseResponse:
     out: UpdateKxDatabaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("databaseName") is not None:

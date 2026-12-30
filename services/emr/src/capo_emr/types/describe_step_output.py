@@ -14,15 +14,6 @@ class DescribeStepOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStepOutput) -> dict:
-    out: dict = {}
-    if "step" in value:
-        import capo_emr.types.step
-
-        out["Step"] = capo_emr.types.step.serialize_aws_json_1_1(value["step"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeStepOutput:
     out: DescribeStepOutput = {}  # type: ignore[typeddict-item]
     if data.get("Step") is not None:

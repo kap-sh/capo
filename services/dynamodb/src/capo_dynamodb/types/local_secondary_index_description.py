@@ -28,31 +28,6 @@ class LocalSecondaryIndexDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LocalSecondaryIndexDescription) -> dict:
-    out: dict = {}
-    if "index_name" in value:
-        out["IndexName"] = value["index_name"]
-    if "key_schema" in value:
-        import capo_dynamodb.types.key_schema
-
-        out["KeySchema"] = capo_dynamodb.types.key_schema.serialize_aws_json_1_0(
-            value["key_schema"]
-        )
-    if "projection" in value:
-        import capo_dynamodb.types.projection
-
-        out["Projection"] = capo_dynamodb.types.projection.serialize_aws_json_1_0(
-            value["projection"]
-        )
-    if "index_size_bytes" in value:
-        out["IndexSizeBytes"] = value["index_size_bytes"]
-    if "item_count" in value:
-        out["ItemCount"] = value["item_count"]
-    if "index_arn" in value:
-        out["IndexArn"] = value["index_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> LocalSecondaryIndexDescription:
     out: LocalSecondaryIndexDescription = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

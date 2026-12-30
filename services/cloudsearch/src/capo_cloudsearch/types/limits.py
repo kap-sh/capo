@@ -21,19 +21,6 @@ class Limits(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Limits, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}MaximumReplicationCount",
-            str(value["maximum_replication_count"]),
-        )
-    )
-    pairs.append(
-        (f"{key_prefix}MaximumPartitionCount", str(value["maximum_partition_count"]))
-    )
-
-
 def deserialize_query(el: Element) -> Limits:
     out: Limits = {}  # type: ignore[typeddict-item]
     child_maximum_replication_count = el.find("MaximumReplicationCount")

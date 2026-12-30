@@ -20,16 +20,3 @@ class GetCaseAttachmentDownloadUrlRequest(TypedDict, closed=True):
 def serialize_json(value: GetCaseAttachmentDownloadUrlRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCaseAttachmentDownloadUrlRequest:
-    out: GetCaseAttachmentDownloadUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("caseId") is not None:
-        out["case_id"] = data["caseId"]
-    else:
-        out["case_id"] = ""
-    if data.get("attachmentId") is not None:
-        out["attachment_id"] = data["attachmentId"]
-    else:
-        out["attachment_id"] = ""
-    return out

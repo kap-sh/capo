@@ -46,23 +46,6 @@ def serialize_json(value: AuthorizePaymentIntentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizePaymentIntentRequest:
-    out: AuthorizePaymentIntentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("paymentManagerArn") is not None:
-        out["payment_manager_arn"] = data["paymentManagerArn"]
-    else:
-        out["payment_manager_arn"] = ""
-    if data.get("paymentIntentId") is not None:
-        out["payment_intent_id"] = data["paymentIntentId"]
-    else:
-        out["payment_intent_id"] = ""
-    if data.get("partnerCallbackResult") is not None:
-        out["partner_callback_result"] = data["partnerCallbackResult"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: AuthorizePaymentIntentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner_callback_result" in value:

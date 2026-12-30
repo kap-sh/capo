@@ -18,14 +18,3 @@ def serialize_json(value: SavedObjectIdentifierList) -> list:
     for item in value:
         out.append(capo_opensearch.types.saved_object_identifier.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SavedObjectIdentifierList:
-    import capo_opensearch.types.saved_object_identifier
-
-    out: SavedObjectIdentifierList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_opensearch.types.saved_object_identifier.deserialize_json(item))
-    return out

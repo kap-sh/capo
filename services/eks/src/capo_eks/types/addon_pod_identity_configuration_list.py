@@ -11,15 +11,6 @@ AddonPodIdentityConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddonPodIdentityConfigurationList) -> list:
-    import capo_eks.types.addon_pod_identity_configuration
-
-    out: list = []
-    for item in value:
-        out.append(capo_eks.types.addon_pod_identity_configuration.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AddonPodIdentityConfigurationList:
     import capo_eks.types.addon_pod_identity_configuration
 

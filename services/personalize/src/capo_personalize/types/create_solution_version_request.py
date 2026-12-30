@@ -43,29 +43,6 @@ def serialize_aws_json_1_1(value: CreateSolutionVersionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateSolutionVersionRequest:
-    out: CreateSolutionVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("solutionArn") is not None:
-        out["solution_arn"] = data["solutionArn"]
-    else:
-        out["solution_arn"] = ""
-    if data.get("trainingMode") is not None:
-        import capo_personalize.types.training_mode
-
-        out["training_mode"] = (
-            capo_personalize.types.training_mode.deserialize_aws_json_1_1(
-                data["trainingMode"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_personalize.types.tags
-
-        out["tags"] = capo_personalize.types.tags.deserialize_aws_json_1_1(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateSolutionVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

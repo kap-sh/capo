@@ -17,10 +17,3 @@ class GetV2LoggingOptionsRequest(TypedDict, closed=True):
 def serialize_json(value: GetV2LoggingOptionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetV2LoggingOptionsRequest:
-    out: GetV2LoggingOptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("verbose") is not None:
-        out["verbose"] = data["verbose"]
-    return out

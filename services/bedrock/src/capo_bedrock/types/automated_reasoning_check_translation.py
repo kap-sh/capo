@@ -30,51 +30,6 @@ class AutomatedReasoningCheckTranslation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckTranslation) -> dict:
-    out: dict = {}
-    if "premises" in value:
-        import capo_bedrock.types.automated_reasoning_logic_statement_list
-
-        out["premises"] = (
-            capo_bedrock.types.automated_reasoning_logic_statement_list.serialize_json(
-                value["premises"]
-            )
-        )
-    import capo_bedrock.types.automated_reasoning_logic_statement_list
-
-    out["claims"] = (
-        capo_bedrock.types.automated_reasoning_logic_statement_list.serialize_json(
-            value["claims"]
-        )
-    )
-    if "untranslated_premises" in value:
-        import capo_bedrock.types.automated_reasoning_check_input_text_reference_list
-
-        out["untranslatedPremises"] = (
-            capo_bedrock.types.automated_reasoning_check_input_text_reference_list.serialize_json(
-                value["untranslated_premises"]
-            )
-        )
-    if "untranslated_claims" in value:
-        import capo_bedrock.types.automated_reasoning_check_input_text_reference_list
-
-        out["untranslatedClaims"] = (
-            capo_bedrock.types.automated_reasoning_check_input_text_reference_list.serialize_json(
-                value["untranslated_claims"]
-            )
-        )
-    out["confidence"] = (
-        "NaN"
-        if value["confidence"] != value["confidence"]
-        else "Infinity"
-        if value["confidence"] == float("inf")
-        else "-Infinity"
-        if value["confidence"] == float("-inf")
-        else value["confidence"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningCheckTranslation:
     out: AutomatedReasoningCheckTranslation = {}  # type: ignore[typeddict-item]
     if data.get("premises") is not None:

@@ -24,29 +24,6 @@ class ListCollectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCollectionsResponse) -> dict:
-    out: dict = {}
-    if "collection_ids" in value:
-        import capo_rekognition.types.collection_id_list
-
-        out["CollectionIds"] = (
-            capo_rekognition.types.collection_id_list.serialize_aws_json_1_1(
-                value["collection_ids"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "face_model_versions" in value:
-        import capo_rekognition.types.face_model_version_list
-
-        out["FaceModelVersions"] = (
-            capo_rekognition.types.face_model_version_list.serialize_aws_json_1_1(
-                value["face_model_versions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCollectionsResponse:
     out: ListCollectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectionIds") is not None:

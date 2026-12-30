@@ -67,45 +67,6 @@ def serialize_json(value: CreateSpaceInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSpaceInput:
-    out: CreateSpaceInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("subdomain") is not None:
-        out["subdomain"] = data["subdomain"]
-    else:
-        out["subdomain"] = ""
-    if data.get("tier") is not None:
-        import capo_repostspace.types.tier_level
-
-        out["tier"] = capo_repostspace.types.tier_level.deserialize_json(data["tier"])
-    else:
-        import typing
-
-        out["tier"] = typing.cast("capo_repostspace.types.tier_level.TierLevel", "")
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("userKMSKey") is not None:
-        out["user_kms_key"] = data["userKMSKey"]
-    if data.get("tags") is not None:
-        import capo_repostspace.types.tags
-
-        out["tags"] = capo_repostspace.types.tags.deserialize_json(data["tags"])
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("supportedEmailDomains") is not None:
-        import capo_repostspace.types.supported_email_domains_parameters
-
-        out["supported_email_domains"] = (
-            capo_repostspace.types.supported_email_domains_parameters.deserialize_json(
-                data["supportedEmailDomains"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateSpaceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

@@ -23,21 +23,6 @@ class StartPlanExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartPlanExecutionResponse) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "plan" in value:
-        out["plan"] = value["plan"]
-    if "plan_version" in value:
-        out["planVersion"] = value["plan_version"]
-    if "activate_region" in value:
-        out["activateRegion"] = value["activate_region"]
-    if "deactivate_region" in value:
-        out["deactivateRegion"] = value["deactivate_region"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartPlanExecutionResponse:
     out: StartPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
@@ -54,21 +39,6 @@ def deserialize_aws_json_1_0(data: dict) -> StartPlanExecutionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartPlanExecutionResponse) -> dict:
-    out: dict = {}
-    if "execution_id" in value:
-        out["executionId"] = value["execution_id"]
-    if "plan" in value:
-        out["plan"] = value["plan"]
-    if "plan_version" in value:
-        out["planVersion"] = value["plan_version"]
-    if "activate_region" in value:
-        out["activateRegion"] = value["activate_region"]
-    if "deactivate_region" in value:
-        out["deactivateRegion"] = value["deactivate_region"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StartPlanExecutionResponse:
     out: StartPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

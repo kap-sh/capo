@@ -22,23 +22,6 @@ class NodeFailureEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeFailureEvent) -> dict:
-    out: dict = {}
-    out["nodeName"] = value["node_name"]
-    import capo_bedrock_agent_runtime.types.date_timestamp
-
-    out["timestamp"] = capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-        value["timestamp"]
-    )
-    import capo_bedrock_agent_runtime.types.node_error_code
-
-    out["errorCode"] = capo_bedrock_agent_runtime.types.node_error_code.serialize_json(
-        value["error_code"]
-    )
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> NodeFailureEvent:
     out: NodeFailureEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:

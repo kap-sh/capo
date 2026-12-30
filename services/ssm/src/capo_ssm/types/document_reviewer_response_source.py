@@ -27,39 +27,6 @@ class DocumentReviewerResponseSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentReviewerResponseSource) -> dict:
-    out: dict = {}
-    if "create_time" in value:
-        import capo_ssm.types.date_time
-
-        out["CreateTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["create_time"]
-        )
-    if "updated_time" in value:
-        import capo_ssm.types.date_time
-
-        out["UpdatedTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["updated_time"]
-        )
-    if "review_status" in value:
-        import capo_ssm.types.review_status
-
-        out["ReviewStatus"] = capo_ssm.types.review_status.serialize_aws_json_1_1(
-            value["review_status"]
-        )
-    if "comment" in value:
-        import capo_ssm.types.document_review_comment_list
-
-        out["Comment"] = (
-            capo_ssm.types.document_review_comment_list.serialize_aws_json_1_1(
-                value["comment"]
-            )
-        )
-    if "reviewer" in value:
-        out["Reviewer"] = value["reviewer"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DocumentReviewerResponseSource:
     out: DocumentReviewerResponseSource = {}  # type: ignore[typeddict-item]
     if data.get("CreateTime") is not None:

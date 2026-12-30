@@ -17,21 +17,6 @@ class DeploymentPatternVersionDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentPatternVersionDataSummary) -> dict:
-    out: dict = {}
-    if "deployment_pattern_version_name" in value:
-        out["deploymentPatternVersionName"] = value["deployment_pattern_version_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "documentation_url" in value:
-        out["documentationUrl"] = value["documentation_url"]
-    if "workload_name" in value:
-        out["workloadName"] = value["workload_name"]
-    if "deployment_pattern_name" in value:
-        out["deploymentPatternName"] = value["deployment_pattern_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentPatternVersionDataSummary:
     out: DeploymentPatternVersionDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("deploymentPatternVersionName") is not None:

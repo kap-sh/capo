@@ -14,17 +14,6 @@ class ResetServiceSettingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResetServiceSettingResult) -> dict:
-    out: dict = {}
-    if "service_setting" in value:
-        import capo_ssm.types.service_setting
-
-        out["ServiceSetting"] = capo_ssm.types.service_setting.serialize_aws_json_1_1(
-            value["service_setting"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResetServiceSettingResult:
     out: ResetServiceSettingResult = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSetting") is not None:

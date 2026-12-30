@@ -38,49 +38,6 @@ class UpdateDashboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDashboardResponse) -> dict:
-    out: dict = {}
-    if "dashboard_arn" in value:
-        out["DashboardArn"] = value["dashboard_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_cloudtrail.types.dashboard_type
-
-        out["Type"] = capo_cloudtrail.types.dashboard_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "widgets" in value:
-        import capo_cloudtrail.types.widget_list
-
-        out["Widgets"] = capo_cloudtrail.types.widget_list.serialize_aws_json_1_1(
-            value["widgets"]
-        )
-    if "refresh_schedule" in value:
-        import capo_cloudtrail.types.refresh_schedule
-
-        out["RefreshSchedule"] = (
-            capo_cloudtrail.types.refresh_schedule.serialize_aws_json_1_1(
-                value["refresh_schedule"]
-            )
-        )
-    if "termination_protection_enabled" in value:
-        out["TerminationProtectionEnabled"] = value["termination_protection_enabled"]
-    if "created_timestamp" in value:
-        import capo_cloudtrail.types.date
-
-        out["CreatedTimestamp"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["created_timestamp"]
-        )
-    if "updated_timestamp" in value:
-        import capo_cloudtrail.types.date
-
-        out["UpdatedTimestamp"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
-            value["updated_timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateDashboardResponse:
     out: UpdateDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:

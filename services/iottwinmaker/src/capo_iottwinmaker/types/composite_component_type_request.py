@@ -21,10 +21,3 @@ def serialize_json(value: CompositeComponentTypeRequest) -> dict:
     if "component_type_id" in value:
         out["componentTypeId"] = value["component_type_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CompositeComponentTypeRequest:
-    out: CompositeComponentTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("componentTypeId") is not None:
-        out["component_type_id"] = data["componentTypeId"]
-    return out

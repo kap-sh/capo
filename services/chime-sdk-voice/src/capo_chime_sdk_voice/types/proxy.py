@@ -29,25 +29,6 @@ class Proxy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Proxy) -> dict:
-    out: dict = {}
-    if "default_session_expiry_minutes" in value:
-        out["DefaultSessionExpiryMinutes"] = value["default_session_expiry_minutes"]
-    if "disabled" in value:
-        out["Disabled"] = value["disabled"]
-    if "fall_back_phone_number" in value:
-        out["FallBackPhoneNumber"] = value["fall_back_phone_number"]
-    if "phone_number_countries" in value:
-        import capo_chime_sdk_voice.types.string_list
-
-        out["PhoneNumberCountries"] = (
-            capo_chime_sdk_voice.types.string_list.serialize_json(
-                value["phone_number_countries"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Proxy:
     out: Proxy = {}  # type: ignore[typeddict-item]
     if data.get("DefaultSessionExpiryMinutes") is not None:

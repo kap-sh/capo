@@ -46,26 +46,3 @@ def serialize_aws_json_1_1(value: ListPullRequestsInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListPullRequestsInput:
-    out: ListPullRequestsInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("authorArn") is not None:
-        out["author_arn"] = data["authorArn"]
-    if data.get("pullRequestStatus") is not None:
-        import capo_codecommit.types.pull_request_status_enum
-
-        out["pull_request_status"] = (
-            capo_codecommit.types.pull_request_status_enum.deserialize_aws_json_1_1(
-                data["pullRequestStatus"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

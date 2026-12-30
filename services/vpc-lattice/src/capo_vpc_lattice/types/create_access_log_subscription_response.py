@@ -33,18 +33,6 @@ class CreateAccessLogSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessLogSubscriptionResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["resourceId"] = value["resource_id"]
-    out["resourceArn"] = value["resource_arn"]
-    if "service_network_log_type" in value:
-        out["serviceNetworkLogType"] = value["service_network_log_type"]
-    out["destinationArn"] = value["destination_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAccessLogSubscriptionResponse:
     out: CreateAccessLogSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

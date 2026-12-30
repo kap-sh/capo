@@ -51,39 +51,6 @@ class Span(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Span) -> dict:
-    out: dict = {}
-    out["spanId"] = value["span_id"]
-    out["assistantId"] = value["assistant_id"]
-    out["sessionId"] = value["session_id"]
-    if "parent_span_id" in value:
-        out["parentSpanId"] = value["parent_span_id"]
-    out["spanName"] = value["span_name"]
-    out["spanType"] = value["span_type"]
-    import capo_qconnect.types._prelude.timestamp
-
-    out["startTimestamp"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-        value["start_timestamp"]
-    )
-    import capo_qconnect.types._prelude.timestamp
-
-    out["endTimestamp"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-        value["end_timestamp"]
-    )
-    out["status"] = value["status"]
-    if "status_description" in value:
-        out["statusDescription"] = value["status_description"]
-    out["requestId"] = value["request_id"]
-    if "origin_request_id" in value:
-        out["originRequestId"] = value["origin_request_id"]
-    import capo_qconnect.types.span_attributes
-
-    out["attributes"] = capo_qconnect.types.span_attributes.serialize_json(
-        value["attributes"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> Span:
     out: Span = {}  # type: ignore[typeddict-item]
     if data.get("spanId") is not None:

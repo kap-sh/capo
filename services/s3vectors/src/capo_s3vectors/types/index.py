@@ -46,50 +46,6 @@ class Index(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Index) -> dict:
-    out: dict = {}
-    out["vectorBucketName"] = value["vector_bucket_name"]
-    out["indexName"] = value["index_name"]
-    out["indexArn"] = value["index_arn"]
-    import capo_s3vectors.types._prelude.timestamp
-
-    out["creationTime"] = capo_s3vectors.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    import capo_s3vectors.types.data_type
-
-    out["dataType"] = capo_s3vectors.types.data_type.serialize_json(value["data_type"])
-    out["dimension"] = value["dimension"]
-    import capo_s3vectors.types.distance_metric
-
-    out["distanceMetric"] = capo_s3vectors.types.distance_metric.serialize_json(
-        value["distance_metric"]
-    )
-    if "metadata_configuration" in value:
-        import capo_s3vectors.types.metadata_configuration
-
-        out["metadataConfiguration"] = (
-            capo_s3vectors.types.metadata_configuration.serialize_json(
-                value["metadata_configuration"]
-            )
-        )
-    if "encryption_configuration" in value:
-        import capo_s3vectors.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_s3vectors.types.encryption_configuration.serialize_json(
-                value["encryption_configuration"]
-            )
-        )
-    if "index_mode" in value:
-        import capo_s3vectors.types.index_mode
-
-        out["indexMode"] = capo_s3vectors.types.index_mode.serialize_json(
-            value["index_mode"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Index:
     out: Index = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucketName") is not None:

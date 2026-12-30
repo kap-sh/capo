@@ -19,27 +19,6 @@ class BatchUpdateClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchUpdateClusterResponse) -> dict:
-    out: dict = {}
-    if "processed_clusters" in value:
-        import capo_memorydb.types.cluster_list
-
-        out["ProcessedClusters"] = (
-            capo_memorydb.types.cluster_list.serialize_aws_json_1_1(
-                value["processed_clusters"]
-            )
-        )
-    if "unprocessed_clusters" in value:
-        import capo_memorydb.types.unprocessed_cluster_list
-
-        out["UnprocessedClusters"] = (
-            capo_memorydb.types.unprocessed_cluster_list.serialize_aws_json_1_1(
-                value["unprocessed_clusters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchUpdateClusterResponse:
     out: BatchUpdateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcessedClusters") is not None:
@@ -62,25 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchUpdateClusterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchUpdateClusterResponse) -> dict:
-    out: dict = {}
-    if "processed_clusters" in value:
-        import capo_memorydb.types.cluster_list
-
-        out["ProcessedClusters"] = capo_memorydb.types.cluster_list.serialize_cbor(
-            value["processed_clusters"]
-        )
-    if "unprocessed_clusters" in value:
-        import capo_memorydb.types.unprocessed_cluster_list
-
-        out["UnprocessedClusters"] = (
-            capo_memorydb.types.unprocessed_cluster_list.serialize_cbor(
-                value["unprocessed_clusters"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchUpdateClusterResponse:
     out: BatchUpdateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcessedClusters") is not None:

@@ -31,23 +31,6 @@ def serialize_aws_json_1_1(value: DescribeEventDetailsForOrganizationRequest) ->
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventDetailsForOrganizationRequest:
-    out: DescribeEventDetailsForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("organizationEventDetailFilters") is not None:
-        import capo_health.types.organization_event_detail_filters_list
-
-        out["organization_event_detail_filters"] = (
-            capo_health.types.organization_event_detail_filters_list.deserialize_aws_json_1_1(
-                data["organizationEventDetailFilters"]
-            )
-        )
-    else:
-        out["organization_event_detail_filters"] = []
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeEventDetailsForOrganizationRequest) -> dict:
     out: dict = {}
@@ -60,21 +43,4 @@ def serialize_cbor(value: DescribeEventDetailsForOrganizationRequest) -> dict:
     )
     if "locale" in value:
         out["locale"] = value["locale"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeEventDetailsForOrganizationRequest:
-    out: DescribeEventDetailsForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("organizationEventDetailFilters") is not None:
-        import capo_health.types.organization_event_detail_filters_list
-
-        out["organization_event_detail_filters"] = (
-            capo_health.types.organization_event_detail_filters_list.deserialize_cbor(
-                data["organizationEventDetailFilters"]
-            )
-        )
-    else:
-        out["organization_event_detail_filters"] = []
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
     return out

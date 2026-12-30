@@ -40,24 +40,3 @@ def serialize_json(value: DescribePackagesFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DescribePackagesFilter:
-    out: DescribePackagesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_opensearch.types.describe_packages_filter_name
-
-        out["name"] = (
-            capo_opensearch.types.describe_packages_filter_name.deserialize_json(
-                data["Name"]
-            )
-        )
-    if data.get("Value") is not None:
-        import capo_opensearch.types.describe_packages_filter_values
-
-        out["value"] = (
-            capo_opensearch.types.describe_packages_filter_values.deserialize_json(
-                data["Value"]
-            )
-        )
-    return out

@@ -57,32 +57,3 @@ def serialize_json(value: StartExportJobV2Request) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> StartExportJobV2Request:
-    out: StartExportJobV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Destination") is not None:
-        import capo_securityhub.types.export_destination
-
-        out["destination"] = capo_securityhub.types.export_destination.deserialize_json(
-            data["Destination"]
-        )
-    if data.get("OutputConfiguration") is not None:
-        import capo_securityhub.types.export_output
-
-        out["output_configuration"] = (
-            capo_securityhub.types.export_output.deserialize_json(
-                data["OutputConfiguration"]
-            )
-        )
-    if data.get("Scopes") is not None:
-        import capo_securityhub.types.export_scopes
-
-        out["scopes"] = capo_securityhub.types.export_scopes.deserialize_json(
-            data["Scopes"]
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

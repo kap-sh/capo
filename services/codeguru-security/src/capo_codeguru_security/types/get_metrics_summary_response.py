@@ -16,19 +16,6 @@ class GetMetricsSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMetricsSummaryResponse) -> dict:
-    out: dict = {}
-    if "metrics_summary" in value:
-        import capo_codeguru_security.types.metrics_summary
-
-        out["metricsSummary"] = (
-            capo_codeguru_security.types.metrics_summary.serialize_json(
-                value["metrics_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMetricsSummaryResponse:
     out: GetMetricsSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricsSummary") is not None:

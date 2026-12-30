@@ -26,20 +26,3 @@ def serialize_aws_json_1_1(value: DeleteFacesRequest) -> dict:
         value["face_ids"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteFacesRequest:
-    out: DeleteFacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionId") is not None:
-        out["collection_id"] = data["CollectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("FaceIds") is not None:
-        import capo_rekognition.types.face_id_list
-
-        out["face_ids"] = capo_rekognition.types.face_id_list.deserialize_aws_json_1_1(
-            data["FaceIds"]
-        )
-    else:
-        out["face_ids"] = []
-    return out

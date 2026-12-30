@@ -11,15 +11,6 @@ CurrentMetricResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrentMetricResults) -> list:
-    import capo_connect.types.current_metric_result
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.current_metric_result.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> CurrentMetricResults:
     import capo_connect.types.current_metric_result
 

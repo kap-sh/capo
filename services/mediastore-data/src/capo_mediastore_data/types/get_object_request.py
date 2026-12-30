@@ -20,12 +20,3 @@ class GetObjectRequest(TypedDict, closed=True):
 def serialize_json(value: GetObjectRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetObjectRequest:
-    out: GetObjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Path") is not None:
-        out["path"] = data["Path"]
-    else:
-        out["path"] = ""
-    return out

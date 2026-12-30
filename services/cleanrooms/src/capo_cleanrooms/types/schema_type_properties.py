@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_cleanrooms.errors import DeserializationError, SerializationError
+from capo_cleanrooms.errors import DeserializationError
 from capo_cleanrooms.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -34,39 +34,6 @@ SchemaTypeProperties: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaTypeProperties) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SchemaTypeProperties: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "idMappingTable" in value:
-        import capo_cleanrooms.types.id_mapping_table_schema_type_properties
-
-        return {
-            "idMappingTable": capo_cleanrooms.types.id_mapping_table_schema_type_properties.serialize_json(
-                value["idMappingTable"]
-            )
-        }
-    elif "intermediateTable" in value:
-        import capo_cleanrooms.types.intermediate_table_schema_type_properties
-
-        return {
-            "intermediateTable": capo_cleanrooms.types.intermediate_table_schema_type_properties.serialize_json(
-                value["intermediateTable"]
-            )
-        }
-    elif "configuredTableAssociation" in value:
-        import capo_cleanrooms.types.configured_table_association_schema_type_properties
-
-        return {
-            "configuredTableAssociation": capo_cleanrooms.types.configured_table_association_schema_type_properties.serialize_json(
-                value["configuredTableAssociation"]
-            )
-        }
-    else:
-        raise SerializationError("SchemaTypeProperties: no variant present")
-
-
 def deserialize_json(data: dict) -> SchemaTypeProperties:
     if data.get("idMappingTable") is not None:
         import capo_cleanrooms.types.id_mapping_table_schema_type_properties

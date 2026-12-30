@@ -22,17 +22,6 @@ class RunLogLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunLogLocation) -> dict:
-    out: dict = {}
-    if "engine_log_stream" in value:
-        out["engineLogStream"] = value["engine_log_stream"]
-    if "run_log_stream" in value:
-        out["runLogStream"] = value["run_log_stream"]
-    if "manifest_log_stream" in value:
-        out["manifestLogStream"] = value["manifest_log_stream"]
-    return out
-
-
 def deserialize_json(data: dict) -> RunLogLocation:
     out: RunLogLocation = {}  # type: ignore[typeddict-item]
     if data.get("engineLogStream") is not None:

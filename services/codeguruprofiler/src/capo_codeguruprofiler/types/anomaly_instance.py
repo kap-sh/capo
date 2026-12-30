@@ -21,29 +21,6 @@ class AnomalyInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalyInstance) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_codeguruprofiler.types.timestamp
-
-    out["startTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-        value["start_time"]
-    )
-    if "end_time" in value:
-        import capo_codeguruprofiler.types.timestamp
-
-        out["endTime"] = capo_codeguruprofiler.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    if "user_feedback" in value:
-        import capo_codeguruprofiler.types.user_feedback
-
-        out["userFeedback"] = capo_codeguruprofiler.types.user_feedback.serialize_json(
-            value["user_feedback"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnomalyInstance:
     out: AnomalyInstance = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

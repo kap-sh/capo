@@ -14,12 +14,6 @@ class DeleteResiliencyPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResiliencyPolicyResponse) -> dict:
-    out: dict = {}
-    out["policyArn"] = value["policy_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteResiliencyPolicyResponse:
     out: DeleteResiliencyPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:

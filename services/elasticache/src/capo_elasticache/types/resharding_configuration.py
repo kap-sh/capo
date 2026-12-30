@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.allowed_node_group_id
     import capo_elasticache.types.availability_zones_list
@@ -37,20 +35,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}PreferredAvailabilityZones",
         )
-
-
-def deserialize_query(el: Element) -> ReshardingConfiguration:
-    out: ReshardingConfiguration = {}  # type: ignore[typeddict-item]
-    child_node_group_id = el.find("NodeGroupId")
-    if child_node_group_id is not None:
-        out["node_group_id"] = str(child_node_group_id.text or "")
-    child_preferred_availability_zones = el.find("PreferredAvailabilityZones")
-    if child_preferred_availability_zones is not None:
-        import capo_elasticache.types.availability_zones_list
-
-        out["preferred_availability_zones"] = (
-            capo_elasticache.types.availability_zones_list.deserialize_query(
-                child_preferred_availability_zones
-            )
-        )
-    return out

@@ -35,45 +35,6 @@ class RestorationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestorationType) -> dict:
-    out: dict = {}
-    if "restore_id" in value:
-        out["RestoreId"] = value["restore_id"]
-    if "restore_status" in value:
-        import capo_cognito_identity_provider.types.restore_status_type
-
-        out["RestoreStatus"] = (
-            capo_cognito_identity_provider.types.restore_status_type.serialize_aws_json_1_1(
-                value["restore_status"]
-            )
-        )
-    if "restore_timestamp" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["RestoreTimestamp"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["restore_timestamp"]
-            )
-        )
-    if "trigger_timestamp" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["TriggerTimestamp"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["trigger_timestamp"]
-            )
-        )
-    if "restore_preview" in value:
-        import capo_cognito_identity_provider.types.restore_preview_list_type
-
-        out["RestorePreview"] = (
-            capo_cognito_identity_provider.types.restore_preview_list_type.serialize_aws_json_1_1(
-                value["restore_preview"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RestorationType:
     out: RestorationType = {}  # type: ignore[typeddict-item]
     if data.get("RestoreId") is not None:

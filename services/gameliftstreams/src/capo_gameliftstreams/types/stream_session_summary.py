@@ -49,63 +49,6 @@ class StreamSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamSessionSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "user_id" in value:
-        out["UserId"] = value["user_id"]
-    if "status" in value:
-        import capo_gameliftstreams.types.stream_session_status
-
-        out["Status"] = capo_gameliftstreams.types.stream_session_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        import capo_gameliftstreams.types.stream_session_status_reason
-
-        out["StatusReason"] = (
-            capo_gameliftstreams.types.stream_session_status_reason.serialize_json(
-                value["status_reason"]
-            )
-        )
-    if "protocol" in value:
-        import capo_gameliftstreams.types.protocol
-
-        out["Protocol"] = capo_gameliftstreams.types.protocol.serialize_json(
-            value["protocol"]
-        )
-    if "last_updated_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["LastUpdatedAt"] = (
-            capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    if "created_at" in value:
-        import capo_gameliftstreams.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_gameliftstreams.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "application_arn" in value:
-        out["ApplicationArn"] = value["application_arn"]
-    if "export_files_metadata" in value:
-        import capo_gameliftstreams.types.export_files_metadata
-
-        out["ExportFilesMetadata"] = (
-            capo_gameliftstreams.types.export_files_metadata.serialize_json(
-                value["export_files_metadata"]
-            )
-        )
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StreamSessionSummary:
     out: StreamSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

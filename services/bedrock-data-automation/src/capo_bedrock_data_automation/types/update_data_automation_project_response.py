@@ -21,28 +21,6 @@ class UpdateDataAutomationProjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataAutomationProjectResponse) -> dict:
-    out: dict = {}
-    out["projectArn"] = value["project_arn"]
-    if "project_stage" in value:
-        import capo_bedrock_data_automation.types.data_automation_project_stage
-
-        out["projectStage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.serialize_json(
-                value["project_stage"]
-            )
-        )
-    if "status" in value:
-        import capo_bedrock_data_automation.types.data_automation_project_status
-
-        out["status"] = (
-            capo_bedrock_data_automation.types.data_automation_project_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDataAutomationProjectResponse:
     out: UpdateDataAutomationProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("projectArn") is not None:

@@ -14,16 +14,6 @@ class Row(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Row) -> dict:
-    out: dict = {}
-    import capo_timestream_query.types.datum_list
-
-    out["Data"] = capo_timestream_query.types.datum_list.serialize_aws_json_1_0(
-        value["data"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Row:
     out: Row = {}  # type: ignore[typeddict-item]
     if data.get("Data") is not None:

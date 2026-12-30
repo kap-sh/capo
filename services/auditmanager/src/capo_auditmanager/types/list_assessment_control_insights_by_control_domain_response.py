@@ -19,21 +19,6 @@ class ListAssessmentControlInsightsByControlDomainResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssessmentControlInsightsByControlDomainResponse) -> dict:
-    out: dict = {}
-    if "control_insights_by_assessment" in value:
-        import capo_auditmanager.types.control_insights_metadata_by_assessment
-
-        out["controlInsightsByAssessment"] = (
-            capo_auditmanager.types.control_insights_metadata_by_assessment.serialize_json(
-                value["control_insights_by_assessment"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> ListAssessmentControlInsightsByControlDomainResponse:

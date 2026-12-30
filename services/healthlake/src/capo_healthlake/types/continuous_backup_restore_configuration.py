@@ -27,16 +27,3 @@ def serialize_aws_json_1_0(value: ContinuousBackupRestoreConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ContinuousBackupRestoreConfiguration:
-    out: ContinuousBackupRestoreConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("RestorePointTime") is not None:
-        import capo_healthlake.types.health_lake_timestamp
-
-        out["restore_point_time"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
-                data["RestorePointTime"]
-            )
-        )
-    return out

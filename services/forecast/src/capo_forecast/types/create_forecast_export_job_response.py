@@ -14,13 +14,6 @@ class CreateForecastExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateForecastExportJobResponse) -> dict:
-    out: dict = {}
-    if "forecast_export_job_arn" in value:
-        out["ForecastExportJobArn"] = value["forecast_export_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateForecastExportJobResponse:
     out: CreateForecastExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ForecastExportJobArn") is not None:

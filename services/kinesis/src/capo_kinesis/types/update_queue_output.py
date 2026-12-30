@@ -16,18 +16,6 @@ class UpdateQueueOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateQueueOutput) -> dict:
-    out: dict = {}
-    import capo_kinesis.types.queue_description
-
-    out["QueueDescription"] = (
-        capo_kinesis.types.queue_description.serialize_aws_json_1_1(
-            value["queue_description"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateQueueOutput:
     out: UpdateQueueOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueueDescription") is not None:

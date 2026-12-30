@@ -17,14 +17,3 @@ class GetResourceConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetResourceConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetResourceConfigurationRequest:
-    out: GetResourceConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceConfigurationIdentifier") is not None:
-        out["resource_configuration_identifier"] = data[
-            "resourceConfigurationIdentifier"
-        ]
-    else:
-        out["resource_configuration_identifier"] = ""
-    return out

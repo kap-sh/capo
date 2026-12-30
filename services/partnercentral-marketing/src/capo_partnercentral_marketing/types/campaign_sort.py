@@ -32,37 +32,3 @@ def serialize_cbor(value: CampaignSort) -> dict:
         value["sort_order"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> CampaignSort:
-    out: CampaignSort = {}  # type: ignore[typeddict-item]
-    if data.get("SortBy") is not None:
-        import capo_partnercentral_marketing.types.campaign_sort_name
-
-        out["sort_by"] = (
-            capo_partnercentral_marketing.types.campaign_sort_name.deserialize_cbor(
-                data["SortBy"]
-            )
-        )
-    else:
-        import typing
-
-        out["sort_by"] = typing.cast(
-            "capo_partnercentral_marketing.types.campaign_sort_name.CampaignSortName",
-            "",
-        )
-    if data.get("SortOrder") is not None:
-        import capo_partnercentral_marketing.types.sort_order
-
-        out["sort_order"] = (
-            capo_partnercentral_marketing.types.sort_order.deserialize_cbor(
-                data["SortOrder"]
-            )
-        )
-    else:
-        import typing
-
-        out["sort_order"] = typing.cast(
-            "capo_partnercentral_marketing.types.sort_order.SortOrder", ""
-        )
-    return out

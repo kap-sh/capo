@@ -17,12 +17,3 @@ class GetTableRecordExpirationJobStatusRequest(TypedDict, closed=True):
 def serialize_json(value: GetTableRecordExpirationJobStatusRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetTableRecordExpirationJobStatusRequest:
-    out: GetTableRecordExpirationJobStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableArn") is not None:
-        out["table_arn"] = data["tableArn"]
-    else:
-        out["table_arn"] = ""
-    return out

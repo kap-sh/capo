@@ -25,20 +25,6 @@ class StageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StageSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "active_session_id" in value:
-        out["activeSessionId"] = value["active_session_id"]
-    if "tags" in value:
-        import capo_ivs_realtime.types.tags
-
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> StageSummary:
     out: StageSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

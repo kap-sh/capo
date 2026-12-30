@@ -20,27 +20,6 @@ class AppInstanceAdmin(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceAdmin) -> dict:
-    out: dict = {}
-    if "admin" in value:
-        import capo_chime_sdk_identity.types.identity
-
-        out["Admin"] = capo_chime_sdk_identity.types.identity.serialize_json(
-            value["admin"]
-        )
-    if "app_instance_arn" in value:
-        out["AppInstanceArn"] = value["app_instance_arn"]
-    if "created_timestamp" in value:
-        import capo_chime_sdk_identity.types.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppInstanceAdmin:
     out: AppInstanceAdmin = {}  # type: ignore[typeddict-item]
     if data.get("Admin") is not None:

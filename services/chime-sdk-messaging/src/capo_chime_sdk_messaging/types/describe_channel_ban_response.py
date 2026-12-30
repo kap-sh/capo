@@ -14,17 +14,6 @@ class DescribeChannelBanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeChannelBanResponse) -> dict:
-    out: dict = {}
-    if "channel_ban" in value:
-        import capo_chime_sdk_messaging.types.channel_ban
-
-        out["ChannelBan"] = capo_chime_sdk_messaging.types.channel_ban.serialize_json(
-            value["channel_ban"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeChannelBanResponse:
     out: DescribeChannelBanResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelBan") is not None:

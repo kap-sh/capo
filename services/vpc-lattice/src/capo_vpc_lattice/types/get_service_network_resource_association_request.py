@@ -17,14 +17,3 @@ class GetServiceNetworkResourceAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: GetServiceNetworkResourceAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetServiceNetworkResourceAssociationRequest:
-    out: GetServiceNetworkResourceAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceNetworkResourceAssociationIdentifier") is not None:
-        out["service_network_resource_association_identifier"] = data[
-            "serviceNetworkResourceAssociationIdentifier"
-        ]
-    else:
-        out["service_network_resource_association_identifier"] = ""
-    return out

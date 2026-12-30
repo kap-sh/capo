@@ -17,12 +17,3 @@ class RestorePhoneNumberRequest(TypedDict, closed=True):
 def serialize_json(value: RestorePhoneNumberRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RestorePhoneNumberRequest:
-    out: RestorePhoneNumberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneNumberId") is not None:
-        out["phone_number_id"] = data["PhoneNumberId"]
-    else:
-        out["phone_number_id"] = ""
-    return out

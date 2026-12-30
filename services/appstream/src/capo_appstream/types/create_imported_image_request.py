@@ -103,53 +103,6 @@ def serialize_aws_json_1_1(value: CreateImportedImageRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateImportedImageRequest:
-    out: CreateImportedImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SourceAmiId") is not None:
-        out["source_ami_id"] = data["SourceAmiId"]
-    if data.get("WorkspaceImageId") is not None:
-        out["workspace_image_id"] = data["WorkspaceImageId"]
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Tags") is not None:
-        import capo_appstream.types.tags
-
-        out["tags"] = capo_appstream.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("RuntimeValidationConfig") is not None:
-        import capo_appstream.types.runtime_validation_config
-
-        out["runtime_validation_config"] = (
-            capo_appstream.types.runtime_validation_config.deserialize_aws_json_1_1(
-                data["RuntimeValidationConfig"]
-            )
-        )
-    if data.get("AgentSoftwareVersion") is not None:
-        import capo_appstream.types.agent_software_version
-
-        out["agent_software_version"] = (
-            capo_appstream.types.agent_software_version.deserialize_aws_json_1_1(
-                data["AgentSoftwareVersion"]
-            )
-        )
-    if data.get("AppCatalogConfig") is not None:
-        import capo_appstream.types.app_catalog_config
-
-        out["app_catalog_config"] = (
-            capo_appstream.types.app_catalog_config.deserialize_aws_json_1_1(
-                data["AppCatalogConfig"]
-            )
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateImportedImageRequest) -> dict:
     out: dict = {}
@@ -195,53 +148,6 @@ def serialize_cbor(value: CreateImportedImageRequest) -> dict:
         )
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateImportedImageRequest:
-    out: CreateImportedImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("SourceAmiId") is not None:
-        out["source_ami_id"] = data["SourceAmiId"]
-    if data.get("WorkspaceImageId") is not None:
-        out["workspace_image_id"] = data["WorkspaceImageId"]
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("DisplayName") is not None:
-        out["display_name"] = data["DisplayName"]
-    if data.get("Tags") is not None:
-        import capo_appstream.types.tags
-
-        out["tags"] = capo_appstream.types.tags.deserialize_cbor(data["Tags"])
-    if data.get("RuntimeValidationConfig") is not None:
-        import capo_appstream.types.runtime_validation_config
-
-        out["runtime_validation_config"] = (
-            capo_appstream.types.runtime_validation_config.deserialize_cbor(
-                data["RuntimeValidationConfig"]
-            )
-        )
-    if data.get("AgentSoftwareVersion") is not None:
-        import capo_appstream.types.agent_software_version
-
-        out["agent_software_version"] = (
-            capo_appstream.types.agent_software_version.deserialize_cbor(
-                data["AgentSoftwareVersion"]
-            )
-        )
-    if data.get("AppCatalogConfig") is not None:
-        import capo_appstream.types.app_catalog_config
-
-        out["app_catalog_config"] = (
-            capo_appstream.types.app_catalog_config.deserialize_cbor(
-                data["AppCatalogConfig"]
-            )
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
     return out
 
 

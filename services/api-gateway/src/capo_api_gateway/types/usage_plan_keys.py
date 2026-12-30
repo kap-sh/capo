@@ -19,17 +19,6 @@ class UsagePlanKeys(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsagePlanKeys) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_api_gateway.types.list_of_usage_plan_key
-
-        out["item"] = capo_api_gateway.types.list_of_usage_plan_key.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UsagePlanKeys:
     out: UsagePlanKeys = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:

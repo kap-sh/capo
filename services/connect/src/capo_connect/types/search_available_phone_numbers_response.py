@@ -19,21 +19,6 @@ class SearchAvailablePhoneNumbersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAvailablePhoneNumbersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "available_numbers_list" in value:
-        import capo_connect.types.available_numbers_list
-
-        out["AvailableNumbersList"] = (
-            capo_connect.types.available_numbers_list.serialize_json(
-                value["available_numbers_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SearchAvailablePhoneNumbersResponse:
     out: SearchAvailablePhoneNumbersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

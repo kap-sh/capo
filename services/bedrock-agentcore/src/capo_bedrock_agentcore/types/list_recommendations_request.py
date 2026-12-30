@@ -24,20 +24,3 @@ class ListRecommendationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListRecommendationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRecommendationsRequest:
-    out: ListRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("statusFilter") is not None:
-        import capo_bedrock_agentcore.types.recommendation_status
-
-        out["status_filter"] = (
-            capo_bedrock_agentcore.types.recommendation_status.deserialize_json(
-                data["statusFilter"]
-            )
-        )
-    return out

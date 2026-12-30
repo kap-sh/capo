@@ -54,30 +54,3 @@ def serialize_json(value: QueryPlanningContext) -> dict:
     if "transaction_id" in value:
         out["TransactionId"] = value["transaction_id"]
     return out
-
-
-def deserialize_json(data: dict) -> QueryPlanningContext:
-    out: QueryPlanningContext = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("QueryAsOfTime") is not None:
-        import capo_lakeformation.types.timestamp
-
-        out["query_as_of_time"] = capo_lakeformation.types.timestamp.deserialize_json(
-            data["QueryAsOfTime"]
-        )
-    if data.get("QueryParameters") is not None:
-        import capo_lakeformation.types.query_parameter_map
-
-        out["query_parameters"] = (
-            capo_lakeformation.types.query_parameter_map.deserialize_json(
-                data["QueryParameters"]
-            )
-        )
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    return out

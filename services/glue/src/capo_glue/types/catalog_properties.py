@@ -49,32 +49,3 @@ def serialize_aws_json_1_1(value: CatalogProperties) -> dict:
             value["custom_properties"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CatalogProperties:
-    out: CatalogProperties = {}  # type: ignore[typeddict-item]
-    if data.get("DataLakeAccessProperties") is not None:
-        import capo_glue.types.data_lake_access_properties
-
-        out["data_lake_access_properties"] = (
-            capo_glue.types.data_lake_access_properties.deserialize_aws_json_1_1(
-                data["DataLakeAccessProperties"]
-            )
-        )
-    if data.get("IcebergOptimizationProperties") is not None:
-        import capo_glue.types.iceberg_optimization_properties
-
-        out["iceberg_optimization_properties"] = (
-            capo_glue.types.iceberg_optimization_properties.deserialize_aws_json_1_1(
-                data["IcebergOptimizationProperties"]
-            )
-        )
-    if data.get("CustomProperties") is not None:
-        import capo_glue.types.parameters_map
-
-        out["custom_properties"] = (
-            capo_glue.types.parameters_map.deserialize_aws_json_1_1(
-                data["CustomProperties"]
-            )
-        )
-    return out

@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteDeliveryChannelRequest) -> dict:
     out: dict = {}
     out["DeliveryChannelName"] = value["delivery_channel_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDeliveryChannelRequest:
-    out: DeleteDeliveryChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryChannelName") is not None:
-        out["delivery_channel_name"] = data["DeliveryChannelName"]
-    else:
-        out["delivery_channel_name"] = ""
-    return out

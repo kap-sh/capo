@@ -41,18 +41,3 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     if "wave" in value:
         out["wave"] = value["wave"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("configurationId") is not None:
-        out["configuration_id"] = data["configurationId"]
-    else:
-        out["configuration_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("wave") is not None:
-        out["wave"] = data["wave"]
-    return out

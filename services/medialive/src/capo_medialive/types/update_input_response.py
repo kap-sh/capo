@@ -13,15 +13,6 @@ class UpdateInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInputResponse) -> dict:
-    out: dict = {}
-    if "input" in value:
-        import capo_medialive.types.input
-
-        out["input"] = capo_medialive.types.input.serialize_json(value["input"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateInputResponse:
     out: UpdateInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:

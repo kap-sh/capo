@@ -20,19 +20,6 @@ class RemediationOutcome(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationOutcome) -> dict:
-    out: dict = {}
-    if "resolved_findings_count" in value:
-        out["ResolvedFindingsCount"] = value["resolved_findings_count"]
-    if "severity_reduction_findings_count" in value:
-        out["SeverityReductionFindingsCount"] = value[
-            "severity_reduction_findings_count"
-        ]
-    if "severity_unchanged_count" in value:
-        out["SeverityUnchangedCount"] = value["severity_unchanged_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationOutcome:
     out: RemediationOutcome = {}  # type: ignore[typeddict-item]
     if data.get("ResolvedFindingsCount") is not None:

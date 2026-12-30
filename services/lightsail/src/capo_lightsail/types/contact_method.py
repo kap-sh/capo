@@ -44,57 +44,6 @@ class ContactMethod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContactMethod) -> dict:
-    out: dict = {}
-    if "contact_endpoint" in value:
-        out["contactEndpoint"] = value["contact_endpoint"]
-    if "status" in value:
-        import capo_lightsail.types.contact_method_status
-
-        out["status"] = (
-            capo_lightsail.types.contact_method_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "protocol" in value:
-        import capo_lightsail.types.contact_protocol
-
-        out["protocol"] = capo_lightsail.types.contact_protocol.serialize_aws_json_1_1(
-            value["protocol"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "location" in value:
-        import capo_lightsail.types.resource_location
-
-        out["location"] = capo_lightsail.types.resource_location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "resource_type" in value:
-        import capo_lightsail.types.resource_type
-
-        out["resourceType"] = capo_lightsail.types.resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    if "support_code" in value:
-        out["supportCode"] = value["support_code"]
-    if "tags" in value:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContactMethod:
     out: ContactMethod = {}  # type: ignore[typeddict-item]
     if data.get("contactEndpoint") is not None:

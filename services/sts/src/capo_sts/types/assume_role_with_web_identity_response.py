@@ -53,60 +53,6 @@ class AssumeRoleWithWebIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AssumeRoleWithWebIdentityResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "credentials" in value:
-        import capo_sts.types.credentials
-
-        capo_sts.types.credentials.serialize_query(
-            value["credentials"], pairs, f"{key_prefix}Credentials"
-        )
-    if "subject_from_web_identity_token" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SubjectFromWebIdentityToken",
-                str(value["subject_from_web_identity_token"]),
-            )
-        )
-    if "assumed_role_user" in value:
-        import capo_sts.types.assumed_role_user
-
-        capo_sts.types.assumed_role_user.serialize_query(
-            value["assumed_role_user"], pairs, f"{key_prefix}AssumedRoleUser"
-        )
-    if "packed_policy_size" in value:
-        pairs.append(
-            (f"{key_prefix}PackedPolicySize", str(value["packed_policy_size"]))
-        )
-    if "provider" in value:
-        pairs.append((f"{key_prefix}Provider", str(value["provider"])))
-    if "audience" in value:
-        pairs.append((f"{key_prefix}Audience", str(value["audience"])))
-    if "source_identity" in value:
-        pairs.append((f"{key_prefix}SourceIdentity", str(value["source_identity"])))
-    if "session_token_utilization" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SessionTokenUtilization",
-                str(value["session_token_utilization"]),
-            )
-        )
-    if "session_token_size" in value:
-        pairs.append(
-            (f"{key_prefix}SessionTokenSize", str(value["session_token_size"]))
-        )
-    if "trusted_identity_propagation_context" in value:
-        import capo_sts.types.trusted_identity_propagation_context
-
-        capo_sts.types.trusted_identity_propagation_context.serialize_query(
-            value["trusted_identity_propagation_context"],
-            pairs,
-            f"{key_prefix}TrustedIdentityPropagationContext",
-        )
-
-
 def deserialize_query(el: Element) -> AssumeRoleWithWebIdentityResponse:
     out: AssumeRoleWithWebIdentityResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")

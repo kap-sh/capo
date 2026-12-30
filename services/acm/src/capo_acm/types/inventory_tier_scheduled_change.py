@@ -18,22 +18,6 @@ class InventoryTierScheduledChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryTierScheduledChange) -> dict:
-    out: dict = {}
-    if "tier" in value:
-        import capo_acm.types.inventory_tier
-
-        out["Tier"] = capo_acm.types.inventory_tier.serialize_aws_json_1_1(
-            value["tier"]
-        )
-    import capo_acm.types._prelude.timestamp
-
-    out["EffectiveAt"] = capo_acm.types._prelude.timestamp.serialize_aws_json_1_1(
-        value["effective_at"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryTierScheduledChange:
     out: InventoryTierScheduledChange = {}  # type: ignore[typeddict-item]
     if data.get("Tier") is not None:

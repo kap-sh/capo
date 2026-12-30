@@ -14,13 +14,6 @@ class AlternateSoftwareMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlternateSoftwareMetadata) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> AlternateSoftwareMetadata:
     out: AlternateSoftwareMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:

@@ -39,20 +39,3 @@ def serialize_aws_json_1_1(value: PutRegistryCatalogDataRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRegistryCatalogDataRequest:
-    out: PutRegistryCatalogDataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("logoImageBlob") is not None:
-        import capo_ecr_public.types.logo_image_blob
-
-        out["logo_image_blob"] = (
-            capo_ecr_public.types.logo_image_blob.deserialize_aws_json_1_1(
-                data["logoImageBlob"]
-            )
-        )
-    return out

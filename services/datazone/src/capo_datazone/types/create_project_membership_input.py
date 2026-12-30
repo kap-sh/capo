@@ -41,36 +41,3 @@ def serialize_json(value: CreateProjectMembershipInput) -> dict:
     if "user_created_designation_id" in value:
         out["userCreatedDesignationId"] = value["user_created_designation_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateProjectMembershipInput:
-    out: CreateProjectMembershipInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("projectIdentifier") is not None:
-        out["project_identifier"] = data["projectIdentifier"]
-    else:
-        out["project_identifier"] = ""
-    if data.get("member") is not None:
-        import capo_datazone.types.member
-
-        out["member"] = capo_datazone.types.member.deserialize_json(data["member"])
-    else:
-        out["member"] = {"$unknown": {"name": ""}}
-    if data.get("designation") is not None:
-        import capo_datazone.types.user_designation
-
-        out["designation"] = capo_datazone.types.user_designation.deserialize_json(
-            data["designation"]
-        )
-    else:
-        import typing
-
-        out["designation"] = typing.cast(
-            "capo_datazone.types.user_designation.UserDesignation", ""
-        )
-    if data.get("userCreatedDesignationId") is not None:
-        out["user_created_designation_id"] = data["userCreatedDesignationId"]
-    return out

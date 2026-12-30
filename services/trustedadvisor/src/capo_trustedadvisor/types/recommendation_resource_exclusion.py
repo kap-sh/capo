@@ -21,16 +21,3 @@ def serialize_json(value: RecommendationResourceExclusion) -> dict:
     out["arn"] = value["arn"]
     out["isExcluded"] = value["is_excluded"]
     return out
-
-
-def deserialize_json(data: dict) -> RecommendationResourceExclusion:
-    out: RecommendationResourceExclusion = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("isExcluded") is not None:
-        out["is_excluded"] = data["isExcluded"]
-    else:
-        out["is_excluded"] = False
-    return out

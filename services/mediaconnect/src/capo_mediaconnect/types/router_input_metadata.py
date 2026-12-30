@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_mediaconnect.errors import DeserializationError, SerializationError
+from capo_mediaconnect.errors import DeserializationError
 from capo_mediaconnect.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -30,31 +30,6 @@ RouterInputMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterInputMetadata) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"RouterInputMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "TransportStreamMediaInfo" in value:
-        import capo_mediaconnect.types.transport_media_info
-
-        return {
-            "transportStreamMediaInfo": capo_mediaconnect.types.transport_media_info.serialize_json(
-                value["TransportStreamMediaInfo"]
-            )
-        }
-    elif "RtmpInfo" in value:
-        import capo_mediaconnect.types.rtmp_source_metadata_info
-
-        return {
-            "rtmpInfo": capo_mediaconnect.types.rtmp_source_metadata_info.serialize_json(
-                value["RtmpInfo"]
-            )
-        }
-    else:
-        raise SerializationError("RouterInputMetadata: no variant present")
-
-
 def deserialize_json(data: dict) -> RouterInputMetadata:
     if data.get("transportStreamMediaInfo") is not None:
         import capo_mediaconnect.types.transport_media_info

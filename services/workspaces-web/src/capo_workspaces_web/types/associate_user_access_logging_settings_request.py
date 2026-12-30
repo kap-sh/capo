@@ -19,16 +19,3 @@ class AssociateUserAccessLoggingSettingsRequest(TypedDict, closed=True):
 def serialize_json(value: AssociateUserAccessLoggingSettingsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> AssociateUserAccessLoggingSettingsRequest:
-    out: AssociateUserAccessLoggingSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("portalArn") is not None:
-        out["portal_arn"] = data["portalArn"]
-    else:
-        out["portal_arn"] = ""
-    if data.get("userAccessLoggingSettingsArn") is not None:
-        out["user_access_logging_settings_arn"] = data["userAccessLoggingSettingsArn"]
-    else:
-        out["user_access_logging_settings_arn"] = ""
-    return out

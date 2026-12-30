@@ -53,32 +53,3 @@ def serialize_json(value: TopicRuleDestinationConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TopicRuleDestinationConfiguration:
-    out: TopicRuleDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("httpUrlConfiguration") is not None:
-        import capo_iot.types.http_url_destination_configuration
-
-        out["http_url_configuration"] = (
-            capo_iot.types.http_url_destination_configuration.deserialize_json(
-                data["httpUrlConfiguration"]
-            )
-        )
-    if data.get("vpcConfiguration") is not None:
-        import capo_iot.types.vpc_destination_configuration
-
-        out["vpc_configuration"] = (
-            capo_iot.types.vpc_destination_configuration.deserialize_json(
-                data["vpcConfiguration"]
-            )
-        )
-    if data.get("influxDBConfiguration") is not None:
-        import capo_iot.types.influx_db_destination_configuration
-
-        out["influx_db_configuration"] = (
-            capo_iot.types.influx_db_destination_configuration.deserialize_json(
-                data["influxDBConfiguration"]
-            )
-        )
-    return out

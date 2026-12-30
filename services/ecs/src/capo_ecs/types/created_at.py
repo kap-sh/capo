@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: CreatedAt) -> dict:
 
         out["after"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(value["after"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatedAt:
-    out: CreatedAt = {}  # type: ignore[typeddict-item]
-    if data.get("before") is not None:
-        import capo_ecs.types.timestamp
-
-        out["before"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
-            data["before"]
-        )
-    if data.get("after") is not None:
-        import capo_ecs.types.timestamp
-
-        out["after"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(data["after"])
-    return out

@@ -18,15 +18,6 @@ class FailedDependencyException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedDependencyException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailedDependencyException_:
     out: FailedDependencyException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -37,28 +37,3 @@ def serialize_json(value: AssociateQueueEmailAddressesRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateQueueEmailAddressesRequest:
-    out: AssociateQueueEmailAddressesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("QueueId") is not None:
-        out["queue_id"] = data["QueueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("EmailAddressesConfig") is not None:
-        import capo_connect.types.email_address_config_list
-
-        out["email_addresses_config"] = (
-            capo_connect.types.email_address_config_list.deserialize_json(
-                data["EmailAddressesConfig"]
-            )
-        )
-    else:
-        out["email_addresses_config"] = []
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -17,21 +17,6 @@ class DescribeSchemasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSchemasResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "schemas" in value:
-        import capo_database_migration_service.types.schema_list
-
-        out["Schemas"] = (
-            capo_database_migration_service.types.schema_list.serialize_aws_json_1_1(
-                value["schemas"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeSchemasResponse:
     out: DescribeSchemasResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

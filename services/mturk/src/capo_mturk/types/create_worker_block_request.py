@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: CreateWorkerBlockRequest) -> dict:
     out["WorkerId"] = value["worker_id"]
     out["Reason"] = value["reason"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateWorkerBlockRequest:
-    out: CreateWorkerBlockRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkerId") is not None:
-        out["worker_id"] = data["WorkerId"]
-    else:
-        out["worker_id"] = ""
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    else:
-        out["reason"] = ""
-    return out

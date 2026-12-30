@@ -17,19 +17,6 @@ class InsightStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightStatus) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_eks.types.insight_status_value
-
-        out["status"] = capo_eks.types.insight_status_value.serialize_json(
-            value["status"]
-        )
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> InsightStatus:
     out: InsightStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

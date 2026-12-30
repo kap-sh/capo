@@ -18,16 +18,3 @@ class DeleteCampaignCommunicationLimitsRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCampaignCommunicationLimitsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCampaignCommunicationLimitsRequest:
-    out: DeleteCampaignCommunicationLimitsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("config") is not None:
-        out["config"] = data["config"]
-    else:
-        out["config"] = ""
-    return out

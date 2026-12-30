@@ -35,33 +35,6 @@ class TestCase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestCase) -> dict:
-    out: dict = {}
-    if "report_arn" in value:
-        out["reportArn"] = value["report_arn"]
-    if "test_raw_data_path" in value:
-        out["testRawDataPath"] = value["test_raw_data_path"]
-    if "prefix" in value:
-        out["prefix"] = value["prefix"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "duration_in_nano_seconds" in value:
-        out["durationInNanoSeconds"] = value["duration_in_nano_seconds"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "expired" in value:
-        import capo_codebuild.types.timestamp
-
-        out["expired"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["expired"]
-        )
-    if "test_suite_name" in value:
-        out["testSuiteName"] = value["test_suite_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TestCase:
     out: TestCase = {}  # type: ignore[typeddict-item]
     if data.get("reportArn") is not None:
@@ -90,31 +63,6 @@ def deserialize_aws_json_1_1(data: dict) -> TestCase:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TestCase) -> dict:
-    out: dict = {}
-    if "report_arn" in value:
-        out["reportArn"] = value["report_arn"]
-    if "test_raw_data_path" in value:
-        out["testRawDataPath"] = value["test_raw_data_path"]
-    if "prefix" in value:
-        out["prefix"] = value["prefix"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "duration_in_nano_seconds" in value:
-        out["durationInNanoSeconds"] = value["duration_in_nano_seconds"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "expired" in value:
-        import capo_codebuild.types.timestamp
-
-        out["expired"] = capo_codebuild.types.timestamp.serialize_cbor(value["expired"])
-    if "test_suite_name" in value:
-        out["testSuiteName"] = value["test_suite_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> TestCase:
     out: TestCase = {}  # type: ignore[typeddict-item]
     if data.get("reportArn") is not None:

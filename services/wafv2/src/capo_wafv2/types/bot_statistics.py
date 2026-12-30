@@ -20,22 +20,6 @@ class BotStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BotStatistics) -> dict:
-    out: dict = {}
-    out["BotName"] = value["bot_name"]
-    out["RequestCount"] = value.get("request_count", 0)
-    out["Percentage"] = (
-        "NaN"
-        if value.get("percentage", 0) != value.get("percentage", 0)
-        else "Infinity"
-        if value.get("percentage", 0) == float("inf")
-        else "-Infinity"
-        if value.get("percentage", 0) == float("-inf")
-        else value.get("percentage", 0)
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BotStatistics:
     out: BotStatistics = {}  # type: ignore[typeddict-item]
     if data.get("BotName") is not None:

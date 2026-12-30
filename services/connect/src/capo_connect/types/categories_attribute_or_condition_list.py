@@ -20,16 +20,3 @@ def serialize_json(value: CategoriesAttributeOrConditionList) -> list:
             capo_connect.types.categories_attribute_and_condition.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> CategoriesAttributeOrConditionList:
-    import capo_connect.types.categories_attribute_and_condition
-
-    out: CategoriesAttributeOrConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.categories_attribute_and_condition.deserialize_json(item)
-        )
-    return out

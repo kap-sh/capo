@@ -18,14 +18,3 @@ def serialize_json(value: TestSourceInputList) -> list:
     for item in value:
         out.append(capo_resiliencehubv2.types.test_source_input.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TestSourceInputList:
-    import capo_resiliencehubv2.types.test_source_input
-
-    out: TestSourceInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_resiliencehubv2.types.test_source_input.deserialize_json(item))
-    return out

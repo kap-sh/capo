@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.sensitive_string
@@ -83,44 +81,6 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateTenantDatabaseMessage:
-    out: CreateTenantDatabaseMessage = {}  # type: ignore[typeddict-item]
-    child_db_instance_identifier = el.find("DBInstanceIdentifier")
-    if child_db_instance_identifier is not None:
-        out["db_instance_identifier"] = str(child_db_instance_identifier.text or "")
-    child_tenant_db_name = el.find("TenantDBName")
-    if child_tenant_db_name is not None:
-        out["tenant_db_name"] = str(child_tenant_db_name.text or "")
-    child_master_username = el.find("MasterUsername")
-    if child_master_username is not None:
-        out["master_username"] = str(child_master_username.text or "")
-    child_master_user_password = el.find("MasterUserPassword")
-    if child_master_user_password is not None:
-        out["master_user_password"] = str(child_master_user_password.text or "")
-    child_character_set_name = el.find("CharacterSetName")
-    if child_character_set_name is not None:
-        out["character_set_name"] = str(child_character_set_name.text or "")
-    child_nchar_character_set_name = el.find("NcharCharacterSetName")
-    if child_nchar_character_set_name is not None:
-        out["nchar_character_set_name"] = str(child_nchar_character_set_name.text or "")
-    child_manage_master_user_password = el.find("ManageMasterUserPassword")
-    if child_manage_master_user_password is not None:
-        out["manage_master_user_password"] = (
-            child_manage_master_user_password.text or ""
-        ).lower() == "true"
-    child_master_user_secret_kms_key_id = el.find("MasterUserSecretKmsKeyId")
-    if child_master_user_secret_kms_key_id is not None:
-        out["master_user_secret_kms_key_id"] = str(
-            child_master_user_secret_kms_key_id.text or ""
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out
 
 
 def redact_sensitive(value: CreateTenantDatabaseMessage) -> dict[str, Any]:

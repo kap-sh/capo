@@ -17,12 +17,3 @@ class DeleteCommandRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCommandRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCommandRequest:
-    out: DeleteCommandRequest = {}  # type: ignore[typeddict-item]
-    if data.get("commandId") is not None:
-        out["command_id"] = data["commandId"]
-    else:
-        out["command_id"] = ""
-    return out

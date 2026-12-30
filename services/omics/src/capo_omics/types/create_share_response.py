@@ -19,17 +19,6 @@ class CreateShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateShareResponse) -> dict:
-    out: dict = {}
-    if "share_id" in value:
-        out["shareId"] = value["share_id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "share_name" in value:
-        out["shareName"] = value["share_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateShareResponse:
     out: CreateShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("shareId") is not None:

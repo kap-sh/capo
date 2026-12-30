@@ -27,17 +27,6 @@ def serialize_json(value: DeleteTargetRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeleteTargetRequest:
-    out: DeleteTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TargetAddress") is not None:
-        out["target_address"] = data["TargetAddress"]
-    else:
-        out["target_address"] = ""
-    if data.get("ForceUnsubscribeAll") is not None:
-        out["force_unsubscribe_all"] = data["ForceUnsubscribeAll"]
-    return out
-
-
 def redact_sensitive(value: DeleteTargetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_address" in value:

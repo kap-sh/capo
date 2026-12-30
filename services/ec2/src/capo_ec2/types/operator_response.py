@@ -21,23 +21,6 @@ class OperatorResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: OperatorResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "managed" in value:
-        pairs.append((f"{key_prefix}Managed", "true" if value["managed"] else "false"))
-    if "principal" in value:
-        pairs.append((f"{key_prefix}Principal", str(value["principal"])))
-    if "hidden_by_default" in value:
-        pairs.append(
-            (
-                f"{key_prefix}HiddenByDefault",
-                "true" if value["hidden_by_default"] else "false",
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> OperatorResponse:
     out: OperatorResponse = {}  # type: ignore[typeddict-item]
     child_managed = el.find("managed")

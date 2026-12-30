@@ -48,32 +48,3 @@ def serialize_aws_json_1_1(value: GetRelationalDatabaseLogEventsRequest) -> dict
     if "page_token" in value:
         out["pageToken"] = value["page_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseLogEventsRequest:
-    out: GetRelationalDatabaseLogEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("relationalDatabaseName") is not None:
-        out["relational_database_name"] = data["relationalDatabaseName"]
-    else:
-        out["relational_database_name"] = ""
-    if data.get("logStreamName") is not None:
-        out["log_stream_name"] = data["logStreamName"]
-    else:
-        out["log_stream_name"] = ""
-    if data.get("startTime") is not None:
-        import capo_lightsail.types.iso_date
-
-        out["start_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
-            data["startTime"]
-        )
-    if data.get("endTime") is not None:
-        import capo_lightsail.types.iso_date
-
-        out["end_time"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
-            data["endTime"]
-        )
-    if data.get("startFromHead") is not None:
-        out["start_from_head"] = data["startFromHead"]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    return out

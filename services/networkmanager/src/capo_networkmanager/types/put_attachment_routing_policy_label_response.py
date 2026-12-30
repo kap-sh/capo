@@ -24,17 +24,6 @@ class PutAttachmentRoutingPolicyLabelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAttachmentRoutingPolicyLabelResponse) -> dict:
-    out: dict = {}
-    if "core_network_id" in value:
-        out["CoreNetworkId"] = value["core_network_id"]
-    if "attachment_id" in value:
-        out["AttachmentId"] = value["attachment_id"]
-    if "routing_policy_label" in value:
-        out["RoutingPolicyLabel"] = value["routing_policy_label"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutAttachmentRoutingPolicyLabelResponse:
     out: PutAttachmentRoutingPolicyLabelResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:

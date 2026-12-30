@@ -50,35 +50,6 @@ def serialize_aws_json_1_0(value: AcceptDelegationInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AcceptDelegationInput:
-    out: AcceptDelegationInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("DelegationArn") is not None:
-        out["delegation_arn"] = data["DelegationArn"]
-    else:
-        out["delegation_arn"] = ""
-    if data.get("Acknowledgments") is not None:
-        import capo_coda.types.delegation_acknowledgment_list
-
-        out["acknowledgments"] = (
-            capo_coda.types.delegation_acknowledgment_list.deserialize_aws_json_1_0(
-                data["Acknowledgments"]
-            )
-        )
-    else:
-        out["acknowledgments"] = []
-    if data.get("CapabilityParameters") is not None:
-        import capo_coda.types.delegation_capability_parameter_list
-
-        out["capability_parameters"] = (
-            capo_coda.types.delegation_capability_parameter_list.deserialize_aws_json_1_0(
-                data["CapabilityParameters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AcceptDelegationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "capability_parameters" in value:

@@ -29,14 +29,3 @@ def serialize_cbor(value: SpaceCredentialRequestContext) -> dict:
     if "target_account_id" in value:
         out["targetAccountId"] = value["target_account_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> SpaceCredentialRequestContext:
-    out: SpaceCredentialRequestContext = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    if data.get("targetAccountId") is not None:
-        out["target_account_id"] = data["targetAccountId"]
-    return out

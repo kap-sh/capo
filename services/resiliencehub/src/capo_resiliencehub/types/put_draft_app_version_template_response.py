@@ -17,15 +17,6 @@ class PutDraftAppVersionTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDraftAppVersionTemplateResponse) -> dict:
-    out: dict = {}
-    if "app_arn" in value:
-        out["appArn"] = value["app_arn"]
-    if "app_version" in value:
-        out["appVersion"] = value["app_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutDraftAppVersionTemplateResponse:
     out: PutDraftAppVersionTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

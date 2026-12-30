@@ -21,10 +21,3 @@ def serialize_json(value: StepOptions) -> dict:
     if "next_attempt_delay_seconds" in value:
         out["NextAttemptDelaySeconds"] = value["next_attempt_delay_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> StepOptions:
-    out: StepOptions = {}  # type: ignore[typeddict-item]
-    if data.get("NextAttemptDelaySeconds") is not None:
-        out["next_attempt_delay_seconds"] = data["NextAttemptDelaySeconds"]
-    return out

@@ -19,10 +19,3 @@ def serialize_json(value: KubernetesAuditLogsConfiguration) -> dict:
     if "enable" in value:
         out["enable"] = value["enable"]
     return out
-
-
-def deserialize_json(data: dict) -> KubernetesAuditLogsConfiguration:
-    out: KubernetesAuditLogsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("enable") is not None:
-        out["enable"] = data["enable"]
-    return out

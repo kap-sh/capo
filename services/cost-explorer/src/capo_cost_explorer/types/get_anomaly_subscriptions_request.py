@@ -42,22 +42,3 @@ def serialize_aws_json_1_1(value: GetAnomalySubscriptionsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAnomalySubscriptionsRequest:
-    out: GetAnomalySubscriptionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriptionArnList") is not None:
-        import capo_cost_explorer.types.values
-
-        out["subscription_arn_list"] = (
-            capo_cost_explorer.types.values.deserialize_aws_json_1_1(
-                data["SubscriptionArnList"]
-            )
-        )
-    if data.get("MonitorArn") is not None:
-        out["monitor_arn"] = data["MonitorArn"]
-    if data.get("NextPageToken") is not None:
-        out["next_page_token"] = data["NextPageToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

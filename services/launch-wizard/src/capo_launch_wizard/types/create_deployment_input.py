@@ -53,39 +53,6 @@ def serialize_json(value: CreateDeploymentInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateDeploymentInput:
-    out: CreateDeploymentInput = {}  # type: ignore[typeddict-item]
-    if data.get("workloadName") is not None:
-        out["workload_name"] = data["workloadName"]
-    else:
-        out["workload_name"] = ""
-    if data.get("deploymentPatternName") is not None:
-        out["deployment_pattern_name"] = data["deploymentPatternName"]
-    else:
-        out["deployment_pattern_name"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("specifications") is not None:
-        import capo_launch_wizard.types.deployment_specifications
-
-        out["specifications"] = (
-            capo_launch_wizard.types.deployment_specifications.deserialize_json(
-                data["specifications"]
-            )
-        )
-    else:
-        out["specifications"] = {}
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    if data.get("tags") is not None:
-        import capo_launch_wizard.types.tags
-
-        out["tags"] = capo_launch_wizard.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateDeploymentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "specifications" in value:

@@ -32,37 +32,6 @@ class RDFGraphSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RDFGraphSummary) -> dict:
-    out: dict = {}
-    if "num_distinct_subjects" in value:
-        out["numDistinctSubjects"] = value["num_distinct_subjects"]
-    if "num_distinct_predicates" in value:
-        out["numDistinctPredicates"] = value["num_distinct_predicates"]
-    if "num_quads" in value:
-        out["numQuads"] = value["num_quads"]
-    if "num_classes" in value:
-        out["numClasses"] = value["num_classes"]
-    if "classes" in value:
-        import capo_neptunedata.types.classes
-
-        out["classes"] = capo_neptunedata.types.classes.serialize_json(value["classes"])
-    if "predicates" in value:
-        import capo_neptunedata.types.long_valued_map_list
-
-        out["predicates"] = capo_neptunedata.types.long_valued_map_list.serialize_json(
-            value["predicates"]
-        )
-    if "subject_structures" in value:
-        import capo_neptunedata.types.subject_structures
-
-        out["subjectStructures"] = (
-            capo_neptunedata.types.subject_structures.serialize_json(
-                value["subject_structures"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RDFGraphSummary:
     out: RDFGraphSummary = {}  # type: ignore[typeddict-item]
     if data.get("numDistinctSubjects") is not None:

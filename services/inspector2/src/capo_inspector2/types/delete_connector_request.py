@@ -18,12 +18,3 @@ def serialize_json(value: DeleteConnectorRequest) -> dict:
     out: dict = {}
     out["connectorArn"] = value["connector_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteConnectorRequest:
-    out: DeleteConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectorArn") is not None:
-        out["connector_arn"] = data["connectorArn"]
-    else:
-        out["connector_arn"] = ""
-    return out

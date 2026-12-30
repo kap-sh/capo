@@ -28,16 +28,3 @@ def serialize_aws_json_1_1(value: UpdateXMLClassifierRequest) -> dict:
     if "row_tag" in value:
         out["RowTag"] = value["row_tag"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateXMLClassifierRequest:
-    out: UpdateXMLClassifierRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Classification") is not None:
-        out["classification"] = data["Classification"]
-    if data.get("RowTag") is not None:
-        out["row_tag"] = data["RowTag"]
-    return out

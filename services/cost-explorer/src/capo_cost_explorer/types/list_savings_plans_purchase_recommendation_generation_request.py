@@ -56,30 +56,3 @@ def serialize_aws_json_1_1(
     if "next_page_token" in value:
         out["NextPageToken"] = value["next_page_token"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> ListSavingsPlansPurchaseRecommendationGenerationRequest:
-    out: ListSavingsPlansPurchaseRecommendationGenerationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GenerationStatus") is not None:
-        import capo_cost_explorer.types.generation_status
-
-        out["generation_status"] = (
-            capo_cost_explorer.types.generation_status.deserialize_aws_json_1_1(
-                data["GenerationStatus"]
-            )
-        )
-    if data.get("RecommendationIds") is not None:
-        import capo_cost_explorer.types.recommendation_id_list
-
-        out["recommendation_ids"] = (
-            capo_cost_explorer.types.recommendation_id_list.deserialize_aws_json_1_1(
-                data["RecommendationIds"]
-            )
-        )
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("NextPageToken") is not None:
-        out["next_page_token"] = data["NextPageToken"]
-    return out

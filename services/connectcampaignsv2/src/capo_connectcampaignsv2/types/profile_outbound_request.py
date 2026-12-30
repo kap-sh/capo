@@ -40,32 +40,3 @@ def serialize_json(value: ProfileOutboundRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ProfileOutboundRequest:
-    out: ProfileOutboundRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("profileId") is not None:
-        out["profile_id"] = data["profileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("expirationTime") is not None:
-        import capo_connectcampaignsv2.types.time_stamp
-
-        out["expiration_time"] = (
-            capo_connectcampaignsv2.types.time_stamp.deserialize_json(
-                data["expirationTime"]
-            )
-        )
-    if data.get("eventTriggerContext") is not None:
-        import capo_connectcampaignsv2.types.event_trigger_context
-
-        out["event_trigger_context"] = (
-            capo_connectcampaignsv2.types.event_trigger_context.deserialize_json(
-                data["eventTriggerContext"]
-            )
-        )
-    return out

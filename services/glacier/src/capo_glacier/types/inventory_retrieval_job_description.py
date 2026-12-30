@@ -23,21 +23,6 @@ class InventoryRetrievalJobDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InventoryRetrievalJobDescription) -> dict:
-    out: dict = {}
-    if "format" in value:
-        out["Format"] = value["format"]
-    if "start_date" in value:
-        out["StartDate"] = value["start_date"]
-    if "end_date" in value:
-        out["EndDate"] = value["end_date"]
-    if "limit" in value:
-        out["Limit"] = value["limit"]
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> InventoryRetrievalJobDescription:
     out: InventoryRetrievalJobDescription = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: SubscribedListingInput) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> SubscribedListingInput:
-    out: SubscribedListingInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

@@ -16,12 +16,6 @@ class CaseCreationLimitExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseCreationLimitExceededException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> CaseCreationLimitExceededException_:
     out: CaseCreationLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

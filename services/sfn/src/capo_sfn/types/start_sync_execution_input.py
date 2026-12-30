@@ -44,27 +44,6 @@ def serialize_aws_json_1_0(value: StartSyncExecutionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionInput:
-    out: StartSyncExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("stateMachineArn") is not None:
-        out["state_machine_arn"] = data["stateMachineArn"]
-    else:
-        out["state_machine_arn"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    if data.get("traceHeader") is not None:
-        out["trace_header"] = data["traceHeader"]
-    if data.get("includedData") is not None:
-        import capo_sfn.types.included_data
-
-        out["included_data"] = capo_sfn.types.included_data.deserialize_aws_json_1_0(
-            data["includedData"]
-        )
-    return out
-
-
 def redact_sensitive(value: StartSyncExecutionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:

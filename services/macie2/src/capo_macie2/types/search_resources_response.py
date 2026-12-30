@@ -19,21 +19,6 @@ class SearchResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesResponse) -> dict:
-    out: dict = {}
-    if "matching_resources" in value:
-        import capo_macie2.types.__list_of_matching_resource
-
-        out["matchingResources"] = (
-            capo_macie2.types.__list_of_matching_resource.serialize_json(
-                value["matching_resources"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchResourcesResponse:
     out: SearchResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("matchingResources") is not None:

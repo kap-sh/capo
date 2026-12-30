@@ -17,20 +17,6 @@ class ListAgenticPersonaConfigurationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAgenticPersonaConfigurationsResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_persona_configuration_summary_page
-
-    out["AgenticPersonaConfigurationSummaries"] = (
-        capo_workspaces.types.agentic_persona_configuration_summary_page.serialize_aws_json_1_1(
-            value["agentic_persona_configuration_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAgenticPersonaConfigurationsResult:
     out: ListAgenticPersonaConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurationSummaries") is not None:
@@ -49,20 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAgenticPersonaConfigurationsResu
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgenticPersonaConfigurationsResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agentic_persona_configuration_summary_page
-
-    out["AgenticPersonaConfigurationSummaries"] = (
-        capo_workspaces.types.agentic_persona_configuration_summary_page.serialize_cbor(
-            value["agentic_persona_configuration_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAgenticPersonaConfigurationsResult:
     out: ListAgenticPersonaConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurationSummaries") is not None:

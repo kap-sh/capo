@@ -58,31 +58,6 @@ class GetConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectionResponse) -> dict:
-    out: dict = {}
-    out["connected"] = value.get("connected", False)
-    if "thing_name" in value:
-        out["thingName"] = value["thing_name"]
-    out["cleanSession"] = value.get("clean_session", False)
-    if "source_ip" in value:
-        out["sourceIp"] = value["source_ip"]
-    out["sourcePort"] = value.get("source_port", 0)
-    if "target_ip" in value:
-        out["targetIp"] = value["target_ip"]
-    out["targetPort"] = value.get("target_port", 0)
-    out["keepAliveDuration"] = value.get("keep_alive_duration", 0)
-    out["connectedSince"] = value.get("connected_since", 0)
-    out["disconnectedSince"] = value.get("disconnected_since", 0)
-    if "disconnect_reason" in value:
-        out["disconnectReason"] = value["disconnect_reason"]
-    out["sessionExpiry"] = value.get("session_expiry", 0)
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    if "vpc_endpoint_id" in value:
-        out["vpcEndpointId"] = value["vpc_endpoint_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectionResponse:
     out: GetConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("connected") is not None:

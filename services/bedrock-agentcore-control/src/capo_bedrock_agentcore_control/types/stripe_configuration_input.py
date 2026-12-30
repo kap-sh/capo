@@ -53,33 +53,6 @@ def serialize_json(value: StripeConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StripeConfigurationInput:
-    out: StripeConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("restrictedKey") is not None:
-        out["restricted_key"] = data["restrictedKey"]
-    else:
-        out["restricted_key"] = ""
-    if data.get("restrictedKeySource") is not None:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["restricted_key_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
-                data["restrictedKeySource"]
-            )
-        )
-    if data.get("restrictedKeyConfig") is not None:
-        import capo_bedrock_agentcore_control.types.secret_reference
-
-        out["restricted_key_config"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.deserialize_json(
-                data["restrictedKeyConfig"]
-            )
-        )
-    if data.get("publishableKey") is not None:
-        out["publishable_key"] = data["publishableKey"]
-    return out
-
-
 def redact_sensitive(value: StripeConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restricted_key" in value:

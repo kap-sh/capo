@@ -25,14 +25,3 @@ class ListPublisherAssociationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListPublisherAssociationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListPublisherAssociationsRequest:
-    out: ListPublisherAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("publisherArn") is not None:
-        out["publisher_arn"] = data["publisherArn"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

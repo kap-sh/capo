@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 from capo_s3_control._protocol.xml import Element, SubElement
-from capo_s3_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3_control.types.account_id
@@ -34,26 +33,3 @@ def serialize_xml(
     capo_s3_control.types.object_lambda_configuration.serialize_xml(
         value["configuration"], el, "Configuration"
     )
-
-
-def deserialize_xml(el: Element) -> PutAccessPointConfigurationForObjectLambdaRequest:
-    out: PutAccessPointConfigurationForObjectLambdaRequest = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_configuration = el.find("Configuration")
-    if child_configuration is not None:
-        import capo_s3_control.types.object_lambda_configuration
-
-        out["configuration"] = (
-            capo_s3_control.types.object_lambda_configuration.deserialize_xml(
-                child_configuration
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutAccessPointConfigurationForObjectLambdaRequest.configuration required"
-        )
-    return out

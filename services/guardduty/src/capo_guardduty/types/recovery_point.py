@@ -32,18 +32,3 @@ def serialize_json(value: RecoveryPoint) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> RecoveryPoint:
-    out: RecoveryPoint = {}  # type: ignore[typeddict-item]
-    if data.get("backupVaultName") is not None:
-        out["backup_vault_name"] = data["backupVaultName"]
-    if data.get("continuousScanDetails") is not None:
-        import capo_guardduty.types.continuous_scan_details
-
-        out["continuous_scan_details"] = (
-            capo_guardduty.types.continuous_scan_details.deserialize_json(
-                data["continuousScanDetails"]
-            )
-        )
-    return out

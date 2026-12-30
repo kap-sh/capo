@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: DeleteRegistrationRequest) -> dict:
     out: dict = {}
     out["RegistrationId"] = value["registration_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteRegistrationRequest:
-    out: DeleteRegistrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistrationId") is not None:
-        out["registration_id"] = data["RegistrationId"]
-    else:
-        out["registration_id"] = ""
-    return out

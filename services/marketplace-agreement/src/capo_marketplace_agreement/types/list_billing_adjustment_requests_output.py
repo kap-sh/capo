@@ -17,20 +17,6 @@ class ListBillingAdjustmentRequestsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBillingAdjustmentRequestsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_marketplace_agreement.types.billing_adjustment_summary_list
-
-    out["items"] = (
-        capo_marketplace_agreement.types.billing_adjustment_summary_list.serialize_aws_json_1_0(
-            value["items"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListBillingAdjustmentRequestsOutput:
     out: ListBillingAdjustmentRequestsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
@@ -49,20 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListBillingAdjustmentRequestsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBillingAdjustmentRequestsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_marketplace_agreement.types.billing_adjustment_summary_list
-
-    out["items"] = (
-        capo_marketplace_agreement.types.billing_adjustment_summary_list.serialize_cbor(
-            value["items"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListBillingAdjustmentRequestsOutput:
     out: ListBillingAdjustmentRequestsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

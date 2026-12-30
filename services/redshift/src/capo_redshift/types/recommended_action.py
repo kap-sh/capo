@@ -25,24 +25,6 @@ class RecommendedAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RecommendedAction, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "text" in value:
-        pairs.append((f"{key_prefix}Text", str(value["text"])))
-    if "database" in value:
-        pairs.append((f"{key_prefix}Database", str(value["database"])))
-    if "command" in value:
-        pairs.append((f"{key_prefix}Command", str(value["command"])))
-    if "type" in value:
-        import capo_redshift.types.recommended_action_type
-
-        capo_redshift.types.recommended_action_type.serialize_query(
-            value["type"], pairs, f"{key_prefix}Type"
-        )
-
-
 def deserialize_query(el: Element) -> RecommendedAction:
     out: RecommendedAction = {}  # type: ignore[typeddict-item]
     child_text = el.find("Text")

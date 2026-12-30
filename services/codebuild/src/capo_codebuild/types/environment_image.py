@@ -19,21 +19,6 @@ class EnvironmentImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnvironmentImage) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "versions" in value:
-        import capo_codebuild.types.image_versions
-
-        out["versions"] = capo_codebuild.types.image_versions.serialize_aws_json_1_1(
-            value["versions"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EnvironmentImage:
     out: EnvironmentImage = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> EnvironmentImage:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnvironmentImage) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "versions" in value:
-        import capo_codebuild.types.image_versions
-
-        out["versions"] = capo_codebuild.types.image_versions.serialize_cbor(
-            value["versions"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EnvironmentImage:
     out: EnvironmentImage = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

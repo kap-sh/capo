@@ -17,12 +17,3 @@ class DescribeSecurityProfileRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeSecurityProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeSecurityProfileRequest:
-    out: DescribeSecurityProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("securityProfileName") is not None:
-        out["security_profile_name"] = data["securityProfileName"]
-    else:
-        out["security_profile_name"] = ""
-    return out

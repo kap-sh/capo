@@ -29,24 +29,3 @@ def serialize_json(value: SendCisSessionTelemetryRequest) -> dict:
         value["messages"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SendCisSessionTelemetryRequest:
-    out: SendCisSessionTelemetryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scanJobId") is not None:
-        out["scan_job_id"] = data["scanJobId"]
-    else:
-        out["scan_job_id"] = ""
-    if data.get("sessionToken") is not None:
-        out["session_token"] = data["sessionToken"]
-    else:
-        out["session_token"] = ""
-    if data.get("messages") is not None:
-        import capo_inspector2.types.cis_session_messages
-
-        out["messages"] = capo_inspector2.types.cis_session_messages.deserialize_json(
-            data["messages"]
-        )
-    else:
-        out["messages"] = []
-    return out

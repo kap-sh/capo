@@ -9,9 +9,5 @@ LineageNodeIds: TypeAlias = list["capo_datazone.types.lineage_node_id.LineageNod
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageNodeIds) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> LineageNodeIds:
     return [item for item in data if item is not None]

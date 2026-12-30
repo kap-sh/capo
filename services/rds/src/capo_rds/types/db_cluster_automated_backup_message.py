@@ -21,22 +21,6 @@ class DBClusterAutomatedBackupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterAutomatedBackupMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "db_cluster_automated_backups" in value:
-        import capo_rds.types.db_cluster_automated_backup_list
-
-        capo_rds.types.db_cluster_automated_backup_list.serialize_query(
-            value["db_cluster_automated_backups"],
-            pairs,
-            f"{key_prefix}DBClusterAutomatedBackups",
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterAutomatedBackupMessage:
     out: DBClusterAutomatedBackupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

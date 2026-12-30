@@ -32,36 +32,6 @@ class ReservationOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReservationOffering) -> dict:
-    out: dict = {}
-    if "offering_id" in value:
-        out["offeringId"] = value["offering_id"]
-    out["duration"] = value.get("duration", 0)
-    out["upfrontCharge"] = (
-        "NaN"
-        if value.get("upfront_charge", 0) != value.get("upfront_charge", 0)
-        else "Infinity"
-        if value.get("upfront_charge", 0) == float("inf")
-        else "-Infinity"
-        if value.get("upfront_charge", 0) == float("-inf")
-        else value.get("upfront_charge", 0)
-    )
-    out["hourlyCharge"] = (
-        "NaN"
-        if value.get("hourly_charge", 0) != value.get("hourly_charge", 0)
-        else "Infinity"
-        if value.get("hourly_charge", 0) == float("inf")
-        else "-Infinity"
-        if value.get("hourly_charge", 0) == float("-inf")
-        else value.get("hourly_charge", 0)
-    )
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "offering_type" in value:
-        out["offeringType"] = value["offering_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReservationOffering:
     out: ReservationOffering = {}  # type: ignore[typeddict-item]
     if data.get("offeringId") is not None:

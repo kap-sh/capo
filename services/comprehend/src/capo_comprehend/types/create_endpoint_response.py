@@ -21,15 +21,6 @@ class CreateEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEndpointResponse) -> dict:
-    out: dict = {}
-    if "endpoint_arn" in value:
-        out["EndpointArn"] = value["endpoint_arn"]
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
     out: CreateEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:
@@ -40,15 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEndpointResponse) -> dict:
-    out: dict = {}
-    if "endpoint_arn" in value:
-        out["EndpointArn"] = value["endpoint_arn"]
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateEndpointResponse:
     out: CreateEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:

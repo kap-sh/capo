@@ -49,35 +49,6 @@ def serialize_json(value: BatchCreateUserRequestItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchCreateUserRequestItem:
-    out: BatchCreateUserRequestItem = {}  # type: ignore[typeddict-item]
-    if data.get("firstName") is not None:
-        out["first_name"] = data["firstName"]
-    if data.get("lastName") is not None:
-        out["last_name"] = data["lastName"]
-    if data.get("securityGroupIds") is not None:
-        import capo_wickr.types.security_group_id_list
-
-        out["security_group_ids"] = (
-            capo_wickr.types.security_group_id_list.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    else:
-        out["security_group_ids"] = []
-    if data.get("username") is not None:
-        out["username"] = data["username"]
-    else:
-        out["username"] = ""
-    if data.get("inviteCode") is not None:
-        out["invite_code"] = data["inviteCode"]
-    if data.get("inviteCodeTtl") is not None:
-        out["invite_code_ttl"] = data["inviteCodeTtl"]
-    if data.get("codeValidation") is not None:
-        out["code_validation"] = data["codeValidation"]
-    return out
-
-
 def redact_sensitive(value: BatchCreateUserRequestItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:

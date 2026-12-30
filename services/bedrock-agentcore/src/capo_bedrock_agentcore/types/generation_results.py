@@ -23,27 +23,6 @@ class GenerationResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationResults) -> dict:
-    out: dict = {}
-    if "sessions_matched" in value:
-        out["sessionsMatched"] = value["sessions_matched"]
-    if "sessions_selected" in value:
-        out["sessionsSelected"] = value["sessions_selected"]
-    if "sessions_unscored" in value:
-        out["sessionsUnscored"] = value["sessions_unscored"]
-    if "sessions_failed" in value:
-        out["sessionsFailed"] = value["sessions_failed"]
-    if "scenarios_generated" in value:
-        out["scenariosGenerated"] = value["scenarios_generated"]
-    if "scenarios_deduplicated" in value:
-        out["scenariosDeduplicated"] = value["scenarios_deduplicated"]
-    if "examples_written" in value:
-        out["examplesWritten"] = value["examples_written"]
-    if "examples_with_ground_truth" in value:
-        out["examplesWithGroundTruth"] = value["examples_with_ground_truth"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerationResults:
     out: GenerationResults = {}  # type: ignore[typeddict-item]
     if data.get("sessionsMatched") is not None:

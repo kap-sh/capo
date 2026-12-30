@@ -14,12 +14,6 @@ class DeleteComponentTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteComponentTypeResponse) -> dict:
-    out: dict = {}
-    out["state"] = value["state"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteComponentTypeResponse:
     out: DeleteComponentTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:

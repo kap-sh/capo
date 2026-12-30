@@ -34,24 +34,3 @@ def serialize_aws_json_1_1(value: ContinueServiceDeploymentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ContinueServiceDeploymentRequest:
-    out: ContinueServiceDeploymentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceDeploymentArn") is not None:
-        out["service_deployment_arn"] = data["serviceDeploymentArn"]
-    else:
-        out["service_deployment_arn"] = ""
-    if data.get("hookId") is not None:
-        out["hook_id"] = data["hookId"]
-    else:
-        out["hook_id"] = ""
-    if data.get("action") is not None:
-        import capo_ecs.types.deployment_lifecycle_hook_action
-
-        out["action"] = (
-            capo_ecs.types.deployment_lifecycle_hook_action.deserialize_aws_json_1_1(
-                data["action"]
-            )
-        )
-    return out

@@ -14,17 +14,6 @@ class GetProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProfileOutput) -> dict:
-    out: dict = {}
-    if "profile" in value:
-        import capo_wellarchitected.types.profile
-
-        out["Profile"] = capo_wellarchitected.types.profile.serialize_json(
-            value["profile"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetProfileOutput:
     out: GetProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("Profile") is not None:

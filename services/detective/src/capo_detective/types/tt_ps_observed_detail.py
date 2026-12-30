@@ -32,23 +32,6 @@ class TTPsObservedDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TTPsObservedDetail) -> dict:
-    out: dict = {}
-    if "tactic" in value:
-        out["Tactic"] = value["tactic"]
-    if "technique" in value:
-        out["Technique"] = value["technique"]
-    if "procedure" in value:
-        out["Procedure"] = value["procedure"]
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "api_name" in value:
-        out["APIName"] = value["api_name"]
-    out["APISuccessCount"] = value.get("api_success_count", 0)
-    out["APIFailureCount"] = value.get("api_failure_count", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> TTPsObservedDetail:
     out: TTPsObservedDetail = {}  # type: ignore[typeddict-item]
     if data.get("Tactic") is not None:

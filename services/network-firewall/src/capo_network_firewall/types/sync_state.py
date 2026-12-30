@@ -27,43 +27,6 @@ class SyncState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SyncState) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_network_firewall.types.attachment
-
-        out["Attachment"] = (
-            capo_network_firewall.types.attachment.serialize_aws_json_1_0(
-                value["attachment"]
-            )
-        )
-    if "config" in value:
-        import capo_network_firewall.types.sync_state_config
-
-        out["Config"] = (
-            capo_network_firewall.types.sync_state_config.serialize_aws_json_1_0(
-                value["config"]
-            )
-        )
-    if "address_translations" in value:
-        import capo_network_firewall.types.address_translations
-
-        out["AddressTranslations"] = (
-            capo_network_firewall.types.address_translations.serialize_aws_json_1_0(
-                value["address_translations"]
-            )
-        )
-    if "nat_gateway_attachments" in value:
-        import capo_network_firewall.types.nat_gateway_attachments_list
-
-        out["NatGatewayAttachments"] = (
-            capo_network_firewall.types.nat_gateway_attachments_list.serialize_aws_json_1_0(
-                value["nat_gateway_attachments"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SyncState:
     out: SyncState = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:
@@ -102,39 +65,6 @@ def deserialize_aws_json_1_0(data: dict) -> SyncState:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyncState) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_network_firewall.types.attachment
-
-        out["Attachment"] = capo_network_firewall.types.attachment.serialize_cbor(
-            value["attachment"]
-        )
-    if "config" in value:
-        import capo_network_firewall.types.sync_state_config
-
-        out["Config"] = capo_network_firewall.types.sync_state_config.serialize_cbor(
-            value["config"]
-        )
-    if "address_translations" in value:
-        import capo_network_firewall.types.address_translations
-
-        out["AddressTranslations"] = (
-            capo_network_firewall.types.address_translations.serialize_cbor(
-                value["address_translations"]
-            )
-        )
-    if "nat_gateway_attachments" in value:
-        import capo_network_firewall.types.nat_gateway_attachments_list
-
-        out["NatGatewayAttachments"] = (
-            capo_network_firewall.types.nat_gateway_attachments_list.serialize_cbor(
-                value["nat_gateway_attachments"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> SyncState:
     out: SyncState = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:

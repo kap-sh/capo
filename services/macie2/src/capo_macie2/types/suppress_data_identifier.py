@@ -28,16 +28,3 @@ def serialize_json(value: SuppressDataIdentifier) -> dict:
             value["type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SuppressDataIdentifier:
-    out: SuppressDataIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("type") is not None:
-        import capo_macie2.types.data_identifier_type
-
-        out["type"] = capo_macie2.types.data_identifier_type.deserialize_json(
-            data["type"]
-        )
-    return out

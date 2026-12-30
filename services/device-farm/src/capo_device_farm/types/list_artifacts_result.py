@@ -17,19 +17,6 @@ class ListArtifactsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListArtifactsResult) -> dict:
-    out: dict = {}
-    if "artifacts" in value:
-        import capo_device_farm.types.artifacts
-
-        out["artifacts"] = capo_device_farm.types.artifacts.serialize_aws_json_1_1(
-            value["artifacts"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListArtifactsResult:
     out: ListArtifactsResult = {}  # type: ignore[typeddict-item]
     if data.get("artifacts") is not None:

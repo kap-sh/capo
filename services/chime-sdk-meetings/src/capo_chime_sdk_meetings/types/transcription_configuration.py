@@ -40,24 +40,3 @@ def serialize_json(value: TranscriptionConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TranscriptionConfiguration:
-    out: TranscriptionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("EngineTranscribeSettings") is not None:
-        import capo_chime_sdk_meetings.types.engine_transcribe_settings
-
-        out["engine_transcribe_settings"] = (
-            capo_chime_sdk_meetings.types.engine_transcribe_settings.deserialize_json(
-                data["EngineTranscribeSettings"]
-            )
-        )
-    if data.get("EngineTranscribeMedicalSettings") is not None:
-        import capo_chime_sdk_meetings.types.engine_transcribe_medical_settings
-
-        out["engine_transcribe_medical_settings"] = (
-            capo_chime_sdk_meetings.types.engine_transcribe_medical_settings.deserialize_json(
-                data["EngineTranscribeMedicalSettings"]
-            )
-        )
-    return out

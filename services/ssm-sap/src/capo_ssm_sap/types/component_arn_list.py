@@ -9,9 +9,5 @@ ComponentArnList: TypeAlias = list["capo_ssm_sap.types.ssm_sap_arn.SsmSapArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentArnList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ComponentArnList:
     return [item for item in data if item is not None]

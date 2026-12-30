@@ -39,22 +39,3 @@ def serialize_json(value: UpdateResourceGatewayRequest) -> dict:
     if "resource_config_dns_resolution" in value:
         out["resourceConfigDnsResolution"] = value["resource_config_dns_resolution"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateResourceGatewayRequest:
-    out: UpdateResourceGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceGatewayIdentifier") is not None:
-        out["resource_gateway_identifier"] = data["resourceGatewayIdentifier"]
-    else:
-        out["resource_gateway_identifier"] = ""
-    if data.get("securityGroupIds") is not None:
-        import capo_vpc_lattice.types.security_group_list
-
-        out["security_group_ids"] = (
-            capo_vpc_lattice.types.security_group_list.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    if data.get("resourceConfigDnsResolution") is not None:
-        out["resource_config_dns_resolution"] = data["resourceConfigDnsResolution"]
-    return out

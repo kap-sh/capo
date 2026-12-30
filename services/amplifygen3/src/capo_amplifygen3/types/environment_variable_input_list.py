@@ -22,19 +22,6 @@ def serialize_json(value: EnvironmentVariableInputList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> EnvironmentVariableInputList:
-    import capo_amplifygen3.types.environment_variable_input
-
-    out: EnvironmentVariableInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_amplifygen3.types.environment_variable_input.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: EnvironmentVariableInputList) -> list[Any]:
     import capo_amplifygen3.types.environment_variable_input
 

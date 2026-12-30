@@ -16,19 +16,6 @@ class ModifyReplicationInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyReplicationInstanceResponse) -> dict:
-    out: dict = {}
-    if "replication_instance" in value:
-        import capo_database_migration_service.types.replication_instance
-
-        out["ReplicationInstance"] = (
-            capo_database_migration_service.types.replication_instance.serialize_aws_json_1_1(
-                value["replication_instance"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModifyReplicationInstanceResponse:
     out: ModifyReplicationInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationInstance") is not None:

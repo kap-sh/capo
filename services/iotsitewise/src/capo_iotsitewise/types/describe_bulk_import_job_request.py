@@ -20,14 +20,3 @@ class DescribeBulkImportJobRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeBulkImportJobRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeBulkImportJobRequest:
-    out: DescribeBulkImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    return out

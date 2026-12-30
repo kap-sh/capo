@@ -44,46 +44,6 @@ class ApprovalPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalPolicy) -> dict:
-    out: dict = {}
-    out["PolicyId"] = value["policy_id"]
-    out["PolicyArn"] = value["policy_arn"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_quicksight.types.governed_action_list
-
-    out["Actions"] = capo_quicksight.types.governed_action_list.serialize_json(
-        value["actions"]
-    )
-    import capo_quicksight.types.asset_type_list
-
-    out["AssetTypes"] = capo_quicksight.types.asset_type_list.serialize_json(
-        value["asset_types"]
-    )
-    import capo_quicksight.types.applicable_to
-
-    out["ApplicableTo"] = capo_quicksight.types.applicable_to.serialize_json(
-        value["applicable_to"]
-    )
-    import capo_quicksight.types.approval_group_list
-
-    out["ApprovalGroups"] = capo_quicksight.types.approval_group_list.serialize_json(
-        value["approval_groups"]
-    )
-    import capo_quicksight.types.timestamp
-
-    out["CreatedAt"] = capo_quicksight.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_quicksight.types.timestamp
-
-    out["UpdatedAt"] = capo_quicksight.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ApprovalPolicy:
     out: ApprovalPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:

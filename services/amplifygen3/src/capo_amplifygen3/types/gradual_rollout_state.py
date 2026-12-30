@@ -30,43 +30,6 @@ class GradualRolloutState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GradualRolloutState) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.gradual_rollout_status
-
-    out["Status"] = capo_amplifygen3.types.gradual_rollout_status.serialize_json(
-        value["status"]
-    )
-    import capo_amplifygen3.types.routing_config
-
-    out["SourceRoutingConfig"] = capo_amplifygen3.types.routing_config.serialize_json(
-        value["source_routing_config"]
-    )
-    import capo_amplifygen3.types.routing_config
-
-    out["TargetRoutingConfig"] = capo_amplifygen3.types.routing_config.serialize_json(
-        value["target_routing_config"]
-    )
-    import capo_amplifygen3.types.rollout_stage_list
-
-    out["Schedule"] = capo_amplifygen3.types.rollout_stage_list.serialize_json(
-        value["schedule"]
-    )
-    out["CurrentStageIndex"] = value["current_stage_index"]
-    import capo_amplifygen3.types._prelude.timestamp
-
-    out["StartedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-        value["started_at"]
-    )
-    if "ended_at" in value:
-        import capo_amplifygen3.types._prelude.timestamp
-
-        out["EndedAt"] = capo_amplifygen3.types._prelude.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GradualRolloutState:
     out: GradualRolloutState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

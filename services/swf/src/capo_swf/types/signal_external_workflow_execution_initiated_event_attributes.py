@@ -28,24 +28,6 @@ class SignalExternalWorkflowExecutionInitiatedEventAttributes(TypedDict, closed=
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: SignalExternalWorkflowExecutionInitiatedEventAttributes,
-) -> dict:
-    out: dict = {}
-    out["workflowId"] = value["workflow_id"]
-    if "run_id" in value:
-        out["runId"] = value["run_id"]
-    out["signalName"] = value["signal_name"]
-    if "input" in value:
-        out["input"] = value["input"]
-    out["decisionTaskCompletedEventId"] = value.get(
-        "decision_task_completed_event_id", 0
-    )
-    if "control" in value:
-        out["control"] = value["control"]
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> SignalExternalWorkflowExecutionInitiatedEventAttributes:

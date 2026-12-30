@@ -23,26 +23,6 @@ class PayerResponsibilityEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PayerResponsibilityEntry, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "scope" in value:
-        import capo_ec2.types.payer_responsibility_scope
-
-        capo_ec2.types.payer_responsibility_scope.serialize_ec2_query(
-            value["scope"], pairs, f"{key_prefix}Scope"
-        )
-    if "payer_responsibility_type" in value:
-        import capo_ec2.types.payer_responsibility_type
-
-        capo_ec2.types.payer_responsibility_type.serialize_ec2_query(
-            value["payer_responsibility_type"],
-            pairs,
-            f"{key_prefix}PayerResponsibilityType",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PayerResponsibilityEntry:
     out: PayerResponsibilityEntry = {}  # type: ignore[typeddict-item]
     child_scope = el.find("scope")

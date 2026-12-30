@@ -45,28 +45,3 @@ def serialize_json(value: CreateVoiceConnectorGroupRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateVoiceConnectorGroupRequest:
-    out: CreateVoiceConnectorGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("VoiceConnectorItems") is not None:
-        import capo_chime_sdk_voice.types.voice_connector_item_list
-
-        out["voice_connector_items"] = (
-            capo_chime_sdk_voice.types.voice_connector_item_list.deserialize_json(
-                data["VoiceConnectorItems"]
-            )
-        )
-    if data.get("CallDistributionType") is not None:
-        import capo_chime_sdk_voice.types.call_distribution_type
-
-        out["call_distribution_type"] = (
-            capo_chime_sdk_voice.types.call_distribution_type.deserialize_json(
-                data["CallDistributionType"]
-            )
-        )
-    return out

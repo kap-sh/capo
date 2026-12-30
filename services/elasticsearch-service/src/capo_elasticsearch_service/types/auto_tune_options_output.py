@@ -17,19 +17,6 @@ class AutoTuneOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneOptionsOutput) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_elasticsearch_service.types.auto_tune_state
-
-        out["State"] = capo_elasticsearch_service.types.auto_tune_state.serialize_json(
-            value["state"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutoTuneOptionsOutput:
     out: AutoTuneOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

@@ -24,29 +24,6 @@ class ImageTagDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageTagDetail) -> dict:
-    out: dict = {}
-    if "image_tag" in value:
-        out["imageTag"] = value["image_tag"]
-    if "created_at" in value:
-        import capo_ecr_public.types.creation_timestamp
-
-        out["createdAt"] = (
-            capo_ecr_public.types.creation_timestamp.serialize_aws_json_1_1(
-                value["created_at"]
-            )
-        )
-    if "image_detail" in value:
-        import capo_ecr_public.types.referenced_image_detail
-
-        out["imageDetail"] = (
-            capo_ecr_public.types.referenced_image_detail.serialize_aws_json_1_1(
-                value["image_detail"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImageTagDetail:
     out: ImageTagDetail = {}  # type: ignore[typeddict-item]
     if data.get("imageTag") is not None:

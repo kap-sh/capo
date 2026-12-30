@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_dataexchange.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_dataexchange.types.action
     import capo_dataexchange.types.event
@@ -35,28 +33,5 @@ def serialize_json(value: CreateEventActionRequest) -> dict:
 
         out["Tags"] = capo_dataexchange.types.map_of__string.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateEventActionRequest:
-    out: CreateEventActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_dataexchange.types.action
-
-        out["action"] = capo_dataexchange.types.action.deserialize_json(data["Action"])
-    else:
-        raise DeserializationError("CreateEventActionRequest.action required")
-    if data.get("Event") is not None:
-        import capo_dataexchange.types.event
-
-        out["event"] = capo_dataexchange.types.event.deserialize_json(data["Event"])
-    else:
-        raise DeserializationError("CreateEventActionRequest.event required")
-    if data.get("Tags") is not None:
-        import capo_dataexchange.types.map_of__string
-
-        out["tags"] = capo_dataexchange.types.map_of__string.deserialize_json(
-            data["Tags"]
         )
     return out

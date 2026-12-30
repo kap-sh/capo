@@ -10,12 +10,6 @@ class CreateLoadBalancerPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateLoadBalancerPolicyOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pass
-
-
 def deserialize_query(el: Element) -> CreateLoadBalancerPolicyOutput:
     out: CreateLoadBalancerPolicyOutput = {}  # type: ignore[typeddict-item]
     return out

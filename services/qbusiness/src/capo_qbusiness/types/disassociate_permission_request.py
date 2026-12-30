@@ -20,16 +20,3 @@ class DisassociatePermissionRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociatePermissionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociatePermissionRequest:
-    out: DisassociatePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("statementId") is not None:
-        out["statement_id"] = data["statementId"]
-    else:
-        out["statement_id"] = ""
-    return out

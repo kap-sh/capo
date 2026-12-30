@@ -9,15 +9,6 @@ TableLFTagsList: TypeAlias = list["capo_lakeformation.types.tagged_table.TaggedT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableLFTagsList) -> list:
-    import capo_lakeformation.types.tagged_table
-
-    out: list = []
-    for item in value:
-        out.append(capo_lakeformation.types.tagged_table.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TableLFTagsList:
     import capo_lakeformation.types.tagged_table
 

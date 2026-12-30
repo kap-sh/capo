@@ -26,24 +26,6 @@ class ModifyInstanceCpuOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyInstanceCpuOptionsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "core_count" in value:
-        pairs.append((f"{key_prefix}CoreCount", str(value["core_count"])))
-    if "threads_per_core" in value:
-        pairs.append((f"{key_prefix}ThreadsPerCore", str(value["threads_per_core"])))
-    if "nested_virtualization" in value:
-        import capo_ec2.types.nested_virtualization_specification
-
-        capo_ec2.types.nested_virtualization_specification.serialize_ec2_query(
-            value["nested_virtualization"], pairs, f"{key_prefix}NestedVirtualization"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyInstanceCpuOptionsResult:
     out: ModifyInstanceCpuOptionsResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")

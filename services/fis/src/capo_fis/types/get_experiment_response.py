@@ -14,17 +14,6 @@ class GetExperimentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExperimentResponse) -> dict:
-    out: dict = {}
-    if "experiment" in value:
-        import capo_fis.types.experiment
-
-        out["experiment"] = capo_fis.types.experiment.serialize_json(
-            value["experiment"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetExperimentResponse:
     out: GetExperimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("experiment") is not None:

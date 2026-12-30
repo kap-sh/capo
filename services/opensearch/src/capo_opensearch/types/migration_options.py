@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_opensearch.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_opensearch.types.export_options
     import capo_opensearch.types.migration_source
@@ -45,33 +43,4 @@ def serialize_json(value: MigrationOptions) -> dict:
         )
     if "conflict_resolution" in value:
         out["conflictResolution"] = value["conflict_resolution"]
-    return out
-
-
-def deserialize_json(data: dict) -> MigrationOptions:
-    out: MigrationOptions = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        import capo_opensearch.types.migration_source
-
-        out["source"] = capo_opensearch.types.migration_source.deserialize_json(
-            data["source"]
-        )
-    else:
-        raise DeserializationError("MigrationOptions.source required")
-    if data.get("workspace") is not None:
-        import capo_opensearch.types.migration_workspace
-
-        out["workspace"] = capo_opensearch.types.migration_workspace.deserialize_json(
-            data["workspace"]
-        )
-    else:
-        raise DeserializationError("MigrationOptions.workspace required")
-    if data.get("exportOptions") is not None:
-        import capo_opensearch.types.export_options
-
-        out["export_options"] = capo_opensearch.types.export_options.deserialize_json(
-            data["exportOptions"]
-        )
-    if data.get("conflictResolution") is not None:
-        out["conflict_resolution"] = data["conflictResolution"]
     return out

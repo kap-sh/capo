@@ -42,65 +42,6 @@ class PerBudgetSpendItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PerBudgetSpendItem) -> dict:
-    out: dict = {}
-    if "budget_name" in value:
-        out["BudgetName"] = value["budget_name"]
-    if "budget_limit" in value:
-        import capo_budgets.types.spend
-
-        out["BudgetLimit"] = capo_budgets.types.spend.serialize_aws_json_1_1(
-            value["budget_limit"]
-        )
-    if "time_period" in value:
-        import capo_budgets.types.time_period
-
-        out["TimePeriod"] = capo_budgets.types.time_period.serialize_aws_json_1_1(
-            value["time_period"]
-        )
-    if "spend" in value:
-        import capo_budgets.types.spend
-
-        out["Spend"] = capo_budgets.types.spend.serialize_aws_json_1_1(value["spend"])
-    if "limit_status" in value:
-        import capo_budgets.types.limit_status
-
-        out["LimitStatus"] = capo_budgets.types.limit_status.serialize_aws_json_1_1(
-            value["limit_status"]
-        )
-    if "last_usage_time" in value:
-        import capo_budgets.types.generic_timestamp
-
-        out["LastUsageTime"] = (
-            capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
-                value["last_usage_time"]
-            )
-        )
-    if "budget_limit_dimensions" in value:
-        import capo_budgets.types.budget_limit_dimensions
-
-        out["BudgetLimitDimensions"] = (
-            capo_budgets.types.budget_limit_dimensions.serialize_aws_json_1_1(
-                value["budget_limit_dimensions"]
-            )
-        )
-    if "last_updated_time" in value:
-        import capo_budgets.types.generic_timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
-                value["last_updated_time"]
-            )
-        )
-    if "keys" in value:
-        import capo_budgets.types.spend_group_keys
-
-        out["Keys"] = capo_budgets.types.spend_group_keys.serialize_aws_json_1_1(
-            value["keys"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PerBudgetSpendItem:
     out: PerBudgetSpendItem = {}  # type: ignore[typeddict-item]
     if data.get("BudgetName") is not None:

@@ -23,25 +23,6 @@ class MobileSdkRelease(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MobileSdkRelease) -> dict:
-    out: dict = {}
-    if "release_version" in value:
-        out["ReleaseVersion"] = value["release_version"]
-    if "timestamp" in value:
-        import capo_wafv2.types.timestamp
-
-        out["Timestamp"] = capo_wafv2.types.timestamp.serialize_aws_json_1_1(
-            value["timestamp"]
-        )
-    if "release_notes" in value:
-        out["ReleaseNotes"] = value["release_notes"]
-    if "tags" in value:
-        import capo_wafv2.types.tag_list
-
-        out["Tags"] = capo_wafv2.types.tag_list.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MobileSdkRelease:
     out: MobileSdkRelease = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseVersion") is not None:

@@ -58,69 +58,6 @@ class RepositoryCreationTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryCreationTemplate) -> dict:
-    out: dict = {}
-    if "prefix" in value:
-        out["prefix"] = value["prefix"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "encryption_configuration" in value:
-        import capo_ecr.types.encryption_configuration_for_repository_creation_template
-
-        out["encryptionConfiguration"] = (
-            capo_ecr.types.encryption_configuration_for_repository_creation_template.serialize_aws_json_1_1(
-                value["encryption_configuration"]
-            )
-        )
-    if "resource_tags" in value:
-        import capo_ecr.types.tag_list
-
-        out["resourceTags"] = capo_ecr.types.tag_list.serialize_aws_json_1_1(
-            value["resource_tags"]
-        )
-    if "image_tag_mutability" in value:
-        import capo_ecr.types.image_tag_mutability
-
-        out["imageTagMutability"] = (
-            capo_ecr.types.image_tag_mutability.serialize_aws_json_1_1(
-                value["image_tag_mutability"]
-            )
-        )
-    if "image_tag_mutability_exclusion_filters" in value:
-        import capo_ecr.types.image_tag_mutability_exclusion_filters
-
-        out["imageTagMutabilityExclusionFilters"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filters.serialize_aws_json_1_1(
-                value["image_tag_mutability_exclusion_filters"]
-            )
-        )
-    if "repository_policy" in value:
-        out["repositoryPolicy"] = value["repository_policy"]
-    if "lifecycle_policy" in value:
-        out["lifecyclePolicy"] = value["lifecycle_policy"]
-    if "applied_for" in value:
-        import capo_ecr.types.rct_applied_for_list
-
-        out["appliedFor"] = capo_ecr.types.rct_applied_for_list.serialize_aws_json_1_1(
-            value["applied_for"]
-        )
-    if "custom_role_arn" in value:
-        out["customRoleArn"] = value["custom_role_arn"]
-    if "created_at" in value:
-        import capo_ecr.types.date
-
-        out["createdAt"] = capo_ecr.types.date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_ecr.types.date
-
-        out["updatedAt"] = capo_ecr.types.date.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RepositoryCreationTemplate:
     out: RepositoryCreationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("prefix") is not None:

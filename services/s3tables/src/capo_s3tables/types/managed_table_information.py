@@ -16,19 +16,6 @@ class ManagedTableInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedTableInformation) -> dict:
-    out: dict = {}
-    if "replication_information" in value:
-        import capo_s3tables.types.replication_information
-
-        out["replicationInformation"] = (
-            capo_s3tables.types.replication_information.serialize_json(
-                value["replication_information"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedTableInformation:
     out: ManagedTableInformation = {}  # type: ignore[typeddict-item]
     if data.get("replicationInformation") is not None:

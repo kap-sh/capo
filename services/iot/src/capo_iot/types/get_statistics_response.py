@@ -14,17 +14,6 @@ class GetStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStatisticsResponse) -> dict:
-    out: dict = {}
-    if "statistics" in value:
-        import capo_iot.types.statistics
-
-        out["statistics"] = capo_iot.types.statistics.serialize_json(
-            value["statistics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetStatisticsResponse:
     out: GetStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("statistics") is not None:

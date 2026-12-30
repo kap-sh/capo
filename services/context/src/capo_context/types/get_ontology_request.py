@@ -36,22 +36,3 @@ def serialize_cbor(value: GetOntologyRequest) -> dict:
             value["source_format"]
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> GetOntologyRequest:
-    out: GetOntologyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ontologyId") is not None:
-        out["ontology_id"] = data["ontologyId"]
-    else:
-        out["ontology_id"] = ""
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    if data.get("sourceFormat") is not None:
-        import capo_context.types.ontology_source_format
-
-        out["source_format"] = (
-            capo_context.types.ontology_source_format.deserialize_cbor(
-                data["sourceFormat"]
-            )
-        )
-    return out

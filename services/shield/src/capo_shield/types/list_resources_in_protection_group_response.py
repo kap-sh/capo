@@ -17,18 +17,6 @@ class ListResourcesInProtectionGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourcesInProtectionGroupResponse) -> dict:
-    out: dict = {}
-    import capo_shield.types.resource_arn_list
-
-    out["ResourceArns"] = capo_shield.types.resource_arn_list.serialize_aws_json_1_1(
-        value["resource_arns"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourcesInProtectionGroupResponse:
     out: ListResourcesInProtectionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArns") is not None:
@@ -47,18 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListResourcesInProtectionGroupRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListResourcesInProtectionGroupResponse) -> dict:
-    out: dict = {}
-    import capo_shield.types.resource_arn_list
-
-    out["ResourceArns"] = capo_shield.types.resource_arn_list.serialize_cbor(
-        value["resource_arns"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListResourcesInProtectionGroupResponse:
     out: ListResourcesInProtectionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArns") is not None:

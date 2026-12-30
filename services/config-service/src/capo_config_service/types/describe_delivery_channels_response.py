@@ -16,19 +16,6 @@ class DescribeDeliveryChannelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDeliveryChannelsResponse) -> dict:
-    out: dict = {}
-    if "delivery_channels" in value:
-        import capo_config_service.types.delivery_channel_list
-
-        out["DeliveryChannels"] = (
-            capo_config_service.types.delivery_channel_list.serialize_aws_json_1_1(
-                value["delivery_channels"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDeliveryChannelsResponse:
     out: DescribeDeliveryChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryChannels") is not None:

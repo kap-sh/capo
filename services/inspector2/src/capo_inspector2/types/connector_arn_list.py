@@ -9,9 +9,5 @@ ConnectorArnList: TypeAlias = list["capo_inspector2.types.connector_arn.Connecto
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorArnList) -> list:
-    return list(value)
-
-
 def deserialize_json(data: list) -> ConnectorArnList:
     return [item for item in data if item is not None]

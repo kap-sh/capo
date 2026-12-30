@@ -20,12 +20,3 @@ def serialize_aws_json_1_0(value: ExportDukptInitialKey) -> dict:
     out: dict = {}
     out["KeySerialNumber"] = value["key_serial_number"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ExportDukptInitialKey:
-    out: ExportDukptInitialKey = {}  # type: ignore[typeddict-item]
-    if data.get("KeySerialNumber") is not None:
-        out["key_serial_number"] = data["KeySerialNumber"]
-    else:
-        out["key_serial_number"] = ""
-    return out

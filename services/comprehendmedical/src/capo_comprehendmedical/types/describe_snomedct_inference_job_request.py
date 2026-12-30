@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DescribeSNOMEDCTInferenceJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeSNOMEDCTInferenceJobRequest:
-    out: DescribeSNOMEDCTInferenceJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeSNOMEDCTInferenceJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeSNOMEDCTInferenceJobRequest:
-    out: DescribeSNOMEDCTInferenceJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
     return out

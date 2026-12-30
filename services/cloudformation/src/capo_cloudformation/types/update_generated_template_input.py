@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.generated_template_name
     import capo_cloudformation.types.jazz_logical_resource_ids
@@ -85,48 +83,3 @@ def serialize_query(
         capo_cloudformation.types.template_configuration.serialize_query(
             value["template_configuration"], pairs, f"{key_prefix}TemplateConfiguration"
         )
-
-
-def deserialize_query(el: Element) -> UpdateGeneratedTemplateInput:
-    out: UpdateGeneratedTemplateInput = {}  # type: ignore[typeddict-item]
-    child_generated_template_name = el.find("GeneratedTemplateName")
-    if child_generated_template_name is not None:
-        out["generated_template_name"] = str(child_generated_template_name.text or "")
-    child_new_generated_template_name = el.find("NewGeneratedTemplateName")
-    if child_new_generated_template_name is not None:
-        out["new_generated_template_name"] = str(
-            child_new_generated_template_name.text or ""
-        )
-    child_add_resources = el.find("AddResources")
-    if child_add_resources is not None:
-        import capo_cloudformation.types.resource_definitions
-
-        out["add_resources"] = (
-            capo_cloudformation.types.resource_definitions.deserialize_query(
-                child_add_resources
-            )
-        )
-    child_remove_resources = el.find("RemoveResources")
-    if child_remove_resources is not None:
-        import capo_cloudformation.types.jazz_logical_resource_ids
-
-        out["remove_resources"] = (
-            capo_cloudformation.types.jazz_logical_resource_ids.deserialize_query(
-                child_remove_resources
-            )
-        )
-    child_refresh_all_resources = el.find("RefreshAllResources")
-    if child_refresh_all_resources is not None:
-        out["refresh_all_resources"] = (
-            child_refresh_all_resources.text or ""
-        ).lower() == "true"
-    child_template_configuration = el.find("TemplateConfiguration")
-    if child_template_configuration is not None:
-        import capo_cloudformation.types.template_configuration
-
-        out["template_configuration"] = (
-            capo_cloudformation.types.template_configuration.deserialize_query(
-                child_template_configuration
-            )
-        )
-    return out

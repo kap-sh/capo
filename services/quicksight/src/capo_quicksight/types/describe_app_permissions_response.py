@@ -23,25 +23,6 @@ class DescribeAppPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppPermissionsResponse) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["AppId"] = value["app_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "permissions" in value:
-        import capo_quicksight.types.resource_permission_list
-
-        out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAppPermissionsResponse:
     out: DescribeAppPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppId") is not None:

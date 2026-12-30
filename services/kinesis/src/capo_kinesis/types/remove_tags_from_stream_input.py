@@ -37,22 +37,3 @@ def serialize_aws_json_1_1(value: RemoveTagsFromStreamInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RemoveTagsFromStreamInput:
-    out: RemoveTagsFromStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("TagKeys") is not None:
-        import capo_kinesis.types.tag_key_list
-
-        out["tag_keys"] = capo_kinesis.types.tag_key_list.deserialize_aws_json_1_1(
-            data["TagKeys"]
-        )
-    else:
-        out["tag_keys"] = []
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

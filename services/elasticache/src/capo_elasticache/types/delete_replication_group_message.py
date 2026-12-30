@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.boolean_optional
     import capo_elasticache.types.string
@@ -45,21 +43,3 @@ def serialize_query(
                 str(value["final_snapshot_identifier"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteReplicationGroupMessage:
-    out: DeleteReplicationGroupMessage = {}  # type: ignore[typeddict-item]
-    child_replication_group_id = el.find("ReplicationGroupId")
-    if child_replication_group_id is not None:
-        out["replication_group_id"] = str(child_replication_group_id.text or "")
-    child_retain_primary_cluster = el.find("RetainPrimaryCluster")
-    if child_retain_primary_cluster is not None:
-        out["retain_primary_cluster"] = (
-            child_retain_primary_cluster.text or ""
-        ).lower() == "true"
-    child_final_snapshot_identifier = el.find("FinalSnapshotIdentifier")
-    if child_final_snapshot_identifier is not None:
-        out["final_snapshot_identifier"] = str(
-            child_final_snapshot_identifier.text or ""
-        )
-    return out

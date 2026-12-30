@@ -27,28 +27,6 @@ class VerifyDevicePositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyDevicePositionResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.inferred_state
-
-    out["InferredState"] = capo_location.types.inferred_state.serialize_json(
-        value["inferred_state"]
-    )
-    out["DeviceId"] = value["device_id"]
-    import capo_location.types.timestamp
-
-    out["SampleTime"] = capo_location.types.timestamp.serialize_json(
-        value["sample_time"]
-    )
-    import capo_location.types.timestamp
-
-    out["ReceivedTime"] = capo_location.types.timestamp.serialize_json(
-        value["received_time"]
-    )
-    out["DistanceUnit"] = value["distance_unit"]
-    return out
-
-
 def deserialize_json(data: dict) -> VerifyDevicePositionResponse:
     out: VerifyDevicePositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("InferredState") is not None:

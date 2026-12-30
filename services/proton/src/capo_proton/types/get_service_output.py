@@ -14,17 +14,6 @@ class GetServiceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetServiceOutput) -> dict:
-    out: dict = {}
-    if "service" in value:
-        import capo_proton.types.service
-
-        out["service"] = capo_proton.types.service.serialize_aws_json_1_0(
-            value["service"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetServiceOutput:
     out: GetServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:

@@ -16,18 +16,6 @@ class ReshardingStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReshardingStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "slot_migration" in value:
-        import capo_elasticache.types.slot_migration
-
-        capo_elasticache.types.slot_migration.serialize_query(
-            value["slot_migration"], pairs, f"{key_prefix}SlotMigration"
-        )
-
-
 def deserialize_query(el: Element) -> ReshardingStatus:
     out: ReshardingStatus = {}  # type: ignore[typeddict-item]
     child_slot_migration = el.find("SlotMigration")

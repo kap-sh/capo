@@ -12,9 +12,5 @@ StandardsStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> StandardsStatus:
     return cast(StandardsStatus, data)

@@ -35,32 +35,6 @@ class ListAccessPointsDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessPointsDescription) -> dict:
-    out: dict = {}
-    out["accessPointArn"] = value["access_point_arn"]
-    out["accessPointId"] = value["access_point_id"]
-    out["fileSystemId"] = value["file_system_id"]
-    import capo_s3files.types.life_cycle_state
-
-    out["status"] = capo_s3files.types.life_cycle_state.serialize_json(value["status"])
-    out["ownerId"] = value["owner_id"]
-    if "posix_user" in value:
-        import capo_s3files.types.posix_user
-
-        out["posixUser"] = capo_s3files.types.posix_user.serialize_json(
-            value["posix_user"]
-        )
-    if "root_directory" in value:
-        import capo_s3files.types.root_directory
-
-        out["rootDirectory"] = capo_s3files.types.root_directory.serialize_json(
-            value["root_directory"]
-        )
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessPointsDescription:
     out: ListAccessPointsDescription = {}  # type: ignore[typeddict-item]
     if data.get("accessPointArn") is not None:

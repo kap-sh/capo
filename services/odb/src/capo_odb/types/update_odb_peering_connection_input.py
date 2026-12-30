@@ -50,30 +50,3 @@ def serialize_aws_json_1_0(value: UpdateOdbPeeringConnectionInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateOdbPeeringConnectionInput:
-    out: UpdateOdbPeeringConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("odbPeeringConnectionId") is not None:
-        out["odb_peering_connection_id"] = data["odbPeeringConnectionId"]
-    else:
-        out["odb_peering_connection_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    if data.get("peerNetworkCidrsToBeAdded") is not None:
-        import capo_odb.types.peered_cidr_list
-
-        out["peer_network_cidrs_to_be_added"] = (
-            capo_odb.types.peered_cidr_list.deserialize_aws_json_1_0(
-                data["peerNetworkCidrsToBeAdded"]
-            )
-        )
-    if data.get("peerNetworkCidrsToBeRemoved") is not None:
-        import capo_odb.types.peered_cidr_list
-
-        out["peer_network_cidrs_to_be_removed"] = (
-            capo_odb.types.peered_cidr_list.deserialize_aws_json_1_0(
-                data["peerNetworkCidrsToBeRemoved"]
-            )
-        )
-    return out

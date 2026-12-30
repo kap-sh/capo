@@ -31,21 +31,6 @@ class UserMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserMetadata) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "username" in value:
-        out["Username"] = value["username"]
-    if "given_name" in value:
-        out["GivenName"] = value["given_name"]
-    if "surname" in value:
-        out["Surname"] = value["surname"]
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    return out
-
-
 def deserialize_json(data: dict) -> UserMetadata:
     out: UserMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

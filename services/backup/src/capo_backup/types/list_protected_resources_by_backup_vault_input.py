@@ -26,18 +26,3 @@ class ListProtectedResourcesByBackupVaultInput(TypedDict, closed=True):
 def serialize_json(value: ListProtectedResourcesByBackupVaultInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListProtectedResourcesByBackupVaultInput:
-    out: ListProtectedResourcesByBackupVaultInput = {}  # type: ignore[typeddict-item]
-    if data.get("BackupVaultName") is not None:
-        out["backup_vault_name"] = data["BackupVaultName"]
-    else:
-        out["backup_vault_name"] = ""
-    if data.get("BackupVaultAccountId") is not None:
-        out["backup_vault_account_id"] = data["BackupVaultAccountId"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

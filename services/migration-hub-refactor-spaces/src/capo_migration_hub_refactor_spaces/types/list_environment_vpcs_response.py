@@ -21,21 +21,6 @@ class ListEnvironmentVpcsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEnvironmentVpcsResponse) -> dict:
-    out: dict = {}
-    if "environment_vpc_list" in value:
-        import capo_migration_hub_refactor_spaces.types.environment_vpcs
-
-        out["EnvironmentVpcList"] = (
-            capo_migration_hub_refactor_spaces.types.environment_vpcs.serialize_json(
-                value["environment_vpc_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEnvironmentVpcsResponse:
     out: ListEnvironmentVpcsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnvironmentVpcList") is not None:

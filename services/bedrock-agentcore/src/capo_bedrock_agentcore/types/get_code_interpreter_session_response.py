@@ -40,44 +40,6 @@ class GetCodeInterpreterSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeInterpreterSessionResponse) -> dict:
-    out: dict = {}
-    out["codeInterpreterIdentifier"] = value["code_interpreter_identifier"]
-    out["sessionId"] = value["session_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "session_timeout_seconds" in value:
-        out["sessionTimeoutSeconds"] = value["session_timeout_seconds"]
-    if "status" in value:
-        import capo_bedrock_agentcore.types.code_interpreter_session_status
-
-        out["status"] = (
-            capo_bedrock_agentcore.types.code_interpreter_session_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "certificates" in value:
-        import capo_bedrock_agentcore.types.certificates
-
-        out["certificates"] = capo_bedrock_agentcore.types.certificates.serialize_json(
-            value["certificates"]
-        )
-    if "filesystem_configurations" in value:
-        import capo_bedrock_agentcore.types.tools_file_system_configurations
-
-        out["filesystemConfigurations"] = (
-            capo_bedrock_agentcore.types.tools_file_system_configurations.serialize_json(
-                value["filesystem_configurations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCodeInterpreterSessionResponse:
     out: GetCodeInterpreterSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterIdentifier") is not None:

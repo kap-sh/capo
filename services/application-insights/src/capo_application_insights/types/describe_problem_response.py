@@ -19,19 +19,6 @@ class DescribeProblemResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProblemResponse) -> dict:
-    out: dict = {}
-    if "problem" in value:
-        import capo_application_insights.types.problem
-
-        out["Problem"] = capo_application_insights.types.problem.serialize_aws_json_1_1(
-            value["problem"]
-        )
-    if "sns_notification_arn" in value:
-        out["SNSNotificationArn"] = value["sns_notification_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeProblemResponse:
     out: DescribeProblemResponse = {}  # type: ignore[typeddict-item]
     if data.get("Problem") is not None:
@@ -48,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProblemResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeProblemResponse) -> dict:
-    out: dict = {}
-    if "problem" in value:
-        import capo_application_insights.types.problem
-
-        out["Problem"] = capo_application_insights.types.problem.serialize_cbor(
-            value["problem"]
-        )
-    if "sns_notification_arn" in value:
-        out["SNSNotificationArn"] = value["sns_notification_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeProblemResponse:
     out: DescribeProblemResponse = {}  # type: ignore[typeddict-item]
     if data.get("Problem") is not None:

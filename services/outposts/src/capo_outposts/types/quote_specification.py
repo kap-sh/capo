@@ -30,43 +30,6 @@ class QuoteSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuoteSpecification) -> dict:
-    out: dict = {}
-    if "quote_specification_type" in value:
-        import capo_outposts.types.quote_specification_type
-
-        out["QuoteSpecificationType"] = (
-            capo_outposts.types.quote_specification_type.serialize_json(
-                value["quote_specification_type"]
-            )
-        )
-    if "existing_rack_specification_details" in value:
-        import capo_outposts.types.rack_specification_details
-
-        out["ExistingRackSpecificationDetails"] = (
-            capo_outposts.types.rack_specification_details.serialize_json(
-                value["existing_rack_specification_details"]
-            )
-        )
-    if "final_rack_specification_details" in value:
-        import capo_outposts.types.rack_specification_details
-
-        out["FinalRackSpecificationDetails"] = (
-            capo_outposts.types.rack_specification_details.serialize_json(
-                value["final_rack_specification_details"]
-            )
-        )
-    if "server_specification_details" in value:
-        import capo_outposts.types.server_specification_details
-
-        out["ServerSpecificationDetails"] = (
-            capo_outposts.types.server_specification_details.serialize_json(
-                value["server_specification_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuoteSpecification:
     out: QuoteSpecification = {}  # type: ignore[typeddict-item]
     if data.get("QuoteSpecificationType") is not None:

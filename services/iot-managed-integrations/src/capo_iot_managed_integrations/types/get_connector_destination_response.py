@@ -49,43 +49,6 @@ class GetConnectorDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorDestinationResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "cloud_connector_id" in value:
-        out["CloudConnectorId"] = value["cloud_connector_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "auth_type" in value:
-        import capo_iot_managed_integrations.types.auth_type
-
-        out["AuthType"] = capo_iot_managed_integrations.types.auth_type.serialize_json(
-            value["auth_type"]
-        )
-    if "auth_config" in value:
-        import capo_iot_managed_integrations.types.auth_config
-
-        out["AuthConfig"] = (
-            capo_iot_managed_integrations.types.auth_config.serialize_json(
-                value["auth_config"]
-            )
-        )
-    if "secrets_manager" in value:
-        import capo_iot_managed_integrations.types.secrets_manager
-
-        out["SecretsManager"] = (
-            capo_iot_managed_integrations.types.secrets_manager.serialize_json(
-                value["secrets_manager"]
-            )
-        )
-    if "o_auth_complete_redirect_url" in value:
-        out["OAuthCompleteRedirectUrl"] = value["o_auth_complete_redirect_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetConnectorDestinationResponse:
     out: GetConnectorDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

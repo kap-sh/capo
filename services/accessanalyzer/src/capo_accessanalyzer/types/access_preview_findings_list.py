@@ -11,17 +11,6 @@ AccessPreviewFindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessPreviewFindingsList) -> list:
-    import capo_accessanalyzer.types.access_preview_finding
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_accessanalyzer.types.access_preview_finding.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AccessPreviewFindingsList:
     import capo_accessanalyzer.types.access_preview_finding
 

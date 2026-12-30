@@ -22,21 +22,6 @@ class EmailGenerativeAnswerChunkDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailGenerativeAnswerChunkDataDetails) -> dict:
-    out: dict = {}
-    if "completion" in value:
-        out["completion"] = value["completion"]
-    if "references" in value:
-        import capo_qconnect.types.data_summary_list
-
-        out["references"] = capo_qconnect.types.data_summary_list.serialize_json(
-            value["references"]
-        )
-    if "next_chunk_token" in value:
-        out["nextChunkToken"] = value["next_chunk_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> EmailGenerativeAnswerChunkDataDetails:
     out: EmailGenerativeAnswerChunkDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("completion") is not None:

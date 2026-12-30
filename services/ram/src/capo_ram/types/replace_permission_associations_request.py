@@ -43,28 +43,3 @@ def serialize_json(value: ReplacePermissionAssociationsRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ReplacePermissionAssociationsRequest:
-    out: ReplacePermissionAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("fromPermissionArn") is not None:
-        out["from_permission_arn"] = data["fromPermissionArn"]
-    else:
-        out["from_permission_arn"] = ""
-    if data.get("fromPermissionVersion") is not None:
-        out["from_permission_version"] = data["fromPermissionVersion"]
-    if data.get("toPermissionArn") is not None:
-        out["to_permission_arn"] = data["toPermissionArn"]
-    else:
-        out["to_permission_arn"] = ""
-    if data.get("permissionTemplateParameters") is not None:
-        import capo_ram.types.permission_template_parameter_input_list
-
-        out["permission_template_parameters"] = (
-            capo_ram.types.permission_template_parameter_input_list.deserialize_json(
-                data["permissionTemplateParameters"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

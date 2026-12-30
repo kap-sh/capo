@@ -28,20 +28,3 @@ def serialize_json(value: UpdateManagedNotificationChannelAssociationRequest) ->
     if "is_sensitive_events_subscribed" in value:
         out["isSensitiveEventsSubscribed"] = value["is_sensitive_events_subscribed"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateManagedNotificationChannelAssociationRequest:
-    out: UpdateManagedNotificationChannelAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("managedNotificationConfigurationArn") is not None:
-        out["managed_notification_configuration_arn"] = data[
-            "managedNotificationConfigurationArn"
-        ]
-    else:
-        out["managed_notification_configuration_arn"] = ""
-    if data.get("channelIdentifier") is not None:
-        out["channel_identifier"] = data["channelIdentifier"]
-    else:
-        out["channel_identifier"] = ""
-    if data.get("isSensitiveEventsSubscribed") is not None:
-        out["is_sensitive_events_subscribed"] = data["isSensitiveEventsSubscribed"]
-    return out

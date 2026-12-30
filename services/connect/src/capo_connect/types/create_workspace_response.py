@@ -17,13 +17,6 @@ class CreateWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceResponse) -> dict:
-    out: dict = {}
-    out["WorkspaceId"] = value["workspace_id"]
-    out["WorkspaceArn"] = value["workspace_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkspaceResponse:
     out: CreateWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:

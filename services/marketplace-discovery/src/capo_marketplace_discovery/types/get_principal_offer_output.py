@@ -47,48 +47,6 @@ class GetPrincipalOfferOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPrincipalOfferOutput) -> dict:
-    out: dict = {}
-    if "locale" in value:
-        out["locale"] = value["locale"]
-    out["principalOfferId"] = value["principal_offer_id"]
-    out["catalog"] = value["catalog"]
-    if "principal_offer_name" in value:
-        out["principalOfferName"] = value["principal_offer_name"]
-    if "available_from_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["availableFromTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["available_from_time"]
-            )
-        )
-    if "expiration_time" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["expirationTime"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["expiration_time"]
-            )
-        )
-    import capo_marketplace_discovery.types.seller_information
-
-    out["sellerOfRecord"] = (
-        capo_marketplace_discovery.types.seller_information.serialize_json(
-            value["seller_of_record"]
-        )
-    )
-    out["agreementProposalId"] = value["agreement_proposal_id"]
-    import capo_marketplace_discovery.types.purchase_option_badge_list
-
-    out["badges"] = (
-        capo_marketplace_discovery.types.purchase_option_badge_list.serialize_json(
-            value["badges"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPrincipalOfferOutput:
     out: GetPrincipalOfferOutput = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:

@@ -17,19 +17,6 @@ class ListStreamConsumersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStreamConsumersOutput) -> dict:
-    out: dict = {}
-    if "consumers" in value:
-        import capo_kinesis.types.consumer_list
-
-        out["Consumers"] = capo_kinesis.types.consumer_list.serialize_aws_json_1_1(
-            value["consumers"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListStreamConsumersOutput:
     out: ListStreamConsumersOutput = {}  # type: ignore[typeddict-item]
     if data.get("Consumers") is not None:

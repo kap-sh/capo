@@ -59,55 +59,6 @@ class DescribeDomainHealthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainHealthResponse) -> dict:
-    out: dict = {}
-    if "domain_state" in value:
-        import capo_opensearch.types.domain_state
-
-        out["DomainState"] = capo_opensearch.types.domain_state.serialize_json(
-            value["domain_state"]
-        )
-    if "availability_zone_count" in value:
-        out["AvailabilityZoneCount"] = value["availability_zone_count"]
-    if "active_availability_zone_count" in value:
-        out["ActiveAvailabilityZoneCount"] = value["active_availability_zone_count"]
-    if "stand_by_availability_zone_count" in value:
-        out["StandByAvailabilityZoneCount"] = value["stand_by_availability_zone_count"]
-    if "data_node_count" in value:
-        out["DataNodeCount"] = value["data_node_count"]
-    if "dedicated_master" in value:
-        out["DedicatedMaster"] = value["dedicated_master"]
-    if "master_eligible_node_count" in value:
-        out["MasterEligibleNodeCount"] = value["master_eligible_node_count"]
-    if "warm_node_count" in value:
-        out["WarmNodeCount"] = value["warm_node_count"]
-    if "master_node" in value:
-        import capo_opensearch.types.master_node_status
-
-        out["MasterNode"] = capo_opensearch.types.master_node_status.serialize_json(
-            value["master_node"]
-        )
-    if "cluster_health" in value:
-        import capo_opensearch.types.domain_health
-
-        out["ClusterHealth"] = capo_opensearch.types.domain_health.serialize_json(
-            value["cluster_health"]
-        )
-    if "total_shards" in value:
-        out["TotalShards"] = value["total_shards"]
-    if "total_un_assigned_shards" in value:
-        out["TotalUnAssignedShards"] = value["total_un_assigned_shards"]
-    if "environment_information" in value:
-        import capo_opensearch.types.environment_info_list
-
-        out["EnvironmentInformation"] = (
-            capo_opensearch.types.environment_info_list.serialize_json(
-                value["environment_information"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDomainHealthResponse:
     out: DescribeDomainHealthResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainState") is not None:

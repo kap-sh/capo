@@ -57,44 +57,6 @@ class ServiceInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServiceInstanceSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    import capo_proton.types._prelude.timestamp
-
-    out["createdAt"] = capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastDeploymentAttemptedAt"] = (
-        capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["last_deployment_attempted_at"]
-        )
-    )
-    import capo_proton.types._prelude.timestamp
-
-    out["lastDeploymentSucceededAt"] = (
-        capo_proton.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["last_deployment_succeeded_at"]
-        )
-    )
-    out["serviceName"] = value["service_name"]
-    out["environmentName"] = value["environment_name"]
-    out["templateName"] = value["template_name"]
-    out["templateMajorVersion"] = value["template_major_version"]
-    out["templateMinorVersion"] = value["template_minor_version"]
-    out["deploymentStatus"] = value["deployment_status"]
-    if "deployment_status_message" in value:
-        out["deploymentStatusMessage"] = value["deployment_status_message"]
-    if "last_attempted_deployment_id" in value:
-        out["lastAttemptedDeploymentId"] = value["last_attempted_deployment_id"]
-    if "last_succeeded_deployment_id" in value:
-        out["lastSucceededDeploymentId"] = value["last_succeeded_deployment_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ServiceInstanceSummary:
     out: ServiceInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -34,26 +34,3 @@ def serialize_json(value: FieldValueInput) -> dict:
         value["value"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> FieldValueInput:
-    out: FieldValueInput = {}  # type: ignore[typeddict-item]
-    if data.get("fieldIdentifier") is not None:
-        import capo_connectcases.types.field_identifier_union
-
-        out["field_identifier"] = (
-            capo_connectcases.types.field_identifier_union.deserialize_json(
-                data["fieldIdentifier"]
-            )
-        )
-    else:
-        out["field_identifier"] = {"$unknown": {"name": ""}}
-    if data.get("value") is not None:
-        import capo_connectcases.types.field_value_union
-
-        out["value"] = capo_connectcases.types.field_value_union.deserialize_json(
-            data["value"]
-        )
-    else:
-        out["value"] = {"$unknown": {"name": ""}}
-    return out

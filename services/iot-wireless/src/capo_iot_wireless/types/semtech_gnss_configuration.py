@@ -32,38 +32,3 @@ def serialize_json(value: SemtechGnssConfiguration) -> dict:
         value["fec"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SemtechGnssConfiguration:
-    out: SemtechGnssConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_iot_wireless.types.position_configuration_status
-
-        out["status"] = (
-            capo_iot_wireless.types.position_configuration_status.deserialize_json(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_iot_wireless.types.position_configuration_status.PositionConfigurationStatus",
-            "",
-        )
-    if data.get("Fec") is not None:
-        import capo_iot_wireless.types.position_configuration_fec
-
-        out["fec"] = (
-            capo_iot_wireless.types.position_configuration_fec.deserialize_json(
-                data["Fec"]
-            )
-        )
-    else:
-        import typing
-
-        out["fec"] = typing.cast(
-            "capo_iot_wireless.types.position_configuration_fec.PositionConfigurationFec",
-            "",
-        )
-    return out

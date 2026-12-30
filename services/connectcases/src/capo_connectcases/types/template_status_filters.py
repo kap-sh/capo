@@ -13,7 +13,3 @@ TemplateStatusFilters: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: TemplateStatusFilters) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> TemplateStatusFilters:
-    return [item for item in data if item is not None]

@@ -24,34 +24,6 @@ class SampleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleResponse) -> dict:
-    out: dict = {}
-    import capo_sagemakertrainingsessionruntime.types.sampled_sequence_list
-
-    out["sequences"] = (
-        capo_sagemakertrainingsessionruntime.types.sampled_sequence_list.serialize_json(
-            value["sequences"]
-        )
-    )
-    if "prompt_logprobs" in value:
-        import capo_sagemakertrainingsessionruntime.types.double_list
-
-        out["promptLogprobs"] = (
-            capo_sagemakertrainingsessionruntime.types.double_list.serialize_json(
-                value["prompt_logprobs"]
-            )
-        )
-    if "topk_prompt_logprobs" in value:
-        import capo_sagemakertrainingsessionruntime.types.topk_prompt_logprobs_list
-
-        out["topkPromptLogprobs"] = (
-            capo_sagemakertrainingsessionruntime.types.topk_prompt_logprobs_list.serialize_json(
-                value["topk_prompt_logprobs"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SampleResponse:
     out: SampleResponse = {}  # type: ignore[typeddict-item]
     if data.get("sequences") is not None:

@@ -40,26 +40,3 @@ def serialize_aws_json_1_1(
         else value["desired_value"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> PutServiceQuotaIncreaseRequestIntoTemplateRequest:
-    out: PutServiceQuotaIncreaseRequestIntoTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QuotaCode") is not None:
-        out["quota_code"] = data["QuotaCode"]
-    else:
-        out["quota_code"] = ""
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("AwsRegion") is not None:
-        out["aws_region"] = data["AwsRegion"]
-    else:
-        out["aws_region"] = ""
-    if data.get("DesiredValue") is not None:
-        out["desired_value"] = float(data["DesiredValue"])
-    else:
-        out["desired_value"] = 0.0
-    return out

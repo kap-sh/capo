@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: CompatibleEnvironmentTemplateInputList) -> lis
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> CompatibleEnvironmentTemplateInputList:
-    import capo_proton.types.compatible_environment_template_input
-
-    out: CompatibleEnvironmentTemplateInputList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_proton.types.compatible_environment_template_input.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

@@ -35,21 +35,6 @@ class SimulationAppMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimulationAppMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "simulation" in value:
-        out["Simulation"] = value["simulation"]
-    if "domain" in value:
-        out["Domain"] = value["domain"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "target_status" in value:
-        out["TargetStatus"] = value["target_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> SimulationAppMetadata:
     out: SimulationAppMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

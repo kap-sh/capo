@@ -47,33 +47,6 @@ def serialize_aws_json_1_0(value: ExportKeyInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExportKeyInput:
-    out: ExportKeyInput = {}  # type: ignore[typeddict-item]
-    if data.get("KeyMaterial") is not None:
-        import capo_payment_cryptography.types.export_key_material
-
-        out["key_material"] = (
-            capo_payment_cryptography.types.export_key_material.deserialize_aws_json_1_0(
-                data["KeyMaterial"]
-            )
-        )
-    else:
-        out["key_material"] = {"$unknown": {"name": ""}}
-    if data.get("ExportKeyIdentifier") is not None:
-        out["export_key_identifier"] = data["ExportKeyIdentifier"]
-    else:
-        out["export_key_identifier"] = ""
-    if data.get("ExportAttributes") is not None:
-        import capo_payment_cryptography.types.export_attributes
-
-        out["export_attributes"] = (
-            capo_payment_cryptography.types.export_attributes.deserialize_aws_json_1_0(
-                data["ExportAttributes"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ExportKeyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_material" in value:

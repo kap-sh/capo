@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.load_balancer_names
     import capo_auto_scaling.types.xml_string_max_len255
@@ -37,20 +35,3 @@ def serialize_query(
         capo_auto_scaling.types.load_balancer_names.serialize_query(
             value["load_balancer_names"], pairs, f"{key_prefix}LoadBalancerNames"
         )
-
-
-def deserialize_query(el: Element) -> AttachLoadBalancersType:
-    out: AttachLoadBalancersType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_load_balancer_names = el.find("LoadBalancerNames")
-    if child_load_balancer_names is not None:
-        import capo_auto_scaling.types.load_balancer_names
-
-        out["load_balancer_names"] = (
-            capo_auto_scaling.types.load_balancer_names.deserialize_query(
-                child_load_balancer_names
-            )
-        )
-    return out

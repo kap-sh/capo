@@ -19,21 +19,6 @@ class ListComplianceStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListComplianceStatusResponse) -> dict:
-    out: dict = {}
-    if "policy_compliance_status_list" in value:
-        import capo_fms.types.policy_compliance_status_list
-
-        out["PolicyComplianceStatusList"] = (
-            capo_fms.types.policy_compliance_status_list.serialize_aws_json_1_1(
-                value["policy_compliance_status_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListComplianceStatusResponse:
     out: ListComplianceStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyComplianceStatusList") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListComplianceStatusResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListComplianceStatusResponse) -> dict:
-    out: dict = {}
-    if "policy_compliance_status_list" in value:
-        import capo_fms.types.policy_compliance_status_list
-
-        out["PolicyComplianceStatusList"] = (
-            capo_fms.types.policy_compliance_status_list.serialize_cbor(
-                value["policy_compliance_status_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListComplianceStatusResponse:
     out: ListComplianceStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyComplianceStatusList") is not None:

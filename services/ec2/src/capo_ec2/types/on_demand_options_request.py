@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.capacity_reservation_options_request
@@ -72,42 +70,3 @@ def serialize_ec2_query(
         )
     if "max_total_price" in value:
         pairs.append((f"{key_prefix}MaxTotalPrice", str(value["max_total_price"])))
-
-
-def deserialize_ec2_query(el: Element) -> OnDemandOptionsRequest:
-    out: OnDemandOptionsRequest = {}  # type: ignore[typeddict-item]
-    child_allocation_strategy = el.find("AllocationStrategy")
-    if child_allocation_strategy is not None:
-        import capo_ec2.types.fleet_on_demand_allocation_strategy
-
-        out["allocation_strategy"] = (
-            capo_ec2.types.fleet_on_demand_allocation_strategy.deserialize_ec2_query(
-                child_allocation_strategy
-            )
-        )
-    child_capacity_reservation_options = el.find("CapacityReservationOptions")
-    if child_capacity_reservation_options is not None:
-        import capo_ec2.types.capacity_reservation_options_request
-
-        out["capacity_reservation_options"] = (
-            capo_ec2.types.capacity_reservation_options_request.deserialize_ec2_query(
-                child_capacity_reservation_options
-            )
-        )
-    child_single_instance_type = el.find("SingleInstanceType")
-    if child_single_instance_type is not None:
-        out["single_instance_type"] = (
-            child_single_instance_type.text or ""
-        ).lower() == "true"
-    child_single_availability_zone = el.find("SingleAvailabilityZone")
-    if child_single_availability_zone is not None:
-        out["single_availability_zone"] = (
-            child_single_availability_zone.text or ""
-        ).lower() == "true"
-    child_min_target_capacity = el.find("MinTargetCapacity")
-    if child_min_target_capacity is not None:
-        out["min_target_capacity"] = int(child_min_target_capacity.text or "")
-    child_max_total_price = el.find("MaxTotalPrice")
-    if child_max_total_price is not None:
-        out["max_total_price"] = str(child_max_total_price.text or "")
-    return out

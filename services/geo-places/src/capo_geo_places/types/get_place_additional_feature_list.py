@@ -20,16 +20,3 @@ def serialize_json(value: GetPlaceAdditionalFeatureList) -> list:
             capo_geo_places.types.get_place_additional_feature.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> GetPlaceAdditionalFeatureList:
-    import capo_geo_places.types.get_place_additional_feature
-
-    out: GetPlaceAdditionalFeatureList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_places.types.get_place_additional_feature.deserialize_json(item)
-        )
-    return out

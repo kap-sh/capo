@@ -10,7 +10,3 @@ InvoiceLogo: TypeAlias = bytes
 # --- restJson1 ser/de ---
 def serialize_json(value: InvoiceLogo) -> str:
     return base64.b64encode(value).decode("ascii")
-
-
-def deserialize_json(data: str) -> InvoiceLogo:
-    return base64.b64decode(data)

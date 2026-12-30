@@ -24,18 +24,3 @@ class ListRoutingRulesRequest(TypedDict, closed=True):
 def serialize_json(value: ListRoutingRulesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListRoutingRulesRequest:
-    out: ListRoutingRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("DomainNameId") is not None:
-        out["domain_name_id"] = data["DomainNameId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

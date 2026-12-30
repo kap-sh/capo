@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.architecture_values
     import capo_ec2.types.boolean
@@ -111,80 +109,6 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}PrivateIpAddress", str(value["private_ip_address"]))
         )
-
-
-def deserialize_ec2_query(el: Element) -> ImportInstanceLaunchSpecification:
-    out: ImportInstanceLaunchSpecification = {}  # type: ignore[typeddict-item]
-    child_architecture = el.find("architecture")
-    if child_architecture is not None:
-        import capo_ec2.types.architecture_values
-
-        out["architecture"] = capo_ec2.types.architecture_values.deserialize_ec2_query(
-            child_architecture
-        )
-    child_group_names = el.find("GroupName")
-    if child_group_names is not None:
-        import capo_ec2.types.security_group_string_list
-
-        out["group_names"] = (
-            capo_ec2.types.security_group_string_list.deserialize_ec2_query(
-                child_group_names
-            )
-        )
-    child_group_ids = el.find("GroupId")
-    if child_group_ids is not None:
-        import capo_ec2.types.security_group_id_string_list
-
-        out["group_ids"] = (
-            capo_ec2.types.security_group_id_string_list.deserialize_ec2_query(
-                child_group_ids
-            )
-        )
-    child_additional_info = el.find("additionalInfo")
-    if child_additional_info is not None:
-        out["additional_info"] = str(child_additional_info.text or "")
-    child_user_data = el.find("userData")
-    if child_user_data is not None:
-        import capo_ec2.types.user_data
-
-        out["user_data"] = capo_ec2.types.user_data.deserialize_ec2_query(
-            child_user_data
-        )
-    child_instance_type = el.find("instanceType")
-    if child_instance_type is not None:
-        import capo_ec2.types.instance_type
-
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
-            child_instance_type
-        )
-    child_placement = el.find("placement")
-    if child_placement is not None:
-        import capo_ec2.types.placement
-
-        out["placement"] = capo_ec2.types.placement.deserialize_ec2_query(
-            child_placement
-        )
-    child_monitoring = el.find("monitoring")
-    if child_monitoring is not None:
-        out["monitoring"] = (child_monitoring.text or "").lower() == "true"
-    child_subnet_id = el.find("subnetId")
-    if child_subnet_id is not None:
-        out["subnet_id"] = str(child_subnet_id.text or "")
-    child_instance_initiated_shutdown_behavior = el.find(
-        "instanceInitiatedShutdownBehavior"
-    )
-    if child_instance_initiated_shutdown_behavior is not None:
-        import capo_ec2.types.shutdown_behavior
-
-        out["instance_initiated_shutdown_behavior"] = (
-            capo_ec2.types.shutdown_behavior.deserialize_ec2_query(
-                child_instance_initiated_shutdown_behavior
-            )
-        )
-    child_private_ip_address = el.find("privateIpAddress")
-    if child_private_ip_address is not None:
-        out["private_ip_address"] = str(child_private_ip_address.text or "")
-    return out
 
 
 def redact_sensitive(value: ImportInstanceLaunchSpecification) -> dict[str, Any]:

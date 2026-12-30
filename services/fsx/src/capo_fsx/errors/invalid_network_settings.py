@@ -28,19 +28,6 @@ class InvalidNetworkSettings_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvalidNetworkSettings_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "invalid_subnet_id" in value:
-        out["InvalidSubnetId"] = value["invalid_subnet_id"]
-    if "invalid_security_group_id" in value:
-        out["InvalidSecurityGroupId"] = value["invalid_security_group_id"]
-    if "invalid_route_table_id" in value:
-        out["InvalidRouteTableId"] = value["invalid_route_table_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvalidNetworkSettings_:
     out: InvalidNetworkSettings_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -20,16 +20,3 @@ def serialize_cbor(value: CustomerSegmentFilterList) -> list:
             capo_partnercentral_marketing.types.customer_segment.serialize_cbor(item)
         )
     return out
-
-
-def deserialize_cbor(data: list) -> CustomerSegmentFilterList:
-    import capo_partnercentral_marketing.types.customer_segment
-
-    out: CustomerSegmentFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_marketing.types.customer_segment.deserialize_cbor(item)
-        )
-    return out

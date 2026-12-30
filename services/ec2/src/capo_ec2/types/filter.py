@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.string
     import capo_ec2.types.value_string_list
@@ -31,18 +29,3 @@ def serialize_ec2_query(
         capo_ec2.types.value_string_list.serialize_ec2_query(
             value["values"], pairs, f"{key_prefix}Value"
         )
-
-
-def deserialize_ec2_query(el: Element) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    child_values = el.find("Value")
-    if child_values is not None:
-        import capo_ec2.types.value_string_list
-
-        out["values"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
-            child_values
-        )
-    return out

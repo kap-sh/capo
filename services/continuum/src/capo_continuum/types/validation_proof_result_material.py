@@ -26,21 +26,6 @@ class ValidationProofResultMaterial(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationProofResultMaterial) -> dict:
-    out: dict = {}
-    out["path"] = value["path"]
-    import capo_continuum.types.validation_proof_result_change
-
-    out["change"] = capo_continuum.types.validation_proof_result_change.serialize_json(
-        value["change"]
-    )
-    if "before" in value:
-        out["before"] = value["before"]
-    if "after" in value:
-        out["after"] = value["after"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationProofResultMaterial:
     out: ValidationProofResultMaterial = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:

@@ -14,14 +14,3 @@ class GetMLModelTransformJobInput(TypedDict, closed=True):
 def serialize_json(value: GetMLModelTransformJobInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMLModelTransformJobInput:
-    out: GetMLModelTransformJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("neptuneIamRoleArn") is not None:
-        out["neptune_iam_role_arn"] = data["neptuneIamRoleArn"]
-    return out

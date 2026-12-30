@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.describe_scheduled_instance_availability_max_results
@@ -88,50 +86,3 @@ def serialize_ec2_query(
         capo_ec2.types.scheduled_instance_recurrence_request.serialize_ec2_query(
             value["recurrence"], pairs, f"{key_prefix}Recurrence"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeScheduledInstanceAvailabilityRequest:
-    out: DescribeScheduledInstanceAvailabilityRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    child_first_slot_start_time_range = el.find("FirstSlotStartTimeRange")
-    if child_first_slot_start_time_range is not None:
-        import capo_ec2.types.slot_date_time_range_request
-
-        out["first_slot_start_time_range"] = (
-            capo_ec2.types.slot_date_time_range_request.deserialize_ec2_query(
-                child_first_slot_start_time_range
-            )
-        )
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_max_slot_duration_in_hours = el.find("MaxSlotDurationInHours")
-    if child_max_slot_duration_in_hours is not None:
-        out["max_slot_duration_in_hours"] = int(
-            child_max_slot_duration_in_hours.text or ""
-        )
-    child_min_slot_duration_in_hours = el.find("MinSlotDurationInHours")
-    if child_min_slot_duration_in_hours is not None:
-        out["min_slot_duration_in_hours"] = int(
-            child_min_slot_duration_in_hours.text or ""
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_recurrence = el.find("Recurrence")
-    if child_recurrence is not None:
-        import capo_ec2.types.scheduled_instance_recurrence_request
-
-        out["recurrence"] = (
-            capo_ec2.types.scheduled_instance_recurrence_request.deserialize_ec2_query(
-                child_recurrence
-            )
-        )
-    return out

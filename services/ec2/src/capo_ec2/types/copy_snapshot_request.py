@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.copy_snapshot_request_psu
@@ -102,57 +100,6 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> CopySnapshotRequest:
-    out: CopySnapshotRequest = {}  # type: ignore[typeddict-item]
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_destination_outpost_arn = el.find("DestinationOutpostArn")
-    if child_destination_outpost_arn is not None:
-        out["destination_outpost_arn"] = str(child_destination_outpost_arn.text or "")
-    child_destination_region = el.find("destinationRegion")
-    if child_destination_region is not None:
-        out["destination_region"] = str(child_destination_region.text or "")
-    child_encrypted = el.find("encrypted")
-    if child_encrypted is not None:
-        out["encrypted"] = (child_encrypted.text or "").lower() == "true"
-    child_kms_key_id = el.find("kmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_presigned_url = el.find("presignedUrl")
-    if child_presigned_url is not None:
-        out["presigned_url"] = str(child_presigned_url.text or "")
-    child_source_region = el.find("SourceRegion")
-    if child_source_region is not None:
-        out["source_region"] = str(child_source_region.text or "")
-    child_source_snapshot_id = el.find("SourceSnapshotId")
-    if child_source_snapshot_id is not None:
-        out["source_snapshot_id"] = str(child_source_snapshot_id.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_completion_duration_minutes = el.find("CompletionDurationMinutes")
-    if child_completion_duration_minutes is not None:
-        out["completion_duration_minutes"] = int(
-            child_completion_duration_minutes.text or ""
-        )
-    child_destination_availability_zone = el.find("DestinationAvailabilityZone")
-    if child_destination_availability_zone is not None:
-        out["destination_availability_zone"] = str(
-            child_destination_availability_zone.text or ""
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out
 
 
 def redact_sensitive(value: CopySnapshotRequest) -> dict[str, Any]:

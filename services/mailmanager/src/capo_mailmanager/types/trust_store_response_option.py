@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.mailmanager#TrustStoreResponseOption``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Specifies whether to include trust store contents in the GetIngressPoint response.</p>"""
 TrustStoreResponseOption: TypeAlias = Literal[
@@ -14,14 +14,6 @@ def serialize_aws_json_1_0(value: TrustStoreResponseOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> TrustStoreResponseOption:
-    return cast(TrustStoreResponseOption, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: TrustStoreResponseOption) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> TrustStoreResponseOption:
-    return cast(TrustStoreResponseOption, data)

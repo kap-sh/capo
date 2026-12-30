@@ -19,21 +19,6 @@ class EnvironmentConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnvironmentConfigDetails) -> dict:
-    out: dict = {}
-    if "f_sx_lustre_config" in value:
-        import capo_sagemaker.types.f_sx_lustre_config
-
-        out["FSxLustreConfig"] = (
-            capo_sagemaker.types.f_sx_lustre_config.serialize_aws_json_1_1(
-                value["f_sx_lustre_config"]
-            )
-        )
-    if "s3_output_path" in value:
-        out["S3OutputPath"] = value["s3_output_path"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EnvironmentConfigDetails:
     out: EnvironmentConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("FSxLustreConfig") is not None:

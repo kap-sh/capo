@@ -22,23 +22,6 @@ class DomainSuggestion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainSuggestion) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "availability" in value:
-        out["Availability"] = value["availability"]
-    if "price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["Price"] = (
-            capo_route_53_domains.types.price_with_currency.serialize_aws_json_1_1(
-                value["price"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainSuggestion:
     out: DomainSuggestion = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
@@ -57,21 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSuggestion:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainSuggestion) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "availability" in value:
-        out["Availability"] = value["availability"]
-    if "price" in value:
-        import capo_route_53_domains.types.price_with_currency
-
-        out["Price"] = capo_route_53_domains.types.price_with_currency.serialize_cbor(
-            value["price"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DomainSuggestion:
     out: DomainSuggestion = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

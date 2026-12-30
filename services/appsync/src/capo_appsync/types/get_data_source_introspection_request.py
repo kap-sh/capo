@@ -26,18 +26,3 @@ class GetDataSourceIntrospectionRequest(TypedDict, closed=True):
 def serialize_json(value: GetDataSourceIntrospectionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDataSourceIntrospectionRequest:
-    out: GetDataSourceIntrospectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("introspectionId") is not None:
-        out["introspection_id"] = data["introspectionId"]
-    else:
-        out["introspection_id"] = ""
-    if data.get("includeModelsSDL") is not None:
-        out["include_models_sdl"] = data["includeModelsSDL"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

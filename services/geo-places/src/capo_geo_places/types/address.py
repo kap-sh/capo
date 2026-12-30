@@ -58,69 +58,6 @@ class Address(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Address) -> dict:
-    out: dict = {}
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "country" in value:
-        import capo_geo_places.types.country
-
-        out["Country"] = capo_geo_places.types.country.serialize_json(value["country"])
-    if "region" in value:
-        import capo_geo_places.types.region
-
-        out["Region"] = capo_geo_places.types.region.serialize_json(value["region"])
-    if "sub_region" in value:
-        import capo_geo_places.types.sub_region
-
-        out["SubRegion"] = capo_geo_places.types.sub_region.serialize_json(
-            value["sub_region"]
-        )
-    if "locality" in value:
-        out["Locality"] = value["locality"]
-    if "district" in value:
-        out["District"] = value["district"]
-    if "sub_district" in value:
-        out["SubDistrict"] = value["sub_district"]
-    if "postal_code" in value:
-        out["PostalCode"] = value["postal_code"]
-    if "block" in value:
-        out["Block"] = value["block"]
-    if "sub_block" in value:
-        out["SubBlock"] = value["sub_block"]
-    if "intersection" in value:
-        import capo_geo_places.types.intersection_street_list
-
-        out["Intersection"] = (
-            capo_geo_places.types.intersection_street_list.serialize_json(
-                value["intersection"]
-            )
-        )
-    if "street" in value:
-        out["Street"] = value["street"]
-    if "street_components" in value:
-        import capo_geo_places.types.street_components_list
-
-        out["StreetComponents"] = (
-            capo_geo_places.types.street_components_list.serialize_json(
-                value["street_components"]
-            )
-        )
-    if "address_number" in value:
-        out["AddressNumber"] = value["address_number"]
-    if "building" in value:
-        out["Building"] = value["building"]
-    if "secondary_address_components" in value:
-        import capo_geo_places.types.secondary_address_component_list
-
-        out["SecondaryAddressComponents"] = (
-            capo_geo_places.types.secondary_address_component_list.serialize_json(
-                value["secondary_address_components"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:

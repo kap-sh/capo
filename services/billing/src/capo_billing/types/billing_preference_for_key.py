@@ -26,24 +26,3 @@ def serialize_aws_json_1_0(value: BillingPreferenceForKey) -> dict:
         value["value"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BillingPreferenceForKey:
-    out: BillingPreferenceForKey = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("value") is not None:
-        import capo_billing.types.preference_value
-
-        out["value"] = capo_billing.types.preference_value.deserialize_aws_json_1_0(
-            data["value"]
-        )
-    else:
-        import typing
-
-        out["value"] = typing.cast(
-            "capo_billing.types.preference_value.PreferenceValue", ""
-        )
-    return out

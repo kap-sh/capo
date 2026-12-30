@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.content
 
@@ -32,18 +30,3 @@ def serialize_query(value: Body, pairs: list[tuple[str, str]], prefix: str) -> N
         capo_ses.types.content.serialize_query(
             value["html"], pairs, f"{key_prefix}Html"
         )
-
-
-def deserialize_query(el: Element) -> Body:
-    out: Body = {}  # type: ignore[typeddict-item]
-    child_text = el.find("Text")
-    if child_text is not None:
-        import capo_ses.types.content
-
-        out["text"] = capo_ses.types.content.deserialize_query(child_text)
-    child_html = el.find("Html")
-    if child_html is not None:
-        import capo_ses.types.content
-
-        out["html"] = capo_ses.types.content.deserialize_query(child_html)
-    return out

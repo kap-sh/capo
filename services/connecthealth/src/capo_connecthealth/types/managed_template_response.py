@@ -16,19 +16,6 @@ class ManagedTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedTemplateResponse) -> dict:
-    out: dict = {}
-    if "template_type" in value:
-        import capo_connecthealth.types.managed_note_template
-
-        out["templateType"] = (
-            capo_connecthealth.types.managed_note_template.serialize_json(
-                value["template_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ManagedTemplateResponse:
     out: ManagedTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateType") is not None:

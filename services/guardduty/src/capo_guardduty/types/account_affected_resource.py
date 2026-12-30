@@ -22,21 +22,6 @@ class AccountAffectedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountAffectedResource) -> dict:
-    out: dict = {}
-    if "identifier" in value:
-        out["identifier"] = value["identifier"]
-    if "type" in value:
-        import capo_guardduty.types.investigation_resource_type
-
-        out["type"] = capo_guardduty.types.investigation_resource_type.serialize_json(
-            value["type"]
-        )
-    if "finding_count" in value:
-        out["findingCount"] = value["finding_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountAffectedResource:
     out: AccountAffectedResource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:

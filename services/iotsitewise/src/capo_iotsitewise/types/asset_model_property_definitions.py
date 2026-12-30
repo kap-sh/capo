@@ -20,18 +20,3 @@ def serialize_json(value: AssetModelPropertyDefinitions) -> list:
             capo_iotsitewise.types.asset_model_property_definition.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AssetModelPropertyDefinitions:
-    import capo_iotsitewise.types.asset_model_property_definition
-
-    out: AssetModelPropertyDefinitions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iotsitewise.types.asset_model_property_definition.deserialize_json(
-                item
-            )
-        )
-    return out

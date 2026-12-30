@@ -22,27 +22,6 @@ class BatchGetAssetPropertyAggregatesSkippedEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAssetPropertyAggregatesSkippedEntry) -> dict:
-    out: dict = {}
-    out["entryId"] = value["entry_id"]
-    import capo_iotsitewise.types.batch_entry_completion_status
-
-    out["completionStatus"] = (
-        capo_iotsitewise.types.batch_entry_completion_status.serialize_json(
-            value["completion_status"]
-        )
-    )
-    if "error_info" in value:
-        import capo_iotsitewise.types.batch_get_asset_property_aggregates_error_info
-
-        out["errorInfo"] = (
-            capo_iotsitewise.types.batch_get_asset_property_aggregates_error_info.serialize_json(
-                value["error_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetAssetPropertyAggregatesSkippedEntry:
     out: BatchGetAssetPropertyAggregatesSkippedEntry = {}  # type: ignore[typeddict-item]
     if data.get("entryId") is not None:

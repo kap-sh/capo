@@ -45,22 +45,3 @@ def serialize_aws_json_1_1(value: DescribeHomeRegionControlsRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeHomeRegionControlsRequest:
-    out: DescribeHomeRegionControlsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ControlId") is not None:
-        out["control_id"] = data["ControlId"]
-    if data.get("HomeRegion") is not None:
-        out["home_region"] = data["HomeRegion"]
-    if data.get("Target") is not None:
-        import capo_migrationhub_config.types.target
-
-        out["target"] = capo_migrationhub_config.types.target.deserialize_aws_json_1_1(
-            data["Target"]
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

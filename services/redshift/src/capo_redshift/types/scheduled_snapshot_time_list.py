@@ -11,20 +11,6 @@ ScheduledSnapshotTimeList: TypeAlias = list["capo_redshift.types.t_stamp.TStamp"
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ScheduledSnapshotTimeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.t_stamp
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.t_stamp.serialize_query(
-            item, pairs, f"{prefix}.SnapshotTime.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ScheduledSnapshotTimeList:
     import capo_redshift.types.t_stamp
 
@@ -32,18 +18,6 @@ def deserialize_query(el: Element) -> ScheduledSnapshotTimeList:
     for child in el.findall("SnapshotTime"):
         out.append(capo_redshift.types.t_stamp.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: ScheduledSnapshotTimeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.t_stamp
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.t_stamp.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ScheduledSnapshotTimeList:

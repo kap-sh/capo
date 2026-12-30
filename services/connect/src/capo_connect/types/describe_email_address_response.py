@@ -45,37 +45,6 @@ class DescribeEmailAddressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEmailAddressResponse) -> dict:
-    out: dict = {}
-    if "email_address_id" in value:
-        out["EmailAddressId"] = value["email_address_id"]
-    if "email_address_arn" in value:
-        out["EmailAddressArn"] = value["email_address_arn"]
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "create_timestamp" in value:
-        out["CreateTimestamp"] = value["create_timestamp"]
-    if "modified_timestamp" in value:
-        out["ModifiedTimestamp"] = value["modified_timestamp"]
-    if "alias_configurations" in value:
-        import capo_connect.types.alias_configuration_list
-
-        out["AliasConfigurations"] = (
-            capo_connect.types.alias_configuration_list.serialize_json(
-                value["alias_configurations"]
-            )
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeEmailAddressResponse:
     out: DescribeEmailAddressResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddressId") is not None:

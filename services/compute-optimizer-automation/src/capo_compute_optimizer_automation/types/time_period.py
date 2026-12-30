@@ -16,27 +16,6 @@ class TimePeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimePeriod) -> dict:
-    out: dict = {}
-    if "start_time_inclusive" in value:
-        import capo_compute_optimizer_automation.types._prelude.timestamp
-
-        out["startTimeInclusive"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["start_time_inclusive"]
-            )
-        )
-    if "end_time_exclusive" in value:
-        import capo_compute_optimizer_automation.types._prelude.timestamp
-
-        out["endTimeExclusive"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["end_time_exclusive"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TimePeriod:
     out: TimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("startTimeInclusive") is not None:
@@ -59,27 +38,6 @@ def deserialize_aws_json_1_0(data: dict) -> TimePeriod:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TimePeriod) -> dict:
-    out: dict = {}
-    if "start_time_inclusive" in value:
-        import capo_compute_optimizer_automation.types._prelude.timestamp
-
-        out["startTimeInclusive"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.serialize_cbor(
-                value["start_time_inclusive"]
-            )
-        )
-    if "end_time_exclusive" in value:
-        import capo_compute_optimizer_automation.types._prelude.timestamp
-
-        out["endTimeExclusive"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.serialize_cbor(
-                value["end_time_exclusive"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> TimePeriod:
     out: TimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("startTimeInclusive") is not None:

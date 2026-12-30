@@ -24,19 +24,6 @@ def serialize_aws_json_1_1(value: XksProxyAuthenticationCredentialType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> XksProxyAuthenticationCredentialType:
-    out: XksProxyAuthenticationCredentialType = {}  # type: ignore[typeddict-item]
-    if data.get("AccessKeyId") is not None:
-        out["access_key_id"] = data["AccessKeyId"]
-    else:
-        out["access_key_id"] = ""
-    if data.get("RawSecretAccessKey") is not None:
-        out["raw_secret_access_key"] = data["RawSecretAccessKey"]
-    else:
-        out["raw_secret_access_key"] = ""
-    return out
-
-
 def redact_sensitive(value: XksProxyAuthenticationCredentialType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_key_id" in value:

@@ -17,14 +17,3 @@ def serialize_json(value: WhatsAppSignupCallback) -> dict:
     if "callback_url" in value:
         out["callbackUrl"] = value["callback_url"]
     return out
-
-
-def deserialize_json(data: dict) -> WhatsAppSignupCallback:
-    out: WhatsAppSignupCallback = {}  # type: ignore[typeddict-item]
-    if data.get("accessToken") is not None:
-        out["access_token"] = data["accessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("callbackUrl") is not None:
-        out["callback_url"] = data["callbackUrl"]
-    return out

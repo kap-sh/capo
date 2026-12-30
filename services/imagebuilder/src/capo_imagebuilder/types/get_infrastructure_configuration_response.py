@@ -19,21 +19,6 @@ class GetInfrastructureConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInfrastructureConfigurationResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "infrastructure_configuration" in value:
-        import capo_imagebuilder.types.infrastructure_configuration
-
-        out["infrastructureConfiguration"] = (
-            capo_imagebuilder.types.infrastructure_configuration.serialize_json(
-                value["infrastructure_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetInfrastructureConfigurationResponse:
     out: GetInfrastructureConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

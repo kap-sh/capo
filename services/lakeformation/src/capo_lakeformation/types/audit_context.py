@@ -21,10 +21,3 @@ def serialize_json(value: AuditContext) -> dict:
     if "additional_audit_context" in value:
         out["AdditionalAuditContext"] = value["additional_audit_context"]
     return out
-
-
-def deserialize_json(data: dict) -> AuditContext:
-    out: AuditContext = {}  # type: ignore[typeddict-item]
-    if data.get("AdditionalAuditContext") is not None:
-        out["additional_audit_context"] = data["AdditionalAuditContext"]
-    return out

@@ -48,62 +48,6 @@ class ColumnStatisticsTaskSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnStatisticsTaskSettings) -> dict:
-    out: dict = {}
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "schedule" in value:
-        import capo_glue.types.schedule
-
-        out["Schedule"] = capo_glue.types.schedule.serialize_aws_json_1_1(
-            value["schedule"]
-        )
-    if "column_name_list" in value:
-        import capo_glue.types.column_name_list
-
-        out["ColumnNameList"] = capo_glue.types.column_name_list.serialize_aws_json_1_1(
-            value["column_name_list"]
-        )
-    if "catalog_id" in value:
-        out["CatalogID"] = value["catalog_id"]
-    if "role" in value:
-        out["Role"] = value["role"]
-    out["SampleSize"] = (
-        "NaN"
-        if value.get("sample_size", 0) != value.get("sample_size", 0)
-        else "Infinity"
-        if value.get("sample_size", 0) == float("inf")
-        else "-Infinity"
-        if value.get("sample_size", 0) == float("-inf")
-        else value.get("sample_size", 0)
-    )
-    if "security_configuration" in value:
-        out["SecurityConfiguration"] = value["security_configuration"]
-    if "schedule_type" in value:
-        import capo_glue.types.schedule_type
-
-        out["ScheduleType"] = capo_glue.types.schedule_type.serialize_aws_json_1_1(
-            value["schedule_type"]
-        )
-    if "setting_source" in value:
-        import capo_glue.types.setting_source
-
-        out["SettingSource"] = capo_glue.types.setting_source.serialize_aws_json_1_1(
-            value["setting_source"]
-        )
-    if "last_execution_attempt" in value:
-        import capo_glue.types.execution_attempt
-
-        out["LastExecutionAttempt"] = (
-            capo_glue.types.execution_attempt.serialize_aws_json_1_1(
-                value["last_execution_attempt"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskSettings:
     out: ColumnStatisticsTaskSettings = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:

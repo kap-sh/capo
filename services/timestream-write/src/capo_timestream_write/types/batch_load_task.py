@@ -33,45 +33,6 @@ class BatchLoadTask(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchLoadTask) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["TaskId"] = value["task_id"]
-    if "task_status" in value:
-        import capo_timestream_write.types.batch_load_status
-
-        out["TaskStatus"] = (
-            capo_timestream_write.types.batch_load_status.serialize_aws_json_1_0(
-                value["task_status"]
-            )
-        )
-    if "database_name" in value:
-        out["DatabaseName"] = value["database_name"]
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "creation_time" in value:
-        import capo_timestream_write.types.date
-
-        out["CreationTime"] = capo_timestream_write.types.date.serialize_aws_json_1_0(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_timestream_write.types.date
-
-        out["LastUpdatedTime"] = (
-            capo_timestream_write.types.date.serialize_aws_json_1_0(
-                value["last_updated_time"]
-            )
-        )
-    if "resumable_until" in value:
-        import capo_timestream_write.types.date
-
-        out["ResumableUntil"] = capo_timestream_write.types.date.serialize_aws_json_1_0(
-            value["resumable_until"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchLoadTask:
     out: BatchLoadTask = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:

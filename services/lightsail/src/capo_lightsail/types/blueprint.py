@@ -45,49 +45,6 @@ class Blueprint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Blueprint) -> dict:
-    out: dict = {}
-    if "blueprint_id" in value:
-        out["blueprintId"] = value["blueprint_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "group" in value:
-        out["group"] = value["group"]
-    if "type" in value:
-        import capo_lightsail.types.blueprint_type
-
-        out["type"] = capo_lightsail.types.blueprint_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "is_active" in value:
-        out["isActive"] = value["is_active"]
-    if "min_power" in value:
-        out["minPower"] = value["min_power"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "version_code" in value:
-        out["versionCode"] = value["version_code"]
-    if "product_url" in value:
-        out["productUrl"] = value["product_url"]
-    if "license_url" in value:
-        out["licenseUrl"] = value["license_url"]
-    if "platform" in value:
-        import capo_lightsail.types.instance_platform
-
-        out["platform"] = capo_lightsail.types.instance_platform.serialize_aws_json_1_1(
-            value["platform"]
-        )
-    if "app_category" in value:
-        import capo_lightsail.types.app_category
-
-        out["appCategory"] = capo_lightsail.types.app_category.serialize_aws_json_1_1(
-            value["app_category"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Blueprint:
     out: Blueprint = {}  # type: ignore[typeddict-item]
     if data.get("blueprintId") is not None:

@@ -28,14 +28,3 @@ def serialize_json(value: SMSChannelRequest) -> dict:
     if "short_code" in value:
         out["ShortCode"] = value["short_code"]
     return out
-
-
-def deserialize_json(data: dict) -> SMSChannelRequest:
-    out: SMSChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("SenderId") is not None:
-        out["sender_id"] = data["SenderId"]
-    if data.get("ShortCode") is not None:
-        out["short_code"] = data["ShortCode"]
-    return out

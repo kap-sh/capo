@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: StopEventDataStoreIngestionRequest) -> dict:
     out: dict = {}
     out["EventDataStore"] = value["event_data_store"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StopEventDataStoreIngestionRequest:
-    out: StopEventDataStoreIngestionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventDataStore") is not None:
-        out["event_data_store"] = data["EventDataStore"]
-    else:
-        out["event_data_store"] = ""
-    return out

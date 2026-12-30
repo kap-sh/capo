@@ -11,19 +11,6 @@ SocialConnectionSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SocialConnectionSummaryList) -> list:
-    import capo_partnercentral_marketing.types.social_connection_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_marketing.types.social_connection_summary.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> SocialConnectionSummaryList:
     import capo_partnercentral_marketing.types.social_connection_summary
 

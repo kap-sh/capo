@@ -31,27 +31,6 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Member) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "detector_id" in value:
-        out["detectorId"] = value["detector_id"]
-    if "master_id" in value:
-        out["masterId"] = value["master_id"]
-    if "email" in value:
-        out["email"] = value["email"]
-    if "relationship_status" in value:
-        out["relationshipStatus"] = value["relationship_status"]
-    if "invited_at" in value:
-        out["invitedAt"] = value["invited_at"]
-    if "updated_at" in value:
-        out["updatedAt"] = value["updated_at"]
-    if "administrator_id" in value:
-        out["administratorId"] = value["administrator_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

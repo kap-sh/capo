@@ -46,37 +46,6 @@ class DirectConnectGatewayAttachment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectConnectGatewayAttachment) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_id" in value:
-        out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
-    if "virtual_interface_id" in value:
-        out["virtualInterfaceId"] = value["virtual_interface_id"]
-    if "virtual_interface_region" in value:
-        out["virtualInterfaceRegion"] = value["virtual_interface_region"]
-    if "virtual_interface_owner_account" in value:
-        out["virtualInterfaceOwnerAccount"] = value["virtual_interface_owner_account"]
-    if "attachment_state" in value:
-        import capo_direct_connect.types.direct_connect_gateway_attachment_state
-
-        out["attachmentState"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_state.serialize_aws_json_1_1(
-                value["attachment_state"]
-            )
-        )
-    if "attachment_type" in value:
-        import capo_direct_connect.types.direct_connect_gateway_attachment_type
-
-        out["attachmentType"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_type.serialize_aws_json_1_1(
-                value["attachment_type"]
-            )
-        )
-    if "state_change_error" in value:
-        out["stateChangeError"] = value["state_change_error"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAttachment:
     out: DirectConnectGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayId") is not None:
@@ -109,37 +78,6 @@ def deserialize_aws_json_1_1(data: dict) -> DirectConnectGatewayAttachment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectConnectGatewayAttachment) -> dict:
-    out: dict = {}
-    if "direct_connect_gateway_id" in value:
-        out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
-    if "virtual_interface_id" in value:
-        out["virtualInterfaceId"] = value["virtual_interface_id"]
-    if "virtual_interface_region" in value:
-        out["virtualInterfaceRegion"] = value["virtual_interface_region"]
-    if "virtual_interface_owner_account" in value:
-        out["virtualInterfaceOwnerAccount"] = value["virtual_interface_owner_account"]
-    if "attachment_state" in value:
-        import capo_direct_connect.types.direct_connect_gateway_attachment_state
-
-        out["attachmentState"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_state.serialize_cbor(
-                value["attachment_state"]
-            )
-        )
-    if "attachment_type" in value:
-        import capo_direct_connect.types.direct_connect_gateway_attachment_type
-
-        out["attachmentType"] = (
-            capo_direct_connect.types.direct_connect_gateway_attachment_type.serialize_cbor(
-                value["attachment_type"]
-            )
-        )
-    if "state_change_error" in value:
-        out["stateChangeError"] = value["state_change_error"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DirectConnectGatewayAttachment:
     out: DirectConnectGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayId") is not None:

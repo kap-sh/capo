@@ -40,47 +40,6 @@ class StripePrivyConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StripePrivyConfigurationOutput) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    import capo_bedrock_agentcore_control.types.secret
-
-    out["appSecretArn"] = capo_bedrock_agentcore_control.types.secret.serialize_json(
-        value["app_secret_arn"]
-    )
-    if "app_secret_json_key" in value:
-        out["appSecretJsonKey"] = value["app_secret_json_key"]
-    if "app_secret_source" in value:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["appSecretSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
-                value["app_secret_source"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.secret
-
-    out["authorizationPrivateKeyArn"] = (
-        capo_bedrock_agentcore_control.types.secret.serialize_json(
-            value["authorization_private_key_arn"]
-        )
-    )
-    if "authorization_private_key_json_key" in value:
-        out["authorizationPrivateKeyJsonKey"] = value[
-            "authorization_private_key_json_key"
-        ]
-    if "authorization_private_key_source" in value:
-        import capo_bedrock_agentcore_control.types.secret_source_type
-
-        out["authorizationPrivateKeySource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
-                value["authorization_private_key_source"]
-            )
-        )
-    out["authorizationId"] = value["authorization_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StripePrivyConfigurationOutput:
     out: StripePrivyConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

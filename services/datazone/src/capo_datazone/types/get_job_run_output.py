@@ -43,63 +43,6 @@ class GetJobRunOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobRunOutput) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["domainId"] = value["domain_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "job_type" in value:
-        import capo_datazone.types.job_type
-
-        out["jobType"] = capo_datazone.types.job_type.serialize_json(value["job_type"])
-    if "run_mode" in value:
-        import capo_datazone.types.job_run_mode
-
-        out["runMode"] = capo_datazone.types.job_run_mode.serialize_json(
-            value["run_mode"]
-        )
-    if "details" in value:
-        import capo_datazone.types.job_run_details
-
-        out["details"] = capo_datazone.types.job_run_details.serialize_json(
-            value["details"]
-        )
-    if "status" in value:
-        import capo_datazone.types.job_run_status
-
-        out["status"] = capo_datazone.types.job_run_status.serialize_json(
-            value["status"]
-        )
-    if "error" in value:
-        import capo_datazone.types.job_run_error
-
-        out["error"] = capo_datazone.types.job_run_error.serialize_json(value["error"])
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["createdAt"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "start_time" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["startTime"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_datazone.types._prelude.timestamp
-
-        out["endTime"] = capo_datazone.types._prelude.timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetJobRunOutput:
     out: GetJobRunOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

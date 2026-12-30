@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.object_reference
 
@@ -30,29 +28,4 @@ def serialize_json(value: BatchAttachToIndex) -> dict:
     out["TargetReference"] = capo_clouddirectory.types.object_reference.serialize_json(
         value["target_reference"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> BatchAttachToIndex:
-    out: BatchAttachToIndex = {}  # type: ignore[typeddict-item]
-    if data.get("IndexReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["index_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["IndexReference"]
-            )
-        )
-    else:
-        raise DeserializationError("BatchAttachToIndex.index_reference required")
-    if data.get("TargetReference") is not None:
-        import capo_clouddirectory.types.object_reference
-
-        out["target_reference"] = (
-            capo_clouddirectory.types.object_reference.deserialize_json(
-                data["TargetReference"]
-            )
-        )
-    else:
-        raise DeserializationError("BatchAttachToIndex.target_reference required")
     return out

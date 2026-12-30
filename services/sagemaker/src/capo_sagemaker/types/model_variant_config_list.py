@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: ModelVariantConfigList) -> list:
             capo_sagemaker.types.model_variant_config.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ModelVariantConfigList:
-    import capo_sagemaker.types.model_variant_config
-
-    out: ModelVariantConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_sagemaker.types.model_variant_config.deserialize_aws_json_1_1(item)
-        )
-    return out

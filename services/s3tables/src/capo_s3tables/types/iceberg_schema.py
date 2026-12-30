@@ -22,16 +22,3 @@ def serialize_json(value: IcebergSchema) -> dict:
         value["fields"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> IcebergSchema:
-    out: IcebergSchema = {}  # type: ignore[typeddict-item]
-    if data.get("fields") is not None:
-        import capo_s3tables.types.schema_field_list
-
-        out["fields"] = capo_s3tables.types.schema_field_list.deserialize_json(
-            data["fields"]
-        )
-    else:
-        out["fields"] = []
-    return out

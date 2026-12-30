@@ -14,24 +14,10 @@ LocalGatewayVirtualInterfaceGroupConfigurationState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(
-    value: LocalGatewayVirtualInterfaceGroupConfigurationState,
-) -> str:
-    return value
-
-
 def from_ec2_query_text(
     text: str,
 ) -> LocalGatewayVirtualInterfaceGroupConfigurationState:
     return cast(LocalGatewayVirtualInterfaceGroupConfigurationState, text)
-
-
-def serialize_ec2_query(
-    value: LocalGatewayVirtualInterfaceGroupConfigurationState,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
 
 
 def deserialize_ec2_query(

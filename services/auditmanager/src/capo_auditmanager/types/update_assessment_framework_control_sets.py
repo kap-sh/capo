@@ -22,18 +22,3 @@ def serialize_json(value: UpdateAssessmentFrameworkControlSets) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> UpdateAssessmentFrameworkControlSets:
-    import capo_auditmanager.types.update_assessment_framework_control_set
-
-    out: UpdateAssessmentFrameworkControlSets = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_auditmanager.types.update_assessment_framework_control_set.deserialize_json(
-                item
-            )
-        )
-    return out

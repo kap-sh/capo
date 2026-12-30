@@ -19,14 +19,6 @@ class KnownFraudsterRisk(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KnownFraudsterRisk) -> dict:
-    out: dict = {}
-    out["RiskScore"] = value["risk_score"]
-    if "generated_fraudster_id" in value:
-        out["GeneratedFraudsterId"] = value["generated_fraudster_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> KnownFraudsterRisk:
     out: KnownFraudsterRisk = {}  # type: ignore[typeddict-item]
     if data.get("RiskScore") is not None:

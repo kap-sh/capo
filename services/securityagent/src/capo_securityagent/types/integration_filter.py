@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_securityagent.errors import DeserializationError, SerializationError
+from capo_securityagent.errors import SerializationError
 from capo_securityagent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,29 +51,3 @@ def serialize_json(value: IntegrationFilter) -> dict:
         }
     else:
         raise SerializationError("IntegrationFilter: no variant present")
-
-
-def deserialize_json(data: dict) -> IntegrationFilter:
-    if data.get("provider") is not None:
-        import capo_securityagent.types.provider
-
-        return {
-            "provider": capo_securityagent.types.provider.deserialize_json(
-                data["provider"]
-            )
-        }
-    elif data.get("providerType") is not None:
-        import capo_securityagent.types.provider_type
-
-        return {
-            "providerType": capo_securityagent.types.provider_type.deserialize_json(
-                data["providerType"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("IntegrationFilter: no recognized variant key")

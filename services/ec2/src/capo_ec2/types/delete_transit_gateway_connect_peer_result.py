@@ -18,22 +18,6 @@ class DeleteTransitGatewayConnectPeerResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteTransitGatewayConnectPeerResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_connect_peer" in value:
-        import capo_ec2.types.transit_gateway_connect_peer
-
-        capo_ec2.types.transit_gateway_connect_peer.serialize_ec2_query(
-            value["transit_gateway_connect_peer"],
-            pairs,
-            f"{key_prefix}TransitGatewayConnectPeer",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteTransitGatewayConnectPeerResult:
     out: DeleteTransitGatewayConnectPeerResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_connect_peer = el.find("transitGatewayConnectPeer")

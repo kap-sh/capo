@@ -16,17 +16,6 @@ class GetPositionEstimateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPositionEstimateResponse) -> dict:
-    out: dict = {}
-    if "geo_json_payload" in value:
-        import capo_iot_wireless.types.geo_json_payload
-
-        out["GeoJsonPayload"] = capo_iot_wireless.types.geo_json_payload.serialize_json(
-            value["geo_json_payload"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetPositionEstimateResponse:
     out: GetPositionEstimateResponse = {}  # type: ignore[typeddict-item]
     if data.get("GeoJsonPayload") is not None:

@@ -37,22 +37,3 @@ def serialize_aws_json_1_1(value: ListRepositoriesInput) -> dict:
             value["order"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListRepositoriesInput:
-    out: ListRepositoriesInput = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("sortBy") is not None:
-        import capo_codecommit.types.sort_by_enum
-
-        out["sort_by"] = capo_codecommit.types.sort_by_enum.deserialize_aws_json_1_1(
-            data["sortBy"]
-        )
-    if data.get("order") is not None:
-        import capo_codecommit.types.order_enum
-
-        out["order"] = capo_codecommit.types.order_enum.deserialize_aws_json_1_1(
-            data["order"]
-        )
-    return out

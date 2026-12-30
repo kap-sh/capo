@@ -28,19 +28,6 @@ class Group(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Group, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}Path", str(value["path"])))
-    pairs.append((f"{key_prefix}GroupName", str(value["group_name"])))
-    pairs.append((f"{key_prefix}GroupId", str(value["group_id"])))
-    pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    import capo_iam.types.date_type
-
-    capo_iam.types.date_type.serialize_query(
-        value["create_date"], pairs, f"{key_prefix}CreateDate"
-    )
-
-
 def deserialize_query(el: Element) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")

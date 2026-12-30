@@ -33,39 +33,6 @@ class DataShare(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DataShare, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "data_share_arn" in value:
-        pairs.append((f"{key_prefix}DataShareArn", str(value["data_share_arn"])))
-    if "producer_arn" in value:
-        pairs.append((f"{key_prefix}ProducerArn", str(value["producer_arn"])))
-    if "allow_publicly_accessible_consumers" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AllowPubliclyAccessibleConsumers",
-                "true" if value["allow_publicly_accessible_consumers"] else "false",
-            )
-        )
-    if "data_share_associations" in value:
-        import capo_redshift.types.data_share_association_list
-
-        capo_redshift.types.data_share_association_list.serialize_query(
-            value["data_share_associations"],
-            pairs,
-            f"{key_prefix}DataShareAssociations",
-        )
-    if "managed_by" in value:
-        pairs.append((f"{key_prefix}ManagedBy", str(value["managed_by"])))
-    if "data_share_type" in value:
-        import capo_redshift.types.data_share_type
-
-        capo_redshift.types.data_share_type.serialize_query(
-            value["data_share_type"], pairs, f"{key_prefix}DataShareType"
-        )
-
-
 def deserialize_query(el: Element) -> DataShare:
     out: DataShare = {}  # type: ignore[typeddict-item]
     child_data_share_arn = el.find("DataShareArn")

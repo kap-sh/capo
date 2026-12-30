@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.devopsagent#IpAddressType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>IP address type for a Resource Gateway.</p>"""
 IpAddressType: TypeAlias = Literal[
@@ -13,7 +13,3 @@ IpAddressType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: IpAddressType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> IpAddressType:
-    return cast(IpAddressType, data)

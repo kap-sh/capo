@@ -18,16 +18,6 @@ class ElasticIpStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ElasticIpStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "elastic_ip" in value:
-        pairs.append((f"{key_prefix}ElasticIp", str(value["elastic_ip"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> ElasticIpStatus:
     out: ElasticIpStatus = {}  # type: ignore[typeddict-item]
     child_elastic_ip = el.find("ElasticIp")

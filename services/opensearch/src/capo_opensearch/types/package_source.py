@@ -24,12 +24,3 @@ def serialize_json(value: PackageSource) -> dict:
     if "s3_key" in value:
         out["S3Key"] = value["s3_key"]
     return out
-
-
-def deserialize_json(data: dict) -> PackageSource:
-    out: PackageSource = {}  # type: ignore[typeddict-item]
-    if data.get("S3BucketName") is not None:
-        out["s3_bucket_name"] = data["S3BucketName"]
-    if data.get("S3Key") is not None:
-        out["s3_key"] = data["S3Key"]
-    return out

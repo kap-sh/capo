@@ -14,12 +14,6 @@ class StartContactStreamingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContactStreamingResponse) -> dict:
-    out: dict = {}
-    out["StreamingId"] = value["streaming_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartContactStreamingResponse:
     out: StartContactStreamingResponse = {}  # type: ignore[typeddict-item]
     if data.get("StreamingId") is not None:

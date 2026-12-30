@@ -47,28 +47,3 @@ def serialize_aws_json_1_1(value: DisassociateGlossaryTermsRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DisassociateGlossaryTermsRequest:
-    out: DisassociateGlossaryTermsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssetIdentifier") is not None:
-        out["asset_identifier"] = data["AssetIdentifier"]
-    else:
-        out["asset_identifier"] = ""
-    if data.get("IterableFormName") is not None:
-        out["iterable_form_name"] = data["IterableFormName"]
-    if data.get("ItemIdentifier") is not None:
-        out["item_identifier"] = data["ItemIdentifier"]
-    if data.get("GlossaryTermIdentifiers") is not None:
-        import capo_glue.types.glossary_term_id_list
-
-        out["glossary_term_identifiers"] = (
-            capo_glue.types.glossary_term_id_list.deserialize_aws_json_1_1(
-                data["GlossaryTermIdentifiers"]
-            )
-        )
-    else:
-        out["glossary_term_identifiers"] = []
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -23,32 +23,6 @@ class ResultByTime(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResultByTime) -> dict:
-    out: dict = {}
-    if "time_period" in value:
-        import capo_cost_explorer.types.date_interval
-
-        out["TimePeriod"] = (
-            capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
-                value["time_period"]
-            )
-        )
-    if "total" in value:
-        import capo_cost_explorer.types.metrics
-
-        out["Total"] = capo_cost_explorer.types.metrics.serialize_aws_json_1_1(
-            value["total"]
-        )
-    if "groups" in value:
-        import capo_cost_explorer.types.groups
-
-        out["Groups"] = capo_cost_explorer.types.groups.serialize_aws_json_1_1(
-            value["groups"]
-        )
-    out["Estimated"] = value.get("estimated", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResultByTime:
     out: ResultByTime = {}  # type: ignore[typeddict-item]
     if data.get("TimePeriod") is not None:

@@ -61,49 +61,6 @@ class ListFlowOperationResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFlowOperationResultsResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "vpc_endpoint_association_arn" in value:
-        out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
-    if "vpc_endpoint_id" in value:
-        out["VpcEndpointId"] = value["vpc_endpoint_id"]
-    if "flow_operation_id" in value:
-        out["FlowOperationId"] = value["flow_operation_id"]
-    if "flow_operation_status" in value:
-        import capo_network_firewall.types.flow_operation_status
-
-        out["FlowOperationStatus"] = (
-            capo_network_firewall.types.flow_operation_status.serialize_aws_json_1_0(
-                value["flow_operation_status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "flow_request_timestamp" in value:
-        import capo_network_firewall.types.flow_request_timestamp
-
-        out["FlowRequestTimestamp"] = (
-            capo_network_firewall.types.flow_request_timestamp.serialize_aws_json_1_0(
-                value["flow_request_timestamp"]
-            )
-        )
-    if "flows" in value:
-        import capo_network_firewall.types.flows
-
-        out["Flows"] = capo_network_firewall.types.flows.serialize_aws_json_1_0(
-            value["flows"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationResultsResponse:
     out: ListFlowOperationResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
@@ -148,47 +105,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListFlowOperationResultsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFlowOperationResultsResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "vpc_endpoint_association_arn" in value:
-        out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
-    if "vpc_endpoint_id" in value:
-        out["VpcEndpointId"] = value["vpc_endpoint_id"]
-    if "flow_operation_id" in value:
-        out["FlowOperationId"] = value["flow_operation_id"]
-    if "flow_operation_status" in value:
-        import capo_network_firewall.types.flow_operation_status
-
-        out["FlowOperationStatus"] = (
-            capo_network_firewall.types.flow_operation_status.serialize_cbor(
-                value["flow_operation_status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "flow_request_timestamp" in value:
-        import capo_network_firewall.types.flow_request_timestamp
-
-        out["FlowRequestTimestamp"] = (
-            capo_network_firewall.types.flow_request_timestamp.serialize_cbor(
-                value["flow_request_timestamp"]
-            )
-        )
-    if "flows" in value:
-        import capo_network_firewall.types.flows
-
-        out["Flows"] = capo_network_firewall.types.flows.serialize_cbor(value["flows"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListFlowOperationResultsResponse:
     out: ListFlowOperationResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:

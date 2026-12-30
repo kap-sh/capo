@@ -11,19 +11,6 @@ ManagedMicrovmImageVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedMicrovmImageVersionList) -> list:
-    import capo_lambda_microvms.types.managed_microvm_image_version
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lambda_microvms.types.managed_microvm_image_version.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ManagedMicrovmImageVersionList:
     import capo_lambda_microvms.types.managed_microvm_image_version
 

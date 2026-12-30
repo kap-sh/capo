@@ -25,25 +25,6 @@ class AccountAssignmentForPrincipal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountAssignmentForPrincipal) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "permission_set_arn" in value:
-        out["PermissionSetArn"] = value["permission_set_arn"]
-    if "principal_id" in value:
-        out["PrincipalId"] = value["principal_id"]
-    if "principal_type" in value:
-        import capo_sso_admin.types.principal_type
-
-        out["PrincipalType"] = (
-            capo_sso_admin.types.principal_type.serialize_aws_json_1_1(
-                value["principal_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AccountAssignmentForPrincipal:
     out: AccountAssignmentForPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

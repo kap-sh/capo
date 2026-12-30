@@ -16,27 +16,6 @@ class AssessmentCost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentCost) -> dict:
-    out: dict = {}
-    if "amount" in value:
-        out["amount"] = (
-            "NaN"
-            if value["amount"] != value["amount"]
-            else "Infinity"
-            if value["amount"] == float("inf")
-            else "-Infinity"
-            if value["amount"] == float("-inf")
-            else value["amount"]
-        )
-    if "currency" in value:
-        import capo_resiliencehubv2.types.cost_currency
-
-        out["currency"] = capo_resiliencehubv2.types.cost_currency.serialize_json(
-            value["currency"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssessmentCost:
     out: AssessmentCost = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:

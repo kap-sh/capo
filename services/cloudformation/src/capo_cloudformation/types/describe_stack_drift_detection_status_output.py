@@ -44,55 +44,6 @@ class DescribeStackDriftDetectionStatusOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeStackDriftDetectionStatusOutput,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_id" in value:
-        pairs.append((f"{key_prefix}StackId", str(value["stack_id"])))
-    if "stack_drift_detection_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}StackDriftDetectionId",
-                str(value["stack_drift_detection_id"]),
-            )
-        )
-    if "stack_drift_status" in value:
-        import capo_cloudformation.types.stack_drift_status
-
-        capo_cloudformation.types.stack_drift_status.serialize_query(
-            value["stack_drift_status"], pairs, f"{key_prefix}StackDriftStatus"
-        )
-    if "detection_status" in value:
-        import capo_cloudformation.types.stack_drift_detection_status
-
-        capo_cloudformation.types.stack_drift_detection_status.serialize_query(
-            value["detection_status"], pairs, f"{key_prefix}DetectionStatus"
-        )
-    if "detection_status_reason" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DetectionStatusReason",
-                str(value["detection_status_reason"]),
-            )
-        )
-    if "drifted_stack_resource_count" in value:
-        pairs.append(
-            (
-                f"{key_prefix}DriftedStackResourceCount",
-                str(value["drifted_stack_resource_count"]),
-            )
-        )
-    if "timestamp" in value:
-        import capo_cloudformation.types.timestamp
-
-        capo_cloudformation.types.timestamp.serialize_query(
-            value["timestamp"], pairs, f"{key_prefix}Timestamp"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeStackDriftDetectionStatusOutput:
     out: DescribeStackDriftDetectionStatusOutput = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")

@@ -36,22 +36,3 @@ def serialize_json(value: ListProjectsRequest) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListProjectsRequest:
-    out: ListProjectsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spaceName") is not None:
-        out["space_name"] = data["spaceName"]
-    else:
-        out["space_name"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_codecatalyst.types.project_list_filters
-
-        out["filters"] = capo_codecatalyst.types.project_list_filters.deserialize_json(
-            data["filters"]
-        )
-    return out

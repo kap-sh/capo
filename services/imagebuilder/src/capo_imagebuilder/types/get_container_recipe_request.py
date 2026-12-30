@@ -19,12 +19,3 @@ class GetContainerRecipeRequest(TypedDict, closed=True):
 def serialize_json(value: GetContainerRecipeRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetContainerRecipeRequest:
-    out: GetContainerRecipeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("containerRecipeArn") is not None:
-        out["container_recipe_arn"] = data["containerRecipeArn"]
-    else:
-        out["container_recipe_arn"] = ""
-    return out

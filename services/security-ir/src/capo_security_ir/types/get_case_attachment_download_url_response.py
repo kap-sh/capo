@@ -14,12 +14,6 @@ class GetCaseAttachmentDownloadUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaseAttachmentDownloadUrlResponse) -> dict:
-    out: dict = {}
-    out["attachmentPresignedUrl"] = value["attachment_presigned_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetCaseAttachmentDownloadUrlResponse:
     out: GetCaseAttachmentDownloadUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachmentPresignedUrl") is not None:

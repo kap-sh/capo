@@ -42,34 +42,3 @@ def serialize_json(value: AssociatePermissionRequest) -> dict:
         )
     out["principal"] = value["principal"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociatePermissionRequest:
-    out: AssociatePermissionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("statementId") is not None:
-        out["statement_id"] = data["statementId"]
-    else:
-        out["statement_id"] = ""
-    if data.get("actions") is not None:
-        import capo_qbusiness.types.q_iam_actions
-
-        out["actions"] = capo_qbusiness.types.q_iam_actions.deserialize_json(
-            data["actions"]
-        )
-    else:
-        out["actions"] = []
-    if data.get("conditions") is not None:
-        import capo_qbusiness.types.permission_conditions
-
-        out["conditions"] = capo_qbusiness.types.permission_conditions.deserialize_json(
-            data["conditions"]
-        )
-    if data.get("principal") is not None:
-        out["principal"] = data["principal"]
-    else:
-        out["principal"] = ""
-    return out

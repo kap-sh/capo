@@ -17,22 +17,6 @@ class RankingData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RankingData) -> dict:
-    out: dict = {}
-    out["relevanceScore"] = (
-        "NaN"
-        if value.get("relevance_score", 0) != value.get("relevance_score", 0)
-        else "Infinity"
-        if value.get("relevance_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("relevance_score", 0) == float("-inf")
-        else value.get("relevance_score", 0)
-    )
-    if "relevance_level" in value:
-        out["relevanceLevel"] = value["relevance_level"]
-    return out
-
-
 def deserialize_json(data: dict) -> RankingData:
     out: RankingData = {}  # type: ignore[typeddict-item]
     if data.get("relevanceScore") is not None:

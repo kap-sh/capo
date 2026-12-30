@@ -14,17 +14,6 @@ class CreateProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileResponse) -> dict:
-    out: dict = {}
-    if "profile" in value:
-        import capo_route53profiles.types.profile
-
-        out["Profile"] = capo_route53profiles.types.profile.serialize_json(
-            value["profile"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateProfileResponse:
     out: CreateProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Profile") is not None:

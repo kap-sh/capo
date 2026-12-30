@@ -43,31 +43,6 @@ def serialize_aws_json_1_1(value: AdminUpdateDeviceStatusRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminUpdateDeviceStatusRequest:
-    out: AdminUpdateDeviceStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("Username") is not None:
-        out["username"] = data["Username"]
-    else:
-        out["username"] = ""
-    if data.get("DeviceKey") is not None:
-        out["device_key"] = data["DeviceKey"]
-    else:
-        out["device_key"] = ""
-    if data.get("DeviceRememberedStatus") is not None:
-        import capo_cognito_identity_provider.types.device_remembered_status_type
-
-        out["device_remembered_status"] = (
-            capo_cognito_identity_provider.types.device_remembered_status_type.deserialize_aws_json_1_1(
-                data["DeviceRememberedStatus"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AdminUpdateDeviceStatusRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:

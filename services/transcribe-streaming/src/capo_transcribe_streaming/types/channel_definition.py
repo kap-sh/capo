@@ -28,26 +28,3 @@ def serialize_json(value: ChannelDefinition) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ChannelDefinition:
-    out: ChannelDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("ChannelId") is not None:
-        out["channel_id"] = data["ChannelId"]
-    else:
-        out["channel_id"] = 0
-    if data.get("ParticipantRole") is not None:
-        import capo_transcribe_streaming.types.participant_role
-
-        out["participant_role"] = (
-            capo_transcribe_streaming.types.participant_role.deserialize_json(
-                data["ParticipantRole"]
-            )
-        )
-    else:
-        import typing
-
-        out["participant_role"] = typing.cast(
-            "capo_transcribe_streaming.types.participant_role.ParticipantRole", ""
-        )
-    return out

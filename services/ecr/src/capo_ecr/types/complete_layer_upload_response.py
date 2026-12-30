@@ -23,19 +23,6 @@ class CompleteLayerUploadResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompleteLayerUploadResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "upload_id" in value:
-        out["uploadId"] = value["upload_id"]
-    if "layer_digest" in value:
-        out["layerDigest"] = value["layer_digest"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CompleteLayerUploadResponse:
     out: CompleteLayerUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

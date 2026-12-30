@@ -39,20 +39,3 @@ def serialize_aws_json_1_1(value: SendPipelineExecutionStepSuccessRequest) -> di
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SendPipelineExecutionStepSuccessRequest:
-    out: SendPipelineExecutionStepSuccessRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CallbackToken") is not None:
-        out["callback_token"] = data["CallbackToken"]
-    if data.get("OutputParameters") is not None:
-        import capo_sagemaker.types.output_parameter_list
-
-        out["output_parameters"] = (
-            capo_sagemaker.types.output_parameter_list.deserialize_aws_json_1_1(
-                data["OutputParameters"]
-            )
-        )
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

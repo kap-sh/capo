@@ -31,26 +31,6 @@ class RuleConfigurationProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleConfigurationProperty) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["required"] = value.get("required", False)
-    out["key"] = value.get("key", False)
-    out["secret"] = value.get("secret", False)
-    out["queryable"] = value.get("queryable", False)
-    if "description" in value:
-        out["description"] = value["description"]
-    if "type" in value:
-        import capo_codepipeline.types.rule_configuration_property_type
-
-        out["type"] = (
-            capo_codepipeline.types.rule_configuration_property_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuleConfigurationProperty:
     out: RuleConfigurationProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
@@ -87,26 +67,6 @@ def deserialize_aws_json_1_1(data: dict) -> RuleConfigurationProperty:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleConfigurationProperty) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["required"] = value.get("required", False)
-    out["key"] = value.get("key", False)
-    out["secret"] = value.get("secret", False)
-    out["queryable"] = value.get("queryable", False)
-    if "description" in value:
-        out["description"] = value["description"]
-    if "type" in value:
-        import capo_codepipeline.types.rule_configuration_property_type
-
-        out["type"] = (
-            capo_codepipeline.types.rule_configuration_property_type.serialize_cbor(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RuleConfigurationProperty:
     out: RuleConfigurationProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

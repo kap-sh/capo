@@ -13,14 +13,6 @@ class RevisionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevisionError) -> dict:
-    out: dict = {}
-    out["attribute"] = value["attribute"]
-    out["errorCode"] = value["error_code"]
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> RevisionError:
     out: RevisionError = {}  # type: ignore[typeddict-item]
     if data.get("attribute") is not None:

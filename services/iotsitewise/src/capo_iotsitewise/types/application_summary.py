@@ -30,25 +30,6 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_iotsitewise.types.application_status
-
-    out["status"] = capo_iotsitewise.types.application_status.serialize_json(
-        value["status"]
-    )
-    import capo_iotsitewise.types._prelude.timestamp
-
-    out["createdAt"] = capo_iotsitewise.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["workspaceName"] = value["workspace_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

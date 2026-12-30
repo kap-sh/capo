@@ -38,53 +38,6 @@ class QueryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryResult) -> dict:
-    out: dict = {}
-    if "query_id" in value:
-        out["QueryId"] = value["query_id"]
-    if "result_items" in value:
-        import capo_kendra.types.query_result_item_list
-
-        out["ResultItems"] = (
-            capo_kendra.types.query_result_item_list.serialize_aws_json_1_1(
-                value["result_items"]
-            )
-        )
-    if "facet_results" in value:
-        import capo_kendra.types.facet_result_list
-
-        out["FacetResults"] = (
-            capo_kendra.types.facet_result_list.serialize_aws_json_1_1(
-                value["facet_results"]
-            )
-        )
-    if "total_number_of_results" in value:
-        out["TotalNumberOfResults"] = value["total_number_of_results"]
-    if "warnings" in value:
-        import capo_kendra.types.warning_list
-
-        out["Warnings"] = capo_kendra.types.warning_list.serialize_aws_json_1_1(
-            value["warnings"]
-        )
-    if "spell_corrected_queries" in value:
-        import capo_kendra.types.spell_corrected_query_list
-
-        out["SpellCorrectedQueries"] = (
-            capo_kendra.types.spell_corrected_query_list.serialize_aws_json_1_1(
-                value["spell_corrected_queries"]
-            )
-        )
-    if "featured_results_items" in value:
-        import capo_kendra.types.featured_results_item_list
-
-        out["FeaturedResultsItems"] = (
-            capo_kendra.types.featured_results_item_list.serialize_aws_json_1_1(
-                value["featured_results_items"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueryResult:
     out: QueryResult = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:

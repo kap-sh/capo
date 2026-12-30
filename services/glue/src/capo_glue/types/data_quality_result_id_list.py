@@ -9,9 +9,5 @@ DataQualityResultIdList: TypeAlias = list["capo_glue.types.hash_string.HashStrin
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityResultIdList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> DataQualityResultIdList:
     return [item for item in data if item is not None]

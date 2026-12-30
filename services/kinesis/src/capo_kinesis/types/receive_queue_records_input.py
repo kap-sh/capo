@@ -39,18 +39,3 @@ def serialize_aws_json_1_1(value: ReceiveQueueRecordsInput) -> dict:
     if "visibility_timeout_seconds" in value:
         out["VisibilityTimeoutSeconds"] = value["visibility_timeout_seconds"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReceiveQueueRecordsInput:
-    out: ReceiveQueueRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("QueueARN") is not None:
-        out["queue_arn"] = data["QueueARN"]
-    else:
-        out["queue_arn"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("WaitTimeSeconds") is not None:
-        out["wait_time_seconds"] = data["WaitTimeSeconds"]
-    if data.get("VisibilityTimeoutSeconds") is not None:
-        out["visibility_timeout_seconds"] = data["VisibilityTimeoutSeconds"]
-    return out

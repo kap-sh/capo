@@ -52,30 +52,3 @@ def serialize_json(value: AddBridgeNetworkSourceRequest) -> dict:
             value["protocol"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AddBridgeNetworkSourceRequest:
-    out: AddBridgeNetworkSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("multicastIp") is not None:
-        out["multicast_ip"] = data["multicastIp"]
-    if data.get("multicastSourceSettings") is not None:
-        import capo_mediaconnect.types.multicast_source_settings
-
-        out["multicast_source_settings"] = (
-            capo_mediaconnect.types.multicast_source_settings.deserialize_json(
-                data["multicastSourceSettings"]
-            )
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("networkName") is not None:
-        out["network_name"] = data["networkName"]
-    if data.get("port") is not None:
-        out["port"] = data["port"]
-    if data.get("protocol") is not None:
-        import capo_mediaconnect.types.protocol
-
-        out["protocol"] = capo_mediaconnect.types.protocol.deserialize_json(
-            data["protocol"]
-        )
-    return out

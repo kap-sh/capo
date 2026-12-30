@@ -19,17 +19,6 @@ class OutputLogEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputLogEvent) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        out["timestamp"] = value["timestamp"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "ingestion_time" in value:
-        out["ingestionTime"] = value["ingestion_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OutputLogEvent:
     out: OutputLogEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:

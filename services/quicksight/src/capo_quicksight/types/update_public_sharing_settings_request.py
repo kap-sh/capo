@@ -22,14 +22,3 @@ def serialize_json(value: UpdatePublicSharingSettingsRequest) -> dict:
     if "public_sharing_enabled" in value:
         out["PublicSharingEnabled"] = value["public_sharing_enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePublicSharingSettingsRequest:
-    out: UpdatePublicSharingSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("PublicSharingEnabled") is not None:
-        out["public_sharing_enabled"] = data["PublicSharingEnabled"]
-    return out

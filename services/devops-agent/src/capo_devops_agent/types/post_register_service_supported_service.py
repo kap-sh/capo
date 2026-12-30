@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.devopsagent#PostRegisterServiceSupportedService``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Services that can be registered via the post-registration API (excludes OAuth 3LO services).</p>"""
 PostRegisterServiceSupportedService: TypeAlias = Literal[
@@ -25,7 +25,3 @@ PostRegisterServiceSupportedService: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PostRegisterServiceSupportedService) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PostRegisterServiceSupportedService:
-    return cast(PostRegisterServiceSupportedService, data)

@@ -24,22 +24,6 @@ class RDSDatabaseRecommendedOptionProjectedMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RDSDatabaseRecommendedOptionProjectedMetric) -> dict:
-    out: dict = {}
-    if "recommended_db_instance_class" in value:
-        out["recommendedDBInstanceClass"] = value["recommended_db_instance_class"]
-    out["rank"] = value.get("rank", 0)
-    if "projected_metrics" in value:
-        import capo_compute_optimizer.types.rds_database_projected_metrics
-
-        out["projectedMetrics"] = (
-            capo_compute_optimizer.types.rds_database_projected_metrics.serialize_aws_json_1_0(
-                value["projected_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RDSDatabaseRecommendedOptionProjectedMetric:
     out: RDSDatabaseRecommendedOptionProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("recommendedDBInstanceClass") is not None:
@@ -60,22 +44,6 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDatabaseRecommendedOptionProjecte
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RDSDatabaseRecommendedOptionProjectedMetric) -> dict:
-    out: dict = {}
-    if "recommended_db_instance_class" in value:
-        out["recommendedDBInstanceClass"] = value["recommended_db_instance_class"]
-    out["rank"] = value.get("rank", 0)
-    if "projected_metrics" in value:
-        import capo_compute_optimizer.types.rds_database_projected_metrics
-
-        out["projectedMetrics"] = (
-            capo_compute_optimizer.types.rds_database_projected_metrics.serialize_cbor(
-                value["projected_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RDSDatabaseRecommendedOptionProjectedMetric:
     out: RDSDatabaseRecommendedOptionProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("recommendedDBInstanceClass") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_workspaces.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_workspaces.types.application_settings_request
     import capo_workspaces.types.bundle_id
@@ -90,65 +88,6 @@ def serialize_aws_json_1_1(value: CreateWorkspacesPoolRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateWorkspacesPoolRequest:
-    out: CreateWorkspacesPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolName") is not None:
-        out["pool_name"] = data["PoolName"]
-    else:
-        out["pool_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("BundleId") is not None:
-        out["bundle_id"] = data["BundleId"]
-    else:
-        out["bundle_id"] = ""
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("Capacity") is not None:
-        import capo_workspaces.types.capacity
-
-        out["capacity"] = capo_workspaces.types.capacity.deserialize_aws_json_1_1(
-            data["Capacity"]
-        )
-    else:
-        raise DeserializationError("CreateWorkspacesPoolRequest.capacity required")
-    if data.get("Tags") is not None:
-        import capo_workspaces.types.tag_list
-
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("ApplicationSettings") is not None:
-        import capo_workspaces.types.application_settings_request
-
-        out["application_settings"] = (
-            capo_workspaces.types.application_settings_request.deserialize_aws_json_1_1(
-                data["ApplicationSettings"]
-            )
-        )
-    if data.get("TimeoutSettings") is not None:
-        import capo_workspaces.types.timeout_settings
-
-        out["timeout_settings"] = (
-            capo_workspaces.types.timeout_settings.deserialize_aws_json_1_1(
-                data["TimeoutSettings"]
-            )
-        )
-    if data.get("RunningMode") is not None:
-        import capo_workspaces.types.pools_running_mode
-
-        out["running_mode"] = (
-            capo_workspaces.types.pools_running_mode.deserialize_aws_json_1_1(
-                data["RunningMode"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateWorkspacesPoolRequest) -> dict:
     out: dict = {}
@@ -182,60 +121,5 @@ def serialize_cbor(value: CreateWorkspacesPoolRequest) -> dict:
 
         out["RunningMode"] = capo_workspaces.types.pools_running_mode.serialize_cbor(
             value["running_mode"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateWorkspacesPoolRequest:
-    out: CreateWorkspacesPoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolName") is not None:
-        out["pool_name"] = data["PoolName"]
-    else:
-        out["pool_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("BundleId") is not None:
-        out["bundle_id"] = data["BundleId"]
-    else:
-        out["bundle_id"] = ""
-    if data.get("DirectoryId") is not None:
-        out["directory_id"] = data["DirectoryId"]
-    else:
-        out["directory_id"] = ""
-    if data.get("Capacity") is not None:
-        import capo_workspaces.types.capacity
-
-        out["capacity"] = capo_workspaces.types.capacity.deserialize_cbor(
-            data["Capacity"]
-        )
-    else:
-        raise DeserializationError("CreateWorkspacesPoolRequest.capacity required")
-    if data.get("Tags") is not None:
-        import capo_workspaces.types.tag_list
-
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("ApplicationSettings") is not None:
-        import capo_workspaces.types.application_settings_request
-
-        out["application_settings"] = (
-            capo_workspaces.types.application_settings_request.deserialize_cbor(
-                data["ApplicationSettings"]
-            )
-        )
-    if data.get("TimeoutSettings") is not None:
-        import capo_workspaces.types.timeout_settings
-
-        out["timeout_settings"] = (
-            capo_workspaces.types.timeout_settings.deserialize_cbor(
-                data["TimeoutSettings"]
-            )
-        )
-    if data.get("RunningMode") is not None:
-        import capo_workspaces.types.pools_running_mode
-
-        out["running_mode"] = capo_workspaces.types.pools_running_mode.deserialize_cbor(
-            data["RunningMode"]
         )
     return out

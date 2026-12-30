@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -39,31 +38,6 @@ def serialize_xml(value: PutBucketEncryptionRequest, parent: Element, tag: str) 
         el,
         "ServerSideEncryptionConfiguration",
     )
-
-
-def deserialize_xml(el: Element) -> PutBucketEncryptionRequest:
-    out: PutBucketEncryptionRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_server_side_encryption_configuration = el.find(
-        "ServerSideEncryptionConfiguration"
-    )
-    if child_server_side_encryption_configuration is not None:
-        import capo_s3.types.server_side_encryption_configuration
-
-        out["server_side_encryption_configuration"] = (
-            capo_s3.types.server_side_encryption_configuration.deserialize_xml(
-                child_server_side_encryption_configuration
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutBucketEncryptionRequest.server_side_encryption_configuration required"
-        )
-    return out
 
 
 def redact_sensitive(value: PutBucketEncryptionRequest) -> dict[str, Any]:

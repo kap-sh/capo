@@ -30,21 +30,6 @@ def serialize_aws_json_1_1(value: DisassociateProductFromPortfolioInput) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DisassociateProductFromPortfolioInput:
-    out: DisassociateProductFromPortfolioInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    else:
-        out["product_id"] = ""
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DisassociateProductFromPortfolioInput) -> dict:
     out: dict = {}
@@ -52,19 +37,4 @@ def serialize_cbor(value: DisassociateProductFromPortfolioInput) -> dict:
         out["AcceptLanguage"] = value["accept_language"]
     out["ProductId"] = value["product_id"]
     out["PortfolioId"] = value["portfolio_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DisassociateProductFromPortfolioInput:
-    out: DisassociateProductFromPortfolioInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    else:
-        out["product_id"] = ""
-    if data.get("PortfolioId") is not None:
-        out["portfolio_id"] = data["PortfolioId"]
-    else:
-        out["portfolio_id"] = ""
     return out

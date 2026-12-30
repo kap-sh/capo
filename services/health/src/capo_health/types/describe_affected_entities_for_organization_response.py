@@ -22,29 +22,6 @@ class DescribeAffectedEntitiesForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: DescribeAffectedEntitiesForOrganizationResponse,
-) -> dict:
-    out: dict = {}
-    if "entities" in value:
-        import capo_health.types.entity_list
-
-        out["entities"] = capo_health.types.entity_list.serialize_aws_json_1_1(
-            value["entities"]
-        )
-    if "failed_set" in value:
-        import capo_health.types.describe_affected_entities_for_organization_failed_set
-
-        out["failedSet"] = (
-            capo_health.types.describe_affected_entities_for_organization_failed_set.serialize_aws_json_1_1(
-                value["failed_set"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeAffectedEntitiesForOrganizationResponse:
@@ -69,27 +46,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAffectedEntitiesForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "entities" in value:
-        import capo_health.types.entity_list
-
-        out["entities"] = capo_health.types.entity_list.serialize_cbor(
-            value["entities"]
-        )
-    if "failed_set" in value:
-        import capo_health.types.describe_affected_entities_for_organization_failed_set
-
-        out["failedSet"] = (
-            capo_health.types.describe_affected_entities_for_organization_failed_set.serialize_cbor(
-                value["failed_set"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeAffectedEntitiesForOrganizationResponse:
     out: DescribeAffectedEntitiesForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:

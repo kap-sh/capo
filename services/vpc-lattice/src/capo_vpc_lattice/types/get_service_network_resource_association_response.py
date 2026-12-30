@@ -82,65 +82,6 @@ class GetServiceNetworkResourceAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceNetworkResourceAssociationResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "resource_configuration_id" in value:
-        out["resourceConfigurationId"] = value["resource_configuration_id"]
-    if "resource_configuration_arn" in value:
-        out["resourceConfigurationArn"] = value["resource_configuration_arn"]
-    if "resource_configuration_name" in value:
-        out["resourceConfigurationName"] = value["resource_configuration_name"]
-    if "service_network_id" in value:
-        out["serviceNetworkId"] = value["service_network_id"]
-    if "service_network_arn" in value:
-        out["serviceNetworkArn"] = value["service_network_arn"]
-    if "service_network_name" in value:
-        out["serviceNetworkName"] = value["service_network_name"]
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "private_dns_entry" in value:
-        import capo_vpc_lattice.types.dns_entry
-
-        out["privateDnsEntry"] = capo_vpc_lattice.types.dns_entry.serialize_json(
-            value["private_dns_entry"]
-        )
-    if "private_dns_enabled" in value:
-        out["privateDnsEnabled"] = value["private_dns_enabled"]
-    if "dns_entry" in value:
-        import capo_vpc_lattice.types.dns_entry
-
-        out["dnsEntry"] = capo_vpc_lattice.types.dns_entry.serialize_json(
-            value["dns_entry"]
-        )
-    if "is_managed_association" in value:
-        out["isManagedAssociation"] = value["is_managed_association"]
-    if "domain_verification_status" in value:
-        out["domainVerificationStatus"] = value["domain_verification_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetServiceNetworkResourceAssociationResponse:
     out: GetServiceNetworkResourceAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

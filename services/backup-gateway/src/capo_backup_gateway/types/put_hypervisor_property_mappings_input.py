@@ -36,29 +36,6 @@ def serialize_aws_json_1_0(value: PutHypervisorPropertyMappingsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutHypervisorPropertyMappingsInput:
-    out: PutHypervisorPropertyMappingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("HypervisorArn") is not None:
-        out["hypervisor_arn"] = data["HypervisorArn"]
-    else:
-        out["hypervisor_arn"] = ""
-    if data.get("VmwareToAwsTagMappings") is not None:
-        import capo_backup_gateway.types.vmware_to_aws_tag_mappings
-
-        out["vmware_to_aws_tag_mappings"] = (
-            capo_backup_gateway.types.vmware_to_aws_tag_mappings.deserialize_aws_json_1_0(
-                data["VmwareToAwsTagMappings"]
-            )
-        )
-    else:
-        out["vmware_to_aws_tag_mappings"] = []
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutHypervisorPropertyMappingsInput) -> dict:
     out: dict = {}
@@ -71,27 +48,4 @@ def serialize_cbor(value: PutHypervisorPropertyMappingsInput) -> dict:
         )
     )
     out["IamRoleArn"] = value["iam_role_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutHypervisorPropertyMappingsInput:
-    out: PutHypervisorPropertyMappingsInput = {}  # type: ignore[typeddict-item]
-    if data.get("HypervisorArn") is not None:
-        out["hypervisor_arn"] = data["HypervisorArn"]
-    else:
-        out["hypervisor_arn"] = ""
-    if data.get("VmwareToAwsTagMappings") is not None:
-        import capo_backup_gateway.types.vmware_to_aws_tag_mappings
-
-        out["vmware_to_aws_tag_mappings"] = (
-            capo_backup_gateway.types.vmware_to_aws_tag_mappings.deserialize_cbor(
-                data["VmwareToAwsTagMappings"]
-            )
-        )
-    else:
-        out["vmware_to_aws_tag_mappings"] = []
-    if data.get("IamRoleArn") is not None:
-        out["iam_role_arn"] = data["IamRoleArn"]
-    else:
-        out["iam_role_arn"] = ""
     return out

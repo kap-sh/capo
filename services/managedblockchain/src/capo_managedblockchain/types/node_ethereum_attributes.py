@@ -16,15 +16,6 @@ class NodeEthereumAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeEthereumAttributes) -> dict:
-    out: dict = {}
-    if "http_endpoint" in value:
-        out["HttpEndpoint"] = value["http_endpoint"]
-    if "web_socket_endpoint" in value:
-        out["WebSocketEndpoint"] = value["web_socket_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> NodeEthereumAttributes:
     out: NodeEthereumAttributes = {}  # type: ignore[typeddict-item]
     if data.get("HttpEndpoint") is not None:

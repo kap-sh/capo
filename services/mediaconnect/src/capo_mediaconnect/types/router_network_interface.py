@@ -43,51 +43,6 @@ class RouterNetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterNetworkInterface) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    import capo_mediaconnect.types.router_network_interface_state
-
-    out["state"] = (
-        capo_mediaconnect.types.router_network_interface_state.serialize_json(
-            value["state"]
-        )
-    )
-    import capo_mediaconnect.types.router_network_interface_type
-
-    out["networkInterfaceType"] = (
-        capo_mediaconnect.types.router_network_interface_type.serialize_json(
-            value["network_interface_type"]
-        )
-    )
-    import capo_mediaconnect.types.router_network_interface_configuration
-
-    out["configuration"] = (
-        capo_mediaconnect.types.router_network_interface_configuration.serialize_json(
-            value["configuration"]
-        )
-    )
-    out["associatedOutputCount"] = value["associated_output_count"]
-    out["associatedInputCount"] = value["associated_input_count"]
-    out["regionName"] = value["region_name"]
-    import capo_mediaconnect._protocol.serialize
-
-    out["createdAt"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_mediaconnect._protocol.serialize
-
-    out["updatedAt"] = capo_mediaconnect._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    import capo_mediaconnect.types.__map_of_string
-
-    out["tags"] = capo_mediaconnect.types.__map_of_string.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RouterNetworkInterface:
     out: RouterNetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

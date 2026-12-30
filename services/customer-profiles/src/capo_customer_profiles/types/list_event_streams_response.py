@@ -19,21 +19,6 @@ class ListEventStreamsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventStreamsResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_customer_profiles.types.event_stream_summary_list
-
-        out["Items"] = (
-            capo_customer_profiles.types.event_stream_summary_list.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEventStreamsResponse:
     out: ListEventStreamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

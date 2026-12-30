@@ -11,9 +11,5 @@ ReportGenerationErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportGenerationErrorCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ReportGenerationErrorCode:
     return cast(ReportGenerationErrorCode, data)

@@ -9,13 +9,6 @@ class ScheduleConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduleConfiguration) -> dict:
-    out: dict = {}
-    if "cron_expression" in value:
-        out["CronExpression"] = value["cron_expression"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ScheduleConfiguration:
     out: ScheduleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CronExpression") is not None:

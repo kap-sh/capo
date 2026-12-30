@@ -48,54 +48,6 @@ class AgentInsightSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentInsightSummary) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.insight_type
-
-    out["type"] = capo_bedrock_agentcore.types.insight_type.serialize_json(
-        value["type"]
-    )
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["createdAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "affected_session_count" in value:
-        out["affectedSessionCount"] = value["affected_session_count"]
-    out["agentInsightId"] = value["agent_insight_id"]
-    out["applicationName"] = value["application_name"]
-    if "batch_evaluation_id" in value:
-        out["batchEvaluationId"] = value["batch_evaluation_id"]
-    import capo_bedrock_agentcore.types.agent_insight_customer_metadata_status
-
-    out["customerMetadataStatus"] = (
-        capo_bedrock_agentcore.types.agent_insight_customer_metadata_status.serialize_json(
-            value["customer_metadata_status"]
-        )
-    )
-    import capo_bedrock_agentcore._protocol.serialize
-
-    out["updatedAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    import capo_bedrock_agentcore.types.agent_insight_archive_status
-
-    out["archiveStatus"] = (
-        capo_bedrock_agentcore.types.agent_insight_archive_status.serialize_json(
-            value["archive_status"]
-        )
-    )
-    if "last_seen_at" in value:
-        import capo_bedrock_agentcore._protocol.serialize
-
-        out["lastSeenAt"] = capo_bedrock_agentcore._protocol.serialize.fmt_date_time(
-            value["last_seen_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentInsightSummary:
     out: AgentInsightSummary = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

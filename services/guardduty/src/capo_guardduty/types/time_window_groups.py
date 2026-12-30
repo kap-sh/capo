@@ -11,15 +11,6 @@ TimeWindowGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeWindowGroups) -> list:
-    import capo_guardduty.types.time_window_group
-
-    out: list = []
-    for item in value:
-        out.append(capo_guardduty.types.time_window_group.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TimeWindowGroups:
     import capo_guardduty.types.time_window_group
 

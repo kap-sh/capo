@@ -38,27 +38,6 @@ def serialize_json(value: InputConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputConfiguration:
-    out: InputConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("s3Object") is not None:
-        import capo_bedrock_data_automation.types.s3_object
-
-        out["s3_object"] = (
-            capo_bedrock_data_automation.types.s3_object.deserialize_json(
-                data["s3Object"]
-            )
-        )
-    if data.get("inlinePayload") is not None:
-        import capo_bedrock_data_automation.types.inline_payload
-
-        out["inline_payload"] = (
-            capo_bedrock_data_automation.types.inline_payload.deserialize_json(
-                data["inlinePayload"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: InputConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_payload" in value:

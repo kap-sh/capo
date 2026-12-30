@@ -24,25 +24,6 @@ class GenericWebhook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenericWebhook) -> dict:
-    out: dict = {}
-    if "webhook_url" in value:
-        out["webhookUrl"] = value["webhook_url"]
-    if "webhook_id" in value:
-        out["webhookId"] = value["webhook_id"]
-    if "webhook_type" in value:
-        import capo_devops_agent.types.webhook_type
-
-        out["webhookType"] = capo_devops_agent.types.webhook_type.serialize_json(
-            value["webhook_type"]
-        )
-    if "webhook_secret" in value:
-        out["webhookSecret"] = value["webhook_secret"]
-    if "api_key" in value:
-        out["apiKey"] = value["api_key"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenericWebhook:
     out: GenericWebhook = {}  # type: ignore[typeddict-item]
     if data.get("webhookUrl") is not None:

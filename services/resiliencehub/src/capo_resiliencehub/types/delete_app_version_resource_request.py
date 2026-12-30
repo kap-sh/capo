@@ -56,30 +56,3 @@ def serialize_json(value: DeleteAppVersionResourceRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAppVersionResourceRequest:
-    out: DeleteAppVersionResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    if data.get("logicalResourceId") is not None:
-        import capo_resiliencehub.types.logical_resource_id
-
-        out["logical_resource_id"] = (
-            capo_resiliencehub.types.logical_resource_id.deserialize_json(
-                data["logicalResourceId"]
-            )
-        )
-    if data.get("physicalResourceId") is not None:
-        out["physical_resource_id"] = data["physicalResourceId"]
-    if data.get("awsRegion") is not None:
-        out["aws_region"] = data["awsRegion"]
-    if data.get("awsAccountId") is not None:
-        out["aws_account_id"] = data["awsAccountId"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

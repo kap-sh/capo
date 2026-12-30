@@ -44,28 +44,3 @@ def serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndex) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ReplicaGlobalSecondaryIndex:
-    out: ReplicaGlobalSecondaryIndex = {}  # type: ignore[typeddict-item]
-    if data.get("IndexName") is not None:
-        out["index_name"] = data["IndexName"]
-    else:
-        out["index_name"] = ""
-    if data.get("ProvisionedThroughputOverride") is not None:
-        import capo_dynamodb.types.provisioned_throughput_override
-
-        out["provisioned_throughput_override"] = (
-            capo_dynamodb.types.provisioned_throughput_override.deserialize_aws_json_1_0(
-                data["ProvisionedThroughputOverride"]
-            )
-        )
-    if data.get("OnDemandThroughputOverride") is not None:
-        import capo_dynamodb.types.on_demand_throughput_override
-
-        out["on_demand_throughput_override"] = (
-            capo_dynamodb.types.on_demand_throughput_override.deserialize_aws_json_1_0(
-                data["OnDemandThroughputOverride"]
-            )
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_devops_guru.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_devops_guru.types.aws_account_id
     import capo_devops_guru.types.list_events_filters
@@ -40,23 +38,4 @@ def serialize_json(value: ListEventsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListEventsRequest:
-    out: ListEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Filters") is not None:
-        import capo_devops_guru.types.list_events_filters
-
-        out["filters"] = capo_devops_guru.types.list_events_filters.deserialize_json(
-            data["Filters"]
-        )
-    else:
-        raise DeserializationError("ListEventsRequest.filters required")
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
     return out

@@ -32,25 +32,6 @@ class GenericAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenericAttachment) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["title"] = value["title"]
-    if "sub_title" in value:
-        out["subTitle"] = value["sub_title"]
-    if "attachment_link_url" in value:
-        out["attachmentLinkUrl"] = value["attachment_link_url"]
-    if "image_url" in value:
-        out["imageUrl"] = value["image_url"]
-    if "buttons" in value:
-        import capo_lex_runtime_service.types.list_of_buttons
-
-        out["buttons"] = capo_lex_runtime_service.types.list_of_buttons.serialize_json(
-            value["buttons"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GenericAttachment:
     out: GenericAttachment = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

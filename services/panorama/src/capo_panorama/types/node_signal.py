@@ -22,16 +22,3 @@ def serialize_json(value: NodeSignal) -> dict:
     out["NodeInstanceId"] = value["node_instance_id"]
     out["Signal"] = value["signal"]
     return out
-
-
-def deserialize_json(data: dict) -> NodeSignal:
-    out: NodeSignal = {}  # type: ignore[typeddict-item]
-    if data.get("NodeInstanceId") is not None:
-        out["node_instance_id"] = data["NodeInstanceId"]
-    else:
-        out["node_instance_id"] = ""
-    if data.get("Signal") is not None:
-        out["signal"] = data["Signal"]
-    else:
-        out["signal"] = ""
-    return out

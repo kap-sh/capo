@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.arn
     import capo_clouddirectory.types.attribute_name_list
@@ -51,41 +49,6 @@ def serialize_json(value: GetLinkAttributesRequest) -> dict:
         out["ConsistencyLevel"] = (
             capo_clouddirectory.types.consistency_level.serialize_json(
                 value["consistency_level"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> GetLinkAttributesRequest:
-    out: GetLinkAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TypedLinkSpecifier") is not None:
-        import capo_clouddirectory.types.typed_link_specifier
-
-        out["typed_link_specifier"] = (
-            capo_clouddirectory.types.typed_link_specifier.deserialize_json(
-                data["TypedLinkSpecifier"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "GetLinkAttributesRequest.typed_link_specifier required"
-        )
-    if data.get("AttributeNames") is not None:
-        import capo_clouddirectory.types.attribute_name_list
-
-        out["attribute_names"] = (
-            capo_clouddirectory.types.attribute_name_list.deserialize_json(
-                data["AttributeNames"]
-            )
-        )
-    else:
-        out["attribute_names"] = []
-    if data.get("ConsistencyLevel") is not None:
-        import capo_clouddirectory.types.consistency_level
-
-        out["consistency_level"] = (
-            capo_clouddirectory.types.consistency_level.deserialize_json(
-                data["ConsistencyLevel"]
             )
         )
     return out

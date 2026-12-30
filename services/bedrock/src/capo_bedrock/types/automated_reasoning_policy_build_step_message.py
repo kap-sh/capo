@@ -16,19 +16,6 @@ class AutomatedReasoningPolicyBuildStepMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyBuildStepMessage) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_bedrock.types.automated_reasoning_policy_build_message_type
-
-    out["messageType"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_message_type.serialize_json(
-            value["message_type"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStepMessage:
     out: AutomatedReasoningPolicyBuildStepMessage = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

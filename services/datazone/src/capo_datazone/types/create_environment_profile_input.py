@@ -61,41 +61,6 @@ def serialize_json(value: CreateEnvironmentProfileInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateEnvironmentProfileInput:
-    out: CreateEnvironmentProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("environmentBlueprintIdentifier") is not None:
-        out["environment_blueprint_identifier"] = data["environmentBlueprintIdentifier"]
-    else:
-        out["environment_blueprint_identifier"] = ""
-    if data.get("projectIdentifier") is not None:
-        out["project_identifier"] = data["projectIdentifier"]
-    else:
-        out["project_identifier"] = ""
-    if data.get("userParameters") is not None:
-        import capo_datazone.types.environment_parameters_list
-
-        out["user_parameters"] = (
-            capo_datazone.types.environment_parameters_list.deserialize_json(
-                data["userParameters"]
-            )
-        )
-    if data.get("awsAccountId") is not None:
-        out["aws_account_id"] = data["awsAccountId"]
-    if data.get("awsAccountRegion") is not None:
-        out["aws_account_region"] = data["awsAccountRegion"]
-    return out
-
-
 def redact_sensitive(value: CreateEnvironmentProfileInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

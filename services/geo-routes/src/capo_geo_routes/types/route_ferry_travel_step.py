@@ -25,22 +25,6 @@ class RouteFerryTravelStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteFerryTravelStep) -> dict:
-    out: dict = {}
-    out["Distance"] = value.get("distance", 0)
-    out["Duration"] = value.get("duration", 0)
-    if "geometry_offset" in value:
-        out["GeometryOffset"] = value["geometry_offset"]
-    if "instruction" in value:
-        out["Instruction"] = value["instruction"]
-    import capo_geo_routes.types.route_ferry_travel_step_type
-
-    out["Type"] = capo_geo_routes.types.route_ferry_travel_step_type.serialize_json(
-        value["type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteFerryTravelStep:
     out: RouteFerryTravelStep = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:

@@ -17,15 +17,6 @@ class KeyListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeyListEntry) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "key_arn" in value:
-        out["KeyArn"] = value["key_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> KeyListEntry:
     out: KeyListEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

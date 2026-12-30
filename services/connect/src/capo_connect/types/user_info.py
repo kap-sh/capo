@@ -19,10 +19,3 @@ def serialize_json(value: UserInfo) -> dict:
     if "user_id" in value:
         out["UserId"] = value["user_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UserInfo:
-    out: UserInfo = {}  # type: ignore[typeddict-item]
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    return out

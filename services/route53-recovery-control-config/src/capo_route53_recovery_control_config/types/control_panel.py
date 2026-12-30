@@ -43,31 +43,6 @@ class ControlPanel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlPanel) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["ClusterArn"] = value["cluster_arn"]
-    if "control_panel_arn" in value:
-        out["ControlPanelArn"] = value["control_panel_arn"]
-    if "default_control_panel" in value:
-        out["DefaultControlPanel"] = value["default_control_panel"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "routing_control_count" in value:
-        out["RoutingControlCount"] = value["routing_control_count"]
-    if "status" in value:
-        import capo_route53_recovery_control_config.types.status
-
-        out["Status"] = (
-            capo_route53_recovery_control_config.types.status.serialize_json(
-                value["status"]
-            )
-        )
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    return out
-
-
 def deserialize_json(data: dict) -> ControlPanel:
     out: ControlPanel = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:

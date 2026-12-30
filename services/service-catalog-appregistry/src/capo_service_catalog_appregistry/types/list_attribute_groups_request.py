@@ -24,12 +24,3 @@ class ListAttributeGroupsRequest(TypedDict, closed=True):
 def serialize_json(value: ListAttributeGroupsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAttributeGroupsRequest:
-    out: ListAttributeGroupsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityhub#TicketCreationMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The mode for creating a ticket.</p>"""
 TicketCreationMode: TypeAlias = Literal["DRYRUN",]
@@ -9,7 +9,3 @@ TicketCreationMode: TypeAlias = Literal["DRYRUN",]
 # --- restJson1 ser/de ---
 def serialize_json(value: TicketCreationMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TicketCreationMode:
-    return cast(TicketCreationMode, data)

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.public_key
@@ -19,16 +19,6 @@ class UpdatePublicKeyResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdatePublicKeyResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "public_key" in value:
-        import capo_cloudfront.types.public_key
-
-        capo_cloudfront.types.public_key.serialize_xml(
-            value["public_key"], el, "PublicKey"
-        )
-
-
 def deserialize_xml(el: Element) -> UpdatePublicKeyResult:
     out: UpdatePublicKeyResult = {}  # type: ignore[typeddict-item]
     child_public_key = el.find("PublicKey")

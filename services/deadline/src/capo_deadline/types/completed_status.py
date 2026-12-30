@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.deadline#CompletedStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 CompletedStatus: TypeAlias = Literal[
     "SUCCEEDED",
@@ -14,7 +14,3 @@ CompletedStatus: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: CompletedStatus) -> str:
     return value
-
-
-def deserialize_json(data: str) -> CompletedStatus:
-    return cast(CompletedStatus, data)

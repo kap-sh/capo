@@ -19,17 +19,6 @@ class VideoTooLargeException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VideoTooLargeException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "logref" in value:
-        out["Logref"] = value["logref"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VideoTooLargeException_:
     out: VideoTooLargeException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

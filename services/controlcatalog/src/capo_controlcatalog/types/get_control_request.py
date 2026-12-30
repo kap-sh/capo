@@ -18,12 +18,3 @@ def serialize_json(value: GetControlRequest) -> dict:
     out: dict = {}
     out["ControlArn"] = value["control_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> GetControlRequest:
-    out: GetControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ControlArn") is not None:
-        out["control_arn"] = data["ControlArn"]
-    else:
-        out["control_arn"] = ""
-    return out

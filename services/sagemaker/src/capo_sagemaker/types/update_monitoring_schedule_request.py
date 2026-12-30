@@ -34,18 +34,3 @@ def serialize_aws_json_1_1(value: UpdateMonitoringScheduleRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateMonitoringScheduleRequest:
-    out: UpdateMonitoringScheduleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MonitoringScheduleName") is not None:
-        out["monitoring_schedule_name"] = data["MonitoringScheduleName"]
-    if data.get("MonitoringScheduleConfig") is not None:
-        import capo_sagemaker.types.monitoring_schedule_config
-
-        out["monitoring_schedule_config"] = (
-            capo_sagemaker.types.monitoring_schedule_config.deserialize_aws_json_1_1(
-                data["MonitoringScheduleConfig"]
-            )
-        )
-    return out

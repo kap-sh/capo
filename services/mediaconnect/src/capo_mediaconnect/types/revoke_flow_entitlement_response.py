@@ -11,15 +11,6 @@ class RevokeFlowEntitlementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeFlowEntitlementResponse) -> dict:
-    out: dict = {}
-    if "entitlement_arn" in value:
-        out["entitlementArn"] = value["entitlement_arn"]
-    if "flow_arn" in value:
-        out["flowArn"] = value["flow_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> RevokeFlowEntitlementResponse:
     out: RevokeFlowEntitlementResponse = {}  # type: ignore[typeddict-item]
     if data.get("entitlementArn") is not None:

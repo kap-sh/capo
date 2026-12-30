@@ -17,18 +17,6 @@ class GetFreeTierUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetFreeTierUsageResponse) -> dict:
-    out: dict = {}
-    import capo_freetier.types.free_tier_usages
-
-    out["freeTierUsages"] = capo_freetier.types.free_tier_usages.serialize_aws_json_1_0(
-        value["free_tier_usages"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetFreeTierUsageResponse:
     out: GetFreeTierUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("freeTierUsages") is not None:

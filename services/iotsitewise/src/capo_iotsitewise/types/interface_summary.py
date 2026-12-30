@@ -16,13 +16,6 @@ class InterfaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterfaceSummary) -> dict:
-    out: dict = {}
-    out["interfaceAssetModelId"] = value["interface_asset_model_id"]
-    out["interfaceAssetModelPropertyId"] = value["interface_asset_model_property_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> InterfaceSummary:
     out: InterfaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("interfaceAssetModelId") is not None:

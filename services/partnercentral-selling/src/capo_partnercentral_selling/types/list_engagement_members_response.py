@@ -18,20 +18,6 @@ class ListEngagementMembersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEngagementMembersResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.engagement_members
-
-    out["EngagementMemberList"] = (
-        capo_partnercentral_selling.types.engagement_members.serialize_aws_json_1_0(
-            value["engagement_member_list"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListEngagementMembersResponse:
     out: ListEngagementMembersResponse = {}  # type: ignore[typeddict-item]
     if data.get("EngagementMemberList") is not None:

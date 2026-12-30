@@ -15,15 +15,6 @@ class CreateFuotaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFuotaTaskResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateFuotaTaskResponse:
     out: CreateFuotaTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -21,21 +21,6 @@ class RegisterUsageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterUsageResult) -> dict:
-    out: dict = {}
-    if "public_key_rotation_timestamp" in value:
-        import capo_marketplace_metering.types.timestamp
-
-        out["PublicKeyRotationTimestamp"] = (
-            capo_marketplace_metering.types.timestamp.serialize_aws_json_1_1(
-                value["public_key_rotation_timestamp"]
-            )
-        )
-    if "signature" in value:
-        out["Signature"] = value["signature"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterUsageResult:
     out: RegisterUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("PublicKeyRotationTimestamp") is not None:

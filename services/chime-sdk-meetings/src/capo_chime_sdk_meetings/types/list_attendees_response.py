@@ -17,19 +17,6 @@ class ListAttendeesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAttendeesResponse) -> dict:
-    out: dict = {}
-    if "attendees" in value:
-        import capo_chime_sdk_meetings.types.attendee_list
-
-        out["Attendees"] = capo_chime_sdk_meetings.types.attendee_list.serialize_json(
-            value["attendees"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAttendeesResponse:
     out: ListAttendeesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attendees") is not None:

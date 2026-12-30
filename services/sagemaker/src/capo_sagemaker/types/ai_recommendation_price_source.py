@@ -21,21 +21,6 @@ class AIRecommendationPriceSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationPriceSource) -> dict:
-    out: dict = {}
-    if "service_code" in value:
-        out["ServiceCode"] = value["service_code"]
-    if "filters" in value:
-        import capo_sagemaker.types.ai_recommendation_price_filter_list
-
-        out["Filters"] = (
-            capo_sagemaker.types.ai_recommendation_price_filter_list.serialize_aws_json_1_1(
-                value["filters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationPriceSource:
     out: AIRecommendationPriceSource = {}  # type: ignore[typeddict-item]
     if data.get("ServiceCode") is not None:

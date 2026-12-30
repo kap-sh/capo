@@ -38,40 +38,6 @@ class TargetHealthDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TargetHealthDescription, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "target" in value:
-        import capo_elastic_load_balancing_v2.types.target_description
-
-        capo_elastic_load_balancing_v2.types.target_description.serialize_query(
-            value["target"], pairs, f"{key_prefix}Target"
-        )
-    if "health_check_port" in value:
-        pairs.append((f"{key_prefix}HealthCheckPort", str(value["health_check_port"])))
-    if "target_health" in value:
-        import capo_elastic_load_balancing_v2.types.target_health
-
-        capo_elastic_load_balancing_v2.types.target_health.serialize_query(
-            value["target_health"], pairs, f"{key_prefix}TargetHealth"
-        )
-    if "anomaly_detection" in value:
-        import capo_elastic_load_balancing_v2.types.anomaly_detection
-
-        capo_elastic_load_balancing_v2.types.anomaly_detection.serialize_query(
-            value["anomaly_detection"], pairs, f"{key_prefix}AnomalyDetection"
-        )
-    if "administrative_override" in value:
-        import capo_elastic_load_balancing_v2.types.administrative_override
-
-        capo_elastic_load_balancing_v2.types.administrative_override.serialize_query(
-            value["administrative_override"],
-            pairs,
-            f"{key_prefix}AdministrativeOverride",
-        )
-
-
 def deserialize_query(el: Element) -> TargetHealthDescription:
     out: TargetHealthDescription = {}  # type: ignore[typeddict-item]
     child_target = el.find("Target")

@@ -10,9 +10,5 @@ AvailabilityCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailabilityCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AvailabilityCode:
     return cast(AvailabilityCode, data)

@@ -26,18 +26,3 @@ def serialize_json(value: StartContentUploadRequest) -> dict:
     if "presigned_url_time_to_live" in value:
         out["presignedUrlTimeToLive"] = value["presigned_url_time_to_live"]
     return out
-
-
-def deserialize_json(data: dict) -> StartContentUploadRequest:
-    out: StartContentUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("contentType") is not None:
-        out["content_type"] = data["contentType"]
-    else:
-        out["content_type"] = ""
-    if data.get("presignedUrlTimeToLive") is not None:
-        out["presigned_url_time_to_live"] = data["presignedUrlTimeToLive"]
-    return out

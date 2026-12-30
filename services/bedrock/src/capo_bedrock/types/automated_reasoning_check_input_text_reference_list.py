@@ -11,19 +11,6 @@ AutomatedReasoningCheckInputTextReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckInputTextReferenceList) -> list:
-    import capo_bedrock.types.automated_reasoning_check_input_text_reference
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock.types.automated_reasoning_check_input_text_reference.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AutomatedReasoningCheckInputTextReferenceList:
     import capo_bedrock.types.automated_reasoning_check_input_text_reference
 

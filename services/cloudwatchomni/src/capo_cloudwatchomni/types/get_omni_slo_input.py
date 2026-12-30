@@ -22,16 +22,3 @@ def serialize_cbor(value: GetOmniSloInput) -> dict:
     out["spaceId"] = value["space_id"]
     out["sloId"] = value["slo_id"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetOmniSloInput:
-    out: GetOmniSloInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("sloId") is not None:
-        out["slo_id"] = data["sloId"]
-    else:
-        out["slo_id"] = ""
-    return out

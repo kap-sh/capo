@@ -14,17 +14,6 @@ class CreatePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePolicyResponse) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        import capo_organizations.types.policy
-
-        out["Policy"] = capo_organizations.types.policy.serialize_aws_json_1_1(
-            value["policy"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreatePolicyResponse:
     out: CreatePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:

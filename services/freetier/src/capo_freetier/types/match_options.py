@@ -16,14 +16,3 @@ def serialize_aws_json_1_0(value: MatchOptions) -> list:
     for item in value:
         out.append(capo_freetier.types.match_option.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> MatchOptions:
-    import capo_freetier.types.match_option
-
-    out: MatchOptions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_freetier.types.match_option.deserialize_aws_json_1_0(item))
-    return out

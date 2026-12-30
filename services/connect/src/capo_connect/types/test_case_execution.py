@@ -32,37 +32,6 @@ class TestCaseExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseExecution) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_connect.types.timestamp
-
-        out["StartTime"] = capo_connect.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_connect.types.timestamp
-
-        out["EndTime"] = capo_connect.types.timestamp.serialize_json(value["end_time"])
-    if "test_case_execution_id" in value:
-        out["TestCaseExecutionId"] = value["test_case_execution_id"]
-    if "test_case_id" in value:
-        out["TestCaseId"] = value["test_case_id"]
-    if "test_case_execution_status" in value:
-        import capo_connect.types.test_case_execution_status
-
-        out["TestCaseExecutionStatus"] = (
-            capo_connect.types.test_case_execution_status.serialize_json(
-                value["test_case_execution_status"]
-            )
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> TestCaseExecution:
     out: TestCaseExecution = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

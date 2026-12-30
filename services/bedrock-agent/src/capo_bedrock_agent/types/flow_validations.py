@@ -11,15 +11,6 @@ FlowValidations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowValidations) -> list:
-    import capo_bedrock_agent.types.flow_validation
-
-    out: list = []
-    for item in value:
-        out.append(capo_bedrock_agent.types.flow_validation.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FlowValidations:
     import capo_bedrock_agent.types.flow_validation
 

@@ -14,17 +14,6 @@ class GetProjectResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetProjectResult) -> dict:
-    out: dict = {}
-    if "project" in value:
-        import capo_device_farm.types.project
-
-        out["project"] = capo_device_farm.types.project.serialize_aws_json_1_1(
-            value["project"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetProjectResult:
     out: GetProjectResult = {}  # type: ignore[typeddict-item]
     if data.get("project") is not None:

@@ -20,28 +20,6 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SessionSummary) -> dict:
-    out: dict = {}
-    out["sessionId"] = value["session_id"]
-    if "created_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["createdAt"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "last_activity_at" in value:
-        import capo_cloudwatchomni.types._prelude.timestamp
-
-        out["lastActivityAt"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
-                value["last_activity_at"]
-            )
-        )
-    if "session_name" in value:
-        out["sessionName"] = value["session_name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

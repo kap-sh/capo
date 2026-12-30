@@ -9,15 +9,6 @@ NodeList: TypeAlias = list["capo_memorydb.types.node.Node"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NodeList) -> list:
-    import capo_memorydb.types.node
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.node.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> NodeList:
     import capo_memorydb.types.node
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> NodeList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NodeList) -> list:
-    import capo_memorydb.types.node
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.node.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> NodeList:
     import capo_memorydb.types.node
 

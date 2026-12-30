@@ -44,58 +44,6 @@ class OpportunityBulkJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunityBulkJobSummary) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    import capo_partnercentral_selling.types.bulk_job_status
-
-    out["Status"] = (
-        capo_partnercentral_selling.types.bulk_job_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    out["TotalRecords"] = value["total_records"]
-    out["ProcessedRecords"] = value["processed_records"]
-    out["SuccessCount"] = value["success_count"]
-    out["FailureCount"] = value["failure_count"]
-    import capo_partnercentral_selling.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    if "started_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["StartedAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["started_at"]
-            )
-        )
-    if "completed_at" in value:
-        import capo_partnercentral_selling.types.date_time
-
-        out["CompletedAt"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-                value["completed_at"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "file_name" in value:
-        out["FileName"] = value["file_name"]
-    if "operation_type" in value:
-        import capo_partnercentral_selling.types.bulk_operation_type
-
-        out["OperationType"] = (
-            capo_partnercentral_selling.types.bulk_operation_type.serialize_aws_json_1_0(
-                value["operation_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OpportunityBulkJobSummary:
     out: OpportunityBulkJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

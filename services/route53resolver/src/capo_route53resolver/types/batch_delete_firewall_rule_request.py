@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: BatchDeleteFirewallRuleRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteFirewallRuleRequest:
-    out: BatchDeleteFirewallRuleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DeleteFirewallRuleEntries") is not None:
-        import capo_route53resolver.types.delete_firewall_rule_entries
-
-        out["delete_firewall_rule_entries"] = (
-            capo_route53resolver.types.delete_firewall_rule_entries.deserialize_aws_json_1_1(
-                data["DeleteFirewallRuleEntries"]
-            )
-        )
-    else:
-        out["delete_firewall_rule_entries"] = []
-    return out

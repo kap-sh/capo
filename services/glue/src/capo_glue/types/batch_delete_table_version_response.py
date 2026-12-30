@@ -14,17 +14,6 @@ class BatchDeleteTableVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteTableVersionResponse) -> dict:
-    out: dict = {}
-    if "errors" in value:
-        import capo_glue.types.table_version_errors
-
-        out["Errors"] = capo_glue.types.table_version_errors.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchDeleteTableVersionResponse:
     out: BatchDeleteTableVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:

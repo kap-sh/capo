@@ -46,55 +46,6 @@ class DashboardVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardVersion) -> dict:
-    out: dict = {}
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "errors" in value:
-        import capo_quicksight.types.dashboard_error_list
-
-        out["Errors"] = capo_quicksight.types.dashboard_error_list.serialize_json(
-            value["errors"]
-        )
-    if "version_number" in value:
-        out["VersionNumber"] = value["version_number"]
-    if "status" in value:
-        import capo_quicksight.types.resource_status
-
-        out["Status"] = capo_quicksight.types.resource_status.serialize_json(
-            value["status"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "source_entity_arn" in value:
-        out["SourceEntityArn"] = value["source_entity_arn"]
-    if "data_set_arns" in value:
-        import capo_quicksight.types.data_set_arns_list
-
-        out["DataSetArns"] = capo_quicksight.types.data_set_arns_list.serialize_json(
-            value["data_set_arns"]
-        )
-    if "topic_arns" in value:
-        import capo_quicksight.types.topic_arns_list
-
-        out["TopicArns"] = capo_quicksight.types.topic_arns_list.serialize_json(
-            value["topic_arns"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "theme_arn" in value:
-        out["ThemeArn"] = value["theme_arn"]
-    if "sheets" in value:
-        import capo_quicksight.types.sheet_list
-
-        out["Sheets"] = capo_quicksight.types.sheet_list.serialize_json(value["sheets"])
-    return out
-
-
 def deserialize_json(data: dict) -> DashboardVersion:
     out: DashboardVersion = {}  # type: ignore[typeddict-item]
     if data.get("CreatedTime") is not None:

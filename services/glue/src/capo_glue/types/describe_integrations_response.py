@@ -17,19 +17,6 @@ class DescribeIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeIntegrationsResponse) -> dict:
-    out: dict = {}
-    if "integrations" in value:
-        import capo_glue.types.integrations_list
-
-        out["Integrations"] = capo_glue.types.integrations_list.serialize_aws_json_1_1(
-            value["integrations"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeIntegrationsResponse:
     out: DescribeIntegrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Integrations") is not None:

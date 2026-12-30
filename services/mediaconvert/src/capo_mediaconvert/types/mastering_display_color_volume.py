@@ -33,31 +33,6 @@ class MasteringDisplayColorVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MasteringDisplayColorVolume) -> dict:
-    out: dict = {}
-    if "blue_primary_x" in value:
-        out["bluePrimaryX"] = value["blue_primary_x"]
-    if "blue_primary_y" in value:
-        out["bluePrimaryY"] = value["blue_primary_y"]
-    if "green_primary_x" in value:
-        out["greenPrimaryX"] = value["green_primary_x"]
-    if "green_primary_y" in value:
-        out["greenPrimaryY"] = value["green_primary_y"]
-    if "max_luminance" in value:
-        out["maxLuminance"] = value["max_luminance"]
-    if "min_luminance" in value:
-        out["minLuminance"] = value["min_luminance"]
-    if "red_primary_x" in value:
-        out["redPrimaryX"] = value["red_primary_x"]
-    if "red_primary_y" in value:
-        out["redPrimaryY"] = value["red_primary_y"]
-    if "white_point_x" in value:
-        out["whitePointX"] = value["white_point_x"]
-    if "white_point_y" in value:
-        out["whitePointY"] = value["white_point_y"]
-    return out
-
-
 def deserialize_json(data: dict) -> MasteringDisplayColorVolume:
     out: MasteringDisplayColorVolume = {}  # type: ignore[typeddict-item]
     if data.get("bluePrimaryX") is not None:

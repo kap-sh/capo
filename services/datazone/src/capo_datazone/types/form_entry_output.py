@@ -19,15 +19,6 @@ class FormEntryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormEntryOutput) -> dict:
-    out: dict = {}
-    out["typeName"] = value["type_name"]
-    out["typeRevision"] = value["type_revision"]
-    if "required" in value:
-        out["required"] = value["required"]
-    return out
-
-
 def deserialize_json(data: dict) -> FormEntryOutput:
     out: FormEntryOutput = {}  # type: ignore[typeddict-item]
     if data.get("typeName") is not None:

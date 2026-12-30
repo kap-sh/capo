@@ -21,16 +21,3 @@ class ListGroupVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListGroupVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListGroupVersionsRequest:
-    out: ListGroupVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

@@ -16,19 +16,6 @@ class CreateReplicationTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateReplicationTaskResponse) -> dict:
-    out: dict = {}
-    if "replication_task" in value:
-        import capo_database_migration_service.types.replication_task
-
-        out["ReplicationTask"] = (
-            capo_database_migration_service.types.replication_task.serialize_aws_json_1_1(
-                value["replication_task"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateReplicationTaskResponse:
     out: CreateReplicationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTask") is not None:

@@ -23,23 +23,6 @@ class Usage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Usage) -> dict:
-    out: dict = {}
-    if "usage_plan_id" in value:
-        out["usagePlanId"] = value["usage_plan_id"]
-    if "start_date" in value:
-        out["startDate"] = value["start_date"]
-    if "end_date" in value:
-        out["endDate"] = value["end_date"]
-    if "items" in value:
-        import capo_api_gateway.types.map_of_key_usages
-
-        out["values"] = capo_api_gateway.types.map_of_key_usages.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Usage:
     out: Usage = {}  # type: ignore[typeddict-item]
     if data.get("usagePlanId") is not None:

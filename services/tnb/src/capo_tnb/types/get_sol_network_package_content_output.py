@@ -16,17 +16,6 @@ class GetSolNetworkPackageContentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolNetworkPackageContentOutput) -> dict:
-    out: dict = {}
-    if "nsd_content" in value:
-        import capo_tnb.types._prelude.blob
-
-        out["nsdContent"] = capo_tnb.types._prelude.blob.serialize_json(
-            value["nsd_content"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolNetworkPackageContentOutput:
     out: GetSolNetworkPackageContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("nsdContent") is not None:

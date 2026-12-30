@@ -16,26 +16,6 @@ class AudienceQualityMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudienceQualityMetrics) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml.types.relevance_metrics
-
-    out["relevanceMetrics"] = capo_cleanroomsml.types.relevance_metrics.serialize_json(
-        value["relevance_metrics"]
-    )
-    if "recall_metric" in value:
-        out["recallMetric"] = (
-            "NaN"
-            if value["recall_metric"] != value["recall_metric"]
-            else "Infinity"
-            if value["recall_metric"] == float("inf")
-            else "-Infinity"
-            if value["recall_metric"] == float("-inf")
-            else value["recall_metric"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AudienceQualityMetrics:
     out: AudienceQualityMetrics = {}  # type: ignore[typeddict-item]
     if data.get("relevanceMetrics") is not None:

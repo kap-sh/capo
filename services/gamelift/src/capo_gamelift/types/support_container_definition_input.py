@@ -131,69 +131,6 @@ def serialize_aws_json_1_1(value: SupportContainerDefinitionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SupportContainerDefinitionInput:
-    out: SupportContainerDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    if data.get("DependsOn") is not None:
-        import capo_gamelift.types.container_dependency_list
-
-        out["depends_on"] = (
-            capo_gamelift.types.container_dependency_list.deserialize_aws_json_1_1(
-                data["DependsOn"]
-            )
-        )
-    if data.get("MountPoints") is not None:
-        import capo_gamelift.types.container_mount_point_list
-
-        out["mount_points"] = (
-            capo_gamelift.types.container_mount_point_list.deserialize_aws_json_1_1(
-                data["MountPoints"]
-            )
-        )
-    if data.get("EnvironmentOverride") is not None:
-        import capo_gamelift.types.container_environment_list
-
-        out["environment_override"] = (
-            capo_gamelift.types.container_environment_list.deserialize_aws_json_1_1(
-                data["EnvironmentOverride"]
-            )
-        )
-    if data.get("Essential") is not None:
-        out["essential"] = data["Essential"]
-    if data.get("HealthCheck") is not None:
-        import capo_gamelift.types.container_health_check
-
-        out["health_check"] = (
-            capo_gamelift.types.container_health_check.deserialize_aws_json_1_1(
-                data["HealthCheck"]
-            )
-        )
-    if data.get("ImageUri") is not None:
-        out["image_uri"] = data["ImageUri"]
-    if data.get("MemoryHardLimitMebibytes") is not None:
-        out["memory_hard_limit_mebibytes"] = data["MemoryHardLimitMebibytes"]
-    if data.get("PortConfiguration") is not None:
-        import capo_gamelift.types.container_port_configuration
-
-        out["port_configuration"] = (
-            capo_gamelift.types.container_port_configuration.deserialize_aws_json_1_1(
-                data["PortConfiguration"]
-            )
-        )
-    if data.get("Vcpu") is not None:
-        out["vcpu"] = float(data["Vcpu"])
-    if data.get("LinuxCapabilities") is not None:
-        import capo_gamelift.types.linux_capabilities
-
-        out["linux_capabilities"] = (
-            capo_gamelift.types.linux_capabilities.deserialize_aws_json_1_1(
-                data["LinuxCapabilities"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: SupportContainerDefinitionInput) -> dict:
     out: dict = {}
@@ -249,69 +186,6 @@ def serialize_cbor(value: SupportContainerDefinitionInput) -> dict:
         out["LinuxCapabilities"] = (
             capo_gamelift.types.linux_capabilities.serialize_cbor(
                 value["linux_capabilities"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> SupportContainerDefinitionInput:
-    out: SupportContainerDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ContainerName") is not None:
-        out["container_name"] = data["ContainerName"]
-    if data.get("DependsOn") is not None:
-        import capo_gamelift.types.container_dependency_list
-
-        out["depends_on"] = (
-            capo_gamelift.types.container_dependency_list.deserialize_cbor(
-                data["DependsOn"]
-            )
-        )
-    if data.get("MountPoints") is not None:
-        import capo_gamelift.types.container_mount_point_list
-
-        out["mount_points"] = (
-            capo_gamelift.types.container_mount_point_list.deserialize_cbor(
-                data["MountPoints"]
-            )
-        )
-    if data.get("EnvironmentOverride") is not None:
-        import capo_gamelift.types.container_environment_list
-
-        out["environment_override"] = (
-            capo_gamelift.types.container_environment_list.deserialize_cbor(
-                data["EnvironmentOverride"]
-            )
-        )
-    if data.get("Essential") is not None:
-        out["essential"] = data["Essential"]
-    if data.get("HealthCheck") is not None:
-        import capo_gamelift.types.container_health_check
-
-        out["health_check"] = (
-            capo_gamelift.types.container_health_check.deserialize_cbor(
-                data["HealthCheck"]
-            )
-        )
-    if data.get("ImageUri") is not None:
-        out["image_uri"] = data["ImageUri"]
-    if data.get("MemoryHardLimitMebibytes") is not None:
-        out["memory_hard_limit_mebibytes"] = data["MemoryHardLimitMebibytes"]
-    if data.get("PortConfiguration") is not None:
-        import capo_gamelift.types.container_port_configuration
-
-        out["port_configuration"] = (
-            capo_gamelift.types.container_port_configuration.deserialize_cbor(
-                data["PortConfiguration"]
-            )
-        )
-    if data.get("Vcpu") is not None:
-        out["vcpu"] = float(data["Vcpu"])
-    if data.get("LinuxCapabilities") is not None:
-        import capo_gamelift.types.linux_capabilities
-
-        out["linux_capabilities"] = (
-            capo_gamelift.types.linux_capabilities.deserialize_cbor(
-                data["LinuxCapabilities"]
             )
         )
     return out

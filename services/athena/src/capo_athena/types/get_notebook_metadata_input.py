@@ -17,12 +17,3 @@ class GetNotebookMetadataInput(TypedDict, closed=True):
 def serialize_json(value: GetNotebookMetadataInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetNotebookMetadataInput:
-    out: GetNotebookMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("NotebookId") is not None:
-        out["notebook_id"] = data["NotebookId"]
-    else:
-        out["notebook_id"] = ""
-    return out

@@ -11,15 +11,6 @@ __listOfTrackMapping: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfTrackMapping) -> list:
-    import capo_mediaconvert.types.track_mapping
-
-    out: list = []
-    for item in value:
-        out.append(capo_mediaconvert.types.track_mapping.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfTrackMapping:
     import capo_mediaconvert.types.track_mapping
 

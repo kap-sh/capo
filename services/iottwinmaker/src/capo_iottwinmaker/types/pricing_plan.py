@@ -30,33 +30,6 @@ class PricingPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingPlan) -> dict:
-    out: dict = {}
-    if "billable_entity_count" in value:
-        out["billableEntityCount"] = value["billable_entity_count"]
-    if "bundle_information" in value:
-        import capo_iottwinmaker.types.bundle_information
-
-        out["bundleInformation"] = (
-            capo_iottwinmaker.types.bundle_information.serialize_json(
-                value["bundle_information"]
-            )
-        )
-    import capo_iottwinmaker.types.timestamp
-
-    out["effectiveDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["effective_date_time"]
-    )
-    out["pricingMode"] = value["pricing_mode"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    out["updateReason"] = value["update_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> PricingPlan:
     out: PricingPlan = {}  # type: ignore[typeddict-item]
     if data.get("billableEntityCount") is not None:

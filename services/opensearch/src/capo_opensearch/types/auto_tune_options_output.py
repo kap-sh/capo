@@ -20,21 +20,6 @@ class AutoTuneOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneOptionsOutput) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_opensearch.types.auto_tune_state
-
-        out["State"] = capo_opensearch.types.auto_tune_state.serialize_json(
-            value["state"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "use_off_peak_window" in value:
-        out["UseOffPeakWindow"] = value["use_off_peak_window"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutoTuneOptionsOutput:
     out: AutoTuneOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

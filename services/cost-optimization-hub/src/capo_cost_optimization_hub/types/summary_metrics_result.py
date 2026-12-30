@@ -9,13 +9,6 @@ class SummaryMetricsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SummaryMetricsResult) -> dict:
-    out: dict = {}
-    if "savings_percentage" in value:
-        out["savingsPercentage"] = value["savings_percentage"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SummaryMetricsResult:
     out: SummaryMetricsResult = {}  # type: ignore[typeddict-item]
     if data.get("savingsPercentage") is not None:

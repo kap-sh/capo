@@ -42,28 +42,3 @@ def serialize_aws_json_1_0(value: CreateRepositoryLinkInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateRepositoryLinkInput:
-    out: CreateRepositoryLinkInput = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectionArn") is not None:
-        out["connection_arn"] = data["ConnectionArn"]
-    else:
-        out["connection_arn"] = ""
-    if data.get("OwnerId") is not None:
-        out["owner_id"] = data["OwnerId"]
-    else:
-        out["owner_id"] = ""
-    if data.get("RepositoryName") is not None:
-        out["repository_name"] = data["RepositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("EncryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["EncryptionKeyArn"]
-    if data.get("Tags") is not None:
-        import capo_codestar_connections.types.tag_list
-
-        out["tags"] = capo_codestar_connections.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out

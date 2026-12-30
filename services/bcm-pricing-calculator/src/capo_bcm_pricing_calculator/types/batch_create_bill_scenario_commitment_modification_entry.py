@@ -39,30 +39,3 @@ def serialize_aws_json_1_0(
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> BatchCreateBillScenarioCommitmentModificationEntry:
-    out: BatchCreateBillScenarioCommitmentModificationEntry = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("group") is not None:
-        out["group"] = data["group"]
-    if data.get("usageAccountId") is not None:
-        out["usage_account_id"] = data["usageAccountId"]
-    else:
-        out["usage_account_id"] = ""
-    if data.get("commitmentAction") is not None:
-        import capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_action
-
-        out["commitment_action"] = (
-            capo_bcm_pricing_calculator.types.bill_scenario_commitment_modification_action.deserialize_aws_json_1_0(
-                data["commitmentAction"]
-            )
-        )
-    else:
-        out["commitment_action"] = {"$unknown": {"name": ""}}
-    return out

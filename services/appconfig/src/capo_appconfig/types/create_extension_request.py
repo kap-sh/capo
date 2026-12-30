@@ -48,32 +48,3 @@ def serialize_json(value: CreateExtensionRequest) -> dict:
 
         out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateExtensionRequest:
-    out: CreateExtensionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Actions") is not None:
-        import capo_appconfig.types.actions_map
-
-        out["actions"] = capo_appconfig.types.actions_map.deserialize_json(
-            data["Actions"]
-        )
-    else:
-        out["actions"] = {}
-    if data.get("Parameters") is not None:
-        import capo_appconfig.types.parameter_map
-
-        out["parameters"] = capo_appconfig.types.parameter_map.deserialize_json(
-            data["Parameters"]
-        )
-    if data.get("Tags") is not None:
-        import capo_appconfig.types.tag_map
-
-        out["tags"] = capo_appconfig.types.tag_map.deserialize_json(data["Tags"])
-    return out

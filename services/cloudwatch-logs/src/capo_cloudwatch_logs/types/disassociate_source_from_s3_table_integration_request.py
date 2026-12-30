@@ -20,14 +20,3 @@ def serialize_aws_json_1_1(
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> DisassociateSourceFromS3TableIntegrationRequest:
-    out: DisassociateSourceFromS3TableIntegrationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    return out

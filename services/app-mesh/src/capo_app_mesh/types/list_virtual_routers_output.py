@@ -16,18 +16,6 @@ class ListVirtualRoutersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVirtualRoutersOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.virtual_router_list
-
-    out["virtualRouters"] = capo_app_mesh.types.virtual_router_list.serialize_json(
-        value["virtual_routers"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListVirtualRoutersOutput:
     out: ListVirtualRoutersOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualRouters") is not None:

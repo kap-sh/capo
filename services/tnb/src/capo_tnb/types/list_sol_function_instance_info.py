@@ -37,35 +37,6 @@ class ListSolFunctionInstanceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSolFunctionInstanceInfo) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["nsInstanceId"] = value["ns_instance_id"]
-    out["vnfPkgId"] = value["vnf_pkg_id"]
-    if "vnf_pkg_name" in value:
-        out["vnfPkgName"] = value["vnf_pkg_name"]
-    import capo_tnb.types.vnf_instantiation_state
-
-    out["instantiationState"] = capo_tnb.types.vnf_instantiation_state.serialize_json(
-        value["instantiation_state"]
-    )
-    if "instantiated_vnf_info" in value:
-        import capo_tnb.types.get_sol_instantiated_vnf_info
-
-        out["instantiatedVnfInfo"] = (
-            capo_tnb.types.get_sol_instantiated_vnf_info.serialize_json(
-                value["instantiated_vnf_info"]
-            )
-        )
-    import capo_tnb.types.list_sol_function_instance_metadata
-
-    out["metadata"] = capo_tnb.types.list_sol_function_instance_metadata.serialize_json(
-        value["metadata"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSolFunctionInstanceInfo:
     out: ListSolFunctionInstanceInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

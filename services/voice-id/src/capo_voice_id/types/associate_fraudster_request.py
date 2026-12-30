@@ -28,23 +28,6 @@ def serialize_aws_json_1_0(value: AssociateFraudsterRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AssociateFraudsterRequest:
-    out: AssociateFraudsterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("WatchlistId") is not None:
-        out["watchlist_id"] = data["WatchlistId"]
-    else:
-        out["watchlist_id"] = ""
-    if data.get("FraudsterId") is not None:
-        out["fraudster_id"] = data["FraudsterId"]
-    else:
-        out["fraudster_id"] = ""
-    return out
-
-
 def redact_sensitive(value: AssociateFraudsterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fraudster_id" in value:

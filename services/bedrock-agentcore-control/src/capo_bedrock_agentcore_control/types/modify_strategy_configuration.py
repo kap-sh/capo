@@ -68,43 +68,6 @@ def serialize_json(value: ModifyStrategyConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ModifyStrategyConfiguration:
-    out: ModifyStrategyConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("extraction") is not None:
-        import capo_bedrock_agentcore_control.types.modify_extraction_configuration
-
-        out["extraction"] = (
-            capo_bedrock_agentcore_control.types.modify_extraction_configuration.deserialize_json(
-                data["extraction"]
-            )
-        )
-    if data.get("consolidation") is not None:
-        import capo_bedrock_agentcore_control.types.modify_consolidation_configuration
-
-        out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.modify_consolidation_configuration.deserialize_json(
-                data["consolidation"]
-            )
-        )
-    if data.get("reflection") is not None:
-        import capo_bedrock_agentcore_control.types.modify_reflection_configuration
-
-        out["reflection"] = (
-            capo_bedrock_agentcore_control.types.modify_reflection_configuration.deserialize_json(
-                data["reflection"]
-            )
-        )
-    if data.get("selfManagedConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.modify_self_managed_configuration
-
-        out["self_managed_configuration"] = (
-            capo_bedrock_agentcore_control.types.modify_self_managed_configuration.deserialize_json(
-                data["selfManagedConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ModifyStrategyConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extraction" in value:

@@ -18,21 +18,6 @@ class IpAddressMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpAddressMember) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "primary" in value:
-        out["Primary"] = value["primary"]
-    if "allocation_type" in value:
-        import capo_ssm_sap.types.allocation_type
-
-        out["AllocationType"] = capo_ssm_sap.types.allocation_type.serialize_json(
-            value["allocation_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IpAddressMember:
     out: IpAddressMember = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:

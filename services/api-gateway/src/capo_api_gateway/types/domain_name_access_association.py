@@ -30,33 +30,6 @@ class DomainNameAccessAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainNameAccessAssociation) -> dict:
-    out: dict = {}
-    if "domain_name_access_association_arn" in value:
-        out["domainNameAccessAssociationArn"] = value[
-            "domain_name_access_association_arn"
-        ]
-    if "domain_name_arn" in value:
-        out["domainNameArn"] = value["domain_name_arn"]
-    if "access_association_source_type" in value:
-        import capo_api_gateway.types.access_association_source_type
-
-        out["accessAssociationSourceType"] = (
-            capo_api_gateway.types.access_association_source_type.serialize_json(
-                value["access_association_source_type"]
-            )
-        )
-    if "access_association_source" in value:
-        out["accessAssociationSource"] = value["access_association_source"]
-    if "tags" in value:
-        import capo_api_gateway.types.map_of_string_to_string
-
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DomainNameAccessAssociation:
     out: DomainNameAccessAssociation = {}  # type: ignore[typeddict-item]
     if data.get("domainNameAccessAssociationArn") is not None:

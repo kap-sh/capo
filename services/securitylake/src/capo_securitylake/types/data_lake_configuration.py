@@ -57,36 +57,3 @@ def serialize_json(value: DataLakeConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DataLakeConfiguration:
-    out: DataLakeConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("region") is not None:
-        out["region"] = data["region"]
-    else:
-        out["region"] = ""
-    if data.get("encryptionConfiguration") is not None:
-        import capo_securitylake.types.data_lake_encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_securitylake.types.data_lake_encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("lifecycleConfiguration") is not None:
-        import capo_securitylake.types.data_lake_lifecycle_configuration
-
-        out["lifecycle_configuration"] = (
-            capo_securitylake.types.data_lake_lifecycle_configuration.deserialize_json(
-                data["lifecycleConfiguration"]
-            )
-        )
-    if data.get("replicationConfiguration") is not None:
-        import capo_securitylake.types.data_lake_replication_configuration
-
-        out["replication_configuration"] = (
-            capo_securitylake.types.data_lake_replication_configuration.deserialize_json(
-                data["replicationConfiguration"]
-            )
-        )
-    return out

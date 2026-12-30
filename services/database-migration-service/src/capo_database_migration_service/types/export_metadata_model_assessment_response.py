@@ -20,27 +20,6 @@ class ExportMetadataModelAssessmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportMetadataModelAssessmentResponse) -> dict:
-    out: dict = {}
-    if "pdf_report" in value:
-        import capo_database_migration_service.types.export_metadata_model_assessment_result_entry
-
-        out["PdfReport"] = (
-            capo_database_migration_service.types.export_metadata_model_assessment_result_entry.serialize_aws_json_1_1(
-                value["pdf_report"]
-            )
-        )
-    if "csv_report" in value:
-        import capo_database_migration_service.types.export_metadata_model_assessment_result_entry
-
-        out["CsvReport"] = (
-            capo_database_migration_service.types.export_metadata_model_assessment_result_entry.serialize_aws_json_1_1(
-                value["csv_report"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExportMetadataModelAssessmentResponse:
     out: ExportMetadataModelAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("PdfReport") is not None:

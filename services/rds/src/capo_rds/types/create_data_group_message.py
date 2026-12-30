@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.data_group_endpoint_name
@@ -80,37 +78,3 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateDataGroupMessage:
-    out: CreateDataGroupMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_identifier = el.find("DBClusterIdentifier")
-    if child_db_cluster_identifier is not None:
-        out["db_cluster_identifier"] = str(child_db_cluster_identifier.text or "")
-    child_data_group_name = el.find("DataGroupName")
-    if child_data_group_name is not None:
-        out["data_group_name"] = str(child_data_group_name.text or "")
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_additional_encryption_context = el.find("AdditionalEncryptionContext")
-    if child_additional_encryption_context is not None:
-        import capo_rds.types.encryption_context_map
-
-        out["additional_encryption_context"] = (
-            capo_rds.types.encryption_context_map.deserialize_query(
-                child_additional_encryption_context
-            )
-        )
-    child_enable_endpoint = el.find("EnableEndpoint")
-    if child_enable_endpoint is not None:
-        out["enable_endpoint"] = (child_enable_endpoint.text or "").lower() == "true"
-    child_data_group_endpoint_name = el.find("DataGroupEndpointName")
-    if child_data_group_endpoint_name is not None:
-        out["data_group_endpoint_name"] = str(child_data_group_endpoint_name.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out

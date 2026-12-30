@@ -22,25 +22,6 @@ class DescribeBrandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBrandResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "brand_detail" in value:
-        import capo_quicksight.types.brand_detail
-
-        out["BrandDetail"] = capo_quicksight.types.brand_detail.serialize_json(
-            value["brand_detail"]
-        )
-    if "brand_definition" in value:
-        import capo_quicksight.types.brand_definition
-
-        out["BrandDefinition"] = capo_quicksight.types.brand_definition.serialize_json(
-            value["brand_definition"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeBrandResponse:
     out: DescribeBrandResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

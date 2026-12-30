@@ -37,26 +37,3 @@ def serialize_json(value: GenerateAccessLogsRequest) -> dict:
         out["endTime"] = capo_amplify.types.end_time.serialize_json(value["end_time"])
     out["domainName"] = value["domain_name"]
     return out
-
-
-def deserialize_json(data: dict) -> GenerateAccessLogsRequest:
-    out: GenerateAccessLogsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("startTime") is not None:
-        import capo_amplify.types.start_time
-
-        out["start_time"] = capo_amplify.types.start_time.deserialize_json(
-            data["startTime"]
-        )
-    if data.get("endTime") is not None:
-        import capo_amplify.types.end_time
-
-        out["end_time"] = capo_amplify.types.end_time.deserialize_json(data["endTime"])
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    return out

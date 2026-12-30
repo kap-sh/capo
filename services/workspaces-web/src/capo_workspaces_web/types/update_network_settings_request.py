@@ -49,30 +49,3 @@ def serialize_json(value: UpdateNetworkSettingsRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateNetworkSettingsRequest:
-    out: UpdateNetworkSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkSettingsArn") is not None:
-        out["network_settings_arn"] = data["networkSettingsArn"]
-    else:
-        out["network_settings_arn"] = ""
-    if data.get("vpcId") is not None:
-        out["vpc_id"] = data["vpcId"]
-    if data.get("subnetIds") is not None:
-        import capo_workspaces_web.types.subnet_id_list
-
-        out["subnet_ids"] = capo_workspaces_web.types.subnet_id_list.deserialize_json(
-            data["subnetIds"]
-        )
-    if data.get("securityGroupIds") is not None:
-        import capo_workspaces_web.types.security_group_id_list
-
-        out["security_group_ids"] = (
-            capo_workspaces_web.types.security_group_id_list.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

@@ -19,20 +19,6 @@ class DescribeRulesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeRulesOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rules" in value:
-        import capo_elastic_load_balancing_v2.types.rules
-
-        capo_elastic_load_balancing_v2.types.rules.serialize_query(
-            value["rules"], pairs, f"{key_prefix}Rules"
-        )
-    if "next_marker" in value:
-        pairs.append((f"{key_prefix}NextMarker", str(value["next_marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeRulesOutput:
     out: DescribeRulesOutput = {}  # type: ignore[typeddict-item]
     child_rules = el.find("Rules")

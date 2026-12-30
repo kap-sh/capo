@@ -14,19 +14,6 @@ class CreateContainerFleetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContainerFleetOutput) -> dict:
-    out: dict = {}
-    if "container_fleet" in value:
-        import capo_gamelift.types.container_fleet
-
-        out["ContainerFleet"] = (
-            capo_gamelift.types.container_fleet.serialize_aws_json_1_1(
-                value["container_fleet"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateContainerFleetOutput:
     out: CreateContainerFleetOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerFleet") is not None:
@@ -41,17 +28,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateContainerFleetOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateContainerFleetOutput) -> dict:
-    out: dict = {}
-    if "container_fleet" in value:
-        import capo_gamelift.types.container_fleet
-
-        out["ContainerFleet"] = capo_gamelift.types.container_fleet.serialize_cbor(
-            value["container_fleet"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateContainerFleetOutput:
     out: CreateContainerFleetOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerFleet") is not None:

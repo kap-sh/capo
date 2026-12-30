@@ -14,17 +14,6 @@ class DeleteKnownHostKeysResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteKnownHostKeysResult) -> dict:
-    out: dict = {}
-    if "operations" in value:
-        import capo_lightsail.types.operation_list
-
-        out["operations"] = capo_lightsail.types.operation_list.serialize_aws_json_1_1(
-            value["operations"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteKnownHostKeysResult:
     out: DeleteKnownHostKeysResult = {}  # type: ignore[typeddict-item]
     if data.get("operations") is not None:

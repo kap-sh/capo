@@ -17,21 +17,6 @@ class EdgeTrafficStats(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EdgeTrafficStats) -> dict:
-    out: dict = {}
-    if "bytes" in value:
-        out["bytes"] = value["bytes"]
-    if "packets" in value:
-        out["packets"] = value["packets"]
-    if "flows" in value:
-        out["flows"] = value["flows"]
-    if "sent_bytes" in value:
-        out["sentBytes"] = value["sent_bytes"]
-    if "received_bytes" in value:
-        out["receivedBytes"] = value["received_bytes"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EdgeTrafficStats:
     out: EdgeTrafficStats = {}  # type: ignore[typeddict-item]
     if data.get("bytes") is not None:

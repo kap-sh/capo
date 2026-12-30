@@ -26,15 +26,6 @@ def serialize_aws_json_1_1(value: CreateImageBuilderStreamingURLRequest) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateImageBuilderStreamingURLRequest:
-    out: CreateImageBuilderStreamingURLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Validity") is not None:
-        out["validity"] = data["Validity"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateImageBuilderStreamingURLRequest) -> dict:
     out: dict = {}
@@ -42,13 +33,4 @@ def serialize_cbor(value: CreateImageBuilderStreamingURLRequest) -> dict:
         out["Name"] = value["name"]
     if "validity" in value:
         out["Validity"] = value["validity"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateImageBuilderStreamingURLRequest:
-    out: CreateImageBuilderStreamingURLRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Validity") is not None:
-        out["validity"] = data["Validity"]
     return out

@@ -11,15 +11,6 @@ EmailContacts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailContacts) -> list:
-    import capo_notificationscontacts.types.email_contact
-
-    out: list = []
-    for item in value:
-        out.append(capo_notificationscontacts.types.email_contact.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> EmailContacts:
     import capo_notificationscontacts.types.email_contact
 

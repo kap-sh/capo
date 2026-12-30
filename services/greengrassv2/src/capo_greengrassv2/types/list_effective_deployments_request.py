@@ -27,16 +27,3 @@ class ListEffectiveDeploymentsRequest(TypedDict, closed=True):
 def serialize_json(value: ListEffectiveDeploymentsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListEffectiveDeploymentsRequest:
-    out: ListEffectiveDeploymentsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("coreDeviceThingName") is not None:
-        out["core_device_thing_name"] = data["coreDeviceThingName"]
-    else:
-        out["core_device_thing_name"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

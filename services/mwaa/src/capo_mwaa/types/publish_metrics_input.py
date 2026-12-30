@@ -23,20 +23,3 @@ def serialize_json(value: PublishMetricsInput) -> dict:
 
     out["MetricData"] = capo_mwaa.types.metric_data.serialize_json(value["metric_data"])
     return out
-
-
-def deserialize_json(data: dict) -> PublishMetricsInput:
-    out: PublishMetricsInput = {}  # type: ignore[typeddict-item]
-    if data.get("EnvironmentName") is not None:
-        out["environment_name"] = data["EnvironmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("MetricData") is not None:
-        import capo_mwaa.types.metric_data
-
-        out["metric_data"] = capo_mwaa.types.metric_data.deserialize_json(
-            data["MetricData"]
-        )
-    else:
-        out["metric_data"] = []
-    return out

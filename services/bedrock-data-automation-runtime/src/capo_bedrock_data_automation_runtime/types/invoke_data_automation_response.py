@@ -24,33 +24,6 @@ class InvokeDataAutomationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InvokeDataAutomationResponse) -> dict:
-    out: dict = {}
-    if "output_configuration" in value:
-        import capo_bedrock_data_automation_runtime.types.output_configuration
-
-        out["outputConfiguration"] = (
-            capo_bedrock_data_automation_runtime.types.output_configuration.serialize_aws_json_1_1(
-                value["output_configuration"]
-            )
-        )
-    import capo_bedrock_data_automation_runtime.types.semantic_modality
-
-    out["semanticModality"] = (
-        capo_bedrock_data_automation_runtime.types.semantic_modality.serialize_aws_json_1_1(
-            value["semantic_modality"]
-        )
-    )
-    import capo_bedrock_data_automation_runtime.types.output_segment_list
-
-    out["outputSegments"] = (
-        capo_bedrock_data_automation_runtime.types.output_segment_list.serialize_aws_json_1_1(
-            value.get("output_segments", [])
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InvokeDataAutomationResponse:
     out: InvokeDataAutomationResponse = {}  # type: ignore[typeddict-item]
     if data.get("outputConfiguration") is not None:

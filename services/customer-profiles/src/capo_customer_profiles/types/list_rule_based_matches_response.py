@@ -17,19 +17,6 @@ class ListRuleBasedMatchesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRuleBasedMatchesResponse) -> dict:
-    out: dict = {}
-    if "match_ids" in value:
-        import capo_customer_profiles.types.match_id_list
-
-        out["MatchIds"] = capo_customer_profiles.types.match_id_list.serialize_json(
-            value["match_ids"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRuleBasedMatchesResponse:
     out: ListRuleBasedMatchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("MatchIds") is not None:

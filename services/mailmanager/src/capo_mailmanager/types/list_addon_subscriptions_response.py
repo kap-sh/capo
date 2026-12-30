@@ -19,21 +19,6 @@ class ListAddonSubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAddonSubscriptionsResponse) -> dict:
-    out: dict = {}
-    if "addon_subscriptions" in value:
-        import capo_mailmanager.types.addon_subscriptions
-
-        out["AddonSubscriptions"] = (
-            capo_mailmanager.types.addon_subscriptions.serialize_aws_json_1_0(
-                value["addon_subscriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAddonSubscriptionsResponse:
     out: ListAddonSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddonSubscriptions") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListAddonSubscriptionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAddonSubscriptionsResponse) -> dict:
-    out: dict = {}
-    if "addon_subscriptions" in value:
-        import capo_mailmanager.types.addon_subscriptions
-
-        out["AddonSubscriptions"] = (
-            capo_mailmanager.types.addon_subscriptions.serialize_cbor(
-                value["addon_subscriptions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAddonSubscriptionsResponse:
     out: ListAddonSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddonSubscriptions") is not None:

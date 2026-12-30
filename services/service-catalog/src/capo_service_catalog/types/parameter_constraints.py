@@ -29,31 +29,6 @@ class ParameterConstraints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterConstraints) -> dict:
-    out: dict = {}
-    if "allowed_values" in value:
-        import capo_service_catalog.types.allowed_values
-
-        out["AllowedValues"] = (
-            capo_service_catalog.types.allowed_values.serialize_aws_json_1_1(
-                value["allowed_values"]
-            )
-        )
-    if "allowed_pattern" in value:
-        out["AllowedPattern"] = value["allowed_pattern"]
-    if "constraint_description" in value:
-        out["ConstraintDescription"] = value["constraint_description"]
-    if "max_length" in value:
-        out["MaxLength"] = value["max_length"]
-    if "min_length" in value:
-        out["MinLength"] = value["min_length"]
-    if "max_value" in value:
-        out["MaxValue"] = value["max_value"]
-    if "min_value" in value:
-        out["MinValue"] = value["min_value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ParameterConstraints:
     out: ParameterConstraints = {}  # type: ignore[typeddict-item]
     if data.get("AllowedValues") is not None:
@@ -80,29 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterConstraints:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ParameterConstraints) -> dict:
-    out: dict = {}
-    if "allowed_values" in value:
-        import capo_service_catalog.types.allowed_values
-
-        out["AllowedValues"] = capo_service_catalog.types.allowed_values.serialize_cbor(
-            value["allowed_values"]
-        )
-    if "allowed_pattern" in value:
-        out["AllowedPattern"] = value["allowed_pattern"]
-    if "constraint_description" in value:
-        out["ConstraintDescription"] = value["constraint_description"]
-    if "max_length" in value:
-        out["MaxLength"] = value["max_length"]
-    if "min_length" in value:
-        out["MinLength"] = value["min_length"]
-    if "max_value" in value:
-        out["MaxValue"] = value["max_value"]
-    if "min_value" in value:
-        out["MinValue"] = value["min_value"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ParameterConstraints:
     out: ParameterConstraints = {}  # type: ignore[typeddict-item]
     if data.get("AllowedValues") is not None:

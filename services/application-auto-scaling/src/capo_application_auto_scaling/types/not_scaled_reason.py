@@ -27,18 +27,6 @@ class NotScaledReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotScaledReason) -> dict:
-    out: dict = {}
-    out["Code"] = value["code"]
-    if "max_capacity" in value:
-        out["MaxCapacity"] = value["max_capacity"]
-    if "min_capacity" in value:
-        out["MinCapacity"] = value["min_capacity"]
-    if "current_capacity" in value:
-        out["CurrentCapacity"] = value["current_capacity"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> NotScaledReason:
     out: NotScaledReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

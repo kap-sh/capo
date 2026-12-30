@@ -23,15 +23,6 @@ class ServiceLevelObjectiveBudgetReportError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelObjectiveBudgetReportError) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    out["ErrorCode"] = value["error_code"]
-    out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceLevelObjectiveBudgetReportError:
     out: ServiceLevelObjectiveBudgetReportError = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

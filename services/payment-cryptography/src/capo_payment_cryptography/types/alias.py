@@ -17,14 +17,6 @@ class Alias(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Alias) -> dict:
-    out: dict = {}
-    out["AliasName"] = value["alias_name"]
-    if "key_arn" in value:
-        out["KeyArn"] = value["key_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Alias:
     out: Alias = {}  # type: ignore[typeddict-item]
     if data.get("AliasName") is not None:

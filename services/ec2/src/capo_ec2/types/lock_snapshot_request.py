@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.cool_off_period_request_hours
@@ -61,36 +59,3 @@ def serialize_ec2_query(
         capo_ec2.types.millisecond_date_time.serialize_ec2_query(
             value["expiration_date"], pairs, f"{key_prefix}ExpirationDate"
         )
-
-
-def deserialize_ec2_query(el: Element) -> LockSnapshotRequest:
-    out: LockSnapshotRequest = {}  # type: ignore[typeddict-item]
-    child_snapshot_id = el.find("SnapshotId")
-    if child_snapshot_id is not None:
-        out["snapshot_id"] = str(child_snapshot_id.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_lock_mode = el.find("LockMode")
-    if child_lock_mode is not None:
-        import capo_ec2.types.lock_mode
-
-        out["lock_mode"] = capo_ec2.types.lock_mode.deserialize_ec2_query(
-            child_lock_mode
-        )
-    child_cool_off_period = el.find("CoolOffPeriod")
-    if child_cool_off_period is not None:
-        out["cool_off_period"] = int(child_cool_off_period.text or "")
-    child_lock_duration = el.find("LockDuration")
-    if child_lock_duration is not None:
-        out["lock_duration"] = int(child_lock_duration.text or "")
-    child_expiration_date = el.find("ExpirationDate")
-    if child_expiration_date is not None:
-        import capo_ec2.types.millisecond_date_time
-
-        out["expiration_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-                child_expiration_date
-            )
-        )
-    return out

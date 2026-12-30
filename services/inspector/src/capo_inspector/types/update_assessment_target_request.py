@@ -28,18 +28,3 @@ def serialize_aws_json_1_1(value: UpdateAssessmentTargetRequest) -> dict:
     if "resource_group_arn" in value:
         out["resourceGroupArn"] = value["resource_group_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateAssessmentTargetRequest:
-    out: UpdateAssessmentTargetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assessmentTargetArn") is not None:
-        out["assessment_target_arn"] = data["assessmentTargetArn"]
-    else:
-        out["assessment_target_arn"] = ""
-    if data.get("assessmentTargetName") is not None:
-        out["assessment_target_name"] = data["assessmentTargetName"]
-    else:
-        out["assessment_target_name"] = ""
-    if data.get("resourceGroupArn") is not None:
-        out["resource_group_arn"] = data["resourceGroupArn"]
-    return out

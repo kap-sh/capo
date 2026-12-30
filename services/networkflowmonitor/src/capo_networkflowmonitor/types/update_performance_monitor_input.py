@@ -47,30 +47,3 @@ def serialize_json(value: UpdatePerformanceMonitorInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdatePerformanceMonitorInput:
-    out: UpdatePerformanceMonitorInput = {}  # type: ignore[typeddict-item]
-    if data.get("monitorName") is not None:
-        out["monitor_name"] = data["monitorName"]
-    else:
-        out["monitor_name"] = ""
-    if data.get("targetsToAdd") is not None:
-        import capo_networkflowmonitor.types.performance_monitor_targets
-
-        out["targets_to_add"] = (
-            capo_networkflowmonitor.types.performance_monitor_targets.deserialize_json(
-                data["targetsToAdd"]
-            )
-        )
-    if data.get("targetsToRemove") is not None:
-        import capo_networkflowmonitor.types.performance_monitor_targets
-
-        out["targets_to_remove"] = (
-            capo_networkflowmonitor.types.performance_monitor_targets.deserialize_json(
-                data["targetsToRemove"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

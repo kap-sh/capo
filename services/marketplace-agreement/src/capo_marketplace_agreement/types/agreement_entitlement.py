@@ -37,41 +37,6 @@ class AgreementEntitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementEntitlement) -> dict:
-    out: dict = {}
-    if "resource" in value:
-        import capo_marketplace_agreement.types.resource
-
-        out["resource"] = (
-            capo_marketplace_agreement.types.resource.serialize_aws_json_1_0(
-                value["resource"]
-            )
-        )
-    if "type" in value:
-        out["type"] = value["type"]
-    if "registration_token" in value:
-        out["registrationToken"] = value["registration_token"]
-    if "status" in value:
-        import capo_marketplace_agreement.types.agreement_entitlement_status
-
-        out["status"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "status_reason_code" in value:
-        import capo_marketplace_agreement.types.agreement_entitlement_status_reason_code
-
-        out["statusReasonCode"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_status_reason_code.serialize_aws_json_1_0(
-                value["status_reason_code"]
-            )
-        )
-    if "license_arn" in value:
-        out["licenseArn"] = value["license_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AgreementEntitlement:
     out: AgreementEntitlement = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:
@@ -108,39 +73,6 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementEntitlement:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementEntitlement) -> dict:
-    out: dict = {}
-    if "resource" in value:
-        import capo_marketplace_agreement.types.resource
-
-        out["resource"] = capo_marketplace_agreement.types.resource.serialize_cbor(
-            value["resource"]
-        )
-    if "type" in value:
-        out["type"] = value["type"]
-    if "registration_token" in value:
-        out["registrationToken"] = value["registration_token"]
-    if "status" in value:
-        import capo_marketplace_agreement.types.agreement_entitlement_status
-
-        out["status"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "status_reason_code" in value:
-        import capo_marketplace_agreement.types.agreement_entitlement_status_reason_code
-
-        out["statusReasonCode"] = (
-            capo_marketplace_agreement.types.agreement_entitlement_status_reason_code.serialize_cbor(
-                value["status_reason_code"]
-            )
-        )
-    if "license_arn" in value:
-        out["licenseArn"] = value["license_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgreementEntitlement:
     out: AgreementEntitlement = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:

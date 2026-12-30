@@ -17,20 +17,6 @@ class GetEnvironmentsForNetworkConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentsForNetworkConnectorResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.connector_reference_summary_list
-
-    out["ConnectorReferences"] = (
-        capo_amplifygen3.types.connector_reference_summary_list.serialize_json(
-            value["connector_references"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEnvironmentsForNetworkConnectorResponse:
     out: GetEnvironmentsForNetworkConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorReferences") is not None:

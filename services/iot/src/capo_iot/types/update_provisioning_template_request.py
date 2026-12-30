@@ -55,30 +55,3 @@ def serialize_json(value: UpdateProvisioningTemplateRequest) -> dict:
     if "remove_pre_provisioning_hook" in value:
         out["removePreProvisioningHook"] = value["remove_pre_provisioning_hook"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProvisioningTemplateRequest:
-    out: UpdateProvisioningTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    if data.get("defaultVersionId") is not None:
-        out["default_version_id"] = data["defaultVersionId"]
-    if data.get("provisioningRoleArn") is not None:
-        out["provisioning_role_arn"] = data["provisioningRoleArn"]
-    if data.get("preProvisioningHook") is not None:
-        import capo_iot.types.provisioning_hook
-
-        out["pre_provisioning_hook"] = (
-            capo_iot.types.provisioning_hook.deserialize_json(
-                data["preProvisioningHook"]
-            )
-        )
-    if data.get("removePreProvisioningHook") is not None:
-        out["remove_pre_provisioning_hook"] = data["removePreProvisioningHook"]
-    return out

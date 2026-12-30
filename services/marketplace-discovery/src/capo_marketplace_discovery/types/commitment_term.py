@@ -23,19 +23,6 @@ class CommitmentTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommitmentTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    out["currencyCode"] = value["currency_code"]
-    out["totalAmount"] = value["total_amount"]
-    return out
-
-
 def deserialize_json(data: dict) -> CommitmentTerm:
     out: CommitmentTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -49,28 +49,3 @@ def serialize_aws_json_1_0(value: CreateWorkloadEstimateRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CreateWorkloadEstimateRequest:
-    out: CreateWorkloadEstimateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("rateType") is not None:
-        import capo_bcm_pricing_calculator.types.workload_estimate_rate_type
-
-        out["rate_type"] = (
-            capo_bcm_pricing_calculator.types.workload_estimate_rate_type.deserialize_aws_json_1_0(
-                data["rateType"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bcm_pricing_calculator.types.tags
-
-        out["tags"] = capo_bcm_pricing_calculator.types.tags.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    return out

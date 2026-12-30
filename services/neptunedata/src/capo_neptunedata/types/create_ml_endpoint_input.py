@@ -46,26 +46,3 @@ def serialize_json(value: CreateMLEndpointInput) -> dict:
     if "volume_encryption_kms_key" in value:
         out["volumeEncryptionKMSKey"] = value["volume_encryption_kms_key"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateMLEndpointInput:
-    out: CreateMLEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("mlModelTrainingJobId") is not None:
-        out["ml_model_training_job_id"] = data["mlModelTrainingJobId"]
-    if data.get("mlModelTransformJobId") is not None:
-        out["ml_model_transform_job_id"] = data["mlModelTransformJobId"]
-    if data.get("update") is not None:
-        out["update"] = data["update"]
-    if data.get("neptuneIamRoleArn") is not None:
-        out["neptune_iam_role_arn"] = data["neptuneIamRoleArn"]
-    if data.get("modelName") is not None:
-        out["model_name"] = data["modelName"]
-    if data.get("instanceType") is not None:
-        out["instance_type"] = data["instanceType"]
-    if data.get("instanceCount") is not None:
-        out["instance_count"] = data["instanceCount"]
-    if data.get("volumeEncryptionKMSKey") is not None:
-        out["volume_encryption_kms_key"] = data["volumeEncryptionKMSKey"]
-    return out

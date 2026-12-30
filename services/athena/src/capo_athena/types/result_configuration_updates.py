@@ -73,34 +73,3 @@ def serialize_json(value: ResultConfigurationUpdates) -> dict:
     if "remove_acl_configuration" in value:
         out["RemoveAclConfiguration"] = value["remove_acl_configuration"]
     return out
-
-
-def deserialize_json(data: dict) -> ResultConfigurationUpdates:
-    out: ResultConfigurationUpdates = {}  # type: ignore[typeddict-item]
-    if data.get("OutputLocation") is not None:
-        out["output_location"] = data["OutputLocation"]
-    if data.get("RemoveOutputLocation") is not None:
-        out["remove_output_location"] = data["RemoveOutputLocation"]
-    if data.get("EncryptionConfiguration") is not None:
-        import capo_athena.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_athena.types.encryption_configuration.deserialize_json(
-                data["EncryptionConfiguration"]
-            )
-        )
-    if data.get("RemoveEncryptionConfiguration") is not None:
-        out["remove_encryption_configuration"] = data["RemoveEncryptionConfiguration"]
-    if data.get("ExpectedBucketOwner") is not None:
-        out["expected_bucket_owner"] = data["ExpectedBucketOwner"]
-    if data.get("RemoveExpectedBucketOwner") is not None:
-        out["remove_expected_bucket_owner"] = data["RemoveExpectedBucketOwner"]
-    if data.get("AclConfiguration") is not None:
-        import capo_athena.types.acl_configuration
-
-        out["acl_configuration"] = capo_athena.types.acl_configuration.deserialize_json(
-            data["AclConfiguration"]
-        )
-    if data.get("RemoveAclConfiguration") is not None:
-        out["remove_acl_configuration"] = data["RemoveAclConfiguration"]
-    return out

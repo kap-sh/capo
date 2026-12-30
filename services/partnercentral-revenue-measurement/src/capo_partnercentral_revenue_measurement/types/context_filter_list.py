@@ -22,18 +22,3 @@ def serialize_cbor(value: ContextFilterList) -> list:
             )
         )
     return out
-
-
-def deserialize_cbor(data: list) -> ContextFilterList:
-    import capo_partnercentral_revenue_measurement.types.context_filter
-
-    out: ContextFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_revenue_measurement.types.context_filter.deserialize_cbor(
-                item
-            )
-        )
-    return out

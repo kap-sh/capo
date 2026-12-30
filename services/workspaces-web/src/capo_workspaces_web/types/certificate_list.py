@@ -20,16 +20,3 @@ def serialize_json(value: CertificateList) -> list:
             capo_workspaces_web.types.certificate_authority_body.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> CertificateList:
-    import capo_workspaces_web.types.certificate_authority_body
-
-    out: CertificateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_workspaces_web.types.certificate_authority_body.deserialize_json(item)
-        )
-    return out

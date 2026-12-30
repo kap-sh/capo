@@ -26,20 +26,3 @@ def serialize_json(value: TagResourceInput) -> dict:
         value["tags"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> TagResourceInput:
-    out: TagResourceInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceARN") is not None:
-        out["resource_arn"] = data["ResourceARN"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("Tags") is not None:
-        import capo_observabilityadmin.types.tag_map_input
-
-        out["tags"] = capo_observabilityadmin.types.tag_map_input.deserialize_json(
-            data["Tags"]
-        )
-    else:
-        out["tags"] = {}
-    return out

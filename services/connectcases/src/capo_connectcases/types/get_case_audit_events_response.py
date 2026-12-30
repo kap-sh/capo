@@ -17,18 +17,6 @@ class GetCaseAuditEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaseAuditEventsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_connectcases.types.audit_events_list
-
-    out["auditEvents"] = capo_connectcases.types.audit_events_list.serialize_json(
-        value["audit_events"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCaseAuditEventsResponse:
     out: GetCaseAuditEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

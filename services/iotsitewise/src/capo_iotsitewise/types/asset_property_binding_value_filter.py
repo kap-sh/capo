@@ -21,16 +21,3 @@ def serialize_json(value: AssetPropertyBindingValueFilter) -> dict:
     out["assetId"] = value["asset_id"]
     out["propertyId"] = value["property_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AssetPropertyBindingValueFilter:
-    out: AssetPropertyBindingValueFilter = {}  # type: ignore[typeddict-item]
-    if data.get("assetId") is not None:
-        out["asset_id"] = data["assetId"]
-    else:
-        out["asset_id"] = ""
-    if data.get("propertyId") is not None:
-        out["property_id"] = data["propertyId"]
-    else:
-        out["property_id"] = ""
-    return out

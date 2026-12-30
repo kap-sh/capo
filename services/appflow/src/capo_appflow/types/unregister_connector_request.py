@@ -23,14 +23,3 @@ def serialize_json(value: UnregisterConnectorRequest) -> dict:
     if "force_delete" in value:
         out["forceDelete"] = value["force_delete"]
     return out
-
-
-def deserialize_json(data: dict) -> UnregisterConnectorRequest:
-    out: UnregisterConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectorLabel") is not None:
-        out["connector_label"] = data["connectorLabel"]
-    else:
-        out["connector_label"] = ""
-    if data.get("forceDelete") is not None:
-        out["force_delete"] = data["forceDelete"]
-    return out

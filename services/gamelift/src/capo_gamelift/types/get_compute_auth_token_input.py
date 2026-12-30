@@ -28,15 +28,6 @@ def serialize_aws_json_1_1(value: GetComputeAuthTokenInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetComputeAuthTokenInput:
-    out: GetComputeAuthTokenInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("ComputeName") is not None:
-        out["compute_name"] = data["ComputeName"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetComputeAuthTokenInput) -> dict:
     out: dict = {}
@@ -44,13 +35,4 @@ def serialize_cbor(value: GetComputeAuthTokenInput) -> dict:
         out["FleetId"] = value["fleet_id"]
     if "compute_name" in value:
         out["ComputeName"] = value["compute_name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetComputeAuthTokenInput:
-    out: GetComputeAuthTokenInput = {}  # type: ignore[typeddict-item]
-    if data.get("FleetId") is not None:
-        out["fleet_id"] = data["FleetId"]
-    if data.get("ComputeName") is not None:
-        out["compute_name"] = data["ComputeName"]
     return out

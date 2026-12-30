@@ -51,33 +51,6 @@ def serialize_json(value: CognitoOAuthConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CognitoOAuthConfigurationInput:
-    out: CognitoOAuthConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientAuthenticationConfiguration") is not None:
-        import capo_credentialbroker_control.types.client_authentication_configuration_input
-
-        out["client_authentication_configuration"] = (
-            capo_credentialbroker_control.types.client_authentication_configuration_input.deserialize_json(
-                data["clientAuthenticationConfiguration"]
-            )
-        )
-    if data.get("userPoolId") is not None:
-        out["user_pool_id"] = data["userPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("cognitoRegion") is not None:
-        out["cognito_region"] = data["cognitoRegion"]
-    if data.get("onBehalfOfTokenExchangeConfiguration") is not None:
-        import capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_input
-
-        out["on_behalf_of_token_exchange_configuration"] = (
-            capo_credentialbroker_control.types.on_behalf_of_token_exchange_configuration_input.deserialize_json(
-                data["onBehalfOfTokenExchangeConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CognitoOAuthConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_authentication_configuration" in value:

@@ -17,17 +17,6 @@ class CancelEnrichmentJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelEnrichmentJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_iotsitewise.types.enrichment_job_status
-
-    out["status"] = capo_iotsitewise.types.enrichment_job_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelEnrichmentJobResponse:
     out: CancelEnrichmentJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

@@ -8,11 +8,6 @@ class PutAgentRecommendationPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAgentRecommendationPolicyResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutAgentRecommendationPolicyResponse:
     out: PutAgentRecommendationPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -17,15 +17,6 @@ class ContainerAssociationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContainerAssociationSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ContainerAssociationSummary:
     out: ContainerAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
@@ -36,15 +27,6 @@ def deserialize_aws_json_1_0(data: dict) -> ContainerAssociationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerAssociationSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ContainerAssociationSummary:
     out: ContainerAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

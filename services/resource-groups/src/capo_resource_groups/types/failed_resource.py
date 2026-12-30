@@ -20,17 +20,6 @@ class FailedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedResource) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedResource:
     out: FailedResource = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

@@ -24,27 +24,6 @@ class UnprocessedStandardsControlAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedStandardsControlAssociation) -> dict:
-    out: dict = {}
-    if "standards_control_association_id" in value:
-        import capo_securityhub.types.standards_control_association_id
-
-        out["StandardsControlAssociationId"] = (
-            capo_securityhub.types.standards_control_association_id.serialize_json(
-                value["standards_control_association_id"]
-            )
-        )
-    if "error_code" in value:
-        import capo_securityhub.types.unprocessed_error_code
-
-        out["ErrorCode"] = capo_securityhub.types.unprocessed_error_code.serialize_json(
-            value["error_code"]
-        )
-    if "error_reason" in value:
-        out["ErrorReason"] = value["error_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedStandardsControlAssociation:
     out: UnprocessedStandardsControlAssociation = {}  # type: ignore[typeddict-item]
     if data.get("StandardsControlAssociationId") is not None:

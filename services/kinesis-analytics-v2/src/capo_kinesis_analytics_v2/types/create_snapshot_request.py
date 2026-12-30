@@ -37,24 +37,3 @@ def serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotRequest:
-    out: CreateSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("SnapshotName") is not None:
-        out["snapshot_name"] = data["SnapshotName"]
-    else:
-        out["snapshot_name"] = ""
-    if data.get("SnapshotDescription") is not None:
-        out["snapshot_description"] = data["SnapshotDescription"]
-    if data.get("Tags") is not None:
-        import capo_kinesis_analytics_v2.types.tags
-
-        out["tags"] = capo_kinesis_analytics_v2.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

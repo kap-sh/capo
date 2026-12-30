@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_agentcore_control.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.client_token
     import capo_bedrock_agentcore_control.types.clustering_config
@@ -121,83 +119,6 @@ def serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
 
         out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateOnlineEvaluationConfigRequest:
-    out: CreateOnlineEvaluationConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("onlineEvaluationConfigName") is not None:
-        out["online_evaluation_config_name"] = data["onlineEvaluationConfigName"]
-    else:
-        out["online_evaluation_config_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("rule") is not None:
-        import capo_bedrock_agentcore_control.types.rule
-
-        out["rule"] = capo_bedrock_agentcore_control.types.rule.deserialize_json(
-            data["rule"]
-        )
-    else:
-        raise DeserializationError("CreateOnlineEvaluationConfigRequest.rule required")
-    if data.get("dataSourceConfig") is not None:
-        import capo_bedrock_agentcore_control.types.data_source_config
-
-        out["data_source_config"] = (
-            capo_bedrock_agentcore_control.types.data_source_config.deserialize_json(
-                data["dataSourceConfig"]
-            )
-        )
-    else:
-        out["data_source_config"] = {"$unknown": {"name": ""}}
-    if data.get("evaluators") is not None:
-        import capo_bedrock_agentcore_control.types.evaluator_list
-
-        out["evaluators"] = (
-            capo_bedrock_agentcore_control.types.evaluator_list.deserialize_json(
-                data["evaluators"]
-            )
-        )
-    if data.get("insights") is not None:
-        import capo_bedrock_agentcore_control.types.insight_list
-
-        out["insights"] = (
-            capo_bedrock_agentcore_control.types.insight_list.deserialize_json(
-                data["insights"]
-            )
-        )
-    if data.get("clusteringConfig") is not None:
-        import capo_bedrock_agentcore_control.types.clustering_config
-
-        out["clustering_config"] = (
-            capo_bedrock_agentcore_control.types.clustering_config.deserialize_json(
-                data["clusteringConfig"]
-            )
-        )
-    if data.get("outputConfig") is not None:
-        import capo_bedrock_agentcore_control.types.output_config
-
-        out["output_config"] = (
-            capo_bedrock_agentcore_control.types.output_config.deserialize_json(
-                data["outputConfig"]
-            )
-        )
-    if data.get("evaluationExecutionRoleArn") is not None:
-        out["evaluation_execution_role_arn"] = data["evaluationExecutionRoleArn"]
-    else:
-        out["evaluation_execution_role_arn"] = ""
-    if data.get("enableOnCreate") is not None:
-        out["enable_on_create"] = data["enableOnCreate"]
-    else:
-        out["enable_on_create"] = False
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
         )
     return out
 

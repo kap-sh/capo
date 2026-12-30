@@ -9,15 +9,6 @@ WorkspaceList: TypeAlias = list["capo_grafana.types.workspace_summary.WorkspaceS
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceList) -> list:
-    import capo_grafana.types.workspace_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_grafana.types.workspace_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> WorkspaceList:
     import capo_grafana.types.workspace_summary
 

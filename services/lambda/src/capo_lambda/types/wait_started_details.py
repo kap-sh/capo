@@ -17,17 +17,6 @@ class WaitStartedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaitStartedDetails) -> dict:
-    out: dict = {}
-    out["Duration"] = value["duration"]
-    import capo_lambda.types.execution_timestamp
-
-    out["ScheduledEndTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-        value["scheduled_end_timestamp"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> WaitStartedDetails:
     out: WaitStartedDetails = {}  # type: ignore[typeddict-item]
     if data.get("Duration") is not None:

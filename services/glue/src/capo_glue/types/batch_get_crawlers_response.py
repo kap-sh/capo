@@ -17,25 +17,6 @@ class BatchGetCrawlersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetCrawlersResponse) -> dict:
-    out: dict = {}
-    if "crawlers" in value:
-        import capo_glue.types.crawler_list
-
-        out["Crawlers"] = capo_glue.types.crawler_list.serialize_aws_json_1_1(
-            value["crawlers"]
-        )
-    if "crawlers_not_found" in value:
-        import capo_glue.types.crawler_name_list
-
-        out["CrawlersNotFound"] = (
-            capo_glue.types.crawler_name_list.serialize_aws_json_1_1(
-                value["crawlers_not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetCrawlersResponse:
     out: BatchGetCrawlersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Crawlers") is not None:

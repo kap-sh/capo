@@ -11,7 +11,3 @@ ExcludeTestList: TypeAlias = list["capo_database_migration_service.types.string.
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ExcludeTestList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> ExcludeTestList:
-    return [item for item in data if item is not None]

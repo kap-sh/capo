@@ -35,27 +35,6 @@ def serialize_json(value: CreateSourceNetworkRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateSourceNetworkRequest:
-    out: CreateSourceNetworkRequest = {}  # type: ignore[typeddict-item]
-    if data.get("vpcID") is not None:
-        out["vpc_id"] = data["vpcID"]
-    else:
-        out["vpc_id"] = ""
-    if data.get("originAccountID") is not None:
-        out["origin_account_id"] = data["originAccountID"]
-    else:
-        out["origin_account_id"] = ""
-    if data.get("originRegion") is not None:
-        out["origin_region"] = data["originRegion"]
-    else:
-        out["origin_region"] = ""
-    if data.get("tags") is not None:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateSourceNetworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

@@ -20,14 +20,6 @@ class CreateBearerTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBearerTokenResponse) -> dict:
-    out: dict = {}
-    out["access_token"] = value["access_token"]
-    out["token_type"] = value["token_type"]
-    out["expires_in"] = value["expires_in"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateBearerTokenResponse:
     out: CreateBearerTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("access_token") is not None:

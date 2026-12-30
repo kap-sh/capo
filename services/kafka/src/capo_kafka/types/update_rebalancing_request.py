@@ -30,20 +30,3 @@ def serialize_json(value: UpdateRebalancingRequest) -> dict:
             value["rebalancing"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRebalancingRequest:
-    out: UpdateRebalancingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterArn") is not None:
-        out["cluster_arn"] = data["ClusterArn"]
-    else:
-        out["cluster_arn"] = ""
-    if data.get("currentVersion") is not None:
-        out["current_version"] = data["currentVersion"]
-    if data.get("rebalancing") is not None:
-        import capo_kafka.types.rebalancing
-
-        out["rebalancing"] = capo_kafka.types.rebalancing.deserialize_json(
-            data["rebalancing"]
-        )
-    return out

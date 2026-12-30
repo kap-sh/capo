@@ -14,13 +14,6 @@ class HttpUrlDestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpUrlDestinationSummary) -> dict:
-    out: dict = {}
-    if "confirmation_url" in value:
-        out["confirmationUrl"] = value["confirmation_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> HttpUrlDestinationSummary:
     out: HttpUrlDestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("confirmationUrl") is not None:

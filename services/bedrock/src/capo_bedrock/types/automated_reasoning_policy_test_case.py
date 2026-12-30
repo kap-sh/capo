@@ -37,39 +37,6 @@ class AutomatedReasoningPolicyTestCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyTestCase) -> dict:
-    out: dict = {}
-    out["testCaseId"] = value["test_case_id"]
-    out["guardContent"] = value["guard_content"]
-    if "query_content" in value:
-        out["queryContent"] = value["query_content"]
-    if "expected_aggregated_findings_result" in value:
-        import capo_bedrock.types.automated_reasoning_check_result
-
-        out["expectedAggregatedFindingsResult"] = (
-            capo_bedrock.types.automated_reasoning_check_result.serialize_json(
-                value["expected_aggregated_findings_result"]
-            )
-        )
-    import capo_bedrock.types.timestamp
-
-    out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(value["created_at"])
-    import capo_bedrock.types.timestamp
-
-    out["updatedAt"] = capo_bedrock.types.timestamp.serialize_json(value["updated_at"])
-    if "confidence_threshold" in value:
-        out["confidenceThreshold"] = (
-            "NaN"
-            if value["confidence_threshold"] != value["confidence_threshold"]
-            else "Infinity"
-            if value["confidence_threshold"] == float("inf")
-            else "-Infinity"
-            if value["confidence_threshold"] == float("-inf")
-            else value["confidence_threshold"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomatedReasoningPolicyTestCase:
     out: AutomatedReasoningPolicyTestCase = {}  # type: ignore[typeddict-item]
     if data.get("testCaseId") is not None:

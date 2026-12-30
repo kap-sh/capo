@@ -43,52 +43,6 @@ class BrandDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandDetail) -> dict:
-    out: dict = {}
-    out["BrandId"] = value["brand_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "brand_status" in value:
-        import capo_quicksight.types.brand_status
-
-        out["BrandStatus"] = capo_quicksight.types.brand_status.serialize_json(
-            value["brand_status"]
-        )
-    if "created_time" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["LastUpdatedTime"] = (
-            capo_quicksight.types._prelude.timestamp.serialize_json(
-                value["last_updated_time"]
-            )
-        )
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    if "version_status" in value:
-        import capo_quicksight.types.brand_version_status
-
-        out["VersionStatus"] = (
-            capo_quicksight.types.brand_version_status.serialize_json(
-                value["version_status"]
-            )
-        )
-    if "errors" in value:
-        import capo_quicksight.types.error_list
-
-        out["Errors"] = capo_quicksight.types.error_list.serialize_json(value["errors"])
-    if "logo" in value:
-        import capo_quicksight.types.logo
-
-        out["Logo"] = capo_quicksight.types.logo.serialize_json(value["logo"])
-    return out
-
-
 def deserialize_json(data: dict) -> BrandDetail:
     out: BrandDetail = {}  # type: ignore[typeddict-item]
     if data.get("BrandId") is not None:

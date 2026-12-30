@@ -20,23 +20,6 @@ class ErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ErrorDetail) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        import capo_eks.types.error_code
-
-        out["errorCode"] = capo_eks.types.error_code.serialize_json(value["error_code"])
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "resource_ids" in value:
-        import capo_eks.types.string_list
-
-        out["resourceIds"] = capo_eks.types.string_list.serialize_json(
-            value["resource_ids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ErrorDetail:
     out: ErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

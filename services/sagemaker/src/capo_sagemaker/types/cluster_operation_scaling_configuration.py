@@ -24,17 +24,6 @@ class ClusterOperationScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterOperationScalingConfiguration) -> dict:
-    out: dict = {}
-    if "current_count" in value:
-        out["CurrentCount"] = value["current_count"]
-    if "target_count" in value:
-        out["TargetCount"] = value["target_count"]
-    if "min_count" in value:
-        out["MinCount"] = value["min_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterOperationScalingConfiguration:
     out: ClusterOperationScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CurrentCount") is not None:

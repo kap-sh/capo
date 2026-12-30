@@ -8,11 +8,6 @@ class PutUserStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutUserStatusResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PutUserStatusResponse:
     out: PutUserStatusResponse = {}  # type: ignore[typeddict-item]
     return out

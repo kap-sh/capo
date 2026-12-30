@@ -18,14 +18,3 @@ def serialize_json(value: TagOrConditionList) -> list:
     for item in value:
         out.append(capo_connect.types.tag_and_condition_list.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TagOrConditionList:
-    import capo_connect.types.tag_and_condition_list
-
-    out: TagOrConditionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.tag_and_condition_list.deserialize_json(item))
-    return out

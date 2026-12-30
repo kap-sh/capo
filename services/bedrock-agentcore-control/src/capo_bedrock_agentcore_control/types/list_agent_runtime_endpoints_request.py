@@ -27,16 +27,3 @@ class ListAgentRuntimeEndpointsRequest(TypedDict, closed=True):
 def serialize_json(value: ListAgentRuntimeEndpointsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAgentRuntimeEndpointsRequest:
-    out: ListAgentRuntimeEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("agentRuntimeId") is not None:
-        out["agent_runtime_id"] = data["agentRuntimeId"]
-    else:
-        out["agent_runtime_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

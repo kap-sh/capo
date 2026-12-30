@@ -18,21 +18,6 @@ class StatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusReason) -> dict:
-    out: dict = {}
-    import capo_dsql.types.stream_failure_error_code
-
-    out["error"] = capo_dsql.types.stream_failure_error_code.serialize_json(
-        value["error"]
-    )
-    import capo_dsql.types._prelude.timestamp
-
-    out["updatedAt"] = capo_dsql.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StatusReason:
     out: StatusReason = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

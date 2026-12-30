@@ -11,9 +11,5 @@ SlotTypeCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotTypeCategory) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SlotTypeCategory:
     return cast(SlotTypeCategory, data)

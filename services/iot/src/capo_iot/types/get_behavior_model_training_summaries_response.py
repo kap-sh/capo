@@ -19,21 +19,6 @@ class GetBehaviorModelTrainingSummariesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBehaviorModelTrainingSummariesResponse) -> dict:
-    out: dict = {}
-    if "summaries" in value:
-        import capo_iot.types.behavior_model_training_summaries
-
-        out["summaries"] = (
-            capo_iot.types.behavior_model_training_summaries.serialize_json(
-                value["summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetBehaviorModelTrainingSummariesResponse:
     out: GetBehaviorModelTrainingSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:

@@ -20,20 +20,6 @@ class ControlMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlMapping) -> dict:
-    out: dict = {}
-    out["ControlArn"] = value["control_arn"]
-    import capo_controlcatalog.types.mapping_type
-
-    out["MappingType"] = capo_controlcatalog.types.mapping_type.serialize_json(
-        value["mapping_type"]
-    )
-    import capo_controlcatalog.types.mapping
-
-    out["Mapping"] = capo_controlcatalog.types.mapping.serialize_json(value["mapping"])
-    return out
-
-
 def deserialize_json(data: dict) -> ControlMapping:
     out: ControlMapping = {}  # type: ignore[typeddict-item]
     if data.get("ControlArn") is not None:

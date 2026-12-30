@@ -12,18 +12,8 @@ EnaSupport: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: EnaSupport) -> str:
-    return value
-
-
 def from_ec2_query_text(text: str) -> EnaSupport:
     return cast(EnaSupport, text)
-
-
-def serialize_ec2_query(
-    value: EnaSupport, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
 
 
 def deserialize_ec2_query(el: Element) -> EnaSupport:

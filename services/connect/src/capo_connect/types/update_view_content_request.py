@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.view_id
     import capo_connect.types.view_input_content
@@ -35,35 +33,6 @@ def serialize_json(value: UpdateViewContentRequest) -> dict:
     out["Content"] = capo_connect.types.view_input_content.serialize_json(
         value["content"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateViewContentRequest:
-    out: UpdateViewContentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ViewId") is not None:
-        out["view_id"] = data["ViewId"]
-    else:
-        out["view_id"] = ""
-    if data.get("Status") is not None:
-        import capo_connect.types.view_status
-
-        out["status"] = capo_connect.types.view_status.deserialize_json(data["Status"])
-    else:
-        import typing
-
-        out["status"] = typing.cast("capo_connect.types.view_status.ViewStatus", "")
-    if data.get("Content") is not None:
-        import capo_connect.types.view_input_content
-
-        out["content"] = capo_connect.types.view_input_content.deserialize_json(
-            data["Content"]
-        )
-    else:
-        raise DeserializationError("UpdateViewContentRequest.content required")
     return out
 
 

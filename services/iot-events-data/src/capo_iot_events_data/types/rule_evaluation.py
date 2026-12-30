@@ -16,19 +16,6 @@ class RuleEvaluation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleEvaluation) -> dict:
-    out: dict = {}
-    if "simple_rule_evaluation" in value:
-        import capo_iot_events_data.types.simple_rule_evaluation
-
-        out["simpleRuleEvaluation"] = (
-            capo_iot_events_data.types.simple_rule_evaluation.serialize_json(
-                value["simple_rule_evaluation"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RuleEvaluation:
     out: RuleEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("simpleRuleEvaluation") is not None:

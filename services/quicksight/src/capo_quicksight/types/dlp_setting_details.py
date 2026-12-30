@@ -37,44 +37,6 @@ class DlpSettingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DlpSettingDetails) -> dict:
-    out: dict = {}
-    out["DlpSettingId"] = value["dlp_setting_id"]
-    out["Name"] = value["name"]
-    out["Arn"] = value["arn"]
-    import capo_quicksight.types.dlp_setting_status
-
-    out["Status"] = capo_quicksight.types.dlp_setting_status.serialize_json(
-        value["status"]
-    )
-    import capo_quicksight.types.dlp_provider_type
-
-    out["ProviderType"] = capo_quicksight.types.dlp_provider_type.serialize_json(
-        value["provider_type"]
-    )
-    import capo_quicksight.types.provider_config
-
-    out["ProviderConfig"] = capo_quicksight.types.provider_config.serialize_json(
-        value["provider_config"]
-    )
-    import capo_quicksight.types.dlp_action
-
-    out["ProviderOutageAction"] = capo_quicksight.types.dlp_action.serialize_json(
-        value["provider_outage_action"]
-    )
-    import capo_quicksight.types.timestamp
-
-    out["CreatedAt"] = capo_quicksight.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_quicksight.types.timestamp
-
-    out["UpdatedAt"] = capo_quicksight.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DlpSettingDetails:
     out: DlpSettingDetails = {}  # type: ignore[typeddict-item]
     if data.get("DlpSettingId") is not None:

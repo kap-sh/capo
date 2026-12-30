@@ -20,16 +20,3 @@ class DeleteCommandExecutionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCommandExecutionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCommandExecutionRequest:
-    out: DeleteCommandExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("targetArn") is not None:
-        out["target_arn"] = data["targetArn"]
-    else:
-        out["target_arn"] = ""
-    return out

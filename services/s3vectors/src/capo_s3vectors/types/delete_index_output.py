@@ -8,11 +8,6 @@ class DeleteIndexOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIndexOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteIndexOutput:
     out: DeleteIndexOutput = {}  # type: ignore[typeddict-item]
     return out

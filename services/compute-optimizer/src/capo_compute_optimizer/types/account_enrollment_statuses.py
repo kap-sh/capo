@@ -11,19 +11,6 @@ AccountEnrollmentStatuses: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountEnrollmentStatuses) -> list:
-    import capo_compute_optimizer.types.account_enrollment_status
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer.types.account_enrollment_status.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> AccountEnrollmentStatuses:
     import capo_compute_optimizer.types.account_enrollment_status
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> AccountEnrollmentStatuses:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccountEnrollmentStatuses) -> list:
-    import capo_compute_optimizer.types.account_enrollment_status
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer.types.account_enrollment_status.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> AccountEnrollmentStatuses:
     import capo_compute_optimizer.types.account_enrollment_status
 

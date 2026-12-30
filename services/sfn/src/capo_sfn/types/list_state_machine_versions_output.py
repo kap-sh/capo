@@ -19,20 +19,6 @@ class ListStateMachineVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListStateMachineVersionsOutput) -> dict:
-    out: dict = {}
-    import capo_sfn.types.state_machine_version_list
-
-    out["stateMachineVersions"] = (
-        capo_sfn.types.state_machine_version_list.serialize_aws_json_1_0(
-            value["state_machine_versions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListStateMachineVersionsOutput:
     out: ListStateMachineVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineVersions") is not None:

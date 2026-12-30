@@ -17,19 +17,6 @@ class ListInvitationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInvitationsResponse) -> dict:
-    out: dict = {}
-    if "invitations" in value:
-        import capo_guardduty.types.invitations
-
-        out["invitations"] = capo_guardduty.types.invitations.serialize_json(
-            value["invitations"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListInvitationsResponse:
     out: ListInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("invitations") is not None:

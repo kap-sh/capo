@@ -19,21 +19,6 @@ class ListTelemetryPipelinesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTelemetryPipelinesOutput) -> dict:
-    out: dict = {}
-    if "pipeline_summaries" in value:
-        import capo_observabilityadmin.types.telemetry_pipeline_summaries
-
-        out["PipelineSummaries"] = (
-            capo_observabilityadmin.types.telemetry_pipeline_summaries.serialize_json(
-                value["pipeline_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTelemetryPipelinesOutput:
     out: ListTelemetryPipelinesOutput = {}  # type: ignore[typeddict-item]
     if data.get("PipelineSummaries") is not None:

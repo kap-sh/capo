@@ -55,69 +55,6 @@ class GameServerContainerDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameServerContainerDefinition) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["ContainerName"] = value["container_name"]
-    if "depends_on" in value:
-        import capo_gamelift.types.container_dependency_list
-
-        out["DependsOn"] = (
-            capo_gamelift.types.container_dependency_list.serialize_aws_json_1_1(
-                value["depends_on"]
-            )
-        )
-    if "mount_points" in value:
-        import capo_gamelift.types.container_mount_point_list
-
-        out["MountPoints"] = (
-            capo_gamelift.types.container_mount_point_list.serialize_aws_json_1_1(
-                value["mount_points"]
-            )
-        )
-    if "environment_override" in value:
-        import capo_gamelift.types.container_environment_list
-
-        out["EnvironmentOverride"] = (
-            capo_gamelift.types.container_environment_list.serialize_aws_json_1_1(
-                value["environment_override"]
-            )
-        )
-    if "image_uri" in value:
-        out["ImageUri"] = value["image_uri"]
-    if "port_configuration" in value:
-        import capo_gamelift.types.container_port_configuration
-
-        out["PortConfiguration"] = (
-            capo_gamelift.types.container_port_configuration.serialize_aws_json_1_1(
-                value["port_configuration"]
-            )
-        )
-    if "resolved_image_digest" in value:
-        out["ResolvedImageDigest"] = value["resolved_image_digest"]
-    if "server_sdk_version" in value:
-        out["ServerSdkVersion"] = value["server_sdk_version"]
-    if "linux_capabilities" in value:
-        import capo_gamelift.types.linux_capabilities
-
-        out["LinuxCapabilities"] = (
-            capo_gamelift.types.linux_capabilities.serialize_aws_json_1_1(
-                value["linux_capabilities"]
-            )
-        )
-    if "vcpu" in value:
-        out["Vcpu"] = (
-            "NaN"
-            if value["vcpu"] != value["vcpu"]
-            else "Infinity"
-            if value["vcpu"] == float("inf")
-            else "-Infinity"
-            if value["vcpu"] == float("-inf")
-            else value["vcpu"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GameServerContainerDefinition:
     out: GameServerContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
@@ -174,59 +111,6 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerContainerDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameServerContainerDefinition) -> dict:
-    out: dict = {}
-    if "container_name" in value:
-        out["ContainerName"] = value["container_name"]
-    if "depends_on" in value:
-        import capo_gamelift.types.container_dependency_list
-
-        out["DependsOn"] = capo_gamelift.types.container_dependency_list.serialize_cbor(
-            value["depends_on"]
-        )
-    if "mount_points" in value:
-        import capo_gamelift.types.container_mount_point_list
-
-        out["MountPoints"] = (
-            capo_gamelift.types.container_mount_point_list.serialize_cbor(
-                value["mount_points"]
-            )
-        )
-    if "environment_override" in value:
-        import capo_gamelift.types.container_environment_list
-
-        out["EnvironmentOverride"] = (
-            capo_gamelift.types.container_environment_list.serialize_cbor(
-                value["environment_override"]
-            )
-        )
-    if "image_uri" in value:
-        out["ImageUri"] = value["image_uri"]
-    if "port_configuration" in value:
-        import capo_gamelift.types.container_port_configuration
-
-        out["PortConfiguration"] = (
-            capo_gamelift.types.container_port_configuration.serialize_cbor(
-                value["port_configuration"]
-            )
-        )
-    if "resolved_image_digest" in value:
-        out["ResolvedImageDigest"] = value["resolved_image_digest"]
-    if "server_sdk_version" in value:
-        out["ServerSdkVersion"] = value["server_sdk_version"]
-    if "linux_capabilities" in value:
-        import capo_gamelift.types.linux_capabilities
-
-        out["LinuxCapabilities"] = (
-            capo_gamelift.types.linux_capabilities.serialize_cbor(
-                value["linux_capabilities"]
-            )
-        )
-    if "vcpu" in value:
-        out["Vcpu"] = value["vcpu"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GameServerContainerDefinition:
     out: GameServerContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:

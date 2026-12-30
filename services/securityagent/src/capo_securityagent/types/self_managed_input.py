@@ -29,17 +29,6 @@ def serialize_json(value: SelfManagedInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SelfManagedInput:
-    out: SelfManagedInput = {}  # type: ignore[typeddict-item]
-    if data.get("resourceConfigurationId") is not None:
-        out["resource_configuration_id"] = data["resourceConfigurationId"]
-    else:
-        out["resource_configuration_id"] = ""
-    if data.get("certificate") is not None:
-        out["certificate"] = data["certificate"]
-    return out
-
-
 def redact_sensitive(value: SelfManagedInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:

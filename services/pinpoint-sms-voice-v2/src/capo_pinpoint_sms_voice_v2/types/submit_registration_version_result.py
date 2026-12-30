@@ -28,23 +28,6 @@ class SubmitRegistrationVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SubmitRegistrationVersionResult) -> dict:
-    out: dict = {}
-    out["RegistrationArn"] = value["registration_arn"]
-    out["RegistrationId"] = value["registration_id"]
-    out["VersionNumber"] = value["version_number"]
-    out["RegistrationVersionStatus"] = value["registration_version_status"]
-    import capo_pinpoint_sms_voice_v2.types.registration_version_status_history
-
-    out["RegistrationVersionStatusHistory"] = (
-        capo_pinpoint_sms_voice_v2.types.registration_version_status_history.serialize_aws_json_1_0(
-            value["registration_version_status_history"]
-        )
-    )
-    out["AwsReview"] = value.get("aws_review", False)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SubmitRegistrationVersionResult:
     out: SubmitRegistrationVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:

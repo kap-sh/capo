@@ -11,15 +11,6 @@ class StringChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringChange) -> dict:
-    out: dict = {}
-    if "old_value" in value:
-        out["oldValue"] = value["old_value"]
-    if "new_value" in value:
-        out["newValue"] = value["new_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> StringChange:
     out: StringChange = {}  # type: ignore[typeddict-item]
     if data.get("oldValue") is not None:

@@ -13,20 +13,6 @@ LaunchConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: LaunchConfigurationList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.launch_configuration
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.launch_configuration.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> LaunchConfigurationList:
     import capo_elastic_beanstalk.types.launch_configuration
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> LaunchConfigurationList:
             capo_elastic_beanstalk.types.launch_configuration.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: LaunchConfigurationList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elastic_beanstalk.types.launch_configuration
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.launch_configuration.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> LaunchConfigurationList:

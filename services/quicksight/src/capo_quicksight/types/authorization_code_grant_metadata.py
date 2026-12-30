@@ -49,35 +49,6 @@ def serialize_json(value: AuthorizationCodeGrantMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizationCodeGrantMetadata:
-    out: AuthorizationCodeGrantMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("BaseEndpoint") is not None:
-        out["base_endpoint"] = data["BaseEndpoint"]
-    else:
-        out["base_endpoint"] = ""
-    if data.get("RedirectUrl") is not None:
-        out["redirect_url"] = data["RedirectUrl"]
-    else:
-        out["redirect_url"] = ""
-    if data.get("AuthorizationCodeGrantCredentialsSource") is not None:
-        import capo_quicksight.types.authorization_code_grant_credentials_source
-
-        out["authorization_code_grant_credentials_source"] = (
-            capo_quicksight.types.authorization_code_grant_credentials_source.deserialize_json(
-                data["AuthorizationCodeGrantCredentialsSource"]
-            )
-        )
-    if data.get("AuthorizationCodeGrantCredentialsDetails") is not None:
-        import capo_quicksight.types.authorization_code_grant_credentials_details
-
-        out["authorization_code_grant_credentials_details"] = (
-            capo_quicksight.types.authorization_code_grant_credentials_details.deserialize_json(
-                data["AuthorizationCodeGrantCredentialsDetails"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AuthorizationCodeGrantMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_code_grant_credentials_details" in value:

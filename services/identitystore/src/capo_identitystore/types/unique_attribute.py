@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UniqueAttribute) -> dict:
     out["AttributePath"] = value["attribute_path"]
     out["AttributeValue"] = value["attribute_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UniqueAttribute:
-    out: UniqueAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("AttributePath") is not None:
-        out["attribute_path"] = data["AttributePath"]
-    else:
-        out["attribute_path"] = ""
-    if data.get("AttributeValue") is not None:
-        out["attribute_value"] = data["AttributeValue"]
-    else:
-        out["attribute_value"] = None
-    return out

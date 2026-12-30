@@ -14,12 +14,6 @@ class AssignedVariablesDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssignedVariablesDetails) -> dict:
-    out: dict = {}
-    out["truncated"] = value.get("truncated", False)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AssignedVariablesDetails:
     out: AssignedVariablesDetails = {}  # type: ignore[typeddict-item]
     if data.get("truncated") is not None:

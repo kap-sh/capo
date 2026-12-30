@@ -10,9 +10,5 @@ IsMonitoredByJob: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsMonitoredByJob) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> IsMonitoredByJob:
     return cast(IsMonitoredByJob, data)

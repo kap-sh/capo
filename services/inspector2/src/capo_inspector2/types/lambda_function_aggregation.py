@@ -64,38 +64,3 @@ def serialize_json(value: LambdaFunctionAggregation) -> dict:
     if "sort_by" in value:
         out["sortBy"] = value["sort_by"]
     return out
-
-
-def deserialize_json(data: dict) -> LambdaFunctionAggregation:
-    out: LambdaFunctionAggregation = {}  # type: ignore[typeddict-item]
-    if data.get("resourceIds") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["resource_ids"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["resourceIds"]
-        )
-    if data.get("functionNames") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["function_names"] = (
-            capo_inspector2.types.string_filter_list.deserialize_json(
-                data["functionNames"]
-            )
-        )
-    if data.get("runtimes") is not None:
-        import capo_inspector2.types.string_filter_list
-
-        out["runtimes"] = capo_inspector2.types.string_filter_list.deserialize_json(
-            data["runtimes"]
-        )
-    if data.get("functionTags") is not None:
-        import capo_inspector2.types.map_filter_list
-
-        out["function_tags"] = capo_inspector2.types.map_filter_list.deserialize_json(
-            data["functionTags"]
-        )
-    if data.get("sortOrder") is not None:
-        out["sort_order"] = data["sortOrder"]
-    if data.get("sortBy") is not None:
-        out["sort_by"] = data["sortBy"]
-    return out

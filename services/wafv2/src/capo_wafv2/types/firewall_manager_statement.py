@@ -21,27 +21,6 @@ class FirewallManagerStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallManagerStatement) -> dict:
-    out: dict = {}
-    if "managed_rule_group_statement" in value:
-        import capo_wafv2.types.managed_rule_group_statement
-
-        out["ManagedRuleGroupStatement"] = (
-            capo_wafv2.types.managed_rule_group_statement.serialize_aws_json_1_1(
-                value["managed_rule_group_statement"]
-            )
-        )
-    if "rule_group_reference_statement" in value:
-        import capo_wafv2.types.rule_group_reference_statement
-
-        out["RuleGroupReferenceStatement"] = (
-            capo_wafv2.types.rule_group_reference_statement.serialize_aws_json_1_1(
-                value["rule_group_reference_statement"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FirewallManagerStatement:
     out: FirewallManagerStatement = {}  # type: ignore[typeddict-item]
     if data.get("ManagedRuleGroupStatement") is not None:

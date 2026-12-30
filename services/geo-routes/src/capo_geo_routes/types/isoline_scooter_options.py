@@ -60,29 +60,6 @@ def serialize_json(value: IsolineScooterOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IsolineScooterOptions:
-    out: IsolineScooterOptions = {}  # type: ignore[typeddict-item]
-    if data.get("EngineType") is not None:
-        import capo_geo_routes.types.isoline_engine_type
-
-        out["engine_type"] = capo_geo_routes.types.isoline_engine_type.deserialize_json(
-            data["EngineType"]
-        )
-    if data.get("LicensePlate") is not None:
-        import capo_geo_routes.types.isoline_vehicle_license_plate
-
-        out["license_plate"] = (
-            capo_geo_routes.types.isoline_vehicle_license_plate.deserialize_json(
-                data["LicensePlate"]
-            )
-        )
-    if data.get("MaxSpeed") is not None:
-        out["max_speed"] = float(data["MaxSpeed"])
-    if data.get("Occupancy") is not None:
-        out["occupancy"] = data["Occupancy"]
-    return out
-
-
 def redact_sensitive(value: IsolineScooterOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "engine_type" in value:

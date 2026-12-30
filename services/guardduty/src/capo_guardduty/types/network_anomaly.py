@@ -30,27 +30,6 @@ class NetworkAnomaly(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkAnomaly) -> dict:
-    out: dict = {}
-    if "baseline_bytes" in value:
-        out["baselineBytes"] = value["baseline_bytes"]
-    if "deviation" in value:
-        out["deviation"] = value["deviation"]
-    if "profile_age_days" in value:
-        out["profileAgeDays"] = value["profile_age_days"]
-    if "remote_service" in value:
-        out["remoteService"] = value["remote_service"]
-    if "remote_region" in value:
-        out["remoteRegion"] = value["remote_region"]
-    if "duration" in value:
-        out["duration"] = value["duration"]
-    if "reset_ratio" in value:
-        out["resetRatio"] = value["reset_ratio"]
-    if "target_host_count" in value:
-        out["targetHostCount"] = value["target_host_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkAnomaly:
     out: NetworkAnomaly = {}  # type: ignore[typeddict-item]
     if data.get("baselineBytes") is not None:

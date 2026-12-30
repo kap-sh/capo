@@ -24,19 +24,6 @@ class AssociateFirewallPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateFirewallPolicyResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    if "firewall_policy_arn" in value:
-        out["FirewallPolicyArn"] = value["firewall_policy_arn"]
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AssociateFirewallPolicyResponse:
     out: AssociateFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
@@ -51,19 +38,6 @@ def deserialize_aws_json_1_0(data: dict) -> AssociateFirewallPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateFirewallPolicyResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    if "firewall_policy_arn" in value:
-        out["FirewallPolicyArn"] = value["firewall_policy_arn"]
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AssociateFirewallPolicyResponse:
     out: AssociateFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:

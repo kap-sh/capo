@@ -17,20 +17,6 @@ class ListWorkflowStepGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkflowStepGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_migrationhuborchestrator.types.workflow_step_groups_summary_list
-
-    out["workflowStepGroupsSummary"] = (
-        capo_migrationhuborchestrator.types.workflow_step_groups_summary_list.serialize_json(
-            value["workflow_step_groups_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListWorkflowStepGroupsResponse:
     out: ListWorkflowStepGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

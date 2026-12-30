@@ -17,18 +17,6 @@ class ListPromptsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPromptsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.prompt_summaries
-
-    out["promptSummaries"] = capo_bedrock_agent.types.prompt_summaries.serialize_json(
-        value["prompt_summaries"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPromptsResponse:
     out: ListPromptsResponse = {}  # type: ignore[typeddict-item]
     if data.get("promptSummaries") is not None:

@@ -27,16 +27,3 @@ def serialize_json(value: ListRemoteSourceActionsRequestFilters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListRemoteSourceActionsRequestFilters:
-    out: ListRemoteSourceActionsRequestFilters = {}  # type: ignore[typeddict-item]
-    if data.get("remoteSourceActionIDs") is not None:
-        import capo_mgn.types.remote_source_action_i_ds_filter
-
-        out["remote_source_action_i_ds"] = (
-            capo_mgn.types.remote_source_action_i_ds_filter.deserialize_json(
-                data["remoteSourceActionIDs"]
-            )
-        )
-    return out

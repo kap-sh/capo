@@ -28,24 +28,6 @@ class PatchBaselineIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchBaselineIdentity) -> dict:
-    out: dict = {}
-    if "baseline_id" in value:
-        out["BaselineId"] = value["baseline_id"]
-    if "baseline_name" in value:
-        out["BaselineName"] = value["baseline_name"]
-    if "operating_system" in value:
-        import capo_ssm.types.operating_system
-
-        out["OperatingSystem"] = capo_ssm.types.operating_system.serialize_aws_json_1_1(
-            value["operating_system"]
-        )
-    if "baseline_description" in value:
-        out["BaselineDescription"] = value["baseline_description"]
-    out["DefaultBaseline"] = value.get("default_baseline", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PatchBaselineIdentity:
     out: PatchBaselineIdentity = {}  # type: ignore[typeddict-item]
     if data.get("BaselineId") is not None:

@@ -16,15 +16,6 @@ class ApplySchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplySchemaResponse) -> dict:
-    out: dict = {}
-    if "applied_schema_arn" in value:
-        out["AppliedSchemaArn"] = value["applied_schema_arn"]
-    if "directory_arn" in value:
-        out["DirectoryArn"] = value["directory_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ApplySchemaResponse:
     out: ApplySchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppliedSchemaArn") is not None:

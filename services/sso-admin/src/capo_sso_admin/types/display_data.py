@@ -20,17 +20,6 @@ class DisplayData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisplayData) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "icon_url" in value:
-        out["IconUrl"] = value["icon_url"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DisplayData:
     out: DisplayData = {}  # type: ignore[typeddict-item]
     if data.get("DisplayName") is not None:

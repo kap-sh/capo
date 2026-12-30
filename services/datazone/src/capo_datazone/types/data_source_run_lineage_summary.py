@@ -16,17 +16,6 @@ class DataSourceRunLineageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceRunLineageSummary) -> dict:
-    out: dict = {}
-    if "import_status" in value:
-        import capo_datazone.types.lineage_import_status
-
-        out["importStatus"] = capo_datazone.types.lineage_import_status.serialize_json(
-            value["import_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataSourceRunLineageSummary:
     out: DataSourceRunLineageSummary = {}  # type: ignore[typeddict-item]
     if data.get("importStatus") is not None:

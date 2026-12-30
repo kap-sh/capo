@@ -16,19 +16,6 @@ class GetColumnStatisticsTaskSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetColumnStatisticsTaskSettingsResponse) -> dict:
-    out: dict = {}
-    if "column_statistics_task_settings" in value:
-        import capo_glue.types.column_statistics_task_settings
-
-        out["ColumnStatisticsTaskSettings"] = (
-            capo_glue.types.column_statistics_task_settings.serialize_aws_json_1_1(
-                value["column_statistics_task_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetColumnStatisticsTaskSettingsResponse:
     out: GetColumnStatisticsTaskSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ColumnStatisticsTaskSettings") is not None:

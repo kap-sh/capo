@@ -33,29 +33,6 @@ class ValidationExceptionField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationExceptionField) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        import capo_marketplace_catalog.types.validation_exception_reason
-
-        out["Reason"] = (
-            capo_marketplace_catalog.types.validation_exception_reason.serialize_json(
-                value["reason"]
-            )
-        )
-    if "entity_type" in value:
-        out["EntityType"] = value["entity_type"]
-    if "entity_id" in value:
-        out["EntityId"] = value["entity_id"]
-    if "change_type" in value:
-        out["ChangeType"] = value["change_type"]
-    if "field" in value:
-        out["Field"] = value["field"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationExceptionField:
     out: ValidationExceptionField = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:

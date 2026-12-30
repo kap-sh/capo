@@ -18,16 +18,5 @@ def serialize_cbor(value: SearchFilterList) -> list:
     return out
 
 
-def deserialize_cbor(data: list) -> SearchFilterList:
-    import capo_context.types.search_filter
-
-    out: SearchFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_context.types.search_filter.deserialize_cbor(item))
-    return out
-
-
 def redact_sensitive(value: SearchFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

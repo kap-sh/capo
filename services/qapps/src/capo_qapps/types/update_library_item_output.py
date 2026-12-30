@@ -41,41 +41,6 @@ class UpdateLibraryItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLibraryItemOutput) -> dict:
-    out: dict = {}
-    out["libraryItemId"] = value["library_item_id"]
-    out["appId"] = value["app_id"]
-    out["appVersion"] = value["app_version"]
-    import capo_qapps.types.category_list
-
-    out["categories"] = capo_qapps.types.category_list.serialize_json(
-        value["categories"]
-    )
-    out["status"] = value["status"]
-    import capo_qapps.types.q_apps_timestamp
-
-    out["createdAt"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_qapps.types.q_apps_timestamp
-
-        out["updatedAt"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["ratingCount"] = value["rating_count"]
-    if "is_rated_by_user" in value:
-        out["isRatedByUser"] = value["is_rated_by_user"]
-    if "user_count" in value:
-        out["userCount"] = value["user_count"]
-    if "is_verified" in value:
-        out["isVerified"] = value["is_verified"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateLibraryItemOutput:
     out: UpdateLibraryItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("libraryItemId") is not None:

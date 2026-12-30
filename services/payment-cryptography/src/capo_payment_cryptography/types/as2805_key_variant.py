@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptography#As2805KeyVariant``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 As2805KeyVariant: TypeAlias = Literal[
     "TERMINAL_MAJOR_KEY_VARIANT_00",
@@ -13,7 +13,3 @@ As2805KeyVariant: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: As2805KeyVariant) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> As2805KeyVariant:
-    return cast(As2805KeyVariant, data)

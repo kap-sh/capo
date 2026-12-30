@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: EndpointIdentifier) -> dict:
     if "client_ip_preservation_enabled" in value:
         out["ClientIPPreservationEnabled"] = value["client_ip_preservation_enabled"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> EndpointIdentifier:
-    out: EndpointIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointId") is not None:
-        out["endpoint_id"] = data["EndpointId"]
-    else:
-        out["endpoint_id"] = ""
-    if data.get("ClientIPPreservationEnabled") is not None:
-        out["client_ip_preservation_enabled"] = data["ClientIPPreservationEnabled"]
-    return out

@@ -25,34 +25,6 @@ class CacheParameterGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CacheParameterGroup, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cache_parameter_group_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CacheParameterGroupName",
-                str(value["cache_parameter_group_name"]),
-            )
-        )
-    if "cache_parameter_group_family" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CacheParameterGroupFamily",
-                str(value["cache_parameter_group_family"]),
-            )
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "is_global" in value:
-        pairs.append(
-            (f"{key_prefix}IsGlobal", "true" if value["is_global"] else "false")
-        )
-    if "arn" in value:
-        pairs.append((f"{key_prefix}ARN", str(value["arn"])))
-
-
 def deserialize_query(el: Element) -> CacheParameterGroup:
     out: CacheParameterGroup = {}  # type: ignore[typeddict-item]
     child_cache_parameter_group_name = el.find("CacheParameterGroupName")

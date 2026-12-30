@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RegisterPullTimeUpdateExclusionRequest) -> dic
     out: dict = {}
     out["principalArn"] = value["principal_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegisterPullTimeUpdateExclusionRequest:
-    out: RegisterPullTimeUpdateExclusionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    else:
-        out["principal_arn"] = ""
-    return out

@@ -32,16 +32,3 @@ def serialize_json(value: MigrationWorkspace) -> dict:
     if "type" in value:
         out["type"] = value["type"]
     return out
-
-
-def deserialize_json(data: dict) -> MigrationWorkspace:
-    out: MigrationWorkspace = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    if data.get("createWorkspace") is not None:
-        out["create_workspace"] = data["createWorkspace"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    return out

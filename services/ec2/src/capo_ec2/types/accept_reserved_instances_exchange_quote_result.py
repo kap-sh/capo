@@ -16,16 +16,6 @@ class AcceptReservedInstancesExchangeQuoteResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AcceptReservedInstancesExchangeQuoteResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "exchange_id" in value:
-        pairs.append((f"{key_prefix}ExchangeId", str(value["exchange_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> AcceptReservedInstancesExchangeQuoteResult:
     out: AcceptReservedInstancesExchangeQuoteResult = {}  # type: ignore[typeddict-item]
     child_exchange_id = el.find("exchangeId")

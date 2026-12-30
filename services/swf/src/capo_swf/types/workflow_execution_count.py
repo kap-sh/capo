@@ -17,13 +17,6 @@ class WorkflowExecutionCount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionCount) -> dict:
-    out: dict = {}
-    out["count"] = value.get("count", 0)
-    out["truncated"] = value.get("truncated", False)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionCount:
     out: WorkflowExecutionCount = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:

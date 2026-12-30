@@ -57,38 +57,3 @@ def serialize_json(value: UpdateRouteResponseRequest) -> dict:
     if "route_response_key" in value:
         out["routeResponseKey"] = value["route_response_key"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRouteResponseRequest:
-    out: UpdateRouteResponseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApiId") is not None:
-        out["api_id"] = data["ApiId"]
-    else:
-        out["api_id"] = ""
-    if data.get("modelSelectionExpression") is not None:
-        out["model_selection_expression"] = data["modelSelectionExpression"]
-    if data.get("responseModels") is not None:
-        import capo_apigatewayv2.types.route_models
-
-        out["response_models"] = capo_apigatewayv2.types.route_models.deserialize_json(
-            data["responseModels"]
-        )
-    if data.get("responseParameters") is not None:
-        import capo_apigatewayv2.types.route_parameters
-
-        out["response_parameters"] = (
-            capo_apigatewayv2.types.route_parameters.deserialize_json(
-                data["responseParameters"]
-            )
-        )
-    if data.get("RouteId") is not None:
-        out["route_id"] = data["RouteId"]
-    else:
-        out["route_id"] = ""
-    if data.get("RouteResponseId") is not None:
-        out["route_response_id"] = data["RouteResponseId"]
-    else:
-        out["route_response_id"] = ""
-    if data.get("routeResponseKey") is not None:
-        out["route_response_key"] = data["routeResponseKey"]
-    return out

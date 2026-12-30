@@ -13,17 +13,6 @@ class InvalidResourceIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidResourceIssue) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "expected_value" in value:
-        out["expectedValue"] = value["expected_value"]
-    if "actual_value" in value:
-        out["actualValue"] = value["actual_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidResourceIssue:
     out: InvalidResourceIssue = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

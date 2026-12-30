@@ -13,15 +13,6 @@ FormsOutputMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FormsOutputMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_datazone.types.form_entry_output
-
-        out[key] = capo_datazone.types.form_entry_output.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> FormsOutputMap:
     out: FormsOutputMap = {}
     for key, value in data.items():

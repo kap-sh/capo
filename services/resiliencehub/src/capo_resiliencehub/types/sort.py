@@ -23,14 +23,3 @@ def serialize_json(value: Sort) -> dict:
     if "ascending" in value:
         out["ascending"] = value["ascending"]
     return out
-
-
-def deserialize_json(data: dict) -> Sort:
-    out: Sort = {}  # type: ignore[typeddict-item]
-    if data.get("field") is not None:
-        out["field"] = data["field"]
-    else:
-        out["field"] = ""
-    if data.get("ascending") is not None:
-        out["ascending"] = data["ascending"]
-    return out

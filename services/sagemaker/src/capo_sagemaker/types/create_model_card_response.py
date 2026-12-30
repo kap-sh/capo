@@ -14,13 +14,6 @@ class CreateModelCardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelCardResponse) -> dict:
-    out: dict = {}
-    if "model_card_arn" in value:
-        out["ModelCardArn"] = value["model_card_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateModelCardResponse:
     out: CreateModelCardResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardArn") is not None:

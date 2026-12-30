@@ -30,20 +30,6 @@ class PricingPlanListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingPlanListElement) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["Size"] = value.get("size", 0)
-    out["CreationTime"] = value.get("creation_time", 0)
-    out["LastModifiedTime"] = value.get("last_modified_time", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> PricingPlanListElement:
     out: PricingPlanListElement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

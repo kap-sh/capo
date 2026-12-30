@@ -11,9 +11,5 @@ ScopeState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ScopeState:
     return cast(ScopeState, data)

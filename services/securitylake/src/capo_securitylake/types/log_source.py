@@ -22,23 +22,6 @@ class LogSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogSource) -> dict:
-    out: dict = {}
-    if "account" in value:
-        out["account"] = value["account"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "sources" in value:
-        import capo_securitylake.types.log_source_resource_list
-
-        out["sources"] = (
-            capo_securitylake.types.log_source_resource_list.serialize_json(
-                value["sources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LogSource:
     out: LogSource = {}  # type: ignore[typeddict-item]
     if data.get("account") is not None:

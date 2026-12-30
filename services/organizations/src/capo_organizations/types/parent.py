@@ -17,19 +17,6 @@ class Parent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Parent) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_organizations.types.parent_type
-
-        out["Type"] = capo_organizations.types.parent_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Parent:
     out: Parent = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

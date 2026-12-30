@@ -26,33 +26,6 @@ class PartnerAppSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartnerAppSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        import capo_sagemaker.types.partner_app_type
-
-        out["Type"] = capo_sagemaker.types.partner_app_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "status" in value:
-        import capo_sagemaker.types.partner_app_status
-
-        out["Status"] = capo_sagemaker.types.partner_app_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PartnerAppSummary:
     out: PartnerAppSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

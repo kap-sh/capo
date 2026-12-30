@@ -16,18 +16,6 @@ class DeleteRouteServerResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteRouteServerResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "route_server" in value:
-        import capo_ec2.types.route_server
-
-        capo_ec2.types.route_server.serialize_ec2_query(
-            value["route_server"], pairs, f"{key_prefix}RouteServer"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteRouteServerResult:
     out: DeleteRouteServerResult = {}  # type: ignore[typeddict-item]
     child_route_server = el.find("routeServer")

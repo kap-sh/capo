@@ -14,19 +14,6 @@ class UpdateClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterResponse) -> dict:
-    out: dict = {}
-    if "cluster" in value:
-        import capo_route53_recovery_control_config.types.cluster
-
-        out["Cluster"] = (
-            capo_route53_recovery_control_config.types.cluster.serialize_json(
-                value["cluster"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateClusterResponse:
     out: UpdateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("Cluster") is not None:

@@ -17,15 +17,6 @@ class StartTableMigrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTableMigrationResponse) -> dict:
-    out: dict = {}
-    out["migrationId"] = value["migration_id"]
-    import capo_s3tables.types.migration_state
-
-    out["state"] = capo_s3tables.types.migration_state.serialize_json(value["state"])
-    return out
-
-
 def deserialize_json(data: dict) -> StartTableMigrationResponse:
     out: StartTableMigrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:

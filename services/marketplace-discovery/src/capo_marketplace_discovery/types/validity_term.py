@@ -28,35 +28,6 @@ class ValidityTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidityTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    if "agreement_duration" in value:
-        out["agreementDuration"] = value["agreement_duration"]
-    if "agreement_end_date" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["agreementEndDate"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["agreement_end_date"]
-            )
-        )
-    if "agreement_start_date" in value:
-        import capo_marketplace_discovery.types._prelude.timestamp
-
-        out["agreementStartDate"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.serialize_json(
-                value["agreement_start_date"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidityTerm:
     out: ValidityTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

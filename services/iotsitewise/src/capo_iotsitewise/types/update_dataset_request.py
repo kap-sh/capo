@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.client_token
     import capo_iotsitewise.types.dataset_config
@@ -63,43 +61,4 @@ def serialize_json(value: UpdateDatasetRequest) -> dict:
     )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateDatasetRequest:
-    out: UpdateDatasetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    else:
-        out["dataset_id"] = ""
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    if data.get("datasetName") is not None:
-        out["dataset_name"] = data["datasetName"]
-    else:
-        out["dataset_name"] = ""
-    if data.get("datasetDescription") is not None:
-        out["dataset_description"] = data["datasetDescription"]
-    if data.get("datasetConfig") is not None:
-        import capo_iotsitewise.types.dataset_config
-
-        out["dataset_config"] = capo_iotsitewise.types.dataset_config.deserialize_json(
-            data["datasetConfig"]
-        )
-    if data.get("metadata") is not None:
-        import capo_iotsitewise.types.metadata
-
-        out["metadata"] = capo_iotsitewise.types.metadata.deserialize_json(
-            data["metadata"]
-        )
-    if data.get("datasetSource") is not None:
-        import capo_iotsitewise.types.dataset_source
-
-        out["dataset_source"] = capo_iotsitewise.types.dataset_source.deserialize_json(
-            data["datasetSource"]
-        )
-    else:
-        raise DeserializationError("UpdateDatasetRequest.dataset_source required")
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

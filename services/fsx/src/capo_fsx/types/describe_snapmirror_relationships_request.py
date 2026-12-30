@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(value: DescribeSnapmirrorRelationshipsRequest) -> dic
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapmirrorRelationshipsRequest:
-    out: DescribeSnapmirrorRelationshipsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SnapmirrorRelationshipIds") is not None:
-        import capo_fsx.types.snapmirror_relationship_ids
-
-        out["snapmirror_relationship_ids"] = (
-            capo_fsx.types.snapmirror_relationship_ids.deserialize_aws_json_1_1(
-                data["SnapmirrorRelationshipIds"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_fsx.types.snapmirror_relationship_filters
-
-        out["filters"] = (
-            capo_fsx.types.snapmirror_relationship_filters.deserialize_aws_json_1_1(
-                data["Filters"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

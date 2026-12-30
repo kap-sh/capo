@@ -36,23 +36,6 @@ class RoutingInformationNextHop(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingInformationNextHop) -> dict:
-    out: dict = {}
-    if "ip_address" in value:
-        out["IpAddress"] = value["ip_address"]
-    if "core_network_attachment_id" in value:
-        out["CoreNetworkAttachmentId"] = value["core_network_attachment_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "segment_name" in value:
-        out["SegmentName"] = value["segment_name"]
-    if "edge_location" in value:
-        out["EdgeLocation"] = value["edge_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> RoutingInformationNextHop:
     out: RoutingInformationNextHop = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:

@@ -18,12 +18,3 @@ def serialize_json(value: AiAgentInput) -> dict:
     out: dict = {}
     out["AiAgentId"] = value["ai_agent_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AiAgentInput:
-    out: AiAgentInput = {}  # type: ignore[typeddict-item]
-    if data.get("AiAgentId") is not None:
-        out["ai_agent_id"] = data["AiAgentId"]
-    else:
-        out["ai_agent_id"] = ""
-    return out

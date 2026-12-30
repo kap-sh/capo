@@ -9,9 +9,5 @@ AutomatedReasoningCheckLogicWarningType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningCheckLogicWarningType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AutomatedReasoningCheckLogicWarningType:
     return cast(AutomatedReasoningCheckLogicWarningType, data)

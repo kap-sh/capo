@@ -14,12 +14,6 @@ class CreateResourceProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceProviderOutput) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateResourceProviderOutput:
     out: CreateResourceProviderOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

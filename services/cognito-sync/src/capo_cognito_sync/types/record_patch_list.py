@@ -16,14 +16,3 @@ def serialize_json(value: RecordPatchList) -> list:
     for item in value:
         out.append(capo_cognito_sync.types.record_patch.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> RecordPatchList:
-    import capo_cognito_sync.types.record_patch
-
-    out: RecordPatchList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_cognito_sync.types.record_patch.deserialize_json(item))
-    return out

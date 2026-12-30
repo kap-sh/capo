@@ -18,31 +18,6 @@ class UsageQuantity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UsageQuantity) -> dict:
-    out: dict = {}
-    if "start_hour" in value:
-        import capo_bcm_pricing_calculator.types._prelude.timestamp
-
-        out["startHour"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["start_hour"]
-            )
-        )
-    if "unit" in value:
-        out["unit"] = value["unit"]
-    if "amount" in value:
-        out["amount"] = (
-            "NaN"
-            if value["amount"] != value["amount"]
-            else "Infinity"
-            if value["amount"] == float("inf")
-            else "-Infinity"
-            if value["amount"] == float("-inf")
-            else value["amount"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UsageQuantity:
     out: UsageQuantity = {}  # type: ignore[typeddict-item]
     if data.get("startHour") is not None:

@@ -35,23 +35,6 @@ class SecurityConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SecurityConfigSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "config_version" in value:
-        out["configVersion"] = value["config_version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_date" in value:
-        out["createdDate"] = value["created_date"]
-    if "last_modified_date" in value:
-        out["lastModifiedDate"] = value["last_modified_date"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SecurityConfigSummary:
     out: SecurityConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

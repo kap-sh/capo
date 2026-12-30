@@ -45,30 +45,3 @@ def serialize_json(value: UpdateTableObjectsRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTableObjectsRequest:
-    out: UpdateTableObjectsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("TableName") is not None:
-        out["table_name"] = data["TableName"]
-    else:
-        out["table_name"] = ""
-    if data.get("TransactionId") is not None:
-        out["transaction_id"] = data["TransactionId"]
-    if data.get("WriteOperations") is not None:
-        import capo_lakeformation.types.write_operation_list
-
-        out["write_operations"] = (
-            capo_lakeformation.types.write_operation_list.deserialize_json(
-                data["WriteOperations"]
-            )
-        )
-    else:
-        out["write_operations"] = []
-    return out

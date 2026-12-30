@@ -13,13 +13,6 @@ class UpdateAutomaticTapeCreationPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAutomaticTapeCreationPolicyOutput) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["GatewayARN"] = value["gateway_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateAutomaticTapeCreationPolicyOutput:
     out: UpdateAutomaticTapeCreationPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:

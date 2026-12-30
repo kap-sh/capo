@@ -41,36 +41,3 @@ def serialize_json(value: IcebergSchemaV2) -> dict:
             value["identifier_field_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> IcebergSchemaV2:
-    out: IcebergSchemaV2 = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_s3tables.types.schema_v2_field_type
-
-        out["type"] = capo_s3tables.types.schema_v2_field_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_s3tables.types.schema_v2_field_type.SchemaV2FieldType", ""
-        )
-    if data.get("fields") is not None:
-        import capo_s3tables.types.schema_v2_field_list
-
-        out["fields"] = capo_s3tables.types.schema_v2_field_list.deserialize_json(
-            data["fields"]
-        )
-    else:
-        out["fields"] = []
-    if data.get("schema-id") is not None:
-        out["schema_id"] = data["schema-id"]
-    if data.get("identifier-field-ids") is not None:
-        import capo_s3tables.types.integer_list
-
-        out["identifier_field_ids"] = capo_s3tables.types.integer_list.deserialize_json(
-            data["identifier-field-ids"]
-        )
-    return out

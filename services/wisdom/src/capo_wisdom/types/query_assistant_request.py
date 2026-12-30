@@ -33,23 +33,6 @@ def serialize_json(value: QueryAssistantRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QueryAssistantRequest:
-    out: QueryAssistantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("queryText") is not None:
-        out["query_text"] = data["queryText"]
-    else:
-        out["query_text"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out
-
-
 def redact_sensitive(value: QueryAssistantRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:

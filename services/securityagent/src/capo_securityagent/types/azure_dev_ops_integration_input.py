@@ -25,20 +25,3 @@ def serialize_json(value: AzureDevOpsIntegrationInput) -> dict:
     out["state"] = value["state"]
     out["organizationName"] = value["organization_name"]
     return out
-
-
-def deserialize_json(data: dict) -> AzureDevOpsIntegrationInput:
-    out: AzureDevOpsIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("code") is not None:
-        out["code"] = data["code"]
-    else:
-        out["code"] = ""
-    if data.get("state") is not None:
-        out["state"] = data["state"]
-    else:
-        out["state"] = ""
-    if data.get("organizationName") is not None:
-        out["organization_name"] = data["organizationName"]
-    else:
-        out["organization_name"] = ""
-    return out

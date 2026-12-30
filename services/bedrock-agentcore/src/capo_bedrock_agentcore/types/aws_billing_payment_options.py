@@ -23,14 +23,3 @@ def serialize_json(value: AwsBillingPaymentOptions) -> dict:
             value["dpop_jwk"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AwsBillingPaymentOptions:
-    out: AwsBillingPaymentOptions = {}  # type: ignore[typeddict-item]
-    if data.get("dpopJwk") is not None:
-        import capo_bedrock_agentcore.types.dpop_jwk
-
-        out["dpop_jwk"] = capo_bedrock_agentcore.types.dpop_jwk.deserialize_json(
-            data["dpopJwk"]
-        )
-    return out

@@ -20,27 +20,6 @@ class LoRaWANUpdateGatewayTaskEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANUpdateGatewayTaskEntry) -> dict:
-    out: dict = {}
-    if "current_version" in value:
-        import capo_iot_wireless.types.lo_ra_wan_gateway_version
-
-        out["CurrentVersion"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_version.serialize_json(
-                value["current_version"]
-            )
-        )
-    if "update_version" in value:
-        import capo_iot_wireless.types.lo_ra_wan_gateway_version
-
-        out["UpdateVersion"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_version.serialize_json(
-                value["update_version"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LoRaWANUpdateGatewayTaskEntry:
     out: LoRaWANUpdateGatewayTaskEntry = {}  # type: ignore[typeddict-item]
     if data.get("CurrentVersion") is not None:

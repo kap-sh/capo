@@ -16,13 +16,6 @@ class GetHLSStreamingSessionURLOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHLSStreamingSessionURLOutput) -> dict:
-    out: dict = {}
-    if "hls_streaming_session_url" in value:
-        out["HLSStreamingSessionURL"] = value["hls_streaming_session_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetHLSStreamingSessionURLOutput:
     out: GetHLSStreamingSessionURLOutput = {}  # type: ignore[typeddict-item]
     if data.get("HLSStreamingSessionURL") is not None:

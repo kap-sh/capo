@@ -11,17 +11,6 @@ GuardrailOutputContentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailOutputContentList) -> list:
-    import capo_bedrock_runtime.types.guardrail_output_content
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock_runtime.types.guardrail_output_content.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GuardrailOutputContentList:
     import capo_bedrock_runtime.types.guardrail_output_content
 

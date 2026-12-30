@@ -34,32 +34,6 @@ class DBClusterGroupMemberSnapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterGroupMemberSnapshot, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_identifier" in value:
-        pairs.append(
-            (f"{key_prefix}DBClusterIdentifier", str(value["db_cluster_identifier"]))
-        )
-    if "db_cluster_resource_id" in value:
-        pairs.append(
-            (f"{key_prefix}DBClusterResourceId", str(value["db_cluster_resource_id"]))
-        )
-    if "kms_key_id" in value:
-        pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-    if "engine_version" in value:
-        pairs.append((f"{key_prefix}EngineVersion", str(value["engine_version"])))
-    if "storage_encryption_type" in value:
-        import capo_rds.types.storage_encryption_type
-
-        capo_rds.types.storage_encryption_type.serialize_query(
-            value["storage_encryption_type"],
-            pairs,
-            f"{key_prefix}StorageEncryptionType",
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterGroupMemberSnapshot:
     out: DBClusterGroupMemberSnapshot = {}  # type: ignore[typeddict-item]
     child_db_cluster_identifier = el.find("DBClusterIdentifier")

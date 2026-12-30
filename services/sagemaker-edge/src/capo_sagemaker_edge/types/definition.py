@@ -23,27 +23,6 @@ class Definition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Definition) -> dict:
-    out: dict = {}
-    if "model_handle" in value:
-        out["ModelHandle"] = value["model_handle"]
-    if "s3_url" in value:
-        out["S3Url"] = value["s3_url"]
-    if "checksum" in value:
-        import capo_sagemaker_edge.types.checksum
-
-        out["Checksum"] = capo_sagemaker_edge.types.checksum.serialize_json(
-            value["checksum"]
-        )
-    if "state" in value:
-        import capo_sagemaker_edge.types.model_state
-
-        out["State"] = capo_sagemaker_edge.types.model_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Definition:
     out: Definition = {}  # type: ignore[typeddict-item]
     if data.get("ModelHandle") is not None:

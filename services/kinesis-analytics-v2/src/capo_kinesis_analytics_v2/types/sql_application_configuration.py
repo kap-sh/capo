@@ -45,30 +45,3 @@ def serialize_aws_json_1_1(value: SqlApplicationConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SqlApplicationConfiguration:
-    out: SqlApplicationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Inputs") is not None:
-        import capo_kinesis_analytics_v2.types.inputs
-
-        out["inputs"] = capo_kinesis_analytics_v2.types.inputs.deserialize_aws_json_1_1(
-            data["Inputs"]
-        )
-    if data.get("Outputs") is not None:
-        import capo_kinesis_analytics_v2.types.outputs
-
-        out["outputs"] = (
-            capo_kinesis_analytics_v2.types.outputs.deserialize_aws_json_1_1(
-                data["Outputs"]
-            )
-        )
-    if data.get("ReferenceDataSources") is not None:
-        import capo_kinesis_analytics_v2.types.reference_data_sources
-
-        out["reference_data_sources"] = (
-            capo_kinesis_analytics_v2.types.reference_data_sources.deserialize_aws_json_1_1(
-                data["ReferenceDataSources"]
-            )
-        )
-    return out

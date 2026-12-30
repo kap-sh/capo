@@ -16,19 +16,6 @@ class ResourceIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceIdentifier) -> dict:
-    out: dict = {}
-    import capo_acm.types.usage_target_resource_type
-
-    out["ResourceType"] = (
-        capo_acm.types.usage_target_resource_type.serialize_aws_json_1_1(
-            value["resource_type"]
-        )
-    )
-    out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceIdentifier:
     out: ResourceIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

@@ -17,12 +17,3 @@ class RestartRouterInputRequest(TypedDict, closed=True):
 def serialize_json(value: RestartRouterInputRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> RestartRouterInputRequest:
-    out: RestartRouterInputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    return out

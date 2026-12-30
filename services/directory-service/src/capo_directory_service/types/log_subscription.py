@@ -24,23 +24,6 @@ class LogSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogSubscription) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "log_group_name" in value:
-        out["LogGroupName"] = value["log_group_name"]
-    if "subscription_created_date_time" in value:
-        import capo_directory_service.types.subscription_created_date_time
-
-        out["SubscriptionCreatedDateTime"] = (
-            capo_directory_service.types.subscription_created_date_time.serialize_aws_json_1_1(
-                value["subscription_created_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogSubscription:
     out: LogSubscription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
@@ -59,23 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> LogSubscription:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogSubscription) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "log_group_name" in value:
-        out["LogGroupName"] = value["log_group_name"]
-    if "subscription_created_date_time" in value:
-        import capo_directory_service.types.subscription_created_date_time
-
-        out["SubscriptionCreatedDateTime"] = (
-            capo_directory_service.types.subscription_created_date_time.serialize_cbor(
-                value["subscription_created_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LogSubscription:
     out: LogSubscription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

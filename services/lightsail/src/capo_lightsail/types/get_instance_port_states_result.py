@@ -16,19 +16,6 @@ class GetInstancePortStatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInstancePortStatesResult) -> dict:
-    out: dict = {}
-    if "port_states" in value:
-        import capo_lightsail.types.instance_port_state_list
-
-        out["portStates"] = (
-            capo_lightsail.types.instance_port_state_list.serialize_aws_json_1_1(
-                value["port_states"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetInstancePortStatesResult:
     out: GetInstancePortStatesResult = {}  # type: ignore[typeddict-item]
     if data.get("portStates") is not None:

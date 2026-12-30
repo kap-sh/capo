@@ -16,19 +16,6 @@ class OrphanFileDeletionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrphanFileDeletionMetrics) -> dict:
-    out: dict = {}
-    if "iceberg_metrics" in value:
-        import capo_glue.types.iceberg_orphan_file_deletion_metrics
-
-        out["IcebergMetrics"] = (
-            capo_glue.types.iceberg_orphan_file_deletion_metrics.serialize_aws_json_1_1(
-                value["iceberg_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OrphanFileDeletionMetrics:
     out: OrphanFileDeletionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("IcebergMetrics") is not None:

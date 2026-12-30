@@ -40,31 +40,3 @@ def serialize_json(value: WafCloudWatchLogsDeliveryConfigRequest) -> dict:
             value["scope"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> WafCloudWatchLogsDeliveryConfigRequest:
-    out: WafCloudWatchLogsDeliveryConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status
-
-        out["status"] = (
-            capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status.deserialize_json(
-                data["Status"]
-            )
-        )
-    else:
-        import typing
-
-        out["status"] = typing.cast(
-            "capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status.WafCloudWatchLogsDeliveryStatus",
-            "",
-        )
-    if data.get("SamplingRate") is not None:
-        out["sampling_rate"] = data["SamplingRate"]
-    if data.get("Scope") is not None:
-        import capo_amplifygen3.types.waf_log_scope
-
-        out["scope"] = capo_amplifygen3.types.waf_log_scope.deserialize_json(
-            data["Scope"]
-        )
-    return out

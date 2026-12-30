@@ -18,19 +18,6 @@ class DirectConnectGatewayAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectConnectGatewayAttachment) -> dict:
-    out: dict = {}
-    if "attachment" in value:
-        import capo_networkmanager.types.attachment
-
-        out["Attachment"] = capo_networkmanager.types.attachment.serialize_json(
-            value["attachment"]
-        )
-    if "direct_connect_gateway_arn" in value:
-        out["DirectConnectGatewayArn"] = value["direct_connect_gateway_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DirectConnectGatewayAttachment:
     out: DirectConnectGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.transcribestreaming#ContentRedactionOutput``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ContentRedactionOutput: TypeAlias = Literal[
     "redacted",
@@ -11,7 +11,3 @@ ContentRedactionOutput: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ContentRedactionOutput) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ContentRedactionOutput:
-    return cast(ContentRedactionOutput, data)

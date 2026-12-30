@@ -11,19 +11,6 @@ UsageClassTypeList: TypeAlias = list["capo_ec2.types.usage_class_type.UsageClass
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: UsageClassTypeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.usage_class_type
-
-        capo_ec2.types.usage_class_type.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> UsageClassTypeList:
     import capo_ec2.types.usage_class_type
 

@@ -18,16 +18,6 @@ class PrimaryEndpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PrimaryEndpoint, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "address" in value:
-        pairs.append((f"{key_prefix}Address", str(value["address"])))
-    if "hosted_zone_id" in value:
-        pairs.append((f"{key_prefix}HostedZoneId", str(value["hosted_zone_id"])))
-
-
 def deserialize_query(el: Element) -> PrimaryEndpoint:
     out: PrimaryEndpoint = {}  # type: ignore[typeddict-item]
     child_address = el.find("Address")

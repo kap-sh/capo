@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_clouddirectory.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_clouddirectory.types.attribute_name
     import capo_clouddirectory.types.typed_attribute_value_range
@@ -32,21 +30,4 @@ def serialize_json(value: TypedLinkAttributeRange) -> dict:
     out["Range"] = capo_clouddirectory.types.typed_attribute_value_range.serialize_json(
         value["range"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> TypedLinkAttributeRange:
-    out: TypedLinkAttributeRange = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    if data.get("Range") is not None:
-        import capo_clouddirectory.types.typed_attribute_value_range
-
-        out["range"] = (
-            capo_clouddirectory.types.typed_attribute_value_range.deserialize_json(
-                data["Range"]
-            )
-        )
-    else:
-        raise DeserializationError("TypedLinkAttributeRange.range required")
     return out

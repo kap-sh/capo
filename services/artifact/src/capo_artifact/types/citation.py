@@ -25,17 +25,6 @@ class Citation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Citation) -> dict:
-    out: dict = {}
-    if "source_label" in value:
-        out["sourceLabel"] = value["source_label"]
-    if "source_content" in value:
-        out["sourceContent"] = value["source_content"]
-    if "source_link" in value:
-        out["sourceLink"] = value["source_link"]
-    return out
-
-
 def deserialize_json(data: dict) -> Citation:
     out: Citation = {}  # type: ignore[typeddict-item]
     if data.get("sourceLabel") is not None:

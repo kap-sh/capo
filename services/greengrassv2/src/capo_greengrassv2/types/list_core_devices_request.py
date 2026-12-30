@@ -35,22 +35,3 @@ class ListCoreDevicesRequest(TypedDict, closed=True):
 def serialize_json(value: ListCoreDevicesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListCoreDevicesRequest:
-    out: ListCoreDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("thingGroupArn") is not None:
-        out["thing_group_arn"] = data["thingGroupArn"]
-    if data.get("status") is not None:
-        import capo_greengrassv2.types.core_device_status
-
-        out["status"] = capo_greengrassv2.types.core_device_status.deserialize_json(
-            data["status"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("runtime") is not None:
-        out["runtime"] = data["runtime"]
-    return out

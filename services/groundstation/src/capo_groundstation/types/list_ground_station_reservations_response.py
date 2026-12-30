@@ -17,20 +17,6 @@ class ListGroundStationReservationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroundStationReservationsResponse) -> dict:
-    out: dict = {}
-    import capo_groundstation.types.ground_station_reservation_list
-
-    out["reservationList"] = (
-        capo_groundstation.types.ground_station_reservation_list.serialize_json(
-            value["reservation_list"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroundStationReservationsResponse:
     out: ListGroundStationReservationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("reservationList") is not None:

@@ -36,20 +36,3 @@ def serialize_json(value: ListNetworkMigrationDeployedStacksRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListNetworkMigrationDeployedStacksRequest:
-    out: ListNetworkMigrationDeployedStacksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkMigrationExecutionID") is not None:
-        out["network_migration_execution_id"] = data["networkMigrationExecutionID"]
-    else:
-        out["network_migration_execution_id"] = ""
-    if data.get("networkMigrationDefinitionID") is not None:
-        out["network_migration_definition_id"] = data["networkMigrationDefinitionID"]
-    else:
-        out["network_migration_definition_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

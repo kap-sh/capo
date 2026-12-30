@@ -44,28 +44,3 @@ def serialize_json(value: CreateExperimentTemplateLogConfigurationInput) -> dict
         )
     out["logSchemaVersion"] = value["log_schema_version"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateExperimentTemplateLogConfigurationInput:
-    out: CreateExperimentTemplateLogConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudWatchLogsConfiguration") is not None:
-        import capo_fis.types.experiment_template_cloud_watch_logs_log_configuration_input
-
-        out["cloud_watch_logs_configuration"] = (
-            capo_fis.types.experiment_template_cloud_watch_logs_log_configuration_input.deserialize_json(
-                data["cloudWatchLogsConfiguration"]
-            )
-        )
-    if data.get("s3Configuration") is not None:
-        import capo_fis.types.experiment_template_s3_log_configuration_input
-
-        out["s3_configuration"] = (
-            capo_fis.types.experiment_template_s3_log_configuration_input.deserialize_json(
-                data["s3Configuration"]
-            )
-        )
-    if data.get("logSchemaVersion") is not None:
-        out["log_schema_version"] = data["logSchemaVersion"]
-    else:
-        out["log_schema_version"] = 0
-    return out

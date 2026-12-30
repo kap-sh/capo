@@ -36,50 +36,6 @@ class GetAppInfraCostSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppInfraCostSummaryResponse) -> dict:
-    out: dict = {}
-    out["appId"] = value["app_id"]
-    import capo_appmonetization.types.cost_type
-
-    out["costType"] = capo_appmonetization.types.cost_type.serialize_json(
-        value["cost_type"]
-    )
-    import capo_appmonetization.types.currency
-
-    out["currency"] = capo_appmonetization.types.currency.serialize_json(
-        value["currency"]
-    )
-    import capo_appmonetization.types.infra_cost_summary_dimension
-
-    out["groupBy"] = (
-        capo_appmonetization.types.infra_cost_summary_dimension.serialize_json(
-            value["group_by"]
-        )
-    )
-    out["total"] = value["total"]
-    import capo_appmonetization.types.cost_group_list
-
-    out["groups"] = capo_appmonetization.types.cost_group_list.serialize_json(
-        value["groups"]
-    )
-    import capo_appmonetization.types.timestamp
-
-    out["startedAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["started_at"]
-    )
-    import capo_appmonetization.types.timestamp
-
-    out["endedAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["ended_at"]
-    )
-    import capo_appmonetization.types.timestamp
-
-    out["updatedAt"] = capo_appmonetization.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAppInfraCostSummaryResponse:
     out: GetAppInfraCostSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

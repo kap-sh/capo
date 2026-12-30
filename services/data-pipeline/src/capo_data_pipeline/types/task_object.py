@@ -24,25 +24,6 @@ class TaskObject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskObject) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "pipeline_id" in value:
-        out["pipelineId"] = value["pipeline_id"]
-    if "attempt_id" in value:
-        out["attemptId"] = value["attempt_id"]
-    if "objects" in value:
-        import capo_data_pipeline.types.pipeline_object_map
-
-        out["objects"] = (
-            capo_data_pipeline.types.pipeline_object_map.serialize_aws_json_1_1(
-                value["objects"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TaskObject:
     out: TaskObject = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

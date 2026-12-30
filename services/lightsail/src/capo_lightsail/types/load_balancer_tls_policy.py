@@ -25,29 +25,6 @@ class LoadBalancerTlsPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoadBalancerTlsPolicy) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "is_default" in value:
-        out["isDefault"] = value["is_default"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "protocols" in value:
-        import capo_lightsail.types.string_list
-
-        out["protocols"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
-            value["protocols"]
-        )
-    if "ciphers" in value:
-        import capo_lightsail.types.string_list
-
-        out["ciphers"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
-            value["ciphers"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsPolicy:
     out: LoadBalancerTlsPolicy = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

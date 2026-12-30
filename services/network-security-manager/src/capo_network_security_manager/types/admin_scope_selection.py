@@ -21,27 +21,6 @@ class AdminScopeSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminScopeSelection) -> dict:
-    out: dict = {}
-    if "accounts" in value:
-        import capo_network_security_manager.types.account_reference_list
-
-        out["accounts"] = (
-            capo_network_security_manager.types.account_reference_list.serialize_json(
-                value["accounts"]
-            )
-        )
-    if "organizational_units" in value:
-        import capo_network_security_manager.types.organizational_unit_reference_list
-
-        out["organizationalUnits"] = (
-            capo_network_security_manager.types.organizational_unit_reference_list.serialize_json(
-                value["organizational_units"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AdminScopeSelection:
     out: AdminScopeSelection = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:

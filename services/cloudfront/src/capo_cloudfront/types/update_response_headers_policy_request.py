@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_cloudfront._protocol.xml import Element, SubElement
-from capo_cloudfront.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.response_headers_policy_config
@@ -31,26 +30,3 @@ def serialize_xml(
     capo_cloudfront.types.response_headers_policy_config.serialize_xml(
         value["response_headers_policy_config"], el, "ResponseHeadersPolicyConfig"
     )
-
-
-def deserialize_xml(el: Element) -> UpdateResponseHeadersPolicyRequest:
-    out: UpdateResponseHeadersPolicyRequest = {}  # type: ignore[typeddict-item]
-    child_response_headers_policy_config = el.find("ResponseHeadersPolicyConfig")
-    if child_response_headers_policy_config is not None:
-        import capo_cloudfront.types.response_headers_policy_config
-
-        out["response_headers_policy_config"] = (
-            capo_cloudfront.types.response_headers_policy_config.deserialize_xml(
-                child_response_headers_policy_config
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateResponseHeadersPolicyRequest.response_headers_policy_config required"
-        )
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    else:
-        out["id"] = ""
-    return out

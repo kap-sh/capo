@@ -11,12 +11,6 @@ class RangeNotSatisfiableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RangeNotSatisfiableException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> RangeNotSatisfiableException_:
     out: RangeNotSatisfiableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

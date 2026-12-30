@@ -18,17 +18,6 @@ def serialize_json(value: AccountDetails) -> list:
     return out
 
 
-def deserialize_json(data: list) -> AccountDetails:
-    import capo_guardduty.types.account_detail
-
-    out: AccountDetails = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_guardduty.types.account_detail.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: AccountDetails) -> list[Any]:
     import capo_guardduty.types.account_detail
 

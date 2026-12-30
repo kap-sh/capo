@@ -18,20 +18,6 @@ class ConfigurationSettingsValidationMessages(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ConfigurationSettingsValidationMessages,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "messages" in value:
-        import capo_elastic_beanstalk.types.validation_messages_list
-
-        capo_elastic_beanstalk.types.validation_messages_list.serialize_query(
-            value["messages"], pairs, f"{key_prefix}Messages"
-        )
-
-
 def deserialize_query(el: Element) -> ConfigurationSettingsValidationMessages:
     out: ConfigurationSettingsValidationMessages = {}  # type: ignore[typeddict-item]
     child_messages = el.find("Messages")

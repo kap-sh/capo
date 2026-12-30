@@ -8,11 +8,6 @@ class DeleteThreatEntitySetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteThreatEntitySetResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteThreatEntitySetResponse:
     out: DeleteThreatEntitySetResponse = {}  # type: ignore[typeddict-item]
     return out

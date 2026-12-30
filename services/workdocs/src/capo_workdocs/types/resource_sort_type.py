@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workdocs#ResourceSortType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResourceSortType: TypeAlias = Literal[
     "DATE",
@@ -11,7 +11,3 @@ ResourceSortType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceSortType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourceSortType:
-    return cast(ResourceSortType, data)

@@ -20,15 +20,6 @@ class VpcIngressConnectionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcIngressConnectionSummary) -> dict:
-    out: dict = {}
-    if "vpc_ingress_connection_arn" in value:
-        out["VpcIngressConnectionArn"] = value["vpc_ingress_connection_arn"]
-    if "service_arn" in value:
-        out["ServiceArn"] = value["service_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VpcIngressConnectionSummary:
     out: VpcIngressConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("VpcIngressConnectionArn") is not None:

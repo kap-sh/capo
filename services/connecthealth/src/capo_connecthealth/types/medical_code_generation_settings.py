@@ -13,12 +13,3 @@ def serialize_json(value: MedicalCodeGenerationSettings) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     return out
-
-
-def deserialize_json(data: dict) -> MedicalCodeGenerationSettings:
-    out: MedicalCodeGenerationSettings = {}  # type: ignore[typeddict-item]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    return out

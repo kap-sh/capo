@@ -22,21 +22,6 @@ class CalculationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculationSummary) -> dict:
-    out: dict = {}
-    if "calculation_execution_id" in value:
-        out["CalculationExecutionId"] = value["calculation_execution_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_athena.types.calculation_status
-
-        out["Status"] = capo_athena.types.calculation_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CalculationSummary:
     out: CalculationSummary = {}  # type: ignore[typeddict-item]
     if data.get("CalculationExecutionId") is not None:

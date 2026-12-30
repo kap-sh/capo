@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.macie2#GroupBy``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 GroupBy: TypeAlias = Literal[
     "resourcesAffected.s3Bucket.name",
@@ -13,7 +13,3 @@ GroupBy: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GroupBy) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GroupBy:
-    return cast(GroupBy, data)

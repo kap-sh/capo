@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: AcceptEnvironmentAccountConnectionInput) -> di
     out: dict = {}
     out["id"] = value["id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AcceptEnvironmentAccountConnectionInput:
-    out: AcceptEnvironmentAccountConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

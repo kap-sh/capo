@@ -16,19 +16,6 @@ class UpdateWhatsAppFlowAssetsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWhatsAppFlowAssetsOutput) -> dict:
-    out: dict = {}
-    if "validation_errors" in value:
-        import capo_socialmessaging.types.validation_error_list
-
-        out["validationErrors"] = (
-            capo_socialmessaging.types.validation_error_list.serialize_json(
-                value["validation_errors"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateWhatsAppFlowAssetsOutput:
     out: UpdateWhatsAppFlowAssetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("validationErrors") is not None:

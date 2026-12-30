@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: GetAttributeValuesRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAttributeValuesRequest:
-    out: GetAttributeValuesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

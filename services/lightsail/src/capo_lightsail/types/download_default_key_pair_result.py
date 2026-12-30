@@ -22,21 +22,6 @@ class DownloadDefaultKeyPairResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DownloadDefaultKeyPairResult) -> dict:
-    out: dict = {}
-    if "public_key_base64" in value:
-        out["publicKeyBase64"] = value["public_key_base64"]
-    if "private_key_base64" in value:
-        out["privateKeyBase64"] = value["private_key_base64"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DownloadDefaultKeyPairResult:
     out: DownloadDefaultKeyPairResult = {}  # type: ignore[typeddict-item]
     if data.get("publicKeyBase64") is not None:

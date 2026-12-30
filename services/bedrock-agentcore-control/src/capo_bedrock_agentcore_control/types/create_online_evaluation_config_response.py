@@ -33,44 +33,6 @@ class CreateOnlineEvaluationConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOnlineEvaluationConfigResponse) -> dict:
-    out: dict = {}
-    out["onlineEvaluationConfigArn"] = value["online_evaluation_config_arn"]
-    out["onlineEvaluationConfigId"] = value["online_evaluation_config_id"]
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    if "output_config" in value:
-        import capo_bedrock_agentcore_control.types.output_config
-
-        out["outputConfig"] = (
-            capo_bedrock_agentcore_control.types.output_config.serialize_json(
-                value["output_config"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types.online_evaluation_config_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.online_evaluation_config_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.online_evaluation_execution_status
-
-    out["executionStatus"] = (
-        capo_bedrock_agentcore_control.types.online_evaluation_execution_status.serialize_json(
-            value["execution_status"]
-        )
-    )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOnlineEvaluationConfigResponse:
     out: CreateOnlineEvaluationConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigArn") is not None:

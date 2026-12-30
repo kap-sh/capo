@@ -22,16 +22,6 @@ class StorageLensConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLensConfigurationSummary) -> dict:
-    out: dict = {}
-    out["homeRegion"] = value["home_region"]
-    out["id"] = value["id"]
-    out["storageLensArn"] = value["storage_lens_arn"]
-    if "is_enabled" in value:
-        out["isEnabled"] = value["is_enabled"]
-    return out
-
-
 def deserialize_json(data: dict) -> StorageLensConfigurationSummary:
     out: StorageLensConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("homeRegion") is not None:

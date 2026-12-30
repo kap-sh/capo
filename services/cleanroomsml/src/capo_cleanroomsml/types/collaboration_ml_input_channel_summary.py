@@ -49,48 +49,6 @@ class CollaborationMLInputChannelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationMLInputChannelSummary) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["membershipIdentifier"] = value["membership_identifier"]
-    out["collaborationIdentifier"] = value["collaboration_identifier"]
-    out["name"] = value["name"]
-    import capo_cleanroomsml.types.configured_model_algorithm_association_arn_list
-
-    out["configuredModelAlgorithmAssociations"] = (
-        capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.serialize_json(
-            value["configured_model_algorithm_associations"]
-        )
-    )
-    out["mlInputChannelArn"] = value["ml_input_channel_arn"]
-    import capo_cleanroomsml.types.ml_input_channel_status
-
-    out["status"] = capo_cleanroomsml.types.ml_input_channel_status.serialize_json(
-        value["status"]
-    )
-    out["creatorAccountId"] = value["creator_account_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "payer_configuration" in value:
-        import capo_cleanroomsml.types.payer_configuration
-
-        out["payerConfiguration"] = (
-            capo_cleanroomsml.types.payer_configuration.serialize_json(
-                value["payer_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CollaborationMLInputChannelSummary:
     out: CollaborationMLInputChannelSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

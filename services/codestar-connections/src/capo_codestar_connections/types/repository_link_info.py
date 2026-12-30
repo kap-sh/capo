@@ -38,25 +38,6 @@ class RepositoryLinkInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RepositoryLinkInfo) -> dict:
-    out: dict = {}
-    out["ConnectionArn"] = value["connection_arn"]
-    if "encryption_key_arn" in value:
-        out["EncryptionKeyArn"] = value["encryption_key_arn"]
-    out["OwnerId"] = value["owner_id"]
-    import capo_codestar_connections.types.provider_type
-
-    out["ProviderType"] = (
-        capo_codestar_connections.types.provider_type.serialize_aws_json_1_0(
-            value["provider_type"]
-        )
-    )
-    out["RepositoryLinkArn"] = value["repository_link_arn"]
-    out["RepositoryLinkId"] = value["repository_link_id"]
-    out["RepositoryName"] = value["repository_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RepositoryLinkInfo:
     out: RepositoryLinkInfo = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:

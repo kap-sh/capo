@@ -41,45 +41,6 @@ class MonitoringAlertSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringAlertSummary) -> dict:
-    out: dict = {}
-    if "monitoring_alert_name" in value:
-        out["MonitoringAlertName"] = value["monitoring_alert_name"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "alert_status" in value:
-        import capo_sagemaker.types.monitoring_alert_status
-
-        out["AlertStatus"] = (
-            capo_sagemaker.types.monitoring_alert_status.serialize_aws_json_1_1(
-                value["alert_status"]
-            )
-        )
-    if "datapoints_to_alert" in value:
-        out["DatapointsToAlert"] = value["datapoints_to_alert"]
-    if "evaluation_period" in value:
-        out["EvaluationPeriod"] = value["evaluation_period"]
-    if "actions" in value:
-        import capo_sagemaker.types.monitoring_alert_actions
-
-        out["Actions"] = (
-            capo_sagemaker.types.monitoring_alert_actions.serialize_aws_json_1_1(
-                value["actions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonitoringAlertSummary:
     out: MonitoringAlertSummary = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringAlertName") is not None:

@@ -20,17 +20,6 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Subscription) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "instance_count" in value:
-        out["InstanceCount"] = value["instance_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

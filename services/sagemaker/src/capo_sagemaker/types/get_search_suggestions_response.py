@@ -16,19 +16,6 @@ class GetSearchSuggestionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSearchSuggestionsResponse) -> dict:
-    out: dict = {}
-    if "property_name_suggestions" in value:
-        import capo_sagemaker.types.property_name_suggestion_list
-
-        out["PropertyNameSuggestions"] = (
-            capo_sagemaker.types.property_name_suggestion_list.serialize_aws_json_1_1(
-                value["property_name_suggestions"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSearchSuggestionsResponse:
     out: GetSearchSuggestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PropertyNameSuggestions") is not None:

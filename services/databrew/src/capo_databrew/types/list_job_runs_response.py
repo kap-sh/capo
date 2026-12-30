@@ -17,16 +17,6 @@ class ListJobRunsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobRunsResponse) -> dict:
-    out: dict = {}
-    import capo_databrew.types.job_run_list
-
-    out["JobRuns"] = capo_databrew.types.job_run_list.serialize_json(value["job_runs"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListJobRunsResponse:
     out: ListJobRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobRuns") is not None:

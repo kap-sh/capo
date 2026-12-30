@@ -33,18 +33,3 @@ def serialize_json(value: PrincipalRoleEntitlementFilter) -> dict:
     if "account" in value:
         out["account"] = value["account"]
     return out
-
-
-def deserialize_json(data: dict) -> PrincipalRoleEntitlementFilter:
-    out: PrincipalRoleEntitlementFilter = {}  # type: ignore[typeddict-item]
-    if data.get("principal") is not None:
-        import capo_account_access.types.principal_filter
-
-        out["principal"] = capo_account_access.types.principal_filter.deserialize_json(
-            data["principal"]
-        )
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("account") is not None:
-        out["account"] = data["account"]
-    return out

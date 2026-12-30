@@ -31,28 +31,3 @@ def serialize_json(value: UpdateTableMetadataLocationRequest) -> dict:
     out["versionToken"] = value["version_token"]
     out["metadataLocation"] = value["metadata_location"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTableMetadataLocationRequest:
-    out: UpdateTableMetadataLocationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tableBucketARN") is not None:
-        out["table_bucket_arn"] = data["tableBucketARN"]
-    else:
-        out["table_bucket_arn"] = ""
-    if data.get("namespace") is not None:
-        out["namespace"] = data["namespace"]
-    else:
-        out["namespace"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("versionToken") is not None:
-        out["version_token"] = data["versionToken"]
-    else:
-        out["version_token"] = ""
-    if data.get("metadataLocation") is not None:
-        out["metadata_location"] = data["metadataLocation"]
-    else:
-        out["metadata_location"] = ""
-    return out

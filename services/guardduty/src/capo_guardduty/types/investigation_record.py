@@ -29,33 +29,6 @@ class InvestigationRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationRecord) -> dict:
-    out: dict = {}
-    if "record_id" in value:
-        out["recordId"] = value["record_id"]
-    if "type" in value:
-        import capo_guardduty.types.record_type
-
-        out["type"] = capo_guardduty.types.record_type.serialize_json(value["type"])
-    if "title" in value:
-        out["title"] = value["title"]
-    if "narrative" in value:
-        out["narrative"] = value["narrative"]
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "supporting_data" in value:
-        import capo_guardduty.types.supporting_data
-
-        out["supportingData"] = capo_guardduty.types.supporting_data.serialize_json(
-            value["supporting_data"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationRecord:
     out: InvestigationRecord = {}  # type: ignore[typeddict-item]
     if data.get("recordId") is not None:

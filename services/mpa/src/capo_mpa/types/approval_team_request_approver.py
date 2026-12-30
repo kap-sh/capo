@@ -22,16 +22,3 @@ def serialize_json(value: ApprovalTeamRequestApprover) -> dict:
     out["PrimaryIdentityId"] = value["primary_identity_id"]
     out["PrimaryIdentitySourceArn"] = value["primary_identity_source_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ApprovalTeamRequestApprover:
-    out: ApprovalTeamRequestApprover = {}  # type: ignore[typeddict-item]
-    if data.get("PrimaryIdentityId") is not None:
-        out["primary_identity_id"] = data["PrimaryIdentityId"]
-    else:
-        out["primary_identity_id"] = ""
-    if data.get("PrimaryIdentitySourceArn") is not None:
-        out["primary_identity_source_arn"] = data["PrimaryIdentitySourceArn"]
-    else:
-        out["primary_identity_source_arn"] = ""
-    return out

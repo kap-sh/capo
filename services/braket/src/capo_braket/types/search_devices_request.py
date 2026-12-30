@@ -30,20 +30,3 @@ def serialize_json(value: SearchDevicesRequest) -> dict:
         value["filters"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchDevicesRequest:
-    out: SearchDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_braket.types.search_devices_filter_list
-
-        out["filters"] = capo_braket.types.search_devices_filter_list.deserialize_json(
-            data["filters"]
-        )
-    else:
-        out["filters"] = []
-    return out

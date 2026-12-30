@@ -24,27 +24,6 @@ class ActionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionSummary) -> dict:
-    out: dict = {}
-    if "action_id" in value:
-        out["actionId"] = value["action_id"]
-    if "action_definition_id" in value:
-        out["actionDefinitionId"] = value["action_definition_id"]
-    if "target_resource" in value:
-        import capo_iotsitewise.types.target_resource
-
-        out["targetResource"] = capo_iotsitewise.types.target_resource.serialize_json(
-            value["target_resource"]
-        )
-    if "resolve_to" in value:
-        import capo_iotsitewise.types.resolve_to
-
-        out["resolveTo"] = capo_iotsitewise.types.resolve_to.serialize_json(
-            value["resolve_to"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ActionSummary:
     out: ActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:

@@ -45,55 +45,6 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionResponse) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "work_group" in value:
-        out["WorkGroup"] = value["work_group"]
-    if "engine_version" in value:
-        out["EngineVersion"] = value["engine_version"]
-    if "engine_configuration" in value:
-        import capo_athena.types.engine_configuration
-
-        out["EngineConfiguration"] = (
-            capo_athena.types.engine_configuration.serialize_json(
-                value["engine_configuration"]
-            )
-        )
-    if "notebook_version" in value:
-        out["NotebookVersion"] = value["notebook_version"]
-    if "monitoring_configuration" in value:
-        import capo_athena.types.monitoring_configuration
-
-        out["MonitoringConfiguration"] = (
-            capo_athena.types.monitoring_configuration.serialize_json(
-                value["monitoring_configuration"]
-            )
-        )
-    if "session_configuration" in value:
-        import capo_athena.types.session_configuration
-
-        out["SessionConfiguration"] = (
-            capo_athena.types.session_configuration.serialize_json(
-                value["session_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_athena.types.session_status
-
-        out["Status"] = capo_athena.types.session_status.serialize_json(value["status"])
-    if "statistics" in value:
-        import capo_athena.types.session_statistics
-
-        out["Statistics"] = capo_athena.types.session_statistics.serialize_json(
-            value["statistics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

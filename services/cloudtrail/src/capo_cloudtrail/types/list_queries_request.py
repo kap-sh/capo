@@ -56,36 +56,3 @@ def serialize_aws_json_1_1(value: ListQueriesRequest) -> dict:
             value["query_status"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListQueriesRequest:
-    out: ListQueriesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventDataStore") is not None:
-        out["event_data_store"] = data["EventDataStore"]
-    else:
-        out["event_data_store"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("StartTime") is not None:
-        import capo_cloudtrail.types.date
-
-        out["start_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
-            data["StartTime"]
-        )
-    if data.get("EndTime") is not None:
-        import capo_cloudtrail.types.date
-
-        out["end_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
-            data["EndTime"]
-        )
-    if data.get("QueryStatus") is not None:
-        import capo_cloudtrail.types.query_status
-
-        out["query_status"] = (
-            capo_cloudtrail.types.query_status.deserialize_aws_json_1_1(
-                data["QueryStatus"]
-            )
-        )
-    return out

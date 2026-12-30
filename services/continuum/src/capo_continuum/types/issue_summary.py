@@ -55,61 +55,6 @@ class IssueSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueSummary) -> dict:
-    out: dict = {}
-    if "source_repository" in value:
-        import capo_continuum.types.code_source_repository
-
-        out["sourceRepository"] = (
-            capo_continuum.types.code_source_repository.serialize_json(
-                value["source_repository"]
-            )
-        )
-    out["issueId"] = value["issue_id"]
-    out["issueArn"] = value["issue_arn"]
-    out["name"] = value["name"]
-    if "severity" in value:
-        import capo_continuum.types.issue_severity
-
-        out["severity"] = capo_continuum.types.issue_severity.serialize_json(
-            value["severity"]
-        )
-    if "confidence" in value:
-        out["confidence"] = value["confidence"]
-    import capo_continuum.types.issue_status
-
-    out["status"] = capo_continuum.types.issue_status.serialize_json(value["status"])
-    if "phase" in value:
-        import capo_continuum.types.issue_phase
-
-        out["phase"] = capo_continuum.types.issue_phase.serialize_json(value["phase"])
-    if "status_reason" in value:
-        import capo_continuum.types.issue_status_reason
-
-        out["statusReason"] = capo_continuum.types.issue_status_reason.serialize_json(
-            value["status_reason"]
-        )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    import capo_continuum._protocol.serialize
-
-    out["statusUpdatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["status_updated_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "updated_at" in value:
-        import capo_continuum._protocol.serialize
-
-        out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IssueSummary:
     out: IssueSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceRepository") is not None:

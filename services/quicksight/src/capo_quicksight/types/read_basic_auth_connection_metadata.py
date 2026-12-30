@@ -17,13 +17,6 @@ class ReadBasicAuthConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadBasicAuthConnectionMetadata) -> dict:
-    out: dict = {}
-    out["BaseEndpoint"] = value["base_endpoint"]
-    out["Username"] = value["username"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReadBasicAuthConnectionMetadata:
     out: ReadBasicAuthConnectionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("BaseEndpoint") is not None:

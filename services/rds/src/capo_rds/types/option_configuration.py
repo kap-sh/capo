@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_security_group_name_list
     import capo_rds.types.integer_optional
@@ -68,45 +66,6 @@ def serialize_query(
         capo_rds.types.option_settings_list.serialize_query(
             value["option_settings"], pairs, f"{key_prefix}OptionSettings"
         )
-
-
-def deserialize_query(el: Element) -> OptionConfiguration:
-    out: OptionConfiguration = {}  # type: ignore[typeddict-item]
-    child_option_name = el.find("OptionName")
-    if child_option_name is not None:
-        out["option_name"] = str(child_option_name.text or "")
-    child_port = el.find("Port")
-    if child_port is not None:
-        out["port"] = int(child_port.text or "")
-    child_option_version = el.find("OptionVersion")
-    if child_option_version is not None:
-        out["option_version"] = str(child_option_version.text or "")
-    child_db_security_group_memberships = el.find("DBSecurityGroupMemberships")
-    if child_db_security_group_memberships is not None:
-        import capo_rds.types.db_security_group_name_list
-
-        out["db_security_group_memberships"] = (
-            capo_rds.types.db_security_group_name_list.deserialize_query(
-                child_db_security_group_memberships
-            )
-        )
-    child_vpc_security_group_memberships = el.find("VpcSecurityGroupMemberships")
-    if child_vpc_security_group_memberships is not None:
-        import capo_rds.types.vpc_security_group_id_list
-
-        out["vpc_security_group_memberships"] = (
-            capo_rds.types.vpc_security_group_id_list.deserialize_query(
-                child_vpc_security_group_memberships
-            )
-        )
-    child_option_settings = el.find("OptionSettings")
-    if child_option_settings is not None:
-        import capo_rds.types.option_settings_list
-
-        out["option_settings"] = capo_rds.types.option_settings_list.deserialize_query(
-            child_option_settings
-        )
-    return out
 
 
 def redact_sensitive(value: OptionConfiguration) -> dict[str, Any]:

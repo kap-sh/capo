@@ -24,21 +24,6 @@ def serialize_json(value: WaypointOptimizationAvoidanceAreaList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> WaypointOptimizationAvoidanceAreaList:
-    import capo_geo_routes.types.waypoint_optimization_avoidance_area
-
-    out: WaypointOptimizationAvoidanceAreaList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_geo_routes.types.waypoint_optimization_avoidance_area.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationAvoidanceAreaList) -> list[Any]:
     import capo_geo_routes.types.waypoint_optimization_avoidance_area
 

@@ -17,15 +17,6 @@ class LoadBalancerTlsCertificateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoadBalancerTlsCertificateSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "is_attached" in value:
-        out["isAttached"] = value["is_attached"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificateSummary:
     out: LoadBalancerTlsCertificateSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

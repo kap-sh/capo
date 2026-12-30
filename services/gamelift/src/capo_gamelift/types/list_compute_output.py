@@ -19,19 +19,6 @@ class ListComputeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListComputeOutput) -> dict:
-    out: dict = {}
-    if "compute_list" in value:
-        import capo_gamelift.types.compute_list
-
-        out["ComputeList"] = capo_gamelift.types.compute_list.serialize_aws_json_1_1(
-            value["compute_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListComputeOutput:
     out: ListComputeOutput = {}  # type: ignore[typeddict-item]
     if data.get("ComputeList") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListComputeOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListComputeOutput) -> dict:
-    out: dict = {}
-    if "compute_list" in value:
-        import capo_gamelift.types.compute_list
-
-        out["ComputeList"] = capo_gamelift.types.compute_list.serialize_cbor(
-            value["compute_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListComputeOutput:
     out: ListComputeOutput = {}  # type: ignore[typeddict-item]
     if data.get("ComputeList") is not None:

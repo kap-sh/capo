@@ -14,17 +14,6 @@ class S3TablesExportState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3TablesExportState) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_glue.types.export_status
-
-        out["Status"] = capo_glue.types.export_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3TablesExportState:
     out: S3TablesExportState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_devops_guru.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_devops_guru.types.list_insights_account_id_list
     import capo_devops_guru.types.list_insights_max_results
@@ -64,41 +62,4 @@ def serialize_json(value: ListOrganizationInsightsRequest) -> dict:
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> ListOrganizationInsightsRequest:
-    out: ListOrganizationInsightsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StatusFilter") is not None:
-        import capo_devops_guru.types.list_insights_status_filter
-
-        out["status_filter"] = (
-            capo_devops_guru.types.list_insights_status_filter.deserialize_json(
-                data["StatusFilter"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ListOrganizationInsightsRequest.status_filter required"
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("AccountIds") is not None:
-        import capo_devops_guru.types.list_insights_account_id_list
-
-        out["account_ids"] = (
-            capo_devops_guru.types.list_insights_account_id_list.deserialize_json(
-                data["AccountIds"]
-            )
-        )
-    if data.get("OrganizationalUnitIds") is not None:
-        import capo_devops_guru.types.list_insights_organizational_unit_id_list
-
-        out["organizational_unit_ids"] = (
-            capo_devops_guru.types.list_insights_organizational_unit_id_list.deserialize_json(
-                data["OrganizationalUnitIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

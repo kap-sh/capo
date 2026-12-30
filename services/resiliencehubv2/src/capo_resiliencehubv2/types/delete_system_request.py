@@ -17,12 +17,3 @@ def serialize_json(value: DeleteSystemRequest) -> dict:
     out: dict = {}
     out["systemArn"] = value["system_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSystemRequest:
-    out: DeleteSystemRequest = {}  # type: ignore[typeddict-item]
-    if data.get("systemArn") is not None:
-        out["system_arn"] = data["systemArn"]
-    else:
-        out["system_arn"] = ""
-    return out

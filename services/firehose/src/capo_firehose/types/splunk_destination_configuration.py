@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_firehose.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_firehose.types.cloud_watch_logging_options
     import capo_firehose.types.hec_acknowledgment_timeout_in_seconds
@@ -131,95 +129,6 @@ def serialize_aws_json_1_1(value: SplunkDestinationConfiguration) -> dict:
         out["SecretsManagerConfiguration"] = (
             capo_firehose.types.secrets_manager_configuration.serialize_aws_json_1_1(
                 value["secrets_manager_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SplunkDestinationConfiguration:
-    out: SplunkDestinationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("HECEndpoint") is not None:
-        out["hec_endpoint"] = data["HECEndpoint"]
-    else:
-        out["hec_endpoint"] = ""
-    if data.get("HECEndpointType") is not None:
-        import capo_firehose.types.hec_endpoint_type
-
-        out["hec_endpoint_type"] = (
-            capo_firehose.types.hec_endpoint_type.deserialize_aws_json_1_1(
-                data["HECEndpointType"]
-            )
-        )
-    else:
-        import typing
-
-        out["hec_endpoint_type"] = typing.cast(
-            "capo_firehose.types.hec_endpoint_type.HECEndpointType", ""
-        )
-    if data.get("HECToken") is not None:
-        out["hec_token"] = data["HECToken"]
-    if data.get("HECAcknowledgmentTimeoutInSeconds") is not None:
-        out["hec_acknowledgment_timeout_in_seconds"] = data[
-            "HECAcknowledgmentTimeoutInSeconds"
-        ]
-    if data.get("RetryOptions") is not None:
-        import capo_firehose.types.splunk_retry_options
-
-        out["retry_options"] = (
-            capo_firehose.types.splunk_retry_options.deserialize_aws_json_1_1(
-                data["RetryOptions"]
-            )
-        )
-    if data.get("S3BackupMode") is not None:
-        import capo_firehose.types.splunk_s3_backup_mode
-
-        out["s3_backup_mode"] = (
-            capo_firehose.types.splunk_s3_backup_mode.deserialize_aws_json_1_1(
-                data["S3BackupMode"]
-            )
-        )
-    if data.get("S3Configuration") is not None:
-        import capo_firehose.types.s3_destination_configuration
-
-        out["s3_configuration"] = (
-            capo_firehose.types.s3_destination_configuration.deserialize_aws_json_1_1(
-                data["S3Configuration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "SplunkDestinationConfiguration.s3_configuration required"
-        )
-    if data.get("ProcessingConfiguration") is not None:
-        import capo_firehose.types.processing_configuration
-
-        out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
-                data["ProcessingConfiguration"]
-            )
-        )
-    if data.get("CloudWatchLoggingOptions") is not None:
-        import capo_firehose.types.cloud_watch_logging_options
-
-        out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
-                data["CloudWatchLoggingOptions"]
-            )
-        )
-    if data.get("BufferingHints") is not None:
-        import capo_firehose.types.splunk_buffering_hints
-
-        out["buffering_hints"] = (
-            capo_firehose.types.splunk_buffering_hints.deserialize_aws_json_1_1(
-                data["BufferingHints"]
-            )
-        )
-    if data.get("SecretsManagerConfiguration") is not None:
-        import capo_firehose.types.secrets_manager_configuration
-
-        out["secrets_manager_configuration"] = (
-            capo_firehose.types.secrets_manager_configuration.deserialize_aws_json_1_1(
-                data["SecretsManagerConfiguration"]
             )
         )
     return out

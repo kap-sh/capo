@@ -47,31 +47,6 @@ def serialize_aws_json_1_0(value: TemplateLinkedPolicyDefinition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TemplateLinkedPolicyDefinition:
-    out: TemplateLinkedPolicyDefinition = {}  # type: ignore[typeddict-item]
-    if data.get("policyTemplateId") is not None:
-        out["policy_template_id"] = data["policyTemplateId"]
-    else:
-        out["policy_template_id"] = ""
-    if data.get("principal") is not None:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
-                data["principal"]
-            )
-        )
-    if data.get("resource") is not None:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
-                data["resource"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: TemplateLinkedPolicyDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal" in value:

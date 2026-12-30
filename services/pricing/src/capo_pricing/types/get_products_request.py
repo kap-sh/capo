@@ -43,24 +43,3 @@ def serialize_aws_json_1_1(value: GetProductsRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetProductsRequest:
-    out: GetProductsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServiceCode") is not None:
-        out["service_code"] = data["ServiceCode"]
-    else:
-        out["service_code"] = ""
-    if data.get("Filters") is not None:
-        import capo_pricing.types.filters
-
-        out["filters"] = capo_pricing.types.filters.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    if data.get("FormatVersion") is not None:
-        out["format_version"] = data["FormatVersion"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

@@ -19,21 +19,6 @@ class DescribeEndpointTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEndpointTypesResponse) -> dict:
-    out: dict = {}
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    if "supported_endpoint_types" in value:
-        import capo_database_migration_service.types.supported_endpoint_type_list
-
-        out["SupportedEndpointTypes"] = (
-            capo_database_migration_service.types.supported_endpoint_type_list.serialize_aws_json_1_1(
-                value["supported_endpoint_types"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointTypesResponse:
     out: DescribeEndpointTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:

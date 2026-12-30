@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.ownership_controls
@@ -18,18 +18,6 @@ class GetBucketOwnershipControlsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetBucketOwnershipControlsOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "ownership_controls" in value:
-        import capo_s3.types.ownership_controls
-
-        capo_s3.types.ownership_controls.serialize_xml(
-            value["ownership_controls"], el, "OwnershipControls"
-        )
-
-
 def deserialize_xml(el: Element) -> GetBucketOwnershipControlsOutput:
     out: GetBucketOwnershipControlsOutput = {}  # type: ignore[typeddict-item]
     child_ownership_controls = el.find("OwnershipControls")

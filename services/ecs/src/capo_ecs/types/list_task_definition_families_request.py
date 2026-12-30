@@ -41,22 +41,3 @@ def serialize_aws_json_1_1(value: ListTaskDefinitionFamiliesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTaskDefinitionFamiliesRequest:
-    out: ListTaskDefinitionFamiliesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("familyPrefix") is not None:
-        out["family_prefix"] = data["familyPrefix"]
-    if data.get("status") is not None:
-        import capo_ecs.types.task_definition_family_status
-
-        out["status"] = (
-            capo_ecs.types.task_definition_family_status.deserialize_aws_json_1_1(
-                data["status"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

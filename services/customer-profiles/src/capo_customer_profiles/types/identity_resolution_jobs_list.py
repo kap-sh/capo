@@ -11,17 +11,6 @@ IdentityResolutionJobsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityResolutionJobsList) -> list:
-    import capo_customer_profiles.types.identity_resolution_job
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_customer_profiles.types.identity_resolution_job.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> IdentityResolutionJobsList:
     import capo_customer_profiles.types.identity_resolution_job
 

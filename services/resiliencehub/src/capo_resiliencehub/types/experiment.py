@@ -16,15 +16,6 @@ class Experiment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Experiment) -> dict:
-    out: dict = {}
-    if "experiment_arn" in value:
-        out["experimentArn"] = value["experiment_arn"]
-    if "experiment_template_id" in value:
-        out["experimentTemplateId"] = value["experiment_template_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> Experiment:
     out: Experiment = {}  # type: ignore[typeddict-item]
     if data.get("experimentArn") is not None:

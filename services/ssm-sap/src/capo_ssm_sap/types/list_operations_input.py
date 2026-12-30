@@ -35,22 +35,3 @@ def serialize_json(value: ListOperationsInput) -> dict:
 
         out["Filters"] = capo_ssm_sap.types.filter_list.serialize_json(value["filters"])
     return out
-
-
-def deserialize_json(data: dict) -> ListOperationsInput:
-    out: ListOperationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filters") is not None:
-        import capo_ssm_sap.types.filter_list
-
-        out["filters"] = capo_ssm_sap.types.filter_list.deserialize_json(
-            data["Filters"]
-        )
-    return out

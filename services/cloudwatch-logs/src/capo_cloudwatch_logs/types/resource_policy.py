@@ -33,29 +33,6 @@ class ResourcePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourcePolicy) -> dict:
-    out: dict = {}
-    if "policy_name" in value:
-        out["policyName"] = value["policy_name"]
-    if "policy_document" in value:
-        out["policyDocument"] = value["policy_document"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    if "policy_scope" in value:
-        import capo_cloudwatch_logs.types.policy_scope
-
-        out["policyScope"] = (
-            capo_cloudwatch_logs.types.policy_scope.serialize_aws_json_1_1(
-                value["policy_scope"]
-            )
-        )
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourcePolicy:
     out: ResourcePolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:

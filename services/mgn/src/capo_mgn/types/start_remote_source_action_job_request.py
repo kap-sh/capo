@@ -59,41 +59,6 @@ def serialize_json(value: StartRemoteSourceActionJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartRemoteSourceActionJobRequest:
-    out: StartRemoteSourceActionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("remoteSourceActionArns") is not None:
-        import capo_mgn.types.remote_source_action_arns
-
-        out["remote_source_action_arns"] = (
-            capo_mgn.types.remote_source_action_arns.deserialize_json(
-                data["remoteSourceActionArns"]
-            )
-        )
-    else:
-        out["remote_source_action_arns"] = []
-    if data.get("connectorArn") is not None:
-        out["connector_arn"] = data["connectorArn"]
-    else:
-        out["connector_arn"] = ""
-    if data.get("sourceServerArns") is not None:
-        import capo_mgn.types.source_server_arns
-
-        out["source_server_arns"] = capo_mgn.types.source_server_arns.deserialize_json(
-            data["sourceServerArns"]
-        )
-    else:
-        out["source_server_arns"] = []
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
-    if data.get("accountID") is not None:
-        out["account_id"] = data["accountID"]
-    return out
-
-
 def redact_sensitive(value: StartRemoteSourceActionJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:

@@ -33,21 +33,6 @@ def serialize_json(value: GetFolderPathRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetFolderPathRequest:
-    out: GetFolderPathRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FolderId") is not None:
-        out["folder_id"] = data["FolderId"]
-    else:
-        out["folder_id"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Fields") is not None:
-        out["fields"] = data["Fields"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    return out
-
-
 def redact_sensitive(value: GetFolderPathRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
 
@@ -48,24 +46,3 @@ def serialize_query(
                 str(value["ec2_security_group_owner_id"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> RevokeClusterSecurityGroupIngressMessage:
-    out: RevokeClusterSecurityGroupIngressMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_security_group_name = el.find("ClusterSecurityGroupName")
-    if child_cluster_security_group_name is not None:
-        out["cluster_security_group_name"] = str(
-            child_cluster_security_group_name.text or ""
-        )
-    child_cidrip = el.find("CIDRIP")
-    if child_cidrip is not None:
-        out["cidrip"] = str(child_cidrip.text or "")
-    child_ec2_security_group_name = el.find("EC2SecurityGroupName")
-    if child_ec2_security_group_name is not None:
-        out["ec2_security_group_name"] = str(child_ec2_security_group_name.text or "")
-    child_ec2_security_group_owner_id = el.find("EC2SecurityGroupOwnerId")
-    if child_ec2_security_group_owner_id is not None:
-        out["ec2_security_group_owner_id"] = str(
-            child_ec2_security_group_owner_id.text or ""
-        )
-    return out

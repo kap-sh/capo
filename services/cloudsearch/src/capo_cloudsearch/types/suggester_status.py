@@ -18,22 +18,6 @@ class SuggesterStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SuggesterStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.suggester
-
-    capo_cloudsearch.types.suggester.serialize_query(
-        value["options"], pairs, f"{key_prefix}Options"
-    )
-    import capo_cloudsearch.types.option_status
-
-    capo_cloudsearch.types.option_status.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-
-
 def deserialize_query(el: Element) -> SuggesterStatus:
     out: SuggesterStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")

@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: RespondActivityTaskCompletedInput) -> dict:
     if "result" in value:
         out["result"] = value["result"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RespondActivityTaskCompletedInput:
-    out: RespondActivityTaskCompletedInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskToken") is not None:
-        out["task_token"] = data["taskToken"]
-    else:
-        out["task_token"] = ""
-    if data.get("result") is not None:
-        out["result"] = data["result"]
-    return out

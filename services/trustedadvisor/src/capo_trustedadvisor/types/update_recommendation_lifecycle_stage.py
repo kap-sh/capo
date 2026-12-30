@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.trustedadvisor#UpdateRecommendationLifecycleStage``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 UpdateRecommendationLifecycleStage: TypeAlias = Literal[
     "pending_response",
@@ -13,7 +13,3 @@ UpdateRecommendationLifecycleStage: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: UpdateRecommendationLifecycleStage) -> str:
     return value
-
-
-def deserialize_json(data: str) -> UpdateRecommendationLifecycleStage:
-    return cast(UpdateRecommendationLifecycleStage, data)

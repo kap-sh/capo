@@ -23,24 +23,6 @@ class PricingPlanTier(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PricingPlanTier) -> dict:
-    out: dict = {}
-    out["tierMinimum"] = value["tier_minimum"]
-    if "tier_maximum" in value:
-        out["tierMaximum"] = value["tier_maximum"]
-    out["baseCharge"] = value["base_charge"]
-    out["additionalPercentageOfAggregateCharges"] = value[
-        "additional_percentage_of_aggregate_charges"
-    ]
-    out["aggregateChargesAdjustment"] = value["aggregate_charges_adjustment"]
-    out["incremental"] = value["incremental"]
-    if "increment" in value:
-        out["increment"] = value["increment"]
-    if "increment_charge" in value:
-        out["incrementCharge"] = value["increment_charge"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PricingPlanTier:
     out: PricingPlanTier = {}  # type: ignore[typeddict-item]
     if data.get("tierMinimum") is not None:

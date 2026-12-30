@@ -35,33 +35,6 @@ class DelegationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DelegationMetadata) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "assessment_name" in value:
-        out["assessmentName"] = value["assessment_name"]
-    if "assessment_id" in value:
-        out["assessmentId"] = value["assessment_id"]
-    if "status" in value:
-        import capo_auditmanager.types.delegation_status
-
-        out["status"] = capo_auditmanager.types.delegation_status.serialize_json(
-            value["status"]
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "creation_time" in value:
-        import capo_auditmanager.types.timestamp
-
-        out["creationTime"] = capo_auditmanager.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "control_set_name" in value:
-        out["controlSetName"] = value["control_set_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DelegationMetadata:
     out: DelegationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -32,41 +32,6 @@ class Offering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Offering) -> dict:
-    out: dict = {}
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "duration" in value:
-        out["duration"] = value["duration"]
-    if "duration_units" in value:
-        import capo_mediaconnect.types.duration_units
-
-        out["durationUnits"] = capo_mediaconnect.types.duration_units.serialize_json(
-            value["duration_units"]
-        )
-    if "offering_arn" in value:
-        out["offeringArn"] = value["offering_arn"]
-    if "offering_description" in value:
-        out["offeringDescription"] = value["offering_description"]
-    if "price_per_unit" in value:
-        out["pricePerUnit"] = value["price_per_unit"]
-    if "price_units" in value:
-        import capo_mediaconnect.types.price_units
-
-        out["priceUnits"] = capo_mediaconnect.types.price_units.serialize_json(
-            value["price_units"]
-        )
-    if "resource_specification" in value:
-        import capo_mediaconnect.types.resource_specification
-
-        out["resourceSpecification"] = (
-            capo_mediaconnect.types.resource_specification.serialize_json(
-                value["resource_specification"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Offering:
     out: Offering = {}  # type: ignore[typeddict-item]
     if data.get("currencyCode") is not None:

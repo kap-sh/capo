@@ -20,17 +20,6 @@ class CreateEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentResponse) -> dict:
-    out: dict = {}
-    if "environment_id" in value:
-        out["environmentId"] = value["environment_id"]
-    if "environment_arn" in value:
-        out["environmentArn"] = value["environment_arn"]
-    if "environment_url" in value:
-        out["environmentUrl"] = value["environment_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateEnvironmentResponse:
     out: CreateEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:

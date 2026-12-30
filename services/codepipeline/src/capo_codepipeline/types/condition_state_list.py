@@ -11,15 +11,6 @@ ConditionStateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConditionStateList) -> list:
-    import capo_codepipeline.types.condition_state
-
-    out: list = []
-    for item in value:
-        out.append(capo_codepipeline.types.condition_state.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ConditionStateList:
     import capo_codepipeline.types.condition_state
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> ConditionStateList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConditionStateList) -> list:
-    import capo_codepipeline.types.condition_state
-
-    out: list = []
-    for item in value:
-        out.append(capo_codepipeline.types.condition_state.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ConditionStateList:
     import capo_codepipeline.types.condition_state
 

@@ -17,17 +17,6 @@ class StartExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartExecutionOutput) -> dict:
-    out: dict = {}
-    out["executionArn"] = value["execution_arn"]
-    import capo_sfn.types.timestamp
-
-    out["startDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["start_date"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartExecutionOutput:
     out: StartExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:

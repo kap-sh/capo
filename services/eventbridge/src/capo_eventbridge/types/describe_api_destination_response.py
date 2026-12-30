@@ -52,53 +52,6 @@ class DescribeApiDestinationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApiDestinationResponse) -> dict:
-    out: dict = {}
-    if "api_destination_arn" in value:
-        out["ApiDestinationArn"] = value["api_destination_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "api_destination_state" in value:
-        import capo_eventbridge.types.api_destination_state
-
-        out["ApiDestinationState"] = (
-            capo_eventbridge.types.api_destination_state.serialize_aws_json_1_1(
-                value["api_destination_state"]
-            )
-        )
-    if "connection_arn" in value:
-        out["ConnectionArn"] = value["connection_arn"]
-    if "invocation_endpoint" in value:
-        out["InvocationEndpoint"] = value["invocation_endpoint"]
-    if "http_method" in value:
-        import capo_eventbridge.types.api_destination_http_method
-
-        out["HttpMethod"] = (
-            capo_eventbridge.types.api_destination_http_method.serialize_aws_json_1_1(
-                value["http_method"]
-            )
-        )
-    if "invocation_rate_limit_per_second" in value:
-        out["InvocationRateLimitPerSecond"] = value["invocation_rate_limit_per_second"]
-    if "creation_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["CreationTime"] = capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeApiDestinationResponse:
     out: DescribeApiDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApiDestinationArn") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: TopicReferenceList) -> list:
     for item in value:
         out.append(capo_quicksight.types.topic_reference.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TopicReferenceList:
-    import capo_quicksight.types.topic_reference
-
-    out: TopicReferenceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.topic_reference.deserialize_json(item))
-    return out

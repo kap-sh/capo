@@ -11,18 +11,6 @@ AuditEventsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditEventsList) -> list:
-    import capo_connectcases.types.audit_event
-
-    out: list = []
-    for item in value:
-        if item is None:
-            out.append(None)
-            continue
-        out.append(capo_connectcases.types.audit_event.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AuditEventsList:
     import capo_connectcases.types.audit_event
 

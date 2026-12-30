@@ -59,34 +59,3 @@ def serialize_json(value: CreateOutpostInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateOutpostInput:
-    out: CreateOutpostInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("SiteId") is not None:
-        out["site_id"] = data["SiteId"]
-    else:
-        out["site_id"] = ""
-    if data.get("AvailabilityZone") is not None:
-        out["availability_zone"] = data["AvailabilityZone"]
-    if data.get("AvailabilityZoneId") is not None:
-        out["availability_zone_id"] = data["AvailabilityZoneId"]
-    if data.get("Tags") is not None:
-        import capo_outposts.types.tag_map
-
-        out["tags"] = capo_outposts.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("SupportedHardwareType") is not None:
-        import capo_outposts.types.supported_hardware_type
-
-        out["supported_hardware_type"] = (
-            capo_outposts.types.supported_hardware_type.deserialize_json(
-                data["SupportedHardwareType"]
-            )
-        )
-    return out

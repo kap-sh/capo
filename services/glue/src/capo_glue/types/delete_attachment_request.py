@@ -34,20 +34,3 @@ def serialize_aws_json_1_1(value: DeleteAttachmentRequest) -> dict:
         out["ItemIdentifier"] = value["item_identifier"]
     out["AttachmentName"] = value["attachment_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAttachmentRequest:
-    out: DeleteAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssetIdentifier") is not None:
-        out["asset_identifier"] = data["AssetIdentifier"]
-    else:
-        out["asset_identifier"] = ""
-    if data.get("IterableFormName") is not None:
-        out["iterable_form_name"] = data["IterableFormName"]
-    if data.get("ItemIdentifier") is not None:
-        out["item_identifier"] = data["ItemIdentifier"]
-    if data.get("AttachmentName") is not None:
-        out["attachment_name"] = data["AttachmentName"]
-    else:
-        out["attachment_name"] = ""
-    return out

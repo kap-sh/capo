@@ -18,19 +18,6 @@ class EdgeStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdgeStructure) -> dict:
-    out: dict = {}
-    if "count" in value:
-        out["count"] = value["count"]
-    if "edge_properties" in value:
-        import capo_neptune_graph.types.edge_properties
-
-        out["edgeProperties"] = capo_neptune_graph.types.edge_properties.serialize_json(
-            value["edge_properties"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EdgeStructure:
     out: EdgeStructure = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:

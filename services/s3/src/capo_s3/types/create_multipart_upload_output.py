@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.abort_date
@@ -67,18 +67,6 @@ class CreateMultipartUploadOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: CreateMultipartUploadOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "bucket" in value:
-        SubElement(el, "Bucket").text = str(value["bucket"])
-    if "key" in value:
-        SubElement(el, "Key").text = str(value["key"])
-    if "upload_id" in value:
-        SubElement(el, "UploadId").text = str(value["upload_id"])
-
-
 def deserialize_xml(el: Element) -> CreateMultipartUploadOutput:
     out: CreateMultipartUploadOutput = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")

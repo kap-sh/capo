@@ -16,16 +16,6 @@ class DBClusterGroupPendingModifiedValues(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterGroupPendingModifiedValues,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "engine_version" in value:
-        pairs.append((f"{key_prefix}EngineVersion", str(value["engine_version"])))
-
-
 def deserialize_query(el: Element) -> DBClusterGroupPendingModifiedValues:
     out: DBClusterGroupPendingModifiedValues = {}  # type: ignore[typeddict-item]
     child_engine_version = el.find("EngineVersion")

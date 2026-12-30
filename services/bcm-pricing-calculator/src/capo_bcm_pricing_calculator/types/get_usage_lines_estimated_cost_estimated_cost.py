@@ -22,41 +22,6 @@ class GetUsageLinesEstimatedCostEstimatedCost(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostEstimatedCost) -> dict:
-    out: dict = {}
-    if "usage_amount" in value:
-        out["usageAmount"] = (
-            "NaN"
-            if value["usage_amount"] != value["usage_amount"]
-            else "Infinity"
-            if value["usage_amount"] == float("inf")
-            else "-Infinity"
-            if value["usage_amount"] == float("-inf")
-            else value["usage_amount"]
-        )
-    if "usage_unit" in value:
-        out["usageUnit"] = value["usage_unit"]
-    if "cost" in value:
-        out["cost"] = (
-            "NaN"
-            if value["cost"] != value["cost"]
-            else "Infinity"
-            if value["cost"] == float("inf")
-            else "-Infinity"
-            if value["cost"] == float("-inf")
-            else value["cost"]
-        )
-    if "currency" in value:
-        import capo_bcm_pricing_calculator.types.currency_code
-
-        out["currency"] = (
-            capo_bcm_pricing_calculator.types.currency_code.serialize_aws_json_1_0(
-                value["currency"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostEstimatedCost:
     out: GetUsageLinesEstimatedCostEstimatedCost = {}  # type: ignore[typeddict-item]
     if data.get("usageAmount") is not None:

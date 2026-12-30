@@ -18,20 +18,6 @@ class ListAppliancesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppliancesOutput) -> dict:
-    out: dict = {}
-    import capo_backup_external.types.appliance_list_member_list
-
-    out["Appliances"] = (
-        capo_backup_external.types.appliance_list_member_list.serialize_json(
-            value["appliances"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAppliancesOutput:
     out: ListAppliancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Appliances") is not None:

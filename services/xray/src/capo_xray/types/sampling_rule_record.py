@@ -19,27 +19,6 @@ class SamplingRuleRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingRuleRecord) -> dict:
-    out: dict = {}
-    if "sampling_rule" in value:
-        import capo_xray.types.sampling_rule
-
-        out["SamplingRule"] = capo_xray.types.sampling_rule.serialize_json(
-            value["sampling_rule"]
-        )
-    if "created_at" in value:
-        import capo_xray.types.timestamp
-
-        out["CreatedAt"] = capo_xray.types.timestamp.serialize_json(value["created_at"])
-    if "modified_at" in value:
-        import capo_xray.types.timestamp
-
-        out["ModifiedAt"] = capo_xray.types.timestamp.serialize_json(
-            value["modified_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SamplingRuleRecord:
     out: SamplingRuleRecord = {}  # type: ignore[typeddict-item]
     if data.get("SamplingRule") is not None:

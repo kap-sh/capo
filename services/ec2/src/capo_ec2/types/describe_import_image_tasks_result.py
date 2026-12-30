@@ -21,20 +21,6 @@ class DescribeImportImageTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeImportImageTasksResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "import_image_tasks" in value:
-        import capo_ec2.types.import_image_task_list
-
-        capo_ec2.types.import_image_task_list.serialize_ec2_query(
-            value["import_image_tasks"], pairs, f"{key_prefix}ImportImageTaskSet"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeImportImageTasksResult:
     out: DescribeImportImageTasksResult = {}  # type: ignore[typeddict-item]
     child_import_image_tasks = el.find("importImageTaskSet")

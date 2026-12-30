@@ -37,26 +37,3 @@ def serialize_aws_json_1_0(value: RcsMessageContent) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RcsMessageContent:
-    out: RcsMessageContent = {}  # type: ignore[typeddict-item]
-    if data.get("Content") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_content
-
-        out["content"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_content.deserialize_aws_json_1_0(
-                data["Content"]
-            )
-        )
-    else:
-        out["content"] = {"$unknown": {"name": ""}}
-    if data.get("Suggestions") is not None:
-        import capo_pinpoint_sms_voice_v2.types.rcs_suggested_action_list
-
-        out["suggestions"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_suggested_action_list.deserialize_aws_json_1_0(
-                data["Suggestions"]
-            )
-        )
-    return out

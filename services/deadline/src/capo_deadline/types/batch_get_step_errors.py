@@ -11,15 +11,6 @@ BatchGetStepErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetStepErrors) -> list:
-    import capo_deadline.types.batch_get_step_error
-
-    out: list = []
-    for item in value:
-        out.append(capo_deadline.types.batch_get_step_error.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BatchGetStepErrors:
     import capo_deadline.types.batch_get_step_error
 

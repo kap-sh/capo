@@ -34,42 +34,6 @@ class OnDemandScan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnDemandScan) -> dict:
-    out: dict = {}
-    out["scanId"] = value["scan_id"]
-    out["resourceId"] = value["resource_id"]
-    import capo_inspector2.types.on_demand_resource_type
-
-    out["resourceType"] = capo_inspector2.types.on_demand_resource_type.serialize_json(
-        value["resource_type"]
-    )
-    import capo_inspector2.types.on_demand_scan_status
-
-    out["scanStatus"] = capo_inspector2.types.on_demand_scan_status.serialize_json(
-        value["scan_status"]
-    )
-    if "scan_status_reason" in value:
-        import capo_inspector2.types.on_demand_scan_status_reason
-
-        out["scanStatusReason"] = (
-            capo_inspector2.types.on_demand_scan_status_reason.serialize_json(
-                value["scan_status_reason"]
-            )
-        )
-    import capo_inspector2._protocol.serialize
-
-    out["startedAt"] = capo_inspector2._protocol.serialize.fmt_date_time(
-        value["started_at"]
-    )
-    if "completed_at" in value:
-        import capo_inspector2._protocol.serialize
-
-        out["completedAt"] = capo_inspector2._protocol.serialize.fmt_date_time(
-            value["completed_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OnDemandScan:
     out: OnDemandScan = {}  # type: ignore[typeddict-item]
     if data.get("scanId") is not None:

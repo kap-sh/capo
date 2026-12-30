@@ -16,18 +16,6 @@ class GetAutonomousDatabaseWalletDetailsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAutonomousDatabaseWalletDetailsOutput) -> dict:
-    out: dict = {}
-    import capo_odb.types.autonomous_database_wallet_details
-
-    out["autonomousDatabaseWalletDetails"] = (
-        capo_odb.types.autonomous_database_wallet_details.serialize_aws_json_1_0(
-            value["autonomous_database_wallet_details"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAutonomousDatabaseWalletDetailsOutput:
     out: GetAutonomousDatabaseWalletDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabaseWalletDetails") is not None:

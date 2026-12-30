@@ -16,18 +16,6 @@ class ListSearchJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSearchJobsOutput) -> dict:
-    out: dict = {}
-    import capo_backupsearch.types.search_jobs
-
-    out["SearchJobs"] = capo_backupsearch.types.search_jobs.serialize_json(
-        value["search_jobs"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSearchJobsOutput:
     out: ListSearchJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("SearchJobs") is not None:

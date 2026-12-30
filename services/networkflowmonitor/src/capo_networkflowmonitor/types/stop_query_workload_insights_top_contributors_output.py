@@ -8,11 +8,6 @@ class StopQueryWorkloadInsightsTopContributorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopQueryWorkloadInsightsTopContributorsOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> StopQueryWorkloadInsightsTopContributorsOutput:
     out: StopQueryWorkloadInsightsTopContributorsOutput = {}  # type: ignore[typeddict-item]
     return out

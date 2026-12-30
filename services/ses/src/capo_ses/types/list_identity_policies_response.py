@@ -16,17 +16,6 @@ class ListIdentityPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListIdentityPoliciesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_ses.types.policy_name_list
-
-    capo_ses.types.policy_name_list.serialize_query(
-        value["policy_names"], pairs, f"{key_prefix}PolicyNames"
-    )
-
-
 def deserialize_query(el: Element) -> ListIdentityPoliciesResponse:
     out: ListIdentityPoliciesResponse = {}  # type: ignore[typeddict-item]
     child_policy_names = el.find("PolicyNames")

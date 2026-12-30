@@ -12,13 +12,6 @@ PolicyMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: PolicyMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        out[key] = value
-    return out
-
-
 def deserialize_json(data: dict) -> PolicyMap:
     out: PolicyMap = {}
     for key, value in data.items():

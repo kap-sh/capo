@@ -42,22 +42,3 @@ def serialize_aws_json_1_0(value: ListDataIngestionJobsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListDataIngestionJobsRequest:
-    out: ListDataIngestionJobsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetName") is not None:
-        out["dataset_name"] = data["DatasetName"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Status") is not None:
-        import capo_lookoutequipment.types.ingestion_job_status
-
-        out["status"] = (
-            capo_lookoutequipment.types.ingestion_job_status.deserialize_aws_json_1_0(
-                data["Status"]
-            )
-        )
-    return out

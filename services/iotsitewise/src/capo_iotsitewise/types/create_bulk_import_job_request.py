@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iotsitewise.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iotsitewise.types.adaptive_ingestion
     import capo_iotsitewise.types.arn
@@ -78,51 +76,4 @@ def serialize_json(value: CreateBulkImportJobRequest) -> dict:
         out["datasetId"] = value["dataset_id"]
     if "workspace_name" in value:
         out["workspaceName"] = value["workspace_name"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateBulkImportJobRequest:
-    out: CreateBulkImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("jobRoleArn") is not None:
-        out["job_role_arn"] = data["jobRoleArn"]
-    else:
-        out["job_role_arn"] = ""
-    if data.get("files") is not None:
-        import capo_iotsitewise.types.files
-
-        out["files"] = capo_iotsitewise.types.files.deserialize_json(data["files"])
-    else:
-        out["files"] = []
-    if data.get("errorReportLocation") is not None:
-        import capo_iotsitewise.types.error_report_location
-
-        out["error_report_location"] = (
-            capo_iotsitewise.types.error_report_location.deserialize_json(
-                data["errorReportLocation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateBulkImportJobRequest.error_report_location required"
-        )
-    if data.get("jobConfiguration") is not None:
-        import capo_iotsitewise.types.job_configuration
-
-        out["job_configuration"] = (
-            capo_iotsitewise.types.job_configuration.deserialize_json(
-                data["jobConfiguration"]
-            )
-        )
-    if data.get("adaptiveIngestion") is not None:
-        out["adaptive_ingestion"] = data["adaptiveIngestion"]
-    if data.get("deleteFilesAfterImport") is not None:
-        out["delete_files_after_import"] = data["deleteFilesAfterImport"]
-    if data.get("datasetId") is not None:
-        out["dataset_id"] = data["datasetId"]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
     return out

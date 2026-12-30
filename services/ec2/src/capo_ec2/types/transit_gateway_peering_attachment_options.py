@@ -37,58 +37,6 @@ class TransitGatewayPeeringAttachmentOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayPeeringAttachmentOptions,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dynamic_routing" in value:
-        import capo_ec2.types.dynamic_routing_value
-
-        capo_ec2.types.dynamic_routing_value.serialize_ec2_query(
-            value["dynamic_routing"], pairs, f"{key_prefix}DynamicRouting"
-        )
-    if "requester_allow_multipath_resilience" in value:
-        pairs.append(
-            (
-                f"{key_prefix}RequesterAllowMultipathResilience",
-                "true" if value["requester_allow_multipath_resilience"] else "false",
-            )
-        )
-    if "requester_multipath_resilience_mode" in value:
-        import capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode
-
-        capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode.serialize_ec2_query(
-            value["requester_multipath_resilience_mode"],
-            pairs,
-            f"{key_prefix}RequesterMultipathResilienceMode",
-        )
-    if "accepter_allow_multipath_resilience" in value:
-        pairs.append(
-            (
-                f"{key_prefix}AccepterAllowMultipathResilience",
-                "true" if value["accepter_allow_multipath_resilience"] else "false",
-            )
-        )
-    if "accepter_multipath_resilience_mode" in value:
-        import capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode
-
-        capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode.serialize_ec2_query(
-            value["accepter_multipath_resilience_mode"],
-            pairs,
-            f"{key_prefix}AccepterMultipathResilienceMode",
-        )
-    if "multipath_resilience_status" in value:
-        import capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_status
-
-        capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_status.serialize_ec2_query(
-            value["multipath_resilience_status"],
-            pairs,
-            f"{key_prefix}MultipathResilienceStatus",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayPeeringAttachmentOptions:
     out: TransitGatewayPeeringAttachmentOptions = {}  # type: ignore[typeddict-item]
     child_dynamic_routing = el.find("dynamicRouting")

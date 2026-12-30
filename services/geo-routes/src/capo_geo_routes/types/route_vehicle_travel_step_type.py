@@ -20,9 +20,5 @@ RouteVehicleTravelStepType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteVehicleTravelStepType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteVehicleTravelStepType:
     return cast(RouteVehicleTravelStepType, data)

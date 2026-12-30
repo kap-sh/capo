@@ -11,15 +11,6 @@ TopContributorList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TopContributorList) -> list:
-    import capo_cloudwatchomni.types.top_contributor
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.top_contributor.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> TopContributorList:
     import capo_cloudwatchomni.types.top_contributor
 

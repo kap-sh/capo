@@ -30,27 +30,6 @@ class ListBotAnalyzerHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotAnalyzerHistoryResponse) -> dict:
-    out: dict = {}
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "bot_analyzer_history_list" in value:
-        import capo_lex_models_v2.types.bot_analyzer_history_list
-
-        out["botAnalyzerHistoryList"] = (
-            capo_lex_models_v2.types.bot_analyzer_history_list.serialize_json(
-                value["bot_analyzer_history_list"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBotAnalyzerHistoryResponse:
     out: ListBotAnalyzerHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:

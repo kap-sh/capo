@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: PutEmailMonitoringConfigurationRequest) -> dic
         out["RoleArn"] = value["role_arn"]
     out["LogGroupArn"] = value["log_group_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutEmailMonitoringConfigurationRequest:
-    out: PutEmailMonitoringConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("LogGroupArn") is not None:
-        out["log_group_arn"] = data["LogGroupArn"]
-    else:
-        out["log_group_arn"] = ""
-    return out

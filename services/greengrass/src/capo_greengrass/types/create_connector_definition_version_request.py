@@ -30,18 +30,3 @@ def serialize_json(value: CreateConnectorDefinitionVersionRequest) -> dict:
             value["connectors"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateConnectorDefinitionVersionRequest:
-    out: CreateConnectorDefinitionVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorDefinitionId") is not None:
-        out["connector_definition_id"] = data["ConnectorDefinitionId"]
-    else:
-        out["connector_definition_id"] = ""
-    if data.get("Connectors") is not None:
-        import capo_greengrass.types.__list_of_connector
-
-        out["connectors"] = capo_greengrass.types.__list_of_connector.deserialize_json(
-            data["Connectors"]
-        )
-    return out

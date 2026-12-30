@@ -34,39 +34,6 @@ class OutcomeBasedInvestment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OutcomeBasedInvestment) -> dict:
-    out: dict = {}
-    out["investmentId"] = value["investment_id"]
-    out["outcomeDescription"] = value["outcome_description"]
-    import capo_billing.types.interval
-
-    out["attestationWindow"] = capo_billing.types.interval.serialize_aws_json_1_0(
-        value["attestation_window"]
-    )
-    if "investment_restrictions" in value:
-        import capo_billing.types.investment_restrictions
-
-        out["investmentRestrictions"] = (
-            capo_billing.types.investment_restrictions.serialize_aws_json_1_0(
-                value["investment_restrictions"]
-            )
-        )
-    if "investment_multipliers" in value:
-        import capo_billing.types.investment_multipliers
-
-        out["investmentMultipliers"] = (
-            capo_billing.types.investment_multipliers.serialize_aws_json_1_0(
-                value["investment_multipliers"]
-            )
-        )
-    import capo_billing.types.amount
-
-    out["disbursedValue"] = capo_billing.types.amount.serialize_aws_json_1_0(
-        value["disbursed_value"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OutcomeBasedInvestment:
     out: OutcomeBasedInvestment = {}  # type: ignore[typeddict-item]
     if data.get("investmentId") is not None:

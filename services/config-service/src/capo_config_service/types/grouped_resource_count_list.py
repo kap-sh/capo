@@ -11,19 +11,6 @@ GroupedResourceCountList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupedResourceCountList) -> list:
-    import capo_config_service.types.grouped_resource_count
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_config_service.types.grouped_resource_count.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> GroupedResourceCountList:
     import capo_config_service.types.grouped_resource_count
 

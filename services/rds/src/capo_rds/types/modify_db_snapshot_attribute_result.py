@@ -17,20 +17,6 @@ class ModifyDBSnapshotAttributeResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ModifyDBSnapshotAttributeResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_snapshot_attributes_result" in value:
-        import capo_rds.types.db_snapshot_attributes_result
-
-        capo_rds.types.db_snapshot_attributes_result.serialize_query(
-            value["db_snapshot_attributes_result"],
-            pairs,
-            f"{key_prefix}DBSnapshotAttributesResult",
-        )
-
-
 def deserialize_query(el: Element) -> ModifyDBSnapshotAttributeResult:
     out: ModifyDBSnapshotAttributeResult = {}  # type: ignore[typeddict-item]
     child_db_snapshot_attributes_result = el.find("DBSnapshotAttributesResult")

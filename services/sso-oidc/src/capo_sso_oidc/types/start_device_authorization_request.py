@@ -28,23 +28,6 @@ def serialize_json(value: StartDeviceAuthorizationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartDeviceAuthorizationRequest:
-    out: StartDeviceAuthorizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("clientSecret") is not None:
-        out["client_secret"] = data["clientSecret"]
-    else:
-        out["client_secret"] = ""
-    if data.get("startUrl") is not None:
-        out["start_url"] = data["startUrl"]
-    else:
-        out["start_url"] = ""
-    return out
-
-
 def redact_sensitive(value: StartDeviceAuthorizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

@@ -26,32 +26,6 @@ class DiscountRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscountRule) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.discount_applies_to
-
-    out["appliesTo"] = (
-        capo_marketplace_discovery.types.discount_applies_to.serialize_json(
-            value["applies_to"]
-        )
-    )
-    import capo_marketplace_discovery.types.dimension_discount_list
-
-    out["dimensionDiscounts"] = (
-        capo_marketplace_discovery.types.dimension_discount_list.serialize_json(
-            value["dimension_discounts"]
-        )
-    )
-    import capo_marketplace_discovery.types.price_protection
-
-    out["priceProtection"] = (
-        capo_marketplace_discovery.types.price_protection.serialize_json(
-            value["price_protection"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DiscountRule:
     out: DiscountRule = {}  # type: ignore[typeddict-item]
     if data.get("appliesTo") is not None:

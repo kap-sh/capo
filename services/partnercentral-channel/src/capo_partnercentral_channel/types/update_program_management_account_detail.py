@@ -27,19 +27,6 @@ class UpdateProgramManagementAccountDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateProgramManagementAccountDetail) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateProgramManagementAccountDetail:
     out: UpdateProgramManagementAccountDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

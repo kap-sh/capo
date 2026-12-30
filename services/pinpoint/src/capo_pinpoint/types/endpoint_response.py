@@ -52,63 +52,6 @@ class EndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointResponse) -> dict:
-    out: dict = {}
-    if "address" in value:
-        out["Address"] = value["address"]
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "attributes" in value:
-        import capo_pinpoint.types.map_of_list_of__string
-
-        out["Attributes"] = capo_pinpoint.types.map_of_list_of__string.serialize_json(
-            value["attributes"]
-        )
-    if "channel_type" in value:
-        import capo_pinpoint.types.channel_type
-
-        out["ChannelType"] = capo_pinpoint.types.channel_type.serialize_json(
-            value["channel_type"]
-        )
-    if "cohort_id" in value:
-        out["CohortId"] = value["cohort_id"]
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "demographic" in value:
-        import capo_pinpoint.types.endpoint_demographic
-
-        out["Demographic"] = capo_pinpoint.types.endpoint_demographic.serialize_json(
-            value["demographic"]
-        )
-    if "effective_date" in value:
-        out["EffectiveDate"] = value["effective_date"]
-    if "endpoint_status" in value:
-        out["EndpointStatus"] = value["endpoint_status"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "location" in value:
-        import capo_pinpoint.types.endpoint_location
-
-        out["Location"] = capo_pinpoint.types.endpoint_location.serialize_json(
-            value["location"]
-        )
-    if "metrics" in value:
-        import capo_pinpoint.types.map_of__double
-
-        out["Metrics"] = capo_pinpoint.types.map_of__double.serialize_json(
-            value["metrics"]
-        )
-    if "opt_out" in value:
-        out["OptOut"] = value["opt_out"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "user" in value:
-        import capo_pinpoint.types.endpoint_user
-
-        out["User"] = capo_pinpoint.types.endpoint_user.serialize_json(value["user"])
-    return out
-
-
 def deserialize_json(data: dict) -> EndpointResponse:
     out: EndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:

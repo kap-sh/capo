@@ -11,15 +11,6 @@ DlpSettingSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DlpSettingSummaryList) -> list:
-    import capo_quicksight.types.dlp_setting_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_quicksight.types.dlp_setting_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DlpSettingSummaryList:
     import capo_quicksight.types.dlp_setting_summary
 

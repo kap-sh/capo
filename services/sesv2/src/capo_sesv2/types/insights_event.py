@@ -20,23 +20,6 @@ class InsightsEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightsEvent) -> dict:
-    out: dict = {}
-    if "timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["Timestamp"] = capo_sesv2.types.timestamp.serialize_json(value["timestamp"])
-    if "type" in value:
-        import capo_sesv2.types.event_type
-
-        out["Type"] = capo_sesv2.types.event_type.serialize_json(value["type"])
-    if "details" in value:
-        import capo_sesv2.types.event_details
-
-        out["Details"] = capo_sesv2.types.event_details.serialize_json(value["details"])
-    return out
-
-
 def deserialize_json(data: dict) -> InsightsEvent:
     out: InsightsEvent = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:

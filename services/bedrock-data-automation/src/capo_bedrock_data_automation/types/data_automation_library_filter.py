@@ -17,12 +17,3 @@ def serialize_json(value: DataAutomationLibraryFilter) -> dict:
     out: dict = {}
     out["libraryArn"] = value["library_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DataAutomationLibraryFilter:
-    out: DataAutomationLibraryFilter = {}  # type: ignore[typeddict-item]
-    if data.get("libraryArn") is not None:
-        out["library_arn"] = data["libraryArn"]
-    else:
-        out["library_arn"] = ""
-    return out

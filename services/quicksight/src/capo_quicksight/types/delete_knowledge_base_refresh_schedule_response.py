@@ -23,15 +23,6 @@ class DeleteKnowledgeBaseRefreshScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKnowledgeBaseRefreshScheduleResponse) -> dict:
-    out: dict = {}
-    out["ScheduleId"] = value["schedule_id"]
-    out["KnowledgeBaseArn"] = value["knowledge_base_arn"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteKnowledgeBaseRefreshScheduleResponse:
     out: DeleteKnowledgeBaseRefreshScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleId") is not None:

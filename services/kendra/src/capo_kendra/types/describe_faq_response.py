@@ -45,55 +45,6 @@ class DescribeFaqResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFaqResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "index_id" in value:
-        out["IndexId"] = value["index_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "created_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["CreatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_kendra.types.timestamp
-
-        out["UpdatedAt"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["updated_at"]
-        )
-    if "s3_path" in value:
-        import capo_kendra.types.s3_path
-
-        out["S3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
-            value["s3_path"]
-        )
-    if "status" in value:
-        import capo_kendra.types.faq_status
-
-        out["Status"] = capo_kendra.types.faq_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "file_format" in value:
-        import capo_kendra.types.faq_file_format
-
-        out["FileFormat"] = capo_kendra.types.faq_file_format.serialize_aws_json_1_1(
-            value["file_format"]
-        )
-    if "language_code" in value:
-        out["LanguageCode"] = value["language_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFaqResponse:
     out: DescribeFaqResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

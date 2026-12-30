@@ -48,30 +48,3 @@ def serialize_aws_json_1_1(value: UpdateCapacityProviderRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateCapacityProviderRequest:
-    out: UpdateCapacityProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("autoScalingGroupProvider") is not None:
-        import capo_ecs.types.auto_scaling_group_provider_update
-
-        out["auto_scaling_group_provider"] = (
-            capo_ecs.types.auto_scaling_group_provider_update.deserialize_aws_json_1_1(
-                data["autoScalingGroupProvider"]
-            )
-        )
-    if data.get("managedInstancesProvider") is not None:
-        import capo_ecs.types.update_managed_instances_provider_configuration
-
-        out["managed_instances_provider"] = (
-            capo_ecs.types.update_managed_instances_provider_configuration.deserialize_aws_json_1_1(
-                data["managedInstancesProvider"]
-            )
-        )
-    return out

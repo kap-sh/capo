@@ -29,19 +29,6 @@ def serialize_aws_json_1_1(value: HumanLoopDataAttributes) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HumanLoopDataAttributes:
-    out: HumanLoopDataAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("ContentClassifiers") is not None:
-        import capo_textract.types.content_classifiers
-
-        out["content_classifiers"] = (
-            capo_textract.types.content_classifiers.deserialize_aws_json_1_1(
-                data["ContentClassifiers"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: HumanLoopDataAttributes) -> dict:
     out: dict = {}
@@ -51,19 +38,6 @@ def serialize_cbor(value: HumanLoopDataAttributes) -> dict:
         out["ContentClassifiers"] = (
             capo_textract.types.content_classifiers.serialize_cbor(
                 value["content_classifiers"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> HumanLoopDataAttributes:
-    out: HumanLoopDataAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("ContentClassifiers") is not None:
-        import capo_textract.types.content_classifiers
-
-        out["content_classifiers"] = (
-            capo_textract.types.content_classifiers.deserialize_cbor(
-                data["ContentClassifiers"]
             )
         )
     return out

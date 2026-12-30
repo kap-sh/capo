@@ -13,15 +13,6 @@ MapOfKeyUsages: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOfKeyUsages) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_api_gateway.types.list_of_usage
-
-        out[key] = capo_api_gateway.types.list_of_usage.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> MapOfKeyUsages:
     out: MapOfKeyUsages = {}
     for key, value in data.items():

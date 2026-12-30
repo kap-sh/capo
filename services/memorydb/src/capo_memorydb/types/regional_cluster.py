@@ -20,19 +20,6 @@ class RegionalCluster(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionalCluster) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["ClusterName"] = value["cluster_name"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegionalCluster:
     out: RegionalCluster = {}  # type: ignore[typeddict-item]
     if data.get("ClusterName") is not None:
@@ -47,19 +34,6 @@ def deserialize_aws_json_1_1(data: dict) -> RegionalCluster:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegionalCluster) -> dict:
-    out: dict = {}
-    if "cluster_name" in value:
-        out["ClusterName"] = value["cluster_name"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RegionalCluster:
     out: RegionalCluster = {}  # type: ignore[typeddict-item]
     if data.get("ClusterName") is not None:

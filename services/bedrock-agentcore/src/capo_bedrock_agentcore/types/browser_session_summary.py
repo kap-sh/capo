@@ -29,33 +29,6 @@ class BrowserSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserSessionSummary) -> dict:
-    out: dict = {}
-    out["browserIdentifier"] = value["browser_identifier"]
-    out["sessionId"] = value["session_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    import capo_bedrock_agentcore.types.browser_session_status
-
-    out["status"] = capo_bedrock_agentcore.types.browser_session_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "last_updated_at" in value:
-        import capo_bedrock_agentcore.types.date_timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BrowserSessionSummary:
     out: BrowserSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("browserIdentifier") is not None:

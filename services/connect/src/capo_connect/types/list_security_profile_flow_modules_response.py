@@ -25,29 +25,6 @@ class ListSecurityProfileFlowModulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSecurityProfileFlowModulesResponse) -> dict:
-    out: dict = {}
-    if "allowed_flow_modules" in value:
-        import capo_connect.types.allowed_flow_modules
-
-        out["AllowedFlowModules"] = (
-            capo_connect.types.allowed_flow_modules.serialize_json(
-                value["allowed_flow_modules"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSecurityProfileFlowModulesResponse:
     out: ListSecurityProfileFlowModulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AllowedFlowModules") is not None:

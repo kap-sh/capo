@@ -25,17 +25,6 @@ def serialize_json(value: NotificationOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NotificationOptions:
-    out: NotificationOptions = {}  # type: ignore[typeddict-item]
-    if data.get("SendEmail") is not None:
-        out["send_email"] = data["SendEmail"]
-    else:
-        out["send_email"] = False
-    if data.get("EmailMessage") is not None:
-        out["email_message"] = data["EmailMessage"]
-    return out
-
-
 def redact_sensitive(value: NotificationOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_message" in value:

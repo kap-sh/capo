@@ -47,52 +47,6 @@ class StackInstanceResourceDriftsSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: StackInstanceResourceDriftsSummary, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_id" in value:
-        pairs.append((f"{key_prefix}StackId", str(value["stack_id"])))
-    if "logical_resource_id" in value:
-        pairs.append(
-            (f"{key_prefix}LogicalResourceId", str(value["logical_resource_id"]))
-        )
-    if "physical_resource_id" in value:
-        pairs.append(
-            (f"{key_prefix}PhysicalResourceId", str(value["physical_resource_id"]))
-        )
-    if "physical_resource_id_context" in value:
-        import capo_cloudformation.types.physical_resource_id_context
-
-        capo_cloudformation.types.physical_resource_id_context.serialize_query(
-            value["physical_resource_id_context"],
-            pairs,
-            f"{key_prefix}PhysicalResourceIdContext",
-        )
-    if "resource_type" in value:
-        pairs.append((f"{key_prefix}ResourceType", str(value["resource_type"])))
-    if "property_differences" in value:
-        import capo_cloudformation.types.property_differences
-
-        capo_cloudformation.types.property_differences.serialize_query(
-            value["property_differences"], pairs, f"{key_prefix}PropertyDifferences"
-        )
-    if "stack_resource_drift_status" in value:
-        import capo_cloudformation.types.stack_resource_drift_status
-
-        capo_cloudformation.types.stack_resource_drift_status.serialize_query(
-            value["stack_resource_drift_status"],
-            pairs,
-            f"{key_prefix}StackResourceDriftStatus",
-        )
-    if "timestamp" in value:
-        import capo_cloudformation.types.timestamp
-
-        capo_cloudformation.types.timestamp.serialize_query(
-            value["timestamp"], pairs, f"{key_prefix}Timestamp"
-        )
-
-
 def deserialize_query(el: Element) -> StackInstanceResourceDriftsSummary:
     out: StackInstanceResourceDriftsSummary = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")

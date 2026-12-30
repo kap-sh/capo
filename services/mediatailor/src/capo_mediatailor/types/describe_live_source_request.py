@@ -19,16 +19,3 @@ class DescribeLiveSourceRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeLiveSourceRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeLiveSourceRequest:
-    out: DescribeLiveSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LiveSourceName") is not None:
-        out["live_source_name"] = data["LiveSourceName"]
-    else:
-        out["live_source_name"] = ""
-    if data.get("SourceLocationName") is not None:
-        out["source_location_name"] = data["SourceLocationName"]
-    else:
-        out["source_location_name"] = ""
-    return out

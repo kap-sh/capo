@@ -16,18 +16,6 @@ class DescribeReceiptRuleResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeReceiptRuleResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "rule" in value:
-        import capo_ses.types.receipt_rule
-
-        capo_ses.types.receipt_rule.serialize_query(
-            value["rule"], pairs, f"{key_prefix}Rule"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeReceiptRuleResponse:
     out: DescribeReceiptRuleResponse = {}  # type: ignore[typeddict-item]
     child_rule = el.find("Rule")

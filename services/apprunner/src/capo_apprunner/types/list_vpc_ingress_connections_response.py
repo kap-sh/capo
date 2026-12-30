@@ -17,20 +17,6 @@ class ListVpcIngressConnectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVpcIngressConnectionsResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.vpc_ingress_connection_summary_list
-
-    out["VpcIngressConnectionSummaryList"] = (
-        capo_apprunner.types.vpc_ingress_connection_summary_list.serialize_aws_json_1_0(
-            value["vpc_ingress_connection_summary_list"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListVpcIngressConnectionsResponse:
     out: ListVpcIngressConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcIngressConnectionSummaryList") is not None:

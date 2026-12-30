@@ -93,55 +93,6 @@ def serialize_aws_json_1_1(value: GetComplianceSummaryInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryInput:
-    out: GetComplianceSummaryInput = {}  # type: ignore[typeddict-item]
-    if data.get("TargetIdFilters") is not None:
-        import capo_resource_groups_tagging_api.types.target_id_filter_list
-
-        out["target_id_filters"] = (
-            capo_resource_groups_tagging_api.types.target_id_filter_list.deserialize_aws_json_1_1(
-                data["TargetIdFilters"]
-            )
-        )
-    if data.get("RegionFilters") is not None:
-        import capo_resource_groups_tagging_api.types.region_filter_list
-
-        out["region_filters"] = (
-            capo_resource_groups_tagging_api.types.region_filter_list.deserialize_aws_json_1_1(
-                data["RegionFilters"]
-            )
-        )
-    if data.get("ResourceTypeFilters") is not None:
-        import capo_resource_groups_tagging_api.types.resource_type_filter_list
-
-        out["resource_type_filters"] = (
-            capo_resource_groups_tagging_api.types.resource_type_filter_list.deserialize_aws_json_1_1(
-                data["ResourceTypeFilters"]
-            )
-        )
-    if data.get("TagKeyFilters") is not None:
-        import capo_resource_groups_tagging_api.types.tag_key_filter_list
-
-        out["tag_key_filters"] = (
-            capo_resource_groups_tagging_api.types.tag_key_filter_list.deserialize_aws_json_1_1(
-                data["TagKeyFilters"]
-            )
-        )
-    if data.get("GroupBy") is not None:
-        import capo_resource_groups_tagging_api.types.group_by
-
-        out["group_by"] = (
-            capo_resource_groups_tagging_api.types.group_by.deserialize_aws_json_1_1(
-                data["GroupBy"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("PaginationToken") is not None:
-        out["pagination_token"] = data["PaginationToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: GetComplianceSummaryInput) -> dict:
     out: dict = {}
@@ -187,53 +138,4 @@ def serialize_cbor(value: GetComplianceSummaryInput) -> dict:
         out["MaxResults"] = value["max_results"]
     if "pagination_token" in value:
         out["PaginationToken"] = value["pagination_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> GetComplianceSummaryInput:
-    out: GetComplianceSummaryInput = {}  # type: ignore[typeddict-item]
-    if data.get("TargetIdFilters") is not None:
-        import capo_resource_groups_tagging_api.types.target_id_filter_list
-
-        out["target_id_filters"] = (
-            capo_resource_groups_tagging_api.types.target_id_filter_list.deserialize_cbor(
-                data["TargetIdFilters"]
-            )
-        )
-    if data.get("RegionFilters") is not None:
-        import capo_resource_groups_tagging_api.types.region_filter_list
-
-        out["region_filters"] = (
-            capo_resource_groups_tagging_api.types.region_filter_list.deserialize_cbor(
-                data["RegionFilters"]
-            )
-        )
-    if data.get("ResourceTypeFilters") is not None:
-        import capo_resource_groups_tagging_api.types.resource_type_filter_list
-
-        out["resource_type_filters"] = (
-            capo_resource_groups_tagging_api.types.resource_type_filter_list.deserialize_cbor(
-                data["ResourceTypeFilters"]
-            )
-        )
-    if data.get("TagKeyFilters") is not None:
-        import capo_resource_groups_tagging_api.types.tag_key_filter_list
-
-        out["tag_key_filters"] = (
-            capo_resource_groups_tagging_api.types.tag_key_filter_list.deserialize_cbor(
-                data["TagKeyFilters"]
-            )
-        )
-    if data.get("GroupBy") is not None:
-        import capo_resource_groups_tagging_api.types.group_by
-
-        out["group_by"] = (
-            capo_resource_groups_tagging_api.types.group_by.deserialize_cbor(
-                data["GroupBy"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("PaginationToken") is not None:
-        out["pagination_token"] = data["PaginationToken"]
     return out

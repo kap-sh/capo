@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cleanrooms#ChangeRequestAction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ChangeRequestAction: TypeAlias = Literal[
     "APPROVE",
@@ -13,7 +13,3 @@ ChangeRequestAction: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ChangeRequestAction) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ChangeRequestAction:
-    return cast(ChangeRequestAction, data)

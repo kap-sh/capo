@@ -45,28 +45,3 @@ def serialize_json(value: ListAppVersionsRequest) -> dict:
             value["end_time"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListAppVersionsRequest:
-    out: ListAppVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("startTime") is not None:
-        import capo_resiliencehub.types.time_stamp
-
-        out["start_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
-            data["startTime"]
-        )
-    if data.get("endTime") is not None:
-        import capo_resiliencehub.types.time_stamp
-
-        out["end_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
-            data["endTime"]
-        )
-    return out

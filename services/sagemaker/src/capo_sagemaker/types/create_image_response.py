@@ -14,13 +14,6 @@ class CreateImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateImageResponse) -> dict:
-    out: dict = {}
-    if "image_arn" in value:
-        out["ImageArn"] = value["image_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateImageResponse:
     out: CreateImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImageArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_wafv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wafv2.types.filter_string
     import capo_wafv2.types.next_marker
@@ -66,51 +64,4 @@ def serialize_aws_json_1_1(value: GetTopPathStatisticsByTrafficRequest) -> dict:
     out["NumberOfTopTrafficBotsPerPath"] = value["number_of_top_traffic_bots_per_path"]
     if "next_marker" in value:
         out["NextMarker"] = value["next_marker"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetTopPathStatisticsByTrafficRequest:
-    out: GetTopPathStatisticsByTrafficRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WebAclArn") is not None:
-        out["web_acl_arn"] = data["WebAclArn"]
-    else:
-        out["web_acl_arn"] = ""
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("UriPathPrefix") is not None:
-        out["uri_path_prefix"] = data["UriPathPrefix"]
-    if data.get("TimeWindow") is not None:
-        import capo_wafv2.types.time_window
-
-        out["time_window"] = capo_wafv2.types.time_window.deserialize_aws_json_1_1(
-            data["TimeWindow"]
-        )
-    else:
-        raise DeserializationError(
-            "GetTopPathStatisticsByTrafficRequest.time_window required"
-        )
-    if data.get("BotCategory") is not None:
-        out["bot_category"] = data["BotCategory"]
-    if data.get("BotOrganization") is not None:
-        out["bot_organization"] = data["BotOrganization"]
-    if data.get("BotName") is not None:
-        out["bot_name"] = data["BotName"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    else:
-        out["limit"] = 0
-    if data.get("NumberOfTopTrafficBotsPerPath") is not None:
-        out["number_of_top_traffic_bots_per_path"] = data[
-            "NumberOfTopTrafficBotsPerPath"
-        ]
-    else:
-        out["number_of_top_traffic_bots_per_path"] = 0
-    if data.get("NextMarker") is not None:
-        out["next_marker"] = data["NextMarker"]
     return out

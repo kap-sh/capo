@@ -10,9 +10,5 @@ WrappedKeyMaterialFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WrappedKeyMaterialFormat) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> WrappedKeyMaterialFormat:
     return cast(WrappedKeyMaterialFormat, data)

@@ -21,21 +21,6 @@ class ProjectPeriodicScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectPeriodicScanConfiguration) -> dict:
-    out: dict = {}
-    if "frequency_expression" in value:
-        out["frequencyExpression"] = value["frequency_expression"]
-    if "rule_set_categories" in value:
-        import capo_inspector2.types.rule_set_categories
-
-        out["ruleSetCategories"] = (
-            capo_inspector2.types.rule_set_categories.serialize_json(
-                value["rule_set_categories"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProjectPeriodicScanConfiguration:
     out: ProjectPeriodicScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("frequencyExpression") is not None:

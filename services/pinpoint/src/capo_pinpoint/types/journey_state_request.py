@@ -21,12 +21,3 @@ def serialize_json(value: JourneyStateRequest) -> dict:
 
         out["State"] = capo_pinpoint.types.state.serialize_json(value["state"])
     return out
-
-
-def deserialize_json(data: dict) -> JourneyStateRequest:
-    out: JourneyStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("State") is not None:
-        import capo_pinpoint.types.state
-
-        out["state"] = capo_pinpoint.types.state.deserialize_json(data["State"])
-    return out

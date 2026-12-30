@@ -44,26 +44,3 @@ def serialize_aws_json_1_1(value: DescribeImageTagsRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageTagsRequest:
-    out: DescribeImageTagsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("repositoryType") is not None:
-        import capo_ecr_public.types.repository_type
-
-        out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
-                data["repositoryType"]
-            )
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

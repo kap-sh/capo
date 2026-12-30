@@ -17,12 +17,3 @@ class GetSubscriptionDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: GetSubscriptionDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSubscriptionDefinitionRequest:
-    out: GetSubscriptionDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SubscriptionDefinitionId") is not None:
-        out["subscription_definition_id"] = data["SubscriptionDefinitionId"]
-    else:
-        out["subscription_definition_id"] = ""
-    return out

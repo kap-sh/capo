@@ -37,45 +37,6 @@ class ServiceEnvironmentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceEnvironmentDetail) -> dict:
-    out: dict = {}
-    if "service_environment_name" in value:
-        out["serviceEnvironmentName"] = value["service_environment_name"]
-    if "service_environment_arn" in value:
-        out["serviceEnvironmentArn"] = value["service_environment_arn"]
-    if "service_environment_type" in value:
-        import capo_batch.types.service_environment_type
-
-        out["serviceEnvironmentType"] = (
-            capo_batch.types.service_environment_type.serialize_json(
-                value["service_environment_type"]
-            )
-        )
-    if "state" in value:
-        import capo_batch.types.service_environment_state
-
-        out["state"] = capo_batch.types.service_environment_state.serialize_json(
-            value["state"]
-        )
-    if "status" in value:
-        import capo_batch.types.service_environment_status
-
-        out["status"] = capo_batch.types.service_environment_status.serialize_json(
-            value["status"]
-        )
-    if "capacity_limits" in value:
-        import capo_batch.types.capacity_limits
-
-        out["capacityLimits"] = capo_batch.types.capacity_limits.serialize_json(
-            value["capacity_limits"]
-        )
-    if "tags" in value:
-        import capo_batch.types.tagris_tags_map
-
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceEnvironmentDetail:
     out: ServiceEnvironmentDetail = {}  # type: ignore[typeddict-item]
     if data.get("serviceEnvironmentName") is not None:

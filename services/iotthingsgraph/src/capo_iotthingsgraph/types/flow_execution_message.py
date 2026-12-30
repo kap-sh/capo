@@ -29,29 +29,6 @@ class FlowExecutionMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlowExecutionMessage) -> dict:
-    out: dict = {}
-    if "message_id" in value:
-        out["messageId"] = value["message_id"]
-    if "event_type" in value:
-        import capo_iotthingsgraph.types.flow_execution_event_type
-
-        out["eventType"] = (
-            capo_iotthingsgraph.types.flow_execution_event_type.serialize_aws_json_1_1(
-                value["event_type"]
-            )
-        )
-    if "timestamp" in value:
-        import capo_iotthingsgraph.types.timestamp
-
-        out["timestamp"] = capo_iotthingsgraph.types.timestamp.serialize_aws_json_1_1(
-            value["timestamp"]
-        )
-    if "payload" in value:
-        out["payload"] = value["payload"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FlowExecutionMessage:
     out: FlowExecutionMessage = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:

@@ -35,26 +35,3 @@ def serialize_aws_json_1_1(value: CreateBatchPredictionInput) -> dict:
     out["BatchPredictionDataSourceId"] = value["batch_prediction_data_source_id"]
     out["OutputUri"] = value["output_uri"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateBatchPredictionInput:
-    out: CreateBatchPredictionInput = {}  # type: ignore[typeddict-item]
-    if data.get("BatchPredictionId") is not None:
-        out["batch_prediction_id"] = data["BatchPredictionId"]
-    else:
-        out["batch_prediction_id"] = ""
-    if data.get("BatchPredictionName") is not None:
-        out["batch_prediction_name"] = data["BatchPredictionName"]
-    if data.get("MLModelId") is not None:
-        out["ml_model_id"] = data["MLModelId"]
-    else:
-        out["ml_model_id"] = ""
-    if data.get("BatchPredictionDataSourceId") is not None:
-        out["batch_prediction_data_source_id"] = data["BatchPredictionDataSourceId"]
-    else:
-        out["batch_prediction_data_source_id"] = ""
-    if data.get("OutputUri") is not None:
-        out["output_uri"] = data["OutputUri"]
-    else:
-        out["output_uri"] = ""
-    return out

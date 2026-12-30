@@ -16,19 +16,6 @@ class DisableSerialConsoleAccessResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisableSerialConsoleAccessResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "serial_console_access_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SerialConsoleAccessEnabled",
-                "true" if value["serial_console_access_enabled"] else "false",
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DisableSerialConsoleAccessResult:
     out: DisableSerialConsoleAccessResult = {}  # type: ignore[typeddict-item]
     child_serial_console_access_enabled = el.find("serialConsoleAccessEnabled")

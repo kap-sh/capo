@@ -18,18 +18,6 @@ class GetScoringConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetScoringConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.scoring_configuration
-
-    out["scoringConfiguration"] = (
-        capo_resiliencehubv2.types.scoring_configuration.serialize_json(
-            value["scoring_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetScoringConfigurationResponse:
     out: GetScoringConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("scoringConfiguration") is not None:

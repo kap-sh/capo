@@ -17,17 +17,6 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUsersResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "users" in value:
-        import capo_wickr.types.users
-
-        out["users"] = capo_wickr.types.users.serialize_json(value["users"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -41,22 +41,3 @@ def serialize_json(value: CreateAssetRequest) -> dict:
 
         out["tags"] = capo_mediapackage_vod.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateAssetRequest:
-    out: CreateAssetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("packagingGroupId") is not None:
-        out["packaging_group_id"] = data["packagingGroupId"]
-    if data.get("resourceId") is not None:
-        out["resource_id"] = data["resourceId"]
-    if data.get("sourceArn") is not None:
-        out["source_arn"] = data["sourceArn"]
-    if data.get("sourceRoleArn") is not None:
-        out["source_role_arn"] = data["sourceRoleArn"]
-    if data.get("tags") is not None:
-        import capo_mediapackage_vod.types.tags
-
-        out["tags"] = capo_mediapackage_vod.types.tags.deserialize_json(data["tags"])
-    return out

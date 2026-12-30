@@ -38,31 +38,6 @@ def serialize_aws_json_1_1(value: HybridCustomerInstancesSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HybridCustomerInstancesSettings:
-    out: HybridCustomerInstancesSettings = {}  # type: ignore[typeddict-item]
-    if data.get("CustomerDnsIps") is not None:
-        import capo_directory_service.types.customer_dns_ips
-
-        out["customer_dns_ips"] = (
-            capo_directory_service.types.customer_dns_ips.deserialize_aws_json_1_1(
-                data["CustomerDnsIps"]
-            )
-        )
-    else:
-        out["customer_dns_ips"] = []
-    if data.get("InstanceIds") is not None:
-        import capo_directory_service.types.assessment_instance_ids
-
-        out["instance_ids"] = (
-            capo_directory_service.types.assessment_instance_ids.deserialize_aws_json_1_1(
-                data["InstanceIds"]
-            )
-        )
-    else:
-        out["instance_ids"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: HybridCustomerInstancesSettings) -> dict:
     out: dict = {}
@@ -80,29 +55,4 @@ def serialize_cbor(value: HybridCustomerInstancesSettings) -> dict:
             value["instance_ids"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> HybridCustomerInstancesSettings:
-    out: HybridCustomerInstancesSettings = {}  # type: ignore[typeddict-item]
-    if data.get("CustomerDnsIps") is not None:
-        import capo_directory_service.types.customer_dns_ips
-
-        out["customer_dns_ips"] = (
-            capo_directory_service.types.customer_dns_ips.deserialize_cbor(
-                data["CustomerDnsIps"]
-            )
-        )
-    else:
-        out["customer_dns_ips"] = []
-    if data.get("InstanceIds") is not None:
-        import capo_directory_service.types.assessment_instance_ids
-
-        out["instance_ids"] = (
-            capo_directory_service.types.assessment_instance_ids.deserialize_cbor(
-                data["InstanceIds"]
-            )
-        )
-    else:
-        out["instance_ids"] = []
     return out

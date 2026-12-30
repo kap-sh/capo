@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.credential_age_days
     import capo_iam.types.service_name
@@ -36,21 +34,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}CredentialAgeDays", str(value["credential_age_days"]))
         )
-
-
-def deserialize_query(el: Element) -> CreateServiceSpecificCredentialRequest:
-    out: CreateServiceSpecificCredentialRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    else:
-        out["user_name"] = ""
-    child_service_name = el.find("ServiceName")
-    if child_service_name is not None:
-        out["service_name"] = str(child_service_name.text or "")
-    else:
-        out["service_name"] = ""
-    child_credential_age_days = el.find("CredentialAgeDays")
-    if child_credential_age_days is not None:
-        out["credential_age_days"] = int(child_credential_age_days.text or "")
-    return out

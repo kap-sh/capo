@@ -16,19 +16,6 @@ class GetDirectoryRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDirectoryRegistrationResponse) -> dict:
-    out: dict = {}
-    if "directory_registration" in value:
-        import capo_pca_connector_ad.types.directory_registration
-
-        out["DirectoryRegistration"] = (
-            capo_pca_connector_ad.types.directory_registration.serialize_json(
-                value["directory_registration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDirectoryRegistrationResponse:
     out: GetDirectoryRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryRegistration") is not None:

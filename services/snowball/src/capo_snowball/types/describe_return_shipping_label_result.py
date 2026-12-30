@@ -20,27 +20,6 @@ class DescribeReturnShippingLabelResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReturnShippingLabelResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_snowball.types.shipping_label_status
-
-        out["Status"] = (
-            capo_snowball.types.shipping_label_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "expiration_date" in value:
-        import capo_snowball.types.timestamp
-
-        out["ExpirationDate"] = capo_snowball.types.timestamp.serialize_aws_json_1_1(
-            value["expiration_date"]
-        )
-    if "return_shipping_label_uri" in value:
-        out["ReturnShippingLabelURI"] = value["return_shipping_label_uri"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeReturnShippingLabelResult:
     out: DescribeReturnShippingLabelResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -63,25 +42,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReturnShippingLabelResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeReturnShippingLabelResult) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_snowball.types.shipping_label_status
-
-        out["Status"] = capo_snowball.types.shipping_label_status.serialize_cbor(
-            value["status"]
-        )
-    if "expiration_date" in value:
-        import capo_snowball.types.timestamp
-
-        out["ExpirationDate"] = capo_snowball.types.timestamp.serialize_cbor(
-            value["expiration_date"]
-        )
-    if "return_shipping_label_uri" in value:
-        out["ReturnShippingLabelURI"] = value["return_shipping_label_uri"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeReturnShippingLabelResult:
     out: DescribeReturnShippingLabelResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

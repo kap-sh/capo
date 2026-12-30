@@ -46,53 +46,6 @@ class S3Object(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Object) -> dict:
-    out: dict = {}
-    if "bucket_arn" in value:
-        out["bucketArn"] = value["bucket_arn"]
-    if "e_tag" in value:
-        out["eTag"] = value["e_tag"]
-    if "extension" in value:
-        out["extension"] = value["extension"]
-    if "key" in value:
-        out["key"] = value["key"]
-    if "last_modified" in value:
-        import capo_macie2.types.__timestamp_iso8601
-
-        out["lastModified"] = capo_macie2.types.__timestamp_iso8601.serialize_json(
-            value["last_modified"]
-        )
-    if "path" in value:
-        out["path"] = value["path"]
-    if "public_access" in value:
-        out["publicAccess"] = value["public_access"]
-    if "server_side_encryption" in value:
-        import capo_macie2.types.server_side_encryption
-
-        out["serverSideEncryption"] = (
-            capo_macie2.types.server_side_encryption.serialize_json(
-                value["server_side_encryption"]
-            )
-        )
-    if "size" in value:
-        out["size"] = value["size"]
-    if "storage_class" in value:
-        import capo_macie2.types.storage_class
-
-        out["storageClass"] = capo_macie2.types.storage_class.serialize_json(
-            value["storage_class"]
-        )
-    if "tags" in value:
-        import capo_macie2.types.key_value_pair_list
-
-        out["tags"] = capo_macie2.types.key_value_pair_list.serialize_json(
-            value["tags"]
-        )
-    if "version_id" in value:
-        out["versionId"] = value["version_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3Object:
     out: S3Object = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:

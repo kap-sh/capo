@@ -18,17 +18,6 @@ def serialize_json(value: OperationUpdates) -> list:
     return out
 
 
-def deserialize_json(data: list) -> OperationUpdates:
-    import capo_lambda.types.operation_update
-
-    out: OperationUpdates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_lambda.types.operation_update.deserialize_json(item))
-    return out
-
-
 def redact_sensitive(value: OperationUpdates) -> list[Any]:
     import capo_lambda.types.operation_update
 

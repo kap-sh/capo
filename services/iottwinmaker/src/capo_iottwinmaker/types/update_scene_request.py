@@ -53,36 +53,3 @@ def serialize_json(value: UpdateSceneRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSceneRequest:
-    out: UpdateSceneRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("sceneId") is not None:
-        out["scene_id"] = data["sceneId"]
-    else:
-        out["scene_id"] = ""
-    if data.get("contentLocation") is not None:
-        out["content_location"] = data["contentLocation"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("capabilities") is not None:
-        import capo_iottwinmaker.types.scene_capabilities
-
-        out["capabilities"] = (
-            capo_iottwinmaker.types.scene_capabilities.deserialize_json(
-                data["capabilities"]
-            )
-        )
-    if data.get("sceneMetadata") is not None:
-        import capo_iottwinmaker.types.scene_metadata_map
-
-        out["scene_metadata"] = (
-            capo_iottwinmaker.types.scene_metadata_map.deserialize_json(
-                data["sceneMetadata"]
-            )
-        )
-    return out

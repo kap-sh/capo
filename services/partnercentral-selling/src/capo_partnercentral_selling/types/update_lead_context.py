@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_selling.types.lead_customer
     import capo_partnercentral_selling.types.lead_insights
@@ -53,41 +51,6 @@ def serialize_aws_json_1_0(value: UpdateLeadContext) -> dict:
         out["Insights"] = (
             capo_partnercentral_selling.types.lead_insights.serialize_aws_json_1_0(
                 value["insights"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateLeadContext:
-    out: UpdateLeadContext = {}  # type: ignore[typeddict-item]
-    if data.get("QualificationStatus") is not None:
-        out["qualification_status"] = data["QualificationStatus"]
-    else:
-        out["qualification_status"] = "Unqualified"
-    if data.get("Customer") is not None:
-        import capo_partnercentral_selling.types.lead_customer
-
-        out["customer"] = (
-            capo_partnercentral_selling.types.lead_customer.deserialize_aws_json_1_0(
-                data["Customer"]
-            )
-        )
-    else:
-        raise DeserializationError("UpdateLeadContext.customer required")
-    if data.get("Interaction") is not None:
-        import capo_partnercentral_selling.types.lead_interaction
-
-        out["interaction"] = (
-            capo_partnercentral_selling.types.lead_interaction.deserialize_aws_json_1_0(
-                data["Interaction"]
-            )
-        )
-    if data.get("Insights") is not None:
-        import capo_partnercentral_selling.types.lead_insights
-
-        out["insights"] = (
-            capo_partnercentral_selling.types.lead_insights.deserialize_aws_json_1_0(
-                data["Insights"]
             )
         )
     return out

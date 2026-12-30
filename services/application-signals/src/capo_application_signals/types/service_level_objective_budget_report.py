@@ -59,66 +59,6 @@ class ServiceLevelObjectiveBudgetReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelObjectiveBudgetReport) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    if "evaluation_type" in value:
-        import capo_application_signals.types.evaluation_type
-
-        out["EvaluationType"] = (
-            capo_application_signals.types.evaluation_type.serialize_json(
-                value["evaluation_type"]
-            )
-        )
-    import capo_application_signals.types.service_level_objective_budget_status
-
-    out["BudgetStatus"] = (
-        capo_application_signals.types.service_level_objective_budget_status.serialize_json(
-            value["budget_status"]
-        )
-    )
-    if "attainment" in value:
-        out["Attainment"] = (
-            "NaN"
-            if value["attainment"] != value["attainment"]
-            else "Infinity"
-            if value["attainment"] == float("inf")
-            else "-Infinity"
-            if value["attainment"] == float("-inf")
-            else value["attainment"]
-        )
-    if "total_budget_seconds" in value:
-        out["TotalBudgetSeconds"] = value["total_budget_seconds"]
-    if "budget_seconds_remaining" in value:
-        out["BudgetSecondsRemaining"] = value["budget_seconds_remaining"]
-    if "total_budget_requests" in value:
-        out["TotalBudgetRequests"] = value["total_budget_requests"]
-    if "budget_requests_remaining" in value:
-        out["BudgetRequestsRemaining"] = value["budget_requests_remaining"]
-    if "sli" in value:
-        import capo_application_signals.types.service_level_indicator
-
-        out["Sli"] = (
-            capo_application_signals.types.service_level_indicator.serialize_json(
-                value["sli"]
-            )
-        )
-    if "request_based_sli" in value:
-        import capo_application_signals.types.request_based_service_level_indicator
-
-        out["RequestBasedSli"] = (
-            capo_application_signals.types.request_based_service_level_indicator.serialize_json(
-                value["request_based_sli"]
-            )
-        )
-    if "goal" in value:
-        import capo_application_signals.types.goal
-
-        out["Goal"] = capo_application_signals.types.goal.serialize_json(value["goal"])
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceLevelObjectiveBudgetReport:
     out: ServiceLevelObjectiveBudgetReport = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

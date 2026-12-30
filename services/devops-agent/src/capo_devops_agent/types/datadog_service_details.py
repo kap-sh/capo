@@ -39,31 +39,6 @@ def serialize_json(value: DatadogServiceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DatadogServiceDetails:
-    out: DatadogServiceDetails = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("endpoint") is not None:
-        out["endpoint"] = data["endpoint"]
-    else:
-        out["endpoint"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("authorizationConfig") is not None:
-        import capo_devops_agent.types.datadog_authorization_config
-
-        out["authorization_config"] = (
-            capo_devops_agent.types.datadog_authorization_config.deserialize_json(
-                data["authorizationConfig"]
-            )
-        )
-    else:
-        out["authorization_config"] = {"$unknown": {"name": ""}}
-    return out
-
-
 def redact_sensitive(value: DatadogServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

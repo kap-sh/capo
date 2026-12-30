@@ -29,22 +29,3 @@ def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
 
     out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    else:
-        out["resource_name"] = ""
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    else:
-        out["tags"] = []
-    return out

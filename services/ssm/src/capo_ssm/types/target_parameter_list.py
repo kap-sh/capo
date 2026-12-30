@@ -9,9 +9,5 @@ TargetParameterList: TypeAlias = list["capo_ssm.types.parameter_value.ParameterV
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetParameterList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> TargetParameterList:
     return [item for item in data if item is not None]

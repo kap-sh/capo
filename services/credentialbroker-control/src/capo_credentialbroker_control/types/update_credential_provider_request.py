@@ -44,31 +44,6 @@ def serialize_json(value: UpdateCredentialProviderRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateCredentialProviderRequest:
-    out: UpdateCredentialProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("credentialProviderPoolIdentifier") is not None:
-        out["credential_provider_pool_identifier"] = data[
-            "credentialProviderPoolIdentifier"
-        ]
-    else:
-        out["credential_provider_pool_identifier"] = ""
-    if data.get("credentialProviderIdentifier") is not None:
-        out["credential_provider_identifier"] = data["credentialProviderIdentifier"]
-    else:
-        out["credential_provider_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("providerConfigurationInput") is not None:
-        import capo_credentialbroker_control.types.credential_provider_configuration_input
-
-        out["provider_configuration_input"] = (
-            capo_credentialbroker_control.types.credential_provider_configuration_input.deserialize_json(
-                data["providerConfigurationInput"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateCredentialProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_configuration_input" in value:

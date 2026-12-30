@@ -24,34 +24,6 @@ class HealthStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HealthStatus) -> dict:
-    out: dict = {}
-    import capo_bcm_dashboards.types.health_status_code
-
-    out["statusCode"] = (
-        capo_bcm_dashboards.types.health_status_code.serialize_aws_json_1_0(
-            value["status_code"]
-        )
-    )
-    if "last_refreshed_at" in value:
-        import capo_bcm_dashboards.types.generic_time_stamp
-
-        out["lastRefreshedAt"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.serialize_aws_json_1_0(
-                value["last_refreshed_at"]
-            )
-        )
-    if "status_reasons" in value:
-        import capo_bcm_dashboards.types.status_reason_list
-
-        out["statusReasons"] = (
-            capo_bcm_dashboards.types.status_reason_list.serialize_aws_json_1_0(
-                value["status_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> HealthStatus:
     out: HealthStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:

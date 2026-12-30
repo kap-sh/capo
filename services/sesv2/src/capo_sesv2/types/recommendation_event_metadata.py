@@ -13,17 +13,6 @@ RecommendationEventMetadata: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: RecommendationEventMetadata) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_sesv2.types.recommendation_event_metadata_values
-
-        out[key] = capo_sesv2.types.recommendation_event_metadata_values.serialize_json(
-            value
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationEventMetadata:
     out: RecommendationEventMetadata = {}
     for key, value in data.items():

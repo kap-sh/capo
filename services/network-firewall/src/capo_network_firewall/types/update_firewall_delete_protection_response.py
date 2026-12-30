@@ -23,18 +23,6 @@ class UpdateFirewallDeleteProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateFirewallDeleteProtectionResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    out["DeleteProtection"] = value.get("delete_protection", False)
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateFirewallDeleteProtectionResponse:
     out: UpdateFirewallDeleteProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
@@ -51,18 +39,6 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateFirewallDeleteProtectionRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFirewallDeleteProtectionResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    out["DeleteProtection"] = value.get("delete_protection", False)
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateFirewallDeleteProtectionResponse:
     out: UpdateFirewallDeleteProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:

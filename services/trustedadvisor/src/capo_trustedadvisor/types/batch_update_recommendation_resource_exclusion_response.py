@@ -14,18 +14,6 @@ class BatchUpdateRecommendationResourceExclusionResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateRecommendationResourceExclusionResponse) -> dict:
-    out: dict = {}
-    import capo_trustedadvisor.types.update_recommendation_resource_exclusion_error_list
-
-    out["batchUpdateRecommendationResourceExclusionErrors"] = (
-        capo_trustedadvisor.types.update_recommendation_resource_exclusion_error_list.serialize_json(
-            value["batch_update_recommendation_resource_exclusion_errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateRecommendationResourceExclusionResponse:
     out: BatchUpdateRecommendationResourceExclusionResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchUpdateRecommendationResourceExclusionErrors") is not None:

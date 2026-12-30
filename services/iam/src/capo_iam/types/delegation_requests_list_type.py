@@ -13,20 +13,6 @@ delegationRequestsListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: delegationRequestsListType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_iam.types.delegation_request
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.delegation_request.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> delegationRequestsListType:
     import capo_iam.types.delegation_request
 
@@ -34,18 +20,6 @@ def deserialize_query(el: Element) -> delegationRequestsListType:
     for child in el.findall("member"):
         out.append(capo_iam.types.delegation_request.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: delegationRequestsListType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_iam.types.delegation_request
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_iam.types.delegation_request.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> delegationRequestsListType:

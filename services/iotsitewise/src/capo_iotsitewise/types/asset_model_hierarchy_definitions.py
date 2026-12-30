@@ -20,18 +20,3 @@ def serialize_json(value: AssetModelHierarchyDefinitions) -> list:
             capo_iotsitewise.types.asset_model_hierarchy_definition.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AssetModelHierarchyDefinitions:
-    import capo_iotsitewise.types.asset_model_hierarchy_definition
-
-    out: AssetModelHierarchyDefinitions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iotsitewise.types.asset_model_hierarchy_definition.deserialize_json(
-                item
-            )
-        )
-    return out

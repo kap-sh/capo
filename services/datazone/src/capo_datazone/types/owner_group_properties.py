@@ -18,12 +18,3 @@ def serialize_json(value: OwnerGroupProperties) -> dict:
     out: dict = {}
     out["groupIdentifier"] = value["group_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> OwnerGroupProperties:
-    out: OwnerGroupProperties = {}  # type: ignore[typeddict-item]
-    if data.get("groupIdentifier") is not None:
-        out["group_identifier"] = data["groupIdentifier"]
-    else:
-        out["group_identifier"] = ""
-    return out

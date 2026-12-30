@@ -27,16 +27,3 @@ def serialize_json(value: AmazonQInQuickSightDashboardConfigurations) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> AmazonQInQuickSightDashboardConfigurations:
-    out: AmazonQInQuickSightDashboardConfigurations = {}  # type: ignore[typeddict-item]
-    if data.get("ExecutiveSummary") is not None:
-        import capo_quicksight.types.executive_summary_configurations
-
-        out["executive_summary"] = (
-            capo_quicksight.types.executive_summary_configurations.deserialize_json(
-                data["ExecutiveSummary"]
-            )
-        )
-    return out

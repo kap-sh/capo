@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.customer_gateway_id
@@ -87,50 +85,6 @@ def serialize_ec2_query(
         capo_ec2.types.vpn_connection_options_specification.serialize_ec2_query(
             value["options"], pairs, f"{key_prefix}Options"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateVpnConnectionRequest:
-    out: CreateVpnConnectionRequest = {}  # type: ignore[typeddict-item]
-    child_customer_gateway_id = el.find("CustomerGatewayId")
-    if child_customer_gateway_id is not None:
-        out["customer_gateway_id"] = str(child_customer_gateway_id.text or "")
-    child_type = el.find("Type")
-    if child_type is not None:
-        out["type"] = str(child_type.text or "")
-    child_vpn_gateway_id = el.find("VpnGatewayId")
-    if child_vpn_gateway_id is not None:
-        out["vpn_gateway_id"] = str(child_vpn_gateway_id.text or "")
-    child_transit_gateway_id = el.find("TransitGatewayId")
-    if child_transit_gateway_id is not None:
-        out["transit_gateway_id"] = str(child_transit_gateway_id.text or "")
-    child_vpn_concentrator_id = el.find("VpnConcentratorId")
-    if child_vpn_concentrator_id is not None:
-        out["vpn_concentrator_id"] = str(child_vpn_concentrator_id.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    child_pre_shared_key_storage = el.find("PreSharedKeyStorage")
-    if child_pre_shared_key_storage is not None:
-        out["pre_shared_key_storage"] = str(child_pre_shared_key_storage.text or "")
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_options = el.find("options")
-    if child_options is not None:
-        import capo_ec2.types.vpn_connection_options_specification
-
-        out["options"] = (
-            capo_ec2.types.vpn_connection_options_specification.deserialize_ec2_query(
-                child_options
-            )
-        )
-    return out
 
 
 def redact_sensitive(value: CreateVpnConnectionRequest) -> dict[str, Any]:

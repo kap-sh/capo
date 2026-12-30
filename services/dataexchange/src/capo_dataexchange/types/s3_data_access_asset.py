@@ -28,36 +28,6 @@ class S3DataAccessAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DataAccessAsset) -> dict:
-    out: dict = {}
-    out["Bucket"] = value["bucket"]
-    if "key_prefixes" in value:
-        import capo_dataexchange.types.list_of__string
-
-        out["KeyPrefixes"] = capo_dataexchange.types.list_of__string.serialize_json(
-            value["key_prefixes"]
-        )
-    if "keys" in value:
-        import capo_dataexchange.types.list_of__string
-
-        out["Keys"] = capo_dataexchange.types.list_of__string.serialize_json(
-            value["keys"]
-        )
-    if "s3_access_point_alias" in value:
-        out["S3AccessPointAlias"] = value["s3_access_point_alias"]
-    if "s3_access_point_arn" in value:
-        out["S3AccessPointArn"] = value["s3_access_point_arn"]
-    if "kms_keys_to_grant" in value:
-        import capo_dataexchange.types.list_of_kms_keys_to_grant
-
-        out["KmsKeysToGrant"] = (
-            capo_dataexchange.types.list_of_kms_keys_to_grant.serialize_json(
-                value["kms_keys_to_grant"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> S3DataAccessAsset:
     out: S3DataAccessAsset = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:

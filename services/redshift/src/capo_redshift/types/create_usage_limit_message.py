@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.long
     import capo_redshift.types.string
@@ -80,53 +78,3 @@ def serialize_query(
         capo_redshift.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateUsageLimitMessage:
-    out: CreateUsageLimitMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_feature_type = el.find("FeatureType")
-    if child_feature_type is not None:
-        import capo_redshift.types.usage_limit_feature_type
-
-        out["feature_type"] = (
-            capo_redshift.types.usage_limit_feature_type.deserialize_query(
-                child_feature_type
-            )
-        )
-    child_limit_type = el.find("LimitType")
-    if child_limit_type is not None:
-        import capo_redshift.types.usage_limit_limit_type
-
-        out["limit_type"] = (
-            capo_redshift.types.usage_limit_limit_type.deserialize_query(
-                child_limit_type
-            )
-        )
-    child_amount = el.find("Amount")
-    if child_amount is not None:
-        out["amount"] = int(child_amount.text or "")
-    child_period = el.find("Period")
-    if child_period is not None:
-        import capo_redshift.types.usage_limit_period
-
-        out["period"] = capo_redshift.types.usage_limit_period.deserialize_query(
-            child_period
-        )
-    child_breach_action = el.find("BreachAction")
-    if child_breach_action is not None:
-        import capo_redshift.types.usage_limit_breach_action
-
-        out["breach_action"] = (
-            capo_redshift.types.usage_limit_breach_action.deserialize_query(
-                child_breach_action
-            )
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_redshift.types.tag_list
-
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
-    return out

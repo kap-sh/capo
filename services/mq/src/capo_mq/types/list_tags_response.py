@@ -14,15 +14,6 @@ class ListTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_mq.types.__map_of__string
-
-        out["tags"] = capo_mq.types.__map_of__string.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsResponse:
     out: ListTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

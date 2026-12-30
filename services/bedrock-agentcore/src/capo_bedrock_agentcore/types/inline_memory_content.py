@@ -24,21 +24,6 @@ def serialize_json(value: InlineMemoryContent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InlineMemoryContent:
-    out: InlineMemoryContent = {}  # type: ignore[typeddict-item]
-    if data.get("payload") is not None:
-        import capo_bedrock_agentcore.types.ingest_payload_list
-
-        out["payload"] = (
-            capo_bedrock_agentcore.types.ingest_payload_list.deserialize_json(
-                data["payload"]
-            )
-        )
-    else:
-        out["payload"] = []
-    return out
-
-
 def redact_sensitive(value: InlineMemoryContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:

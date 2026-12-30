@@ -11,17 +11,6 @@ NetworkMigrationDeployedStacksList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationDeployedStacksList) -> list:
-    import capo_mgn.types.network_migration_deployed_stack_details
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mgn.types.network_migration_deployed_stack_details.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> NetworkMigrationDeployedStacksList:
     import capo_mgn.types.network_migration_deployed_stack_details
 

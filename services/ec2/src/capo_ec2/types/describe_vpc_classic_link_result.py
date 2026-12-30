@@ -16,18 +16,6 @@ class DescribeVpcClassicLinkResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpcClassicLinkResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpcs" in value:
-        import capo_ec2.types.vpc_classic_link_list
-
-        capo_ec2.types.vpc_classic_link_list.serialize_ec2_query(
-            value["vpcs"], pairs, f"{key_prefix}VpcSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpcClassicLinkResult:
     out: DescribeVpcClassicLinkResult = {}  # type: ignore[typeddict-item]
     child_vpcs = el.find("vpcSet")

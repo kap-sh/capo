@@ -26,33 +26,6 @@ class IpAddressDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpAddressDetails) -> dict:
-    out: dict = {}
-    if "ip_address_v4" in value:
-        out["ipAddressV4"] = value["ip_address_v4"]
-    if "ip_city" in value:
-        import capo_macie2.types.ip_city
-
-        out["ipCity"] = capo_macie2.types.ip_city.serialize_json(value["ip_city"])
-    if "ip_country" in value:
-        import capo_macie2.types.ip_country
-
-        out["ipCountry"] = capo_macie2.types.ip_country.serialize_json(
-            value["ip_country"]
-        )
-    if "ip_geo_location" in value:
-        import capo_macie2.types.ip_geo_location
-
-        out["ipGeoLocation"] = capo_macie2.types.ip_geo_location.serialize_json(
-            value["ip_geo_location"]
-        )
-    if "ip_owner" in value:
-        import capo_macie2.types.ip_owner
-
-        out["ipOwner"] = capo_macie2.types.ip_owner.serialize_json(value["ip_owner"])
-    return out
-
-
 def deserialize_json(data: dict) -> IpAddressDetails:
     out: IpAddressDetails = {}  # type: ignore[typeddict-item]
     if data.get("ipAddressV4") is not None:

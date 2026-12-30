@@ -21,23 +21,6 @@ class DatabaseConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseConnection) -> dict:
-    out: dict = {}
-    if "database_connection_method" in value:
-        import capo_ssm_sap.types.database_connection_method
-
-        out["DatabaseConnectionMethod"] = (
-            capo_ssm_sap.types.database_connection_method.serialize_json(
-                value["database_connection_method"]
-            )
-        )
-    if "database_arn" in value:
-        out["DatabaseArn"] = value["database_arn"]
-    if "connection_ip" in value:
-        out["ConnectionIp"] = value["connection_ip"]
-    return out
-
-
 def deserialize_json(data: dict) -> DatabaseConnection:
     out: DatabaseConnection = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseConnectionMethod") is not None:

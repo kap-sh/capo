@@ -16,18 +16,6 @@ class ListChannelsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChannelsOutput) -> dict:
-    out: dict = {}
-    import capo_repostspace.types.channels_list
-
-    out["channels"] = capo_repostspace.types.channels_list.serialize_json(
-        value["channels"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListChannelsOutput:
     out: ListChannelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:

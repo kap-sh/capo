@@ -31,21 +31,6 @@ class CoverageNormalizedUnits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CoverageNormalizedUnits) -> dict:
-    out: dict = {}
-    if "on_demand_normalized_units" in value:
-        out["OnDemandNormalizedUnits"] = value["on_demand_normalized_units"]
-    if "reserved_normalized_units" in value:
-        out["ReservedNormalizedUnits"] = value["reserved_normalized_units"]
-    if "total_running_normalized_units" in value:
-        out["TotalRunningNormalizedUnits"] = value["total_running_normalized_units"]
-    if "coverage_normalized_units_percentage" in value:
-        out["CoverageNormalizedUnitsPercentage"] = value[
-            "coverage_normalized_units_percentage"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CoverageNormalizedUnits:
     out: CoverageNormalizedUnits = {}  # type: ignore[typeddict-item]
     if data.get("OnDemandNormalizedUnits") is not None:

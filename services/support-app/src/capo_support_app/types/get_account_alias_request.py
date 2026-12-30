@@ -11,8 +11,3 @@ class GetAccountAliasRequest(TypedDict, closed=True):
 def serialize_json(value: GetAccountAliasRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccountAliasRequest:
-    out: GetAccountAliasRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -33,22 +33,3 @@ def serialize_aws_json_1_1(value: CreateSnapshotFromVolumeRecoveryPointInput) ->
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotFromVolumeRecoveryPointInput:
-    out: CreateSnapshotFromVolumeRecoveryPointInput = {}  # type: ignore[typeddict-item]
-    if data.get("VolumeARN") is not None:
-        out["volume_arn"] = data["VolumeARN"]
-    else:
-        out["volume_arn"] = ""
-    if data.get("SnapshotDescription") is not None:
-        out["snapshot_description"] = data["SnapshotDescription"]
-    else:
-        out["snapshot_description"] = ""
-    if data.get("Tags") is not None:
-        import capo_storage_gateway.types.tags
-
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

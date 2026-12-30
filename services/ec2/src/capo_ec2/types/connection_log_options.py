@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -44,24 +42,3 @@ def serialize_ec2_query(
                 "true" if value["include_authorization_policy_context"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> ConnectionLogOptions:
-    out: ConnectionLogOptions = {}  # type: ignore[typeddict-item]
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    child_cloudwatch_log_group = el.find("CloudwatchLogGroup")
-    if child_cloudwatch_log_group is not None:
-        out["cloudwatch_log_group"] = str(child_cloudwatch_log_group.text or "")
-    child_cloudwatch_log_stream = el.find("CloudwatchLogStream")
-    if child_cloudwatch_log_stream is not None:
-        out["cloudwatch_log_stream"] = str(child_cloudwatch_log_stream.text or "")
-    child_include_authorization_policy_context = el.find(
-        "IncludeAuthorizationPolicyContext"
-    )
-    if child_include_authorization_policy_context is not None:
-        out["include_authorization_policy_context"] = (
-            child_include_authorization_policy_context.text or ""
-        ).lower() == "true"
-    return out

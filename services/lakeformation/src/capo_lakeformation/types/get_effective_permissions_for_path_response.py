@@ -19,21 +19,6 @@ class GetEffectivePermissionsForPathResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEffectivePermissionsForPathResponse) -> dict:
-    out: dict = {}
-    if "permissions" in value:
-        import capo_lakeformation.types.principal_resource_permissions_list
-
-        out["Permissions"] = (
-            capo_lakeformation.types.principal_resource_permissions_list.serialize_json(
-                value["permissions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEffectivePermissionsForPathResponse:
     out: GetEffectivePermissionsForPathResponse = {}  # type: ignore[typeddict-item]
     if data.get("Permissions") is not None:

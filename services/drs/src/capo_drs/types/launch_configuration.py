@@ -47,43 +47,6 @@ class LaunchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchConfiguration) -> dict:
-    out: dict = {}
-    if "source_server_id" in value:
-        out["sourceServerID"] = value["source_server_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "ec2_launch_template_id" in value:
-        out["ec2LaunchTemplateID"] = value["ec2_launch_template_id"]
-    if "launch_disposition" in value:
-        out["launchDisposition"] = value["launch_disposition"]
-    if "target_instance_type_right_sizing_method" in value:
-        out["targetInstanceTypeRightSizingMethod"] = value[
-            "target_instance_type_right_sizing_method"
-        ]
-    if "copy_private_ip" in value:
-        out["copyPrivateIp"] = value["copy_private_ip"]
-    if "copy_tags" in value:
-        out["copyTags"] = value["copy_tags"]
-    if "licensing" in value:
-        import capo_drs.types.licensing
-
-        out["licensing"] = capo_drs.types.licensing.serialize_json(value["licensing"])
-    if "post_launch_enabled" in value:
-        out["postLaunchEnabled"] = value["post_launch_enabled"]
-    if "launch_into_instance_properties" in value:
-        import capo_drs.types.launch_into_instance_properties
-
-        out["launchIntoInstanceProperties"] = (
-            capo_drs.types.launch_into_instance_properties.serialize_json(
-                value["launch_into_instance_properties"]
-            )
-        )
-    if "recovery_mode" in value:
-        out["recoveryMode"] = value["recovery_mode"]
-    return out
-
-
 def deserialize_json(data: dict) -> LaunchConfiguration:
     out: LaunchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:

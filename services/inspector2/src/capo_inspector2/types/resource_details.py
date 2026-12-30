@@ -47,67 +47,6 @@ class ResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDetails) -> dict:
-    out: dict = {}
-    if "aws_ec2_instance" in value:
-        import capo_inspector2.types.aws_ec2_instance_details
-
-        out["awsEc2Instance"] = (
-            capo_inspector2.types.aws_ec2_instance_details.serialize_json(
-                value["aws_ec2_instance"]
-            )
-        )
-    if "aws_ecr_container_image" in value:
-        import capo_inspector2.types.aws_ecr_container_image_details
-
-        out["awsEcrContainerImage"] = (
-            capo_inspector2.types.aws_ecr_container_image_details.serialize_json(
-                value["aws_ecr_container_image"]
-            )
-        )
-    if "aws_lambda_function" in value:
-        import capo_inspector2.types.aws_lambda_function_details
-
-        out["awsLambdaFunction"] = (
-            capo_inspector2.types.aws_lambda_function_details.serialize_json(
-                value["aws_lambda_function"]
-            )
-        )
-    if "code_repository" in value:
-        import capo_inspector2.types.code_repository_details
-
-        out["codeRepository"] = (
-            capo_inspector2.types.code_repository_details.serialize_json(
-                value["code_repository"]
-            )
-        )
-    if "machine_image" in value:
-        import capo_inspector2.types.machine_image_details
-
-        out["machineImage"] = (
-            capo_inspector2.types.machine_image_details.serialize_json(
-                value["machine_image"]
-            )
-        )
-    if "vm" in value:
-        import capo_inspector2.types.vm
-
-        out["vm"] = capo_inspector2.types.vm.serialize_json(value["vm"])
-    if "image" in value:
-        import capo_inspector2.types.image
-
-        out["image"] = capo_inspector2.types.image.serialize_json(value["image"])
-    if "serverless_function" in value:
-        import capo_inspector2.types.serverless_function
-
-        out["serverlessFunction"] = (
-            capo_inspector2.types.serverless_function.serialize_json(
-                value["serverless_function"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceDetails:
     out: ResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("awsEc2Instance") is not None:

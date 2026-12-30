@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_networkmanager.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_networkmanager.types.boolean
     import capo_networkmanager.types.global_network_id
@@ -46,37 +44,4 @@ def serialize_json(value: StartRouteAnalysisRequest) -> dict:
         out["IncludeReturnPath"] = value["include_return_path"]
     if "use_middleboxes" in value:
         out["UseMiddleboxes"] = value["use_middleboxes"]
-    return out
-
-
-def deserialize_json(data: dict) -> StartRouteAnalysisRequest:
-    out: StartRouteAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GlobalNetworkId") is not None:
-        out["global_network_id"] = data["GlobalNetworkId"]
-    else:
-        out["global_network_id"] = ""
-    if data.get("Source") is not None:
-        import capo_networkmanager.types.route_analysis_endpoint_options_specification
-
-        out["source"] = (
-            capo_networkmanager.types.route_analysis_endpoint_options_specification.deserialize_json(
-                data["Source"]
-            )
-        )
-    else:
-        raise DeserializationError("StartRouteAnalysisRequest.source required")
-    if data.get("Destination") is not None:
-        import capo_networkmanager.types.route_analysis_endpoint_options_specification
-
-        out["destination"] = (
-            capo_networkmanager.types.route_analysis_endpoint_options_specification.deserialize_json(
-                data["Destination"]
-            )
-        )
-    else:
-        raise DeserializationError("StartRouteAnalysisRequest.destination required")
-    if data.get("IncludeReturnPath") is not None:
-        out["include_return_path"] = data["IncludeReturnPath"]
-    if data.get("UseMiddleboxes") is not None:
-        out["use_middleboxes"] = data["UseMiddleboxes"]
     return out

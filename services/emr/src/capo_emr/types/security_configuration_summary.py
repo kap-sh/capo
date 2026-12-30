@@ -17,19 +17,6 @@ class SecurityConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityConfigurationSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "creation_date_time" in value:
-        import capo_emr.types.date
-
-        out["CreationDateTime"] = capo_emr.types.date.serialize_aws_json_1_1(
-            value["creation_date_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecurityConfigurationSummary:
     out: SecurityConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

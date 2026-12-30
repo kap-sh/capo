@@ -39,23 +39,6 @@ def serialize_aws_json_1_0(value: ListWorkspaceInstancesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListWorkspaceInstancesRequest:
-    out: ListWorkspaceInstancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProvisionStates") is not None:
-        import capo_workspaces_instances.types.provision_states
-
-        out["provision_states"] = (
-            capo_workspaces_instances.types.provision_states.deserialize_aws_json_1_0(
-                data["ProvisionStates"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListWorkspaceInstancesRequest) -> dict:
     out: dict = {}
@@ -71,23 +54,6 @@ def serialize_cbor(value: ListWorkspaceInstancesRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListWorkspaceInstancesRequest:
-    out: ListWorkspaceInstancesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProvisionStates") is not None:
-        import capo_workspaces_instances.types.provision_states
-
-        out["provision_states"] = (
-            capo_workspaces_instances.types.provision_states.deserialize_cbor(
-                data["ProvisionStates"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out
 
 

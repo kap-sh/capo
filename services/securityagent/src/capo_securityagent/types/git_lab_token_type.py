@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityagent#GitLabTokenType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The type of GitLab access token.</p>"""
 GitLabTokenType: TypeAlias = Literal[
@@ -12,7 +12,3 @@ GitLabTokenType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: GitLabTokenType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> GitLabTokenType:
-    return cast(GitLabTokenType, data)

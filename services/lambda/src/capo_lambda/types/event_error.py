@@ -17,17 +17,6 @@ class EventError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventError) -> dict:
-    out: dict = {}
-    if "payload" in value:
-        import capo_lambda.types.error_object
-
-        out["Payload"] = capo_lambda.types.error_object.serialize_json(value["payload"])
-    if "truncated" in value:
-        out["Truncated"] = value["truncated"]
-    return out
-
-
 def deserialize_json(data: dict) -> EventError:
     out: EventError = {}  # type: ignore[typeddict-item]
     if data.get("Payload") is not None:

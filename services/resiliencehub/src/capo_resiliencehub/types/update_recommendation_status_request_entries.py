@@ -22,18 +22,3 @@ def serialize_json(value: UpdateRecommendationStatusRequestEntries) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> UpdateRecommendationStatusRequestEntries:
-    import capo_resiliencehub.types.update_recommendation_status_request_entry
-
-    out: UpdateRecommendationStatusRequestEntries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_resiliencehub.types.update_recommendation_status_request_entry.deserialize_json(
-                item
-            )
-        )
-    return out

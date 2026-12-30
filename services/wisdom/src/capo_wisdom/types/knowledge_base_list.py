@@ -11,15 +11,6 @@ KnowledgeBaseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseList) -> list:
-    import capo_wisdom.types.knowledge_base_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_wisdom.types.knowledge_base_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> KnowledgeBaseList:
     import capo_wisdom.types.knowledge_base_summary
 

@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: RecordMarkerDecisionAttributes) -> dict:
     if "details" in value:
         out["details"] = value["details"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RecordMarkerDecisionAttributes:
-    out: RecordMarkerDecisionAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("markerName") is not None:
-        out["marker_name"] = data["markerName"]
-    else:
-        out["marker_name"] = ""
-    if data.get("details") is not None:
-        out["details"] = data["details"]
-    return out

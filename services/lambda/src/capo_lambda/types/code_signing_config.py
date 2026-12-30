@@ -35,26 +35,6 @@ class CodeSigningConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSigningConfig) -> dict:
-    out: dict = {}
-    out["CodeSigningConfigId"] = value["code_signing_config_id"]
-    out["CodeSigningConfigArn"] = value["code_signing_config_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_lambda.types.allowed_publishers
-
-    out["AllowedPublishers"] = capo_lambda.types.allowed_publishers.serialize_json(
-        value["allowed_publishers"]
-    )
-    import capo_lambda.types.code_signing_policies
-
-    out["CodeSigningPolicies"] = capo_lambda.types.code_signing_policies.serialize_json(
-        value["code_signing_policies"]
-    )
-    out["LastModified"] = value["last_modified"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeSigningConfig:
     out: CodeSigningConfig = {}  # type: ignore[typeddict-item]
     if data.get("CodeSigningConfigId") is not None:

@@ -104,69 +104,6 @@ def serialize_aws_json_1_1(value: StartTaskRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartTaskRequest:
-    out: StartTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("containerInstances") is not None:
-        import capo_ecs.types.string_list
-
-        out["container_instances"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
-                data["containerInstances"]
-            )
-        )
-    else:
-        out["container_instances"] = []
-    if data.get("enableECSManagedTags") is not None:
-        out["enable_ecs_managed_tags"] = data["enableECSManagedTags"]
-    if data.get("enableExecuteCommand") is not None:
-        out["enable_execute_command"] = data["enableExecuteCommand"]
-    if data.get("group") is not None:
-        out["group"] = data["group"]
-    if data.get("networkConfiguration") is not None:
-        import capo_ecs.types.network_configuration
-
-        out["network_configuration"] = (
-            capo_ecs.types.network_configuration.deserialize_aws_json_1_1(
-                data["networkConfiguration"]
-            )
-        )
-    if data.get("overrides") is not None:
-        import capo_ecs.types.task_override
-
-        out["overrides"] = capo_ecs.types.task_override.deserialize_aws_json_1_1(
-            data["overrides"]
-        )
-    if data.get("propagateTags") is not None:
-        import capo_ecs.types.propagate_tags
-
-        out["propagate_tags"] = capo_ecs.types.propagate_tags.deserialize_aws_json_1_1(
-            data["propagateTags"]
-        )
-    if data.get("referenceId") is not None:
-        out["reference_id"] = data["referenceId"]
-    if data.get("startedBy") is not None:
-        out["started_by"] = data["startedBy"]
-    if data.get("tags") is not None:
-        import capo_ecs.types.tags
-
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
-    if data.get("taskDefinition") is not None:
-        out["task_definition"] = data["taskDefinition"]
-    else:
-        out["task_definition"] = ""
-    if data.get("volumeConfigurations") is not None:
-        import capo_ecs.types.task_volume_configurations
-
-        out["volume_configurations"] = (
-            capo_ecs.types.task_volume_configurations.deserialize_aws_json_1_1(
-                data["volumeConfigurations"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: StartTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "overrides" in value:

@@ -34,20 +34,3 @@ def serialize_json(value: BatchRevokeSessionsInput) -> dict:
     if "reason" in value:
         out["reason"] = value["reason"]
     return out
-
-
-def deserialize_json(data: dict) -> BatchRevokeSessionsInput:
-    out: BatchRevokeSessionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("principalArn") is not None:
-        out["principal_arn"] = data["principalArn"]
-    if data.get("sessionArns") is not None:
-        import capo_signin.types.session_arn_list
-
-        out["session_arns"] = capo_signin.types.session_arn_list.deserialize_json(
-            data["sessionArns"]
-        )
-    else:
-        out["session_arns"] = []
-    if data.get("reason") is not None:
-        out["reason"] = data["reason"]
-    return out

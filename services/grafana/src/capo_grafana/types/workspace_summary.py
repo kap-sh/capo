@@ -54,50 +54,6 @@ class WorkspaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceSummary) -> dict:
-    out: dict = {}
-    import capo_grafana.types._prelude.timestamp
-
-    out["created"] = capo_grafana.types._prelude.timestamp.serialize_json(
-        value["created"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["endpoint"] = value["endpoint"]
-    out["grafanaVersion"] = value["grafana_version"]
-    out["id"] = value["id"]
-    import capo_grafana.types._prelude.timestamp
-
-    out["modified"] = capo_grafana.types._prelude.timestamp.serialize_json(
-        value["modified"]
-    )
-    if "name" in value:
-        out["name"] = value["name"]
-    if "notification_destinations" in value:
-        import capo_grafana.types.notification_destinations_list
-
-        out["notificationDestinations"] = (
-            capo_grafana.types.notification_destinations_list.serialize_json(
-                value["notification_destinations"]
-            )
-        )
-    out["status"] = value["status"]
-    import capo_grafana.types.authentication_summary
-
-    out["authentication"] = capo_grafana.types.authentication_summary.serialize_json(
-        value["authentication"]
-    )
-    if "tags" in value:
-        import capo_grafana.types.tag_map
-
-        out["tags"] = capo_grafana.types.tag_map.serialize_json(value["tags"])
-    if "license_type" in value:
-        out["licenseType"] = value["license_type"]
-    if "grafana_token" in value:
-        out["grafanaToken"] = value["grafana_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> WorkspaceSummary:
     out: WorkspaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("created") is not None:

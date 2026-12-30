@@ -52,34 +52,3 @@ def serialize_json(value: UpdateFilterRequest) -> dict:
             value["finding_criteria"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFilterRequest:
-    out: UpdateFilterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("FilterName") is not None:
-        out["filter_name"] = data["FilterName"]
-    else:
-        out["filter_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("action") is not None:
-        import capo_guardduty.types.filter_action
-
-        out["action"] = capo_guardduty.types.filter_action.deserialize_json(
-            data["action"]
-        )
-    if data.get("rank") is not None:
-        out["rank"] = data["rank"]
-    if data.get("findingCriteria") is not None:
-        import capo_guardduty.types.finding_criteria
-
-        out["finding_criteria"] = (
-            capo_guardduty.types.finding_criteria.deserialize_json(
-                data["findingCriteria"]
-            )
-        )
-    return out

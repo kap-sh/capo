@@ -57,36 +57,3 @@ def serialize_json(value: GetSseConnectRoutesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetSseConnectRoutesRequest:
-    out: GetSseConnectRoutesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SseConnectId") is not None:
-        out["sse_connect_id"] = data["SseConnectId"]
-    else:
-        out["sse_connect_id"] = ""
-    if data.get("RegionName") is not None:
-        out["region_name"] = data["RegionName"]
-    else:
-        out["region_name"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("DestinationFilters") is not None:
-        import capo_networkmanager.types.sse_connect_route_destination_filter_map
-
-        out["destination_filters"] = (
-            capo_networkmanager.types.sse_connect_route_destination_filter_map.deserialize_json(
-                data["DestinationFilters"]
-            )
-        )
-    if data.get("ExactCidrMatches") is not None:
-        import capo_networkmanager.types.sse_connect_route_cidr_match_list
-
-        out["exact_cidr_matches"] = (
-            capo_networkmanager.types.sse_connect_route_cidr_match_list.deserialize_json(
-                data["ExactCidrMatches"]
-            )
-        )
-    return out

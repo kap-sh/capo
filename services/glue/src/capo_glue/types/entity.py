@@ -29,29 +29,6 @@ class Entity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Entity) -> dict:
-    out: dict = {}
-    if "entity_name" in value:
-        out["EntityName"] = value["entity_name"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    if "is_parent_entity" in value:
-        out["IsParentEntity"] = value["is_parent_entity"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "category" in value:
-        out["Category"] = value["category"]
-    if "custom_properties" in value:
-        import capo_glue.types.custom_properties
-
-        out["CustomProperties"] = (
-            capo_glue.types.custom_properties.serialize_aws_json_1_1(
-                value["custom_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("EntityName") is not None:

@@ -19,21 +19,6 @@ class DescribeDirectoryConfigsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDirectoryConfigsResult) -> dict:
-    out: dict = {}
-    if "directory_configs" in value:
-        import capo_appstream.types.directory_config_list
-
-        out["DirectoryConfigs"] = (
-            capo_appstream.types.directory_config_list.serialize_aws_json_1_1(
-                value["directory_configs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDirectoryConfigsResult:
     out: DescribeDirectoryConfigsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryConfigs") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDirectoryConfigsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeDirectoryConfigsResult) -> dict:
-    out: dict = {}
-    if "directory_configs" in value:
-        import capo_appstream.types.directory_config_list
-
-        out["DirectoryConfigs"] = (
-            capo_appstream.types.directory_config_list.serialize_cbor(
-                value["directory_configs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeDirectoryConfigsResult:
     out: DescribeDirectoryConfigsResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryConfigs") is not None:

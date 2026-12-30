@@ -77,47 +77,6 @@ def serialize_aws_json_1_0(value: TestStateInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TestStateInput:
-    out: TestStateInput = {}  # type: ignore[typeddict-item]
-    if data.get("definition") is not None:
-        out["definition"] = data["definition"]
-    else:
-        out["definition"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("input") is not None:
-        out["input"] = data["input"]
-    if data.get("inspectionLevel") is not None:
-        import capo_sfn.types.inspection_level
-
-        out["inspection_level"] = (
-            capo_sfn.types.inspection_level.deserialize_aws_json_1_0(
-                data["inspectionLevel"]
-            )
-        )
-    if data.get("revealSecrets") is not None:
-        out["reveal_secrets"] = data["revealSecrets"]
-    if data.get("variables") is not None:
-        out["variables"] = data["variables"]
-    if data.get("stateName") is not None:
-        out["state_name"] = data["stateName"]
-    if data.get("mock") is not None:
-        import capo_sfn.types.mock_input
-
-        out["mock"] = capo_sfn.types.mock_input.deserialize_aws_json_1_0(data["mock"])
-    if data.get("context") is not None:
-        out["context"] = data["context"]
-    if data.get("stateConfiguration") is not None:
-        import capo_sfn.types.test_state_configuration
-
-        out["state_configuration"] = (
-            capo_sfn.types.test_state_configuration.deserialize_aws_json_1_0(
-                data["stateConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: TestStateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

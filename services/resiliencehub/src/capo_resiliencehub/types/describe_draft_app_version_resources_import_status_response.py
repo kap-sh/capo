@@ -33,31 +33,6 @@ class DescribeDraftAppVersionResourcesImportStatusResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDraftAppVersionResourcesImportStatusResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    out["appVersion"] = value["app_version"]
-    import capo_resiliencehub.types.resource_import_status_type
-
-    out["status"] = capo_resiliencehub.types.resource_import_status_type.serialize_json(
-        value["status"]
-    )
-    import capo_resiliencehub.types.time_stamp
-
-    out["statusChangeTime"] = capo_resiliencehub.types.time_stamp.serialize_json(
-        value["status_change_time"]
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "error_details" in value:
-        import capo_resiliencehub.types.error_detail_list
-
-        out["errorDetails"] = capo_resiliencehub.types.error_detail_list.serialize_json(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> DescribeDraftAppVersionResourcesImportStatusResponse:

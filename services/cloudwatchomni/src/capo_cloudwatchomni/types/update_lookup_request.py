@@ -42,23 +42,6 @@ def serialize_cbor(value: UpdateLookupRequest) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateLookupRequest:
-    out: UpdateLookupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateLookupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

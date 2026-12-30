@@ -22,29 +22,6 @@ class PropertygraphSummaryValueMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertygraphSummaryValueMap) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["version"] = value["version"]
-    if "last_statistics_computation_time" in value:
-        import capo_neptunedata._protocol.serialize
-
-        out["lastStatisticsComputationTime"] = (
-            capo_neptunedata._protocol.serialize.fmt_date_time(
-                value["last_statistics_computation_time"]
-            )
-        )
-    if "graph_summary" in value:
-        import capo_neptunedata.types.propertygraph_summary
-
-        out["graphSummary"] = (
-            capo_neptunedata.types.propertygraph_summary.serialize_json(
-                value["graph_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PropertygraphSummaryValueMap:
     out: PropertygraphSummaryValueMap = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

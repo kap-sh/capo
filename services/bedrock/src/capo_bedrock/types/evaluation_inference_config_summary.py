@@ -21,27 +21,6 @@ class EvaluationInferenceConfigSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationInferenceConfigSummary) -> dict:
-    out: dict = {}
-    if "model_config_summary" in value:
-        import capo_bedrock.types.evaluation_model_config_summary
-
-        out["modelConfigSummary"] = (
-            capo_bedrock.types.evaluation_model_config_summary.serialize_json(
-                value["model_config_summary"]
-            )
-        )
-    if "rag_config_summary" in value:
-        import capo_bedrock.types.evaluation_rag_config_summary
-
-        out["ragConfigSummary"] = (
-            capo_bedrock.types.evaluation_rag_config_summary.serialize_json(
-                value["rag_config_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationInferenceConfigSummary:
     out: EvaluationInferenceConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("modelConfigSummary") is not None:

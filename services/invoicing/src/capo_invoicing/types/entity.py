@@ -17,21 +17,6 @@ class Entity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Entity) -> dict:
-    out: dict = {}
-    if "invoicing_entity" in value:
-        out["InvoicingEntity"] = value["invoicing_entity"]
-    if "billing_entity" in value:
-        import capo_invoicing.types.billing_entity
-
-        out["BillingEntity"] = (
-            capo_invoicing.types.billing_entity.serialize_aws_json_1_0(
-                value["billing_entity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("InvoicingEntity") is not None:

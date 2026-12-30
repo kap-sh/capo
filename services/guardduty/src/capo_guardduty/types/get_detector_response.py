@@ -39,51 +39,6 @@ class GetDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDetectorResponse) -> dict:
-    out: dict = {}
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "finding_publishing_frequency" in value:
-        import capo_guardduty.types.finding_publishing_frequency
-
-        out["findingPublishingFrequency"] = (
-            capo_guardduty.types.finding_publishing_frequency.serialize_json(
-                value["finding_publishing_frequency"]
-            )
-        )
-    if "service_role" in value:
-        out["serviceRole"] = value["service_role"]
-    if "status" in value:
-        import capo_guardduty.types.detector_status
-
-        out["status"] = capo_guardduty.types.detector_status.serialize_json(
-            value["status"]
-        )
-    if "updated_at" in value:
-        out["updatedAt"] = value["updated_at"]
-    if "data_sources" in value:
-        import capo_guardduty.types.data_source_configurations_result
-
-        out["dataSources"] = (
-            capo_guardduty.types.data_source_configurations_result.serialize_json(
-                value["data_sources"]
-            )
-        )
-    if "tags" in value:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
-    if "features" in value:
-        import capo_guardduty.types.detector_feature_configurations_results
-
-        out["features"] = (
-            capo_guardduty.types.detector_feature_configurations_results.serialize_json(
-                value["features"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDetectorResponse:
     out: GetDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:

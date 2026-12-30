@@ -20,17 +20,6 @@ class CreateStreamSessionAdminShellOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamSessionAdminShellOutput) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["SessionId"] = value["session_id"]
-    if "stream_url" in value:
-        out["StreamUrl"] = value["stream_url"]
-    if "token_value" in value:
-        out["TokenValue"] = value["token_value"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateStreamSessionAdminShellOutput:
     out: CreateStreamSessionAdminShellOutput = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:

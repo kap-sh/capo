@@ -41,40 +41,6 @@ class EventSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventSubscription) -> dict:
-    out: dict = {}
-    if "customer_aws_id" in value:
-        out["CustomerAwsId"] = value["customer_aws_id"]
-    if "cust_subscription_id" in value:
-        out["CustSubscriptionId"] = value["cust_subscription_id"]
-    if "sns_topic_arn" in value:
-        out["SnsTopicArn"] = value["sns_topic_arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "subscription_creation_time" in value:
-        out["SubscriptionCreationTime"] = value["subscription_creation_time"]
-    if "source_type" in value:
-        out["SourceType"] = value["source_type"]
-    if "source_ids_list" in value:
-        import capo_database_migration_service.types.source_ids_list
-
-        out["SourceIdsList"] = (
-            capo_database_migration_service.types.source_ids_list.serialize_aws_json_1_1(
-                value["source_ids_list"]
-            )
-        )
-    if "event_categories_list" in value:
-        import capo_database_migration_service.types.event_categories_list
-
-        out["EventCategoriesList"] = (
-            capo_database_migration_service.types.event_categories_list.serialize_aws_json_1_1(
-                value["event_categories_list"]
-            )
-        )
-    out["Enabled"] = value.get("enabled", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventSubscription:
     out: EventSubscription = {}  # type: ignore[typeddict-item]
     if data.get("CustomerAwsId") is not None:

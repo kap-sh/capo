@@ -9,15 +9,6 @@ SpanCitationList: TypeAlias = list["capo_qconnect.types.span_citation.SpanCitati
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanCitationList) -> list:
-    import capo_qconnect.types.span_citation
-
-    out: list = []
-    for item in value:
-        out.append(capo_qconnect.types.span_citation.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SpanCitationList:
     import capo_qconnect.types.span_citation
 

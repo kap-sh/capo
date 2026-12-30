@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_budgets.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_budgets.types.account_id
     import capo_budgets.types.action_threshold
@@ -80,99 +78,6 @@ def serialize_aws_json_1_1(value: CreateBudgetActionRequest) -> dict:
         out["ResourceTags"] = (
             capo_budgets.types.resource_tag_list.serialize_aws_json_1_1(
                 value["resource_tags"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateBudgetActionRequest:
-    out: CreateBudgetActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("BudgetName") is not None:
-        out["budget_name"] = data["BudgetName"]
-    else:
-        out["budget_name"] = ""
-    if data.get("NotificationType") is not None:
-        import capo_budgets.types.notification_type
-
-        out["notification_type"] = (
-            capo_budgets.types.notification_type.deserialize_aws_json_1_1(
-                data["NotificationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["notification_type"] = typing.cast(
-            "capo_budgets.types.notification_type.NotificationType", ""
-        )
-    if data.get("ActionType") is not None:
-        import capo_budgets.types.action_type
-
-        out["action_type"] = capo_budgets.types.action_type.deserialize_aws_json_1_1(
-            data["ActionType"]
-        )
-    else:
-        import typing
-
-        out["action_type"] = typing.cast(
-            "capo_budgets.types.action_type.ActionType", ""
-        )
-    if data.get("ActionThreshold") is not None:
-        import capo_budgets.types.action_threshold
-
-        out["action_threshold"] = (
-            capo_budgets.types.action_threshold.deserialize_aws_json_1_1(
-                data["ActionThreshold"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateBudgetActionRequest.action_threshold required"
-        )
-    if data.get("Definition") is not None:
-        import capo_budgets.types.definition
-
-        out["definition"] = capo_budgets.types.definition.deserialize_aws_json_1_1(
-            data["Definition"]
-        )
-    else:
-        raise DeserializationError("CreateBudgetActionRequest.definition required")
-    if data.get("ExecutionRoleArn") is not None:
-        out["execution_role_arn"] = data["ExecutionRoleArn"]
-    else:
-        out["execution_role_arn"] = ""
-    if data.get("ApprovalModel") is not None:
-        import capo_budgets.types.approval_model
-
-        out["approval_model"] = (
-            capo_budgets.types.approval_model.deserialize_aws_json_1_1(
-                data["ApprovalModel"]
-            )
-        )
-    else:
-        import typing
-
-        out["approval_model"] = typing.cast(
-            "capo_budgets.types.approval_model.ApprovalModel", ""
-        )
-    if data.get("Subscribers") is not None:
-        import capo_budgets.types.subscribers
-
-        out["subscribers"] = capo_budgets.types.subscribers.deserialize_aws_json_1_1(
-            data["Subscribers"]
-        )
-    else:
-        out["subscribers"] = []
-    if data.get("ResourceTags") is not None:
-        import capo_budgets.types.resource_tag_list
-
-        out["resource_tags"] = (
-            capo_budgets.types.resource_tag_list.deserialize_aws_json_1_1(
-                data["ResourceTags"]
             )
         )
     return out

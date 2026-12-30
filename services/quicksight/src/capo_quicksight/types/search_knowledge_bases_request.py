@@ -51,30 +51,3 @@ def serialize_json(value: SearchKnowledgeBasesRequest) -> dict:
             value["sort_by"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchKnowledgeBasesRequest:
-    out: SearchKnowledgeBasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_quicksight.types.knowledge_base_search_filters
-
-        out["filters"] = (
-            capo_quicksight.types.knowledge_base_search_filters.deserialize_json(
-                data["Filters"]
-            )
-        )
-    if data.get("SortBy") is not None:
-        import capo_quicksight.types.knowledge_base_sort_by
-
-        out["sort_by"] = capo_quicksight.types.knowledge_base_sort_by.deserialize_json(
-            data["SortBy"]
-        )
-    return out

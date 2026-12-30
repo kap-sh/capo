@@ -22,17 +22,6 @@ class UpdateDistributionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDistributionConfigurationResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "distribution_configuration_arn" in value:
-        out["distributionConfigurationArn"] = value["distribution_configuration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateDistributionConfigurationResponse:
     out: UpdateDistributionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

@@ -11,15 +11,6 @@ ReplicationFindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationFindingsList) -> list:
-    import capo_connect.types.replication_finding
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.replication_finding.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ReplicationFindingsList:
     import capo_connect.types.replication_finding
 

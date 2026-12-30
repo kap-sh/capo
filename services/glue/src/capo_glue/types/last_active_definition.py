@@ -31,25 +31,6 @@ class LastActiveDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LastActiveDefinition) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "last_modified_on" in value:
-        import capo_glue.types.timestamp_value
-
-        out["LastModifiedOn"] = capo_glue.types.timestamp_value.serialize_aws_json_1_1(
-            value["last_modified_on"]
-        )
-    if "parameter_spec" in value:
-        out["ParameterSpec"] = value["parameter_spec"]
-    if "blueprint_location" in value:
-        out["BlueprintLocation"] = value["blueprint_location"]
-    if "blueprint_service_location" in value:
-        out["BlueprintServiceLocation"] = value["blueprint_service_location"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LastActiveDefinition:
     out: LastActiveDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

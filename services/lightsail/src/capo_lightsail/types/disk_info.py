@@ -23,19 +23,6 @@ class DiskInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiskInfo) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "path" in value:
-        out["path"] = value["path"]
-    if "size_in_gb" in value:
-        out["sizeInGb"] = value["size_in_gb"]
-    if "is_system_disk" in value:
-        out["isSystemDisk"] = value["is_system_disk"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DiskInfo:
     out: DiskInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

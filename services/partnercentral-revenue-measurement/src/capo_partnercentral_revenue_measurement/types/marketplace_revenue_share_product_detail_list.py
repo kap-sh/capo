@@ -11,19 +11,6 @@ MarketplaceRevenueShareProductDetailList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MarketplaceRevenueShareProductDetailList) -> list:
-    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> MarketplaceRevenueShareProductDetailList:
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail
 

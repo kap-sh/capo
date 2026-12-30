@@ -14,13 +14,6 @@ class RegisterModelStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterModelStepMetadata) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegisterModelStepMetadata:
     out: RegisterModelStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

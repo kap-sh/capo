@@ -27,18 +27,3 @@ def serialize_cbor(value: DeleteConnectionRequest) -> dict:
             value["deletion_mode"]
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> DeleteConnectionRequest:
-    out: DeleteConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectionId") is not None:
-        out["connection_id"] = data["connectionId"]
-    else:
-        out["connection_id"] = ""
-    if data.get("deletionMode") is not None:
-        import capo_context.types.deletion_mode
-
-        out["deletion_mode"] = capo_context.types.deletion_mode.deserialize_cbor(
-            data["deletionMode"]
-        )
-    return out

@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: OutputNotebookS3LocationFromInput) -> dict:
     if "key" in value:
         out["Key"] = value["key"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> OutputNotebookS3LocationFromInput:
-    out: OutputNotebookS3LocationFromInput = {}  # type: ignore[typeddict-item]
-    if data.get("Bucket") is not None:
-        out["bucket"] = data["Bucket"]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out

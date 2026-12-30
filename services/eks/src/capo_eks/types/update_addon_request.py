@@ -59,38 +59,3 @@ def serialize_json(value: UpdateAddonRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAddonRequest:
-    out: UpdateAddonRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("addonName") is not None:
-        out["addon_name"] = data["addonName"]
-    else:
-        out["addon_name"] = ""
-    if data.get("addonVersion") is not None:
-        out["addon_version"] = data["addonVersion"]
-    if data.get("serviceAccountRoleArn") is not None:
-        out["service_account_role_arn"] = data["serviceAccountRoleArn"]
-    if data.get("resolveConflicts") is not None:
-        import capo_eks.types.resolve_conflicts
-
-        out["resolve_conflicts"] = capo_eks.types.resolve_conflicts.deserialize_json(
-            data["resolveConflicts"]
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("configurationValues") is not None:
-        out["configuration_values"] = data["configurationValues"]
-    if data.get("podIdentityAssociations") is not None:
-        import capo_eks.types.addon_pod_identity_associations_list
-
-        out["pod_identity_associations"] = (
-            capo_eks.types.addon_pod_identity_associations_list.deserialize_json(
-                data["podIdentityAssociations"]
-            )
-        )
-    return out

@@ -36,22 +36,3 @@ def serialize_json(value: UpdateProgramScheduleConfiguration) -> dict:
             value["clip_range"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateProgramScheduleConfiguration:
-    out: UpdateProgramScheduleConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Transition") is not None:
-        import capo_mediatailor.types.update_program_transition
-
-        out["transition"] = (
-            capo_mediatailor.types.update_program_transition.deserialize_json(
-                data["Transition"]
-            )
-        )
-    if data.get("ClipRange") is not None:
-        import capo_mediatailor.types.clip_range
-
-        out["clip_range"] = capo_mediatailor.types.clip_range.deserialize_json(
-            data["ClipRange"]
-        )
-    return out

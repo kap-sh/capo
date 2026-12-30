@@ -38,26 +38,3 @@ def serialize_json(value: PutDataExportConfigurationInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> PutDataExportConfigurationInput:
-    out: PutDataExportConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("enableExport") is not None:
-        out["enable_export"] = data["enableExport"]
-    else:
-        out["enable_export"] = False
-    if data.get("encryptionConfiguration") is not None:
-        import capo_datazone.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_datazone.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

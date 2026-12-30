@@ -11,19 +11,6 @@ ReviewTemplatePillarReviewSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplatePillarReviewSummaries) -> list:
-    import capo_wellarchitected.types.review_template_pillar_review_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_wellarchitected.types.review_template_pillar_review_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ReviewTemplatePillarReviewSummaries:
     import capo_wellarchitected.types.review_template_pillar_review_summary
 

@@ -22,21 +22,6 @@ class InvestigationActor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationActor) -> dict:
-    out: dict = {}
-    if "access_key_id" in value:
-        out["accessKeyId"] = value["access_key_id"]
-    if "principal_id" in value:
-        out["principalId"] = value["principal_id"]
-    if "user_name" in value:
-        out["userName"] = value["user_name"]
-    if "user_type" in value:
-        out["userType"] = value["user_type"]
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationActor:
     out: InvestigationActor = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:

@@ -26,25 +26,6 @@ class DefinitionRepositoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefinitionRepositoryDetails) -> dict:
-    out: dict = {}
-    if "connection_arn" in value:
-        out["connectionArn"] = value["connection_arn"]
-    if "full_repository_id" in value:
-        out["fullRepositoryId"] = value["full_repository_id"]
-    if "source_reference" in value:
-        import capo_omics.types.source_reference
-
-        out["sourceReference"] = capo_omics.types.source_reference.serialize_json(
-            value["source_reference"]
-        )
-    if "provider_type" in value:
-        out["providerType"] = value["provider_type"]
-    if "provider_endpoint" in value:
-        out["providerEndpoint"] = value["provider_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> DefinitionRepositoryDetails:
     out: DefinitionRepositoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("connectionArn") is not None:

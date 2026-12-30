@@ -56,51 +56,6 @@ class CapacityReservationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityReservationSummary) -> dict:
-    out: dict = {}
-    if "sm_capacity_reservation_arn" in value:
-        out["SMCapacityReservationArn"] = value["sm_capacity_reservation_arn"]
-    if "sm_capacity_reservation_id" in value:
-        out["SMCapacityReservationId"] = value["sm_capacity_reservation_id"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "status" in value:
-        import capo_sagemaker.types.capacity_reservation_status
-
-        out["Status"] = (
-            capo_sagemaker.types.capacity_reservation_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "total_instance_count" in value:
-        out["TotalInstanceCount"] = value["total_instance_count"]
-    if "start_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["StartTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CapacityReservationSummary:
     out: CapacityReservationSummary = {}  # type: ignore[typeddict-item]
     if data.get("SMCapacityReservationArn") is not None:

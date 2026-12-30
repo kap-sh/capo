@@ -21,20 +21,6 @@ class ListCommonControlsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCommonControlsResponse) -> dict:
-    out: dict = {}
-    import capo_controlcatalog.types.common_control_summary_list
-
-    out["CommonControls"] = (
-        capo_controlcatalog.types.common_control_summary_list.serialize_json(
-            value["common_controls"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCommonControlsResponse:
     out: ListCommonControlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CommonControls") is not None:

@@ -14,10 +14,3 @@ def serialize_json(value: AddEgressGatewayBridgeRequest) -> dict:
     if "max_bitrate" in value:
         out["maxBitrate"] = value["max_bitrate"]
     return out
-
-
-def deserialize_json(data: dict) -> AddEgressGatewayBridgeRequest:
-    out: AddEgressGatewayBridgeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxBitrate") is not None:
-        out["max_bitrate"] = data["maxBitrate"]
-    return out

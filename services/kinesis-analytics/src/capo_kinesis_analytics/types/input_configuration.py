@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kinesis_analytics.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis_analytics.types.id
     import capo_kinesis_analytics.types.input_starting_position_configuration
@@ -29,25 +27,4 @@ def serialize_aws_json_1_1(value: InputConfiguration) -> dict:
             value["input_starting_position_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InputConfiguration:
-    out: InputConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("InputStartingPositionConfiguration") is not None:
-        import capo_kinesis_analytics.types.input_starting_position_configuration
-
-        out["input_starting_position_configuration"] = (
-            capo_kinesis_analytics.types.input_starting_position_configuration.deserialize_aws_json_1_1(
-                data["InputStartingPositionConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "InputConfiguration.input_starting_position_configuration required"
-        )
     return out

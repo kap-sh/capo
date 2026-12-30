@@ -23,14 +23,3 @@ def serialize_json(value: FirehoseLogDelivery) -> dict:
         out["deliveryStream"] = value["delivery_stream"]
     out["enabled"] = value.get("enabled", False)
     return out
-
-
-def deserialize_json(data: dict) -> FirehoseLogDelivery:
-    out: FirehoseLogDelivery = {}  # type: ignore[typeddict-item]
-    if data.get("deliveryStream") is not None:
-        out["delivery_stream"] = data["deliveryStream"]
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    else:
-        out["enabled"] = False
-    return out

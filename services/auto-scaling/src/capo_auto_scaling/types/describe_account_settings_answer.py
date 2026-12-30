@@ -19,20 +19,6 @@ class DescribeAccountSettingsAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeAccountSettingsAnswer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "settings" in value:
-        import capo_auto_scaling.types.account_settings
-
-        capo_auto_scaling.types.account_settings.serialize_query(
-            value["settings"], pairs, f"{key_prefix}Settings"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeAccountSettingsAnswer:
     out: DescribeAccountSettingsAnswer = {}  # type: ignore[typeddict-item]
     child_settings = el.find("Settings")

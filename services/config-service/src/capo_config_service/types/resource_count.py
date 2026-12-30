@@ -17,20 +17,6 @@ class ResourceCount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceCount) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        import capo_config_service.types.resource_type
-
-        out["resourceType"] = (
-            capo_config_service.types.resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    out["count"] = value.get("count", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceCount:
     out: ResourceCount = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:

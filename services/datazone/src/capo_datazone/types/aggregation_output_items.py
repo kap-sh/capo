@@ -11,15 +11,6 @@ AggregationOutputItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationOutputItems) -> list:
-    import capo_datazone.types.aggregation_output_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.aggregation_output_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AggregationOutputItems:
     import capo_datazone.types.aggregation_output_item
 

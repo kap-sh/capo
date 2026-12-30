@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: GetDataAutomationStatusRequest) -> dict:
     out: dict = {}
     out["invocationArn"] = value["invocation_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDataAutomationStatusRequest:
-    out: GetDataAutomationStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("invocationArn") is not None:
-        out["invocation_arn"] = data["invocationArn"]
-    else:
-        out["invocation_arn"] = ""
-    return out

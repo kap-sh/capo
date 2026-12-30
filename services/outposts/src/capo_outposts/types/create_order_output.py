@@ -14,15 +14,6 @@ class CreateOrderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOrderOutput) -> dict:
-    out: dict = {}
-    if "order" in value:
-        import capo_outposts.types.order
-
-        out["Order"] = capo_outposts.types.order.serialize_json(value["order"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateOrderOutput:
     out: CreateOrderOutput = {}  # type: ignore[typeddict-item]
     if data.get("Order") is not None:

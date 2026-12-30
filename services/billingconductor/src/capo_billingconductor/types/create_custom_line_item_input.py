@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_billingconductor.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_billingconductor.types.account_id
     import capo_billingconductor.types.billing_group_arn
@@ -89,63 +87,6 @@ def serialize_json(value: CreateCustomLineItemInput) -> dict:
         out["PresentationDetails"] = (
             capo_billingconductor.types.presentation_object.serialize_json(
                 value["presentation_details"]
-            )
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCustomLineItemInput:
-    out: CreateCustomLineItemInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    if data.get("BillingGroupArn") is not None:
-        out["billing_group_arn"] = data["BillingGroupArn"]
-    else:
-        out["billing_group_arn"] = ""
-    if data.get("BillingPeriodRange") is not None:
-        import capo_billingconductor.types.custom_line_item_billing_period_range
-
-        out["billing_period_range"] = (
-            capo_billingconductor.types.custom_line_item_billing_period_range.deserialize_json(
-                data["BillingPeriodRange"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_billingconductor.types.tag_map
-
-        out["tags"] = capo_billingconductor.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("ChargeDetails") is not None:
-        import capo_billingconductor.types.custom_line_item_charge_details
-
-        out["charge_details"] = (
-            capo_billingconductor.types.custom_line_item_charge_details.deserialize_json(
-                data["ChargeDetails"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateCustomLineItemInput.charge_details required")
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("ComputationRule") is not None:
-        import capo_billingconductor.types.computation_rule_enum
-
-        out["computation_rule"] = (
-            capo_billingconductor.types.computation_rule_enum.deserialize_json(
-                data["ComputationRule"]
-            )
-        )
-    if data.get("PresentationDetails") is not None:
-        import capo_billingconductor.types.presentation_object
-
-        out["presentation_details"] = (
-            capo_billingconductor.types.presentation_object.deserialize_json(
-                data["PresentationDetails"]
             )
         )
     return out

@@ -39,27 +39,6 @@ def serialize_aws_json_1_0(value: UpdateEnvironmentTemplateVersionInput) -> dict
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateEnvironmentTemplateVersionInput:
-    out: UpdateEnvironmentTemplateVersionInput = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("majorVersion") is not None:
-        out["major_version"] = data["majorVersion"]
-    else:
-        out["major_version"] = ""
-    if data.get("minorVersion") is not None:
-        out["minor_version"] = data["minorVersion"]
-    else:
-        out["minor_version"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    return out
-
-
 def redact_sensitive(value: UpdateEnvironmentTemplateVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

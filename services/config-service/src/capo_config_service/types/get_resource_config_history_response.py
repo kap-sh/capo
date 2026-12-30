@@ -19,21 +19,6 @@ class GetResourceConfigHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourceConfigHistoryResponse) -> dict:
-    out: dict = {}
-    if "configuration_items" in value:
-        import capo_config_service.types.configuration_item_list
-
-        out["configurationItems"] = (
-            capo_config_service.types.configuration_item_list.serialize_aws_json_1_1(
-                value["configuration_items"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetResourceConfigHistoryResponse:
     out: GetResourceConfigHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationItems") is not None:

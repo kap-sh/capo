@@ -21,21 +21,6 @@ class SignalPrecondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalPrecondition) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["value"] = value["value"]
-    if "basis" in value:
-        import capo_continuum.types.signal_basis
-
-        out["basis"] = capo_continuum.types.signal_basis.serialize_json(value["basis"])
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "missing_info" in value:
-        out["missingInfo"] = value["missing_info"]
-    return out
-
-
 def deserialize_json(data: dict) -> SignalPrecondition:
     out: SignalPrecondition = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

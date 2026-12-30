@@ -11,15 +11,6 @@ __listOfBrokerEngineType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfBrokerEngineType) -> list:
-    import capo_mq.types.broker_engine_type
-
-    out: list = []
-    for item in value:
-        out.append(capo_mq.types.broker_engine_type.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfBrokerEngineType:
     import capo_mq.types.broker_engine_type
 

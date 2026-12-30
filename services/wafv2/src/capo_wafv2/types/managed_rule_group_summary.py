@@ -23,18 +23,6 @@ class ManagedRuleGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedRuleGroupSummary) -> dict:
-    out: dict = {}
-    if "vendor_name" in value:
-        out["VendorName"] = value["vendor_name"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    out["VersioningSupported"] = value.get("versioning_supported", False)
-    if "description" in value:
-        out["Description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupSummary:
     out: ManagedRuleGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("VendorName") is not None:

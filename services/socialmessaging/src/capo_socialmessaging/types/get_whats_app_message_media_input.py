@@ -52,37 +52,6 @@ def serialize_json(value: GetWhatsAppMessageMediaInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetWhatsAppMessageMediaInput:
-    out: GetWhatsAppMessageMediaInput = {}  # type: ignore[typeddict-item]
-    if data.get("mediaId") is not None:
-        out["media_id"] = data["mediaId"]
-    else:
-        out["media_id"] = ""
-    if data.get("originationPhoneNumberId") is not None:
-        out["origination_phone_number_id"] = data["originationPhoneNumberId"]
-    else:
-        out["origination_phone_number_id"] = ""
-    if data.get("metadataOnly") is not None:
-        out["metadata_only"] = data["metadataOnly"]
-    if data.get("destinationS3PresignedUrl") is not None:
-        import capo_socialmessaging.types.s3_presigned_url
-
-        out["destination_s3_presigned_url"] = (
-            capo_socialmessaging.types.s3_presigned_url.deserialize_json(
-                data["destinationS3PresignedUrl"]
-            )
-        )
-    if data.get("destinationS3File") is not None:
-        import capo_socialmessaging.types.s3_file
-
-        out["destination_s3_file"] = (
-            capo_socialmessaging.types.s3_file.deserialize_json(
-                data["destinationS3File"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: GetWhatsAppMessageMediaInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_s3_presigned_url" in value:

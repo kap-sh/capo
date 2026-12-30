@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagent#MetadataValueType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 MetadataValueType: TypeAlias = Literal[
     "BOOLEAN",
@@ -13,7 +13,3 @@ MetadataValueType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MetadataValueType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MetadataValueType:
-    return cast(MetadataValueType, data)

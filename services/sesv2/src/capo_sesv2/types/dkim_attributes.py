@@ -40,52 +40,6 @@ class DkimAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DkimAttributes) -> dict:
-    out: dict = {}
-    out["SigningEnabled"] = value.get("signing_enabled", False)
-    if "status" in value:
-        import capo_sesv2.types.dkim_status
-
-        out["Status"] = capo_sesv2.types.dkim_status.serialize_json(value["status"])
-    if "tokens" in value:
-        import capo_sesv2.types.dns_token_list
-
-        out["Tokens"] = capo_sesv2.types.dns_token_list.serialize_json(value["tokens"])
-    if "signing_hosted_zone" in value:
-        out["SigningHostedZone"] = value["signing_hosted_zone"]
-    if "signing_attributes_origin" in value:
-        import capo_sesv2.types.dkim_signing_attributes_origin
-
-        out["SigningAttributesOrigin"] = (
-            capo_sesv2.types.dkim_signing_attributes_origin.serialize_json(
-                value["signing_attributes_origin"]
-            )
-        )
-    if "next_signing_key_length" in value:
-        import capo_sesv2.types.dkim_signing_key_length
-
-        out["NextSigningKeyLength"] = (
-            capo_sesv2.types.dkim_signing_key_length.serialize_json(
-                value["next_signing_key_length"]
-            )
-        )
-    if "current_signing_key_length" in value:
-        import capo_sesv2.types.dkim_signing_key_length
-
-        out["CurrentSigningKeyLength"] = (
-            capo_sesv2.types.dkim_signing_key_length.serialize_json(
-                value["current_signing_key_length"]
-            )
-        )
-    if "last_key_generation_timestamp" in value:
-        import capo_sesv2.types.timestamp
-
-        out["LastKeyGenerationTimestamp"] = capo_sesv2.types.timestamp.serialize_json(
-            value["last_key_generation_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DkimAttributes:
     out: DkimAttributes = {}  # type: ignore[typeddict-item]
     if data.get("SigningEnabled") is not None:

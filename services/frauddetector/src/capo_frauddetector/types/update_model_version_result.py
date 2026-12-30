@@ -25,25 +25,6 @@ class UpdateModelVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateModelVersionResult) -> dict:
-    out: dict = {}
-    if "model_id" in value:
-        out["modelId"] = value["model_id"]
-    if "model_type" in value:
-        import capo_frauddetector.types.model_type_enum
-
-        out["modelType"] = (
-            capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
-                value["model_type"]
-            )
-        )
-    if "model_version_number" in value:
-        out["modelVersionNumber"] = value["model_version_number"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateModelVersionResult:
     out: UpdateModelVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:

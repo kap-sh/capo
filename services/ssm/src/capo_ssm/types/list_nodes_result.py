@@ -17,17 +17,6 @@ class ListNodesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListNodesResult) -> dict:
-    out: dict = {}
-    if "nodes" in value:
-        import capo_ssm.types.node_list
-
-        out["Nodes"] = capo_ssm.types.node_list.serialize_aws_json_1_1(value["nodes"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListNodesResult:
     out: ListNodesResult = {}  # type: ignore[typeddict-item]
     if data.get("Nodes") is not None:

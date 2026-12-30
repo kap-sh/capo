@@ -13,12 +13,3 @@ def serialize_aws_json_1_0(value: AcceptMarketplaceRegistrationInput) -> dict:
     out: dict = {}
     out["marketplaceRegistrationToken"] = value["marketplace_registration_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AcceptMarketplaceRegistrationInput:
-    out: AcceptMarketplaceRegistrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("marketplaceRegistrationToken") is not None:
-        out["marketplace_registration_token"] = data["marketplaceRegistrationToken"]
-    else:
-        out["marketplace_registration_token"] = ""
-    return out

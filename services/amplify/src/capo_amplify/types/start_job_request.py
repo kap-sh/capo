@@ -55,38 +55,3 @@ def serialize_json(value: StartJobRequest) -> dict:
             value["commit_time"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartJobRequest:
-    out: StartJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    else:
-        out["app_id"] = ""
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    else:
-        out["branch_name"] = ""
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    if data.get("jobType") is not None:
-        import capo_amplify.types.job_type
-
-        out["job_type"] = capo_amplify.types.job_type.deserialize_json(data["jobType"])
-    else:
-        import typing
-
-        out["job_type"] = typing.cast("capo_amplify.types.job_type.JobType", "")
-    if data.get("jobReason") is not None:
-        out["job_reason"] = data["jobReason"]
-    if data.get("commitId") is not None:
-        out["commit_id"] = data["commitId"]
-    if data.get("commitMessage") is not None:
-        out["commit_message"] = data["commitMessage"]
-    if data.get("commitTime") is not None:
-        import capo_amplify.types.commit_time
-
-        out["commit_time"] = capo_amplify.types.commit_time.deserialize_json(
-            data["commitTime"]
-        )
-    return out

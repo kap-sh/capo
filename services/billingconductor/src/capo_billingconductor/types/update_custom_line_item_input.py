@@ -59,35 +59,6 @@ def serialize_json(value: UpdateCustomLineItemInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateCustomLineItemInput:
-    out: UpdateCustomLineItemInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ChargeDetails") is not None:
-        import capo_billingconductor.types.update_custom_line_item_charge_details
-
-        out["charge_details"] = (
-            capo_billingconductor.types.update_custom_line_item_charge_details.deserialize_json(
-                data["ChargeDetails"]
-            )
-        )
-    if data.get("BillingPeriodRange") is not None:
-        import capo_billingconductor.types.custom_line_item_billing_period_range
-
-        out["billing_period_range"] = (
-            capo_billingconductor.types.custom_line_item_billing_period_range.deserialize_json(
-                data["BillingPeriodRange"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateCustomLineItemInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

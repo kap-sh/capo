@@ -21,21 +21,6 @@ class LastExecutionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LastExecutionStatus) -> dict:
-    out: dict = {}
-    if "execution_status" in value:
-        import capo_appintegrations.types.execution_status
-
-        out["ExecutionStatus"] = (
-            capo_appintegrations.types.execution_status.serialize_json(
-                value["execution_status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> LastExecutionStatus:
     out: LastExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionStatus") is not None:

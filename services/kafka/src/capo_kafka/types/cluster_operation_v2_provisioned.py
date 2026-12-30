@@ -35,45 +35,6 @@ class ClusterOperationV2Provisioned(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterOperationV2Provisioned) -> dict:
-    out: dict = {}
-    if "broker_type_upgrade_info" in value:
-        import capo_kafka.types.broker_type_upgrade_info
-
-        out["brokerTypeUpgradeInfo"] = (
-            capo_kafka.types.broker_type_upgrade_info.serialize_json(
-                value["broker_type_upgrade_info"]
-            )
-        )
-    if "operation_steps" in value:
-        import capo_kafka.types.__list_of_cluster_operation_step
-
-        out["operationSteps"] = (
-            capo_kafka.types.__list_of_cluster_operation_step.serialize_json(
-                value["operation_steps"]
-            )
-        )
-    if "source_cluster_info" in value:
-        import capo_kafka.types.mutable_cluster_info
-
-        out["sourceClusterInfo"] = capo_kafka.types.mutable_cluster_info.serialize_json(
-            value["source_cluster_info"]
-        )
-    if "target_cluster_info" in value:
-        import capo_kafka.types.mutable_cluster_info
-
-        out["targetClusterInfo"] = capo_kafka.types.mutable_cluster_info.serialize_json(
-            value["target_cluster_info"]
-        )
-    if "vpc_connection_info" in value:
-        import capo_kafka.types.vpc_connection_info
-
-        out["vpcConnectionInfo"] = capo_kafka.types.vpc_connection_info.serialize_json(
-            value["vpc_connection_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterOperationV2Provisioned:
     out: ClusterOperationV2Provisioned = {}  # type: ignore[typeddict-item]
     if data.get("brokerTypeUpgradeInfo") is not None:

@@ -14,17 +14,6 @@ class GetBranchOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBranchOutput) -> dict:
-    out: dict = {}
-    if "branch" in value:
-        import capo_codecommit.types.branch_info
-
-        out["branch"] = capo_codecommit.types.branch_info.serialize_aws_json_1_1(
-            value["branch"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBranchOutput:
     out: GetBranchOutput = {}  # type: ignore[typeddict-item]
     if data.get("branch") is not None:

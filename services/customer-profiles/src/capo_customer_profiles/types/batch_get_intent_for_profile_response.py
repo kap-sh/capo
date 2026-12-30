@@ -17,21 +17,6 @@ class BatchGetIntentForProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetIntentForProfileResponse) -> dict:
-    out: dict = {}
-    import capo_customer_profiles.types.intent_result_list
-
-    out["Intents"] = capo_customer_profiles.types.intent_result_list.serialize_json(
-        value["intents"]
-    )
-    import capo_customer_profiles.types.intent_error_list
-
-    out["Errors"] = capo_customer_profiles.types.intent_error_list.serialize_json(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetIntentForProfileResponse:
     out: BatchGetIntentForProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Intents") is not None:

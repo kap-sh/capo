@@ -14,13 +14,6 @@ class AssociatePermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePermissionResponse) -> dict:
-    out: dict = {}
-    if "statement" in value:
-        out["statement"] = value["statement"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssociatePermissionResponse:
     out: AssociatePermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("statement") is not None:

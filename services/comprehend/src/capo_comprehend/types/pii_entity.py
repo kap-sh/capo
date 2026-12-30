@@ -22,31 +22,6 @@ class PiiEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PiiEntity) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    if "type" in value:
-        import capo_comprehend.types.pii_entity_type
-
-        out["Type"] = capo_comprehend.types.pii_entity_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PiiEntity:
     out: PiiEntity = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:
@@ -65,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> PiiEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PiiEntity) -> dict:
-    out: dict = {}
-    if "score" in value:
-        out["Score"] = value["score"]
-    if "type" in value:
-        import capo_comprehend.types.pii_entity_type
-
-        out["Type"] = capo_comprehend.types.pii_entity_type.serialize_cbor(
-            value["type"]
-        )
-    if "begin_offset" in value:
-        out["BeginOffset"] = value["begin_offset"]
-    if "end_offset" in value:
-        out["EndOffset"] = value["end_offset"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PiiEntity:
     out: PiiEntity = {}  # type: ignore[typeddict-item]
     if data.get("Score") is not None:

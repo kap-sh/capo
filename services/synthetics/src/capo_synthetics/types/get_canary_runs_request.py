@@ -41,24 +41,3 @@ def serialize_json(value: GetCanaryRunsRequest) -> dict:
             value["run_type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> GetCanaryRunsRequest:
-    out: GetCanaryRunsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("DryRunId") is not None:
-        out["dry_run_id"] = data["DryRunId"]
-    if data.get("RunType") is not None:
-        import capo_synthetics.types.run_type
-
-        out["run_type"] = capo_synthetics.types.run_type.deserialize_json(
-            data["RunType"]
-        )
-    return out

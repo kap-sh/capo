@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_license_manager_user_subscriptions.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_license_manager_user_subscriptions.types.arn
     import capo_license_manager_user_subscriptions.types.identity_provider
@@ -50,33 +48,4 @@ def serialize_json(value: UpdateIdentityProviderSettingsRequest) -> dict:
             value["update_settings"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateIdentityProviderSettingsRequest:
-    out: UpdateIdentityProviderSettingsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityProvider") is not None:
-        import capo_license_manager_user_subscriptions.types.identity_provider
-
-        out["identity_provider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.deserialize_json(
-                data["IdentityProvider"]
-            )
-        )
-    if data.get("Product") is not None:
-        out["product"] = data["Product"]
-    if data.get("IdentityProviderArn") is not None:
-        out["identity_provider_arn"] = data["IdentityProviderArn"]
-    if data.get("UpdateSettings") is not None:
-        import capo_license_manager_user_subscriptions.types.update_settings
-
-        out["update_settings"] = (
-            capo_license_manager_user_subscriptions.types.update_settings.deserialize_json(
-                data["UpdateSettings"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateIdentityProviderSettingsRequest.update_settings required"
-        )
     return out

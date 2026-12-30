@@ -28,15 +28,6 @@ def serialize_json(value: ProviderParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProviderParameter:
-    out: ProviderParameter = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out
-
-
 def redact_sensitive(value: ProviderParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

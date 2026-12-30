@@ -14,12 +14,6 @@ class CreateScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScheduleResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateScheduleResponse:
     out: CreateScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

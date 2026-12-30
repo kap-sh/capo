@@ -42,45 +42,6 @@ class GetFindingV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingV2Response) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.timestamp
-
-    out["analyzedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["analyzed_at"]
-    )
-    import capo_accessanalyzer.types.timestamp
-
-    out["createdAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    if "error" in value:
-        out["error"] = value["error"]
-    out["id"] = value["id"]
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "resource" in value:
-        out["resource"] = value["resource"]
-    out["resourceType"] = value["resource_type"]
-    out["resourceOwnerAccount"] = value["resource_owner_account"]
-    out["status"] = value["status"]
-    import capo_accessanalyzer.types.timestamp
-
-    out["updatedAt"] = capo_accessanalyzer.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    import capo_accessanalyzer.types.finding_details_list
-
-    out["findingDetails"] = (
-        capo_accessanalyzer.types.finding_details_list.serialize_json(
-            value["finding_details"]
-        )
-    )
-    if "finding_type" in value:
-        out["findingType"] = value["finding_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetFindingV2Response:
     out: GetFindingV2Response = {}  # type: ignore[typeddict-item]
     if data.get("analyzedAt") is not None:

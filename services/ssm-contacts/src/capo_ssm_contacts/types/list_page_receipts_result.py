@@ -17,19 +17,6 @@ class ListPageReceiptsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPageReceiptsResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "receipts" in value:
-        import capo_ssm_contacts.types.receipts_list
-
-        out["Receipts"] = capo_ssm_contacts.types.receipts_list.serialize_aws_json_1_1(
-            value["receipts"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPageReceiptsResult:
     out: ListPageReceiptsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

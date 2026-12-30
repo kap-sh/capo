@@ -9,15 +9,6 @@ SshPublicKeys: TypeAlias = list["capo_transfer.types.ssh_public_key.SshPublicKey
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SshPublicKeys) -> list:
-    import capo_transfer.types.ssh_public_key
-
-    out: list = []
-    for item in value:
-        out.append(capo_transfer.types.ssh_public_key.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SshPublicKeys:
     import capo_transfer.types.ssh_public_key
 

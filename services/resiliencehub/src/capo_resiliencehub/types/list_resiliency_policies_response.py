@@ -19,20 +19,6 @@ class ListResiliencyPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResiliencyPoliciesResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehub.types.resiliency_policies
-
-    out["resiliencyPolicies"] = (
-        capo_resiliencehub.types.resiliency_policies.serialize_json(
-            value["resiliency_policies"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListResiliencyPoliciesResponse:
     out: ListResiliencyPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("resiliencyPolicies") is not None:

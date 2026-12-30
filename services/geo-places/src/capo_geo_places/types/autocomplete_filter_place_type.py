@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geoplaces#AutocompleteFilterPlaceType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AutocompleteFilterPlaceType: TypeAlias = Literal[
     "Locality",
@@ -17,7 +17,3 @@ AutocompleteFilterPlaceType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: AutocompleteFilterPlaceType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> AutocompleteFilterPlaceType:
-    return cast(AutocompleteFilterPlaceType, data)

@@ -17,12 +17,3 @@ class GetApnsVoipChannelRequest(TypedDict, closed=True):
 def serialize_json(value: GetApnsVoipChannelRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetApnsVoipChannelRequest:
-    out: GetApnsVoipChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    return out

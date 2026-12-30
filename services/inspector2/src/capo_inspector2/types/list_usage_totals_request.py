@@ -39,20 +39,3 @@ def serialize_json(value: ListUsageTotalsRequest) -> dict:
             value["account_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListUsageTotalsRequest:
-    out: ListUsageTotalsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("accountIds") is not None:
-        import capo_inspector2.types.usage_account_id_list
-
-        out["account_ids"] = (
-            capo_inspector2.types.usage_account_id_list.deserialize_json(
-                data["accountIds"]
-            )
-        )
-    return out

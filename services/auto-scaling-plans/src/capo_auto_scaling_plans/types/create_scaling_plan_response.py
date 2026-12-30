@@ -16,12 +16,6 @@ class CreateScalingPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateScalingPlanResponse) -> dict:
-    out: dict = {}
-    out["ScalingPlanVersion"] = value["scaling_plan_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateScalingPlanResponse:
     out: CreateScalingPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPlanVersion") is not None:

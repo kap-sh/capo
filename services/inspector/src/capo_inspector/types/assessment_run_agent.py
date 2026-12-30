@@ -36,36 +36,6 @@ class AssessmentRunAgent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentRunAgent) -> dict:
-    out: dict = {}
-    out["agentId"] = value["agent_id"]
-    out["assessmentRunArn"] = value["assessment_run_arn"]
-    import capo_inspector.types.agent_health
-
-    out["agentHealth"] = capo_inspector.types.agent_health.serialize_aws_json_1_1(
-        value["agent_health"]
-    )
-    import capo_inspector.types.agent_health_code
-
-    out["agentHealthCode"] = (
-        capo_inspector.types.agent_health_code.serialize_aws_json_1_1(
-            value["agent_health_code"]
-        )
-    )
-    if "agent_health_details" in value:
-        out["agentHealthDetails"] = value["agent_health_details"]
-    if "auto_scaling_group" in value:
-        out["autoScalingGroup"] = value["auto_scaling_group"]
-    import capo_inspector.types.telemetry_metadata_list
-
-    out["telemetryMetadata"] = (
-        capo_inspector.types.telemetry_metadata_list.serialize_aws_json_1_1(
-            value["telemetry_metadata"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssessmentRunAgent:
     out: AssessmentRunAgent = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

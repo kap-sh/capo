@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.string
@@ -76,37 +74,3 @@ def serialize_query(
                 "true" if value["enable_case_sensitive_identifier"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> RestoreTableFromClusterSnapshotMessage:
-    out: RestoreTableFromClusterSnapshotMessage = {}  # type: ignore[typeddict-item]
-    child_cluster_identifier = el.find("ClusterIdentifier")
-    if child_cluster_identifier is not None:
-        out["cluster_identifier"] = str(child_cluster_identifier.text or "")
-    child_snapshot_identifier = el.find("SnapshotIdentifier")
-    if child_snapshot_identifier is not None:
-        out["snapshot_identifier"] = str(child_snapshot_identifier.text or "")
-    child_source_database_name = el.find("SourceDatabaseName")
-    if child_source_database_name is not None:
-        out["source_database_name"] = str(child_source_database_name.text or "")
-    child_source_schema_name = el.find("SourceSchemaName")
-    if child_source_schema_name is not None:
-        out["source_schema_name"] = str(child_source_schema_name.text or "")
-    child_source_table_name = el.find("SourceTableName")
-    if child_source_table_name is not None:
-        out["source_table_name"] = str(child_source_table_name.text or "")
-    child_target_database_name = el.find("TargetDatabaseName")
-    if child_target_database_name is not None:
-        out["target_database_name"] = str(child_target_database_name.text or "")
-    child_target_schema_name = el.find("TargetSchemaName")
-    if child_target_schema_name is not None:
-        out["target_schema_name"] = str(child_target_schema_name.text or "")
-    child_new_table_name = el.find("NewTableName")
-    if child_new_table_name is not None:
-        out["new_table_name"] = str(child_new_table_name.text or "")
-    child_enable_case_sensitive_identifier = el.find("EnableCaseSensitiveIdentifier")
-    if child_enable_case_sensitive_identifier is not None:
-        out["enable_case_sensitive_identifier"] = (
-            child_enable_case_sensitive_identifier.text or ""
-        ).lower() == "true"
-    return out

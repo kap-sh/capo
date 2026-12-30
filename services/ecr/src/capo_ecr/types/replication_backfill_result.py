@@ -30,34 +30,6 @@ class ReplicationBackfillResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationBackfillResult) -> dict:
-    out: dict = {}
-    out["repositoryName"] = value["repository_name"]
-    import capo_ecr.types.image_identifier
-
-    out["imageId"] = capo_ecr.types.image_identifier.serialize_aws_json_1_1(
-        value["image_id"]
-    )
-    import capo_ecr.types.replication_backfill_result_status
-
-    out["status"] = (
-        capo_ecr.types.replication_backfill_result_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    if "failure_code" in value:
-        out["failureCode"] = value["failure_code"]
-    if "sub_image_failure_codes" in value:
-        import capo_ecr.types.replication_error_list
-
-        out["subImageFailureCodes"] = (
-            capo_ecr.types.replication_error_list.serialize_aws_json_1_1(
-                value["sub_image_failure_codes"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationBackfillResult:
     out: ReplicationBackfillResult = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

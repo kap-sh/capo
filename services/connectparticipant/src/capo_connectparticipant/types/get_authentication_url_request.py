@@ -25,16 +25,3 @@ def serialize_json(value: GetAuthenticationUrlRequest) -> dict:
     out["SessionId"] = value["session_id"]
     out["RedirectUri"] = value["redirect_uri"]
     return out
-
-
-def deserialize_json(data: dict) -> GetAuthenticationUrlRequest:
-    out: GetAuthenticationUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("RedirectUri") is not None:
-        out["redirect_uri"] = data["RedirectUri"]
-    else:
-        out["redirect_uri"] = ""
-    return out

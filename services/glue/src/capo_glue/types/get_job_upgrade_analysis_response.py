@@ -33,31 +33,6 @@ class GetJobUpgradeAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetJobUpgradeAnalysisResponse) -> dict:
-    out: dict = {}
-    out["jobName"] = value["job_name"]
-    out["analysisId"] = value["analysis_id"]
-    import capo_glue.types.status
-
-    out["status"] = capo_glue.types.status.serialize_aws_json_1_1(value["status"])
-    if "source_version" in value:
-        out["sourceVersion"] = value["source_version"]
-    out["targetVersion"] = value["target_version"]
-    if "analysis_type" in value:
-        import capo_glue.types.analysis_type
-
-        out["analysisType"] = capo_glue.types.analysis_type.serialize_aws_json_1_1(
-            value["analysis_type"]
-        )
-    if "auto_upgrade_evaluation_summary" in value:
-        out["autoUpgradeEvaluationSummary"] = value["auto_upgrade_evaluation_summary"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "auto_upgrade_eligibility_summary" in value:
-        out["autoUpgradeEligibilitySummary"] = value["auto_upgrade_eligibility_summary"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetJobUpgradeAnalysisResponse:
     out: GetJobUpgradeAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobName") is not None:

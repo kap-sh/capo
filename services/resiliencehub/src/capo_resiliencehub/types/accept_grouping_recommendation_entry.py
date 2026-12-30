@@ -18,12 +18,3 @@ def serialize_json(value: AcceptGroupingRecommendationEntry) -> dict:
     out: dict = {}
     out["groupingRecommendationId"] = value["grouping_recommendation_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AcceptGroupingRecommendationEntry:
-    out: AcceptGroupingRecommendationEntry = {}  # type: ignore[typeddict-item]
-    if data.get("groupingRecommendationId") is not None:
-        out["grouping_recommendation_id"] = data["groupingRecommendationId"]
-    else:
-        out["grouping_recommendation_id"] = ""
-    return out

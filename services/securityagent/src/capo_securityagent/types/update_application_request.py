@@ -30,16 +30,3 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
     if "default_kms_key_id" in value:
         out["defaultKmsKeyId"] = value["default_kms_key_id"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateApplicationRequest:
-    out: UpdateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("defaultKmsKeyId") is not None:
-        out["default_kms_key_id"] = data["defaultKmsKeyId"]
-    return out

@@ -74,51 +74,6 @@ def serialize_json(value: CreatePipelineRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreatePipelineRequest:
-    out: CreatePipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceName") is not None:
-        out["workspace_name"] = data["workspaceName"]
-    else:
-        out["workspace_name"] = ""
-    if data.get("pipelineName") is not None:
-        out["pipeline_name"] = data["pipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("environmentVariables") is not None:
-        import capo_iotsitewise.types.environment_variables_map
-
-        out["environment_variables"] = (
-            capo_iotsitewise.types.environment_variables_map.deserialize_json(
-                data["environmentVariables"]
-            )
-        )
-    if data.get("artifactsPersistenceConfiguration") is not None:
-        import capo_iotsitewise.types.artifacts_persistence_configuration
-
-        out["artifacts_persistence_configuration"] = (
-            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
-                data["artifactsPersistenceConfiguration"]
-            )
-        )
-    if data.get("computations") is not None:
-        import capo_iotsitewise.types.compute_node_list
-
-        out["computations"] = capo_iotsitewise.types.compute_node_list.deserialize_json(
-            data["computations"]
-        )
-    else:
-        out["computations"] = []
-    if data.get("tags") is not None:
-        import capo_iotsitewise.types.tag_map
-
-        out["tags"] = capo_iotsitewise.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreatePipelineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:

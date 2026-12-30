@@ -39,26 +39,3 @@ def serialize_json(value: SearchSpacesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchSpacesRequest:
-    out: SearchSpacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Filters") is not None:
-        import capo_quicksight.types.space_quicksight_search_filters
-
-        out["filters"] = (
-            capo_quicksight.types.space_quicksight_search_filters.deserialize_json(
-                data["Filters"]
-            )
-        )
-    else:
-        out["filters"] = []
-    return out

@@ -8,11 +8,6 @@ class DeleteStorageProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteStorageProfileResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteStorageProfileResponse:
     out: DeleteStorageProfileResponse = {}  # type: ignore[typeddict-item]
     return out

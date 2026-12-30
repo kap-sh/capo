@@ -11,15 +11,6 @@ ReputationEntitiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReputationEntitiesList) -> list:
-    import capo_sesv2.types.reputation_entity
-
-    out: list = []
-    for item in value:
-        out.append(capo_sesv2.types.reputation_entity.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ReputationEntitiesList:
     import capo_sesv2.types.reputation_entity
 

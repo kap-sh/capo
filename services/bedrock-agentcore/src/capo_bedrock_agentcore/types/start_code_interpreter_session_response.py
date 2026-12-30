@@ -19,18 +19,6 @@ class StartCodeInterpreterSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodeInterpreterSessionResponse) -> dict:
-    out: dict = {}
-    out["codeInterpreterIdentifier"] = value["code_interpreter_identifier"]
-    out["sessionId"] = value["session_id"]
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartCodeInterpreterSessionResponse:
     out: StartCodeInterpreterSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterIdentifier") is not None:

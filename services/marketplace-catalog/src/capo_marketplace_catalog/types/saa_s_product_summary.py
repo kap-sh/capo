@@ -21,21 +21,6 @@ class SaaSProductSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaaSProductSummary) -> dict:
-    out: dict = {}
-    if "product_title" in value:
-        out["ProductTitle"] = value["product_title"]
-    if "visibility" in value:
-        import capo_marketplace_catalog.types.saa_s_product_visibility_string
-
-        out["Visibility"] = (
-            capo_marketplace_catalog.types.saa_s_product_visibility_string.serialize_json(
-                value["visibility"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SaaSProductSummary:
     out: SaaSProductSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProductTitle") is not None:

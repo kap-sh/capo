@@ -19,21 +19,6 @@ class ListSuppressedDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSuppressedDestinationsResponse) -> dict:
-    out: dict = {}
-    if "suppressed_destination_summaries" in value:
-        import capo_sesv2.types.suppressed_destination_summaries
-
-        out["SuppressedDestinationSummaries"] = (
-            capo_sesv2.types.suppressed_destination_summaries.serialize_json(
-                value["suppressed_destination_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSuppressedDestinationsResponse:
     out: ListSuppressedDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuppressedDestinationSummaries") is not None:

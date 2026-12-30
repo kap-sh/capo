@@ -22,23 +22,6 @@ class GetPackageVersionHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPackageVersionHistoryResponse) -> dict:
-    out: dict = {}
-    if "package_id" in value:
-        out["PackageID"] = value["package_id"]
-    if "package_version_history_list" in value:
-        import capo_opensearch.types.package_version_history_list
-
-        out["PackageVersionHistoryList"] = (
-            capo_opensearch.types.package_version_history_list.serialize_json(
-                value["package_version_history_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPackageVersionHistoryResponse:
     out: GetPackageVersionHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageID") is not None:

@@ -16,18 +16,6 @@ class CreateInstanceExportTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateInstanceExportTaskResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "export_task" in value:
-        import capo_ec2.types.export_task
-
-        capo_ec2.types.export_task.serialize_ec2_query(
-            value["export_task"], pairs, f"{key_prefix}ExportTask"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateInstanceExportTaskResult:
     out: CreateInstanceExportTaskResult = {}  # type: ignore[typeddict-item]
     child_export_task = el.find("exportTask")

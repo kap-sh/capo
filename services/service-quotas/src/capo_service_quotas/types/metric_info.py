@@ -31,25 +31,6 @@ class MetricInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricInfo) -> dict:
-    out: dict = {}
-    if "metric_namespace" in value:
-        out["MetricNamespace"] = value["metric_namespace"]
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    if "metric_dimensions" in value:
-        import capo_service_quotas.types.metric_dimensions_map_definition
-
-        out["MetricDimensions"] = (
-            capo_service_quotas.types.metric_dimensions_map_definition.serialize_aws_json_1_1(
-                value["metric_dimensions"]
-            )
-        )
-    if "metric_statistic_recommendation" in value:
-        out["MetricStatisticRecommendation"] = value["metric_statistic_recommendation"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricInfo:
     out: MetricInfo = {}  # type: ignore[typeddict-item]
     if data.get("MetricNamespace") is not None:

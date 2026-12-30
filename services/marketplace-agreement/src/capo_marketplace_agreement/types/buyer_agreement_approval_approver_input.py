@@ -49,27 +49,6 @@ def serialize_aws_json_1_0(value: BuyerAgreementApprovalApproverInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalApproverInput:
-    out: BuyerAgreementApprovalApproverInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementApprovalId") is not None:
-        out["agreement_approval_id"] = data["agreementApprovalId"]
-    else:
-        out["agreement_approval_id"] = ""
-    if data.get("purchaseOrders") is not None:
-        import capo_marketplace_agreement.types.agreement_approval_purchase_orders
-
-        out["purchase_orders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.deserialize_aws_json_1_0(
-                data["purchaseOrders"]
-            )
-        )
-    if data.get("note") is not None:
-        out["note"] = data["note"]
-    if data.get("approverOutcomeIdToOverride") is not None:
-        out["approver_outcome_id_to_override"] = data["approverOutcomeIdToOverride"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BuyerAgreementApprovalApproverInput) -> dict:
     out: dict = {}
@@ -86,27 +65,6 @@ def serialize_cbor(value: BuyerAgreementApprovalApproverInput) -> dict:
         out["note"] = value["note"]
     if "approver_outcome_id_to_override" in value:
         out["approverOutcomeIdToOverride"] = value["approver_outcome_id_to_override"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> BuyerAgreementApprovalApproverInput:
-    out: BuyerAgreementApprovalApproverInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementApprovalId") is not None:
-        out["agreement_approval_id"] = data["agreementApprovalId"]
-    else:
-        out["agreement_approval_id"] = ""
-    if data.get("purchaseOrders") is not None:
-        import capo_marketplace_agreement.types.agreement_approval_purchase_orders
-
-        out["purchase_orders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.deserialize_cbor(
-                data["purchaseOrders"]
-            )
-        )
-    if data.get("note") is not None:
-        out["note"] = data["note"]
-    if data.get("approverOutcomeIdToOverride") is not None:
-        out["approver_outcome_id_to_override"] = data["approverOutcomeIdToOverride"]
     return out
 
 

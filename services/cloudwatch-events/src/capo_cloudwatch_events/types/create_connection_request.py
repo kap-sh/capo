@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch_events.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cloudwatch_events.types.connection_authorization_type
     import capo_cloudwatch_events.types.connection_description
@@ -46,42 +44,6 @@ def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
             value["auth_parameters"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectionRequest:
-    out: CreateConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AuthorizationType") is not None:
-        import capo_cloudwatch_events.types.connection_authorization_type
-
-        out["authorization_type"] = (
-            capo_cloudwatch_events.types.connection_authorization_type.deserialize_aws_json_1_1(
-                data["AuthorizationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["authorization_type"] = typing.cast(
-            "capo_cloudwatch_events.types.connection_authorization_type.ConnectionAuthorizationType",
-            "",
-        )
-    if data.get("AuthParameters") is not None:
-        import capo_cloudwatch_events.types.create_connection_auth_request_parameters
-
-        out["auth_parameters"] = (
-            capo_cloudwatch_events.types.create_connection_auth_request_parameters.deserialize_aws_json_1_1(
-                data["AuthParameters"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateConnectionRequest.auth_parameters required")
     return out
 
 

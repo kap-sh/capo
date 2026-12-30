@@ -57,22 +57,3 @@ def serialize_json(value: DecimalCondition) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DecimalCondition:
-    out: DecimalCondition = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        out["field_name"] = data["FieldName"]
-    if data.get("MinValue") is not None:
-        out["min_value"] = float(data["MinValue"])
-    if data.get("MaxValue") is not None:
-        out["max_value"] = float(data["MaxValue"])
-    if data.get("ComparisonType") is not None:
-        import capo_connect.types.decimal_comparison_type
-
-        out["comparison_type"] = (
-            capo_connect.types.decimal_comparison_type.deserialize_json(
-                data["ComparisonType"]
-            )
-        )
-    return out

@@ -28,29 +28,6 @@ def serialize_aws_json_1_0(value: AgentInputMessage) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AgentInputMessage:
-    out: AgentInputMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    else:
-        out["body"] = ""
-    if data.get("Type") is not None:
-        import capo_healthlake.types.agent_input_message_type
-
-        out["type"] = (
-            capo_healthlake.types.agent_input_message_type.deserialize_aws_json_1_0(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_healthlake.types.agent_input_message_type.AgentInputMessageType", ""
-        )
-    return out
-
-
 def redact_sensitive(value: AgentInputMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

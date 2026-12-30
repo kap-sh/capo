@@ -17,18 +17,6 @@ class ListRotationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRotationsResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    import capo_ssm_contacts.types.rotations
-
-    out["Rotations"] = capo_ssm_contacts.types.rotations.serialize_aws_json_1_1(
-        value["rotations"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListRotationsResult:
     out: ListRotationsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

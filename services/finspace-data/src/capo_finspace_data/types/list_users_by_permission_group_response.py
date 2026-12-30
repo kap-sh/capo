@@ -19,21 +19,6 @@ class ListUsersByPermissionGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUsersByPermissionGroupResponse) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_finspace_data.types.user_by_permission_group_list
-
-        out["users"] = (
-            capo_finspace_data.types.user_by_permission_group_list.serialize_json(
-                value["users"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListUsersByPermissionGroupResponse:
     out: ListUsersByPermissionGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:

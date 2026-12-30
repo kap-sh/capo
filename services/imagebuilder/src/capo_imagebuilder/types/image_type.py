@@ -9,9 +9,5 @@ ImageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ImageType:
     return cast(ImageType, data)

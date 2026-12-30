@@ -17,14 +17,6 @@ class LocalizedString(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocalizedString) -> dict:
-    out: dict = {}
-    if "language" in value:
-        out["Language"] = value["language"]
-    out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> LocalizedString:
     out: LocalizedString = {}  # type: ignore[typeddict-item]
     if data.get("Language") is not None:

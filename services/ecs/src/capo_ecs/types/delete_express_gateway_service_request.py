@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeleteExpressGatewayServiceRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteExpressGatewayServiceRequest:
-    out: DeleteExpressGatewayServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    return out

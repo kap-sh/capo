@@ -32,45 +32,6 @@ class Entitlement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Entitlement) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "stack_name" in value:
-        out["StackName"] = value["stack_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "app_visibility" in value:
-        import capo_appstream.types.app_visibility
-
-        out["AppVisibility"] = (
-            capo_appstream.types.app_visibility.serialize_aws_json_1_1(
-                value["app_visibility"]
-            )
-        )
-    if "attributes" in value:
-        import capo_appstream.types.entitlement_attribute_list
-
-        out["Attributes"] = (
-            capo_appstream.types.entitlement_attribute_list.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_aws_json_1_1(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["LastModifiedTime"] = capo_appstream.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -113,43 +74,6 @@ def deserialize_aws_json_1_1(data: dict) -> Entitlement:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Entitlement) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "stack_name" in value:
-        out["StackName"] = value["stack_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "app_visibility" in value:
-        import capo_appstream.types.app_visibility
-
-        out["AppVisibility"] = capo_appstream.types.app_visibility.serialize_cbor(
-            value["app_visibility"]
-        )
-    if "attributes" in value:
-        import capo_appstream.types.entitlement_attribute_list
-
-        out["Attributes"] = (
-            capo_appstream.types.entitlement_attribute_list.serialize_cbor(
-                value["attributes"]
-            )
-        )
-    if "created_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["CreatedTime"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_appstream.types.timestamp
-
-        out["LastModifiedTime"] = capo_appstream.types.timestamp.serialize_cbor(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Entitlement:
     out: Entitlement = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

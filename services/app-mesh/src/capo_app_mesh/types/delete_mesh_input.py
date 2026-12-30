@@ -17,12 +17,3 @@ class DeleteMeshInput(TypedDict, closed=True):
 def serialize_json(value: DeleteMeshInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMeshInput:
-    out: DeleteMeshInput = {}  # type: ignore[typeddict-item]
-    if data.get("meshName") is not None:
-        out["mesh_name"] = data["meshName"]
-    else:
-        out["mesh_name"] = ""
-    return out

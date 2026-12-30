@@ -36,41 +36,6 @@ class VoiceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceProfile) -> dict:
-    out: dict = {}
-    if "voice_profile_id" in value:
-        out["VoiceProfileId"] = value["voice_profile_id"]
-    if "voice_profile_arn" in value:
-        out["VoiceProfileArn"] = value["voice_profile_arn"]
-    if "voice_profile_domain_id" in value:
-        out["VoiceProfileDomainId"] = value["voice_profile_domain_id"]
-    if "created_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "updated_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["UpdatedTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["updated_timestamp"]
-            )
-        )
-    if "expiration_timestamp" in value:
-        import capo_chime_sdk_voice.types.iso8601_timestamp
-
-        out["ExpirationTimestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.serialize_json(
-                value["expiration_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> VoiceProfile:
     out: VoiceProfile = {}  # type: ignore[typeddict-item]
     if data.get("VoiceProfileId") is not None:

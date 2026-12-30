@@ -17,14 +17,3 @@ class GetOrganizationRecommendationRequest(TypedDict, closed=True):
 def serialize_json(value: GetOrganizationRecommendationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetOrganizationRecommendationRequest:
-    out: GetOrganizationRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("organizationRecommendationIdentifier") is not None:
-        out["organization_recommendation_identifier"] = data[
-            "organizationRecommendationIdentifier"
-        ]
-    else:
-        out["organization_recommendation_identifier"] = ""
-    return out

@@ -18,18 +18,6 @@ class DescribeEndPointStateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeEndPointStateOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_states" in value:
-        import capo_elastic_load_balancing.types.instance_states
-
-        capo_elastic_load_balancing.types.instance_states.serialize_query(
-            value["instance_states"], pairs, f"{key_prefix}InstanceStates"
-        )
-
-
 def deserialize_query(el: Element) -> DescribeEndPointStateOutput:
     out: DescribeEndPointStateOutput = {}  # type: ignore[typeddict-item]
     child_instance_states = el.find("InstanceStates")

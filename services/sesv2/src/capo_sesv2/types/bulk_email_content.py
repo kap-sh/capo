@@ -21,12 +21,3 @@ def serialize_json(value: BulkEmailContent) -> dict:
 
         out["Template"] = capo_sesv2.types.template.serialize_json(value["template"])
     return out
-
-
-def deserialize_json(data: dict) -> BulkEmailContent:
-    out: BulkEmailContent = {}  # type: ignore[typeddict-item]
-    if data.get("Template") is not None:
-        import capo_sesv2.types.template
-
-        out["template"] = capo_sesv2.types.template.deserialize_json(data["Template"])
-    return out

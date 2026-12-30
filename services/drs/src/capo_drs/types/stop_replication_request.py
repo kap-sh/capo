@@ -18,12 +18,3 @@ def serialize_json(value: StopReplicationRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     return out
-
-
-def deserialize_json(data: dict) -> StopReplicationRequest:
-    out: StopReplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceServerID") is not None:
-        out["source_server_id"] = data["sourceServerID"]
-    else:
-        out["source_server_id"] = ""
-    return out

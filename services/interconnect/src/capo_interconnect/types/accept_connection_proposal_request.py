@@ -48,35 +48,6 @@ def serialize_aws_json_1_0(value: AcceptConnectionProposalRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AcceptConnectionProposalRequest:
-    out: AcceptConnectionProposalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("attachPoint") is not None:
-        import capo_interconnect.types.attach_point
-
-        out["attach_point"] = (
-            capo_interconnect.types.attach_point.deserialize_aws_json_1_0(
-                data["attachPoint"]
-            )
-        )
-    else:
-        out["attach_point"] = {"$unknown": {"name": ""}}
-    if data.get("activationKey") is not None:
-        out["activation_key"] = data["activationKey"]
-    else:
-        out["activation_key"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_interconnect.types.tag_map
-
-        out["tags"] = capo_interconnect.types.tag_map.deserialize_aws_json_1_0(
-            data["tags"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: AcceptConnectionProposalRequest) -> dict:
     out: dict = {}
@@ -94,31 +65,6 @@ def serialize_cbor(value: AcceptConnectionProposalRequest) -> dict:
         out["tags"] = capo_interconnect.types.tag_map.serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> AcceptConnectionProposalRequest:
-    out: AcceptConnectionProposalRequest = {}  # type: ignore[typeddict-item]
-    if data.get("attachPoint") is not None:
-        import capo_interconnect.types.attach_point
-
-        out["attach_point"] = capo_interconnect.types.attach_point.deserialize_cbor(
-            data["attachPoint"]
-        )
-    else:
-        out["attach_point"] = {"$unknown": {"name": ""}}
-    if data.get("activationKey") is not None:
-        out["activation_key"] = data["activationKey"]
-    else:
-        out["activation_key"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_interconnect.types.tag_map
-
-        out["tags"] = capo_interconnect.types.tag_map.deserialize_cbor(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out
 
 

@@ -17,19 +17,6 @@ class ListReleaseLabelsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReleaseLabelsOutput) -> dict:
-    out: dict = {}
-    if "release_labels" in value:
-        import capo_emr.types.string_list
-
-        out["ReleaseLabels"] = capo_emr.types.string_list.serialize_aws_json_1_1(
-            value["release_labels"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListReleaseLabelsOutput:
     out: ListReleaseLabelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseLabels") is not None:

@@ -23,25 +23,6 @@ class UsageBasedPricingTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageBasedPricingTerm) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_marketplace_discovery.types.term_type
-
-    out["type"] = capo_marketplace_discovery.types.term_type.serialize_json(
-        value["type"]
-    )
-    out["currencyCode"] = value["currency_code"]
-    import capo_marketplace_discovery.types.usage_based_rate_card_list
-
-    out["rateCards"] = (
-        capo_marketplace_discovery.types.usage_based_rate_card_list.serialize_json(
-            value["rate_cards"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UsageBasedPricingTerm:
     out: UsageBasedPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

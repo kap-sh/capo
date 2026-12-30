@@ -25,37 +25,6 @@ class KubernetesActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubernetesActivity) -> dict:
-    out: dict = {}
-    if "api_call" in value:
-        import capo_guardduty.types.kubernetes_api_call
-
-        out["apiCall"] = capo_guardduty.types.kubernetes_api_call.serialize_json(
-            value["api_call"]
-        )
-    if "anomaly" in value:
-        import capo_guardduty.types.kubernetes_anomaly
-
-        out["anomaly"] = capo_guardduty.types.kubernetes_anomaly.serialize_json(
-            value["anomaly"]
-        )
-    if "workload" in value:
-        import capo_guardduty.types.investigation_kubernetes_workload
-
-        out["workload"] = (
-            capo_guardduty.types.investigation_kubernetes_workload.serialize_json(
-                value["workload"]
-            )
-        )
-    if "enrichment" in value:
-        import capo_guardduty.types.enrichment
-
-        out["enrichment"] = capo_guardduty.types.enrichment.serialize_json(
-            value["enrichment"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KubernetesActivity:
     out: KubernetesActivity = {}  # type: ignore[typeddict-item]
     if data.get("apiCall") is not None:

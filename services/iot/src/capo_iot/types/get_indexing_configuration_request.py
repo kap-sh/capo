@@ -11,8 +11,3 @@ class GetIndexingConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetIndexingConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIndexingConfigurationRequest:
-    out: GetIndexingConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.timestreamwrite#DimensionValueType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DimensionValueType: TypeAlias = Literal["VARCHAR",]
 
@@ -8,7 +8,3 @@ DimensionValueType: TypeAlias = Literal["VARCHAR",]
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: DimensionValueType) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> DimensionValueType:
-    return cast(DimensionValueType, data)

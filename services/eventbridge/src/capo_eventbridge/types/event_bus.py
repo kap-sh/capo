@@ -31,35 +31,6 @@ class EventBus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventBus) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    if "creation_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["CreationTime"] = capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_eventbridge.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_eventbridge.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "managed_by" in value:
-        out["ManagedBy"] = value["managed_by"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EventBus:
     out: EventBus = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

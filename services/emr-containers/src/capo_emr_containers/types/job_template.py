@@ -44,38 +44,6 @@ class JobTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobTemplate) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_emr_containers.types.date
-
-        out["createdAt"] = capo_emr_containers.types.date.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "tags" in value:
-        import capo_emr_containers.types.tag_map
-
-        out["tags"] = capo_emr_containers.types.tag_map.serialize_json(value["tags"])
-    import capo_emr_containers.types.job_template_data
-
-    out["jobTemplateData"] = capo_emr_containers.types.job_template_data.serialize_json(
-        value["job_template_data"]
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    if "decryption_error" in value:
-        out["decryptionError"] = value["decryption_error"]
-    return out
-
-
 def deserialize_json(data: dict) -> JobTemplate:
     out: JobTemplate = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -27,23 +27,6 @@ class MatchmakingRuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MatchmakingRuleSet) -> dict:
-    out: dict = {}
-    if "rule_set_name" in value:
-        out["RuleSetName"] = value["rule_set_name"]
-    if "rule_set_arn" in value:
-        out["RuleSetArn"] = value["rule_set_arn"]
-    if "rule_set_body" in value:
-        out["RuleSetBody"] = value["rule_set_body"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MatchmakingRuleSet:
     out: MatchmakingRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetName") is not None:
@@ -62,23 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingRuleSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MatchmakingRuleSet) -> dict:
-    out: dict = {}
-    if "rule_set_name" in value:
-        out["RuleSetName"] = value["rule_set_name"]
-    if "rule_set_arn" in value:
-        out["RuleSetArn"] = value["rule_set_arn"]
-    if "rule_set_body" in value:
-        out["RuleSetBody"] = value["rule_set_body"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MatchmakingRuleSet:
     out: MatchmakingRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetName") is not None:

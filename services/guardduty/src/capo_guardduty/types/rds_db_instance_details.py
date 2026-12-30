@@ -27,27 +27,6 @@ class RdsDbInstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsDbInstanceDetails) -> dict:
-    out: dict = {}
-    if "db_instance_identifier" in value:
-        out["dbInstanceIdentifier"] = value["db_instance_identifier"]
-    if "engine" in value:
-        out["engine"] = value["engine"]
-    if "engine_version" in value:
-        out["engineVersion"] = value["engine_version"]
-    if "db_cluster_identifier" in value:
-        out["dbClusterIdentifier"] = value["db_cluster_identifier"]
-    if "db_instance_arn" in value:
-        out["dbInstanceArn"] = value["db_instance_arn"]
-    if "dbi_resource_id" in value:
-        out["dbiResourceId"] = value["dbi_resource_id"]
-    if "tags" in value:
-        import capo_guardduty.types.tags
-
-        out["tags"] = capo_guardduty.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> RdsDbInstanceDetails:
     out: RdsDbInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("dbInstanceIdentifier") is not None:

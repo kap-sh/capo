@@ -11,19 +11,6 @@ ActionReviewPayloadFieldAllowedValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionReviewPayloadFieldAllowedValues) -> list:
-    import capo_qbusiness.types.action_review_payload_field_allowed_value
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_qbusiness.types.action_review_payload_field_allowed_value.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ActionReviewPayloadFieldAllowedValues:
     import capo_qbusiness.types.action_review_payload_field_allowed_value
 

@@ -16,14 +16,3 @@ def serialize_json(value: ContactStates) -> list:
     for item in value:
         out.append(capo_connect.types.contact_state.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ContactStates:
-    import capo_connect.types.contact_state
-
-    out: ContactStates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_connect.types.contact_state.deserialize_json(item))
-    return out

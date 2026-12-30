@@ -28,26 +28,6 @@ class TargetHealth(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TargetHealth, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_elastic_load_balancing_v2.types.target_health_state_enum
-
-        capo_elastic_load_balancing_v2.types.target_health_state_enum.serialize_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "reason" in value:
-        import capo_elastic_load_balancing_v2.types.target_health_reason_enum
-
-        capo_elastic_load_balancing_v2.types.target_health_reason_enum.serialize_query(
-            value["reason"], pairs, f"{key_prefix}Reason"
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
 def deserialize_query(el: Element) -> TargetHealth:
     out: TargetHealth = {}  # type: ignore[typeddict-item]
     child_state = el.find("State")

@@ -14,12 +14,6 @@ class LakehouseSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LakehouseSettings) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LakehouseSettings:
     out: LakehouseSettings = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -35,26 +35,3 @@ def serialize_aws_json_1_1(value: DeleteResourcePolicyRequest) -> dict:
             value["deletion_mode"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteResourcePolicyRequest:
-    out: DeleteResourcePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    if data.get("PolicyId") is not None:
-        out["policy_id"] = data["PolicyId"]
-    else:
-        out["policy_id"] = ""
-    if data.get("PolicyHash") is not None:
-        out["policy_hash"] = data["PolicyHash"]
-    else:
-        out["policy_hash"] = ""
-    if data.get("DeletionMode") is not None:
-        import capo_ssm.types.deletion_mode
-
-        out["deletion_mode"] = capo_ssm.types.deletion_mode.deserialize_aws_json_1_1(
-            data["DeletionMode"]
-        )
-    return out

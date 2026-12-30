@@ -21,20 +21,6 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConflictException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "resource_type" in value:
-        import capo_context.types.resource_type
-
-        out["resourceType"] = capo_context.types.resource_type.serialize_cbor(
-            value["resource_type"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

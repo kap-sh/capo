@@ -22,21 +22,6 @@ class Model(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Model) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "schema" in value:
-        out["schema"] = value["schema"]
-    if "content_type" in value:
-        out["contentType"] = value["content_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> Model:
     out: Model = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

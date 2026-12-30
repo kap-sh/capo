@@ -14,17 +14,6 @@ class DeleteCoreNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCoreNetworkResponse) -> dict:
-    out: dict = {}
-    if "core_network" in value:
-        import capo_networkmanager.types.core_network
-
-        out["CoreNetwork"] = capo_networkmanager.types.core_network.serialize_json(
-            value["core_network"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCoreNetworkResponse:
     out: DeleteCoreNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetwork") is not None:

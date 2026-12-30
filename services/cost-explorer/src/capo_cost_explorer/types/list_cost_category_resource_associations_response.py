@@ -19,21 +19,6 @@ class ListCostCategoryResourceAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCostCategoryResourceAssociationsResponse) -> dict:
-    out: dict = {}
-    if "cost_category_resource_associations" in value:
-        import capo_cost_explorer.types.cost_category_resource_associations
-
-        out["CostCategoryResourceAssociations"] = (
-            capo_cost_explorer.types.cost_category_resource_associations.serialize_aws_json_1_1(
-                value["cost_category_resource_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListCostCategoryResourceAssociationsResponse:

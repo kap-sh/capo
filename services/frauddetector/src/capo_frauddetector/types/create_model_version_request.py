@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_frauddetector.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_frauddetector.types.external_events_detail
     import capo_frauddetector.types.ingested_events_detail
@@ -85,77 +83,5 @@ def serialize_aws_json_1_1(value: CreateModelVersionRequest) -> dict:
 
         out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateModelVersionRequest:
-    out: CreateModelVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("modelType") is not None:
-        import capo_frauddetector.types.model_type_enum
-
-        out["model_type"] = (
-            capo_frauddetector.types.model_type_enum.deserialize_aws_json_1_1(
-                data["modelType"]
-            )
-        )
-    else:
-        import typing
-
-        out["model_type"] = typing.cast(
-            "capo_frauddetector.types.model_type_enum.ModelTypeEnum", ""
-        )
-    if data.get("trainingDataSource") is not None:
-        import capo_frauddetector.types.training_data_source_enum
-
-        out["training_data_source"] = (
-            capo_frauddetector.types.training_data_source_enum.deserialize_aws_json_1_1(
-                data["trainingDataSource"]
-            )
-        )
-    else:
-        import typing
-
-        out["training_data_source"] = typing.cast(
-            "capo_frauddetector.types.training_data_source_enum.TrainingDataSourceEnum",
-            "",
-        )
-    if data.get("trainingDataSchema") is not None:
-        import capo_frauddetector.types.training_data_schema
-
-        out["training_data_schema"] = (
-            capo_frauddetector.types.training_data_schema.deserialize_aws_json_1_1(
-                data["trainingDataSchema"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateModelVersionRequest.training_data_schema required"
-        )
-    if data.get("externalEventsDetail") is not None:
-        import capo_frauddetector.types.external_events_detail
-
-        out["external_events_detail"] = (
-            capo_frauddetector.types.external_events_detail.deserialize_aws_json_1_1(
-                data["externalEventsDetail"]
-            )
-        )
-    if data.get("ingestedEventsDetail") is not None:
-        import capo_frauddetector.types.ingested_events_detail
-
-        out["ingested_events_detail"] = (
-            capo_frauddetector.types.ingested_events_detail.deserialize_aws_json_1_1(
-                data["ingestedEventsDetail"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_frauddetector.types.tag_list
-
-        out["tags"] = capo_frauddetector.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
         )
     return out

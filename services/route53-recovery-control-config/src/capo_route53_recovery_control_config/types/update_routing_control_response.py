@@ -16,19 +16,6 @@ class UpdateRoutingControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoutingControlResponse) -> dict:
-    out: dict = {}
-    if "routing_control" in value:
-        import capo_route53_recovery_control_config.types.routing_control
-
-        out["RoutingControl"] = (
-            capo_route53_recovery_control_config.types.routing_control.serialize_json(
-                value["routing_control"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRoutingControlResponse:
     out: UpdateRoutingControlResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoutingControl") is not None:

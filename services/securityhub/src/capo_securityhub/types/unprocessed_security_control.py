@@ -23,21 +23,6 @@ class UnprocessedSecurityControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessedSecurityControl) -> dict:
-    out: dict = {}
-    if "security_control_id" in value:
-        out["SecurityControlId"] = value["security_control_id"]
-    if "error_code" in value:
-        import capo_securityhub.types.unprocessed_error_code
-
-        out["ErrorCode"] = capo_securityhub.types.unprocessed_error_code.serialize_json(
-            value["error_code"]
-        )
-    if "error_reason" in value:
-        out["ErrorReason"] = value["error_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessedSecurityControl:
     out: UnprocessedSecurityControl = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlId") is not None:

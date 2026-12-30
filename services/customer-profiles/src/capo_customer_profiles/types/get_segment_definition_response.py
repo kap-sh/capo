@@ -49,50 +49,6 @@ class GetSegmentDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentDefinitionResponse) -> dict:
-    out: dict = {}
-    if "segment_definition_name" in value:
-        out["SegmentDefinitionName"] = value["segment_definition_name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "segment_groups" in value:
-        import capo_customer_profiles.types.segment_group
-
-        out["SegmentGroups"] = (
-            capo_customer_profiles.types.segment_group.serialize_json(
-                value["segment_groups"]
-            )
-        )
-    if "segment_sort" in value:
-        import capo_customer_profiles.types.segment_sort
-
-        out["SegmentSort"] = capo_customer_profiles.types.segment_sort.serialize_json(
-            value["segment_sort"]
-        )
-    out["SegmentDefinitionArn"] = value["segment_definition_arn"]
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "tags" in value:
-        import capo_customer_profiles.types.tag_map
-
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
-    if "segment_sql_query" in value:
-        out["SegmentSqlQuery"] = value["segment_sql_query"]
-    if "segment_type" in value:
-        import capo_customer_profiles.types.segment_type
-
-        out["SegmentType"] = capo_customer_profiles.types.segment_type.serialize_json(
-            value["segment_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSegmentDefinitionResponse:
     out: GetSegmentDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SegmentDefinitionName") is not None:

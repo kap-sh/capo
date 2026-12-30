@@ -39,55 +39,6 @@ class DescribeWhatIfForecastExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWhatIfForecastExportResponse) -> dict:
-    out: dict = {}
-    if "what_if_forecast_export_arn" in value:
-        out["WhatIfForecastExportArn"] = value["what_if_forecast_export_arn"]
-    if "what_if_forecast_export_name" in value:
-        out["WhatIfForecastExportName"] = value["what_if_forecast_export_name"]
-    if "what_if_forecast_arns" in value:
-        import capo_forecast.types.long_arn_list
-
-        out["WhatIfForecastArns"] = (
-            capo_forecast.types.long_arn_list.serialize_aws_json_1_1(
-                value["what_if_forecast_arns"]
-            )
-        )
-    if "destination" in value:
-        import capo_forecast.types.data_destination
-
-        out["Destination"] = (
-            capo_forecast.types.data_destination.serialize_aws_json_1_1(
-                value["destination"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "estimated_time_remaining_in_minutes" in value:
-        out["EstimatedTimeRemainingInMinutes"] = value[
-            "estimated_time_remaining_in_minutes"
-        ]
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    if "format" in value:
-        out["Format"] = value["format"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfForecastExportResponse:
     out: DescribeWhatIfForecastExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfForecastExportArn") is not None:

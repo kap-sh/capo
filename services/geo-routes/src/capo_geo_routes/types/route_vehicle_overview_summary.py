@@ -21,15 +21,6 @@ class RouteVehicleOverviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteVehicleOverviewSummary) -> dict:
-    out: dict = {}
-    out["BestCaseDuration"] = value.get("best_case_duration", 0)
-    out["Distance"] = value.get("distance", 0)
-    out["Duration"] = value.get("duration", 0)
-    out["TypicalDuration"] = value.get("typical_duration", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> RouteVehicleOverviewSummary:
     out: RouteVehicleOverviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("BestCaseDuration") is not None:

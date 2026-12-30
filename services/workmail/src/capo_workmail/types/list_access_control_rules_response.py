@@ -16,19 +16,6 @@ class ListAccessControlRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAccessControlRulesResponse) -> dict:
-    out: dict = {}
-    if "rules" in value:
-        import capo_workmail.types.access_control_rules_list
-
-        out["Rules"] = (
-            capo_workmail.types.access_control_rules_list.serialize_aws_json_1_1(
-                value["rules"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAccessControlRulesResponse:
     out: ListAccessControlRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:

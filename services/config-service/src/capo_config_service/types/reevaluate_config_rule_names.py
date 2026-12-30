@@ -13,7 +13,3 @@ ReevaluateConfigRuleNames: TypeAlias = list[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ReevaluateConfigRuleNames) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> ReevaluateConfigRuleNames:
-    return [item for item in data if item is not None]

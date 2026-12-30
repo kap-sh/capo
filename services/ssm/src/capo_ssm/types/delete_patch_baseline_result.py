@@ -14,13 +14,6 @@ class DeletePatchBaselineResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePatchBaselineResult) -> dict:
-    out: dict = {}
-    if "baseline_id" in value:
-        out["BaselineId"] = value["baseline_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeletePatchBaselineResult:
     out: DeletePatchBaselineResult = {}  # type: ignore[typeddict-item]
     if data.get("BaselineId") is not None:

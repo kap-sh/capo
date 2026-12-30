@@ -17,16 +17,6 @@ class ListProjectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProjectsResponse) -> dict:
-    out: dict = {}
-    import capo_databrew.types.project_list
-
-    out["Projects"] = capo_databrew.types.project_list.serialize_json(value["projects"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProjectsResponse:
     out: ListProjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Projects") is not None:

@@ -16,19 +16,6 @@ class DescribeGatewayInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGatewayInstanceResponse) -> dict:
-    out: dict = {}
-    if "gateway_instance" in value:
-        import capo_mediaconnect.types.gateway_instance
-
-        out["gatewayInstance"] = (
-            capo_mediaconnect.types.gateway_instance.serialize_json(
-                value["gateway_instance"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeGatewayInstanceResponse:
     out: DescribeGatewayInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayInstance") is not None:

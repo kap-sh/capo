@@ -20,13 +20,6 @@ class GenerateEmbedUrlForRegisteredUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateEmbedUrlForRegisteredUserResponse) -> dict:
-    out: dict = {}
-    out["EmbedUrl"] = value["embed_url"]
-    out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GenerateEmbedUrlForRegisteredUserResponse:
     out: GenerateEmbedUrlForRegisteredUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmbedUrl") is not None:

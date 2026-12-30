@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: ListGatewaysRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListGatewaysRequest:
-    out: ListGatewaysRequest = {}  # type: ignore[typeddict-item]
-    if data.get("names") is not None:
-        import capo_ecs.types.string_list
-
-        out["names"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["names"]
-        )
-    if data.get("status") is not None:
-        import capo_ecs.types.gateway_status_list
-
-        out["status"] = capo_ecs.types.gateway_status_list.deserialize_aws_json_1_1(
-            data["status"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

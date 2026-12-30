@@ -44,29 +44,6 @@ def serialize_json(value: CollaboratorConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CollaboratorConfiguration:
-    out: CollaboratorConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("collaboratorName") is not None:
-        out["collaborator_name"] = data["collaboratorName"]
-    else:
-        out["collaborator_name"] = ""
-    if data.get("collaboratorInstruction") is not None:
-        out["collaborator_instruction"] = data["collaboratorInstruction"]
-    else:
-        out["collaborator_instruction"] = ""
-    if data.get("agentAliasArn") is not None:
-        out["agent_alias_arn"] = data["agentAliasArn"]
-    if data.get("relayConversationHistory") is not None:
-        import capo_bedrock_agent_runtime.types.relay_conversation_history
-
-        out["relay_conversation_history"] = (
-            capo_bedrock_agent_runtime.types.relay_conversation_history.deserialize_json(
-                data["relayConversationHistory"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CollaboratorConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "collaborator_name" in value:

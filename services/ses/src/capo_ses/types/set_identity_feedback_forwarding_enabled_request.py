@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ses.types.enabled
     import capo_ses.types.identity
@@ -32,20 +30,3 @@ def serialize_query(
             "true" if value["forwarding_enabled"] else "false",
         )
     )
-
-
-def deserialize_query(el: Element) -> SetIdentityFeedbackForwardingEnabledRequest:
-    out: SetIdentityFeedbackForwardingEnabledRequest = {}  # type: ignore[typeddict-item]
-    child_identity = el.find("Identity")
-    if child_identity is not None:
-        out["identity"] = str(child_identity.text or "")
-    else:
-        out["identity"] = ""
-    child_forwarding_enabled = el.find("ForwardingEnabled")
-    if child_forwarding_enabled is not None:
-        out["forwarding_enabled"] = (
-            child_forwarding_enabled.text or ""
-        ).lower() == "true"
-    else:
-        out["forwarding_enabled"] = False
-    return out

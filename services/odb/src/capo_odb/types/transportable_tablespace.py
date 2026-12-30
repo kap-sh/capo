@@ -14,10 +14,3 @@ def serialize_aws_json_1_0(value: TransportableTablespace) -> dict:
     if "tts_bundle_url" in value:
         out["ttsBundleUrl"] = value["tts_bundle_url"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TransportableTablespace:
-    out: TransportableTablespace = {}  # type: ignore[typeddict-item]
-    if data.get("ttsBundleUrl") is not None:
-        out["tts_bundle_url"] = data["ttsBundleUrl"]
-    return out

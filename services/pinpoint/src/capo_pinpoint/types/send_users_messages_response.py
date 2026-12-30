@@ -15,19 +15,6 @@ class SendUsersMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendUsersMessagesResponse) -> dict:
-    out: dict = {}
-    if "send_users_message_response" in value:
-        import capo_pinpoint.types.send_users_message_response
-
-        out["SendUsersMessageResponse"] = (
-            capo_pinpoint.types.send_users_message_response.serialize_json(
-                value["send_users_message_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SendUsersMessagesResponse:
     out: SendUsersMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SendUsersMessageResponse") is not None:

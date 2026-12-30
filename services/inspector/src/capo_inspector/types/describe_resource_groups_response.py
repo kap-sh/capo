@@ -17,23 +17,6 @@ class DescribeResourceGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourceGroupsResponse) -> dict:
-    out: dict = {}
-    import capo_inspector.types.resource_group_list
-
-    out["resourceGroups"] = (
-        capo_inspector.types.resource_group_list.serialize_aws_json_1_1(
-            value["resource_groups"]
-        )
-    )
-    import capo_inspector.types.failed_items
-
-    out["failedItems"] = capo_inspector.types.failed_items.serialize_aws_json_1_1(
-        value["failed_items"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeResourceGroupsResponse:
     out: DescribeResourceGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceGroups") is not None:

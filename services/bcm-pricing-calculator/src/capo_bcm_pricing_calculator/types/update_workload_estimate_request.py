@@ -37,22 +37,3 @@ def serialize_aws_json_1_0(value: UpdateWorkloadEstimateRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateWorkloadEstimateRequest:
-    out: UpdateWorkloadEstimateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("expiresAt") is not None:
-        import capo_bcm_pricing_calculator.types._prelude.timestamp
-
-        out["expires_at"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["expiresAt"]
-            )
-        )
-    return out

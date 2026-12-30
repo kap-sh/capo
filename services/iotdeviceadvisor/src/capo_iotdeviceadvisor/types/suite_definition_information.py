@@ -40,39 +40,6 @@ class SuiteDefinitionInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuiteDefinitionInformation) -> dict:
-    out: dict = {}
-    if "suite_definition_id" in value:
-        out["suiteDefinitionId"] = value["suite_definition_id"]
-    if "suite_definition_name" in value:
-        out["suiteDefinitionName"] = value["suite_definition_name"]
-    if "default_devices" in value:
-        import capo_iotdeviceadvisor.types.device_under_test_list
-
-        out["defaultDevices"] = (
-            capo_iotdeviceadvisor.types.device_under_test_list.serialize_json(
-                value["default_devices"]
-            )
-        )
-    if "intended_for_qualification" in value:
-        out["intendedForQualification"] = value["intended_for_qualification"]
-    if "is_long_duration_test" in value:
-        out["isLongDurationTest"] = value["is_long_duration_test"]
-    if "protocol" in value:
-        import capo_iotdeviceadvisor.types.protocol
-
-        out["protocol"] = capo_iotdeviceadvisor.types.protocol.serialize_json(
-            value["protocol"]
-        )
-    if "created_at" in value:
-        import capo_iotdeviceadvisor.types.timestamp
-
-        out["createdAt"] = capo_iotdeviceadvisor.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SuiteDefinitionInformation:
     out: SuiteDefinitionInformation = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:

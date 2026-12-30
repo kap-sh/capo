@@ -55,64 +55,6 @@ class UpdateSecurityProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityProfileResponse) -> dict:
-    out: dict = {}
-    if "security_profile_name" in value:
-        out["securityProfileName"] = value["security_profile_name"]
-    if "security_profile_arn" in value:
-        out["securityProfileArn"] = value["security_profile_arn"]
-    if "security_profile_description" in value:
-        out["securityProfileDescription"] = value["security_profile_description"]
-    if "behaviors" in value:
-        import capo_iot.types.behaviors
-
-        out["behaviors"] = capo_iot.types.behaviors.serialize_json(value["behaviors"])
-    if "alert_targets" in value:
-        import capo_iot.types.alert_targets
-
-        out["alertTargets"] = capo_iot.types.alert_targets.serialize_json(
-            value["alert_targets"]
-        )
-    if "additional_metrics_to_retain" in value:
-        import capo_iot.types.additional_metrics_to_retain_list
-
-        out["additionalMetricsToRetain"] = (
-            capo_iot.types.additional_metrics_to_retain_list.serialize_json(
-                value["additional_metrics_to_retain"]
-            )
-        )
-    if "additional_metrics_to_retain_v2" in value:
-        import capo_iot.types.additional_metrics_to_retain_v2_list
-
-        out["additionalMetricsToRetainV2"] = (
-            capo_iot.types.additional_metrics_to_retain_v2_list.serialize_json(
-                value["additional_metrics_to_retain_v2"]
-            )
-        )
-    out["version"] = value.get("version", 0)
-    if "creation_date" in value:
-        import capo_iot.types.timestamp
-
-        out["creationDate"] = capo_iot.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.timestamp
-
-        out["lastModifiedDate"] = capo_iot.types.timestamp.serialize_json(
-            value["last_modified_date"]
-        )
-    if "metrics_export_config" in value:
-        import capo_iot.types.metrics_export_config
-
-        out["metricsExportConfig"] = (
-            capo_iot.types.metrics_export_config.serialize_json(
-                value["metrics_export_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSecurityProfileResponse:
     out: UpdateSecurityProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityProfileName") is not None:

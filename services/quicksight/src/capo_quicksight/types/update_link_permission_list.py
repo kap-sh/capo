@@ -18,14 +18,3 @@ def serialize_json(value: UpdateLinkPermissionList) -> list:
     for item in value:
         out.append(capo_quicksight.types.resource_permission.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> UpdateLinkPermissionList:
-    import capo_quicksight.types.resource_permission
-
-    out: UpdateLinkPermissionList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_quicksight.types.resource_permission.deserialize_json(item))
-    return out

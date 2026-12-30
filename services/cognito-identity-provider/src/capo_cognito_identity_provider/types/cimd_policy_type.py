@@ -50,42 +50,6 @@ class CIMDPolicyType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CIMDPolicyType) -> dict:
-    out: dict = {}
-    out["UserPoolId"] = value["user_pool_id"]
-    out["CIMDPolicyId"] = value["cimd_policy_id"]
-    if "client_id" in value:
-        out["ClientId"] = value["client_id"]
-    out["PolicyName"] = value["policy_name"]
-    if "cache_duration" in value:
-        out["CacheDuration"] = value["cache_duration"]
-    if "url_patterns" in value:
-        import capo_cognito_identity_provider.types.url_pattern_list_type
-
-        out["URLPatterns"] = (
-            capo_cognito_identity_provider.types.url_pattern_list_type.serialize_aws_json_1_1(
-                value["url_patterns"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["CreationDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["LastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CIMDPolicyType:
     out: CIMDPolicyType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:

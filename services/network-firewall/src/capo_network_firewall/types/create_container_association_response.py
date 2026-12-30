@@ -45,49 +45,6 @@ class CreateContainerAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateContainerAssociationResponse) -> dict:
-    out: dict = {}
-    if "container_association_name" in value:
-        out["ContainerAssociationName"] = value["container_association_name"]
-    if "container_association_arn" in value:
-        out["ContainerAssociationArn"] = value["container_association_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        import capo_network_firewall.types.container_monitoring_type
-
-        out["Type"] = (
-            capo_network_firewall.types.container_monitoring_type.serialize_aws_json_1_0(
-                value["type"]
-            )
-        )
-    if "container_monitoring_configurations" in value:
-        import capo_network_firewall.types.container_monitoring_configurations
-
-        out["ContainerMonitoringConfigurations"] = (
-            capo_network_firewall.types.container_monitoring_configurations.serialize_aws_json_1_0(
-                value["container_monitoring_configurations"]
-            )
-        )
-    if "status" in value:
-        import capo_network_firewall.types.container_association_status
-
-        out["Status"] = (
-            capo_network_firewall.types.container_association_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "tags" in value:
-        import capo_network_firewall.types.tag_list
-
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
-        )
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateContainerAssociationResponse:
     out: CreateContainerAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociationName") is not None:
@@ -132,47 +89,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateContainerAssociationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateContainerAssociationResponse) -> dict:
-    out: dict = {}
-    if "container_association_name" in value:
-        out["ContainerAssociationName"] = value["container_association_name"]
-    if "container_association_arn" in value:
-        out["ContainerAssociationArn"] = value["container_association_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        import capo_network_firewall.types.container_monitoring_type
-
-        out["Type"] = (
-            capo_network_firewall.types.container_monitoring_type.serialize_cbor(
-                value["type"]
-            )
-        )
-    if "container_monitoring_configurations" in value:
-        import capo_network_firewall.types.container_monitoring_configurations
-
-        out["ContainerMonitoringConfigurations"] = (
-            capo_network_firewall.types.container_monitoring_configurations.serialize_cbor(
-                value["container_monitoring_configurations"]
-            )
-        )
-    if "status" in value:
-        import capo_network_firewall.types.container_association_status
-
-        out["Status"] = (
-            capo_network_firewall.types.container_association_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "tags" in value:
-        import capo_network_firewall.types.tag_list
-
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateContainerAssociationResponse:
     out: CreateContainerAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociationName") is not None:

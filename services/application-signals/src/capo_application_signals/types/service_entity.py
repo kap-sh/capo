@@ -26,16 +26,3 @@ def serialize_json(value: ServiceEntity) -> dict:
     if "aws_account_id" in value:
         out["AwsAccountId"] = value["aws_account_id"]
     return out
-
-
-def deserialize_json(data: dict) -> ServiceEntity:
-    out: ServiceEntity = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Environment") is not None:
-        out["environment"] = data["Environment"]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    return out

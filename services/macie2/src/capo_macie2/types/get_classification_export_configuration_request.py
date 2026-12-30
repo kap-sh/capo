@@ -11,8 +11,3 @@ class GetClassificationExportConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: GetClassificationExportConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetClassificationExportConfigurationRequest:
-    out: GetClassificationExportConfigurationRequest = {}  # type: ignore[typeddict-item]
-    return out

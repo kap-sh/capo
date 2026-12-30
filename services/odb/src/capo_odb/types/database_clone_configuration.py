@@ -26,22 +26,3 @@ def serialize_aws_json_1_0(value: DatabaseCloneConfiguration) -> dict:
         value["clone_type"]
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DatabaseCloneConfiguration:
-    out: DatabaseCloneConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("sourceAutonomousDatabaseId") is not None:
-        out["source_autonomous_database_id"] = data["sourceAutonomousDatabaseId"]
-    else:
-        out["source_autonomous_database_id"] = ""
-    if data.get("cloneType") is not None:
-        import capo_odb.types.clone_type
-
-        out["clone_type"] = capo_odb.types.clone_type.deserialize_aws_json_1_0(
-            data["cloneType"]
-        )
-    else:
-        import typing
-
-        out["clone_type"] = typing.cast("capo_odb.types.clone_type.CloneType", "")
-    return out

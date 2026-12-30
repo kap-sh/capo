@@ -22,18 +22,6 @@ class ExecCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecCapability) -> dict:
-    out: dict = {}
-    out["command"] = value["command"]
-    if "args" in value:
-        import capo_cloudextensions.types.arg_list
-
-        out["args"] = capo_cloudextensions.types.arg_list.serialize_json(value["args"])
-    if "timeout_in_seconds" in value:
-        out["timeoutInSeconds"] = value["timeout_in_seconds"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecCapability:
     out: ExecCapability = {}  # type: ignore[typeddict-item]
     if data.get("command") is not None:

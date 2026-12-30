@@ -14,17 +14,6 @@ class GetDevEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDevEndpointResponse) -> dict:
-    out: dict = {}
-    if "dev_endpoint" in value:
-        import capo_glue.types.dev_endpoint
-
-        out["DevEndpoint"] = capo_glue.types.dev_endpoint.serialize_aws_json_1_1(
-            value["dev_endpoint"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetDevEndpointResponse:
     out: GetDevEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("DevEndpoint") is not None:

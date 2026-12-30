@@ -21,21 +21,6 @@ class GetObjectInformationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetObjectInformationResponse) -> dict:
-    out: dict = {}
-    if "schema_facets" in value:
-        import capo_clouddirectory.types.schema_facet_list
-
-        out["SchemaFacets"] = (
-            capo_clouddirectory.types.schema_facet_list.serialize_json(
-                value["schema_facets"]
-            )
-        )
-    if "object_identifier" in value:
-        out["ObjectIdentifier"] = value["object_identifier"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetObjectInformationResponse:
     out: GetObjectInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaFacets") is not None:

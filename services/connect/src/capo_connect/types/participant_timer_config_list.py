@@ -20,16 +20,3 @@ def serialize_json(value: ParticipantTimerConfigList) -> list:
             capo_connect.types.participant_timer_configuration.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> ParticipantTimerConfigList:
-    import capo_connect.types.participant_timer_configuration
-
-    out: ParticipantTimerConfigList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connect.types.participant_timer_configuration.deserialize_json(item)
-        )
-    return out

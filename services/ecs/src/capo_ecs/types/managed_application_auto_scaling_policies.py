@@ -11,19 +11,6 @@ ManagedApplicationAutoScalingPolicies: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedApplicationAutoScalingPolicies) -> list:
-    import capo_ecs.types.managed_application_auto_scaling_policy
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_ecs.types.managed_application_auto_scaling_policy.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ManagedApplicationAutoScalingPolicies:
     import capo_ecs.types.managed_application_auto_scaling_policy
 

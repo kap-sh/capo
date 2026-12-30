@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import SerializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -59,25 +59,3 @@ def serialize_json(value: FilterClause) -> dict:
         return {"or": capo_datazone.types.filter_list.serialize_json(value["or"])}
     else:
         raise SerializationError("FilterClause: no variant present")
-
-
-def deserialize_json(data: dict) -> FilterClause:
-    if data.get("filter") is not None:
-        import capo_datazone.types.filter
-
-        return {"filter": capo_datazone.types.filter.deserialize_json(data["filter"])}
-    elif data.get("and") is not None:
-        import capo_datazone.types.filter_list
-
-        return {"and": capo_datazone.types.filter_list.deserialize_json(data["and"])}
-    elif data.get("or") is not None:
-        import capo_datazone.types.filter_list
-
-        return {"or": capo_datazone.types.filter_list.deserialize_json(data["or"])}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("FilterClause: no recognized variant key")

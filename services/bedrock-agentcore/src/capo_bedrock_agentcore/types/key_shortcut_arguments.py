@@ -20,16 +20,3 @@ def serialize_json(value: KeyShortcutArguments) -> dict:
 
     out["keys"] = capo_bedrock_agentcore.types.key_list.serialize_json(value["keys"])
     return out
-
-
-def deserialize_json(data: dict) -> KeyShortcutArguments:
-    out: KeyShortcutArguments = {}  # type: ignore[typeddict-item]
-    if data.get("keys") is not None:
-        import capo_bedrock_agentcore.types.key_list
-
-        out["keys"] = capo_bedrock_agentcore.types.key_list.deserialize_json(
-            data["keys"]
-        )
-    else:
-        out["keys"] = []
-    return out

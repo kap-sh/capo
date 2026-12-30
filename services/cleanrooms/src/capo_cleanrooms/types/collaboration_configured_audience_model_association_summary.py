@@ -40,31 +40,6 @@ class CollaborationConfiguredAudienceModelAssociationSummary(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: CollaborationConfiguredAudienceModelAssociationSummary,
-) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    out["collaborationArn"] = value["collaboration_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["creatorAccountId"] = value["creator_account_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> CollaborationConfiguredAudienceModelAssociationSummary:

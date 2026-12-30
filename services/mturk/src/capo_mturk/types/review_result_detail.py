@@ -25,23 +25,6 @@ class ReviewResultDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReviewResultDetail) -> dict:
-    out: dict = {}
-    if "action_id" in value:
-        out["ActionId"] = value["action_id"]
-    if "subject_id" in value:
-        out["SubjectId"] = value["subject_id"]
-    if "subject_type" in value:
-        out["SubjectType"] = value["subject_type"]
-    if "question_id" in value:
-        out["QuestionId"] = value["question_id"]
-    if "key" in value:
-        out["Key"] = value["key"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReviewResultDetail:
     out: ReviewResultDetail = {}  # type: ignore[typeddict-item]
     if data.get("ActionId") is not None:

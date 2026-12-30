@@ -31,37 +31,6 @@ class IntermediateTableAnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableAnalysisRule) -> dict:
-    out: dict = {}
-    out["intermediateTableIdentifier"] = value["intermediate_table_identifier"]
-    out["intermediateTableArn"] = value["intermediate_table_arn"]
-    import capo_cleanrooms.types.intermediate_table_analysis_rule_policy
-
-    out["analysisRulePolicy"] = (
-        capo_cleanrooms.types.intermediate_table_analysis_rule_policy.serialize_json(
-            value["analysis_rule_policy"]
-        )
-    )
-    import capo_cleanrooms.types.intermediate_table_analysis_rule_type
-
-    out["analysisRuleType"] = (
-        capo_cleanrooms.types.intermediate_table_analysis_rule_type.serialize_json(
-            value["analysis_rule_type"]
-        )
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> IntermediateTableAnalysisRule:
     out: IntermediateTableAnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("intermediateTableIdentifier") is not None:

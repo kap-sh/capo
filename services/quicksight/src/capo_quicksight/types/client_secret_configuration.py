@@ -39,30 +39,3 @@ def serialize_json(value: ClientSecretConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ClientSecretConfiguration:
-    out: ClientSecretConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ClientSecretSourceType") is not None:
-        import capo_quicksight.types.client_secret_source_type
-
-        out["client_secret_source_type"] = (
-            capo_quicksight.types.client_secret_source_type.deserialize_json(
-                data["ClientSecretSourceType"]
-            )
-        )
-    else:
-        import typing
-
-        out["client_secret_source_type"] = typing.cast(
-            "capo_quicksight.types.client_secret_source_type.ClientSecretSourceType", ""
-        )
-    if data.get("ClientSecretConfigurationDetail") is not None:
-        import capo_quicksight.types.client_secret_configuration_detail
-
-        out["client_secret_configuration_detail"] = (
-            capo_quicksight.types.client_secret_configuration_detail.deserialize_json(
-                data["ClientSecretConfigurationDetail"]
-            )
-        )
-    return out

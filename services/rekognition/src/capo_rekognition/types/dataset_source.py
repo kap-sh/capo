@@ -31,18 +31,3 @@ def serialize_aws_json_1_1(value: DatasetSource) -> dict:
     if "dataset_arn" in value:
         out["DatasetArn"] = value["dataset_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DatasetSource:
-    out: DatasetSource = {}  # type: ignore[typeddict-item]
-    if data.get("GroundTruthManifest") is not None:
-        import capo_rekognition.types.ground_truth_manifest
-
-        out["ground_truth_manifest"] = (
-            capo_rekognition.types.ground_truth_manifest.deserialize_aws_json_1_1(
-                data["GroundTruthManifest"]
-            )
-        )
-    if data.get("DatasetArn") is not None:
-        out["dataset_arn"] = data["DatasetArn"]
-    return out

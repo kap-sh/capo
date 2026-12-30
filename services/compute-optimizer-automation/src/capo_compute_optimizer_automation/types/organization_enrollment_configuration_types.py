@@ -24,21 +24,6 @@ def serialize_aws_json_1_0(value: OrganizationEnrollmentConfigurationTypes) -> l
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> OrganizationEnrollmentConfigurationTypes:
-    import capo_compute_optimizer_automation.types.organization_enrollment_configuration_type
-
-    out: OrganizationEnrollmentConfigurationTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration_type.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: OrganizationEnrollmentConfigurationTypes) -> list:
     import capo_compute_optimizer_automation.types.organization_enrollment_configuration_type
@@ -47,21 +32,6 @@ def serialize_cbor(value: OrganizationEnrollmentConfigurationTypes) -> list:
     for item in value:
         out.append(
             capo_compute_optimizer_automation.types.organization_enrollment_configuration_type.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: list) -> OrganizationEnrollmentConfigurationTypes:
-    import capo_compute_optimizer_automation.types.organization_enrollment_configuration_type
-
-    out: OrganizationEnrollmentConfigurationTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration_type.deserialize_cbor(
                 item
             )
         )

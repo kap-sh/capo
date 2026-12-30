@@ -28,12 +28,3 @@ def serialize_aws_json_1_1(value: LeaderboardCandidateFilters) -> dict:
     if "eval_criteria_arn" in value:
         out["EvalCriteriaArn"] = value["eval_criteria_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateFilters:
-    out: LeaderboardCandidateFilters = {}  # type: ignore[typeddict-item]
-    if data.get("DatasetArn") is not None:
-        out["dataset_arn"] = data["DatasetArn"]
-    if data.get("EvalCriteriaArn") is not None:
-        out["eval_criteria_arn"] = data["EvalCriteriaArn"]
-    return out

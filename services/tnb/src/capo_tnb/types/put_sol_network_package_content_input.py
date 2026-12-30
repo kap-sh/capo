@@ -28,21 +28,6 @@ def serialize_json(value: PutSolNetworkPackageContentInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutSolNetworkPackageContentInput:
-    out: PutSolNetworkPackageContentInput = {}  # type: ignore[typeddict-item]
-    if data.get("nsdInfoId") is not None:
-        out["nsd_info_id"] = data["nsdInfoId"]
-    else:
-        out["nsd_info_id"] = ""
-    if data.get("file") is not None:
-        import capo_tnb.types.sensitive_blob
-
-        out["file"] = capo_tnb.types.sensitive_blob.deserialize_json(data["file"])
-    else:
-        out["file"] = b""
-    return out
-
-
 def redact_sensitive(value: PutSolNetworkPackageContentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file" in value:

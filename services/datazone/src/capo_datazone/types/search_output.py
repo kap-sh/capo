@@ -21,21 +21,6 @@ class SearchOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchOutput) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_datazone.types.search_inventory_result_items
-
-        out["items"] = capo_datazone.types.search_inventory_result_items.serialize_json(
-            value["items"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "total_match_count" in value:
-        out["totalMatchCount"] = value["total_match_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchOutput:
     out: SearchOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

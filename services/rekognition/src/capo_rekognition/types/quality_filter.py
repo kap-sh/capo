@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.rekognition#QualityFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 QualityFilter: TypeAlias = Literal[
     "NONE",
@@ -14,7 +14,3 @@ QualityFilter: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: QualityFilter) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> QualityFilter:
-    return cast(QualityFilter, data)

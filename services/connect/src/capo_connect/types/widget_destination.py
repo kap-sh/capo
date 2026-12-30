@@ -22,16 +22,3 @@ def serialize_json(value: WidgetDestination) -> dict:
     out["WidgetId"] = value["widget_id"]
     out["ProfileId"] = value["profile_id"]
     return out
-
-
-def deserialize_json(data: dict) -> WidgetDestination:
-    out: WidgetDestination = {}  # type: ignore[typeddict-item]
-    if data.get("WidgetId") is not None:
-        out["widget_id"] = data["WidgetId"]
-    else:
-        out["widget_id"] = ""
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    return out

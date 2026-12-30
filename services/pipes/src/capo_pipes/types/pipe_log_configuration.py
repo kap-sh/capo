@@ -34,43 +34,6 @@ class PipeLogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeLogConfiguration) -> dict:
-    out: dict = {}
-    if "s3_log_destination" in value:
-        import capo_pipes.types.s3_log_destination
-
-        out["S3LogDestination"] = capo_pipes.types.s3_log_destination.serialize_json(
-            value["s3_log_destination"]
-        )
-    if "firehose_log_destination" in value:
-        import capo_pipes.types.firehose_log_destination
-
-        out["FirehoseLogDestination"] = (
-            capo_pipes.types.firehose_log_destination.serialize_json(
-                value["firehose_log_destination"]
-            )
-        )
-    if "cloudwatch_logs_log_destination" in value:
-        import capo_pipes.types.cloudwatch_logs_log_destination
-
-        out["CloudwatchLogsLogDestination"] = (
-            capo_pipes.types.cloudwatch_logs_log_destination.serialize_json(
-                value["cloudwatch_logs_log_destination"]
-            )
-        )
-    if "level" in value:
-        out["Level"] = value["level"]
-    if "include_execution_data" in value:
-        import capo_pipes.types.include_execution_data
-
-        out["IncludeExecutionData"] = (
-            capo_pipes.types.include_execution_data.serialize_json(
-                value["include_execution_data"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PipeLogConfiguration:
     out: PipeLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3LogDestination") is not None:

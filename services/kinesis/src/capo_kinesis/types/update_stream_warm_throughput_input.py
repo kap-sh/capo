@@ -35,18 +35,3 @@ def serialize_aws_json_1_1(value: UpdateStreamWarmThroughputInput) -> dict:
         out["StreamId"] = value["stream_id"]
     out["WarmThroughputMiBps"] = value["warm_throughput_mi_bps"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateStreamWarmThroughputInput:
-    out: UpdateStreamWarmThroughputInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    if data.get("WarmThroughputMiBps") is not None:
-        out["warm_throughput_mi_bps"] = data["WarmThroughputMiBps"]
-    else:
-        out["warm_throughput_mi_bps"] = 0
-    return out

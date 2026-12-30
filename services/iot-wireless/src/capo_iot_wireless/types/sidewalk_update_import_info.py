@@ -21,10 +21,3 @@ def serialize_json(value: SidewalkUpdateImportInfo) -> dict:
     if "device_creation_file" in value:
         out["DeviceCreationFile"] = value["device_creation_file"]
     return out
-
-
-def deserialize_json(data: dict) -> SidewalkUpdateImportInfo:
-    out: SidewalkUpdateImportInfo = {}  # type: ignore[typeddict-item]
-    if data.get("DeviceCreationFile") is not None:
-        out["device_creation_file"] = data["DeviceCreationFile"]
-    return out

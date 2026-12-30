@@ -25,23 +25,6 @@ class MitigationAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MitigationAction) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "action_params" in value:
-        import capo_iot.types.mitigation_action_params
-
-        out["actionParams"] = capo_iot.types.mitigation_action_params.serialize_json(
-            value["action_params"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MitigationAction:
     out: MitigationAction = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -16,14 +16,6 @@ class DeleteSpaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSpaceResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteSpaceResponse:
     out: DeleteSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

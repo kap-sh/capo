@@ -16,15 +16,6 @@ class OtherName(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OtherName) -> dict:
-    out: dict = {}
-    if "object_identifier" in value:
-        out["ObjectIdentifier"] = value["object_identifier"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OtherName:
     out: OtherName = {}  # type: ignore[typeddict-item]
     if data.get("ObjectIdentifier") is not None:

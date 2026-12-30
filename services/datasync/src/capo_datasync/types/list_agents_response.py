@@ -17,19 +17,6 @@ class ListAgentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAgentsResponse) -> dict:
-    out: dict = {}
-    if "agents" in value:
-        import capo_datasync.types.agent_list
-
-        out["Agents"] = capo_datasync.types.agent_list.serialize_aws_json_1_1(
-            value["agents"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAgentsResponse:
     out: ListAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Agents") is not None:
@@ -44,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAgentsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgentsResponse) -> dict:
-    out: dict = {}
-    if "agents" in value:
-        import capo_datasync.types.agent_list
-
-        out["Agents"] = capo_datasync.types.agent_list.serialize_cbor(value["agents"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAgentsResponse:
     out: ListAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Agents") is not None:

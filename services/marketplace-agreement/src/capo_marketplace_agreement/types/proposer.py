@@ -16,13 +16,6 @@ class Proposer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Proposer) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Proposer:
     out: Proposer = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
@@ -31,13 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> Proposer:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Proposer) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Proposer:
     out: Proposer = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

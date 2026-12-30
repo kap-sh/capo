@@ -25,14 +25,3 @@ def serialize_aws_json_1_1(value: ScheduleKeyDeletionRequest) -> dict:
     if "pending_window_in_days" in value:
         out["PendingWindowInDays"] = value["pending_window_in_days"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ScheduleKeyDeletionRequest:
-    out: ScheduleKeyDeletionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("PendingWindowInDays") is not None:
-        out["pending_window_in_days"] = data["PendingWindowInDays"]
-    return out

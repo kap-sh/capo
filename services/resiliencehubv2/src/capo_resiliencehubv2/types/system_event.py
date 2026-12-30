@@ -31,33 +31,6 @@ class SystemEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemEvent) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    import capo_resiliencehubv2.types._prelude.timestamp
-
-    out["timestamp"] = capo_resiliencehubv2.types._prelude.timestamp.serialize_json(
-        value["timestamp"]
-    )
-    import capo_resiliencehubv2.types.system_event_type
-
-    out["eventType"] = capo_resiliencehubv2.types.system_event_type.serialize_json(
-        value["event_type"]
-    )
-    out["systemArn"] = value["system_arn"]
-    import capo_resiliencehubv2.types.event_actor
-
-    out["actor"] = capo_resiliencehubv2.types.event_actor.serialize_json(value["actor"])
-    import capo_resiliencehubv2.types.system_event_details
-
-    out["eventDetails"] = (
-        capo_resiliencehubv2.types.system_event_details.serialize_json(
-            value["event_details"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SystemEvent:
     out: SystemEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

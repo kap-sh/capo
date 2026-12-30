@@ -11,19 +11,6 @@ GetMembershipAccountDetailErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMembershipAccountDetailErrors) -> list:
-    import capo_security_ir.types.get_membership_account_detail_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_security_ir.types.get_membership_account_detail_error.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> GetMembershipAccountDetailErrors:
     import capo_security_ir.types.get_membership_account_detail_error
 

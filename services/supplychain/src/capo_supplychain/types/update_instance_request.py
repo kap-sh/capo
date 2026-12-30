@@ -29,16 +29,3 @@ def serialize_json(value: UpdateInstanceRequest) -> dict:
     if "instance_description" in value:
         out["instanceDescription"] = value["instance_description"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateInstanceRequest:
-    out: UpdateInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("instanceName") is not None:
-        out["instance_name"] = data["instanceName"]
-    if data.get("instanceDescription") is not None:
-        out["instance_description"] = data["instanceDescription"]
-    return out

@@ -11,15 +11,6 @@ WorkUnitRangeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkUnitRangeList) -> list:
-    import capo_lakeformation.types.work_unit_range
-
-    out: list = []
-    for item in value:
-        out.append(capo_lakeformation.types.work_unit_range.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> WorkUnitRangeList:
     import capo_lakeformation.types.work_unit_range
 

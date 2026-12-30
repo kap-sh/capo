@@ -21,23 +21,6 @@ class ResourceConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConstraints) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_eks.types.allowed_values_constraint
-
-        out["name"] = capo_eks.types.allowed_values_constraint.serialize_json(
-            value["name"]
-        )
-    if "weight" in value:
-        import capo_eks.types.integer_range_constraint
-
-        out["weight"] = capo_eks.types.integer_range_constraint.serialize_json(
-            value["weight"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceConstraints:
     out: ResourceConstraints = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

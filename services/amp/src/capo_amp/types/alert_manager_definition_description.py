@@ -27,31 +27,6 @@ class AlertManagerDefinitionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlertManagerDefinitionDescription) -> dict:
-    out: dict = {}
-    import capo_amp.types.alert_manager_definition_status
-
-    out["status"] = capo_amp.types.alert_manager_definition_status.serialize_json(
-        value["status"]
-    )
-    import capo_amp.types.alert_manager_definition_data
-
-    out["data"] = capo_amp.types.alert_manager_definition_data.serialize_json(
-        value["data"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["createdAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["modifiedAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AlertManagerDefinitionDescription:
     out: AlertManagerDefinitionDescription = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

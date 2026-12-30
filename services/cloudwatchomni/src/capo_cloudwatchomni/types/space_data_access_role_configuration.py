@@ -27,16 +27,3 @@ def serialize_cbor(value: SpaceDataAccessRoleConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> SpaceDataAccessRoleConfiguration:
-    out: SpaceDataAccessRoleConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("includePolicies") is not None:
-        import capo_cloudwatchomni.types.space_data_access_role_managed_policy_list
-
-        out["include_policies"] = (
-            capo_cloudwatchomni.types.space_data_access_role_managed_policy_list.deserialize_cbor(
-                data["includePolicies"]
-            )
-        )
-    return out

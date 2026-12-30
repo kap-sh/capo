@@ -29,19 +29,6 @@ def serialize_json(value: UpdatedA2aAgentCardDescriptor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatedA2aAgentCardDescriptor:
-    out: UpdatedA2aAgentCardDescriptor = {}  # type: ignore[typeddict-item]
-    if data.get("optionalValue") is not None:
-        import capo_agent_registry_control.types.updated_a2a_agent_card_descriptor_fields
-
-        out["optional_value"] = (
-            capo_agent_registry_control.types.updated_a2a_agent_card_descriptor_fields.deserialize_json(
-                data["optionalValue"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatedA2aAgentCardDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:

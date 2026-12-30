@@ -10,9 +10,5 @@ DolbyVisionPresence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DolbyVisionPresence) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DolbyVisionPresence:
     return cast(DolbyVisionPresence, data)

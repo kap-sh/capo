@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: DeleteAcmeDomainValidationRequest) -> dict:
     out: dict = {}
     out["AcmeDomainValidationArn"] = value["acme_domain_validation_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteAcmeDomainValidationRequest:
-    out: DeleteAcmeDomainValidationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AcmeDomainValidationArn") is not None:
-        out["acme_domain_validation_arn"] = data["AcmeDomainValidationArn"]
-    else:
-        out["acme_domain_validation_arn"] = ""
-    return out

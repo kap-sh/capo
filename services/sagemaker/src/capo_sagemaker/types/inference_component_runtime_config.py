@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: InferenceComponentRuntimeConfig) -> dict:
     if "copy_count" in value:
         out["CopyCount"] = value["copy_count"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentRuntimeConfig:
-    out: InferenceComponentRuntimeConfig = {}  # type: ignore[typeddict-item]
-    if data.get("CopyCount") is not None:
-        out["copy_count"] = data["CopyCount"]
-    return out

@@ -22,27 +22,6 @@ class EncryptResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptResponse) -> dict:
-    out: dict = {}
-    if "ciphertext_blob" in value:
-        import capo_kms.types.ciphertext_type
-
-        out["CiphertextBlob"] = capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
-            value["ciphertext_blob"]
-        )
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    if "encryption_algorithm" in value:
-        import capo_kms.types.encryption_algorithm_spec
-
-        out["EncryptionAlgorithm"] = (
-            capo_kms.types.encryption_algorithm_spec.serialize_aws_json_1_1(
-                value["encryption_algorithm"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EncryptResponse:
     out: EncryptResponse = {}  # type: ignore[typeddict-item]
     if data.get("CiphertextBlob") is not None:

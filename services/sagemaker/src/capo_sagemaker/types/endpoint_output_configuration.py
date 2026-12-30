@@ -30,33 +30,6 @@ class EndpointOutputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointOutputConfiguration) -> dict:
-    out: dict = {}
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "variant_name" in value:
-        out["VariantName"] = value["variant_name"]
-    if "instance_type" in value:
-        import capo_sagemaker.types.production_variant_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.production_variant_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "initial_instance_count" in value:
-        out["InitialInstanceCount"] = value["initial_instance_count"]
-    if "serverless_config" in value:
-        import capo_sagemaker.types.production_variant_serverless_config
-
-        out["ServerlessConfig"] = (
-            capo_sagemaker.types.production_variant_serverless_config.serialize_aws_json_1_1(
-                value["serverless_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EndpointOutputConfiguration:
     out: EndpointOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:

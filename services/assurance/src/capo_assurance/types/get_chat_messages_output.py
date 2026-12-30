@@ -17,18 +17,6 @@ class GetChatMessagesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetChatMessagesOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.chat_message_list
-
-    out["messages"] = capo_assurance.types.chat_message_list.serialize_cbor(
-        value["messages"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetChatMessagesOutput:
     out: GetChatMessagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:

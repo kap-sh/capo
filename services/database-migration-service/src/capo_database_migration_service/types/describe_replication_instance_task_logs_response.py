@@ -23,23 +23,6 @@ class DescribeReplicationInstanceTaskLogsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReplicationInstanceTaskLogsResponse) -> dict:
-    out: dict = {}
-    if "replication_instance_arn" in value:
-        out["ReplicationInstanceArn"] = value["replication_instance_arn"]
-    if "replication_instance_task_logs" in value:
-        import capo_database_migration_service.types.replication_instance_task_logs_list
-
-        out["ReplicationInstanceTaskLogs"] = (
-            capo_database_migration_service.types.replication_instance_task_logs_list.serialize_aws_json_1_1(
-                value["replication_instance_task_logs"]
-            )
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationInstanceTaskLogsResponse:
     out: DescribeReplicationInstanceTaskLogsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationInstanceArn") is not None:

@@ -28,20 +28,3 @@ def serialize_json(value: GetDeploymentPatternVersionInput) -> dict:
     out["deploymentPatternName"] = value["deployment_pattern_name"]
     out["deploymentPatternVersionName"] = value["deployment_pattern_version_name"]
     return out
-
-
-def deserialize_json(data: dict) -> GetDeploymentPatternVersionInput:
-    out: GetDeploymentPatternVersionInput = {}  # type: ignore[typeddict-item]
-    if data.get("workloadName") is not None:
-        out["workload_name"] = data["workloadName"]
-    else:
-        out["workload_name"] = ""
-    if data.get("deploymentPatternName") is not None:
-        out["deployment_pattern_name"] = data["deploymentPatternName"]
-    else:
-        out["deployment_pattern_name"] = ""
-    if data.get("deploymentPatternVersionName") is not None:
-        out["deployment_pattern_version_name"] = data["deploymentPatternVersionName"]
-    else:
-        out["deployment_pattern_version_name"] = ""
-    return out

@@ -14,13 +14,6 @@ class DetectorStateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorStateSummary) -> dict:
-    out: dict = {}
-    if "state_name" in value:
-        out["stateName"] = value["state_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DetectorStateSummary:
     out: DetectorStateSummary = {}  # type: ignore[typeddict-item]
     if data.get("stateName") is not None:

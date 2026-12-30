@@ -32,16 +32,3 @@ def serialize_aws_json_1_1(value: DescribeDeliveryStreamInput) -> dict:
     if "exclusive_start_destination_id" in value:
         out["ExclusiveStartDestinationId"] = value["exclusive_start_destination_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeDeliveryStreamInput:
-    out: DescribeDeliveryStreamInput = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryStreamName") is not None:
-        out["delivery_stream_name"] = data["DeliveryStreamName"]
-    else:
-        out["delivery_stream_name"] = ""
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("ExclusiveStartDestinationId") is not None:
-        out["exclusive_start_destination_id"] = data["ExclusiveStartDestinationId"]
-    return out

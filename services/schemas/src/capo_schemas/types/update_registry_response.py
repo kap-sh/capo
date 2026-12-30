@@ -21,21 +21,6 @@ class UpdateRegistryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRegistryResponse) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "registry_arn" in value:
-        out["RegistryArn"] = value["registry_arn"]
-    if "registry_name" in value:
-        out["RegistryName"] = value["registry_name"]
-    if "tags" in value:
-        import capo_schemas.types.tags
-
-        out["tags"] = capo_schemas.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRegistryResponse:
     out: UpdateRegistryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

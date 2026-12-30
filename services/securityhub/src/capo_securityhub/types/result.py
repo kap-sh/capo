@@ -19,15 +19,6 @@ class Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Result) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "processing_result" in value:
-        out["ProcessingResult"] = value["processing_result"]
-    return out
-
-
 def deserialize_json(data: dict) -> Result:
     out: Result = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:

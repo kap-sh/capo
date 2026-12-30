@@ -14,13 +14,6 @@ class DatabaseConfigDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseConfigDetail) -> dict:
-    out: dict = {}
-    if "secret_name" in value:
-        out["secretName"] = value["secret_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> DatabaseConfigDetail:
     out: DatabaseConfigDetail = {}  # type: ignore[typeddict-item]
     if data.get("secretName") is not None:

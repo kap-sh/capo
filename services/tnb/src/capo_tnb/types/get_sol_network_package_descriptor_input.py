@@ -17,12 +17,3 @@ class GetSolNetworkPackageDescriptorInput(TypedDict, closed=True):
 def serialize_json(value: GetSolNetworkPackageDescriptorInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetSolNetworkPackageDescriptorInput:
-    out: GetSolNetworkPackageDescriptorInput = {}  # type: ignore[typeddict-item]
-    if data.get("nsdInfoId") is not None:
-        out["nsd_info_id"] = data["nsdInfoId"]
-    else:
-        out["nsd_info_id"] = ""
-    return out

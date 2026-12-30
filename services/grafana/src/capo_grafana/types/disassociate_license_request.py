@@ -20,16 +20,3 @@ class DisassociateLicenseRequest(TypedDict, closed=True):
 def serialize_json(value: DisassociateLicenseRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateLicenseRequest:
-    out: DisassociateLicenseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("workspaceId") is not None:
-        out["workspace_id"] = data["workspaceId"]
-    else:
-        out["workspace_id"] = ""
-    if data.get("licenseType") is not None:
-        out["license_type"] = data["licenseType"]
-    else:
-        out["license_type"] = ""
-    return out

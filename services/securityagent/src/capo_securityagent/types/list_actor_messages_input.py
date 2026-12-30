@@ -33,24 +33,3 @@ def serialize_json(value: ListActorMessagesInput) -> dict:
     out["pentestId"] = value["pentest_id"]
     out["actorIdentifier"] = value["actor_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> ListActorMessagesInput:
-    out: ListActorMessagesInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("pentestId") is not None:
-        out["pentest_id"] = data["pentestId"]
-    else:
-        out["pentest_id"] = ""
-    if data.get("actorIdentifier") is not None:
-        out["actor_identifier"] = data["actorIdentifier"]
-    else:
-        out["actor_identifier"] = ""
-    return out

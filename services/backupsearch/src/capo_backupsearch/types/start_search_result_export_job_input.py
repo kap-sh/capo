@@ -46,30 +46,3 @@ def serialize_json(value: StartSearchResultExportJobInput) -> dict:
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> StartSearchResultExportJobInput:
-    out: StartSearchResultExportJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("SearchJobIdentifier") is not None:
-        out["search_job_identifier"] = data["SearchJobIdentifier"]
-    else:
-        out["search_job_identifier"] = ""
-    if data.get("ExportSpecification") is not None:
-        import capo_backupsearch.types.export_specification
-
-        out["export_specification"] = (
-            capo_backupsearch.types.export_specification.deserialize_json(
-                data["ExportSpecification"]
-            )
-        )
-    else:
-        out["export_specification"] = {"$unknown": {"name": ""}}
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_backupsearch.types.tag_map
-
-        out["tags"] = capo_backupsearch.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    return out

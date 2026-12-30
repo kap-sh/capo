@@ -21,27 +21,6 @@ class PerformanceInsightsReferenceComparisonValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceInsightsReferenceComparisonValues) -> dict:
-    out: dict = {}
-    if "reference_scalar" in value:
-        import capo_devops_guru.types.performance_insights_reference_scalar
-
-        out["ReferenceScalar"] = (
-            capo_devops_guru.types.performance_insights_reference_scalar.serialize_json(
-                value["reference_scalar"]
-            )
-        )
-    if "reference_metric" in value:
-        import capo_devops_guru.types.performance_insights_reference_metric
-
-        out["ReferenceMetric"] = (
-            capo_devops_guru.types.performance_insights_reference_metric.serialize_json(
-                value["reference_metric"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PerformanceInsightsReferenceComparisonValues:
     out: PerformanceInsightsReferenceComparisonValues = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceScalar") is not None:

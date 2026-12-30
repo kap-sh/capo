@@ -87,53 +87,6 @@ def serialize_aws_json_1_0(value: CreateEnvironmentInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateEnvironmentInput:
-    out: CreateEnvironmentInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("templateMajorVersion") is not None:
-        out["template_major_version"] = data["templateMajorVersion"]
-    else:
-        out["template_major_version"] = ""
-    if data.get("templateMinorVersion") is not None:
-        out["template_minor_version"] = data["templateMinorVersion"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("spec") is not None:
-        out["spec"] = data["spec"]
-    else:
-        out["spec"] = ""
-    if data.get("protonServiceRoleArn") is not None:
-        out["proton_service_role_arn"] = data["protonServiceRoleArn"]
-    if data.get("environmentAccountConnectionId") is not None:
-        out["environment_account_connection_id"] = data[
-            "environmentAccountConnectionId"
-        ]
-    if data.get("tags") is not None:
-        import capo_proton.types.tag_list
-
-        out["tags"] = capo_proton.types.tag_list.deserialize_aws_json_1_0(data["tags"])
-    if data.get("provisioningRepository") is not None:
-        import capo_proton.types.repository_branch_input
-
-        out["provisioning_repository"] = (
-            capo_proton.types.repository_branch_input.deserialize_aws_json_1_0(
-                data["provisioningRepository"]
-            )
-        )
-    if data.get("componentRoleArn") is not None:
-        out["component_role_arn"] = data["componentRoleArn"]
-    if data.get("codebuildRoleArn") is not None:
-        out["codebuild_role_arn"] = data["codebuildRoleArn"]
-    return out
-
-
 def redact_sensitive(value: CreateEnvironmentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

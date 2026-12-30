@@ -33,33 +33,6 @@ class GetThreatIntelSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetThreatIntelSetResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "format" in value:
-        import capo_guardduty.types.threat_intel_set_format
-
-        out["format"] = capo_guardduty.types.threat_intel_set_format.serialize_json(
-            value["format"]
-        )
-    if "location" in value:
-        out["location"] = value["location"]
-    if "status" in value:
-        import capo_guardduty.types.threat_intel_set_status
-
-        out["status"] = capo_guardduty.types.threat_intel_set_status.serialize_json(
-            value["status"]
-        )
-    if "tags" in value:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
-    if "expected_bucket_owner" in value:
-        out["expectedBucketOwner"] = value["expected_bucket_owner"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetThreatIntelSetResponse:
     out: GetThreatIntelSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

@@ -14,17 +14,6 @@ class UpdatePhoneNumberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePhoneNumberResponse) -> dict:
-    out: dict = {}
-    if "phone_number" in value:
-        import capo_chime.types.phone_number
-
-        out["PhoneNumber"] = capo_chime.types.phone_number.serialize_json(
-            value["phone_number"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePhoneNumberResponse:
     out: UpdatePhoneNumberResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumber") is not None:

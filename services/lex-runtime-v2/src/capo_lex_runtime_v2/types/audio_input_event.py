@@ -41,27 +41,6 @@ def serialize_json(value: AudioInputEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioInputEvent:
-    out: AudioInputEvent = {}  # type: ignore[typeddict-item]
-    if data.get("audioChunk") is not None:
-        import capo_lex_runtime_v2.types.audio_chunk
-
-        out["audio_chunk"] = capo_lex_runtime_v2.types.audio_chunk.deserialize_json(
-            data["audioChunk"]
-        )
-    if data.get("contentType") is not None:
-        out["content_type"] = data["contentType"]
-    else:
-        out["content_type"] = ""
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    if data.get("clientTimestampMillis") is not None:
-        out["client_timestamp_millis"] = data["clientTimestampMillis"]
-    else:
-        out["client_timestamp_millis"] = 0
-    return out
-
-
 def serialize_event_json(value: AudioInputEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -71,12 +50,3 @@ def serialize_event_json(value: AudioInputEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> AudioInputEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: AudioInputEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out

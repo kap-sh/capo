@@ -19,17 +19,6 @@ class ProfileChoice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileChoice) -> dict:
-    out: dict = {}
-    if "choice_id" in value:
-        out["ChoiceId"] = value["choice_id"]
-    if "choice_title" in value:
-        out["ChoiceTitle"] = value["choice_title"]
-    if "choice_description" in value:
-        out["ChoiceDescription"] = value["choice_description"]
-    return out
-
-
 def deserialize_json(data: dict) -> ProfileChoice:
     out: ProfileChoice = {}  # type: ignore[typeddict-item]
     if data.get("ChoiceId") is not None:

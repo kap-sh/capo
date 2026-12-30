@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -114,64 +113,6 @@ def serialize_json(value: SessionKeyDerivation) -> dict:
         }
     else:
         raise SerializationError("SessionKeyDerivation: no variant present")
-
-
-def deserialize_json(data: dict) -> SessionKeyDerivation:
-    if data.get("EmvCommon") is not None:
-        import capo_payment_cryptography_data.types.session_key_emv_common
-
-        return {
-            "EmvCommon": capo_payment_cryptography_data.types.session_key_emv_common.deserialize_json(
-                data["EmvCommon"]
-            )
-        }
-    elif data.get("Mastercard") is not None:
-        import capo_payment_cryptography_data.types.session_key_mastercard
-
-        return {
-            "Mastercard": capo_payment_cryptography_data.types.session_key_mastercard.deserialize_json(
-                data["Mastercard"]
-            )
-        }
-    elif data.get("Emv2000") is not None:
-        import capo_payment_cryptography_data.types.session_key_emv2000
-
-        return {
-            "Emv2000": capo_payment_cryptography_data.types.session_key_emv2000.deserialize_json(
-                data["Emv2000"]
-            )
-        }
-    elif data.get("Amex") is not None:
-        import capo_payment_cryptography_data.types.session_key_amex
-
-        return {
-            "Amex": capo_payment_cryptography_data.types.session_key_amex.deserialize_json(
-                data["Amex"]
-            )
-        }
-    elif data.get("Visa") is not None:
-        import capo_payment_cryptography_data.types.session_key_visa
-
-        return {
-            "Visa": capo_payment_cryptography_data.types.session_key_visa.deserialize_json(
-                data["Visa"]
-            )
-        }
-    elif data.get("UnionPay") is not None:
-        import capo_payment_cryptography_data.types.session_key_union_pay
-
-        return {
-            "UnionPay": capo_payment_cryptography_data.types.session_key_union_pay.deserialize_json(
-                data["UnionPay"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SessionKeyDerivation: no recognized variant key")
 
 
 def redact_sensitive(value: SessionKeyDerivation) -> dict[str, Any]:

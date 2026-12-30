@@ -43,47 +43,6 @@ class GetTrustedEntitySetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTrustedEntitySetResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "format" in value:
-        import capo_guardduty.types.trusted_entity_set_format
-
-        out["format"] = capo_guardduty.types.trusted_entity_set_format.serialize_json(
-            value["format"]
-        )
-    if "location" in value:
-        out["location"] = value["location"]
-    if "expected_bucket_owner" in value:
-        out["expectedBucketOwner"] = value["expected_bucket_owner"]
-    if "status" in value:
-        import capo_guardduty.types.trusted_entity_set_status
-
-        out["status"] = capo_guardduty.types.trusted_entity_set_status.serialize_json(
-            value["status"]
-        )
-    if "tags" in value:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["updatedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "error_details" in value:
-        out["errorDetails"] = value["error_details"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTrustedEntitySetResponse:
     out: GetTrustedEntitySetResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

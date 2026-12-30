@@ -33,24 +33,3 @@ def serialize_aws_json_1_1(value: PutTargetsRequest) -> dict:
         value["targets"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutTargetsRequest:
-    out: PutTargetsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Rule") is not None:
-        out["rule"] = data["Rule"]
-    else:
-        out["rule"] = ""
-    if data.get("EventBusName") is not None:
-        out["event_bus_name"] = data["EventBusName"]
-    if data.get("Targets") is not None:
-        import capo_cloudwatch_events.types.target_list
-
-        out["targets"] = (
-            capo_cloudwatch_events.types.target_list.deserialize_aws_json_1_1(
-                data["Targets"]
-            )
-        )
-    else:
-        out["targets"] = []
-    return out

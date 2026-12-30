@@ -17,20 +17,6 @@ class ListResourceAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceAssociationsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_network_security_manager.types.resource_association_list
-
-    out["resourceAssociations"] = (
-        capo_network_security_manager.types.resource_association_list.serialize_json(
-            value["resource_associations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListResourceAssociationsOutput:
     out: ListResourceAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

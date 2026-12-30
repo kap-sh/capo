@@ -16,18 +16,6 @@ class GetRestoreTestingSelectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRestoreTestingSelectionOutput) -> dict:
-    out: dict = {}
-    import capo_backup.types.restore_testing_selection_for_get
-
-    out["RestoreTestingSelection"] = (
-        capo_backup.types.restore_testing_selection_for_get.serialize_json(
-            value["restore_testing_selection"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetRestoreTestingSelectionOutput:
     out: GetRestoreTestingSelectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("RestoreTestingSelection") is not None:

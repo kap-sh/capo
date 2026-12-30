@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: GetTemplateSyncConfigInput) -> dict:
     out["templateName"] = value["template_name"]
     out["templateType"] = value["template_type"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetTemplateSyncConfigInput:
-    out: GetTemplateSyncConfigInput = {}  # type: ignore[typeddict-item]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    if data.get("templateType") is not None:
-        out["template_type"] = data["templateType"]
-    else:
-        out["template_type"] = ""
-    return out

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cloudsearchdomain#ContentType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ContentType: TypeAlias = Literal[
     "application/json",
@@ -11,7 +11,3 @@ ContentType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ContentType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ContentType:
-    return cast(ContentType, data)

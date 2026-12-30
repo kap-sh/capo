@@ -16,14 +16,3 @@ def serialize_json(value: MessageTagList) -> list:
     for item in value:
         out.append(capo_pinpoint_email.types.message_tag.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> MessageTagList:
-    import capo_pinpoint_email.types.message_tag
-
-    out: MessageTagList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_pinpoint_email.types.message_tag.deserialize_json(item))
-    return out

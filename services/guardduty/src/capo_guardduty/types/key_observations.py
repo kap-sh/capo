@@ -21,23 +21,6 @@ class KeyObservations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyObservations) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["title"] = value["title"]
-    if "narrative" in value:
-        out["narrative"] = value["narrative"]
-    if "observations" in value:
-        import capo_guardduty.types.investigation_observations
-
-        out["observations"] = (
-            capo_guardduty.types.investigation_observations.serialize_json(
-                value["observations"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KeyObservations:
     out: KeyObservations = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

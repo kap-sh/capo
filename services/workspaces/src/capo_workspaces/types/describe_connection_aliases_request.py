@@ -44,25 +44,6 @@ def serialize_aws_json_1_1(value: DescribeConnectionAliasesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionAliasesRequest:
-    out: DescribeConnectionAliasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AliasIds") is not None:
-        import capo_workspaces.types.connection_alias_id_list
-
-        out["alias_ids"] = (
-            capo_workspaces.types.connection_alias_id_list.deserialize_aws_json_1_1(
-                data["AliasIds"]
-            )
-        )
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeConnectionAliasesRequest) -> dict:
     out: dict = {}
@@ -78,23 +59,4 @@ def serialize_cbor(value: DescribeConnectionAliasesRequest) -> dict:
         out["Limit"] = value["limit"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeConnectionAliasesRequest:
-    out: DescribeConnectionAliasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AliasIds") is not None:
-        import capo_workspaces.types.connection_alias_id_list
-
-        out["alias_ids"] = (
-            capo_workspaces.types.connection_alias_id_list.deserialize_cbor(
-                data["AliasIds"]
-            )
-        )
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

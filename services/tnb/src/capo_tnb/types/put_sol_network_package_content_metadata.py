@@ -13,15 +13,6 @@ class PutSolNetworkPackageContentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSolNetworkPackageContentMetadata) -> dict:
-    out: dict = {}
-    if "nsd" in value:
-        import capo_tnb.types.network_artifact_meta
-
-        out["nsd"] = capo_tnb.types.network_artifact_meta.serialize_json(value["nsd"])
-    return out
-
-
 def deserialize_json(data: dict) -> PutSolNetworkPackageContentMetadata:
     out: PutSolNetworkPackageContentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("nsd") is not None:

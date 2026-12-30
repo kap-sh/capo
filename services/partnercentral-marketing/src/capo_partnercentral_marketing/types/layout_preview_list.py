@@ -11,17 +11,6 @@ LayoutPreviewList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LayoutPreviewList) -> list:
-    import capo_partnercentral_marketing.types.layout_preview
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_partnercentral_marketing.types.layout_preview.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> LayoutPreviewList:
     import capo_partnercentral_marketing.types.layout_preview
 

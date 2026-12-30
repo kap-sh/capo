@@ -16,17 +16,6 @@ class GetEmailAddressInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEmailAddressInsightsResponse) -> dict:
-    out: dict = {}
-    if "mailbox_validation" in value:
-        import capo_sesv2.types.mailbox_validation
-
-        out["MailboxValidation"] = capo_sesv2.types.mailbox_validation.serialize_json(
-            value["mailbox_validation"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEmailAddressInsightsResponse:
     out: GetEmailAddressInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MailboxValidation") is not None:

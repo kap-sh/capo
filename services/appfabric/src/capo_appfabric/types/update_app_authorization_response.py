@@ -16,16 +16,6 @@ class UpdateAppAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppAuthorizationResponse) -> dict:
-    out: dict = {}
-    import capo_appfabric.types.app_authorization
-
-    out["appAuthorization"] = capo_appfabric.types.app_authorization.serialize_json(
-        value["app_authorization"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAppAuthorizationResponse:
     out: UpdateAppAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("appAuthorization") is not None:

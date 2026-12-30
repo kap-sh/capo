@@ -19,23 +19,6 @@ class EncryptionAtRestOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionAtRestOptionsStatus) -> dict:
-    out: dict = {}
-    import capo_elasticsearch_service.types.encryption_at_rest_options
-
-    out["Options"] = (
-        capo_elasticsearch_service.types.encryption_at_rest_options.serialize_json(
-            value["options"]
-        )
-    )
-    import capo_elasticsearch_service.types.option_status
-
-    out["Status"] = capo_elasticsearch_service.types.option_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EncryptionAtRestOptionsStatus:
     out: EncryptionAtRestOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:

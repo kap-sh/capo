@@ -18,18 +18,6 @@ class FailedManagedApiItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedManagedApiItem) -> dict:
-    out: dict = {}
-    out["managedApiId"] = value["managed_api_id"]
-    import capo_apiportal.types.failed_item_error_code
-
-    out["errorCode"] = capo_apiportal.types.failed_item_error_code.serialize_json(
-        value["error_code"]
-    )
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedManagedApiItem:
     out: FailedManagedApiItem = {}  # type: ignore[typeddict-item]
     if data.get("managedApiId") is not None:

@@ -44,43 +44,6 @@ class IntegrationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationAssociationSummary) -> dict:
-    out: dict = {}
-    if "integration_association_id" in value:
-        out["IntegrationAssociationId"] = value["integration_association_id"]
-    if "integration_association_arn" in value:
-        out["IntegrationAssociationArn"] = value["integration_association_arn"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "integration_type" in value:
-        import capo_connect.types.integration_type
-
-        out["IntegrationType"] = capo_connect.types.integration_type.serialize_json(
-            value["integration_type"]
-        )
-    if "integration_arn" in value:
-        out["IntegrationArn"] = value["integration_arn"]
-    if "source_application_url" in value:
-        out["SourceApplicationUrl"] = value["source_application_url"]
-    if "source_application_name" in value:
-        out["SourceApplicationName"] = value["source_application_name"]
-    if "source_type" in value:
-        import capo_connect.types.source_type
-
-        out["SourceType"] = capo_connect.types.source_type.serialize_json(
-            value["source_type"]
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> IntegrationAssociationSummary:
     out: IntegrationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationAssociationId") is not None:

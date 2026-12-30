@@ -20,25 +20,6 @@ class BatchStatementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchStatementResponse) -> dict:
-    out: dict = {}
-    if "error" in value:
-        import capo_dynamodb.types.batch_statement_error
-
-        out["Error"] = capo_dynamodb.types.batch_statement_error.serialize_aws_json_1_0(
-            value["error"]
-        )
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "item" in value:
-        import capo_dynamodb.types.attribute_map
-
-        out["Item"] = capo_dynamodb.types.attribute_map.serialize_aws_json_1_0(
-            value["item"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchStatementResponse:
     out: BatchStatementResponse = {}  # type: ignore[typeddict-item]
     if data.get("Error") is not None:

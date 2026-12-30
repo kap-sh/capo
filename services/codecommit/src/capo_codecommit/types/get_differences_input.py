@@ -45,26 +45,3 @@ def serialize_aws_json_1_1(value: GetDifferencesInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDifferencesInput:
-    out: GetDifferencesInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("beforeCommitSpecifier") is not None:
-        out["before_commit_specifier"] = data["beforeCommitSpecifier"]
-    if data.get("afterCommitSpecifier") is not None:
-        out["after_commit_specifier"] = data["afterCommitSpecifier"]
-    else:
-        out["after_commit_specifier"] = ""
-    if data.get("beforePath") is not None:
-        out["before_path"] = data["beforePath"]
-    if data.get("afterPath") is not None:
-        out["after_path"] = data["afterPath"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

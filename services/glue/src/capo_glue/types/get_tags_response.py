@@ -14,15 +14,6 @@ class GetTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTagsResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_glue.types.tags_map
-
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetTagsResponse:
     out: GetTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

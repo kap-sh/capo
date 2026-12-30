@@ -17,25 +17,6 @@ class BatchCreateBillingAdjustmentRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchCreateBillingAdjustmentRequestOutput) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list
-
-    out["items"] = (
-        capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list.serialize_aws_json_1_0(
-            value["items"]
-        )
-    )
-    import capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list
-
-    out["errors"] = (
-        capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list.serialize_aws_json_1_0(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentRequestOutput:
     out: BatchCreateBillingAdjustmentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
@@ -62,25 +43,6 @@ def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentRequestO
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateBillingAdjustmentRequestOutput) -> dict:
-    out: dict = {}
-    import capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list
-
-    out["items"] = (
-        capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list.serialize_cbor(
-            value["items"]
-        )
-    )
-    import capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list
-
-    out["errors"] = (
-        capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list.serialize_cbor(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchCreateBillingAdjustmentRequestOutput:
     out: BatchCreateBillingAdjustmentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

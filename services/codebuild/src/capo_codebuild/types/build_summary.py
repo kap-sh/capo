@@ -30,41 +30,6 @@ class BuildSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BuildSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "requested_on" in value:
-        import capo_codebuild.types.timestamp
-
-        out["requestedOn"] = capo_codebuild.types.timestamp.serialize_aws_json_1_1(
-            value["requested_on"]
-        )
-    if "build_status" in value:
-        import capo_codebuild.types.status_type
-
-        out["buildStatus"] = capo_codebuild.types.status_type.serialize_aws_json_1_1(
-            value["build_status"]
-        )
-    if "primary_artifact" in value:
-        import capo_codebuild.types.resolved_artifact
-
-        out["primaryArtifact"] = (
-            capo_codebuild.types.resolved_artifact.serialize_aws_json_1_1(
-                value["primary_artifact"]
-            )
-        )
-    if "secondary_artifacts" in value:
-        import capo_codebuild.types.resolved_secondary_artifacts
-
-        out["secondaryArtifacts"] = (
-            capo_codebuild.types.resolved_secondary_artifacts.serialize_aws_json_1_1(
-                value["secondary_artifacts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BuildSummary:
     out: BuildSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
@@ -101,39 +66,6 @@ def deserialize_aws_json_1_1(data: dict) -> BuildSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BuildSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "requested_on" in value:
-        import capo_codebuild.types.timestamp
-
-        out["requestedOn"] = capo_codebuild.types.timestamp.serialize_cbor(
-            value["requested_on"]
-        )
-    if "build_status" in value:
-        import capo_codebuild.types.status_type
-
-        out["buildStatus"] = capo_codebuild.types.status_type.serialize_cbor(
-            value["build_status"]
-        )
-    if "primary_artifact" in value:
-        import capo_codebuild.types.resolved_artifact
-
-        out["primaryArtifact"] = capo_codebuild.types.resolved_artifact.serialize_cbor(
-            value["primary_artifact"]
-        )
-    if "secondary_artifacts" in value:
-        import capo_codebuild.types.resolved_secondary_artifacts
-
-        out["secondaryArtifacts"] = (
-            capo_codebuild.types.resolved_secondary_artifacts.serialize_cbor(
-                value["secondary_artifacts"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BuildSummary:
     out: BuildSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

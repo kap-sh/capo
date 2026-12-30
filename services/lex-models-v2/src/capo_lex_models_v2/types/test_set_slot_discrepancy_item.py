@@ -19,14 +19,6 @@ class TestSetSlotDiscrepancyItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetSlotDiscrepancyItem) -> dict:
-    out: dict = {}
-    out["intentName"] = value["intent_name"]
-    out["slotName"] = value["slot_name"]
-    out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestSetSlotDiscrepancyItem:
     out: TestSetSlotDiscrepancyItem = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:

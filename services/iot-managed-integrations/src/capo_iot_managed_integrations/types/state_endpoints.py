@@ -11,17 +11,6 @@ StateEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StateEndpoints) -> list:
-    import capo_iot_managed_integrations.types.state_endpoint
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iot_managed_integrations.types.state_endpoint.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> StateEndpoints:
     import capo_iot_managed_integrations.types.state_endpoint
 

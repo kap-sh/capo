@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cognitoidentityprovider#TokenTypeIdentifierType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TokenTypeIdentifierType: TypeAlias = Literal[
     "ACCESS_TOKEN",
@@ -12,7 +12,3 @@ TokenTypeIdentifierType: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: TokenTypeIdentifierType) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> TokenTypeIdentifierType:
-    return cast(TokenTypeIdentifierType, data)

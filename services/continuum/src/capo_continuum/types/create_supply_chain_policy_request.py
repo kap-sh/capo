@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_continuum.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_continuum.types.client_token
     import capo_continuum.types.supply_chain_policy
@@ -35,23 +33,4 @@ def serialize_json(value: CreateSupplyChainPolicyRequest) -> dict:
         out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateSupplyChainPolicyRequest:
-    out: CreateSupplyChainPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policy") is not None:
-        import capo_continuum.types.supply_chain_policy
-
-        out["policy"] = capo_continuum.types.supply_chain_policy.deserialize_json(
-            data["policy"]
-        )
-    else:
-        raise DeserializationError("CreateSupplyChainPolicyRequest.policy required")
-    if data.get("tags") is not None:
-        import capo_continuum.types.tag_map
-
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
     return out

@@ -11,15 +11,6 @@ FindingAggregatorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingAggregatorList) -> list:
-    import capo_securityhub.types.finding_aggregator
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.finding_aggregator.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FindingAggregatorList:
     import capo_securityhub.types.finding_aggregator
 

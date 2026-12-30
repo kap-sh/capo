@@ -17,19 +17,6 @@ class DescribeBudgetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetsResponse) -> dict:
-    out: dict = {}
-    if "budgets" in value:
-        import capo_budgets.types.budgets
-
-        out["Budgets"] = capo_budgets.types.budgets.serialize_aws_json_1_1(
-            value["budgets"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetsResponse:
     out: DescribeBudgetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Budgets") is not None:

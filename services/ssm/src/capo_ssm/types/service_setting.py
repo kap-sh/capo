@@ -29,27 +29,6 @@ class ServiceSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceSetting) -> dict:
-    out: dict = {}
-    if "setting_id" in value:
-        out["SettingId"] = value["setting_id"]
-    if "setting_value" in value:
-        out["SettingValue"] = value["setting_value"]
-    if "last_modified_date" in value:
-        import capo_ssm.types.date_time
-
-        out["LastModifiedDate"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
-            value["last_modified_date"]
-        )
-    if "last_modified_user" in value:
-        out["LastModifiedUser"] = value["last_modified_user"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ServiceSetting:
     out: ServiceSetting = {}  # type: ignore[typeddict-item]
     if data.get("SettingId") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.imagebuilder#WorkflowStepActionType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 WorkflowStepActionType: TypeAlias = Literal[
     "RESUME",
@@ -11,7 +11,3 @@ WorkflowStepActionType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: WorkflowStepActionType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> WorkflowStepActionType:
-    return cast(WorkflowStepActionType, data)

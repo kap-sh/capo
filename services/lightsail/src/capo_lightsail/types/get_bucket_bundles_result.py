@@ -14,17 +14,6 @@ class GetBucketBundlesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBucketBundlesResult) -> dict:
-    out: dict = {}
-    if "bundles" in value:
-        import capo_lightsail.types.bucket_bundle_list
-
-        out["bundles"] = capo_lightsail.types.bucket_bundle_list.serialize_aws_json_1_1(
-            value["bundles"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetBucketBundlesResult:
     out: GetBucketBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("bundles") is not None:

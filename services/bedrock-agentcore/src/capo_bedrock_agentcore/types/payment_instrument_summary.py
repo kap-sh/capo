@@ -44,39 +44,6 @@ class PaymentInstrumentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentInstrumentSummary) -> dict:
-    out: dict = {}
-    out["paymentInstrumentId"] = value["payment_instrument_id"]
-    out["paymentManagerArn"] = value["payment_manager_arn"]
-    out["paymentConnectorId"] = value["payment_connector_id"]
-    out["userId"] = value["user_id"]
-    import capo_bedrock_agentcore.types.payment_instrument_type
-
-    out["paymentInstrumentType"] = (
-        capo_bedrock_agentcore.types.payment_instrument_type.serialize_json(
-            value["payment_instrument_type"]
-        )
-    )
-    import capo_bedrock_agentcore.types.payment_instrument_status
-
-    out["status"] = (
-        capo_bedrock_agentcore.types.payment_instrument_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PaymentInstrumentSummary:
     out: PaymentInstrumentSummary = {}  # type: ignore[typeddict-item]
     if data.get("paymentInstrumentId") is not None:

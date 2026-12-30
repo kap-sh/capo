@@ -17,12 +17,3 @@ class DeleteS3AccessPolicyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteS3AccessPolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteS3AccessPolicyRequest:
-    out: DeleteS3AccessPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("s3AccessPointArn") is not None:
-        out["s3_access_point_arn"] = data["s3AccessPointArn"]
-    else:
-        out["s3_access_point_arn"] = ""
-    return out

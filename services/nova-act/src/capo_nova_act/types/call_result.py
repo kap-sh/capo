@@ -29,21 +29,6 @@ def serialize_json(value: CallResult) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CallResult:
-    out: CallResult = {}  # type: ignore[typeddict-item]
-    if data.get("callId") is not None:
-        out["call_id"] = data["callId"]
-    if data.get("content") is not None:
-        import capo_nova_act.types.call_result_contents
-
-        out["content"] = capo_nova_act.types.call_result_contents.deserialize_json(
-            data["content"]
-        )
-    else:
-        out["content"] = []
-    return out
-
-
 def redact_sensitive(value: CallResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

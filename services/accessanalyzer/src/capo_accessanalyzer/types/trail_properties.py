@@ -19,20 +19,6 @@ class TrailProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrailProperties) -> dict:
-    out: dict = {}
-    out["cloudTrailArn"] = value["cloud_trail_arn"]
-    if "regions" in value:
-        import capo_accessanalyzer.types.region_list
-
-        out["regions"] = capo_accessanalyzer.types.region_list.serialize_json(
-            value["regions"]
-        )
-    if "all_regions" in value:
-        out["allRegions"] = value["all_regions"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrailProperties:
     out: TrailProperties = {}  # type: ignore[typeddict-item]
     if data.get("cloudTrailArn") is not None:

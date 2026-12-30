@@ -20,16 +20,3 @@ def serialize_json(value: BillingGroupStatusList) -> list:
             capo_billingconductor.types.billing_group_status.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> BillingGroupStatusList:
-    import capo_billingconductor.types.billing_group_status
-
-    out: BillingGroupStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_billingconductor.types.billing_group_status.deserialize_json(item)
-        )
-    return out

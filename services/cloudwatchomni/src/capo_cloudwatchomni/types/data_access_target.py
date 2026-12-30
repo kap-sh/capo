@@ -22,18 +22,3 @@ def serialize_cbor(value: DataAccessTarget) -> dict:
         value["actions"]
     )
     return out
-
-
-def deserialize_cbor(data: dict) -> DataAccessTarget:
-    out: DataAccessTarget = {}  # type: ignore[typeddict-item]
-    if data.get("actions") is not None:
-        import capo_cloudwatchomni.types.data_access_action_list
-
-        out["actions"] = (
-            capo_cloudwatchomni.types.data_access_action_list.deserialize_cbor(
-                data["actions"]
-            )
-        )
-    else:
-        out["actions"] = []
-    return out

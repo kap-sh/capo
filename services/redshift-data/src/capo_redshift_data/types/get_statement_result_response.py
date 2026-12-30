@@ -25,27 +25,6 @@ class GetStatementResultResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetStatementResultResponse) -> dict:
-    out: dict = {}
-    import capo_redshift_data.types.sql_records
-
-    out["Records"] = capo_redshift_data.types.sql_records.serialize_aws_json_1_1(
-        value["records"]
-    )
-    if "column_metadata" in value:
-        import capo_redshift_data.types.column_metadata_list
-
-        out["ColumnMetadata"] = (
-            capo_redshift_data.types.column_metadata_list.serialize_aws_json_1_1(
-                value["column_metadata"]
-            )
-        )
-    out["TotalNumRows"] = value.get("total_num_rows", 0)
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetStatementResultResponse:
     out: GetStatementResultResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:

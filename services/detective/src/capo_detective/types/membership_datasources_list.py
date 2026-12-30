@@ -11,15 +11,6 @@ MembershipDatasourcesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipDatasourcesList) -> list:
-    import capo_detective.types.membership_datasources
-
-    out: list = []
-    for item in value:
-        out.append(capo_detective.types.membership_datasources.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MembershipDatasourcesList:
     import capo_detective.types.membership_datasources
 

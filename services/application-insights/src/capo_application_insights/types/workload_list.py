@@ -9,17 +9,6 @@ WorkloadList: TypeAlias = list["capo_application_insights.types.workload.Workloa
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkloadList) -> list:
-    import capo_application_insights.types.workload
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_application_insights.types.workload.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> WorkloadList:
     import capo_application_insights.types.workload
 
@@ -34,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> WorkloadList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkloadList) -> list:
-    import capo_application_insights.types.workload
-
-    out: list = []
-    for item in value:
-        out.append(capo_application_insights.types.workload.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> WorkloadList:
     import capo_application_insights.types.workload
 

@@ -33,22 +33,3 @@ def serialize_json(value: CompleteAttachmentUploadRequest) -> dict:
     )
     out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CompleteAttachmentUploadRequest:
-    out: CompleteAttachmentUploadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AttachmentIds") is not None:
-        import capo_connectparticipant.types.attachment_id_list
-
-        out["attachment_ids"] = (
-            capo_connectparticipant.types.attachment_id_list.deserialize_json(
-                data["AttachmentIds"]
-            )
-        )
-    else:
-        out["attachment_ids"] = []
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    return out

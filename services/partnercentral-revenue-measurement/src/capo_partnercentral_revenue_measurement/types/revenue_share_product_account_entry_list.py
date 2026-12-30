@@ -24,21 +24,6 @@ def serialize_cbor(value: RevenueShareProductAccountEntryList) -> list:
     return out
 
 
-def deserialize_cbor(data: list) -> RevenueShareProductAccountEntryList:
-    import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_entry
-
-    out: RevenueShareProductAccountEntryList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_entry.deserialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RevenueShareProductAccountEntryList) -> list[Any]:
     import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_entry
 

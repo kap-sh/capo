@@ -11,19 +11,6 @@ ResourceChangeDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceChangeDetails) -> list:
-    import capo_service_catalog.types.resource_change_detail
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_service_catalog.types.resource_change_detail.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ResourceChangeDetails:
     import capo_service_catalog.types.resource_change_detail
 
@@ -40,17 +27,6 @@ def deserialize_aws_json_1_1(data: list) -> ResourceChangeDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceChangeDetails) -> list:
-    import capo_service_catalog.types.resource_change_detail
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_service_catalog.types.resource_change_detail.serialize_cbor(item)
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> ResourceChangeDetails:
     import capo_service_catalog.types.resource_change_detail
 

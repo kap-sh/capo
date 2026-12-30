@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#PerformanceConfigLatency``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PerformanceConfigLatency: TypeAlias = Literal[
     "standard",
@@ -11,7 +11,3 @@ PerformanceConfigLatency: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PerformanceConfigLatency) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PerformanceConfigLatency:
-    return cast(PerformanceConfigLatency, data)

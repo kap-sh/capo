@@ -19,21 +19,6 @@ class ListResourceInventoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceInventoryResponse) -> dict:
-    out: dict = {}
-    if "resource_inventory_list" in value:
-        import capo_license_manager.types.resource_inventory_list
-
-        out["ResourceInventoryList"] = (
-            capo_license_manager.types.resource_inventory_list.serialize_aws_json_1_1(
-                value["resource_inventory_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListResourceInventoryResponse:
     out: ListResourceInventoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceInventoryList") is not None:

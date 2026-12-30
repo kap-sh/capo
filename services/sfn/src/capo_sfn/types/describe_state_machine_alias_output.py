@@ -30,37 +30,6 @@ class DescribeStateMachineAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeStateMachineAliasOutput) -> dict:
-    out: dict = {}
-    if "state_machine_alias_arn" in value:
-        out["stateMachineAliasArn"] = value["state_machine_alias_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "routing_configuration" in value:
-        import capo_sfn.types.routing_configuration_list
-
-        out["routingConfiguration"] = (
-            capo_sfn.types.routing_configuration_list.serialize_aws_json_1_0(
-                value["routing_configuration"]
-            )
-        )
-    if "creation_date" in value:
-        import capo_sfn.types.timestamp
-
-        out["creationDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-            value["creation_date"]
-        )
-    if "update_date" in value:
-        import capo_sfn.types.timestamp
-
-        out["updateDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-            value["update_date"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineAliasOutput:
     out: DescribeStateMachineAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineAliasArn") is not None:

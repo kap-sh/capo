@@ -38,51 +38,6 @@ class CountermeasureAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CountermeasureAction) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["title"] = value["title"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "priority" in value:
-        import capo_guardduty.types.action_priority
-
-        out["priority"] = capo_guardduty.types.action_priority.serialize_json(
-            value["priority"]
-        )
-    if "defense_technique" in value:
-        out["defenseTechnique"] = value["defense_technique"]
-    if "mitigates" in value:
-        import capo_guardduty.types.mitre_technique_ids
-
-        out["mitigates"] = capo_guardduty.types.mitre_technique_ids.serialize_json(
-            value["mitigates"]
-        )
-    if "cli_commands" in value:
-        import capo_guardduty.types.cli_commands
-
-        out["cliCommands"] = capo_guardduty.types.cli_commands.serialize_json(
-            value["cli_commands"]
-        )
-    if "disposition_id" in value:
-        out["dispositionId"] = value["disposition_id"]
-    if "disposition" in value:
-        import capo_guardduty.types.disposition
-
-        out["disposition"] = capo_guardduty.types.disposition.serialize_json(
-            value["disposition"]
-        )
-    if "affected_resources" in value:
-        import capo_guardduty.types.remediation_affected_resources
-
-        out["affectedResources"] = (
-            capo_guardduty.types.remediation_affected_resources.serialize_json(
-                value["affected_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CountermeasureAction:
     out: CountermeasureAction = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:

@@ -9,9 +9,5 @@ QuestionRuleCategoryAutomationCondition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionRuleCategoryAutomationCondition) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> QuestionRuleCategoryAutomationCondition:
     return cast(QuestionRuleCategoryAutomationCondition, data)

@@ -19,15 +19,6 @@ class LifeCycleLastCutoverInitiated(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifeCycleLastCutoverInitiated) -> dict:
-    out: dict = {}
-    if "api_call_date_time" in value:
-        out["apiCallDateTime"] = value["api_call_date_time"]
-    if "job_id" in value:
-        out["jobID"] = value["job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> LifeCycleLastCutoverInitiated:
     out: LifeCycleLastCutoverInitiated = {}  # type: ignore[typeddict-item]
     if data.get("apiCallDateTime") is not None:

@@ -31,25 +31,6 @@ class ResourceSnapshotJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceSnapshotJobSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "engagement_id" in value:
-        out["EngagementId"] = value["engagement_id"]
-    if "status" in value:
-        import capo_partnercentral_selling.types.resource_snapshot_job_status
-
-        out["Status"] = (
-            capo_partnercentral_selling.types.resource_snapshot_job_status.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotJobSummary:
     out: ResourceSnapshotJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

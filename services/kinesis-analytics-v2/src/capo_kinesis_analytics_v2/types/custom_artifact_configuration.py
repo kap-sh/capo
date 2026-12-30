@@ -49,38 +49,3 @@ def serialize_aws_json_1_1(value: CustomArtifactConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CustomArtifactConfiguration:
-    out: CustomArtifactConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ArtifactType") is not None:
-        import capo_kinesis_analytics_v2.types.artifact_type
-
-        out["artifact_type"] = (
-            capo_kinesis_analytics_v2.types.artifact_type.deserialize_aws_json_1_1(
-                data["ArtifactType"]
-            )
-        )
-    else:
-        import typing
-
-        out["artifact_type"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.artifact_type.ArtifactType", ""
-        )
-    if data.get("S3ContentLocation") is not None:
-        import capo_kinesis_analytics_v2.types.s3_content_location
-
-        out["s3_content_location"] = (
-            capo_kinesis_analytics_v2.types.s3_content_location.deserialize_aws_json_1_1(
-                data["S3ContentLocation"]
-            )
-        )
-    if data.get("MavenReference") is not None:
-        import capo_kinesis_analytics_v2.types.maven_reference
-
-        out["maven_reference"] = (
-            capo_kinesis_analytics_v2.types.maven_reference.deserialize_aws_json_1_1(
-                data["MavenReference"]
-            )
-        )
-    return out

@@ -14,17 +14,6 @@ class DescribeDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDatasetResponse) -> dict:
-    out: dict = {}
-    if "dataset" in value:
-        import capo_cognito_sync.types.dataset
-
-        out["Dataset"] = capo_cognito_sync.types.dataset.serialize_json(
-            value["dataset"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dataset") is not None:

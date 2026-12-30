@@ -17,13 +17,6 @@ class CreateGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGatewayResponse) -> dict:
-    out: dict = {}
-    out["gatewayId"] = value["gateway_id"]
-    out["gatewayArn"] = value["gateway_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateGatewayResponse:
     out: CreateGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:

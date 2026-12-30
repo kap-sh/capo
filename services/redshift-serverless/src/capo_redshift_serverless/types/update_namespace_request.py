@@ -130,67 +130,6 @@ def serialize_aws_json_1_1(value: UpdateNamespaceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateNamespaceRequest:
-    out: UpdateNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("adminUserPassword") is not None:
-        out["admin_user_password"] = data["adminUserPassword"]
-    if data.get("adminUsername") is not None:
-        out["admin_username"] = data["adminUsername"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("defaultIamRoleArn") is not None:
-        out["default_iam_role_arn"] = data["defaultIamRoleArn"]
-    if data.get("iamRoles") is not None:
-        import capo_redshift_serverless.types.iam_role_arn_list
-
-        out["iam_roles"] = (
-            capo_redshift_serverless.types.iam_role_arn_list.deserialize_aws_json_1_1(
-                data["iamRoles"]
-            )
-        )
-    if data.get("logExports") is not None:
-        import capo_redshift_serverless.types.log_export_list
-
-        out["log_exports"] = (
-            capo_redshift_serverless.types.log_export_list.deserialize_aws_json_1_1(
-                data["logExports"]
-            )
-        )
-    if data.get("manageAdminPassword") is not None:
-        out["manage_admin_password"] = data["manageAdminPassword"]
-    if data.get("adminPasswordSecretKmsKeyId") is not None:
-        out["admin_password_secret_kms_key_id"] = data["adminPasswordSecretKmsKeyId"]
-    if data.get("logDestinationType") is not None:
-        out["log_destination_type"] = data["logDestinationType"]
-    if data.get("s3TableAction") is not None:
-        out["s3_table_action"] = data["s3TableAction"]
-    if data.get("s3TableNames") is not None:
-        import capo_redshift_serverless.types.s3_table_name_list
-
-        out["s3_table_names"] = (
-            capo_redshift_serverless.types.s3_table_name_list.deserialize_aws_json_1_1(
-                data["s3TableNames"]
-            )
-        )
-    if data.get("s3TableKmsKeyId") is not None:
-        out["s3_table_kms_key_id"] = data["s3TableKmsKeyId"]
-    if data.get("s3TableGranularity") is not None:
-        out["s3_table_granularity"] = data["s3TableGranularity"]
-    if data.get("identityConfiguration") is not None:
-        import capo_redshift_serverless.types.identity_configuration
-
-        out["identity_configuration"] = (
-            capo_redshift_serverless.types.identity_configuration.deserialize_aws_json_1_1(
-                data["identityConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateNamespaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_user_password" in value:

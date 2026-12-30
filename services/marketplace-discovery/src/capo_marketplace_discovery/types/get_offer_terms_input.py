@@ -32,18 +32,3 @@ def serialize_json(value: GetOfferTermsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetOfferTermsInput:
-    out: GetOfferTermsInput = {}  # type: ignore[typeddict-item]
-    if data.get("locale") is not None:
-        out["locale"] = data["locale"]
-    if data.get("offerId") is not None:
-        out["offer_id"] = data["offerId"]
-    else:
-        out["offer_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

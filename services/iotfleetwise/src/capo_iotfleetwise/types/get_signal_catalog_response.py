@@ -28,33 +28,6 @@ class GetSignalCatalogResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetSignalCatalogResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["arn"] = value["arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "node_counts" in value:
-        import capo_iotfleetwise.types.node_counts
-
-        out["nodeCounts"] = capo_iotfleetwise.types.node_counts.serialize_aws_json_1_0(
-            value["node_counts"]
-        )
-    import capo_iotfleetwise.types.timestamp
-
-    out["creationTime"] = capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-        value["creation_time"]
-    )
-    import capo_iotfleetwise.types.timestamp
-
-    out["lastModificationTime"] = (
-        capo_iotfleetwise.types.timestamp.serialize_aws_json_1_0(
-            value["last_modification_time"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetSignalCatalogResponse:
     out: GetSignalCatalogResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

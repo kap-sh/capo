@@ -16,15 +16,6 @@ class SecurityGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityGroup) -> dict:
-    out: dict = {}
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    if "group_id" in value:
-        out["groupId"] = value["group_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecurityGroup:
     out: SecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("groupName") is not None:

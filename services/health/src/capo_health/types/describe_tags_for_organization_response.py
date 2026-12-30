@@ -17,19 +17,6 @@ class DescribeTagsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagsForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_health.types.organization_tag_list
-
-        out["tags"] = capo_health.types.organization_tag_list.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTagsForOrganizationResponse:
     out: DescribeTagsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTagsForOrganizationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTagsForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_health.types.organization_tag_list
-
-        out["tags"] = capo_health.types.organization_tag_list.serialize_cbor(
-            value["tags"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeTagsForOrganizationResponse:
     out: DescribeTagsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

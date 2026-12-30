@@ -34,22 +34,3 @@ def serialize_aws_json_1_1(value: RegisterStreamConsumerInput) -> dict:
 
         out["Tags"] = capo_kinesis.types.tag_map.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RegisterStreamConsumerInput:
-    out: RegisterStreamConsumerInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("ConsumerName") is not None:
-        out["consumer_name"] = data["ConsumerName"]
-    else:
-        out["consumer_name"] = ""
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    if data.get("Tags") is not None:
-        import capo_kinesis.types.tag_map
-
-        out["tags"] = capo_kinesis.types.tag_map.deserialize_aws_json_1_1(data["Tags"])
-    return out

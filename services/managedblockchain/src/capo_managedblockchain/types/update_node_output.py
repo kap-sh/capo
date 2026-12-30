@@ -8,11 +8,6 @@ class UpdateNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNodeOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateNodeOutput:
     out: UpdateNodeOutput = {}  # type: ignore[typeddict-item]
     return out

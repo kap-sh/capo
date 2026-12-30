@@ -21,18 +21,6 @@ class ActivityTaskCanceledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActivityTaskCanceledEventAttributes) -> dict:
-    out: dict = {}
-    if "details" in value:
-        out["details"] = value["details"]
-    out["scheduledEventId"] = value.get("scheduled_event_id", 0)
-    out["startedEventId"] = value.get("started_event_id", 0)
-    out["latestCancelRequestedEventId"] = value.get(
-        "latest_cancel_requested_event_id", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ActivityTaskCanceledEventAttributes:
     out: ActivityTaskCanceledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("details") is not None:

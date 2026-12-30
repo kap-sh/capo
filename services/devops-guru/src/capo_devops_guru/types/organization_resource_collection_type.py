@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.devopsguru#OrganizationResourceCollectionType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 OrganizationResourceCollectionType: TypeAlias = Literal[
     "AWS_CLOUD_FORMATION",
@@ -13,7 +13,3 @@ OrganizationResourceCollectionType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: OrganizationResourceCollectionType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> OrganizationResourceCollectionType:
-    return cast(OrganizationResourceCollectionType, data)

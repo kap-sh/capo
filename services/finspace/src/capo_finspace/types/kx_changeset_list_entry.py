@@ -24,37 +24,6 @@ class KxChangesetListEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxChangesetListEntry) -> dict:
-    out: dict = {}
-    if "changeset_id" in value:
-        out["changesetId"] = value["changeset_id"]
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    if "active_from_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["activeFromTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["active_from_timestamp"]
-        )
-    if "last_modified_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["last_modified_timestamp"]
-        )
-    if "status" in value:
-        import capo_finspace.types.changeset_status
-
-        out["status"] = capo_finspace.types.changeset_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KxChangesetListEntry:
     out: KxChangesetListEntry = {}  # type: ignore[typeddict-item]
     if data.get("changesetId") is not None:

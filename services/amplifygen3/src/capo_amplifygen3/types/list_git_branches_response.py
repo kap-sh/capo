@@ -17,18 +17,6 @@ class ListGitBranchesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGitBranchesResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.git_branch_list
-
-    out["Branches"] = capo_amplifygen3.types.git_branch_list.serialize_json(
-        value["branches"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGitBranchesResponse:
     out: ListGitBranchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Branches") is not None:

@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -35,17 +34,3 @@ def serialize_json(value: DiffieHellmanDerivationData) -> dict:
         return {"SharedInformation": value["SharedInformation"]}
     else:
         raise SerializationError("DiffieHellmanDerivationData: no variant present")
-
-
-def deserialize_json(data: dict) -> DiffieHellmanDerivationData:
-    if data.get("SharedInformation") is not None:
-        return {"SharedInformation": data["SharedInformation"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "DiffieHellmanDerivationData: no recognized variant key"
-        )

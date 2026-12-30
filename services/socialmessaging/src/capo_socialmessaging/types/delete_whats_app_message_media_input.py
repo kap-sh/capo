@@ -22,16 +22,3 @@ class DeleteWhatsAppMessageMediaInput(TypedDict, closed=True):
 def serialize_json(value: DeleteWhatsAppMessageMediaInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteWhatsAppMessageMediaInput:
-    out: DeleteWhatsAppMessageMediaInput = {}  # type: ignore[typeddict-item]
-    if data.get("mediaId") is not None:
-        out["media_id"] = data["mediaId"]
-    else:
-        out["media_id"] = ""
-    if data.get("originationPhoneNumberId") is not None:
-        out["origination_phone_number_id"] = data["originationPhoneNumberId"]
-    else:
-        out["origination_phone_number_id"] = ""
-    return out

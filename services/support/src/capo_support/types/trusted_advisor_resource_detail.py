@@ -24,21 +24,6 @@ class TrustedAdvisorResourceDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedAdvisorResourceDetail) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    if "region" in value:
-        out["region"] = value["region"]
-    out["resourceId"] = value["resource_id"]
-    out["isSuppressed"] = value.get("is_suppressed", False)
-    import capo_support.types.string_list
-
-    out["metadata"] = capo_support.types.string_list.serialize_aws_json_1_1(
-        value["metadata"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorResourceDetail:
     out: TrustedAdvisorResourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

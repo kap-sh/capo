@@ -27,16 +27,3 @@ class ListAttributeGroupsForApplicationRequest(TypedDict, closed=True):
 def serialize_json(value: ListAttributeGroupsForApplicationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAttributeGroupsForApplicationRequest:
-    out: ListAttributeGroupsForApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("application") is not None:
-        out["application"] = data["application"]
-    else:
-        out["application"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

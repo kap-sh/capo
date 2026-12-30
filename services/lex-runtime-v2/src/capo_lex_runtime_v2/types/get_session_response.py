@@ -25,33 +25,6 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionResponse) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "messages" in value:
-        import capo_lex_runtime_v2.types.messages
-
-        out["messages"] = capo_lex_runtime_v2.types.messages.serialize_json(
-            value["messages"]
-        )
-    if "interpretations" in value:
-        import capo_lex_runtime_v2.types.interpretations
-
-        out["interpretations"] = (
-            capo_lex_runtime_v2.types.interpretations.serialize_json(
-                value["interpretations"]
-            )
-        )
-    if "session_state" in value:
-        import capo_lex_runtime_v2.types.session_state
-
-        out["sessionState"] = capo_lex_runtime_v2.types.session_state.serialize_json(
-            value["session_state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

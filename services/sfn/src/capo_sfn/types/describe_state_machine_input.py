@@ -27,18 +27,3 @@ def serialize_aws_json_1_0(value: DescribeStateMachineInput) -> dict:
             value["included_data"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineInput:
-    out: DescribeStateMachineInput = {}  # type: ignore[typeddict-item]
-    if data.get("stateMachineArn") is not None:
-        out["state_machine_arn"] = data["stateMachineArn"]
-    else:
-        out["state_machine_arn"] = ""
-    if data.get("includedData") is not None:
-        import capo_sfn.types.included_data
-
-        out["included_data"] = capo_sfn.types.included_data.deserialize_aws_json_1_0(
-            data["includedData"]
-        )
-    return out

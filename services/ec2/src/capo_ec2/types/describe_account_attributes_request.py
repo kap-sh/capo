@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.account_attribute_name_string_list
     import capo_ec2.types.boolean
@@ -33,20 +31,3 @@ def serialize_ec2_query(
         capo_ec2.types.account_attribute_name_string_list.serialize_ec2_query(
             value["attribute_names"], pairs, f"{key_prefix}AttributeName"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeAccountAttributesRequest:
-    out: DescribeAccountAttributesRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_attribute_names = el.find("attributeName")
-    if child_attribute_names is not None:
-        import capo_ec2.types.account_attribute_name_string_list
-
-        out["attribute_names"] = (
-            capo_ec2.types.account_attribute_name_string_list.deserialize_ec2_query(
-                child_attribute_names
-            )
-        )
-    return out

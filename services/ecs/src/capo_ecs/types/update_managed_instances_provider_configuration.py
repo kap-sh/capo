@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ecs.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ecs.types.auto_repair_configuration
     import capo_ecs.types.infrastructure_optimization
@@ -64,51 +62,6 @@ def serialize_aws_json_1_1(value: UpdateManagedInstancesProviderConfiguration) -
         out["autoRepairConfiguration"] = (
             capo_ecs.types.auto_repair_configuration.serialize_aws_json_1_1(
                 value["auto_repair_configuration"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateManagedInstancesProviderConfiguration:
-    out: UpdateManagedInstancesProviderConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("infrastructureRoleArn") is not None:
-        out["infrastructure_role_arn"] = data["infrastructureRoleArn"]
-    else:
-        out["infrastructure_role_arn"] = ""
-    if data.get("instanceLaunchTemplate") is not None:
-        import capo_ecs.types.instance_launch_template_update
-
-        out["instance_launch_template"] = (
-            capo_ecs.types.instance_launch_template_update.deserialize_aws_json_1_1(
-                data["instanceLaunchTemplate"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "UpdateManagedInstancesProviderConfiguration.instance_launch_template required"
-        )
-    if data.get("propagateTags") is not None:
-        import capo_ecs.types.propagate_mi_tags
-
-        out["propagate_tags"] = (
-            capo_ecs.types.propagate_mi_tags.deserialize_aws_json_1_1(
-                data["propagateTags"]
-            )
-        )
-    if data.get("infrastructureOptimization") is not None:
-        import capo_ecs.types.infrastructure_optimization
-
-        out["infrastructure_optimization"] = (
-            capo_ecs.types.infrastructure_optimization.deserialize_aws_json_1_1(
-                data["infrastructureOptimization"]
-            )
-        )
-    if data.get("autoRepairConfiguration") is not None:
-        import capo_ecs.types.auto_repair_configuration
-
-        out["auto_repair_configuration"] = (
-            capo_ecs.types.auto_repair_configuration.deserialize_aws_json_1_1(
-                data["autoRepairConfiguration"]
             )
         )
     return out

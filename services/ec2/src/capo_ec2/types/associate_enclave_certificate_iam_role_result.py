@@ -20,32 +20,6 @@ class AssociateEnclaveCertificateIamRoleResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AssociateEnclaveCertificateIamRoleResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "certificate_s3_bucket_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CertificateS3BucketName",
-                str(value["certificate_s3_bucket_name"]),
-            )
-        )
-    if "certificate_s3_object_key" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CertificateS3ObjectKey",
-                str(value["certificate_s3_object_key"]),
-            )
-        )
-    if "encryption_kms_key_id" in value:
-        pairs.append(
-            (f"{key_prefix}EncryptionKmsKeyId", str(value["encryption_kms_key_id"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AssociateEnclaveCertificateIamRoleResult:
     out: AssociateEnclaveCertificateIamRoleResult = {}  # type: ignore[typeddict-item]
     child_certificate_s3_bucket_name = el.find("certificateS3BucketName")

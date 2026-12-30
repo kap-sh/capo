@@ -19,25 +19,6 @@ class ContextChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextChange) -> dict:
-    out: dict = {}
-    if "change_type" in value:
-        import capo_networkmanager.types.context_change_type
-
-        out["ChangeType"] = (
-            capo_networkmanager.types.context_change_type.serialize_json(
-                value["change_type"]
-            )
-        )
-    if "context" in value:
-        import capo_networkmanager.types.context_entry
-
-        out["Context"] = capo_networkmanager.types.context_entry.serialize_json(
-            value["context"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ContextChange:
     out: ContextChange = {}  # type: ignore[typeddict-item]
     if data.get("ChangeType") is not None:

@@ -19,21 +19,6 @@ class ListIndexedRecoveryPointsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIndexedRecoveryPointsOutput) -> dict:
-    out: dict = {}
-    if "indexed_recovery_points" in value:
-        import capo_backup.types.indexed_recovery_point_list
-
-        out["IndexedRecoveryPoints"] = (
-            capo_backup.types.indexed_recovery_point_list.serialize_json(
-                value["indexed_recovery_points"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIndexedRecoveryPointsOutput:
     out: ListIndexedRecoveryPointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("IndexedRecoveryPoints") is not None:

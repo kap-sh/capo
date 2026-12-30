@@ -28,19 +28,6 @@ def serialize_json(value: LinkedinOAuthConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LinkedinOAuthConfigurationInput:
-    out: LinkedinOAuthConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientAuthenticationConfiguration") is not None:
-        import capo_credentialbroker_control.types.client_authentication_configuration_input
-
-        out["client_authentication_configuration"] = (
-            capo_credentialbroker_control.types.client_authentication_configuration_input.deserialize_json(
-                data["clientAuthenticationConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: LinkedinOAuthConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_authentication_configuration" in value:

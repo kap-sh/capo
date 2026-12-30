@@ -18,16 +18,3 @@ def serialize_aws_json_1_1(value: SortingConfigurationList) -> list:
     for item in value:
         out.append(capo_kendra.types.sorting_configuration.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> SortingConfigurationList:
-    import capo_kendra.types.sorting_configuration
-
-    out: SortingConfigurationList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_kendra.types.sorting_configuration.deserialize_aws_json_1_1(item)
-        )
-    return out

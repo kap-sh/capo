@@ -22,16 +22,3 @@ class DeleteMicrovmImageVersionInput(TypedDict, closed=True):
 def serialize_json(value: DeleteMicrovmImageVersionInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMicrovmImageVersionInput:
-    out: DeleteMicrovmImageVersionInput = {}  # type: ignore[typeddict-item]
-    if data.get("imageIdentifier") is not None:
-        out["image_identifier"] = data["imageIdentifier"]
-    else:
-        out["image_identifier"] = ""
-    if data.get("imageVersion") is not None:
-        out["image_version"] = data["imageVersion"]
-    else:
-        out["image_version"] = ""
-    return out

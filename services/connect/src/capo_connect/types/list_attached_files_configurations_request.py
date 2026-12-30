@@ -23,16 +23,3 @@ class ListAttachedFilesConfigurationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListAttachedFilesConfigurationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAttachedFilesConfigurationsRequest:
-    out: ListAttachedFilesConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

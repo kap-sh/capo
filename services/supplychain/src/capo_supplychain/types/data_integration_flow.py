@@ -36,42 +36,6 @@ class DataIntegrationFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlow) -> dict:
-    out: dict = {}
-    out["instanceId"] = value["instance_id"]
-    out["name"] = value["name"]
-    import capo_supplychain.types.data_integration_flow_source_list
-
-    out["sources"] = (
-        capo_supplychain.types.data_integration_flow_source_list.serialize_json(
-            value["sources"]
-        )
-    )
-    import capo_supplychain.types.data_integration_flow_transformation
-
-    out["transformation"] = (
-        capo_supplychain.types.data_integration_flow_transformation.serialize_json(
-            value["transformation"]
-        )
-    )
-    import capo_supplychain.types.data_integration_flow_target
-
-    out["target"] = capo_supplychain.types.data_integration_flow_target.serialize_json(
-        value["target"]
-    )
-    import capo_supplychain.types._prelude.timestamp
-
-    out["createdTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-        value["created_time"]
-    )
-    import capo_supplychain.types._prelude.timestamp
-
-    out["lastModifiedTime"] = capo_supplychain.types._prelude.timestamp.serialize_json(
-        value["last_modified_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataIntegrationFlow:
     out: DataIntegrationFlow = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:

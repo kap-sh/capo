@@ -32,41 +32,6 @@ class SchemaStatusDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaStatusDetail) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.schema_status
-
-    out["status"] = capo_cleanrooms.types.schema_status.serialize_json(value["status"])
-    if "reasons" in value:
-        import capo_cleanrooms.types.schema_status_reason_list
-
-        out["reasons"] = capo_cleanrooms.types.schema_status_reason_list.serialize_json(
-            value["reasons"]
-        )
-    if "analysis_rule_type" in value:
-        import capo_cleanrooms.types.analysis_rule_type
-
-        out["analysisRuleType"] = (
-            capo_cleanrooms.types.analysis_rule_type.serialize_json(
-                value["analysis_rule_type"]
-            )
-        )
-    if "configurations" in value:
-        import capo_cleanrooms.types.schema_configuration_list
-
-        out["configurations"] = (
-            capo_cleanrooms.types.schema_configuration_list.serialize_json(
-                value["configurations"]
-            )
-        )
-    import capo_cleanrooms.types.analysis_type
-
-    out["analysisType"] = capo_cleanrooms.types.analysis_type.serialize_json(
-        value["analysis_type"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> SchemaStatusDetail:
     out: SchemaStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

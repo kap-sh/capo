@@ -45,29 +45,6 @@ def serialize_json(value: SendManagedThingCommandRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendManagedThingCommandRequest:
-    out: SendManagedThingCommandRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ManagedThingId") is not None:
-        out["managed_thing_id"] = data["ManagedThingId"]
-    else:
-        out["managed_thing_id"] = ""
-    if data.get("Endpoints") is not None:
-        import capo_iot_managed_integrations.types.command_endpoints
-
-        out["endpoints"] = (
-            capo_iot_managed_integrations.types.command_endpoints.deserialize_json(
-                data["Endpoints"]
-            )
-        )
-    else:
-        out["endpoints"] = []
-    if data.get("ConnectorAssociationId") is not None:
-        out["connector_association_id"] = data["ConnectorAssociationId"]
-    if data.get("AccountAssociationId") is not None:
-        out["account_association_id"] = data["AccountAssociationId"]
-    return out
-
-
 def redact_sensitive(value: SendManagedThingCommandRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:

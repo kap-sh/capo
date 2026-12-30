@@ -18,14 +18,3 @@ def serialize_json(value: EnablementStatuses) -> list:
     for item in value:
         out.append(capo_controltower.types.enablement_status.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EnablementStatuses:
-    import capo_controltower.types.enablement_status
-
-    out: EnablementStatuses = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_controltower.types.enablement_status.deserialize_json(item))
-    return out

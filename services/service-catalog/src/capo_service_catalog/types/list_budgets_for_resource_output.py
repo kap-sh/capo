@@ -17,19 +17,6 @@ class ListBudgetsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBudgetsForResourceOutput) -> dict:
-    out: dict = {}
-    if "budgets" in value:
-        import capo_service_catalog.types.budgets
-
-        out["Budgets"] = capo_service_catalog.types.budgets.serialize_aws_json_1_1(
-            value["budgets"]
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListBudgetsForResourceOutput:
     out: ListBudgetsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Budgets") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListBudgetsForResourceOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBudgetsForResourceOutput) -> dict:
-    out: dict = {}
-    if "budgets" in value:
-        import capo_service_catalog.types.budgets
-
-        out["Budgets"] = capo_service_catalog.types.budgets.serialize_cbor(
-            value["budgets"]
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListBudgetsForResourceOutput:
     out: ListBudgetsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Budgets") is not None:

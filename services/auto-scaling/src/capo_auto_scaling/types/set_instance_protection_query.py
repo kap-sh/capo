@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.instance_ids
     import capo_auto_scaling.types.protected_from_scale_in
@@ -47,23 +45,3 @@ def serialize_query(
                 "true" if value["protected_from_scale_in"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> SetInstanceProtectionQuery:
-    out: SetInstanceProtectionQuery = {}  # type: ignore[typeddict-item]
-    child_instance_ids = el.find("InstanceIds")
-    if child_instance_ids is not None:
-        import capo_auto_scaling.types.instance_ids
-
-        out["instance_ids"] = capo_auto_scaling.types.instance_ids.deserialize_query(
-            child_instance_ids
-        )
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_protected_from_scale_in = el.find("ProtectedFromScaleIn")
-    if child_protected_from_scale_in is not None:
-        out["protected_from_scale_in"] = (
-            child_protected_from_scale_in.text or ""
-        ).lower() == "true"
-    return out

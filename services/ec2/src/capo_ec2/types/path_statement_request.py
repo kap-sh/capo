@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.packet_header_statement_request
     import capo_ec2.types.resource_statement_request
@@ -41,26 +39,3 @@ def serialize_ec2_query(
         capo_ec2.types.resource_statement_request.serialize_ec2_query(
             value["resource_statement"], pairs, f"{key_prefix}ResourceStatement"
         )
-
-
-def deserialize_ec2_query(el: Element) -> PathStatementRequest:
-    out: PathStatementRequest = {}  # type: ignore[typeddict-item]
-    child_packet_header_statement = el.find("PacketHeaderStatement")
-    if child_packet_header_statement is not None:
-        import capo_ec2.types.packet_header_statement_request
-
-        out["packet_header_statement"] = (
-            capo_ec2.types.packet_header_statement_request.deserialize_ec2_query(
-                child_packet_header_statement
-            )
-        )
-    child_resource_statement = el.find("ResourceStatement")
-    if child_resource_statement is not None:
-        import capo_ec2.types.resource_statement_request
-
-        out["resource_statement"] = (
-            capo_ec2.types.resource_statement_request.deserialize_ec2_query(
-                child_resource_statement
-            )
-        )
-    return out

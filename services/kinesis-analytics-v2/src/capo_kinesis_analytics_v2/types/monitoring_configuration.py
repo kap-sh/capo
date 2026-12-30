@@ -50,38 +50,3 @@ def serialize_aws_json_1_1(value: MonitoringConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MonitoringConfiguration:
-    out: MonitoringConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationType") is not None:
-        import capo_kinesis_analytics_v2.types.configuration_type
-
-        out["configuration_type"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.deserialize_aws_json_1_1(
-                data["ConfigurationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["configuration_type"] = typing.cast(
-            "capo_kinesis_analytics_v2.types.configuration_type.ConfigurationType", ""
-        )
-    if data.get("MetricsLevel") is not None:
-        import capo_kinesis_analytics_v2.types.metrics_level
-
-        out["metrics_level"] = (
-            capo_kinesis_analytics_v2.types.metrics_level.deserialize_aws_json_1_1(
-                data["MetricsLevel"]
-            )
-        )
-    if data.get("LogLevel") is not None:
-        import capo_kinesis_analytics_v2.types.log_level
-
-        out["log_level"] = (
-            capo_kinesis_analytics_v2.types.log_level.deserialize_aws_json_1_1(
-                data["LogLevel"]
-            )
-        )
-    return out

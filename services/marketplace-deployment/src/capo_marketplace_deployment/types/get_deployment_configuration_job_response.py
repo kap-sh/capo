@@ -38,49 +38,6 @@ class GetDeploymentConfigurationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeploymentConfigurationJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    import capo_marketplace_deployment.types.deployment_configuration_detail
-
-    out["configuration"] = (
-        capo_marketplace_deployment.types.deployment_configuration_detail.serialize_json(
-            value["configuration"]
-        )
-    )
-    import capo_marketplace_deployment.types.deployment_configuration_job_status
-
-    out["status"] = (
-        capo_marketplace_deployment.types.deployment_configuration_job_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_marketplace_deployment._protocol.serialize
-
-    out["createdAt"] = capo_marketplace_deployment._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "configuration_arn" in value:
-        out["configurationArn"] = value["configuration_arn"]
-    if "ended_at" in value:
-        import capo_marketplace_deployment._protocol.serialize
-
-        out["endedAt"] = capo_marketplace_deployment._protocol.serialize.fmt_date_time(
-            value["ended_at"]
-        )
-    if "error_code" in value:
-        import capo_marketplace_deployment.types.deployment_configuration_job_error_code
-
-        out["errorCode"] = (
-            capo_marketplace_deployment.types.deployment_configuration_job_error_code.serialize_json(
-                value["error_code"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDeploymentConfigurationJobResponse:
     out: GetDeploymentConfigurationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

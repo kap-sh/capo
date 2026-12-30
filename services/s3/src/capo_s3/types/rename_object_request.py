@@ -63,18 +63,3 @@ class RenameObjectRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: RenameObjectRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> RenameObjectRequest:
-    out: RenameObjectRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_key = el.find("Key")
-    if child_key is not None:
-        out["key"] = str(child_key.text or "")
-    else:
-        out["key"] = ""
-    return out

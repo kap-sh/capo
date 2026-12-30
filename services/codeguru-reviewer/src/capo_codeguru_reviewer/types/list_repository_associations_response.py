@@ -19,21 +19,6 @@ class ListRepositoryAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRepositoryAssociationsResponse) -> dict:
-    out: dict = {}
-    if "repository_association_summaries" in value:
-        import capo_codeguru_reviewer.types.repository_association_summaries
-
-        out["RepositoryAssociationSummaries"] = (
-            capo_codeguru_reviewer.types.repository_association_summaries.serialize_json(
-                value["repository_association_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRepositoryAssociationsResponse:
     out: ListRepositoryAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryAssociationSummaries") is not None:

@@ -18,18 +18,6 @@ class ExportQAppSessionDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportQAppSessionDataOutput) -> dict:
-    out: dict = {}
-    out["csvFileLink"] = value["csv_file_link"]
-    import capo_qapps.types.q_apps_timestamp
-
-    out["expiresAt"] = capo_qapps.types.q_apps_timestamp.serialize_json(
-        value["expires_at"]
-    )
-    out["sessionArn"] = value["session_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportQAppSessionDataOutput:
     out: ExportQAppSessionDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("csvFileLink") is not None:

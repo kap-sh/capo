@@ -63,37 +63,6 @@ def serialize_json(value: UpdateControlRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateControlRequest:
-    out: UpdateControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("controlId") is not None:
-        out["control_id"] = data["controlId"]
-    else:
-        out["control_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("testingInformation") is not None:
-        out["testing_information"] = data["testingInformation"]
-    if data.get("actionPlanTitle") is not None:
-        out["action_plan_title"] = data["actionPlanTitle"]
-    if data.get("actionPlanInstructions") is not None:
-        out["action_plan_instructions"] = data["actionPlanInstructions"]
-    if data.get("controlMappingSources") is not None:
-        import capo_auditmanager.types.control_mapping_sources
-
-        out["control_mapping_sources"] = (
-            capo_auditmanager.types.control_mapping_sources.deserialize_json(
-                data["controlMappingSources"]
-            )
-        )
-    else:
-        out["control_mapping_sources"] = []
-    return out
-
-
 def redact_sensitive(value: UpdateControlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -18,17 +18,6 @@ class ETag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ETag) -> dict:
-    out: dict = {}
-    if "algorithm" in value:
-        out["algorithm"] = value["algorithm"]
-    if "source1" in value:
-        out["source1"] = value["source1"]
-    if "source2" in value:
-        out["source2"] = value["source2"]
-    return out
-
-
 def deserialize_json(data: dict) -> ETag:
     out: ETag = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:

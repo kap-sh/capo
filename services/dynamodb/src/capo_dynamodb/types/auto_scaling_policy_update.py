@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_dynamodb.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_dynamodb.types.auto_scaling_policy_name
     import capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_update
@@ -32,23 +30,4 @@ def serialize_aws_json_1_0(value: AutoScalingPolicyUpdate) -> dict:
             value["target_tracking_scaling_policy_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingPolicyUpdate:
-    out: AutoScalingPolicyUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("PolicyName") is not None:
-        out["policy_name"] = data["PolicyName"]
-    if data.get("TargetTrackingScalingPolicyConfiguration") is not None:
-        import capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_update
-
-        out["target_tracking_scaling_policy_configuration"] = (
-            capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_update.deserialize_aws_json_1_0(
-                data["TargetTrackingScalingPolicyConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "AutoScalingPolicyUpdate.target_tracking_scaling_policy_configuration required"
-        )
     return out

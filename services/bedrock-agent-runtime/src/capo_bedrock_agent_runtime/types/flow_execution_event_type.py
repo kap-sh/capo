@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentruntime#FlowExecutionEventType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FlowExecutionEventType: TypeAlias = Literal[
     "Node",
@@ -11,7 +11,3 @@ FlowExecutionEventType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: FlowExecutionEventType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> FlowExecutionEventType:
-    return cast(FlowExecutionEventType, data)

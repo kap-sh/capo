@@ -34,38 +34,6 @@ class RouteTransitPlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitPlace) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "original_position" in value:
-        import capo_geo_routes.types.position23
-
-        out["OriginalPosition"] = capo_geo_routes.types.position23.serialize_json(
-            value["original_position"]
-        )
-    import capo_geo_routes.types.position23
-
-    out["Position"] = capo_geo_routes.types.position23.serialize_json(value["position"])
-    if "station_details" in value:
-        import capo_geo_routes.types.route_station_details
-
-        out["StationDetails"] = (
-            capo_geo_routes.types.route_station_details.serialize_json(
-                value["station_details"]
-            )
-        )
-    if "type" in value:
-        import capo_geo_routes.types.route_transit_place_type
-
-        out["Type"] = capo_geo_routes.types.route_transit_place_type.serialize_json(
-            value["type"]
-        )
-    if "waypoint_index" in value:
-        out["WaypointIndex"] = value["waypoint_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransitPlace:
     out: RouteTransitPlace = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

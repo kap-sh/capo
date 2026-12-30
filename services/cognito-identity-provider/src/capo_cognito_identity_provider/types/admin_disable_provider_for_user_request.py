@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_cognito_identity_provider.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.provider_user_identifier_type
     import capo_cognito_identity_provider.types.string_type
@@ -29,23 +27,4 @@ def serialize_aws_json_1_1(value: AdminDisableProviderForUserRequest) -> dict:
             value["user"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AdminDisableProviderForUserRequest:
-    out: AdminDisableProviderForUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("User") is not None:
-        import capo_cognito_identity_provider.types.provider_user_identifier_type
-
-        out["user"] = (
-            capo_cognito_identity_provider.types.provider_user_identifier_type.deserialize_aws_json_1_1(
-                data["User"]
-            )
-        )
-    else:
-        raise DeserializationError("AdminDisableProviderForUserRequest.user required")
     return out

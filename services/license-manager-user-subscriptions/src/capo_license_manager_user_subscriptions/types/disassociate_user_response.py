@@ -16,18 +16,6 @@ class DisassociateUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateUserResponse) -> dict:
-    out: dict = {}
-    import capo_license_manager_user_subscriptions.types.instance_user_summary
-
-    out["InstanceUserSummary"] = (
-        capo_license_manager_user_subscriptions.types.instance_user_summary.serialize_json(
-            value["instance_user_summary"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateUserResponse:
     out: DisassociateUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceUserSummary") is not None:

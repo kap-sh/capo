@@ -14,16 +14,6 @@ class EphemeralDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemeralDetails) -> dict:
-    out: dict = {}
-    import capo_dsql.types._prelude.timestamp
-
-    out["clusterWillBeDeletedAt"] = capo_dsql.types._prelude.timestamp.serialize_json(
-        value["cluster_will_be_deleted_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EphemeralDetails:
     out: EphemeralDetails = {}  # type: ignore[typeddict-item]
     if data.get("clusterWillBeDeletedAt") is not None:

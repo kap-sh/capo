@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: ListMessageMoveTasksRequest) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListMessageMoveTasksRequest:
-    out: ListMessageMoveTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceArn") is not None:
-        out["source_arn"] = data["SourceArn"]
-    else:
-        out["source_arn"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

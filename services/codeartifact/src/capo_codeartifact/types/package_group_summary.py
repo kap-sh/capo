@@ -46,43 +46,6 @@ class PackageGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageGroupSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "pattern" in value:
-        out["pattern"] = value["pattern"]
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "domain_owner" in value:
-        out["domainOwner"] = value["domain_owner"]
-    if "created_time" in value:
-        import capo_codeartifact.types.timestamp
-
-        out["createdTime"] = capo_codeartifact.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "contact_info" in value:
-        out["contactInfo"] = value["contact_info"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "origin_configuration" in value:
-        import capo_codeartifact.types.package_group_origin_configuration
-
-        out["originConfiguration"] = (
-            capo_codeartifact.types.package_group_origin_configuration.serialize_json(
-                value["origin_configuration"]
-            )
-        )
-    if "parent" in value:
-        import capo_codeartifact.types.package_group_reference
-
-        out["parent"] = capo_codeartifact.types.package_group_reference.serialize_json(
-            value["parent"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PackageGroupSummary:
     out: PackageGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -9,15 +9,6 @@ MetadataForms: TypeAlias = list["capo_datazone.types.form_output.FormOutput"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataForms) -> list:
-    import capo_datazone.types.form_output
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.form_output.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> MetadataForms:
     import capo_datazone.types.form_output
 

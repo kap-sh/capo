@@ -19,15 +19,6 @@ class CreateLifecyclePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLifecyclePolicyResponse) -> dict:
-    out: dict = {}
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    if "lifecycle_policy_arn" in value:
-        out["lifecyclePolicyArn"] = value["lifecycle_policy_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLifecyclePolicyResponse:
     out: CreateLifecyclePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:

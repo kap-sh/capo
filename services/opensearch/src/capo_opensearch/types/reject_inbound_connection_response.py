@@ -16,17 +16,6 @@ class RejectInboundConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectInboundConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection" in value:
-        import capo_opensearch.types.inbound_connection
-
-        out["Connection"] = capo_opensearch.types.inbound_connection.serialize_json(
-            value["connection"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RejectInboundConnectionResponse:
     out: RejectInboundConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:

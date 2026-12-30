@@ -34,34 +34,6 @@ class AwsProductDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsProductDetails) -> dict:
-    out: dict = {}
-    out["ProductCode"] = value["product_code"]
-    if "service_code" in value:
-        out["ServiceCode"] = value["service_code"]
-    import capo_partnercentral_selling.types.string_list
-
-    out["Categories"] = (
-        capo_partnercentral_selling.types.string_list.serialize_aws_json_1_0(
-            value["categories"]
-        )
-    )
-    if "amount" in value:
-        out["Amount"] = value["amount"]
-    if "optimized_amount" in value:
-        out["OptimizedAmount"] = value["optimized_amount"]
-    if "potential_savings_amount" in value:
-        out["PotentialSavingsAmount"] = value["potential_savings_amount"]
-    import capo_partnercentral_selling.types.aws_product_optimizations_list
-
-    out["Optimizations"] = (
-        capo_partnercentral_selling.types.aws_product_optimizations_list.serialize_aws_json_1_0(
-            value["optimizations"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsProductDetails:
     out: AwsProductDetails = {}  # type: ignore[typeddict-item]
     if data.get("ProductCode") is not None:

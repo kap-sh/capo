@@ -20,15 +20,6 @@ class ActivateReadSetSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActivateReadSetSourceItem) -> dict:
-    out: dict = {}
-    out["readSetId"] = value["read_set_id"]
-    out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActivateReadSetSourceItem:
     out: ActivateReadSetSourceItem = {}  # type: ignore[typeddict-item]
     if data.get("readSetId") is not None:

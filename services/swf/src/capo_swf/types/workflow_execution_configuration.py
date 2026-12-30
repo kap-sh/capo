@@ -32,27 +32,6 @@ class WorkflowExecutionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WorkflowExecutionConfiguration) -> dict:
-    out: dict = {}
-    out["taskStartToCloseTimeout"] = value["task_start_to_close_timeout"]
-    out["executionStartToCloseTimeout"] = value["execution_start_to_close_timeout"]
-    import capo_swf.types.task_list
-
-    out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
-        value["task_list"]
-    )
-    if "task_priority" in value:
-        out["taskPriority"] = value["task_priority"]
-    import capo_swf.types.child_policy
-
-    out["childPolicy"] = capo_swf.types.child_policy.serialize_aws_json_1_0(
-        value["child_policy"]
-    )
-    if "lambda_role" in value:
-        out["lambdaRole"] = value["lambda_role"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionConfiguration:
     out: WorkflowExecutionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("taskStartToCloseTimeout") is not None:

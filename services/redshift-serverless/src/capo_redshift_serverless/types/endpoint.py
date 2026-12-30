@@ -20,23 +20,6 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Endpoint) -> dict:
-    out: dict = {}
-    if "address" in value:
-        out["address"] = value["address"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "vpc_endpoints" in value:
-        import capo_redshift_serverless.types.vpc_endpoint_list
-
-        out["vpcEndpoints"] = (
-            capo_redshift_serverless.types.vpc_endpoint_list.serialize_aws_json_1_1(
-                value["vpc_endpoints"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("address") is not None:

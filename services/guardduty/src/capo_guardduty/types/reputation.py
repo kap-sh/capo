@@ -18,17 +18,6 @@ class Reputation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Reputation) -> dict:
-    out: dict = {}
-    if "finding_time_disposition" in value:
-        out["findingTimeDisposition"] = value["finding_time_disposition"]
-    if "current_disposition" in value:
-        out["currentDisposition"] = value["current_disposition"]
-    if "reputation_comparison" in value:
-        out["reputationComparison"] = value["reputation_comparison"]
-    return out
-
-
 def deserialize_json(data: dict) -> Reputation:
     out: Reputation = {}  # type: ignore[typeddict-item]
     if data.get("findingTimeDisposition") is not None:

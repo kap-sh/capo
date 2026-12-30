@@ -19,15 +19,6 @@ class TooManyRequestsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooManyRequestsException_) -> dict:
-    out: dict = {}
-    if "limit_type" in value:
-        out["limitType"] = value["limit_type"]
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> TooManyRequestsException_:
     out: TooManyRequestsException_ = {}  # type: ignore[typeddict-item]
     if data.get("limitType") is not None:

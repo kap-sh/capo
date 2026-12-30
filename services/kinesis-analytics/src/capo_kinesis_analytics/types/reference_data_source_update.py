@@ -51,30 +51,3 @@ def serialize_aws_json_1_1(value: ReferenceDataSourceUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReferenceDataSourceUpdate:
-    out: ReferenceDataSourceUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("ReferenceId") is not None:
-        out["reference_id"] = data["ReferenceId"]
-    else:
-        out["reference_id"] = ""
-    if data.get("TableNameUpdate") is not None:
-        out["table_name_update"] = data["TableNameUpdate"]
-    if data.get("S3ReferenceDataSourceUpdate") is not None:
-        import capo_kinesis_analytics.types.s3_reference_data_source_update
-
-        out["s3_reference_data_source_update"] = (
-            capo_kinesis_analytics.types.s3_reference_data_source_update.deserialize_aws_json_1_1(
-                data["S3ReferenceDataSourceUpdate"]
-            )
-        )
-    if data.get("ReferenceSchemaUpdate") is not None:
-        import capo_kinesis_analytics.types.source_schema
-
-        out["reference_schema_update"] = (
-            capo_kinesis_analytics.types.source_schema.deserialize_aws_json_1_1(
-                data["ReferenceSchemaUpdate"]
-            )
-        )
-    return out

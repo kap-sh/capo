@@ -25,25 +25,6 @@ def serialize_json(value: PutDialRequestBatchRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PutDialRequestBatchRequest:
-    out: PutDialRequestBatchRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("dialRequests") is not None:
-        import capo_connectcampaigns.types.dial_request_list
-
-        out["dial_requests"] = (
-            capo_connectcampaigns.types.dial_request_list.deserialize_json(
-                data["dialRequests"]
-            )
-        )
-    else:
-        out["dial_requests"] = []
-    return out
-
-
 def redact_sensitive(value: PutDialRequestBatchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dial_requests" in value:

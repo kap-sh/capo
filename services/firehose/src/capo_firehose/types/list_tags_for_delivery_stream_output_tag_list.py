@@ -9,15 +9,6 @@ ListTagsForDeliveryStreamOutputTagList: TypeAlias = list["capo_firehose.types.ta
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForDeliveryStreamOutputTagList) -> list:
-    import capo_firehose.types.tag
-
-    out: list = []
-    for item in value:
-        out.append(capo_firehose.types.tag.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ListTagsForDeliveryStreamOutputTagList:
     import capo_firehose.types.tag
 

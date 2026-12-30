@@ -22,27 +22,6 @@ class ListServerCertificatesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListServerCertificatesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.server_certificate_metadata_list_type
-
-    capo_iam.types.server_certificate_metadata_list_type.serialize_query(
-        value["server_certificate_metadata_list"],
-        pairs,
-        f"{key_prefix}ServerCertificateMetadataList",
-    )
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> ListServerCertificatesResponse:
     out: ListServerCertificatesResponse = {}  # type: ignore[typeddict-item]
     child_server_certificate_metadata_list = el.find("ServerCertificateMetadataList")

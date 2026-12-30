@@ -9,13 +9,6 @@ class AuroraDbClusterStorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AuroraDbClusterStorageConfiguration) -> dict:
-    out: dict = {}
-    if "storage_type" in value:
-        out["storageType"] = value["storage_type"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AuroraDbClusterStorageConfiguration:
     out: AuroraDbClusterStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:

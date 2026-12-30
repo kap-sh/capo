@@ -25,15 +25,6 @@ def serialize_json(value: RouteAllowOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteAllowOptions:
-    out: RouteAllowOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Hot") is not None:
-        out["hot"] = data["Hot"]
-    if data.get("Hov") is not None:
-        out["hov"] = data["Hov"]
-    return out
-
-
 def redact_sensitive(value: RouteAllowOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "hot" in value:

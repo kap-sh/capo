@@ -22,26 +22,8 @@ def serialize_aws_json_1_0(value: CancelAgreementRequestInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CancelAgreementRequestInput:
-    out: CancelAgreementRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementRequestId") is not None:
-        out["agreement_request_id"] = data["agreementRequestId"]
-    else:
-        out["agreement_request_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CancelAgreementRequestInput) -> dict:
     out: dict = {}
     out["agreementRequestId"] = value["agreement_request_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CancelAgreementRequestInput:
-    out: CancelAgreementRequestInput = {}  # type: ignore[typeddict-item]
-    if data.get("agreementRequestId") is not None:
-        out["agreement_request_id"] = data["agreementRequestId"]
-    else:
-        out["agreement_request_id"] = ""
     return out

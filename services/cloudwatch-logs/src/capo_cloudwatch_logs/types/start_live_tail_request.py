@@ -56,36 +56,3 @@ def serialize_aws_json_1_1(value: StartLiveTailRequest) -> dict:
     if "log_event_filter_pattern" in value:
         out["logEventFilterPattern"] = value["log_event_filter_pattern"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartLiveTailRequest:
-    out: StartLiveTailRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupIdentifiers") is not None:
-        import capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers
-
-        out["log_group_identifiers"] = (
-            capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers.deserialize_aws_json_1_1(
-                data["logGroupIdentifiers"]
-            )
-        )
-    else:
-        out["log_group_identifiers"] = []
-    if data.get("logStreamNames") is not None:
-        import capo_cloudwatch_logs.types.input_log_stream_names
-
-        out["log_stream_names"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.deserialize_aws_json_1_1(
-                data["logStreamNames"]
-            )
-        )
-    if data.get("logStreamNamePrefixes") is not None:
-        import capo_cloudwatch_logs.types.input_log_stream_names
-
-        out["log_stream_name_prefixes"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.deserialize_aws_json_1_1(
-                data["logStreamNamePrefixes"]
-            )
-        )
-    if data.get("logEventFilterPattern") is not None:
-        out["log_event_filter_pattern"] = data["logEventFilterPattern"]
-    return out

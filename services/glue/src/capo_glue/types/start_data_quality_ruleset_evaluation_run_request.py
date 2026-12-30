@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_glue.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_glue.types.data_quality_evaluation_run_additional_run_options
     import capo_glue.types.data_source
@@ -74,55 +72,6 @@ def serialize_aws_json_1_1(value: StartDataQualityRulesetEvaluationRunRequest) -
         out["AdditionalDataSources"] = (
             capo_glue.types.data_source_map.serialize_aws_json_1_1(
                 value["additional_data_sources"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartDataQualityRulesetEvaluationRunRequest:
-    out: StartDataQualityRulesetEvaluationRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DataSource") is not None:
-        import capo_glue.types.data_source
-
-        out["data_source"] = capo_glue.types.data_source.deserialize_aws_json_1_1(
-            data["DataSource"]
-        )
-    else:
-        raise DeserializationError(
-            "StartDataQualityRulesetEvaluationRunRequest.data_source required"
-        )
-    if data.get("Role") is not None:
-        out["role"] = data["Role"]
-    else:
-        out["role"] = ""
-    if data.get("NumberOfWorkers") is not None:
-        out["number_of_workers"] = data["NumberOfWorkers"]
-    if data.get("Timeout") is not None:
-        out["timeout"] = data["Timeout"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("AdditionalRunOptions") is not None:
-        import capo_glue.types.data_quality_evaluation_run_additional_run_options
-
-        out["additional_run_options"] = (
-            capo_glue.types.data_quality_evaluation_run_additional_run_options.deserialize_aws_json_1_1(
-                data["AdditionalRunOptions"]
-            )
-        )
-    if data.get("RulesetNames") is not None:
-        import capo_glue.types.ruleset_names
-
-        out["ruleset_names"] = capo_glue.types.ruleset_names.deserialize_aws_json_1_1(
-            data["RulesetNames"]
-        )
-    else:
-        out["ruleset_names"] = []
-    if data.get("AdditionalDataSources") is not None:
-        import capo_glue.types.data_source_map
-
-        out["additional_data_sources"] = (
-            capo_glue.types.data_source_map.deserialize_aws_json_1_1(
-                data["AdditionalDataSources"]
             )
         )
     return out

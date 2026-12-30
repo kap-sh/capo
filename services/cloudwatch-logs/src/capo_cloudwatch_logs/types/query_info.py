@@ -46,47 +46,6 @@ class QueryInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryInfo) -> dict:
-    out: dict = {}
-    if "query_language" in value:
-        import capo_cloudwatch_logs.types.query_language
-
-        out["queryLanguage"] = (
-            capo_cloudwatch_logs.types.query_language.serialize_aws_json_1_1(
-                value["query_language"]
-            )
-        )
-    if "query_id" in value:
-        out["queryId"] = value["query_id"]
-    if "query_string" in value:
-        out["queryString"] = value["query_string"]
-    if "status" in value:
-        import capo_cloudwatch_logs.types.query_status
-
-        out["status"] = capo_cloudwatch_logs.types.query_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "create_time" in value:
-        out["createTime"] = value["create_time"]
-    if "log_group_name" in value:
-        out["logGroupName"] = value["log_group_name"]
-    if "query_duration" in value:
-        out["queryDuration"] = value["query_duration"]
-    if "bytes_scanned" in value:
-        out["bytesScanned"] = (
-            "NaN"
-            if value["bytes_scanned"] != value["bytes_scanned"]
-            else "Infinity"
-            if value["bytes_scanned"] == float("inf")
-            else "-Infinity"
-            if value["bytes_scanned"] == float("-inf")
-            else value["bytes_scanned"]
-        )
-    if "user_identity" in value:
-        out["userIdentity"] = value["user_identity"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueryInfo:
     out: QueryInfo = {}  # type: ignore[typeddict-item]
     if data.get("queryLanguage") is not None:

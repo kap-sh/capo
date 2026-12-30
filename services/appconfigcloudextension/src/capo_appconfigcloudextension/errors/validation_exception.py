@@ -24,27 +24,6 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidationException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    import capo_appconfigcloudextension.types.validation_exception_reason
-
-    out["reason"] = (
-        capo_appconfigcloudextension.types.validation_exception_reason.serialize_aws_json_1_1(
-            value["reason"]
-        )
-    )
-    if "errors" in value:
-        import capo_appconfigcloudextension.types.validation_errors
-
-        out["errors"] = (
-            capo_appconfigcloudextension.types.validation_errors.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

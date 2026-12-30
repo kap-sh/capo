@@ -16,18 +16,6 @@ class DeleteCoipCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteCoipCidrResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "coip_cidr" in value:
-        import capo_ec2.types.coip_cidr
-
-        capo_ec2.types.coip_cidr.serialize_ec2_query(
-            value["coip_cidr"], pairs, f"{key_prefix}CoipCidr"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DeleteCoipCidrResult:
     out: DeleteCoipCidrResult = {}  # type: ignore[typeddict-item]
     child_coip_cidr = el.find("coipCidr")

@@ -29,25 +29,6 @@ def serialize_json(value: BatchPutGeofenceRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchPutGeofenceRequest:
-    out: BatchPutGeofenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionName") is not None:
-        out["collection_name"] = data["CollectionName"]
-    else:
-        out["collection_name"] = ""
-    if data.get("Entries") is not None:
-        import capo_location.types.batch_put_geofence_request_entry_list
-
-        out["entries"] = (
-            capo_location.types.batch_put_geofence_request_entry_list.deserialize_json(
-                data["Entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out
-
-
 def redact_sensitive(value: BatchPutGeofenceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:

@@ -17,15 +17,6 @@ class ExperimentS3LogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentS3LogConfiguration) -> dict:
-    out: dict = {}
-    if "bucket_name" in value:
-        out["bucketName"] = value["bucket_name"]
-    if "prefix" in value:
-        out["prefix"] = value["prefix"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentS3LogConfiguration:
     out: ExperimentS3LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:

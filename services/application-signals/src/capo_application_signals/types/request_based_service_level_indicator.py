@@ -26,36 +26,6 @@ class RequestBasedServiceLevelIndicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestBasedServiceLevelIndicator) -> dict:
-    out: dict = {}
-    import capo_application_signals.types.request_based_service_level_indicator_metric
-
-    out["RequestBasedSliMetric"] = (
-        capo_application_signals.types.request_based_service_level_indicator_metric.serialize_json(
-            value["request_based_sli_metric"]
-        )
-    )
-    if "metric_threshold" in value:
-        out["MetricThreshold"] = (
-            "NaN"
-            if value["metric_threshold"] != value["metric_threshold"]
-            else "Infinity"
-            if value["metric_threshold"] == float("inf")
-            else "-Infinity"
-            if value["metric_threshold"] == float("-inf")
-            else value["metric_threshold"]
-        )
-    if "comparison_operator" in value:
-        import capo_application_signals.types.service_level_indicator_comparison_operator
-
-        out["ComparisonOperator"] = (
-            capo_application_signals.types.service_level_indicator_comparison_operator.serialize_json(
-                value["comparison_operator"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicator:
     out: RequestBasedServiceLevelIndicator = {}  # type: ignore[typeddict-item]
     if data.get("RequestBasedSliMetric") is not None:

@@ -21,21 +21,6 @@ class PullRequestSourceReferenceUpdatedEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: PullRequestSourceReferenceUpdatedEventMetadata,
-) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "before_commit_id" in value:
-        out["beforeCommitId"] = value["before_commit_id"]
-    if "after_commit_id" in value:
-        out["afterCommitId"] = value["after_commit_id"]
-    if "merge_base" in value:
-        out["mergeBase"] = value["merge_base"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> PullRequestSourceReferenceUpdatedEventMetadata:

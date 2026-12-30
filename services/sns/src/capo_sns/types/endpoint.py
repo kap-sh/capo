@@ -19,18 +19,6 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Endpoint, pairs: list[tuple[str, str]], prefix: str) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "endpoint_arn" in value:
-        pairs.append((f"{key_prefix}EndpointArn", str(value["endpoint_arn"])))
-    if "attributes" in value:
-        import capo_sns.types.map_string_to_string
-
-        capo_sns.types.map_string_to_string.serialize_query(
-            value["attributes"], pairs, f"{key_prefix}Attributes"
-        )
-
-
 def deserialize_query(el: Element) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     child_endpoint_arn = el.find("EndpointArn")

@@ -25,35 +25,6 @@ class ClusterOperationV2Serverless(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterOperationV2Serverless) -> dict:
-    out: dict = {}
-    if "source_cluster_info" in value:
-        import capo_kafka.types.serverless_connectivity_info
-
-        out["sourceClusterInfo"] = (
-            capo_kafka.types.serverless_connectivity_info.serialize_json(
-                value["source_cluster_info"]
-            )
-        )
-    if "target_cluster_info" in value:
-        import capo_kafka.types.serverless_connectivity_info
-
-        out["targetClusterInfo"] = (
-            capo_kafka.types.serverless_connectivity_info.serialize_json(
-                value["target_cluster_info"]
-            )
-        )
-    if "vpc_connection_info" in value:
-        import capo_kafka.types.vpc_connection_info_serverless
-
-        out["vpcConnectionInfo"] = (
-            capo_kafka.types.vpc_connection_info_serverless.serialize_json(
-                value["vpc_connection_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClusterOperationV2Serverless:
     out: ClusterOperationV2Serverless = {}  # type: ignore[typeddict-item]
     if data.get("sourceClusterInfo") is not None:

@@ -51,32 +51,3 @@ def serialize_aws_json_1_1(value: GetScheduledQueryHistoryRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetScheduledQueryHistoryRequest:
-    out: GetScheduledQueryHistoryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("startTime") is not None:
-        out["start_time"] = data["startTime"]
-    else:
-        out["start_time"] = 0
-    if data.get("endTime") is not None:
-        out["end_time"] = data["endTime"]
-    else:
-        out["end_time"] = 0
-    if data.get("executionStatuses") is not None:
-        import capo_cloudwatch_logs.types.execution_status_list
-
-        out["execution_statuses"] = (
-            capo_cloudwatch_logs.types.execution_status_list.deserialize_aws_json_1_1(
-                data["executionStatuses"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

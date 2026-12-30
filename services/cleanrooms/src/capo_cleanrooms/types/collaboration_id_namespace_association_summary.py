@@ -48,43 +48,6 @@ class CollaborationIdNamespaceAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationIdNamespaceAssociationSummary) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    out["id"] = value["id"]
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["updateTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    out["collaborationArn"] = value["collaboration_arn"]
-    out["collaborationId"] = value["collaboration_id"]
-    out["creatorAccountId"] = value["creator_account_id"]
-    import capo_cleanrooms.types.id_namespace_association_input_reference_config
-
-    out["inputReferenceConfig"] = (
-        capo_cleanrooms.types.id_namespace_association_input_reference_config.serialize_json(
-            value["input_reference_config"]
-        )
-    )
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_cleanrooms.types.id_namespace_association_input_reference_properties_summary
-
-    out["inputReferenceProperties"] = (
-        capo_cleanrooms.types.id_namespace_association_input_reference_properties_summary.serialize_json(
-            value["input_reference_properties"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociationSummary:
     out: CollaborationIdNamespaceAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

@@ -48,47 +48,6 @@ class Link(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Link) -> dict:
-    out: dict = {}
-    if "link_id" in value:
-        out["LinkId"] = value["link_id"]
-    if "link_arn" in value:
-        out["LinkArn"] = value["link_arn"]
-    if "global_network_id" in value:
-        out["GlobalNetworkId"] = value["global_network_id"]
-    if "site_id" in value:
-        out["SiteId"] = value["site_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "bandwidth" in value:
-        import capo_networkmanager.types.bandwidth
-
-        out["Bandwidth"] = capo_networkmanager.types.bandwidth.serialize_json(
-            value["bandwidth"]
-        )
-    if "provider" in value:
-        out["Provider"] = value["provider"]
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "state" in value:
-        import capo_networkmanager.types.link_state
-
-        out["State"] = capo_networkmanager.types.link_state.serialize_json(
-            value["state"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Link:
     out: Link = {}  # type: ignore[typeddict-item]
     if data.get("LinkId") is not None:

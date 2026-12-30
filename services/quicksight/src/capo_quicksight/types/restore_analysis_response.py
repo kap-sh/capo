@@ -30,25 +30,6 @@ class RestoreAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreAnalysisResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "analysis_id" in value:
-        out["AnalysisId"] = value["analysis_id"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    if "restoration_failed_folder_arns" in value:
-        import capo_quicksight.types.folder_arn_list
-
-        out["RestorationFailedFolderArns"] = (
-            capo_quicksight.types.folder_arn_list.serialize_json(
-                value["restoration_failed_folder_arns"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RestoreAnalysisResponse:
     out: RestoreAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

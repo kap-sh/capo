@@ -19,21 +19,6 @@ class ListAutoMLJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAutoMLJobsResponse) -> dict:
-    out: dict = {}
-    if "auto_ml_job_summaries" in value:
-        import capo_sagemaker.types.auto_ml_job_summaries
-
-        out["AutoMLJobSummaries"] = (
-            capo_sagemaker.types.auto_ml_job_summaries.serialize_aws_json_1_1(
-                value["auto_ml_job_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAutoMLJobsResponse:
     out: ListAutoMLJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLJobSummaries") is not None:

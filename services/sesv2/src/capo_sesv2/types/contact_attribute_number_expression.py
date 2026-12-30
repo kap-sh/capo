@@ -54,40 +54,6 @@ def serialize_json(value: ContactAttributeNumberExpression) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ContactAttributeNumberExpression:
-    out: ContactAttributeNumberExpression = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("Operator") is not None:
-        import capo_sesv2.types.contact_attribute_number_operator
-
-        out["operator"] = (
-            capo_sesv2.types.contact_attribute_number_operator.deserialize_json(
-                data["Operator"]
-            )
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_sesv2.types.contact_attribute_number_operator.ContactAttributeNumberOperator",
-            "",
-        )
-    if data.get("Values") is not None:
-        import capo_sesv2.types.contact_attribute_number_values
-
-        out["values"] = (
-            capo_sesv2.types.contact_attribute_number_values.deserialize_json(
-                data["Values"]
-            )
-        )
-    if data.get("Value") is not None:
-        out["value"] = float(data["Value"])
-    return out
-
-
 def redact_sensitive(value: ContactAttributeNumberExpression) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:

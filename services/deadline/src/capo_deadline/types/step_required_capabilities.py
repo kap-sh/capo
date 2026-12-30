@@ -19,21 +19,6 @@ class StepRequiredCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepRequiredCapabilities) -> dict:
-    out: dict = {}
-    import capo_deadline.types.step_attribute_capabilities
-
-    out["attributes"] = capo_deadline.types.step_attribute_capabilities.serialize_json(
-        value["attributes"]
-    )
-    import capo_deadline.types.step_amount_capabilities
-
-    out["amounts"] = capo_deadline.types.step_amount_capabilities.serialize_json(
-        value["amounts"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StepRequiredCapabilities:
     out: StepRequiredCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:

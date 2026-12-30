@@ -24,20 +24,3 @@ def serialize_json(value: PointInTimeSource) -> dict:
 
     out["target"] = capo_dsql.types.point_in_time_target.serialize_json(value["target"])
     return out
-
-
-def deserialize_json(data: dict) -> PointInTimeSource:
-    out: PointInTimeSource = {}  # type: ignore[typeddict-item]
-    if data.get("sourceClusterIdentifier") is not None:
-        out["source_cluster_identifier"] = data["sourceClusterIdentifier"]
-    else:
-        out["source_cluster_identifier"] = ""
-    if data.get("target") is not None:
-        import capo_dsql.types.point_in_time_target
-
-        out["target"] = capo_dsql.types.point_in_time_target.deserialize_json(
-            data["target"]
-        )
-    else:
-        out["target"] = {"$unknown": {"name": ""}}
-    return out

@@ -21,21 +21,6 @@ class RecoveryInstanceDataReplicationInitiation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryInstanceDataReplicationInitiation) -> dict:
-    out: dict = {}
-    if "start_date_time" in value:
-        out["startDateTime"] = value["start_date_time"]
-    if "steps" in value:
-        import capo_drs.types.recovery_instance_data_replication_initiation_steps
-
-        out["steps"] = (
-            capo_drs.types.recovery_instance_data_replication_initiation_steps.serialize_json(
-                value["steps"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInitiation:
     out: RecoveryInstanceDataReplicationInitiation = {}  # type: ignore[typeddict-item]
     if data.get("startDateTime") is not None:

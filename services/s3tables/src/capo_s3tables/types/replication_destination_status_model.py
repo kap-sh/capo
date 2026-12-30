@@ -27,29 +27,6 @@ class ReplicationDestinationStatusModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationDestinationStatusModel) -> dict:
-    out: dict = {}
-    import capo_s3tables.types.replication_status
-
-    out["replicationStatus"] = capo_s3tables.types.replication_status.serialize_json(
-        value["replication_status"]
-    )
-    out["destinationTableBucketArn"] = value["destination_table_bucket_arn"]
-    if "destination_table_arn" in value:
-        out["destinationTableArn"] = value["destination_table_arn"]
-    if "last_successful_replicated_update" in value:
-        import capo_s3tables.types.last_successful_replicated_update
-
-        out["lastSuccessfulReplicatedUpdate"] = (
-            capo_s3tables.types.last_successful_replicated_update.serialize_json(
-                value["last_successful_replicated_update"]
-            )
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationDestinationStatusModel:
     out: ReplicationDestinationStatusModel = {}  # type: ignore[typeddict-item]
     if data.get("replicationStatus") is not None:

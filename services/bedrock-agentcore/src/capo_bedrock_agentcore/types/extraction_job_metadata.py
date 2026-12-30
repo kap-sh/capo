@@ -31,35 +31,6 @@ class ExtractionJobMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionJobMetadata) -> dict:
-    out: dict = {}
-    out["jobID"] = value["job_id"]
-    import capo_bedrock_agentcore.types.extraction_job_messages
-
-    out["messages"] = (
-        capo_bedrock_agentcore.types.extraction_job_messages.serialize_json(
-            value["messages"]
-        )
-    )
-    if "status" in value:
-        import capo_bedrock_agentcore.types.extraction_job_status
-
-        out["status"] = (
-            capo_bedrock_agentcore.types.extraction_job_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    if "strategy_id" in value:
-        out["strategyId"] = value["strategy_id"]
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "actor_id" in value:
-        out["actorId"] = value["actor_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExtractionJobMetadata:
     out: ExtractionJobMetadata = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:

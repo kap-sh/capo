@@ -28,22 +28,3 @@ def serialize_json(value: InitiateVaultLockInput) -> dict:
             value["policy"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> InitiateVaultLockInput:
-    out: InitiateVaultLockInput = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("vaultName") is not None:
-        out["vault_name"] = data["vaultName"]
-    else:
-        out["vault_name"] = ""
-    if data.get("policy") is not None:
-        import capo_glacier.types.vault_lock_policy
-
-        out["policy"] = capo_glacier.types.vault_lock_policy.deserialize_json(
-            data["policy"]
-        )
-    return out

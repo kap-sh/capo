@@ -18,20 +18,6 @@ class MatchedPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchedPolicy) -> dict:
-    out: dict = {}
-    out["uri"] = value["uri"]
-    if "matched_statements" in value:
-        import capo_iam_toolbox.types.matched_statement_list
-
-        out["matchedStatements"] = (
-            capo_iam_toolbox.types.matched_statement_list.serialize_json(
-                value["matched_statements"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MatchedPolicy:
     out: MatchedPolicy = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:

@@ -16,15 +16,6 @@ class DescribeAnywhereSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAnywhereSettings) -> dict:
-    out: dict = {}
-    if "channel_placement_group_id" in value:
-        out["channelPlacementGroupId"] = value["channel_placement_group_id"]
-    if "cluster_id" in value:
-        out["clusterId"] = value["cluster_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeAnywhereSettings:
     out: DescribeAnywhereSettings = {}  # type: ignore[typeddict-item]
     if data.get("channelPlacementGroupId") is not None:

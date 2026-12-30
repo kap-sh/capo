@@ -20,27 +20,6 @@ class ServiceInsertionSegments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceInsertionSegments) -> dict:
-    out: dict = {}
-    if "send_via" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["SendVia"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["send_via"]
-            )
-        )
-    if "send_to" in value:
-        import capo_networkmanager.types.constrained_string_list
-
-        out["SendTo"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
-                value["send_to"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceInsertionSegments:
     out: ServiceInsertionSegments = {}  # type: ignore[typeddict-item]
     if data.get("SendVia") is not None:

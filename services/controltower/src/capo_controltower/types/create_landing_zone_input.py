@@ -43,26 +43,3 @@ def serialize_json(value: CreateLandingZoneInput) -> dict:
     if "manifest" in value:
         out["manifest"] = value["manifest"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateLandingZoneInput:
-    out: CreateLandingZoneInput = {}  # type: ignore[typeddict-item]
-    if data.get("version") is not None:
-        out["version"] = data["version"]
-    else:
-        out["version"] = ""
-    if data.get("remediationTypes") is not None:
-        import capo_controltower.types.remediation_types
-
-        out["remediation_types"] = (
-            capo_controltower.types.remediation_types.deserialize_json(
-                data["remediationTypes"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_controltower.types.tag_map
-
-        out["tags"] = capo_controltower.types.tag_map.deserialize_json(data["tags"])
-    if data.get("manifest") is not None:
-        out["manifest"] = data["manifest"]
-    return out

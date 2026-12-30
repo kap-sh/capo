@@ -19,21 +19,6 @@ class S3AccessPointOpenZFSConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3AccessPointOpenZFSConfiguration) -> dict:
-    out: dict = {}
-    if "volume_id" in value:
-        out["VolumeId"] = value["volume_id"]
-    if "file_system_identity" in value:
-        import capo_fsx.types.open_zfs_file_system_identity
-
-        out["FileSystemIdentity"] = (
-            capo_fsx.types.open_zfs_file_system_identity.serialize_aws_json_1_1(
-                value["file_system_identity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> S3AccessPointOpenZFSConfiguration:
     out: S3AccessPointOpenZFSConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:

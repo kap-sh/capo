@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sts.types.arn_type
     import capo_sts.types.external_id_type
@@ -112,71 +110,3 @@ def serialize_query(
                 str(value["minimum_session_token_size"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> AssumeRoleRequest:
-    out: AssumeRoleRequest = {}  # type: ignore[typeddict-item]
-    child_role_arn = el.find("RoleArn")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    else:
-        out["role_arn"] = ""
-    child_role_session_name = el.find("RoleSessionName")
-    if child_role_session_name is not None:
-        out["role_session_name"] = str(child_role_session_name.text or "")
-    else:
-        out["role_session_name"] = ""
-    child_policy_arns = el.find("PolicyArns")
-    if child_policy_arns is not None:
-        import capo_sts.types.policy_descriptor_list_type
-
-        out["policy_arns"] = (
-            capo_sts.types.policy_descriptor_list_type.deserialize_query(
-                child_policy_arns
-            )
-        )
-    child_policy = el.find("Policy")
-    if child_policy is not None:
-        out["policy"] = str(child_policy.text or "")
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_sts.types.tag_list_type
-
-        out["tags"] = capo_sts.types.tag_list_type.deserialize_query(child_tags)
-    child_transitive_tag_keys = el.find("TransitiveTagKeys")
-    if child_transitive_tag_keys is not None:
-        import capo_sts.types.tag_key_list_type
-
-        out["transitive_tag_keys"] = capo_sts.types.tag_key_list_type.deserialize_query(
-            child_transitive_tag_keys
-        )
-    child_external_id = el.find("ExternalId")
-    if child_external_id is not None:
-        out["external_id"] = str(child_external_id.text or "")
-    child_serial_number = el.find("SerialNumber")
-    if child_serial_number is not None:
-        out["serial_number"] = str(child_serial_number.text or "")
-    child_token_code = el.find("TokenCode")
-    if child_token_code is not None:
-        out["token_code"] = str(child_token_code.text or "")
-    child_source_identity = el.find("SourceIdentity")
-    if child_source_identity is not None:
-        out["source_identity"] = str(child_source_identity.text or "")
-    child_provided_contexts = el.find("ProvidedContexts")
-    if child_provided_contexts is not None:
-        import capo_sts.types.provided_contexts_list_type
-
-        out["provided_contexts"] = (
-            capo_sts.types.provided_contexts_list_type.deserialize_query(
-                child_provided_contexts
-            )
-        )
-    child_minimum_session_token_size = el.find("MinimumSessionTokenSize")
-    if child_minimum_session_token_size is not None:
-        out["minimum_session_token_size"] = int(
-            child_minimum_session_token_size.text or ""
-        )
-    return out

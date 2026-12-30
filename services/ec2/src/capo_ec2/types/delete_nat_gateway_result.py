@@ -16,14 +16,6 @@ class DeleteNatGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteNatGatewayResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "nat_gateway_id" in value:
-        pairs.append((f"{key_prefix}NatGatewayId", str(value["nat_gateway_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> DeleteNatGatewayResult:
     out: DeleteNatGatewayResult = {}  # type: ignore[typeddict-item]
     child_nat_gateway_id = el.find("natGatewayId")

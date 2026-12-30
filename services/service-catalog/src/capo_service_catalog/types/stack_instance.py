@@ -22,23 +22,6 @@ class StackInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StackInstance) -> dict:
-    out: dict = {}
-    if "account" in value:
-        out["Account"] = value["account"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "stack_instance_status" in value:
-        import capo_service_catalog.types.stack_instance_status
-
-        out["StackInstanceStatus"] = (
-            capo_service_catalog.types.stack_instance_status.serialize_aws_json_1_1(
-                value["stack_instance_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StackInstance:
     out: StackInstance = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> StackInstance:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StackInstance) -> dict:
-    out: dict = {}
-    if "account" in value:
-        out["Account"] = value["account"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "stack_instance_status" in value:
-        import capo_service_catalog.types.stack_instance_status
-
-        out["StackInstanceStatus"] = (
-            capo_service_catalog.types.stack_instance_status.serialize_cbor(
-                value["stack_instance_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StackInstance:
     out: StackInstance = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:

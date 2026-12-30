@@ -11,17 +11,6 @@ ScansWithMostOpenCriticalFindings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScansWithMostOpenCriticalFindings) -> list:
-    import capo_codeguru_security.types.scan_name_with_finding_num
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_codeguru_security.types.scan_name_with_finding_num.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ScansWithMostOpenCriticalFindings:
     import capo_codeguru_security.types.scan_name_with_finding_num
 

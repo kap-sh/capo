@@ -26,18 +26,3 @@ def serialize_json(value: BatchGetWorkerRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetWorkerRequest:
-    out: BatchGetWorkerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("identifiers") is not None:
-        import capo_deadline.types.batch_get_worker_identifiers
-
-        out["identifiers"] = (
-            capo_deadline.types.batch_get_worker_identifiers.deserialize_json(
-                data["identifiers"]
-            )
-        )
-    else:
-        out["identifiers"] = []
-    return out

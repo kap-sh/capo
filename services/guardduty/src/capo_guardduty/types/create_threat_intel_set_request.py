@@ -60,32 +60,3 @@ def serialize_json(value: CreateThreatIntelSetRequest) -> dict:
     if "expected_bucket_owner" in value:
         out["expectedBucketOwner"] = value["expected_bucket_owner"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateThreatIntelSetRequest:
-    out: CreateThreatIntelSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("format") is not None:
-        import capo_guardduty.types.threat_intel_set_format
-
-        out["format"] = capo_guardduty.types.threat_intel_set_format.deserialize_json(
-            data["format"]
-        )
-    if data.get("location") is not None:
-        out["location"] = data["location"]
-    if data.get("activate") is not None:
-        out["activate"] = data["activate"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("tags") is not None:
-        import capo_guardduty.types.tag_map
-
-        out["tags"] = capo_guardduty.types.tag_map.deserialize_json(data["tags"])
-    if data.get("expectedBucketOwner") is not None:
-        out["expected_bucket_owner"] = data["expectedBucketOwner"]
-    return out

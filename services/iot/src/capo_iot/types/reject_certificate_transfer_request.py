@@ -22,14 +22,3 @@ def serialize_json(value: RejectCertificateTransferRequest) -> dict:
     if "reject_reason" in value:
         out["rejectReason"] = value["reject_reason"]
     return out
-
-
-def deserialize_json(data: dict) -> RejectCertificateTransferRequest:
-    out: RejectCertificateTransferRequest = {}  # type: ignore[typeddict-item]
-    if data.get("certificateId") is not None:
-        out["certificate_id"] = data["certificateId"]
-    else:
-        out["certificate_id"] = ""
-    if data.get("rejectReason") is not None:
-        out["reject_reason"] = data["rejectReason"]
-    return out

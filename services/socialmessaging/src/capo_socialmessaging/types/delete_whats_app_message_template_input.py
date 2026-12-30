@@ -30,20 +30,3 @@ class DeleteWhatsAppMessageTemplateInput(TypedDict, closed=True):
 def serialize_json(value: DeleteWhatsAppMessageTemplateInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteWhatsAppMessageTemplateInput:
-    out: DeleteWhatsAppMessageTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("metaTemplateId") is not None:
-        out["meta_template_id"] = data["metaTemplateId"]
-    if data.get("deleteAllLanguages") is not None:
-        out["delete_all_languages"] = data["deleteAllLanguages"]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    else:
-        out["template_name"] = ""
-    return out

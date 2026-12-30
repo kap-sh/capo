@@ -19,17 +19,6 @@ class UnprocessableEntityException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnprocessableEntityException_) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> UnprocessableEntityException_:
     out: UnprocessableEntityException_ = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

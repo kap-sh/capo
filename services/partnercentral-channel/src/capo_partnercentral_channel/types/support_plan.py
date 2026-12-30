@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_channel.errors import DeserializationError, SerializationError
+from capo_partnercentral_channel.errors import SerializationError
 from capo_partnercentral_channel.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -69,37 +69,3 @@ def serialize_aws_json_1_0(value: SupportPlan) -> dict:
         }
     else:
         raise SerializationError("SupportPlan: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> SupportPlan:
-    if data.get("resoldEnterprise") is not None:
-        import capo_partnercentral_channel.types.resold_enterprise
-
-        return {
-            "resoldEnterprise": capo_partnercentral_channel.types.resold_enterprise.deserialize_aws_json_1_0(
-                data["resoldEnterprise"]
-            )
-        }
-    elif data.get("partnerLedSupport") is not None:
-        import capo_partnercentral_channel.types.partner_led_support
-
-        return {
-            "partnerLedSupport": capo_partnercentral_channel.types.partner_led_support.deserialize_aws_json_1_0(
-                data["partnerLedSupport"]
-            )
-        }
-    elif data.get("resoldUnifiedOperations") is not None:
-        import capo_partnercentral_channel.types.resold_unified_operations
-
-        return {
-            "resoldUnifiedOperations": capo_partnercentral_channel.types.resold_unified_operations.deserialize_aws_json_1_0(
-                data["resoldUnifiedOperations"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SupportPlan: no recognized variant key")

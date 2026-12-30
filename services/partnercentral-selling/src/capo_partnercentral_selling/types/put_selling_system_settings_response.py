@@ -19,14 +19,6 @@ class PutSellingSystemSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutSellingSystemSettingsResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    if "resource_snapshot_job_role_arn" in value:
-        out["ResourceSnapshotJobRoleArn"] = value["resource_snapshot_job_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutSellingSystemSettingsResponse:
     out: PutSellingSystemSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

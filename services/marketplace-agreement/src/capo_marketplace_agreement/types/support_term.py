@@ -24,17 +24,6 @@ class SupportTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SupportTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "refund_policy" in value:
-        out["refundPolicy"] = value["refund_policy"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SupportTerm:
     out: SupportTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
@@ -47,17 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> SupportTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SupportTerm) -> dict:
-    out: dict = {}
-    if "type" in value:
-        out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "refund_policy" in value:
-        out["refundPolicy"] = value["refund_policy"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SupportTerm:
     out: SupportTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

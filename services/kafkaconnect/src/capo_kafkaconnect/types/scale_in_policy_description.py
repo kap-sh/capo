@@ -14,12 +14,6 @@ class ScaleInPolicyDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScaleInPolicyDescription) -> dict:
-    out: dict = {}
-    out["cpuUtilizationPercentage"] = value.get("cpu_utilization_percentage", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> ScaleInPolicyDescription:
     out: ScaleInPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("cpuUtilizationPercentage") is not None:

@@ -22,23 +22,6 @@ class Certificates(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Certificates) -> dict:
-    out: dict = {}
-    if "cluster_csr" in value:
-        out["ClusterCsr"] = value["cluster_csr"]
-    if "hsm_certificate" in value:
-        out["HsmCertificate"] = value["hsm_certificate"]
-    if "aws_hardware_certificate" in value:
-        out["AwsHardwareCertificate"] = value["aws_hardware_certificate"]
-    if "manufacturer_hardware_certificate" in value:
-        out["ManufacturerHardwareCertificate"] = value[
-            "manufacturer_hardware_certificate"
-        ]
-    if "cluster_certificate" in value:
-        out["ClusterCertificate"] = value["cluster_certificate"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Certificates:
     out: Certificates = {}  # type: ignore[typeddict-item]
     if data.get("ClusterCsr") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> Certificates:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Certificates) -> dict:
-    out: dict = {}
-    if "cluster_csr" in value:
-        out["ClusterCsr"] = value["cluster_csr"]
-    if "hsm_certificate" in value:
-        out["HsmCertificate"] = value["hsm_certificate"]
-    if "aws_hardware_certificate" in value:
-        out["AwsHardwareCertificate"] = value["aws_hardware_certificate"]
-    if "manufacturer_hardware_certificate" in value:
-        out["ManufacturerHardwareCertificate"] = value[
-            "manufacturer_hardware_certificate"
-        ]
-    if "cluster_certificate" in value:
-        out["ClusterCertificate"] = value["cluster_certificate"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Certificates:
     out: Certificates = {}  # type: ignore[typeddict-item]
     if data.get("ClusterCsr") is not None:

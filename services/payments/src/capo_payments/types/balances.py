@@ -22,31 +22,6 @@ class Balances(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Balances) -> dict:
-    out: dict = {}
-    import capo_payments.types.currency_amount
-
-    out["outstanding"] = capo_payments.types.currency_amount.serialize_aws_json_1_0(
-        value["outstanding"]
-    )
-    import capo_payments.types.currency_amount
-
-    out["processing"] = capo_payments.types.currency_amount.serialize_aws_json_1_0(
-        value["processing"]
-    )
-    import capo_payments.types.currency_amount
-
-    out["settled"] = capo_payments.types.currency_amount.serialize_aws_json_1_0(
-        value["settled"]
-    )
-    import capo_payments.types.currency_amount
-
-    out["canceled"] = capo_payments.types.currency_amount.serialize_aws_json_1_0(
-        value["canceled"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Balances:
     out: Balances = {}  # type: ignore[typeddict-item]
     if data.get("outstanding") is not None:

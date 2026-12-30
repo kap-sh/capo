@@ -10,9 +10,5 @@ AcmRenewalEligibility: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmRenewalEligibility) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> AcmRenewalEligibility:
     return cast(AcmRenewalEligibility, data)

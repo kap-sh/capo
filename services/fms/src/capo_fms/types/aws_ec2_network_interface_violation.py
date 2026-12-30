@@ -19,21 +19,6 @@ class AwsEc2NetworkInterfaceViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AwsEc2NetworkInterfaceViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "violating_security_groups" in value:
-        import capo_fms.types.resource_id_list
-
-        out["ViolatingSecurityGroups"] = (
-            capo_fms.types.resource_id_list.serialize_aws_json_1_1(
-                value["violating_security_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AwsEc2NetworkInterfaceViolation:
     out: AwsEc2NetworkInterfaceViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> AwsEc2NetworkInterfaceViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AwsEc2NetworkInterfaceViolation) -> dict:
-    out: dict = {}
-    if "violation_target" in value:
-        out["ViolationTarget"] = value["violation_target"]
-    if "violating_security_groups" in value:
-        import capo_fms.types.resource_id_list
-
-        out["ViolatingSecurityGroups"] = capo_fms.types.resource_id_list.serialize_cbor(
-            value["violating_security_groups"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AwsEc2NetworkInterfaceViolation:
     out: AwsEc2NetworkInterfaceViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:

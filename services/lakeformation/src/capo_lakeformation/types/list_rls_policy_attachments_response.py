@@ -19,21 +19,6 @@ class ListRLSPolicyAttachmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRLSPolicyAttachmentsResponse) -> dict:
-    out: dict = {}
-    if "rls_policy_attachments" in value:
-        import capo_lakeformation.types.rls_policy_attachment_list
-
-        out["RLSPolicyAttachments"] = (
-            capo_lakeformation.types.rls_policy_attachment_list.serialize_json(
-                value["rls_policy_attachments"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRLSPolicyAttachmentsResponse:
     out: ListRLSPolicyAttachmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RLSPolicyAttachments") is not None:

@@ -45,36 +45,6 @@ class GetExtensionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExtensionOutput) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["displayName"] = value["display_name"]
-    out["arn"] = value["arn"]
-    out["version"] = value["version"]
-    if "overview" in value:
-        out["overview"] = value["overview"]
-    if "documentation_link" in value:
-        out["documentationLink"] = value["documentation_link"]
-    if "release_notes" in value:
-        out["releaseNotes"] = value["release_notes"]
-    import capo_cloudextensions.types.iso_timestamp
-
-    out["releasedAt"] = capo_cloudextensions.types.iso_timestamp.serialize_json(
-        value["released_at"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "configuration" in value:
-        import capo_cloudextensions.types.extension_configuration
-
-        out["configuration"] = (
-            capo_cloudextensions.types.extension_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetExtensionOutput:
     out: GetExtensionOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -39,51 +39,6 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Statistics) -> dict:
-    out: dict = {}
-    if "count" in value:
-        out["Count"] = value["count"]
-    if "count_distinct" in value:
-        out["CountDistinct"] = value["count_distinct"]
-    if "count_null" in value:
-        out["CountNull"] = value["count_null"]
-    if "count_nan" in value:
-        out["CountNan"] = value["count_nan"]
-    if "min" in value:
-        out["Min"] = value["min"]
-    if "max" in value:
-        out["Max"] = value["max"]
-    if "avg" in value:
-        out["Avg"] = (
-            "NaN"
-            if value["avg"] != value["avg"]
-            else "Infinity"
-            if value["avg"] == float("inf")
-            else "-Infinity"
-            if value["avg"] == float("-inf")
-            else value["avg"]
-        )
-    if "stddev" in value:
-        out["Stddev"] = (
-            "NaN"
-            if value["stddev"] != value["stddev"]
-            else "Infinity"
-            if value["stddev"] == float("inf")
-            else "-Infinity"
-            if value["stddev"] == float("-inf")
-            else value["stddev"]
-        )
-    if "count_long" in value:
-        out["CountLong"] = value["count_long"]
-    if "count_distinct_long" in value:
-        out["CountDistinctLong"] = value["count_distinct_long"]
-    if "count_null_long" in value:
-        out["CountNullLong"] = value["count_null_long"]
-    if "count_nan_long" in value:
-        out["CountNanLong"] = value["count_nan_long"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:

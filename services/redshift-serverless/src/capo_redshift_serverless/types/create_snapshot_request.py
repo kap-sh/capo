@@ -33,24 +33,3 @@ def serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotRequest:
-    out: CreateSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    else:
-        out["namespace_name"] = ""
-    if data.get("snapshotName") is not None:
-        out["snapshot_name"] = data["snapshotName"]
-    else:
-        out["snapshot_name"] = ""
-    if data.get("retentionPeriod") is not None:
-        out["retention_period"] = data["retentionPeriod"]
-    if data.get("tags") is not None:
-        import capo_redshift_serverless.types.tag_list
-
-        out["tags"] = capo_redshift_serverless.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

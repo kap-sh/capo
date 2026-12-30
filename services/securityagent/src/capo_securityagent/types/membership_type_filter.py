@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityagent#MembershipTypeFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>Filter for member type in list operations.</p>"""
 MembershipTypeFilter: TypeAlias = Literal[
@@ -13,7 +13,3 @@ MembershipTypeFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: MembershipTypeFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> MembershipTypeFilter:
-    return cast(MembershipTypeFilter, data)

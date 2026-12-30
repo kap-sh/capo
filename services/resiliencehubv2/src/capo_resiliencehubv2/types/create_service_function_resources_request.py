@@ -29,24 +29,3 @@ def serialize_json(value: CreateServiceFunctionResourcesRequest) -> dict:
         value["resources"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateServiceFunctionResourcesRequest:
-    out: CreateServiceFunctionResourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("serviceFunctionId") is not None:
-        out["service_function_id"] = data["serviceFunctionId"]
-    else:
-        out["service_function_id"] = ""
-    if data.get("resources") is not None:
-        import capo_resiliencehubv2.types.resource_list
-
-        out["resources"] = capo_resiliencehubv2.types.resource_list.deserialize_json(
-            data["resources"]
-        )
-    else:
-        out["resources"] = []
-    return out

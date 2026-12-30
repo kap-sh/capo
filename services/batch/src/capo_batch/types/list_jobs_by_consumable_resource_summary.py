@@ -38,39 +38,6 @@ class ListJobsByConsumableResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobsByConsumableResourceSummary) -> dict:
-    out: dict = {}
-    if "job_arn" in value:
-        out["jobArn"] = value["job_arn"]
-    if "job_queue_arn" in value:
-        out["jobQueueArn"] = value["job_queue_arn"]
-    if "job_name" in value:
-        out["jobName"] = value["job_name"]
-    if "job_definition_arn" in value:
-        out["jobDefinitionArn"] = value["job_definition_arn"]
-    if "share_identifier" in value:
-        out["shareIdentifier"] = value["share_identifier"]
-    if "job_status" in value:
-        out["jobStatus"] = value["job_status"]
-    if "quantity" in value:
-        out["quantity"] = value["quantity"]
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "started_at" in value:
-        out["startedAt"] = value["started_at"]
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "consumable_resource_properties" in value:
-        import capo_batch.types.consumable_resource_properties
-
-        out["consumableResourceProperties"] = (
-            capo_batch.types.consumable_resource_properties.serialize_json(
-                value["consumable_resource_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListJobsByConsumableResourceSummary:
     out: ListJobsByConsumableResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

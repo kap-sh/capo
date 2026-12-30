@@ -20,16 +20,3 @@ def serialize_json(value: EnabledBaselineDriftStatuses) -> list:
             capo_controltower.types.enabled_baseline_drift_status.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> EnabledBaselineDriftStatuses:
-    import capo_controltower.types.enabled_baseline_drift_status
-
-    out: EnabledBaselineDriftStatuses = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_controltower.types.enabled_baseline_drift_status.deserialize_json(item)
-        )
-    return out

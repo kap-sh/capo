@@ -17,13 +17,6 @@ class SubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionSummary) -> dict:
-    out: dict = {}
-    out["topicFilter"] = value["topic_filter"]
-    out["qos"] = value.get("qos", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> SubscriptionSummary:
     out: SubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("topicFilter") is not None:

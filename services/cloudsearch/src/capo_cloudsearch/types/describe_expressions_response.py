@@ -16,17 +16,6 @@ class DescribeExpressionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeExpressionsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_cloudsearch.types.expression_status_list
-
-    capo_cloudsearch.types.expression_status_list.serialize_query(
-        value["expressions"], pairs, f"{key_prefix}Expressions"
-    )
-
-
 def deserialize_query(el: Element) -> DescribeExpressionsResponse:
     out: DescribeExpressionsResponse = {}  # type: ignore[typeddict-item]
     child_expressions = el.find("Expressions")

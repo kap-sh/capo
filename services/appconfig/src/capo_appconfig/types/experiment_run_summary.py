@@ -32,40 +32,6 @@ class ExperimentRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentRunSummary) -> dict:
-    out: dict = {}
-    if "experiment_definition_id" in value:
-        out["ExperimentDefinitionId"] = value["experiment_definition_id"]
-    out["Run"] = value.get("run", 0)
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_appconfig.types.experiment_run_status
-
-        out["Status"] = capo_appconfig.types.experiment_run_status.serialize_json(
-            value["status"]
-        )
-    if "started_at" in value:
-        import capo_appconfig.types.iso8601_date_time
-
-        out["StartedAt"] = capo_appconfig.types.iso8601_date_time.serialize_json(
-            value["started_at"]
-        )
-    if "updated_at" in value:
-        import capo_appconfig.types.iso8601_date_time
-
-        out["UpdatedAt"] = capo_appconfig.types.iso8601_date_time.serialize_json(
-            value["updated_at"]
-        )
-    if "ended_at" in value:
-        import capo_appconfig.types.iso8601_date_time
-
-        out["EndedAt"] = capo_appconfig.types.iso8601_date_time.serialize_json(
-            value["ended_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentRunSummary:
     out: ExperimentRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentDefinitionId") is not None:

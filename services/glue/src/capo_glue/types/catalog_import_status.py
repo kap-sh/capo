@@ -20,20 +20,6 @@ class CatalogImportStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CatalogImportStatus) -> dict:
-    out: dict = {}
-    out["ImportCompleted"] = value.get("import_completed", False)
-    if "import_time" in value:
-        import capo_glue.types.timestamp
-
-        out["ImportTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["import_time"]
-        )
-    if "imported_by" in value:
-        out["ImportedBy"] = value["imported_by"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CatalogImportStatus:
     out: CatalogImportStatus = {}  # type: ignore[typeddict-item]
     if data.get("ImportCompleted") is not None:

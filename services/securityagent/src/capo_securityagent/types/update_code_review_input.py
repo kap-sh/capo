@@ -105,67 +105,6 @@ def serialize_json(value: UpdateCodeReviewInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateCodeReviewInput:
-    out: UpdateCodeReviewInput = {}  # type: ignore[typeddict-item]
-    if data.get("codeReviewId") is not None:
-        out["code_review_id"] = data["codeReviewId"]
-    else:
-        out["code_review_id"] = ""
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("assets") is not None:
-        import capo_securityagent.types.assets
-
-        out["assets"] = capo_securityagent.types.assets.deserialize_json(data["assets"])
-    if data.get("serviceRole") is not None:
-        out["service_role"] = data["serviceRole"]
-    if data.get("logConfig") is not None:
-        import capo_securityagent.types.cloud_watch_log
-
-        out["log_config"] = capo_securityagent.types.cloud_watch_log.deserialize_json(
-            data["logConfig"]
-        )
-    if data.get("codeRemediationStrategy") is not None:
-        import capo_securityagent.types.code_remediation_strategy
-
-        out["code_remediation_strategy"] = (
-            capo_securityagent.types.code_remediation_strategy.deserialize_json(
-                data["codeRemediationStrategy"]
-            )
-        )
-    if data.get("validationMode") is not None:
-        import capo_securityagent.types.validation_mode
-
-        out["validation_mode"] = (
-            capo_securityagent.types.validation_mode.deserialize_json(
-                data["validationMode"]
-            )
-        )
-    if data.get("maxTaskHours") is not None:
-        out["max_task_hours"] = float(data["maxTaskHours"])
-    if data.get("reportDestination") is not None:
-        import capo_securityagent.types.report_destination
-
-        out["report_destination"] = (
-            capo_securityagent.types.report_destination.deserialize_json(
-                data["reportDestination"]
-            )
-        )
-    if data.get("reportFilters") is not None:
-        import capo_securityagent.types.report_filters
-
-        out["report_filters"] = (
-            capo_securityagent.types.report_filters.deserialize_json(
-                data["reportFilters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateCodeReviewInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assets" in value:

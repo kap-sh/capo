@@ -42,24 +42,3 @@ def serialize_json(value: CreateRecoveryGroupRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateRecoveryGroupRequest:
-    out: CreateRecoveryGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cells") is not None:
-        import capo_route53_recovery_readiness.types.__list_of__string
-
-        out["cells"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.deserialize_json(
-                data["cells"]
-            )
-        )
-    if data.get("recoveryGroupName") is not None:
-        out["recovery_group_name"] = data["recoveryGroupName"]
-    if data.get("tags") is not None:
-        import capo_route53_recovery_readiness.types.tags
-
-        out["tags"] = capo_route53_recovery_readiness.types.tags.deserialize_json(
-            data["tags"]
-        )
-    return out

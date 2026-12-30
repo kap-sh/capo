@@ -29,20 +29,3 @@ def serialize_aws_json_1_1(value: UpdateProfileRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateProfileRequest:
-    out: UpdateProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("CertificateIds") is not None:
-        import capo_transfer.types.certificate_ids
-
-        out["certificate_ids"] = (
-            capo_transfer.types.certificate_ids.deserialize_aws_json_1_1(
-                data["CertificateIds"]
-            )
-        )
-    return out

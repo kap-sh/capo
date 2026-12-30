@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.access_grants_instance_arn
@@ -27,24 +27,6 @@ class GetDataAccessResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetDataAccessResult, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "credentials" in value:
-        import capo_s3_control.types.credentials
-
-        capo_s3_control.types.credentials.serialize_xml(
-            value["credentials"], el, "Credentials"
-        )
-    if "matched_grant_target" in value:
-        SubElement(el, "MatchedGrantTarget").text = str(value["matched_grant_target"])
-    if "grantee" in value:
-        import capo_s3_control.types.grantee
-
-        capo_s3_control.types.grantee.serialize_xml(value["grantee"], el, "Grantee")
-    if "matched_instance_arn" in value:
-        SubElement(el, "MatchedInstanceArn").text = str(value["matched_instance_arn"])
-
-
 def deserialize_xml(el: Element) -> GetDataAccessResult:
     out: GetDataAccessResult = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")

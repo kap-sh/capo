@@ -17,29 +17,6 @@ class MonetaryAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonetaryAmount) -> dict:
-    out: dict = {}
-    if "amount" in value:
-        out["amount"] = (
-            "NaN"
-            if value["amount"] != value["amount"]
-            else "Infinity"
-            if value["amount"] == float("inf")
-            else "-Infinity"
-            if value["amount"] == float("-inf")
-            else value["amount"]
-        )
-    if "currency_code" in value:
-        import capo_device_farm.types.currency_code
-
-        out["currencyCode"] = (
-            capo_device_farm.types.currency_code.serialize_aws_json_1_1(
-                value["currency_code"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MonetaryAmount:
     out: MonetaryAmount = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:

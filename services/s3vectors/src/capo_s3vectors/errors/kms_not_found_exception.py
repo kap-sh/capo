@@ -16,12 +16,6 @@ class KmsNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsNotFoundException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> KmsNotFoundException_:
     out: KmsNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

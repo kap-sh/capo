@@ -18,20 +18,6 @@ class CreateDBClusterGroupSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateDBClusterGroupSnapshotResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_group_snapshot" in value:
-        import capo_rds.types.db_cluster_group_snapshot
-
-        capo_rds.types.db_cluster_group_snapshot.serialize_query(
-            value["db_cluster_group_snapshot"],
-            pairs,
-            f"{key_prefix}DBClusterGroupSnapshot",
-        )
-
-
 def deserialize_query(el: Element) -> CreateDBClusterGroupSnapshotResult:
     out: CreateDBClusterGroupSnapshotResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_group_snapshot = el.find("DBClusterGroupSnapshot")

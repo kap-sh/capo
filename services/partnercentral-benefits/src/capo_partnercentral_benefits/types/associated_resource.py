@@ -36,20 +36,3 @@ def serialize_aws_json_1_0(value: AssociatedResource) -> dict:
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> AssociatedResource:
-    out: AssociatedResource = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceType") is not None:
-        import capo_partnercentral_benefits.types.resource_type
-
-        out["resource_type"] = (
-            capo_partnercentral_benefits.types.resource_type.deserialize_aws_json_1_0(
-                data["ResourceType"]
-            )
-        )
-    if data.get("ResourceIdentifier") is not None:
-        out["resource_identifier"] = data["ResourceIdentifier"]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    return out

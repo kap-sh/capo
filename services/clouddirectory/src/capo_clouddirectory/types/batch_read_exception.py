@@ -19,21 +19,6 @@ class BatchReadException(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchReadException) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_clouddirectory.types.batch_read_exception_type
-
-        out["Type"] = (
-            capo_clouddirectory.types.batch_read_exception_type.serialize_json(
-                value["type"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchReadException:
     out: BatchReadException = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

@@ -22,16 +22,3 @@ def serialize_cbor(value: GetProjectInput) -> dict:
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
     return out
-
-
-def deserialize_cbor(data: dict) -> GetProjectInput:
-    out: GetProjectInput = {}  # type: ignore[typeddict-item]
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    else:
-        out["environment_arn"] = ""
-    if data.get("project") is not None:
-        out["project"] = data["project"]
-    else:
-        out["project"] = ""
-    return out

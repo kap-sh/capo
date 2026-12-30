@@ -14,13 +14,6 @@ class CancelKeyDeletionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelKeyDeletionResponse) -> dict:
-    out: dict = {}
-    if "key_id" in value:
-        out["KeyId"] = value["key_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelKeyDeletionResponse:
     out: CancelKeyDeletionResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:

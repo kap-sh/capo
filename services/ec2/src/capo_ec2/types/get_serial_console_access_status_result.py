@@ -19,25 +19,6 @@ class GetSerialConsoleAccessStatusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetSerialConsoleAccessStatusResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "serial_console_access_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SerialConsoleAccessEnabled",
-                "true" if value["serial_console_access_enabled"] else "false",
-            )
-        )
-    if "managed_by" in value:
-        import capo_ec2.types.managed_by
-
-        capo_ec2.types.managed_by.serialize_ec2_query(
-            value["managed_by"], pairs, f"{key_prefix}ManagedBy"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> GetSerialConsoleAccessStatusResult:
     out: GetSerialConsoleAccessStatusResult = {}  # type: ignore[typeddict-item]
     child_serial_console_access_enabled = el.find("serialConsoleAccessEnabled")

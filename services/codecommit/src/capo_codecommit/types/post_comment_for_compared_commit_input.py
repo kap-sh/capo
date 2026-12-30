@@ -46,30 +46,3 @@ def serialize_aws_json_1_1(value: PostCommentForComparedCommitInput) -> dict:
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PostCommentForComparedCommitInput:
-    out: PostCommentForComparedCommitInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("beforeCommitId") is not None:
-        out["before_commit_id"] = data["beforeCommitId"]
-    if data.get("afterCommitId") is not None:
-        out["after_commit_id"] = data["afterCommitId"]
-    else:
-        out["after_commit_id"] = ""
-    if data.get("location") is not None:
-        import capo_codecommit.types.location
-
-        out["location"] = capo_codecommit.types.location.deserialize_aws_json_1_1(
-            data["location"]
-        )
-    if data.get("content") is not None:
-        out["content"] = data["content"]
-    else:
-        out["content"] = ""
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    return out

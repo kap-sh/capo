@@ -23,22 +23,6 @@ class UpdateAvailabilityZoneChangeProtectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
-    value: UpdateAvailabilityZoneChangeProtectionResponse,
-) -> dict:
-    out: dict = {}
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    out["AvailabilityZoneChangeProtection"] = value.get(
-        "availability_zone_change_protection", False
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(
     data: dict,
 ) -> UpdateAvailabilityZoneChangeProtectionResponse:
@@ -59,20 +43,6 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAvailabilityZoneChangeProtectionResponse) -> dict:
-    out: dict = {}
-    if "update_token" in value:
-        out["UpdateToken"] = value["update_token"]
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_name" in value:
-        out["FirewallName"] = value["firewall_name"]
-    out["AvailabilityZoneChangeProtection"] = value.get(
-        "availability_zone_change_protection", False
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateAvailabilityZoneChangeProtectionResponse:
     out: UpdateAvailabilityZoneChangeProtectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:

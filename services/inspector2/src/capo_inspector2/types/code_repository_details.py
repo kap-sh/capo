@@ -26,17 +26,6 @@ class CodeRepositoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeRepositoryDetails) -> dict:
-    out: dict = {}
-    if "project_name" in value:
-        out["projectName"] = value["project_name"]
-    if "integration_arn" in value:
-        out["integrationArn"] = value["integration_arn"]
-    if "provider_type" in value:
-        out["providerType"] = value["provider_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> CodeRepositoryDetails:
     out: CodeRepositoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("projectName") is not None:

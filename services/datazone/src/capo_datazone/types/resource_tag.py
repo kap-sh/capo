@@ -20,18 +20,6 @@ class ResourceTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTag) -> dict:
-    out: dict = {}
-    out["key"] = value["key"]
-    out["value"] = value["value"]
-    import capo_datazone.types.resource_tag_source
-
-    out["source"] = capo_datazone.types.resource_tag_source.serialize_json(
-        value["source"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceTag:
     out: ResourceTag = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

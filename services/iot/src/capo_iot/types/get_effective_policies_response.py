@@ -16,17 +16,6 @@ class GetEffectivePoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEffectivePoliciesResponse) -> dict:
-    out: dict = {}
-    if "effective_policies" in value:
-        import capo_iot.types.effective_policies
-
-        out["effectivePolicies"] = capo_iot.types.effective_policies.serialize_json(
-            value["effective_policies"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEffectivePoliciesResponse:
     out: GetEffectivePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("effectivePolicies") is not None:

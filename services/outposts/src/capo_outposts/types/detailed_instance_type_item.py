@@ -30,26 +30,6 @@ class DetailedInstanceTypeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetailedInstanceTypeItem) -> dict:
-    out: dict = {}
-    if "instance_type" in value:
-        out["InstanceType"] = value["instance_type"]
-    if "vcp_us" in value:
-        out["VCPUs"] = value["vcp_us"]
-    out["MemoryInMib"] = value.get("memory_in_mib", 0)
-    if "network_performance" in value:
-        out["NetworkPerformance"] = value["network_performance"]
-    if "form_factor_configs" in value:
-        import capo_outposts.types.form_factor_config_list
-
-        out["FormFactorConfigs"] = (
-            capo_outposts.types.form_factor_config_list.serialize_json(
-                value["form_factor_configs"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DetailedInstanceTypeItem:
     out: DetailedInstanceTypeItem = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:

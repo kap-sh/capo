@@ -11,9 +11,5 @@ TransitGatewayConnectPeerAssociationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitGatewayConnectPeerAssociationState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TransitGatewayConnectPeerAssociationState:
     return cast(TransitGatewayConnectPeerAssociationState, data)

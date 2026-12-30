@@ -24,20 +24,3 @@ def serialize_aws_json_1_1(value: Condition) -> dict:
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> Condition:
-    out: Condition = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    else:
-        out["type"] = ""
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    return out

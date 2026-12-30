@@ -43,39 +43,6 @@ class ActionReviewPayloadField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionReviewPayloadField) -> dict:
-    out: dict = {}
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "display_order" in value:
-        out["displayOrder"] = value["display_order"]
-    if "display_description" in value:
-        out["displayDescription"] = value["display_description"]
-    if "type" in value:
-        import capo_qbusiness.types.action_payload_field_type
-
-        out["type"] = capo_qbusiness.types.action_payload_field_type.serialize_json(
-            value["type"]
-        )
-    if "value" in value:
-        out["value"] = value["value"]
-    if "allowed_values" in value:
-        import capo_qbusiness.types.action_review_payload_field_allowed_values
-
-        out["allowedValues"] = (
-            capo_qbusiness.types.action_review_payload_field_allowed_values.serialize_json(
-                value["allowed_values"]
-            )
-        )
-    if "allowed_format" in value:
-        out["allowedFormat"] = value["allowed_format"]
-    if "array_item_json_schema" in value:
-        out["arrayItemJsonSchema"] = value["array_item_json_schema"]
-    if "required" in value:
-        out["required"] = value["required"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActionReviewPayloadField:
     out: ActionReviewPayloadField = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:

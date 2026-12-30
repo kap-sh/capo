@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.get_metric_data_label_timezone
 
@@ -25,13 +23,6 @@ def serialize_aws_json_1_0(value: LabelOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LabelOptions:
-    out: LabelOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Timezone") is not None:
-        out["timezone"] = data["Timezone"]
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: LabelOptions, pairs: list[tuple[str, str]], prefix: str
@@ -41,24 +32,9 @@ def serialize_query(
         pairs.append((f"{key_prefix}Timezone", str(value["timezone"])))
 
 
-def deserialize_query(el: Element) -> LabelOptions:
-    out: LabelOptions = {}  # type: ignore[typeddict-item]
-    child_timezone = el.find("Timezone")
-    if child_timezone is not None:
-        out["timezone"] = str(child_timezone.text or "")
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: LabelOptions) -> dict:
     out: dict = {}
     if "timezone" in value:
         out["Timezone"] = value["timezone"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> LabelOptions:
-    out: LabelOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Timezone") is not None:
-        out["timezone"] = data["Timezone"]
     return out

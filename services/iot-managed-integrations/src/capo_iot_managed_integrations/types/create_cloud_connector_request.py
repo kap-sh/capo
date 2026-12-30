@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iot_managed_integrations.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iot_managed_integrations.types.client_token
     import capo_iot_managed_integrations.types.cloud_connector_description
@@ -58,37 +56,4 @@ def serialize_json(value: CreateCloudConnectorRequest) -> dict:
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateCloudConnectorRequest:
-    out: CreateCloudConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("EndpointConfig") is not None:
-        import capo_iot_managed_integrations.types.endpoint_config
-
-        out["endpoint_config"] = (
-            capo_iot_managed_integrations.types.endpoint_config.deserialize_json(
-                data["EndpointConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateCloudConnectorRequest.endpoint_config required"
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EndpointType") is not None:
-        import capo_iot_managed_integrations.types.endpoint_type
-
-        out["endpoint_type"] = (
-            capo_iot_managed_integrations.types.endpoint_type.deserialize_json(
-                data["EndpointType"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

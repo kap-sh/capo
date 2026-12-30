@@ -46,25 +46,6 @@ def serialize_aws_json_1_1(value: ClaimGameServerInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClaimGameServerInput:
-    out: ClaimGameServerInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameServerGroupName") is not None:
-        out["game_server_group_name"] = data["GameServerGroupName"]
-    if data.get("GameServerId") is not None:
-        out["game_server_id"] = data["GameServerId"]
-    if data.get("GameServerData") is not None:
-        out["game_server_data"] = data["GameServerData"]
-    if data.get("FilterOption") is not None:
-        import capo_gamelift.types.claim_filter_option
-
-        out["filter_option"] = (
-            capo_gamelift.types.claim_filter_option.deserialize_aws_json_1_1(
-                data["FilterOption"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ClaimGameServerInput) -> dict:
     out: dict = {}
@@ -79,23 +60,6 @@ def serialize_cbor(value: ClaimGameServerInput) -> dict:
 
         out["FilterOption"] = capo_gamelift.types.claim_filter_option.serialize_cbor(
             value["filter_option"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ClaimGameServerInput:
-    out: ClaimGameServerInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameServerGroupName") is not None:
-        out["game_server_group_name"] = data["GameServerGroupName"]
-    if data.get("GameServerId") is not None:
-        out["game_server_id"] = data["GameServerId"]
-    if data.get("GameServerData") is not None:
-        out["game_server_data"] = data["GameServerData"]
-    if data.get("FilterOption") is not None:
-        import capo_gamelift.types.claim_filter_option
-
-        out["filter_option"] = capo_gamelift.types.claim_filter_option.deserialize_cbor(
-            data["FilterOption"]
         )
     return out
 

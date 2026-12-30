@@ -16,19 +16,6 @@ class DescribeCapacityReservationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCapacityReservationResponse) -> dict:
-    out: dict = {}
-    if "capacity_reservation" in value:
-        import capo_sagemaker.types.capacity_reservation_detail
-
-        out["CapacityReservation"] = (
-            capo_sagemaker.types.capacity_reservation_detail.serialize_aws_json_1_1(
-                value["capacity_reservation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeCapacityReservationResponse:
     out: DescribeCapacityReservationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CapacityReservation") is not None:

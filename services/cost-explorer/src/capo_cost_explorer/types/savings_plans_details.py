@@ -20,17 +20,6 @@ class SavingsPlansDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlansDetails) -> dict:
-    out: dict = {}
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "instance_family" in value:
-        out["InstanceFamily"] = value["instance_family"]
-    if "offering_id" in value:
-        out["OfferingId"] = value["offering_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SavingsPlansDetails:
     out: SavingsPlansDetails = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

@@ -19,21 +19,6 @@ class ListClustersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClustersResult) -> dict:
-    out: dict = {}
-    if "cluster_list_entries" in value:
-        import capo_snowball.types.cluster_list_entry_list
-
-        out["ClusterListEntries"] = (
-            capo_snowball.types.cluster_list_entry_list.serialize_aws_json_1_1(
-                value["cluster_list_entries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListClustersResult:
     out: ListClustersResult = {}  # type: ignore[typeddict-item]
     if data.get("ClusterListEntries") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListClustersResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListClustersResult) -> dict:
-    out: dict = {}
-    if "cluster_list_entries" in value:
-        import capo_snowball.types.cluster_list_entry_list
-
-        out["ClusterListEntries"] = (
-            capo_snowball.types.cluster_list_entry_list.serialize_cbor(
-                value["cluster_list_entries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListClustersResult:
     out: ListClustersResult = {}  # type: ignore[typeddict-item]
     if data.get("ClusterListEntries") is not None:

@@ -34,33 +34,6 @@ class ClientAuthenticationConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientAuthenticationConfigurationOutput) -> dict:
-    out: dict = {}
-    if "client_authentication_method" in value:
-        import capo_credentialbroker_control.types.client_authentication_method
-
-        out["clientAuthenticationMethod"] = (
-            capo_credentialbroker_control.types.client_authentication_method.serialize_json(
-                value["client_authentication_method"]
-            )
-        )
-    if "client_id" in value:
-        out["clientId"] = value["client_id"]
-    if "client_secret_arn" in value:
-        out["clientSecretArn"] = value["client_secret_arn"]
-    if "client_secret_json_key" in value:
-        out["clientSecretJsonKey"] = value["client_secret_json_key"]
-    if "client_secret_source" in value:
-        import capo_credentialbroker_control.types.client_secret_source
-
-        out["clientSecretSource"] = (
-            capo_credentialbroker_control.types.client_secret_source.serialize_json(
-                value["client_secret_source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClientAuthenticationConfigurationOutput:
     out: ClientAuthenticationConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("clientAuthenticationMethod") is not None:

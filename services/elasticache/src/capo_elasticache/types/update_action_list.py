@@ -11,20 +11,6 @@ UpdateActionList: TypeAlias = list["capo_elasticache.types.update_action.UpdateA
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: UpdateActionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.update_action
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.update_action.serialize_query(
-            item, pairs, f"{prefix}.UpdateAction.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> UpdateActionList:
     import capo_elasticache.types.update_action
 
@@ -32,20 +18,6 @@ def deserialize_query(el: Element) -> UpdateActionList:
     for child in el.findall("UpdateAction"):
         out.append(capo_elasticache.types.update_action.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: UpdateActionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_elasticache.types.update_action
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_elasticache.types.update_action.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> UpdateActionList:

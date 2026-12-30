@@ -53,34 +53,3 @@ def serialize_aws_json_1_1(value: CreateProjectRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateProjectRequest:
-    out: CreateProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectName") is not None:
-        out["project_name"] = data["ProjectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("Feature") is not None:
-        import capo_rekognition.types.customization_feature
-
-        out["feature"] = (
-            capo_rekognition.types.customization_feature.deserialize_aws_json_1_1(
-                data["Feature"]
-            )
-        )
-    if data.get("AutoUpdate") is not None:
-        import capo_rekognition.types.project_auto_update
-
-        out["auto_update"] = (
-            capo_rekognition.types.project_auto_update.deserialize_aws_json_1_1(
-                data["AutoUpdate"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_rekognition.types.tag_map
-
-        out["tags"] = capo_rekognition.types.tag_map.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

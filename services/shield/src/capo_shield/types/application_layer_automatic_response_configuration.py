@@ -19,25 +19,6 @@ class ApplicationLayerAutomaticResponseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ApplicationLayerAutomaticResponseConfiguration,
-) -> dict:
-    out: dict = {}
-    import capo_shield.types.application_layer_automatic_response_status
-
-    out["Status"] = (
-        capo_shield.types.application_layer_automatic_response_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    )
-    import capo_shield.types.response_action
-
-    out["Action"] = capo_shield.types.response_action.serialize_aws_json_1_1(
-        value["action"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ApplicationLayerAutomaticResponseConfiguration:
@@ -71,21 +52,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApplicationLayerAutomaticResponseConfiguration) -> dict:
-    out: dict = {}
-    import capo_shield.types.application_layer_automatic_response_status
-
-    out["Status"] = (
-        capo_shield.types.application_layer_automatic_response_status.serialize_cbor(
-            value["status"]
-        )
-    )
-    import capo_shield.types.response_action
-
-    out["Action"] = capo_shield.types.response_action.serialize_cbor(value["action"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> ApplicationLayerAutomaticResponseConfiguration:
     out: ApplicationLayerAutomaticResponseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

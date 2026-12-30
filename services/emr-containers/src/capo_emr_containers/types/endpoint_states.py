@@ -18,14 +18,3 @@ def serialize_json(value: EndpointStates) -> list:
     for item in value:
         out.append(capo_emr_containers.types.endpoint_state.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> EndpointStates:
-    import capo_emr_containers.types.endpoint_state
-
-    out: EndpointStates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_emr_containers.types.endpoint_state.deserialize_json(item))
-    return out

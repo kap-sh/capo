@@ -33,48 +33,6 @@ class DomainValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainValidation) -> dict:
-    out: dict = {}
-    out["DomainName"] = value["domain_name"]
-    if "validation_emails" in value:
-        import capo_acm.types.validation_email_list
-
-        out["ValidationEmails"] = (
-            capo_acm.types.validation_email_list.serialize_aws_json_1_1(
-                value["validation_emails"]
-            )
-        )
-    if "validation_domain" in value:
-        out["ValidationDomain"] = value["validation_domain"]
-    if "validation_status" in value:
-        import capo_acm.types.domain_status
-
-        out["ValidationStatus"] = capo_acm.types.domain_status.serialize_aws_json_1_1(
-            value["validation_status"]
-        )
-    if "resource_record" in value:
-        import capo_acm.types.resource_record
-
-        out["ResourceRecord"] = capo_acm.types.resource_record.serialize_aws_json_1_1(
-            value["resource_record"]
-        )
-    if "http_redirect" in value:
-        import capo_acm.types.http_redirect
-
-        out["HttpRedirect"] = capo_acm.types.http_redirect.serialize_aws_json_1_1(
-            value["http_redirect"]
-        )
-    if "validation_method" in value:
-        import capo_acm.types.validation_method
-
-        out["ValidationMethod"] = (
-            capo_acm.types.validation_method.serialize_aws_json_1_1(
-                value["validation_method"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DomainValidation:
     out: DomainValidation = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:

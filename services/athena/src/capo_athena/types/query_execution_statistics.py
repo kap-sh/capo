@@ -39,51 +39,6 @@ class QueryExecutionStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryExecutionStatistics) -> dict:
-    out: dict = {}
-    if "engine_execution_time_in_millis" in value:
-        out["EngineExecutionTimeInMillis"] = value["engine_execution_time_in_millis"]
-    if "data_scanned_in_bytes" in value:
-        out["DataScannedInBytes"] = value["data_scanned_in_bytes"]
-    if "data_manifest_location" in value:
-        out["DataManifestLocation"] = value["data_manifest_location"]
-    if "total_execution_time_in_millis" in value:
-        out["TotalExecutionTimeInMillis"] = value["total_execution_time_in_millis"]
-    if "query_queue_time_in_millis" in value:
-        out["QueryQueueTimeInMillis"] = value["query_queue_time_in_millis"]
-    if "service_pre_processing_time_in_millis" in value:
-        out["ServicePreProcessingTimeInMillis"] = value[
-            "service_pre_processing_time_in_millis"
-        ]
-    if "query_planning_time_in_millis" in value:
-        out["QueryPlanningTimeInMillis"] = value["query_planning_time_in_millis"]
-    if "service_processing_time_in_millis" in value:
-        out["ServiceProcessingTimeInMillis"] = value[
-            "service_processing_time_in_millis"
-        ]
-    if "result_reuse_information" in value:
-        import capo_athena.types.result_reuse_information
-
-        out["ResultReuseInformation"] = (
-            capo_athena.types.result_reuse_information.serialize_json(
-                value["result_reuse_information"]
-            )
-        )
-    if "dpu_count" in value:
-        out["DpuCount"] = (
-            "NaN"
-            if value["dpu_count"] != value["dpu_count"]
-            else "Infinity"
-            if value["dpu_count"] == float("inf")
-            else "-Infinity"
-            if value["dpu_count"] == float("-inf")
-            else value["dpu_count"]
-        )
-    if "dpu_consumed_in_millis" in value:
-        out["DpuConsumedInMillis"] = value["dpu_consumed_in_millis"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryExecutionStatistics:
     out: QueryExecutionStatistics = {}  # type: ignore[typeddict-item]
     if data.get("EngineExecutionTimeInMillis") is not None:

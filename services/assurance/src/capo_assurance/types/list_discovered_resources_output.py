@@ -22,26 +22,6 @@ class ListDiscoveredResourcesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDiscoveredResourcesOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.discovered_resource_list
-
-    out["resourceIdentifiers"] = (
-        capo_assurance.types.discovered_resource_list.serialize_cbor(
-            value["resource_identifiers"]
-        )
-    )
-    if "coverage" in value:
-        import capo_assurance.types.coverage_status
-
-        out["coverage"] = capo_assurance.types.coverage_status.serialize_cbor(
-            value["coverage"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListDiscoveredResourcesOutput:
     out: ListDiscoveredResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("resourceIdentifiers") is not None:

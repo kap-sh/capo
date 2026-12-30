@@ -36,36 +36,6 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceDirectoriesFilter:
-    out: DescribeWorkspaceDirectoriesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_workspaces.types.describe_workspace_directories_filter_name
-
-        out["name"] = (
-            capo_workspaces.types.describe_workspace_directories_filter_name.deserialize_aws_json_1_1(
-                data["Name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_workspaces.types.describe_workspace_directories_filter_name.DescribeWorkspaceDirectoriesFilterName",
-            "",
-        )
-    if data.get("Values") is not None:
-        import capo_workspaces.types.describe_workspace_directories_filter_values
-
-        out["values"] = (
-            capo_workspaces.types.describe_workspace_directories_filter_values.deserialize_aws_json_1_1(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeWorkspaceDirectoriesFilter) -> dict:
     out: dict = {}
@@ -83,34 +53,4 @@ def serialize_cbor(value: DescribeWorkspaceDirectoriesFilter) -> dict:
             value["values"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeWorkspaceDirectoriesFilter:
-    out: DescribeWorkspaceDirectoriesFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        import capo_workspaces.types.describe_workspace_directories_filter_name
-
-        out["name"] = (
-            capo_workspaces.types.describe_workspace_directories_filter_name.deserialize_cbor(
-                data["Name"]
-            )
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_workspaces.types.describe_workspace_directories_filter_name.DescribeWorkspaceDirectoriesFilterName",
-            "",
-        )
-    if data.get("Values") is not None:
-        import capo_workspaces.types.describe_workspace_directories_filter_values
-
-        out["values"] = (
-            capo_workspaces.types.describe_workspace_directories_filter_values.deserialize_cbor(
-                data["Values"]
-            )
-        )
-    else:
-        out["values"] = []
     return out

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.analytics_configuration_list
@@ -27,28 +27,6 @@ class ListBucketAnalyticsConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: ListBucketAnalyticsConfigurationsOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "is_truncated" in value:
-        SubElement(el, "IsTruncated").text = (
-            "true" if value["is_truncated"] else "false"
-        )
-    if "continuation_token" in value:
-        SubElement(el, "ContinuationToken").text = str(value["continuation_token"])
-    if "next_continuation_token" in value:
-        SubElement(el, "NextContinuationToken").text = str(
-            value["next_continuation_token"]
-        )
-    if "analytics_configuration_list" in value:
-        import capo_s3.types.analytics_configuration_list
-
-        capo_s3.types.analytics_configuration_list.serialize_xml_flat(
-            value["analytics_configuration_list"], el, "AnalyticsConfiguration"
-        )
-
-
 def deserialize_xml(el: Element) -> ListBucketAnalyticsConfigurationsOutput:
     out: ListBucketAnalyticsConfigurationsOutput = {}  # type: ignore[typeddict-item]
     child_is_truncated = el.find("IsTruncated")

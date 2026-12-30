@@ -33,14 +33,3 @@ def serialize_aws_json_1_1(value: DescribeClusterNodeRequest) -> dict:
     if "node_logical_id" in value:
         out["NodeLogicalId"] = value["node_logical_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeClusterNodeRequest:
-    out: DescribeClusterNodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    if data.get("NodeId") is not None:
-        out["node_id"] = data["NodeId"]
-    if data.get("NodeLogicalId") is not None:
-        out["node_logical_id"] = data["NodeLogicalId"]
-    return out

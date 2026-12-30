@@ -8,11 +8,6 @@ class CreateResourceShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceShareResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> CreateResourceShareResponse:
     out: CreateResourceShareResponse = {}  # type: ignore[typeddict-item]
     return out

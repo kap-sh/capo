@@ -19,19 +19,6 @@ class ProtectionGroupLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtectionGroupLimits) -> dict:
-    out: dict = {}
-    out["MaxProtectionGroups"] = value.get("max_protection_groups", 0)
-    import capo_shield.types.protection_group_pattern_type_limits
-
-    out["PatternTypeLimits"] = (
-        capo_shield.types.protection_group_pattern_type_limits.serialize_aws_json_1_1(
-            value["pattern_type_limits"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProtectionGroupLimits:
     out: ProtectionGroupLimits = {}  # type: ignore[typeddict-item]
     if data.get("MaxProtectionGroups") is not None:
@@ -52,19 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionGroupLimits:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProtectionGroupLimits) -> dict:
-    out: dict = {}
-    out["MaxProtectionGroups"] = value.get("max_protection_groups", 0)
-    import capo_shield.types.protection_group_pattern_type_limits
-
-    out["PatternTypeLimits"] = (
-        capo_shield.types.protection_group_pattern_type_limits.serialize_cbor(
-            value["pattern_type_limits"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProtectionGroupLimits:
     out: ProtectionGroupLimits = {}  # type: ignore[typeddict-item]
     if data.get("MaxProtectionGroups") is not None:

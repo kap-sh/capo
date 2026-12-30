@@ -20,23 +20,6 @@ class UpdateRestoreTestingPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRestoreTestingPlanOutput) -> dict:
-    out: dict = {}
-    import capo_backup.types._prelude.timestamp
-
-    out["CreationTime"] = capo_backup.types._prelude.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    out["RestoreTestingPlanArn"] = value["restore_testing_plan_arn"]
-    out["RestoreTestingPlanName"] = value["restore_testing_plan_name"]
-    import capo_backup.types._prelude.timestamp
-
-    out["UpdateTime"] = capo_backup.types._prelude.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRestoreTestingPlanOutput:
     out: UpdateRestoreTestingPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:

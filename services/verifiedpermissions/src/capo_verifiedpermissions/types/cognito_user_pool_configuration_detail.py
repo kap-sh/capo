@@ -25,26 +25,6 @@ class CognitoUserPoolConfigurationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CognitoUserPoolConfigurationDetail) -> dict:
-    out: dict = {}
-    out["userPoolArn"] = value["user_pool_arn"]
-    import capo_verifiedpermissions.types.client_ids
-
-    out["clientIds"] = capo_verifiedpermissions.types.client_ids.serialize_aws_json_1_0(
-        value["client_ids"]
-    )
-    out["issuer"] = value["issuer"]
-    if "group_configuration" in value:
-        import capo_verifiedpermissions.types.cognito_group_configuration_detail
-
-        out["groupConfiguration"] = (
-            capo_verifiedpermissions.types.cognito_group_configuration_detail.serialize_aws_json_1_0(
-                value["group_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CognitoUserPoolConfigurationDetail:
     out: CognitoUserPoolConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("userPoolArn") is not None:

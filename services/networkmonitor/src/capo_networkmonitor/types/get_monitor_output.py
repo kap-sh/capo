@@ -34,39 +34,6 @@ class GetMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMonitorOutput) -> dict:
-    out: dict = {}
-    out["monitorArn"] = value["monitor_arn"]
-    out["monitorName"] = value["monitor_name"]
-    import capo_networkmonitor.types.monitor_state
-
-    out["state"] = capo_networkmonitor.types.monitor_state.serialize_json(
-        value["state"]
-    )
-    out["aggregationPeriod"] = value["aggregation_period"]
-    if "tags" in value:
-        import capo_networkmonitor.types.tag_map
-
-        out["tags"] = capo_networkmonitor.types.tag_map.serialize_json(value["tags"])
-    if "probes" in value:
-        import capo_networkmonitor.types.probe_list
-
-        out["probes"] = capo_networkmonitor.types.probe_list.serialize_json(
-            value["probes"]
-        )
-    import capo_networkmonitor.types.iso8601_timestamp
-
-    out["createdAt"] = capo_networkmonitor.types.iso8601_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_networkmonitor.types.iso8601_timestamp
-
-    out["modifiedAt"] = capo_networkmonitor.types.iso8601_timestamp.serialize_json(
-        value["modified_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMonitorOutput:
     out: GetMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("monitorArn") is not None:

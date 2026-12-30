@@ -36,33 +36,6 @@ class CreatePackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageVersionResponse) -> dict:
-    out: dict = {}
-    if "package_version_arn" in value:
-        out["packageVersionArn"] = value["package_version_arn"]
-    if "package_name" in value:
-        out["packageName"] = value["package_name"]
-    if "version_name" in value:
-        out["versionName"] = value["version_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "attributes" in value:
-        import capo_iot.types.resource_attributes
-
-        out["attributes"] = capo_iot.types.resource_attributes.serialize_json(
-            value["attributes"]
-        )
-    if "status" in value:
-        import capo_iot.types.package_version_status
-
-        out["status"] = capo_iot.types.package_version_status.serialize_json(
-            value["status"]
-        )
-    if "error_reason" in value:
-        out["errorReason"] = value["error_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePackageVersionResponse:
     out: CreatePackageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageVersionArn") is not None:

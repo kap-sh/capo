@@ -31,33 +31,6 @@ class MemorySessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemorySessionSummary) -> dict:
-    out: dict = {}
-    if "memory_id" in value:
-        out["memoryId"] = value["memory_id"]
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "session_start_time" in value:
-        import capo_bedrock_agent_runtime.types.date_timestamp
-
-        out["sessionStartTime"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-                value["session_start_time"]
-            )
-        )
-    if "session_expiry_time" in value:
-        import capo_bedrock_agent_runtime.types.date_timestamp
-
-        out["sessionExpiryTime"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.serialize_json(
-                value["session_expiry_time"]
-            )
-        )
-    if "summary_text" in value:
-        out["summaryText"] = value["summary_text"]
-    return out
-
-
 def deserialize_json(data: dict) -> MemorySessionSummary:
     out: MemorySessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:

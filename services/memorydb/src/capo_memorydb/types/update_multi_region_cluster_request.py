@@ -61,39 +61,6 @@ def serialize_aws_json_1_1(value: UpdateMultiRegionClusterRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateMultiRegionClusterRequest:
-    out: UpdateMultiRegionClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiRegionClusterName") is not None:
-        out["multi_region_cluster_name"] = data["MultiRegionClusterName"]
-    else:
-        out["multi_region_cluster_name"] = ""
-    if data.get("NodeType") is not None:
-        out["node_type"] = data["NodeType"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EngineVersion") is not None:
-        out["engine_version"] = data["EngineVersion"]
-    if data.get("ShardConfiguration") is not None:
-        import capo_memorydb.types.shard_configuration_request
-
-        out["shard_configuration"] = (
-            capo_memorydb.types.shard_configuration_request.deserialize_aws_json_1_1(
-                data["ShardConfiguration"]
-            )
-        )
-    if data.get("MultiRegionParameterGroupName") is not None:
-        out["multi_region_parameter_group_name"] = data["MultiRegionParameterGroupName"]
-    if data.get("UpdateStrategy") is not None:
-        import capo_memorydb.types.update_strategy
-
-        out["update_strategy"] = (
-            capo_memorydb.types.update_strategy.deserialize_aws_json_1_1(
-                data["UpdateStrategy"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateMultiRegionClusterRequest) -> dict:
     out: dict = {}
@@ -121,36 +88,5 @@ def serialize_cbor(value: UpdateMultiRegionClusterRequest) -> dict:
 
         out["UpdateStrategy"] = capo_memorydb.types.update_strategy.serialize_cbor(
             value["update_strategy"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateMultiRegionClusterRequest:
-    out: UpdateMultiRegionClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MultiRegionClusterName") is not None:
-        out["multi_region_cluster_name"] = data["MultiRegionClusterName"]
-    else:
-        out["multi_region_cluster_name"] = ""
-    if data.get("NodeType") is not None:
-        out["node_type"] = data["NodeType"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("EngineVersion") is not None:
-        out["engine_version"] = data["EngineVersion"]
-    if data.get("ShardConfiguration") is not None:
-        import capo_memorydb.types.shard_configuration_request
-
-        out["shard_configuration"] = (
-            capo_memorydb.types.shard_configuration_request.deserialize_cbor(
-                data["ShardConfiguration"]
-            )
-        )
-    if data.get("MultiRegionParameterGroupName") is not None:
-        out["multi_region_parameter_group_name"] = data["MultiRegionParameterGroupName"]
-    if data.get("UpdateStrategy") is not None:
-        import capo_memorydb.types.update_strategy
-
-        out["update_strategy"] = capo_memorydb.types.update_strategy.deserialize_cbor(
-            data["UpdateStrategy"]
         )
     return out

@@ -36,26 +36,3 @@ def serialize_json(value: SearchRegistryRecordsRequest) -> dict:
     if "filters" in value:
         out["filters"] = value["filters"]
     return out
-
-
-def deserialize_json(data: dict) -> SearchRegistryRecordsRequest:
-    out: SearchRegistryRecordsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("searchQuery") is not None:
-        out["search_query"] = data["searchQuery"]
-    else:
-        out["search_query"] = ""
-    if data.get("registryIds") is not None:
-        import capo_bedrock_agentcore.types.registry_id_list
-
-        out["registry_ids"] = (
-            capo_bedrock_agentcore.types.registry_id_list.deserialize_json(
-                data["registryIds"]
-            )
-        )
-    else:
-        out["registry_ids"] = []
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        out["filters"] = data["filters"]
-    return out

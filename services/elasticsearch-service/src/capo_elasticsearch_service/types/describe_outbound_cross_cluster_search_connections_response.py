@@ -19,23 +19,6 @@ class DescribeOutboundCrossClusterSearchConnectionsResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: DescribeOutboundCrossClusterSearchConnectionsResponse,
-) -> dict:
-    out: dict = {}
-    if "cross_cluster_search_connections" in value:
-        import capo_elasticsearch_service.types.outbound_cross_cluster_search_connections
-
-        out["CrossClusterSearchConnections"] = (
-            capo_elasticsearch_service.types.outbound_cross_cluster_search_connections.serialize_json(
-                value["cross_cluster_search_connections"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> DescribeOutboundCrossClusterSearchConnectionsResponse:

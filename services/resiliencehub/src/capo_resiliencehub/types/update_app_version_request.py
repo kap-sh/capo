@@ -31,20 +31,3 @@ def serialize_json(value: UpdateAppVersionRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAppVersionRequest:
-    out: UpdateAppVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("additionalInfo") is not None:
-        import capo_resiliencehub.types.additional_info_map
-
-        out["additional_info"] = (
-            capo_resiliencehub.types.additional_info_map.deserialize_json(
-                data["additionalInfo"]
-            )
-        )
-    return out

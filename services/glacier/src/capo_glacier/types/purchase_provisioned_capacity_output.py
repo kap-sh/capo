@@ -14,11 +14,6 @@ class PurchaseProvisionedCapacityOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PurchaseProvisionedCapacityOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> PurchaseProvisionedCapacityOutput:
     out: PurchaseProvisionedCapacityOutput = {}  # type: ignore[typeddict-item]
     return out

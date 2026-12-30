@@ -19,15 +19,6 @@ class GetTestExecutionArtifactsUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTestExecutionArtifactsUrlResponse) -> dict:
-    out: dict = {}
-    if "test_execution_id" in value:
-        out["testExecutionId"] = value["test_execution_id"]
-    if "download_artifacts_url" in value:
-        out["downloadArtifactsUrl"] = value["download_artifacts_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTestExecutionArtifactsUrlResponse:
     out: GetTestExecutionArtifactsUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("testExecutionId") is not None:

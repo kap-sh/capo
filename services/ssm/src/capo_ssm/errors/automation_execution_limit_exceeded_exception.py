@@ -16,13 +16,6 @@ class AutomationExecutionLimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomationExecutionLimitExceededException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutomationExecutionLimitExceededException_:
     out: AutomationExecutionLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -47,48 +47,6 @@ class GetConfigurationBundleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationBundleResponse) -> dict:
-    out: dict = {}
-    out["bundleArn"] = value["bundle_arn"]
-    out["bundleId"] = value["bundle_id"]
-    out["bundleName"] = value["bundle_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["versionId"] = value["version_id"]
-    import capo_bedrock_agentcore_control.types.component_configuration_map
-
-    out["components"] = (
-        capo_bedrock_agentcore_control.types.component_configuration_map.serialize_json(
-            value["components"]
-        )
-    )
-    if "lineage_metadata" in value:
-        import capo_bedrock_agentcore_control.types.version_lineage_metadata
-
-        out["lineageMetadata"] = (
-            capo_bedrock_agentcore_control.types.version_lineage_metadata.serialize_json(
-                value["lineage_metadata"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetConfigurationBundleResponse:
     out: GetConfigurationBundleResponse = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:

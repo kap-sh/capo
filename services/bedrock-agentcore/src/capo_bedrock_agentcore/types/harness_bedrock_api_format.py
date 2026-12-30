@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcore#HarnessBedrockApiFormat``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 HarnessBedrockApiFormat: TypeAlias = Literal[
     "converse_stream",
@@ -12,7 +12,3 @@ HarnessBedrockApiFormat: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: HarnessBedrockApiFormat) -> str:
     return value
-
-
-def deserialize_json(data: str) -> HarnessBedrockApiFormat:
-    return cast(HarnessBedrockApiFormat, data)

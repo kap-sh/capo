@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_wafv2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wafv2.types.event_actor_sort_by
     import capo_wafv2.types.event_next_marker
@@ -48,35 +46,4 @@ def serialize_aws_json_1_1(value: ListEventActorsRequest) -> dict:
         out["Limit"] = value["limit"]
     if "next_marker" in value:
         out["NextMarker"] = value["next_marker"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListEventActorsRequest:
-    out: ListEventActorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("TimeWindow") is not None:
-        import capo_wafv2.types.time_window
-
-        out["time_window"] = capo_wafv2.types.time_window.deserialize_aws_json_1_1(
-            data["TimeWindow"]
-        )
-    else:
-        raise DeserializationError("ListEventActorsRequest.time_window required")
-    if data.get("SortBy") is not None:
-        import capo_wafv2.types.event_actor_sort_by
-
-        out["sort_by"] = capo_wafv2.types.event_actor_sort_by.deserialize_aws_json_1_1(
-            data["SortBy"]
-        )
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("NextMarker") is not None:
-        out["next_marker"] = data["NextMarker"]
     return out

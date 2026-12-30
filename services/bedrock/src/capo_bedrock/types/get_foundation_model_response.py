@@ -16,19 +16,6 @@ class GetFoundationModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFoundationModelResponse) -> dict:
-    out: dict = {}
-    if "model_details" in value:
-        import capo_bedrock.types.foundation_model_details
-
-        out["modelDetails"] = (
-            capo_bedrock.types.foundation_model_details.serialize_json(
-                value["model_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFoundationModelResponse:
     out: GetFoundationModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelDetails") is not None:

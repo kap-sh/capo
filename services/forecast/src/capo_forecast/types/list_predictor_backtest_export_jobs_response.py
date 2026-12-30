@@ -19,21 +19,6 @@ class ListPredictorBacktestExportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPredictorBacktestExportJobsResponse) -> dict:
-    out: dict = {}
-    if "predictor_backtest_export_jobs" in value:
-        import capo_forecast.types.predictor_backtest_export_jobs
-
-        out["PredictorBacktestExportJobs"] = (
-            capo_forecast.types.predictor_backtest_export_jobs.serialize_aws_json_1_1(
-                value["predictor_backtest_export_jobs"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListPredictorBacktestExportJobsResponse:
     out: ListPredictorBacktestExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorBacktestExportJobs") is not None:

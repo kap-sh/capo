@@ -48,28 +48,3 @@ def serialize_cbor(value: SloFilterCriteria) -> dict:
             value["state_value"]
         )
     return out
-
-
-def deserialize_cbor(data: dict) -> SloFilterCriteria:
-    out: SloFilterCriteria = {}  # type: ignore[typeddict-item]
-    if data.get("namePrefix") is not None:
-        out["name_prefix"] = data["namePrefix"]
-    if data.get("names") is not None:
-        import capo_cloudwatchomni.types.slo_name_filter_list
-
-        out["names"] = capo_cloudwatchomni.types.slo_name_filter_list.deserialize_cbor(
-            data["names"]
-        )
-    if data.get("ids") is not None:
-        import capo_cloudwatchomni.types.slo_id_filter_list
-
-        out["ids"] = capo_cloudwatchomni.types.slo_id_filter_list.deserialize_cbor(
-            data["ids"]
-        )
-    if data.get("stateValue") is not None:
-        import capo_cloudwatchomni.types.slo_state_list
-
-        out["state_value"] = capo_cloudwatchomni.types.slo_state_list.deserialize_cbor(
-            data["stateValue"]
-        )
-    return out

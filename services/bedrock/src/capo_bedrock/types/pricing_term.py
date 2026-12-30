@@ -14,14 +14,6 @@ class PricingTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingTerm) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.rate_card
-
-    out["rateCard"] = capo_bedrock.types.rate_card.serialize_json(value["rate_card"])
-    return out
-
-
 def deserialize_json(data: dict) -> PricingTerm:
     out: PricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("rateCard") is not None:

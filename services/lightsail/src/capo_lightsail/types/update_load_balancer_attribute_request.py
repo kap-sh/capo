@@ -34,31 +34,3 @@ def serialize_aws_json_1_1(value: UpdateLoadBalancerAttributeRequest) -> dict:
     )
     out["attributeValue"] = value["attribute_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateLoadBalancerAttributeRequest:
-    out: UpdateLoadBalancerAttributeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("loadBalancerName") is not None:
-        out["load_balancer_name"] = data["loadBalancerName"]
-    else:
-        out["load_balancer_name"] = ""
-    if data.get("attributeName") is not None:
-        import capo_lightsail.types.load_balancer_attribute_name
-
-        out["attribute_name"] = (
-            capo_lightsail.types.load_balancer_attribute_name.deserialize_aws_json_1_1(
-                data["attributeName"]
-            )
-        )
-    else:
-        import typing
-
-        out["attribute_name"] = typing.cast(
-            "capo_lightsail.types.load_balancer_attribute_name.LoadBalancerAttributeName",
-            "",
-        )
-    if data.get("attributeValue") is not None:
-        out["attribute_value"] = data["attributeValue"]
-    else:
-        out["attribute_value"] = ""
-    return out

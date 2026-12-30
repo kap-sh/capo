@@ -15,18 +15,6 @@ class PauseClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PauseClusterResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cluster" in value:
-        import capo_redshift.types.cluster
-
-        capo_redshift.types.cluster.serialize_query(
-            value["cluster"], pairs, f"{key_prefix}Cluster"
-        )
-
-
 def deserialize_query(el: Element) -> PauseClusterResult:
     out: PauseClusterResult = {}  # type: ignore[typeddict-item]
     child_cluster = el.find("Cluster")

@@ -26,29 +26,6 @@ class RestorationDescriptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestorationDescriptionType) -> dict:
-    out: dict = {}
-    if "restore_id" in value:
-        out["RestoreId"] = value["restore_id"]
-    if "restore_status" in value:
-        import capo_cognito_identity_provider.types.restore_status_type
-
-        out["RestoreStatus"] = (
-            capo_cognito_identity_provider.types.restore_status_type.serialize_aws_json_1_1(
-                value["restore_status"]
-            )
-        )
-    if "restore_timestamp" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["RestoreTimestamp"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["restore_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RestorationDescriptionType:
     out: RestorationDescriptionType = {}  # type: ignore[typeddict-item]
     if data.get("RestoreId") is not None:

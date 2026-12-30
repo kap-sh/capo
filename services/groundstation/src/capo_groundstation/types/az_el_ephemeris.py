@@ -26,20 +26,3 @@ def serialize_json(value: AzElEphemeris) -> dict:
         value["data"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> AzElEphemeris:
-    out: AzElEphemeris = {}  # type: ignore[typeddict-item]
-    if data.get("groundStation") is not None:
-        out["ground_station"] = data["groundStation"]
-    else:
-        out["ground_station"] = ""
-    if data.get("data") is not None:
-        import capo_groundstation.types.az_el_segments_data
-
-        out["data"] = capo_groundstation.types.az_el_segments_data.deserialize_json(
-            data["data"]
-        )
-    else:
-        out["data"] = {"$unknown": {"name": ""}}
-    return out

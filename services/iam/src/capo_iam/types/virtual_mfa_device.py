@@ -30,41 +30,6 @@ class VirtualMFADevice(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: VirtualMFADevice, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append((f"{key_prefix}SerialNumber", str(value["serial_number"])))
-    if "base32_string_seed" in value:
-        import capo_iam.types.bootstrap_datum
-
-        capo_iam.types.bootstrap_datum.serialize_query(
-            value["base32_string_seed"], pairs, f"{key_prefix}Base32StringSeed"
-        )
-    if "qr_code_png" in value:
-        import capo_iam.types.bootstrap_datum
-
-        capo_iam.types.bootstrap_datum.serialize_query(
-            value["qr_code_png"], pairs, f"{key_prefix}QRCodePNG"
-        )
-    if "user" in value:
-        import capo_iam.types.user
-
-        capo_iam.types.user.serialize_query(value["user"], pairs, f"{key_prefix}User")
-    if "enable_date" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["enable_date"], pairs, f"{key_prefix}EnableDate"
-        )
-    if "tags" in value:
-        import capo_iam.types.tag_list_type
-
-        capo_iam.types.tag_list_type.serialize_query(
-            value["tags"], pairs, f"{key_prefix}Tags"
-        )
-
-
 def deserialize_query(el: Element) -> VirtualMFADevice:
     out: VirtualMFADevice = {}  # type: ignore[typeddict-item]
     child_serial_number = el.find("SerialNumber")

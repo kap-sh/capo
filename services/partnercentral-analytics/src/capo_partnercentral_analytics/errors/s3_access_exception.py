@@ -11,13 +11,6 @@ class S3AccessException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3AccessException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3AccessException_:
     out: S3AccessException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

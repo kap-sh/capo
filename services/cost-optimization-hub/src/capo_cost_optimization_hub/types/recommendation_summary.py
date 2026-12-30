@@ -13,25 +13,6 @@ class RecommendationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RecommendationSummary) -> dict:
-    out: dict = {}
-    if "group" in value:
-        out["group"] = value["group"]
-    if "estimated_monthly_savings" in value:
-        out["estimatedMonthlySavings"] = (
-            "NaN"
-            if value["estimated_monthly_savings"] != value["estimated_monthly_savings"]
-            else "Infinity"
-            if value["estimated_monthly_savings"] == float("inf")
-            else "-Infinity"
-            if value["estimated_monthly_savings"] == float("-inf")
-            else value["estimated_monthly_savings"]
-        )
-    if "recommendation_count" in value:
-        out["recommendationCount"] = value["recommendation_count"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
     out: RecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("group") is not None:

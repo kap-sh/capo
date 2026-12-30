@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: SuggestionQuery) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SuggestionQuery:
-    out: SuggestionQuery = {}  # type: ignore[typeddict-item]
-    if data.get("PropertyNameQuery") is not None:
-        import capo_sagemaker.types.property_name_query
-
-        out["property_name_query"] = (
-            capo_sagemaker.types.property_name_query.deserialize_aws_json_1_1(
-                data["PropertyNameQuery"]
-            )
-        )
-    return out

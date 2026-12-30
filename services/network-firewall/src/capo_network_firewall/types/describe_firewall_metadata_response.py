@@ -36,35 +36,6 @@ class DescribeFirewallMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeFirewallMetadataResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_policy_arn" in value:
-        out["FirewallPolicyArn"] = value["firewall_policy_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_network_firewall.types.firewall_status_value
-
-        out["Status"] = (
-            capo_network_firewall.types.firewall_status_value.serialize_aws_json_1_0(
-                value["status"]
-            )
-        )
-    if "supported_availability_zones" in value:
-        import capo_network_firewall.types.supported_availability_zones
-
-        out["SupportedAvailabilityZones"] = (
-            capo_network_firewall.types.supported_availability_zones.serialize_aws_json_1_0(
-                value["supported_availability_zones"]
-            )
-        )
-    if "transit_gateway_attachment_id" in value:
-        out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallMetadataResponse:
     out: DescribeFirewallMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
@@ -95,35 +66,6 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallMetadataResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFirewallMetadataResponse) -> dict:
-    out: dict = {}
-    if "firewall_arn" in value:
-        out["FirewallArn"] = value["firewall_arn"]
-    if "firewall_policy_arn" in value:
-        out["FirewallPolicyArn"] = value["firewall_policy_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_network_firewall.types.firewall_status_value
-
-        out["Status"] = (
-            capo_network_firewall.types.firewall_status_value.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "supported_availability_zones" in value:
-        import capo_network_firewall.types.supported_availability_zones
-
-        out["SupportedAvailabilityZones"] = (
-            capo_network_firewall.types.supported_availability_zones.serialize_cbor(
-                value["supported_availability_zones"]
-            )
-        )
-    if "transit_gateway_attachment_id" in value:
-        out["TransitGatewayAttachmentId"] = value["transit_gateway_attachment_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeFirewallMetadataResponse:
     out: DescribeFirewallMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:

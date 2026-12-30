@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.insight_rule_metric_name
 
@@ -17,10 +15,6 @@ def serialize_aws_json_1_0(value: InsightRuleMetricList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> InsightRuleMetricList:
-    return [item for item in data if item is not None]
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: InsightRuleMetricList, pairs: list[tuple[str, str]], prefix: str
@@ -30,13 +24,6 @@ def serialize_query(
         return
     for n, item in enumerate(value, 1):
         pairs.append((f"{prefix}.member.{n}", str(item)))
-
-
-def deserialize_query(el: Element) -> InsightRuleMetricList:
-    out: InsightRuleMetricList = []
-    for child in el.findall("member"):
-        out.append(str(child.text or ""))
-    return out
 
 
 def serialize_query_flat(
@@ -49,17 +36,6 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> InsightRuleMetricList:
-    out: InsightRuleMetricList = []
-    for child in parent.findall(tag):
-        out.append(str(child.text or ""))
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: InsightRuleMetricList) -> list:
     return list(value)
-
-
-def deserialize_cbor(data: list) -> InsightRuleMetricList:
-    return [item for item in data if item is not None]

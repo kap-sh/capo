@@ -14,18 +14,6 @@ class ExecutionSummaryClusteringResultContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionSummaryClusteringResultContent) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.execution_summary_cluster_list
-
-    out["executionSummaries"] = (
-        capo_bedrock_agentcore.types.execution_summary_cluster_list.serialize_json(
-            value["execution_summaries"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionSummaryClusteringResultContent:
     out: ExecutionSummaryClusteringResultContent = {}  # type: ignore[typeddict-item]
     if data.get("executionSummaries") is not None:

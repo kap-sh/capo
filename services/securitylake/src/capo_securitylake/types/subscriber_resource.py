@@ -64,62 +64,6 @@ class SubscriberResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriberResource) -> dict:
-    out: dict = {}
-    out["subscriberId"] = value["subscriber_id"]
-    out["subscriberArn"] = value["subscriber_arn"]
-    import capo_securitylake.types.aws_identity
-
-    out["subscriberIdentity"] = capo_securitylake.types.aws_identity.serialize_json(
-        value["subscriber_identity"]
-    )
-    out["subscriberName"] = value["subscriber_name"]
-    if "subscriber_description" in value:
-        out["subscriberDescription"] = value["subscriber_description"]
-    import capo_securitylake.types.log_source_resource_list
-
-    out["sources"] = capo_securitylake.types.log_source_resource_list.serialize_json(
-        value["sources"]
-    )
-    if "access_types" in value:
-        import capo_securitylake.types.access_type_list
-
-        out["accessTypes"] = capo_securitylake.types.access_type_list.serialize_json(
-            value["access_types"]
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "s3_bucket_arn" in value:
-        out["s3BucketArn"] = value["s3_bucket_arn"]
-    if "subscriber_endpoint" in value:
-        out["subscriberEndpoint"] = value["subscriber_endpoint"]
-    if "subscriber_status" in value:
-        import capo_securitylake.types.subscriber_status
-
-        out["subscriberStatus"] = (
-            capo_securitylake.types.subscriber_status.serialize_json(
-                value["subscriber_status"]
-            )
-        )
-    if "resource_share_arn" in value:
-        out["resourceShareArn"] = value["resource_share_arn"]
-    if "resource_share_name" in value:
-        out["resourceShareName"] = value["resource_share_name"]
-    if "created_at" in value:
-        import capo_securitylake._protocol.serialize
-
-        out["createdAt"] = capo_securitylake._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securitylake._protocol.serialize
-
-        out["updatedAt"] = capo_securitylake._protocol.serialize.fmt_date_time(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubscriberResource:
     out: SubscriberResource = {}  # type: ignore[typeddict-item]
     if data.get("subscriberId") is not None:

@@ -21,16 +21,3 @@ def serialize_json(value: DisassociateChannelRequest) -> dict:
     out: dict = {}
     out["notificationConfigurationArn"] = value["notification_configuration_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateChannelRequest:
-    out: DisassociateChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("notificationConfigurationArn") is not None:
-        out["notification_configuration_arn"] = data["notificationConfigurationArn"]
-    else:
-        out["notification_configuration_arn"] = ""
-    return out

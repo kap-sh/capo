@@ -17,13 +17,6 @@ class CreateAddressListImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAddressListImportJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    out["PreSignedUrl"] = value["pre_signed_url"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateAddressListImportJobResponse:
     out: CreateAddressListImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
@@ -38,13 +31,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAddressListImportJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAddressListImportJobResponse) -> dict:
-    out: dict = {}
-    out["JobId"] = value["job_id"]
-    out["PreSignedUrl"] = value["pre_signed_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateAddressListImportJobResponse:
     out: CreateAddressListImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

@@ -44,24 +44,3 @@ def serialize_json(value: CreateBackendRequest) -> dict:
     if "resource_name" in value:
         out["resourceName"] = value["resource_name"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateBackendRequest:
-    out: CreateBackendRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    if data.get("appName") is not None:
-        out["app_name"] = data["appName"]
-    if data.get("backendEnvironmentName") is not None:
-        out["backend_environment_name"] = data["backendEnvironmentName"]
-    if data.get("resourceConfig") is not None:
-        import capo_amplifybackend.types.resource_config
-
-        out["resource_config"] = (
-            capo_amplifybackend.types.resource_config.deserialize_json(
-                data["resourceConfig"]
-            )
-        )
-    if data.get("resourceName") is not None:
-        out["resource_name"] = data["resourceName"]
-    return out

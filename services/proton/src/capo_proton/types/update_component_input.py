@@ -59,31 +59,6 @@ def serialize_aws_json_1_0(value: UpdateComponentInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateComponentInput:
-    out: UpdateComponentInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("deploymentType") is not None:
-        out["deployment_type"] = data["deploymentType"]
-    else:
-        out["deployment_type"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("serviceName") is not None:
-        out["service_name"] = data["serviceName"]
-    if data.get("serviceInstanceName") is not None:
-        out["service_instance_name"] = data["serviceInstanceName"]
-    if data.get("serviceSpec") is not None:
-        out["service_spec"] = data["serviceSpec"]
-    if data.get("templateFile") is not None:
-        out["template_file"] = data["templateFile"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: UpdateComponentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

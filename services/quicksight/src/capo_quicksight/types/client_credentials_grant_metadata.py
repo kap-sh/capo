@@ -46,31 +46,6 @@ def serialize_json(value: ClientCredentialsGrantMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ClientCredentialsGrantMetadata:
-    out: ClientCredentialsGrantMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("BaseEndpoint") is not None:
-        out["base_endpoint"] = data["BaseEndpoint"]
-    else:
-        out["base_endpoint"] = ""
-    if data.get("ClientCredentialsSource") is not None:
-        import capo_quicksight.types.client_credentials_source
-
-        out["client_credentials_source"] = (
-            capo_quicksight.types.client_credentials_source.deserialize_json(
-                data["ClientCredentialsSource"]
-            )
-        )
-    if data.get("ClientCredentialsDetails") is not None:
-        import capo_quicksight.types.client_credentials_details
-
-        out["client_credentials_details"] = (
-            capo_quicksight.types.client_credentials_details.deserialize_json(
-                data["ClientCredentialsDetails"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ClientCredentialsGrantMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_credentials_details" in value:

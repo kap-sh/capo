@@ -29,27 +29,6 @@ class DescribeSpaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSpaceResponse) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    if "space_arn" in value:
-        out["spaceArn"] = value["space_arn"]
-    import capo_quicksight.types.space_details
-
-    out["Space"] = capo_quicksight.types.space_details.serialize_json(value["space"])
-    if "contributors" in value:
-        import capo_quicksight.types.space_contributor_list
-
-        out["Contributors"] = (
-            capo_quicksight.types.space_contributor_list.serialize_json(
-                value["contributors"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSpaceResponse:
     out: DescribeSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

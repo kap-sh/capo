@@ -67,67 +67,6 @@ class DescribeSimulationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSimulationOutput) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "execution_id" in value:
-        out["ExecutionId"] = value["execution_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "creation_time" in value:
-        import capo_simspaceweaver.types.timestamp
-
-        out["CreationTime"] = capo_simspaceweaver.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "target_status" in value:
-        out["TargetStatus"] = value["target_status"]
-    if "schema_s3_location" in value:
-        import capo_simspaceweaver.types.s3_location
-
-        out["SchemaS3Location"] = capo_simspaceweaver.types.s3_location.serialize_json(
-            value["schema_s3_location"]
-        )
-    if "schema_error" in value:
-        out["SchemaError"] = value["schema_error"]
-    if "logging_configuration" in value:
-        import capo_simspaceweaver.types.logging_configuration
-
-        out["LoggingConfiguration"] = (
-            capo_simspaceweaver.types.logging_configuration.serialize_json(
-                value["logging_configuration"]
-            )
-        )
-    if "live_simulation_state" in value:
-        import capo_simspaceweaver.types.live_simulation_state
-
-        out["LiveSimulationState"] = (
-            capo_simspaceweaver.types.live_simulation_state.serialize_json(
-                value["live_simulation_state"]
-            )
-        )
-    if "maximum_duration" in value:
-        out["MaximumDuration"] = value["maximum_duration"]
-    if "snapshot_s3_location" in value:
-        import capo_simspaceweaver.types.s3_location
-
-        out["SnapshotS3Location"] = (
-            capo_simspaceweaver.types.s3_location.serialize_json(
-                value["snapshot_s3_location"]
-            )
-        )
-    if "start_error" in value:
-        out["StartError"] = value["start_error"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSimulationOutput:
     out: DescribeSimulationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

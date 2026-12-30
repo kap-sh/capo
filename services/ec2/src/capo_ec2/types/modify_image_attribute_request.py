@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.attribute_value
     import capo_ec2.types.boolean
@@ -128,93 +126,3 @@ def serialize_ec2_query(
         )
     if "dry_run" in value:
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyImageAttributeRequest:
-    out: ModifyImageAttributeRequest = {}  # type: ignore[typeddict-item]
-    child_attribute = el.find("Attribute")
-    if child_attribute is not None:
-        out["attribute"] = str(child_attribute.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        import capo_ec2.types.attribute_value
-
-        out["description"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
-            child_description
-        )
-    child_image_id = el.find("ImageId")
-    if child_image_id is not None:
-        out["image_id"] = str(child_image_id.text or "")
-    child_launch_permission = el.find("LaunchPermission")
-    if child_launch_permission is not None:
-        import capo_ec2.types.launch_permission_modifications
-
-        out["launch_permission"] = (
-            capo_ec2.types.launch_permission_modifications.deserialize_ec2_query(
-                child_launch_permission
-            )
-        )
-    child_operation_type = el.find("OperationType")
-    if child_operation_type is not None:
-        import capo_ec2.types.operation_type
-
-        out["operation_type"] = capo_ec2.types.operation_type.deserialize_ec2_query(
-            child_operation_type
-        )
-    child_product_codes = el.find("ProductCode")
-    if child_product_codes is not None:
-        import capo_ec2.types.product_code_string_list
-
-        out["product_codes"] = (
-            capo_ec2.types.product_code_string_list.deserialize_ec2_query(
-                child_product_codes
-            )
-        )
-    child_user_groups = el.find("UserGroup")
-    if child_user_groups is not None:
-        import capo_ec2.types.user_group_string_list
-
-        out["user_groups"] = (
-            capo_ec2.types.user_group_string_list.deserialize_ec2_query(
-                child_user_groups
-            )
-        )
-    child_user_ids = el.find("UserId")
-    if child_user_ids is not None:
-        import capo_ec2.types.user_id_string_list
-
-        out["user_ids"] = capo_ec2.types.user_id_string_list.deserialize_ec2_query(
-            child_user_ids
-        )
-    child_value = el.find("Value")
-    if child_value is not None:
-        out["value"] = str(child_value.text or "")
-    child_organization_arns = el.find("OrganizationArn")
-    if child_organization_arns is not None:
-        import capo_ec2.types.organization_arn_string_list
-
-        out["organization_arns"] = (
-            capo_ec2.types.organization_arn_string_list.deserialize_ec2_query(
-                child_organization_arns
-            )
-        )
-    child_organizational_unit_arns = el.find("OrganizationalUnitArn")
-    if child_organizational_unit_arns is not None:
-        import capo_ec2.types.organizational_unit_arn_string_list
-
-        out["organizational_unit_arns"] = (
-            capo_ec2.types.organizational_unit_arn_string_list.deserialize_ec2_query(
-                child_organizational_unit_arns
-            )
-        )
-    child_imds_support = el.find("ImdsSupport")
-    if child_imds_support is not None:
-        import capo_ec2.types.attribute_value
-
-        out["imds_support"] = capo_ec2.types.attribute_value.deserialize_ec2_query(
-            child_imds_support
-        )
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    return out

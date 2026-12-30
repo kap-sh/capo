@@ -43,36 +43,6 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Job) -> dict:
-    out: dict = {}
-    out["jobID"] = value["job_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "initiated_by" in value:
-        out["initiatedBy"] = value["initiated_by"]
-    if "creation_date_time" in value:
-        out["creationDateTime"] = value["creation_date_time"]
-    if "end_date_time" in value:
-        out["endDateTime"] = value["end_date_time"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "participating_servers" in value:
-        import capo_mgn.types.participating_servers
-
-        out["participatingServers"] = (
-            capo_mgn.types.participating_servers.serialize_json(
-                value["participating_servers"]
-            )
-        )
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:

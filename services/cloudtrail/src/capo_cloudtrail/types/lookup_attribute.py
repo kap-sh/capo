@@ -28,26 +28,3 @@ def serialize_aws_json_1_1(value: LookupAttribute) -> dict:
     )
     out["AttributeValue"] = value["attribute_value"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> LookupAttribute:
-    out: LookupAttribute = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeKey") is not None:
-        import capo_cloudtrail.types.lookup_attribute_key
-
-        out["attribute_key"] = (
-            capo_cloudtrail.types.lookup_attribute_key.deserialize_aws_json_1_1(
-                data["AttributeKey"]
-            )
-        )
-    else:
-        import typing
-
-        out["attribute_key"] = typing.cast(
-            "capo_cloudtrail.types.lookup_attribute_key.LookupAttributeKey", ""
-        )
-    if data.get("AttributeValue") is not None:
-        out["attribute_value"] = data["AttributeValue"]
-    else:
-        out["attribute_value"] = ""
-    return out

@@ -23,27 +23,6 @@ class CreatePaymentCredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePaymentCredentialProviderResponse) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type
-
-    out["credentialProviderVendor"] = (
-        capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.serialize_json(
-            value["credential_provider_vendor"]
-        )
-    )
-    out["credentialProviderArn"] = value["credential_provider_arn"]
-    import capo_bedrock_agentcore_control.types.payment_provider_configuration_output
-
-    out["providerConfigurationOutput"] = (
-        capo_bedrock_agentcore_control.types.payment_provider_configuration_output.serialize_json(
-            value["provider_configuration_output"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreatePaymentCredentialProviderResponse:
     out: CreatePaymentCredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

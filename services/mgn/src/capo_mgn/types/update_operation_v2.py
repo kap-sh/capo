@@ -56,34 +56,3 @@ def serialize_json(value: UpdateOperationV2) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateOperationV2:
-    out: UpdateOperationV2 = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("excluded") is not None:
-        out["excluded"] = data["excluded"]
-    if data.get("properties") is not None:
-        import capo_mgn.types.enriched_properties
-
-        out["properties"] = capo_mgn.types.enriched_properties.deserialize_json(
-            data["properties"]
-        )
-    if data.get("propertiesToDelete") is not None:
-        import capo_mgn.types.properties_to_delete
-
-        out["properties_to_delete"] = (
-            capo_mgn.types.properties_to_delete.deserialize_json(
-                data["propertiesToDelete"]
-            )
-        )
-    if data.get("configuration") is not None:
-        import capo_mgn.types.operation_configuration_union
-
-        out["configuration"] = (
-            capo_mgn.types.operation_configuration_union.deserialize_json(
-                data["configuration"]
-            )
-        )
-    return out

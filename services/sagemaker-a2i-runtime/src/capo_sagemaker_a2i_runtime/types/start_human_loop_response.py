@@ -16,13 +16,6 @@ class StartHumanLoopResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartHumanLoopResponse) -> dict:
-    out: dict = {}
-    if "human_loop_arn" in value:
-        out["HumanLoopArn"] = value["human_loop_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartHumanLoopResponse:
     out: StartHumanLoopResponse = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopArn") is not None:

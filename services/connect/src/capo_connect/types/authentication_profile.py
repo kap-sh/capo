@@ -64,56 +64,6 @@ class AuthenticationProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationProfile) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "allowed_ips" in value:
-        import capo_connect.types.ip_cidr_list
-
-        out["AllowedIps"] = capo_connect.types.ip_cidr_list.serialize_json(
-            value["allowed_ips"]
-        )
-    if "blocked_ips" in value:
-        import capo_connect.types.ip_cidr_list
-
-        out["BlockedIps"] = capo_connect.types.ip_cidr_list.serialize_json(
-            value["blocked_ips"]
-        )
-    out["IsDefault"] = value.get("is_default", False)
-    if "created_time" in value:
-        import capo_connect.types.timestamp
-
-        out["CreatedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "periodic_session_duration" in value:
-        out["PeriodicSessionDuration"] = value["periodic_session_duration"]
-    if "max_session_duration" in value:
-        out["MaxSessionDuration"] = value["max_session_duration"]
-    if "session_inactivity_duration" in value:
-        out["SessionInactivityDuration"] = value["session_inactivity_duration"]
-    if "session_inactivity_handling_enabled" in value:
-        out["SessionInactivityHandlingEnabled"] = value[
-            "session_inactivity_handling_enabled"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> AuthenticationProfile:
     out: AuthenticationProfile = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

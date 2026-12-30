@@ -19,21 +19,6 @@ class DeployedImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeployedImage) -> dict:
-    out: dict = {}
-    if "specified_image" in value:
-        out["SpecifiedImage"] = value["specified_image"]
-    if "resolved_image" in value:
-        out["ResolvedImage"] = value["resolved_image"]
-    if "resolution_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["ResolutionTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["resolution_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeployedImage:
     out: DeployedImage = {}  # type: ignore[typeddict-item]
     if data.get("SpecifiedImage") is not None:

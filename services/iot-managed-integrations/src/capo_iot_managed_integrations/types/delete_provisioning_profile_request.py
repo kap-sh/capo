@@ -17,12 +17,3 @@ class DeleteProvisioningProfileRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteProvisioningProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProvisioningProfileRequest:
-    out: DeleteProvisioningProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

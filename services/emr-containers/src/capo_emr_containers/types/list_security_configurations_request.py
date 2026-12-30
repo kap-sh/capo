@@ -25,24 +25,3 @@ class ListSecurityConfigurationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListSecurityConfigurationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListSecurityConfigurationsRequest:
-    out: ListSecurityConfigurationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("createdAfter") is not None:
-        import capo_emr_containers.types.date
-
-        out["created_after"] = capo_emr_containers.types.date.deserialize_json(
-            data["createdAfter"]
-        )
-    if data.get("createdBefore") is not None:
-        import capo_emr_containers.types.date
-
-        out["created_before"] = capo_emr_containers.types.date.deserialize_json(
-            data["createdBefore"]
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

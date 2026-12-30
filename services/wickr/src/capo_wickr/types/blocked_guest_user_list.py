@@ -11,15 +11,6 @@ BlockedGuestUserList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlockedGuestUserList) -> list:
-    import capo_wickr.types.blocked_guest_user
-
-    out: list = []
-    for item in value:
-        out.append(capo_wickr.types.blocked_guest_user.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BlockedGuestUserList:
     import capo_wickr.types.blocked_guest_user
 

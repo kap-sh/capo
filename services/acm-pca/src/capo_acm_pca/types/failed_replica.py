@@ -20,20 +20,6 @@ class FailedReplica(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedReplica) -> dict:
-    out: dict = {}
-    out["Region"] = value["region"]
-    import capo_acm_pca.types.replica_failure_reason
-
-    out["FailureReason"] = (
-        capo_acm_pca.types.replica_failure_reason.serialize_aws_json_1_1(
-            value["failure_reason"]
-        )
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailedReplica:
     out: FailedReplica = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
@@ -62,18 +48,6 @@ def deserialize_aws_json_1_1(data: dict) -> FailedReplica:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FailedReplica) -> dict:
-    out: dict = {}
-    out["Region"] = value["region"]
-    import capo_acm_pca.types.replica_failure_reason
-
-    out["FailureReason"] = capo_acm_pca.types.replica_failure_reason.serialize_cbor(
-        value["failure_reason"]
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FailedReplica:
     out: FailedReplica = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:

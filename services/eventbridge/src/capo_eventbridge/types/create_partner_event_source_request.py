@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: CreatePartnerEventSourceRequest) -> dict:
     out["Name"] = value["name"]
     out["Account"] = value["account"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreatePartnerEventSourceRequest:
-    out: CreatePartnerEventSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Account") is not None:
-        out["account"] = data["Account"]
-    else:
-        out["account"] = ""
-    return out

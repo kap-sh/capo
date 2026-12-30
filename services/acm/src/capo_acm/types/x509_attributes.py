@@ -40,65 +40,6 @@ class X509Attributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: X509Attributes) -> dict:
-    out: dict = {}
-    if "issuer" in value:
-        import capo_acm.types.distinguished_name
-
-        out["Issuer"] = capo_acm.types.distinguished_name.serialize_aws_json_1_1(
-            value["issuer"]
-        )
-    if "subject" in value:
-        import capo_acm.types.distinguished_name
-
-        out["Subject"] = capo_acm.types.distinguished_name.serialize_aws_json_1_1(
-            value["subject"]
-        )
-    if "subject_alternative_names" in value:
-        import capo_acm.types.general_name_list
-
-        out["SubjectAlternativeNames"] = (
-            capo_acm.types.general_name_list.serialize_aws_json_1_1(
-                value["subject_alternative_names"]
-            )
-        )
-    if "extended_key_usages" in value:
-        import capo_acm.types.extended_key_usage_names
-
-        out["ExtendedKeyUsages"] = (
-            capo_acm.types.extended_key_usage_names.serialize_aws_json_1_1(
-                value["extended_key_usages"]
-            )
-        )
-    if "key_algorithm" in value:
-        import capo_acm.types.key_algorithm
-
-        out["KeyAlgorithm"] = capo_acm.types.key_algorithm.serialize_aws_json_1_1(
-            value["key_algorithm"]
-        )
-    if "key_usages" in value:
-        import capo_acm.types.key_usage_names
-
-        out["KeyUsages"] = capo_acm.types.key_usage_names.serialize_aws_json_1_1(
-            value["key_usages"]
-        )
-    if "serial_number" in value:
-        out["SerialNumber"] = value["serial_number"]
-    if "not_after" in value:
-        import capo_acm.types.t_stamp
-
-        out["NotAfter"] = capo_acm.types.t_stamp.serialize_aws_json_1_1(
-            value["not_after"]
-        )
-    if "not_before" in value:
-        import capo_acm.types.t_stamp
-
-        out["NotBefore"] = capo_acm.types.t_stamp.serialize_aws_json_1_1(
-            value["not_before"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> X509Attributes:
     out: X509Attributes = {}  # type: ignore[typeddict-item]
     if data.get("Issuer") is not None:

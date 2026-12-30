@@ -11,8 +11,3 @@ class ListCollectorsInput(TypedDict, closed=True):
 def serialize_json(value: ListCollectorsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListCollectorsInput:
-    out: ListCollectorsInput = {}  # type: ignore[typeddict-item]
-    return out

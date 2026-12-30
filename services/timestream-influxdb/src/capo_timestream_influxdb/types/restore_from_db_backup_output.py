@@ -34,45 +34,6 @@ class RestoreFromDbBackupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RestoreFromDbBackupOutput) -> dict:
-    out: dict = {}
-    if "restored_db_resource_id" in value:
-        out["restoredDbResourceId"] = value["restored_db_resource_id"]
-    if "restore_status" in value:
-        import capo_timestream_influxdb.types.restore_status
-
-        out["restoreStatus"] = (
-            capo_timestream_influxdb.types.restore_status.serialize_aws_json_1_0(
-                value["restore_status"]
-            )
-        )
-    if "resource_type" in value:
-        import capo_timestream_influxdb.types.resource_type
-
-        out["resourceType"] = (
-            capo_timestream_influxdb.types.resource_type.serialize_aws_json_1_0(
-                value["resource_type"]
-            )
-        )
-    if "engine_type" in value:
-        import capo_timestream_influxdb.types.engine_type
-
-        out["engineType"] = (
-            capo_timestream_influxdb.types.engine_type.serialize_aws_json_1_0(
-                value["engine_type"]
-            )
-        )
-    if "deployment_type" in value:
-        import capo_timestream_influxdb.types.resource_deployment_type
-
-        out["deploymentType"] = (
-            capo_timestream_influxdb.types.resource_deployment_type.serialize_aws_json_1_0(
-                value["deployment_type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RestoreFromDbBackupOutput:
     out: RestoreFromDbBackupOutput = {}  # type: ignore[typeddict-item]
     if data.get("restoredDbResourceId") is not None:

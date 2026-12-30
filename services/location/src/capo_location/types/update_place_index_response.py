@@ -20,18 +20,6 @@ class UpdatePlaceIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePlaceIndexResponse) -> dict:
-    out: dict = {}
-    out["IndexName"] = value["index_name"]
-    out["IndexArn"] = value["index_arn"]
-    import capo_location.types.timestamp
-
-    out["UpdateTime"] = capo_location.types.timestamp.serialize_json(
-        value["update_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdatePlaceIndexResponse:
     out: UpdatePlaceIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:

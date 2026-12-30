@@ -19,21 +19,6 @@ class ListWhatsAppTemplateLibraryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWhatsAppTemplateLibraryOutput) -> dict:
-    out: dict = {}
-    if "meta_library_templates" in value:
-        import capo_socialmessaging.types.meta_library_templates_list
-
-        out["metaLibraryTemplates"] = (
-            capo_socialmessaging.types.meta_library_templates_list.serialize_json(
-                value["meta_library_templates"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListWhatsAppTemplateLibraryOutput:
     out: ListWhatsAppTemplateLibraryOutput = {}  # type: ignore[typeddict-item]
     if data.get("metaLibraryTemplates") is not None:

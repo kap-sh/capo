@@ -46,55 +46,6 @@ class SegmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_date" in value:
-        out["CreationDate"] = value["creation_date"]
-    if "dimensions" in value:
-        import capo_pinpoint.types.segment_dimensions
-
-        out["Dimensions"] = capo_pinpoint.types.segment_dimensions.serialize_json(
-            value["dimensions"]
-        )
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "import_definition" in value:
-        import capo_pinpoint.types.segment_import_resource
-
-        out["ImportDefinition"] = (
-            capo_pinpoint.types.segment_import_resource.serialize_json(
-                value["import_definition"]
-            )
-        )
-    if "last_modified_date" in value:
-        out["LastModifiedDate"] = value["last_modified_date"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "segment_groups" in value:
-        import capo_pinpoint.types.segment_group_list
-
-        out["SegmentGroups"] = capo_pinpoint.types.segment_group_list.serialize_json(
-            value["segment_groups"]
-        )
-    if "segment_type" in value:
-        import capo_pinpoint.types.segment_type
-
-        out["SegmentType"] = capo_pinpoint.types.segment_type.serialize_json(
-            value["segment_type"]
-        )
-    if "tags" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
-    if "version" in value:
-        out["Version"] = value["version"]
-    return out
-
-
 def deserialize_json(data: dict) -> SegmentResponse:
     out: SegmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

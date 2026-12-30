@@ -17,12 +17,3 @@ class DeleteMarketplaceModelEndpointRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteMarketplaceModelEndpointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteMarketplaceModelEndpointRequest:
-    out: DeleteMarketplaceModelEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("endpointArn") is not None:
-        out["endpoint_arn"] = data["endpointArn"]
-    else:
-        out["endpoint_arn"] = ""
-    return out

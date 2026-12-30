@@ -22,32 +22,6 @@ class RouteRoad(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteRoad) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.localized_string_list
-
-    out["RoadName"] = capo_geo_routes.types.localized_string_list.serialize_json(
-        value["road_name"]
-    )
-    import capo_geo_routes.types.route_number_list
-
-    out["RouteNumber"] = capo_geo_routes.types.route_number_list.serialize_json(
-        value["route_number"]
-    )
-    import capo_geo_routes.types.localized_string_list
-
-    out["Towards"] = capo_geo_routes.types.localized_string_list.serialize_json(
-        value["towards"]
-    )
-    if "type" in value:
-        import capo_geo_routes.types.route_road_type
-
-        out["Type"] = capo_geo_routes.types.route_road_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteRoad:
     out: RouteRoad = {}  # type: ignore[typeddict-item]
     if data.get("RoadName") is not None:

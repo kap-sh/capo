@@ -23,14 +23,3 @@ class DescribeProductsRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeProductsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeProductsRequest:
-    out: DescribeProductsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ProductArn") is not None:
-        out["product_arn"] = data["ProductArn"]
-    return out

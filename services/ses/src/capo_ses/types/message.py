@@ -4,9 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_ses._protocol.xml import Element
-from capo_ses.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ses.types.body
     import capo_ses.types.content
@@ -30,22 +27,3 @@ def serialize_query(value: Message, pairs: list[tuple[str, str]], prefix: str) -
     import capo_ses.types.body
 
     capo_ses.types.body.serialize_query(value["body"], pairs, f"{key_prefix}Body")
-
-
-def deserialize_query(el: Element) -> Message:
-    out: Message = {}  # type: ignore[typeddict-item]
-    child_subject = el.find("Subject")
-    if child_subject is not None:
-        import capo_ses.types.content
-
-        out["subject"] = capo_ses.types.content.deserialize_query(child_subject)
-    else:
-        raise DeserializationError("Message.subject required")
-    child_body = el.find("Body")
-    if child_body is not None:
-        import capo_ses.types.body
-
-        out["body"] = capo_ses.types.body.deserialize_query(child_body)
-    else:
-        raise DeserializationError("Message.body required")
-    return out

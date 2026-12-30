@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.sagemakerfeaturestoreruntime#DeletionMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DeletionMode: TypeAlias = Literal[
     "SoftDelete",
@@ -11,7 +11,3 @@ DeletionMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DeletionMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DeletionMode:
-    return cast(DeletionMode, data)

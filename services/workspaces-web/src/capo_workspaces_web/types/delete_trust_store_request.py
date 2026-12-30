@@ -17,12 +17,3 @@ class DeleteTrustStoreRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteTrustStoreRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTrustStoreRequest:
-    out: DeleteTrustStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trustStoreArn") is not None:
-        out["trust_store_arn"] = data["trustStoreArn"]
-    else:
-        out["trust_store_arn"] = ""
-    return out

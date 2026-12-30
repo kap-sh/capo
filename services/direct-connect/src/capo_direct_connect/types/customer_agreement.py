@@ -19,15 +19,6 @@ class CustomerAgreement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomerAgreement) -> dict:
-    out: dict = {}
-    if "agreement_name" in value:
-        out["agreementName"] = value["agreement_name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomerAgreement:
     out: CustomerAgreement = {}  # type: ignore[typeddict-item]
     if data.get("agreementName") is not None:
@@ -38,15 +29,6 @@ def deserialize_aws_json_1_1(data: dict) -> CustomerAgreement:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomerAgreement) -> dict:
-    out: dict = {}
-    if "agreement_name" in value:
-        out["agreementName"] = value["agreement_name"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CustomerAgreement:
     out: CustomerAgreement = {}  # type: ignore[typeddict-item]
     if data.get("agreementName") is not None:

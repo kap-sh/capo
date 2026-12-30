@@ -9,15 +9,6 @@ RecommendationList: TypeAlias = list["capo_pi.types.recommendation.Recommendatio
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationList) -> list:
-    import capo_pi.types.recommendation
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.recommendation.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> RecommendationList:
     import capo_pi.types.recommendation
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> RecommendationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RecommendationList) -> list:
-    import capo_pi.types.recommendation
-
-    out: list = []
-    for item in value:
-        out.append(capo_pi.types.recommendation.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> RecommendationList:
     import capo_pi.types.recommendation
 

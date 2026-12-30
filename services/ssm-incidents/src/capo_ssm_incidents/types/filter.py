@@ -25,20 +25,3 @@ def serialize_json(value: Filter) -> dict:
         value["condition"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("condition") is not None:
-        import capo_ssm_incidents.types.condition
-
-        out["condition"] = capo_ssm_incidents.types.condition.deserialize_json(
-            data["condition"]
-        )
-    else:
-        out["condition"] = {"$unknown": {"name": ""}}
-    return out

@@ -27,31 +27,6 @@ class GetEntitlementDecisionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEntitlementDecisionResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.entitlement_decision
-
-    out["decision"] = capo_appmonetization.types.entitlement_decision.serialize_json(
-        value["decision"]
-    )
-    import capo_appmonetization.types.entitlement_reason
-
-    out["reason"] = capo_appmonetization.types.entitlement_reason.serialize_json(
-        value["reason"]
-    )
-    if "plan_id" in value:
-        out["planId"] = value["plan_id"]
-    if "metrics" in value:
-        import capo_appmonetization.types.entitlement_metrics_list
-
-        out["metrics"] = (
-            capo_appmonetization.types.entitlement_metrics_list.serialize_json(
-                value["metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetEntitlementDecisionResponse:
     out: GetEntitlementDecisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("decision") is not None:

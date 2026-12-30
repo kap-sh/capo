@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bedrock_data_automation.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bedrock_data_automation.types.client_token
     import capo_bedrock_data_automation.types.custom_output_configuration
@@ -118,85 +116,6 @@ def serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
 
         out["tags"] = capo_bedrock_data_automation.types.tag_list.serialize_json(
             value["tags"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDataAutomationProjectRequest:
-    out: CreateDataAutomationProjectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("projectName") is not None:
-        out["project_name"] = data["projectName"]
-    else:
-        out["project_name"] = ""
-    if data.get("projectDescription") is not None:
-        out["project_description"] = data["projectDescription"]
-    if data.get("projectStage") is not None:
-        import capo_bedrock_data_automation.types.data_automation_project_stage
-
-        out["project_stage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.deserialize_json(
-                data["projectStage"]
-            )
-        )
-    if data.get("projectType") is not None:
-        import capo_bedrock_data_automation.types.data_automation_project_type
-
-        out["project_type"] = (
-            capo_bedrock_data_automation.types.data_automation_project_type.deserialize_json(
-                data["projectType"]
-            )
-        )
-    if data.get("standardOutputConfiguration") is not None:
-        import capo_bedrock_data_automation.types.standard_output_configuration
-
-        out["standard_output_configuration"] = (
-            capo_bedrock_data_automation.types.standard_output_configuration.deserialize_json(
-                data["standardOutputConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDataAutomationProjectRequest.standard_output_configuration required"
-        )
-    if data.get("customOutputConfiguration") is not None:
-        import capo_bedrock_data_automation.types.custom_output_configuration
-
-        out["custom_output_configuration"] = (
-            capo_bedrock_data_automation.types.custom_output_configuration.deserialize_json(
-                data["customOutputConfiguration"]
-            )
-        )
-    if data.get("overrideConfiguration") is not None:
-        import capo_bedrock_data_automation.types.override_configuration
-
-        out["override_configuration"] = (
-            capo_bedrock_data_automation.types.override_configuration.deserialize_json(
-                data["overrideConfiguration"]
-            )
-        )
-    if data.get("dataAutomationLibraryConfiguration") is not None:
-        import capo_bedrock_data_automation.types.data_automation_library_configuration
-
-        out["data_automation_library_configuration"] = (
-            capo_bedrock_data_automation.types.data_automation_library_configuration.deserialize_json(
-                data["dataAutomationLibraryConfiguration"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("encryptionConfiguration") is not None:
-        import capo_bedrock_data_automation.types.encryption_configuration
-
-        out["encryption_configuration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.deserialize_json(
-                data["encryptionConfiguration"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_bedrock_data_automation.types.tag_list
-
-        out["tags"] = capo_bedrock_data_automation.types.tag_list.deserialize_json(
-            data["tags"]
         )
     return out
 

@@ -37,45 +37,6 @@ class OtaTaskExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaTaskExecutionSummary) -> dict:
-    out: dict = {}
-    if "execution_number" in value:
-        out["ExecutionNumber"] = value["execution_number"]
-    if "last_updated_at" in value:
-        import capo_iot_managed_integrations.types.last_updated_at
-
-        out["LastUpdatedAt"] = (
-            capo_iot_managed_integrations.types.last_updated_at.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    if "queued_at" in value:
-        import capo_iot_managed_integrations.types.queued_at
-
-        out["QueuedAt"] = capo_iot_managed_integrations.types.queued_at.serialize_json(
-            value["queued_at"]
-        )
-    if "retry_attempt" in value:
-        out["RetryAttempt"] = value["retry_attempt"]
-    if "started_at" in value:
-        import capo_iot_managed_integrations.types.started_at
-
-        out["StartedAt"] = (
-            capo_iot_managed_integrations.types.started_at.serialize_json(
-                value["started_at"]
-            )
-        )
-    if "status" in value:
-        import capo_iot_managed_integrations.types.ota_task_execution_status
-
-        out["Status"] = (
-            capo_iot_managed_integrations.types.ota_task_execution_status.serialize_json(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> OtaTaskExecutionSummary:
     out: OtaTaskExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionNumber") is not None:

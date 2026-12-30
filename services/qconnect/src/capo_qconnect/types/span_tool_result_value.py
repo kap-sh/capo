@@ -20,19 +20,6 @@ class SpanToolResultValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpanToolResultValue) -> dict:
-    out: dict = {}
-    out["toolUseId"] = value["tool_use_id"]
-    import capo_qconnect.types.span_message_value_list
-
-    out["values"] = capo_qconnect.types.span_message_value_list.serialize_json(
-        value["values"]
-    )
-    if "error" in value:
-        out["error"] = value["error"]
-    return out
-
-
 def deserialize_json(data: dict) -> SpanToolResultValue:
     out: SpanToolResultValue = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:

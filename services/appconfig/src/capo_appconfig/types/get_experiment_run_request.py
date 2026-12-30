@@ -22,20 +22,3 @@ class GetExperimentRunRequest(TypedDict, closed=True):
 def serialize_json(value: GetExperimentRunRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetExperimentRunRequest:
-    out: GetExperimentRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationIdentifier") is not None:
-        out["application_identifier"] = data["ApplicationIdentifier"]
-    else:
-        out["application_identifier"] = ""
-    if data.get("ExperimentDefinitionIdentifier") is not None:
-        out["experiment_definition_identifier"] = data["ExperimentDefinitionIdentifier"]
-    else:
-        out["experiment_definition_identifier"] = ""
-    if data.get("Run") is not None:
-        out["run"] = data["Run"]
-    else:
-        out["run"] = 0
-    return out

@@ -16,14 +16,3 @@ def serialize_json(value: ResourceList) -> list:
     for item in value:
         out.append(capo_synthetics.types.resource_to_tag.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ResourceList:
-    import capo_synthetics.types.resource_to_tag
-
-    out: ResourceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_synthetics.types.resource_to_tag.deserialize_json(item))
-    return out

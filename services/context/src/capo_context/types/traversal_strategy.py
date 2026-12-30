@@ -34,30 +34,3 @@ def serialize_cbor(value: TraversalStrategy) -> dict:
     )
     out["maxDepth"] = value["max_depth"]
     return out
-
-
-def deserialize_cbor(data: dict) -> TraversalStrategy:
-    out: TraversalStrategy = {}  # type: ignore[typeddict-item]
-    if data.get("edgeTypes") is not None:
-        import capo_context.types.edge_type_list
-
-        out["edge_types"] = capo_context.types.edge_type_list.deserialize_cbor(
-            data["edgeTypes"]
-        )
-    if data.get("direction") is not None:
-        import capo_context.types.traversal_direction
-
-        out["direction"] = capo_context.types.traversal_direction.deserialize_cbor(
-            data["direction"]
-        )
-    else:
-        import typing
-
-        out["direction"] = typing.cast(
-            "capo_context.types.traversal_direction.TraversalDirection", ""
-        )
-    if data.get("maxDepth") is not None:
-        out["max_depth"] = data["maxDepth"]
-    else:
-        out["max_depth"] = 0
-    return out

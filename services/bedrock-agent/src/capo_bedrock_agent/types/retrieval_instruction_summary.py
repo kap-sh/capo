@@ -40,40 +40,6 @@ class RetrievalInstructionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalInstructionSummary) -> dict:
-    out: dict = {}
-    out["retrievalInstructionId"] = value["retrieval_instruction_id"]
-    out["retrievalInstructionArn"] = value["retrieval_instruction_arn"]
-    out["name"] = value["name"]
-    import capo_bedrock_agent.types.retrieval_instruction_status
-
-    out["status"] = (
-        capo_bedrock_agent.types.retrieval_instruction_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agent.types.retrieval_instruction_last_transition_status
-
-    out["lastTransitionStatus"] = (
-        capo_bedrock_agent.types.retrieval_instruction_last_transition_status.serialize_json(
-            value["last_transition_status"]
-        )
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetrievalInstructionSummary:
     out: RetrievalInstructionSummary = {}  # type: ignore[typeddict-item]
     if data.get("retrievalInstructionId") is not None:

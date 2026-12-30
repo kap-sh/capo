@@ -19,20 +19,6 @@ class LoadPermission(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: LoadPermission, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "user_id" in value:
-        pairs.append((f"{key_prefix}UserId", str(value["user_id"])))
-    if "group" in value:
-        import capo_ec2.types.permission_group
-
-        capo_ec2.types.permission_group.serialize_ec2_query(
-            value["group"], pairs, f"{key_prefix}Group"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> LoadPermission:
     out: LoadPermission = {}  # type: ignore[typeddict-item]
     child_user_id = el.find("userId")

@@ -11,17 +11,6 @@ ResourceTargetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetList) -> list:
-    import capo_backup_external.types.resource_target_list_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_backup_external.types.resource_target_list_item.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ResourceTargetList:
     import capo_backup_external.types.resource_target_list_item
 

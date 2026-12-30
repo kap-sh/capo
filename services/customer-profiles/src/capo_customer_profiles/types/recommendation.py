@@ -17,27 +17,6 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Recommendation) -> dict:
-    out: dict = {}
-    if "catalog_item" in value:
-        import capo_customer_profiles.types.catalog_item
-
-        out["CatalogItem"] = capo_customer_profiles.types.catalog_item.serialize_json(
-            value["catalog_item"]
-        )
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("CatalogItem") is not None:

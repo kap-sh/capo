@@ -17,13 +17,6 @@ class UpdateAccessResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAccessResponse) -> dict:
-    out: dict = {}
-    out["ServerId"] = value["server_id"]
-    out["ExternalId"] = value["external_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateAccessResponse:
     out: UpdateAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServerId") is not None:

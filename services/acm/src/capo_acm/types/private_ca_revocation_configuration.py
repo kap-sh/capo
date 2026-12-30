@@ -40,24 +40,3 @@ def serialize_aws_json_1_1(value: PrivateCaRevocationConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PrivateCaRevocationConfiguration:
-    out: PrivateCaRevocationConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("CrlConfiguration") is not None:
-        import capo_acm.types.private_ca_crl_configuration
-
-        out["crl_configuration"] = (
-            capo_acm.types.private_ca_crl_configuration.deserialize_aws_json_1_1(
-                data["CrlConfiguration"]
-            )
-        )
-    if data.get("OcspConfiguration") is not None:
-        import capo_acm.types.private_ca_ocsp_configuration
-
-        out["ocsp_configuration"] = (
-            capo_acm.types.private_ca_ocsp_configuration.deserialize_aws_json_1_1(
-                data["OcspConfiguration"]
-            )
-        )
-    return out

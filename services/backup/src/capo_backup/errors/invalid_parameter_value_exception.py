@@ -21,19 +21,6 @@ class InvalidParameterValueException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidParameterValueException_) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "context" in value:
-        out["Context"] = value["context"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidParameterValueException_:
     out: InvalidParameterValueException_ = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

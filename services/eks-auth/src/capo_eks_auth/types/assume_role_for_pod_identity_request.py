@@ -35,25 +35,6 @@ def serialize_json(value: AssumeRoleForPodIdentityRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssumeRoleForPodIdentityRequest:
-    out: AssumeRoleForPodIdentityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("token") is not None:
-        out["token"] = data["token"]
-    else:
-        out["token"] = ""
-    if data.get("eksNodeName") is not None:
-        out["eks_node_name"] = data["eksNodeName"]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    if data.get("zone") is not None:
-        out["zone"] = data["zone"]
-    return out
-
-
 def redact_sensitive(value: AssumeRoleForPodIdentityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:

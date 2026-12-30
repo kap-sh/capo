@@ -22,21 +22,6 @@ class DescribeSelfUpgradeConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSelfUpgradeConfigurationResponse) -> dict:
-    out: dict = {}
-    if "self_upgrade_configuration" in value:
-        import capo_quicksight.types.self_upgrade_configuration
-
-        out["SelfUpgradeConfiguration"] = (
-            capo_quicksight.types.self_upgrade_configuration.serialize_json(
-                value["self_upgrade_configuration"]
-            )
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeSelfUpgradeConfigurationResponse:
     out: DescribeSelfUpgradeConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SelfUpgradeConfiguration") is not None:

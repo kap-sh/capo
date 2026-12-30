@@ -30,20 +30,3 @@ def serialize_json(value: GuardrailTextBlock) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> GuardrailTextBlock:
-    out: GuardrailTextBlock = {}  # type: ignore[typeddict-item]
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    else:
-        out["text"] = ""
-    if data.get("qualifiers") is not None:
-        import capo_bedrock_runtime.types.guardrail_content_qualifier_list
-
-        out["qualifiers"] = (
-            capo_bedrock_runtime.types.guardrail_content_qualifier_list.deserialize_json(
-                data["qualifiers"]
-            )
-        )
-    return out

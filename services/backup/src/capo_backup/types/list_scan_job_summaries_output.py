@@ -21,23 +21,6 @@ class ListScanJobSummariesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListScanJobSummariesOutput) -> dict:
-    out: dict = {}
-    if "scan_job_summaries" in value:
-        import capo_backup.types.scan_job_summary_list
-
-        out["ScanJobSummaries"] = (
-            capo_backup.types.scan_job_summary_list.serialize_json(
-                value["scan_job_summaries"]
-            )
-        )
-    if "aggregation_period" in value:
-        out["AggregationPeriod"] = value["aggregation_period"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListScanJobSummariesOutput:
     out: ListScanJobSummariesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ScanJobSummaries") is not None:

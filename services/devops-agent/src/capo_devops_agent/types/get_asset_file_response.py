@@ -16,14 +16,6 @@ class GetAssetFileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssetFileResponse) -> dict:
-    out: dict = {}
-    import capo_devops_agent.types.asset_file
-
-    out["file"] = capo_devops_agent.types.asset_file.serialize_json(value["file"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssetFileResponse:
     out: GetAssetFileResponse = {}  # type: ignore[typeddict-item]
     if data.get("file") is not None:

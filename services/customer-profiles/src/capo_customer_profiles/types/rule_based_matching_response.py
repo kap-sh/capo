@@ -49,61 +49,6 @@ class RuleBasedMatchingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleBasedMatchingResponse) -> dict:
-    out: dict = {}
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "matching_rules" in value:
-        import capo_customer_profiles.types.matching_rules
-
-        out["MatchingRules"] = (
-            capo_customer_profiles.types.matching_rules.serialize_json(
-                value["matching_rules"]
-            )
-        )
-    if "status" in value:
-        import capo_customer_profiles.types.rule_based_matching_status
-
-        out["Status"] = (
-            capo_customer_profiles.types.rule_based_matching_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "max_allowed_rule_level_for_merging" in value:
-        out["MaxAllowedRuleLevelForMerging"] = value[
-            "max_allowed_rule_level_for_merging"
-        ]
-    if "max_allowed_rule_level_for_matching" in value:
-        out["MaxAllowedRuleLevelForMatching"] = value[
-            "max_allowed_rule_level_for_matching"
-        ]
-    if "attribute_types_selector" in value:
-        import capo_customer_profiles.types.attribute_types_selector
-
-        out["AttributeTypesSelector"] = (
-            capo_customer_profiles.types.attribute_types_selector.serialize_json(
-                value["attribute_types_selector"]
-            )
-        )
-    if "conflict_resolution" in value:
-        import capo_customer_profiles.types.conflict_resolution
-
-        out["ConflictResolution"] = (
-            capo_customer_profiles.types.conflict_resolution.serialize_json(
-                value["conflict_resolution"]
-            )
-        )
-    if "exporting_config" in value:
-        import capo_customer_profiles.types.exporting_config
-
-        out["ExportingConfig"] = (
-            capo_customer_profiles.types.exporting_config.serialize_json(
-                value["exporting_config"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RuleBasedMatchingResponse:
     out: RuleBasedMatchingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:

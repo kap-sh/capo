@@ -19,21 +19,6 @@ class ListDataQualityStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityStatisticsResponse) -> dict:
-    out: dict = {}
-    if "statistics" in value:
-        import capo_glue.types.statistic_summary_list
-
-        out["Statistics"] = (
-            capo_glue.types.statistic_summary_list.serialize_aws_json_1_1(
-                value["statistics"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListDataQualityStatisticsResponse:
     out: ListDataQualityStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Statistics") is not None:

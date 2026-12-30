@@ -17,18 +17,6 @@ class ListPlaybackKeyPairsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPlaybackKeyPairsResponse) -> dict:
-    out: dict = {}
-    import capo_ivs.types.playback_key_pair_list
-
-    out["keyPairs"] = capo_ivs.types.playback_key_pair_list.serialize_json(
-        value["key_pairs"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPlaybackKeyPairsResponse:
     out: ListPlaybackKeyPairsResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyPairs") is not None:

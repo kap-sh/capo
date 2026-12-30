@@ -24,29 +24,6 @@ class UsageRecordResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageRecordResult) -> dict:
-    out: dict = {}
-    if "usage_record" in value:
-        import capo_marketplace_metering.types.usage_record
-
-        out["UsageRecord"] = (
-            capo_marketplace_metering.types.usage_record.serialize_aws_json_1_1(
-                value["usage_record"]
-            )
-        )
-    if "metering_record_id" in value:
-        out["MeteringRecordId"] = value["metering_record_id"]
-    if "status" in value:
-        import capo_marketplace_metering.types.usage_record_result_status
-
-        out["Status"] = (
-            capo_marketplace_metering.types.usage_record_result_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UsageRecordResult:
     out: UsageRecordResult = {}  # type: ignore[typeddict-item]
     if data.get("UsageRecord") is not None:

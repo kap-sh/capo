@@ -18,20 +18,6 @@ class EventCategoriesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: EventCategoriesMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "event_categories_map_list" in value:
-        import capo_rds.types.event_categories_map_list
-
-        capo_rds.types.event_categories_map_list.serialize_query(
-            value["event_categories_map_list"],
-            pairs,
-            f"{key_prefix}EventCategoriesMapList",
-        )
-
-
 def deserialize_query(el: Element) -> EventCategoriesMessage:
     out: EventCategoriesMessage = {}  # type: ignore[typeddict-item]
     child_event_categories_map_list = el.find("EventCategoriesMapList")

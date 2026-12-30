@@ -64,40 +64,6 @@ def serialize_json(value: CreateAutomatedReasoningPolicyTestCaseRequest) -> dict
     return out
 
 
-def deserialize_json(data: dict) -> CreateAutomatedReasoningPolicyTestCaseRequest:
-    out: CreateAutomatedReasoningPolicyTestCaseRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyArn") is not None:
-        out["policy_arn"] = data["policyArn"]
-    else:
-        out["policy_arn"] = ""
-    if data.get("guardContent") is not None:
-        out["guard_content"] = data["guardContent"]
-    else:
-        out["guard_content"] = ""
-    if data.get("queryContent") is not None:
-        out["query_content"] = data["queryContent"]
-    if data.get("expectedAggregatedFindingsResult") is not None:
-        import capo_bedrock.types.automated_reasoning_check_result
-
-        out["expected_aggregated_findings_result"] = (
-            capo_bedrock.types.automated_reasoning_check_result.deserialize_json(
-                data["expectedAggregatedFindingsResult"]
-            )
-        )
-    else:
-        import typing
-
-        out["expected_aggregated_findings_result"] = typing.cast(
-            "capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult",
-            "",
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("confidenceThreshold") is not None:
-        out["confidence_threshold"] = float(data["confidenceThreshold"])
-    return out
-
-
 def redact_sensitive(
     value: CreateAutomatedReasoningPolicyTestCaseRequest,
 ) -> dict[str, Any]:

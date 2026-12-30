@@ -25,16 +25,3 @@ class DeleteOTAUpdateRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteOTAUpdateRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteOTAUpdateRequest:
-    out: DeleteOTAUpdateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("otaUpdateId") is not None:
-        out["ota_update_id"] = data["otaUpdateId"]
-    else:
-        out["ota_update_id"] = ""
-    if data.get("deleteStream") is not None:
-        out["delete_stream"] = data["deleteStream"]
-    if data.get("forceDeleteAWSJob") is not None:
-        out["force_delete_aws_job"] = data["forceDeleteAWSJob"]
-    return out

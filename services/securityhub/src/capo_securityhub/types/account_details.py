@@ -24,12 +24,3 @@ def serialize_json(value: AccountDetails) -> dict:
     if "email" in value:
         out["Email"] = value["email"]
     return out
-
-
-def deserialize_json(data: dict) -> AccountDetails:
-    out: AccountDetails = {}  # type: ignore[typeddict-item]
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
-    if data.get("Email") is not None:
-        out["email"] = data["Email"]
-    return out

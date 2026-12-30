@@ -39,40 +39,6 @@ class AssetBundleExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportJobSummary) -> dict:
-    out: dict = {}
-    if "job_status" in value:
-        import capo_quicksight.types.asset_bundle_export_job_status
-
-        out["JobStatus"] = (
-            capo_quicksight.types.asset_bundle_export_job_status.serialize_json(
-                value["job_status"]
-            )
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "asset_bundle_export_job_id" in value:
-        out["AssetBundleExportJobId"] = value["asset_bundle_export_job_id"]
-    out["IncludeAllDependencies"] = value.get("include_all_dependencies", False)
-    if "export_format" in value:
-        import capo_quicksight.types.asset_bundle_export_format
-
-        out["ExportFormat"] = (
-            capo_quicksight.types.asset_bundle_export_format.serialize_json(
-                value["export_format"]
-            )
-        )
-    out["IncludePermissions"] = value.get("include_permissions", False)
-    out["IncludeTags"] = value.get("include_tags", False)
-    return out
-
-
 def deserialize_json(data: dict) -> AssetBundleExportJobSummary:
     out: AssetBundleExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:

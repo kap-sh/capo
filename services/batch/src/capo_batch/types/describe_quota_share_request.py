@@ -19,10 +19,3 @@ def serialize_json(value: DescribeQuotaShareRequest) -> dict:
     if "quota_share_arn" in value:
         out["quotaShareArn"] = value["quota_share_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeQuotaShareRequest:
-    out: DescribeQuotaShareRequest = {}  # type: ignore[typeddict-item]
-    if data.get("quotaShareArn") is not None:
-        out["quota_share_arn"] = data["quotaShareArn"]
-    return out

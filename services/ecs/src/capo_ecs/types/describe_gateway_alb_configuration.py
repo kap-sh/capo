@@ -47,63 +47,6 @@ class DescribeGatewayAlbConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGatewayAlbConfiguration) -> dict:
-    out: dict = {}
-    if "network_configuration" in value:
-        import capo_ecs.types.gateway_elb_network_configuration
-
-        out["networkConfiguration"] = (
-            capo_ecs.types.gateway_elb_network_configuration.serialize_aws_json_1_1(
-                value["network_configuration"]
-            )
-        )
-    if "scheme" in value:
-        import capo_ecs.types.gateway_elb_scheme
-
-        out["scheme"] = capo_ecs.types.gateway_elb_scheme.serialize_aws_json_1_1(
-            value["scheme"]
-        )
-    if "access_logs" in value:
-        import capo_ecs.types.gateway_elb_access_log_configuration
-
-        out["accessLogs"] = (
-            capo_ecs.types.gateway_elb_access_log_configuration.serialize_aws_json_1_1(
-                value["access_logs"]
-            )
-        )
-    if "web_acl_arn" in value:
-        out["webACLArn"] = value["web_acl_arn"]
-    if "port" in value:
-        out["port"] = value["port"]
-    if "protocol" in value:
-        import capo_ecs.types.gateway_alb_protocol
-
-        out["protocol"] = capo_ecs.types.gateway_alb_protocol.serialize_aws_json_1_1(
-            value["protocol"]
-        )
-    if "max_alb_count" in value:
-        out["maxAlbCount"] = value["max_alb_count"]
-    if "current_alb_count" in value:
-        out["currentAlbCount"] = value["current_alb_count"]
-    if "http_desync" in value:
-        import capo_ecs.types.gateway_alb_desync_mitigation_mode
-
-        out["httpDesync"] = (
-            capo_ecs.types.gateway_alb_desync_mitigation_mode.serialize_aws_json_1_1(
-                value["http_desync"]
-            )
-        )
-    if "test_traffic_rules" in value:
-        import capo_ecs.types.gateway_alb_test_traffic_rules
-
-        out["testTrafficRules"] = (
-            capo_ecs.types.gateway_alb_test_traffic_rules.serialize_aws_json_1_1(
-                value["test_traffic_rules"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayAlbConfiguration:
     out: DescribeGatewayAlbConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("networkConfiguration") is not None:

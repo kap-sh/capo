@@ -19,15 +19,6 @@ class ExecutionStartedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionStartedDetails) -> dict:
-    out: dict = {}
-    import capo_lambda.types.event_input
-
-    out["Input"] = capo_lambda.types.event_input.serialize_json(value["input"])
-    out["ExecutionTimeout"] = value["execution_timeout"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionStartedDetails:
     out: ExecutionStartedDetails = {}  # type: ignore[typeddict-item]
     if data.get("Input") is not None:

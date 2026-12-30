@@ -66,45 +66,6 @@ def serialize_json(value: UpdateMessageTemplateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateMessageTemplateRequest:
-    out: UpdateMessageTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("knowledgeBaseId") is not None:
-        out["knowledge_base_id"] = data["knowledgeBaseId"]
-    else:
-        out["knowledge_base_id"] = ""
-    if data.get("messageTemplateId") is not None:
-        out["message_template_id"] = data["messageTemplateId"]
-    else:
-        out["message_template_id"] = ""
-    if data.get("content") is not None:
-        import capo_qconnect.types.message_template_content_provider
-
-        out["content"] = (
-            capo_qconnect.types.message_template_content_provider.deserialize_json(
-                data["content"]
-            )
-        )
-    if data.get("language") is not None:
-        out["language"] = data["language"]
-    if data.get("sourceConfiguration") is not None:
-        import capo_qconnect.types.message_template_source_configuration
-
-        out["source_configuration"] = (
-            capo_qconnect.types.message_template_source_configuration.deserialize_json(
-                data["sourceConfiguration"]
-            )
-        )
-    if data.get("defaultAttributes") is not None:
-        import capo_qconnect.types.message_template_attributes
-
-        out["default_attributes"] = (
-            capo_qconnect.types.message_template_attributes.deserialize_json(
-                data["defaultAttributes"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateMessageTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:

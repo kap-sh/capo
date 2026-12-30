@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: RejectGrantRequest) -> dict:
     out: dict = {}
     out["GrantArn"] = value["grant_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RejectGrantRequest:
-    out: RejectGrantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GrantArn") is not None:
-        out["grant_arn"] = data["GrantArn"]
-    else:
-        out["grant_arn"] = ""
-    return out

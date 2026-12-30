@@ -57,34 +57,3 @@ def serialize_json(value: CmafPackageCreateOrUpdateParameters) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CmafPackageCreateOrUpdateParameters:
-    out: CmafPackageCreateOrUpdateParameters = {}  # type: ignore[typeddict-item]
-    if data.get("encryption") is not None:
-        import capo_mediapackage.types.cmaf_encryption
-
-        out["encryption"] = capo_mediapackage.types.cmaf_encryption.deserialize_json(
-            data["encryption"]
-        )
-    if data.get("hlsManifests") is not None:
-        import capo_mediapackage.types.__list_of_hls_manifest_create_or_update_parameters
-
-        out["hls_manifests"] = (
-            capo_mediapackage.types.__list_of_hls_manifest_create_or_update_parameters.deserialize_json(
-                data["hlsManifests"]
-            )
-        )
-    if data.get("segmentDurationSeconds") is not None:
-        out["segment_duration_seconds"] = data["segmentDurationSeconds"]
-    if data.get("segmentPrefix") is not None:
-        out["segment_prefix"] = data["segmentPrefix"]
-    if data.get("streamSelection") is not None:
-        import capo_mediapackage.types.stream_selection
-
-        out["stream_selection"] = (
-            capo_mediapackage.types.stream_selection.deserialize_json(
-                data["streamSelection"]
-            )
-        )
-    return out

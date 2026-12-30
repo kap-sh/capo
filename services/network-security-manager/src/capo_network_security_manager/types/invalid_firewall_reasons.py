@@ -36,59 +36,6 @@ class InvalidFirewallReasons(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidFirewallReasons) -> dict:
-    out: dict = {}
-    if "incorrect_single_value_configurations" in value:
-        import capo_network_security_manager.types.configuration_issue_list
-
-        out["incorrectSingleValueConfigurations"] = (
-            capo_network_security_manager.types.configuration_issue_list.serialize_json(
-                value["incorrect_single_value_configurations"]
-            )
-        )
-    if "missing_appendable_configuration_values" in value:
-        import capo_network_security_manager.types.configuration_issue_list
-
-        out["missingAppendableConfigurationValues"] = (
-            capo_network_security_manager.types.configuration_issue_list.serialize_json(
-                value["missing_appendable_configuration_values"]
-            )
-        )
-    if "unexpected_appendable_configuration_values" in value:
-        import capo_network_security_manager.types.configuration_issue_list
-
-        out["unexpectedAppendableConfigurationValues"] = (
-            capo_network_security_manager.types.configuration_issue_list.serialize_json(
-                value["unexpected_appendable_configuration_values"]
-            )
-        )
-    if "incorrect_appendable_configuration_order" in value:
-        import capo_network_security_manager.types.configuration_issue_list
-
-        out["incorrectAppendableConfigurationOrder"] = (
-            capo_network_security_manager.types.configuration_issue_list.serialize_json(
-                value["incorrect_appendable_configuration_order"]
-            )
-        )
-    if "missing_mergeable_configuration_values" in value:
-        import capo_network_security_manager.types.configuration_issue_list
-
-        out["missingMergeableConfigurationValues"] = (
-            capo_network_security_manager.types.configuration_issue_list.serialize_json(
-                value["missing_mergeable_configuration_values"]
-            )
-        )
-    if "unexpected_mergeable_configuration_values" in value:
-        import capo_network_security_manager.types.configuration_issue_list
-
-        out["unexpectedMergeableConfigurationValues"] = (
-            capo_network_security_manager.types.configuration_issue_list.serialize_json(
-                value["unexpected_mergeable_configuration_values"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidFirewallReasons:
     out: InvalidFirewallReasons = {}  # type: ignore[typeddict-item]
     if data.get("incorrectSingleValueConfigurations") is not None:

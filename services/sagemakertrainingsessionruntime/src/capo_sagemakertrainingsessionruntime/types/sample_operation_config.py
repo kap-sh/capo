@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_sagemakertrainingsessionruntime.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_sagemakertrainingsessionruntime.types._unknown import UnknownUnionMember
@@ -68,40 +67,6 @@ def serialize_json(value: SampleOperationConfig) -> dict:
         }
     else:
         raise SerializationError("SampleOperationConfig: no variant present")
-
-
-def deserialize_json(data: dict) -> SampleOperationConfig:
-    if data.get("sample") is not None:
-        import capo_sagemakertrainingsessionruntime.types.sample_config
-
-        return {
-            "sample": capo_sagemakertrainingsessionruntime.types.sample_config.deserialize_json(
-                data["sample"]
-            )
-        }
-    elif data.get("computeLogprobs") is not None:
-        import capo_sagemakertrainingsessionruntime.types.compute_logprobs_config
-
-        return {
-            "computeLogprobs": capo_sagemakertrainingsessionruntime.types.compute_logprobs_config.deserialize_json(
-                data["computeLogprobs"]
-            )
-        }
-    elif data.get("loadWeightsForSampling") is not None:
-        import capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_config
-
-        return {
-            "loadWeightsForSampling": capo_sagemakertrainingsessionruntime.types.load_weights_for_sampling_config.deserialize_json(
-                data["loadWeightsForSampling"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("SampleOperationConfig: no recognized variant key")
 
 
 def redact_sensitive(value: SampleOperationConfig) -> dict[str, Any]:

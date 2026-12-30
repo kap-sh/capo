@@ -45,55 +45,6 @@ class GetMigrationWorkflowTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMigrationWorkflowTemplateResponse) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "template_arn" in value:
-        out["templateArn"] = value["template_arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "inputs" in value:
-        import capo_migrationhuborchestrator.types.template_input_list
-
-        out["inputs"] = (
-            capo_migrationhuborchestrator.types.template_input_list.serialize_json(
-                value["inputs"]
-            )
-        )
-    if "tools" in value:
-        import capo_migrationhuborchestrator.types.tools_list
-
-        out["tools"] = capo_migrationhuborchestrator.types.tools_list.serialize_json(
-            value["tools"]
-        )
-    if "creation_time" in value:
-        import capo_migrationhuborchestrator.types._prelude.timestamp
-
-        out["creationTime"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.serialize_json(
-                value["creation_time"]
-            )
-        )
-    if "owner" in value:
-        out["owner"] = value["owner"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    if "template_class" in value:
-        out["templateClass"] = value["template_class"]
-    if "tags" in value:
-        import capo_migrationhuborchestrator.types.string_map
-
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMigrationWorkflowTemplateResponse:
     out: GetMigrationWorkflowTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

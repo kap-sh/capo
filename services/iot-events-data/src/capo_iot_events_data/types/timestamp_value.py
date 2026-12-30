@@ -21,10 +21,3 @@ def serialize_json(value: TimestampValue) -> dict:
     if "time_in_millis" in value:
         out["timeInMillis"] = value["time_in_millis"]
     return out
-
-
-def deserialize_json(data: dict) -> TimestampValue:
-    out: TimestampValue = {}  # type: ignore[typeddict-item]
-    if data.get("timeInMillis") is not None:
-        out["time_in_millis"] = data["timeInMillis"]
-    return out

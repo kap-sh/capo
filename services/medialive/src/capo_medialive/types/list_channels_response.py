@@ -17,19 +17,6 @@ class ListChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChannelsResponse) -> dict:
-    out: dict = {}
-    if "channels" in value:
-        import capo_medialive.types.__list_of_channel_summary
-
-        out["channels"] = capo_medialive.types.__list_of_channel_summary.serialize_json(
-            value["channels"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListChannelsResponse:
     out: ListChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:

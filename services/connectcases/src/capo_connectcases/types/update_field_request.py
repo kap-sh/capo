@@ -46,28 +46,3 @@ def serialize_json(value: UpdateFieldRequest) -> dict:
             value["attributes"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateFieldRequest:
-    out: UpdateFieldRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainId") is not None:
-        out["domain_id"] = data["domainId"]
-    else:
-        out["domain_id"] = ""
-    if data.get("fieldId") is not None:
-        out["field_id"] = data["fieldId"]
-    else:
-        out["field_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("attributes") is not None:
-        import capo_connectcases.types.field_attributes
-
-        out["attributes"] = capo_connectcases.types.field_attributes.deserialize_json(
-            data["attributes"]
-        )
-    if data.get("identifierType") is not None:
-        out["identifier_type"] = data["identifierType"]
-    return out

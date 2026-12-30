@@ -31,25 +31,6 @@ class CheckpointConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckpointConfigurationDescription) -> dict:
-    out: dict = {}
-    if "configuration_type" in value:
-        import capo_kinesis_analytics_v2.types.configuration_type
-
-        out["ConfigurationType"] = (
-            capo_kinesis_analytics_v2.types.configuration_type.serialize_aws_json_1_1(
-                value["configuration_type"]
-            )
-        )
-    if "checkpointing_enabled" in value:
-        out["CheckpointingEnabled"] = value["checkpointing_enabled"]
-    if "checkpoint_interval" in value:
-        out["CheckpointInterval"] = value["checkpoint_interval"]
-    if "min_pause_between_checkpoints" in value:
-        out["MinPauseBetweenCheckpoints"] = value["min_pause_between_checkpoints"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CheckpointConfigurationDescription:
     out: CheckpointConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationType") is not None:

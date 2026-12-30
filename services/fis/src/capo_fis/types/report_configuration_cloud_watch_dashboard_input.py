@@ -21,10 +21,3 @@ def serialize_json(value: ReportConfigurationCloudWatchDashboardInput) -> dict:
     if "dashboard_identifier" in value:
         out["dashboardIdentifier"] = value["dashboard_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> ReportConfigurationCloudWatchDashboardInput:
-    out: ReportConfigurationCloudWatchDashboardInput = {}  # type: ignore[typeddict-item]
-    if data.get("dashboardIdentifier") is not None:
-        out["dashboard_identifier"] = data["dashboardIdentifier"]
-    return out

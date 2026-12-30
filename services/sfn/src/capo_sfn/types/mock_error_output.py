@@ -26,15 +26,6 @@ def serialize_aws_json_1_0(value: MockErrorOutput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MockErrorOutput:
-    out: MockErrorOutput = {}  # type: ignore[typeddict-item]
-    if data.get("error") is not None:
-        out["error"] = data["error"]
-    if data.get("cause") is not None:
-        out["cause"] = data["cause"]
-    return out
-
-
 def redact_sensitive(value: MockErrorOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:

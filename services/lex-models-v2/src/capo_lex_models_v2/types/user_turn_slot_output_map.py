@@ -13,15 +13,6 @@ UserTurnSlotOutputMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: UserTurnSlotOutputMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_lex_models_v2.types.user_turn_slot_output
-
-        out[key] = capo_lex_models_v2.types.user_turn_slot_output.serialize_json(value)
-    return out
-
-
 def deserialize_json(data: dict) -> UserTurnSlotOutputMap:
     out: UserTurnSlotOutputMap = {}
     for key, value in data.items():

@@ -19,20 +19,6 @@ class ListSubscriptionsByTopicResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListSubscriptionsByTopicResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "subscriptions" in value:
-        import capo_sns.types.subscriptions_list
-
-        capo_sns.types.subscriptions_list.serialize_query(
-            value["subscriptions"], pairs, f"{key_prefix}Subscriptions"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> ListSubscriptionsByTopicResponse:
     out: ListSubscriptionsByTopicResponse = {}  # type: ignore[typeddict-item]
     child_subscriptions = el.find("Subscriptions")

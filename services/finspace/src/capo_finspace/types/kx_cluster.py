@@ -59,57 +59,6 @@ class KxCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxCluster) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_finspace.types.kx_cluster_status
-
-        out["status"] = capo_finspace.types.kx_cluster_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    if "cluster_name" in value:
-        out["clusterName"] = value["cluster_name"]
-    if "cluster_type" in value:
-        import capo_finspace.types.kx_cluster_type
-
-        out["clusterType"] = capo_finspace.types.kx_cluster_type.serialize_json(
-            value["cluster_type"]
-        )
-    if "cluster_description" in value:
-        out["clusterDescription"] = value["cluster_description"]
-    if "release_label" in value:
-        out["releaseLabel"] = value["release_label"]
-    if "volumes" in value:
-        import capo_finspace.types.volumes
-
-        out["volumes"] = capo_finspace.types.volumes.serialize_json(value["volumes"])
-    if "initialization_script" in value:
-        out["initializationScript"] = value["initialization_script"]
-    if "execution_role" in value:
-        out["executionRole"] = value["execution_role"]
-    if "az_mode" in value:
-        import capo_finspace.types.kx_az_mode
-
-        out["azMode"] = capo_finspace.types.kx_az_mode.serialize_json(value["az_mode"])
-    if "availability_zone_id" in value:
-        out["availabilityZoneId"] = value["availability_zone_id"]
-    if "last_modified_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["lastModifiedTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["last_modified_timestamp"]
-        )
-    if "created_timestamp" in value:
-        import capo_finspace.types.timestamp
-
-        out["createdTimestamp"] = capo_finspace.types.timestamp.serialize_json(
-            value["created_timestamp"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> KxCluster:
     out: KxCluster = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

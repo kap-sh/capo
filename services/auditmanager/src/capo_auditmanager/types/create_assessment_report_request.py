@@ -37,23 +37,6 @@ def serialize_json(value: CreateAssessmentReportRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAssessmentReportRequest:
-    out: CreateAssessmentReportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("assessmentId") is not None:
-        out["assessment_id"] = data["assessmentId"]
-    else:
-        out["assessment_id"] = ""
-    if data.get("queryStatement") is not None:
-        out["query_statement"] = data["queryStatement"]
-    return out
-
-
 def redact_sensitive(value: CreateAssessmentReportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

@@ -22,19 +22,6 @@ class DeleteDataTransformationProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteDataTransformationProfileResponse) -> dict:
-    out: dict = {}
-    out["ProfileId"] = value["profile_id"]
-    if "profile_name" in value:
-        out["ProfileName"] = value["profile_name"]
-    import capo_healthlake.types.date_time
-
-    out["DeletionTime"] = capo_healthlake.types.date_time.serialize_aws_json_1_0(
-        value["deletion_time"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteDataTransformationProfileResponse:
     out: DeleteDataTransformationProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:

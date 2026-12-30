@@ -9,15 +9,6 @@ PlatformList: TypeAlias = list["capo_lambda_core.types.platform.Platform"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlatformList) -> list:
-    import capo_lambda_core.types.platform
-
-    out: list = []
-    for item in value:
-        out.append(capo_lambda_core.types.platform.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> PlatformList:
     import capo_lambda_core.types.platform
 

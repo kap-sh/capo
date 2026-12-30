@@ -29,20 +29,3 @@ def serialize_aws_json_1_0(value: UpdateLabelGroupRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateLabelGroupRequest:
-    out: UpdateLabelGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LabelGroupName") is not None:
-        out["label_group_name"] = data["LabelGroupName"]
-    else:
-        out["label_group_name"] = ""
-    if data.get("FaultCodes") is not None:
-        import capo_lookoutequipment.types.fault_codes
-
-        out["fault_codes"] = (
-            capo_lookoutequipment.types.fault_codes.deserialize_aws_json_1_0(
-                data["FaultCodes"]
-            )
-        )
-    return out

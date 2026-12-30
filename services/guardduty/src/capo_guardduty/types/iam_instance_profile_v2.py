@@ -16,17 +16,6 @@ class IamInstanceProfileV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamInstanceProfileV2) -> dict:
-    out: dict = {}
-    if "ec2_instance_uids" in value:
-        import capo_guardduty.types.ec2_instance_uids
-
-        out["ec2InstanceUids"] = capo_guardduty.types.ec2_instance_uids.serialize_json(
-            value["ec2_instance_uids"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> IamInstanceProfileV2:
     out: IamInstanceProfileV2 = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceUids") is not None:

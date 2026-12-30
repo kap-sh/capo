@@ -78,54 +78,6 @@ def serialize_aws_json_1_0(value: ExportTr34KeyBlock) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExportTr34KeyBlock:
-    out: ExportTr34KeyBlock = {}  # type: ignore[typeddict-item]
-    if data.get("CertificateAuthorityPublicKeyIdentifier") is not None:
-        out["certificate_authority_public_key_identifier"] = data[
-            "CertificateAuthorityPublicKeyIdentifier"
-        ]
-    else:
-        out["certificate_authority_public_key_identifier"] = ""
-    if data.get("WrappingKeyCertificate") is not None:
-        out["wrapping_key_certificate"] = data["WrappingKeyCertificate"]
-    else:
-        out["wrapping_key_certificate"] = ""
-    if data.get("ExportToken") is not None:
-        out["export_token"] = data["ExportToken"]
-    else:
-        out["export_token"] = ""
-    if data.get("SigningKeyIdentifier") is not None:
-        out["signing_key_identifier"] = data["SigningKeyIdentifier"]
-    if data.get("SigningKeyCertificate") is not None:
-        out["signing_key_certificate"] = data["SigningKeyCertificate"]
-    if data.get("KeyBlockFormat") is not None:
-        import capo_payment_cryptography.types.tr34_key_block_format
-
-        out["key_block_format"] = (
-            capo_payment_cryptography.types.tr34_key_block_format.deserialize_aws_json_1_0(
-                data["KeyBlockFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["key_block_format"] = typing.cast(
-            "capo_payment_cryptography.types.tr34_key_block_format.Tr34KeyBlockFormat",
-            "",
-        )
-    if data.get("RandomNonce") is not None:
-        out["random_nonce"] = data["RandomNonce"]
-    if data.get("KeyBlockHeaders") is not None:
-        import capo_payment_cryptography.types.key_block_headers
-
-        out["key_block_headers"] = (
-            capo_payment_cryptography.types.key_block_headers.deserialize_aws_json_1_0(
-                data["KeyBlockHeaders"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: ExportTr34KeyBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_block_headers" in value:

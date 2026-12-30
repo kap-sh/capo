@@ -19,10 +19,3 @@ def serialize_json(value: JiraCloudProviderConfiguration) -> dict:
     if "project_key" in value:
         out["ProjectKey"] = value["project_key"]
     return out
-
-
-def deserialize_json(data: dict) -> JiraCloudProviderConfiguration:
-    out: JiraCloudProviderConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("ProjectKey") is not None:
-        out["project_key"] = data["ProjectKey"]
-    return out

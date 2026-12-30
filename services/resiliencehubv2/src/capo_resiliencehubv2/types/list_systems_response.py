@@ -16,20 +16,6 @@ class ListSystemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSystemsResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.system_summary_list
-
-    out["systemSummaries"] = (
-        capo_resiliencehubv2.types.system_summary_list.serialize_json(
-            value["system_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSystemsResponse:
     out: ListSystemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("systemSummaries") is not None:

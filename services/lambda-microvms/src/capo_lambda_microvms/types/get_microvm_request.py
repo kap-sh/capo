@@ -19,12 +19,3 @@ class GetMicrovmRequest(TypedDict, closed=True):
 def serialize_json(value: GetMicrovmRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMicrovmRequest:
-    out: GetMicrovmRequest = {}  # type: ignore[typeddict-item]
-    if data.get("microvmIdentifier") is not None:
-        out["microvm_identifier"] = data["microvmIdentifier"]
-    else:
-        out["microvm_identifier"] = ""
-    return out

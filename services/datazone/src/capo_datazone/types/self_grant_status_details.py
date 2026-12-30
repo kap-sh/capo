@@ -11,15 +11,6 @@ SelfGrantStatusDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfGrantStatusDetails) -> list:
-    import capo_datazone.types.self_grant_status_detail
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.self_grant_status_detail.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> SelfGrantStatusDetails:
     import capo_datazone.types.self_grant_status_detail
 

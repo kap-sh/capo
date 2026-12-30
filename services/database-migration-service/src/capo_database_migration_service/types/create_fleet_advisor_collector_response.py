@@ -26,21 +26,6 @@ class CreateFleetAdvisorCollectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFleetAdvisorCollectorResponse) -> dict:
-    out: dict = {}
-    if "collector_referenced_id" in value:
-        out["CollectorReferencedId"] = value["collector_referenced_id"]
-    if "collector_name" in value:
-        out["CollectorName"] = value["collector_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "service_access_role_arn" in value:
-        out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
-    if "s3_bucket_name" in value:
-        out["S3BucketName"] = value["s3_bucket_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateFleetAdvisorCollectorResponse:
     out: CreateFleetAdvisorCollectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("CollectorReferencedId") is not None:

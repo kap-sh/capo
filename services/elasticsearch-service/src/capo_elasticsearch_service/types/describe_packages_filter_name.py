@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.elasticsearchservice#DescribePackagesFilterName``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DescribePackagesFilterName: TypeAlias = Literal[
     "PackageID",
@@ -12,7 +12,3 @@ DescribePackagesFilterName: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DescribePackagesFilterName) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DescribePackagesFilterName:
-    return cast(DescribePackagesFilterName, data)

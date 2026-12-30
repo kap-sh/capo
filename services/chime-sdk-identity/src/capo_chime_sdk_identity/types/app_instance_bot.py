@@ -34,41 +34,6 @@ class AppInstanceBot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppInstanceBot) -> dict:
-    out: dict = {}
-    if "app_instance_bot_arn" in value:
-        out["AppInstanceBotArn"] = value["app_instance_bot_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "configuration" in value:
-        import capo_chime_sdk_identity.types.configuration
-
-        out["Configuration"] = (
-            capo_chime_sdk_identity.types.configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "created_timestamp" in value:
-        import capo_chime_sdk_identity.types.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.serialize_json(
-                value["created_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_chime_sdk_identity.types.timestamp
-
-        out["LastUpdatedTimestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.serialize_json(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "metadata" in value:
-        out["Metadata"] = value["metadata"]
-    return out
-
-
 def deserialize_json(data: dict) -> AppInstanceBot:
     out: AppInstanceBot = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceBotArn") is not None:

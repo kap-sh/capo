@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_partnercentral_account.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_partnercentral_account.types.alliance_lead_contact
     import capo_partnercentral_account.types.catalog
@@ -42,33 +40,6 @@ def serialize_aws_json_1_0(value: PutAllianceLeadContactRequest) -> dict:
     )
     if "email_verification_code" in value:
         out["EmailVerificationCode"] = value["email_verification_code"]
-    return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> PutAllianceLeadContactRequest:
-    out: PutAllianceLeadContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("AllianceLeadContact") is not None:
-        import capo_partnercentral_account.types.alliance_lead_contact
-
-        out["alliance_lead_contact"] = (
-            capo_partnercentral_account.types.alliance_lead_contact.deserialize_aws_json_1_0(
-                data["AllianceLeadContact"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutAllianceLeadContactRequest.alliance_lead_contact required"
-        )
-    if data.get("EmailVerificationCode") is not None:
-        out["email_verification_code"] = data["EmailVerificationCode"]
     return out
 
 

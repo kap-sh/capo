@@ -11,15 +11,6 @@ DataIntegrationEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationEventList) -> list:
-    import capo_supplychain.types.data_integration_event
-
-    out: list = []
-    for item in value:
-        out.append(capo_supplychain.types.data_integration_event.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataIntegrationEventList:
     import capo_supplychain.types.data_integration_event
 

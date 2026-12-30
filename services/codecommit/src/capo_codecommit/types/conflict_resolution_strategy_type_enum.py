@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.codecommit#ConflictResolutionStrategyTypeEnum``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ConflictResolutionStrategyTypeEnum: TypeAlias = Literal[
     "NONE",
@@ -13,7 +13,3 @@ ConflictResolutionStrategyTypeEnum: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ConflictResolutionStrategyTypeEnum) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ConflictResolutionStrategyTypeEnum:
-    return cast(ConflictResolutionStrategyTypeEnum, data)

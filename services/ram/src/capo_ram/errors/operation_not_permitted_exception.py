@@ -16,12 +16,6 @@ class OperationNotPermittedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationNotPermittedException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> OperationNotPermittedException_:
     out: OperationNotPermittedException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

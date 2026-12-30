@@ -13,17 +13,6 @@ class PutSinkPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSinkPolicyOutput) -> dict:
-    out: dict = {}
-    if "sink_arn" in value:
-        out["SinkArn"] = value["sink_arn"]
-    if "sink_id" in value:
-        out["SinkId"] = value["sink_id"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutSinkPolicyOutput:
     out: PutSinkPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("SinkArn") is not None:

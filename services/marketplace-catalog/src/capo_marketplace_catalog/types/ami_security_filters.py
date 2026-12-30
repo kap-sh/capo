@@ -21,10 +21,3 @@ def serialize_json(value: AMISecurityFilters) -> dict:
     if "delivery_option_id" in value:
         out["DeliveryOptionId"] = value["delivery_option_id"]
     return out
-
-
-def deserialize_json(data: dict) -> AMISecurityFilters:
-    out: AMISecurityFilters = {}  # type: ignore[typeddict-item]
-    if data.get("DeliveryOptionId") is not None:
-        out["delivery_option_id"] = data["DeliveryOptionId"]
-    return out

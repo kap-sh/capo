@@ -17,20 +17,6 @@ class ListGroupMembershipsForMemberResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGroupMembershipsForMemberResponse) -> dict:
-    out: dict = {}
-    import capo_identitystore.types.group_memberships
-
-    out["GroupMemberships"] = (
-        capo_identitystore.types.group_memberships.serialize_aws_json_1_1(
-            value["group_memberships"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGroupMembershipsForMemberResponse:
     out: ListGroupMembershipsForMemberResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupMemberships") is not None:

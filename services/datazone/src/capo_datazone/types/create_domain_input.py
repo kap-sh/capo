@@ -64,38 +64,3 @@ def serialize_json(value: CreateDomainInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDomainInput:
-    out: CreateDomainInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("singleSignOn") is not None:
-        import capo_datazone.types.single_sign_on
-
-        out["single_sign_on"] = capo_datazone.types.single_sign_on.deserialize_json(
-            data["singleSignOn"]
-        )
-    if data.get("domainExecutionRole") is not None:
-        out["domain_execution_role"] = data["domainExecutionRole"]
-    if data.get("kmsKeyIdentifier") is not None:
-        out["kms_key_identifier"] = data["kmsKeyIdentifier"]
-    if data.get("tags") is not None:
-        import capo_datazone.types.tags
-
-        out["tags"] = capo_datazone.types.tags.deserialize_json(data["tags"])
-    if data.get("domainVersion") is not None:
-        import capo_datazone.types.domain_version
-
-        out["domain_version"] = capo_datazone.types.domain_version.deserialize_json(
-            data["domainVersion"]
-        )
-    if data.get("serviceRole") is not None:
-        out["service_role"] = data["serviceRole"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

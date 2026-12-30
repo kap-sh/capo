@@ -11,17 +11,6 @@ ConflictExceptionErrorArgumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConflictExceptionErrorArgumentList) -> list:
-    import capo_panorama.types.conflict_exception_error_argument
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_panorama.types.conflict_exception_error_argument.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> ConflictExceptionErrorArgumentList:
     import capo_panorama.types.conflict_exception_error_argument
 

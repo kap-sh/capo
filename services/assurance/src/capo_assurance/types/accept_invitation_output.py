@@ -14,16 +14,6 @@ class AcceptInvitationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptInvitationOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.invitation_status
-
-    out["status"] = capo_assurance.types.invitation_status.serialize_cbor(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AcceptInvitationOutput:
     out: AcceptInvitationOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

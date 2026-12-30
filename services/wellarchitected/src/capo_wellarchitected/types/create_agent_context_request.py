@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_wellarchitected.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_wellarchitected.types.agent_profile_arn
     import capo_wellarchitected.types.context_content
@@ -42,41 +40,6 @@ def serialize_json(value: CreateAgentContextRequest) -> dict:
     out["content"] = capo_wellarchitected.types.context_content.serialize_json(
         value["content"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> CreateAgentContextRequest:
-    out: CreateAgentContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    else:
-        out["title"] = ""
-    if data.get("contextType") is not None:
-        import capo_wellarchitected.types.context_type
-
-        out["context_type"] = capo_wellarchitected.types.context_type.deserialize_json(
-            data["contextType"]
-        )
-    else:
-        import typing
-
-        out["context_type"] = typing.cast(
-            "capo_wellarchitected.types.context_type.ContextType", ""
-        )
-    if data.get("content") is not None:
-        import capo_wellarchitected.types.context_content
-
-        out["content"] = capo_wellarchitected.types.context_content.deserialize_json(
-            data["content"]
-        )
-    else:
-        raise DeserializationError("CreateAgentContextRequest.content required")
     return out
 
 

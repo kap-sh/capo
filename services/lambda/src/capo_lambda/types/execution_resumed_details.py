@@ -17,24 +17,6 @@ class ExecutionResumedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionResumedDetails) -> dict:
-    out: dict = {}
-    import capo_lambda.types.execution_timestamp
-
-    out["ResumeRequestTimestamp"] = (
-        capo_lambda.types.execution_timestamp.serialize_json(
-            value["resume_request_timestamp"]
-        )
-    )
-    if "reason" in value:
-        import capo_lambda.types.event_resume_reason
-
-        out["Reason"] = capo_lambda.types.event_resume_reason.serialize_json(
-            value["reason"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionResumedDetails:
     out: ExecutionResumedDetails = {}  # type: ignore[typeddict-item]
     if data.get("ResumeRequestTimestamp") is not None:

@@ -56,69 +56,6 @@ class DescribeReplicatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReplicatorResponse) -> dict:
-    out: dict = {}
-    if "creation_time" in value:
-        import capo_kafka.types.__timestamp_iso8601
-
-        out["creationTime"] = capo_kafka.types.__timestamp_iso8601.serialize_json(
-            value["creation_time"]
-        )
-    if "current_version" in value:
-        out["currentVersion"] = value["current_version"]
-    if "is_replicator_reference" in value:
-        out["isReplicatorReference"] = value["is_replicator_reference"]
-    if "kafka_clusters" in value:
-        import capo_kafka.types.__list_of_kafka_cluster_description
-
-        out["kafkaClusters"] = (
-            capo_kafka.types.__list_of_kafka_cluster_description.serialize_json(
-                value["kafka_clusters"]
-            )
-        )
-    if "replication_info_list" in value:
-        import capo_kafka.types.__list_of_replication_info_description
-
-        out["replicationInfoList"] = (
-            capo_kafka.types.__list_of_replication_info_description.serialize_json(
-                value["replication_info_list"]
-            )
-        )
-    if "replicator_arn" in value:
-        out["replicatorArn"] = value["replicator_arn"]
-    if "replicator_description" in value:
-        out["replicatorDescription"] = value["replicator_description"]
-    if "replicator_name" in value:
-        out["replicatorName"] = value["replicator_name"]
-    if "replicator_resource_arn" in value:
-        out["replicatorResourceArn"] = value["replicator_resource_arn"]
-    if "replicator_state" in value:
-        import capo_kafka.types.replicator_state
-
-        out["replicatorState"] = capo_kafka.types.replicator_state.serialize_json(
-            value["replicator_state"]
-        )
-    if "service_execution_role_arn" in value:
-        out["serviceExecutionRoleArn"] = value["service_execution_role_arn"]
-    if "state_info" in value:
-        import capo_kafka.types.replication_state_info
-
-        out["stateInfo"] = capo_kafka.types.replication_state_info.serialize_json(
-            value["state_info"]
-        )
-    if "tags" in value:
-        import capo_kafka.types.__map_of__string
-
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
-    if "log_delivery" in value:
-        import capo_kafka.types.log_delivery
-
-        out["logDelivery"] = capo_kafka.types.log_delivery.serialize_json(
-            value["log_delivery"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeReplicatorResponse:
     out: DescribeReplicatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:

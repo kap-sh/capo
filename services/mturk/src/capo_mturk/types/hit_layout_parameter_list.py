@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: HITLayoutParameterList) -> list:
     for item in value:
         out.append(capo_mturk.types.hit_layout_parameter.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> HITLayoutParameterList:
-    import capo_mturk.types.hit_layout_parameter
-
-    out: HITLayoutParameterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_mturk.types.hit_layout_parameter.deserialize_aws_json_1_1(item))
-    return out

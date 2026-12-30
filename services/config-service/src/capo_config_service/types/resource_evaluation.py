@@ -24,29 +24,6 @@ class ResourceEvaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceEvaluation) -> dict:
-    out: dict = {}
-    if "resource_evaluation_id" in value:
-        out["ResourceEvaluationId"] = value["resource_evaluation_id"]
-    if "evaluation_mode" in value:
-        import capo_config_service.types.evaluation_mode
-
-        out["EvaluationMode"] = (
-            capo_config_service.types.evaluation_mode.serialize_aws_json_1_1(
-                value["evaluation_mode"]
-            )
-        )
-    if "evaluation_start_timestamp" in value:
-        import capo_config_service.types.date
-
-        out["EvaluationStartTimestamp"] = (
-            capo_config_service.types.date.serialize_aws_json_1_1(
-                value["evaluation_start_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceEvaluation:
     out: ResourceEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceEvaluationId") is not None:

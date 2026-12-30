@@ -14,17 +14,6 @@ class ValidationData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidationData) -> dict:
-    out: dict = {}
-    if "assets" in value:
-        import capo_rekognition.types.assets
-
-        out["Assets"] = capo_rekognition.types.assets.serialize_aws_json_1_1(
-            value["assets"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidationData:
     out: ValidationData = {}  # type: ignore[typeddict-item]
     if data.get("Assets") is not None:

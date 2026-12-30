@@ -25,29 +25,6 @@ class ConfigurationCheckDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationCheckDefinition) -> dict:
-    out: dict = {}
-    if "id" in value:
-        import capo_ssm_sap.types.configuration_check_type
-
-        out["Id"] = capo_ssm_sap.types.configuration_check_type.serialize_json(
-            value["id"]
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "applicable_application_types" in value:
-        import capo_ssm_sap.types.application_type_list
-
-        out["ApplicableApplicationTypes"] = (
-            capo_ssm_sap.types.application_type_list.serialize_json(
-                value["applicable_application_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConfigurationCheckDefinition:
     out: ConfigurationCheckDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

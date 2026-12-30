@@ -13,17 +13,6 @@ class UpdateInAppTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInAppTemplateResponse) -> dict:
-    out: dict = {}
-    if "message_body" in value:
-        import capo_pinpoint.types.message_body
-
-        out["MessageBody"] = capo_pinpoint.types.message_body.serialize_json(
-            value["message_body"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateInAppTemplateResponse:
     out: UpdateInAppTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("MessageBody") is not None:

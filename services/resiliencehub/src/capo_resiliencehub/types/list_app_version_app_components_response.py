@@ -25,23 +25,6 @@ class ListAppVersionAppComponentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppVersionAppComponentsResponse) -> dict:
-    out: dict = {}
-    out["appArn"] = value["app_arn"]
-    out["appVersion"] = value["app_version"]
-    if "app_components" in value:
-        import capo_resiliencehub.types.app_component_list
-
-        out["appComponents"] = (
-            capo_resiliencehub.types.app_component_list.serialize_json(
-                value["app_components"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAppVersionAppComponentsResponse:
     out: ListAppVersionAppComponentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:

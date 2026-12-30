@@ -27,35 +27,6 @@ class Listener(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Listener) -> dict:
-    out: dict = {}
-    if "listener_arn" in value:
-        out["ListenerArn"] = value["listener_arn"]
-    if "port_ranges" in value:
-        import capo_global_accelerator.types.port_ranges
-
-        out["PortRanges"] = (
-            capo_global_accelerator.types.port_ranges.serialize_aws_json_1_1(
-                value["port_ranges"]
-            )
-        )
-    if "protocol" in value:
-        import capo_global_accelerator.types.protocol
-
-        out["Protocol"] = capo_global_accelerator.types.protocol.serialize_aws_json_1_1(
-            value["protocol"]
-        )
-    if "client_affinity" in value:
-        import capo_global_accelerator.types.client_affinity
-
-        out["ClientAffinity"] = (
-            capo_global_accelerator.types.client_affinity.serialize_aws_json_1_1(
-                value["client_affinity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Listener:
     out: Listener = {}  # type: ignore[typeddict-item]
     if data.get("ListenerArn") is not None:

@@ -22,20 +22,6 @@ class AgentEnforcedPolicyError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentEnforcedPolicyError) -> dict:
-    out: dict = {}
-    out["PolicyId"] = value["policy_id"]
-    import capo_workspaces.types.agent_enforced_policy_error_code
-
-    out["ErrorCode"] = (
-        capo_workspaces.types.agent_enforced_policy_error_code.serialize_aws_json_1_1(
-            value["error_code"]
-        )
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentEnforcedPolicyError:
     out: AgentEnforcedPolicyError = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
@@ -65,20 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgentEnforcedPolicyError:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentEnforcedPolicyError) -> dict:
-    out: dict = {}
-    out["PolicyId"] = value["policy_id"]
-    import capo_workspaces.types.agent_enforced_policy_error_code
-
-    out["ErrorCode"] = (
-        capo_workspaces.types.agent_enforced_policy_error_code.serialize_cbor(
-            value["error_code"]
-        )
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgentEnforcedPolicyError:
     out: AgentEnforcedPolicyError = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:

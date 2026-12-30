@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.intelligent_tiering_configuration
@@ -18,20 +18,6 @@ class GetBucketIntelligentTieringConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: GetBucketIntelligentTieringConfigurationOutput, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    if "intelligent_tiering_configuration" in value:
-        import capo_s3.types.intelligent_tiering_configuration
-
-        capo_s3.types.intelligent_tiering_configuration.serialize_xml(
-            value["intelligent_tiering_configuration"],
-            el,
-            "IntelligentTieringConfiguration",
-        )
-
-
 def deserialize_xml(el: Element) -> GetBucketIntelligentTieringConfigurationOutput:
     out: GetBucketIntelligentTieringConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_intelligent_tiering_configuration = el.find("IntelligentTieringConfiguration")

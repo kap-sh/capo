@@ -20,14 +20,6 @@ class UploadUrl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UploadUrl) -> dict:
-    out: dict = {}
-    out["url"] = value["url"]
-    out["partIndex"] = value.get("part_index", 0)
-    out["expiryDate"] = value["expiry_date"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UploadUrl:
     out: UploadUrl = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:

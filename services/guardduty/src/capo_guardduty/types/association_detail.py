@@ -33,43 +33,6 @@ class AssociationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationDetail) -> dict:
-    out: dict = {}
-    if "association_id" in value:
-        out["associationId"] = value["association_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "rule_id" in value:
-        out["ruleId"] = value["rule_id"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "mode" in value:
-        import capo_guardduty.types.association_mode
-
-        out["mode"] = capo_guardduty.types.association_mode.serialize_json(
-            value["mode"]
-        )
-    if "created_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["createdAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["updatedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "expires_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["expiresAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AssociationDetail:
     out: AssociationDetail = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:

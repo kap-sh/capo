@@ -32,30 +32,6 @@ class WorkloadIdentityOutboundSigners(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: WorkloadIdentityOutboundSigners, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "x509" in value:
-        import capo_iam.types.workload_identity_x509_outbound_signer_list_type
-
-        capo_iam.types.workload_identity_x509_outbound_signer_list_type.serialize_query(
-            value["x509"], pairs, f"{key_prefix}X509"
-        )
-    if "jwt" in value:
-        import capo_iam.types.workload_identity_jwt_outbound_signer_list_type
-
-        capo_iam.types.workload_identity_jwt_outbound_signer_list_type.serialize_query(
-            value["jwt"], pairs, f"{key_prefix}Jwt"
-        )
-    if "oidc_issuer_uri" in value:
-        pairs.append((f"{key_prefix}OidcIssuerUri", str(value["oidc_issuer_uri"])))
-    if "bundle_endpoint_url" in value:
-        pairs.append(
-            (f"{key_prefix}BundleEndpointUrl", str(value["bundle_endpoint_url"]))
-        )
-
-
 def deserialize_query(el: Element) -> WorkloadIdentityOutboundSigners:
     out: WorkloadIdentityOutboundSigners = {}  # type: ignore[typeddict-item]
     child_x509 = el.find("X509")

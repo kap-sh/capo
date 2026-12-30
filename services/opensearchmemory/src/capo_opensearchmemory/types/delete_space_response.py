@@ -17,17 +17,6 @@ class DeleteSpaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteSpaceResponse) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    import capo_opensearchmemory.types.space_status
-
-    out["status"] = capo_opensearchmemory.types.space_status.serialize_aws_json_1_0(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteSpaceResponse:
     out: DeleteSpaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

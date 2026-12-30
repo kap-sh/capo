@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetExportRequest) -> dict:
     out: dict = {}
     out["ExportArn"] = value["export_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetExportRequest:
-    out: GetExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ExportArn") is not None:
-        out["export_arn"] = data["ExportArn"]
-    else:
-        out["export_arn"] = ""
-    return out

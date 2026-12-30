@@ -16,15 +16,6 @@ class CreateConsumableResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConsumableResourceResponse) -> dict:
-    out: dict = {}
-    if "consumable_resource_name" in value:
-        out["consumableResourceName"] = value["consumable_resource_name"]
-    if "consumable_resource_arn" in value:
-        out["consumableResourceArn"] = value["consumable_resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConsumableResourceResponse:
     out: CreateConsumableResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceName") is not None:

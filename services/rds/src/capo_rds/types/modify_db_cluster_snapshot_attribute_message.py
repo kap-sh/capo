@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.attribute_value_list
     import capo_rds.types.string
@@ -52,30 +50,3 @@ def serialize_query(
         capo_rds.types.attribute_value_list.serialize_query(
             value["values_to_remove"], pairs, f"{key_prefix}ValuesToRemove"
         )
-
-
-def deserialize_query(el: Element) -> ModifyDBClusterSnapshotAttributeMessage:
-    out: ModifyDBClusterSnapshotAttributeMessage = {}  # type: ignore[typeddict-item]
-    child_db_cluster_snapshot_identifier = el.find("DBClusterSnapshotIdentifier")
-    if child_db_cluster_snapshot_identifier is not None:
-        out["db_cluster_snapshot_identifier"] = str(
-            child_db_cluster_snapshot_identifier.text or ""
-        )
-    child_attribute_name = el.find("AttributeName")
-    if child_attribute_name is not None:
-        out["attribute_name"] = str(child_attribute_name.text or "")
-    child_values_to_add = el.find("ValuesToAdd")
-    if child_values_to_add is not None:
-        import capo_rds.types.attribute_value_list
-
-        out["values_to_add"] = capo_rds.types.attribute_value_list.deserialize_query(
-            child_values_to_add
-        )
-    child_values_to_remove = el.find("ValuesToRemove")
-    if child_values_to_remove is not None:
-        import capo_rds.types.attribute_value_list
-
-        out["values_to_remove"] = capo_rds.types.attribute_value_list.deserialize_query(
-            child_values_to_remove
-        )
-    return out

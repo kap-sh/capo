@@ -18,22 +18,6 @@ class DescribeTerminationPolicyTypesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeTerminationPolicyTypesAnswer,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "termination_policy_types" in value:
-        import capo_auto_scaling.types.termination_policies
-
-        capo_auto_scaling.types.termination_policies.serialize_query(
-            value["termination_policy_types"],
-            pairs,
-            f"{key_prefix}TerminationPolicyTypes",
-        )
-
-
 def deserialize_query(el: Element) -> DescribeTerminationPolicyTypesAnswer:
     out: DescribeTerminationPolicyTypesAnswer = {}  # type: ignore[typeddict-item]
     child_termination_policy_types = el.find("TerminationPolicyTypes")

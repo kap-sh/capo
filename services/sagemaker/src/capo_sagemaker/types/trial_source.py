@@ -17,15 +17,6 @@ class TrialSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrialSource) -> dict:
-    out: dict = {}
-    if "source_arn" in value:
-        out["SourceArn"] = value["source_arn"]
-    if "source_type" in value:
-        out["SourceType"] = value["source_type"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrialSource:
     out: TrialSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:

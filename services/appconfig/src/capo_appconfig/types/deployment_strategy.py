@@ -38,41 +38,6 @@ class DeploymentStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentStrategy) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["DeploymentDurationInMinutes"] = value.get("deployment_duration_in_minutes", 0)
-    if "growth_type" in value:
-        import capo_appconfig.types.growth_type
-
-        out["GrowthType"] = capo_appconfig.types.growth_type.serialize_json(
-            value["growth_type"]
-        )
-    if "growth_factor" in value:
-        out["GrowthFactor"] = (
-            "NaN"
-            if value["growth_factor"] != value["growth_factor"]
-            else "Infinity"
-            if value["growth_factor"] == float("inf")
-            else "-Infinity"
-            if value["growth_factor"] == float("-inf")
-            else value["growth_factor"]
-        )
-    out["FinalBakeTimeInMinutes"] = value.get("final_bake_time_in_minutes", 0)
-    if "replicate_to" in value:
-        import capo_appconfig.types.replicate_to
-
-        out["ReplicateTo"] = capo_appconfig.types.replicate_to.serialize_json(
-            value["replicate_to"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeploymentStrategy:
     out: DeploymentStrategy = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

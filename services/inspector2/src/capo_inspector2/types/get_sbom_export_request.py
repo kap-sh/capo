@@ -18,12 +18,3 @@ def serialize_json(value: GetSbomExportRequest) -> dict:
     out: dict = {}
     out["reportId"] = value["report_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetSbomExportRequest:
-    out: GetSbomExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("reportId") is not None:
-        out["report_id"] = data["reportId"]
-    else:
-        out["report_id"] = ""
-    return out

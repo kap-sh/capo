@@ -48,38 +48,6 @@ class AttachmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttachmentSummary) -> dict:
-    out: dict = {}
-    if "plan_id" in value:
-        out["PlanId"] = value["plan_id"]
-    if "plan_arn" in value:
-        out["PlanArn"] = value["plan_arn"]
-    if "catalog" in value:
-        out["Catalog"] = value["catalog"]
-    out["FileName"] = value["file_name"]
-    import capo_partnercentral_account.types.attachment_source
-
-    out["Source"] = (
-        capo_partnercentral_account.types.attachment_source.serialize_aws_json_1_0(
-            value["source"]
-        )
-    )
-    if "plan_item_id" in value:
-        out["PlanItemId"] = value["plan_item_id"]
-    if "size_bytes" in value:
-        out["SizeBytes"] = value["size_bytes"]
-    if "content_type" in value:
-        out["ContentType"] = value["content_type"]
-    import capo_partnercentral_account.types.date_time
-
-    out["CreatedAt"] = (
-        capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AttachmentSummary:
     out: AttachmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("PlanId") is not None:

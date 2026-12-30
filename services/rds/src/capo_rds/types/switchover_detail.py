@@ -23,18 +23,6 @@ class SwitchoverDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SwitchoverDetail, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "source_member" in value:
-        pairs.append((f"{key_prefix}SourceMember", str(value["source_member"])))
-    if "target_member" in value:
-        pairs.append((f"{key_prefix}TargetMember", str(value["target_member"])))
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-
-
 def deserialize_query(el: Element) -> SwitchoverDetail:
     out: SwitchoverDetail = {}  # type: ignore[typeddict-item]
     child_source_member = el.find("SourceMember")

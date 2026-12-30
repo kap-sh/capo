@@ -19,19 +19,6 @@ class InvestigationIndicator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationIndicator) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["value"] = value["value"]
-    if "type" in value:
-        import capo_guardduty.types.investigation_indicator_type
-
-        out["type"] = capo_guardduty.types.investigation_indicator_type.serialize_json(
-            value["type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationIndicator:
     out: InvestigationIndicator = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

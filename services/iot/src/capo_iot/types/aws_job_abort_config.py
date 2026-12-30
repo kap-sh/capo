@@ -26,18 +26,3 @@ def serialize_json(value: AwsJobAbortConfig) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> AwsJobAbortConfig:
-    out: AwsJobAbortConfig = {}  # type: ignore[typeddict-item]
-    if data.get("abortCriteriaList") is not None:
-        import capo_iot.types.aws_job_abort_criteria_list
-
-        out["abort_criteria_list"] = (
-            capo_iot.types.aws_job_abort_criteria_list.deserialize_json(
-                data["abortCriteriaList"]
-            )
-        )
-    else:
-        out["abort_criteria_list"] = []
-    return out

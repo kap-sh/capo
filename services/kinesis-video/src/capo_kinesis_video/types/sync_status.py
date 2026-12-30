@@ -14,9 +14,5 @@ SyncStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SyncStatus:
     return cast(SyncStatus, data)

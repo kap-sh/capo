@@ -30,21 +30,3 @@ def serialize_xml(value: CopyDistributionRequest, parent: Element, tag: str) -> 
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
     if "enabled" in value:
         SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
-
-
-def deserialize_xml(el: Element) -> CopyDistributionRequest:
-    out: CopyDistributionRequest = {}  # type: ignore[typeddict-item]
-    child_primary_distribution_id = el.find("PrimaryDistributionId")
-    if child_primary_distribution_id is not None:
-        out["primary_distribution_id"] = str(child_primary_distribution_id.text or "")
-    else:
-        out["primary_distribution_id"] = ""
-    child_caller_reference = el.find("CallerReference")
-    if child_caller_reference is not None:
-        out["caller_reference"] = str(child_caller_reference.text or "")
-    else:
-        out["caller_reference"] = ""
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    return out

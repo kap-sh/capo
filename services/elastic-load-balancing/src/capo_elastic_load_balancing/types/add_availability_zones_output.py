@@ -18,18 +18,6 @@ class AddAvailabilityZonesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AddAvailabilityZonesOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "availability_zones" in value:
-        import capo_elastic_load_balancing.types.availability_zones
-
-        capo_elastic_load_balancing.types.availability_zones.serialize_query(
-            value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
-        )
-
-
 def deserialize_query(el: Element) -> AddAvailabilityZonesOutput:
     out: AddAvailabilityZonesOutput = {}  # type: ignore[typeddict-item]
     child_availability_zones = el.find("AvailabilityZones")

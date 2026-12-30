@@ -20,27 +20,6 @@ class EventSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EventSummary) -> dict:
-    out: dict = {}
-    out["eventId"] = value["event_id"]
-    if "metadata" in value:
-        import capo_opensearchmemory.types.metadata_map
-
-        out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.serialize_aws_json_1_0(
-                value["metadata"]
-            )
-        )
-    import capo_opensearchmemory.types.event_timestamp
-
-    out["eventTimestamp"] = (
-        capo_opensearchmemory.types.event_timestamp.serialize_aws_json_1_0(
-            value["event_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> EventSummary:
     out: EventSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:

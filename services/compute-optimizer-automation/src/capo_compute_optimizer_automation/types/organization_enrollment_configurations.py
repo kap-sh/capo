@@ -11,19 +11,6 @@ OrganizationEnrollmentConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationEnrollmentConfigurations) -> list:
-    import capo_compute_optimizer_automation.types.organization_enrollment_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration.serialize_aws_json_1_0(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> OrganizationEnrollmentConfigurations:
     import capo_compute_optimizer_automation.types.organization_enrollment_configuration
 
@@ -40,19 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> OrganizationEnrollmentConfigurations
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationEnrollmentConfigurations) -> list:
-    import capo_compute_optimizer_automation.types.organization_enrollment_configuration
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration.serialize_cbor(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: list) -> OrganizationEnrollmentConfigurations:
     import capo_compute_optimizer_automation.types.organization_enrollment_configuration
 

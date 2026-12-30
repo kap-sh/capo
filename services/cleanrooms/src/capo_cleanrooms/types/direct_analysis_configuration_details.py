@@ -16,19 +16,6 @@ class DirectAnalysisConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectAnalysisConfigurationDetails) -> dict:
-    out: dict = {}
-    if "receiver_account_ids" in value:
-        import capo_cleanrooms.types.receiver_account_ids
-
-        out["receiverAccountIds"] = (
-            capo_cleanrooms.types.receiver_account_ids.serialize_json(
-                value["receiver_account_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DirectAnalysisConfigurationDetails:
     out: DirectAnalysisConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("receiverAccountIds") is not None:

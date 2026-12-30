@@ -36,22 +36,3 @@ def serialize_json(value: SoftwareGroupByRule) -> dict:
             value["filters"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SoftwareGroupByRule:
-    out: SoftwareGroupByRule = {}  # type: ignore[typeddict-item]
-    if data.get("GroupByField") is not None:
-        import capo_securityhub.types.software_group_by_field
-
-        out["group_by_field"] = (
-            capo_securityhub.types.software_group_by_field.deserialize_json(
-                data["GroupByField"]
-            )
-        )
-    if data.get("Filters") is not None:
-        import capo_securityhub.types.software_filters
-
-        out["filters"] = capo_securityhub.types.software_filters.deserialize_json(
-            data["Filters"]
-        )
-    return out

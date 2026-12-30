@@ -14,12 +14,6 @@ class DeleteLunaClientResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLunaClientResponse) -> dict:
-    out: dict = {}
-    out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteLunaClientResponse:
     out: DeleteLunaClientResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

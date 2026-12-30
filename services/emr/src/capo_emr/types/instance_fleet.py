@@ -53,63 +53,6 @@ class InstanceFleet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceFleet) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_emr.types.instance_fleet_status
-
-        out["Status"] = capo_emr.types.instance_fleet_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "instance_fleet_type" in value:
-        import capo_emr.types.instance_fleet_type
-
-        out["InstanceFleetType"] = (
-            capo_emr.types.instance_fleet_type.serialize_aws_json_1_1(
-                value["instance_fleet_type"]
-            )
-        )
-    if "target_on_demand_capacity" in value:
-        out["TargetOnDemandCapacity"] = value["target_on_demand_capacity"]
-    if "target_spot_capacity" in value:
-        out["TargetSpotCapacity"] = value["target_spot_capacity"]
-    if "provisioned_on_demand_capacity" in value:
-        out["ProvisionedOnDemandCapacity"] = value["provisioned_on_demand_capacity"]
-    if "provisioned_spot_capacity" in value:
-        out["ProvisionedSpotCapacity"] = value["provisioned_spot_capacity"]
-    if "instance_type_specifications" in value:
-        import capo_emr.types.instance_type_specification_list
-
-        out["InstanceTypeSpecifications"] = (
-            capo_emr.types.instance_type_specification_list.serialize_aws_json_1_1(
-                value["instance_type_specifications"]
-            )
-        )
-    if "launch_specifications" in value:
-        import capo_emr.types.instance_fleet_provisioning_specifications
-
-        out["LaunchSpecifications"] = (
-            capo_emr.types.instance_fleet_provisioning_specifications.serialize_aws_json_1_1(
-                value["launch_specifications"]
-            )
-        )
-    if "resize_specifications" in value:
-        import capo_emr.types.instance_fleet_resizing_specifications
-
-        out["ResizeSpecifications"] = (
-            capo_emr.types.instance_fleet_resizing_specifications.serialize_aws_json_1_1(
-                value["resize_specifications"]
-            )
-        )
-    if "context" in value:
-        out["Context"] = value["context"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceFleet:
     out: InstanceFleet = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

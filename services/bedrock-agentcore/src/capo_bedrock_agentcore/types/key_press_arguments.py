@@ -17,14 +17,3 @@ def serialize_json(value: KeyPressArguments) -> dict:
     if "presses" in value:
         out["presses"] = value["presses"]
     return out
-
-
-def deserialize_json(data: dict) -> KeyPressArguments:
-    out: KeyPressArguments = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("presses") is not None:
-        out["presses"] = data["presses"]
-    return out

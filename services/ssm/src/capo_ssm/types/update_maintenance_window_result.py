@@ -60,32 +60,6 @@ class UpdateMaintenanceWindowResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMaintenanceWindowResult) -> dict:
-    out: dict = {}
-    if "window_id" in value:
-        out["WindowId"] = value["window_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "start_date" in value:
-        out["StartDate"] = value["start_date"]
-    if "end_date" in value:
-        out["EndDate"] = value["end_date"]
-    if "schedule" in value:
-        out["Schedule"] = value["schedule"]
-    if "schedule_timezone" in value:
-        out["ScheduleTimezone"] = value["schedule_timezone"]
-    if "schedule_offset" in value:
-        out["ScheduleOffset"] = value["schedule_offset"]
-    if "duration" in value:
-        out["Duration"] = value["duration"]
-    out["Cutoff"] = value.get("cutoff", 0)
-    out["AllowUnassociatedTargets"] = value.get("allow_unassociated_targets", False)
-    out["Enabled"] = value.get("enabled", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateMaintenanceWindowResult:
     out: UpdateMaintenanceWindowResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:

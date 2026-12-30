@@ -54,41 +54,6 @@ def serialize_aws_json_1_0(value: CreateRelayRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CreateRelayRequest:
-    out: CreateRelayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("RelayName") is not None:
-        out["relay_name"] = data["RelayName"]
-    else:
-        out["relay_name"] = ""
-    if data.get("ServerName") is not None:
-        out["server_name"] = data["ServerName"]
-    else:
-        out["server_name"] = ""
-    if data.get("ServerPort") is not None:
-        out["server_port"] = data["ServerPort"]
-    else:
-        out["server_port"] = 0
-    if data.get("Authentication") is not None:
-        import capo_mailmanager.types.relay_authentication
-
-        out["authentication"] = (
-            capo_mailmanager.types.relay_authentication.deserialize_aws_json_1_0(
-                data["Authentication"]
-            )
-        )
-    else:
-        out["authentication"] = {"$unknown": {"name": ""}}
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateRelayRequest) -> dict:
     out: dict = {}
@@ -106,37 +71,4 @@ def serialize_cbor(value: CreateRelayRequest) -> dict:
         import capo_mailmanager.types.tag_list
 
         out["Tags"] = capo_mailmanager.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateRelayRequest:
-    out: CreateRelayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("RelayName") is not None:
-        out["relay_name"] = data["RelayName"]
-    else:
-        out["relay_name"] = ""
-    if data.get("ServerName") is not None:
-        out["server_name"] = data["ServerName"]
-    else:
-        out["server_name"] = ""
-    if data.get("ServerPort") is not None:
-        out["server_port"] = data["ServerPort"]
-    else:
-        out["server_port"] = 0
-    if data.get("Authentication") is not None:
-        import capo_mailmanager.types.relay_authentication
-
-        out["authentication"] = (
-            capo_mailmanager.types.relay_authentication.deserialize_cbor(
-                data["Authentication"]
-            )
-        )
-    else:
-        out["authentication"] = {"$unknown": {"name": ""}}
-    if data.get("Tags") is not None:
-        import capo_mailmanager.types.tag_list
-
-        out["tags"] = capo_mailmanager.types.tag_list.deserialize_cbor(data["Tags"])
     return out

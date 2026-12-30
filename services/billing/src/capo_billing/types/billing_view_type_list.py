@@ -18,14 +18,3 @@ def serialize_aws_json_1_0(value: BillingViewTypeList) -> list:
     for item in value:
         out.append(capo_billing.types.billing_view_type.serialize_aws_json_1_0(item))
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> BillingViewTypeList:
-    import capo_billing.types.billing_view_type
-
-    out: BillingViewTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_billing.types.billing_view_type.deserialize_aws_json_1_0(item))
-    return out

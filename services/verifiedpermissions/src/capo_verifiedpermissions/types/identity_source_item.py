@@ -39,44 +39,6 @@ class IdentitySourceItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IdentitySourceItem) -> dict:
-    out: dict = {}
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["createdDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    if "details" in value:
-        import capo_verifiedpermissions.types.identity_source_item_details
-
-        out["details"] = (
-            capo_verifiedpermissions.types.identity_source_item_details.serialize_aws_json_1_0(
-                value["details"]
-            )
-        )
-    out["identitySourceId"] = value["identity_source_id"]
-    import capo_verifiedpermissions.types.timestamp_format
-
-    out["lastUpdatedDate"] = (
-        capo_verifiedpermissions.types.timestamp_format.serialize_aws_json_1_0(
-            value["last_updated_date"]
-        )
-    )
-    out["policyStoreId"] = value["policy_store_id"]
-    out["principalEntityType"] = value["principal_entity_type"]
-    if "configuration" in value:
-        import capo_verifiedpermissions.types.configuration_item
-
-        out["configuration"] = (
-            capo_verifiedpermissions.types.configuration_item.serialize_aws_json_1_0(
-                value["configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> IdentitySourceItem:
     out: IdentitySourceItem = {}  # type: ignore[typeddict-item]
     if data.get("createdDate") is not None:

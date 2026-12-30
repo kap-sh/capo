@@ -51,54 +51,6 @@ class GetDeviceDiscoveryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeviceDiscoveryResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    import capo_iot_managed_integrations.types.discovery_type
-
-    out["DiscoveryType"] = (
-        capo_iot_managed_integrations.types.discovery_type.serialize_json(
-            value["discovery_type"]
-        )
-    )
-    import capo_iot_managed_integrations.types.device_discovery_status
-
-    out["Status"] = (
-        capo_iot_managed_integrations.types.device_discovery_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_iot_managed_integrations.types.discovery_started_at
-
-    out["StartedAt"] = (
-        capo_iot_managed_integrations.types.discovery_started_at.serialize_json(
-            value["started_at"]
-        )
-    )
-    if "controller_id" in value:
-        out["ControllerId"] = value["controller_id"]
-    if "connector_association_id" in value:
-        out["ConnectorAssociationId"] = value["connector_association_id"]
-    if "account_association_id" in value:
-        out["AccountAssociationId"] = value["account_association_id"]
-    if "finished_at" in value:
-        import capo_iot_managed_integrations.types.discovery_finished_at
-
-        out["FinishedAt"] = (
-            capo_iot_managed_integrations.types.discovery_finished_at.serialize_json(
-                value["finished_at"]
-            )
-        )
-    if "tags" in value:
-        import capo_iot_managed_integrations.types.tags_map
-
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDeviceDiscoveryResponse:
     out: GetDeviceDiscoveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

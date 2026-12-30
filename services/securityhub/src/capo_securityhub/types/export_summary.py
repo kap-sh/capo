@@ -51,67 +51,6 @@ class ExportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportSummary) -> dict:
-    out: dict = {}
-    if "export_job_id" in value:
-        out["ExportJobId"] = value["export_job_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "status" in value:
-        import capo_securityhub.types.export_status
-
-        out["Status"] = capo_securityhub.types.export_status.serialize_json(
-            value["status"]
-        )
-    if "data_type" in value:
-        import capo_securityhub.types.export_data_type
-
-        out["DataType"] = capo_securityhub.types.export_data_type.serialize_json(
-            value["data_type"]
-        )
-    if "output_configuration" in value:
-        import capo_securityhub.types.export_output_summary
-
-        out["OutputConfiguration"] = (
-            capo_securityhub.types.export_output_summary.serialize_json(
-                value["output_configuration"]
-            )
-        )
-    if "scopes" in value:
-        import capo_securityhub.types.export_scopes
-
-        out["Scopes"] = capo_securityhub.types.export_scopes.serialize_json(
-            value["scopes"]
-        )
-    if "destination" in value:
-        import capo_securityhub.types.export_destination
-
-        out["Destination"] = capo_securityhub.types.export_destination.serialize_json(
-            value["destination"]
-        )
-    if "failure_code" in value:
-        import capo_securityhub.types.export_failure_code
-
-        out["FailureCode"] = capo_securityhub.types.export_failure_code.serialize_json(
-            value["failure_code"]
-        )
-    if "failure_message" in value:
-        out["FailureMessage"] = value["failure_message"]
-    if "started_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["StartedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["EndedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["ended_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ExportSummary:
     out: ExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobId") is not None:

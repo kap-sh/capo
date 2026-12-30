@@ -28,35 +28,6 @@ class NativeApplicationOidcOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NativeApplicationOidcOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "public_signing_key_endpoint" in value:
-        pairs.append(
-            (
-                f"{key_prefix}PublicSigningKeyEndpoint",
-                str(value["public_signing_key_endpoint"]),
-            )
-        )
-    if "issuer" in value:
-        pairs.append((f"{key_prefix}Issuer", str(value["issuer"])))
-    if "authorization_endpoint" in value:
-        pairs.append(
-            (f"{key_prefix}AuthorizationEndpoint", str(value["authorization_endpoint"]))
-        )
-    if "token_endpoint" in value:
-        pairs.append((f"{key_prefix}TokenEndpoint", str(value["token_endpoint"])))
-    if "user_info_endpoint" in value:
-        pairs.append(
-            (f"{key_prefix}UserInfoEndpoint", str(value["user_info_endpoint"]))
-        )
-    if "client_id" in value:
-        pairs.append((f"{key_prefix}ClientId", str(value["client_id"])))
-    if "scope" in value:
-        pairs.append((f"{key_prefix}Scope", str(value["scope"])))
-
-
 def deserialize_ec2_query(el: Element) -> NativeApplicationOidcOptions:
     out: NativeApplicationOidcOptions = {}  # type: ignore[typeddict-item]
     child_public_signing_key_endpoint = el.find("publicSigningKeyEndpoint")

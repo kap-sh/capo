@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.attribute_value
     import capo_sns.types.tag_list
@@ -46,28 +44,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DataProtectionPolicy", str(value["data_protection_policy"]))
         )
-
-
-def deserialize_query(el: Element) -> CreateTopicInput:
-    out: CreateTopicInput = {}  # type: ignore[typeddict-item]
-    child_name = el.find("Name")
-    if child_name is not None:
-        out["name"] = str(child_name.text or "")
-    else:
-        out["name"] = ""
-    child_attributes = el.find("Attributes")
-    if child_attributes is not None:
-        import capo_sns.types.topic_attributes_map
-
-        out["attributes"] = capo_sns.types.topic_attributes_map.deserialize_query(
-            child_attributes
-        )
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_sns.types.tag_list
-
-        out["tags"] = capo_sns.types.tag_list.deserialize_query(child_tags)
-    child_data_protection_policy = el.find("DataProtectionPolicy")
-    if child_data_protection_policy is not None:
-        out["data_protection_policy"] = str(child_data_protection_policy.text or "")
-    return out

@@ -24,17 +24,6 @@ class CreateGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupResult) -> dict:
-    out: dict = {}
-    if "directory_id" in value:
-        out["DirectoryId"] = value["directory_id"]
-    if "sam_account_name" in value:
-        out["SAMAccountName"] = value["sam_account_name"]
-    if "sid" in value:
-        out["SID"] = value["sid"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateGroupResult:
     out: CreateGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:

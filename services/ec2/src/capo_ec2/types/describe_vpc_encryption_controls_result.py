@@ -21,24 +21,6 @@ class DescribeVpcEncryptionControlsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpcEncryptionControlsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpc_encryption_controls" in value:
-        import capo_ec2.types.vpc_encryption_control_list
-
-        capo_ec2.types.vpc_encryption_control_list.serialize_ec2_query(
-            value["vpc_encryption_controls"],
-            pairs,
-            f"{key_prefix}VpcEncryptionControlSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeVpcEncryptionControlsResult:
     out: DescribeVpcEncryptionControlsResult = {}  # type: ignore[typeddict-item]
     child_vpc_encryption_controls = el.find("vpcEncryptionControlSet")

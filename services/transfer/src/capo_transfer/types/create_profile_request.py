@@ -44,36 +44,3 @@ def serialize_aws_json_1_1(value: CreateProfileRequest) -> dict:
 
         out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateProfileRequest:
-    out: CreateProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("As2Id") is not None:
-        out["as2_id"] = data["As2Id"]
-    else:
-        out["as2_id"] = ""
-    if data.get("ProfileType") is not None:
-        import capo_transfer.types.profile_type
-
-        out["profile_type"] = capo_transfer.types.profile_type.deserialize_aws_json_1_1(
-            data["ProfileType"]
-        )
-    else:
-        import typing
-
-        out["profile_type"] = typing.cast(
-            "capo_transfer.types.profile_type.ProfileType", ""
-        )
-    if data.get("CertificateIds") is not None:
-        import capo_transfer.types.certificate_ids
-
-        out["certificate_ids"] = (
-            capo_transfer.types.certificate_ids.deserialize_aws_json_1_1(
-                data["CertificateIds"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_transfer.types.tags
-
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out

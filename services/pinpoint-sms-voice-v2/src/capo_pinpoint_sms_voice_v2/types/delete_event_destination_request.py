@@ -24,16 +24,3 @@ def serialize_aws_json_1_0(value: DeleteEventDestinationRequest) -> dict:
     out["ConfigurationSetName"] = value["configuration_set_name"]
     out["EventDestinationName"] = value["event_destination_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteEventDestinationRequest:
-    out: DeleteEventDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    if data.get("EventDestinationName") is not None:
-        out["event_destination_name"] = data["EventDestinationName"]
-    else:
-        out["event_destination_name"] = ""
-    return out

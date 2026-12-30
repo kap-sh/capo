@@ -43,27 +43,6 @@ def serialize_aws_json_1_0(value: MockInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MockInput:
-    out: MockInput = {}  # type: ignore[typeddict-item]
-    if data.get("result") is not None:
-        out["result"] = data["result"]
-    if data.get("errorOutput") is not None:
-        import capo_sfn.types.mock_error_output
-
-        out["error_output"] = capo_sfn.types.mock_error_output.deserialize_aws_json_1_0(
-            data["errorOutput"]
-        )
-    if data.get("fieldValidationMode") is not None:
-        import capo_sfn.types.mock_response_validation_mode
-
-        out["field_validation_mode"] = (
-            capo_sfn.types.mock_response_validation_mode.deserialize_aws_json_1_0(
-                data["fieldValidationMode"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MockInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result" in value:

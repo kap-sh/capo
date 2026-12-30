@@ -37,27 +37,6 @@ def serialize_aws_json_1_1(value: RevokeUserSessionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RevokeUserSessionRequest:
-    out: RevokeUserSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
-    if data.get("RevokeAssociatedSessions") is not None:
-        import capo_cognito_identity_provider.types.revoke_associated_sessions_type
-
-        out["revoke_associated_sessions"] = (
-            capo_cognito_identity_provider.types.revoke_associated_sessions_type.deserialize_aws_json_1_1(
-                data["RevokeAssociatedSessions"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: RevokeUserSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

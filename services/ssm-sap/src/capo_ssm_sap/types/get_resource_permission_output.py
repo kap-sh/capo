@@ -9,13 +9,6 @@ class GetResourcePermissionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePermissionOutput) -> dict:
-    out: dict = {}
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourcePermissionOutput:
     out: GetResourcePermissionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:

@@ -23,31 +23,6 @@ class MigrationOutputOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationOutputOverview) -> dict:
-    out: dict = {}
-    out["bucket"] = value["bucket"]
-    import capo_s3tables.types.report_overview
-
-    out["tableCompatibilityReport"] = (
-        capo_s3tables.types.report_overview.serialize_json(
-            value["table_compatibility_report"]
-        )
-    )
-    import capo_s3tables.types.report_overview
-
-    out["objectCompatibilityReport"] = (
-        capo_s3tables.types.report_overview.serialize_json(
-            value["object_compatibility_report"]
-        )
-    )
-    import capo_s3tables.types.report_overview
-
-    out["objectMigrationReport"] = capo_s3tables.types.report_overview.serialize_json(
-        value["object_migration_report"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MigrationOutputOverview:
     out: MigrationOutputOverview = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:

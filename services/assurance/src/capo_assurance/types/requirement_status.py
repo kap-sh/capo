@@ -33,28 +33,6 @@ class RequirementStatus(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RequirementStatus) -> dict:
-    out: dict = {}
-    out["requirementId"] = value["requirement_id"]
-    out["description"] = value["description"]
-    import capo_assurance.types.requirement_compliance_status
-
-    out["status"] = capo_assurance.types.requirement_compliance_status.serialize_cbor(
-        value["status"]
-    )
-    if "status_override" in value:
-        import capo_assurance.types.status_override
-
-        out["statusOverride"] = capo_assurance.types.status_override.serialize_cbor(
-            value["status_override"]
-        )
-    if "rationale" in value:
-        out["rationale"] = value["rationale"]
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RequirementStatus:
     out: RequirementStatus = {}  # type: ignore[typeddict-item]
     if data.get("requirementId") is not None:

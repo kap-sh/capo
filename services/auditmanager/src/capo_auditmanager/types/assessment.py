@@ -30,35 +30,6 @@ class Assessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Assessment) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "aws_account" in value:
-        import capo_auditmanager.types.aws_account
-
-        out["awsAccount"] = capo_auditmanager.types.aws_account.serialize_json(
-            value["aws_account"]
-        )
-    if "metadata" in value:
-        import capo_auditmanager.types.assessment_metadata
-
-        out["metadata"] = capo_auditmanager.types.assessment_metadata.serialize_json(
-            value["metadata"]
-        )
-    if "framework" in value:
-        import capo_auditmanager.types.assessment_framework
-
-        out["framework"] = capo_auditmanager.types.assessment_framework.serialize_json(
-            value["framework"]
-        )
-    if "tags" in value:
-        import capo_auditmanager.types.tag_map
-
-        out["tags"] = capo_auditmanager.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Assessment:
     out: Assessment = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

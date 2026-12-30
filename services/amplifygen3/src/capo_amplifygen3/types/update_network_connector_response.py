@@ -14,16 +14,6 @@ class UpdateNetworkConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkConnectorResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.network_connector_status
-
-    out["Status"] = capo_amplifygen3.types.network_connector_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateNetworkConnectorResponse:
     out: UpdateNetworkConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

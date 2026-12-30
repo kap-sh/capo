@@ -22,19 +22,6 @@ class RouteMatrixEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixEntry) -> dict:
-    out: dict = {}
-    out["Distance"] = value.get("distance", 0)
-    out["Duration"] = value.get("duration", 0)
-    if "error" in value:
-        import capo_geo_routes.types.route_matrix_error_code
-
-        out["Error"] = capo_geo_routes.types.route_matrix_error_code.serialize_json(
-            value["error"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RouteMatrixEntry:
     out: RouteMatrixEntry = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:

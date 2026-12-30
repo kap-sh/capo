@@ -34,32 +34,3 @@ def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostRequest:
-    out: GetUsageLinesEstimatedCostRequest = {}  # type: ignore[typeddict-item]
-    if data.get("usage") is not None:
-        import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input_list
-
-        out["usage"] = (
-            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input_list.deserialize_aws_json_1_0(
-                data["usage"]
-            )
-        )
-    else:
-        out["usage"] = []
-    if data.get("rateType") is not None:
-        import capo_bcm_pricing_calculator.types.rate_type
-
-        out["rate_type"] = (
-            capo_bcm_pricing_calculator.types.rate_type.deserialize_aws_json_1_0(
-                data["rateType"]
-            )
-        )
-    else:
-        import typing
-
-        out["rate_type"] = typing.cast(
-            "capo_bcm_pricing_calculator.types.rate_type.RateType", ""
-        )
-    return out

@@ -51,39 +51,6 @@ class GetReferenceMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReferenceMetadataResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    out["referenceStoreId"] = value["reference_store_id"]
-    out["md5"] = value["md5"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_omics._protocol.serialize
-
-    out["creationTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["creation_time"]
-    )
-    import capo_omics._protocol.serialize
-
-    out["updateTime"] = capo_omics._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    if "files" in value:
-        import capo_omics.types.reference_files
-
-        out["files"] = capo_omics.types.reference_files.serialize_json(value["files"])
-    if "creation_type" in value:
-        out["creationType"] = value["creation_type"]
-    if "creation_job_id" in value:
-        out["creationJobId"] = value["creation_job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetReferenceMetadataResponse:
     out: GetReferenceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

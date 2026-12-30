@@ -44,55 +44,6 @@ class StartTestSetGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTestSetGenerationResponse) -> dict:
-    out: dict = {}
-    if "test_set_generation_id" in value:
-        out["testSetGenerationId"] = value["test_set_generation_id"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "test_set_generation_status" in value:
-        import capo_lex_models_v2.types.test_set_generation_status
-
-        out["testSetGenerationStatus"] = (
-            capo_lex_models_v2.types.test_set_generation_status.serialize_json(
-                value["test_set_generation_status"]
-            )
-        )
-    if "test_set_name" in value:
-        out["testSetName"] = value["test_set_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "storage_location" in value:
-        import capo_lex_models_v2.types.test_set_storage_location
-
-        out["storageLocation"] = (
-            capo_lex_models_v2.types.test_set_storage_location.serialize_json(
-                value["storage_location"]
-            )
-        )
-    if "generation_data_source" in value:
-        import capo_lex_models_v2.types.test_set_generation_data_source
-
-        out["generationDataSource"] = (
-            capo_lex_models_v2.types.test_set_generation_data_source.serialize_json(
-                value["generation_data_source"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "test_set_tags" in value:
-        import capo_lex_models_v2.types.tag_map
-
-        out["testSetTags"] = capo_lex_models_v2.types.tag_map.serialize_json(
-            value["test_set_tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartTestSetGenerationResponse:
     out: StartTestSetGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("testSetGenerationId") is not None:

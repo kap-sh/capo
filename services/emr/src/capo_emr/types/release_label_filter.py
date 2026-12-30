@@ -23,12 +23,3 @@ def serialize_aws_json_1_1(value: ReleaseLabelFilter) -> dict:
     if "application" in value:
         out["Application"] = value["application"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ReleaseLabelFilter:
-    out: ReleaseLabelFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Prefix") is not None:
-        out["prefix"] = data["Prefix"]
-    if data.get("Application") is not None:
-        out["application"] = data["Application"]
-    return out

@@ -26,20 +26,3 @@ def serialize_json(value: GetCodeSecurityScanRequest) -> dict:
     )
     out["scanId"] = value["scan_id"]
     return out
-
-
-def deserialize_json(data: dict) -> GetCodeSecurityScanRequest:
-    out: GetCodeSecurityScanRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resource") is not None:
-        import capo_inspector2.types.code_security_resource
-
-        out["resource"] = capo_inspector2.types.code_security_resource.deserialize_json(
-            data["resource"]
-        )
-    else:
-        out["resource"] = {"$unknown": {"name": ""}}
-    if data.get("scanId") is not None:
-        out["scan_id"] = data["scanId"]
-    else:
-        out["scan_id"] = ""
-    return out

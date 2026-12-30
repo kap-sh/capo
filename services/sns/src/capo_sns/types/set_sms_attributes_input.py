@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.map_string_to_string
 
@@ -25,17 +23,3 @@ def serialize_query(
     capo_sns.types.map_string_to_string.serialize_query(
         value["attributes"], pairs, f"{key_prefix}attributes"
     )
-
-
-def deserialize_query(el: Element) -> SetSMSAttributesInput:
-    out: SetSMSAttributesInput = {}  # type: ignore[typeddict-item]
-    child_attributes = el.find("attributes")
-    if child_attributes is not None:
-        import capo_sns.types.map_string_to_string
-
-        out["attributes"] = capo_sns.types.map_string_to_string.deserialize_query(
-            child_attributes
-        )
-    else:
-        out["attributes"] = {}
-    return out

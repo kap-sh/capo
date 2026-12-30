@@ -17,19 +17,6 @@ class ListResolversByFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResolversByFunctionResponse) -> dict:
-    out: dict = {}
-    if "resolvers" in value:
-        import capo_appsync.types.resolvers
-
-        out["resolvers"] = capo_appsync.types.resolvers.serialize_json(
-            value["resolvers"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListResolversByFunctionResponse:
     out: ListResolversByFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("resolvers") is not None:

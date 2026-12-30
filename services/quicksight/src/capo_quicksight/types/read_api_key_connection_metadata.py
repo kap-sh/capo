@@ -17,14 +17,6 @@ class ReadAPIKeyConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadAPIKeyConnectionMetadata) -> dict:
-    out: dict = {}
-    out["BaseEndpoint"] = value["base_endpoint"]
-    if "email" in value:
-        out["Email"] = value["email"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReadAPIKeyConnectionMetadata:
     out: ReadAPIKeyConnectionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("BaseEndpoint") is not None:

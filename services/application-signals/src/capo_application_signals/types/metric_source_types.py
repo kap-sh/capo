@@ -20,16 +20,3 @@ def serialize_json(value: MetricSourceTypes) -> list:
             capo_application_signals.types.metric_source_type.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> MetricSourceTypes:
-    import capo_application_signals.types.metric_source_type
-
-    out: MetricSourceTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_application_signals.types.metric_source_type.deserialize_json(item)
-        )
-    return out

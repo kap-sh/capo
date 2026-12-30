@@ -25,27 +25,6 @@ class DashConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashConfiguration) -> dict:
-    out: dict = {}
-    if "manifest_endpoint_prefix" in value:
-        out["ManifestEndpointPrefix"] = value["manifest_endpoint_prefix"]
-    if "dual_stack_manifest_endpoint_prefix" in value:
-        out["DualStackManifestEndpointPrefix"] = value[
-            "dual_stack_manifest_endpoint_prefix"
-        ]
-    if "mpd_location" in value:
-        out["MpdLocation"] = value["mpd_location"]
-    if "origin_manifest_type" in value:
-        import capo_mediatailor.types.origin_manifest_type
-
-        out["OriginManifestType"] = (
-            capo_mediatailor.types.origin_manifest_type.serialize_json(
-                value["origin_manifest_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DashConfiguration:
     out: DashConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestEndpointPrefix") is not None:

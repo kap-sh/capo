@@ -40,43 +40,6 @@ class GetLifecyclePolicyPreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLifecyclePolicyPreviewResponse) -> dict:
-    out: dict = {}
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "lifecycle_policy_text" in value:
-        out["lifecyclePolicyText"] = value["lifecycle_policy_text"]
-    if "status" in value:
-        import capo_ecr.types.lifecycle_policy_preview_status
-
-        out["status"] = (
-            capo_ecr.types.lifecycle_policy_preview_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "preview_results" in value:
-        import capo_ecr.types.lifecycle_policy_preview_result_list
-
-        out["previewResults"] = (
-            capo_ecr.types.lifecycle_policy_preview_result_list.serialize_aws_json_1_1(
-                value["preview_results"]
-            )
-        )
-    if "summary" in value:
-        import capo_ecr.types.lifecycle_policy_preview_summary
-
-        out["summary"] = (
-            capo_ecr.types.lifecycle_policy_preview_summary.serialize_aws_json_1_1(
-                value["summary"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLifecyclePolicyPreviewResponse:
     out: GetLifecyclePolicyPreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:

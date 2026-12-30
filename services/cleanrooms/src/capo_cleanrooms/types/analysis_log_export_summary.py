@@ -29,28 +29,6 @@ class AnalysisLogExportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisLogExportSummary) -> dict:
-    out: dict = {}
-    out["analysisLogExportId"] = value["analysis_log_export_id"]
-    out["analysisId"] = value["analysis_id"]
-    import capo_cleanrooms.types.log_export_analysis_type
-
-    out["analysisType"] = capo_cleanrooms.types.log_export_analysis_type.serialize_json(
-        value["analysis_type"]
-    )
-    import capo_cleanrooms.types.analysis_log_export_status
-
-    out["status"] = capo_cleanrooms.types.analysis_log_export_status.serialize_json(
-        value["status"]
-    )
-    import capo_cleanrooms.types._prelude.timestamp
-
-    out["createTime"] = capo_cleanrooms.types._prelude.timestamp.serialize_json(
-        value["create_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AnalysisLogExportSummary:
     out: AnalysisLogExportSummary = {}  # type: ignore[typeddict-item]
     if data.get("analysisLogExportId") is not None:

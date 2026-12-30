@@ -37,34 +37,6 @@ class RouteTransitTransportModeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitTransportModeDetails) -> dict:
-    out: dict = {}
-    if "accessibility" in value:
-        import capo_geo_routes.types.route_accessibility_availability_details
-
-        out["Accessibility"] = (
-            capo_geo_routes.types.route_accessibility_availability_details.serialize_json(
-                value["accessibility"]
-            )
-        )
-    if "color" in value:
-        out["Color"] = value["color"]
-    if "headsign" in value:
-        out["Headsign"] = value["headsign"]
-    if "long_route_name" in value:
-        out["LongRouteName"] = value["long_route_name"]
-    import capo_geo_routes.types.route_transit_mode
-
-    out["Mode"] = capo_geo_routes.types.route_transit_mode.serialize_json(value["mode"])
-    if "route_name" in value:
-        out["RouteName"] = value["route_name"]
-    if "short_route_name" in value:
-        out["ShortRouteName"] = value["short_route_name"]
-    if "text_color" in value:
-        out["TextColor"] = value["text_color"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTransitTransportModeDetails:
     out: RouteTransitTransportModeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Accessibility") is not None:

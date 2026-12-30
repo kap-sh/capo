@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.securityhub#RemediationStringField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 RemediationStringField: TypeAlias = Literal[
     "Resource.Type",
@@ -15,7 +15,3 @@ RemediationStringField: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: RemediationStringField) -> str:
     return value
-
-
-def deserialize_json(data: str) -> RemediationStringField:
-    return cast(RemediationStringField, data)

@@ -17,19 +17,6 @@ class ListDevelopmentSchemaArnsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDevelopmentSchemaArnsResponse) -> dict:
-    out: dict = {}
-    if "schema_arns" in value:
-        import capo_clouddirectory.types.arns
-
-        out["SchemaArns"] = capo_clouddirectory.types.arns.serialize_json(
-            value["schema_arns"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListDevelopmentSchemaArnsResponse:
     out: ListDevelopmentSchemaArnsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArns") is not None:

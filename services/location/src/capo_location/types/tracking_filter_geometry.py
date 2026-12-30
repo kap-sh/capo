@@ -25,17 +25,6 @@ def serialize_json(value: TrackingFilterGeometry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TrackingFilterGeometry:
-    out: TrackingFilterGeometry = {}  # type: ignore[typeddict-item]
-    if data.get("Polygon") is not None:
-        import capo_location.types.linear_rings
-
-        out["polygon"] = capo_location.types.linear_rings.deserialize_json(
-            data["Polygon"]
-        )
-    return out
-
-
 def redact_sensitive(value: TrackingFilterGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "polygon" in value:

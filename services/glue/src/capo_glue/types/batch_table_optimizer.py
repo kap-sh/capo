@@ -25,23 +25,6 @@ class BatchTableOptimizer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchTableOptimizer) -> dict:
-    out: dict = {}
-    if "catalog_id" in value:
-        out["catalogId"] = value["catalog_id"]
-    if "database_name" in value:
-        out["databaseName"] = value["database_name"]
-    if "table_name" in value:
-        out["tableName"] = value["table_name"]
-    if "table_optimizer" in value:
-        import capo_glue.types.table_optimizer
-
-        out["tableOptimizer"] = capo_glue.types.table_optimizer.serialize_aws_json_1_1(
-            value["table_optimizer"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchTableOptimizer:
     out: BatchTableOptimizer = {}  # type: ignore[typeddict-item]
     if data.get("catalogId") is not None:

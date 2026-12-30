@@ -20,15 +20,6 @@ class CalculateRouteMatrixSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteMatrixSummary) -> dict:
-    out: dict = {}
-    out["DataSource"] = value["data_source"]
-    out["RouteCount"] = value["route_count"]
-    out["ErrorCount"] = value["error_count"]
-    out["DistanceUnit"] = value["distance_unit"]
-    return out
-
-
 def deserialize_json(data: dict) -> CalculateRouteMatrixSummary:
     out: CalculateRouteMatrixSummary = {}  # type: ignore[typeddict-item]
     if data.get("DataSource") is not None:

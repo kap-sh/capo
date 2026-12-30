@@ -42,53 +42,6 @@ class RecommendationExportJob(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RecommendationExportJob) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "destination" in value:
-        import capo_compute_optimizer.types.export_destination
-
-        out["destination"] = (
-            capo_compute_optimizer.types.export_destination.serialize_aws_json_1_0(
-                value["destination"]
-            )
-        )
-    if "resource_type" in value:
-        import capo_compute_optimizer.types.resource_type
-
-        out["resourceType"] = (
-            capo_compute_optimizer.types.resource_type.serialize_aws_json_1_0(
-                value["resource_type"]
-            )
-        )
-    if "status" in value:
-        import capo_compute_optimizer.types.job_status
-
-        out["status"] = capo_compute_optimizer.types.job_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    if "creation_timestamp" in value:
-        import capo_compute_optimizer.types.creation_timestamp
-
-        out["creationTimestamp"] = (
-            capo_compute_optimizer.types.creation_timestamp.serialize_aws_json_1_0(
-                value["creation_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_compute_optimizer.types.last_updated_timestamp
-
-        out["lastUpdatedTimestamp"] = (
-            capo_compute_optimizer.types.last_updated_timestamp.serialize_aws_json_1_0(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
     out: RecommendationExportJob = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
@@ -139,51 +92,6 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RecommendationExportJob) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["jobId"] = value["job_id"]
-    if "destination" in value:
-        import capo_compute_optimizer.types.export_destination
-
-        out["destination"] = (
-            capo_compute_optimizer.types.export_destination.serialize_cbor(
-                value["destination"]
-            )
-        )
-    if "resource_type" in value:
-        import capo_compute_optimizer.types.resource_type
-
-        out["resourceType"] = capo_compute_optimizer.types.resource_type.serialize_cbor(
-            value["resource_type"]
-        )
-    if "status" in value:
-        import capo_compute_optimizer.types.job_status
-
-        out["status"] = capo_compute_optimizer.types.job_status.serialize_cbor(
-            value["status"]
-        )
-    if "creation_timestamp" in value:
-        import capo_compute_optimizer.types.creation_timestamp
-
-        out["creationTimestamp"] = (
-            capo_compute_optimizer.types.creation_timestamp.serialize_cbor(
-                value["creation_timestamp"]
-            )
-        )
-    if "last_updated_timestamp" in value:
-        import capo_compute_optimizer.types.last_updated_timestamp
-
-        out["lastUpdatedTimestamp"] = (
-            capo_compute_optimizer.types.last_updated_timestamp.serialize_cbor(
-                value["last_updated_timestamp"]
-            )
-        )
-    if "failure_reason" in value:
-        out["failureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> RecommendationExportJob:
     out: RecommendationExportJob = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

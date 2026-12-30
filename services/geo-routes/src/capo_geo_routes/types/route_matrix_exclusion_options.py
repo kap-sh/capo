@@ -24,19 +24,6 @@ def serialize_json(value: RouteMatrixExclusionOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RouteMatrixExclusionOptions:
-    out: RouteMatrixExclusionOptions = {}  # type: ignore[typeddict-item]
-    if data.get("Countries") is not None:
-        import capo_geo_routes.types.country_code_list
-
-        out["countries"] = capo_geo_routes.types.country_code_list.deserialize_json(
-            data["Countries"]
-        )
-    else:
-        out["countries"] = []
-    return out
-
-
 def redact_sensitive(value: RouteMatrixExclusionOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "countries" in value:

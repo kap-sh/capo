@@ -23,22 +23,6 @@ class RemediationProposalBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationProposalBody) -> dict:
-    out: dict = {}
-    out["patch"] = value["patch"]
-    if "format" in value:
-        import capo_continuum.types.patch_format
-
-        out["format"] = capo_continuum.types.patch_format.serialize_json(
-            value["format"]
-        )
-    if "filename" in value:
-        out["filename"] = value["filename"]
-    if "patch_sha256" in value:
-        out["patchSha256"] = value["patch_sha256"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationProposalBody:
     out: RemediationProposalBody = {}  # type: ignore[typeddict-item]
     if data.get("patch") is not None:

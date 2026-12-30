@@ -31,37 +31,6 @@ class ServiceNetworkSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNetworkSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "number_of_associated_vp_cs" in value:
-        out["numberOfAssociatedVPCs"] = value["number_of_associated_vp_cs"]
-    if "number_of_associated_services" in value:
-        out["numberOfAssociatedServices"] = value["number_of_associated_services"]
-    if "number_of_associated_resource_configurations" in value:
-        out["numberOfAssociatedResourceConfigurations"] = value[
-            "number_of_associated_resource_configurations"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceNetworkSummary:
     out: ServiceNetworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

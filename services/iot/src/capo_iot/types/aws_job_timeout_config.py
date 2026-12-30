@@ -21,10 +21,3 @@ def serialize_json(value: AwsJobTimeoutConfig) -> dict:
     if "in_progress_timeout_in_minutes" in value:
         out["inProgressTimeoutInMinutes"] = value["in_progress_timeout_in_minutes"]
     return out
-
-
-def deserialize_json(data: dict) -> AwsJobTimeoutConfig:
-    out: AwsJobTimeoutConfig = {}  # type: ignore[typeddict-item]
-    if data.get("inProgressTimeoutInMinutes") is not None:
-        out["in_progress_timeout_in_minutes"] = data["inProgressTimeoutInMinutes"]
-    return out

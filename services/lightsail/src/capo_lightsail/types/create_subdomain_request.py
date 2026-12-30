@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: CreateSubdomainRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSubdomainRequest:
-    out: CreateSubdomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("subdomainName") is not None:
-        out["subdomain_name"] = data["subdomainName"]
-    else:
-        out["subdomain_name"] = ""
-    if data.get("tags") is not None:
-        import capo_lightsail.types.tag_list
-
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

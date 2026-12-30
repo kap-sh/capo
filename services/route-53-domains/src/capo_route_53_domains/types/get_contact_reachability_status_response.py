@@ -19,21 +19,6 @@ class GetContactReachabilityStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContactReachabilityStatusResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "status" in value:
-        import capo_route_53_domains.types.reachability_status
-
-        out["status"] = (
-            capo_route_53_domains.types.reachability_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetContactReachabilityStatusResponse:
     out: GetContactReachabilityStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetContactReachabilityStatusResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetContactReachabilityStatusResponse) -> dict:
-    out: dict = {}
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "status" in value:
-        import capo_route_53_domains.types.reachability_status
-
-        out["status"] = capo_route_53_domains.types.reachability_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetContactReachabilityStatusResponse:
     out: GetContactReachabilityStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:

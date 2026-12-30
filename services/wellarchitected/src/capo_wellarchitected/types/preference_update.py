@@ -28,32 +28,3 @@ def serialize_json(value: PreferenceUpdate) -> dict:
         value["state"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PreferenceUpdate:
-    out: PreferenceUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("key") is not None:
-        import capo_wellarchitected.types.preference_key
-
-        out["key"] = capo_wellarchitected.types.preference_key.deserialize_json(
-            data["key"]
-        )
-    else:
-        import typing
-
-        out["key"] = typing.cast(
-            "capo_wellarchitected.types.preference_key.PreferenceKey", ""
-        )
-    if data.get("state") is not None:
-        import capo_wellarchitected.types.preference_state
-
-        out["state"] = capo_wellarchitected.types.preference_state.deserialize_json(
-            data["state"]
-        )
-    else:
-        import typing
-
-        out["state"] = typing.cast(
-            "capo_wellarchitected.types.preference_state.PreferenceState", ""
-        )
-    return out

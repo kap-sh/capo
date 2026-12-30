@@ -20,15 +20,6 @@ class QueryCompileErrorLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryCompileErrorLocation) -> dict:
-    out: dict = {}
-    if "start_char_offset" in value:
-        out["startCharOffset"] = value["start_char_offset"]
-    if "end_char_offset" in value:
-        out["endCharOffset"] = value["end_char_offset"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QueryCompileErrorLocation:
     out: QueryCompileErrorLocation = {}  # type: ignore[typeddict-item]
     if data.get("startCharOffset") is not None:

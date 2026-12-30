@@ -43,26 +43,3 @@ def serialize_json(value: CreatePackageGroupRequest) -> dict:
 
         out["tags"] = capo_codeartifact.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePackageGroupRequest:
-    out: CreatePackageGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("domainOwner") is not None:
-        out["domain_owner"] = data["domainOwner"]
-    if data.get("packageGroup") is not None:
-        out["package_group"] = data["packageGroup"]
-    else:
-        out["package_group"] = ""
-    if data.get("contactInfo") is not None:
-        out["contact_info"] = data["contactInfo"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_codeartifact.types.tag_list
-
-        out["tags"] = capo_codeartifact.types.tag_list.deserialize_json(data["tags"])
-    return out

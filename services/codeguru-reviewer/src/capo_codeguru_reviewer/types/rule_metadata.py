@@ -30,25 +30,6 @@ class RuleMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleMetadata) -> dict:
-    out: dict = {}
-    if "rule_id" in value:
-        out["RuleId"] = value["rule_id"]
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    if "short_description" in value:
-        out["ShortDescription"] = value["short_description"]
-    if "long_description" in value:
-        out["LongDescription"] = value["long_description"]
-    if "rule_tags" in value:
-        import capo_codeguru_reviewer.types.rule_tags
-
-        out["RuleTags"] = capo_codeguru_reviewer.types.rule_tags.serialize_json(
-            value["rule_tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RuleMetadata:
     out: RuleMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RuleId") is not None:

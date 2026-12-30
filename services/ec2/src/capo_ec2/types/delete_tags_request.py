@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.resource_id_list
@@ -40,23 +38,3 @@ def serialize_ec2_query(
         capo_ec2.types.tag_list.serialize_ec2_query(
             value["tags"], pairs, f"{key_prefix}Tag"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DeleteTagsRequest:
-    out: DeleteTagsRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_resources = el.find("resourceId")
-    if child_resources is not None:
-        import capo_ec2.types.resource_id_list
-
-        out["resources"] = capo_ec2.types.resource_id_list.deserialize_ec2_query(
-            child_resources
-        )
-    child_tags = el.find("tag")
-    if child_tags is not None:
-        import capo_ec2.types.tag_list
-
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
-    return out

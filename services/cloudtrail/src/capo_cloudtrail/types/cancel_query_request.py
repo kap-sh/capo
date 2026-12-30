@@ -32,16 +32,3 @@ def serialize_aws_json_1_1(value: CancelQueryRequest) -> dict:
     if "event_data_store_owner_account_id" in value:
         out["EventDataStoreOwnerAccountId"] = value["event_data_store_owner_account_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelQueryRequest:
-    out: CancelQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventDataStore") is not None:
-        out["event_data_store"] = data["EventDataStore"]
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    else:
-        out["query_id"] = ""
-    if data.get("EventDataStoreOwnerAccountId") is not None:
-        out["event_data_store_owner_account_id"] = data["EventDataStoreOwnerAccountId"]
-    return out

@@ -26,25 +26,6 @@ class View(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: View) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "content" in value:
-        import capo_connectparticipant.types.view_content
-
-        out["Content"] = capo_connectparticipant.types.view_content.serialize_json(
-            value["content"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> View:
     out: View = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

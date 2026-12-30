@@ -35,18 +35,3 @@ def serialize_aws_json_1_1(value: DecreaseStreamRetentionPeriodInput) -> dict:
     if "stream_id" in value:
         out["StreamId"] = value["stream_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DecreaseStreamRetentionPeriodInput:
-    out: DecreaseStreamRetentionPeriodInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("RetentionPeriodHours") is not None:
-        out["retention_period_hours"] = data["RetentionPeriodHours"]
-    else:
-        out["retention_period_hours"] = 0
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    if data.get("StreamId") is not None:
-        out["stream_id"] = data["StreamId"]
-    return out

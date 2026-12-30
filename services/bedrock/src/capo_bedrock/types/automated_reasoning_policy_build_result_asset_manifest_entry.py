@@ -24,24 +24,6 @@ class AutomatedReasoningPolicyBuildResultAssetManifestEntry(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: AutomatedReasoningPolicyBuildResultAssetManifestEntry,
-) -> dict:
-    out: dict = {}
-    import capo_bedrock.types.automated_reasoning_policy_build_result_asset_type
-
-    out["assetType"] = (
-        capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.serialize_json(
-            value["asset_type"]
-        )
-    )
-    if "asset_name" in value:
-        out["assetName"] = value["asset_name"]
-    if "asset_id" in value:
-        out["assetId"] = value["asset_id"]
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> AutomatedReasoningPolicyBuildResultAssetManifestEntry:

@@ -14,13 +14,6 @@ class ScanSbomResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanSbomResponse) -> dict:
-    out: dict = {}
-    if "sbom" in value:
-        out["sbom"] = value["sbom"]
-    return out
-
-
 def deserialize_json(data: dict) -> ScanSbomResponse:
     out: ScanSbomResponse = {}  # type: ignore[typeddict-item]
     if data.get("sbom") is not None:

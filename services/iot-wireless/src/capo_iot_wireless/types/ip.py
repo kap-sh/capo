@@ -18,12 +18,3 @@ def serialize_json(value: Ip) -> dict:
     out: dict = {}
     out["IpAddress"] = value["ip_address"]
     return out
-
-
-def deserialize_json(data: dict) -> Ip:
-    out: Ip = {}  # type: ignore[typeddict-item]
-    if data.get("IpAddress") is not None:
-        out["ip_address"] = data["IpAddress"]
-    else:
-        out["ip_address"] = ""
-    return out

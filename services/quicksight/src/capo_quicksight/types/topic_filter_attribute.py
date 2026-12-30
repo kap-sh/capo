@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.quicksight#TopicFilterAttribute``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TopicFilterAttribute: TypeAlias = Literal[
     "QUICKSIGHT_USER",
@@ -16,7 +16,3 @@ TopicFilterAttribute: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TopicFilterAttribute) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TopicFilterAttribute:
-    return cast(TopicFilterAttribute, data)

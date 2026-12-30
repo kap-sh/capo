@@ -41,38 +41,3 @@ def serialize_json(value: AnalyticsBinBySpecification) -> dict:
             value["order"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> AnalyticsBinBySpecification:
-    out: AnalyticsBinBySpecification = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        import capo_lex_models_v2.types.analytics_bin_by_name
-
-        out["name"] = capo_lex_models_v2.types.analytics_bin_by_name.deserialize_json(
-            data["name"]
-        )
-    else:
-        import typing
-
-        out["name"] = typing.cast(
-            "capo_lex_models_v2.types.analytics_bin_by_name.AnalyticsBinByName", ""
-        )
-    if data.get("interval") is not None:
-        import capo_lex_models_v2.types.analytics_interval
-
-        out["interval"] = capo_lex_models_v2.types.analytics_interval.deserialize_json(
-            data["interval"]
-        )
-    else:
-        import typing
-
-        out["interval"] = typing.cast(
-            "capo_lex_models_v2.types.analytics_interval.AnalyticsInterval", ""
-        )
-    if data.get("order") is not None:
-        import capo_lex_models_v2.types.analytics_sort_order
-
-        out["order"] = capo_lex_models_v2.types.analytics_sort_order.deserialize_json(
-            data["order"]
-        )
-    return out

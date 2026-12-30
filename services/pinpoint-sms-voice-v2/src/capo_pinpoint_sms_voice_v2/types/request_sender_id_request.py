@@ -55,36 +55,3 @@ def serialize_aws_json_1_0(value: RequestSenderIdRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RequestSenderIdRequest:
-    out: RequestSenderIdRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SenderId") is not None:
-        out["sender_id"] = data["SenderId"]
-    else:
-        out["sender_id"] = ""
-    if data.get("IsoCountryCode") is not None:
-        out["iso_country_code"] = data["IsoCountryCode"]
-    else:
-        out["iso_country_code"] = ""
-    if data.get("MessageTypes") is not None:
-        import capo_pinpoint_sms_voice_v2.types.message_type_list
-
-        out["message_types"] = (
-            capo_pinpoint_sms_voice_v2.types.message_type_list.deserialize_aws_json_1_0(
-                data["MessageTypes"]
-            )
-        )
-    if data.get("DeletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["DeletionProtectionEnabled"]
-    if data.get("Tags") is not None:
-        import capo_pinpoint_sms_voice_v2.types.tag_list
-
-        out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.tag_list.deserialize_aws_json_1_0(
-                data["Tags"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

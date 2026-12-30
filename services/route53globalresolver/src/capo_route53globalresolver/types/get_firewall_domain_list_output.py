@@ -44,41 +44,6 @@ class GetFirewallDomainListOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFirewallDomainListOutput) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["globalResolverId"] = value["global_resolver_id"]
-    if "client_token" in value:
-        out["clientToken"] = value["client_token"]
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["createdAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["created_at"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    out["domainCount"] = value["domain_count"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    import capo_route53globalresolver.types.cr_resource_status
-
-    out["status"] = capo_route53globalresolver.types.cr_resource_status.serialize_json(
-        value["status"]
-    )
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    import capo_route53globalresolver.types.iso8601_time_string
-
-    out["updatedAt"] = (
-        capo_route53globalresolver.types.iso8601_time_string.serialize_json(
-            value["updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetFirewallDomainListOutput:
     out: GetFirewallDomainListOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

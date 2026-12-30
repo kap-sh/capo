@@ -14,13 +14,6 @@ class TaskCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TaskCredentials) -> dict:
-    out: dict = {}
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> TaskCredentials:
     out: TaskCredentials = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:

@@ -21,16 +21,3 @@ def serialize_json(value: UpdateDatasetIntegrationInput) -> dict:
     out["Arn"] = value["arn"]
     out["RoleArn"] = value["role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateDatasetIntegrationInput:
-    out: UpdateDatasetIntegrationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    return out

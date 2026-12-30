@@ -11,17 +11,6 @@ EnvironmentVariableOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentVariableOutputList) -> list:
-    import capo_amplifygen3.types.environment_variable_output
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_amplifygen3.types.environment_variable_output.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> EnvironmentVariableOutputList:
     import capo_amplifygen3.types.environment_variable_output
 

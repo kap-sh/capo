@@ -23,16 +23,3 @@ class ListProfileEntriesInput(TypedDict, closed=True):
 def serialize_json(value: ListProfileEntriesInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListProfileEntriesInput:
-    out: ListProfileEntriesInput = {}  # type: ignore[typeddict-item]
-    if data.get("profileIdentifier") is not None:
-        out["profile_identifier"] = data["profileIdentifier"]
-    else:
-        out["profile_identifier"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

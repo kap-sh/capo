@@ -32,54 +32,6 @@ class RestoreStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: RestoreStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        pairs.append((f"{key_prefix}Status", str(value["status"])))
-    if "current_restore_rate_in_mega_bytes_per_second" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CurrentRestoreRateInMegaBytesPerSecond",
-                (
-                    "NaN"
-                    if value["current_restore_rate_in_mega_bytes_per_second"]
-                    != value["current_restore_rate_in_mega_bytes_per_second"]
-                    else "Infinity"
-                    if value["current_restore_rate_in_mega_bytes_per_second"]
-                    == float("inf")
-                    else "-Infinity"
-                    if value["current_restore_rate_in_mega_bytes_per_second"]
-                    == float("-inf")
-                    else str(value["current_restore_rate_in_mega_bytes_per_second"])
-                ),
-            )
-        )
-    if "snapshot_size_in_mega_bytes" in value:
-        pairs.append(
-            (
-                f"{key_prefix}SnapshotSizeInMegaBytes",
-                str(value["snapshot_size_in_mega_bytes"]),
-            )
-        )
-    if "progress_in_mega_bytes" in value:
-        pairs.append(
-            (f"{key_prefix}ProgressInMegaBytes", str(value["progress_in_mega_bytes"]))
-        )
-    if "elapsed_time_in_seconds" in value:
-        pairs.append(
-            (f"{key_prefix}ElapsedTimeInSeconds", str(value["elapsed_time_in_seconds"]))
-        )
-    if "estimated_time_to_completion_in_seconds" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EstimatedTimeToCompletionInSeconds",
-                str(value["estimated_time_to_completion_in_seconds"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> RestoreStatus:
     out: RestoreStatus = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

@@ -13,20 +13,6 @@ ScheduledActionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ScheduledActionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.scheduled_action
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.scheduled_action.serialize_query(
-            item, pairs, f"{prefix}.ScheduledAction.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ScheduledActionList:
     import capo_redshift.types.scheduled_action
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> ScheduledActionList:
     for child in el.findall("ScheduledAction"):
         out.append(capo_redshift.types.scheduled_action.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: ScheduledActionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.scheduled_action
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.scheduled_action.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ScheduledActionList:

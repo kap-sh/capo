@@ -36,25 +36,6 @@ def serialize_aws_json_1_1(value: UpdateChapCredentialsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateChapCredentialsInput:
-    out: UpdateChapCredentialsInput = {}  # type: ignore[typeddict-item]
-    if data.get("TargetARN") is not None:
-        out["target_arn"] = data["TargetARN"]
-    else:
-        out["target_arn"] = ""
-    if data.get("SecretToAuthenticateInitiator") is not None:
-        out["secret_to_authenticate_initiator"] = data["SecretToAuthenticateInitiator"]
-    else:
-        out["secret_to_authenticate_initiator"] = ""
-    if data.get("InitiatorName") is not None:
-        out["initiator_name"] = data["InitiatorName"]
-    else:
-        out["initiator_name"] = ""
-    if data.get("SecretToAuthenticateTarget") is not None:
-        out["secret_to_authenticate_target"] = data["SecretToAuthenticateTarget"]
-    return out
-
-
 def redact_sensitive(value: UpdateChapCredentialsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_to_authenticate_initiator" in value:

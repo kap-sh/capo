@@ -16,19 +16,6 @@ class DescribeFeatureTransformationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFeatureTransformationResponse) -> dict:
-    out: dict = {}
-    if "feature_transformation" in value:
-        import capo_personalize.types.feature_transformation
-
-        out["featureTransformation"] = (
-            capo_personalize.types.feature_transformation.serialize_aws_json_1_1(
-                value["feature_transformation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureTransformationResponse:
     out: DescribeFeatureTransformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("featureTransformation") is not None:

@@ -19,23 +19,6 @@ class DescribeVpcEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeVpcEndpointsResponse) -> dict:
-    out: dict = {}
-    import capo_elasticsearch_service.types.vpc_endpoints
-
-    out["VpcEndpoints"] = capo_elasticsearch_service.types.vpc_endpoints.serialize_json(
-        value["vpc_endpoints"]
-    )
-    import capo_elasticsearch_service.types.vpc_endpoint_error_list
-
-    out["VpcEndpointErrors"] = (
-        capo_elasticsearch_service.types.vpc_endpoint_error_list.serialize_json(
-            value["vpc_endpoint_errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeVpcEndpointsResponse:
     out: DescribeVpcEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpoints") is not None:

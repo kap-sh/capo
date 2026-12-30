@@ -11,7 +11,3 @@ DomainList: TypeAlias = list["capo_bedrock_agentcore.types.domain_name.DomainNam
 # --- restJson1 ser/de ---
 def serialize_json(value: DomainList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> DomainList:
-    return [item for item in data if item is not None]

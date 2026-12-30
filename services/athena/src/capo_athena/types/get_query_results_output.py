@@ -20,21 +20,6 @@ class GetQueryResultsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryResultsOutput) -> dict:
-    out: dict = {}
-    if "update_count" in value:
-        out["UpdateCount"] = value["update_count"]
-    if "result_set" in value:
-        import capo_athena.types.result_set
-
-        out["ResultSet"] = capo_athena.types.result_set.serialize_json(
-            value["result_set"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueryResultsOutput:
     out: GetQueryResultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("UpdateCount") is not None:

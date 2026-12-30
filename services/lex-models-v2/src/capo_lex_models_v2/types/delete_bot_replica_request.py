@@ -20,16 +20,3 @@ class DeleteBotReplicaRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteBotReplicaRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteBotReplicaRequest:
-    out: DeleteBotReplicaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botId") is not None:
-        out["bot_id"] = data["botId"]
-    else:
-        out["bot_id"] = ""
-    if data.get("replicaRegion") is not None:
-        out["replica_region"] = data["replicaRegion"]
-    else:
-        out["replica_region"] = ""
-    return out

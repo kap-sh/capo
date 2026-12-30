@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.custom_suffix_type
     import capo_iam.types.group_name_type
@@ -31,19 +29,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Description", str(value["description"])))
     if "custom_suffix" in value:
         pairs.append((f"{key_prefix}CustomSuffix", str(value["custom_suffix"])))
-
-
-def deserialize_query(el: Element) -> CreateServiceLinkedRoleRequest:
-    out: CreateServiceLinkedRoleRequest = {}  # type: ignore[typeddict-item]
-    child_aws_service_name = el.find("AWSServiceName")
-    if child_aws_service_name is not None:
-        out["aws_service_name"] = str(child_aws_service_name.text or "")
-    else:
-        out["aws_service_name"] = ""
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_custom_suffix = el.find("CustomSuffix")
-    if child_custom_suffix is not None:
-        out["custom_suffix"] = str(child_custom_suffix.text or "")
-    return out

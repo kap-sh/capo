@@ -40,20 +40,3 @@ def serialize_json(value: EmailChannelRequest) -> dict:
     if "orchestration_sending_role_arn" in value:
         out["OrchestrationSendingRoleArn"] = value["orchestration_sending_role_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> EmailChannelRequest:
-    out: EmailChannelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSet") is not None:
-        out["configuration_set"] = data["ConfigurationSet"]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("FromAddress") is not None:
-        out["from_address"] = data["FromAddress"]
-    if data.get("Identity") is not None:
-        out["identity"] = data["Identity"]
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    if data.get("OrchestrationSendingRoleArn") is not None:
-        out["orchestration_sending_role_arn"] = data["OrchestrationSendingRoleArn"]
-    return out

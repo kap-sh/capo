@@ -19,15 +19,6 @@ class RegisterAppInstanceUserEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterAppInstanceUserEndpointResponse) -> dict:
-    out: dict = {}
-    if "app_instance_user_arn" in value:
-        out["AppInstanceUserArn"] = value["app_instance_user_arn"]
-    if "endpoint_id" in value:
-        out["EndpointId"] = value["endpoint_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterAppInstanceUserEndpointResponse:
     out: RegisterAppInstanceUserEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceUserArn") is not None:

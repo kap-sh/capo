@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_partnercentral_selling.errors import DeserializationError, SerializationError
+from capo_partnercentral_selling.errors import SerializationError
 from capo_partnercentral_selling.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -67,42 +67,6 @@ def serialize_aws_json_1_0(value: UpdateEngagementContextPayload) -> dict:
         }
     else:
         raise SerializationError("UpdateEngagementContextPayload: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateEngagementContextPayload:
-    if data.get("Lead") is not None:
-        import capo_partnercentral_selling.types.update_lead_context
-
-        return {
-            "Lead": capo_partnercentral_selling.types.update_lead_context.deserialize_aws_json_1_0(
-                data["Lead"]
-            )
-        }
-    elif data.get("CustomerProject") is not None:
-        import capo_partnercentral_selling.types.customer_projects_context
-
-        return {
-            "CustomerProject": capo_partnercentral_selling.types.customer_projects_context.deserialize_aws_json_1_0(
-                data["CustomerProject"]
-            )
-        }
-    elif data.get("ProspectingResult") is not None:
-        import capo_partnercentral_selling.types.prospecting_result
-
-        return {
-            "ProspectingResult": capo_partnercentral_selling.types.prospecting_result.deserialize_aws_json_1_0(
-                data["ProspectingResult"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "UpdateEngagementContextPayload: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: UpdateEngagementContextPayload) -> dict[str, Any]:

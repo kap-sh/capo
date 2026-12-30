@@ -32,47 +32,6 @@ class CelebrityDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CelebrityDetail) -> dict:
-    out: dict = {}
-    if "urls" in value:
-        import capo_rekognition.types.urls
-
-        out["Urls"] = capo_rekognition.types.urls.serialize_aws_json_1_1(value["urls"])
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "confidence" in value:
-        out["Confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    if "bounding_box" in value:
-        import capo_rekognition.types.bounding_box
-
-        out["BoundingBox"] = capo_rekognition.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    if "face" in value:
-        import capo_rekognition.types.face_detail
-
-        out["Face"] = capo_rekognition.types.face_detail.serialize_aws_json_1_1(
-            value["face"]
-        )
-    if "known_gender" in value:
-        import capo_rekognition.types.known_gender
-
-        out["KnownGender"] = capo_rekognition.types.known_gender.serialize_aws_json_1_1(
-            value["known_gender"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CelebrityDetail:
     out: CelebrityDetail = {}  # type: ignore[typeddict-item]
     if data.get("Urls") is not None:

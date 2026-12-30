@@ -40,32 +40,3 @@ def serialize_json(value: TypedLinkFacet) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> TypedLinkFacet:
-    out: TypedLinkFacet = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Attributes") is not None:
-        import capo_clouddirectory.types.typed_link_attribute_definition_list
-
-        out["attributes"] = (
-            capo_clouddirectory.types.typed_link_attribute_definition_list.deserialize_json(
-                data["Attributes"]
-            )
-        )
-    else:
-        out["attributes"] = []
-    if data.get("IdentityAttributeOrder") is not None:
-        import capo_clouddirectory.types.attribute_name_list
-
-        out["identity_attribute_order"] = (
-            capo_clouddirectory.types.attribute_name_list.deserialize_json(
-                data["IdentityAttributeOrder"]
-            )
-        )
-    else:
-        out["identity_attribute_order"] = []
-    return out

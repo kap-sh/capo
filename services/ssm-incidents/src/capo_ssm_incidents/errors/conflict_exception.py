@@ -25,22 +25,6 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConflictException_) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    if "resource_identifier" in value:
-        out["resourceIdentifier"] = value["resource_identifier"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "retry_after" in value:
-        import capo_ssm_incidents.types._prelude.timestamp
-
-        out["retryAfter"] = capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-            value["retry_after"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

@@ -21,20 +21,6 @@ class CacheEngineVersionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CacheEngineVersionMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "cache_engine_versions" in value:
-        import capo_elasticache.types.cache_engine_version_list
-
-        capo_elasticache.types.cache_engine_version_list.serialize_query(
-            value["cache_engine_versions"], pairs, f"{key_prefix}CacheEngineVersions"
-        )
-
-
 def deserialize_query(el: Element) -> CacheEngineVersionMessage:
     out: CacheEngineVersionMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

@@ -35,32 +35,6 @@ class QuantumTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuantumTaskSummary) -> dict:
-    out: dict = {}
-    out["quantumTaskArn"] = value["quantum_task_arn"]
-    out["status"] = value["status"]
-    out["deviceArn"] = value["device_arn"]
-    out["shots"] = value["shots"]
-    out["outputS3Bucket"] = value["output_s3_bucket"]
-    out["outputS3Directory"] = value["output_s3_directory"]
-    import capo_braket._protocol.serialize
-
-    out["createdAt"] = capo_braket._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    if "ended_at" in value:
-        import capo_braket._protocol.serialize
-
-        out["endedAt"] = capo_braket._protocol.serialize.fmt_date_time(
-            value["ended_at"]
-        )
-    if "tags" in value:
-        import capo_braket.types.tags_map
-
-        out["tags"] = capo_braket.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> QuantumTaskSummary:
     out: QuantumTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("quantumTaskArn") is not None:

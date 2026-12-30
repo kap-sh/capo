@@ -17,15 +17,6 @@ class TaskTemplateInfoV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateInfoV2) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> TaskTemplateInfoV2:
     out: TaskTemplateInfoV2 = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

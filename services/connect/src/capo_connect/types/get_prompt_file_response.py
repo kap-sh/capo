@@ -22,21 +22,6 @@ class GetPromptFileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPromptFileResponse) -> dict:
-    out: dict = {}
-    if "prompt_presigned_url" in value:
-        out["PromptPresignedUrl"] = value["prompt_presigned_url"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPromptFileResponse:
     out: GetPromptFileResponse = {}  # type: ignore[typeddict-item]
     if data.get("PromptPresignedUrl") is not None:

@@ -34,41 +34,6 @@ class PackageDecisionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageDecisionSummary) -> dict:
-    out: dict = {}
-    out["decisionId"] = value["decision_id"]
-    import capo_continuum._protocol.serialize
-
-    out["evaluatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["evaluated_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["completedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["completed_at"]
-    )
-    out["canonicalPurl"] = value["canonical_purl"]
-    import capo_continuum.types.package_action
-
-    out["evaluatedAction"] = capo_continuum.types.package_action.serialize_json(
-        value["evaluated_action"]
-    )
-    import capo_continuum.types.package_action
-
-    out["enforcementAction"] = capo_continuum.types.package_action.serialize_json(
-        value["enforcement_action"]
-    )
-    import capo_continuum.types.enforcement_mode
-
-    out["enforcementMode"] = capo_continuum.types.enforcement_mode.serialize_json(
-        value["enforcement_mode"]
-    )
-    import capo_continuum.types.decision_reason
-
-    out["reason"] = capo_continuum.types.decision_reason.serialize_json(value["reason"])
-    return out
-
-
 def deserialize_json(data: dict) -> PackageDecisionSummary:
     out: PackageDecisionSummary = {}  # type: ignore[typeddict-item]
     if data.get("decisionId") is not None:

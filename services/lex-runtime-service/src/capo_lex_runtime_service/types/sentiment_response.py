@@ -21,15 +21,6 @@ class SentimentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SentimentResponse) -> dict:
-    out: dict = {}
-    if "sentiment_label" in value:
-        out["sentimentLabel"] = value["sentiment_label"]
-    if "sentiment_score" in value:
-        out["sentimentScore"] = value["sentiment_score"]
-    return out
-
-
 def deserialize_json(data: dict) -> SentimentResponse:
     out: SentimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("sentimentLabel") is not None:

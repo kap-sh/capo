@@ -17,19 +17,6 @@ class EvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationResult) -> dict:
-    out: dict = {}
-    if "algorithm_arn" in value:
-        out["AlgorithmArn"] = value["algorithm_arn"]
-    if "test_windows" in value:
-        import capo_forecast.types.test_windows
-
-        out["TestWindows"] = capo_forecast.types.test_windows.serialize_aws_json_1_1(
-            value["test_windows"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmArn") is not None:

@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_quicksight.errors import DeserializationError, SerializationError
+from capo_quicksight.errors import SerializationError
 from capo_quicksight.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,26 +40,6 @@ def serialize_json(value: AuthorizationCodeGrantCredentialsDetails) -> dict:
     else:
         raise SerializationError(
             "AuthorizationCodeGrantCredentialsDetails: no variant present"
-        )
-
-
-def deserialize_json(data: dict) -> AuthorizationCodeGrantCredentialsDetails:
-    if data.get("AuthorizationCodeGrantDetails") is not None:
-        import capo_quicksight.types.authorization_code_grant_details
-
-        return {
-            "AuthorizationCodeGrantDetails": capo_quicksight.types.authorization_code_grant_details.deserialize_json(
-                data["AuthorizationCodeGrantDetails"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "AuthorizationCodeGrantCredentialsDetails: no recognized variant key"
         )
 
 

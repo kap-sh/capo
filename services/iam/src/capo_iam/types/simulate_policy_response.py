@@ -24,26 +24,6 @@ class SimulatePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SimulatePolicyResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "evaluation_results" in value:
-        import capo_iam.types.evaluation_results_list_type
-
-        capo_iam.types.evaluation_results_list_type.serialize_query(
-            value["evaluation_results"], pairs, f"{key_prefix}EvaluationResults"
-        )
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> SimulatePolicyResponse:
     out: SimulatePolicyResponse = {}  # type: ignore[typeddict-item]
     child_evaluation_results = el.find("EvaluationResults")

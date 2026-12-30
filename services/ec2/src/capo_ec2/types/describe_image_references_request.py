@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.describe_image_references_image_id_string_list
@@ -65,40 +63,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
     if "max_results" in value:
         pairs.append((f"{key_prefix}MaxResults", str(value["max_results"])))
-
-
-def deserialize_ec2_query(el: Element) -> DescribeImageReferencesRequest:
-    out: DescribeImageReferencesRequest = {}  # type: ignore[typeddict-item]
-    child_image_ids = el.find("ImageId")
-    if child_image_ids is not None:
-        import capo_ec2.types.describe_image_references_image_id_string_list
-
-        out["image_ids"] = (
-            capo_ec2.types.describe_image_references_image_id_string_list.deserialize_ec2_query(
-                child_image_ids
-            )
-        )
-    child_include_all_resource_types = el.find("IncludeAllResourceTypes")
-    if child_include_all_resource_types is not None:
-        out["include_all_resource_types"] = (
-            child_include_all_resource_types.text or ""
-        ).lower() == "true"
-    child_resource_types = el.find("ResourceType")
-    if child_resource_types is not None:
-        import capo_ec2.types.resource_type_request_list
-
-        out["resource_types"] = (
-            capo_ec2.types.resource_type_request_list.deserialize_ec2_query(
-                child_resource_types
-            )
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    return out

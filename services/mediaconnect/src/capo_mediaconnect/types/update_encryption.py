@@ -60,34 +60,3 @@ def serialize_json(value: UpdateEncryption) -> dict:
     if "url" in value:
         out["url"] = value["url"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEncryption:
-    out: UpdateEncryption = {}  # type: ignore[typeddict-item]
-    if data.get("algorithm") is not None:
-        import capo_mediaconnect.types.algorithm
-
-        out["algorithm"] = capo_mediaconnect.types.algorithm.deserialize_json(
-            data["algorithm"]
-        )
-    if data.get("constantInitializationVector") is not None:
-        out["constant_initialization_vector"] = data["constantInitializationVector"]
-    if data.get("deviceId") is not None:
-        out["device_id"] = data["deviceId"]
-    if data.get("keyType") is not None:
-        import capo_mediaconnect.types.key_type
-
-        out["key_type"] = capo_mediaconnect.types.key_type.deserialize_json(
-            data["keyType"]
-        )
-    if data.get("region") is not None:
-        out["region"] = data["region"]
-    if data.get("resourceId") is not None:
-        out["resource_id"] = data["resourceId"]
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("secretArn") is not None:
-        out["secret_arn"] = data["secretArn"]
-    if data.get("url") is not None:
-        out["url"] = data["url"]
-    return out

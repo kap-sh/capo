@@ -27,33 +27,6 @@ class CloudWatchLogOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CloudWatchLogOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "log_enabled" in value:
-        pairs.append(
-            (f"{key_prefix}LogEnabled", "true" if value["log_enabled"] else "false")
-        )
-    if "log_group_arn" in value:
-        pairs.append((f"{key_prefix}LogGroupArn", str(value["log_group_arn"])))
-    if "log_output_format" in value:
-        pairs.append((f"{key_prefix}LogOutputFormat", str(value["log_output_format"])))
-    if "bgp_log_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}BgpLogEnabled",
-                "true" if value["bgp_log_enabled"] else "false",
-            )
-        )
-    if "bgp_log_group_arn" in value:
-        pairs.append((f"{key_prefix}BgpLogGroupArn", str(value["bgp_log_group_arn"])))
-    if "bgp_log_output_format" in value:
-        pairs.append(
-            (f"{key_prefix}BgpLogOutputFormat", str(value["bgp_log_output_format"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CloudWatchLogOptions:
     out: CloudWatchLogOptions = {}  # type: ignore[typeddict-item]
     child_log_enabled = el.find("logEnabled")

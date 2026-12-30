@@ -27,20 +27,6 @@ class WaypointOptimizationOptimizedWaypoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationOptimizedWaypoint) -> dict:
-    out: dict = {}
-    if "arrival_time" in value:
-        out["ArrivalTime"] = value["arrival_time"]
-    if "cluster_index" in value:
-        out["ClusterIndex"] = value["cluster_index"]
-    out["DepartureTime"] = value["departure_time"]
-    out["Id"] = value["id"]
-    import capo_geo_routes.types.position
-
-    out["Position"] = capo_geo_routes.types.position.serialize_json(value["position"])
-    return out
-
-
 def deserialize_json(data: dict) -> WaypointOptimizationOptimizedWaypoint:
     out: WaypointOptimizationOptimizedWaypoint = {}  # type: ignore[typeddict-item]
     if data.get("ArrivalTime") is not None:

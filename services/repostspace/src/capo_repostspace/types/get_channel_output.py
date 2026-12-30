@@ -37,38 +37,6 @@ class GetChannelOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelOutput) -> dict:
-    out: dict = {}
-    out["spaceId"] = value["space_id"]
-    out["channelId"] = value["channel_id"]
-    out["channelName"] = value["channel_name"]
-    if "channel_description" in value:
-        out["channelDescription"] = value["channel_description"]
-    import capo_repostspace._protocol.serialize
-
-    out["createDateTime"] = capo_repostspace._protocol.serialize.fmt_date_time(
-        value["create_date_time"]
-    )
-    if "delete_date_time" in value:
-        import capo_repostspace._protocol.serialize
-
-        out["deleteDateTime"] = capo_repostspace._protocol.serialize.fmt_date_time(
-            value["delete_date_time"]
-        )
-    if "channel_roles" in value:
-        import capo_repostspace.types.channel_roles
-
-        out["channelRoles"] = capo_repostspace.types.channel_roles.serialize_json(
-            value["channel_roles"]
-        )
-    import capo_repostspace.types.channel_status
-
-    out["channelStatus"] = capo_repostspace.types.channel_status.serialize_json(
-        value["channel_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetChannelOutput:
     out: GetChannelOutput = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:

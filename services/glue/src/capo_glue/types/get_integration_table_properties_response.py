@@ -27,31 +27,6 @@ class GetIntegrationTablePropertiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIntegrationTablePropertiesResponse) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    if "source_table_config" in value:
-        import capo_glue.types.source_table_config
-
-        out["SourceTableConfig"] = (
-            capo_glue.types.source_table_config.serialize_aws_json_1_1(
-                value["source_table_config"]
-            )
-        )
-    if "target_table_config" in value:
-        import capo_glue.types.target_table_config
-
-        out["TargetTableConfig"] = (
-            capo_glue.types.target_table_config.serialize_aws_json_1_1(
-                value["target_table_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetIntegrationTablePropertiesResponse:
     out: GetIntegrationTablePropertiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

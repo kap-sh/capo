@@ -28,27 +28,3 @@ def serialize_json(value: AwsConfigConnectorArnFilter) -> dict:
     )
     out["value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> AwsConfigConnectorArnFilter:
-    out: AwsConfigConnectorArnFilter = {}  # type: ignore[typeddict-item]
-    if data.get("comparison") is not None:
-        import capo_inspector2.types.aws_config_connector_arn_comparison
-
-        out["comparison"] = (
-            capo_inspector2.types.aws_config_connector_arn_comparison.deserialize_json(
-                data["comparison"]
-            )
-        )
-    else:
-        import typing
-
-        out["comparison"] = typing.cast(
-            "capo_inspector2.types.aws_config_connector_arn_comparison.AwsConfigConnectorArnComparison",
-            "",
-        )
-    if data.get("value") is not None:
-        out["value"] = data["value"]
-    else:
-        out["value"] = ""
-    return out

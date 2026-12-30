@@ -22,23 +22,6 @@ class FailedCreateWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedCreateWorkspaceRequest) -> dict:
-    out: dict = {}
-    if "workspace_request" in value:
-        import capo_workspaces.types.workspace_request
-
-        out["WorkspaceRequest"] = (
-            capo_workspaces.types.workspace_request.serialize_aws_json_1_1(
-                value["workspace_request"]
-            )
-        )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailedCreateWorkspaceRequest:
     out: FailedCreateWorkspaceRequest = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceRequest") is not None:
@@ -57,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> FailedCreateWorkspaceRequest:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FailedCreateWorkspaceRequest) -> dict:
-    out: dict = {}
-    if "workspace_request" in value:
-        import capo_workspaces.types.workspace_request
-
-        out["WorkspaceRequest"] = (
-            capo_workspaces.types.workspace_request.serialize_cbor(
-                value["workspace_request"]
-            )
-        )
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FailedCreateWorkspaceRequest:
     out: FailedCreateWorkspaceRequest = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceRequest") is not None:

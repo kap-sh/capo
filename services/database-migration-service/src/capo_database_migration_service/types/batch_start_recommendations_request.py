@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: BatchStartRecommendationsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> BatchStartRecommendationsRequest:
-    out: BatchStartRecommendationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Data") is not None:
-        import capo_database_migration_service.types.start_recommendations_request_entry_list
-
-        out["data"] = (
-            capo_database_migration_service.types.start_recommendations_request_entry_list.deserialize_aws_json_1_1(
-                data["Data"]
-            )
-        )
-    return out

@@ -28,21 +28,6 @@ def serialize_aws_json_1_1(value: StopWorkspacesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StopWorkspacesRequest:
-    out: StopWorkspacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StopWorkspaceRequests") is not None:
-        import capo_workspaces.types.stop_workspace_requests
-
-        out["stop_workspace_requests"] = (
-            capo_workspaces.types.stop_workspace_requests.deserialize_aws_json_1_1(
-                data["StopWorkspaceRequests"]
-            )
-        )
-    else:
-        out["stop_workspace_requests"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: StopWorkspacesRequest) -> dict:
     out: dict = {}
@@ -53,19 +38,4 @@ def serialize_cbor(value: StopWorkspacesRequest) -> dict:
             value["stop_workspace_requests"]
         )
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> StopWorkspacesRequest:
-    out: StopWorkspacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StopWorkspaceRequests") is not None:
-        import capo_workspaces.types.stop_workspace_requests
-
-        out["stop_workspace_requests"] = (
-            capo_workspaces.types.stop_workspace_requests.deserialize_cbor(
-                data["StopWorkspaceRequests"]
-            )
-        )
-    else:
-        out["stop_workspace_requests"] = []
     return out

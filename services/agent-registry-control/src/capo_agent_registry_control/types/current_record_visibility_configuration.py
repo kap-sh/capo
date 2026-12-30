@@ -17,13 +17,6 @@ class CurrentRecordVisibilityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrentRecordVisibilityConfiguration) -> dict:
-    out: dict = {}
-    out["document"] = value["document"]
-    out["revision"] = value["revision"]
-    return out
-
-
 def deserialize_json(data: dict) -> CurrentRecordVisibilityConfiguration:
     out: CurrentRecordVisibilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("document") is not None:

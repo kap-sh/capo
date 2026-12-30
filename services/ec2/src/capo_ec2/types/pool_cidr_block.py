@@ -16,14 +16,6 @@ class PoolCidrBlock(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PoolCidrBlock, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "cidr" in value:
-        pairs.append((f"{key_prefix}PoolCidrBlock", str(value["cidr"])))
-
-
 def deserialize_ec2_query(el: Element) -> PoolCidrBlock:
     out: PoolCidrBlock = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("poolCidrBlock")

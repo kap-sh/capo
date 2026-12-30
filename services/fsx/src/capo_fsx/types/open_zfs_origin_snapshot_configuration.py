@@ -18,21 +18,6 @@ class OpenZFSOriginSnapshotConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSOriginSnapshotConfiguration) -> dict:
-    out: dict = {}
-    if "snapshot_arn" in value:
-        out["SnapshotARN"] = value["snapshot_arn"]
-    if "copy_strategy" in value:
-        import capo_fsx.types.open_zfs_copy_strategy
-
-        out["CopyStrategy"] = (
-            capo_fsx.types.open_zfs_copy_strategy.serialize_aws_json_1_1(
-                value["copy_strategy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpenZFSOriginSnapshotConfiguration:
     out: OpenZFSOriginSnapshotConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotARN") is not None:

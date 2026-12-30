@@ -18,14 +18,6 @@ class AccountLimit(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountLimit) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Used"] = value.get("used", 0)
-    out["Max"] = value.get("max", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccountLimit:
     out: AccountLimit = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

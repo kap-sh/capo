@@ -20,25 +20,6 @@ class GetSolFunctionPackageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolFunctionPackageMetadata) -> dict:
-    out: dict = {}
-    if "vnfd" in value:
-        import capo_tnb.types.function_artifact_meta
-
-        out["vnfd"] = capo_tnb.types.function_artifact_meta.serialize_json(
-            value["vnfd"]
-        )
-    import capo_tnb._protocol.serialize
-
-    out["createdAt"] = capo_tnb._protocol.serialize.fmt_date_time(value["created_at"])
-    import capo_tnb._protocol.serialize
-
-    out["lastModified"] = capo_tnb._protocol.serialize.fmt_date_time(
-        value["last_modified"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolFunctionPackageMetadata:
     out: GetSolFunctionPackageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("vnfd") is not None:

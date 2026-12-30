@@ -18,21 +18,6 @@ class GetVpnConnectionDeviceSampleConfigurationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: GetVpnConnectionDeviceSampleConfigurationResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "vpn_connection_device_sample_configuration" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VpnConnectionDeviceSampleConfiguration",
-                str(value["vpn_connection_device_sample_configuration"]),
-            )
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> GetVpnConnectionDeviceSampleConfigurationResult:

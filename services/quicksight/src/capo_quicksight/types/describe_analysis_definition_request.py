@@ -22,16 +22,3 @@ class DescribeAnalysisDefinitionRequest(TypedDict, closed=True):
 def serialize_json(value: DescribeAnalysisDefinitionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAnalysisDefinitionRequest:
-    out: DescribeAnalysisDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("AnalysisId") is not None:
-        out["analysis_id"] = data["AnalysisId"]
-    else:
-        out["analysis_id"] = ""
-    return out

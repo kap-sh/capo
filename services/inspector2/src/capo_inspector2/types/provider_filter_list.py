@@ -18,14 +18,3 @@ def serialize_json(value: ProviderFilterList) -> list:
     for item in value:
         out.append(capo_inspector2.types.provider_filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ProviderFilterList:
-    import capo_inspector2.types.provider_filter
-
-    out: ProviderFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_inspector2.types.provider_filter.deserialize_json(item))
-    return out

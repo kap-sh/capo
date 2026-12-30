@@ -21,21 +21,6 @@ class WAFFeatureNotIncludedInPricingPlanException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WAFFeatureNotIncludedInPricingPlanException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "disallowed_features" in value:
-        import capo_wafv2.types.disallowed_features
-
-        out["DisallowedFeatures"] = (
-            capo_wafv2.types.disallowed_features.serialize_aws_json_1_1(
-                value["disallowed_features"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> WAFFeatureNotIncludedInPricingPlanException_:

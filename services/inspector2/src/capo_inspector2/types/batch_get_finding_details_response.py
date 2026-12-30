@@ -19,23 +19,6 @@ class BatchGetFindingDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFindingDetailsResponse) -> dict:
-    out: dict = {}
-    if "finding_details" in value:
-        import capo_inspector2.types.finding_details
-
-        out["findingDetails"] = capo_inspector2.types.finding_details.serialize_json(
-            value["finding_details"]
-        )
-    if "errors" in value:
-        import capo_inspector2.types.finding_details_error_list
-
-        out["errors"] = capo_inspector2.types.finding_details_error_list.serialize_json(
-            value["errors"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetFindingDetailsResponse:
     out: BatchGetFindingDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingDetails") is not None:

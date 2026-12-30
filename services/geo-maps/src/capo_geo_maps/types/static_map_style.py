@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.geomaps#StaticMapStyle``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 StaticMapStyle: TypeAlias = Literal[
     "Satellite",
@@ -11,7 +11,3 @@ StaticMapStyle: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: StaticMapStyle) -> str:
     return value
-
-
-def deserialize_json(data: str) -> StaticMapStyle:
-    return cast(StaticMapStyle, data)

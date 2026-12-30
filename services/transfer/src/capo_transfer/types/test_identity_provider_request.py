@@ -43,29 +43,6 @@ def serialize_aws_json_1_1(value: TestIdentityProviderRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TestIdentityProviderRequest:
-    out: TestIdentityProviderRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ServerId") is not None:
-        out["server_id"] = data["ServerId"]
-    else:
-        out["server_id"] = ""
-    if data.get("ServerProtocol") is not None:
-        import capo_transfer.types.protocol
-
-        out["server_protocol"] = capo_transfer.types.protocol.deserialize_aws_json_1_1(
-            data["ServerProtocol"]
-        )
-    if data.get("SourceIp") is not None:
-        out["source_ip"] = data["SourceIp"]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    else:
-        out["user_name"] = ""
-    if data.get("UserPassword") is not None:
-        out["user_password"] = data["UserPassword"]
-    return out
-
-
 def redact_sensitive(value: TestIdentityProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_password" in value:

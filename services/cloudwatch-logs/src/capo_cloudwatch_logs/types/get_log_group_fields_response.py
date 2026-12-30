@@ -16,19 +16,6 @@ class GetLogGroupFieldsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLogGroupFieldsResponse) -> dict:
-    out: dict = {}
-    if "log_group_fields" in value:
-        import capo_cloudwatch_logs.types.log_group_field_list
-
-        out["logGroupFields"] = (
-            capo_cloudwatch_logs.types.log_group_field_list.serialize_aws_json_1_1(
-                value["log_group_fields"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetLogGroupFieldsResponse:
     out: GetLogGroupFieldsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logGroupFields") is not None:

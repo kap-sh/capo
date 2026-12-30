@@ -10,9 +10,5 @@ WarmupStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WarmupStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> WarmupStatus:
     return cast(WarmupStatus, data)

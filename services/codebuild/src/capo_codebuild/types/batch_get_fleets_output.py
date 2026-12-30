@@ -17,23 +17,6 @@ class BatchGetFleetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetFleetsOutput) -> dict:
-    out: dict = {}
-    if "fleets" in value:
-        import capo_codebuild.types.fleets
-
-        out["fleets"] = capo_codebuild.types.fleets.serialize_aws_json_1_1(
-            value["fleets"]
-        )
-    if "fleets_not_found" in value:
-        import capo_codebuild.types.fleet_names
-
-        out["fleetsNotFound"] = capo_codebuild.types.fleet_names.serialize_aws_json_1_1(
-            value["fleets_not_found"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetFleetsOutput:
     out: BatchGetFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("fleets") is not None:
@@ -54,21 +37,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetFleetsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetFleetsOutput) -> dict:
-    out: dict = {}
-    if "fleets" in value:
-        import capo_codebuild.types.fleets
-
-        out["fleets"] = capo_codebuild.types.fleets.serialize_cbor(value["fleets"])
-    if "fleets_not_found" in value:
-        import capo_codebuild.types.fleet_names
-
-        out["fleetsNotFound"] = capo_codebuild.types.fleet_names.serialize_cbor(
-            value["fleets_not_found"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetFleetsOutput:
     out: BatchGetFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("fleets") is not None:

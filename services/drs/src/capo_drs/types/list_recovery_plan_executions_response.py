@@ -17,20 +17,6 @@ class ListRecoveryPlanExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecoveryPlanExecutionsResponse) -> dict:
-    out: dict = {}
-    import capo_drs.types.recovery_plan_execution_summary_list
-
-    out["recoveryPlanExecutions"] = (
-        capo_drs.types.recovery_plan_execution_summary_list.serialize_json(
-            value["recovery_plan_executions"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRecoveryPlanExecutionsResponse:
     out: ListRecoveryPlanExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanExecutions") is not None:

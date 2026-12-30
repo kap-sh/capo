@@ -22,25 +22,6 @@ class GetOutpostInstanceTypesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutpostInstanceTypesOutput) -> dict:
-    out: dict = {}
-    if "instance_types" in value:
-        import capo_outposts.types.instance_type_list_definition
-
-        out["InstanceTypes"] = (
-            capo_outposts.types.instance_type_list_definition.serialize_json(
-                value["instance_types"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "outpost_id" in value:
-        out["OutpostId"] = value["outpost_id"]
-    if "outpost_arn" in value:
-        out["OutpostArn"] = value["outpost_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetOutpostInstanceTypesOutput:
     out: GetOutpostInstanceTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypes") is not None:

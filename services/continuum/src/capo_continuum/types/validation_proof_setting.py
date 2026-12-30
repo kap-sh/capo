@@ -21,26 +21,6 @@ class ValidationProofSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationProofSetting) -> dict:
-    out: dict = {}
-    out["testBoundary"] = value["test_boundary"]
-    import capo_continuum.types.validation_proof_setting_items
-
-    out["conditions"] = (
-        capo_continuum.types.validation_proof_setting_items.serialize_json(
-            value["conditions"]
-        )
-    )
-    import capo_continuum.types.validation_proof_setting_items
-
-    out["substitutions"] = (
-        capo_continuum.types.validation_proof_setting_items.serialize_json(
-            value["substitutions"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationProofSetting:
     out: ValidationProofSetting = {}  # type: ignore[typeddict-item]
     if data.get("testBoundary") is not None:

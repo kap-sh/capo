@@ -20,19 +20,6 @@ class RetryWorkflowStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryWorkflowStepResponse) -> dict:
-    out: dict = {}
-    if "step_group_id" in value:
-        out["stepGroupId"] = value["step_group_id"]
-    if "workflow_id" in value:
-        out["workflowId"] = value["workflow_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> RetryWorkflowStepResponse:
     out: RetryWorkflowStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("stepGroupId") is not None:

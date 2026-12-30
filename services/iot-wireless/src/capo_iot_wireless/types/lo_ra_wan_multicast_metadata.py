@@ -18,10 +18,3 @@ def serialize_json(value: LoRaWANMulticastMetadata) -> dict:
     if "f_port" in value:
         out["FPort"] = value["f_port"]
     return out
-
-
-def deserialize_json(data: dict) -> LoRaWANMulticastMetadata:
-    out: LoRaWANMulticastMetadata = {}  # type: ignore[typeddict-item]
-    if data.get("FPort") is not None:
-        out["f_port"] = data["FPort"]
-    return out

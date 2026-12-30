@@ -33,20 +33,3 @@ def serialize_aws_json_1_1(value: GetBundlesRequest) -> dict:
             value["app_category"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetBundlesRequest:
-    out: GetBundlesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("includeInactive") is not None:
-        out["include_inactive"] = data["includeInactive"]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    if data.get("appCategory") is not None:
-        import capo_lightsail.types.app_category
-
-        out["app_category"] = (
-            capo_lightsail.types.app_category.deserialize_aws_json_1_1(
-                data["appCategory"]
-            )
-        )
-    return out

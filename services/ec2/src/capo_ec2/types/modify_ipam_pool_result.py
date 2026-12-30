@@ -16,18 +16,6 @@ class ModifyIpamPoolResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ModifyIpamPoolResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_pool" in value:
-        import capo_ec2.types.ipam_pool
-
-        capo_ec2.types.ipam_pool.serialize_ec2_query(
-            value["ipam_pool"], pairs, f"{key_prefix}IpamPool"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ModifyIpamPoolResult:
     out: ModifyIpamPoolResult = {}  # type: ignore[typeddict-item]
     child_ipam_pool = el.find("ipamPool")

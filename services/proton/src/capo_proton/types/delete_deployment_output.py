@@ -14,17 +14,6 @@ class DeleteDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteDeploymentOutput) -> dict:
-    out: dict = {}
-    if "deployment" in value:
-        import capo_proton.types.deployment
-
-        out["deployment"] = capo_proton.types.deployment.serialize_aws_json_1_0(
-            value["deployment"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteDeploymentOutput:
     out: DeleteDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deployment") is not None:

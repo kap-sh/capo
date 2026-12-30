@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_machine_learning.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_machine_learning.types.compute_statistics
     import capo_machine_learning.types.entity_id
@@ -45,35 +43,6 @@ def serialize_aws_json_1_1(value: CreateDataSourceFromRedshiftInput) -> dict:
     out["RoleARN"] = value["role_arn"]
     if "compute_statistics" in value:
         out["ComputeStatistics"] = value["compute_statistics"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateDataSourceFromRedshiftInput:
-    out: CreateDataSourceFromRedshiftInput = {}  # type: ignore[typeddict-item]
-    if data.get("DataSourceId") is not None:
-        out["data_source_id"] = data["DataSourceId"]
-    else:
-        out["data_source_id"] = ""
-    if data.get("DataSourceName") is not None:
-        out["data_source_name"] = data["DataSourceName"]
-    if data.get("DataSpec") is not None:
-        import capo_machine_learning.types.redshift_data_spec
-
-        out["data_spec"] = (
-            capo_machine_learning.types.redshift_data_spec.deserialize_aws_json_1_1(
-                data["DataSpec"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "CreateDataSourceFromRedshiftInput.data_spec required"
-        )
-    if data.get("RoleARN") is not None:
-        out["role_arn"] = data["RoleARN"]
-    else:
-        out["role_arn"] = ""
-    if data.get("ComputeStatistics") is not None:
-        out["compute_statistics"] = data["ComputeStatistics"]
     return out
 
 

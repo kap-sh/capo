@@ -21,20 +21,6 @@ class EncryptionSupport(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: EncryptionSupport, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "encryption_state" in value:
-        import capo_ec2.types.encryption_state_value
-
-        capo_ec2.types.encryption_state_value.serialize_ec2_query(
-            value["encryption_state"], pairs, f"{key_prefix}EncryptionState"
-        )
-    if "state_message" in value:
-        pairs.append((f"{key_prefix}StateMessage", str(value["state_message"])))
-
-
 def deserialize_ec2_query(el: Element) -> EncryptionSupport:
     out: EncryptionSupport = {}  # type: ignore[typeddict-item]
     child_encryption_state = el.find("encryptionState")

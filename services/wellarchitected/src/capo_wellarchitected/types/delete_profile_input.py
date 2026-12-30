@@ -21,14 +21,3 @@ class DeleteProfileInput(TypedDict, closed=True):
 def serialize_json(value: DeleteProfileInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteProfileInput:
-    out: DeleteProfileInput = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileArn") is not None:
-        out["profile_arn"] = data["ProfileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

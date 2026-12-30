@@ -11,9 +11,5 @@ TemplateErrorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateErrorType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TemplateErrorType:
     return cast(TemplateErrorType, data)

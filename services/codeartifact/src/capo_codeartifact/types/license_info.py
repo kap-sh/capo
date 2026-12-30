@@ -16,15 +16,6 @@ class LicenseInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LicenseInfo) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "url" in value:
-        out["url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> LicenseInfo:
     out: LicenseInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

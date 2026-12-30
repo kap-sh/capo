@@ -29,20 +29,3 @@ def serialize_aws_json_1_0(
             value["db_servers"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> GetCloudExadataInfrastructureUnallocatedResourcesInput:
-    out: GetCloudExadataInfrastructureUnallocatedResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("cloudExadataInfrastructureId") is not None:
-        out["cloud_exadata_infrastructure_id"] = data["cloudExadataInfrastructureId"]
-    else:
-        out["cloud_exadata_infrastructure_id"] = ""
-    if data.get("dbServers") is not None:
-        import capo_odb.types.string_list
-
-        out["db_servers"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
-            data["dbServers"]
-        )
-    return out

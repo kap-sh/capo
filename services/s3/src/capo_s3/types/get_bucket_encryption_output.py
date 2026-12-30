@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.server_side_encryption_configuration
@@ -17,18 +17,6 @@ class GetBucketEncryptionOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetBucketEncryptionOutput, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "server_side_encryption_configuration" in value:
-        import capo_s3.types.server_side_encryption_configuration
-
-        capo_s3.types.server_side_encryption_configuration.serialize_xml(
-            value["server_side_encryption_configuration"],
-            el,
-            "ServerSideEncryptionConfiguration",
-        )
-
-
 def deserialize_xml(el: Element) -> GetBucketEncryptionOutput:
     out: GetBucketEncryptionOutput = {}  # type: ignore[typeddict-item]
     child_server_side_encryption_configuration = el.find(

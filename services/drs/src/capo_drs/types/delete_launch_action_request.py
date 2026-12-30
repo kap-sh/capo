@@ -20,16 +20,3 @@ def serialize_json(value: DeleteLaunchActionRequest) -> dict:
     out["resourceId"] = value["resource_id"]
     out["actionId"] = value["action_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteLaunchActionRequest:
-    out: DeleteLaunchActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceId") is not None:
-        out["resource_id"] = data["resourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("actionId") is not None:
-        out["action_id"] = data["actionId"]
-    else:
-        out["action_id"] = ""
-    return out

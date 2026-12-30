@@ -25,16 +25,3 @@ class ListFunctionsByCodeSigningConfigRequest(TypedDict, closed=True):
 def serialize_json(value: ListFunctionsByCodeSigningConfigRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListFunctionsByCodeSigningConfigRequest:
-    out: ListFunctionsByCodeSigningConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CodeSigningConfigArn") is not None:
-        out["code_signing_config_arn"] = data["CodeSigningConfigArn"]
-    else:
-        out["code_signing_config_arn"] = ""
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("MaxItems") is not None:
-        out["max_items"] = data["MaxItems"]
-    return out

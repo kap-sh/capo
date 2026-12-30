@@ -22,25 +22,6 @@ class ListAccountAliasesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ListAccountAliasesResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_iam.types.account_alias_list_type
-
-    capo_iam.types.account_alias_list_type.serialize_query(
-        value["account_aliases"], pairs, f"{key_prefix}AccountAliases"
-    )
-    pairs.append(
-        (
-            f"{key_prefix}IsTruncated",
-            "true" if value.get("is_truncated", False) else "false",
-        )
-    )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> ListAccountAliasesResponse:
     out: ListAccountAliasesResponse = {}  # type: ignore[typeddict-item]
     child_account_aliases = el.find("AccountAliases")

@@ -21,14 +21,3 @@ def serialize_json(value: UpdateGroupRequest) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateGroupRequest:
-    out: UpdateGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("GroupId") is not None:
-        out["group_id"] = data["GroupId"]
-    else:
-        out["group_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    return out

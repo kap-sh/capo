@@ -23,25 +23,6 @@ class Invite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Invite) -> dict:
-    out: dict = {}
-    if "invite_id" in value:
-        out["InviteId"] = value["invite_id"]
-    if "status" in value:
-        import capo_chime.types.invite_status
-
-        out["Status"] = capo_chime.types.invite_status.serialize_json(value["status"])
-    if "email_address" in value:
-        out["EmailAddress"] = value["email_address"]
-    if "email_status" in value:
-        import capo_chime.types.email_status
-
-        out["EmailStatus"] = capo_chime.types.email_status.serialize_json(
-            value["email_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Invite:
     out: Invite = {}  # type: ignore[typeddict-item]
     if data.get("InviteId") is not None:

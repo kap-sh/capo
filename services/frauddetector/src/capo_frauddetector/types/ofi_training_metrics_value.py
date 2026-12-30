@@ -21,27 +21,6 @@ class OFITrainingMetricsValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OFITrainingMetricsValue) -> dict:
-    out: dict = {}
-    if "metric_data_points" in value:
-        import capo_frauddetector.types.ofi_metric_data_points_list
-
-        out["metricDataPoints"] = (
-            capo_frauddetector.types.ofi_metric_data_points_list.serialize_aws_json_1_1(
-                value["metric_data_points"]
-            )
-        )
-    if "model_performance" in value:
-        import capo_frauddetector.types.ofi_model_performance
-
-        out["modelPerformance"] = (
-            capo_frauddetector.types.ofi_model_performance.serialize_aws_json_1_1(
-                value["model_performance"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OFITrainingMetricsValue:
     out: OFITrainingMetricsValue = {}  # type: ignore[typeddict-item]
     if data.get("metricDataPoints") is not None:

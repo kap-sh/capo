@@ -21,25 +21,6 @@ class SnapshotOperationLocationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotOperationLocationDescription) -> dict:
-    out: dict = {}
-    import capo_kinesis_analytics_v2.types.storage_location_type
-
-    out["LocationType"] = (
-        capo_kinesis_analytics_v2.types.storage_location_type.serialize_aws_json_1_1(
-            value["location_type"]
-        )
-    )
-    import capo_kinesis_analytics_v2.types.snapshot_operation_s3_prefix_location
-
-    out["S3PrefixLocation"] = (
-        capo_kinesis_analytics_v2.types.snapshot_operation_s3_prefix_location.serialize_aws_json_1_1(
-            value["s3_prefix_location"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationLocationDescription:
     out: SnapshotOperationLocationDescription = {}  # type: ignore[typeddict-item]
     if data.get("LocationType") is not None:

@@ -20,29 +20,6 @@ class SeverityStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SeverityStatistics) -> dict:
-    out: dict = {}
-    if "last_generated_at" in value:
-        import capo_guardduty.types.timestamp
-
-        out["lastGeneratedAt"] = capo_guardduty.types.timestamp.serialize_json(
-            value["last_generated_at"]
-        )
-    if "severity" in value:
-        out["severity"] = (
-            "NaN"
-            if value["severity"] != value["severity"]
-            else "Infinity"
-            if value["severity"] == float("inf")
-            else "-Infinity"
-            if value["severity"] == float("-inf")
-            else value["severity"]
-        )
-    if "total_findings" in value:
-        out["totalFindings"] = value["total_findings"]
-    return out
-
-
 def deserialize_json(data: dict) -> SeverityStatistics:
     out: SeverityStatistics = {}  # type: ignore[typeddict-item]
     if data.get("lastGeneratedAt") is not None:

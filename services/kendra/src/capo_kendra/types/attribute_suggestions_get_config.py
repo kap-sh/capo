@@ -59,38 +59,3 @@ def serialize_aws_json_1_1(value: AttributeSuggestionsGetConfig) -> dict:
             value["user_context"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttributeSuggestionsGetConfig:
-    out: AttributeSuggestionsGetConfig = {}  # type: ignore[typeddict-item]
-    if data.get("SuggestionAttributes") is not None:
-        import capo_kendra.types.document_attribute_key_list
-
-        out["suggestion_attributes"] = (
-            capo_kendra.types.document_attribute_key_list.deserialize_aws_json_1_1(
-                data["SuggestionAttributes"]
-            )
-        )
-    if data.get("AdditionalResponseAttributes") is not None:
-        import capo_kendra.types.document_attribute_key_list
-
-        out["additional_response_attributes"] = (
-            capo_kendra.types.document_attribute_key_list.deserialize_aws_json_1_1(
-                data["AdditionalResponseAttributes"]
-            )
-        )
-    if data.get("AttributeFilter") is not None:
-        import capo_kendra.types.attribute_filter
-
-        out["attribute_filter"] = (
-            capo_kendra.types.attribute_filter.deserialize_aws_json_1_1(
-                data["AttributeFilter"]
-            )
-        )
-    if data.get("UserContext") is not None:
-        import capo_kendra.types.user_context
-
-        out["user_context"] = capo_kendra.types.user_context.deserialize_aws_json_1_1(
-            data["UserContext"]
-        )
-    return out

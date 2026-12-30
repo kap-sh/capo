@@ -33,20 +33,3 @@ def serialize_aws_json_1_0(value: CustomerManagedAwsSecretConfigurationInput) ->
             value["external_id_type"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> CustomerManagedAwsSecretConfigurationInput:
-    out: CustomerManagedAwsSecretConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("secretId") is not None:
-        out["secret_id"] = data["secretId"]
-    if data.get("iamRoleArn") is not None:
-        out["iam_role_arn"] = data["iamRoleArn"]
-    if data.get("externalIdType") is not None:
-        import capo_odb.types.external_id_type
-
-        out["external_id_type"] = (
-            capo_odb.types.external_id_type.deserialize_aws_json_1_0(
-                data["externalIdType"]
-            )
-        )
-    return out

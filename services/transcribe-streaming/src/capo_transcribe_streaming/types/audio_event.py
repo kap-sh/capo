@@ -21,11 +21,6 @@ def serialize_json(value: AudioEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioEvent:
-    out: AudioEvent = {}  # type: ignore[typeddict-item]
-    return out
-
-
 def serialize_event_json(value: AudioEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -35,12 +30,3 @@ def serialize_event_json(value: AudioEvent) -> bytes:
     payload = b""
     payload = value["audio_chunk"]
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> AudioEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: AudioEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out["audio_chunk"] = payload
-    return out

@@ -18,22 +18,6 @@ class CopyServerlessCacheSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CopyServerlessCacheSnapshotResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "serverless_cache_snapshot" in value:
-        import capo_elasticache.types.serverless_cache_snapshot
-
-        capo_elasticache.types.serverless_cache_snapshot.serialize_query(
-            value["serverless_cache_snapshot"],
-            pairs,
-            f"{key_prefix}ServerlessCacheSnapshot",
-        )
-
-
 def deserialize_query(el: Element) -> CopyServerlessCacheSnapshotResponse:
     out: CopyServerlessCacheSnapshotResponse = {}  # type: ignore[typeddict-item]
     child_serverless_cache_snapshot = el.find("ServerlessCacheSnapshot")

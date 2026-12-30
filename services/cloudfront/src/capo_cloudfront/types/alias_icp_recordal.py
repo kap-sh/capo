@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.icp_recordal_status
@@ -21,18 +21,6 @@ class AliasICPRecordal(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AliasICPRecordal, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "cname" in value:
-        SubElement(el, "CNAME").text = str(value["cname"])
-    if "icp_recordal_status" in value:
-        import capo_cloudfront.types.icp_recordal_status
-
-        capo_cloudfront.types.icp_recordal_status.serialize_xml(
-            value["icp_recordal_status"], el, "ICPRecordalStatus"
-        )
-
-
 def deserialize_xml(el: Element) -> AliasICPRecordal:
     out: AliasICPRecordal = {}  # type: ignore[typeddict-item]
     child_cname = el.find("CNAME")

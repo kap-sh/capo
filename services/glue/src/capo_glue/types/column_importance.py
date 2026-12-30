@@ -19,23 +19,6 @@ class ColumnImportance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnImportance) -> dict:
-    out: dict = {}
-    if "column_name" in value:
-        out["ColumnName"] = value["column_name"]
-    if "importance" in value:
-        out["Importance"] = (
-            "NaN"
-            if value["importance"] != value["importance"]
-            else "Infinity"
-            if value["importance"] == float("inf")
-            else "-Infinity"
-            if value["importance"] == float("-inf")
-            else value["importance"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ColumnImportance:
     out: ColumnImportance = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:

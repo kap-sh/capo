@@ -74,36 +74,3 @@ def serialize_aws_json_1_1(value: MoveClusterNodesRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MoveClusterNodesRequest:
-    out: MoveClusterNodesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SourceClusterArn") is not None:
-        out["source_cluster_arn"] = data["SourceClusterArn"]
-    if data.get("SourceInstanceGroupName") is not None:
-        out["source_instance_group_name"] = data["SourceInstanceGroupName"]
-    if data.get("TargetClusterArn") is not None:
-        out["target_cluster_arn"] = data["TargetClusterArn"]
-    if data.get("TargetInstanceGroupName") is not None:
-        out["target_instance_group_name"] = data["TargetInstanceGroupName"]
-    if data.get("InstanceCount") is not None:
-        out["instance_count"] = data["InstanceCount"]
-    if data.get("NodeIds") is not None:
-        import capo_sagemaker.types.move_cluster_node_ids
-
-        out["node_ids"] = (
-            capo_sagemaker.types.move_cluster_node_ids.deserialize_aws_json_1_1(
-                data["NodeIds"]
-            )
-        )
-    if data.get("NodeLogicalIds") is not None:
-        import capo_sagemaker.types.move_cluster_node_logical_ids
-
-        out["node_logical_ids"] = (
-            capo_sagemaker.types.move_cluster_node_logical_ids.deserialize_aws_json_1_1(
-                data["NodeLogicalIds"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

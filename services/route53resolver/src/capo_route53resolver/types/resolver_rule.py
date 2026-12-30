@@ -68,65 +68,6 @@ class ResolverRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolverRule) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "status" in value:
-        import capo_route53resolver.types.resolver_rule_status
-
-        out["Status"] = (
-            capo_route53resolver.types.resolver_rule_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "rule_type" in value:
-        import capo_route53resolver.types.rule_type_option
-
-        out["RuleType"] = (
-            capo_route53resolver.types.rule_type_option.serialize_aws_json_1_1(
-                value["rule_type"]
-            )
-        )
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "target_ips" in value:
-        import capo_route53resolver.types.target_list
-
-        out["TargetIps"] = (
-            capo_route53resolver.types.target_list.serialize_aws_json_1_1(
-                value["target_ips"]
-            )
-        )
-    if "resolver_endpoint_id" in value:
-        out["ResolverEndpointId"] = value["resolver_endpoint_id"]
-    if "owner_id" in value:
-        out["OwnerId"] = value["owner_id"]
-    if "share_status" in value:
-        import capo_route53resolver.types.share_status
-
-        out["ShareStatus"] = (
-            capo_route53resolver.types.share_status.serialize_aws_json_1_1(
-                value["share_status"]
-            )
-        )
-    if "creation_time" in value:
-        out["CreationTime"] = value["creation_time"]
-    if "modification_time" in value:
-        out["ModificationTime"] = value["modification_time"]
-    if "delegation_record" in value:
-        out["DelegationRecord"] = value["delegation_record"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolverRule:
     out: ResolverRule = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

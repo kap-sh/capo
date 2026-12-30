@@ -16,14 +16,3 @@ def serialize_json(value: JobRunStates) -> list:
     for item in value:
         out.append(capo_emr_containers.types.job_run_state.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> JobRunStates:
-    import capo_emr_containers.types.job_run_state
-
-    out: JobRunStates = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_emr_containers.types.job_run_state.deserialize_json(item))
-    return out

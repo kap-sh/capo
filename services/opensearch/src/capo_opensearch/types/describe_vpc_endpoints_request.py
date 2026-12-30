@@ -22,18 +22,3 @@ def serialize_json(value: DescribeVpcEndpointsRequest) -> dict:
         value["vpc_endpoint_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DescribeVpcEndpointsRequest:
-    out: DescribeVpcEndpointsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VpcEndpointIds") is not None:
-        import capo_opensearch.types.vpc_endpoint_id_list
-
-        out["vpc_endpoint_ids"] = (
-            capo_opensearch.types.vpc_endpoint_id_list.deserialize_json(
-                data["VpcEndpointIds"]
-            )
-        )
-    else:
-        out["vpc_endpoint_ids"] = []
-    return out

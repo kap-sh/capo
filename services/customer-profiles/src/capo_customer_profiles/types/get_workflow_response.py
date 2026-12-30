@@ -42,53 +42,6 @@ class GetWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkflowResponse) -> dict:
-    out: dict = {}
-    if "workflow_id" in value:
-        out["WorkflowId"] = value["workflow_id"]
-    if "workflow_type" in value:
-        import capo_customer_profiles.types.workflow_type
-
-        out["WorkflowType"] = capo_customer_profiles.types.workflow_type.serialize_json(
-            value["workflow_type"]
-        )
-    if "status" in value:
-        import capo_customer_profiles.types.status
-
-        out["Status"] = capo_customer_profiles.types.status.serialize_json(
-            value["status"]
-        )
-    if "error_description" in value:
-        out["ErrorDescription"] = value["error_description"]
-    if "start_date" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["StartDate"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["start_date"]
-        )
-    if "last_updated_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastUpdatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "attributes" in value:
-        import capo_customer_profiles.types.workflow_attributes
-
-        out["Attributes"] = (
-            capo_customer_profiles.types.workflow_attributes.serialize_json(
-                value["attributes"]
-            )
-        )
-    if "metrics" in value:
-        import capo_customer_profiles.types.workflow_metrics
-
-        out["Metrics"] = capo_customer_profiles.types.workflow_metrics.serialize_json(
-            value["metrics"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetWorkflowResponse:
     out: GetWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowId") is not None:

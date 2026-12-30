@@ -15,16 +15,6 @@ class ResetNotificationSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetNotificationSettingsResponse) -> dict:
-    out: dict = {}
-    import capo_rolesanywhere.types.trust_anchor_detail
-
-    out["trustAnchor"] = capo_rolesanywhere.types.trust_anchor_detail.serialize_json(
-        value["trust_anchor"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ResetNotificationSettingsResponse:
     out: ResetNotificationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustAnchor") is not None:

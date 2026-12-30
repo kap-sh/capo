@@ -23,17 +23,6 @@ class GroundStationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroundStationData) -> dict:
-    out: dict = {}
-    if "ground_station_id" in value:
-        out["groundStationId"] = value["ground_station_id"]
-    if "ground_station_name" in value:
-        out["groundStationName"] = value["ground_station_name"]
-    if "region" in value:
-        out["region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroundStationData:
     out: GroundStationData = {}  # type: ignore[typeddict-item]
     if data.get("groundStationId") is not None:

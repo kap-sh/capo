@@ -16,13 +16,6 @@ class CreateModelBiasJobDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelBiasJobDefinitionResponse) -> dict:
-    out: dict = {}
-    if "job_definition_arn" in value:
-        out["JobDefinitionArn"] = value["job_definition_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateModelBiasJobDefinitionResponse:
     out: CreateModelBiasJobDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobDefinitionArn") is not None:

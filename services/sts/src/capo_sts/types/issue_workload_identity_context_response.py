@@ -30,34 +30,6 @@ class IssueWorkloadIdentityContextResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IssueWorkloadIdentityContextResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    import capo_sts.types.provided_context
-
-    capo_sts.types.provided_context.serialize_query(
-        value["provided_context"], pairs, f"{key_prefix}ProvidedContext"
-    )
-    pairs.append((f"{key_prefix}Subject", str(value["subject"])))
-    if "audience" in value:
-        pairs.append((f"{key_prefix}Audience", str(value["audience"])))
-    if "expiration" in value:
-        import capo_sts.types.date_type
-
-        capo_sts.types.date_type.serialize_query(
-            value["expiration"], pairs, f"{key_prefix}Expiration"
-        )
-    if "session_expiration" in value:
-        import capo_sts.types.date_type
-
-        capo_sts.types.date_type.serialize_query(
-            value["session_expiration"], pairs, f"{key_prefix}SessionExpiration"
-        )
-
-
 def deserialize_query(el: Element) -> IssueWorkloadIdentityContextResponse:
     out: IssueWorkloadIdentityContextResponse = {}  # type: ignore[typeddict-item]
     child_provided_context = el.find("ProvidedContext")

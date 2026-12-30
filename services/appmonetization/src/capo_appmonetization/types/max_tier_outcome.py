@@ -17,20 +17,6 @@ class MaxTierOutcome(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaxTierOutcome) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.max_tier_status
-
-    out["status"] = capo_appmonetization.types.max_tier_status.serialize_json(
-        value["status"]
-    )
-    if "price" in value:
-        import capo_appmonetization.types.price
-
-        out["price"] = capo_appmonetization.types.price.serialize_json(value["price"])
-    return out
-
-
 def deserialize_json(data: dict) -> MaxTierOutcome:
     out: MaxTierOutcome = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

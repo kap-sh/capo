@@ -11,15 +11,6 @@ FrameMetricData: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameMetricData) -> list:
-    import capo_codeguruprofiler.types.frame_metric_datum
-
-    out: list = []
-    for item in value:
-        out.append(capo_codeguruprofiler.types.frame_metric_datum.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FrameMetricData:
     import capo_codeguruprofiler.types.frame_metric_datum
 

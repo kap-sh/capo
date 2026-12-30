@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: UpdateIcebergTableInput) -> dict:
         value["updates"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateIcebergTableInput:
-    out: UpdateIcebergTableInput = {}  # type: ignore[typeddict-item]
-    if data.get("Updates") is not None:
-        import capo_glue.types.iceberg_table_update_list
-
-        out["updates"] = (
-            capo_glue.types.iceberg_table_update_list.deserialize_aws_json_1_1(
-                data["Updates"]
-            )
-        )
-    else:
-        out["updates"] = []
-    return out

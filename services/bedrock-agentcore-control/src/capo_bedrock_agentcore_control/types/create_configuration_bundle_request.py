@@ -84,49 +84,6 @@ def serialize_json(value: CreateConfigurationBundleRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateConfigurationBundleRequest:
-    out: CreateConfigurationBundleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("bundleName") is not None:
-        out["bundle_name"] = data["bundleName"]
-    else:
-        out["bundle_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("components") is not None:
-        import capo_bedrock_agentcore_control.types.component_configuration_map
-
-        out["components"] = (
-            capo_bedrock_agentcore_control.types.component_configuration_map.deserialize_json(
-                data["components"]
-            )
-        )
-    else:
-        out["components"] = {}
-    if data.get("branchName") is not None:
-        out["branch_name"] = data["branchName"]
-    if data.get("commitMessage") is not None:
-        out["commit_message"] = data["commitMessage"]
-    if data.get("createdBy") is not None:
-        import capo_bedrock_agentcore_control.types.version_created_by_source
-
-        out["created_by"] = (
-            capo_bedrock_agentcore_control.types.version_created_by_source.deserialize_json(
-                data["createdBy"]
-            )
-        )
-    if data.get("kmsKeyArn") is not None:
-        out["kms_key_arn"] = data["kmsKeyArn"]
-    if data.get("tags") is not None:
-        import capo_bedrock_agentcore_control.types.tags_map
-
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
-            data["tags"]
-        )
-    return out
-
-
 def redact_sensitive(value: CreateConfigurationBundleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

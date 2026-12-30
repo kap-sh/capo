@@ -14,12 +14,6 @@ class DeleteMemoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteMemoryOutput) -> dict:
-    out: dict = {}
-    out["memoryId"] = value["memory_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteMemoryOutput:
     out: DeleteMemoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:

@@ -19,25 +19,6 @@ class StatusDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatusDetails) -> dict:
-    out: dict = {}
-    if "requested_change" in value:
-        import capo_glue.types.table
-
-        out["RequestedChange"] = capo_glue.types.table.serialize_aws_json_1_1(
-            value["requested_change"]
-        )
-    if "view_validations" in value:
-        import capo_glue.types.view_validation_list
-
-        out["ViewValidations"] = (
-            capo_glue.types.view_validation_list.serialize_aws_json_1_1(
-                value["view_validations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StatusDetails:
     out: StatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("RequestedChange") is not None:

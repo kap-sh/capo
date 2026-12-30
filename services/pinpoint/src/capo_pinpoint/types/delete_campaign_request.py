@@ -19,16 +19,3 @@ class DeleteCampaignRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteCampaignRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteCampaignRequest:
-    out: DeleteCampaignRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("CampaignId") is not None:
-        out["campaign_id"] = data["CampaignId"]
-    else:
-        out["campaign_id"] = ""
-    return out

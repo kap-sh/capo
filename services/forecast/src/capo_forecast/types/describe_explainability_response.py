@@ -50,65 +50,6 @@ class DescribeExplainabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeExplainabilityResponse) -> dict:
-    out: dict = {}
-    if "explainability_arn" in value:
-        out["ExplainabilityArn"] = value["explainability_arn"]
-    if "explainability_name" in value:
-        out["ExplainabilityName"] = value["explainability_name"]
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "explainability_config" in value:
-        import capo_forecast.types.explainability_config
-
-        out["ExplainabilityConfig"] = (
-            capo_forecast.types.explainability_config.serialize_aws_json_1_1(
-                value["explainability_config"]
-            )
-        )
-    if "enable_visualization" in value:
-        out["EnableVisualization"] = value["enable_visualization"]
-    if "data_source" in value:
-        import capo_forecast.types.data_source
-
-        out["DataSource"] = capo_forecast.types.data_source.serialize_aws_json_1_1(
-            value["data_source"]
-        )
-    if "schema" in value:
-        import capo_forecast.types.schema
-
-        out["Schema"] = capo_forecast.types.schema.serialize_aws_json_1_1(
-            value["schema"]
-        )
-    if "start_date_time" in value:
-        out["StartDateTime"] = value["start_date_time"]
-    if "end_date_time" in value:
-        out["EndDateTime"] = value["end_date_time"]
-    if "estimated_time_remaining_in_minutes" in value:
-        out["EstimatedTimeRemainingInMinutes"] = value[
-            "estimated_time_remaining_in_minutes"
-        ]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeExplainabilityResponse:
     out: DescribeExplainabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExplainabilityArn") is not None:

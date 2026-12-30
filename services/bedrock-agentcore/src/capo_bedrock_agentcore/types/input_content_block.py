@@ -31,21 +31,6 @@ def serialize_json(value: InputContentBlock) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputContentBlock:
-    out: InputContentBlock = {}  # type: ignore[typeddict-item]
-    if data.get("path") is not None:
-        out["path"] = data["path"]
-    else:
-        out["path"] = ""
-    if data.get("text") is not None:
-        out["text"] = data["text"]
-    if data.get("blob") is not None:
-        import capo_bedrock_agentcore.types.body
-
-        out["blob"] = capo_bedrock_agentcore.types.body.deserialize_json(data["blob"])
-    return out
-
-
 def redact_sensitive(value: InputContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blob" in value:

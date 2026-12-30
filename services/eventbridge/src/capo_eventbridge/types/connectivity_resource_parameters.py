@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_eventbridge.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eventbridge.types.connectivity_resource_configuration_arn
 
@@ -25,21 +23,4 @@ def serialize_aws_json_1_1(value: ConnectivityResourceParameters) -> dict:
             value["resource_parameters"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ConnectivityResourceParameters:
-    out: ConnectivityResourceParameters = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceParameters") is not None:
-        import capo_eventbridge.types.connectivity_resource_configuration_arn
-
-        out["resource_parameters"] = (
-            capo_eventbridge.types.connectivity_resource_configuration_arn.deserialize_aws_json_1_1(
-                data["ResourceParameters"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ConnectivityResourceParameters.resource_parameters required"
-        )
     return out

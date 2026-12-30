@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
     import capo_rds.types.tag_list
@@ -46,24 +44,3 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateDBParameterGroupMessage:
-    out: CreateDBParameterGroupMessage = {}  # type: ignore[typeddict-item]
-    child_db_parameter_group_name = el.find("DBParameterGroupName")
-    if child_db_parameter_group_name is not None:
-        out["db_parameter_group_name"] = str(child_db_parameter_group_name.text or "")
-    child_db_parameter_group_family = el.find("DBParameterGroupFamily")
-    if child_db_parameter_group_family is not None:
-        out["db_parameter_group_family"] = str(
-            child_db_parameter_group_family.text or ""
-        )
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out

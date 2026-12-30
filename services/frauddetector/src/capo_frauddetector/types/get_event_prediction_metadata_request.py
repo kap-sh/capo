@@ -34,28 +34,3 @@ def serialize_aws_json_1_1(value: GetEventPredictionMetadataRequest) -> dict:
     out["detectorVersionId"] = value["detector_version_id"]
     out["predictionTimestamp"] = value["prediction_timestamp"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionMetadataRequest:
-    out: GetEventPredictionMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    else:
-        out["event_id"] = ""
-    if data.get("eventTypeName") is not None:
-        out["event_type_name"] = data["eventTypeName"]
-    else:
-        out["event_type_name"] = ""
-    if data.get("detectorId") is not None:
-        out["detector_id"] = data["detectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("detectorVersionId") is not None:
-        out["detector_version_id"] = data["detectorVersionId"]
-    else:
-        out["detector_version_id"] = ""
-    if data.get("predictionTimestamp") is not None:
-        out["prediction_timestamp"] = data["predictionTimestamp"]
-    else:
-        out["prediction_timestamp"] = ""
-    return out

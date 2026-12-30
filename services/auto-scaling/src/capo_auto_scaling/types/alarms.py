@@ -11,18 +11,6 @@ Alarms: TypeAlias = list["capo_auto_scaling.types.alarm.Alarm"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Alarms, pairs: list[tuple[str, str]], prefix: str) -> None:
-    import capo_auto_scaling.types.alarm
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.alarm.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> Alarms:
     import capo_auto_scaling.types.alarm
 
@@ -30,18 +18,6 @@ def deserialize_query(el: Element) -> Alarms:
     for child in el.findall("member"):
         out.append(capo_auto_scaling.types.alarm.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: Alarms, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.alarm
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.alarm.serialize_query(item, pairs, f"{prefix}.{n}")
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> Alarms:

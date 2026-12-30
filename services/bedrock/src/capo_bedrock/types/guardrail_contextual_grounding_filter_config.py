@@ -54,40 +54,6 @@ def serialize_json(value: GuardrailContextualGroundingFilterConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailContextualGroundingFilterConfig:
-    out: GuardrailContextualGroundingFilterConfig = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_bedrock.types.guardrail_contextual_grounding_filter_type
-
-        out["type"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_filter_type.deserialize_json(
-                data["type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_bedrock.types.guardrail_contextual_grounding_filter_type.GuardrailContextualGroundingFilterType",
-            "",
-        )
-    if data.get("threshold") is not None:
-        out["threshold"] = float(data["threshold"])
-    else:
-        out["threshold"] = 0.0
-    if data.get("action") is not None:
-        import capo_bedrock.types.guardrail_contextual_grounding_action
-
-        out["action"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_action.deserialize_json(
-                data["action"]
-            )
-        )
-    if data.get("enabled") is not None:
-        out["enabled"] = data["enabled"]
-    return out
-
-
 def redact_sensitive(value: GuardrailContextualGroundingFilterConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action" in value:

@@ -30,23 +30,6 @@ def serialize_json(value: CreateLabelsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateLabelsRequest:
-    out: CreateLabelsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("Labels") is not None:
-        import capo_workdocs.types.shared_labels
-
-        out["labels"] = capo_workdocs.types.shared_labels.deserialize_json(
-            data["Labels"]
-        )
-    else:
-        out["labels"] = []
-    return out
-
-
 def redact_sensitive(value: CreateLabelsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

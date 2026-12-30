@@ -9,15 +9,6 @@ ShardList: TypeAlias = list["capo_memorydb.types.shard.Shard"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShardList) -> list:
-    import capo_memorydb.types.shard
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.shard.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> ShardList:
     import capo_memorydb.types.shard
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> ShardList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ShardList) -> list:
-    import capo_memorydb.types.shard
-
-    out: list = []
-    for item in value:
-        out.append(capo_memorydb.types.shard.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ShardList:
     import capo_memorydb.types.shard
 

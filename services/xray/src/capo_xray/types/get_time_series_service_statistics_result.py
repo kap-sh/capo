@@ -22,22 +22,6 @@ class GetTimeSeriesServiceStatisticsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTimeSeriesServiceStatisticsResult) -> dict:
-    out: dict = {}
-    if "time_series_service_statistics" in value:
-        import capo_xray.types.time_series_service_statistics_list
-
-        out["TimeSeriesServiceStatistics"] = (
-            capo_xray.types.time_series_service_statistics_list.serialize_json(
-                value["time_series_service_statistics"]
-            )
-        )
-    out["ContainsOldGroupVersions"] = value.get("contains_old_group_versions", False)
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetTimeSeriesServiceStatisticsResult:
     out: GetTimeSeriesServiceStatisticsResult = {}  # type: ignore[typeddict-item]
     if data.get("TimeSeriesServiceStatistics") is not None:

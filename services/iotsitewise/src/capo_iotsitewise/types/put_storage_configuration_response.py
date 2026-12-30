@@ -47,61 +47,6 @@ class PutStorageConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutStorageConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_iotsitewise.types.storage_type
-
-    out["storageType"] = capo_iotsitewise.types.storage_type.serialize_json(
-        value["storage_type"]
-    )
-    if "multi_layer_storage" in value:
-        import capo_iotsitewise.types.multi_layer_storage
-
-        out["multiLayerStorage"] = (
-            capo_iotsitewise.types.multi_layer_storage.serialize_json(
-                value["multi_layer_storage"]
-            )
-        )
-    if "disassociated_data_storage" in value:
-        import capo_iotsitewise.types.disassociated_data_storage_state
-
-        out["disassociatedDataStorage"] = (
-            capo_iotsitewise.types.disassociated_data_storage_state.serialize_json(
-                value["disassociated_data_storage"]
-            )
-        )
-    if "retention_period" in value:
-        import capo_iotsitewise.types.retention_period
-
-        out["retentionPeriod"] = capo_iotsitewise.types.retention_period.serialize_json(
-            value["retention_period"]
-        )
-    import capo_iotsitewise.types.configuration_status
-
-    out["configurationStatus"] = (
-        capo_iotsitewise.types.configuration_status.serialize_json(
-            value["configuration_status"]
-        )
-    )
-    if "warm_tier" in value:
-        import capo_iotsitewise.types.warm_tier_state
-
-        out["warmTier"] = capo_iotsitewise.types.warm_tier_state.serialize_json(
-            value["warm_tier"]
-        )
-    if "warm_tier_retention_period" in value:
-        import capo_iotsitewise.types.warm_tier_retention_period
-
-        out["warmTierRetentionPeriod"] = (
-            capo_iotsitewise.types.warm_tier_retention_period.serialize_json(
-                value["warm_tier_retention_period"]
-            )
-        )
-    if "disallow_ingest_null_na_n" in value:
-        out["disallowIngestNullNaN"] = value["disallow_ingest_null_na_n"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutStorageConfigurationResponse:
     out: PutStorageConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:

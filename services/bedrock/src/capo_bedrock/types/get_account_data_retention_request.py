@@ -11,8 +11,3 @@ class GetAccountDataRetentionRequest(TypedDict, closed=True):
 def serialize_json(value: GetAccountDataRetentionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAccountDataRetentionRequest:
-    out: GetAccountDataRetentionRequest = {}  # type: ignore[typeddict-item]
-    return out

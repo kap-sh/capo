@@ -17,19 +17,6 @@ class Image(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Image) -> dict:
-    out: dict = {}
-    if "source" in value:
-        import capo_quicksight.types.image_source
-
-        out["Source"] = capo_quicksight.types.image_source.serialize_json(
-            value["source"]
-        )
-    if "generated_image_url" in value:
-        out["GeneratedImageUrl"] = value["generated_image_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:

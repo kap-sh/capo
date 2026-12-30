@@ -57,32 +57,3 @@ def serialize_json(value: StartDomainExportRequest) -> dict:
     if "s3_bucket_owner" in value:
         out["s3BucketOwner"] = value["s3_bucket_owner"]
     return out
-
-
-def deserialize_json(data: dict) -> StartDomainExportRequest:
-    out: StartDomainExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("s3Bucket") is not None:
-        out["s3_bucket"] = data["s3Bucket"]
-    else:
-        out["s3_bucket"] = ""
-    if data.get("s3KeyPrefix") is not None:
-        out["s3_key_prefix"] = data["s3KeyPrefix"]
-    if data.get("s3SseAlgorithm") is not None:
-        import capo_simpledbv2.types.s3_sse_algorithm
-
-        out["s3_sse_algorithm"] = (
-            capo_simpledbv2.types.s3_sse_algorithm.deserialize_json(
-                data["s3SseAlgorithm"]
-            )
-        )
-    if data.get("s3SseKmsKeyId") is not None:
-        out["s3_sse_kms_key_id"] = data["s3SseKmsKeyId"]
-    if data.get("s3BucketOwner") is not None:
-        out["s3_bucket_owner"] = data["s3BucketOwner"]
-    return out

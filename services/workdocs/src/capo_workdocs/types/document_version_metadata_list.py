@@ -11,15 +11,6 @@ DocumentVersionMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentVersionMetadataList) -> list:
-    import capo_workdocs.types.document_version_metadata
-
-    out: list = []
-    for item in value:
-        out.append(capo_workdocs.types.document_version_metadata.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DocumentVersionMetadataList:
     import capo_workdocs.types.document_version_metadata
 

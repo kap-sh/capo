@@ -14,13 +14,6 @@ class DeleteSqlInjectionMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSqlInjectionMatchSetResponse) -> dict:
-    out: dict = {}
-    if "change_token" in value:
-        out["ChangeToken"] = value["change_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteSqlInjectionMatchSetResponse:
     out: DeleteSqlInjectionMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeToken") is not None:

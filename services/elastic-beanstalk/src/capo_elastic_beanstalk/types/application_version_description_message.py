@@ -18,20 +18,6 @@ class ApplicationVersionDescriptionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ApplicationVersionDescriptionMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "application_version" in value:
-        import capo_elastic_beanstalk.types.application_version_description
-
-        capo_elastic_beanstalk.types.application_version_description.serialize_query(
-            value["application_version"], pairs, f"{key_prefix}ApplicationVersion"
-        )
-
-
 def deserialize_query(el: Element) -> ApplicationVersionDescriptionMessage:
     out: ApplicationVersionDescriptionMessage = {}  # type: ignore[typeddict-item]
     child_application_version = el.find("ApplicationVersion")

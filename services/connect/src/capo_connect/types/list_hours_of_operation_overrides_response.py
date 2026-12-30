@@ -25,29 +25,6 @@ class ListHoursOfOperationOverridesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHoursOfOperationOverridesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "hours_of_operation_override_list" in value:
-        import capo_connect.types.hours_of_operation_override_list
-
-        out["HoursOfOperationOverrideList"] = (
-            capo_connect.types.hours_of_operation_override_list.serialize_json(
-                value["hours_of_operation_override_list"]
-            )
-        )
-    if "last_modified_region" in value:
-        out["LastModifiedRegion"] = value["last_modified_region"]
-    if "last_modified_time" in value:
-        import capo_connect.types.timestamp
-
-        out["LastModifiedTime"] = capo_connect.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListHoursOfOperationOverridesResponse:
     out: ListHoursOfOperationOverridesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

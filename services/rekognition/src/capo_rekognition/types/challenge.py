@@ -17,17 +17,6 @@ class Challenge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Challenge) -> dict:
-    out: dict = {}
-    import capo_rekognition.types.challenge_type
-
-    out["Type"] = capo_rekognition.types.challenge_type.serialize_aws_json_1_1(
-        value["type"]
-    )
-    out["Version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Challenge:
     out: Challenge = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

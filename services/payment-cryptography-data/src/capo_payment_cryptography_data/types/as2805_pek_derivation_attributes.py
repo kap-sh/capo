@@ -22,16 +22,3 @@ def serialize_json(value: As2805PekDerivationAttributes) -> dict:
     out["SystemTraceAuditNumber"] = value["system_trace_audit_number"]
     out["TransactionAmount"] = value["transaction_amount"]
     return out
-
-
-def deserialize_json(data: dict) -> As2805PekDerivationAttributes:
-    out: As2805PekDerivationAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("SystemTraceAuditNumber") is not None:
-        out["system_trace_audit_number"] = data["SystemTraceAuditNumber"]
-    else:
-        out["system_trace_audit_number"] = ""
-    if data.get("TransactionAmount") is not None:
-        out["transaction_amount"] = data["TransactionAmount"]
-    else:
-        out["transaction_amount"] = ""
-    return out

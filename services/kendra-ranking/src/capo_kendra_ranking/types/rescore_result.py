@@ -19,21 +19,6 @@ class RescoreResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RescoreResult) -> dict:
-    out: dict = {}
-    if "rescore_id" in value:
-        out["RescoreId"] = value["rescore_id"]
-    if "result_items" in value:
-        import capo_kendra_ranking.types.rescore_result_item_list
-
-        out["ResultItems"] = (
-            capo_kendra_ranking.types.rescore_result_item_list.serialize_aws_json_1_0(
-                value["result_items"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RescoreResult:
     out: RescoreResult = {}  # type: ignore[typeddict-item]
     if data.get("RescoreId") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> RescoreResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RescoreResult) -> dict:
-    out: dict = {}
-    if "rescore_id" in value:
-        out["RescoreId"] = value["rescore_id"]
-    if "result_items" in value:
-        import capo_kendra_ranking.types.rescore_result_item_list
-
-        out["ResultItems"] = (
-            capo_kendra_ranking.types.rescore_result_item_list.serialize_cbor(
-                value["result_items"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RescoreResult:
     out: RescoreResult = {}  # type: ignore[typeddict-item]
     if data.get("RescoreId") is not None:

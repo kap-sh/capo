@@ -56,32 +56,3 @@ def serialize_json(value: GetBillingGroupCostReportInput) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetBillingGroupCostReportInput:
-    out: GetBillingGroupCostReportInput = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("BillingPeriodRange") is not None:
-        import capo_billingconductor.types.billing_period_range
-
-        out["billing_period_range"] = (
-            capo_billingconductor.types.billing_period_range.deserialize_json(
-                data["BillingPeriodRange"]
-            )
-        )
-    if data.get("GroupBy") is not None:
-        import capo_billingconductor.types.group_by_attributes_list
-
-        out["group_by"] = (
-            capo_billingconductor.types.group_by_attributes_list.deserialize_json(
-                data["GroupBy"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

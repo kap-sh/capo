@@ -20,21 +20,6 @@ class DescribeResourceGroupingRecommendationTaskResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeResourceGroupingRecommendationTaskResponse) -> dict:
-    out: dict = {}
-    out["groupingId"] = value["grouping_id"]
-    import capo_resiliencehub.types.resources_grouping_rec_gen_status_type
-
-    out["status"] = (
-        capo_resiliencehub.types.resources_grouping_rec_gen_status_type.serialize_json(
-            value["status"]
-        )
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeResourceGroupingRecommendationTaskResponse:
     out: DescribeResourceGroupingRecommendationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("groupingId") is not None:

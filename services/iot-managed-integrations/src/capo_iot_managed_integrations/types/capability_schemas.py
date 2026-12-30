@@ -22,18 +22,3 @@ def serialize_json(value: CapabilitySchemas) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> CapabilitySchemas:
-    import capo_iot_managed_integrations.types.capability_schema_item
-
-    out: CapabilitySchemas = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_iot_managed_integrations.types.capability_schema_item.deserialize_json(
-                item
-            )
-        )
-    return out

@@ -30,15 +30,6 @@ def serialize_aws_json_1_0(value: DeleteFirewallPolicyRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeleteFirewallPolicyRequest:
-    out: DeleteFirewallPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallPolicyName") is not None:
-        out["firewall_policy_name"] = data["FirewallPolicyName"]
-    if data.get("FirewallPolicyArn") is not None:
-        out["firewall_policy_arn"] = data["FirewallPolicyArn"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteFirewallPolicyRequest) -> dict:
     out: dict = {}
@@ -46,13 +37,4 @@ def serialize_cbor(value: DeleteFirewallPolicyRequest) -> dict:
         out["FirewallPolicyName"] = value["firewall_policy_name"]
     if "firewall_policy_arn" in value:
         out["FirewallPolicyArn"] = value["firewall_policy_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteFirewallPolicyRequest:
-    out: DeleteFirewallPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FirewallPolicyName") is not None:
-        out["firewall_policy_name"] = data["FirewallPolicyName"]
-    if data.get("FirewallPolicyArn") is not None:
-        out["firewall_policy_arn"] = data["FirewallPolicyArn"]
     return out

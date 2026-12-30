@@ -33,41 +33,6 @@ class DataRepositoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataRepositoryConfiguration) -> dict:
-    out: dict = {}
-    if "lifecycle" in value:
-        import capo_fsx.types.data_repository_lifecycle
-
-        out["Lifecycle"] = (
-            capo_fsx.types.data_repository_lifecycle.serialize_aws_json_1_1(
-                value["lifecycle"]
-            )
-        )
-    if "import_path" in value:
-        out["ImportPath"] = value["import_path"]
-    if "export_path" in value:
-        out["ExportPath"] = value["export_path"]
-    if "imported_file_chunk_size" in value:
-        out["ImportedFileChunkSize"] = value["imported_file_chunk_size"]
-    if "auto_import_policy" in value:
-        import capo_fsx.types.auto_import_policy_type
-
-        out["AutoImportPolicy"] = (
-            capo_fsx.types.auto_import_policy_type.serialize_aws_json_1_1(
-                value["auto_import_policy"]
-            )
-        )
-    if "failure_details" in value:
-        import capo_fsx.types.data_repository_failure_details
-
-        out["FailureDetails"] = (
-            capo_fsx.types.data_repository_failure_details.serialize_aws_json_1_1(
-                value["failure_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DataRepositoryConfiguration:
     out: DataRepositoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Lifecycle") is not None:

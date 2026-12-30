@@ -51,63 +51,6 @@ class SseConnect(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseConnect) -> dict:
-    out: dict = {}
-    if "sse_connect_id" in value:
-        out["SseConnectId"] = value["sse_connect_id"]
-    if "sse_connect_arn" in value:
-        out["SseConnectArn"] = value["sse_connect_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "sse_regions" in value:
-        import capo_networkmanager.types.sse_region_list
-
-        out["SseRegions"] = capo_networkmanager.types.sse_region_list.serialize_json(
-            value["sse_regions"]
-        )
-    if "attachment_regions" in value:
-        import capo_networkmanager.types.sse_connect_attachment_region_list
-
-        out["AttachmentRegions"] = (
-            capo_networkmanager.types.sse_connect_attachment_region_list.serialize_json(
-                value["attachment_regions"]
-            )
-        )
-    if "sse_vendor" in value:
-        out["SseVendor"] = value["sse_vendor"]
-    if "state" in value:
-        import capo_networkmanager.types.sse_connect_state
-
-        out["State"] = capo_networkmanager.types.sse_connect_state.serialize_json(
-            value["state"]
-        )
-    if "partner_link_status" in value:
-        import capo_networkmanager.types.sse_connect_partner_link_status
-
-        out["PartnerLinkStatus"] = (
-            capo_networkmanager.types.sse_connect_partner_link_status.serialize_json(
-                value["partner_link_status"]
-            )
-        )
-    if "created_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["CreatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_networkmanager.types.date_time
-
-        out["UpdatedAt"] = capo_networkmanager.types.date_time.serialize_json(
-            value["updated_at"]
-        )
-    if "tags" in value:
-        import capo_networkmanager.types.tag_list
-
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> SseConnect:
     out: SseConnect = {}  # type: ignore[typeddict-item]
     if data.get("SseConnectId") is not None:

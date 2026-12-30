@@ -36,33 +36,6 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Event) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["EventId"] = value["event_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "event_code" in value:
-        import capo_gamelift.types.event_code
-
-        out["EventCode"] = capo_gamelift.types.event_code.serialize_aws_json_1_1(
-            value["event_code"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "event_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["EventTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["event_time"]
-        )
-    if "pre_signed_log_url" in value:
-        out["PreSignedLogUrl"] = value["pre_signed_log_url"]
-    if "count" in value:
-        out["Count"] = value["count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
@@ -91,33 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Event) -> dict:
-    out: dict = {}
-    if "event_id" in value:
-        out["EventId"] = value["event_id"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "event_code" in value:
-        import capo_gamelift.types.event_code
-
-        out["EventCode"] = capo_gamelift.types.event_code.serialize_cbor(
-            value["event_code"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "event_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["EventTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["event_time"]
-        )
-    if "pre_signed_log_url" in value:
-        out["PreSignedLogUrl"] = value["pre_signed_log_url"]
-    if "count" in value:
-        out["Count"] = value["count"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:

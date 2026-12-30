@@ -18,21 +18,6 @@ class FailedReportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FailedReportOutput) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        import capo_arc_region_switch.types.failed_report_error_code
-
-        out["errorCode"] = (
-            capo_arc_region_switch.types.failed_report_error_code.serialize_aws_json_1_0(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> FailedReportOutput:
     out: FailedReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
@@ -49,21 +34,6 @@ def deserialize_aws_json_1_0(data: dict) -> FailedReportOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FailedReportOutput) -> dict:
-    out: dict = {}
-    if "error_code" in value:
-        import capo_arc_region_switch.types.failed_report_error_code
-
-        out["errorCode"] = (
-            capo_arc_region_switch.types.failed_report_error_code.serialize_cbor(
-                value["error_code"]
-            )
-        )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> FailedReportOutput:
     out: FailedReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

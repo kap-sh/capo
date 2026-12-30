@@ -13,41 +13,6 @@ class TotalResourceUtilization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TotalResourceUtilization) -> dict:
-    out: dict = {}
-    if "v_cpu_hour" in value:
-        out["vCPUHour"] = (
-            "NaN"
-            if value["v_cpu_hour"] != value["v_cpu_hour"]
-            else "Infinity"
-            if value["v_cpu_hour"] == float("inf")
-            else "-Infinity"
-            if value["v_cpu_hour"] == float("-inf")
-            else value["v_cpu_hour"]
-        )
-    if "memory_gb_hour" in value:
-        out["memoryGBHour"] = (
-            "NaN"
-            if value["memory_gb_hour"] != value["memory_gb_hour"]
-            else "Infinity"
-            if value["memory_gb_hour"] == float("inf")
-            else "-Infinity"
-            if value["memory_gb_hour"] == float("-inf")
-            else value["memory_gb_hour"]
-        )
-    if "storage_gb_hour" in value:
-        out["storageGBHour"] = (
-            "NaN"
-            if value["storage_gb_hour"] != value["storage_gb_hour"]
-            else "Infinity"
-            if value["storage_gb_hour"] == float("inf")
-            else "-Infinity"
-            if value["storage_gb_hour"] == float("-inf")
-            else value["storage_gb_hour"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TotalResourceUtilization:
     out: TotalResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("vCPUHour") is not None:

@@ -22,18 +22,5 @@ def serialize_json(value: RetrievalFilterList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> RetrievalFilterList:
-    import capo_bedrock_agent_runtime.types.retrieval_filter
-
-    out: RetrievalFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.retrieval_filter.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: RetrievalFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

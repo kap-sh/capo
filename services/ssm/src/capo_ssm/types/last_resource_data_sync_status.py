@@ -10,9 +10,5 @@ LastResourceDataSyncStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LastResourceDataSyncStatus) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> LastResourceDataSyncStatus:
     return cast(LastResourceDataSyncStatus, data)

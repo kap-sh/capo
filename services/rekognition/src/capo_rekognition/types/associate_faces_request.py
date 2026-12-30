@@ -50,30 +50,3 @@ def serialize_aws_json_1_1(value: AssociateFacesRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateFacesRequest:
-    out: AssociateFacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CollectionId") is not None:
-        out["collection_id"] = data["CollectionId"]
-    else:
-        out["collection_id"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    if data.get("FaceIds") is not None:
-        import capo_rekognition.types.user_face_id_list
-
-        out["face_ids"] = (
-            capo_rekognition.types.user_face_id_list.deserialize_aws_json_1_1(
-                data["FaceIds"]
-            )
-        )
-    else:
-        out["face_ids"] = []
-    if data.get("UserMatchThreshold") is not None:
-        out["user_match_threshold"] = float(data["UserMatchThreshold"])
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

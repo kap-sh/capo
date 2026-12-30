@@ -52,28 +52,3 @@ def serialize_json(value: CreateRuntimeRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateRuntimeRequest:
-    out: CreateRuntimeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_lambda_core.types.tag_map
-
-        out["tags"] = capo_lambda_core.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("LicenseInfo") is not None:
-        out["license_info"] = data["LicenseInfo"]
-    if data.get("ReleaseLifecycle") is not None:
-        import capo_lambda_core.types.runtime_release_lifecycle
-
-        out["release_lifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.deserialize_json(
-                data["ReleaseLifecycle"]
-            )
-        )
-    return out

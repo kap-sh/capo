@@ -27,22 +27,3 @@ def serialize_json(value: AssociatePackagesRequest) -> dict:
     )
     out["DomainName"] = value["domain_name"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociatePackagesRequest:
-    out: AssociatePackagesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PackageList") is not None:
-        import capo_opensearch.types.package_details_for_association_list
-
-        out["package_list"] = (
-            capo_opensearch.types.package_details_for_association_list.deserialize_json(
-                data["PackageList"]
-            )
-        )
-    else:
-        out["package_list"] = []
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out

@@ -88,57 +88,6 @@ def serialize_aws_json_1_1(value: CreateWorkforceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateWorkforceRequest:
-    out: CreateWorkforceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CognitoConfig") is not None:
-        import capo_sagemaker.types.cognito_config
-
-        out["cognito_config"] = (
-            capo_sagemaker.types.cognito_config.deserialize_aws_json_1_1(
-                data["CognitoConfig"]
-            )
-        )
-    if data.get("OidcConfig") is not None:
-        import capo_sagemaker.types.oidc_config
-
-        out["oidc_config"] = capo_sagemaker.types.oidc_config.deserialize_aws_json_1_1(
-            data["OidcConfig"]
-        )
-    if data.get("SourceIpConfig") is not None:
-        import capo_sagemaker.types.source_ip_config
-
-        out["source_ip_config"] = (
-            capo_sagemaker.types.source_ip_config.deserialize_aws_json_1_1(
-                data["SourceIpConfig"]
-            )
-        )
-    if data.get("WorkforceName") is not None:
-        out["workforce_name"] = data["WorkforceName"]
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("WorkforceVpcConfig") is not None:
-        import capo_sagemaker.types.workforce_vpc_config_request
-
-        out["workforce_vpc_config"] = (
-            capo_sagemaker.types.workforce_vpc_config_request.deserialize_aws_json_1_1(
-                data["WorkforceVpcConfig"]
-            )
-        )
-    if data.get("IpAddressType") is not None:
-        import capo_sagemaker.types.workforce_ip_address_type
-
-        out["ip_address_type"] = (
-            capo_sagemaker.types.workforce_ip_address_type.deserialize_aws_json_1_1(
-                data["IpAddressType"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateWorkforceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oidc_config" in value:

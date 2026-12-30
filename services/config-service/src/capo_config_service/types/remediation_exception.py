@@ -31,22 +31,6 @@ class RemediationException(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationException) -> dict:
-    out: dict = {}
-    out["ConfigRuleName"] = value["config_rule_name"]
-    out["ResourceType"] = value["resource_type"]
-    out["ResourceId"] = value["resource_id"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "expiration_time" in value:
-        import capo_config_service.types.date
-
-        out["ExpirationTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-            value["expiration_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RemediationException:
     out: RemediationException = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:

@@ -15,9 +15,5 @@ ArtifactHttpMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactHttpMethod) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ArtifactHttpMethod:
     return cast(ArtifactHttpMethod, data)

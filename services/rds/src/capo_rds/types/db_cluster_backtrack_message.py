@@ -21,20 +21,6 @@ class DBClusterBacktrackMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBClusterBacktrackMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "db_cluster_backtracks" in value:
-        import capo_rds.types.db_cluster_backtrack_list
-
-        capo_rds.types.db_cluster_backtrack_list.serialize_query(
-            value["db_cluster_backtracks"], pairs, f"{key_prefix}DBClusterBacktracks"
-        )
-
-
 def deserialize_query(el: Element) -> DBClusterBacktrackMessage:
     out: DBClusterBacktrackMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

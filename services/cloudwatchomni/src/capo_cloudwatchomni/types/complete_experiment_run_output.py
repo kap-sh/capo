@@ -16,16 +16,6 @@ class CompleteExperimentRunOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CompleteExperimentRunOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.experiment_run_details
-
-    out["run"] = capo_cloudwatchomni.types.experiment_run_details.serialize_cbor(
-        value["run"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CompleteExperimentRunOutput:
     out: CompleteExperimentRunOutput = {}  # type: ignore[typeddict-item]
     if data.get("run") is not None:

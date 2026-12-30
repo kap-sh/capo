@@ -31,43 +31,6 @@ class GuardrailAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAssessment) -> dict:
-    out: dict = {}
-    if "topic_policy" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_topic_policy_assessment
-
-        out["topicPolicy"] = (
-            capo_bedrock_agent_runtime.types.guardrail_topic_policy_assessment.serialize_json(
-                value["topic_policy"]
-            )
-        )
-    if "content_policy" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_content_policy_assessment
-
-        out["contentPolicy"] = (
-            capo_bedrock_agent_runtime.types.guardrail_content_policy_assessment.serialize_json(
-                value["content_policy"]
-            )
-        )
-    if "word_policy" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_word_policy_assessment
-
-        out["wordPolicy"] = (
-            capo_bedrock_agent_runtime.types.guardrail_word_policy_assessment.serialize_json(
-                value["word_policy"]
-            )
-        )
-    if "sensitive_information_policy" in value:
-        import capo_bedrock_agent_runtime.types.guardrail_sensitive_information_policy_assessment
-
-        out["sensitiveInformationPolicy"] = (
-            capo_bedrock_agent_runtime.types.guardrail_sensitive_information_policy_assessment.serialize_json(
-                value["sensitive_information_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GuardrailAssessment:
     out: GuardrailAssessment = {}  # type: ignore[typeddict-item]
     if data.get("topicPolicy") is not None:

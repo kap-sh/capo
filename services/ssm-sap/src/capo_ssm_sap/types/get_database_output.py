@@ -17,19 +17,6 @@ class GetDatabaseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDatabaseOutput) -> dict:
-    out: dict = {}
-    if "database" in value:
-        import capo_ssm_sap.types.database
-
-        out["Database"] = capo_ssm_sap.types.database.serialize_json(value["database"])
-    if "tags" in value:
-        import capo_ssm_sap.types.tag_map
-
-        out["Tags"] = capo_ssm_sap.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetDatabaseOutput:
     out: GetDatabaseOutput = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:

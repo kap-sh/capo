@@ -23,17 +23,6 @@ class PricingCurrencyAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PricingCurrencyAmount) -> dict:
-    out: dict = {}
-    if "amount" in value:
-        out["amount"] = value["amount"]
-    if "max_adjustment_amount" in value:
-        out["maxAdjustmentAmount"] = value["max_adjustment_amount"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PricingCurrencyAmount:
     out: PricingCurrencyAmount = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
@@ -46,17 +35,6 @@ def deserialize_aws_json_1_0(data: dict) -> PricingCurrencyAmount:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PricingCurrencyAmount) -> dict:
-    out: dict = {}
-    if "amount" in value:
-        out["amount"] = value["amount"]
-    if "max_adjustment_amount" in value:
-        out["maxAdjustmentAmount"] = value["max_adjustment_amount"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> PricingCurrencyAmount:
     out: PricingCurrencyAmount = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:

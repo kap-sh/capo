@@ -20,21 +20,6 @@ class ChallengeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChallengeResponse) -> dict:
-    out: dict = {}
-    if "response_code" in value:
-        out["ResponseCode"] = value["response_code"]
-    if "solve_timestamp" in value:
-        out["SolveTimestamp"] = value["solve_timestamp"]
-    if "failure_reason" in value:
-        import capo_wafv2.types.failure_reason
-
-        out["FailureReason"] = capo_wafv2.types.failure_reason.serialize_aws_json_1_1(
-            value["failure_reason"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ChallengeResponse:
     out: ChallengeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResponseCode") is not None:

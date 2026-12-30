@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.pi#FineGrainedAction``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 FineGrainedAction: TypeAlias = Literal[
     "DescribeDimensionKeys",
@@ -14,14 +14,6 @@ def serialize_aws_json_1_1(value: FineGrainedAction) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FineGrainedAction:
-    return cast(FineGrainedAction, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: FineGrainedAction) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> FineGrainedAction:
-    return cast(FineGrainedAction, data)

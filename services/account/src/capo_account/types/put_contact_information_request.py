@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_account.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_account.types.account_id
     import capo_account.types.contact_information
@@ -28,25 +26,6 @@ def serialize_json(value: PutContactInformationRequest) -> dict:
     )
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
-    return out
-
-
-def deserialize_json(data: dict) -> PutContactInformationRequest:
-    out: PutContactInformationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactInformation") is not None:
-        import capo_account.types.contact_information
-
-        out["contact_information"] = (
-            capo_account.types.contact_information.deserialize_json(
-                data["ContactInformation"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutContactInformationRequest.contact_information required"
-        )
-    if data.get("AccountId") is not None:
-        out["account_id"] = data["AccountId"]
     return out
 
 

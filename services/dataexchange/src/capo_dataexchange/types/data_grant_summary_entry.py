@@ -44,41 +44,6 @@ class DataGrantSummaryEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataGrantSummaryEntry) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["SenderPrincipal"] = value["sender_principal"]
-    out["ReceiverPrincipal"] = value["receiver_principal"]
-    out["AcceptanceState"] = value["acceptance_state"]
-    if "accepted_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["AcceptedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["accepted_at"]
-        )
-    if "ends_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["EndsAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["ends_at"]
-        )
-    out["DataSetId"] = value["data_set_id"]
-    out["SourceDataSetId"] = value["source_data_set_id"]
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    import capo_dataexchange.types.timestamp
-
-    out["CreatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_dataexchange.types.timestamp
-
-    out["UpdatedAt"] = capo_dataexchange.types.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DataGrantSummaryEntry:
     out: DataGrantSummaryEntry = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.lakeformation#ContextAttributeProviderType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ContextAttributeProviderType: TypeAlias = Literal[
     "IAM",
@@ -11,7 +11,3 @@ ContextAttributeProviderType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ContextAttributeProviderType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ContextAttributeProviderType:
-    return cast(ContextAttributeProviderType, data)

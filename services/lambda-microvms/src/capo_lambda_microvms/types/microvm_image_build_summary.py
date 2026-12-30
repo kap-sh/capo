@@ -35,35 +35,6 @@ class MicrovmImageBuildSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MicrovmImageBuildSummary) -> dict:
-    out: dict = {}
-    out["imageArn"] = value["image_arn"]
-    out["imageVersion"] = value["image_version"]
-    out["buildId"] = value["build_id"]
-    import capo_lambda_microvms.types.build_state
-
-    out["buildState"] = capo_lambda_microvms.types.build_state.serialize_json(
-        value["build_state"]
-    )
-    import capo_lambda_microvms.types.architecture
-
-    out["architecture"] = capo_lambda_microvms.types.architecture.serialize_json(
-        value["architecture"]
-    )
-    import capo_lambda_microvms.types.chipset
-
-    out["chipset"] = capo_lambda_microvms.types.chipset.serialize_json(value["chipset"])
-    out["chipsetGeneration"] = value["chipset_generation"]
-    if "state_reason" in value:
-        out["stateReason"] = value["state_reason"]
-    import capo_lambda_microvms.types._prelude.timestamp
-
-    out["createdAt"] = capo_lambda_microvms.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> MicrovmImageBuildSummary:
     out: MicrovmImageBuildSummary = {}  # type: ignore[typeddict-item]
     if data.get("imageArn") is not None:

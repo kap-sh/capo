@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetRoutingControlStateRequest) -> dict:
     out: dict = {}
     out["RoutingControlArn"] = value["routing_control_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetRoutingControlStateRequest:
-    out: GetRoutingControlStateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RoutingControlArn") is not None:
-        out["routing_control_arn"] = data["RoutingControlArn"]
-    else:
-        out["routing_control_arn"] = ""
-    return out

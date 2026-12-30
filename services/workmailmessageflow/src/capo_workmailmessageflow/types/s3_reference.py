@@ -29,18 +29,3 @@ def serialize_json(value: S3Reference) -> dict:
     if "object_version" in value:
         out["objectVersion"] = value["object_version"]
     return out
-
-
-def deserialize_json(data: dict) -> S3Reference:
-    out: S3Reference = {}  # type: ignore[typeddict-item]
-    if data.get("bucket") is not None:
-        out["bucket"] = data["bucket"]
-    else:
-        out["bucket"] = ""
-    if data.get("key") is not None:
-        out["key"] = data["key"]
-    else:
-        out["key"] = ""
-    if data.get("objectVersion") is not None:
-        out["object_version"] = data["objectVersion"]
-    return out

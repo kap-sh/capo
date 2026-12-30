@@ -12,9 +12,5 @@ ParticipantType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ParticipantType:
     return cast(ParticipantType, data)

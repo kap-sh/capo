@@ -17,15 +17,6 @@ class DeleteLinkRoutingRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLinkRoutingRuleResponse) -> dict:
-    out: dict = {}
-    out["ruleId"] = value["rule_id"]
-    import capo_rtbfabric.types.rule_status
-
-    out["status"] = capo_rtbfabric.types.rule_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteLinkRoutingRuleResponse:
     out: DeleteLinkRoutingRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:

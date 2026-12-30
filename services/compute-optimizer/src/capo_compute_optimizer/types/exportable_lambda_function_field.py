@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.computeoptimizer#ExportableLambdaFunctionField``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ExportableLambdaFunctionField: TypeAlias = Literal[
     "AccountId",
@@ -42,14 +42,6 @@ def serialize_aws_json_1_0(value: ExportableLambdaFunctionField) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ExportableLambdaFunctionField:
-    return cast(ExportableLambdaFunctionField, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ExportableLambdaFunctionField) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> ExportableLambdaFunctionField:
-    return cast(ExportableLambdaFunctionField, data)

@@ -22,18 +22,3 @@ def serialize_json(value: BatchDeletePhoneNumberRequest) -> dict:
         value["phone_number_ids"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDeletePhoneNumberRequest:
-    out: BatchDeletePhoneNumberRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PhoneNumberIds") is not None:
-        import capo_chime.types.non_empty_string_list
-
-        out["phone_number_ids"] = (
-            capo_chime.types.non_empty_string_list.deserialize_json(
-                data["PhoneNumberIds"]
-            )
-        )
-    else:
-        out["phone_number_ids"] = []
-    return out

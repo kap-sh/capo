@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.dynamodb#ReturnValue``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ReturnValue: TypeAlias = Literal[
     "NONE",
@@ -14,7 +14,3 @@ ReturnValue: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ReturnValue) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> ReturnValue:
-    return cast(ReturnValue, data)

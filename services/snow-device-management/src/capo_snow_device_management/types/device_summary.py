@@ -23,23 +23,6 @@ class DeviceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeviceSummary) -> dict:
-    out: dict = {}
-    if "managed_device_id" in value:
-        out["managedDeviceId"] = value["managed_device_id"]
-    if "managed_device_arn" in value:
-        out["managedDeviceArn"] = value["managed_device_arn"]
-    if "associated_with_job" in value:
-        out["associatedWithJob"] = value["associated_with_job"]
-    if "tags" in value:
-        import capo_snow_device_management.types.tag_map
-
-        out["tags"] = capo_snow_device_management.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeviceSummary:
     out: DeviceSummary = {}  # type: ignore[typeddict-item]
     if data.get("managedDeviceId") is not None:

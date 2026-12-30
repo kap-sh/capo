@@ -40,22 +40,3 @@ def serialize_aws_json_1_1(value: ListEngagementsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListEngagementsRequest:
-    out: ListEngagementsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("IncidentId") is not None:
-        out["incident_id"] = data["IncidentId"]
-    if data.get("TimeRangeValue") is not None:
-        import capo_ssm_contacts.types.time_range
-
-        out["time_range_value"] = (
-            capo_ssm_contacts.types.time_range.deserialize_aws_json_1_1(
-                data["TimeRangeValue"]
-            )
-        )
-    return out

@@ -58,69 +58,6 @@ class DescribeConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionResponse) -> dict:
-    out: dict = {}
-    if "connection_arn" in value:
-        out["ConnectionArn"] = value["connection_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "connection_state" in value:
-        import capo_cloudwatch_events.types.connection_state
-
-        out["ConnectionState"] = (
-            capo_cloudwatch_events.types.connection_state.serialize_aws_json_1_1(
-                value["connection_state"]
-            )
-        )
-    if "state_reason" in value:
-        out["StateReason"] = value["state_reason"]
-    if "authorization_type" in value:
-        import capo_cloudwatch_events.types.connection_authorization_type
-
-        out["AuthorizationType"] = (
-            capo_cloudwatch_events.types.connection_authorization_type.serialize_aws_json_1_1(
-                value["authorization_type"]
-            )
-        )
-    if "secret_arn" in value:
-        out["SecretArn"] = value["secret_arn"]
-    if "auth_parameters" in value:
-        import capo_cloudwatch_events.types.connection_auth_response_parameters
-
-        out["AuthParameters"] = (
-            capo_cloudwatch_events.types.connection_auth_response_parameters.serialize_aws_json_1_1(
-                value["auth_parameters"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["CreationTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["creation_time"]
-            )
-        )
-    if "last_modified_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["LastModifiedTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["last_modified_time"]
-            )
-        )
-    if "last_authorized_time" in value:
-        import capo_cloudwatch_events.types.timestamp
-
-        out["LastAuthorizedTime"] = (
-            capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-                value["last_authorized_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
     out: DescribeConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.currency_code_values
     import capo_ec2.types.double
@@ -49,23 +47,3 @@ def serialize_ec2_query(
         capo_ec2.types.currency_code_values.serialize_ec2_query(
             value["currency_code"], pairs, f"{key_prefix}CurrencyCode"
         )
-
-
-def deserialize_ec2_query(el: Element) -> PriceScheduleSpecification:
-    out: PriceScheduleSpecification = {}  # type: ignore[typeddict-item]
-    child_term = el.find("term")
-    if child_term is not None:
-        out["term"] = int(child_term.text or "")
-    child_price = el.find("price")
-    if child_price is not None:
-        out["price"] = float(child_price.text or "")
-    child_currency_code = el.find("currencyCode")
-    if child_currency_code is not None:
-        import capo_ec2.types.currency_code_values
-
-        out["currency_code"] = (
-            capo_ec2.types.currency_code_values.deserialize_ec2_query(
-                child_currency_code
-            )
-        )
-    return out

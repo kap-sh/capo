@@ -23,26 +23,6 @@ class ChangeSetHookTargetDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ChangeSetHookTargetDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "target_type" in value:
-        import capo_cloudformation.types.hook_target_type
-
-        capo_cloudformation.types.hook_target_type.serialize_query(
-            value["target_type"], pairs, f"{key_prefix}TargetType"
-        )
-    if "resource_target_details" in value:
-        import capo_cloudformation.types.change_set_hook_resource_target_details
-
-        capo_cloudformation.types.change_set_hook_resource_target_details.serialize_query(
-            value["resource_target_details"],
-            pairs,
-            f"{key_prefix}ResourceTargetDetails",
-        )
-
-
 def deserialize_query(el: Element) -> ChangeSetHookTargetDetails:
     out: ChangeSetHookTargetDetails = {}  # type: ignore[typeddict-item]
     child_target_type = el.find("TargetType")

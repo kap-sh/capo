@@ -23,18 +23,3 @@ class GetCollectorDataAccessAuthorizationInput(TypedDict, closed=True):
 def serialize_json(value: GetCollectorDataAccessAuthorizationInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCollectorDataAccessAuthorizationInput:
-    out: GetCollectorDataAccessAuthorizationInput = {}  # type: ignore[typeddict-item]
-    if data.get("accountId") is not None:
-        out["account_id"] = data["accountId"]
-    else:
-        out["account_id"] = ""
-    if data.get("collectorId") is not None:
-        out["collector_id"] = data["collectorId"]
-    else:
-        out["collector_id"] = ""
-    if data.get("environmentArn") is not None:
-        out["environment_arn"] = data["environmentArn"]
-    return out

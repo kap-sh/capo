@@ -16,19 +16,6 @@ class DescribeContinuousBackupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeContinuousBackupsOutput) -> dict:
-    out: dict = {}
-    if "continuous_backups_description" in value:
-        import capo_dynamodb.types.continuous_backups_description
-
-        out["ContinuousBackupsDescription"] = (
-            capo_dynamodb.types.continuous_backups_description.serialize_aws_json_1_0(
-                value["continuous_backups_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeContinuousBackupsOutput:
     out: DescribeContinuousBackupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContinuousBackupsDescription") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: LambdaEventSourceList) -> list:
     for item in value:
         out.append(capo_greengrassv2.types.lambda_event_source.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> LambdaEventSourceList:
-    import capo_greengrassv2.types.lambda_event_source
-
-    out: LambdaEventSourceList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_greengrassv2.types.lambda_event_source.deserialize_json(item))
-    return out

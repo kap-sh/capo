@@ -17,18 +17,6 @@ class QueryAssistantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryAssistantResponse) -> dict:
-    out: dict = {}
-    import capo_wisdom.types.query_results_list
-
-    out["results"] = capo_wisdom.types.query_results_list.serialize_json(
-        value["results"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueryAssistantResponse:
     out: QueryAssistantResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:

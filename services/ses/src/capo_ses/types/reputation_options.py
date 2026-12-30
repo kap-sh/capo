@@ -21,30 +21,6 @@ class ReputationOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ReputationOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}SendingEnabled",
-            "true" if value.get("sending_enabled", False) else "false",
-        )
-    )
-    pairs.append(
-        (
-            f"{key_prefix}ReputationMetricsEnabled",
-            "true" if value.get("reputation_metrics_enabled", False) else "false",
-        )
-    )
-    if "last_fresh_start" in value:
-        import capo_ses.types.last_fresh_start
-
-        capo_ses.types.last_fresh_start.serialize_query(
-            value["last_fresh_start"], pairs, f"{key_prefix}LastFreshStart"
-        )
-
-
 def deserialize_query(el: Element) -> ReputationOptions:
     out: ReputationOptions = {}  # type: ignore[typeddict-item]
     child_sending_enabled = el.find("SendingEnabled")

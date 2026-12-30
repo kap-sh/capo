@@ -36,45 +36,6 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Insight) -> dict:
-    out: dict = {}
-    if "insight_id" in value:
-        out["InsightId"] = value["insight_id"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "type" in value:
-        import capo_opensearch.types.insight_type
-
-        out["Type"] = capo_opensearch.types.insight_type.serialize_json(value["type"])
-    if "priority" in value:
-        import capo_opensearch.types.insight_priority_level
-
-        out["Priority"] = capo_opensearch.types.insight_priority_level.serialize_json(
-            value["priority"]
-        )
-    if "status" in value:
-        import capo_opensearch.types.insight_status
-
-        out["Status"] = capo_opensearch.types.insight_status.serialize_json(
-            value["status"]
-        )
-    if "creation_time" in value:
-        import capo_opensearch.types.update_timestamp
-
-        out["CreationTime"] = capo_opensearch.types.update_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "update_time" in value:
-        import capo_opensearch.types.update_timestamp
-
-        out["UpdateTime"] = capo_opensearch.types.update_timestamp.serialize_json(
-            value["update_time"]
-        )
-    if "is_experimental" in value:
-        out["IsExperimental"] = value["is_experimental"]
-    return out
-
-
 def deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:

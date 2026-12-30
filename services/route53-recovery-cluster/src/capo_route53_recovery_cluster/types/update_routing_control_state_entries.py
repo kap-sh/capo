@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: UpdateRoutingControlStateEntries) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> UpdateRoutingControlStateEntries:
-    import capo_route53_recovery_cluster.types.update_routing_control_state_entry
-
-    out: UpdateRoutingControlStateEntries = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_route53_recovery_cluster.types.update_routing_control_state_entry.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

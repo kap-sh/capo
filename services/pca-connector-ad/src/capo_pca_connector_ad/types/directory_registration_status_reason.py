@@ -13,9 +13,5 @@ DirectoryRegistrationStatusReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectoryRegistrationStatusReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> DirectoryRegistrationStatusReason:
     return cast(DirectoryRegistrationStatusReason, data)

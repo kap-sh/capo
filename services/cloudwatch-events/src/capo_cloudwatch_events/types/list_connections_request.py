@@ -44,22 +44,3 @@ def serialize_aws_json_1_1(value: ListConnectionsRequest) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListConnectionsRequest:
-    out: ListConnectionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NamePrefix") is not None:
-        out["name_prefix"] = data["NamePrefix"]
-    if data.get("ConnectionState") is not None:
-        import capo_cloudwatch_events.types.connection_state
-
-        out["connection_state"] = (
-            capo_cloudwatch_events.types.connection_state.deserialize_aws_json_1_1(
-                data["ConnectionState"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

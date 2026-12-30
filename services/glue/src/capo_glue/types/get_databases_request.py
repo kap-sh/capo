@@ -57,30 +57,3 @@ def serialize_aws_json_1_1(value: GetDatabasesRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetDatabasesRequest:
-    out: GetDatabasesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogId") is not None:
-        out["catalog_id"] = data["CatalogId"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ResourceShareType") is not None:
-        import capo_glue.types.resource_share_type
-
-        out["resource_share_type"] = (
-            capo_glue.types.resource_share_type.deserialize_aws_json_1_1(
-                data["ResourceShareType"]
-            )
-        )
-    if data.get("AttributesToGet") is not None:
-        import capo_glue.types.database_attributes_list
-
-        out["attributes_to_get"] = (
-            capo_glue.types.database_attributes_list.deserialize_aws_json_1_1(
-                data["AttributesToGet"]
-            )
-        )
-    return out

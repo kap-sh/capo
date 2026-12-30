@@ -53,57 +53,6 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Member) -> dict:
-    out: dict = {}
-    if "network_id" in value:
-        out["NetworkId"] = value["network_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "framework_attributes" in value:
-        import capo_managedblockchain.types.member_framework_attributes
-
-        out["FrameworkAttributes"] = (
-            capo_managedblockchain.types.member_framework_attributes.serialize_json(
-                value["framework_attributes"]
-            )
-        )
-    if "log_publishing_configuration" in value:
-        import capo_managedblockchain.types.member_log_publishing_configuration
-
-        out["LogPublishingConfiguration"] = (
-            capo_managedblockchain.types.member_log_publishing_configuration.serialize_json(
-                value["log_publishing_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_managedblockchain.types.member_status
-
-        out["Status"] = capo_managedblockchain.types.member_status.serialize_json(
-            value["status"]
-        )
-    if "creation_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["CreationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "tags" in value:
-        import capo_managedblockchain.types.output_tag_map
-
-        out["Tags"] = capo_managedblockchain.types.output_tag_map.serialize_json(
-            value["tags"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("NetworkId") is not None:

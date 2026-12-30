@@ -17,18 +17,6 @@ class BatchGetAttributeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAttributeOutput) -> dict:
-    out: dict = {}
-    out["attributeIdentifier"] = value["attribute_identifier"]
-    if "forms" in value:
-        import capo_datazone.types.form_output_list
-
-        out["forms"] = capo_datazone.types.form_output_list.serialize_json(
-            value["forms"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetAttributeOutput:
     out: BatchGetAttributeOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributeIdentifier") is not None:

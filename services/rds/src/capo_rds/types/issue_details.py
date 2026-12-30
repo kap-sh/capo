@@ -18,20 +18,6 @@ class IssueDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: IssueDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "performance_issue_details" in value:
-        import capo_rds.types.performance_issue_details
-
-        capo_rds.types.performance_issue_details.serialize_query(
-            value["performance_issue_details"],
-            pairs,
-            f"{key_prefix}PerformanceIssueDetails",
-        )
-
-
 def deserialize_query(el: Element) -> IssueDetails:
     out: IssueDetails = {}  # type: ignore[typeddict-item]
     child_performance_issue_details = el.find("PerformanceIssueDetails")

@@ -44,37 +44,6 @@ class HypervisorDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HypervisorDetails) -> dict:
-    out: dict = {}
-    if "host" in value:
-        out["Host"] = value["host"]
-    if "hypervisor_arn" in value:
-        out["HypervisorArn"] = value["hypervisor_arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "log_group_arn" in value:
-        out["LogGroupArn"] = value["log_group_arn"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "last_successful_metadata_sync_time" in value:
-        import capo_backup_gateway.types.time
-
-        out["LastSuccessfulMetadataSyncTime"] = (
-            capo_backup_gateway.types.time.serialize_aws_json_1_0(
-                value["last_successful_metadata_sync_time"]
-            )
-        )
-    if "latest_metadata_sync_status_message" in value:
-        out["LatestMetadataSyncStatusMessage"] = value[
-            "latest_metadata_sync_status_message"
-        ]
-    if "latest_metadata_sync_status" in value:
-        out["LatestMetadataSyncStatus"] = value["latest_metadata_sync_status"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> HypervisorDetails:
     out: HypervisorDetails = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
@@ -107,37 +76,6 @@ def deserialize_aws_json_1_0(data: dict) -> HypervisorDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HypervisorDetails) -> dict:
-    out: dict = {}
-    if "host" in value:
-        out["Host"] = value["host"]
-    if "hypervisor_arn" in value:
-        out["HypervisorArn"] = value["hypervisor_arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "log_group_arn" in value:
-        out["LogGroupArn"] = value["log_group_arn"]
-    if "state" in value:
-        out["State"] = value["state"]
-    if "last_successful_metadata_sync_time" in value:
-        import capo_backup_gateway.types.time
-
-        out["LastSuccessfulMetadataSyncTime"] = (
-            capo_backup_gateway.types.time.serialize_cbor(
-                value["last_successful_metadata_sync_time"]
-            )
-        )
-    if "latest_metadata_sync_status_message" in value:
-        out["LatestMetadataSyncStatusMessage"] = value[
-            "latest_metadata_sync_status_message"
-        ]
-    if "latest_metadata_sync_status" in value:
-        out["LatestMetadataSyncStatus"] = value["latest_metadata_sync_status"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> HypervisorDetails:
     out: HypervisorDetails = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:

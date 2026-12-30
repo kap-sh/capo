@@ -38,45 +38,6 @@ class DescribeDashboardSnapshotJobResultResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDashboardSnapshotJobResultResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "job_status" in value:
-        import capo_quicksight.types.snapshot_job_status
-
-        out["JobStatus"] = capo_quicksight.types.snapshot_job_status.serialize_json(
-            value["job_status"]
-        )
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "result" in value:
-        import capo_quicksight.types.snapshot_job_result
-
-        out["Result"] = capo_quicksight.types.snapshot_job_result.serialize_json(
-            value["result"]
-        )
-    if "error_info" in value:
-        import capo_quicksight.types.snapshot_job_error_info
-
-        out["ErrorInfo"] = capo_quicksight.types.snapshot_job_error_info.serialize_json(
-            value["error_info"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResultResponse:
     out: DescribeDashboardSnapshotJobResultResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

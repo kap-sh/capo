@@ -16,19 +16,6 @@ class GetPipelineExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPipelineExecutionOutput) -> dict:
-    out: dict = {}
-    if "pipeline_execution" in value:
-        import capo_codepipeline.types.pipeline_execution
-
-        out["pipelineExecution"] = (
-            capo_codepipeline.types.pipeline_execution.serialize_aws_json_1_1(
-                value["pipeline_execution"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPipelineExecutionOutput:
     out: GetPipelineExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecution") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetPipelineExecutionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPipelineExecutionOutput) -> dict:
-    out: dict = {}
-    if "pipeline_execution" in value:
-        import capo_codepipeline.types.pipeline_execution
-
-        out["pipelineExecution"] = (
-            capo_codepipeline.types.pipeline_execution.serialize_cbor(
-                value["pipeline_execution"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetPipelineExecutionOutput:
     out: GetPipelineExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecution") is not None:

@@ -34,22 +34,3 @@ def serialize_aws_json_1_1(value: PutEvaluationsRequest) -> dict:
     if "test_mode" in value:
         out["TestMode"] = value["test_mode"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutEvaluationsRequest:
-    out: PutEvaluationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Evaluations") is not None:
-        import capo_config_service.types.evaluations
-
-        out["evaluations"] = (
-            capo_config_service.types.evaluations.deserialize_aws_json_1_1(
-                data["Evaluations"]
-            )
-        )
-    if data.get("ResultToken") is not None:
-        out["result_token"] = data["ResultToken"]
-    else:
-        out["result_token"] = ""
-    if data.get("TestMode") is not None:
-        out["test_mode"] = data["TestMode"]
-    return out

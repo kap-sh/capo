@@ -53,63 +53,6 @@ class ScalingActivity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingActivity) -> dict:
-    out: dict = {}
-    out["ActivityId"] = value["activity_id"]
-    import capo_application_auto_scaling.types.service_namespace
-
-    out["ServiceNamespace"] = (
-        capo_application_auto_scaling.types.service_namespace.serialize_aws_json_1_1(
-            value["service_namespace"]
-        )
-    )
-    out["ResourceId"] = value["resource_id"]
-    import capo_application_auto_scaling.types.scalable_dimension
-
-    out["ScalableDimension"] = (
-        capo_application_auto_scaling.types.scalable_dimension.serialize_aws_json_1_1(
-            value["scalable_dimension"]
-        )
-    )
-    out["Description"] = value["description"]
-    out["Cause"] = value["cause"]
-    import capo_application_auto_scaling.types.timestamp_type
-
-    out["StartTime"] = (
-        capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    )
-    if "end_time" in value:
-        import capo_application_auto_scaling.types.timestamp_type
-
-        out["EndTime"] = (
-            capo_application_auto_scaling.types.timestamp_type.serialize_aws_json_1_1(
-                value["end_time"]
-            )
-        )
-    import capo_application_auto_scaling.types.scaling_activity_status_code
-
-    out["StatusCode"] = (
-        capo_application_auto_scaling.types.scaling_activity_status_code.serialize_aws_json_1_1(
-            value["status_code"]
-        )
-    )
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    if "details" in value:
-        out["Details"] = value["details"]
-    if "not_scaled_reasons" in value:
-        import capo_application_auto_scaling.types.not_scaled_reasons
-
-        out["NotScaledReasons"] = (
-            capo_application_auto_scaling.types.not_scaled_reasons.serialize_aws_json_1_1(
-                value["not_scaled_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
     out: ScalingActivity = {}  # type: ignore[typeddict-item]
     if data.get("ActivityId") is not None:

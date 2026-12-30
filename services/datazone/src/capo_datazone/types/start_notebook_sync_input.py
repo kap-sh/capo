@@ -60,41 +60,6 @@ def serialize_json(value: StartNotebookSyncInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartNotebookSyncInput:
-    out: StartNotebookSyncInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("owningProjectIdentifier") is not None:
-        out["owning_project_identifier"] = data["owningProjectIdentifier"]
-    else:
-        out["owning_project_identifier"] = ""
-    if data.get("sourceLocation") is not None:
-        import capo_datazone.types.source_location
-
-        out["source_location"] = capo_datazone.types.source_location.deserialize_json(
-            data["sourceLocation"]
-        )
-    else:
-        out["source_location"] = {"$unknown": {"name": ""}}
-    if data.get("gitMetadata") is not None:
-        import capo_datazone.types.git_metadata
-
-        out["git_metadata"] = capo_datazone.types.git_metadata.deserialize_json(
-            data["gitMetadata"]
-        )
-    if data.get("notebookId") is not None:
-        out["notebook_id"] = data["notebookId"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: StartNotebookSyncInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_location" in value:

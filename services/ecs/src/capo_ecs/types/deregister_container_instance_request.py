@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: DeregisterContainerInstanceRequest) -> dict:
     if "force" in value:
         out["force"] = value["force"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeregisterContainerInstanceRequest:
-    out: DeregisterContainerInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("containerInstance") is not None:
-        out["container_instance"] = data["containerInstance"]
-    else:
-        out["container_instance"] = ""
-    if data.get("force") is not None:
-        out["force"] = data["force"]
-    return out

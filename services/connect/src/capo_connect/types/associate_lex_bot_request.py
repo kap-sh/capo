@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_connect.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connect.types.client_token
     import capo_connect.types.instance_id
@@ -29,21 +27,4 @@ def serialize_json(value: AssociateLexBotRequest) -> dict:
     out["LexBot"] = capo_connect.types.lex_bot.serialize_json(value["lex_bot"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> AssociateLexBotRequest:
-    out: AssociateLexBotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("LexBot") is not None:
-        import capo_connect.types.lex_bot
-
-        out["lex_bot"] = capo_connect.types.lex_bot.deserialize_json(data["LexBot"])
-    else:
-        raise DeserializationError("AssociateLexBotRequest.lex_bot required")
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
     return out

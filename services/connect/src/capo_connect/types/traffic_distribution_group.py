@@ -41,34 +41,6 @@ class TrafficDistributionGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficDistributionGroup) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "instance_arn" in value:
-        out["InstanceArn"] = value["instance_arn"]
-    if "status" in value:
-        import capo_connect.types.traffic_distribution_group_status
-
-        out["Status"] = (
-            capo_connect.types.traffic_distribution_group_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    out["IsDefault"] = value.get("is_default", False)
-    return out
-
-
 def deserialize_json(data: dict) -> TrafficDistributionGroup:
     out: TrafficDistributionGroup = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

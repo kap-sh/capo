@@ -28,18 +28,3 @@ def serialize_json(value: CreatePartnerInputRequest) -> dict:
 
         out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreatePartnerInputRequest:
-    out: CreatePartnerInputRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InputId") is not None:
-        out["input_id"] = data["InputId"]
-    else:
-        out["input_id"] = ""
-    if data.get("requestId") is not None:
-        out["request_id"] = data["requestId"]
-    if data.get("tags") is not None:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
-    return out

@@ -29,14 +29,3 @@ def serialize_aws_json_1_1(value: UpdateSharedVpcConfigurationRequest) -> dict:
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateSharedVpcConfigurationRequest:
-    out: UpdateSharedVpcConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EnableFsxRouteTableUpdatesFromParticipantAccounts") is not None:
-        out["enable_fsx_route_table_updates_from_participant_accounts"] = data[
-            "EnableFsxRouteTableUpdatesFromParticipantAccounts"
-        ]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    return out

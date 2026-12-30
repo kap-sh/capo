@@ -21,21 +21,6 @@ class DescribeTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTagsResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_application_discovery_service.types.configuration_tag_set
-
-        out["tags"] = (
-            capo_application_discovery_service.types.configuration_tag_set.serialize_aws_json_1_1(
-                value["tags"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeTagsResponse:
     out: DescribeTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

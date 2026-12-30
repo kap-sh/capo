@@ -15,9 +15,5 @@ EventStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EventStatus:
     return cast(EventStatus, data)

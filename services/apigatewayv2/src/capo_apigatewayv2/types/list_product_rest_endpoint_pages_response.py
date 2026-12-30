@@ -19,21 +19,6 @@ class ListProductRestEndpointPagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProductRestEndpointPagesResponse) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_apigatewayv2.types.__list_of_product_rest_endpoint_page_summary_no_body
-
-        out["items"] = (
-            capo_apigatewayv2.types.__list_of_product_rest_endpoint_page_summary_no_body.serialize_json(
-                value["items"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProductRestEndpointPagesResponse:
     out: ListProductRestEndpointPagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

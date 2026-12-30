@@ -21,20 +21,6 @@ class DBEngineVersionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DBEngineVersionMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-    if "db_engine_versions" in value:
-        import capo_rds.types.db_engine_version_list
-
-        capo_rds.types.db_engine_version_list.serialize_query(
-            value["db_engine_versions"], pairs, f"{key_prefix}DBEngineVersions"
-        )
-
-
 def deserialize_query(el: Element) -> DBEngineVersionMessage:
     out: DBEngineVersionMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")

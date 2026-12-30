@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_ecs.errors import DeserializationError, SerializationError
+from capo_ecs.errors import DeserializationError
 from capo_ecs.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -21,23 +21,6 @@ DescribeGatewayConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGatewayConfiguration) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DescribeGatewayConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "hostSharedAlb" in value:
-        import capo_ecs.types.describe_gateway_alb_configuration
-
-        return {
-            "hostSharedAlb": capo_ecs.types.describe_gateway_alb_configuration.serialize_aws_json_1_1(
-                value["hostSharedAlb"]
-            )
-        }
-    else:
-        raise SerializationError("DescribeGatewayConfiguration: no variant present")
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayConfiguration:
     if data.get("hostSharedAlb") is not None:
         import capo_ecs.types.describe_gateway_alb_configuration

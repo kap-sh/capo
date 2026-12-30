@@ -22,21 +22,6 @@ class ListGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupsResponse) -> dict:
-    out: dict = {}
-    if "group_list" in value:
-        import capo_quicksight.types.group_list
-
-        out["GroupList"] = capo_quicksight.types.group_list.serialize_json(
-            value["group_list"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGroupsResponse:
     out: ListGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupList") is not None:

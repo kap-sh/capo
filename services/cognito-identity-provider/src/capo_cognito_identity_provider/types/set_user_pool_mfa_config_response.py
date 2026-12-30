@@ -36,51 +36,6 @@ class SetUserPoolMfaConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetUserPoolMfaConfigResponse) -> dict:
-    out: dict = {}
-    if "sms_mfa_configuration" in value:
-        import capo_cognito_identity_provider.types.sms_mfa_config_type
-
-        out["SmsMfaConfiguration"] = (
-            capo_cognito_identity_provider.types.sms_mfa_config_type.serialize_aws_json_1_1(
-                value["sms_mfa_configuration"]
-            )
-        )
-    if "software_token_mfa_configuration" in value:
-        import capo_cognito_identity_provider.types.software_token_mfa_config_type
-
-        out["SoftwareTokenMfaConfiguration"] = (
-            capo_cognito_identity_provider.types.software_token_mfa_config_type.serialize_aws_json_1_1(
-                value["software_token_mfa_configuration"]
-            )
-        )
-    if "email_mfa_configuration" in value:
-        import capo_cognito_identity_provider.types.email_mfa_config_type
-
-        out["EmailMfaConfiguration"] = (
-            capo_cognito_identity_provider.types.email_mfa_config_type.serialize_aws_json_1_1(
-                value["email_mfa_configuration"]
-            )
-        )
-    if "mfa_configuration" in value:
-        import capo_cognito_identity_provider.types.user_pool_mfa_type
-
-        out["MfaConfiguration"] = (
-            capo_cognito_identity_provider.types.user_pool_mfa_type.serialize_aws_json_1_1(
-                value["mfa_configuration"]
-            )
-        )
-    if "web_authn_configuration" in value:
-        import capo_cognito_identity_provider.types.web_authn_configuration_type
-
-        out["WebAuthnConfiguration"] = (
-            capo_cognito_identity_provider.types.web_authn_configuration_type.serialize_aws_json_1_1(
-                value["web_authn_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SetUserPoolMfaConfigResponse:
     out: SetUserPoolMfaConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("SmsMfaConfiguration") is not None:

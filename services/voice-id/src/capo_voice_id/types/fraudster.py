@@ -27,29 +27,6 @@ class Fraudster(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Fraudster) -> dict:
-    out: dict = {}
-    if "domain_id" in value:
-        out["DomainId"] = value["domain_id"]
-    if "generated_fraudster_id" in value:
-        out["GeneratedFraudsterId"] = value["generated_fraudster_id"]
-    if "created_at" in value:
-        import capo_voice_id.types.timestamp
-
-        out["CreatedAt"] = capo_voice_id.types.timestamp.serialize_aws_json_1_0(
-            value["created_at"]
-        )
-    if "watchlist_ids" in value:
-        import capo_voice_id.types.response_watchlist_ids
-
-        out["WatchlistIds"] = (
-            capo_voice_id.types.response_watchlist_ids.serialize_aws_json_1_0(
-                value["watchlist_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Fraudster:
     out: Fraudster = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:

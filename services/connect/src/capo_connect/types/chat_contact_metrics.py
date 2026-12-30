@@ -37,37 +37,6 @@ class ChatContactMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatContactMetrics) -> dict:
-    out: dict = {}
-    if "multi_party" in value:
-        out["MultiParty"] = value["multi_party"]
-    if "total_messages" in value:
-        out["TotalMessages"] = value["total_messages"]
-    if "total_bot_messages" in value:
-        out["TotalBotMessages"] = value["total_bot_messages"]
-    if "total_bot_message_length_in_chars" in value:
-        out["TotalBotMessageLengthInChars"] = value["total_bot_message_length_in_chars"]
-    if "conversation_close_time_in_millis" in value:
-        out["ConversationCloseTimeInMillis"] = value[
-            "conversation_close_time_in_millis"
-        ]
-    if "conversation_turn_count" in value:
-        out["ConversationTurnCount"] = value["conversation_turn_count"]
-    if "agent_first_response_timestamp" in value:
-        import capo_connect.types.timestamp
-
-        out["AgentFirstResponseTimestamp"] = (
-            capo_connect.types.timestamp.serialize_json(
-                value["agent_first_response_timestamp"]
-            )
-        )
-    if "agent_first_response_time_in_millis" in value:
-        out["AgentFirstResponseTimeInMillis"] = value[
-            "agent_first_response_time_in_millis"
-        ]
-    return out
-
-
 def deserialize_json(data: dict) -> ChatContactMetrics:
     out: ChatContactMetrics = {}  # type: ignore[typeddict-item]
     if data.get("MultiParty") is not None:

@@ -14,17 +14,6 @@ class CancelFlowExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelFlowExecutionsResponse) -> dict:
-    out: dict = {}
-    if "invalid_executions" in value:
-        import capo_appflow.types.execution_ids
-
-        out["invalidExecutions"] = capo_appflow.types.execution_ids.serialize_json(
-            value["invalid_executions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CancelFlowExecutionsResponse:
     out: CancelFlowExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("invalidExecutions") is not None:

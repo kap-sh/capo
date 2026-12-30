@@ -65,31 +65,6 @@ def serialize_aws_json_1_1(value: SelfManagedActiveDirectoryConfiguration) -> di
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SelfManagedActiveDirectoryConfiguration:
-    out: SelfManagedActiveDirectoryConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    if data.get("OrganizationalUnitDistinguishedName") is not None:
-        out["organizational_unit_distinguished_name"] = data[
-            "OrganizationalUnitDistinguishedName"
-        ]
-    if data.get("FileSystemAdministratorsGroup") is not None:
-        out["file_system_administrators_group"] = data["FileSystemAdministratorsGroup"]
-    if data.get("UserName") is not None:
-        out["user_name"] = data["UserName"]
-    if data.get("Password") is not None:
-        out["password"] = data["Password"]
-    if data.get("DnsIps") is not None:
-        import capo_fsx.types.dns_ips
-
-        out["dns_ips"] = capo_fsx.types.dns_ips.deserialize_aws_json_1_1(data["DnsIps"])
-    if data.get("DomainJoinServiceAccountSecret") is not None:
-        out["domain_join_service_account_secret"] = data[
-            "DomainJoinServiceAccountSecret"
-        ]
-    return out
-
-
 def redact_sensitive(value: SelfManagedActiveDirectoryConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:

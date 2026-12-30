@@ -34,39 +34,6 @@ class UpdateServiceSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceSettingsResponse) -> dict:
-    out: dict = {}
-    if "linux_subscriptions_discovery" in value:
-        out["LinuxSubscriptionsDiscovery"] = value["linux_subscriptions_discovery"]
-    if "linux_subscriptions_discovery_settings" in value:
-        import capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings
-
-        out["LinuxSubscriptionsDiscoverySettings"] = (
-            capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings.serialize_json(
-                value["linux_subscriptions_discovery_settings"]
-            )
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "status_message" in value:
-        import capo_license_manager_linux_subscriptions.types.string_map
-
-        out["StatusMessage"] = (
-            capo_license_manager_linux_subscriptions.types.string_map.serialize_json(
-                value["status_message"]
-            )
-        )
-    if "home_regions" in value:
-        import capo_license_manager_linux_subscriptions.types.string_list
-
-        out["HomeRegions"] = (
-            capo_license_manager_linux_subscriptions.types.string_list.serialize_json(
-                value["home_regions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateServiceSettingsResponse:
     out: UpdateServiceSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LinuxSubscriptionsDiscovery") is not None:

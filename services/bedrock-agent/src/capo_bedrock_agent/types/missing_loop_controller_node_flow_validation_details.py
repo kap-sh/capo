@@ -14,12 +14,6 @@ class MissingLoopControllerNodeFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MissingLoopControllerNodeFlowValidationDetails) -> dict:
-    out: dict = {}
-    out["loopNode"] = value["loop_node"]
-    return out
-
-
 def deserialize_json(data: dict) -> MissingLoopControllerNodeFlowValidationDetails:
     out: MissingLoopControllerNodeFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("loopNode") is not None:

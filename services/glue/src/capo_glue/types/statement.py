@@ -31,37 +31,6 @@ class Statement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Statement) -> dict:
-    out: dict = {}
-    out["Id"] = value.get("id", 0)
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "state" in value:
-        import capo_glue.types.statement_state
-
-        out["State"] = capo_glue.types.statement_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "output" in value:
-        import capo_glue.types.statement_output
-
-        out["Output"] = capo_glue.types.statement_output.serialize_aws_json_1_1(
-            value["output"]
-        )
-    out["Progress"] = (
-        "NaN"
-        if value.get("progress", 0) != value.get("progress", 0)
-        else "Infinity"
-        if value.get("progress", 0) == float("inf")
-        else "-Infinity"
-        if value.get("progress", 0) == float("-inf")
-        else value.get("progress", 0)
-    )
-    out["StartedOn"] = value.get("started_on", 0)
-    out["CompletedOn"] = value.get("completed_on", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Statement:
     out: Statement = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

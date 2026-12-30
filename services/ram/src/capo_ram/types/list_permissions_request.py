@@ -57,32 +57,3 @@ def serialize_json(value: ListPermissionsRequest) -> dict:
             value["permission_status"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListPermissionsRequest:
-    out: ListPermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceType") is not None:
-        out["resource_type"] = data["resourceType"]
-    if data.get("resourceOwner") is not None:
-        import capo_ram.types.resource_owner
-
-        out["resource_owner"] = capo_ram.types.resource_owner.deserialize_json(
-            data["resourceOwner"]
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("permissionType") is not None:
-        import capo_ram.types.permission_type_filter
-
-        out["permission_type"] = capo_ram.types.permission_type_filter.deserialize_json(
-            data["permissionType"]
-        )
-    if data.get("permissionStatus") is not None:
-        import capo_ram.types.permission_status
-
-        out["permission_status"] = capo_ram.types.permission_status.deserialize_json(
-            data["permissionStatus"]
-        )
-    return out

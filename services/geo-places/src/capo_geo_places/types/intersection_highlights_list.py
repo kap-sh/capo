@@ -11,15 +11,6 @@ IntersectionHighlightsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntersectionHighlightsList) -> list:
-    import capo_geo_places.types.highlight_list
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_places.types.highlight_list.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> IntersectionHighlightsList:
     import capo_geo_places.types.highlight_list
 

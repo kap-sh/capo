@@ -24,19 +24,6 @@ def serialize_aws_json_1_0(value: SendTaskSuccessInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SendTaskSuccessInput:
-    out: SendTaskSuccessInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskToken") is not None:
-        out["task_token"] = data["taskToken"]
-    else:
-        out["task_token"] = ""
-    if data.get("output") is not None:
-        out["output"] = data["output"]
-    else:
-        out["output"] = ""
-    return out
-
-
 def redact_sensitive(value: SendTaskSuccessInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_token" in value:

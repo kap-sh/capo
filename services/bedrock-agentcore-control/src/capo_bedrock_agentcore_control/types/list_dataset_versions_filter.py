@@ -27,16 +27,3 @@ def serialize_json(value: ListDatasetVersionsFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ListDatasetVersionsFilter:
-    out: ListDatasetVersionsFilter = {}  # type: ignore[typeddict-item]
-    if data.get("exampleCountByField") is not None:
-        import capo_bedrock_agentcore_control.types.example_count_by_field_condition_list
-
-        out["example_count_by_field"] = (
-            capo_bedrock_agentcore_control.types.example_count_by_field_condition_list.deserialize_json(
-                data["exampleCountByField"]
-            )
-        )
-    return out

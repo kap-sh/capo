@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -120,70 +118,6 @@ def serialize_ec2_query(
                 "true" if value["static_routes_only"] else "false",
             )
         )
-
-
-def deserialize_ec2_query(el: Element) -> VpnConnectionOptionsSpecification:
-    out: VpnConnectionOptionsSpecification = {}  # type: ignore[typeddict-item]
-    child_enable_acceleration = el.find("EnableAcceleration")
-    if child_enable_acceleration is not None:
-        out["enable_acceleration"] = (
-            child_enable_acceleration.text or ""
-        ).lower() == "true"
-    child_tunnel_inside_ip_version = el.find("TunnelInsideIpVersion")
-    if child_tunnel_inside_ip_version is not None:
-        import capo_ec2.types.tunnel_inside_ip_version
-
-        out["tunnel_inside_ip_version"] = (
-            capo_ec2.types.tunnel_inside_ip_version.deserialize_ec2_query(
-                child_tunnel_inside_ip_version
-            )
-        )
-    child_tunnel_options = el.find("TunnelOptions")
-    if child_tunnel_options is not None:
-        import capo_ec2.types.vpn_tunnel_options_specifications_list
-
-        out["tunnel_options"] = (
-            capo_ec2.types.vpn_tunnel_options_specifications_list.deserialize_ec2_query(
-                child_tunnel_options
-            )
-        )
-    child_local_ipv4_network_cidr = el.find("LocalIpv4NetworkCidr")
-    if child_local_ipv4_network_cidr is not None:
-        out["local_ipv4_network_cidr"] = str(child_local_ipv4_network_cidr.text or "")
-    child_remote_ipv4_network_cidr = el.find("RemoteIpv4NetworkCidr")
-    if child_remote_ipv4_network_cidr is not None:
-        out["remote_ipv4_network_cidr"] = str(child_remote_ipv4_network_cidr.text or "")
-    child_local_ipv6_network_cidr = el.find("LocalIpv6NetworkCidr")
-    if child_local_ipv6_network_cidr is not None:
-        out["local_ipv6_network_cidr"] = str(child_local_ipv6_network_cidr.text or "")
-    child_remote_ipv6_network_cidr = el.find("RemoteIpv6NetworkCidr")
-    if child_remote_ipv6_network_cidr is not None:
-        out["remote_ipv6_network_cidr"] = str(child_remote_ipv6_network_cidr.text or "")
-    child_outside_ip_address_type = el.find("OutsideIpAddressType")
-    if child_outside_ip_address_type is not None:
-        out["outside_ip_address_type"] = str(child_outside_ip_address_type.text or "")
-    child_transport_transit_gateway_attachment_id = el.find(
-        "TransportTransitGatewayAttachmentId"
-    )
-    if child_transport_transit_gateway_attachment_id is not None:
-        out["transport_transit_gateway_attachment_id"] = str(
-            child_transport_transit_gateway_attachment_id.text or ""
-        )
-    child_tunnel_bandwidth = el.find("TunnelBandwidth")
-    if child_tunnel_bandwidth is not None:
-        import capo_ec2.types.vpn_tunnel_bandwidth
-
-        out["tunnel_bandwidth"] = (
-            capo_ec2.types.vpn_tunnel_bandwidth.deserialize_ec2_query(
-                child_tunnel_bandwidth
-            )
-        )
-    child_static_routes_only = el.find("staticRoutesOnly")
-    if child_static_routes_only is not None:
-        out["static_routes_only"] = (
-            child_static_routes_only.text or ""
-        ).lower() == "true"
-    return out
 
 
 def redact_sensitive(value: VpnConnectionOptionsSpecification) -> dict[str, Any]:

@@ -20,12 +20,3 @@ def serialize_aws_json_1_1(value: GetScheduledActionRequest) -> dict:
     out: dict = {}
     out["scheduledActionName"] = value["scheduled_action_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetScheduledActionRequest:
-    out: GetScheduledActionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("scheduledActionName") is not None:
-        out["scheduled_action_name"] = data["scheduledActionName"]
-    else:
-        out["scheduled_action_name"] = ""
-    return out

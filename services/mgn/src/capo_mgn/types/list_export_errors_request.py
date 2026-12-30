@@ -28,16 +28,3 @@ def serialize_json(value: ListExportErrorsRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListExportErrorsRequest:
-    out: ListExportErrorsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("exportID") is not None:
-        out["export_id"] = data["exportID"]
-    else:
-        out["export_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

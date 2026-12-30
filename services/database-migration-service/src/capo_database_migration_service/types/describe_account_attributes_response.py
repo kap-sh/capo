@@ -21,21 +21,6 @@ class DescribeAccountAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountAttributesResponse) -> dict:
-    out: dict = {}
-    if "account_quotas" in value:
-        import capo_database_migration_service.types.account_quota_list
-
-        out["AccountQuotas"] = (
-            capo_database_migration_service.types.account_quota_list.serialize_aws_json_1_1(
-                value["account_quotas"]
-            )
-        )
-    if "unique_account_identifier" in value:
-        out["UniqueAccountIdentifier"] = value["unique_account_identifier"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAccountAttributesResponse:
     out: DescribeAccountAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountQuotas") is not None:

@@ -17,18 +17,6 @@ class SearchSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSessionsResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.session_summaries
-
-    out["sessionSummaries"] = capo_qconnect.types.session_summaries.serialize_json(
-        value["session_summaries"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> SearchSessionsResponse:
     out: SearchSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionSummaries") is not None:

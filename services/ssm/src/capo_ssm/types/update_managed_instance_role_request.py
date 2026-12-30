@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateManagedInstanceRoleRequest) -> dict:
     out["InstanceId"] = value["instance_id"]
     out["IamRole"] = value["iam_role"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateManagedInstanceRoleRequest:
-    out: UpdateManagedInstanceRoleRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("IamRole") is not None:
-        out["iam_role"] = data["IamRole"]
-    else:
-        out["iam_role"] = ""
-    return out

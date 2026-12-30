@@ -47,40 +47,6 @@ class GetCustomModelDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCustomModelDeploymentResponse) -> dict:
-    out: dict = {}
-    out["customModelDeploymentArn"] = value["custom_model_deployment_arn"]
-    out["modelDeploymentName"] = value["model_deployment_name"]
-    out["modelArn"] = value["model_arn"]
-    import capo_bedrock.types.timestamp
-
-    out["createdAt"] = capo_bedrock.types.timestamp.serialize_json(value["created_at"])
-    import capo_bedrock.types.custom_model_deployment_status
-
-    out["status"] = capo_bedrock.types.custom_model_deployment_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "update_details" in value:
-        import capo_bedrock.types.custom_model_deployment_update_details
-
-        out["updateDetails"] = (
-            capo_bedrock.types.custom_model_deployment_update_details.serialize_json(
-                value["update_details"]
-            )
-        )
-    if "failure_message" in value:
-        out["failureMessage"] = value["failure_message"]
-    if "last_updated_at" in value:
-        import capo_bedrock.types.timestamp
-
-        out["lastUpdatedAt"] = capo_bedrock.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCustomModelDeploymentResponse:
     out: GetCustomModelDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("customModelDeploymentArn") is not None:

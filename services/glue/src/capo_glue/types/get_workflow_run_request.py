@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: GetWorkflowRunRequest) -> dict:
     if "include_graph" in value:
         out["IncludeGraph"] = value["include_graph"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetWorkflowRunRequest:
-    out: GetWorkflowRunRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("RunId") is not None:
-        out["run_id"] = data["RunId"]
-    else:
-        out["run_id"] = ""
-    if data.get("IncludeGraph") is not None:
-        out["include_graph"] = data["IncludeGraph"]
-    return out

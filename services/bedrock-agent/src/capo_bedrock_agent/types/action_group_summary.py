@@ -26,27 +26,6 @@ class ActionGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionGroupSummary) -> dict:
-    out: dict = {}
-    out["actionGroupId"] = value["action_group_id"]
-    out["actionGroupName"] = value["action_group_name"]
-    import capo_bedrock_agent.types.action_group_state
-
-    out["actionGroupState"] = (
-        capo_bedrock_agent.types.action_group_state.serialize_json(
-            value["action_group_state"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ActionGroupSummary:
     out: ActionGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("actionGroupId") is not None:

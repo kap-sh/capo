@@ -22,14 +22,3 @@ class GetLibraryItemInput(TypedDict, closed=True):
 def serialize_json(value: GetLibraryItemInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetLibraryItemInput:
-    out: GetLibraryItemInput = {}  # type: ignore[typeddict-item]
-    if data.get("libraryItemId") is not None:
-        out["library_item_id"] = data["libraryItemId"]
-    else:
-        out["library_item_id"] = ""
-    if data.get("appId") is not None:
-        out["app_id"] = data["appId"]
-    return out

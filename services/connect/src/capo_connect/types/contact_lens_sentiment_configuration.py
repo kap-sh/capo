@@ -14,13 +14,6 @@ class ContactLensSentimentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactLensSentimentConfiguration) -> dict:
-    out: dict = {}
-    if "behavior" in value:
-        out["Behavior"] = value["behavior"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContactLensSentimentConfiguration:
     out: ContactLensSentimentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Behavior") is not None:

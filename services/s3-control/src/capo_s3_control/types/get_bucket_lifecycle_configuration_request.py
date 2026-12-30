@@ -23,13 +23,3 @@ def serialize_xml(
     value: GetBucketLifecycleConfigurationRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> GetBucketLifecycleConfigurationRequest:
-    out: GetBucketLifecycleConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    return out

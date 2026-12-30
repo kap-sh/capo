@@ -25,26 +25,6 @@ class DescribeActivityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeActivityOutput) -> dict:
-    out: dict = {}
-    out["activityArn"] = value["activity_arn"]
-    out["name"] = value["name"]
-    import capo_sfn.types.timestamp
-
-    out["creationDate"] = capo_sfn.types.timestamp.serialize_aws_json_1_0(
-        value["creation_date"]
-    )
-    if "encryption_configuration" in value:
-        import capo_sfn.types.encryption_configuration
-
-        out["encryptionConfiguration"] = (
-            capo_sfn.types.encryption_configuration.serialize_aws_json_1_0(
-                value["encryption_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeActivityOutput:
     out: DescribeActivityOutput = {}  # type: ignore[typeddict-item]
     if data.get("activityArn") is not None:

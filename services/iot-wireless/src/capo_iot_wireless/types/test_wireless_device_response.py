@@ -14,13 +14,6 @@ class TestWirelessDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestWirelessDeviceResponse) -> dict:
-    out: dict = {}
-    if "result" in value:
-        out["Result"] = value["result"]
-    return out
-
-
 def deserialize_json(data: dict) -> TestWirelessDeviceResponse:
     out: TestWirelessDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Result") is not None:

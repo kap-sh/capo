@@ -19,28 +19,6 @@ class ComponentMatchScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentMatchScores) -> dict:
-    out: dict = {}
-    out["Title"] = (
-        "NaN"
-        if value.get("title", 0) != value.get("title", 0)
-        else "Infinity"
-        if value.get("title", 0) == float("inf")
-        else "-Infinity"
-        if value.get("title", 0) == float("-inf")
-        else value.get("title", 0)
-    )
-    if "address" in value:
-        import capo_geo_places.types.address_component_match_scores
-
-        out["Address"] = (
-            capo_geo_places.types.address_component_match_scores.serialize_json(
-                value["address"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentMatchScores:
     out: ComponentMatchScores = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

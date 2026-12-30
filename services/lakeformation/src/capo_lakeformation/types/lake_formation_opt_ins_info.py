@@ -28,39 +28,6 @@ class LakeFormationOptInsInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LakeFormationOptInsInfo) -> dict:
-    out: dict = {}
-    if "resource" in value:
-        import capo_lakeformation.types.resource
-
-        out["Resource"] = capo_lakeformation.types.resource.serialize_json(
-            value["resource"]
-        )
-    if "principal" in value:
-        import capo_lakeformation.types.data_lake_principal
-
-        out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
-            value["principal"]
-        )
-    if "condition" in value:
-        import capo_lakeformation.types.condition
-
-        out["Condition"] = capo_lakeformation.types.condition.serialize_json(
-            value["condition"]
-        )
-    if "last_modified" in value:
-        import capo_lakeformation.types.last_modified_timestamp
-
-        out["LastModified"] = (
-            capo_lakeformation.types.last_modified_timestamp.serialize_json(
-                value["last_modified"]
-            )
-        )
-    if "last_updated_by" in value:
-        out["LastUpdatedBy"] = value["last_updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> LakeFormationOptInsInfo:
     out: LakeFormationOptInsInfo = {}  # type: ignore[typeddict-item]
     if data.get("Resource") is not None:

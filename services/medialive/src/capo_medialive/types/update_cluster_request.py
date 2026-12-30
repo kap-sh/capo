@@ -34,22 +34,3 @@ def serialize_json(value: UpdateClusterRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateClusterRequest:
-    out: UpdateClusterRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    else:
-        out["cluster_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("networkSettings") is not None:
-        import capo_medialive.types.cluster_network_settings_update_request
-
-        out["network_settings"] = (
-            capo_medialive.types.cluster_network_settings_update_request.deserialize_json(
-                data["networkSettings"]
-            )
-        )
-    return out

@@ -21,20 +21,6 @@ class VpcEncryptionControlExclusion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VpcEncryptionControlExclusion, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_ec2.types.vpc_encryption_control_exclusion_state
-
-        capo_ec2.types.vpc_encryption_control_exclusion_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "state_message" in value:
-        pairs.append((f"{key_prefix}StateMessage", str(value["state_message"])))
-
-
 def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusion:
     out: VpcEncryptionControlExclusion = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.frauddetector#ModelVersionStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ModelVersionStatus: TypeAlias = Literal[
     "ACTIVE",
@@ -12,7 +12,3 @@ ModelVersionStatus: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: ModelVersionStatus) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> ModelVersionStatus:
-    return cast(ModelVersionStatus, data)

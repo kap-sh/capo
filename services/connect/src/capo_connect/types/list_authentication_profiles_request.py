@@ -23,16 +23,3 @@ class ListAuthenticationProfilesRequest(TypedDict, closed=True):
 def serialize_json(value: ListAuthenticationProfilesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAuthenticationProfilesRequest:
-    out: ListAuthenticationProfilesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

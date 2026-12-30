@@ -13,17 +13,6 @@ class MessageDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageDetail) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "message" in value:
-        out["message"] = value["message"]
-    if "resource_name" in value:
-        out["resourceName"] = value["resource_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> MessageDetail:
     out: MessageDetail = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

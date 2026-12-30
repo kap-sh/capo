@@ -16,14 +16,3 @@ def serialize_json(value: TimeIntervalList) -> list:
     for item in value:
         out.append(capo_iotsitewise.types.time_interval.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TimeIntervalList:
-    import capo_iotsitewise.types.time_interval
-
-    out: TimeIntervalList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_iotsitewise.types.time_interval.deserialize_json(item))
-    return out

@@ -21,21 +21,6 @@ class FailureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailureDetails) -> dict:
-    out: dict = {}
-    if "failure_stage" in value:
-        out["FailureStage"] = value["failure_stage"]
-    if "failure_type" in value:
-        out["FailureType"] = value["failure_type"]
-    if "details" in value:
-        import capo_ssm.types.automation_parameter_map
-
-        out["Details"] = capo_ssm.types.automation_parameter_map.serialize_aws_json_1_1(
-            value["details"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailureDetails:
     out: FailureDetails = {}  # type: ignore[typeddict-item]
     if data.get("FailureStage") is not None:

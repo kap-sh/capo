@@ -33,17 +33,6 @@ def serialize_aws_json_1_1(value: ListVocabularyFiltersRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListVocabularyFiltersRequest:
-    out: ListVocabularyFiltersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NameContains") is not None:
-        out["name_contains"] = data["NameContains"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListVocabularyFiltersRequest) -> dict:
     out: dict = {}
@@ -53,15 +42,4 @@ def serialize_cbor(value: ListVocabularyFiltersRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "name_contains" in value:
         out["NameContains"] = value["name_contains"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListVocabularyFiltersRequest:
-    out: ListVocabularyFiltersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NameContains") is not None:
-        out["name_contains"] = data["NameContains"]
     return out

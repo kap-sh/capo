@@ -17,21 +17,6 @@ class RunStatisticsForAssets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunStatisticsForAssets) -> dict:
-    out: dict = {}
-    if "added" in value:
-        out["added"] = value["added"]
-    if "updated" in value:
-        out["updated"] = value["updated"]
-    if "unchanged" in value:
-        out["unchanged"] = value["unchanged"]
-    if "skipped" in value:
-        out["skipped"] = value["skipped"]
-    if "failed" in value:
-        out["failed"] = value["failed"]
-    return out
-
-
 def deserialize_json(data: dict) -> RunStatisticsForAssets:
     out: RunStatisticsForAssets = {}  # type: ignore[typeddict-item]
     if data.get("added") is not None:

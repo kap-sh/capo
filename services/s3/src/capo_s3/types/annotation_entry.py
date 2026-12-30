@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3._protocol.xml import Element, SubElement
+from capo_s3._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3.types.annotation_name
@@ -35,31 +35,6 @@ class AnnotationEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AnnotationEntry, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "AnnotationName").text = str(value["annotation_name"])
-    import capo_s3.types.last_modified
-
-    capo_s3.types.last_modified.serialize_xml(
-        value["last_modified"], el, "LastModified"
-    )
-    if "e_tag" in value:
-        SubElement(el, "ETag").text = str(value["e_tag"])
-    if "checksum_algorithm" in value:
-        import capo_s3.types.checksum_algorithm_list
-
-        capo_s3.types.checksum_algorithm_list.serialize_xml_flat(
-            value["checksum_algorithm"], el, "ChecksumAlgorithm"
-        )
-    SubElement(el, "Size").text = str(value["size"])
-    if "replication_status" in value:
-        import capo_s3.types.replication_status
-
-        capo_s3.types.replication_status.serialize_xml(
-            value["replication_status"], el, "ReplicationStatus"
-        )
-
-
 def deserialize_xml(el: Element) -> AnnotationEntry:
     out: AnnotationEntry = {}  # type: ignore[typeddict-item]
     child_annotation_name = el.find("AnnotationName")

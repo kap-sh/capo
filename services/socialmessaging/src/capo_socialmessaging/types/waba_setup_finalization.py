@@ -41,22 +41,3 @@ def serialize_json(value: WabaSetupFinalization) -> dict:
 
         out["tags"] = capo_socialmessaging.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> WabaSetupFinalization:
-    out: WabaSetupFinalization = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    if data.get("eventDestinations") is not None:
-        import capo_socialmessaging.types.whats_app_business_account_event_destinations
-
-        out["event_destinations"] = (
-            capo_socialmessaging.types.whats_app_business_account_event_destinations.deserialize_json(
-                data["eventDestinations"]
-            )
-        )
-    if data.get("tags") is not None:
-        import capo_socialmessaging.types.tag_list
-
-        out["tags"] = capo_socialmessaging.types.tag_list.deserialize_json(data["tags"])
-    return out

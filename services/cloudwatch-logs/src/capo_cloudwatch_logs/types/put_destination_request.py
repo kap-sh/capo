@@ -35,26 +35,3 @@ def serialize_aws_json_1_1(value: PutDestinationRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutDestinationRequest:
-    out: PutDestinationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("destinationName") is not None:
-        out["destination_name"] = data["destinationName"]
-    else:
-        out["destination_name"] = ""
-    if data.get("targetArn") is not None:
-        out["target_arn"] = data["targetArn"]
-    else:
-        out["target_arn"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("tags") is not None:
-        import capo_cloudwatch_logs.types.tags
-
-        out["tags"] = capo_cloudwatch_logs.types.tags.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

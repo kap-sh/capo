@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_migrationhub_config.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_migrationhub_config.types.dry_run
     import capo_migrationhub_config.types.home_region
@@ -32,23 +30,4 @@ def serialize_aws_json_1_1(value: CreateHomeRegionControlRequest) -> dict:
     )
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateHomeRegionControlRequest:
-    out: CreateHomeRegionControlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HomeRegion") is not None:
-        out["home_region"] = data["HomeRegion"]
-    else:
-        out["home_region"] = ""
-    if data.get("Target") is not None:
-        import capo_migrationhub_config.types.target
-
-        out["target"] = capo_migrationhub_config.types.target.deserialize_aws_json_1_1(
-            data["Target"]
-        )
-    else:
-        raise DeserializationError("CreateHomeRegionControlRequest.target required")
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
     return out

@@ -24,32 +24,10 @@ def serialize_aws_json_1_1(value: VocabularyPhrase) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VocabularyPhrase:
-    out: VocabularyPhrase = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("DisplayAs") is not None:
-        out["display_as"] = data["DisplayAs"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: VocabularyPhrase) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "display_as" in value:
         out["DisplayAs"] = value["display_as"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> VocabularyPhrase:
-    out: VocabularyPhrase = {}  # type: ignore[typeddict-item]
-    if data.get("Text") is not None:
-        out["text"] = data["Text"]
-    else:
-        out["text"] = ""
-    if data.get("DisplayAs") is not None:
-        out["display_as"] = data["DisplayAs"]
     return out

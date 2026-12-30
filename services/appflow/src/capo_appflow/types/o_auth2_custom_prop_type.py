@@ -9,9 +9,5 @@ OAuth2CustomPropType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2CustomPropType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> OAuth2CustomPropType:
     return cast(OAuth2CustomPropType, data)

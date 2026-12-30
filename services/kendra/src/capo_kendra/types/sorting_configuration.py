@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: SortingConfiguration) -> dict:
         value["sort_order"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SortingConfiguration:
-    out: SortingConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentAttributeKey") is not None:
-        out["document_attribute_key"] = data["DocumentAttributeKey"]
-    else:
-        out["document_attribute_key"] = ""
-    if data.get("SortOrder") is not None:
-        import capo_kendra.types.sort_order
-
-        out["sort_order"] = capo_kendra.types.sort_order.deserialize_aws_json_1_1(
-            data["SortOrder"]
-        )
-    else:
-        import typing
-
-        out["sort_order"] = typing.cast("capo_kendra.types.sort_order.SortOrder", "")
-    return out

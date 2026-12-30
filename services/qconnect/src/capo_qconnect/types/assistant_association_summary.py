@@ -37,35 +37,6 @@ class AssistantAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssistantAssociationSummary) -> dict:
-    out: dict = {}
-    out["assistantAssociationId"] = value["assistant_association_id"]
-    out["assistantAssociationArn"] = value["assistant_association_arn"]
-    out["assistantId"] = value["assistant_id"]
-    out["assistantArn"] = value["assistant_arn"]
-    out["associationType"] = value["association_type"]
-    import capo_qconnect.types.assistant_association_output_data
-
-    out["associationData"] = (
-        capo_qconnect.types.assistant_association_output_data.serialize_json(
-            value["association_data"]
-        )
-    )
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    if "last_modified_time" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["lastModifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["lastModifiedRegion"] = value["last_modified_region"]
-    return out
-
-
 def deserialize_json(data: dict) -> AssistantAssociationSummary:
     out: AssistantAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("assistantAssociationId") is not None:

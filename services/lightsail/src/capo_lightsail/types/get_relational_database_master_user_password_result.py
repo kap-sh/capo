@@ -19,21 +19,6 @@ class GetRelationalDatabaseMasterUserPasswordResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: GetRelationalDatabaseMasterUserPasswordResult,
-) -> dict:
-    out: dict = {}
-    if "master_user_password" in value:
-        out["masterUserPassword"] = value["master_user_password"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> GetRelationalDatabaseMasterUserPasswordResult:

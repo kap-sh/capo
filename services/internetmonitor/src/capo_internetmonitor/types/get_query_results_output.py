@@ -19,21 +19,6 @@ class GetQueryResultsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryResultsOutput) -> dict:
-    out: dict = {}
-    import capo_internetmonitor.types.query_fields
-
-    out["Fields"] = capo_internetmonitor.types.query_fields.serialize_json(
-        value["fields"]
-    )
-    import capo_internetmonitor.types.query_data
-
-    out["Data"] = capo_internetmonitor.types.query_data.serialize_json(value["data"])
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueryResultsOutput:
     out: GetQueryResultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Fields") is not None:

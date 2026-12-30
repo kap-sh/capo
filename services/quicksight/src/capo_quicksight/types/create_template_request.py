@@ -95,59 +95,6 @@ def serialize_json(value: CreateTemplateRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateTemplateRequest:
-    out: CreateTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("TemplateId") is not None:
-        out["template_id"] = data["TemplateId"]
-    else:
-        out["template_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Permissions") is not None:
-        import capo_quicksight.types.resource_permission_list
-
-        out["permissions"] = (
-            capo_quicksight.types.resource_permission_list.deserialize_json(
-                data["Permissions"]
-            )
-        )
-    if data.get("SourceEntity") is not None:
-        import capo_quicksight.types.template_source_entity
-
-        out["source_entity"] = (
-            capo_quicksight.types.template_source_entity.deserialize_json(
-                data["SourceEntity"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_quicksight.types.tag_list
-
-        out["tags"] = capo_quicksight.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("VersionDescription") is not None:
-        out["version_description"] = data["VersionDescription"]
-    if data.get("Definition") is not None:
-        import capo_quicksight.types.template_version_definition
-
-        out["definition"] = (
-            capo_quicksight.types.template_version_definition.deserialize_json(
-                data["Definition"]
-            )
-        )
-    if data.get("ValidationStrategy") is not None:
-        import capo_quicksight.types.validation_strategy
-
-        out["validation_strategy"] = (
-            capo_quicksight.types.validation_strategy.deserialize_json(
-                data["ValidationStrategy"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:

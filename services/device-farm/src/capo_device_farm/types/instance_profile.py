@@ -30,29 +30,6 @@ class InstanceProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceProfile) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "package_cleanup" in value:
-        out["packageCleanup"] = value["package_cleanup"]
-    if "exclude_app_packages_from_cleanup" in value:
-        import capo_device_farm.types.package_ids
-
-        out["excludeAppPackagesFromCleanup"] = (
-            capo_device_farm.types.package_ids.serialize_aws_json_1_1(
-                value["exclude_app_packages_from_cleanup"]
-            )
-        )
-    if "reboot_after_use" in value:
-        out["rebootAfterUse"] = value["reboot_after_use"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
     out: InstanceProfile = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

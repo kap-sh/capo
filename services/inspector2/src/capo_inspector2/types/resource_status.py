@@ -22,21 +22,6 @@ ResourceStatus = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceStatus) -> dict:
-    out: dict = {}
-    out["ec2"] = value["ec2"]
-    out["ecr"] = value["ecr"]
-    if "lambda" in value:
-        out["lambda"] = value["lambda"]
-    if "lambda_code" in value:
-        out["lambdaCode"] = value["lambda_code"]
-    if "code_repository" in value:
-        out["codeRepository"] = value["code_repository"]
-    if "ami" in value:
-        out["ami"] = value["ami"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceStatus:
     out: ResourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("ec2") is not None:

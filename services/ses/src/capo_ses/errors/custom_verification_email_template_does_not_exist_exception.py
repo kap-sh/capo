@@ -22,23 +22,6 @@ class CustomVerificationEmailTemplateDoesNotExistException_(TypedDict, closed=Tr
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CustomVerificationEmailTemplateDoesNotExistException_,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "custom_verification_email_template_name" in value:
-        pairs.append(
-            (
-                f"{key_prefix}CustomVerificationEmailTemplateName",
-                str(value["custom_verification_email_template_name"]),
-            )
-        )
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(
     el: Element,
 ) -> CustomVerificationEmailTemplateDoesNotExistException_:

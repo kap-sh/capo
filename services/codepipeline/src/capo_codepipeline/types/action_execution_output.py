@@ -26,35 +26,6 @@ class ActionExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionExecutionOutput) -> dict:
-    out: dict = {}
-    if "output_artifacts" in value:
-        import capo_codepipeline.types.artifact_detail_list
-
-        out["outputArtifacts"] = (
-            capo_codepipeline.types.artifact_detail_list.serialize_aws_json_1_1(
-                value["output_artifacts"]
-            )
-        )
-    if "execution_result" in value:
-        import capo_codepipeline.types.action_execution_result
-
-        out["executionResult"] = (
-            capo_codepipeline.types.action_execution_result.serialize_aws_json_1_1(
-                value["execution_result"]
-            )
-        )
-    if "output_variables" in value:
-        import capo_codepipeline.types.output_variables_map
-
-        out["outputVariables"] = (
-            capo_codepipeline.types.output_variables_map.serialize_aws_json_1_1(
-                value["output_variables"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionExecutionOutput:
     out: ActionExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("outputArtifacts") is not None:
@@ -85,35 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionExecutionOutput) -> dict:
-    out: dict = {}
-    if "output_artifacts" in value:
-        import capo_codepipeline.types.artifact_detail_list
-
-        out["outputArtifacts"] = (
-            capo_codepipeline.types.artifact_detail_list.serialize_cbor(
-                value["output_artifacts"]
-            )
-        )
-    if "execution_result" in value:
-        import capo_codepipeline.types.action_execution_result
-
-        out["executionResult"] = (
-            capo_codepipeline.types.action_execution_result.serialize_cbor(
-                value["execution_result"]
-            )
-        )
-    if "output_variables" in value:
-        import capo_codepipeline.types.output_variables_map
-
-        out["outputVariables"] = (
-            capo_codepipeline.types.output_variables_map.serialize_cbor(
-                value["output_variables"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActionExecutionOutput:
     out: ActionExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("outputArtifacts") is not None:

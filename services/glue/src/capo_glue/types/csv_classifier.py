@@ -51,63 +51,6 @@ class CsvClassifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CsvClassifier) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "creation_time" in value:
-        import capo_glue.types.timestamp
-
-        out["CreationTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_updated" in value:
-        import capo_glue.types.timestamp
-
-        out["LastUpdated"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["last_updated"]
-        )
-    out["Version"] = value.get("version", 0)
-    if "delimiter" in value:
-        out["Delimiter"] = value["delimiter"]
-    if "quote_symbol" in value:
-        out["QuoteSymbol"] = value["quote_symbol"]
-    if "contains_header" in value:
-        import capo_glue.types.csv_header_option
-
-        out["ContainsHeader"] = (
-            capo_glue.types.csv_header_option.serialize_aws_json_1_1(
-                value["contains_header"]
-            )
-        )
-    if "header" in value:
-        import capo_glue.types.csv_header
-
-        out["Header"] = capo_glue.types.csv_header.serialize_aws_json_1_1(
-            value["header"]
-        )
-    if "disable_value_trimming" in value:
-        out["DisableValueTrimming"] = value["disable_value_trimming"]
-    if "allow_single_column" in value:
-        out["AllowSingleColumn"] = value["allow_single_column"]
-    if "custom_datatype_configured" in value:
-        out["CustomDatatypeConfigured"] = value["custom_datatype_configured"]
-    if "custom_datatypes" in value:
-        import capo_glue.types.custom_datatypes
-
-        out["CustomDatatypes"] = (
-            capo_glue.types.custom_datatypes.serialize_aws_json_1_1(
-                value["custom_datatypes"]
-            )
-        )
-    if "serde" in value:
-        import capo_glue.types.csv_serde_option
-
-        out["Serde"] = capo_glue.types.csv_serde_option.serialize_aws_json_1_1(
-            value["serde"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CsvClassifier:
     out: CsvClassifier = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

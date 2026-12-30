@@ -14,12 +14,6 @@ class AgenticRetrieveWarning(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveWarning) -> dict:
-    out: dict = {}
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticRetrieveWarning:
     out: AgenticRetrieveWarning = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:

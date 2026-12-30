@@ -49,40 +49,6 @@ class Activation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Activation) -> dict:
-    out: dict = {}
-    if "activation_id" in value:
-        out["ActivationId"] = value["activation_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "default_instance_name" in value:
-        out["DefaultInstanceName"] = value["default_instance_name"]
-    if "iam_role" in value:
-        out["IamRole"] = value["iam_role"]
-    if "registration_limit" in value:
-        out["RegistrationLimit"] = value["registration_limit"]
-    if "registrations_count" in value:
-        out["RegistrationsCount"] = value["registrations_count"]
-    if "expiration_date" in value:
-        import capo_ssm.types.expiration_date
-
-        out["ExpirationDate"] = capo_ssm.types.expiration_date.serialize_aws_json_1_1(
-            value["expiration_date"]
-        )
-    out["Expired"] = value.get("expired", False)
-    if "created_date" in value:
-        import capo_ssm.types.created_date
-
-        out["CreatedDate"] = capo_ssm.types.created_date.serialize_aws_json_1_1(
-            value["created_date"]
-        )
-    if "tags" in value:
-        import capo_ssm.types.tag_list
-
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Activation:
     out: Activation = {}  # type: ignore[typeddict-item]
     if data.get("ActivationId") is not None:

@@ -22,14 +22,3 @@ def serialize_json(value: Filter) -> dict:
     if "value" in value:
         out["Value"] = value["value"]
     return out
-
-
-def deserialize_json(data: dict) -> Filter:
-    out: Filter = {}  # type: ignore[typeddict-item]
-    if data.get("Attribute") is not None:
-        out["attribute"] = data["Attribute"]
-    if data.get("Operation") is not None:
-        out["operation"] = data["Operation"]
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    return out

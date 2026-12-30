@@ -56,56 +56,6 @@ class GetChangesetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChangesetResponse) -> dict:
-    out: dict = {}
-    if "changeset_id" in value:
-        out["changesetId"] = value["changeset_id"]
-    if "changeset_arn" in value:
-        out["changesetArn"] = value["changeset_arn"]
-    if "dataset_id" in value:
-        out["datasetId"] = value["dataset_id"]
-    if "change_type" in value:
-        import capo_finspace_data.types.change_type
-
-        out["changeType"] = capo_finspace_data.types.change_type.serialize_json(
-            value["change_type"]
-        )
-    if "source_params" in value:
-        import capo_finspace_data.types.source_params
-
-        out["sourceParams"] = capo_finspace_data.types.source_params.serialize_json(
-            value["source_params"]
-        )
-    if "format_params" in value:
-        import capo_finspace_data.types.format_params
-
-        out["formatParams"] = capo_finspace_data.types.format_params.serialize_json(
-            value["format_params"]
-        )
-    out["createTime"] = value.get("create_time", 0)
-    if "status" in value:
-        import capo_finspace_data.types.ingestion_status
-
-        out["status"] = capo_finspace_data.types.ingestion_status.serialize_json(
-            value["status"]
-        )
-    if "error_info" in value:
-        import capo_finspace_data.types.changeset_error_info
-
-        out["errorInfo"] = capo_finspace_data.types.changeset_error_info.serialize_json(
-            value["error_info"]
-        )
-    if "active_until_timestamp" in value:
-        out["activeUntilTimestamp"] = value["active_until_timestamp"]
-    if "active_from_timestamp" in value:
-        out["activeFromTimestamp"] = value["active_from_timestamp"]
-    if "updates_changeset_id" in value:
-        out["updatesChangesetId"] = value["updates_changeset_id"]
-    if "updated_by_changeset_id" in value:
-        out["updatedByChangesetId"] = value["updated_by_changeset_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetChangesetResponse:
     out: GetChangesetResponse = {}  # type: ignore[typeddict-item]
     if data.get("changesetId") is not None:

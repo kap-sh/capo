@@ -25,33 +25,6 @@ class VerifiedAccessEndpointTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: VerifiedAccessEndpointTarget, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "verified_access_endpoint_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VerifiedAccessEndpointId",
-                str(value["verified_access_endpoint_id"]),
-            )
-        )
-    if "verified_access_endpoint_target_ip_address" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VerifiedAccessEndpointTargetIpAddress",
-                str(value["verified_access_endpoint_target_ip_address"]),
-            )
-        )
-    if "verified_access_endpoint_target_dns" in value:
-        pairs.append(
-            (
-                f"{key_prefix}VerifiedAccessEndpointTargetDns",
-                str(value["verified_access_endpoint_target_dns"]),
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointTarget:
     out: VerifiedAccessEndpointTarget = {}  # type: ignore[typeddict-item]
     child_verified_access_endpoint_id = el.find("verifiedAccessEndpointId")

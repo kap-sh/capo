@@ -21,20 +21,6 @@ class DescribeInstanceRefreshesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeInstanceRefreshesAnswer, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_refreshes" in value:
-        import capo_auto_scaling.types.instance_refreshes
-
-        capo_auto_scaling.types.instance_refreshes.serialize_query(
-            value["instance_refreshes"], pairs, f"{key_prefix}InstanceRefreshes"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeInstanceRefreshesAnswer:
     out: DescribeInstanceRefreshesAnswer = {}  # type: ignore[typeddict-item]
     child_instance_refreshes = el.find("InstanceRefreshes")

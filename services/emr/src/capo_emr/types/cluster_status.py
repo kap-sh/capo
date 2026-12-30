@@ -25,37 +25,6 @@ class ClusterStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterStatus) -> dict:
-    out: dict = {}
-    if "state" in value:
-        import capo_emr.types.cluster_state
-
-        out["State"] = capo_emr.types.cluster_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "state_change_reason" in value:
-        import capo_emr.types.cluster_state_change_reason
-
-        out["StateChangeReason"] = (
-            capo_emr.types.cluster_state_change_reason.serialize_aws_json_1_1(
-                value["state_change_reason"]
-            )
-        )
-    if "timeline" in value:
-        import capo_emr.types.cluster_timeline
-
-        out["Timeline"] = capo_emr.types.cluster_timeline.serialize_aws_json_1_1(
-            value["timeline"]
-        )
-    if "error_details" in value:
-        import capo_emr.types.error_detail_list
-
-        out["ErrorDetails"] = capo_emr.types.error_detail_list.serialize_aws_json_1_1(
-            value["error_details"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterStatus:
     out: ClusterStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

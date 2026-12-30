@@ -18,14 +18,3 @@ def serialize_json(value: TextLocaleTypeList) -> list:
     for item in value:
         out.append(capo_workdocs.types.language_code_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> TextLocaleTypeList:
-    import capo_workdocs.types.language_code_type
-
-    out: TextLocaleTypeList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_workdocs.types.language_code_type.deserialize_json(item))
-    return out

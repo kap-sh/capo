@@ -23,14 +23,3 @@ def serialize_json(value: EventChannelDetails) -> dict:
             value["type"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> EventChannelDetails:
-    out: EventChannelDetails = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_devops_agent.types.event_channel_type
-
-        out["type"] = capo_devops_agent.types.event_channel_type.deserialize_json(
-            data["type"]
-        )
-    return out

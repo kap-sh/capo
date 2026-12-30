@@ -17,18 +17,6 @@ class ListSpacesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSpacesOutput) -> dict:
-    out: dict = {}
-    import capo_cloudwatchomni.types.space_summary_list
-
-    out["items"] = capo_cloudwatchomni.types.space_summary_list.serialize_cbor(
-        value["items"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListSpacesOutput:
     out: ListSpacesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:

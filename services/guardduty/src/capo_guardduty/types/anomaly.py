@@ -17,23 +17,6 @@ class Anomaly(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Anomaly) -> dict:
-    out: dict = {}
-    if "profiles" in value:
-        import capo_guardduty.types.anomaly_profiles
-
-        out["profiles"] = capo_guardduty.types.anomaly_profiles.serialize_json(
-            value["profiles"]
-        )
-    if "unusual" in value:
-        import capo_guardduty.types.anomaly_unusual
-
-        out["unusual"] = capo_guardduty.types.anomaly_unusual.serialize_json(
-            value["unusual"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Anomaly:
     out: Anomaly = {}  # type: ignore[typeddict-item]
     if data.get("profiles") is not None:

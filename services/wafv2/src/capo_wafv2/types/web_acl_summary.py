@@ -26,21 +26,6 @@ class WebACLSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebACLSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "lock_token" in value:
-        out["LockToken"] = value["lock_token"]
-    if "arn" in value:
-        out["ARN"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WebACLSummary:
     out: WebACLSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

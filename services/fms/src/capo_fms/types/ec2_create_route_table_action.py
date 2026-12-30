@@ -19,16 +19,6 @@ class EC2CreateRouteTableAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2CreateRouteTableAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.action_target
-
-    out["VpcId"] = capo_fms.types.action_target.serialize_aws_json_1_1(value["vpc_id"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EC2CreateRouteTableAction:
     out: EC2CreateRouteTableAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -45,16 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> EC2CreateRouteTableAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EC2CreateRouteTableAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.action_target
-
-    out["VpcId"] = capo_fms.types.action_target.serialize_cbor(value["vpc_id"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> EC2CreateRouteTableAction:
     out: EC2CreateRouteTableAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

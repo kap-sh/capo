@@ -13,20 +13,6 @@ ChangeSetHooks: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ChangeSetHooks, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.change_set_hook
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.change_set_hook.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> ChangeSetHooks:
     import capo_cloudformation.types.change_set_hook
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> ChangeSetHooks:
     for child in el.findall("member"):
         out.append(capo_cloudformation.types.change_set_hook.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: ChangeSetHooks, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_cloudformation.types.change_set_hook
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_cloudformation.types.change_set_hook.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> ChangeSetHooks:

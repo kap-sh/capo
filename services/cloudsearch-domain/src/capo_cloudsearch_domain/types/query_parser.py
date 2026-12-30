@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.cloudsearchdomain#QueryParser``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 QueryParser: TypeAlias = Literal[
     "simple",
@@ -13,7 +13,3 @@ QueryParser: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: QueryParser) -> str:
     return value
-
-
-def deserialize_json(data: str) -> QueryParser:
-    return cast(QueryParser, data)

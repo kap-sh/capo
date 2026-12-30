@@ -55,34 +55,3 @@ def serialize_aws_json_1_1(value: ListSnapshotsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListSnapshotsRequest:
-    out: ListSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("namespaceName") is not None:
-        out["namespace_name"] = data["namespaceName"]
-    if data.get("namespaceArn") is not None:
-        out["namespace_arn"] = data["namespaceArn"]
-    if data.get("ownerAccount") is not None:
-        out["owner_account"] = data["ownerAccount"]
-    if data.get("startTime") is not None:
-        import capo_redshift_serverless.types._prelude.timestamp
-
-        out["start_time"] = (
-            capo_redshift_serverless.types._prelude.timestamp.deserialize_aws_json_1_1(
-                data["startTime"]
-            )
-        )
-    if data.get("endTime") is not None:
-        import capo_redshift_serverless.types._prelude.timestamp
-
-        out["end_time"] = (
-            capo_redshift_serverless.types._prelude.timestamp.deserialize_aws_json_1_1(
-                data["endTime"]
-            )
-        )
-    return out

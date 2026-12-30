@@ -11,14 +11,6 @@ class ResourceLink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceLink) -> dict:
-    out: dict = {}
-    out["url"] = value["url"]
-    if "title" in value:
-        out["title"] = value["title"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceLink:
     out: ResourceLink = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:

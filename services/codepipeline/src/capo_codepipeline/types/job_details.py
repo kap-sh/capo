@@ -20,21 +20,6 @@ class JobDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobDetails) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "data" in value:
-        import capo_codepipeline.types.job_data
-
-        out["data"] = capo_codepipeline.types.job_data.serialize_aws_json_1_1(
-            value["data"]
-        )
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -51,19 +36,6 @@ def deserialize_aws_json_1_1(data: dict) -> JobDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobDetails) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "data" in value:
-        import capo_codepipeline.types.job_data
-
-        out["data"] = capo_codepipeline.types.job_data.serialize_cbor(value["data"])
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

@@ -17,15 +17,6 @@ class InstanceState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceState) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["code"] = value["code"]
-    if "name" in value:
-        out["name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InstanceState:
     out: InstanceState = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:

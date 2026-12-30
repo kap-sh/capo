@@ -36,21 +36,6 @@ def serialize_aws_json_1_1(value: ResumeGameServerGroupInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResumeGameServerGroupInput:
-    out: ResumeGameServerGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameServerGroupName") is not None:
-        out["game_server_group_name"] = data["GameServerGroupName"]
-    if data.get("ResumeActions") is not None:
-        import capo_gamelift.types.game_server_group_actions
-
-        out["resume_actions"] = (
-            capo_gamelift.types.game_server_group_actions.deserialize_aws_json_1_1(
-                data["ResumeActions"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ResumeGameServerGroupInput) -> dict:
     out: dict = {}
@@ -62,21 +47,6 @@ def serialize_cbor(value: ResumeGameServerGroupInput) -> dict:
         out["ResumeActions"] = (
             capo_gamelift.types.game_server_group_actions.serialize_cbor(
                 value["resume_actions"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> ResumeGameServerGroupInput:
-    out: ResumeGameServerGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("GameServerGroupName") is not None:
-        out["game_server_group_name"] = data["GameServerGroupName"]
-    if data.get("ResumeActions") is not None:
-        import capo_gamelift.types.game_server_group_actions
-
-        out["resume_actions"] = (
-            capo_gamelift.types.game_server_group_actions.deserialize_cbor(
-                data["ResumeActions"]
             )
         )
     return out

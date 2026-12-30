@@ -11,9 +11,5 @@ RecommendationLifecycleStage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationLifecycleStage) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RecommendationLifecycleStage:
     return cast(RecommendationLifecycleStage, data)

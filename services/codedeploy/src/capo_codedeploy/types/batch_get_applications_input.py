@@ -26,21 +26,6 @@ def serialize_aws_json_1_1(value: BatchGetApplicationsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetApplicationsInput:
-    out: BatchGetApplicationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("applicationNames") is not None:
-        import capo_codedeploy.types.applications_list
-
-        out["application_names"] = (
-            capo_codedeploy.types.applications_list.deserialize_aws_json_1_1(
-                data["applicationNames"]
-            )
-        )
-    else:
-        out["application_names"] = []
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: BatchGetApplicationsInput) -> dict:
     out: dict = {}
@@ -49,19 +34,4 @@ def serialize_cbor(value: BatchGetApplicationsInput) -> dict:
     out["applicationNames"] = capo_codedeploy.types.applications_list.serialize_cbor(
         value["application_names"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> BatchGetApplicationsInput:
-    out: BatchGetApplicationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("applicationNames") is not None:
-        import capo_codedeploy.types.applications_list
-
-        out["application_names"] = (
-            capo_codedeploy.types.applications_list.deserialize_cbor(
-                data["applicationNames"]
-            )
-        )
-    else:
-        out["application_names"] = []
     return out

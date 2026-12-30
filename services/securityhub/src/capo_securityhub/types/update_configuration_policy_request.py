@@ -40,24 +40,3 @@ def serialize_json(value: UpdateConfigurationPolicyRequest) -> dict:
             value["configuration_policy"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateConfigurationPolicyRequest:
-    out: UpdateConfigurationPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("UpdatedReason") is not None:
-        out["updated_reason"] = data["UpdatedReason"]
-    if data.get("ConfigurationPolicy") is not None:
-        import capo_securityhub.types.policy
-
-        out["configuration_policy"] = capo_securityhub.types.policy.deserialize_json(
-            data["ConfigurationPolicy"]
-        )
-    return out

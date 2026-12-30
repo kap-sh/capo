@@ -27,21 +27,6 @@ class ElastiCacheInstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ElastiCacheInstanceDetails) -> dict:
-    out: dict = {}
-    if "family" in value:
-        out["Family"] = value["family"]
-    if "node_type" in value:
-        out["NodeType"] = value["node_type"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "product_description" in value:
-        out["ProductDescription"] = value["product_description"]
-    out["CurrentGeneration"] = value.get("current_generation", False)
-    out["SizeFlexEligible"] = value.get("size_flex_eligible", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ElastiCacheInstanceDetails:
     out: ElastiCacheInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Family") is not None:

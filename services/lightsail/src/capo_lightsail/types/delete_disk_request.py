@@ -23,14 +23,3 @@ def serialize_aws_json_1_1(value: DeleteDiskRequest) -> dict:
     if "force_delete_add_ons" in value:
         out["forceDeleteAddOns"] = value["force_delete_add_ons"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDiskRequest:
-    out: DeleteDiskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("diskName") is not None:
-        out["disk_name"] = data["diskName"]
-    else:
-        out["disk_name"] = ""
-    if data.get("forceDeleteAddOns") is not None:
-        out["force_delete_add_ons"] = data["forceDeleteAddOns"]
-    return out

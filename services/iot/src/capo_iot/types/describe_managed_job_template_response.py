@@ -38,33 +38,6 @@ class DescribeManagedJobTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeManagedJobTemplateResponse) -> dict:
-    out: dict = {}
-    if "template_name" in value:
-        out["templateName"] = value["template_name"]
-    if "template_arn" in value:
-        out["templateArn"] = value["template_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "template_version" in value:
-        out["templateVersion"] = value["template_version"]
-    if "environments" in value:
-        import capo_iot.types.environments
-
-        out["environments"] = capo_iot.types.environments.serialize_json(
-            value["environments"]
-        )
-    if "document_parameters" in value:
-        import capo_iot.types.document_parameters
-
-        out["documentParameters"] = capo_iot.types.document_parameters.serialize_json(
-            value["document_parameters"]
-        )
-    if "document" in value:
-        out["document"] = value["document"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeManagedJobTemplateResponse:
     out: DescribeManagedJobTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:

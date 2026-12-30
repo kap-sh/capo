@@ -14,12 +14,6 @@ class RecommendationCitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationCitation) -> dict:
-    out: dict = {}
-    out["Url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationCitation:
     out: RecommendationCitation = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:

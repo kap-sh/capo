@@ -49,26 +49,3 @@ def serialize_aws_json_1_1(value: CreateLookupTableRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateLookupTableRequest:
-    out: CreateLookupTableRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lookupTableName") is not None:
-        out["lookup_table_name"] = data["lookupTableName"]
-    else:
-        out["lookup_table_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tableBody") is not None:
-        out["table_body"] = data["tableBody"]
-    if data.get("queryId") is not None:
-        out["query_id"] = data["queryId"]
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_cloudwatch_logs.types.tags
-
-        out["tags"] = capo_cloudwatch_logs.types.tags.deserialize_aws_json_1_1(
-            data["tags"]
-        )
-    return out

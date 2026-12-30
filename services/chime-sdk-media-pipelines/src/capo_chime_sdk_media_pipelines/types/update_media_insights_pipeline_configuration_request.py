@@ -46,37 +46,6 @@ def serialize_json(value: UpdateMediaInsightsPipelineConfigurationRequest) -> di
     return out
 
 
-def deserialize_json(data: dict) -> UpdateMediaInsightsPipelineConfigurationRequest:
-    out: UpdateMediaInsightsPipelineConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ResourceAccessRoleArn") is not None:
-        out["resource_access_role_arn"] = data["ResourceAccessRoleArn"]
-    else:
-        out["resource_access_role_arn"] = ""
-    if data.get("RealTimeAlertConfiguration") is not None:
-        import capo_chime_sdk_media_pipelines.types.real_time_alert_configuration
-
-        out["real_time_alert_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.deserialize_json(
-                data["RealTimeAlertConfiguration"]
-            )
-        )
-    if data.get("Elements") is not None:
-        import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements
-
-        out["elements"] = (
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.deserialize_json(
-                data["Elements"]
-            )
-        )
-    else:
-        out["elements"] = []
-    return out
-
-
 def redact_sensitive(
     value: UpdateMediaInsightsPipelineConfigurationRequest,
 ) -> dict[str, Any]:

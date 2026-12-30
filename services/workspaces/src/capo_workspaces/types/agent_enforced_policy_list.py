@@ -11,17 +11,6 @@ AgentEnforcedPolicyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentEnforcedPolicyList) -> list:
-    import capo_workspaces.types.agent_enforced_policy
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces.types.agent_enforced_policy.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AgentEnforcedPolicyList:
     import capo_workspaces.types.agent_enforced_policy
 
@@ -36,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> AgentEnforcedPolicyList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentEnforcedPolicyList) -> list:
-    import capo_workspaces.types.agent_enforced_policy
-
-    out: list = []
-    for item in value:
-        out.append(capo_workspaces.types.agent_enforced_policy.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AgentEnforcedPolicyList:
     import capo_workspaces.types.agent_enforced_policy
 

@@ -11,19 +11,6 @@ IncrementalTrainingDataChannelsOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncrementalTrainingDataChannelsOutput) -> list:
-    import capo_cleanroomsml.types.incremental_training_data_channel_output
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_cleanroomsml.types.incremental_training_data_channel_output.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> IncrementalTrainingDataChannelsOutput:
     import capo_cleanroomsml.types.incremental_training_data_channel_output
 

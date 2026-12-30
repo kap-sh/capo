@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connectscheduling#DurationUnit``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 """<p>The unit a Duration value is counted in.</p>"""
 DurationUnit: TypeAlias = Literal[
@@ -13,7 +13,3 @@ DurationUnit: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DurationUnit) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DurationUnit:
-    return cast(DurationUnit, data)

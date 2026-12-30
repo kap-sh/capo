@@ -21,21 +21,6 @@ class OneTimePasscodeResendCooldownException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OneTimePasscodeResendCooldownException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "next_passcode_available_at" in value:
-        import capo_organizations.types.timestamp
-
-        out["NextPasscodeAvailableAt"] = (
-            capo_organizations.types.timestamp.serialize_aws_json_1_1(
-                value["next_passcode_available_at"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OneTimePasscodeResendCooldownException_:
     out: OneTimePasscodeResendCooldownException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

@@ -23,24 +23,6 @@ class UpdateChatResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChatResponse) -> dict:
-    out: dict = {}
-    out["executionId"] = value["execution_id"]
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    import capo_devops_agent.types._prelude.timestamp
-
-    out["updatedAt"] = capo_devops_agent.types._prelude.timestamp.serialize_json(
-        value["updated_at"]
-    )
-    import capo_devops_agent.types.chat_archive_status
-
-    out["archiveStatus"] = capo_devops_agent.types.chat_archive_status.serialize_json(
-        value["archive_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateChatResponse:
     out: UpdateChatResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:

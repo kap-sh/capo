@@ -13,7 +13,3 @@ WorkloadProfileArns: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: WorkloadProfileArns) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> WorkloadProfileArns:
-    return [item for item in data if item is not None]

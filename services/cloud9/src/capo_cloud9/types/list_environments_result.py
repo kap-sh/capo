@@ -19,21 +19,6 @@ class ListEnvironmentsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEnvironmentsResult) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "environment_ids" in value:
-        import capo_cloud9.types.environment_id_list
-
-        out["environmentIds"] = (
-            capo_cloud9.types.environment_id_list.serialize_aws_json_1_1(
-                value["environment_ids"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListEnvironmentsResult:
     out: ListEnvironmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

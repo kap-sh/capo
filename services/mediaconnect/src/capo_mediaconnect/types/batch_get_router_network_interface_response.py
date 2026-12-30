@@ -17,25 +17,6 @@ class BatchGetRouterNetworkInterfaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetRouterNetworkInterfaceResponse) -> dict:
-    out: dict = {}
-    import capo_mediaconnect.types.router_network_interface_list
-
-    out["routerNetworkInterfaces"] = (
-        capo_mediaconnect.types.router_network_interface_list.serialize_json(
-            value["router_network_interfaces"]
-        )
-    )
-    import capo_mediaconnect.types.batch_get_router_network_interface_error_list
-
-    out["errors"] = (
-        capo_mediaconnect.types.batch_get_router_network_interface_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetRouterNetworkInterfaceResponse:
     out: BatchGetRouterNetworkInterfaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("routerNetworkInterfaces") is not None:

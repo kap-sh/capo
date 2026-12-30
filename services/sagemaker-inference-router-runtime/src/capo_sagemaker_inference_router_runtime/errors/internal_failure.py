@@ -12,13 +12,6 @@ class InternalFailure_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalFailure_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InternalFailure_:
     out: InternalFailure_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

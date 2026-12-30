@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_cloudfront._protocol.xml import Element, SubElement
+from capo_cloudfront._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.cloud_front_origin_access_identity_summary
@@ -13,18 +13,6 @@ CloudFrontOriginAccessIdentitySummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: CloudFrontOriginAccessIdentitySummaryList, parent: Element, tag: str
-) -> None:
-    el = SubElement(parent, tag)
-    for item in value:
-        import capo_cloudfront.types.cloud_front_origin_access_identity_summary
-
-        capo_cloudfront.types.cloud_front_origin_access_identity_summary.serialize_xml(
-            item, el, "CloudFrontOriginAccessIdentitySummary"
-        )
-
-
 def deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentitySummaryList:
     import capo_cloudfront.types.cloud_front_origin_access_identity_summary
 
@@ -36,18 +24,6 @@ def deserialize_xml(el: Element) -> CloudFrontOriginAccessIdentitySummaryList:
             )
         )
     return out
-
-
-def serialize_xml_flat(
-    value: CloudFrontOriginAccessIdentitySummaryList, parent: Element, tag: str
-) -> None:
-    """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
-    for item in value:
-        import capo_cloudfront.types.cloud_front_origin_access_identity_summary
-
-        capo_cloudfront.types.cloud_front_origin_access_identity_summary.serialize_xml(
-            item, parent, tag
-        )
 
 
 def deserialize_xml_flat(

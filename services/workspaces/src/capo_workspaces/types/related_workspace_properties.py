@@ -25,29 +25,6 @@ class RelatedWorkspaceProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelatedWorkspaceProperties) -> dict:
-    out: dict = {}
-    if "workspace_id" in value:
-        out["WorkspaceId"] = value["workspace_id"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "state" in value:
-        import capo_workspaces.types.workspace_state
-
-        out["State"] = capo_workspaces.types.workspace_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "type" in value:
-        import capo_workspaces.types.standby_workspace_relationship_type
-
-        out["Type"] = (
-            capo_workspaces.types.standby_workspace_relationship_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RelatedWorkspaceProperties:
     out: RelatedWorkspaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
@@ -72,29 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> RelatedWorkspaceProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RelatedWorkspaceProperties) -> dict:
-    out: dict = {}
-    if "workspace_id" in value:
-        out["WorkspaceId"] = value["workspace_id"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "state" in value:
-        import capo_workspaces.types.workspace_state
-
-        out["State"] = capo_workspaces.types.workspace_state.serialize_cbor(
-            value["state"]
-        )
-    if "type" in value:
-        import capo_workspaces.types.standby_workspace_relationship_type
-
-        out["Type"] = (
-            capo_workspaces.types.standby_workspace_relationship_type.serialize_cbor(
-                value["type"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RelatedWorkspaceProperties:
     out: RelatedWorkspaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:

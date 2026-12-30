@@ -39,33 +39,6 @@ class CoreDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreDevice) -> dict:
-    out: dict = {}
-    if "core_device_thing_name" in value:
-        out["coreDeviceThingName"] = value["core_device_thing_name"]
-    if "status" in value:
-        import capo_greengrassv2.types.core_device_status
-
-        out["status"] = capo_greengrassv2.types.core_device_status.serialize_json(
-            value["status"]
-        )
-    if "last_status_update_timestamp" in value:
-        import capo_greengrassv2.types.timestamp
-
-        out["lastStatusUpdateTimestamp"] = (
-            capo_greengrassv2.types.timestamp.serialize_json(
-                value["last_status_update_timestamp"]
-            )
-        )
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "architecture" in value:
-        out["architecture"] = value["architecture"]
-    if "runtime" in value:
-        out["runtime"] = value["runtime"]
-    return out
-
-
 def deserialize_json(data: dict) -> CoreDevice:
     out: CoreDevice = {}  # type: ignore[typeddict-item]
     if data.get("coreDeviceThingName") is not None:

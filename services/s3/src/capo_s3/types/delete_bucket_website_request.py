@@ -21,13 +21,3 @@ class DeleteBucketWebsiteRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: DeleteBucketWebsiteRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> DeleteBucketWebsiteRequest:
-    out: DeleteBucketWebsiteRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    return out

@@ -19,14 +19,3 @@ class DeleteDomainNameRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDomainNameRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDomainNameRequest:
-    out: DeleteDomainNameRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainName") is not None:
-        out["domain_name"] = data["domainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("domainNameId") is not None:
-        out["domain_name_id"] = data["domainNameId"]
-    return out

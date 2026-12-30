@@ -11,17 +11,6 @@ SessionLoggerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionLoggerList) -> list:
-    import capo_workspaces_web.types.session_logger_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_workspaces_web.types.session_logger_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> SessionLoggerList:
     import capo_workspaces_web.types.session_logger_summary
 

@@ -21,25 +21,6 @@ class ResourceCollectionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceCollectionFilter) -> dict:
-    out: dict = {}
-    if "cloud_formation" in value:
-        import capo_devops_guru.types.cloud_formation_collection_filter
-
-        out["CloudFormation"] = (
-            capo_devops_guru.types.cloud_formation_collection_filter.serialize_json(
-                value["cloud_formation"]
-            )
-        )
-    if "tags" in value:
-        import capo_devops_guru.types.tag_collection_filters
-
-        out["Tags"] = capo_devops_guru.types.tag_collection_filters.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceCollectionFilter:
     out: ResourceCollectionFilter = {}  # type: ignore[typeddict-item]
     if data.get("CloudFormation") is not None:

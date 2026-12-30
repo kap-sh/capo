@@ -18,15 +18,6 @@ class ReplicationTaskAssessmentRunProgress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationTaskAssessmentRunProgress) -> dict:
-    out: dict = {}
-    out["IndividualAssessmentCount"] = value.get("individual_assessment_count", 0)
-    out["IndividualAssessmentCompletedCount"] = value.get(
-        "individual_assessment_completed_count", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReplicationTaskAssessmentRunProgress:
     out: ReplicationTaskAssessmentRunProgress = {}  # type: ignore[typeddict-item]
     if data.get("IndividualAssessmentCount") is not None:

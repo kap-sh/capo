@@ -22,20 +22,6 @@ class OptOutListInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OptOutListInformation) -> dict:
-    out: dict = {}
-    out["OptOutListArn"] = value["opt_out_list_arn"]
-    out["OptOutListName"] = value["opt_out_list_name"]
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> OptOutListInformation:
     out: OptOutListInformation = {}  # type: ignore[typeddict-item]
     if data.get("OptOutListArn") is not None:

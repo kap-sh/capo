@@ -11,15 +11,6 @@ __listOfGroupInformation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfGroupInformation) -> list:
-    import capo_greengrass.types.group_information
-
-    out: list = []
-    for item in value:
-        out.append(capo_greengrass.types.group_information.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> __listOfGroupInformation:
     import capo_greengrass.types.group_information
 

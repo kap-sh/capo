@@ -16,13 +16,6 @@ class PostWhatsAppMessageMediaOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostWhatsAppMessageMediaOutput) -> dict:
-    out: dict = {}
-    if "media_id" in value:
-        out["mediaId"] = value["media_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> PostWhatsAppMessageMediaOutput:
     out: PostWhatsAppMessageMediaOutput = {}  # type: ignore[typeddict-item]
     if data.get("mediaId") is not None:

@@ -17,27 +17,6 @@ class HistoricalMetricData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HistoricalMetricData) -> dict:
-    out: dict = {}
-    if "metric" in value:
-        import capo_connect.types.historical_metric
-
-        out["Metric"] = capo_connect.types.historical_metric.serialize_json(
-            value["metric"]
-        )
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> HistoricalMetricData:
     out: HistoricalMetricData = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:

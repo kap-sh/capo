@@ -20,16 +20,3 @@ def serialize_cbor(value: CampaignStateList) -> list:
             capo_partnercentral_marketing.types.campaign_state.serialize_cbor(item)
         )
     return out
-
-
-def deserialize_cbor(data: list) -> CampaignStateList:
-    import capo_partnercentral_marketing.types.campaign_state
-
-    out: CampaignStateList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_partnercentral_marketing.types.campaign_state.deserialize_cbor(item)
-        )
-    return out

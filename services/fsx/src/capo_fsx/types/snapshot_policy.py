@@ -55,59 +55,6 @@ class SnapshotPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotPolicy) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceARN"] = value["resource_arn"]
-    if "snapshot_policy_id" in value:
-        out["SnapshotPolicyId"] = value["snapshot_policy_id"]
-    if "file_system_id" in value:
-        out["FileSystemId"] = value["file_system_id"]
-    if "storage_virtual_machine_id" in value:
-        out["StorageVirtualMachineId"] = value["storage_virtual_machine_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "enabled" in value:
-        out["Enabled"] = value["enabled"]
-    if "schedules" in value:
-        import capo_fsx.types.snapshot_policy_schedule_list
-
-        out["Schedules"] = (
-            capo_fsx.types.snapshot_policy_schedule_list.serialize_aws_json_1_1(
-                value["schedules"]
-            )
-        )
-    if "scope" in value:
-        import capo_fsx.types.snapshot_policy_scope
-
-        out["Scope"] = capo_fsx.types.snapshot_policy_scope.serialize_aws_json_1_1(
-            value["scope"]
-        )
-    if "lifecycle" in value:
-        import capo_fsx.types.snapshot_policy_lifecycle
-
-        out["Lifecycle"] = (
-            capo_fsx.types.snapshot_policy_lifecycle.serialize_aws_json_1_1(
-                value["lifecycle"]
-            )
-        )
-    if "uuid" in value:
-        out["UUID"] = value["uuid"]
-    if "lifecycle_transition_reason" in value:
-        import capo_fsx.types.lifecycle_transition_reason
-
-        out["LifecycleTransitionReason"] = (
-            capo_fsx.types.lifecycle_transition_reason.serialize_aws_json_1_1(
-                value["lifecycle_transition_reason"]
-            )
-        )
-    if "tags" in value:
-        import capo_fsx.types.tags
-
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SnapshotPolicy:
     out: SnapshotPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:

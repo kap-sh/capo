@@ -21,20 +21,3 @@ class DeleteSchemaVersionRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteSchemaVersionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteSchemaVersionRequest:
-    out: DeleteSchemaVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RegistryName") is not None:
-        out["registry_name"] = data["RegistryName"]
-    else:
-        out["registry_name"] = ""
-    if data.get("SchemaName") is not None:
-        out["schema_name"] = data["SchemaName"]
-    else:
-        out["schema_name"] = ""
-    if data.get("SchemaVersion") is not None:
-        out["schema_version"] = data["SchemaVersion"]
-    else:
-        out["schema_version"] = ""
-    return out

@@ -33,24 +33,3 @@ def serialize_json(value: StopContactRequest) -> dict:
             value["disconnect_reason"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StopContactRequest:
-    out: StopContactRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ContactId") is not None:
-        out["contact_id"] = data["ContactId"]
-    else:
-        out["contact_id"] = ""
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("DisconnectReason") is not None:
-        import capo_connect.types.disconnect_reason
-
-        out["disconnect_reason"] = (
-            capo_connect.types.disconnect_reason.deserialize_json(
-                data["DisconnectReason"]
-            )
-        )
-    return out

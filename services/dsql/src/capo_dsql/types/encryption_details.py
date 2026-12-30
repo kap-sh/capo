@@ -20,23 +20,6 @@ class EncryptionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionDetails) -> dict:
-    out: dict = {}
-    import capo_dsql.types.encryption_type
-
-    out["encryptionType"] = capo_dsql.types.encryption_type.serialize_json(
-        value["encryption_type"]
-    )
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    import capo_dsql.types.encryption_status
-
-    out["encryptionStatus"] = capo_dsql.types.encryption_status.serialize_json(
-        value["encryption_status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> EncryptionDetails:
     out: EncryptionDetails = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:

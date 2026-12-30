@@ -24,18 +24,3 @@ def serialize_aws_json_1_1(value: DatasetChanges) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DatasetChanges:
-    out: DatasetChanges = {}  # type: ignore[typeddict-item]
-    if data.get("GroundTruth") is not None:
-        import capo_rekognition.types.ground_truth_blob
-
-        out["ground_truth"] = (
-            capo_rekognition.types.ground_truth_blob.deserialize_aws_json_1_1(
-                data["GroundTruth"]
-            )
-        )
-    else:
-        out["ground_truth"] = b""
-    return out

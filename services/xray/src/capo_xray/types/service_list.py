@@ -9,15 +9,6 @@ ServiceList: TypeAlias = list["capo_xray.types.service.Service"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceList) -> list:
-    import capo_xray.types.service
-
-    out: list = []
-    for item in value:
-        out.append(capo_xray.types.service.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ServiceList:
     import capo_xray.types.service
 

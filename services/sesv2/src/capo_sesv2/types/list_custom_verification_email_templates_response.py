@@ -19,21 +19,6 @@ class ListCustomVerificationEmailTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomVerificationEmailTemplatesResponse) -> dict:
-    out: dict = {}
-    if "custom_verification_email_templates" in value:
-        import capo_sesv2.types.custom_verification_email_templates_list
-
-        out["CustomVerificationEmailTemplates"] = (
-            capo_sesv2.types.custom_verification_email_templates_list.serialize_json(
-                value["custom_verification_email_templates"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCustomVerificationEmailTemplatesResponse:
     out: ListCustomVerificationEmailTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomVerificationEmailTemplates") is not None:

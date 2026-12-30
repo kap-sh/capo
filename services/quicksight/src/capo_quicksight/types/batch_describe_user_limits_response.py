@@ -17,23 +17,6 @@ class BatchDescribeUserLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDescribeUserLimitsResponse) -> dict:
-    out: dict = {}
-    import capo_quicksight.types.user_limits_list
-
-    out["userLimits"] = capo_quicksight.types.user_limits_list.serialize_json(
-        value["user_limits"]
-    )
-    import capo_quicksight.types.batch_describe_user_limits_error_list
-
-    out["errors"] = (
-        capo_quicksight.types.batch_describe_user_limits_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchDescribeUserLimitsResponse:
     out: BatchDescribeUserLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userLimits") is not None:

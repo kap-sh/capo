@@ -17,19 +17,6 @@ class DescribeActivitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeActivitiesResponse) -> dict:
-    out: dict = {}
-    if "user_activities" in value:
-        import capo_workdocs.types.user_activities
-
-        out["UserActivities"] = capo_workdocs.types.user_activities.serialize_json(
-            value["user_activities"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeActivitiesResponse:
     out: DescribeActivitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserActivities") is not None:

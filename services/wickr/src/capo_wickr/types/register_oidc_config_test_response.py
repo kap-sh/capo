@@ -39,53 +39,6 @@ class RegisterOidcConfigTestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterOidcConfigTestResponse) -> dict:
-    out: dict = {}
-    if "token_endpoint" in value:
-        out["tokenEndpoint"] = value["token_endpoint"]
-    if "userinfo_endpoint" in value:
-        out["userinfoEndpoint"] = value["userinfo_endpoint"]
-    if "response_types_supported" in value:
-        import capo_wickr.types.string_list
-
-        out["responseTypesSupported"] = capo_wickr.types.string_list.serialize_json(
-            value["response_types_supported"]
-        )
-    if "scopes_supported" in value:
-        import capo_wickr.types.string_list
-
-        out["scopesSupported"] = capo_wickr.types.string_list.serialize_json(
-            value["scopes_supported"]
-        )
-    if "issuer" in value:
-        out["issuer"] = value["issuer"]
-    if "authorization_endpoint" in value:
-        out["authorizationEndpoint"] = value["authorization_endpoint"]
-    if "end_session_endpoint" in value:
-        out["endSessionEndpoint"] = value["end_session_endpoint"]
-    if "logout_endpoint" in value:
-        out["logoutEndpoint"] = value["logout_endpoint"]
-    if "grant_types_supported" in value:
-        import capo_wickr.types.string_list
-
-        out["grantTypesSupported"] = capo_wickr.types.string_list.serialize_json(
-            value["grant_types_supported"]
-        )
-    if "revocation_endpoint" in value:
-        out["revocationEndpoint"] = value["revocation_endpoint"]
-    if "token_endpoint_auth_methods_supported" in value:
-        import capo_wickr.types.string_list
-
-        out["tokenEndpointAuthMethodsSupported"] = (
-            capo_wickr.types.string_list.serialize_json(
-                value["token_endpoint_auth_methods_supported"]
-            )
-        )
-    if "microsoft_multi_refresh_token" in value:
-        out["microsoftMultiRefreshToken"] = value["microsoft_multi_refresh_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterOidcConfigTestResponse:
     out: RegisterOidcConfigTestResponse = {}  # type: ignore[typeddict-item]
     if data.get("tokenEndpoint") is not None:

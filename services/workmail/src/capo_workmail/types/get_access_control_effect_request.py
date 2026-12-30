@@ -38,24 +38,3 @@ def serialize_aws_json_1_1(value: GetAccessControlEffectRequest) -> dict:
     if "impersonation_role_id" in value:
         out["ImpersonationRoleId"] = value["impersonation_role_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetAccessControlEffectRequest:
-    out: GetAccessControlEffectRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("IpAddress") is not None:
-        out["ip_address"] = data["IpAddress"]
-    else:
-        out["ip_address"] = ""
-    if data.get("Action") is not None:
-        out["action"] = data["Action"]
-    else:
-        out["action"] = ""
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    if data.get("ImpersonationRoleId") is not None:
-        out["impersonation_role_id"] = data["ImpersonationRoleId"]
-    return out

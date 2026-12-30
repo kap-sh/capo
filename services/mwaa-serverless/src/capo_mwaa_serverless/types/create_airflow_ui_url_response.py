@@ -24,27 +24,6 @@ class CreateAirflowUiUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAirflowUiUrlResponse) -> dict:
-    out: dict = {}
-    out["AuthorizedUrl"] = value["authorized_url"]
-    out["SessionId"] = value["session_id"]
-    import capo_mwaa_serverless.types.timestamp_value
-
-    out["UrlExpiresAt"] = (
-        capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-            value["url_expires_at"]
-        )
-    )
-    import capo_mwaa_serverless.types.timestamp_value
-
-    out["SessionExpiresAt"] = (
-        capo_mwaa_serverless.types.timestamp_value.serialize_aws_json_1_0(
-            value["session_expires_at"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateAirflowUiUrlResponse:
     out: CreateAirflowUiUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedUrl") is not None:

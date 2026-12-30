@@ -17,19 +17,6 @@ class GetAdminAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAdminAccountResponse) -> dict:
-    out: dict = {}
-    if "admin_account" in value:
-        out["AdminAccount"] = value["admin_account"]
-    if "role_status" in value:
-        import capo_fms.types.account_role_status
-
-        out["RoleStatus"] = capo_fms.types.account_role_status.serialize_aws_json_1_1(
-            value["role_status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetAdminAccountResponse:
     out: GetAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccount") is not None:
@@ -46,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetAdminAccountResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAdminAccountResponse) -> dict:
-    out: dict = {}
-    if "admin_account" in value:
-        out["AdminAccount"] = value["admin_account"]
-    if "role_status" in value:
-        import capo_fms.types.account_role_status
-
-        out["RoleStatus"] = capo_fms.types.account_role_status.serialize_cbor(
-            value["role_status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetAdminAccountResponse:
     out: GetAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccount") is not None:

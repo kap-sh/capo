@@ -28,18 +28,3 @@ def serialize_json(value: CreateDataLakeExceptionSubscriptionRequest) -> dict:
     if "exception_time_to_live" in value:
         out["exceptionTimeToLive"] = value["exception_time_to_live"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateDataLakeExceptionSubscriptionRequest:
-    out: CreateDataLakeExceptionSubscriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("subscriptionProtocol") is not None:
-        out["subscription_protocol"] = data["subscriptionProtocol"]
-    else:
-        out["subscription_protocol"] = ""
-    if data.get("notificationEndpoint") is not None:
-        out["notification_endpoint"] = data["notificationEndpoint"]
-    else:
-        out["notification_endpoint"] = ""
-    if data.get("exceptionTimeToLive") is not None:
-        out["exception_time_to_live"] = data["exceptionTimeToLive"]
-    return out

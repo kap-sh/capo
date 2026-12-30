@@ -9,15 +9,6 @@ CrawlerList: TypeAlias = list["capo_glue.types.crawler.Crawler"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrawlerList) -> list:
-    import capo_glue.types.crawler
-
-    out: list = []
-    for item in value:
-        out.append(capo_glue.types.crawler.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CrawlerList:
     import capo_glue.types.crawler
 

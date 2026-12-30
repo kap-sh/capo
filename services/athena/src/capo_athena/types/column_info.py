@@ -35,30 +35,6 @@ class ColumnInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnInfo) -> dict:
-    out: dict = {}
-    if "catalog_name" in value:
-        out["CatalogName"] = value["catalog_name"]
-    if "schema_name" in value:
-        out["SchemaName"] = value["schema_name"]
-    if "table_name" in value:
-        out["TableName"] = value["table_name"]
-    out["Name"] = value["name"]
-    if "label" in value:
-        out["Label"] = value["label"]
-    out["Type"] = value["type"]
-    out["Precision"] = value.get("precision", 0)
-    out["Scale"] = value.get("scale", 0)
-    if "nullable" in value:
-        import capo_athena.types.column_nullable
-
-        out["Nullable"] = capo_athena.types.column_nullable.serialize_json(
-            value["nullable"]
-        )
-    out["CaseSensitive"] = value.get("case_sensitive", False)
-    return out
-
-
 def deserialize_json(data: dict) -> ColumnInfo:
     out: ColumnInfo = {}  # type: ignore[typeddict-item]
     if data.get("CatalogName") is not None:

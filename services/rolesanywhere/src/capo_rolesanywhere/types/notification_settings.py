@@ -18,14 +18,3 @@ def serialize_json(value: NotificationSettings) -> list:
     for item in value:
         out.append(capo_rolesanywhere.types.notification_setting.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> NotificationSettings:
-    import capo_rolesanywhere.types.notification_setting
-
-    out: NotificationSettings = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_rolesanywhere.types.notification_setting.deserialize_json(item))
-    return out

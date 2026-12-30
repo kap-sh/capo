@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: RestoreDeadLetterQueueRecordsInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> RestoreDeadLetterQueueRecordsInput:
-    out: RestoreDeadLetterQueueRecordsInput = {}  # type: ignore[typeddict-item]
-    if data.get("QueueARN") is not None:
-        out["queue_arn"] = data["QueueARN"]
-    else:
-        out["queue_arn"] = ""
-    if data.get("Entries") is not None:
-        import capo_kinesis.types.restore_dead_letter_queue_records_request_entry_list
-
-        out["entries"] = (
-            capo_kinesis.types.restore_dead_letter_queue_records_request_entry_list.deserialize_aws_json_1_1(
-                data["Entries"]
-            )
-        )
-    else:
-        out["entries"] = []
-    return out

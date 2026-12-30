@@ -19,14 +19,3 @@ class ListInputDeviceTransfersRequest(TypedDict, closed=True):
 def serialize_json(value: ListInputDeviceTransfersRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListInputDeviceTransfersRequest:
-    out: ListInputDeviceTransfersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("TransferType") is not None:
-        out["transfer_type"] = data["TransferType"]
-    return out

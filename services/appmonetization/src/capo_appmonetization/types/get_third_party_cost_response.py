@@ -16,16 +16,6 @@ class GetThirdPartyCostResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetThirdPartyCostResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.third_party_cost_item
-
-    out["item"] = capo_appmonetization.types.third_party_cost_item.serialize_json(
-        value["item"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetThirdPartyCostResponse:
     out: GetThirdPartyCostResponse = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:

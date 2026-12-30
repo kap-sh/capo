@@ -18,12 +18,3 @@ def serialize_json(value: SlaUpdateConfiguration) -> dict:
     out: dict = {}
     out["targetSlaMinutes"] = value["target_sla_minutes"]
     return out
-
-
-def deserialize_json(data: dict) -> SlaUpdateConfiguration:
-    out: SlaUpdateConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("targetSlaMinutes") is not None:
-        out["target_sla_minutes"] = data["targetSlaMinutes"]
-    else:
-        out["target_sla_minutes"] = 0
-    return out

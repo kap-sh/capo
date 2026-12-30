@@ -18,17 +18,6 @@ class BatchExportFindingResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchExportFindingResult) -> dict:
-    out: dict = {}
-    out["findingId"] = value["finding_id"]
-    import capo_securityagent.types.linked_issue
-
-    out["linkedIssue"] = capo_securityagent.types.linked_issue.serialize_json(
-        value["linked_issue"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchExportFindingResult:
     out: BatchExportFindingResult = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:

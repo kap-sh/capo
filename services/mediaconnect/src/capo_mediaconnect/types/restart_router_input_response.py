@@ -19,18 +19,6 @@ class RestartRouterInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestartRouterInputResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_mediaconnect.types.router_input_state
-
-    out["state"] = capo_mediaconnect.types.router_input_state.serialize_json(
-        value["state"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RestartRouterInputResponse:
     out: RestartRouterInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

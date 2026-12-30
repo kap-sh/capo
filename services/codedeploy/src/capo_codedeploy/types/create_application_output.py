@@ -14,13 +14,6 @@ class CreateApplicationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationOutput) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateApplicationOutput:
     out: CreateApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateApplicationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateApplicationOutput) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateApplicationOutput:
     out: CreateApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

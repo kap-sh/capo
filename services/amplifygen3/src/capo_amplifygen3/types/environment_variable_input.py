@@ -50,42 +50,6 @@ def serialize_json(value: EnvironmentVariableInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentVariableInput:
-    out: EnvironmentVariableInput = {}  # type: ignore[typeddict-item]
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    else:
-        out["key"] = ""
-    if data.get("Value") is not None:
-        out["value"] = data["Value"]
-    else:
-        out["value"] = ""
-    if data.get("Type") is not None:
-        import capo_amplifygen3.types.environment_variable_type
-
-        out["type"] = capo_amplifygen3.types.environment_variable_type.deserialize_json(
-            data["Type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_amplifygen3.types.environment_variable_type.EnvironmentVariableType",
-            "",
-        )
-    if data.get("Comment") is not None:
-        out["comment"] = data["Comment"]
-    if data.get("Scope") is not None:
-        import capo_amplifygen3.types.environment_variable_scope
-
-        out["scope"] = (
-            capo_amplifygen3.types.environment_variable_scope.deserialize_json(
-                data["Scope"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: EnvironmentVariableInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:

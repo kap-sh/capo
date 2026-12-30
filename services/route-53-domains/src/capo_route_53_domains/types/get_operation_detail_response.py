@@ -34,55 +34,6 @@ class GetOperationDetailResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOperationDetailResponse) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    if "status" in value:
-        import capo_route_53_domains.types.operation_status
-
-        out["Status"] = (
-            capo_route_53_domains.types.operation_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "type" in value:
-        import capo_route_53_domains.types.operation_type
-
-        out["Type"] = capo_route_53_domains.types.operation_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "submitted_date" in value:
-        import capo_route_53_domains.types.timestamp
-
-        out["SubmittedDate"] = (
-            capo_route_53_domains.types.timestamp.serialize_aws_json_1_1(
-                value["submitted_date"]
-            )
-        )
-    if "last_updated_date" in value:
-        import capo_route_53_domains.types.timestamp
-
-        out["LastUpdatedDate"] = (
-            capo_route_53_domains.types.timestamp.serialize_aws_json_1_1(
-                value["last_updated_date"]
-            )
-        )
-    if "status_flag" in value:
-        import capo_route_53_domains.types.status_flag
-
-        out["StatusFlag"] = (
-            capo_route_53_domains.types.status_flag.serialize_aws_json_1_1(
-                value["status_flag"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetOperationDetailResponse:
     out: GetOperationDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
@@ -135,47 +86,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetOperationDetailResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOperationDetailResponse) -> dict:
-    out: dict = {}
-    if "operation_id" in value:
-        out["OperationId"] = value["operation_id"]
-    if "status" in value:
-        import capo_route_53_domains.types.operation_status
-
-        out["Status"] = capo_route_53_domains.types.operation_status.serialize_cbor(
-            value["status"]
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "domain_name" in value:
-        out["DomainName"] = value["domain_name"]
-    if "type" in value:
-        import capo_route_53_domains.types.operation_type
-
-        out["Type"] = capo_route_53_domains.types.operation_type.serialize_cbor(
-            value["type"]
-        )
-    if "submitted_date" in value:
-        import capo_route_53_domains.types.timestamp
-
-        out["SubmittedDate"] = capo_route_53_domains.types.timestamp.serialize_cbor(
-            value["submitted_date"]
-        )
-    if "last_updated_date" in value:
-        import capo_route_53_domains.types.timestamp
-
-        out["LastUpdatedDate"] = capo_route_53_domains.types.timestamp.serialize_cbor(
-            value["last_updated_date"]
-        )
-    if "status_flag" in value:
-        import capo_route_53_domains.types.status_flag
-
-        out["StatusFlag"] = capo_route_53_domains.types.status_flag.serialize_cbor(
-            value["status_flag"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetOperationDetailResponse:
     out: GetOperationDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:

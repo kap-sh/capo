@@ -20,20 +20,6 @@ class ClientStat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientStat) -> dict:
-    out: dict = {}
-    if "user_agent" in value:
-        out["userAgent"] = value["user_agent"]
-    out["numberOfRequestsLast30Days"] = value.get("number_of_requests_last30_days", 0)
-    if "last_request_time" in value:
-        import capo_eks.types.timestamp
-
-        out["lastRequestTime"] = capo_eks.types.timestamp.serialize_json(
-            value["last_request_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ClientStat:
     out: ClientStat = {}  # type: ignore[typeddict-item]
     if data.get("userAgent") is not None:

@@ -20,16 +20,3 @@ def serialize_json(value: TextSearchConfigurationKeys) -> list:
             capo_s3vectors.types.text_search_configuration_key.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> TextSearchConfigurationKeys:
-    import capo_s3vectors.types.text_search_configuration_key
-
-    out: TextSearchConfigurationKeys = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_s3vectors.types.text_search_configuration_key.deserialize_json(item)
-        )
-    return out

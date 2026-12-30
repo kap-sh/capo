@@ -23,34 +23,6 @@ class ListAuditFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuditFindingsOutput) -> dict:
-    out: dict = {}
-    if "start_time" in value:
-        import capo_application_signals.types._prelude.timestamp
-
-        out["StartTime"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
-                value["start_time"]
-            )
-        )
-    if "end_time" in value:
-        import capo_application_signals.types._prelude.timestamp
-
-        out["EndTime"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
-                value["end_time"]
-            )
-        )
-    import capo_application_signals.types.audit_findings
-
-    out["AuditFindings"] = capo_application_signals.types.audit_findings.serialize_json(
-        value["audit_findings"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAuditFindingsOutput:
     out: ListAuditFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:

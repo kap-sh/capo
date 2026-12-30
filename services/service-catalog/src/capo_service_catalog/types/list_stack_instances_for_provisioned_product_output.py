@@ -19,23 +19,6 @@ class ListStackInstancesForProvisionedProductOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
-    value: ListStackInstancesForProvisionedProductOutput,
-) -> dict:
-    out: dict = {}
-    if "stack_instances" in value:
-        import capo_service_catalog.types.stack_instances
-
-        out["StackInstances"] = (
-            capo_service_catalog.types.stack_instances.serialize_aws_json_1_1(
-                value["stack_instances"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListStackInstancesForProvisionedProductOutput:
@@ -54,21 +37,6 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListStackInstancesForProvisionedProductOutput) -> dict:
-    out: dict = {}
-    if "stack_instances" in value:
-        import capo_service_catalog.types.stack_instances
-
-        out["StackInstances"] = (
-            capo_service_catalog.types.stack_instances.serialize_cbor(
-                value["stack_instances"]
-            )
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListStackInstancesForProvisionedProductOutput:
     out: ListStackInstancesForProvisionedProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("StackInstances") is not None:

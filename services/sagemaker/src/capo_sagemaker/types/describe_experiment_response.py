@@ -41,51 +41,6 @@ class DescribeExperimentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeExperimentResponse) -> dict:
-    out: dict = {}
-    if "experiment_name" in value:
-        out["ExperimentName"] = value["experiment_name"]
-    if "experiment_arn" in value:
-        out["ExperimentArn"] = value["experiment_arn"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "source" in value:
-        import capo_sagemaker.types.experiment_source
-
-        out["Source"] = capo_sagemaker.types.experiment_source.serialize_aws_json_1_1(
-            value["source"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "created_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["CreatedBy"] = capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "last_modified_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["LastModifiedBy"] = (
-            capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-                value["last_modified_by"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeExperimentResponse:
     out: DescribeExperimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentName") is not None:

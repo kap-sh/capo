@@ -24,17 +24,6 @@ class SequenceStoreS3Access(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SequenceStoreS3Access) -> dict:
-    out: dict = {}
-    if "s3_uri" in value:
-        out["s3Uri"] = value["s3_uri"]
-    if "s3_access_point_arn" in value:
-        out["s3AccessPointArn"] = value["s3_access_point_arn"]
-    if "access_log_location" in value:
-        out["accessLogLocation"] = value["access_log_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> SequenceStoreS3Access:
     out: SequenceStoreS3Access = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:

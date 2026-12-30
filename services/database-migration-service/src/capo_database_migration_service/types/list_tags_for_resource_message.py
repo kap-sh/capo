@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: ListTagsForResourceMessage) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceMessage:
-    out: ListTagsForResourceMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    if data.get("ResourceArnList") is not None:
-        import capo_database_migration_service.types.arn_list
-
-        out["resource_arn_list"] = (
-            capo_database_migration_service.types.arn_list.deserialize_aws_json_1_1(
-                data["ResourceArnList"]
-            )
-        )
-    return out

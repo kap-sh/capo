@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: GetKeyPairsRequest) -> dict:
     if "include_default_key_pair" in value:
         out["includeDefaultKeyPair"] = value["include_default_key_pair"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetKeyPairsRequest:
-    out: GetKeyPairsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("pageToken") is not None:
-        out["page_token"] = data["pageToken"]
-    if data.get("includeDefaultKeyPair") is not None:
-        out["include_default_key_pair"] = data["includeDefaultKeyPair"]
-    return out

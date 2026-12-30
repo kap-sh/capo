@@ -20,15 +20,6 @@ class BatchPutTaxRegistrationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutTaxRegistrationError) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    out["message"] = value["message"]
-    if "code" in value:
-        out["code"] = value["code"]
-    return out
-
-
 def deserialize_json(data: dict) -> BatchPutTaxRegistrationError:
     out: BatchPutTaxRegistrationError = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

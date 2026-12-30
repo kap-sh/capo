@@ -19,25 +19,6 @@ class DeleteWorkloadIdentityTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeleteWorkloadIdentityTemplateResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    pairs.append(
-        (
-            f"{key_prefix}WorkloadIdentityTemplateArn",
-            str(value["workload_identity_template_arn"]),
-        )
-    )
-    import capo_iam.types.workload_identity_template_deletion_status_type
-
-    capo_iam.types.workload_identity_template_deletion_status_type.serialize_query(
-        value["status"], pairs, f"{key_prefix}Status"
-    )
-
-
 def deserialize_query(el: Element) -> DeleteWorkloadIdentityTemplateResponse:
     out: DeleteWorkloadIdentityTemplateResponse = {}  # type: ignore[typeddict-item]
     child_workload_identity_template_arn = el.find("WorkloadIdentityTemplateArn")

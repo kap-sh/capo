@@ -19,10 +19,3 @@ def serialize_json(value: VaultLockPolicy) -> dict:
     if "policy" in value:
         out["Policy"] = value["policy"]
     return out
-
-
-def deserialize_json(data: dict) -> VaultLockPolicy:
-    out: VaultLockPolicy = {}  # type: ignore[typeddict-item]
-    if data.get("Policy") is not None:
-        out["policy"] = data["Policy"]
-    return out

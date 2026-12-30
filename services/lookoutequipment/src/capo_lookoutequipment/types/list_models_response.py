@@ -19,21 +19,6 @@ class ListModelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListModelsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "model_summaries" in value:
-        import capo_lookoutequipment.types.model_summaries
-
-        out["ModelSummaries"] = (
-            capo_lookoutequipment.types.model_summaries.serialize_aws_json_1_0(
-                value["model_summaries"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListModelsResponse:
     out: ListModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

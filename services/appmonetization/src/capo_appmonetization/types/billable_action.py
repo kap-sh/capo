@@ -90,24 +90,3 @@ def serialize_json(value: BillableAction) -> dict:
             else value["value_per_use"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> BillableAction:
-    out: BillableAction = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("unit") is not None:
-        out["unit"] = data["unit"]
-    if data.get("unitCost") is not None:
-        out["unit_cost"] = float(data["unitCost"])
-    if data.get("typicalMonthlyUsage") is not None:
-        out["typical_monthly_usage"] = float(data["typicalMonthlyUsage"])
-    else:
-        out["typical_monthly_usage"] = 0.0
-    if data.get("minutesSaved") is not None:
-        out["minutes_saved"] = float(data["minutesSaved"])
-    if data.get("moneySaved") is not None:
-        out["money_saved"] = float(data["moneySaved"])
-    if data.get("valuePerUse") is not None:
-        out["value_per_use"] = float(data["valuePerUse"])
-    return out

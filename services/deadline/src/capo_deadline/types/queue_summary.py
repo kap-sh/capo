@@ -45,44 +45,6 @@ class QueueSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueSummary) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["queueId"] = value["queue_id"]
-    out["displayName"] = value["display_name"]
-    import capo_deadline.types.queue_status
-
-    out["status"] = capo_deadline.types.queue_status.serialize_json(value["status"])
-    import capo_deadline.types.default_queue_budget_action
-
-    out["defaultBudgetAction"] = (
-        capo_deadline.types.default_queue_budget_action.serialize_json(
-            value["default_budget_action"]
-        )
-    )
-    if "blocked_reason" in value:
-        import capo_deadline.types.queue_blocked_reason
-
-        out["blockedReason"] = capo_deadline.types.queue_blocked_reason.serialize_json(
-            value["blocked_reason"]
-        )
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> QueueSummary:
     out: QueueSummary = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

@@ -33,41 +33,6 @@ class Invitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Invitation) -> dict:
-    out: dict = {}
-    if "invitation_id" in value:
-        out["InvitationId"] = value["invitation_id"]
-    if "creation_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["CreationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "expiration_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["ExpirationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["expiration_date"]
-        )
-    if "status" in value:
-        import capo_managedblockchain.types.invitation_status
-
-        out["Status"] = capo_managedblockchain.types.invitation_status.serialize_json(
-            value["status"]
-        )
-    if "network_summary" in value:
-        import capo_managedblockchain.types.network_summary
-
-        out["NetworkSummary"] = (
-            capo_managedblockchain.types.network_summary.serialize_json(
-                value["network_summary"]
-            )
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> Invitation:
     out: Invitation = {}  # type: ignore[typeddict-item]
     if data.get("InvitationId") is not None:

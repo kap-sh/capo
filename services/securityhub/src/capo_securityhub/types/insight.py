@@ -25,25 +25,6 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Insight) -> dict:
-    out: dict = {}
-    if "insight_arn" in value:
-        out["InsightArn"] = value["insight_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "filters" in value:
-        import capo_securityhub.types.aws_security_finding_filters
-
-        out["Filters"] = (
-            capo_securityhub.types.aws_security_finding_filters.serialize_json(
-                value["filters"]
-            )
-        )
-    if "group_by_attribute" in value:
-        out["GroupByAttribute"] = value["group_by_attribute"]
-    return out
-
-
 def deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightArn") is not None:

@@ -53,32 +53,3 @@ def serialize_json(value: CreateNetworkConnectorRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateNetworkConnectorRequest:
-    out: CreateNetworkConnectorRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Configuration") is not None:
-        import capo_lambda_core.types.network_connector_configuration
-
-        out["configuration"] = (
-            capo_lambda_core.types.network_connector_configuration.deserialize_json(
-                data["Configuration"]
-            )
-        )
-    else:
-        out["configuration"] = {"$unknown": {"name": ""}}
-    if data.get("OperatorRole") is not None:
-        out["operator_role"] = data["OperatorRole"]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_lambda_core.types.network_connector_tags
-
-        out["tags"] = capo_lambda_core.types.network_connector_tags.deserialize_json(
-            data["Tags"]
-        )
-    return out

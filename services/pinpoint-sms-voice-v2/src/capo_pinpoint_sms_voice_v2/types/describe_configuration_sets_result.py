@@ -19,21 +19,6 @@ class DescribeConfigurationSetsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeConfigurationSetsResult) -> dict:
-    out: dict = {}
-    if "configuration_sets" in value:
-        import capo_pinpoint_sms_voice_v2.types.configuration_set_information_list
-
-        out["ConfigurationSets"] = (
-            capo_pinpoint_sms_voice_v2.types.configuration_set_information_list.serialize_aws_json_1_0(
-                value["configuration_sets"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeConfigurationSetsResult:
     out: DescribeConfigurationSetsResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSets") is not None:

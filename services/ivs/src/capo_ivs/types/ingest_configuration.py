@@ -17,19 +17,6 @@ class IngestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestConfiguration) -> dict:
-    out: dict = {}
-    if "video" in value:
-        import capo_ivs.types.video_configuration
-
-        out["video"] = capo_ivs.types.video_configuration.serialize_json(value["video"])
-    if "audio" in value:
-        import capo_ivs.types.audio_configuration
-
-        out["audio"] = capo_ivs.types.audio_configuration.serialize_json(value["audio"])
-    return out
-
-
 def deserialize_json(data: dict) -> IngestConfiguration:
     out: IngestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("video") is not None:

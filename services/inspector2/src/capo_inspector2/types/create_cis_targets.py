@@ -34,26 +34,3 @@ def serialize_json(value: CreateCisTargets) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> CreateCisTargets:
-    out: CreateCisTargets = {}  # type: ignore[typeddict-item]
-    if data.get("accountIds") is not None:
-        import capo_inspector2.types.target_account_list
-
-        out["account_ids"] = capo_inspector2.types.target_account_list.deserialize_json(
-            data["accountIds"]
-        )
-    else:
-        out["account_ids"] = []
-    if data.get("targetResourceTags") is not None:
-        import capo_inspector2.types.target_resource_tags
-
-        out["target_resource_tags"] = (
-            capo_inspector2.types.target_resource_tags.deserialize_json(
-                data["targetResourceTags"]
-            )
-        )
-    else:
-        out["target_resource_tags"] = {}
-    return out

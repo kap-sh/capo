@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetLicenseAssetRulesetRequest) -> dict:
     out: dict = {}
     out["LicenseAssetRulesetArn"] = value["license_asset_ruleset_arn"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetLicenseAssetRulesetRequest:
-    out: GetLicenseAssetRulesetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseAssetRulesetArn") is not None:
-        out["license_asset_ruleset_arn"] = data["LicenseAssetRulesetArn"]
-    else:
-        out["license_asset_ruleset_arn"] = ""
-    return out

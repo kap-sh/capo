@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.date_time
@@ -75,50 +73,6 @@ def serialize_ec2_query(
         )
     if "description" in value:
         pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
-def deserialize_ec2_query(el: Element) -> ReportInstanceStatusRequest:
-    out: ReportInstanceStatusRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_instances = el.find("instanceId")
-    if child_instances is not None:
-        import capo_ec2.types.instance_id_string_list
-
-        out["instances"] = capo_ec2.types.instance_id_string_list.deserialize_ec2_query(
-            child_instances
-        )
-    child_status = el.find("status")
-    if child_status is not None:
-        import capo_ec2.types.report_status_type
-
-        out["status"] = capo_ec2.types.report_status_type.deserialize_ec2_query(
-            child_status
-        )
-    child_start_time = el.find("startTime")
-    if child_start_time is not None:
-        import capo_ec2.types.date_time
-
-        out["start_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
-            child_start_time
-        )
-    child_end_time = el.find("endTime")
-    if child_end_time is not None:
-        import capo_ec2.types.date_time
-
-        out["end_time"] = capo_ec2.types.date_time.deserialize_ec2_query(child_end_time)
-    child_reason_codes = el.find("reasonCode")
-    if child_reason_codes is not None:
-        import capo_ec2.types.reason_codes_list
-
-        out["reason_codes"] = capo_ec2.types.reason_codes_list.deserialize_ec2_query(
-            child_reason_codes
-        )
-    child_description = el.find("description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    return out
 
 
 def redact_sensitive(value: ReportInstanceStatusRequest) -> dict[str, Any]:

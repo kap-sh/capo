@@ -17,19 +17,6 @@ class FailedItemDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailedItemDetails) -> dict:
-    out: dict = {}
-    import capo_inspector.types.failed_item_error_code
-
-    out["failureCode"] = (
-        capo_inspector.types.failed_item_error_code.serialize_aws_json_1_1(
-            value["failure_code"]
-        )
-    )
-    out["retryable"] = value["retryable"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FailedItemDetails:
     out: FailedItemDetails = {}  # type: ignore[typeddict-item]
     if data.get("failureCode") is not None:

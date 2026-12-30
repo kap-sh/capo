@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_auto_scaling._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_auto_scaling.types.auto_scaling_group_desired_capacity
     import capo_auto_scaling.types.honor_cooldown
@@ -43,17 +41,3 @@ def serialize_query(
                 "true" if value["honor_cooldown"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> SetDesiredCapacityType:
-    out: SetDesiredCapacityType = {}  # type: ignore[typeddict-item]
-    child_auto_scaling_group_name = el.find("AutoScalingGroupName")
-    if child_auto_scaling_group_name is not None:
-        out["auto_scaling_group_name"] = str(child_auto_scaling_group_name.text or "")
-    child_desired_capacity = el.find("DesiredCapacity")
-    if child_desired_capacity is not None:
-        out["desired_capacity"] = int(child_desired_capacity.text or "")
-    child_honor_cooldown = el.find("HonorCooldown")
-    if child_honor_cooldown is not None:
-        out["honor_cooldown"] = (child_honor_cooldown.text or "").lower() == "true"
-    return out

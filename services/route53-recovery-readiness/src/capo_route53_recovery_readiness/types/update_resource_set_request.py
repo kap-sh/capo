@@ -37,22 +37,3 @@ def serialize_json(value: UpdateResourceSetRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateResourceSetRequest:
-    out: UpdateResourceSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceSetName") is not None:
-        out["resource_set_name"] = data["ResourceSetName"]
-    else:
-        out["resource_set_name"] = ""
-    if data.get("resourceSetType") is not None:
-        out["resource_set_type"] = data["resourceSetType"]
-    if data.get("resources") is not None:
-        import capo_route53_recovery_readiness.types.__list_of_resource
-
-        out["resources"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource.deserialize_json(
-                data["resources"]
-            )
-        )
-    return out

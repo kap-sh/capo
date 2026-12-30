@@ -31,39 +31,6 @@ class GatewayConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayConnection) -> dict:
-    out: dict = {}
-    if "gateway_arn" in value:
-        out["gatewayArn"] = value["gateway_arn"]
-    if "gateway_route_arn" in value:
-        out["gatewayRouteArn"] = value["gateway_route_arn"]
-    if "port_name" in value:
-        out["portName"] = value["port_name"]
-    if "service_url" in value:
-        out["serviceUrl"] = value["service_url"]
-    if "access_type" in value:
-        import capo_ecs.types.access_type
-
-        out["accessType"] = capo_ecs.types.access_type.serialize_aws_json_1_1(
-            value["access_type"]
-        )
-    if "status" in value:
-        import capo_ecs.types.gateway_route_status
-
-        out["status"] = capo_ecs.types.gateway_route_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "resources" in value:
-        import capo_ecs.types.gateway_connection_resources
-
-        out["resources"] = (
-            capo_ecs.types.gateway_connection_resources.serialize_aws_json_1_1(
-                value["resources"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GatewayConnection:
     out: GatewayConnection = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:

@@ -16,18 +16,6 @@ class ListComponentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComponentsResponse) -> dict:
-    out: dict = {}
-    import capo_amplifyuibuilder.types.component_summary_list
-
-    out["entities"] = capo_amplifyuibuilder.types.component_summary_list.serialize_json(
-        value["entities"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListComponentsResponse:
     out: ListComponentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:

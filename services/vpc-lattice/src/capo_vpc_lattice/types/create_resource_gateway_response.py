@@ -53,41 +53,6 @@ class CreateResourceGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceGatewayResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "vpc_identifier" in value:
-        out["vpcIdentifier"] = value["vpc_identifier"]
-    if "subnet_ids" in value:
-        import capo_vpc_lattice.types.subnet_list
-
-        out["subnetIds"] = capo_vpc_lattice.types.subnet_list.serialize_json(
-            value["subnet_ids"]
-        )
-    if "security_group_ids" in value:
-        import capo_vpc_lattice.types.security_group_list
-
-        out["securityGroupIds"] = (
-            capo_vpc_lattice.types.security_group_list.serialize_json(
-                value["security_group_ids"]
-            )
-        )
-    if "ip_address_type" in value:
-        out["ipAddressType"] = value["ip_address_type"]
-    if "ipv4_addresses_per_eni" in value:
-        out["ipv4AddressesPerEni"] = value["ipv4_addresses_per_eni"]
-    if "resource_config_dns_resolution" in value:
-        out["resourceConfigDnsResolution"] = value["resource_config_dns_resolution"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateResourceGatewayResponse:
     out: CreateResourceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

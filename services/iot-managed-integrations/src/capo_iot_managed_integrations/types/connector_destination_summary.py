@@ -31,19 +31,6 @@ class ConnectorDestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorDestinationSummary) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "cloud_connector_id" in value:
-        out["CloudConnectorId"] = value["cloud_connector_id"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ConnectorDestinationSummary:
     out: ConnectorDestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

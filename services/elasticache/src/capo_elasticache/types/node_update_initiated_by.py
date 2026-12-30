@@ -11,18 +11,8 @@ NodeUpdateInitiatedBy: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: NodeUpdateInitiatedBy) -> str:
-    return value
-
-
 def from_query_text(text: str) -> NodeUpdateInitiatedBy:
     return cast(NodeUpdateInitiatedBy, text)
-
-
-def serialize_query(
-    value: NodeUpdateInitiatedBy, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_query_text(value)))
 
 
 def deserialize_query(el: Element) -> NodeUpdateInitiatedBy:

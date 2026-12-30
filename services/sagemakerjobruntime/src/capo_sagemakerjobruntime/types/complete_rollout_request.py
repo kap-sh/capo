@@ -36,22 +36,3 @@ def serialize_json(value: CompleteRolloutRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CompleteRolloutRequest:
-    out: CompleteRolloutRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrajectoryId") is not None:
-        out["trajectory_id"] = data["TrajectoryId"]
-    else:
-        out["trajectory_id"] = ""
-    if data.get("Status") is not None:
-        import capo_sagemakerjobruntime.types.completion_status
-
-        out["status"] = (
-            capo_sagemakerjobruntime.types.completion_status.deserialize_json(
-                data["Status"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

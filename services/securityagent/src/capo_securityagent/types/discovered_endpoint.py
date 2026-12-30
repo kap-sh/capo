@@ -21,21 +21,6 @@ class DiscoveredEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiscoveredEndpoint) -> dict:
-    out: dict = {}
-    out["uri"] = value["uri"]
-    out["pentestJobId"] = value["pentest_job_id"]
-    out["taskId"] = value["task_id"]
-    out["agentSpaceId"] = value["agent_space_id"]
-    if "evidence" in value:
-        out["evidence"] = value["evidence"]
-    if "operation" in value:
-        out["operation"] = value["operation"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> DiscoveredEndpoint:
     out: DiscoveredEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:

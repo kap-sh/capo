@@ -103,67 +103,6 @@ def serialize_json(value: CreateAgentRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateAgentRequest:
-    out: CreateAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Spaces") is not None:
-        import capo_quicksight.types.create_agent_request_spaces_list
-
-        out["spaces"] = (
-            capo_quicksight.types.create_agent_request_spaces_list.deserialize_json(
-                data["Spaces"]
-            )
-        )
-    if data.get("ActionConnectors") is not None:
-        import capo_quicksight.types.create_agent_request_action_connectors_list
-
-        out["action_connectors"] = (
-            capo_quicksight.types.create_agent_request_action_connectors_list.deserialize_json(
-                data["ActionConnectors"]
-            )
-        )
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("AgentId") is not None:
-        out["agent_id"] = data["AgentId"]
-    else:
-        out["agent_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("IconId") is not None:
-        out["icon_id"] = data["IconId"]
-    if data.get("StarterPrompts") is not None:
-        import capo_quicksight.types.starter_prompt_list
-
-        out["starter_prompts"] = (
-            capo_quicksight.types.starter_prompt_list.deserialize_json(
-                data["StarterPrompts"]
-            )
-        )
-    if data.get("WelcomeMessage") is not None:
-        out["welcome_message"] = data["WelcomeMessage"]
-    if data.get("AgentLifecycle") is not None:
-        import capo_quicksight.types.agent_lifecycle
-
-        out["agent_lifecycle"] = capo_quicksight.types.agent_lifecycle.deserialize_json(
-            data["AgentLifecycle"]
-        )
-    if data.get("CustomPromptInput") is not None:
-        import capo_quicksight.types.custom_prompt_input
-
-        out["custom_prompt_input"] = (
-            capo_quicksight.types.custom_prompt_input.deserialize_json(
-                data["CustomPromptInput"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "starter_prompts" in value:

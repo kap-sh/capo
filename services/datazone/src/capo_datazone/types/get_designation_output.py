@@ -40,36 +40,6 @@ class GetDesignationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDesignationOutput) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_datazone.types.designation_type
-
-    out["designationType"] = capo_datazone.types.designation_type.serialize_json(
-        value["designation_type"]
-    )
-    out["policy"] = value["policy"]
-    out["deletionProtection"] = value["deletion_protection"]
-    out["createdBy"] = value["created_by"]
-    if "created_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["createdAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_datazone._protocol.serialize
-
-        out["lastUpdatedAt"] = capo_datazone._protocol.serialize.fmt_date_time(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDesignationOutput:
     out: GetDesignationOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

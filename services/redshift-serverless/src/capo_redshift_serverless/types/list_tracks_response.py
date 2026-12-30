@@ -19,21 +19,6 @@ class ListTracksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTracksResponse) -> dict:
-    out: dict = {}
-    if "tracks" in value:
-        import capo_redshift_serverless.types.track_list
-
-        out["tracks"] = (
-            capo_redshift_serverless.types.track_list.serialize_aws_json_1_1(
-                value["tracks"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTracksResponse:
     out: ListTracksResponse = {}  # type: ignore[typeddict-item]
     if data.get("tracks") is not None:

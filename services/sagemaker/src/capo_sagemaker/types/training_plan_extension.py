@@ -45,47 +45,6 @@ class TrainingPlanExtension(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingPlanExtension) -> dict:
-    out: dict = {}
-    if "training_plan_extension_offering_id" in value:
-        out["TrainingPlanExtensionOfferingId"] = value[
-            "training_plan_extension_offering_id"
-        ]
-    if "extended_at" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["ExtendedAt"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["extended_at"]
-        )
-    if "start_date" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["StartDate"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["start_date"]
-        )
-    if "end_date" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndDate"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_date"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "payment_status" in value:
-        out["PaymentStatus"] = value["payment_status"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "availability_zone_id" in value:
-        out["AvailabilityZoneId"] = value["availability_zone_id"]
-    if "duration_hours" in value:
-        out["DurationHours"] = value["duration_hours"]
-    if "upfront_fee" in value:
-        out["UpfrontFee"] = value["upfront_fee"]
-    if "currency_code" in value:
-        out["CurrencyCode"] = value["currency_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrainingPlanExtension:
     out: TrainingPlanExtension = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanExtensionOfferingId") is not None:

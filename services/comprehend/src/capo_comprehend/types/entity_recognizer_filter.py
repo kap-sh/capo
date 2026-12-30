@@ -51,35 +51,6 @@ def serialize_aws_json_1_1(value: EntityRecognizerFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerFilter:
-    out: EntityRecognizerFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_comprehend.types.model_status
-
-        out["status"] = capo_comprehend.types.model_status.deserialize_aws_json_1_1(
-            data["Status"]
-        )
-    if data.get("RecognizerName") is not None:
-        out["recognizer_name"] = data["RecognizerName"]
-    if data.get("SubmitTimeBefore") is not None:
-        import capo_comprehend.types.timestamp
-
-        out["submit_time_before"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
-                data["SubmitTimeBefore"]
-            )
-        )
-    if data.get("SubmitTimeAfter") is not None:
-        import capo_comprehend.types.timestamp
-
-        out["submit_time_after"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
-                data["SubmitTimeAfter"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: EntityRecognizerFilter) -> dict:
     out: dict = {}
@@ -102,30 +73,5 @@ def serialize_cbor(value: EntityRecognizerFilter) -> dict:
 
         out["SubmitTimeAfter"] = capo_comprehend.types.timestamp.serialize_cbor(
             value["submit_time_after"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> EntityRecognizerFilter:
-    out: EntityRecognizerFilter = {}  # type: ignore[typeddict-item]
-    if data.get("Status") is not None:
-        import capo_comprehend.types.model_status
-
-        out["status"] = capo_comprehend.types.model_status.deserialize_cbor(
-            data["Status"]
-        )
-    if data.get("RecognizerName") is not None:
-        out["recognizer_name"] = data["RecognizerName"]
-    if data.get("SubmitTimeBefore") is not None:
-        import capo_comprehend.types.timestamp
-
-        out["submit_time_before"] = capo_comprehend.types.timestamp.deserialize_cbor(
-            data["SubmitTimeBefore"]
-        )
-    if data.get("SubmitTimeAfter") is not None:
-        import capo_comprehend.types.timestamp
-
-        out["submit_time_after"] = capo_comprehend.types.timestamp.deserialize_cbor(
-            data["SubmitTimeAfter"]
         )
     return out

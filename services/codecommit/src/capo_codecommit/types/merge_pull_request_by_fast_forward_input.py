@@ -27,18 +27,3 @@ def serialize_aws_json_1_1(value: MergePullRequestByFastForwardInput) -> dict:
     if "source_commit_id" in value:
         out["sourceCommitId"] = value["source_commit_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MergePullRequestByFastForwardInput:
-    out: MergePullRequestByFastForwardInput = {}  # type: ignore[typeddict-item]
-    if data.get("pullRequestId") is not None:
-        out["pull_request_id"] = data["pullRequestId"]
-    else:
-        out["pull_request_id"] = ""
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("sourceCommitId") is not None:
-        out["source_commit_id"] = data["sourceCommitId"]
-    return out

@@ -22,22 +22,3 @@ def serialize_aws_json_1_1(value: PutStorageTierPolicyRequest) -> dict:
         value["storage_tier"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutStorageTierPolicyRequest:
-    out: PutStorageTierPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("storageTier") is not None:
-        import capo_cloudwatch_logs.types.storage_tier
-
-        out["storage_tier"] = (
-            capo_cloudwatch_logs.types.storage_tier.deserialize_aws_json_1_1(
-                data["storageTier"]
-            )
-        )
-    else:
-        import typing
-
-        out["storage_tier"] = typing.cast(
-            "capo_cloudwatch_logs.types.storage_tier.StorageTier", ""
-        )
-    return out

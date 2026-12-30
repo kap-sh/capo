@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from typing_extensions import TypedDict
 
 from capo_payment_cryptography_data.errors import (
-    DeserializationError,
     SerializationError,
 )
 from capo_payment_cryptography_data.types._unknown import UnknownUnionMember
@@ -130,74 +129,6 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         }
     else:
         raise SerializationError("CardGenerationAttributes: no variant present")
-
-
-def deserialize_json(data: dict) -> CardGenerationAttributes:
-    if data.get("AmexCardSecurityCodeVersion1") is not None:
-        import capo_payment_cryptography_data.types.amex_card_security_code_version1
-
-        return {
-            "AmexCardSecurityCodeVersion1": capo_payment_cryptography_data.types.amex_card_security_code_version1.deserialize_json(
-                data["AmexCardSecurityCodeVersion1"]
-            )
-        }
-    elif data.get("AmexCardSecurityCodeVersion2") is not None:
-        import capo_payment_cryptography_data.types.amex_card_security_code_version2
-
-        return {
-            "AmexCardSecurityCodeVersion2": capo_payment_cryptography_data.types.amex_card_security_code_version2.deserialize_json(
-                data["AmexCardSecurityCodeVersion2"]
-            )
-        }
-    elif data.get("CardVerificationValue1") is not None:
-        import capo_payment_cryptography_data.types.card_verification_value1
-
-        return {
-            "CardVerificationValue1": capo_payment_cryptography_data.types.card_verification_value1.deserialize_json(
-                data["CardVerificationValue1"]
-            )
-        }
-    elif data.get("CardVerificationValue2") is not None:
-        import capo_payment_cryptography_data.types.card_verification_value2
-
-        return {
-            "CardVerificationValue2": capo_payment_cryptography_data.types.card_verification_value2.deserialize_json(
-                data["CardVerificationValue2"]
-            )
-        }
-    elif data.get("CardHolderVerificationValue") is not None:
-        import capo_payment_cryptography_data.types.card_holder_verification_value
-
-        return {
-            "CardHolderVerificationValue": capo_payment_cryptography_data.types.card_holder_verification_value.deserialize_json(
-                data["CardHolderVerificationValue"]
-            )
-        }
-    elif data.get("DynamicCardVerificationCode") is not None:
-        import capo_payment_cryptography_data.types.dynamic_card_verification_code
-
-        return {
-            "DynamicCardVerificationCode": capo_payment_cryptography_data.types.dynamic_card_verification_code.deserialize_json(
-                data["DynamicCardVerificationCode"]
-            )
-        }
-    elif data.get("DynamicCardVerificationValue") is not None:
-        import capo_payment_cryptography_data.types.dynamic_card_verification_value
-
-        return {
-            "DynamicCardVerificationValue": capo_payment_cryptography_data.types.dynamic_card_verification_value.deserialize_json(
-                data["DynamicCardVerificationValue"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError(
-            "CardGenerationAttributes: no recognized variant key"
-        )
 
 
 def redact_sensitive(value: CardGenerationAttributes) -> dict[str, Any]:

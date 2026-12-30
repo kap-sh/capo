@@ -19,21 +19,6 @@ class AgenticRetrieveAction(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveAction) -> dict:
-    out: dict = {}
-    if "input_query" in value:
-        out["inputQuery"] = value["input_query"]
-    if "source_retrievers" in value:
-        import capo_context.types.agentic_retrieve_source_retriever_list
-
-        out["sourceRetrievers"] = (
-            capo_context.types.agentic_retrieve_source_retriever_list.serialize_cbor(
-                value["source_retrievers"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticRetrieveAction:
     out: AgenticRetrieveAction = {}  # type: ignore[typeddict-item]
     if data.get("inputQuery") is not None:

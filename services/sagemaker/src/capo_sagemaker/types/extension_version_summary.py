@@ -16,13 +16,6 @@ class ExtensionVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtensionVersionSummary) -> dict:
-    out: dict = {}
-    if "extension_version" in value:
-        out["ExtensionVersion"] = value["extension_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExtensionVersionSummary:
     out: ExtensionVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExtensionVersion") is not None:

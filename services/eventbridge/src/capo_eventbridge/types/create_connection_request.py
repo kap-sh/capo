@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eventbridge.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eventbridge.types.connection_authorization_type
     import capo_eventbridge.types.connection_description
@@ -66,52 +64,6 @@ def serialize_aws_json_1_1(value: CreateConnectionRequest) -> dict:
         )
     if "kms_key_identifier" in value:
         out["KmsKeyIdentifier"] = value["kms_key_identifier"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectionRequest:
-    out: CreateConnectionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("AuthorizationType") is not None:
-        import capo_eventbridge.types.connection_authorization_type
-
-        out["authorization_type"] = (
-            capo_eventbridge.types.connection_authorization_type.deserialize_aws_json_1_1(
-                data["AuthorizationType"]
-            )
-        )
-    else:
-        import typing
-
-        out["authorization_type"] = typing.cast(
-            "capo_eventbridge.types.connection_authorization_type.ConnectionAuthorizationType",
-            "",
-        )
-    if data.get("AuthParameters") is not None:
-        import capo_eventbridge.types.create_connection_auth_request_parameters
-
-        out["auth_parameters"] = (
-            capo_eventbridge.types.create_connection_auth_request_parameters.deserialize_aws_json_1_1(
-                data["AuthParameters"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateConnectionRequest.auth_parameters required")
-    if data.get("InvocationConnectivityParameters") is not None:
-        import capo_eventbridge.types.connectivity_resource_parameters
-
-        out["invocation_connectivity_parameters"] = (
-            capo_eventbridge.types.connectivity_resource_parameters.deserialize_aws_json_1_1(
-                data["InvocationConnectivityParameters"]
-            )
-        )
-    if data.get("KmsKeyIdentifier") is not None:
-        out["kms_key_identifier"] = data["KmsKeyIdentifier"]
     return out
 
 

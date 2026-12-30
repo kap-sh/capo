@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#AssociationExecutionTargetsFilterKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 AssociationExecutionTargetsFilterKey: TypeAlias = Literal[
     "Status",
@@ -12,7 +12,3 @@ AssociationExecutionTargetsFilterKey: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: AssociationExecutionTargetsFilterKey) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> AssociationExecutionTargetsFilterKey:
-    return cast(AssociationExecutionTargetsFilterKey, data)

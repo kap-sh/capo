@@ -22,14 +22,3 @@ def serialize_aws_json_1_0(value: GetQueueUrlRequest) -> dict:
     if "queue_owner_aws_account_id" in value:
         out["QueueOwnerAWSAccountId"] = value["queue_owner_aws_account_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetQueueUrlRequest:
-    out: GetQueueUrlRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueueName") is not None:
-        out["queue_name"] = data["QueueName"]
-    else:
-        out["queue_name"] = ""
-    if data.get("QueueOwnerAWSAccountId") is not None:
-        out["queue_owner_aws_account_id"] = data["QueueOwnerAWSAccountId"]
-    return out

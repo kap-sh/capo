@@ -35,33 +35,6 @@ def serialize_json(value: RegisterOpentdfConfigRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RegisterOpentdfConfigRequest:
-    out: RegisterOpentdfConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("clientId") is not None:
-        out["client_id"] = data["clientId"]
-    else:
-        out["client_id"] = ""
-    if data.get("clientSecret") is not None:
-        out["client_secret"] = data["clientSecret"]
-    else:
-        out["client_secret"] = ""
-    if data.get("domain") is not None:
-        out["domain"] = data["domain"]
-    else:
-        out["domain"] = ""
-    if data.get("provider") is not None:
-        out["provider"] = data["provider"]
-    else:
-        out["provider"] = ""
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out
-
-
 def redact_sensitive(value: RegisterOpentdfConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:

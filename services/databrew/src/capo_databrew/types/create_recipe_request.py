@@ -36,26 +36,3 @@ def serialize_json(value: CreateRecipeRequest) -> dict:
 
         out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateRecipeRequest:
-    out: CreateRecipeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Steps") is not None:
-        import capo_databrew.types.recipe_step_list
-
-        out["steps"] = capo_databrew.types.recipe_step_list.deserialize_json(
-            data["Steps"]
-        )
-    else:
-        out["steps"] = []
-    if data.get("Tags") is not None:
-        import capo_databrew.types.tag_map
-
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
-    return out

@@ -35,16 +35,3 @@ def serialize_aws_json_1_0(value: BatchUpdateWorkloadEstimateUsageEntry) -> dict
             else value["amount"]
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchUpdateWorkloadEstimateUsageEntry:
-    out: BatchUpdateWorkloadEstimateUsageEntry = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("group") is not None:
-        out["group"] = data["group"]
-    if data.get("amount") is not None:
-        out["amount"] = float(data["amount"])
-    return out

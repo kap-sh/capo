@@ -34,24 +34,3 @@ def serialize_aws_json_1_1(value: UnlinkDeveloperIdentityInput) -> dict:
     out["DeveloperProviderName"] = value["developer_provider_name"]
     out["DeveloperUserIdentifier"] = value["developer_user_identifier"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UnlinkDeveloperIdentityInput:
-    out: UnlinkDeveloperIdentityInput = {}  # type: ignore[typeddict-item]
-    if data.get("IdentityId") is not None:
-        out["identity_id"] = data["IdentityId"]
-    else:
-        out["identity_id"] = ""
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    if data.get("DeveloperProviderName") is not None:
-        out["developer_provider_name"] = data["DeveloperProviderName"]
-    else:
-        out["developer_provider_name"] = ""
-    if data.get("DeveloperUserIdentifier") is not None:
-        out["developer_user_identifier"] = data["DeveloperUserIdentifier"]
-    else:
-        out["developer_user_identifier"] = ""
-    return out

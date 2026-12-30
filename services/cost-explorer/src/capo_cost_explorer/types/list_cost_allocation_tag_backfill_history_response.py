@@ -19,21 +19,6 @@ class ListCostAllocationTagBackfillHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCostAllocationTagBackfillHistoryResponse) -> dict:
-    out: dict = {}
-    if "backfill_requests" in value:
-        import capo_cost_explorer.types.cost_allocation_tag_backfill_request_list
-
-        out["BackfillRequests"] = (
-            capo_cost_explorer.types.cost_allocation_tag_backfill_request_list.serialize_aws_json_1_1(
-                value["backfill_requests"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(
     data: dict,
 ) -> ListCostAllocationTagBackfillHistoryResponse:

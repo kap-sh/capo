@@ -19,20 +19,6 @@ class ListPolicyGenerationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPolicyGenerationsResponse) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.policy_generation_list
-
-    out["policyGenerations"] = (
-        capo_accessanalyzer.types.policy_generation_list.serialize_json(
-            value["policy_generations"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListPolicyGenerationsResponse:
     out: ListPolicyGenerationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyGenerations") is not None:

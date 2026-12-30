@@ -25,14 +25,3 @@ def serialize_json(value: UpdateRLSPolicyRequest) -> dict:
     if "filter_expression" in value:
         out["FilterExpression"] = value["filter_expression"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRLSPolicyRequest:
-    out: UpdateRLSPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("FilterExpression") is not None:
-        out["filter_expression"] = data["FilterExpression"]
-    return out

@@ -18,21 +18,6 @@ class ListTaskInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTaskInstancesResponse) -> dict:
-    out: dict = {}
-    if "task_instances" in value:
-        import capo_mwaa_serverless.types.task_instance_summaries
-
-        out["TaskInstances"] = (
-            capo_mwaa_serverless.types.task_instance_summaries.serialize_aws_json_1_0(
-                value["task_instances"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListTaskInstancesResponse:
     out: ListTaskInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskInstances") is not None:

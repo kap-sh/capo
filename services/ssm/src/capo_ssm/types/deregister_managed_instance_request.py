@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DeregisterManagedInstanceRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeregisterManagedInstanceRequest:
-    out: DeregisterManagedInstanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    return out

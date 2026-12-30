@@ -49,55 +49,6 @@ class AuditFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditFinding) -> dict:
-    out: dict = {}
-    if "finding_id" in value:
-        out["findingId"] = value["finding_id"]
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "check_name" in value:
-        out["checkName"] = value["check_name"]
-    if "task_start_time" in value:
-        import capo_iot.types.timestamp
-
-        out["taskStartTime"] = capo_iot.types.timestamp.serialize_json(
-            value["task_start_time"]
-        )
-    if "finding_time" in value:
-        import capo_iot.types.timestamp
-
-        out["findingTime"] = capo_iot.types.timestamp.serialize_json(
-            value["finding_time"]
-        )
-    if "severity" in value:
-        import capo_iot.types.audit_finding_severity
-
-        out["severity"] = capo_iot.types.audit_finding_severity.serialize_json(
-            value["severity"]
-        )
-    if "non_compliant_resource" in value:
-        import capo_iot.types.non_compliant_resource
-
-        out["nonCompliantResource"] = (
-            capo_iot.types.non_compliant_resource.serialize_json(
-                value["non_compliant_resource"]
-            )
-        )
-    if "related_resources" in value:
-        import capo_iot.types.related_resources
-
-        out["relatedResources"] = capo_iot.types.related_resources.serialize_json(
-            value["related_resources"]
-        )
-    if "reason_for_non_compliance" in value:
-        out["reasonForNonCompliance"] = value["reason_for_non_compliance"]
-    if "reason_for_non_compliance_code" in value:
-        out["reasonForNonComplianceCode"] = value["reason_for_non_compliance_code"]
-    if "is_suppressed" in value:
-        out["isSuppressed"] = value["is_suppressed"]
-    return out
-
-
 def deserialize_json(data: dict) -> AuditFinding:
     out: AuditFinding = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:

@@ -11,15 +11,6 @@ QuantumTaskSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuantumTaskSummaryList) -> list:
-    import capo_braket.types.quantum_task_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_braket.types.quantum_task_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> QuantumTaskSummaryList:
     import capo_braket.types.quantum_task_summary
 

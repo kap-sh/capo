@@ -6,9 +6,5 @@ PositionSolverType: TypeAlias = Literal["GNSS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PositionSolverType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PositionSolverType:
     return cast(PositionSolverType, data)

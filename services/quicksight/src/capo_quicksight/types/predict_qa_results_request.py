@@ -56,37 +56,6 @@ def serialize_json(value: PredictQAResultsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PredictQAResultsRequest:
-    out: PredictQAResultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("QueryText") is not None:
-        out["query_text"] = data["QueryText"]
-    else:
-        out["query_text"] = ""
-    if data.get("IncludeQuickSightQIndex") is not None:
-        import capo_quicksight.types.include_quick_sight_q_index
-
-        out["include_quick_sight_q_index"] = (
-            capo_quicksight.types.include_quick_sight_q_index.deserialize_json(
-                data["IncludeQuickSightQIndex"]
-            )
-        )
-    if data.get("IncludeGeneratedAnswer") is not None:
-        import capo_quicksight.types.include_generated_answer
-
-        out["include_generated_answer"] = (
-            capo_quicksight.types.include_generated_answer.deserialize_json(
-                data["IncludeGeneratedAnswer"]
-            )
-        )
-    if data.get("MaxTopicsToConsider") is not None:
-        out["max_topics_to_consider"] = data["MaxTopicsToConsider"]
-    return out
-
-
 def redact_sensitive(value: PredictQAResultsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:

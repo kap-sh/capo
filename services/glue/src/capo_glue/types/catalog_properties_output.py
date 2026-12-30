@@ -24,33 +24,6 @@ class CatalogPropertiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CatalogPropertiesOutput) -> dict:
-    out: dict = {}
-    if "data_lake_access_properties" in value:
-        import capo_glue.types.data_lake_access_properties_output
-
-        out["DataLakeAccessProperties"] = (
-            capo_glue.types.data_lake_access_properties_output.serialize_aws_json_1_1(
-                value["data_lake_access_properties"]
-            )
-        )
-    if "iceberg_optimization_properties" in value:
-        import capo_glue.types.iceberg_optimization_properties_output
-
-        out["IcebergOptimizationProperties"] = (
-            capo_glue.types.iceberg_optimization_properties_output.serialize_aws_json_1_1(
-                value["iceberg_optimization_properties"]
-            )
-        )
-    if "custom_properties" in value:
-        import capo_glue.types.parameters_map
-
-        out["CustomProperties"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
-            value["custom_properties"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CatalogPropertiesOutput:
     out: CatalogPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("DataLakeAccessProperties") is not None:

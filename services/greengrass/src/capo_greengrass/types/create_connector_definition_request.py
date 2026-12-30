@@ -41,22 +41,3 @@ def serialize_json(value: CreateConnectorDefinitionRequest) -> dict:
 
         out["tags"] = capo_greengrass.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateConnectorDefinitionRequest:
-    out: CreateConnectorDefinitionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InitialVersion") is not None:
-        import capo_greengrass.types.connector_definition_version
-
-        out["initial_version"] = (
-            capo_greengrass.types.connector_definition_version.deserialize_json(
-                data["InitialVersion"]
-            )
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("tags") is not None:
-        import capo_greengrass.types.tags
-
-        out["tags"] = capo_greengrass.types.tags.deserialize_json(data["tags"])
-    return out

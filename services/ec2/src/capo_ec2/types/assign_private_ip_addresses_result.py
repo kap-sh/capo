@@ -26,30 +26,6 @@ class AssignPrivateIpAddressesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AssignPrivateIpAddressesResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "network_interface_id" in value:
-        pairs.append(
-            (f"{key_prefix}NetworkInterfaceId", str(value["network_interface_id"]))
-        )
-    if "assigned_private_ip_addresses" in value:
-        import capo_ec2.types.assigned_private_ip_address_list
-
-        capo_ec2.types.assigned_private_ip_address_list.serialize_ec2_query(
-            value["assigned_private_ip_addresses"],
-            pairs,
-            f"{key_prefix}AssignedPrivateIpAddressesSet",
-        )
-    if "assigned_ipv4_prefixes" in value:
-        import capo_ec2.types.ipv4_prefixes_list
-
-        capo_ec2.types.ipv4_prefixes_list.serialize_ec2_query(
-            value["assigned_ipv4_prefixes"], pairs, f"{key_prefix}AssignedIpv4PrefixSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AssignPrivateIpAddressesResult:
     out: AssignPrivateIpAddressesResult = {}  # type: ignore[typeddict-item]
     child_network_interface_id = el.find("networkInterfaceId")

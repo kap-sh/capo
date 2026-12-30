@@ -9,9 +9,5 @@ GuardrailAutomatedReasoningLogicWarningType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningLogicWarningType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> GuardrailAutomatedReasoningLogicWarningType:
     return cast(GuardrailAutomatedReasoningLogicWarningType, data)

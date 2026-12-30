@@ -22,20 +22,6 @@ class VersionEntryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionEntryResponse) -> dict:
-    out: dict = {}
-    out["version"] = value["version"]
-    import capo_dsql.types.version_action
-
-    out["action"] = capo_dsql.types.version_action.serialize_json(value["action"])
-    import capo_dsql.types.version_status
-
-    out["status"] = capo_dsql.types.version_status.serialize_json(value["status"])
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> VersionEntryResponse:
     out: VersionEntryResponse = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:

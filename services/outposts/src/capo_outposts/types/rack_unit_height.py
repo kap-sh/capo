@@ -10,9 +10,5 @@ RackUnitHeight: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RackUnitHeight) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RackUnitHeight:
     return cast(RackUnitHeight, data)

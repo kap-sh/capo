@@ -21,16 +21,3 @@ class ListMulticastGroupsByFuotaTaskRequest(TypedDict, closed=True):
 def serialize_json(value: ListMulticastGroupsByFuotaTaskRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMulticastGroupsByFuotaTaskRequest:
-    out: ListMulticastGroupsByFuotaTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

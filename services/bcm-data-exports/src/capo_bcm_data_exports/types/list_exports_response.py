@@ -19,21 +19,6 @@ class ListExportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListExportsResponse) -> dict:
-    out: dict = {}
-    if "exports" in value:
-        import capo_bcm_data_exports.types.export_reference_list
-
-        out["Exports"] = (
-            capo_bcm_data_exports.types.export_reference_list.serialize_aws_json_1_1(
-                value["exports"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListExportsResponse:
     out: ListExportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Exports") is not None:

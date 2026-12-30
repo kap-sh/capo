@@ -22,19 +22,6 @@ def serialize_json(value: KnowledgeBaseDocuments) -> list:
     return out
 
 
-def deserialize_json(data: list) -> KnowledgeBaseDocuments:
-    import capo_bedrock_agent.types.knowledge_base_document
-
-    out: KnowledgeBaseDocuments = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent.types.knowledge_base_document.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: KnowledgeBaseDocuments) -> list[Any]:
     import capo_bedrock_agent.types.knowledge_base_document
 

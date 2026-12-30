@@ -59,39 +59,6 @@ def serialize_json(value: AutocompleteFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutocompleteFilter:
-    out: AutocompleteFilter = {}  # type: ignore[typeddict-item]
-    if data.get("BoundingBox") is not None:
-        import capo_geo_places.types.bounding_box
-
-        out["bounding_box"] = capo_geo_places.types.bounding_box.deserialize_json(
-            data["BoundingBox"]
-        )
-    if data.get("Circle") is not None:
-        import capo_geo_places.types.filter_circle
-
-        out["circle"] = capo_geo_places.types.filter_circle.deserialize_json(
-            data["Circle"]
-        )
-    if data.get("IncludeCountries") is not None:
-        import capo_geo_places.types.country_code_list
-
-        out["include_countries"] = (
-            capo_geo_places.types.country_code_list.deserialize_json(
-                data["IncludeCountries"]
-            )
-        )
-    if data.get("IncludePlaceTypes") is not None:
-        import capo_geo_places.types.autocomplete_filter_place_type_list
-
-        out["include_place_types"] = (
-            capo_geo_places.types.autocomplete_filter_place_type_list.deserialize_json(
-                data["IncludePlaceTypes"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: AutocompleteFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bounding_box" in value:

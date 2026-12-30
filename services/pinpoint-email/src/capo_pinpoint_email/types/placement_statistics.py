@@ -22,61 +22,6 @@ class PlacementStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlacementStatistics) -> dict:
-    out: dict = {}
-    if "inbox_percentage" in value:
-        out["InboxPercentage"] = (
-            "NaN"
-            if value["inbox_percentage"] != value["inbox_percentage"]
-            else "Infinity"
-            if value["inbox_percentage"] == float("inf")
-            else "-Infinity"
-            if value["inbox_percentage"] == float("-inf")
-            else value["inbox_percentage"]
-        )
-    if "spam_percentage" in value:
-        out["SpamPercentage"] = (
-            "NaN"
-            if value["spam_percentage"] != value["spam_percentage"]
-            else "Infinity"
-            if value["spam_percentage"] == float("inf")
-            else "-Infinity"
-            if value["spam_percentage"] == float("-inf")
-            else value["spam_percentage"]
-        )
-    if "missing_percentage" in value:
-        out["MissingPercentage"] = (
-            "NaN"
-            if value["missing_percentage"] != value["missing_percentage"]
-            else "Infinity"
-            if value["missing_percentage"] == float("inf")
-            else "-Infinity"
-            if value["missing_percentage"] == float("-inf")
-            else value["missing_percentage"]
-        )
-    if "spf_percentage" in value:
-        out["SpfPercentage"] = (
-            "NaN"
-            if value["spf_percentage"] != value["spf_percentage"]
-            else "Infinity"
-            if value["spf_percentage"] == float("inf")
-            else "-Infinity"
-            if value["spf_percentage"] == float("-inf")
-            else value["spf_percentage"]
-        )
-    if "dkim_percentage" in value:
-        out["DkimPercentage"] = (
-            "NaN"
-            if value["dkim_percentage"] != value["dkim_percentage"]
-            else "Infinity"
-            if value["dkim_percentage"] == float("inf")
-            else "-Infinity"
-            if value["dkim_percentage"] == float("-inf")
-            else value["dkim_percentage"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PlacementStatistics:
     out: PlacementStatistics = {}  # type: ignore[typeddict-item]
     if data.get("InboxPercentage") is not None:

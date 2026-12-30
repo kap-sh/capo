@@ -29,37 +29,6 @@ class OAuth2Properties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OAuth2Properties) -> dict:
-    out: dict = {}
-    if "o_auth2_grant_type" in value:
-        import capo_glue.types.o_auth2_grant_type
-
-        out["OAuth2GrantType"] = (
-            capo_glue.types.o_auth2_grant_type.serialize_aws_json_1_1(
-                value["o_auth2_grant_type"]
-            )
-        )
-    if "o_auth2_client_application" in value:
-        import capo_glue.types.o_auth2_client_application
-
-        out["OAuth2ClientApplication"] = (
-            capo_glue.types.o_auth2_client_application.serialize_aws_json_1_1(
-                value["o_auth2_client_application"]
-            )
-        )
-    if "token_url" in value:
-        out["TokenUrl"] = value["token_url"]
-    if "token_url_parameters_map" in value:
-        import capo_glue.types.token_url_parameters_map
-
-        out["TokenUrlParametersMap"] = (
-            capo_glue.types.token_url_parameters_map.serialize_aws_json_1_1(
-                value["token_url_parameters_map"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OAuth2Properties:
     out: OAuth2Properties = {}  # type: ignore[typeddict-item]
     if data.get("OAuth2GrantType") is not None:

@@ -29,37 +29,6 @@ class UpdateTrainingPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTrainingPlanResponse) -> dict:
-    out: dict = {}
-    if "training_plan_arn" in value:
-        out["TrainingPlanArn"] = value["training_plan_arn"]
-    if "status" in value:
-        import capo_sagemaker.types.training_plan_status
-
-        out["Status"] = (
-            capo_sagemaker.types.training_plan_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "target_resources" in value:
-        import capo_sagemaker.types.sage_maker_resource_names
-
-        out["TargetResources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.serialize_aws_json_1_1(
-                value["target_resources"]
-            )
-        )
-    if "resource_associations" in value:
-        import capo_sagemaker.types.resource_associations
-
-        out["ResourceAssociations"] = (
-            capo_sagemaker.types.resource_associations.serialize_aws_json_1_1(
-                value["resource_associations"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateTrainingPlanResponse:
     out: UpdateTrainingPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanArn") is not None:

@@ -17,12 +17,3 @@ class GetPipelineRequest(TypedDict, closed=True):
 def serialize_json(value: GetPipelineRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetPipelineRequest:
-    out: GetPipelineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PipelineName") is not None:
-        out["pipeline_name"] = data["PipelineName"]
-    else:
-        out["pipeline_name"] = ""
-    return out

@@ -19,17 +19,6 @@ class NodePropertiesSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodePropertiesSummary) -> dict:
-    out: dict = {}
-    if "is_main_node" in value:
-        out["isMainNode"] = value["is_main_node"]
-    if "num_nodes" in value:
-        out["numNodes"] = value["num_nodes"]
-    if "node_index" in value:
-        out["nodeIndex"] = value["node_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> NodePropertiesSummary:
     out: NodePropertiesSummary = {}  # type: ignore[typeddict-item]
     if data.get("isMainNode") is not None:

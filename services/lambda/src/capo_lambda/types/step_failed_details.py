@@ -19,19 +19,6 @@ class StepFailedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepFailedDetails) -> dict:
-    out: dict = {}
-    import capo_lambda.types.event_error
-
-    out["Error"] = capo_lambda.types.event_error.serialize_json(value["error"])
-    import capo_lambda.types.retry_details
-
-    out["RetryDetails"] = capo_lambda.types.retry_details.serialize_json(
-        value["retry_details"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StepFailedDetails:
     out: StepFailedDetails = {}  # type: ignore[typeddict-item]
     if data.get("Error") is not None:

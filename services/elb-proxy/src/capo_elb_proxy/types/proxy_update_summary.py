@@ -31,46 +31,6 @@ class ProxyUpdateSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyUpdateSummary) -> dict:
-    out: dict = {}
-    out["updateId"] = value["update_id"]
-    import capo_elb_proxy.types.proxy_update_type
-
-    out["type"] = capo_elb_proxy.types.proxy_update_type.serialize_cbor(value["type"])
-    import capo_elb_proxy.types.proxy_update_validation_status
-
-    out["validationStatus"] = (
-        capo_elb_proxy.types.proxy_update_validation_status.serialize_cbor(
-            value["validation_status"]
-        )
-    )
-    import capo_elb_proxy.types.proxy_update_propagation_status
-
-    out["propagationStatus"] = (
-        capo_elb_proxy.types.proxy_update_propagation_status.serialize_cbor(
-            value["propagation_status"]
-        )
-    )
-    import capo_elb_proxy.types._prelude.timestamp
-
-    out["submittedAt"] = capo_elb_proxy.types._prelude.timestamp.serialize_cbor(
-        value["submitted_at"]
-    )
-    if "validated_at" in value:
-        import capo_elb_proxy.types._prelude.timestamp
-
-        out["validatedAt"] = capo_elb_proxy.types._prelude.timestamp.serialize_cbor(
-            value["validated_at"]
-        )
-    if "completed_at" in value:
-        import capo_elb_proxy.types._prelude.timestamp
-
-        out["completedAt"] = capo_elb_proxy.types._prelude.timestamp.serialize_cbor(
-            value["completed_at"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProxyUpdateSummary:
     out: ProxyUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("updateId") is not None:

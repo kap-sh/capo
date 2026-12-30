@@ -42,32 +42,3 @@ def serialize_json(value: CreateTemplateRequest) -> dict:
 
         out["Tags"] = capo_pca_connector_ad.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateTemplateRequest:
-    out: CreateTemplateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConnectorArn") is not None:
-        out["connector_arn"] = data["ConnectorArn"]
-    else:
-        out["connector_arn"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Definition") is not None:
-        import capo_pca_connector_ad.types.template_definition
-
-        out["definition"] = (
-            capo_pca_connector_ad.types.template_definition.deserialize_json(
-                data["Definition"]
-            )
-        )
-    else:
-        out["definition"] = {"$unknown": {"name": ""}}
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_pca_connector_ad.types.tags
-
-        out["tags"] = capo_pca_connector_ad.types.tags.deserialize_json(data["Tags"])
-    return out

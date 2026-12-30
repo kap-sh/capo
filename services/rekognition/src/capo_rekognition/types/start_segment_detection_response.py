@@ -14,13 +14,6 @@ class StartSegmentDetectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSegmentDetectionResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartSegmentDetectionResponse:
     out: StartSegmentDetectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

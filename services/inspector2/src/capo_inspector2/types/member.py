@@ -28,23 +28,6 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Member) -> dict:
-    out: dict = {}
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "relationship_status" in value:
-        out["relationshipStatus"] = value["relationship_status"]
-    if "delegated_admin_account_id" in value:
-        out["delegatedAdminAccountId"] = value["delegated_admin_account_id"]
-    if "updated_at" in value:
-        import capo_inspector2.types.date_time_timestamp
-
-        out["updatedAt"] = capo_inspector2.types.date_time_timestamp.serialize_json(
-            value["updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

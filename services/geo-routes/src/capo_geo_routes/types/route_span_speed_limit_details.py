@@ -17,22 +17,6 @@ class RouteSpanSpeedLimitDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSpanSpeedLimitDetails) -> dict:
-    out: dict = {}
-    out["MaxSpeed"] = (
-        "NaN"
-        if value.get("max_speed", 0) != value.get("max_speed", 0)
-        else "Infinity"
-        if value.get("max_speed", 0) == float("inf")
-        else "-Infinity"
-        if value.get("max_speed", 0) == float("-inf")
-        else value.get("max_speed", 0)
-    )
-    if "unlimited" in value:
-        out["Unlimited"] = value["unlimited"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteSpanSpeedLimitDetails:
     out: RouteSpanSpeedLimitDetails = {}  # type: ignore[typeddict-item]
     if data.get("MaxSpeed") is not None:

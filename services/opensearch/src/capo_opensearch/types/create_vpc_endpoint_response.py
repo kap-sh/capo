@@ -16,16 +16,6 @@ class CreateVpcEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVpcEndpointResponse) -> dict:
-    out: dict = {}
-    import capo_opensearch.types.vpc_endpoint
-
-    out["VpcEndpoint"] = capo_opensearch.types.vpc_endpoint.serialize_json(
-        value["vpc_endpoint"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateVpcEndpointResponse:
     out: CreateVpcEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpoint") is not None:

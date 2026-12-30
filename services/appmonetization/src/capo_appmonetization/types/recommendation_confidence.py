@@ -11,9 +11,5 @@ RecommendationConfidence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationConfidence) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RecommendationConfidence:
     return cast(RecommendationConfidence, data)

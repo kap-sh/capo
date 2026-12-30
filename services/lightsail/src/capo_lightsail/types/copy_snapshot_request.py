@@ -48,36 +48,3 @@ def serialize_aws_json_1_1(value: CopySnapshotRequest) -> dict:
         value["source_region"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CopySnapshotRequest:
-    out: CopySnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("sourceSnapshotName") is not None:
-        out["source_snapshot_name"] = data["sourceSnapshotName"]
-    if data.get("sourceResourceName") is not None:
-        out["source_resource_name"] = data["sourceResourceName"]
-    if data.get("restoreDate") is not None:
-        out["restore_date"] = data["restoreDate"]
-    if data.get("useLatestRestorableAutoSnapshot") is not None:
-        out["use_latest_restorable_auto_snapshot"] = data[
-            "useLatestRestorableAutoSnapshot"
-        ]
-    if data.get("targetSnapshotName") is not None:
-        out["target_snapshot_name"] = data["targetSnapshotName"]
-    else:
-        out["target_snapshot_name"] = ""
-    if data.get("sourceRegion") is not None:
-        import capo_lightsail.types.region_name
-
-        out["source_region"] = (
-            capo_lightsail.types.region_name.deserialize_aws_json_1_1(
-                data["sourceRegion"]
-            )
-        )
-    else:
-        import typing
-
-        out["source_region"] = typing.cast(
-            "capo_lightsail.types.region_name.RegionName", ""
-        )
-    return out

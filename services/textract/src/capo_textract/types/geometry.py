@@ -20,33 +20,6 @@ class Geometry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Geometry) -> dict:
-    out: dict = {}
-    if "bounding_box" in value:
-        import capo_textract.types.bounding_box
-
-        out["BoundingBox"] = capo_textract.types.bounding_box.serialize_aws_json_1_1(
-            value["bounding_box"]
-        )
-    if "polygon" in value:
-        import capo_textract.types.polygon
-
-        out["Polygon"] = capo_textract.types.polygon.serialize_aws_json_1_1(
-            value["polygon"]
-        )
-    if "rotation_angle" in value:
-        out["RotationAngle"] = (
-            "NaN"
-            if value["rotation_angle"] != value["rotation_angle"]
-            else "Infinity"
-            if value["rotation_angle"] == float("inf")
-            else "-Infinity"
-            if value["rotation_angle"] == float("-inf")
-            else value["rotation_angle"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Geometry:
     out: Geometry = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
@@ -67,23 +40,6 @@ def deserialize_aws_json_1_1(data: dict) -> Geometry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Geometry) -> dict:
-    out: dict = {}
-    if "bounding_box" in value:
-        import capo_textract.types.bounding_box
-
-        out["BoundingBox"] = capo_textract.types.bounding_box.serialize_cbor(
-            value["bounding_box"]
-        )
-    if "polygon" in value:
-        import capo_textract.types.polygon
-
-        out["Polygon"] = capo_textract.types.polygon.serialize_cbor(value["polygon"])
-    if "rotation_angle" in value:
-        out["RotationAngle"] = value["rotation_angle"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> Geometry:
     out: Geometry = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:

@@ -43,30 +43,3 @@ def serialize_json(value: StartBatchJobRequest) -> dict:
     if "auth_secrets_manager_arn" in value:
         out["authSecretsManagerArn"] = value["auth_secrets_manager_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> StartBatchJobRequest:
-    out: StartBatchJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("batchJobIdentifier") is not None:
-        import capo_m2.types.batch_job_identifier
-
-        out["batch_job_identifier"] = (
-            capo_m2.types.batch_job_identifier.deserialize_json(
-                data["batchJobIdentifier"]
-            )
-        )
-    else:
-        out["batch_job_identifier"] = {"$unknown": {"name": ""}}
-    if data.get("jobParams") is not None:
-        import capo_m2.types.batch_job_parameters_map
-
-        out["job_params"] = capo_m2.types.batch_job_parameters_map.deserialize_json(
-            data["jobParams"]
-        )
-    if data.get("authSecretsManagerArn") is not None:
-        out["auth_secrets_manager_arn"] = data["authSecretsManagerArn"]
-    return out

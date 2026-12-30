@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_transfer.errors import DeserializationError, SerializationError
+from capo_transfer.errors import DeserializationError
 from capo_transfer.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -24,25 +24,6 @@ DescribedWebAppIdentityProviderDetails: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribedWebAppIdentityProviderDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"DescribedWebAppIdentityProviderDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "IdentityCenterConfig" in value:
-        import capo_transfer.types.described_identity_center_config
-
-        return {
-            "IdentityCenterConfig": capo_transfer.types.described_identity_center_config.serialize_aws_json_1_1(
-                value["IdentityCenterConfig"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "DescribedWebAppIdentityProviderDetails: no variant present"
-        )
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribedWebAppIdentityProviderDetails:
     if data.get("IdentityCenterConfig") is not None:
         import capo_transfer.types.described_identity_center_config

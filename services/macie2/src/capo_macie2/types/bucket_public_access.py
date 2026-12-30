@@ -21,27 +21,6 @@ class BucketPublicAccess(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketPublicAccess) -> dict:
-    out: dict = {}
-    if "effective_permission" in value:
-        import capo_macie2.types.effective_permission
-
-        out["effectivePermission"] = (
-            capo_macie2.types.effective_permission.serialize_json(
-                value["effective_permission"]
-            )
-        )
-    if "permission_configuration" in value:
-        import capo_macie2.types.bucket_permission_configuration
-
-        out["permissionConfiguration"] = (
-            capo_macie2.types.bucket_permission_configuration.serialize_json(
-                value["permission_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BucketPublicAccess:
     out: BucketPublicAccess = {}  # type: ignore[typeddict-item]
     if data.get("effectivePermission") is not None:

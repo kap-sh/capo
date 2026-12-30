@@ -28,32 +28,6 @@ class DescribeAccessControlConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccessControlConfigurationResponse) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "access_control_list" in value:
-        import capo_kendra.types.principal_list
-
-        out["AccessControlList"] = (
-            capo_kendra.types.principal_list.serialize_aws_json_1_1(
-                value["access_control_list"]
-            )
-        )
-    if "hierarchical_access_control_list" in value:
-        import capo_kendra.types.hierarchical_principal_list
-
-        out["HierarchicalAccessControlList"] = (
-            capo_kendra.types.hierarchical_principal_list.serialize_aws_json_1_1(
-                value["hierarchical_access_control_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeAccessControlConfigurationResponse:
     out: DescribeAccessControlConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

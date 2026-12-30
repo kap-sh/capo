@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ssm.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_ssm.types.compliance_execution_summary
     import capo_ssm.types.compliance_item_content_hash
@@ -65,55 +63,6 @@ def serialize_aws_json_1_1(value: PutComplianceItemsRequest) -> dict:
         out["UploadType"] = (
             capo_ssm.types.compliance_upload_type.serialize_aws_json_1_1(
                 value["upload_type"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutComplianceItemsRequest:
-    out: PutComplianceItemsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("ResourceType") is not None:
-        out["resource_type"] = data["ResourceType"]
-    else:
-        out["resource_type"] = ""
-    if data.get("ComplianceType") is not None:
-        out["compliance_type"] = data["ComplianceType"]
-    else:
-        out["compliance_type"] = ""
-    if data.get("ExecutionSummary") is not None:
-        import capo_ssm.types.compliance_execution_summary
-
-        out["execution_summary"] = (
-            capo_ssm.types.compliance_execution_summary.deserialize_aws_json_1_1(
-                data["ExecutionSummary"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutComplianceItemsRequest.execution_summary required"
-        )
-    if data.get("Items") is not None:
-        import capo_ssm.types.compliance_item_entry_list
-
-        out["items"] = (
-            capo_ssm.types.compliance_item_entry_list.deserialize_aws_json_1_1(
-                data["Items"]
-            )
-        )
-    else:
-        out["items"] = []
-    if data.get("ItemContentHash") is not None:
-        out["item_content_hash"] = data["ItemContentHash"]
-    if data.get("UploadType") is not None:
-        import capo_ssm.types.compliance_upload_type
-
-        out["upload_type"] = (
-            capo_ssm.types.compliance_upload_type.deserialize_aws_json_1_1(
-                data["UploadType"]
             )
         )
     return out

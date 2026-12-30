@@ -17,13 +17,6 @@ class BillingPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingPeriod) -> dict:
-    out: dict = {}
-    out["year"] = value["year"]
-    out["month"] = value["month"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BillingPeriod:
     out: BillingPeriod = {}  # type: ignore[typeddict-item]
     if data.get("year") is not None:

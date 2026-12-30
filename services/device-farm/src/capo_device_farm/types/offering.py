@@ -28,35 +28,6 @@ class Offering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Offering) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "type" in value:
-        import capo_device_farm.types.offering_type
-
-        out["type"] = capo_device_farm.types.offering_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "platform" in value:
-        import capo_device_farm.types.device_platform
-
-        out["platform"] = capo_device_farm.types.device_platform.serialize_aws_json_1_1(
-            value["platform"]
-        )
-    if "recurring_charges" in value:
-        import capo_device_farm.types.recurring_charges
-
-        out["recurringCharges"] = (
-            capo_device_farm.types.recurring_charges.serialize_aws_json_1_1(
-                value["recurring_charges"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Offering:
     out: Offering = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

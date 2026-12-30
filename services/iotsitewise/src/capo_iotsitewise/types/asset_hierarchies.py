@@ -11,15 +11,6 @@ AssetHierarchies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetHierarchies) -> list:
-    import capo_iotsitewise.types.asset_hierarchy
-
-    out: list = []
-    for item in value:
-        out.append(capo_iotsitewise.types.asset_hierarchy.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AssetHierarchies:
     import capo_iotsitewise.types.asset_hierarchy
 

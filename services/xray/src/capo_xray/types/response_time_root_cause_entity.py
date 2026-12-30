@@ -20,25 +20,6 @@ class ResponseTimeRootCauseEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseTimeRootCauseEntity) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "coverage" in value:
-        out["Coverage"] = (
-            "NaN"
-            if value["coverage"] != value["coverage"]
-            else "Infinity"
-            if value["coverage"] == float("inf")
-            else "-Infinity"
-            if value["coverage"] == float("-inf")
-            else value["coverage"]
-        )
-    if "remote" in value:
-        out["Remote"] = value["remote"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResponseTimeRootCauseEntity:
     out: ResponseTimeRootCauseEntity = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

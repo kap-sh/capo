@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.servicecatalogappregistry#ResourceItemStatus``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ResourceItemStatus: TypeAlias = Literal[
     "SUCCESS",
@@ -13,7 +13,3 @@ ResourceItemStatus: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ResourceItemStatus) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ResourceItemStatus:
-    return cast(ResourceItemStatus, data)

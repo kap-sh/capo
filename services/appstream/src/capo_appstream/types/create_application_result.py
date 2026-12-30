@@ -14,17 +14,6 @@ class CreateApplicationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationResult) -> dict:
-    out: dict = {}
-    if "application" in value:
-        import capo_appstream.types.application
-
-        out["Application"] = capo_appstream.types.application.serialize_aws_json_1_1(
-            value["application"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateApplicationResult:
     out: CreateApplicationResult = {}  # type: ignore[typeddict-item]
     if data.get("Application") is not None:
@@ -37,17 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateApplicationResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateApplicationResult) -> dict:
-    out: dict = {}
-    if "application" in value:
-        import capo_appstream.types.application
-
-        out["Application"] = capo_appstream.types.application.serialize_cbor(
-            value["application"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateApplicationResult:
     out: CreateApplicationResult = {}  # type: ignore[typeddict-item]
     if data.get("Application") is not None:

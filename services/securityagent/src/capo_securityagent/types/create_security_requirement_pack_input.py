@@ -47,28 +47,3 @@ def serialize_json(value: CreateSecurityRequirementPackInput) -> dict:
 
         out["tags"] = capo_securityagent.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateSecurityRequirementPackInput:
-    out: CreateSecurityRequirementPackInput = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("status") is not None:
-        import capo_securityagent.types.security_requirement_pack_status
-
-        out["status"] = (
-            capo_securityagent.types.security_requirement_pack_status.deserialize_json(
-                data["status"]
-            )
-        )
-    if data.get("kmsKeyId") is not None:
-        out["kms_key_id"] = data["kmsKeyId"]
-    if data.get("tags") is not None:
-        import capo_securityagent.types.tag_map
-
-        out["tags"] = capo_securityagent.types.tag_map.deserialize_json(data["tags"])
-    return out

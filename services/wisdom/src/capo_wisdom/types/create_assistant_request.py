@@ -52,32 +52,3 @@ def serialize_json(value: CreateAssistantRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAssistantRequest:
-    out: CreateAssistantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("type") is not None:
-        out["type"] = data["type"]
-    else:
-        out["type"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_wisdom.types.tags
-
-        out["tags"] = capo_wisdom.types.tags.deserialize_json(data["tags"])
-    if data.get("serverSideEncryptionConfiguration") is not None:
-        import capo_wisdom.types.server_side_encryption_configuration
-
-        out["server_side_encryption_configuration"] = (
-            capo_wisdom.types.server_side_encryption_configuration.deserialize_json(
-                data["serverSideEncryptionConfiguration"]
-            )
-        )
-    return out

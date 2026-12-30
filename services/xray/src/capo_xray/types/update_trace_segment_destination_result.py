@@ -21,23 +21,6 @@ class UpdateTraceSegmentDestinationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTraceSegmentDestinationResult) -> dict:
-    out: dict = {}
-    if "destination" in value:
-        import capo_xray.types.trace_segment_destination
-
-        out["Destination"] = capo_xray.types.trace_segment_destination.serialize_json(
-            value["destination"]
-        )
-    if "status" in value:
-        import capo_xray.types.trace_segment_destination_status
-
-        out["Status"] = capo_xray.types.trace_segment_destination_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateTraceSegmentDestinationResult:
     out: UpdateTraceSegmentDestinationResult = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:

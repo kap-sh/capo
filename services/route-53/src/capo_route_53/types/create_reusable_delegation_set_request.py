@@ -26,16 +26,3 @@ def serialize_xml(
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
     if "hosted_zone_id" in value:
         SubElement(el, "HostedZoneId").text = str(value["hosted_zone_id"])
-
-
-def deserialize_xml(el: Element) -> CreateReusableDelegationSetRequest:
-    out: CreateReusableDelegationSetRequest = {}  # type: ignore[typeddict-item]
-    child_caller_reference = el.find("CallerReference")
-    if child_caller_reference is not None:
-        out["caller_reference"] = str(child_caller_reference.text or "")
-    else:
-        out["caller_reference"] = ""
-    child_hosted_zone_id = el.find("HostedZoneId")
-    if child_hosted_zone_id is not None:
-        out["hosted_zone_id"] = str(child_hosted_zone_id.text or "")
-    return out

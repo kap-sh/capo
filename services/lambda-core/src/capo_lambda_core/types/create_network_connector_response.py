@@ -44,34 +44,6 @@ class CreateNetworkConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkConnectorResponse) -> dict:
-    out: dict = {}
-    out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    out["Id"] = value["id"]
-    if "version_arn" in value:
-        out["VersionArn"] = value["version_arn"]
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "configuration" in value:
-        import capo_lambda_core.types.network_connector_configuration
-
-        out["Configuration"] = (
-            capo_lambda_core.types.network_connector_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "operator_role" in value:
-        out["OperatorRole"] = value["operator_role"]
-    if "state" in value:
-        import capo_lambda_core.types.network_connector_state
-
-        out["State"] = capo_lambda_core.types.network_connector_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNetworkConnectorResponse:
     out: CreateNetworkConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

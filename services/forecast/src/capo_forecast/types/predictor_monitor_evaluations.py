@@ -11,19 +11,6 @@ PredictorMonitorEvaluations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictorMonitorEvaluations) -> list:
-    import capo_forecast.types.predictor_monitor_evaluation
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_forecast.types.predictor_monitor_evaluation.serialize_aws_json_1_1(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> PredictorMonitorEvaluations:
     import capo_forecast.types.predictor_monitor_evaluation
 

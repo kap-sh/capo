@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcorecontrol#PolicyValidationMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 PolicyValidationMode: TypeAlias = Literal[
     "FAIL_ON_ANY_FINDINGS",
@@ -11,7 +11,3 @@ PolicyValidationMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: PolicyValidationMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> PolicyValidationMode:
-    return cast(PolicyValidationMode, data)

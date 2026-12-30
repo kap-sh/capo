@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_api_gateway.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_api_gateway.types.documentation_part_location
     import capo_api_gateway.types.string
@@ -31,27 +29,4 @@ def serialize_json(value: CreateDocumentationPartRequest) -> dict:
         value["location"]
     )
     out["properties"] = value["properties"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateDocumentationPartRequest:
-    out: CreateDocumentationPartRequest = {}  # type: ignore[typeddict-item]
-    if data.get("restApiId") is not None:
-        out["rest_api_id"] = data["restApiId"]
-    else:
-        out["rest_api_id"] = ""
-    if data.get("location") is not None:
-        import capo_api_gateway.types.documentation_part_location
-
-        out["location"] = (
-            capo_api_gateway.types.documentation_part_location.deserialize_json(
-                data["location"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateDocumentationPartRequest.location required")
-    if data.get("properties") is not None:
-        out["properties"] = data["properties"]
-    else:
-        out["properties"] = ""
     return out

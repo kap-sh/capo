@@ -26,26 +26,6 @@ class DeleteCredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCredentialProviderResponse) -> dict:
-    out: dict = {}
-    out["credentialProviderArn"] = value["credential_provider_arn"]
-    out["credentialProviderId"] = value["credential_provider_id"]
-    out["credentialProviderPoolId"] = value["credential_provider_pool_id"]
-    import capo_credentialbroker_control.types.provider_type
-
-    out["providerType"] = (
-        capo_credentialbroker_control.types.provider_type.serialize_json(
-            value["provider_type"]
-        )
-    )
-    import capo_credentialbroker_control.types.provider_status
-
-    out["status"] = capo_credentialbroker_control.types.provider_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteCredentialProviderResponse:
     out: DeleteCredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderArn") is not None:

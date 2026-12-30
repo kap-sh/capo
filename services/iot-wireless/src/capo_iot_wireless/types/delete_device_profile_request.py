@@ -17,12 +17,3 @@ class DeleteDeviceProfileRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDeviceProfileRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDeviceProfileRequest:
-    out: DeleteDeviceProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    return out

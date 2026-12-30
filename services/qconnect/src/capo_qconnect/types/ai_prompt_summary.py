@@ -60,45 +60,6 @@ class AIPromptSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIPromptSummary) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["assistantId"] = value["assistant_id"]
-    out["assistantArn"] = value["assistant_arn"]
-    out["aiPromptId"] = value["ai_prompt_id"]
-    out["type"] = value["type"]
-    out["aiPromptArn"] = value["ai_prompt_arn"]
-    if "modified_time" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["modifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["modified_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_qconnect.types._prelude.timestamp
-
-        out["lastModifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    if "last_modified_region" in value:
-        out["lastModifiedRegion"] = value["last_modified_region"]
-    out["templateType"] = value["template_type"]
-    out["modelId"] = value["model_id"]
-    out["apiFormat"] = value["api_format"]
-    out["visibilityStatus"] = value["visibility_status"]
-    if "origin" in value:
-        out["origin"] = value["origin"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "tags" in value:
-        import capo_qconnect.types.tags
-
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> AIPromptSummary:
     out: AIPromptSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

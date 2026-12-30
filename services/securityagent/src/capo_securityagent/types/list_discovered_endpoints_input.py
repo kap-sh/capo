@@ -34,22 +34,3 @@ def serialize_json(value: ListDiscoveredEndpointsInput) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListDiscoveredEndpointsInput:
-    out: ListDiscoveredEndpointsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("pentestJobId") is not None:
-        out["pentest_job_id"] = data["pentestJobId"]
-    else:
-        out["pentest_job_id"] = ""
-    if data.get("agentSpaceId") is not None:
-        out["agent_space_id"] = data["agentSpaceId"]
-    else:
-        out["agent_space_id"] = ""
-    if data.get("prefix") is not None:
-        out["prefix"] = data["prefix"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

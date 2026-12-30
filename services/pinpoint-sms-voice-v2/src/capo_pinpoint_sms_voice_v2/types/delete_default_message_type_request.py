@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteDefaultMessageTypeRequest) -> dict:
     out: dict = {}
     out["ConfigurationSetName"] = value["configuration_set_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteDefaultMessageTypeRequest:
-    out: DeleteDefaultMessageTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    else:
-        out["configuration_set_name"] = ""
-    return out

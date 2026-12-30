@@ -20,14 +20,6 @@ class S3SubscriptionRequiredException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: S3SubscriptionRequiredException_, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "message" in value:
-        pairs.append((f"{key_prefix}message", str(value["message"])))
-
-
 def deserialize_query(el: Element) -> S3SubscriptionRequiredException_:
     out: S3SubscriptionRequiredException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")

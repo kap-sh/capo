@@ -66,28 +66,3 @@ def serialize_json(value: HarnessBedrockModelConfig) -> dict:
     if "additional_params" in value:
         out["additionalParams"] = value["additional_params"]
     return out
-
-
-def deserialize_json(data: dict) -> HarnessBedrockModelConfig:
-    out: HarnessBedrockModelConfig = {}  # type: ignore[typeddict-item]
-    if data.get("modelId") is not None:
-        out["model_id"] = data["modelId"]
-    else:
-        out["model_id"] = ""
-    if data.get("maxTokens") is not None:
-        out["max_tokens"] = data["maxTokens"]
-    if data.get("temperature") is not None:
-        out["temperature"] = float(data["temperature"])
-    if data.get("topP") is not None:
-        out["top_p"] = float(data["topP"])
-    if data.get("apiFormat") is not None:
-        import capo_bedrock_agentcore.types.harness_bedrock_api_format
-
-        out["api_format"] = (
-            capo_bedrock_agentcore.types.harness_bedrock_api_format.deserialize_json(
-                data["apiFormat"]
-            )
-        )
-    if data.get("additionalParams") is not None:
-        out["additional_params"] = data["additionalParams"]
-    return out

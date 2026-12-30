@@ -32,24 +32,3 @@ def serialize_json(value: BudgetActionToRemove) -> dict:
         else value["threshold_percentage"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> BudgetActionToRemove:
-    out: BudgetActionToRemove = {}  # type: ignore[typeddict-item]
-    if data.get("type") is not None:
-        import capo_deadline.types.budget_action_type
-
-        out["type"] = capo_deadline.types.budget_action_type.deserialize_json(
-            data["type"]
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_deadline.types.budget_action_type.BudgetActionType", ""
-        )
-    if data.get("thresholdPercentage") is not None:
-        out["threshold_percentage"] = float(data["thresholdPercentage"])
-    else:
-        out["threshold_percentage"] = 0.0
-    return out

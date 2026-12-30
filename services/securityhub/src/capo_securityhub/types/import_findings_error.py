@@ -18,17 +18,6 @@ class ImportFindingsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportFindingsError) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ImportFindingsError:
     out: ImportFindingsError = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

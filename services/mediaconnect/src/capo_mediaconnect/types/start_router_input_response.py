@@ -29,32 +29,6 @@ class StartRouterInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRouterInputResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_mediaconnect.types.router_input_state
-
-    out["state"] = capo_mediaconnect.types.router_input_state.serialize_json(
-        value["state"]
-    )
-    import capo_mediaconnect.types.maintenance_schedule_type
-
-    out["maintenanceScheduleType"] = (
-        capo_mediaconnect.types.maintenance_schedule_type.serialize_json(
-            value["maintenance_schedule_type"]
-        )
-    )
-    import capo_mediaconnect.types.maintenance_schedule
-
-    out["maintenanceSchedule"] = (
-        capo_mediaconnect.types.maintenance_schedule.serialize_json(
-            value["maintenance_schedule"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartRouterInputResponse:
     out: StartRouterInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

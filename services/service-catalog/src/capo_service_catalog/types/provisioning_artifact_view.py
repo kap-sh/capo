@@ -21,27 +21,6 @@ class ProvisioningArtifactView(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningArtifactView) -> dict:
-    out: dict = {}
-    if "product_view_summary" in value:
-        import capo_service_catalog.types.product_view_summary
-
-        out["ProductViewSummary"] = (
-            capo_service_catalog.types.product_view_summary.serialize_aws_json_1_1(
-                value["product_view_summary"]
-            )
-        )
-    if "provisioning_artifact" in value:
-        import capo_service_catalog.types.provisioning_artifact
-
-        out["ProvisioningArtifact"] = (
-            capo_service_catalog.types.provisioning_artifact.serialize_aws_json_1_1(
-                value["provisioning_artifact"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactView:
     out: ProvisioningArtifactView = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactView:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningArtifactView) -> dict:
-    out: dict = {}
-    if "product_view_summary" in value:
-        import capo_service_catalog.types.product_view_summary
-
-        out["ProductViewSummary"] = (
-            capo_service_catalog.types.product_view_summary.serialize_cbor(
-                value["product_view_summary"]
-            )
-        )
-    if "provisioning_artifact" in value:
-        import capo_service_catalog.types.provisioning_artifact
-
-        out["ProvisioningArtifact"] = (
-            capo_service_catalog.types.provisioning_artifact.serialize_cbor(
-                value["provisioning_artifact"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProvisioningArtifactView:
     out: ProvisioningArtifactView = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:

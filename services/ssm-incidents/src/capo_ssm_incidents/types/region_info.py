@@ -23,23 +23,6 @@ class RegionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionInfo) -> dict:
-    out: dict = {}
-    if "sse_kms_key_id" in value:
-        out["sseKmsKeyId"] = value["sse_kms_key_id"]
-    out["status"] = value["status"]
-    if "status_message" in value:
-        out["statusMessage"] = value["status_message"]
-    import capo_ssm_incidents.types._prelude.timestamp
-
-    out["statusUpdateDateTime"] = (
-        capo_ssm_incidents.types._prelude.timestamp.serialize_json(
-            value["status_update_date_time"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RegionInfo:
     out: RegionInfo = {}  # type: ignore[typeddict-item]
     if data.get("sseKmsKeyId") is not None:

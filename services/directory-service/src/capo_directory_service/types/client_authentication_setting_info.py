@@ -26,35 +26,6 @@ class ClientAuthenticationSettingInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientAuthenticationSettingInfo) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_directory_service.types.client_authentication_type
-
-        out["Type"] = (
-            capo_directory_service.types.client_authentication_type.serialize_aws_json_1_1(
-                value["type"]
-            )
-        )
-    if "status" in value:
-        import capo_directory_service.types.client_authentication_status
-
-        out["Status"] = (
-            capo_directory_service.types.client_authentication_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_aws_json_1_1(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClientAuthenticationSettingInfo:
     out: ClientAuthenticationSettingInfo = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
@@ -85,35 +56,6 @@ def deserialize_aws_json_1_1(data: dict) -> ClientAuthenticationSettingInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClientAuthenticationSettingInfo) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_directory_service.types.client_authentication_type
-
-        out["Type"] = (
-            capo_directory_service.types.client_authentication_type.serialize_cbor(
-                value["type"]
-            )
-        )
-    if "status" in value:
-        import capo_directory_service.types.client_authentication_status
-
-        out["Status"] = (
-            capo_directory_service.types.client_authentication_status.serialize_cbor(
-                value["status"]
-            )
-        )
-    if "last_updated_date_time" in value:
-        import capo_directory_service.types.last_updated_date_time
-
-        out["LastUpdatedDateTime"] = (
-            capo_directory_service.types.last_updated_date_time.serialize_cbor(
-                value["last_updated_date_time"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ClientAuthenticationSettingInfo:
     out: ClientAuthenticationSettingInfo = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

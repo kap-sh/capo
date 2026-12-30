@@ -19,21 +19,6 @@ class ListCellsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCellsResponse) -> dict:
-    out: dict = {}
-    if "cells" in value:
-        import capo_route53_recovery_readiness.types.__list_of_cell_output
-
-        out["cells"] = (
-            capo_route53_recovery_readiness.types.__list_of_cell_output.serialize_json(
-                value["cells"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListCellsResponse:
     out: ListCellsResponse = {}  # type: ignore[typeddict-item]
     if data.get("cells") is not None:

@@ -17,19 +17,6 @@ class TotalHits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TotalHits) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "relation" in value:
-        import capo_sagemaker.types.relation
-
-        out["Relation"] = capo_sagemaker.types.relation.serialize_aws_json_1_1(
-            value["relation"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TotalHits:
     out: TotalHits = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:

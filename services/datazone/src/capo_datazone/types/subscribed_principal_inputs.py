@@ -18,16 +18,3 @@ def serialize_json(value: SubscribedPrincipalInputs) -> list:
     for item in value:
         out.append(capo_datazone.types.subscribed_principal_input.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> SubscribedPrincipalInputs:
-    import capo_datazone.types.subscribed_principal_input
-
-    out: SubscribedPrincipalInputs = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_datazone.types.subscribed_principal_input.deserialize_json(item)
-        )
-    return out

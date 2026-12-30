@@ -21,20 +21,6 @@ class DescribeLoadBalancersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeLoadBalancersResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "load_balancers" in value:
-        import capo_auto_scaling.types.load_balancer_states
-
-        capo_auto_scaling.types.load_balancer_states.serialize_query(
-            value["load_balancers"], pairs, f"{key_prefix}LoadBalancers"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeLoadBalancersResponse:
     out: DescribeLoadBalancersResponse = {}  # type: ignore[typeddict-item]
     child_load_balancers = el.find("LoadBalancers")

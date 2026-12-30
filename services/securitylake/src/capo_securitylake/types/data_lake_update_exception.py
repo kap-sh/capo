@@ -11,15 +11,6 @@ class DataLakeUpdateException(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeUpdateException) -> dict:
-    out: dict = {}
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    if "code" in value:
-        out["code"] = value["code"]
-    return out
-
-
 def deserialize_json(data: dict) -> DataLakeUpdateException:
     out: DataLakeUpdateException = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:

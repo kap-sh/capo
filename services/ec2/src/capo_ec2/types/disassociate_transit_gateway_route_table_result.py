@@ -18,20 +18,6 @@ class DisassociateTransitGatewayRouteTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DisassociateTransitGatewayRouteTableResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "association" in value:
-        import capo_ec2.types.transit_gateway_association
-
-        capo_ec2.types.transit_gateway_association.serialize_ec2_query(
-            value["association"], pairs, f"{key_prefix}Association"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DisassociateTransitGatewayRouteTableResult:
     out: DisassociateTransitGatewayRouteTableResult = {}  # type: ignore[typeddict-item]
     child_association = el.find("association")

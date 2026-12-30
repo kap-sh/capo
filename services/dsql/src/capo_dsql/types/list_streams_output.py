@@ -17,16 +17,6 @@ class ListStreamsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamsOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_dsql.types.stream_list
-
-    out["streams"] = capo_dsql.types.stream_list.serialize_json(value["streams"])
-    return out
-
-
 def deserialize_json(data: dict) -> ListStreamsOutput:
     out: ListStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

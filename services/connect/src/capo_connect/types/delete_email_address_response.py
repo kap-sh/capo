@@ -8,11 +8,6 @@ class DeleteEmailAddressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEmailAddressResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteEmailAddressResponse:
     out: DeleteEmailAddressResponse = {}  # type: ignore[typeddict-item]
     return out

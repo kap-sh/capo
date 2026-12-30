@@ -47,29 +47,6 @@ def serialize_json(value: CreateEmailIdentityRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateEmailIdentityRequest:
-    out: CreateEmailIdentityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EmailIdentity") is not None:
-        out["email_identity"] = data["EmailIdentity"]
-    else:
-        out["email_identity"] = ""
-    if data.get("Tags") is not None:
-        import capo_sesv2.types.tag_list
-
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("DkimSigningAttributes") is not None:
-        import capo_sesv2.types.dkim_signing_attributes
-
-        out["dkim_signing_attributes"] = (
-            capo_sesv2.types.dkim_signing_attributes.deserialize_json(
-                data["DkimSigningAttributes"]
-            )
-        )
-    if data.get("ConfigurationSetName") is not None:
-        out["configuration_set_name"] = data["ConfigurationSetName"]
-    return out
-
-
 def redact_sensitive(value: CreateEmailIdentityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dkim_signing_attributes" in value:

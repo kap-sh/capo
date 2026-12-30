@@ -19,21 +19,6 @@ class RecentCaseCommunications(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecentCaseCommunications) -> dict:
-    out: dict = {}
-    if "communications" in value:
-        import capo_support.types.communication_list
-
-        out["communications"] = (
-            capo_support.types.communication_list.serialize_aws_json_1_1(
-                value["communications"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RecentCaseCommunications:
     out: RecentCaseCommunications = {}  # type: ignore[typeddict-item]
     if data.get("communications") is not None:

@@ -27,25 +27,6 @@ class StatefulRuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatefulRuleGroup) -> dict:
-    out: dict = {}
-    if "rule_group_name" in value:
-        out["RuleGroupName"] = value["rule_group_name"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "priority" in value:
-        out["Priority"] = value["priority"]
-    if "override" in value:
-        import capo_fms.types.network_firewall_stateful_rule_group_override
-
-        out["Override"] = (
-            capo_fms.types.network_firewall_stateful_rule_group_override.serialize_aws_json_1_1(
-                value["override"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StatefulRuleGroup:
     out: StatefulRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupName") is not None:
@@ -66,25 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> StatefulRuleGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatefulRuleGroup) -> dict:
-    out: dict = {}
-    if "rule_group_name" in value:
-        out["RuleGroupName"] = value["rule_group_name"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "priority" in value:
-        out["Priority"] = value["priority"]
-    if "override" in value:
-        import capo_fms.types.network_firewall_stateful_rule_group_override
-
-        out["Override"] = (
-            capo_fms.types.network_firewall_stateful_rule_group_override.serialize_cbor(
-                value["override"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> StatefulRuleGroup:
     out: StatefulRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupName") is not None:

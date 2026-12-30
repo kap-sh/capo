@@ -17,21 +17,6 @@ class BatchGetControlOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetControlOutput) -> dict:
-    out: dict = {}
-    import capo_assurance.types.control_list
-
-    out["controls"] = capo_assurance.types.control_list.serialize_cbor(
-        value["controls"]
-    )
-    import capo_assurance.types.batch_get_control_error_list
-
-    out["errors"] = capo_assurance.types.batch_get_control_error_list.serialize_cbor(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetControlOutput:
     out: BatchGetControlOutput = {}  # type: ignore[typeddict-item]
     if data.get("controls") is not None:

@@ -14,13 +14,6 @@ class StartDomainMaintenanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDomainMaintenanceResponse) -> dict:
-    out: dict = {}
-    if "maintenance_id" in value:
-        out["MaintenanceId"] = value["maintenance_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartDomainMaintenanceResponse:
     out: StartDomainMaintenanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("MaintenanceId") is not None:

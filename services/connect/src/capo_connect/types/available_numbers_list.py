@@ -11,15 +11,6 @@ AvailableNumbersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailableNumbersList) -> list:
-    import capo_connect.types.available_number_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_connect.types.available_number_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AvailableNumbersList:
     import capo_connect.types.available_number_summary
 

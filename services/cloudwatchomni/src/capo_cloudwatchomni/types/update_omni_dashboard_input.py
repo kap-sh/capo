@@ -34,22 +34,3 @@ def serialize_cbor(value: UpdateOmniDashboardInput) -> dict:
     if "description" in value:
         out["description"] = value["description"]
     return out
-
-
-def deserialize_cbor(data: dict) -> UpdateOmniDashboardInput:
-    out: UpdateOmniDashboardInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("dashboardId") is not None:
-        out["dashboard_id"] = data["dashboardId"]
-    else:
-        out["dashboard_id"] = ""
-    if data.get("body") is not None:
-        out["body"] = data["body"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out

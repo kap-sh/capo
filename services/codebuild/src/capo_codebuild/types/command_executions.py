@@ -11,15 +11,6 @@ CommandExecutions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommandExecutions) -> list:
-    import capo_codebuild.types.command_execution
-
-    out: list = []
-    for item in value:
-        out.append(capo_codebuild.types.command_execution.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> CommandExecutions:
     import capo_codebuild.types.command_execution
 
@@ -34,15 +25,6 @@ def deserialize_aws_json_1_1(data: list) -> CommandExecutions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CommandExecutions) -> list:
-    import capo_codebuild.types.command_execution
-
-    out: list = []
-    for item in value:
-        out.append(capo_codebuild.types.command_execution.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> CommandExecutions:
     import capo_codebuild.types.command_execution
 

@@ -29,29 +29,6 @@ class PolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicySummary) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_continuum.types.supply_chain_policy_type
-
-    out["policyType"] = capo_continuum.types.supply_chain_policy_type.serialize_json(
-        value["policy_type"]
-    )
-    out["arn"] = value["arn"]
-    out["name"] = value["name"]
-    import capo_continuum._protocol.serialize
-
-    out["createdAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_continuum._protocol.serialize
-
-    out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> PolicySummary:
     out: PolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

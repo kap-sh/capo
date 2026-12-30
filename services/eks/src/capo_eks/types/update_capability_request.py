@@ -53,36 +53,3 @@ def serialize_json(value: UpdateCapabilityRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateCapabilityRequest:
-    out: UpdateCapabilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("capabilityName") is not None:
-        out["capability_name"] = data["capabilityName"]
-    else:
-        out["capability_name"] = ""
-    if data.get("roleArn") is not None:
-        out["role_arn"] = data["roleArn"]
-    if data.get("configuration") is not None:
-        import capo_eks.types.update_capability_configuration
-
-        out["configuration"] = (
-            capo_eks.types.update_capability_configuration.deserialize_json(
-                data["configuration"]
-            )
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("deletePropagationPolicy") is not None:
-        import capo_eks.types.capability_delete_propagation_policy
-
-        out["delete_propagation_policy"] = (
-            capo_eks.types.capability_delete_propagation_policy.deserialize_json(
-                data["deletePropagationPolicy"]
-            )
-        )
-    return out

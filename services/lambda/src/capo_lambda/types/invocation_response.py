@@ -30,15 +30,6 @@ class InvocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationResponse) -> dict:
-    out: dict = {}
-    if "payload" in value:
-        import capo_lambda.types.blob
-
-        out["Payload"] = capo_lambda.types.blob.serialize_json(value["payload"])
-    return out
-
-
 def deserialize_json(data: dict) -> InvocationResponse:
     out: InvocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Payload") is not None:

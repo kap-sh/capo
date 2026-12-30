@@ -11,17 +11,6 @@ HistoryRecords: TypeAlias = list["capo_ec2.types.history_record.HistoryRecord"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: HistoryRecords, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.history_record
-
-        capo_ec2.types.history_record.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
-
-
 def deserialize_ec2_query(el: Element) -> HistoryRecords:
     import capo_ec2.types.history_record
 

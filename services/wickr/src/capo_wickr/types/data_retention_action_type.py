@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wickr#DataRetentionActionType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DataRetentionActionType: TypeAlias = Literal[
     "ENABLE",
@@ -12,7 +12,3 @@ DataRetentionActionType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DataRetentionActionType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DataRetentionActionType:
-    return cast(DataRetentionActionType, data)

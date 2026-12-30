@@ -26,39 +26,6 @@ class ConformancePackEvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackEvaluationResult) -> dict:
-    out: dict = {}
-    import capo_config_service.types.conformance_pack_compliance_type
-
-    out["ComplianceType"] = (
-        capo_config_service.types.conformance_pack_compliance_type.serialize_aws_json_1_1(
-            value["compliance_type"]
-        )
-    )
-    import capo_config_service.types.evaluation_result_identifier
-
-    out["EvaluationResultIdentifier"] = (
-        capo_config_service.types.evaluation_result_identifier.serialize_aws_json_1_1(
-            value["evaluation_result_identifier"]
-        )
-    )
-    import capo_config_service.types.date
-
-    out["ConfigRuleInvokedTime"] = (
-        capo_config_service.types.date.serialize_aws_json_1_1(
-            value["config_rule_invoked_time"]
-        )
-    )
-    import capo_config_service.types.date
-
-    out["ResultRecordedTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
-        value["result_recorded_time"]
-    )
-    if "annotation" in value:
-        out["Annotation"] = value["annotation"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ConformancePackEvaluationResult:
     out: ConformancePackEvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceType") is not None:

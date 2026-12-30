@@ -16,16 +16,3 @@ def serialize_json(value: AppGitHubSourceRequest) -> dict:
     out["RepositoryUrl"] = value["repository_url"]
     out["ProductionBranch"] = value["production_branch"]
     return out
-
-
-def deserialize_json(data: dict) -> AppGitHubSourceRequest:
-    out: AppGitHubSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RepositoryUrl") is not None:
-        out["repository_url"] = data["RepositoryUrl"]
-    else:
-        out["repository_url"] = ""
-    if data.get("ProductionBranch") is not None:
-        out["production_branch"] = data["ProductionBranch"]
-    else:
-        out["production_branch"] = ""
-    return out

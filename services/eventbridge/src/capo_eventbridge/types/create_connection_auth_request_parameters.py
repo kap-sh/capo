@@ -81,51 +81,6 @@ def serialize_aws_json_1_1(value: CreateConnectionAuthRequestParameters) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectionAuthRequestParameters:
-    out: CreateConnectionAuthRequestParameters = {}  # type: ignore[typeddict-item]
-    if data.get("BasicAuthParameters") is not None:
-        import capo_eventbridge.types.create_connection_basic_auth_request_parameters
-
-        out["basic_auth_parameters"] = (
-            capo_eventbridge.types.create_connection_basic_auth_request_parameters.deserialize_aws_json_1_1(
-                data["BasicAuthParameters"]
-            )
-        )
-    if data.get("OAuthParameters") is not None:
-        import capo_eventbridge.types.create_connection_o_auth_request_parameters
-
-        out["o_auth_parameters"] = (
-            capo_eventbridge.types.create_connection_o_auth_request_parameters.deserialize_aws_json_1_1(
-                data["OAuthParameters"]
-            )
-        )
-    if data.get("ApiKeyAuthParameters") is not None:
-        import capo_eventbridge.types.create_connection_api_key_auth_request_parameters
-
-        out["api_key_auth_parameters"] = (
-            capo_eventbridge.types.create_connection_api_key_auth_request_parameters.deserialize_aws_json_1_1(
-                data["ApiKeyAuthParameters"]
-            )
-        )
-    if data.get("InvocationHttpParameters") is not None:
-        import capo_eventbridge.types.connection_http_parameters
-
-        out["invocation_http_parameters"] = (
-            capo_eventbridge.types.connection_http_parameters.deserialize_aws_json_1_1(
-                data["InvocationHttpParameters"]
-            )
-        )
-    if data.get("ConnectivityParameters") is not None:
-        import capo_eventbridge.types.connectivity_resource_parameters
-
-        out["connectivity_parameters"] = (
-            capo_eventbridge.types.connectivity_resource_parameters.deserialize_aws_json_1_1(
-                data["ConnectivityParameters"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateConnectionAuthRequestParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_parameters" in value:

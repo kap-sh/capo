@@ -20,20 +20,6 @@ class AdminAccountSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminAccountSummary) -> dict:
-    out: dict = {}
-    if "admin_account" in value:
-        out["AdminAccount"] = value["admin_account"]
-    out["DefaultAdmin"] = value.get("default_admin", False)
-    if "status" in value:
-        import capo_fms.types.organization_status
-
-        out["Status"] = capo_fms.types.organization_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AdminAccountSummary:
     out: AdminAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccount") is not None:
@@ -52,20 +38,6 @@ def deserialize_aws_json_1_1(data: dict) -> AdminAccountSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AdminAccountSummary) -> dict:
-    out: dict = {}
-    if "admin_account" in value:
-        out["AdminAccount"] = value["admin_account"]
-    out["DefaultAdmin"] = value.get("default_admin", False)
-    if "status" in value:
-        import capo_fms.types.organization_status
-
-        out["Status"] = capo_fms.types.organization_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AdminAccountSummary:
     out: AdminAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("AdminAccount") is not None:

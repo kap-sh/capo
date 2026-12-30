@@ -25,25 +25,6 @@ class EndpointMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointMetadata) -> dict:
-    out: dict = {}
-    if "endpoint_name" in value:
-        out["EndpointName"] = value["endpoint_name"]
-    if "endpoint_config_name" in value:
-        out["EndpointConfigName"] = value["endpoint_config_name"]
-    if "endpoint_status" in value:
-        import capo_sagemaker.types.endpoint_status
-
-        out["EndpointStatus"] = (
-            capo_sagemaker.types.endpoint_status.serialize_aws_json_1_1(
-                value["endpoint_status"]
-            )
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EndpointMetadata:
     out: EndpointMetadata = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:

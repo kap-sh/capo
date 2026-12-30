@@ -16,15 +16,6 @@ class RemediationRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationRecommendation) -> dict:
-    out: dict = {}
-    if "text" in value:
-        out["text"] = value["text"]
-    if "url" in value:
-        out["url"] = value["url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RemediationRecommendation:
     out: RemediationRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:

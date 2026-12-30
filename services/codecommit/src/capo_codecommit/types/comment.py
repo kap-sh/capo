@@ -48,54 +48,6 @@ class Comment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Comment) -> dict:
-    out: dict = {}
-    if "comment_id" in value:
-        out["commentId"] = value["comment_id"]
-    if "content" in value:
-        out["content"] = value["content"]
-    if "in_reply_to" in value:
-        out["inReplyTo"] = value["in_reply_to"]
-    if "creation_date" in value:
-        import capo_codecommit.types.creation_date
-
-        out["creationDate"] = (
-            capo_codecommit.types.creation_date.serialize_aws_json_1_1(
-                value["creation_date"]
-            )
-        )
-    if "last_modified_date" in value:
-        import capo_codecommit.types.last_modified_date
-
-        out["lastModifiedDate"] = (
-            capo_codecommit.types.last_modified_date.serialize_aws_json_1_1(
-                value["last_modified_date"]
-            )
-        )
-    if "author_arn" in value:
-        out["authorArn"] = value["author_arn"]
-    out["deleted"] = value.get("deleted", False)
-    if "client_request_token" in value:
-        out["clientRequestToken"] = value["client_request_token"]
-    if "caller_reactions" in value:
-        import capo_codecommit.types.caller_reactions
-
-        out["callerReactions"] = (
-            capo_codecommit.types.caller_reactions.serialize_aws_json_1_1(
-                value["caller_reactions"]
-            )
-        )
-    if "reaction_counts" in value:
-        import capo_codecommit.types.reaction_counts_map
-
-        out["reactionCounts"] = (
-            capo_codecommit.types.reaction_counts_map.serialize_aws_json_1_1(
-                value["reaction_counts"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Comment:
     out: Comment = {}  # type: ignore[typeddict-item]
     if data.get("commentId") is not None:

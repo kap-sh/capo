@@ -45,36 +45,3 @@ def serialize_cbor(value: StartCampaignAssetActivationTaskRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_cbor(data: dict) -> StartCampaignAssetActivationTaskRequest:
-    out: StartCampaignAssetActivationTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_marketing.types.catalog
-
-        out["catalog"] = capo_partnercentral_marketing.types.catalog.deserialize_cbor(
-            data["Catalog"]
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_marketing.types.catalog.Catalog", ""
-        )
-    if data.get("CampaignIdentifier") is not None:
-        out["campaign_identifier"] = data["CampaignIdentifier"]
-    else:
-        out["campaign_identifier"] = ""
-    if data.get("CampaignAssetIdentifiers") is not None:
-        import capo_partnercentral_marketing.types.campaign_asset_identifiers
-
-        out["campaign_asset_identifiers"] = (
-            capo_partnercentral_marketing.types.campaign_asset_identifiers.deserialize_cbor(
-                data["CampaignAssetIdentifiers"]
-            )
-        )
-    else:
-        out["campaign_asset_identifiers"] = []
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

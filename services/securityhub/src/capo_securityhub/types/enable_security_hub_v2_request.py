@@ -34,20 +34,3 @@ def serialize_json(value: EnableSecurityHubV2Request) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> EnableSecurityHubV2Request:
-    out: EnableSecurityHubV2Request = {}  # type: ignore[typeddict-item]
-    if data.get("Tags") is not None:
-        import capo_securityhub.types.tag_map
-
-        out["tags"] = capo_securityhub.types.tag_map.deserialize_json(data["Tags"])
-    if data.get("SecurityHubPlan") is not None:
-        import capo_securityhub.types.security_hub_plan
-
-        out["security_hub_plan"] = (
-            capo_securityhub.types.security_hub_plan.deserialize_json(
-                data["SecurityHubPlan"]
-            )
-        )
-    return out

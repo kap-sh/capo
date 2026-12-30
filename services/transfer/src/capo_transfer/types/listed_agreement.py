@@ -31,31 +31,6 @@ class ListedAgreement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListedAgreement) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "agreement_id" in value:
-        out["AgreementId"] = value["agreement_id"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "status" in value:
-        import capo_transfer.types.agreement_status_type
-
-        out["Status"] = (
-            capo_transfer.types.agreement_status_type.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "server_id" in value:
-        out["ServerId"] = value["server_id"]
-    if "local_profile_id" in value:
-        out["LocalProfileId"] = value["local_profile_id"]
-    if "partner_profile_id" in value:
-        out["PartnerProfileId"] = value["partner_profile_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListedAgreement:
     out: ListedAgreement = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

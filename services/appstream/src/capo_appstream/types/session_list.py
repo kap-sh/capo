@@ -9,15 +9,6 @@ SessionList: TypeAlias = list["capo_appstream.types.session.Session"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionList) -> list:
-    import capo_appstream.types.session
-
-    out: list = []
-    for item in value:
-        out.append(capo_appstream.types.session.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SessionList:
     import capo_appstream.types.session
 
@@ -30,15 +21,6 @@ def deserialize_aws_json_1_1(data: list) -> SessionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SessionList) -> list:
-    import capo_appstream.types.session
-
-    out: list = []
-    for item in value:
-        out.append(capo_appstream.types.session.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> SessionList:
     import capo_appstream.types.session
 

@@ -14,17 +14,6 @@ class GetNamedQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNamedQueryOutput) -> dict:
-    out: dict = {}
-    if "named_query" in value:
-        import capo_athena.types.named_query
-
-        out["NamedQuery"] = capo_athena.types.named_query.serialize_json(
-            value["named_query"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetNamedQueryOutput:
     out: GetNamedQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("NamedQuery") is not None:

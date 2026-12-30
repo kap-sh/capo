@@ -14,17 +14,6 @@ class MeetingFeaturesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeetingFeaturesConfiguration) -> dict:
-    out: dict = {}
-    if "audio" in value:
-        import capo_connectparticipant.types.audio_features
-
-        out["Audio"] = capo_connectparticipant.types.audio_features.serialize_json(
-            value["audio"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> MeetingFeaturesConfiguration:
     out: MeetingFeaturesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Audio") is not None:

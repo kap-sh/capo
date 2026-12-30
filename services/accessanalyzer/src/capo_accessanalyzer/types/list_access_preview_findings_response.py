@@ -17,20 +17,6 @@ class ListAccessPreviewFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccessPreviewFindingsResponse) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.access_preview_findings_list
-
-    out["findings"] = (
-        capo_accessanalyzer.types.access_preview_findings_list.serialize_json(
-            value["findings"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAccessPreviewFindingsResponse:
     out: ListAccessPreviewFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:

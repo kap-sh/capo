@@ -38,32 +38,3 @@ def serialize_json(value: CreateRecommenderSchemaRequest) -> dict:
 
         out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateRecommenderSchemaRequest:
-    out: CreateRecommenderSchemaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    if data.get("RecommenderSchemaName") is not None:
-        out["recommender_schema_name"] = data["RecommenderSchemaName"]
-    else:
-        out["recommender_schema_name"] = ""
-    if data.get("Fields") is not None:
-        import capo_customer_profiles.types.recommender_schema_fields
-
-        out["fields"] = (
-            capo_customer_profiles.types.recommender_schema_fields.deserialize_json(
-                data["Fields"]
-            )
-        )
-    else:
-        out["fields"] = {}
-    if data.get("Tags") is not None:
-        import capo_customer_profiles.types.tag_map
-
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
-            data["Tags"]
-        )
-    return out

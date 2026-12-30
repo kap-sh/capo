@@ -58,63 +58,6 @@ class CreateSlotTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSlotTypeResponse) -> dict:
-    out: dict = {}
-    if "slot_type_id" in value:
-        out["slotTypeId"] = value["slot_type_id"]
-    if "slot_type_name" in value:
-        out["slotTypeName"] = value["slot_type_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "slot_type_values" in value:
-        import capo_lex_models_v2.types.slot_type_values
-
-        out["slotTypeValues"] = (
-            capo_lex_models_v2.types.slot_type_values.serialize_json(
-                value["slot_type_values"]
-            )
-        )
-    if "value_selection_setting" in value:
-        import capo_lex_models_v2.types.slot_value_selection_setting
-
-        out["valueSelectionSetting"] = (
-            capo_lex_models_v2.types.slot_value_selection_setting.serialize_json(
-                value["value_selection_setting"]
-            )
-        )
-    if "parent_slot_type_signature" in value:
-        out["parentSlotTypeSignature"] = value["parent_slot_type_signature"]
-    if "bot_id" in value:
-        out["botId"] = value["bot_id"]
-    if "bot_version" in value:
-        out["botVersion"] = value["bot_version"]
-    if "locale_id" in value:
-        out["localeId"] = value["locale_id"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "external_source_setting" in value:
-        import capo_lex_models_v2.types.external_source_setting
-
-        out["externalSourceSetting"] = (
-            capo_lex_models_v2.types.external_source_setting.serialize_json(
-                value["external_source_setting"]
-            )
-        )
-    if "composite_slot_type_setting" in value:
-        import capo_lex_models_v2.types.composite_slot_type_setting
-
-        out["compositeSlotTypeSetting"] = (
-            capo_lex_models_v2.types.composite_slot_type_setting.serialize_json(
-                value["composite_slot_type_setting"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateSlotTypeResponse:
     out: CreateSlotTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("slotTypeId") is not None:

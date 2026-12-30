@@ -27,20 +27,6 @@ class InstanceState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: InstanceState, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "instance_id" in value:
-        pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
-    if "state" in value:
-        pairs.append((f"{key_prefix}State", str(value["state"])))
-    if "reason_code" in value:
-        pairs.append((f"{key_prefix}ReasonCode", str(value["reason_code"])))
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-
-
 def deserialize_query(el: Element) -> InstanceState:
     out: InstanceState = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("InstanceId")

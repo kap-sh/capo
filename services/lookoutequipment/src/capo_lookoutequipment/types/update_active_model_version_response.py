@@ -35,23 +35,6 @@ class UpdateActiveModelVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateActiveModelVersionResponse) -> dict:
-    out: dict = {}
-    if "model_name" in value:
-        out["ModelName"] = value["model_name"]
-    if "model_arn" in value:
-        out["ModelArn"] = value["model_arn"]
-    if "current_active_version" in value:
-        out["CurrentActiveVersion"] = value["current_active_version"]
-    if "previous_active_version" in value:
-        out["PreviousActiveVersion"] = value["previous_active_version"]
-    if "current_active_version_arn" in value:
-        out["CurrentActiveVersionArn"] = value["current_active_version_arn"]
-    if "previous_active_version_arn" in value:
-        out["PreviousActiveVersionArn"] = value["previous_active_version_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdateActiveModelVersionResponse:
     out: UpdateActiveModelVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:

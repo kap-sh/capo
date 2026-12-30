@@ -21,17 +21,6 @@ class RequestValidator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestValidator) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    out["validateRequestBody"] = value.get("validate_request_body", False)
-    out["validateRequestParameters"] = value.get("validate_request_parameters", False)
-    return out
-
-
 def deserialize_json(data: dict) -> RequestValidator:
     out: RequestValidator = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

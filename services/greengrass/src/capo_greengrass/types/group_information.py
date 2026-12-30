@@ -26,25 +26,6 @@ class GroupInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupInformation) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_timestamp" in value:
-        out["CreationTimestamp"] = value["creation_timestamp"]
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "last_updated_timestamp" in value:
-        out["LastUpdatedTimestamp"] = value["last_updated_timestamp"]
-    if "latest_version" in value:
-        out["LatestVersion"] = value["latest_version"]
-    if "latest_version_arn" in value:
-        out["LatestVersionArn"] = value["latest_version_arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupInformation:
     out: GroupInformation = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

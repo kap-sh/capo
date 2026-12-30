@@ -18,22 +18,6 @@ class CreateIpamExternalResourceVerificationTokenResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateIpamExternalResourceVerificationTokenResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam_external_resource_verification_token" in value:
-        import capo_ec2.types.ipam_external_resource_verification_token
-
-        capo_ec2.types.ipam_external_resource_verification_token.serialize_ec2_query(
-            value["ipam_external_resource_verification_token"],
-            pairs,
-            f"{key_prefix}IpamExternalResourceVerificationToken",
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> CreateIpamExternalResourceVerificationTokenResult:

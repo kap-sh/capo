@@ -55,39 +55,6 @@ class ChannelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "latency_mode" in value:
-        out["latencyMode"] = value["latency_mode"]
-    out["authorized"] = value.get("authorized", False)
-    if "recording_configuration_arn" in value:
-        out["recordingConfigurationArn"] = value["recording_configuration_arn"]
-    if "tags" in value:
-        import capo_ivs.types.tags
-
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
-    out["insecureIngest"] = value.get("insecure_ingest", False)
-    if "type" in value:
-        import capo_ivs.types.channel_type
-
-        out["type"] = capo_ivs.types.channel_type.serialize_json(value["type"])
-    if "preset" in value:
-        import capo_ivs.types.transcode_preset
-
-        out["preset"] = capo_ivs.types.transcode_preset.serialize_json(value["preset"])
-    if "playback_restriction_policy_arn" in value:
-        out["playbackRestrictionPolicyArn"] = value["playback_restriction_policy_arn"]
-    if "ad_configuration_arn" in value:
-        out["adConfigurationArn"] = value["ad_configuration_arn"]
-    if "failover_slate_configuration_arn" in value:
-        out["failoverSlateConfigurationArn"] = value["failover_slate_configuration_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ChannelSummary:
     out: ChannelSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

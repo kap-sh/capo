@@ -32,22 +32,6 @@ class InventoryResultItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryResultItem) -> dict:
-    out: dict = {}
-    out["TypeName"] = value["type_name"]
-    out["SchemaVersion"] = value["schema_version"]
-    if "capture_time" in value:
-        out["CaptureTime"] = value["capture_time"]
-    if "content_hash" in value:
-        out["ContentHash"] = value["content_hash"]
-    import capo_ssm.types.inventory_item_entry_list
-
-    out["Content"] = capo_ssm.types.inventory_item_entry_list.serialize_aws_json_1_1(
-        value["content"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InventoryResultItem:
     out: InventoryResultItem = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:

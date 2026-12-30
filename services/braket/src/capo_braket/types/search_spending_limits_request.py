@@ -35,20 +35,3 @@ def serialize_json(value: SearchSpendingLimitsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchSpendingLimitsRequest:
-    out: SearchSpendingLimitsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("filters") is not None:
-        import capo_braket.types.search_spending_limits_filter_list
-
-        out["filters"] = (
-            capo_braket.types.search_spending_limits_filter_list.deserialize_json(
-                data["filters"]
-            )
-        )
-    return out

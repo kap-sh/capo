@@ -16,19 +16,6 @@ class DescribeEndpointGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEndpointGroupResponse) -> dict:
-    out: dict = {}
-    if "endpoint_group" in value:
-        import capo_global_accelerator.types.endpoint_group
-
-        out["EndpointGroup"] = (
-            capo_global_accelerator.types.endpoint_group.serialize_aws_json_1_1(
-                value["endpoint_group"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointGroupResponse:
     out: DescribeEndpointGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointGroup") is not None:

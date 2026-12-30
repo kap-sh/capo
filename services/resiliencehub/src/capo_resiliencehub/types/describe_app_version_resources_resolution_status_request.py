@@ -27,18 +27,3 @@ def serialize_json(value: DescribeAppVersionResourcesResolutionStatusRequest) ->
     if "resolution_id" in value:
         out["resolutionId"] = value["resolution_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeAppVersionResourcesResolutionStatusRequest:
-    out: DescribeAppVersionResourcesResolutionStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appArn") is not None:
-        out["app_arn"] = data["appArn"]
-    else:
-        out["app_arn"] = ""
-    if data.get("appVersion") is not None:
-        out["app_version"] = data["appVersion"]
-    else:
-        out["app_version"] = ""
-    if data.get("resolutionId") is not None:
-        out["resolution_id"] = data["resolutionId"]
-    return out

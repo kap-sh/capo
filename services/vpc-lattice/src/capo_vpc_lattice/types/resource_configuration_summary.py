@@ -63,49 +63,6 @@ class ResourceConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfigurationSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "resource_gateway_id" in value:
-        out["resourceGatewayId"] = value["resource_gateway_id"]
-    if "resource_configuration_group_id" in value:
-        out["resourceConfigurationGroupId"] = value["resource_configuration_group_id"]
-    if "type" in value:
-        import capo_vpc_lattice.types.resource_configuration_type
-
-        out["type"] = capo_vpc_lattice.types.resource_configuration_type.serialize_json(
-            value["type"]
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "amazon_managed" in value:
-        out["amazonManaged"] = value["amazon_managed"]
-    if "created_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["createdAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_vpc_lattice.types.timestamp
-
-        out["lastUpdatedAt"] = capo_vpc_lattice.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "custom_domain_name" in value:
-        out["customDomainName"] = value["custom_domain_name"]
-    if "domain_verification_id" in value:
-        out["domainVerificationId"] = value["domain_verification_id"]
-    if "group_domain" in value:
-        out["groupDomain"] = value["group_domain"]
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceConfigurationSummary:
     out: ResourceConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

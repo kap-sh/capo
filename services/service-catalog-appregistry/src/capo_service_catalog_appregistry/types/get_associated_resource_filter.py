@@ -22,18 +22,3 @@ def serialize_json(value: GetAssociatedResourceFilter) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> GetAssociatedResourceFilter:
-    import capo_service_catalog_appregistry.types.resource_item_status
-
-    out: GetAssociatedResourceFilter = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_service_catalog_appregistry.types.resource_item_status.deserialize_json(
-                item
-            )
-        )
-    return out

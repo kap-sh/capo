@@ -55,48 +55,6 @@ class GetAnnotationStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAnnotationStoreResponse) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    import capo_omics.types.reference_item
-
-    out["reference"] = capo_omics.types.reference_item.serialize_json(
-        value["reference"]
-    )
-    out["status"] = value["status"]
-    out["storeArn"] = value["store_arn"]
-    out["name"] = value["name"]
-    out["description"] = value["description"]
-    import capo_omics.types.sse_config
-
-    out["sseConfig"] = capo_omics.types.sse_config.serialize_json(value["sse_config"])
-    import capo_omics.types.creation_time
-
-    out["creationTime"] = capo_omics.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_omics.types.update_time
-
-    out["updateTime"] = capo_omics.types.update_time.serialize_json(
-        value["update_time"]
-    )
-    import capo_omics.types.tag_map
-
-    out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    if "store_options" in value:
-        import capo_omics.types.store_options
-
-        out["storeOptions"] = capo_omics.types.store_options.serialize_json(
-            value["store_options"]
-        )
-    if "store_format" in value:
-        out["storeFormat"] = value["store_format"]
-    out["statusMessage"] = value["status_message"]
-    out["storeSizeBytes"] = value["store_size_bytes"]
-    out["numVersions"] = value["num_versions"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetAnnotationStoreResponse:
     out: GetAnnotationStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

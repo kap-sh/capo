@@ -18,15 +18,6 @@ class GetEvidenceFileUploadUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEvidenceFileUploadUrlResponse) -> dict:
-    out: dict = {}
-    if "evidence_file_name" in value:
-        out["evidenceFileName"] = value["evidence_file_name"]
-    if "upload_url" in value:
-        out["uploadUrl"] = value["upload_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetEvidenceFileUploadUrlResponse:
     out: GetEvidenceFileUploadUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("evidenceFileName") is not None:

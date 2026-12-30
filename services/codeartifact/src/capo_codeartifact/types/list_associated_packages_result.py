@@ -19,21 +19,6 @@ class ListAssociatedPackagesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociatedPackagesResult) -> dict:
-    out: dict = {}
-    if "packages" in value:
-        import capo_codeartifact.types.associated_package_list
-
-        out["packages"] = (
-            capo_codeartifact.types.associated_package_list.serialize_json(
-                value["packages"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListAssociatedPackagesResult:
     out: ListAssociatedPackagesResult = {}  # type: ignore[typeddict-item]
     if data.get("packages") is not None:

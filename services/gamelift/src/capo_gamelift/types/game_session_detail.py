@@ -19,25 +19,6 @@ class GameSessionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameSessionDetail) -> dict:
-    out: dict = {}
-    if "game_session" in value:
-        import capo_gamelift.types.game_session
-
-        out["GameSession"] = capo_gamelift.types.game_session.serialize_aws_json_1_1(
-            value["game_session"]
-        )
-    if "protection_policy" in value:
-        import capo_gamelift.types.protection_policy
-
-        out["ProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_aws_json_1_1(
-                value["protection_policy"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GameSessionDetail:
     out: GameSessionDetail = {}  # type: ignore[typeddict-item]
     if data.get("GameSession") is not None:
@@ -58,23 +39,6 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameSessionDetail) -> dict:
-    out: dict = {}
-    if "game_session" in value:
-        import capo_gamelift.types.game_session
-
-        out["GameSession"] = capo_gamelift.types.game_session.serialize_cbor(
-            value["game_session"]
-        )
-    if "protection_policy" in value:
-        import capo_gamelift.types.protection_policy
-
-        out["ProtectionPolicy"] = capo_gamelift.types.protection_policy.serialize_cbor(
-            value["protection_policy"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GameSessionDetail:
     out: GameSessionDetail = {}  # type: ignore[typeddict-item]
     if data.get("GameSession") is not None:

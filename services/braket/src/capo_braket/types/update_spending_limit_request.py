@@ -34,24 +34,3 @@ def serialize_json(value: UpdateSpendingLimitRequest) -> dict:
             value["time_period"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateSpendingLimitRequest:
-    out: UpdateSpendingLimitRequest = {}  # type: ignore[typeddict-item]
-    if data.get("spendingLimitArn") is not None:
-        out["spending_limit_arn"] = data["spendingLimitArn"]
-    else:
-        out["spending_limit_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("spendingLimit") is not None:
-        out["spending_limit"] = data["spendingLimit"]
-    if data.get("timePeriod") is not None:
-        import capo_braket.types.time_period
-
-        out["time_period"] = capo_braket.types.time_period.deserialize_json(
-            data["timePeriod"]
-        )
-    return out

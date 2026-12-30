@@ -16,14 +16,6 @@ class UpdateAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agent.types.agent
-
-    out["agent"] = capo_bedrock_agent.types.agent.serialize_json(value["agent"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAgentResponse:
     out: UpdateAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("agent") is not None:

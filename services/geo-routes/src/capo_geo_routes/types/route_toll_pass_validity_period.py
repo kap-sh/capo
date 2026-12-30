@@ -19,20 +19,6 @@ class RouteTollPassValidityPeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollPassValidityPeriod) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.route_toll_pass_validity_period_type
-
-    out["Period"] = (
-        capo_geo_routes.types.route_toll_pass_validity_period_type.serialize_json(
-            value["period"]
-        )
-    )
-    if "period_count" in value:
-        out["PeriodCount"] = value["period_count"]
-    return out
-
-
 def deserialize_json(data: dict) -> RouteTollPassValidityPeriod:
     out: RouteTollPassValidityPeriod = {}  # type: ignore[typeddict-item]
     if data.get("Period") is not None:

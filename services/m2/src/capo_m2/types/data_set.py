@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_m2.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_m2.types.dataset_org_attributes
     import capo_m2.types.record_length
@@ -42,33 +40,4 @@ def serialize_json(value: DataSet) -> dict:
     out["recordLength"] = capo_m2.types.record_length.serialize_json(
         value["record_length"]
     )
-    return out
-
-
-def deserialize_json(data: dict) -> DataSet:
-    out: DataSet = {}  # type: ignore[typeddict-item]
-    if data.get("storageType") is not None:
-        out["storage_type"] = data["storageType"]
-    if data.get("datasetName") is not None:
-        out["dataset_name"] = data["datasetName"]
-    else:
-        out["dataset_name"] = ""
-    if data.get("datasetOrg") is not None:
-        import capo_m2.types.dataset_org_attributes
-
-        out["dataset_org"] = capo_m2.types.dataset_org_attributes.deserialize_json(
-            data["datasetOrg"]
-        )
-    else:
-        out["dataset_org"] = {"$unknown": {"name": ""}}
-    if data.get("relativePath") is not None:
-        out["relative_path"] = data["relativePath"]
-    if data.get("recordLength") is not None:
-        import capo_m2.types.record_length
-
-        out["record_length"] = capo_m2.types.record_length.deserialize_json(
-            data["recordLength"]
-        )
-    else:
-        raise DeserializationError("DataSet.record_length required")
     return out

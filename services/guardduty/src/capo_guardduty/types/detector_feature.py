@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.guardduty#DetectorFeature``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DetectorFeature: TypeAlias = Literal[
     "S3_DATA_EVENTS",
@@ -18,7 +18,3 @@ DetectorFeature: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DetectorFeature) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DetectorFeature:
-    return cast(DetectorFeature, data)

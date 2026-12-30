@@ -16,18 +16,6 @@ class CreateSnapshotCopyConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotCopyConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_redshift_serverless.types.snapshot_copy_configuration
-
-    out["snapshotCopyConfiguration"] = (
-        capo_redshift_serverless.types.snapshot_copy_configuration.serialize_aws_json_1_1(
-            value["snapshot_copy_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotCopyConfigurationResponse:
     out: CreateSnapshotCopyConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("snapshotCopyConfiguration") is not None:

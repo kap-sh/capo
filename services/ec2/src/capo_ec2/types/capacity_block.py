@@ -43,60 +43,6 @@ class CapacityBlock(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CapacityBlock, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "capacity_block_id" in value:
-        pairs.append((f"{key_prefix}CapacityBlockId", str(value["capacity_block_id"])))
-    if "ultraserver_type" in value:
-        pairs.append((f"{key_prefix}UltraserverType", str(value["ultraserver_type"])))
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "availability_zone_id" in value:
-        pairs.append(
-            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
-        )
-    if "capacity_reservation_ids" in value:
-        import capo_ec2.types.capacity_reservation_id_set
-
-        capo_ec2.types.capacity_reservation_id_set.serialize_ec2_query(
-            value["capacity_reservation_ids"],
-            pairs,
-            f"{key_prefix}CapacityReservationIdSet",
-        )
-    if "start_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["start_date"], pairs, f"{key_prefix}StartDate"
-        )
-    if "end_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["end_date"], pairs, f"{key_prefix}EndDate"
-        )
-    if "create_date" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["create_date"], pairs, f"{key_prefix}CreateDate"
-        )
-    if "state" in value:
-        import capo_ec2.types.capacity_block_resource_state
-
-        capo_ec2.types.capacity_block_resource_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CapacityBlock:
     out: CapacityBlock = {}  # type: ignore[typeddict-item]
     child_capacity_block_id = el.find("capacityBlockId")

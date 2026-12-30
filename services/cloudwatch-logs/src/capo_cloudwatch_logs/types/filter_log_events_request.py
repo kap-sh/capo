@@ -91,38 +91,3 @@ def serialize_aws_json_1_1(value: FilterLogEventsRequest) -> dict:
     if "unmask" in value:
         out["unmask"] = value["unmask"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> FilterLogEventsRequest:
-    out: FilterLogEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("logGroupName") is not None:
-        out["log_group_name"] = data["logGroupName"]
-    if data.get("logGroupIdentifier") is not None:
-        out["log_group_identifier"] = data["logGroupIdentifier"]
-    if data.get("logStreamNames") is not None:
-        import capo_cloudwatch_logs.types.input_log_stream_names
-
-        out["log_stream_names"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.deserialize_aws_json_1_1(
-                data["logStreamNames"]
-            )
-        )
-    if data.get("logStreamNamePrefix") is not None:
-        out["log_stream_name_prefix"] = data["logStreamNamePrefix"]
-    if data.get("startTime") is not None:
-        out["start_time"] = data["startTime"]
-    if data.get("endTime") is not None:
-        out["end_time"] = data["endTime"]
-    if data.get("filterPattern") is not None:
-        out["filter_pattern"] = data["filterPattern"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("limit") is not None:
-        out["limit"] = data["limit"]
-    if data.get("startFromHead") is not None:
-        out["start_from_head"] = data["startFromHead"]
-    if data.get("interleaved") is not None:
-        out["interleaved"] = data["interleaved"]
-    if data.get("unmask") is not None:
-        out["unmask"] = data["unmask"]
-    return out

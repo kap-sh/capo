@@ -40,43 +40,6 @@ class RecommendationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationItem) -> dict:
-    out: dict = {}
-    if "resource_id" in value:
-        out["resourceId"] = value["resource_id"]
-    if "target_account_id" in value:
-        out["targetAccountId"] = value["target_account_id"]
-    if "target_region" in value:
-        out["targetRegion"] = value["target_region"]
-    if "already_implemented" in value:
-        out["alreadyImplemented"] = value["already_implemented"]
-    if "excluded" in value:
-        out["excluded"] = value["excluded"]
-    if "exclude_reason" in value:
-        import capo_resiliencehub.types.exclude_recommendation_reason
-
-        out["excludeReason"] = (
-            capo_resiliencehub.types.exclude_recommendation_reason.serialize_json(
-                value["exclude_reason"]
-            )
-        )
-    if "latest_discovered_experiment" in value:
-        import capo_resiliencehub.types.experiment
-
-        out["latestDiscoveredExperiment"] = (
-            capo_resiliencehub.types.experiment.serialize_json(
-                value["latest_discovered_experiment"]
-            )
-        )
-    if "discovered_alarm" in value:
-        import capo_resiliencehub.types.alarm
-
-        out["discoveredAlarm"] = capo_resiliencehub.types.alarm.serialize_json(
-            value["discovered_alarm"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationItem:
     out: RecommendationItem = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:

@@ -8,11 +8,6 @@ class DeletePlaceIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePlaceIndexResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DeletePlaceIndexResponse:
     out: DeletePlaceIndexResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -21,24 +21,6 @@ class DescribeReservedNodeExchangeStatusOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeReservedNodeExchangeStatusOutputMessage,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reserved_node_exchange_status_details" in value:
-        import capo_redshift.types.reserved_node_exchange_status_list
-
-        capo_redshift.types.reserved_node_exchange_status_list.serialize_query(
-            value["reserved_node_exchange_status_details"],
-            pairs,
-            f"{key_prefix}ReservedNodeExchangeStatusDetails",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeReservedNodeExchangeStatusOutputMessage:
     out: DescribeReservedNodeExchangeStatusOutputMessage = {}  # type: ignore[typeddict-item]
     child_reserved_node_exchange_status_details = el.find(

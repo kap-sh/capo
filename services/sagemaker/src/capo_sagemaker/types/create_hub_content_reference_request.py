@@ -49,22 +49,3 @@ def serialize_aws_json_1_1(value: CreateHubContentReferenceRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateHubContentReferenceRequest:
-    out: CreateHubContentReferenceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HubName") is not None:
-        out["hub_name"] = data["HubName"]
-    if data.get("SageMakerPublicHubContentArn") is not None:
-        out["sage_maker_public_hub_content_arn"] = data["SageMakerPublicHubContentArn"]
-    if data.get("HubContentName") is not None:
-        out["hub_content_name"] = data["HubContentName"]
-    if data.get("MinVersion") is not None:
-        out["min_version"] = data["MinVersion"]
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

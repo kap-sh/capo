@@ -31,18 +31,3 @@ def serialize_json(value: UpdateBridgeFlowSourceRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateBridgeFlowSourceRequest:
-    out: UpdateBridgeFlowSourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowArn") is not None:
-        out["flow_arn"] = data["flowArn"]
-    if data.get("flowVpcInterfaceAttachment") is not None:
-        import capo_mediaconnect.types.vpc_interface_attachment
-
-        out["flow_vpc_interface_attachment"] = (
-            capo_mediaconnect.types.vpc_interface_attachment.deserialize_json(
-                data["flowVpcInterfaceAttachment"]
-            )
-        )
-    return out

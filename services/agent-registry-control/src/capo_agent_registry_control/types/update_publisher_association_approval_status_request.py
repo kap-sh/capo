@@ -37,34 +37,6 @@ def serialize_json(value: UpdatePublisherAssociationApprovalStatusRequest) -> di
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePublisherAssociationApprovalStatusRequest:
-    out: UpdatePublisherAssociationApprovalStatusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recordArn") is not None:
-        out["record_arn"] = data["recordArn"]
-    else:
-        out["record_arn"] = ""
-    if data.get("approvalStatus") is not None:
-        import capo_agent_registry_control.types.association_approval_status
-
-        out["approval_status"] = (
-            capo_agent_registry_control.types.association_approval_status.deserialize_json(
-                data["approvalStatus"]
-            )
-        )
-    else:
-        import typing
-
-        out["approval_status"] = typing.cast(
-            "capo_agent_registry_control.types.association_approval_status.AssociationApprovalStatus",
-            "",
-        )
-    if data.get("approvalStatusReason") is not None:
-        out["approval_status_reason"] = data["approvalStatusReason"]
-    else:
-        out["approval_status_reason"] = ""
-    return out
-
-
 def redact_sensitive(
     value: UpdatePublisherAssociationApprovalStatusRequest,
 ) -> dict[str, Any]:

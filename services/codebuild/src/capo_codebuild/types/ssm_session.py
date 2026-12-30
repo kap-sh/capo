@@ -18,17 +18,6 @@ class SSMSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SSMSession) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "token_value" in value:
-        out["tokenValue"] = value["token_value"]
-    if "stream_url" in value:
-        out["streamUrl"] = value["stream_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SSMSession:
     out: SSMSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
@@ -41,17 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> SSMSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SSMSession) -> dict:
-    out: dict = {}
-    if "session_id" in value:
-        out["sessionId"] = value["session_id"]
-    if "token_value" in value:
-        out["tokenValue"] = value["token_value"]
-    if "stream_url" in value:
-        out["streamUrl"] = value["stream_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SSMSession:
     out: SSMSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:

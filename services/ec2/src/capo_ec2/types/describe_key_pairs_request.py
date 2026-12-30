@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.filter_list
@@ -60,37 +58,3 @@ def serialize_ec2_query(
         capo_ec2.types.filter_list.serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
-
-
-def deserialize_ec2_query(el: Element) -> DescribeKeyPairsRequest:
-    out: DescribeKeyPairsRequest = {}  # type: ignore[typeddict-item]
-    child_key_names = el.find("KeyName")
-    if child_key_names is not None:
-        import capo_ec2.types.key_name_string_list
-
-        out["key_names"] = capo_ec2.types.key_name_string_list.deserialize_ec2_query(
-            child_key_names
-        )
-    child_key_pair_ids = el.find("KeyPairId")
-    if child_key_pair_ids is not None:
-        import capo_ec2.types.key_pair_id_string_list
-
-        out["key_pair_ids"] = (
-            capo_ec2.types.key_pair_id_string_list.deserialize_ec2_query(
-                child_key_pair_ids
-            )
-        )
-    child_include_public_key = el.find("IncludePublicKey")
-    if child_include_public_key is not None:
-        out["include_public_key"] = (
-            child_include_public_key.text or ""
-        ).lower() == "true"
-    child_dry_run = el.find("dryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_filters = el.find("Filter")
-    if child_filters is not None:
-        import capo_ec2.types.filter_list
-
-        out["filters"] = capo_ec2.types.filter_list.deserialize_ec2_query(child_filters)
-    return out

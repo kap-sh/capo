@@ -17,20 +17,6 @@ class ListStorageConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStorageConfigurationsResponse) -> dict:
-    out: dict = {}
-    import capo_ivs_realtime.types.storage_configuration_summary_list
-
-    out["storageConfigurations"] = (
-        capo_ivs_realtime.types.storage_configuration_summary_list.serialize_json(
-            value["storage_configurations"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListStorageConfigurationsResponse:
     out: ListStorageConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageConfigurations") is not None:

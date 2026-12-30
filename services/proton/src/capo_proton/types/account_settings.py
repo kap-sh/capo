@@ -25,23 +25,6 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountSettings) -> dict:
-    out: dict = {}
-    if "pipeline_service_role_arn" in value:
-        out["pipelineServiceRoleArn"] = value["pipeline_service_role_arn"]
-    if "pipeline_provisioning_repository" in value:
-        import capo_proton.types.repository_branch
-
-        out["pipelineProvisioningRepository"] = (
-            capo_proton.types.repository_branch.serialize_aws_json_1_0(
-                value["pipeline_provisioning_repository"]
-            )
-        )
-    if "pipeline_codebuild_role_arn" in value:
-        out["pipelineCodebuildRoleArn"] = value["pipeline_codebuild_role_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("pipelineServiceRoleArn") is not None:

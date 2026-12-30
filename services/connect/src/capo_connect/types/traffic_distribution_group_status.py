@@ -13,9 +13,5 @@ TrafficDistributionGroupStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficDistributionGroupStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> TrafficDistributionGroupStatus:
     return cast(TrafficDistributionGroupStatus, data)

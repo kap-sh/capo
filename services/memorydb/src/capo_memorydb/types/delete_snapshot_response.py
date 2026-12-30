@@ -14,17 +14,6 @@ class DeleteSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSnapshotResponse) -> dict:
-    out: dict = {}
-    if "snapshot" in value:
-        import capo_memorydb.types.snapshot
-
-        out["Snapshot"] = capo_memorydb.types.snapshot.serialize_aws_json_1_1(
-            value["snapshot"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotResponse:
     out: DeleteSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Snapshot") is not None:
@@ -37,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteSnapshotResponse) -> dict:
-    out: dict = {}
-    if "snapshot" in value:
-        import capo_memorydb.types.snapshot
-
-        out["Snapshot"] = capo_memorydb.types.snapshot.serialize_cbor(value["snapshot"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteSnapshotResponse:
     out: DeleteSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Snapshot") is not None:

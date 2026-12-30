@@ -44,20 +44,3 @@ def serialize_aws_json_1_1(value: ListStageDevicesRequest) -> dict:
     if "stage_name" in value:
         out["StageName"] = value["stage_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListStageDevicesRequest:
-    out: ListStageDevicesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("EdgeDeploymentPlanName") is not None:
-        out["edge_deployment_plan_name"] = data["EdgeDeploymentPlanName"]
-    if data.get("ExcludeDevicesDeployedInOtherStage") is not None:
-        out["exclude_devices_deployed_in_other_stage"] = data[
-            "ExcludeDevicesDeployedInOtherStage"
-        ]
-    if data.get("StageName") is not None:
-        out["stage_name"] = data["StageName"]
-    return out

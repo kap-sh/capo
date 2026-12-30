@@ -14,13 +14,6 @@ class DeleteSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSnapshotResult) -> dict:
-    out: dict = {}
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotResult:
     out: DeleteSnapshotResult = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteSnapshotResult) -> dict:
-    out: dict = {}
-    if "snapshot_id" in value:
-        out["SnapshotId"] = value["snapshot_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteSnapshotResult:
     out: DeleteSnapshotResult = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:

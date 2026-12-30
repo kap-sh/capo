@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_connectcampaigns.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_connectcampaigns.types.encryption_config
     import capo_connectcampaigns.types.instance_id
@@ -26,25 +24,4 @@ def serialize_json(value: StartInstanceOnboardingJobRequest) -> dict:
             value["encryption_config"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartInstanceOnboardingJobRequest:
-    out: StartInstanceOnboardingJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("connectInstanceId") is not None:
-        out["connect_instance_id"] = data["connectInstanceId"]
-    else:
-        out["connect_instance_id"] = ""
-    if data.get("encryptionConfig") is not None:
-        import capo_connectcampaigns.types.encryption_config
-
-        out["encryption_config"] = (
-            capo_connectcampaigns.types.encryption_config.deserialize_json(
-                data["encryptionConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartInstanceOnboardingJobRequest.encryption_config required"
-        )
     return out

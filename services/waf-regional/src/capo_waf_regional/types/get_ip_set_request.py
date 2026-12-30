@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: GetIPSetRequest) -> dict:
     out: dict = {}
     out["IPSetId"] = value["ip_set_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetIPSetRequest:
-    out: GetIPSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IPSetId") is not None:
-        out["ip_set_id"] = data["IPSetId"]
-    else:
-        out["ip_set_id"] = ""
-    return out

@@ -9,15 +9,6 @@ GetOutputList: TypeAlias = list["capo_elementalinference.types.get_output.GetOut
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutputList) -> list:
-    import capo_elementalinference.types.get_output
-
-    out: list = []
-    for item in value:
-        out.append(capo_elementalinference.types.get_output.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> GetOutputList:
     import capo_elementalinference.types.get_output
 

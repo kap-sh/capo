@@ -11,15 +11,6 @@ class AutoRemediation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoRemediation) -> dict:
-    out: dict = {}
-    if "deep_link" in value:
-        out["deepLink"] = value["deep_link"]
-    if "cli_command" in value:
-        out["cliCommand"] = value["cli_command"]
-    return out
-
-
 def deserialize_json(data: dict) -> AutoRemediation:
     out: AutoRemediation = {}  # type: ignore[typeddict-item]
     if data.get("deepLink") is not None:

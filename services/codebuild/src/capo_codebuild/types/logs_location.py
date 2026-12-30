@@ -32,37 +32,6 @@ class LogsLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogsLocation) -> dict:
-    out: dict = {}
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    if "stream_name" in value:
-        out["streamName"] = value["stream_name"]
-    if "deep_link" in value:
-        out["deepLink"] = value["deep_link"]
-    if "s3_deep_link" in value:
-        out["s3DeepLink"] = value["s3_deep_link"]
-    if "cloud_watch_logs_arn" in value:
-        out["cloudWatchLogsArn"] = value["cloud_watch_logs_arn"]
-    if "s3_logs_arn" in value:
-        out["s3LogsArn"] = value["s3_logs_arn"]
-    if "cloud_watch_logs" in value:
-        import capo_codebuild.types.cloud_watch_logs_config
-
-        out["cloudWatchLogs"] = (
-            capo_codebuild.types.cloud_watch_logs_config.serialize_aws_json_1_1(
-                value["cloud_watch_logs"]
-            )
-        )
-    if "s3_logs" in value:
-        import capo_codebuild.types.s3_logs_config
-
-        out["s3Logs"] = capo_codebuild.types.s3_logs_config.serialize_aws_json_1_1(
-            value["s3_logs"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogsLocation:
     out: LogsLocation = {}  # type: ignore[typeddict-item]
     if data.get("groupName") is not None:
@@ -95,37 +64,6 @@ def deserialize_aws_json_1_1(data: dict) -> LogsLocation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogsLocation) -> dict:
-    out: dict = {}
-    if "group_name" in value:
-        out["groupName"] = value["group_name"]
-    if "stream_name" in value:
-        out["streamName"] = value["stream_name"]
-    if "deep_link" in value:
-        out["deepLink"] = value["deep_link"]
-    if "s3_deep_link" in value:
-        out["s3DeepLink"] = value["s3_deep_link"]
-    if "cloud_watch_logs_arn" in value:
-        out["cloudWatchLogsArn"] = value["cloud_watch_logs_arn"]
-    if "s3_logs_arn" in value:
-        out["s3LogsArn"] = value["s3_logs_arn"]
-    if "cloud_watch_logs" in value:
-        import capo_codebuild.types.cloud_watch_logs_config
-
-        out["cloudWatchLogs"] = (
-            capo_codebuild.types.cloud_watch_logs_config.serialize_cbor(
-                value["cloud_watch_logs"]
-            )
-        )
-    if "s3_logs" in value:
-        import capo_codebuild.types.s3_logs_config
-
-        out["s3Logs"] = capo_codebuild.types.s3_logs_config.serialize_cbor(
-            value["s3_logs"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> LogsLocation:
     out: LogsLocation = {}  # type: ignore[typeddict-item]
     if data.get("groupName") is not None:

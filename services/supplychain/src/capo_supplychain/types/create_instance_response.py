@@ -16,14 +16,6 @@ class CreateInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInstanceResponse) -> dict:
-    out: dict = {}
-    import capo_supplychain.types.instance
-
-    out["instance"] = capo_supplychain.types.instance.serialize_json(value["instance"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateInstanceResponse:
     out: CreateInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("instance") is not None:

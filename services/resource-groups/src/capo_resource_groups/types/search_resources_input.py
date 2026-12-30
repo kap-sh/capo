@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_resource_groups.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_resource_groups.types.max_results
     import capo_resource_groups.types.next_token
@@ -33,23 +31,4 @@ def serialize_json(value: SearchResourcesInput) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> SearchResourcesInput:
-    out: SearchResourcesInput = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceQuery") is not None:
-        import capo_resource_groups.types.resource_query
-
-        out["resource_query"] = (
-            capo_resource_groups.types.resource_query.deserialize_json(
-                data["ResourceQuery"]
-            )
-        )
-    else:
-        raise DeserializationError("SearchResourcesInput.resource_query required")
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
     return out

@@ -29,20 +29,6 @@ class StopBatchEvaluationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopBatchEvaluationResponse) -> dict:
-    out: dict = {}
-    out["batchEvaluationId"] = value["batch_evaluation_id"]
-    out["batchEvaluationArn"] = value["batch_evaluation_arn"]
-    import capo_bedrock_agentcore.types.batch_evaluation_status
-
-    out["status"] = capo_bedrock_agentcore.types.batch_evaluation_status.serialize_json(
-        value["status"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> StopBatchEvaluationResponse:
     out: StopBatchEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationId") is not None:

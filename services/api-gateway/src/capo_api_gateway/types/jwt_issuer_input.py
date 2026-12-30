@@ -39,28 +39,3 @@ def serialize_json(value: JwtIssuerInput) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> JwtIssuerInput:
-    out: JwtIssuerInput = {}  # type: ignore[typeddict-item]
-    if data.get("issuer") is not None:
-        out["issuer"] = data["issuer"]
-    else:
-        out["issuer"] = ""
-    if data.get("audiences") is not None:
-        import capo_api_gateway.types.list_of_string
-
-        out["audiences"] = capo_api_gateway.types.list_of_string.deserialize_json(
-            data["audiences"]
-        )
-    else:
-        out["audiences"] = []
-    if data.get("additionalClaims") is not None:
-        import capo_api_gateway.types.list_of_jwt_additional_claim
-
-        out["additional_claims"] = (
-            capo_api_gateway.types.list_of_jwt_additional_claim.deserialize_json(
-                data["additionalClaims"]
-            )
-        )
-    return out

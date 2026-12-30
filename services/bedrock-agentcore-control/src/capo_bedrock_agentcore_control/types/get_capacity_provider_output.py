@@ -52,61 +52,6 @@ class GetCapacityProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCapacityProviderOutput) -> dict:
-    out: dict = {}
-    out["capacityProviderId"] = value["capacity_provider_id"]
-    out["capacityProviderArn"] = value["capacity_provider_arn"]
-    out["name"] = value["name"]
-    import capo_bedrock_agentcore_control.types.capacity_provider_status
-
-    out["status"] = (
-        capo_bedrock_agentcore_control.types.capacity_provider_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "status_code" in value:
-        import capo_bedrock_agentcore_control.types.capacity_provider_status_code
-
-        out["statusCode"] = (
-            capo_bedrock_agentcore_control.types.capacity_provider_status_code.serialize_json(
-                value["status_code"]
-            )
-        )
-    if "status_reason" in value:
-        out["statusReason"] = value["status_reason"]
-    import capo_bedrock_agentcore_control.types.permissions_configuration
-
-    out["permissionsConfiguration"] = (
-        capo_bedrock_agentcore_control.types.permissions_configuration.serialize_json(
-            value["permissions_configuration"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.compute_configuration
-
-    out["computeConfiguration"] = (
-        capo_bedrock_agentcore_control.types.compute_configuration.serialize_json(
-            value["compute_configuration"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types.date_timestamp
-
-    out["lastUpdatedAt"] = (
-        capo_bedrock_agentcore_control.types.date_timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCapacityProviderOutput:
     out: GetCapacityProviderOutput = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderId") is not None:

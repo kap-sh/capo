@@ -16,23 +16,6 @@ class WebRTCConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebRTCConnection) -> dict:
-    out: dict = {}
-    if "attendee" in value:
-        import capo_connectparticipant.types.attendee
-
-        out["Attendee"] = capo_connectparticipant.types.attendee.serialize_json(
-            value["attendee"]
-        )
-    if "meeting" in value:
-        import capo_connectparticipant.types.web_rtc_meeting
-
-        out["Meeting"] = capo_connectparticipant.types.web_rtc_meeting.serialize_json(
-            value["meeting"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WebRTCConnection:
     out: WebRTCConnection = {}  # type: ignore[typeddict-item]
     if data.get("Attendee") is not None:

@@ -33,21 +33,6 @@ class RestoreRuntimeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreRuntimeResponse) -> dict:
-    out: dict = {}
-    out["RuntimeName"] = value["runtime_name"]
-    if "runtime_version" in value:
-        out["RuntimeVersion"] = value["runtime_version"]
-    if "runtime_alias" in value:
-        out["RuntimeAlias"] = value["runtime_alias"]
-    out["Arn"] = value["arn"]
-    import capo_lambda_core.types.runtime_state
-
-    out["State"] = capo_lambda_core.types.runtime_state.serialize_json(value["state"])
-    out["LastModified"] = value["last_modified"]
-    return out
-
-
 def deserialize_json(data: dict) -> RestoreRuntimeResponse:
     out: RestoreRuntimeResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuntimeName") is not None:

@@ -21,15 +21,6 @@ class CreateCertificateProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCertificateProviderResponse) -> dict:
-    out: dict = {}
-    if "certificate_provider_name" in value:
-        out["certificateProviderName"] = value["certificate_provider_name"]
-    if "certificate_provider_arn" in value:
-        out["certificateProviderArn"] = value["certificate_provider_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateCertificateProviderResponse:
     out: CreateCertificateProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateProviderName") is not None:

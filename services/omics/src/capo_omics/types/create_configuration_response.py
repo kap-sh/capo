@@ -41,39 +41,6 @@ class CreateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "uuid" in value:
-        out["uuid"] = value["uuid"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "run_configurations" in value:
-        import capo_omics.types.run_configurations_response
-
-        out["runConfigurations"] = (
-            capo_omics.types.run_configurations_response.serialize_json(
-                value["run_configurations"]
-            )
-        )
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_time" in value:
-        import capo_omics.types.configuration_timestamp
-
-        out["creationTime"] = capo_omics.types.configuration_timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "tags" in value:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> CreateConfigurationResponse:
     out: CreateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

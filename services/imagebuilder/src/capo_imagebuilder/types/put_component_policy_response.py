@@ -19,15 +19,6 @@ class PutComponentPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutComponentPolicyResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    if "component_arn" in value:
-        out["componentArn"] = value["component_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> PutComponentPolicyResponse:
     out: PutComponentPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:

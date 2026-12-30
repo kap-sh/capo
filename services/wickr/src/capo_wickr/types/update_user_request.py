@@ -32,25 +32,6 @@ def serialize_json(value: UpdateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateUserRequest:
-    out: UpdateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("networkId") is not None:
-        out["network_id"] = data["networkId"]
-    else:
-        out["network_id"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("userDetails") is not None:
-        import capo_wickr.types.update_user_details
-
-        out["user_details"] = capo_wickr.types.update_user_details.deserialize_json(
-            data["userDetails"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_details" in value:

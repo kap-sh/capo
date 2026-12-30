@@ -14,13 +14,6 @@ class DeletePartnerAppResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePartnerAppResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeletePartnerAppResponse:
     out: DeletePartnerAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.definition_id
     import capo_cloudwatch.types.definition_path
@@ -53,29 +51,6 @@ def serialize_aws_json_1_0(value: PutMetricDataQueryDefinitionInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PutMetricDataQueryDefinitionInput:
-    out: PutMetricDataQueryDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("Path") is not None:
-        out["path"] = data["Path"]
-    if data.get("Expression") is not None:
-        out["expression"] = data["Expression"]
-    if data.get("Type") is not None:
-        import capo_cloudwatch.types.query_type
-
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_aws_json_1_0(
-            data["Type"]
-        )
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
-            data["Tags"]
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: PutMetricDataQueryDefinitionInput, pairs: list[tuple[str, str]], prefix: str
@@ -101,30 +76,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> PutMetricDataQueryDefinitionInput:
-    out: PutMetricDataQueryDefinitionInput = {}  # type: ignore[typeddict-item]
-    child_id = el.find("Id")
-    if child_id is not None:
-        out["id"] = str(child_id.text or "")
-    child_path = el.find("Path")
-    if child_path is not None:
-        out["path"] = str(child_path.text or "")
-    child_expression = el.find("Expression")
-    if child_expression is not None:
-        out["expression"] = str(child_expression.text or "")
-    child_type = el.find("Type")
-    if child_type is not None:
-        import capo_cloudwatch.types.query_type
-
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_query(child_type)
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: PutMetricDataQueryDefinitionInput) -> dict:
     out: dict = {}
@@ -142,25 +93,6 @@ def serialize_cbor(value: PutMetricDataQueryDefinitionInput) -> dict:
         import capo_cloudwatch.types.tag_list
 
         out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
-    return out
-
-
-def deserialize_cbor(data: dict) -> PutMetricDataQueryDefinitionInput:
-    out: PutMetricDataQueryDefinitionInput = {}  # type: ignore[typeddict-item]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    if data.get("Path") is not None:
-        out["path"] = data["Path"]
-    if data.get("Expression") is not None:
-        out["expression"] = data["Expression"]
-    if data.get("Type") is not None:
-        import capo_cloudwatch.types.query_type
-
-        out["type"] = capo_cloudwatch.types.query_type.deserialize_cbor(data["Type"])
-    if data.get("Tags") is not None:
-        import capo_cloudwatch.types.tag_list
-
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
     return out
 
 

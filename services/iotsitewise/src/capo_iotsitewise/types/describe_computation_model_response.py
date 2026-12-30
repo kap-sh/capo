@@ -49,57 +49,6 @@ class DescribeComputationModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeComputationModelResponse) -> dict:
-    out: dict = {}
-    out["computationModelId"] = value["computation_model_id"]
-    out["computationModelArn"] = value["computation_model_arn"]
-    out["computationModelName"] = value["computation_model_name"]
-    if "computation_model_description" in value:
-        out["computationModelDescription"] = value["computation_model_description"]
-    import capo_iotsitewise.types.computation_model_configuration
-
-    out["computationModelConfiguration"] = (
-        capo_iotsitewise.types.computation_model_configuration.serialize_json(
-            value["computation_model_configuration"]
-        )
-    )
-    import capo_iotsitewise.types.computation_model_data_binding
-
-    out["computationModelDataBinding"] = (
-        capo_iotsitewise.types.computation_model_data_binding.serialize_json(
-            value["computation_model_data_binding"]
-        )
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["computationModelCreationDate"] = (
-        capo_iotsitewise.types.timestamp.serialize_json(
-            value["computation_model_creation_date"]
-        )
-    )
-    import capo_iotsitewise.types.timestamp
-
-    out["computationModelLastUpdateDate"] = (
-        capo_iotsitewise.types.timestamp.serialize_json(
-            value["computation_model_last_update_date"]
-        )
-    )
-    import capo_iotsitewise.types.computation_model_status
-
-    out["computationModelStatus"] = (
-        capo_iotsitewise.types.computation_model_status.serialize_json(
-            value["computation_model_status"]
-        )
-    )
-    out["computationModelVersion"] = value["computation_model_version"]
-    import capo_iotsitewise.types.action_definitions
-
-    out["actionDefinitions"] = capo_iotsitewise.types.action_definitions.serialize_json(
-        value["action_definitions"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeComputationModelResponse:
     out: DescribeComputationModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("computationModelId") is not None:

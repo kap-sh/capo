@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_bcm_data_exports.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_bcm_data_exports.types.export
     import capo_bcm_data_exports.types.resource_tag_list
@@ -34,27 +32,6 @@ def serialize_aws_json_1_1(value: CreateExportRequest) -> dict:
         out["ResourceTags"] = (
             capo_bcm_data_exports.types.resource_tag_list.serialize_aws_json_1_1(
                 value["resource_tags"]
-            )
-        )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateExportRequest:
-    out: CreateExportRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Export") is not None:
-        import capo_bcm_data_exports.types.export
-
-        out["export"] = capo_bcm_data_exports.types.export.deserialize_aws_json_1_1(
-            data["Export"]
-        )
-    else:
-        raise DeserializationError("CreateExportRequest.export required")
-    if data.get("ResourceTags") is not None:
-        import capo_bcm_data_exports.types.resource_tag_list
-
-        out["resource_tags"] = (
-            capo_bcm_data_exports.types.resource_tag_list.deserialize_aws_json_1_1(
-                data["ResourceTags"]
             )
         )
     return out

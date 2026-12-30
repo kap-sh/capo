@@ -14,12 +14,6 @@ class CreateTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateTableResponse) -> dict:
-    out: dict = {}
-    out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CreateTableResponse:
     out: CreateTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
@@ -30,12 +24,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateTableResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateTableResponse) -> dict:
-    out: dict = {}
-    out["resourceArn"] = value["resource_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateTableResponse:
     out: CreateTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

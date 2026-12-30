@@ -46,33 +46,6 @@ class GetLimitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLimitResponse) -> dict:
-    out: dict = {}
-    out["farmId"] = value["farm_id"]
-    out["limitId"] = value["limit_id"]
-    out["currentCount"] = value["current_count"]
-    import capo_deadline.types.created_at
-
-    out["createdAt"] = capo_deadline.types.created_at.serialize_json(
-        value["created_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_deadline.types.updated_at
-
-        out["updatedAt"] = capo_deadline.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["displayName"] = value["display_name"]
-    out["amountRequirementName"] = value["amount_requirement_name"]
-    out["maxCount"] = value["max_count"]
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetLimitResponse:
     out: GetLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:

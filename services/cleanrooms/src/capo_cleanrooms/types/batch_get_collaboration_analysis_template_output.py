@@ -17,25 +17,6 @@ class BatchGetCollaborationAnalysisTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCollaborationAnalysisTemplateOutput) -> dict:
-    out: dict = {}
-    import capo_cleanrooms.types.collaboration_analysis_template_list
-
-    out["collaborationAnalysisTemplates"] = (
-        capo_cleanrooms.types.collaboration_analysis_template_list.serialize_json(
-            value["collaboration_analysis_templates"]
-        )
-    )
-    import capo_cleanrooms.types.batch_get_collaboration_analysis_template_error_list
-
-    out["errors"] = (
-        capo_cleanrooms.types.batch_get_collaboration_analysis_template_error_list.serialize_json(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchGetCollaborationAnalysisTemplateOutput:
     out: BatchGetCollaborationAnalysisTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("collaborationAnalysisTemplates") is not None:

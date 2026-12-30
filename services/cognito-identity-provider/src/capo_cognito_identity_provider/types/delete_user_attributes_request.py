@@ -30,25 +30,6 @@ def serialize_aws_json_1_1(value: DeleteUserAttributesRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteUserAttributesRequest:
-    out: DeleteUserAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserAttributeNames") is not None:
-        import capo_cognito_identity_provider.types.attribute_name_list_type
-
-        out["user_attribute_names"] = (
-            capo_cognito_identity_provider.types.attribute_name_list_type.deserialize_aws_json_1_1(
-                data["UserAttributeNames"]
-            )
-        )
-    else:
-        out["user_attribute_names"] = []
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    return out
-
-
 def redact_sensitive(value: DeleteUserAttributesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

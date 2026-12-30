@@ -20,16 +20,3 @@ def serialize_json(value: __listOfAddMediaStreamRequest) -> list:
             capo_mediaconnect.types.add_media_stream_request.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> __listOfAddMediaStreamRequest:
-    import capo_mediaconnect.types.add_media_stream_request
-
-    out: __listOfAddMediaStreamRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_mediaconnect.types.add_media_stream_request.deserialize_json(item)
-        )
-    return out

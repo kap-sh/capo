@@ -45,31 +45,6 @@ def serialize_json(value: UpdatePolicyEngineRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePolicyEngineRequest:
-    out: UpdatePolicyEngineRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policyEngineId") is not None:
-        out["policy_engine_id"] = data["policyEngineId"]
-    else:
-        out["policy_engine_id"] = ""
-    if data.get("description") is not None:
-        import capo_bedrock_agentcore_control.types.updated_description
-
-        out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.deserialize_json(
-                data["description"]
-            )
-        )
-    if data.get("policyInformationProviderConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.update_policy_information_provider_configurations
-
-        out["policy_information_provider_configuration"] = (
-            capo_bedrock_agentcore_control.types.update_policy_information_provider_configurations.deserialize_json(
-                data["policyInformationProviderConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdatePolicyEngineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

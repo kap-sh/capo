@@ -16,19 +16,6 @@ class RecommendationRelatedAnomalySourceDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationRelatedAnomalySourceDetail) -> dict:
-    out: dict = {}
-    if "cloud_watch_metrics" in value:
-        import capo_devops_guru.types.recommendation_related_cloud_watch_metrics_source_details
-
-        out["CloudWatchMetrics"] = (
-            capo_devops_guru.types.recommendation_related_cloud_watch_metrics_source_details.serialize_json(
-                value["cloud_watch_metrics"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RecommendationRelatedAnomalySourceDetail:
     out: RecommendationRelatedAnomalySourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchMetrics") is not None:

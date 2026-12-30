@@ -24,29 +24,6 @@ class StatisticAnnotation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatisticAnnotation) -> dict:
-    out: dict = {}
-    if "profile_id" in value:
-        out["ProfileId"] = value["profile_id"]
-    if "statistic_id" in value:
-        out["StatisticId"] = value["statistic_id"]
-    if "statistic_recorded_on" in value:
-        import capo_glue.types.timestamp
-
-        out["StatisticRecordedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["statistic_recorded_on"]
-        )
-    if "inclusion_annotation" in value:
-        import capo_glue.types.timestamped_inclusion_annotation
-
-        out["InclusionAnnotation"] = (
-            capo_glue.types.timestamped_inclusion_annotation.serialize_aws_json_1_1(
-                value["inclusion_annotation"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StatisticAnnotation:
     out: StatisticAnnotation = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:

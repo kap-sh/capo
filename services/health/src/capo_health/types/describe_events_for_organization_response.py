@@ -19,21 +19,6 @@ class DescribeEventsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventsForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "events" in value:
-        import capo_health.types.organization_event_list
-
-        out["events"] = (
-            capo_health.types.organization_event_list.serialize_aws_json_1_1(
-                value["events"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeEventsForOrganizationResponse:
     out: DescribeEventsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
@@ -50,19 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventsForOrganizationRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventsForOrganizationResponse) -> dict:
-    out: dict = {}
-    if "events" in value:
-        import capo_health.types.organization_event_list
-
-        out["events"] = capo_health.types.organization_event_list.serialize_cbor(
-            value["events"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeEventsForOrganizationResponse:
     out: DescribeEventsForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:

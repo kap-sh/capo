@@ -20,19 +20,6 @@ class NetworkCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkCounts) -> dict:
-    out: dict = {}
-    if "request_count" in value:
-        out["requestCount"] = value["request_count"]
-    if "total_attempts" in value:
-        out["totalAttempts"] = value["total_attempts"]
-    if "suspicious_attempts" in value:
-        out["suspiciousAttempts"] = value["suspicious_attempts"]
-    if "reset_attempts" in value:
-        out["resetAttempts"] = value["reset_attempts"]
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkCounts:
     out: NetworkCounts = {}  # type: ignore[typeddict-item]
     if data.get("requestCount") is not None:

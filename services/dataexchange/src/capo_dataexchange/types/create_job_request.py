@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_dataexchange.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_dataexchange.types.asset_configuration
     import capo_dataexchange.types.request_details
@@ -40,29 +38,4 @@ def serialize_json(value: CreateJobRequest) -> dict:
         value["details"]
     )
     out["Type"] = value["type"]
-    return out
-
-
-def deserialize_json(data: dict) -> CreateJobRequest:
-    out: CreateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AssetConfiguration") is not None:
-        import capo_dataexchange.types.asset_configuration
-
-        out["asset_configuration"] = (
-            capo_dataexchange.types.asset_configuration.deserialize_json(
-                data["AssetConfiguration"]
-            )
-        )
-    if data.get("Details") is not None:
-        import capo_dataexchange.types.request_details
-
-        out["details"] = capo_dataexchange.types.request_details.deserialize_json(
-            data["Details"]
-        )
-    else:
-        raise DeserializationError("CreateJobRequest.details required")
-    if data.get("Type") is not None:
-        out["type"] = data["Type"]
-    else:
-        out["type"] = ""
     return out

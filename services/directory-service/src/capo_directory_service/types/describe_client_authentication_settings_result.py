@@ -19,21 +19,6 @@ class DescribeClientAuthenticationSettingsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClientAuthenticationSettingsResult) -> dict:
-    out: dict = {}
-    if "client_authentication_settings_info" in value:
-        import capo_directory_service.types.client_authentication_settings_info
-
-        out["ClientAuthenticationSettingsInfo"] = (
-            capo_directory_service.types.client_authentication_settings_info.serialize_aws_json_1_1(
-                value["client_authentication_settings_info"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeClientAuthenticationSettingsResult:
     out: DescribeClientAuthenticationSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("ClientAuthenticationSettingsInfo") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClientAuthenticationSettings
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeClientAuthenticationSettingsResult) -> dict:
-    out: dict = {}
-    if "client_authentication_settings_info" in value:
-        import capo_directory_service.types.client_authentication_settings_info
-
-        out["ClientAuthenticationSettingsInfo"] = (
-            capo_directory_service.types.client_authentication_settings_info.serialize_cbor(
-                value["client_authentication_settings_info"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> DescribeClientAuthenticationSettingsResult:
     out: DescribeClientAuthenticationSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("ClientAuthenticationSettingsInfo") is not None:

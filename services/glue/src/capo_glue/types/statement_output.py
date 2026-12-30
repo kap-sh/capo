@@ -30,36 +30,6 @@ class StatementOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatementOutput) -> dict:
-    out: dict = {}
-    if "data" in value:
-        import capo_glue.types.statement_output_data
-
-        out["Data"] = capo_glue.types.statement_output_data.serialize_aws_json_1_1(
-            value["data"]
-        )
-    out["ExecutionCount"] = value.get("execution_count", 0)
-    if "status" in value:
-        import capo_glue.types.statement_state
-
-        out["Status"] = capo_glue.types.statement_state.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "error_name" in value:
-        out["ErrorName"] = value["error_name"]
-    if "error_value" in value:
-        out["ErrorValue"] = value["error_value"]
-    if "traceback" in value:
-        import capo_glue.types.orchestration_string_list
-
-        out["Traceback"] = (
-            capo_glue.types.orchestration_string_list.serialize_aws_json_1_1(
-                value["traceback"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StatementOutput:
     out: StatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("Data") is not None:

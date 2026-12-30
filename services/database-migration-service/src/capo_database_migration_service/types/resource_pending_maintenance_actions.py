@@ -21,21 +21,6 @@ class ResourcePendingMaintenanceActions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourcePendingMaintenanceActions) -> dict:
-    out: dict = {}
-    if "resource_identifier" in value:
-        out["ResourceIdentifier"] = value["resource_identifier"]
-    if "pending_maintenance_action_details" in value:
-        import capo_database_migration_service.types.pending_maintenance_action_details
-
-        out["PendingMaintenanceActionDetails"] = (
-            capo_database_migration_service.types.pending_maintenance_action_details.serialize_aws_json_1_1(
-                value["pending_maintenance_action_details"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourcePendingMaintenanceActions:
     out: ResourcePendingMaintenanceActions = {}  # type: ignore[typeddict-item]
     if data.get("ResourceIdentifier") is not None:

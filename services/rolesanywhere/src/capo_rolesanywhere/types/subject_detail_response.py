@@ -14,17 +14,6 @@ class SubjectDetailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubjectDetailResponse) -> dict:
-    out: dict = {}
-    if "subject" in value:
-        import capo_rolesanywhere.types.subject_detail
-
-        out["subject"] = capo_rolesanywhere.types.subject_detail.serialize_json(
-            value["subject"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SubjectDetailResponse:
     out: SubjectDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("subject") is not None:

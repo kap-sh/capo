@@ -45,22 +45,3 @@ def serialize_aws_json_1_1(value: ListGrantsRequest) -> dict:
     if "grantee_service_principal" in value:
         out["GranteeServicePrincipal"] = value["grantee_service_principal"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListGrantsRequest:
-    out: ListGrantsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("GrantId") is not None:
-        out["grant_id"] = data["GrantId"]
-    if data.get("GranteePrincipal") is not None:
-        out["grantee_principal"] = data["GranteePrincipal"]
-    if data.get("GranteeServicePrincipal") is not None:
-        out["grantee_service_principal"] = data["GranteeServicePrincipal"]
-    return out

@@ -20,18 +20,3 @@ def serialize_json(value: AnalyticsBinByList) -> list:
             capo_lex_models_v2.types.analytics_bin_by_specification.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> AnalyticsBinByList:
-    import capo_lex_models_v2.types.analytics_bin_by_specification
-
-    out: AnalyticsBinByList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.analytics_bin_by_specification.deserialize_json(
-                item
-            )
-        )
-    return out

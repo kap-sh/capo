@@ -13,19 +13,6 @@ LinkedAccountWithIncompleteSetup: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: LinkedAccountWithIncompleteSetup) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_socialmessaging.types.linked_whats_app_business_account_id_meta_data
-
-        out[key] = (
-            capo_socialmessaging.types.linked_whats_app_business_account_id_meta_data.serialize_json(
-                value
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LinkedAccountWithIncompleteSetup:
     out: LinkedAccountWithIncompleteSetup = {}
     for key, value in data.items():

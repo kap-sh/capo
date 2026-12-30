@@ -22,18 +22,6 @@ class IsolineConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineConnection) -> dict:
-    out: dict = {}
-    out["FromPolygonIndex"] = value["from_polygon_index"]
-    import capo_geo_routes.types.isoline_connection_geometry
-
-    out["Geometry"] = capo_geo_routes.types.isoline_connection_geometry.serialize_json(
-        value["geometry"]
-    )
-    out["ToPolygonIndex"] = value["to_polygon_index"]
-    return out
-
-
 def deserialize_json(data: dict) -> IsolineConnection:
     out: IsolineConnection = {}  # type: ignore[typeddict-item]
     if data.get("FromPolygonIndex") is not None:

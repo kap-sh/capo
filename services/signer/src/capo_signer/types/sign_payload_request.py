@@ -33,24 +33,3 @@ def serialize_json(value: SignPayloadRequest) -> dict:
     out["payload"] = capo_signer.types.payload.serialize_json(value["payload"])
     out["payloadFormat"] = value["payload_format"]
     return out
-
-
-def deserialize_json(data: dict) -> SignPayloadRequest:
-    out: SignPayloadRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileName") is not None:
-        out["profile_name"] = data["profileName"]
-    else:
-        out["profile_name"] = ""
-    if data.get("profileOwner") is not None:
-        out["profile_owner"] = data["profileOwner"]
-    if data.get("payload") is not None:
-        import capo_signer.types.payload
-
-        out["payload"] = capo_signer.types.payload.deserialize_json(data["payload"])
-    else:
-        out["payload"] = b""
-    if data.get("payloadFormat") is not None:
-        out["payload_format"] = data["payloadFormat"]
-    else:
-        out["payload_format"] = ""
-    return out

@@ -14,13 +14,6 @@ class UpdateRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRuleGroupResponse) -> dict:
-    out: dict = {}
-    if "change_token" in value:
-        out["ChangeToken"] = value["change_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateRuleGroupResponse:
     out: UpdateRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeToken") is not None:

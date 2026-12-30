@@ -16,19 +16,6 @@ class DeletePremiumRepositoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePremiumRepositoryResponse) -> dict:
-    out: dict = {}
-    if "premium_repository" in value:
-        import capo_ecr_public.types.premium_repository
-
-        out["premiumRepository"] = (
-            capo_ecr_public.types.premium_repository.serialize_aws_json_1_1(
-                value["premium_repository"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeletePremiumRepositoryResponse:
     out: DeletePremiumRepositoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("premiumRepository") is not None:

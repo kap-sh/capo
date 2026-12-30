@@ -14,17 +14,6 @@ class CreateSubnetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSubnetGroupResponse) -> dict:
-    out: dict = {}
-    if "subnet_group" in value:
-        import capo_dax.types.subnet_group
-
-        out["SubnetGroup"] = capo_dax.types.subnet_group.serialize_aws_json_1_1(
-            value["subnet_group"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateSubnetGroupResponse:
     out: CreateSubnetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubnetGroup") is not None:

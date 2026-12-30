@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rekognition.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_rekognition.types.client_request_token
     import capo_rekognition.types.kms_key_id
@@ -64,49 +62,4 @@ def serialize_aws_json_1_1(value: StartMediaAnalysisJobRequest) -> dict:
     )
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartMediaAnalysisJobRequest:
-    out: StartMediaAnalysisJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("JobName") is not None:
-        out["job_name"] = data["JobName"]
-    if data.get("OperationsConfig") is not None:
-        import capo_rekognition.types.media_analysis_operations_config
-
-        out["operations_config"] = (
-            capo_rekognition.types.media_analysis_operations_config.deserialize_aws_json_1_1(
-                data["OperationsConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartMediaAnalysisJobRequest.operations_config required"
-        )
-    if data.get("Input") is not None:
-        import capo_rekognition.types.media_analysis_input
-
-        out["input"] = (
-            capo_rekognition.types.media_analysis_input.deserialize_aws_json_1_1(
-                data["Input"]
-            )
-        )
-    else:
-        raise DeserializationError("StartMediaAnalysisJobRequest.input required")
-    if data.get("OutputConfig") is not None:
-        import capo_rekognition.types.media_analysis_output_config
-
-        out["output_config"] = (
-            capo_rekognition.types.media_analysis_output_config.deserialize_aws_json_1_1(
-                data["OutputConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartMediaAnalysisJobRequest.output_config required"
-        )
-    if data.get("KmsKeyId") is not None:
-        out["kms_key_id"] = data["KmsKeyId"]
     return out

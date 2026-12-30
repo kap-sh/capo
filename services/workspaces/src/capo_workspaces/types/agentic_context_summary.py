@@ -25,22 +25,6 @@ class AgenticContextSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticContextSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_workspaces.types.agentic_context_type
-
-    out["ContextType"] = (
-        capo_workspaces.types.agentic_context_type.serialize_aws_json_1_1(
-            value["context_type"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgenticContextSummary:
     out: AgenticContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -71,20 +55,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticContextSummary) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_workspaces.types.agentic_context_type
-
-    out["ContextType"] = capo_workspaces.types.agentic_context_type.serialize_cbor(
-        value["context_type"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgenticContextSummary:
     out: AgenticContextSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

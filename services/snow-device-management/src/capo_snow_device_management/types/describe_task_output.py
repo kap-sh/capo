@@ -37,55 +37,6 @@ class DescribeTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTaskOutput) -> dict:
-    out: dict = {}
-    if "task_id" in value:
-        out["taskId"] = value["task_id"]
-    if "task_arn" in value:
-        out["taskArn"] = value["task_arn"]
-    if "targets" in value:
-        import capo_snow_device_management.types.target_list
-
-        out["targets"] = capo_snow_device_management.types.target_list.serialize_json(
-            value["targets"]
-        )
-    if "state" in value:
-        out["state"] = value["state"]
-    if "created_at" in value:
-        import capo_snow_device_management.types._prelude.timestamp
-
-        out["createdAt"] = (
-            capo_snow_device_management.types._prelude.timestamp.serialize_json(
-                value["created_at"]
-            )
-        )
-    if "last_updated_at" in value:
-        import capo_snow_device_management.types._prelude.timestamp
-
-        out["lastUpdatedAt"] = (
-            capo_snow_device_management.types._prelude.timestamp.serialize_json(
-                value["last_updated_at"]
-            )
-        )
-    if "completed_at" in value:
-        import capo_snow_device_management.types._prelude.timestamp
-
-        out["completedAt"] = (
-            capo_snow_device_management.types._prelude.timestamp.serialize_json(
-                value["completed_at"]
-            )
-        )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_snow_device_management.types.tag_map
-
-        out["tags"] = capo_snow_device_management.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeTaskOutput:
     out: DescribeTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:

@@ -48,57 +48,6 @@ class ScheduleEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleEntry) -> dict:
-    out: dict = {}
-    if "approximate_duration_seconds" in value:
-        out["ApproximateDurationSeconds"] = value["approximate_duration_seconds"]
-    if "approximate_start_time" in value:
-        import capo_mediatailor.types.__timestamp_unix
-
-        out["ApproximateStartTime"] = (
-            capo_mediatailor.types.__timestamp_unix.serialize_json(
-                value["approximate_start_time"]
-            )
-        )
-    out["Arn"] = value["arn"]
-    out["ChannelName"] = value["channel_name"]
-    if "live_source_name" in value:
-        out["LiveSourceName"] = value["live_source_name"]
-    out["ProgramName"] = value["program_name"]
-    if "schedule_ad_breaks" in value:
-        import capo_mediatailor.types.__list_of_schedule_ad_break
-
-        out["ScheduleAdBreaks"] = (
-            capo_mediatailor.types.__list_of_schedule_ad_break.serialize_json(
-                value["schedule_ad_breaks"]
-            )
-        )
-    if "schedule_entry_type" in value:
-        import capo_mediatailor.types.schedule_entry_type
-
-        out["ScheduleEntryType"] = (
-            capo_mediatailor.types.schedule_entry_type.serialize_json(
-                value["schedule_entry_type"]
-            )
-        )
-    out["SourceLocationName"] = value["source_location_name"]
-    if "vod_source_name" in value:
-        out["VodSourceName"] = value["vod_source_name"]
-    if "audiences" in value:
-        import capo_mediatailor.types.audiences
-
-        out["Audiences"] = capo_mediatailor.types.audiences.serialize_json(
-            value["audiences"]
-        )
-    if "scte35_markers" in value:
-        import capo_mediatailor.types.scte35_markers
-
-        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers.serialize_json(
-            value["scte35_markers"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ScheduleEntry:
     out: ScheduleEntry = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateDurationSeconds") is not None:

@@ -50,55 +50,6 @@ class UpdateProxyNetworkConfigurationResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProxyNetworkConfigurationResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_elb_proxy.types.proxy_type
-
-        out["type"] = capo_elb_proxy.types.proxy_type.serialize_cbor(value["type"])
-    if "proxy_version" in value:
-        out["proxyVersion"] = value["proxy_version"]
-    if "dns_name" in value:
-        out["dnsName"] = value["dns_name"]
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "network_configuration" in value:
-        import capo_elb_proxy.types.proxy_network_configuration
-
-        out["networkConfiguration"] = (
-            capo_elb_proxy.types.proxy_network_configuration.serialize_cbor(
-                value["network_configuration"]
-            )
-        )
-    if "status" in value:
-        import capo_elb_proxy.types.proxy_status
-
-        out["status"] = capo_elb_proxy.types.proxy_status.serialize_cbor(
-            value["status"]
-        )
-    if "configuration_metadata" in value:
-        import capo_elb_proxy.types.configuration_metadata
-
-        out["configurationMetadata"] = (
-            capo_elb_proxy.types.configuration_metadata.serialize_cbor(
-                value["configuration_metadata"]
-            )
-        )
-    if "created_at" in value:
-        import capo_elb_proxy.types._prelude.timestamp
-
-        out["createdAt"] = capo_elb_proxy.types._prelude.timestamp.serialize_cbor(
-            value["created_at"]
-        )
-    if "customer_kms_key_arn" in value:
-        out["customerKmsKeyArn"] = value["customer_kms_key_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateProxyNetworkConfigurationResponse:
     out: UpdateProxyNetworkConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

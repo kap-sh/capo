@@ -28,19 +28,6 @@ class VersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionSummary) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "creation_time" in value:
-        out["creationTime"] = value["creation_time"]
-    if "semantic_version" in value:
-        out["semanticVersion"] = value["semantic_version"]
-    if "source_code_url" in value:
-        out["sourceCodeUrl"] = value["source_code_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> VersionSummary:
     out: VersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:

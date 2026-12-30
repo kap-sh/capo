@@ -22,19 +22,6 @@ class CancelQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelQueryResponse) -> dict:
-    out: dict = {}
-    out["QueryId"] = value["query_id"]
-    import capo_cloudtrail.types.query_status
-
-    out["QueryStatus"] = capo_cloudtrail.types.query_status.serialize_aws_json_1_1(
-        value["query_status"]
-    )
-    if "event_data_store_owner_account_id" in value:
-        out["EventDataStoreOwnerAccountId"] = value["event_data_store_owner_account_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CancelQueryResponse:
     out: CancelQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:

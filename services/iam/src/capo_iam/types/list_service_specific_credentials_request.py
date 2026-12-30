@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.all_users
     import capo_iam.types.marker_type
@@ -46,23 +44,3 @@ def serialize_query(
         pairs.append((f"{key_prefix}Marker", str(value["marker"])))
     if "max_items" in value:
         pairs.append((f"{key_prefix}MaxItems", str(value["max_items"])))
-
-
-def deserialize_query(el: Element) -> ListServiceSpecificCredentialsRequest:
-    out: ListServiceSpecificCredentialsRequest = {}  # type: ignore[typeddict-item]
-    child_user_name = el.find("UserName")
-    if child_user_name is not None:
-        out["user_name"] = str(child_user_name.text or "")
-    child_service_name = el.find("ServiceName")
-    if child_service_name is not None:
-        out["service_name"] = str(child_service_name.text or "")
-    child_all_users = el.find("AllUsers")
-    if child_all_users is not None:
-        out["all_users"] = (child_all_users.text or "").lower() == "true"
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_items = el.find("MaxItems")
-    if child_max_items is not None:
-        out["max_items"] = int(child_max_items.text or "")
-    return out

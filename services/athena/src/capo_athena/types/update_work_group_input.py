@@ -44,28 +44,3 @@ def serialize_json(value: UpdateWorkGroupInput) -> dict:
 
         out["State"] = capo_athena.types.work_group_state.serialize_json(value["state"])
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWorkGroupInput:
-    out: UpdateWorkGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ConfigurationUpdates") is not None:
-        import capo_athena.types.work_group_configuration_updates
-
-        out["configuration_updates"] = (
-            capo_athena.types.work_group_configuration_updates.deserialize_json(
-                data["ConfigurationUpdates"]
-            )
-        )
-    if data.get("State") is not None:
-        import capo_athena.types.work_group_state
-
-        out["state"] = capo_athena.types.work_group_state.deserialize_json(
-            data["State"]
-        )
-    return out

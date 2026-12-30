@@ -22,18 +22,3 @@ def serialize_aws_json_1_1(value: DeleteFileSystemOpenZFSOptions) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DeleteFileSystemOpenZFSOptions:
-    import capo_fsx.types.delete_file_system_open_zfs_option
-
-    out: DeleteFileSystemOpenZFSOptions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_fsx.types.delete_file_system_open_zfs_option.deserialize_aws_json_1_1(
-                item
-            )
-        )
-    return out

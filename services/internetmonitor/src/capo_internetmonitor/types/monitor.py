@@ -25,16 +25,6 @@ class Monitor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Monitor) -> dict:
-    out: dict = {}
-    out["MonitorName"] = value["monitor_name"]
-    out["MonitorArn"] = value["monitor_arn"]
-    out["Status"] = value["status"]
-    if "processing_status" in value:
-        out["ProcessingStatus"] = value["processing_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> Monitor:
     out: Monitor = {}  # type: ignore[typeddict-item]
     if data.get("MonitorName") is not None:

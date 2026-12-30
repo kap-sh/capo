@@ -14,13 +14,6 @@ class TrustStoreSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustStoreSummary) -> dict:
-    out: dict = {}
-    if "trust_store_arn" in value:
-        out["trustStoreArn"] = value["trust_store_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> TrustStoreSummary:
     out: TrustStoreSummary = {}  # type: ignore[typeddict-item]
     if data.get("trustStoreArn") is not None:

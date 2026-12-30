@@ -24,33 +24,6 @@ class BucketLevelPermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketLevelPermissions) -> dict:
-    out: dict = {}
-    if "access_control_list" in value:
-        import capo_guardduty.types.access_control_list
-
-        out["accessControlList"] = (
-            capo_guardduty.types.access_control_list.serialize_json(
-                value["access_control_list"]
-            )
-        )
-    if "bucket_policy" in value:
-        import capo_guardduty.types.bucket_policy
-
-        out["bucketPolicy"] = capo_guardduty.types.bucket_policy.serialize_json(
-            value["bucket_policy"]
-        )
-    if "block_public_access" in value:
-        import capo_guardduty.types.block_public_access
-
-        out["blockPublicAccess"] = (
-            capo_guardduty.types.block_public_access.serialize_json(
-                value["block_public_access"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BucketLevelPermissions:
     out: BucketLevelPermissions = {}  # type: ignore[typeddict-item]
     if data.get("accessControlList") is not None:

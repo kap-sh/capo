@@ -17,17 +17,6 @@ class CreateUpdatedImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUpdatedImageResult) -> dict:
-    out: dict = {}
-    if "image" in value:
-        import capo_appstream.types.image
-
-        out["image"] = capo_appstream.types.image.serialize_aws_json_1_1(value["image"])
-    if "can_update_image" in value:
-        out["canUpdateImage"] = value["can_update_image"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateUpdatedImageResult:
     out: CreateUpdatedImageResult = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:
@@ -42,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateUpdatedImageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateUpdatedImageResult) -> dict:
-    out: dict = {}
-    if "image" in value:
-        import capo_appstream.types.image
-
-        out["image"] = capo_appstream.types.image.serialize_cbor(value["image"])
-    if "can_update_image" in value:
-        out["canUpdateImage"] = value["can_update_image"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateUpdatedImageResult:
     out: CreateUpdatedImageResult = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:

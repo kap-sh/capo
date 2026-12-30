@@ -19,26 +19,6 @@ class VpcEndpointAssociationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcEndpointAssociationStatus) -> dict:
-    out: dict = {}
-    import capo_network_firewall.types.firewall_status_value
-
-    out["Status"] = (
-        capo_network_firewall.types.firewall_status_value.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    if "association_sync_state" in value:
-        import capo_network_firewall.types.association_sync_state
-
-        out["AssociationSyncState"] = (
-            capo_network_firewall.types.association_sync_state.serialize_aws_json_1_0(
-                value["association_sync_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociationStatus:
     out: VpcEndpointAssociationStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
@@ -67,24 +47,6 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpointAssociationStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcEndpointAssociationStatus) -> dict:
-    out: dict = {}
-    import capo_network_firewall.types.firewall_status_value
-
-    out["Status"] = capo_network_firewall.types.firewall_status_value.serialize_cbor(
-        value["status"]
-    )
-    if "association_sync_state" in value:
-        import capo_network_firewall.types.association_sync_state
-
-        out["AssociationSyncState"] = (
-            capo_network_firewall.types.association_sync_state.serialize_cbor(
-                value["association_sync_state"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> VpcEndpointAssociationStatus:
     out: VpcEndpointAssociationStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

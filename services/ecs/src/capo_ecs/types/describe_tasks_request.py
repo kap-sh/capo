@@ -34,24 +34,3 @@ def serialize_aws_json_1_1(value: DescribeTasksRequest) -> dict:
             value["include"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTasksRequest:
-    out: DescribeTasksRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cluster") is not None:
-        out["cluster"] = data["cluster"]
-    if data.get("tasks") is not None:
-        import capo_ecs.types.string_list
-
-        out["tasks"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["tasks"]
-        )
-    else:
-        out["tasks"] = []
-    if data.get("include") is not None:
-        import capo_ecs.types.task_field_list
-
-        out["include"] = capo_ecs.types.task_field_list.deserialize_aws_json_1_1(
-            data["include"]
-        )
-    return out

@@ -35,20 +35,3 @@ def serialize_aws_json_1_0(value: ListAutonomousDatabaseCharacterSetsInput) -> d
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> ListAutonomousDatabaseCharacterSetsInput:
-    out: ListAutonomousDatabaseCharacterSetsInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("characterSetType") is not None:
-        import capo_odb.types.character_set_type
-
-        out["character_set_type"] = (
-            capo_odb.types.character_set_type.deserialize_aws_json_1_0(
-                data["characterSetType"]
-            )
-        )
-    return out

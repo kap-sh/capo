@@ -11,19 +11,6 @@ TensorDataMapList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TensorDataMapList) -> list:
-    import capo_sagemakertrainingsessionruntime.types.tensor_data_map
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_sagemakertrainingsessionruntime.types.tensor_data_map.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TensorDataMapList:
     import capo_sagemakertrainingsessionruntime.types.tensor_data_map
 

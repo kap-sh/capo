@@ -21,10 +21,3 @@ def serialize_json(value: PodGcControllerConfigRequest) -> dict:
     if "terminated_pod_gc_threshold" in value:
         out["terminatedPodGcThreshold"] = value["terminated_pod_gc_threshold"]
     return out
-
-
-def deserialize_json(data: dict) -> PodGcControllerConfigRequest:
-    out: PodGcControllerConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("terminatedPodGcThreshold") is not None:
-        out["terminated_pod_gc_threshold"] = data["terminatedPodGcThreshold"]
-    return out

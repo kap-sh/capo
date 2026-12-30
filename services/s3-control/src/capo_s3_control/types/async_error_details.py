@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.max_length1024_string
@@ -28,18 +28,6 @@ class AsyncErrorDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AsyncErrorDetails, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    if "code" in value:
-        SubElement(el, "Code").text = str(value["code"])
-    if "message" in value:
-        SubElement(el, "Message").text = str(value["message"])
-    if "resource" in value:
-        SubElement(el, "Resource").text = str(value["resource"])
-    if "request_id" in value:
-        SubElement(el, "RequestId").text = str(value["request_id"])
-
-
 def deserialize_xml(el: Element) -> AsyncErrorDetails:
     out: AsyncErrorDetails = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")

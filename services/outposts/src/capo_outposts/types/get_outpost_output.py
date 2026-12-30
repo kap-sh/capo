@@ -13,15 +13,6 @@ class GetOutpostOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutpostOutput) -> dict:
-    out: dict = {}
-    if "outpost" in value:
-        import capo_outposts.types.outpost
-
-        out["Outpost"] = capo_outposts.types.outpost.serialize_json(value["outpost"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetOutpostOutput:
     out: GetOutpostOutput = {}  # type: ignore[typeddict-item]
     if data.get("Outpost") is not None:

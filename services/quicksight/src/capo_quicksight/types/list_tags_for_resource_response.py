@@ -20,17 +20,6 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForResourceResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_quicksight.types.tag_list
-
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:

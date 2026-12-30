@@ -25,28 +25,6 @@ class TrustCenterSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustCenterSourceSummary) -> dict:
-    out: dict = {}
-    import capo_marketplace_discovery.types.resource_content_type
-
-    out["contentType"] = (
-        capo_marketplace_discovery.types.resource_content_type.serialize_json(
-            value["content_type"]
-        )
-    )
-    out["value"] = value["value"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    import capo_marketplace_discovery.types.trust_center_provider
-
-    out["provider"] = (
-        capo_marketplace_discovery.types.trust_center_provider.serialize_json(
-            value["provider"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TrustCenterSourceSummary:
     out: TrustCenterSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:

@@ -26,25 +26,6 @@ class UpdateCommandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCommandResponse) -> dict:
-    out: dict = {}
-    if "command_id" in value:
-        out["commandId"] = value["command_id"]
-    if "display_name" in value:
-        out["displayName"] = value["display_name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "deprecated" in value:
-        out["deprecated"] = value["deprecated"]
-    if "last_updated_at" in value:
-        import capo_iot.types.date_type
-
-        out["lastUpdatedAt"] = capo_iot.types.date_type.serialize_json(
-            value["last_updated_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateCommandResponse:
     out: UpdateCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("commandId") is not None:

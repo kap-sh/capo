@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.kinesisvideoarchivedmedia#DASHDisplayFragmentNumber``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DASHDisplayFragmentNumber: TypeAlias = Literal[
     "ALWAYS",
@@ -11,7 +11,3 @@ DASHDisplayFragmentNumber: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DASHDisplayFragmentNumber) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DASHDisplayFragmentNumber:
-    return cast(DASHDisplayFragmentNumber, data)

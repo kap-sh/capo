@@ -21,20 +21,6 @@ class DescribeEventsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeEventsOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "operation_events" in value:
-        import capo_cloudformation.types.operation_events
-
-        capo_cloudformation.types.operation_events.serialize_query(
-            value["operation_events"], pairs, f"{key_prefix}OperationEvents"
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_query(el: Element) -> DescribeEventsOutput:
     out: DescribeEventsOutput = {}  # type: ignore[typeddict-item]
     child_operation_events = el.find("OperationEvents")

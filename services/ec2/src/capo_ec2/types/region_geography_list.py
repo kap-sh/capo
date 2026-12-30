@@ -11,19 +11,6 @@ RegionGeographyList: TypeAlias = list["capo_ec2.types.region_geography.RegionGeo
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: RegionGeographyList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.region_geography
-
-        capo_ec2.types.region_geography.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> RegionGeographyList:
     import capo_ec2.types.region_geography
 

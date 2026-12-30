@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connectparticipant#SortKey``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortKey: TypeAlias = Literal[
     "DESCENDING",
@@ -11,7 +11,3 @@ SortKey: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: SortKey) -> str:
     return value
-
-
-def deserialize_json(data: str) -> SortKey:
-    return cast(SortKey, data)

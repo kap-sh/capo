@@ -32,20 +32,3 @@ def serialize_aws_json_1_1(value: AssociateQualificationWithWorkerRequest) -> di
     if "send_notification" in value:
         out["SendNotification"] = value["send_notification"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AssociateQualificationWithWorkerRequest:
-    out: AssociateQualificationWithWorkerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QualificationTypeId") is not None:
-        out["qualification_type_id"] = data["QualificationTypeId"]
-    else:
-        out["qualification_type_id"] = ""
-    if data.get("WorkerId") is not None:
-        out["worker_id"] = data["WorkerId"]
-    else:
-        out["worker_id"] = ""
-    if data.get("IntegerValue") is not None:
-        out["integer_value"] = data["IntegerValue"]
-    if data.get("SendNotification") is not None:
-        out["send_notification"] = data["SendNotification"]
-    return out

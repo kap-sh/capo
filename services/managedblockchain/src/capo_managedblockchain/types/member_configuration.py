@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_managedblockchain.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_managedblockchain.types.arn_string
     import capo_managedblockchain.types.description_string
@@ -63,45 +61,6 @@ def serialize_json(value: MemberConfiguration) -> dict:
         )
     if "kms_key_arn" in value:
         out["KmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
-def deserialize_json(data: dict) -> MemberConfiguration:
-    out: MemberConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("FrameworkConfiguration") is not None:
-        import capo_managedblockchain.types.member_framework_configuration
-
-        out["framework_configuration"] = (
-            capo_managedblockchain.types.member_framework_configuration.deserialize_json(
-                data["FrameworkConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "MemberConfiguration.framework_configuration required"
-        )
-    if data.get("LogPublishingConfiguration") is not None:
-        import capo_managedblockchain.types.member_log_publishing_configuration
-
-        out["log_publishing_configuration"] = (
-            capo_managedblockchain.types.member_log_publishing_configuration.deserialize_json(
-                data["LogPublishingConfiguration"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_managedblockchain.types.input_tag_map
-
-        out["tags"] = capo_managedblockchain.types.input_tag_map.deserialize_json(
-            data["Tags"]
-        )
-    if data.get("KmsKeyArn") is not None:
-        out["kms_key_arn"] = data["KmsKeyArn"]
     return out
 
 

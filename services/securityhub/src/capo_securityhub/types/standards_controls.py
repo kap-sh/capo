@@ -11,15 +11,6 @@ StandardsControls: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsControls) -> list:
-    import capo_securityhub.types.standards_control
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.standards_control.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> StandardsControls:
     import capo_securityhub.types.standards_control
 

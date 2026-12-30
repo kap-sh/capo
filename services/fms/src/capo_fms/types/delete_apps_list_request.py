@@ -20,26 +20,8 @@ def serialize_aws_json_1_1(value: DeleteAppsListRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteAppsListRequest:
-    out: DeleteAppsListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ListId") is not None:
-        out["list_id"] = data["ListId"]
-    else:
-        out["list_id"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DeleteAppsListRequest) -> dict:
     out: dict = {}
     out["ListId"] = value["list_id"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DeleteAppsListRequest:
-    out: DeleteAppsListRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ListId") is not None:
-        out["list_id"] = data["ListId"]
-    else:
-        out["list_id"] = ""
     return out

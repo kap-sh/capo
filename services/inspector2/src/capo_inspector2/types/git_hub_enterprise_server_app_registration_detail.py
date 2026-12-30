@@ -20,15 +20,6 @@ def serialize_json(value: GitHubEnterpriseServerAppRegistrationDetail) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitHubEnterpriseServerAppRegistrationDetail:
-    out: GitHubEnterpriseServerAppRegistrationDetail = {}  # type: ignore[typeddict-item]
-    if data.get("manifestCode") is not None:
-        out["manifest_code"] = data["manifestCode"]
-    else:
-        out["manifest_code"] = ""
-    return out
-
-
 def redact_sensitive(
     value: GitHubEnterpriseServerAppRegistrationDetail,
 ) -> dict[str, Any]:

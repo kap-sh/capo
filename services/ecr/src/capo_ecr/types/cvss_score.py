@@ -23,26 +23,6 @@ class CvssScore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CvssScore) -> dict:
-    out: dict = {}
-    out["baseScore"] = (
-        "NaN"
-        if value.get("base_score", 0) != value.get("base_score", 0)
-        else "Infinity"
-        if value.get("base_score", 0) == float("inf")
-        else "-Infinity"
-        if value.get("base_score", 0) == float("-inf")
-        else value.get("base_score", 0)
-    )
-    if "scoring_vector" in value:
-        out["scoringVector"] = value["scoring_vector"]
-    if "source" in value:
-        out["source"] = value["source"]
-    if "version" in value:
-        out["version"] = value["version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CvssScore:
     out: CvssScore = {}  # type: ignore[typeddict-item]
     if data.get("baseScore") is not None:

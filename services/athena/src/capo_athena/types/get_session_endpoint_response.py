@@ -20,18 +20,6 @@ class GetSessionEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionEndpointResponse) -> dict:
-    out: dict = {}
-    out["EndpointUrl"] = value["endpoint_url"]
-    out["AuthToken"] = value["auth_token"]
-    import capo_athena.types.timestamp
-
-    out["AuthTokenExpirationTime"] = capo_athena.types.timestamp.serialize_json(
-        value["auth_token_expiration_time"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionEndpointResponse:
     out: GetSessionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointUrl") is not None:

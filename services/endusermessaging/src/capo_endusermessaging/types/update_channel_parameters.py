@@ -66,43 +66,6 @@ def serialize_json(value: UpdateChannelParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateChannelParameters:
-    out: UpdateChannelParameters = {}  # type: ignore[typeddict-item]
-    if data.get("text") is not None:
-        import capo_endusermessaging.types.update_text_parameters
-
-        out["text"] = (
-            capo_endusermessaging.types.update_text_parameters.deserialize_json(
-                data["text"]
-            )
-        )
-    if data.get("voice") is not None:
-        import capo_endusermessaging.types.update_voice_parameters
-
-        out["voice"] = (
-            capo_endusermessaging.types.update_voice_parameters.deserialize_json(
-                data["voice"]
-            )
-        )
-    if data.get("notify") is not None:
-        import capo_endusermessaging.types.update_notify_parameters
-
-        out["notify"] = (
-            capo_endusermessaging.types.update_notify_parameters.deserialize_json(
-                data["notify"]
-            )
-        )
-    if data.get("whatsApp") is not None:
-        import capo_endusermessaging.types.update_whats_app_parameters
-
-        out["whats_app"] = (
-            capo_endusermessaging.types.update_whats_app_parameters.deserialize_json(
-                data["whatsApp"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateChannelParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:

@@ -25,16 +25,3 @@ def serialize_json(value: ContentAttributes) -> dict:
             value["recommender_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> ContentAttributes:
-    out: ContentAttributes = {}  # type: ignore[typeddict-item]
-    if data.get("RecommenderConfig") is not None:
-        import capo_connect.types.recommender_config
-
-        out["recommender_config"] = (
-            capo_connect.types.recommender_config.deserialize_json(
-                data["RecommenderConfig"]
-            )
-        )
-    return out

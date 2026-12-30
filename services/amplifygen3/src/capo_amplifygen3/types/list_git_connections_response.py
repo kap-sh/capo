@@ -17,18 +17,6 @@ class ListGitConnectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGitConnectionsResponse) -> dict:
-    out: dict = {}
-    import capo_amplifygen3.types.git_connection_list
-
-    out["GitConnections"] = capo_amplifygen3.types.git_connection_list.serialize_json(
-        value["git_connections"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListGitConnectionsResponse:
     out: ListGitConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("GitConnections") is not None:

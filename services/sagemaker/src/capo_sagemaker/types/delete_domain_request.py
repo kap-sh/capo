@@ -32,18 +32,3 @@ def serialize_aws_json_1_1(value: DeleteDomainRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteDomainRequest:
-    out: DeleteDomainRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainId") is not None:
-        out["domain_id"] = data["DomainId"]
-    if data.get("RetentionPolicy") is not None:
-        import capo_sagemaker.types.retention_policy
-
-        out["retention_policy"] = (
-            capo_sagemaker.types.retention_policy.deserialize_aws_json_1_1(
-                data["RetentionPolicy"]
-            )
-        )
-    return out

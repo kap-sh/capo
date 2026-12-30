@@ -20,21 +20,6 @@ class ListUsersIndexCapacityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUsersIndexCapacityResponse) -> dict:
-    out: dict = {}
-    if "users" in value:
-        import capo_quicksight.types.user_index_capacity_list
-
-        out["users"] = capo_quicksight.types.user_index_capacity_list.serialize_json(
-            value["users"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "request_id" in value:
-        out["requestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListUsersIndexCapacityResponse:
     out: ListUsersIndexCapacityResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:

@@ -32,21 +32,6 @@ def serialize_aws_json_1_1(value: Subtitles) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Subtitles:
-    out: Subtitles = {}  # type: ignore[typeddict-item]
-    if data.get("Formats") is not None:
-        import capo_transcribe.types.subtitle_formats
-
-        out["formats"] = (
-            capo_transcribe.types.subtitle_formats.deserialize_aws_json_1_1(
-                data["Formats"]
-            )
-        )
-    if data.get("OutputStartIndex") is not None:
-        out["output_start_index"] = data["OutputStartIndex"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: Subtitles) -> dict:
     out: dict = {}
@@ -58,17 +43,4 @@ def serialize_cbor(value: Subtitles) -> dict:
         )
     if "output_start_index" in value:
         out["OutputStartIndex"] = value["output_start_index"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> Subtitles:
-    out: Subtitles = {}  # type: ignore[typeddict-item]
-    if data.get("Formats") is not None:
-        import capo_transcribe.types.subtitle_formats
-
-        out["formats"] = capo_transcribe.types.subtitle_formats.deserialize_cbor(
-            data["Formats"]
-        )
-    if data.get("OutputStartIndex") is not None:
-        out["output_start_index"] = data["OutputStartIndex"]
     return out

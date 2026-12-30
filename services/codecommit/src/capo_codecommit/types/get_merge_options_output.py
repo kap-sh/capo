@@ -21,19 +21,6 @@ class GetMergeOptionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMergeOptionsOutput) -> dict:
-    out: dict = {}
-    import capo_codecommit.types.merge_options
-
-    out["mergeOptions"] = capo_codecommit.types.merge_options.serialize_aws_json_1_1(
-        value["merge_options"]
-    )
-    out["sourceCommitId"] = value["source_commit_id"]
-    out["destinationCommitId"] = value["destination_commit_id"]
-    out["baseCommitId"] = value["base_commit_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetMergeOptionsOutput:
     out: GetMergeOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("mergeOptions") is not None:

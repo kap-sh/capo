@@ -22,19 +22,6 @@ class PauseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PauseDetails) -> dict:
-    out: dict = {}
-    import capo_lambda.types.execution_timestamp
-
-    out["PauseRequestTimestamp"] = capo_lambda.types.execution_timestamp.serialize_json(
-        value["pause_request_timestamp"]
-    )
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    out["ExecutionTimeoutPaused"] = value["execution_timeout_paused"]
-    return out
-
-
 def deserialize_json(data: dict) -> PauseDetails:
     out: PauseDetails = {}  # type: ignore[typeddict-item]
     if data.get("PauseRequestTimestamp") is not None:

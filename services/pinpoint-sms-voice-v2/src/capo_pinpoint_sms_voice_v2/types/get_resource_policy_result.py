@@ -25,23 +25,6 @@ class GetResourcePolicyResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetResourcePolicyResult) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "policy" in value:
-        out["Policy"] = value["policy"]
-    if "created_timestamp" in value:
-        import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetResourcePolicyResult:
     out: GetResourcePolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

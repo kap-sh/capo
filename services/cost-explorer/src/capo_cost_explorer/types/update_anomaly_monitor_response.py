@@ -14,12 +14,6 @@ class UpdateAnomalyMonitorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAnomalyMonitorResponse) -> dict:
-    out: dict = {}
-    out["MonitorArn"] = value["monitor_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateAnomalyMonitorResponse:
     out: UpdateAnomalyMonitorResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitorArn") is not None:

@@ -11,15 +11,6 @@ FindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsList) -> list:
-    import capo_resiliencehubv2.types.finding_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_resiliencehubv2.types.finding_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> FindingsList:
     import capo_resiliencehubv2.types.finding_summary
 

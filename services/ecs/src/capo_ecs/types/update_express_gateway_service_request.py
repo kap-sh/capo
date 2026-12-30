@@ -96,59 +96,6 @@ def serialize_aws_json_1_1(value: UpdateExpressGatewayServiceRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateExpressGatewayServiceRequest:
-    out: UpdateExpressGatewayServiceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceArn") is not None:
-        out["service_arn"] = data["serviceArn"]
-    else:
-        out["service_arn"] = ""
-    if data.get("executionRoleArn") is not None:
-        out["execution_role_arn"] = data["executionRoleArn"]
-    if data.get("healthCheckPath") is not None:
-        out["health_check_path"] = data["healthCheckPath"]
-    if data.get("primaryContainer") is not None:
-        import capo_ecs.types.express_gateway_container
-
-        out["primary_container"] = (
-            capo_ecs.types.express_gateway_container.deserialize_aws_json_1_1(
-                data["primaryContainer"]
-            )
-        )
-    if data.get("taskRoleArn") is not None:
-        out["task_role_arn"] = data["taskRoleArn"]
-    if data.get("networkConfiguration") is not None:
-        import capo_ecs.types.express_gateway_service_network_configuration
-
-        out["network_configuration"] = (
-            capo_ecs.types.express_gateway_service_network_configuration.deserialize_aws_json_1_1(
-                data["networkConfiguration"]
-            )
-        )
-    if data.get("cpu") is not None:
-        out["cpu"] = data["cpu"]
-    if data.get("memory") is not None:
-        out["memory"] = data["memory"]
-    if data.get("cpuArchitecture") is not None:
-        import capo_ecs.types.express_cpu_architecture
-
-        out["cpu_architecture"] = (
-            capo_ecs.types.express_cpu_architecture.deserialize_aws_json_1_1(
-                data["cpuArchitecture"]
-            )
-        )
-    if data.get("scalingTarget") is not None:
-        import capo_ecs.types.express_gateway_scaling_target
-
-        out["scaling_target"] = (
-            capo_ecs.types.express_gateway_scaling_target.deserialize_aws_json_1_1(
-                data["scalingTarget"]
-            )
-        )
-    if data.get("taskDefinitionArn") is not None:
-        out["task_definition_arn"] = data["taskDefinitionArn"]
-    return out
-
-
 def redact_sensitive(value: UpdateExpressGatewayServiceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_container" in value:

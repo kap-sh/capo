@@ -21,12 +21,3 @@ def serialize_json(value: PutPolicyRequest) -> dict:
 
         out["policy"] = capo_mediaconvert.types.policy.serialize_json(value["policy"])
     return out
-
-
-def deserialize_json(data: dict) -> PutPolicyRequest:
-    out: PutPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("policy") is not None:
-        import capo_mediaconvert.types.policy
-
-        out["policy"] = capo_mediaconvert.types.policy.deserialize_json(data["policy"])
-    return out

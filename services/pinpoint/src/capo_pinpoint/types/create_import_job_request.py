@@ -27,20 +27,3 @@ def serialize_json(value: CreateImportJobRequest) -> dict:
             value["import_job_request"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateImportJobRequest:
-    out: CreateImportJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("ImportJobRequest") is not None:
-        import capo_pinpoint.types.import_job_request
-
-        out["import_job_request"] = (
-            capo_pinpoint.types.import_job_request.deserialize_json(
-                data["ImportJobRequest"]
-            )
-        )
-    return out

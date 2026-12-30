@@ -20,19 +20,6 @@ class ResolutionContact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResolutionContact) -> dict:
-    out: dict = {}
-    out["ContactArn"] = value["contact_arn"]
-    import capo_ssm_contacts.types.contact_type
-
-    out["Type"] = capo_ssm_contacts.types.contact_type.serialize_aws_json_1_1(
-        value["type"]
-    )
-    if "stage_index" in value:
-        out["StageIndex"] = value["stage_index"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResolutionContact:
     out: ResolutionContact = {}  # type: ignore[typeddict-item]
     if data.get("ContactArn") is not None:

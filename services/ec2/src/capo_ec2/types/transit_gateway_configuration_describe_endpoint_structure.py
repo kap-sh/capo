@@ -33,37 +33,6 @@ class TransitGatewayConfigurationDescribeEndpointStructure(TypedDict, closed=Tru
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayConfigurationDescribeEndpointStructure,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransitGatewayId", str(value["transit_gateway_id"]))
-        )
-    if "transit_gateway_attachment_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayAttachmentId",
-                str(value["transit_gateway_attachment_id"]),
-            )
-        )
-    if "availability_zones" in value:
-        import capo_ec2.types.client_vpn_availability_zone_set
-
-        capo_ec2.types.client_vpn_availability_zone_set.serialize_ec2_query(
-            value["availability_zones"], pairs, f"{key_prefix}AvailabilityZoneSet"
-        )
-    if "availability_zone_ids" in value:
-        import capo_ec2.types.client_vpn_availability_zone_id_set
-
-        capo_ec2.types.client_vpn_availability_zone_id_set.serialize_ec2_query(
-            value["availability_zone_ids"], pairs, f"{key_prefix}AvailabilityZoneIdSet"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> TransitGatewayConfigurationDescribeEndpointStructure:

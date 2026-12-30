@@ -18,14 +18,3 @@ def serialize_json(value: __listOfInputSourceRequest) -> list:
     for item in value:
         out.append(capo_medialive.types.input_source_request.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> __listOfInputSourceRequest:
-    import capo_medialive.types.input_source_request
-
-    out: __listOfInputSourceRequest = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_medialive.types.input_source_request.deserialize_json(item))
-    return out

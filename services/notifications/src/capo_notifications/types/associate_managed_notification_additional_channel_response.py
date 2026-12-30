@@ -8,13 +8,6 @@ class AssociateManagedNotificationAdditionalChannelResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
-    value: AssociateManagedNotificationAdditionalChannelResponse,
-) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(
     data: dict,
 ) -> AssociateManagedNotificationAdditionalChannelResponse:

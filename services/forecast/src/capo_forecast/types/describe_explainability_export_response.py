@@ -35,45 +35,6 @@ class DescribeExplainabilityExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeExplainabilityExportResponse) -> dict:
-    out: dict = {}
-    if "explainability_export_arn" in value:
-        out["ExplainabilityExportArn"] = value["explainability_export_arn"]
-    if "explainability_export_name" in value:
-        out["ExplainabilityExportName"] = value["explainability_export_name"]
-    if "explainability_arn" in value:
-        out["ExplainabilityArn"] = value["explainability_arn"]
-    if "destination" in value:
-        import capo_forecast.types.data_destination
-
-        out["Destination"] = (
-            capo_forecast.types.data_destination.serialize_aws_json_1_1(
-                value["destination"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "creation_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["CreationTime"] = capo_forecast.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modification_time" in value:
-        import capo_forecast.types.timestamp
-
-        out["LastModificationTime"] = (
-            capo_forecast.types.timestamp.serialize_aws_json_1_1(
-                value["last_modification_time"]
-            )
-        )
-    if "format" in value:
-        out["Format"] = value["format"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeExplainabilityExportResponse:
     out: DescribeExplainabilityExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExplainabilityExportArn") is not None:

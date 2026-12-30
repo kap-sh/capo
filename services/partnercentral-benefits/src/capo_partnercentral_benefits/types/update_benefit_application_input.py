@@ -74,49 +74,6 @@ def serialize_aws_json_1_0(value: UpdateBenefitApplicationInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateBenefitApplicationInput:
-    out: UpdateBenefitApplicationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("Revision") is not None:
-        out["revision"] = data["Revision"]
-    else:
-        out["revision"] = ""
-    if data.get("BenefitApplicationDetails") is not None:
-        out["benefit_application_details"] = data["BenefitApplicationDetails"]
-    if data.get("PartnerContacts") is not None:
-        import capo_partnercentral_benefits.types.contacts
-
-        out["partner_contacts"] = (
-            capo_partnercentral_benefits.types.contacts.deserialize_aws_json_1_0(
-                data["PartnerContacts"]
-            )
-        )
-    if data.get("FileDetails") is not None:
-        import capo_partnercentral_benefits.types.file_input_details
-
-        out["file_details"] = (
-            capo_partnercentral_benefits.types.file_input_details.deserialize_aws_json_1_0(
-                data["FileDetails"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateBenefitApplicationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner_contacts" in value:

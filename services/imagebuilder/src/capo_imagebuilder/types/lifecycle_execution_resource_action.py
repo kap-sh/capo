@@ -19,21 +19,6 @@ class LifecycleExecutionResourceAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecycleExecutionResourceAction) -> dict:
-    out: dict = {}
-    if "name" in value:
-        import capo_imagebuilder.types.lifecycle_execution_resource_action_name
-
-        out["name"] = (
-            capo_imagebuilder.types.lifecycle_execution_resource_action_name.serialize_json(
-                value["name"]
-            )
-        )
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> LifecycleExecutionResourceAction:
     out: LifecycleExecutionResourceAction = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

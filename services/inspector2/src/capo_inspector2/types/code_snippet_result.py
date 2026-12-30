@@ -24,29 +24,6 @@ class CodeSnippetResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSnippetResult) -> dict:
-    out: dict = {}
-    if "finding_arn" in value:
-        out["findingArn"] = value["finding_arn"]
-    if "start_line" in value:
-        out["startLine"] = value["start_line"]
-    if "end_line" in value:
-        out["endLine"] = value["end_line"]
-    if "code_snippet" in value:
-        import capo_inspector2.types.code_line_list
-
-        out["codeSnippet"] = capo_inspector2.types.code_line_list.serialize_json(
-            value["code_snippet"]
-        )
-    if "suggested_fixes" in value:
-        import capo_inspector2.types.suggested_fixes
-
-        out["suggestedFixes"] = capo_inspector2.types.suggested_fixes.serialize_json(
-            value["suggested_fixes"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CodeSnippetResult:
     out: CodeSnippetResult = {}  # type: ignore[typeddict-item]
     if data.get("findingArn") is not None:

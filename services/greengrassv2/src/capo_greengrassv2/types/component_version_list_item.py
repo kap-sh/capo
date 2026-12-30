@@ -24,17 +24,6 @@ class ComponentVersionListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentVersionListItem) -> dict:
-    out: dict = {}
-    if "component_name" in value:
-        out["componentName"] = value["component_name"]
-    if "component_version" in value:
-        out["componentVersion"] = value["component_version"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> ComponentVersionListItem:
     out: ComponentVersionListItem = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:

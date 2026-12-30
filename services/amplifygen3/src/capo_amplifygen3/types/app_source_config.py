@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_amplifygen3.errors import DeserializationError, SerializationError
+from capo_amplifygen3.errors import DeserializationError
 from capo_amplifygen3.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -28,31 +28,6 @@ AppSourceConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppSourceConfig) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AppSourceConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "GitHubSource" in value:
-        import capo_amplifygen3.types.app_git_hub_source
-
-        return {
-            "GitHubSource": capo_amplifygen3.types.app_git_hub_source.serialize_json(
-                value["GitHubSource"]
-            )
-        }
-    elif "GitLabSource" in value:
-        import capo_amplifygen3.types.app_git_lab_source
-
-        return {
-            "GitLabSource": capo_amplifygen3.types.app_git_lab_source.serialize_json(
-                value["GitLabSource"]
-            )
-        }
-    else:
-        raise SerializationError("AppSourceConfig: no variant present")
-
-
 def deserialize_json(data: dict) -> AppSourceConfig:
     if data.get("GitHubSource") is not None:
         import capo_amplifygen3.types.app_git_hub_source

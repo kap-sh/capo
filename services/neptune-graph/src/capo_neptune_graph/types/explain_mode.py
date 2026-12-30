@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.neptunegraph#ExplainMode``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ExplainMode: TypeAlias = Literal[
     "STATIC",
@@ -11,7 +11,3 @@ ExplainMode: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ExplainMode) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ExplainMode:
-    return cast(ExplainMode, data)

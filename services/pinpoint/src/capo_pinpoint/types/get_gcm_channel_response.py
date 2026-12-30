@@ -15,19 +15,6 @@ class GetGcmChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGcmChannelResponse) -> dict:
-    out: dict = {}
-    if "gcm_channel_response" in value:
-        import capo_pinpoint.types.gcm_channel_response
-
-        out["GCMChannelResponse"] = (
-            capo_pinpoint.types.gcm_channel_response.serialize_json(
-                value["gcm_channel_response"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetGcmChannelResponse:
     out: GetGcmChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("GCMChannelResponse") is not None:

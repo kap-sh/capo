@@ -28,32 +28,6 @@ class ReservedCapacityOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ReservedCapacityOptions, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "allocation_strategy" in value:
-        import capo_ec2.types.reserved_capacity_allocation_strategy
-
-        capo_ec2.types.reserved_capacity_allocation_strategy.serialize_ec2_query(
-            value["allocation_strategy"], pairs, f"{key_prefix}AllocationStrategy"
-        )
-    if "reservation_types" in value:
-        import capo_ec2.types.reservation_type_list
-
-        capo_ec2.types.reservation_type_list.serialize_ec2_query(
-            value["reservation_types"], pairs, f"{key_prefix}ReservationTypeSet"
-        )
-    if "reserved_capacity_fallback_options" in value:
-        import capo_ec2.types.reserved_capacity_fallback_options
-
-        capo_ec2.types.reserved_capacity_fallback_options.serialize_ec2_query(
-            value["reserved_capacity_fallback_options"],
-            pairs,
-            f"{key_prefix}ReservedCapacityFallbackOptions",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> ReservedCapacityOptions:
     out: ReservedCapacityOptions = {}  # type: ignore[typeddict-item]
     child_allocation_strategy = el.find("allocationStrategy")

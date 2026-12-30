@@ -41,41 +41,6 @@ class GetQuotaUtilizationReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQuotaUtilizationReportResponse) -> dict:
-    out: dict = {}
-    if "report_id" in value:
-        out["ReportId"] = value["report_id"]
-    if "status" in value:
-        import capo_service_quotas.types.report_status
-
-        out["Status"] = capo_service_quotas.types.report_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "generated_at" in value:
-        import capo_service_quotas.types.date_time
-
-        out["GeneratedAt"] = capo_service_quotas.types.date_time.serialize_aws_json_1_1(
-            value["generated_at"]
-        )
-    if "total_count" in value:
-        out["TotalCount"] = value["total_count"]
-    if "quotas" in value:
-        import capo_service_quotas.types.quota_utilization_info_list
-
-        out["Quotas"] = (
-            capo_service_quotas.types.quota_utilization_info_list.serialize_aws_json_1_1(
-                value["quotas"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetQuotaUtilizationReportResponse:
     out: GetQuotaUtilizationReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReportId") is not None:

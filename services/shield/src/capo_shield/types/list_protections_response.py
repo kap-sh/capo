@@ -17,19 +17,6 @@ class ListProtectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProtectionsResponse) -> dict:
-    out: dict = {}
-    if "protections" in value:
-        import capo_shield.types.protections
-
-        out["Protections"] = capo_shield.types.protections.serialize_aws_json_1_1(
-            value["protections"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListProtectionsResponse:
     out: ListProtectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Protections") is not None:
@@ -44,19 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListProtectionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProtectionsResponse) -> dict:
-    out: dict = {}
-    if "protections" in value:
-        import capo_shield.types.protections
-
-        out["Protections"] = capo_shield.types.protections.serialize_cbor(
-            value["protections"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListProtectionsResponse:
     out: ListProtectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Protections") is not None:

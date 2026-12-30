@@ -17,19 +17,6 @@ class Checksum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Checksum) -> dict:
-    out: dict = {}
-    if "type" in value:
-        import capo_sagemaker_edge.types.checksum_type
-
-        out["Type"] = capo_sagemaker_edge.types.checksum_type.serialize_json(
-            value["type"]
-        )
-    if "sum" in value:
-        out["Sum"] = value["sum"]
-    return out
-
-
 def deserialize_json(data: dict) -> Checksum:
     out: Checksum = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:

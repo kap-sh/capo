@@ -41,35 +41,6 @@ class NetworkMigrationCodeGenerationArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkMigrationCodeGenerationArtifact) -> dict:
-    out: dict = {}
-    if "artifact_id" in value:
-        out["artifactID"] = value["artifact_id"]
-    if "artifact_type" in value:
-        out["artifactType"] = value["artifact_type"]
-    if "artifact_sub_type" in value:
-        out["artifactSubType"] = value["artifact_sub_type"]
-    if "logical_id" in value:
-        out["logicalID"] = value["logical_id"]
-    if "output_s3_configuration" in value:
-        import capo_mgn.types.s3_configuration
-
-        out["outputS3Configuration"] = capo_mgn.types.s3_configuration.serialize_json(
-            value["output_s3_configuration"]
-        )
-    if "checksum" in value:
-        import capo_mgn.types.checksum
-
-        out["checksum"] = capo_mgn.types.checksum.serialize_json(value["checksum"])
-    if "created_at" in value:
-        import capo_mgn.types._prelude.timestamp
-
-        out["createdAt"] = capo_mgn.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NetworkMigrationCodeGenerationArtifact:
     out: NetworkMigrationCodeGenerationArtifact = {}  # type: ignore[typeddict-item]
     if data.get("artifactID") is not None:

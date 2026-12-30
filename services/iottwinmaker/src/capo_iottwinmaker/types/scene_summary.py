@@ -28,26 +28,6 @@ class SceneSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SceneSummary) -> dict:
-    out: dict = {}
-    out["sceneId"] = value["scene_id"]
-    out["contentLocation"] = value["content_location"]
-    out["arn"] = value["arn"]
-    import capo_iottwinmaker.types.timestamp
-
-    out["creationDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["creation_date_time"]
-    )
-    import capo_iottwinmaker.types.timestamp
-
-    out["updateDateTime"] = capo_iottwinmaker.types.timestamp.serialize_json(
-        value["update_date_time"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    return out
-
-
 def deserialize_json(data: dict) -> SceneSummary:
     out: SceneSummary = {}  # type: ignore[typeddict-item]
     if data.get("sceneId") is not None:

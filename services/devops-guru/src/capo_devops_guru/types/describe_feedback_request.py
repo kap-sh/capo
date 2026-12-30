@@ -19,10 +19,3 @@ def serialize_json(value: DescribeFeedbackRequest) -> dict:
     if "insight_id" in value:
         out["InsightId"] = value["insight_id"]
     return out
-
-
-def deserialize_json(data: dict) -> DescribeFeedbackRequest:
-    out: DescribeFeedbackRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InsightId") is not None:
-        out["insight_id"] = data["InsightId"]
-    return out

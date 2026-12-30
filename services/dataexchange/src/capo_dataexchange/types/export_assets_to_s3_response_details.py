@@ -24,28 +24,6 @@ class ExportAssetsToS3ResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportAssetsToS3ResponseDetails) -> dict:
-    out: dict = {}
-    import capo_dataexchange.types.list_of_asset_destination_entry
-
-    out["AssetDestinations"] = (
-        capo_dataexchange.types.list_of_asset_destination_entry.serialize_json(
-            value["asset_destinations"]
-        )
-    )
-    out["DataSetId"] = value["data_set_id"]
-    if "encryption" in value:
-        import capo_dataexchange.types.export_server_side_encryption
-
-        out["Encryption"] = (
-            capo_dataexchange.types.export_server_side_encryption.serialize_json(
-                value["encryption"]
-            )
-        )
-    out["RevisionId"] = value["revision_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExportAssetsToS3ResponseDetails:
     out: ExportAssetsToS3ResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetDestinations") is not None:

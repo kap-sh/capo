@@ -22,22 +22,6 @@ class ListProfilePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfilePermissionsResponse) -> dict:
-    out: dict = {}
-    if "revision_id" in value:
-        out["revisionId"] = value["revision_id"]
-    out["policySizeBytes"] = value.get("policy_size_bytes", 0)
-    if "permissions" in value:
-        import capo_signer.types.permissions
-
-        out["permissions"] = capo_signer.types.permissions.serialize_json(
-            value["permissions"]
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListProfilePermissionsResponse:
     out: ListProfilePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:

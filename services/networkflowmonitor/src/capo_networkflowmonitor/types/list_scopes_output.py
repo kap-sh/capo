@@ -16,18 +16,6 @@ class ListScopesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListScopesOutput) -> dict:
-    out: dict = {}
-    import capo_networkflowmonitor.types.scope_summary_list
-
-    out["scopes"] = capo_networkflowmonitor.types.scope_summary_list.serialize_json(
-        value["scopes"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListScopesOutput:
     out: ListScopesOutput = {}  # type: ignore[typeddict-item]
     if data.get("scopes") is not None:

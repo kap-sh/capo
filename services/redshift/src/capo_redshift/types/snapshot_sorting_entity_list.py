@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING, TypeAlias
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.snapshot_sorting_entity
 
@@ -27,15 +25,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> SnapshotSortingEntityList:
-    import capo_redshift.types.snapshot_sorting_entity
-
-    out: SnapshotSortingEntityList = []
-    for child in el.findall("SnapshotSortingEntity"):
-        out.append(capo_redshift.types.snapshot_sorting_entity.deserialize_query(child))
-    return out
-
-
 def serialize_query_flat(
     value: SnapshotSortingEntityList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
@@ -48,12 +37,3 @@ def serialize_query_flat(
         capo_redshift.types.snapshot_sorting_entity.serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
-
-
-def deserialize_query_flat(parent: Element, tag: str) -> SnapshotSortingEntityList:
-    import capo_redshift.types.snapshot_sorting_entity
-
-    out: SnapshotSortingEntityList = []
-    for child in parent.findall(tag):
-        out.append(capo_redshift.types.snapshot_sorting_entity.deserialize_query(child))
-    return out

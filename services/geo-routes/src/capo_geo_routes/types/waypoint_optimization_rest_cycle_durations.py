@@ -23,19 +23,6 @@ def serialize_json(value: WaypointOptimizationRestCycleDurations) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaypointOptimizationRestCycleDurations:
-    out: WaypointOptimizationRestCycleDurations = {}  # type: ignore[typeddict-item]
-    if data.get("RestDuration") is not None:
-        out["rest_duration"] = data["RestDuration"]
-    else:
-        out["rest_duration"] = 0
-    if data.get("WorkDuration") is not None:
-        out["work_duration"] = data["WorkDuration"]
-    else:
-        out["work_duration"] = 0
-    return out
-
-
 def redact_sensitive(value: WaypointOptimizationRestCycleDurations) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rest_duration" in value:

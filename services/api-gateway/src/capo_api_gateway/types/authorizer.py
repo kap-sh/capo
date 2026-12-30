@@ -42,47 +42,6 @@ class Authorizer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Authorizer) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "type" in value:
-        import capo_api_gateway.types.authorizer_type
-
-        out["type"] = capo_api_gateway.types.authorizer_type.serialize_json(
-            value["type"]
-        )
-    if "provider_ar_ns" in value:
-        import capo_api_gateway.types.list_of_ar_ns
-
-        out["providerARNs"] = capo_api_gateway.types.list_of_ar_ns.serialize_json(
-            value["provider_ar_ns"]
-        )
-    if "auth_type" in value:
-        out["authType"] = value["auth_type"]
-    if "authorizer_uri" in value:
-        out["authorizerUri"] = value["authorizer_uri"]
-    if "authorizer_credentials" in value:
-        out["authorizerCredentials"] = value["authorizer_credentials"]
-    if "identity_source" in value:
-        out["identitySource"] = value["identity_source"]
-    if "identity_validation_expression" in value:
-        out["identityValidationExpression"] = value["identity_validation_expression"]
-    if "authorizer_result_ttl_in_seconds" in value:
-        out["authorizerResultTtlInSeconds"] = value["authorizer_result_ttl_in_seconds"]
-    if "jwt_configuration" in value:
-        import capo_api_gateway.types.jwt_configuration
-
-        out["jwtConfiguration"] = (
-            capo_api_gateway.types.jwt_configuration.serialize_json(
-                value["jwt_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Authorizer:
     out: Authorizer = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

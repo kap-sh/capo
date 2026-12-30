@@ -21,24 +21,6 @@ class DescribeVpcEndpointServiceConfigurationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeVpcEndpointServiceConfigurationsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "service_configurations" in value:
-        import capo_ec2.types.service_configuration_set
-
-        capo_ec2.types.service_configuration_set.serialize_ec2_query(
-            value["service_configurations"],
-            pairs,
-            f"{key_prefix}ServiceConfigurationSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DescribeVpcEndpointServiceConfigurationsResult:

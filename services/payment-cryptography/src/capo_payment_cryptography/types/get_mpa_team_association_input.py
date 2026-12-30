@@ -24,22 +24,3 @@ def serialize_aws_json_1_0(value: GetMpaTeamAssociationInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetMpaTeamAssociationInput:
-    out: GetMpaTeamAssociationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Action") is not None:
-        import capo_payment_cryptography.types.mpa_operation
-
-        out["action"] = (
-            capo_payment_cryptography.types.mpa_operation.deserialize_aws_json_1_0(
-                data["Action"]
-            )
-        )
-    else:
-        import typing
-
-        out["action"] = typing.cast(
-            "capo_payment_cryptography.types.mpa_operation.MpaOperation", ""
-        )
-    return out

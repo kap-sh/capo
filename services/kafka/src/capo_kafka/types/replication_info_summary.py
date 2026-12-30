@@ -16,15 +16,6 @@ class ReplicationInfoSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationInfoSummary) -> dict:
-    out: dict = {}
-    if "source_kafka_cluster_alias" in value:
-        out["sourceKafkaClusterAlias"] = value["source_kafka_cluster_alias"]
-    if "target_kafka_cluster_alias" in value:
-        out["targetKafkaClusterAlias"] = value["target_kafka_cluster_alias"]
-    return out
-
-
 def deserialize_json(data: dict) -> ReplicationInfoSummary:
     out: ReplicationInfoSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceKafkaClusterAlias") is not None:

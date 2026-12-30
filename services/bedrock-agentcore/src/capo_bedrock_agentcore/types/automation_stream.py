@@ -21,19 +21,6 @@ class AutomationStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationStream) -> dict:
-    out: dict = {}
-    out["streamEndpoint"] = value["stream_endpoint"]
-    import capo_bedrock_agentcore.types.automation_stream_status
-
-    out["streamStatus"] = (
-        capo_bedrock_agentcore.types.automation_stream_status.serialize_json(
-            value["stream_status"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AutomationStream:
     out: AutomationStream = {}  # type: ignore[typeddict-item]
     if data.get("streamEndpoint") is not None:

@@ -82,47 +82,6 @@ def serialize_aws_json_1_1(value: CreateEnvironmentEC2Request) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateEnvironmentEC2Request:
-    out: CreateEnvironmentEC2Request = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
-    if data.get("instanceType") is not None:
-        out["instance_type"] = data["instanceType"]
-    else:
-        out["instance_type"] = ""
-    if data.get("subnetId") is not None:
-        out["subnet_id"] = data["subnetId"]
-    if data.get("imageId") is not None:
-        out["image_id"] = data["imageId"]
-    else:
-        out["image_id"] = ""
-    if data.get("automaticStopTimeMinutes") is not None:
-        out["automatic_stop_time_minutes"] = data["automaticStopTimeMinutes"]
-    if data.get("ownerArn") is not None:
-        out["owner_arn"] = data["ownerArn"]
-    if data.get("tags") is not None:
-        import capo_cloud9.types.tag_list
-
-        out["tags"] = capo_cloud9.types.tag_list.deserialize_aws_json_1_1(data["tags"])
-    if data.get("connectionType") is not None:
-        import capo_cloud9.types.connection_type
-
-        out["connection_type"] = (
-            capo_cloud9.types.connection_type.deserialize_aws_json_1_1(
-                data["connectionType"]
-            )
-        )
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out
-
-
 def redact_sensitive(value: CreateEnvironmentEC2Request) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

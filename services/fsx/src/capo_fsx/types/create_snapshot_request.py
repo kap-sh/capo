@@ -49,26 +49,3 @@ def serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotRequest:
-    out: CreateSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("VolumeId") is not None:
-        out["volume_id"] = data["VolumeId"]
-    if data.get("Tags") is not None:
-        import capo_fsx.types.tags
-
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    if data.get("OntapConfiguration") is not None:
-        import capo_fsx.types.create_ontap_snapshot_configuration
-
-        out["ontap_configuration"] = (
-            capo_fsx.types.create_ontap_snapshot_configuration.deserialize_aws_json_1_1(
-                data["OntapConfiguration"]
-            )
-        )
-    return out

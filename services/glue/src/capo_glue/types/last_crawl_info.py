@@ -29,31 +29,6 @@ class LastCrawlInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LastCrawlInfo) -> dict:
-    out: dict = {}
-    if "status" in value:
-        import capo_glue.types.last_crawl_status
-
-        out["Status"] = capo_glue.types.last_crawl_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    if "log_group" in value:
-        out["LogGroup"] = value["log_group"]
-    if "log_stream" in value:
-        out["LogStream"] = value["log_stream"]
-    if "message_prefix" in value:
-        out["MessagePrefix"] = value["message_prefix"]
-    if "start_time" in value:
-        import capo_glue.types.timestamp
-
-        out["StartTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
-            value["start_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LastCrawlInfo:
     out: LastCrawlInfo = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:

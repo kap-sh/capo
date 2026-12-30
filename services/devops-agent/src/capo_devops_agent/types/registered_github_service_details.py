@@ -18,19 +18,6 @@ class RegisteredGithubServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredGithubServiceDetails) -> dict:
-    out: dict = {}
-    out["owner"] = value["owner"]
-    import capo_devops_agent.types.github_repo_owner_type
-
-    out["ownerType"] = capo_devops_agent.types.github_repo_owner_type.serialize_json(
-        value["owner_type"]
-    )
-    if "target_url" in value:
-        out["targetUrl"] = value["target_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisteredGithubServiceDetails:
     out: RegisteredGithubServiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("owner") is not None:

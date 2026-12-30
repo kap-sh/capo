@@ -27,35 +27,6 @@ class ModelCardSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelCardSummary) -> dict:
-    out: dict = {}
-    if "model_card_name" in value:
-        out["ModelCardName"] = value["model_card_name"]
-    if "model_card_arn" in value:
-        out["ModelCardArn"] = value["model_card_arn"]
-    if "model_card_status" in value:
-        import capo_sagemaker.types.model_card_status
-
-        out["ModelCardStatus"] = (
-            capo_sagemaker.types.model_card_status.serialize_aws_json_1_1(
-                value["model_card_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ModelCardSummary:
     out: ModelCardSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardName") is not None:

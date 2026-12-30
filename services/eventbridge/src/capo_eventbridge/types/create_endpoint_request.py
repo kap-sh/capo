@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eventbridge.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eventbridge.types.endpoint_description
     import capo_eventbridge.types.endpoint_event_bus_list
@@ -62,45 +60,4 @@ def serialize_aws_json_1_1(value: CreateEndpointRequest) -> dict:
     )
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateEndpointRequest:
-    out: CreateEndpointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoutingConfig") is not None:
-        import capo_eventbridge.types.routing_config
-
-        out["routing_config"] = (
-            capo_eventbridge.types.routing_config.deserialize_aws_json_1_1(
-                data["RoutingConfig"]
-            )
-        )
-    else:
-        raise DeserializationError("CreateEndpointRequest.routing_config required")
-    if data.get("ReplicationConfig") is not None:
-        import capo_eventbridge.types.replication_config
-
-        out["replication_config"] = (
-            capo_eventbridge.types.replication_config.deserialize_aws_json_1_1(
-                data["ReplicationConfig"]
-            )
-        )
-    if data.get("EventBuses") is not None:
-        import capo_eventbridge.types.endpoint_event_bus_list
-
-        out["event_buses"] = (
-            capo_eventbridge.types.endpoint_event_bus_list.deserialize_aws_json_1_1(
-                data["EventBuses"]
-            )
-        )
-    else:
-        out["event_buses"] = []
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
     return out

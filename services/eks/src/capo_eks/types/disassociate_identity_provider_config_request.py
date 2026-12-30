@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_eks.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_eks.types.identity_provider_config
     import capo_eks.types.string
@@ -34,27 +32,4 @@ def serialize_json(value: DisassociateIdentityProviderConfigRequest) -> dict:
     )
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
-    return out
-
-
-def deserialize_json(data: dict) -> DisassociateIdentityProviderConfigRequest:
-    out: DisassociateIdentityProviderConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("clusterName") is not None:
-        out["cluster_name"] = data["clusterName"]
-    else:
-        out["cluster_name"] = ""
-    if data.get("identityProviderConfig") is not None:
-        import capo_eks.types.identity_provider_config
-
-        out["identity_provider_config"] = (
-            capo_eks.types.identity_provider_config.deserialize_json(
-                data["identityProviderConfig"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "DisassociateIdentityProviderConfigRequest.identity_provider_config required"
-        )
-    if data.get("clientRequestToken") is not None:
-        out["client_request_token"] = data["clientRequestToken"]
     return out

@@ -11,17 +11,6 @@ WirelessDeviceImportTaskList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessDeviceImportTaskList) -> list:
-    import capo_iot_wireless.types.wireless_device_import_task
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iot_wireless.types.wireless_device_import_task.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> WirelessDeviceImportTaskList:
     import capo_iot_wireless.types.wireless_device_import_task
 

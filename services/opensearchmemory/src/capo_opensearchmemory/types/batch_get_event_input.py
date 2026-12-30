@@ -38,26 +38,3 @@ def serialize_aws_json_1_0(value: BatchGetEventInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> BatchGetEventInput:
-    out: BatchGetEventInput = {}  # type: ignore[typeddict-item]
-    if data.get("spaceId") is not None:
-        out["space_id"] = data["spaceId"]
-    else:
-        out["space_id"] = ""
-    if data.get("actorId") is not None:
-        out["actor_id"] = data["actorId"]
-    if data.get("sessionId") is not None:
-        out["session_id"] = data["sessionId"]
-    if data.get("eventIds") is not None:
-        import capo_opensearchmemory.types.batch_get_event_id_list
-
-        out["event_ids"] = (
-            capo_opensearchmemory.types.batch_get_event_id_list.deserialize_aws_json_1_0(
-                data["eventIds"]
-            )
-        )
-    else:
-        out["event_ids"] = []
-    return out

@@ -18,18 +18,6 @@ class DeregisterNamespaceOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DeregisterNamespaceOutputMessage, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "status" in value:
-        import capo_redshift.types.namespace_registration_status
-
-        capo_redshift.types.namespace_registration_status.serialize_query(
-            value["status"], pairs, f"{key_prefix}Status"
-        )
-
-
 def deserialize_query(el: Element) -> DeregisterNamespaceOutputMessage:
     out: DeregisterNamespaceOutputMessage = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")

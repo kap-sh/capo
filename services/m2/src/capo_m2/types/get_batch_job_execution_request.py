@@ -19,16 +19,3 @@ class GetBatchJobExecutionRequest(TypedDict, closed=True):
 def serialize_json(value: GetBatchJobExecutionRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetBatchJobExecutionRequest:
-    out: GetBatchJobExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("applicationId") is not None:
-        out["application_id"] = data["applicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    return out

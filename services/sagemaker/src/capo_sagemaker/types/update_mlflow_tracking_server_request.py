@@ -60,28 +60,3 @@ def serialize_aws_json_1_1(value: UpdateMlflowTrackingServerRequest) -> dict:
     if "s3_bucket_owner_verification" in value:
         out["S3BucketOwnerVerification"] = value["s3_bucket_owner_verification"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateMlflowTrackingServerRequest:
-    out: UpdateMlflowTrackingServerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TrackingServerName") is not None:
-        out["tracking_server_name"] = data["TrackingServerName"]
-    if data.get("ArtifactStoreUri") is not None:
-        out["artifact_store_uri"] = data["ArtifactStoreUri"]
-    if data.get("TrackingServerSize") is not None:
-        import capo_sagemaker.types.tracking_server_size
-
-        out["tracking_server_size"] = (
-            capo_sagemaker.types.tracking_server_size.deserialize_aws_json_1_1(
-                data["TrackingServerSize"]
-            )
-        )
-    if data.get("AutomaticModelRegistration") is not None:
-        out["automatic_model_registration"] = data["AutomaticModelRegistration"]
-    if data.get("WeeklyMaintenanceWindowStart") is not None:
-        out["weekly_maintenance_window_start"] = data["WeeklyMaintenanceWindowStart"]
-    if data.get("S3BucketOwnerAccountId") is not None:
-        out["s3_bucket_owner_account_id"] = data["S3BucketOwnerAccountId"]
-    if data.get("S3BucketOwnerVerification") is not None:
-        out["s3_bucket_owner_verification"] = data["S3BucketOwnerVerification"]
-    return out

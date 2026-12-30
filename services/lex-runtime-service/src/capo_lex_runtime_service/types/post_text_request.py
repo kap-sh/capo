@@ -67,51 +67,6 @@ def serialize_json(value: PostTextRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PostTextRequest:
-    out: PostTextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("botName") is not None:
-        out["bot_name"] = data["botName"]
-    else:
-        out["bot_name"] = ""
-    if data.get("botAlias") is not None:
-        out["bot_alias"] = data["botAlias"]
-    else:
-        out["bot_alias"] = ""
-    if data.get("userId") is not None:
-        out["user_id"] = data["userId"]
-    else:
-        out["user_id"] = ""
-    if data.get("sessionAttributes") is not None:
-        import capo_lex_runtime_service.types.string_map
-
-        out["session_attributes"] = (
-            capo_lex_runtime_service.types.string_map.deserialize_json(
-                data["sessionAttributes"]
-            )
-        )
-    if data.get("requestAttributes") is not None:
-        import capo_lex_runtime_service.types.string_map
-
-        out["request_attributes"] = (
-            capo_lex_runtime_service.types.string_map.deserialize_json(
-                data["requestAttributes"]
-            )
-        )
-    if data.get("inputText") is not None:
-        out["input_text"] = data["inputText"]
-    else:
-        out["input_text"] = ""
-    if data.get("activeContexts") is not None:
-        import capo_lex_runtime_service.types.active_contexts_list
-
-        out["active_contexts"] = (
-            capo_lex_runtime_service.types.active_contexts_list.deserialize_json(
-                data["activeContexts"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: PostTextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_attributes" in value:

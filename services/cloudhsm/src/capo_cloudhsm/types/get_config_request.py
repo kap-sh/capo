@@ -34,34 +34,3 @@ def serialize_aws_json_1_1(value: GetConfigRequest) -> dict:
         value["hapg_list"]
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetConfigRequest:
-    out: GetConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientArn") is not None:
-        out["client_arn"] = data["ClientArn"]
-    else:
-        out["client_arn"] = ""
-    if data.get("ClientVersion") is not None:
-        import capo_cloudhsm.types.client_version
-
-        out["client_version"] = (
-            capo_cloudhsm.types.client_version.deserialize_aws_json_1_1(
-                data["ClientVersion"]
-            )
-        )
-    else:
-        import typing
-
-        out["client_version"] = typing.cast(
-            "capo_cloudhsm.types.client_version.ClientVersion", ""
-        )
-    if data.get("HapgList") is not None:
-        import capo_cloudhsm.types.hapg_list
-
-        out["hapg_list"] = capo_cloudhsm.types.hapg_list.deserialize_aws_json_1_1(
-            data["HapgList"]
-        )
-    else:
-        out["hapg_list"] = []
-    return out

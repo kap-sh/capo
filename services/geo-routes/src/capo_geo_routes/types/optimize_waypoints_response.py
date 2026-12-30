@@ -33,41 +33,6 @@ class OptimizeWaypointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptimizeWaypointsResponse) -> dict:
-    out: dict = {}
-    import capo_geo_routes.types.waypoint_optimization_connection_list
-
-    out["Connections"] = (
-        capo_geo_routes.types.waypoint_optimization_connection_list.serialize_json(
-            value["connections"]
-        )
-    )
-    out["Distance"] = value.get("distance", 0)
-    out["Duration"] = value.get("duration", 0)
-    import capo_geo_routes.types.waypoint_optimization_impeding_waypoint_list
-
-    out["ImpedingWaypoints"] = (
-        capo_geo_routes.types.waypoint_optimization_impeding_waypoint_list.serialize_json(
-            value["impeding_waypoints"]
-        )
-    )
-    import capo_geo_routes.types.waypoint_optimization_optimized_waypoint_list
-
-    out["OptimizedWaypoints"] = (
-        capo_geo_routes.types.waypoint_optimization_optimized_waypoint_list.serialize_json(
-            value["optimized_waypoints"]
-        )
-    )
-    import capo_geo_routes.types.waypoint_optimization_time_breakdown
-
-    out["TimeBreakdown"] = (
-        capo_geo_routes.types.waypoint_optimization_time_breakdown.serialize_json(
-            value["time_breakdown"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> OptimizeWaypointsResponse:
     out: OptimizeWaypointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:

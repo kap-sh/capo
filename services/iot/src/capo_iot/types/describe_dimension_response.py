@@ -30,37 +30,6 @@ class DescribeDimensionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDimensionResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["name"] = value["name"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "type" in value:
-        import capo_iot.types.dimension_type
-
-        out["type"] = capo_iot.types.dimension_type.serialize_json(value["type"])
-    if "string_values" in value:
-        import capo_iot.types.dimension_string_values
-
-        out["stringValues"] = capo_iot.types.dimension_string_values.serialize_json(
-            value["string_values"]
-        )
-    if "creation_date" in value:
-        import capo_iot.types.timestamp
-
-        out["creationDate"] = capo_iot.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "last_modified_date" in value:
-        import capo_iot.types.timestamp
-
-        out["lastModifiedDate"] = capo_iot.types.timestamp.serialize_json(
-            value["last_modified_date"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDimensionResponse:
     out: DescribeDimensionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

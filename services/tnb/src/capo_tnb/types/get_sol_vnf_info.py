@@ -19,25 +19,6 @@ class GetSolVnfInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolVnfInfo) -> dict:
-    out: dict = {}
-    if "vnf_state" in value:
-        import capo_tnb.types.vnf_operational_state
-
-        out["vnfState"] = capo_tnb.types.vnf_operational_state.serialize_json(
-            value["vnf_state"]
-        )
-    if "vnfc_resource_info" in value:
-        import capo_tnb.types.get_sol_vnfc_resource_info_list
-
-        out["vnfcResourceInfo"] = (
-            capo_tnb.types.get_sol_vnfc_resource_info_list.serialize_json(
-                value["vnfc_resource_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSolVnfInfo:
     out: GetSolVnfInfo = {}  # type: ignore[typeddict-item]
     if data.get("vnfState") is not None:

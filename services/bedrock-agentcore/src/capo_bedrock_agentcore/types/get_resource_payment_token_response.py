@@ -14,18 +14,6 @@ class GetResourcePaymentTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePaymentTokenResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.payment_token_response_output
-
-    out["paymentTokenResponse"] = (
-        capo_bedrock_agentcore.types.payment_token_response_output.serialize_json(
-            value["payment_token_response"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetResourcePaymentTokenResponse:
     out: GetResourcePaymentTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentTokenResponse") is not None:

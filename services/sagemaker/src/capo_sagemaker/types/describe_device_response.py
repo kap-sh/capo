@@ -44,45 +44,6 @@ class DescribeDeviceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDeviceResponse) -> dict:
-    out: dict = {}
-    if "device_arn" in value:
-        out["DeviceArn"] = value["device_arn"]
-    if "device_name" in value:
-        out["DeviceName"] = value["device_name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "device_fleet_name" in value:
-        out["DeviceFleetName"] = value["device_fleet_name"]
-    if "iot_thing_name" in value:
-        out["IotThingName"] = value["iot_thing_name"]
-    if "registration_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["RegistrationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["registration_time"]
-        )
-    if "latest_heartbeat" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LatestHeartbeat"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["latest_heartbeat"]
-        )
-    if "models" in value:
-        import capo_sagemaker.types.edge_models
-
-        out["Models"] = capo_sagemaker.types.edge_models.serialize_aws_json_1_1(
-            value["models"]
-        )
-    if "max_models" in value:
-        out["MaxModels"] = value["max_models"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "agent_version" in value:
-        out["AgentVersion"] = value["agent_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceResponse:
     out: DescribeDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceArn") is not None:

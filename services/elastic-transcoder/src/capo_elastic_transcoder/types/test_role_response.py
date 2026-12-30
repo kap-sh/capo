@@ -19,21 +19,6 @@ class TestRoleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRoleResponse) -> dict:
-    out: dict = {}
-    if "success" in value:
-        out["Success"] = value["success"]
-    if "messages" in value:
-        import capo_elastic_transcoder.types.exception_messages
-
-        out["Messages"] = (
-            capo_elastic_transcoder.types.exception_messages.serialize_json(
-                value["messages"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TestRoleResponse:
     out: TestRoleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Success") is not None:

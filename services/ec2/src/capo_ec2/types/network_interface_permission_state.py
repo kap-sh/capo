@@ -21,20 +21,6 @@ class NetworkInterfacePermissionState(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: NetworkInterfacePermissionState, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "state" in value:
-        import capo_ec2.types.network_interface_permission_state_code
-
-        capo_ec2.types.network_interface_permission_state_code.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "status_message" in value:
-        pairs.append((f"{key_prefix}StatusMessage", str(value["status_message"])))
-
-
 def deserialize_ec2_query(el: Element) -> NetworkInterfacePermissionState:
     out: NetworkInterfacePermissionState = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")

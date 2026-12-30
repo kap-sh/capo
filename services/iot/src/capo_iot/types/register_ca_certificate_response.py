@@ -17,15 +17,6 @@ class RegisterCACertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterCACertificateResponse) -> dict:
-    out: dict = {}
-    if "certificate_arn" in value:
-        out["certificateArn"] = value["certificate_arn"]
-    if "certificate_id" in value:
-        out["certificateId"] = value["certificate_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterCACertificateResponse:
     out: RegisterCACertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:

@@ -63,54 +63,6 @@ def serialize_json(value: SendDataIntegrationEventRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SendDataIntegrationEventRequest:
-    out: SendDataIntegrationEventRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("eventType") is not None:
-        import capo_supplychain.types.data_integration_event_type
-
-        out["event_type"] = (
-            capo_supplychain.types.data_integration_event_type.deserialize_json(
-                data["eventType"]
-            )
-        )
-    else:
-        import typing
-
-        out["event_type"] = typing.cast(
-            "capo_supplychain.types.data_integration_event_type.DataIntegrationEventType",
-            "",
-        )
-    if data.get("data") is not None:
-        out["data"] = data["data"]
-    else:
-        out["data"] = ""
-    if data.get("eventGroupId") is not None:
-        out["event_group_id"] = data["eventGroupId"]
-    else:
-        out["event_group_id"] = ""
-    if data.get("eventTimestamp") is not None:
-        import datetime
-
-        out["event_timestamp"] = datetime.datetime.fromtimestamp(
-            float(data["eventTimestamp"]), tz=datetime.timezone.utc
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("datasetTarget") is not None:
-        import capo_supplychain.types.data_integration_event_dataset_target_configuration
-
-        out["dataset_target"] = (
-            capo_supplychain.types.data_integration_event_dataset_target_configuration.deserialize_json(
-                data["datasetTarget"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: SendDataIntegrationEventRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:

@@ -18,12 +18,3 @@ def serialize_json(value: StopFlowRequest) -> dict:
     out: dict = {}
     out["flowName"] = value["flow_name"]
     return out
-
-
-def deserialize_json(data: dict) -> StopFlowRequest:
-    out: StopFlowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("flowName") is not None:
-        out["flow_name"] = data["flowName"]
-    else:
-        out["flow_name"] = ""
-    return out

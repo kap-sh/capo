@@ -28,18 +28,3 @@ def serialize_json(value: UpdateRecommendationRequest) -> dict:
             value["status"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRecommendationRequest:
-    out: UpdateRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RecommendationId") is not None:
-        out["recommendation_id"] = data["RecommendationId"]
-    else:
-        out["recommendation_id"] = ""
-    if data.get("Status") is not None:
-        import capo_sesv2.types.recommendation_decision
-
-        out["status"] = capo_sesv2.types.recommendation_decision.deserialize_json(
-            data["Status"]
-        )
-    return out

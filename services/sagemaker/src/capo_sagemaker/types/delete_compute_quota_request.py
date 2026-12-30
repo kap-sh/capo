@@ -21,10 +21,3 @@ def serialize_aws_json_1_1(value: DeleteComputeQuotaRequest) -> dict:
     if "compute_quota_id" in value:
         out["ComputeQuotaId"] = value["compute_quota_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteComputeQuotaRequest:
-    out: DeleteComputeQuotaRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ComputeQuotaId") is not None:
-        out["compute_quota_id"] = data["ComputeQuotaId"]
-    return out

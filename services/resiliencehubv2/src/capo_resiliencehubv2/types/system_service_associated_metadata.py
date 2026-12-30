@@ -20,23 +20,6 @@ class SystemServiceAssociatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemServiceAssociatedMetadata) -> dict:
-    out: dict = {}
-    if "service_name" in value:
-        out["serviceName"] = value["service_name"]
-    if "service_arn" in value:
-        out["serviceArn"] = value["service_arn"]
-    if "user_journeys" in value:
-        import capo_resiliencehubv2.types.user_journey_name_list
-
-        out["userJourneys"] = (
-            capo_resiliencehubv2.types.user_journey_name_list.serialize_json(
-                value["user_journeys"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SystemServiceAssociatedMetadata:
     out: SystemServiceAssociatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:

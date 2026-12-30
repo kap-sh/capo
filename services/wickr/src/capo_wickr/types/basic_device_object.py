@@ -24,23 +24,6 @@ class BasicDeviceObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BasicDeviceObject) -> dict:
-    out: dict = {}
-    if "app_id" in value:
-        out["appId"] = value["app_id"]
-    if "created" in value:
-        out["created"] = value["created"]
-    if "last_login" in value:
-        out["lastLogin"] = value["last_login"]
-    if "status_text" in value:
-        out["statusText"] = value["status_text"]
-    if "suspend" in value:
-        out["suspend"] = value["suspend"]
-    if "type" in value:
-        out["type"] = value["type"]
-    return out
-
-
 def deserialize_json(data: dict) -> BasicDeviceObject:
     out: BasicDeviceObject = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:

@@ -30,20 +30,3 @@ def serialize_json(value: UpdateRecoveryGroupRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRecoveryGroupRequest:
-    out: UpdateRecoveryGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("cells") is not None:
-        import capo_route53_recovery_readiness.types.__list_of__string
-
-        out["cells"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.deserialize_json(
-                data["cells"]
-            )
-        )
-    if data.get("RecoveryGroupName") is not None:
-        out["recovery_group_name"] = data["RecoveryGroupName"]
-    else:
-        out["recovery_group_name"] = ""
-    return out

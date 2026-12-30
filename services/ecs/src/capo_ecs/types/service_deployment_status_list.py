@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: ServiceDeploymentStatusList) -> list:
             capo_ecs.types.service_deployment_status.serialize_aws_json_1_1(item)
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> ServiceDeploymentStatusList:
-    import capo_ecs.types.service_deployment_status
-
-    out: ServiceDeploymentStatusList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_ecs.types.service_deployment_status.deserialize_aws_json_1_1(item)
-        )
-    return out

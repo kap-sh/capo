@@ -18,18 +18,6 @@ class DeleteAutoScalingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteAutoScalingConfigurationResponse) -> dict:
-    out: dict = {}
-    import capo_apprunner.types.auto_scaling_configuration
-
-    out["AutoScalingConfiguration"] = (
-        capo_apprunner.types.auto_scaling_configuration.serialize_aws_json_1_0(
-            value["auto_scaling_configuration"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DeleteAutoScalingConfigurationResponse:
     out: DeleteAutoScalingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoScalingConfiguration") is not None:

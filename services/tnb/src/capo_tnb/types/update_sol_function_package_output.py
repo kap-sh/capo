@@ -14,16 +14,6 @@ class UpdateSolFunctionPackageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSolFunctionPackageOutput) -> dict:
-    out: dict = {}
-    import capo_tnb.types.operational_state
-
-    out["operationalState"] = capo_tnb.types.operational_state.serialize_json(
-        value["operational_state"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateSolFunctionPackageOutput:
     out: UpdateSolFunctionPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationalState") is not None:

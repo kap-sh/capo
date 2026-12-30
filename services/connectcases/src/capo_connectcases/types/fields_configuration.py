@@ -26,22 +26,3 @@ def serialize_json(value: FieldsConfiguration) -> dict:
     )
     out["sourceCaseId"] = value["source_case_id"]
     return out
-
-
-def deserialize_json(data: dict) -> FieldsConfiguration:
-    out: FieldsConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("fieldIds") is not None:
-        import capo_connectcases.types.field_identifier_list
-
-        out["field_ids"] = (
-            capo_connectcases.types.field_identifier_list.deserialize_json(
-                data["fieldIds"]
-            )
-        )
-    else:
-        out["field_ids"] = []
-    if data.get("sourceCaseId") is not None:
-        out["source_case_id"] = data["sourceCaseId"]
-    else:
-        out["source_case_id"] = ""
-    return out

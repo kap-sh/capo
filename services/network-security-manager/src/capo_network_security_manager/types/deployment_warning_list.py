@@ -11,19 +11,6 @@ DeploymentWarningList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentWarningList) -> list:
-    import capo_network_security_manager.types.deployment_warning_entry
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_network_security_manager.types.deployment_warning_entry.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> DeploymentWarningList:
     import capo_network_security_manager.types.deployment_warning_entry
 

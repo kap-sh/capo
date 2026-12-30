@@ -34,20 +34,3 @@ def serialize_json(value: CreateInputSecurityGroupRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateInputSecurityGroupRequest:
-    out: CreateInputSecurityGroupRequest = {}  # type: ignore[typeddict-item]
-    if data.get("tags") is not None:
-        import capo_medialive.types.tags
-
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
-    if data.get("whitelistRules") is not None:
-        import capo_medialive.types.__list_of_input_whitelist_rule_cidr
-
-        out["whitelist_rules"] = (
-            capo_medialive.types.__list_of_input_whitelist_rule_cidr.deserialize_json(
-                data["whitelistRules"]
-            )
-        )
-    return out

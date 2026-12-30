@@ -35,24 +35,3 @@ def serialize_aws_json_1_1(value: MergeDeveloperIdentitiesInput) -> dict:
     out["DeveloperProviderName"] = value["developer_provider_name"]
     out["IdentityPoolId"] = value["identity_pool_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> MergeDeveloperIdentitiesInput:
-    out: MergeDeveloperIdentitiesInput = {}  # type: ignore[typeddict-item]
-    if data.get("SourceUserIdentifier") is not None:
-        out["source_user_identifier"] = data["SourceUserIdentifier"]
-    else:
-        out["source_user_identifier"] = ""
-    if data.get("DestinationUserIdentifier") is not None:
-        out["destination_user_identifier"] = data["DestinationUserIdentifier"]
-    else:
-        out["destination_user_identifier"] = ""
-    if data.get("DeveloperProviderName") is not None:
-        out["developer_provider_name"] = data["DeveloperProviderName"]
-    else:
-        out["developer_provider_name"] = ""
-    if data.get("IdentityPoolId") is not None:
-        out["identity_pool_id"] = data["IdentityPoolId"]
-    else:
-        out["identity_pool_id"] = ""
-    return out

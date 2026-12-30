@@ -9,15 +9,6 @@ AttributeList: TypeAlias = list["capo_comprehendmedical.types.attribute.Attribut
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeList) -> list:
-    import capo_comprehendmedical.types.attribute
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehendmedical.types.attribute.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AttributeList:
     import capo_comprehendmedical.types.attribute
 
@@ -32,15 +23,6 @@ def deserialize_aws_json_1_1(data: list) -> AttributeList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AttributeList) -> list:
-    import capo_comprehendmedical.types.attribute
-
-    out: list = []
-    for item in value:
-        out.append(capo_comprehendmedical.types.attribute.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> AttributeList:
     import capo_comprehendmedical.types.attribute
 

@@ -16,19 +16,6 @@ class SigninResourceBasedPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigninResourceBasedPolicy) -> dict:
-    out: dict = {}
-    if "version" in value:
-        out["Version"] = value["version"]
-    if "statement" in value:
-        import capo_signin.types.policy_statements
-
-        out["Statement"] = capo_signin.types.policy_statements.serialize_json(
-            value["statement"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SigninResourceBasedPolicy:
     out: SigninResourceBasedPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:

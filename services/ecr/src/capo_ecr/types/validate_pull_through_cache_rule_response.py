@@ -40,28 +40,6 @@ class ValidatePullThroughCacheRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidatePullThroughCacheRuleResponse) -> dict:
-    out: dict = {}
-    if "ecr_repository_prefix" in value:
-        out["ecrRepositoryPrefix"] = value["ecr_repository_prefix"]
-    if "registry_id" in value:
-        out["registryId"] = value["registry_id"]
-    if "upstream_registry_url" in value:
-        out["upstreamRegistryUrl"] = value["upstream_registry_url"]
-    if "credential_arn" in value:
-        out["credentialArn"] = value["credential_arn"]
-    if "custom_role_arn" in value:
-        out["customRoleArn"] = value["custom_role_arn"]
-    if "upstream_role_arn" in value:
-        out["upstreamRoleArn"] = value["upstream_role_arn"]
-    if "upstream_repository_prefix" in value:
-        out["upstreamRepositoryPrefix"] = value["upstream_repository_prefix"]
-    out["isValid"] = value.get("is_valid", False)
-    if "failure" in value:
-        out["failure"] = value["failure"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidatePullThroughCacheRuleResponse:
     out: ValidatePullThroughCacheRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ecrRepositoryPrefix") is not None:

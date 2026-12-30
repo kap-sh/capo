@@ -99,39 +99,6 @@ def serialize_aws_json_1_1(value: UpdateMaintenanceWindowRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateMaintenanceWindowRequest:
-    out: UpdateMaintenanceWindowRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WindowId") is not None:
-        out["window_id"] = data["WindowId"]
-    else:
-        out["window_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("StartDate") is not None:
-        out["start_date"] = data["StartDate"]
-    if data.get("EndDate") is not None:
-        out["end_date"] = data["EndDate"]
-    if data.get("Schedule") is not None:
-        out["schedule"] = data["Schedule"]
-    if data.get("ScheduleTimezone") is not None:
-        out["schedule_timezone"] = data["ScheduleTimezone"]
-    if data.get("ScheduleOffset") is not None:
-        out["schedule_offset"] = data["ScheduleOffset"]
-    if data.get("Duration") is not None:
-        out["duration"] = data["Duration"]
-    if data.get("Cutoff") is not None:
-        out["cutoff"] = data["Cutoff"]
-    if data.get("AllowUnassociatedTargets") is not None:
-        out["allow_unassociated_targets"] = data["AllowUnassociatedTargets"]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("Replace") is not None:
-        out["replace"] = data["Replace"]
-    return out
-
-
 def redact_sensitive(value: UpdateMaintenanceWindowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

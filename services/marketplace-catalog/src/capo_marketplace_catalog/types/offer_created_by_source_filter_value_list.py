@@ -22,18 +22,3 @@ def serialize_json(value: OfferCreatedBySourceFilterValueList) -> list:
             )
         )
     return out
-
-
-def deserialize_json(data: list) -> OfferCreatedBySourceFilterValueList:
-    import capo_marketplace_catalog.types.offer_created_by_source_string
-
-    out: OfferCreatedBySourceFilterValueList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_marketplace_catalog.types.offer_created_by_source_string.deserialize_json(
-                item
-            )
-        )
-    return out

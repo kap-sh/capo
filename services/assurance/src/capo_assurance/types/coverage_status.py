@@ -10,9 +10,5 @@ CoverageStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CoverageStatus) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> CoverageStatus:
     return cast(CoverageStatus, data)

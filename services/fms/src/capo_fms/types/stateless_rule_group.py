@@ -24,17 +24,6 @@ class StatelessRuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatelessRuleGroup) -> dict:
-    out: dict = {}
-    if "rule_group_name" in value:
-        out["RuleGroupName"] = value["rule_group_name"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "priority" in value:
-        out["Priority"] = value["priority"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StatelessRuleGroup:
     out: StatelessRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupName") is not None:
@@ -47,17 +36,6 @@ def deserialize_aws_json_1_1(data: dict) -> StatelessRuleGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatelessRuleGroup) -> dict:
-    out: dict = {}
-    if "rule_group_name" in value:
-        out["RuleGroupName"] = value["rule_group_name"]
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "priority" in value:
-        out["Priority"] = value["priority"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> StatelessRuleGroup:
     out: StatelessRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupName") is not None:

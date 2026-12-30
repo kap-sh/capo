@@ -22,20 +22,6 @@ class AgentRuntimeError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentRuntimeError) -> dict:
-    out: dict = {}
-    out["AgentRuntimeId"] = value["agent_runtime_id"]
-    import capo_workspaces.types.agent_runtime_error_code
-
-    out["ErrorCode"] = (
-        capo_workspaces.types.agent_runtime_error_code.serialize_aws_json_1_1(
-            value["error_code"]
-        )
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AgentRuntimeError:
     out: AgentRuntimeError = {}  # type: ignore[typeddict-item]
     if data.get("AgentRuntimeId") is not None:
@@ -64,18 +50,6 @@ def deserialize_aws_json_1_1(data: dict) -> AgentRuntimeError:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentRuntimeError) -> dict:
-    out: dict = {}
-    out["AgentRuntimeId"] = value["agent_runtime_id"]
-    import capo_workspaces.types.agent_runtime_error_code
-
-    out["ErrorCode"] = capo_workspaces.types.agent_runtime_error_code.serialize_cbor(
-        value["error_code"]
-    )
-    out["Message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> AgentRuntimeError:
     out: AgentRuntimeError = {}  # type: ignore[typeddict-item]
     if data.get("AgentRuntimeId") is not None:

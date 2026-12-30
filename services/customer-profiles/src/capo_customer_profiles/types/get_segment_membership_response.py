@@ -23,31 +23,6 @@ class GetSegmentMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentMembershipResponse) -> dict:
-    out: dict = {}
-    if "segment_definition_name" in value:
-        out["SegmentDefinitionName"] = value["segment_definition_name"]
-    if "profiles" in value:
-        import capo_customer_profiles.types.profiles
-
-        out["Profiles"] = capo_customer_profiles.types.profiles.serialize_json(
-            value["profiles"]
-        )
-    if "failures" in value:
-        import capo_customer_profiles.types.failures
-
-        out["Failures"] = capo_customer_profiles.types.failures.serialize_json(
-            value["failures"]
-        )
-    if "last_computed_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastComputedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["last_computed_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSegmentMembershipResponse:
     out: GetSegmentMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("SegmentDefinitionName") is not None:

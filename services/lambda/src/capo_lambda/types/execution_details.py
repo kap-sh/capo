@@ -14,13 +14,6 @@ class ExecutionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionDetails) -> dict:
-    out: dict = {}
-    if "input_payload" in value:
-        out["InputPayload"] = value["input_payload"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExecutionDetails:
     out: ExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("InputPayload") is not None:

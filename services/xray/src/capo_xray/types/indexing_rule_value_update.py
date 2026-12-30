@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_xray.errors import DeserializationError, SerializationError
+from capo_xray.errors import SerializationError
 from capo_xray.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -38,21 +38,3 @@ def serialize_json(value: IndexingRuleValueUpdate) -> dict:
         }
     else:
         raise SerializationError("IndexingRuleValueUpdate: no variant present")
-
-
-def deserialize_json(data: dict) -> IndexingRuleValueUpdate:
-    if data.get("Probabilistic") is not None:
-        import capo_xray.types.probabilistic_rule_value_update
-
-        return {
-            "Probabilistic": capo_xray.types.probabilistic_rule_value_update.deserialize_json(
-                data["Probabilistic"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("IndexingRuleValueUpdate: no recognized variant key")

@@ -51,67 +51,6 @@ class ResourceSharePermissionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceSharePermissionSummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "version" in value:
-        out["version"] = value["version"]
-    if "default_version" in value:
-        out["defaultVersion"] = value["default_version"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "resource_type" in value:
-        out["resourceType"] = value["resource_type"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "creation_time" in value:
-        import capo_ram.types.date_time
-
-        out["creationTime"] = capo_ram.types.date_time.serialize_json(
-            value["creation_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_ram.types.date_time
-
-        out["lastUpdatedTime"] = capo_ram.types.date_time.serialize_json(
-            value["last_updated_time"]
-        )
-    if "is_resource_type_default" in value:
-        out["isResourceTypeDefault"] = value["is_resource_type_default"]
-    if "permission_type" in value:
-        import capo_ram.types.permission_type
-
-        out["permissionType"] = capo_ram.types.permission_type.serialize_json(
-            value["permission_type"]
-        )
-    if "feature_set" in value:
-        import capo_ram.types.permission_feature_set
-
-        out["featureSet"] = capo_ram.types.permission_feature_set.serialize_json(
-            value["feature_set"]
-        )
-    if "permission_template_parameters" in value:
-        import capo_ram.types.permission_template_parameter_list
-
-        out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_template_parameter_list.serialize_json(
-                value["permission_template_parameters"]
-            )
-        )
-    if "tags" in value:
-        import capo_ram.types.tag_list
-
-        out["tags"] = capo_ram.types.tag_list.serialize_json(value["tags"])
-    if "resource_owner" in value:
-        import capo_ram.types.resource_owner
-
-        out["resourceOwner"] = capo_ram.types.resource_owner.serialize_json(
-            value["resource_owner"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ResourceSharePermissionSummary:
     out: ResourceSharePermissionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

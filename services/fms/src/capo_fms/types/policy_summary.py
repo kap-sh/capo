@@ -38,39 +38,6 @@ class PolicySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicySummary) -> dict:
-    out: dict = {}
-    if "policy_arn" in value:
-        out["PolicyArn"] = value["policy_arn"]
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "security_service_type" in value:
-        import capo_fms.types.security_service_type
-
-        out["SecurityServiceType"] = (
-            capo_fms.types.security_service_type.serialize_aws_json_1_1(
-                value["security_service_type"]
-            )
-        )
-    out["RemediationEnabled"] = value.get("remediation_enabled", False)
-    out["DeleteUnusedFMManagedResources"] = value.get(
-        "delete_unused_fm_managed_resources", False
-    )
-    if "policy_status" in value:
-        import capo_fms.types.customer_policy_status
-
-        out["PolicyStatus"] = (
-            capo_fms.types.customer_policy_status.serialize_aws_json_1_1(
-                value["policy_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PolicySummary:
     out: PolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("PolicyArn") is not None:
@@ -111,37 +78,6 @@ def deserialize_aws_json_1_1(data: dict) -> PolicySummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicySummary) -> dict:
-    out: dict = {}
-    if "policy_arn" in value:
-        out["PolicyArn"] = value["policy_arn"]
-    if "policy_id" in value:
-        out["PolicyId"] = value["policy_id"]
-    if "policy_name" in value:
-        out["PolicyName"] = value["policy_name"]
-    if "resource_type" in value:
-        out["ResourceType"] = value["resource_type"]
-    if "security_service_type" in value:
-        import capo_fms.types.security_service_type
-
-        out["SecurityServiceType"] = (
-            capo_fms.types.security_service_type.serialize_cbor(
-                value["security_service_type"]
-            )
-        )
-    out["RemediationEnabled"] = value.get("remediation_enabled", False)
-    out["DeleteUnusedFMManagedResources"] = value.get(
-        "delete_unused_fm_managed_resources", False
-    )
-    if "policy_status" in value:
-        import capo_fms.types.customer_policy_status
-
-        out["PolicyStatus"] = capo_fms.types.customer_policy_status.serialize_cbor(
-            value["policy_status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PolicySummary:
     out: PolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("PolicyArn") is not None:

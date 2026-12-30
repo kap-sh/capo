@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: GetBlobInput) -> dict:
     out["repositoryName"] = value["repository_name"]
     out["blobId"] = value["blob_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetBlobInput:
-    out: GetBlobInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("blobId") is not None:
-        out["blob_id"] = data["blobId"]
-    else:
-        out["blob_id"] = ""
-    return out

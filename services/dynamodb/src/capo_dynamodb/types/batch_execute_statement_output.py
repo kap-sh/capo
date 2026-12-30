@@ -21,27 +21,6 @@ class BatchExecuteStatementOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchExecuteStatementOutput) -> dict:
-    out: dict = {}
-    if "responses" in value:
-        import capo_dynamodb.types.parti_ql_batch_response
-
-        out["Responses"] = (
-            capo_dynamodb.types.parti_ql_batch_response.serialize_aws_json_1_0(
-                value["responses"]
-            )
-        )
-    if "consumed_capacity" in value:
-        import capo_dynamodb.types.consumed_capacity_multiple
-
-        out["ConsumedCapacity"] = (
-            capo_dynamodb.types.consumed_capacity_multiple.serialize_aws_json_1_0(
-                value["consumed_capacity"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchExecuteStatementOutput:
     out: BatchExecuteStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("Responses") is not None:

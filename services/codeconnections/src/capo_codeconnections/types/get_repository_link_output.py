@@ -18,18 +18,6 @@ class GetRepositoryLinkOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRepositoryLinkOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.repository_link_info
-
-    out["RepositoryLinkInfo"] = (
-        capo_codeconnections.types.repository_link_info.serialize_aws_json_1_0(
-            value["repository_link_info"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetRepositoryLinkOutput:
     out: GetRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinkInfo") is not None:
@@ -48,18 +36,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetRepositoryLinkOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRepositoryLinkOutput) -> dict:
-    out: dict = {}
-    import capo_codeconnections.types.repository_link_info
-
-    out["RepositoryLinkInfo"] = (
-        capo_codeconnections.types.repository_link_info.serialize_cbor(
-            value["repository_link_info"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetRepositoryLinkOutput:
     out: GetRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinkInfo") is not None:

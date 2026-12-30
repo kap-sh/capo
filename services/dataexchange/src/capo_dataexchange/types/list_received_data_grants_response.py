@@ -19,21 +19,6 @@ class ListReceivedDataGrantsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReceivedDataGrantsResponse) -> dict:
-    out: dict = {}
-    if "data_grant_summaries" in value:
-        import capo_dataexchange.types.list_of_received_data_grant_summaries_entry
-
-        out["DataGrantSummaries"] = (
-            capo_dataexchange.types.list_of_received_data_grant_summaries_entry.serialize_json(
-                value["data_grant_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListReceivedDataGrantsResponse:
     out: ListReceivedDataGrantsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataGrantSummaries") is not None:

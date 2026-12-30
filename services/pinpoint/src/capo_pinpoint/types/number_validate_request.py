@@ -23,12 +23,3 @@ def serialize_json(value: NumberValidateRequest) -> dict:
     if "phone_number" in value:
         out["PhoneNumber"] = value["phone_number"]
     return out
-
-
-def deserialize_json(data: dict) -> NumberValidateRequest:
-    out: NumberValidateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IsoCountryCode") is not None:
-        out["iso_country_code"] = data["IsoCountryCode"]
-    if data.get("PhoneNumber") is not None:
-        out["phone_number"] = data["PhoneNumber"]
-    return out

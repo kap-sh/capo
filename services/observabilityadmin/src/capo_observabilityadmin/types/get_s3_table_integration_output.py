@@ -30,31 +30,6 @@ class GetS3TableIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetS3TableIntegrationOutput) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    if "status" in value:
-        import capo_observabilityadmin.types.integration_status
-
-        out["Status"] = capo_observabilityadmin.types.integration_status.serialize_json(
-            value["status"]
-        )
-    if "encryption" in value:
-        import capo_observabilityadmin.types.encryption
-
-        out["Encryption"] = capo_observabilityadmin.types.encryption.serialize_json(
-            value["encryption"]
-        )
-    if "destination_table_bucket_arn" in value:
-        out["DestinationTableBucketArn"] = value["destination_table_bucket_arn"]
-    if "created_time_stamp" in value:
-        out["CreatedTimeStamp"] = value["created_time_stamp"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetS3TableIntegrationOutput:
     out: GetS3TableIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

@@ -9,15 +9,6 @@ Policies: TypeAlias = list["capo_organizations.types.policy_summary.PolicySummar
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Policies) -> list:
-    import capo_organizations.types.policy_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_organizations.types.policy_summary.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> Policies:
     import capo_organizations.types.policy_summary
 

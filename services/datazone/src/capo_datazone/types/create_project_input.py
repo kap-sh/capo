@@ -93,57 +93,6 @@ def serialize_json(value: CreateProjectInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateProjectInput:
-    out: CreateProjectInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("resourceTags") is not None:
-        import capo_datazone.types.tags
-
-        out["resource_tags"] = capo_datazone.types.tags.deserialize_json(
-            data["resourceTags"]
-        )
-    if data.get("glossaryTerms") is not None:
-        import capo_datazone.types.glossary_terms
-
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
-            data["glossaryTerms"]
-        )
-    if data.get("domainUnitId") is not None:
-        out["domain_unit_id"] = data["domainUnitId"]
-    if data.get("projectProfileId") is not None:
-        out["project_profile_id"] = data["projectProfileId"]
-    if data.get("userParameters") is not None:
-        import capo_datazone.types.environment_configuration_user_parameters_list
-
-        out["user_parameters"] = (
-            capo_datazone.types.environment_configuration_user_parameters_list.deserialize_json(
-                data["userParameters"]
-            )
-        )
-    if data.get("projectCategory") is not None:
-        out["project_category"] = data["projectCategory"]
-    if data.get("projectExecutionRole") is not None:
-        out["project_execution_role"] = data["projectExecutionRole"]
-    if data.get("membershipAssignments") is not None:
-        import capo_datazone.types.project_membership_assignments
-
-        out["membership_assignments"] = (
-            capo_datazone.types.project_membership_assignments.deserialize_json(
-                data["membershipAssignments"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: CreateProjectInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

@@ -20,19 +20,6 @@ def serialize_json(value: SystemContentBlocks) -> list:
     return out
 
 
-def deserialize_json(data: list) -> SystemContentBlocks:
-    import capo_bedrock_runtime.types.system_content_block
-
-    out: SystemContentBlocks = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_runtime.types.system_content_block.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: SystemContentBlocks) -> list[Any]:
     import capo_bedrock_runtime.types.system_content_block
 

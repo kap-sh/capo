@@ -33,39 +33,6 @@ class MediaStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStream) -> dict:
-    out: dict = {}
-    if "attributes" in value:
-        import capo_mediaconnect.types.media_stream_attributes
-
-        out["attributes"] = (
-            capo_mediaconnect.types.media_stream_attributes.serialize_json(
-                value["attributes"]
-            )
-        )
-    if "clock_rate" in value:
-        out["clockRate"] = value["clock_rate"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "fmt" in value:
-        out["fmt"] = value["fmt"]
-    if "media_stream_id" in value:
-        out["mediaStreamId"] = value["media_stream_id"]
-    if "media_stream_name" in value:
-        out["mediaStreamName"] = value["media_stream_name"]
-    if "media_stream_type" in value:
-        import capo_mediaconnect.types.media_stream_type
-
-        out["mediaStreamType"] = (
-            capo_mediaconnect.types.media_stream_type.serialize_json(
-                value["media_stream_type"]
-            )
-        )
-    if "video_format" in value:
-        out["videoFormat"] = value["video_format"]
-    return out
-
-
 def deserialize_json(data: dict) -> MediaStream:
     out: MediaStream = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:

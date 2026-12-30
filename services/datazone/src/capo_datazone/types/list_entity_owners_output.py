@@ -17,16 +17,6 @@ class ListEntityOwnersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntityOwnersOutput) -> dict:
-    out: dict = {}
-    import capo_datazone.types.entity_owners
-
-    out["owners"] = capo_datazone.types.entity_owners.serialize_json(value["owners"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListEntityOwnersOutput:
     out: ListEntityOwnersOutput = {}  # type: ignore[typeddict-item]
     if data.get("owners") is not None:

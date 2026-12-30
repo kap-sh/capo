@@ -30,24 +30,6 @@ class ImportAssetFromSignedUrlResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAssetFromSignedUrlResponseDetails) -> dict:
-    out: dict = {}
-    out["AssetName"] = value["asset_name"]
-    out["DataSetId"] = value["data_set_id"]
-    if "md5_hash" in value:
-        out["Md5Hash"] = value["md5_hash"]
-    out["RevisionId"] = value["revision_id"]
-    if "signed_url" in value:
-        out["SignedUrl"] = value["signed_url"]
-    if "signed_url_expires_at" in value:
-        import capo_dataexchange.types.timestamp
-
-        out["SignedUrlExpiresAt"] = capo_dataexchange.types.timestamp.serialize_json(
-            value["signed_url_expires_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ImportAssetFromSignedUrlResponseDetails:
     out: ImportAssetFromSignedUrlResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetName") is not None:

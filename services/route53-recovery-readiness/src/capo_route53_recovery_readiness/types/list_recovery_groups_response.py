@@ -19,21 +19,6 @@ class ListRecoveryGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecoveryGroupsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "recovery_groups" in value:
-        import capo_route53_recovery_readiness.types.__list_of_recovery_group_output
-
-        out["recoveryGroups"] = (
-            capo_route53_recovery_readiness.types.__list_of_recovery_group_output.serialize_json(
-                value["recovery_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListRecoveryGroupsResponse:
     out: ListRecoveryGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

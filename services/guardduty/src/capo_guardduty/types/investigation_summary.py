@@ -49,61 +49,6 @@ class InvestigationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvestigationSummary) -> dict:
-    out: dict = {}
-    if "investigation_id" in value:
-        out["investigationId"] = value["investigation_id"]
-    if "status" in value:
-        import capo_guardduty.types.investigation_status
-
-        out["status"] = capo_guardduty.types.investigation_status.serialize_json(
-            value["status"]
-        )
-    if "trigger_prompt" in value:
-        out["triggerPrompt"] = value["trigger_prompt"]
-    if "risk_level" in value:
-        import capo_guardduty.types.risk_level
-
-        out["riskLevel"] = capo_guardduty.types.risk_level.serialize_json(
-            value["risk_level"]
-        )
-    if "confidence" in value:
-        import capo_guardduty.types.confidence
-
-        out["confidence"] = capo_guardduty.types.confidence.serialize_json(
-            value["confidence"]
-        )
-    if "title" in value:
-        out["title"] = value["title"]
-    if "investigation_type" in value:
-        import capo_guardduty.types.investigation_type
-
-        out["investigationType"] = (
-            capo_guardduty.types.investigation_type.serialize_json(
-                value["investigation_type"]
-            )
-        )
-    if "finding_id" in value:
-        out["findingId"] = value["finding_id"]
-    if "account_id" in value:
-        out["accountId"] = value["account_id"]
-    if "admin_account_id" in value:
-        out["adminAccountId"] = value["admin_account_id"]
-    if "start_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["startTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["start_time"]
-        )
-    if "end_time" in value:
-        import capo_guardduty.types.timestamp
-
-        out["endTime"] = capo_guardduty.types.timestamp.serialize_json(
-            value["end_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> InvestigationSummary:
     out: InvestigationSummary = {}  # type: ignore[typeddict-item]
     if data.get("investigationId") is not None:

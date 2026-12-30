@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_qbusiness._protocol.eventstream import HeaderValue, Message
+from capo_qbusiness._protocol.eventstream import Message
 
 if TYPE_CHECKING:
     import capo_qbusiness.types.url
@@ -17,12 +17,6 @@ class AuthChallengeRequestEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthChallengeRequestEvent) -> dict:
-    out: dict = {}
-    out["authorizationUrl"] = value["authorization_url"]
-    return out
-
-
 def deserialize_json(data: dict) -> AuthChallengeRequestEvent:
     out: AuthChallengeRequestEvent = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:
@@ -30,17 +24,6 @@ def deserialize_json(data: dict) -> AuthChallengeRequestEvent:
     else:
         out["authorization_url"] = ""
     return out
-
-
-def serialize_event_json(value: AuthChallengeRequestEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "authChallengeRequestEvent",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> AuthChallengeRequestEvent:

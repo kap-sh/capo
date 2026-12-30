@@ -19,20 +19,6 @@ class ListFinancialRecordsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFinancialRecordsResponse) -> dict:
-    out: dict = {}
-    import capo_payments.types.financial_record_summary_list
-
-    out["financialRecordSummaries"] = (
-        capo_payments.types.financial_record_summary_list.serialize_aws_json_1_0(
-            value["financial_record_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListFinancialRecordsResponse:
     out: ListFinancialRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("financialRecordSummaries") is not None:

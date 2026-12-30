@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_eventbridgev2.errors import DeserializationError, SerializationError
+from capo_eventbridgev2.errors import SerializationError
 from capo_eventbridgev2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -49,22 +49,6 @@ def serialize_cbor(value: WebhookCredential) -> dict:
         return {"HmacSecretValue": value["HmacSecretValue"]}
     else:
         raise SerializationError("WebhookCredential: no variant present")
-
-
-def deserialize_cbor(data: dict) -> WebhookCredential:
-    if data.get("StaticTokenSecretValue") is not None:
-        return {"StaticTokenSecretValue": data["StaticTokenSecretValue"]}
-    elif data.get("BasicHttpPassword") is not None:
-        return {"BasicHttpPassword": data["BasicHttpPassword"]}
-    elif data.get("HmacSecretValue") is not None:
-        return {"HmacSecretValue": data["HmacSecretValue"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("WebhookCredential: no recognized variant key")
 
 
 def redact_sensitive(value: WebhookCredential) -> dict[str, Any]:

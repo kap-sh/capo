@@ -11,17 +11,6 @@ BotAnalyzerHistoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotAnalyzerHistoryList) -> list:
-    import capo_lex_models_v2.types.bot_analyzer_history_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lex_models_v2.types.bot_analyzer_history_summary.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BotAnalyzerHistoryList:
     import capo_lex_models_v2.types.bot_analyzer_history_summary
 

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_databrew.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_databrew.types.arn
     import capo_databrew.types.encryption_key_arn
@@ -103,68 +101,5 @@ def serialize_json(value: UpdateProfileJobRequest) -> dict:
 
         out["JobSample"] = capo_databrew.types.job_sample.serialize_json(
             value["job_sample"]
-        )
-    return out
-
-
-def deserialize_json(data: dict) -> UpdateProfileJobRequest:
-    out: UpdateProfileJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Configuration") is not None:
-        import capo_databrew.types.profile_configuration
-
-        out["configuration"] = (
-            capo_databrew.types.profile_configuration.deserialize_json(
-                data["Configuration"]
-            )
-        )
-    if data.get("EncryptionKeyArn") is not None:
-        out["encryption_key_arn"] = data["EncryptionKeyArn"]
-    if data.get("EncryptionMode") is not None:
-        import capo_databrew.types.encryption_mode
-
-        out["encryption_mode"] = capo_databrew.types.encryption_mode.deserialize_json(
-            data["EncryptionMode"]
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("LogSubscription") is not None:
-        import capo_databrew.types.log_subscription
-
-        out["log_subscription"] = capo_databrew.types.log_subscription.deserialize_json(
-            data["LogSubscription"]
-        )
-    if data.get("MaxCapacity") is not None:
-        out["max_capacity"] = data["MaxCapacity"]
-    if data.get("MaxRetries") is not None:
-        out["max_retries"] = data["MaxRetries"]
-    if data.get("OutputLocation") is not None:
-        import capo_databrew.types.s3_location
-
-        out["output_location"] = capo_databrew.types.s3_location.deserialize_json(
-            data["OutputLocation"]
-        )
-    else:
-        raise DeserializationError("UpdateProfileJobRequest.output_location required")
-    if data.get("ValidationConfigurations") is not None:
-        import capo_databrew.types.validation_configuration_list
-
-        out["validation_configurations"] = (
-            capo_databrew.types.validation_configuration_list.deserialize_json(
-                data["ValidationConfigurations"]
-            )
-        )
-    if data.get("RoleArn") is not None:
-        out["role_arn"] = data["RoleArn"]
-    else:
-        out["role_arn"] = ""
-    if data.get("Timeout") is not None:
-        out["timeout"] = data["Timeout"]
-    if data.get("JobSample") is not None:
-        import capo_databrew.types.job_sample
-
-        out["job_sample"] = capo_databrew.types.job_sample.deserialize_json(
-            data["JobSample"]
         )
     return out

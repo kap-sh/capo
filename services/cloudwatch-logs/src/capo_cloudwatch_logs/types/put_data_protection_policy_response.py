@@ -24,17 +24,6 @@ class PutDataProtectionPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDataProtectionPolicyResponse) -> dict:
-    out: dict = {}
-    if "log_group_identifier" in value:
-        out["logGroupIdentifier"] = value["log_group_identifier"]
-    if "policy_document" in value:
-        out["policyDocument"] = value["policy_document"]
-    if "last_updated_time" in value:
-        out["lastUpdatedTime"] = value["last_updated_time"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PutDataProtectionPolicyResponse:
     out: PutDataProtectionPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifier") is not None:

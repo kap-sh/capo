@@ -19,15 +19,6 @@ class VersionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionStatus) -> dict:
-    out: dict = {}
-    out["Options"] = value["options"]
-    import capo_opensearch.types.option_status
-
-    out["Status"] = capo_opensearch.types.option_status.serialize_json(value["status"])
-    return out
-
-
 def deserialize_json(data: dict) -> VersionStatus:
     out: VersionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:

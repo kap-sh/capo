@@ -26,31 +26,6 @@ class AccountAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountAnalysis) -> dict:
-    out: dict = {}
-    if "findings_summary" in value:
-        import capo_guardduty.types.findings_summary
-
-        out["findingsSummary"] = capo_guardduty.types.findings_summary.serialize_json(
-            value["findings_summary"]
-        )
-    if "tactic_coverage" in value:
-        import capo_guardduty.types.tactic_coverages
-
-        out["tacticCoverage"] = capo_guardduty.types.tactic_coverages.serialize_json(
-            value["tactic_coverage"]
-        )
-    if "affected_resources" in value:
-        import capo_guardduty.types.account_affected_resources
-
-        out["affectedResources"] = (
-            capo_guardduty.types.account_affected_resources.serialize_json(
-                value["affected_resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountAnalysis:
     out: AccountAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("findingsSummary") is not None:

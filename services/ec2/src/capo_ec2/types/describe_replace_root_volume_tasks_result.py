@@ -21,24 +21,6 @@ class DescribeReplaceRootVolumeTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeReplaceRootVolumeTasksResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "replace_root_volume_tasks" in value:
-        import capo_ec2.types.replace_root_volume_tasks
-
-        capo_ec2.types.replace_root_volume_tasks.serialize_ec2_query(
-            value["replace_root_volume_tasks"],
-            pairs,
-            f"{key_prefix}ReplaceRootVolumeTaskSet",
-        )
-    if "next_token" in value:
-        pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
-
-
 def deserialize_ec2_query(el: Element) -> DescribeReplaceRootVolumeTasksResult:
     out: DescribeReplaceRootVolumeTasksResult = {}  # type: ignore[typeddict-item]
     child_replace_root_volume_tasks = el.find("replaceRootVolumeTaskSet")

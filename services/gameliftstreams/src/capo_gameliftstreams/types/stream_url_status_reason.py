@@ -12,9 +12,5 @@ StreamUrlStatusReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamUrlStatusReason) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> StreamUrlStatusReason:
     return cast(StreamUrlStatusReason, data)

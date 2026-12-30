@@ -16,13 +16,6 @@ class UpdateTrainingJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTrainingJobResponse) -> dict:
-    out: dict = {}
-    if "training_job_arn" in value:
-        out["TrainingJobArn"] = value["training_job_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateTrainingJobResponse:
     out: UpdateTrainingJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrainingJobArn") is not None:

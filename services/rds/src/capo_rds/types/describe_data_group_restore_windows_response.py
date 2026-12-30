@@ -21,24 +21,6 @@ class DescribeDataGroupRestoreWindowsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeDataGroupRestoreWindowsResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "data_group_restore_windows" in value:
-        import capo_rds.types.data_group_restore_window_list
-
-        capo_rds.types.data_group_restore_window_list.serialize_query(
-            value["data_group_restore_windows"],
-            pairs,
-            f"{key_prefix}DataGroupRestoreWindows",
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeDataGroupRestoreWindowsResponse:
     out: DescribeDataGroupRestoreWindowsResponse = {}  # type: ignore[typeddict-item]
     child_data_group_restore_windows = el.find("DataGroupRestoreWindows")

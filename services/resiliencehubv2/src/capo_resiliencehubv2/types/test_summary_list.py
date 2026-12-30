@@ -9,15 +9,6 @@ TestSummaryList: TypeAlias = list["capo_resiliencehubv2.types.test_summary.TestS
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSummaryList) -> list:
-    import capo_resiliencehubv2.types.test_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_resiliencehubv2.types.test_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TestSummaryList:
     import capo_resiliencehubv2.types.test_summary
 

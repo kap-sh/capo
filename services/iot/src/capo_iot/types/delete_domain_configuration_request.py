@@ -19,12 +19,3 @@ class DeleteDomainConfigurationRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteDomainConfigurationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteDomainConfigurationRequest:
-    out: DeleteDomainConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("domainConfigurationName") is not None:
-        out["domain_configuration_name"] = data["domainConfigurationName"]
-    else:
-        out["domain_configuration_name"] = ""
-    return out

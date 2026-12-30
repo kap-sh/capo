@@ -49,36 +49,6 @@ class ProductViewSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductViewSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "short_description" in value:
-        out["ShortDescription"] = value["short_description"]
-    if "type" in value:
-        import capo_service_catalog.types.product_type
-
-        out["Type"] = capo_service_catalog.types.product_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "distributor" in value:
-        out["Distributor"] = value["distributor"]
-    out["HasDefaultPath"] = value.get("has_default_path", False)
-    if "support_email" in value:
-        out["SupportEmail"] = value["support_email"]
-    if "support_description" in value:
-        out["SupportDescription"] = value["support_description"]
-    if "support_url" in value:
-        out["SupportUrl"] = value["support_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ProductViewSummary:
     out: ProductViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
@@ -113,36 +83,6 @@ def deserialize_aws_json_1_1(data: dict) -> ProductViewSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProductViewSummary) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "short_description" in value:
-        out["ShortDescription"] = value["short_description"]
-    if "type" in value:
-        import capo_service_catalog.types.product_type
-
-        out["Type"] = capo_service_catalog.types.product_type.serialize_cbor(
-            value["type"]
-        )
-    if "distributor" in value:
-        out["Distributor"] = value["distributor"]
-    out["HasDefaultPath"] = value.get("has_default_path", False)
-    if "support_email" in value:
-        out["SupportEmail"] = value["support_email"]
-    if "support_description" in value:
-        out["SupportDescription"] = value["support_description"]
-    if "support_url" in value:
-        out["SupportUrl"] = value["support_url"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ProductViewSummary:
     out: ProductViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

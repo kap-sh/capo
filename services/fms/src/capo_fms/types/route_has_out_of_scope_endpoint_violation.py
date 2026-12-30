@@ -46,51 +46,6 @@ class RouteHasOutOfScopeEndpointViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RouteHasOutOfScopeEndpointViolation) -> dict:
-    out: dict = {}
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "route_table_id" in value:
-        out["RouteTableId"] = value["route_table_id"]
-    if "violating_routes" in value:
-        import capo_fms.types.routes
-
-        out["ViolatingRoutes"] = capo_fms.types.routes.serialize_aws_json_1_1(
-            value["violating_routes"]
-        )
-    if "subnet_availability_zone" in value:
-        out["SubnetAvailabilityZone"] = value["subnet_availability_zone"]
-    if "subnet_availability_zone_id" in value:
-        out["SubnetAvailabilityZoneId"] = value["subnet_availability_zone_id"]
-    if "current_firewall_subnet_route_table" in value:
-        out["CurrentFirewallSubnetRouteTable"] = value[
-            "current_firewall_subnet_route_table"
-        ]
-    if "firewall_subnet_id" in value:
-        out["FirewallSubnetId"] = value["firewall_subnet_id"]
-    if "firewall_subnet_routes" in value:
-        import capo_fms.types.routes
-
-        out["FirewallSubnetRoutes"] = capo_fms.types.routes.serialize_aws_json_1_1(
-            value["firewall_subnet_routes"]
-        )
-    if "internet_gateway_id" in value:
-        out["InternetGatewayId"] = value["internet_gateway_id"]
-    if "current_internet_gateway_route_table" in value:
-        out["CurrentInternetGatewayRouteTable"] = value[
-            "current_internet_gateway_route_table"
-        ]
-    if "internet_gateway_routes" in value:
-        import capo_fms.types.routes
-
-        out["InternetGatewayRoutes"] = capo_fms.types.routes.serialize_aws_json_1_1(
-            value["internet_gateway_routes"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RouteHasOutOfScopeEndpointViolation:
     out: RouteHasOutOfScopeEndpointViolation = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
@@ -137,51 +92,6 @@ def deserialize_aws_json_1_1(data: dict) -> RouteHasOutOfScopeEndpointViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RouteHasOutOfScopeEndpointViolation) -> dict:
-    out: dict = {}
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "route_table_id" in value:
-        out["RouteTableId"] = value["route_table_id"]
-    if "violating_routes" in value:
-        import capo_fms.types.routes
-
-        out["ViolatingRoutes"] = capo_fms.types.routes.serialize_cbor(
-            value["violating_routes"]
-        )
-    if "subnet_availability_zone" in value:
-        out["SubnetAvailabilityZone"] = value["subnet_availability_zone"]
-    if "subnet_availability_zone_id" in value:
-        out["SubnetAvailabilityZoneId"] = value["subnet_availability_zone_id"]
-    if "current_firewall_subnet_route_table" in value:
-        out["CurrentFirewallSubnetRouteTable"] = value[
-            "current_firewall_subnet_route_table"
-        ]
-    if "firewall_subnet_id" in value:
-        out["FirewallSubnetId"] = value["firewall_subnet_id"]
-    if "firewall_subnet_routes" in value:
-        import capo_fms.types.routes
-
-        out["FirewallSubnetRoutes"] = capo_fms.types.routes.serialize_cbor(
-            value["firewall_subnet_routes"]
-        )
-    if "internet_gateway_id" in value:
-        out["InternetGatewayId"] = value["internet_gateway_id"]
-    if "current_internet_gateway_route_table" in value:
-        out["CurrentInternetGatewayRouteTable"] = value[
-            "current_internet_gateway_route_table"
-        ]
-    if "internet_gateway_routes" in value:
-        import capo_fms.types.routes
-
-        out["InternetGatewayRoutes"] = capo_fms.types.routes.serialize_cbor(
-            value["internet_gateway_routes"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> RouteHasOutOfScopeEndpointViolation:
     out: RouteHasOutOfScopeEndpointViolation = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:

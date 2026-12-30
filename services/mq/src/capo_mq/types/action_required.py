@@ -16,15 +16,6 @@ class ActionRequired(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionRequired) -> dict:
-    out: dict = {}
-    if "action_required_code" in value:
-        out["actionRequiredCode"] = value["action_required_code"]
-    if "action_required_info" in value:
-        out["actionRequiredInfo"] = value["action_required_info"]
-    return out
-
-
 def deserialize_json(data: dict) -> ActionRequired:
     out: ActionRequired = {}  # type: ignore[typeddict-item]
     if data.get("actionRequiredCode") is not None:

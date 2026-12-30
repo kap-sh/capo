@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_s3_control.types.bucket_name
@@ -34,23 +34,6 @@ class RegionalBucket(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RegionalBucket, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Bucket").text = str(value["bucket"])
-    if "bucket_arn" in value:
-        SubElement(el, "BucketArn").text = str(value["bucket_arn"])
-    SubElement(el, "PublicAccessBlockEnabled").text = (
-        "true" if value.get("public_access_block_enabled", False) else "false"
-    )
-    import capo_s3_control.types.creation_date
-
-    capo_s3_control.types.creation_date.serialize_xml(
-        value["creation_date"], el, "CreationDate"
-    )
-    if "outpost_id" in value:
-        SubElement(el, "OutpostId").text = str(value["outpost_id"])
-
-
 def deserialize_xml(el: Element) -> RegionalBucket:
     out: RegionalBucket = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")

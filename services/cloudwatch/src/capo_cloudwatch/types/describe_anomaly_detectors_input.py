@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudwatch._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudwatch.types.anomaly_detector_ids
     import capo_cloudwatch.types.anomaly_detector_types
@@ -75,41 +73,6 @@ def serialize_aws_json_1_0(value: DescribeAnomalyDetectorsInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DescribeAnomalyDetectorsInput:
-    out: DescribeAnomalyDetectorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AnomalyDetectorIds") is not None:
-        import capo_cloudwatch.types.anomaly_detector_ids
-
-        out["anomaly_detector_ids"] = (
-            capo_cloudwatch.types.anomaly_detector_ids.deserialize_aws_json_1_0(
-                data["AnomalyDetectorIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_aws_json_1_0(
-            data["Dimensions"]
-        )
-    if data.get("AnomalyDetectorTypes") is not None:
-        import capo_cloudwatch.types.anomaly_detector_types
-
-        out["anomaly_detector_types"] = (
-            capo_cloudwatch.types.anomaly_detector_types.deserialize_aws_json_1_0(
-                data["AnomalyDetectorTypes"]
-            )
-        )
-    return out
-
-
 # --- awsQuery ser/de ---
 def serialize_query(
     value: DescribeAnomalyDetectorsInput, pairs: list[tuple[str, str]], prefix: str
@@ -143,48 +106,6 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> DescribeAnomalyDetectorsInput:
-    out: DescribeAnomalyDetectorsInput = {}  # type: ignore[typeddict-item]
-    child_anomaly_detector_ids = el.find("AnomalyDetectorIds")
-    if child_anomaly_detector_ids is not None:
-        import capo_cloudwatch.types.anomaly_detector_ids
-
-        out["anomaly_detector_ids"] = (
-            capo_cloudwatch.types.anomaly_detector_ids.deserialize_query(
-                child_anomaly_detector_ids
-            )
-        )
-    child_next_token = el.find("NextToken")
-    if child_next_token is not None:
-        out["next_token"] = str(child_next_token.text or "")
-    child_max_results = el.find("MaxResults")
-    if child_max_results is not None:
-        out["max_results"] = int(child_max_results.text or "")
-    child_namespace = el.find("Namespace")
-    if child_namespace is not None:
-        out["namespace"] = str(child_namespace.text or "")
-    child_metric_name = el.find("MetricName")
-    if child_metric_name is not None:
-        out["metric_name"] = str(child_metric_name.text or "")
-    child_dimensions = el.find("Dimensions")
-    if child_dimensions is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_query(
-            child_dimensions
-        )
-    child_anomaly_detector_types = el.find("AnomalyDetectorTypes")
-    if child_anomaly_detector_types is not None:
-        import capo_cloudwatch.types.anomaly_detector_types
-
-        out["anomaly_detector_types"] = (
-            capo_cloudwatch.types.anomaly_detector_types.deserialize_query(
-                child_anomaly_detector_types
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeAnomalyDetectorsInput) -> dict:
     out: dict = {}
@@ -216,41 +137,6 @@ def serialize_cbor(value: DescribeAnomalyDetectorsInput) -> dict:
         out["AnomalyDetectorTypes"] = (
             capo_cloudwatch.types.anomaly_detector_types.serialize_cbor(
                 value["anomaly_detector_types"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeAnomalyDetectorsInput:
-    out: DescribeAnomalyDetectorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("AnomalyDetectorIds") is not None:
-        import capo_cloudwatch.types.anomaly_detector_ids
-
-        out["anomaly_detector_ids"] = (
-            capo_cloudwatch.types.anomaly_detector_ids.deserialize_cbor(
-                data["AnomalyDetectorIds"]
-            )
-        )
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    if data.get("MetricName") is not None:
-        out["metric_name"] = data["MetricName"]
-    if data.get("Dimensions") is not None:
-        import capo_cloudwatch.types.dimensions
-
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_cbor(
-            data["Dimensions"]
-        )
-    if data.get("AnomalyDetectorTypes") is not None:
-        import capo_cloudwatch.types.anomaly_detector_types
-
-        out["anomaly_detector_types"] = (
-            capo_cloudwatch.types.anomaly_detector_types.deserialize_cbor(
-                data["AnomalyDetectorTypes"]
             )
         )
     return out

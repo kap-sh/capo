@@ -16,14 +16,6 @@ class UpdateAppResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppResult) -> dict:
-    out: dict = {}
-    import capo_amplify.types.app
-
-    out["app"] = capo_amplify.types.app.serialize_json(value["app"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAppResult:
     out: UpdateAppResult = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:

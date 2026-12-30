@@ -9,15 +9,6 @@ BestPractices: TypeAlias = list["capo_wellarchitected.types.best_practice.BestPr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BestPractices) -> list:
-    import capo_wellarchitected.types.best_practice
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.best_practice.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BestPractices:
     import capo_wellarchitected.types.best_practice
 

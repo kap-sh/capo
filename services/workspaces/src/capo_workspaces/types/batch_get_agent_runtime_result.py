@@ -17,25 +17,6 @@ class BatchGetAgentRuntimeResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAgentRuntimeResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agent_runtime_list
-
-    out["AgentRuntimes"] = (
-        capo_workspaces.types.agent_runtime_list.serialize_aws_json_1_1(
-            value["agent_runtimes"]
-        )
-    )
-    import capo_workspaces.types.agent_runtime_error_list
-
-    out["Errors"] = (
-        capo_workspaces.types.agent_runtime_error_list.serialize_aws_json_1_1(
-            value["errors"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentRuntimeResult:
     out: BatchGetAgentRuntimeResult = {}  # type: ignore[typeddict-item]
     if data.get("AgentRuntimes") is not None:
@@ -62,21 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgentRuntimeResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetAgentRuntimeResult) -> dict:
-    out: dict = {}
-    import capo_workspaces.types.agent_runtime_list
-
-    out["AgentRuntimes"] = capo_workspaces.types.agent_runtime_list.serialize_cbor(
-        value["agent_runtimes"]
-    )
-    import capo_workspaces.types.agent_runtime_error_list
-
-    out["Errors"] = capo_workspaces.types.agent_runtime_error_list.serialize_cbor(
-        value["errors"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetAgentRuntimeResult:
     out: BatchGetAgentRuntimeResult = {}  # type: ignore[typeddict-item]
     if data.get("AgentRuntimes") is not None:

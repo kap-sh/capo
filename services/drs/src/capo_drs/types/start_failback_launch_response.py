@@ -14,15 +14,6 @@ class StartFailbackLaunchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartFailbackLaunchResponse) -> dict:
-    out: dict = {}
-    if "job" in value:
-        import capo_drs.types.job
-
-        out["job"] = capo_drs.types.job.serialize_json(value["job"])
-    return out
-
-
 def deserialize_json(data: dict) -> StartFailbackLaunchResponse:
     out: StartFailbackLaunchResponse = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:

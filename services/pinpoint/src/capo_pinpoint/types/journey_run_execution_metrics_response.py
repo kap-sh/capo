@@ -23,25 +23,6 @@ class JourneyRunExecutionMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyRunExecutionMetricsResponse) -> dict:
-    out: dict = {}
-    if "application_id" in value:
-        out["ApplicationId"] = value["application_id"]
-    if "journey_id" in value:
-        out["JourneyId"] = value["journey_id"]
-    if "last_evaluated_time" in value:
-        out["LastEvaluatedTime"] = value["last_evaluated_time"]
-    if "metrics" in value:
-        import capo_pinpoint.types.map_of__string
-
-        out["Metrics"] = capo_pinpoint.types.map_of__string.serialize_json(
-            value["metrics"]
-        )
-    if "run_id" in value:
-        out["RunId"] = value["run_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> JourneyRunExecutionMetricsResponse:
     out: JourneyRunExecutionMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:

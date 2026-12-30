@@ -32,39 +32,6 @@ class CreateLegalHoldOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLegalHoldOutput) -> dict:
-    out: dict = {}
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "status" in value:
-        import capo_backup.types.legal_hold_status
-
-        out["Status"] = capo_backup.types.legal_hold_status.serialize_json(
-            value["status"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "legal_hold_id" in value:
-        out["LegalHoldId"] = value["legal_hold_id"]
-    if "legal_hold_arn" in value:
-        out["LegalHoldArn"] = value["legal_hold_arn"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "recovery_point_selection" in value:
-        import capo_backup.types.recovery_point_selection
-
-        out["RecoveryPointSelection"] = (
-            capo_backup.types.recovery_point_selection.serialize_json(
-                value["recovery_point_selection"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLegalHoldOutput:
     out: CreateLegalHoldOutput = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:

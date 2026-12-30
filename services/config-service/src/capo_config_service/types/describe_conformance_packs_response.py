@@ -19,21 +19,6 @@ class DescribeConformancePacksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConformancePacksResponse) -> dict:
-    out: dict = {}
-    if "conformance_pack_details" in value:
-        import capo_config_service.types.conformance_pack_detail_list
-
-        out["ConformancePackDetails"] = (
-            capo_config_service.types.conformance_pack_detail_list.serialize_aws_json_1_1(
-                value["conformance_pack_details"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeConformancePacksResponse:
     out: DescribeConformancePacksResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackDetails") is not None:

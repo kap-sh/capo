@@ -65,62 +65,6 @@ class GetRetrievalInstructionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRetrievalInstructionResponse) -> dict:
-    out: dict = {}
-    out["retrievalInstructionId"] = value["retrieval_instruction_id"]
-    out["retrievalInstructionArn"] = value["retrieval_instruction_arn"]
-    out["name"] = value["name"]
-    import capo_bedrock_agent.types.retrieval_instruction_status
-
-    out["status"] = (
-        capo_bedrock_agent.types.retrieval_instruction_status.serialize_json(
-            value["status"]
-        )
-    )
-    import capo_bedrock_agent.types.retrieval_instruction_last_transition_status
-
-    out["lastTransitionStatus"] = (
-        capo_bedrock_agent.types.retrieval_instruction_last_transition_status.serialize_json(
-            value["last_transition_status"]
-        )
-    )
-    if "instruction" in value:
-        import capo_bedrock_agent.types.retrieval_instruction_content
-
-        out["instruction"] = (
-            capo_bedrock_agent.types.retrieval_instruction_content.serialize_json(
-                value["instruction"]
-            )
-        )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    if "description" in value:
-        out["description"] = value["description"]
-    if "customer_encryption_key_arn" in value:
-        out["customerEncryptionKeyArn"] = value["customer_encryption_key_arn"]
-    if "last_transition_status_reasons" in value:
-        import capo_bedrock_agent.types.retrieval_instruction_failure_reasons
-
-        out["lastTransitionStatusReasons"] = (
-            capo_bedrock_agent.types.retrieval_instruction_failure_reasons.serialize_json(
-                value["last_transition_status_reasons"]
-            )
-        )
-    if "version" in value:
-        out["version"] = value["version"]
-    if "latest_version" in value:
-        out["latestVersion"] = value["latest_version"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetRetrievalInstructionResponse:
     out: GetRetrievalInstructionResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalInstructionId") is not None:

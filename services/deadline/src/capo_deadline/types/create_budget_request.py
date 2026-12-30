@@ -80,55 +80,6 @@ def serialize_json(value: CreateBudgetRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateBudgetRequest:
-    out: CreateBudgetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("displayName") is not None:
-        out["display_name"] = data["displayName"]
-    else:
-        out["display_name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("usageTrackingResource") is not None:
-        import capo_deadline.types.usage_tracking_resource
-
-        out["usage_tracking_resource"] = (
-            capo_deadline.types.usage_tracking_resource.deserialize_json(
-                data["usageTrackingResource"]
-            )
-        )
-    else:
-        out["usage_tracking_resource"] = {"$unknown": {"name": ""}}
-    if data.get("approximateDollarLimit") is not None:
-        out["approximate_dollar_limit"] = float(data["approximateDollarLimit"])
-    else:
-        out["approximate_dollar_limit"] = 0.0
-    if data.get("actions") is not None:
-        import capo_deadline.types.budget_actions_to_add
-
-        out["actions"] = capo_deadline.types.budget_actions_to_add.deserialize_json(
-            data["actions"]
-        )
-    else:
-        out["actions"] = []
-    if data.get("schedule") is not None:
-        import capo_deadline.types.budget_schedule
-
-        out["schedule"] = capo_deadline.types.budget_schedule.deserialize_json(
-            data["schedule"]
-        )
-    else:
-        out["schedule"] = {"$unknown": {"name": ""}}
-    if data.get("tags") is not None:
-        import capo_deadline.types.tags
-
-        out["tags"] = capo_deadline.types.tags.deserialize_json(data["tags"])
-    return out
-
-
 def redact_sensitive(value: CreateBudgetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

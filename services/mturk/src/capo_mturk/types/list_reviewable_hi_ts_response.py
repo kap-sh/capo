@@ -19,19 +19,6 @@ class ListReviewableHITsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReviewableHITsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "num_results" in value:
-        out["NumResults"] = value["num_results"]
-    if "hi_ts" in value:
-        import capo_mturk.types.hit_list
-
-        out["HITs"] = capo_mturk.types.hit_list.serialize_aws_json_1_1(value["hi_ts"])
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListReviewableHITsResponse:
     out: ListReviewableHITsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

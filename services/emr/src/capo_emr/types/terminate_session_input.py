@@ -24,12 +24,3 @@ def serialize_aws_json_1_1(value: TerminateSessionInput) -> dict:
     if "session_id" in value:
         out["SessionId"] = value["session_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TerminateSessionInput:
-    out: TerminateSessionInput = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterId") is not None:
-        out["cluster_id"] = data["ClusterId"]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    return out

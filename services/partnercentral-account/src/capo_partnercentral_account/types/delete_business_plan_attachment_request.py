@@ -33,22 +33,3 @@ def serialize_aws_json_1_0(value: DeleteBusinessPlanAttachmentRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteBusinessPlanAttachmentRequest:
-    out: DeleteBusinessPlanAttachmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("PlanIdentifier") is not None:
-        out["plan_identifier"] = data["PlanIdentifier"]
-    else:
-        out["plan_identifier"] = ""
-    if data.get("FileName") is not None:
-        out["file_name"] = data["FileName"]
-    else:
-        out["file_name"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

@@ -23,22 +23,3 @@ def serialize_json(value: IcebergPartitionField) -> dict:
     if "field_id" in value:
         out["field-id"] = value["field_id"]
     return out
-
-
-def deserialize_json(data: dict) -> IcebergPartitionField:
-    out: IcebergPartitionField = {}  # type: ignore[typeddict-item]
-    if data.get("source-id") is not None:
-        out["source_id"] = data["source-id"]
-    else:
-        out["source_id"] = 0
-    if data.get("transform") is not None:
-        out["transform"] = data["transform"]
-    else:
-        out["transform"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("field-id") is not None:
-        out["field_id"] = data["field-id"]
-    return out

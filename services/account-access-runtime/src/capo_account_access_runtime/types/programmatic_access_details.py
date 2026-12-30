@@ -20,22 +20,6 @@ class ProgrammaticAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgrammaticAccessDetails) -> dict:
-    out: dict = {}
-    out["accessKeyId"] = value["access_key_id"]
-    out["secretAccessKey"] = value["secret_access_key"]
-    out["sessionToken"] = value["session_token"]
-    if "expires_at" in value:
-        import capo_account_access_runtime.types._prelude.timestamp
-
-        out["expiresAt"] = (
-            capo_account_access_runtime.types._prelude.timestamp.serialize_json(
-                value["expires_at"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProgrammaticAccessDetails:
     out: ProgrammaticAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:

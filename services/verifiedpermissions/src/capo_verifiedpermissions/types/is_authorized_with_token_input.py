@@ -81,51 +81,6 @@ def serialize_aws_json_1_0(value: IsAuthorizedWithTokenInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IsAuthorizedWithTokenInput:
-    out: IsAuthorizedWithTokenInput = {}  # type: ignore[typeddict-item]
-    if data.get("policyStoreId") is not None:
-        out["policy_store_id"] = data["policyStoreId"]
-    else:
-        out["policy_store_id"] = ""
-    if data.get("identityToken") is not None:
-        out["identity_token"] = data["identityToken"]
-    if data.get("accessToken") is not None:
-        out["access_token"] = data["accessToken"]
-    if data.get("action") is not None:
-        import capo_verifiedpermissions.types.action_identifier
-
-        out["action"] = (
-            capo_verifiedpermissions.types.action_identifier.deserialize_aws_json_1_0(
-                data["action"]
-            )
-        )
-    if data.get("resource") is not None:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
-                data["resource"]
-            )
-        )
-    if data.get("context") is not None:
-        import capo_verifiedpermissions.types.context_definition
-
-        out["context"] = (
-            capo_verifiedpermissions.types.context_definition.deserialize_aws_json_1_0(
-                data["context"]
-            )
-        )
-    if data.get("entities") is not None:
-        import capo_verifiedpermissions.types.entities_definition
-
-        out["entities"] = (
-            capo_verifiedpermissions.types.entities_definition.deserialize_aws_json_1_0(
-                data["entities"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: IsAuthorizedWithTokenInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_token" in value:

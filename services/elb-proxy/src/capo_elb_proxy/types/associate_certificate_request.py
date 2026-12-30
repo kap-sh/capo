@@ -24,16 +24,3 @@ def serialize_cbor(value: AssociateCertificateRequest) -> dict:
     out["proxyIdentifier"] = value["proxy_identifier"]
     out["certificateIdentifier"] = value["certificate_identifier"]
     return out
-
-
-def deserialize_cbor(data: dict) -> AssociateCertificateRequest:
-    out: AssociateCertificateRequest = {}  # type: ignore[typeddict-item]
-    if data.get("proxyIdentifier") is not None:
-        out["proxy_identifier"] = data["proxyIdentifier"]
-    else:
-        out["proxy_identifier"] = ""
-    if data.get("certificateIdentifier") is not None:
-        out["certificate_identifier"] = data["certificateIdentifier"]
-    else:
-        out["certificate_identifier"] = ""
-    return out

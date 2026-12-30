@@ -30,16 +30,3 @@ def serialize_json(value: ListLifecycleExecutionsRequest) -> dict:
         out["nextToken"] = value["next_token"]
     out["resourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> ListLifecycleExecutionsRequest:
-    out: ListLifecycleExecutionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("resourceArn") is not None:
-        out["resource_arn"] = data["resourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out

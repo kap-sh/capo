@@ -49,57 +49,6 @@ class SecurityControlDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityControlDefinition) -> dict:
-    out: dict = {}
-    if "security_control_id" in value:
-        out["SecurityControlId"] = value["security_control_id"]
-    if "title" in value:
-        out["Title"] = value["title"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "remediation_url" in value:
-        out["RemediationUrl"] = value["remediation_url"]
-    if "severity_rating" in value:
-        import capo_securityhub.types.severity_rating
-
-        out["SeverityRating"] = capo_securityhub.types.severity_rating.serialize_json(
-            value["severity_rating"]
-        )
-    if "current_region_availability" in value:
-        import capo_securityhub.types.region_availability_status
-
-        out["CurrentRegionAvailability"] = (
-            capo_securityhub.types.region_availability_status.serialize_json(
-                value["current_region_availability"]
-            )
-        )
-    if "customizable_properties" in value:
-        import capo_securityhub.types.customizable_properties
-
-        out["CustomizableProperties"] = (
-            capo_securityhub.types.customizable_properties.serialize_json(
-                value["customizable_properties"]
-            )
-        )
-    if "parameter_definitions" in value:
-        import capo_securityhub.types.parameter_definitions
-
-        out["ParameterDefinitions"] = (
-            capo_securityhub.types.parameter_definitions.serialize_json(
-                value["parameter_definitions"]
-            )
-        )
-    if "provider" in value:
-        import capo_securityhub.types.security_controls_provider
-
-        out["Provider"] = (
-            capo_securityhub.types.security_controls_provider.serialize_json(
-                value["provider"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SecurityControlDefinition:
     out: SecurityControlDefinition = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlId") is not None:

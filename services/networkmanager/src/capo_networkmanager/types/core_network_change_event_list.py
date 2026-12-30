@@ -11,17 +11,6 @@ CoreNetworkChangeEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkChangeEventList) -> list:
-    import capo_networkmanager.types.core_network_change_event
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_networkmanager.types.core_network_change_event.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> CoreNetworkChangeEventList:
     import capo_networkmanager.types.core_network_change_event
 

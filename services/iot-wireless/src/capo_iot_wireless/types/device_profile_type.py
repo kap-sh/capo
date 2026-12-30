@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.iotwireless#DeviceProfileType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DeviceProfileType: TypeAlias = Literal[
     "Sidewalk",
@@ -11,7 +11,3 @@ DeviceProfileType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DeviceProfileType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DeviceProfileType:
-    return cast(DeviceProfileType, data)

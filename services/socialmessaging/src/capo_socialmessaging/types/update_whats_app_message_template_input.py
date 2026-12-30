@@ -73,32 +73,3 @@ def serialize_json(value: UpdateWhatsAppMessageTemplateInput) -> dict:
     if "cta_url_link_tracking_opted_out" in value:
         out["ctaUrlLinkTrackingOptedOut"] = value["cta_url_link_tracking_opted_out"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateWhatsAppMessageTemplateInput:
-    out: UpdateWhatsAppMessageTemplateInput = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    if data.get("metaTemplateId") is not None:
-        out["meta_template_id"] = data["metaTemplateId"]
-    if data.get("templateName") is not None:
-        out["template_name"] = data["templateName"]
-    if data.get("templateLanguageCode") is not None:
-        out["template_language_code"] = data["templateLanguageCode"]
-    if data.get("parameterFormat") is not None:
-        out["parameter_format"] = data["parameterFormat"]
-    if data.get("templateCategory") is not None:
-        out["template_category"] = data["templateCategory"]
-    if data.get("templateComponents") is not None:
-        import capo_socialmessaging.types.meta_template_components
-
-        out["template_components"] = (
-            capo_socialmessaging.types.meta_template_components.deserialize_json(
-                data["templateComponents"]
-            )
-        )
-    if data.get("ctaUrlLinkTrackingOptedOut") is not None:
-        out["cta_url_link_tracking_opted_out"] = data["ctaUrlLinkTrackingOptedOut"]
-    return out

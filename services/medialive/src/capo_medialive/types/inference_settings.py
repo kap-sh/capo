@@ -45,26 +45,3 @@ def serialize_json(value: InferenceSettings) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> InferenceSettings:
-    out: InferenceSettings = {}  # type: ignore[typeddict-item]
-    if data.get("feedArn") is not None:
-        out["feed_arn"] = data["feedArn"]
-    if data.get("audioFeedInputs") is not None:
-        import capo_medialive.types.__list_of_audio_feed_input
-
-        out["audio_feed_inputs"] = (
-            capo_medialive.types.__list_of_audio_feed_input.deserialize_json(
-                data["audioFeedInputs"]
-            )
-        )
-    if data.get("enrichmentMethods") is not None:
-        import capo_medialive.types.__list_of_enrichment_method
-
-        out["enrichment_methods"] = (
-            capo_medialive.types.__list_of_enrichment_method.deserialize_json(
-                data["enrichmentMethods"]
-            )
-        )
-    return out

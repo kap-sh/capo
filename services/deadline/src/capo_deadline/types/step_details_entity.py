@@ -36,30 +36,6 @@ class StepDetailsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepDetailsEntity) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    out["stepId"] = value["step_id"]
-    out["schemaVersion"] = value["schema_version"]
-    out["template"] = value["template"]
-    import capo_deadline.types.dependencies_list
-
-    out["dependencies"] = capo_deadline.types.dependencies_list.serialize_json(
-        value["dependencies"]
-    )
-    if "extensions" in value:
-        import capo_deadline.types.openjd_extension_name_list
-
-        out["extensions"] = (
-            capo_deadline.types.openjd_extension_name_list.serialize_json(
-                value["extensions"]
-            )
-        )
-    if "resolved_symbol_table" in value:
-        out["resolvedSymbolTable"] = value["resolved_symbol_table"]
-    return out
-
-
 def deserialize_json(data: dict) -> StepDetailsEntity:
     out: StepDetailsEntity = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

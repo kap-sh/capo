@@ -16,15 +16,6 @@ class SecurityGroupMembership(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SecurityGroupMembership) -> dict:
-    out: dict = {}
-    if "security_group_id" in value:
-        out["SecurityGroupId"] = value["security_group_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SecurityGroupMembership:
     out: SecurityGroupMembership = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupId") is not None:
@@ -35,15 +26,6 @@ def deserialize_aws_json_1_1(data: dict) -> SecurityGroupMembership:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SecurityGroupMembership) -> dict:
-    out: dict = {}
-    if "security_group_id" in value:
-        out["SecurityGroupId"] = value["security_group_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SecurityGroupMembership:
     out: SecurityGroupMembership = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupId") is not None:

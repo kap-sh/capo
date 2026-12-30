@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteStateMachineInput) -> dict:
     out: dict = {}
     out["stateMachineArn"] = value["state_machine_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteStateMachineInput:
-    out: DeleteStateMachineInput = {}  # type: ignore[typeddict-item]
-    if data.get("stateMachineArn") is not None:
-        out["state_machine_arn"] = data["stateMachineArn"]
-    else:
-        out["state_machine_arn"] = ""
-    return out

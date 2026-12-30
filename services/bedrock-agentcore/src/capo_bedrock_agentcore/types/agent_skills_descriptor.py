@@ -21,24 +21,6 @@ class AgentSkillsDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSkillsDescriptor) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.skill_md_definition
-
-    out["skillMd"] = capo_bedrock_agentcore.types.skill_md_definition.serialize_json(
-        value["skill_md"]
-    )
-    if "skill_definition" in value:
-        import capo_bedrock_agentcore.types.skill_definition
-
-        out["skillDefinition"] = (
-            capo_bedrock_agentcore.types.skill_definition.serialize_json(
-                value["skill_definition"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentSkillsDescriptor:
     out: AgentSkillsDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("skillMd") is not None:

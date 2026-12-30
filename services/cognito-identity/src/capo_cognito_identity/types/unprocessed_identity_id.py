@@ -17,21 +17,6 @@ class UnprocessedIdentityId(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnprocessedIdentityId) -> dict:
-    out: dict = {}
-    if "identity_id" in value:
-        out["IdentityId"] = value["identity_id"]
-    if "error_code" in value:
-        import capo_cognito_identity.types.error_code
-
-        out["ErrorCode"] = (
-            capo_cognito_identity.types.error_code.serialize_aws_json_1_1(
-                value["error_code"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnprocessedIdentityId:
     out: UnprocessedIdentityId = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:

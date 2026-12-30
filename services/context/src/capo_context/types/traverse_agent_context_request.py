@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_context.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_context.types.agent_context_identifier
     import capo_context.types.generic_node_id
@@ -41,33 +39,4 @@ def serialize_cbor(value: TraverseAgentContextRequest) -> dict:
     out["traversalStrategy"] = capo_context.types.traversal_strategy.serialize_cbor(
         value["traversal_strategy"]
     )
-    return out
-
-
-def deserialize_cbor(data: dict) -> TraverseAgentContextRequest:
-    out: TraverseAgentContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("agentContextId") is not None:
-        out["agent_context_id"] = data["agentContextId"]
-    else:
-        out["agent_context_id"] = ""
-    if data.get("nodeId") is not None:
-        out["node_id"] = data["nodeId"]
-    else:
-        out["node_id"] = ""
-    if data.get("traversalStrategy") is not None:
-        import capo_context.types.traversal_strategy
-
-        out["traversal_strategy"] = (
-            capo_context.types.traversal_strategy.deserialize_cbor(
-                data["traversalStrategy"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "TraverseAgentContextRequest.traversal_strategy required"
-        )
     return out

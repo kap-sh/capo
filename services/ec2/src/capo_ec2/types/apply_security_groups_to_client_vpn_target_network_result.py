@@ -18,20 +18,6 @@ class ApplySecurityGroupsToClientVpnTargetNetworkResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: ApplySecurityGroupsToClientVpnTargetNetworkResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "security_group_ids" in value:
-        import capo_ec2.types.client_vpn_security_group_id_set
-
-        capo_ec2.types.client_vpn_security_group_id_set.serialize_ec2_query(
-            value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupIds"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> ApplySecurityGroupsToClientVpnTargetNetworkResult:

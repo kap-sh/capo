@@ -14,12 +14,6 @@ class DeleteAnnotationStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAnnotationStoreResponse) -> dict:
-    out: dict = {}
-    out["status"] = value["status"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteAnnotationStoreResponse:
     out: DeleteAnnotationStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

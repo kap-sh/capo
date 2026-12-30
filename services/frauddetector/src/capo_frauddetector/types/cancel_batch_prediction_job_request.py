@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: CancelBatchPredictionJobRequest) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CancelBatchPredictionJobRequest:
-    out: CancelBatchPredictionJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    return out

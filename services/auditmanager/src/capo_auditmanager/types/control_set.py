@@ -20,21 +20,6 @@ class ControlSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlSet) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "controls" in value:
-        import capo_auditmanager.types.controls
-
-        out["controls"] = capo_auditmanager.types.controls.serialize_json(
-            value["controls"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ControlSet:
     out: ControlSet = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

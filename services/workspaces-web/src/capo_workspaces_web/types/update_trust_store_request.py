@@ -48,30 +48,3 @@ def serialize_json(value: UpdateTrustStoreRequest) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateTrustStoreRequest:
-    out: UpdateTrustStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("trustStoreArn") is not None:
-        out["trust_store_arn"] = data["trustStoreArn"]
-    else:
-        out["trust_store_arn"] = ""
-    if data.get("certificatesToAdd") is not None:
-        import capo_workspaces_web.types.certificate_list
-
-        out["certificates_to_add"] = (
-            capo_workspaces_web.types.certificate_list.deserialize_json(
-                data["certificatesToAdd"]
-            )
-        )
-    if data.get("certificatesToDelete") is not None:
-        import capo_workspaces_web.types.certificate_thumbprint_list
-
-        out["certificates_to_delete"] = (
-            capo_workspaces_web.types.certificate_thumbprint_list.deserialize_json(
-                data["certificatesToDelete"]
-            )
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

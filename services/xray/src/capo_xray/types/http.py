@@ -23,21 +23,6 @@ class Http(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Http) -> dict:
-    out: dict = {}
-    if "http_url" in value:
-        out["HttpURL"] = value["http_url"]
-    if "http_status" in value:
-        out["HttpStatus"] = value["http_status"]
-    if "http_method" in value:
-        out["HttpMethod"] = value["http_method"]
-    if "user_agent" in value:
-        out["UserAgent"] = value["user_agent"]
-    if "client_ip" in value:
-        out["ClientIp"] = value["client_ip"]
-    return out
-
-
 def deserialize_json(data: dict) -> Http:
     out: Http = {}  # type: ignore[typeddict-item]
     if data.get("HttpURL") is not None:

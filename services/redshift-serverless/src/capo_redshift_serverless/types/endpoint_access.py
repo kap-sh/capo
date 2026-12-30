@@ -40,55 +40,6 @@ class EndpointAccess(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointAccess) -> dict:
-    out: dict = {}
-    if "endpoint_name" in value:
-        out["endpointName"] = value["endpoint_name"]
-    if "endpoint_status" in value:
-        out["endpointStatus"] = value["endpoint_status"]
-    if "workgroup_name" in value:
-        out["workgroupName"] = value["workgroup_name"]
-    if "endpoint_create_time" in value:
-        import capo_redshift_serverless._protocol.serialize
-
-        out["endpointCreateTime"] = (
-            capo_redshift_serverless._protocol.serialize.fmt_date_time(
-                value["endpoint_create_time"]
-            )
-        )
-    if "port" in value:
-        out["port"] = value["port"]
-    if "address" in value:
-        out["address"] = value["address"]
-    if "subnet_ids" in value:
-        import capo_redshift_serverless.types.subnet_id_list
-
-        out["subnetIds"] = (
-            capo_redshift_serverless.types.subnet_id_list.serialize_aws_json_1_1(
-                value["subnet_ids"]
-            )
-        )
-    if "vpc_security_groups" in value:
-        import capo_redshift_serverless.types.vpc_security_group_membership_list
-
-        out["vpcSecurityGroups"] = (
-            capo_redshift_serverless.types.vpc_security_group_membership_list.serialize_aws_json_1_1(
-                value["vpc_security_groups"]
-            )
-        )
-    if "vpc_endpoint" in value:
-        import capo_redshift_serverless.types.vpc_endpoint
-
-        out["vpcEndpoint"] = (
-            capo_redshift_serverless.types.vpc_endpoint.serialize_aws_json_1_1(
-                value["vpc_endpoint"]
-            )
-        )
-    if "endpoint_arn" in value:
-        out["endpointArn"] = value["endpoint_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EndpointAccess:
     out: EndpointAccess = {}  # type: ignore[typeddict-item]
     if data.get("endpointName") is not None:

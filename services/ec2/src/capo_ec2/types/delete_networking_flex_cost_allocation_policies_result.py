@@ -23,26 +23,6 @@ class DeleteNetworkingFlexCostAllocationPoliciesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DeleteNetworkingFlexCostAllocationPoliciesResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "successful" in value:
-        import capo_ec2.types.flex_cost_allocation_policy_id_list
-
-        capo_ec2.types.flex_cost_allocation_policy_id_list.serialize_ec2_query(
-            value["successful"], pairs, f"{key_prefix}Successful"
-        )
-    if "failed" in value:
-        import capo_ec2.types.flex_cost_allocation_operation_failure_list
-
-        capo_ec2.types.flex_cost_allocation_operation_failure_list.serialize_ec2_query(
-            value["failed"], pairs, f"{key_prefix}Failed"
-        )
-
-
 def deserialize_ec2_query(
     el: Element,
 ) -> DeleteNetworkingFlexCostAllocationPoliciesResult:

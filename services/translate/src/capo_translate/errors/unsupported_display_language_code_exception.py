@@ -21,15 +21,6 @@ class UnsupportedDisplayLanguageCodeException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnsupportedDisplayLanguageCodeException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "display_language_code" in value:
-        out["DisplayLanguageCode"] = value["display_language_code"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UnsupportedDisplayLanguageCodeException_:
     out: UnsupportedDisplayLanguageCodeException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
@@ -40,15 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> UnsupportedDisplayLanguageCodeExcept
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UnsupportedDisplayLanguageCodeException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "display_language_code" in value:
-        out["DisplayLanguageCode"] = value["display_language_code"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> UnsupportedDisplayLanguageCodeException_:
     out: UnsupportedDisplayLanguageCodeException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

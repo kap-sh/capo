@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workdocs#LanguageCodeType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 LanguageCodeType: TypeAlias = Literal[
     "AR",
@@ -40,7 +40,3 @@ LanguageCodeType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: LanguageCodeType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> LanguageCodeType:
-    return cast(LanguageCodeType, data)

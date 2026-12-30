@@ -16,13 +16,6 @@ class Dimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dimension) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> Dimension:
     out: Dimension = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

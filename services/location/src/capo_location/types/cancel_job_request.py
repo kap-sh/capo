@@ -18,12 +18,3 @@ def serialize_json(value: CancelJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     return out
-
-
-def deserialize_json(data: dict) -> CancelJobRequest:
-    out: CancelJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("JobId") is not None:
-        out["job_id"] = data["JobId"]
-    else:
-        out["job_id"] = ""
-    return out

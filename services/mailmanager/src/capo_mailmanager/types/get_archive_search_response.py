@@ -31,43 +31,6 @@ class GetArchiveSearchResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetArchiveSearchResponse) -> dict:
-    out: dict = {}
-    if "archive_id" in value:
-        out["ArchiveId"] = value["archive_id"]
-    if "filters" in value:
-        import capo_mailmanager.types.archive_filters
-
-        out["Filters"] = capo_mailmanager.types.archive_filters.serialize_aws_json_1_0(
-            value["filters"]
-        )
-    if "from_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["FromTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["from_timestamp"]
-            )
-        )
-    if "to_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["ToTimestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["to_timestamp"]
-            )
-        )
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    if "status" in value:
-        import capo_mailmanager.types.search_status
-
-        out["Status"] = capo_mailmanager.types.search_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResponse:
     out: GetArchiveSearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:
@@ -108,39 +71,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetArchiveSearchResponse) -> dict:
-    out: dict = {}
-    if "archive_id" in value:
-        out["ArchiveId"] = value["archive_id"]
-    if "filters" in value:
-        import capo_mailmanager.types.archive_filters
-
-        out["Filters"] = capo_mailmanager.types.archive_filters.serialize_cbor(
-            value["filters"]
-        )
-    if "from_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["FromTimestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-            value["from_timestamp"]
-        )
-    if "to_timestamp" in value:
-        import capo_mailmanager.types._prelude.timestamp
-
-        out["ToTimestamp"] = capo_mailmanager.types._prelude.timestamp.serialize_cbor(
-            value["to_timestamp"]
-        )
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    if "status" in value:
-        import capo_mailmanager.types.search_status
-
-        out["Status"] = capo_mailmanager.types.search_status.serialize_cbor(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetArchiveSearchResponse:
     out: GetArchiveSearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:

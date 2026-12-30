@@ -24,29 +24,6 @@ class FilterLogEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterLogEventsResponse) -> dict:
-    out: dict = {}
-    if "events" in value:
-        import capo_cloudwatch_logs.types.filtered_log_events
-
-        out["events"] = (
-            capo_cloudwatch_logs.types.filtered_log_events.serialize_aws_json_1_1(
-                value["events"]
-            )
-        )
-    if "searched_log_streams" in value:
-        import capo_cloudwatch_logs.types.searched_log_streams
-
-        out["searchedLogStreams"] = (
-            capo_cloudwatch_logs.types.searched_log_streams.serialize_aws_json_1_1(
-                value["searched_log_streams"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FilterLogEventsResponse:
     out: FilterLogEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:

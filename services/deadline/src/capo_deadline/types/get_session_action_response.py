@@ -55,67 +55,6 @@ class GetSessionActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionActionResponse) -> dict:
-    out: dict = {}
-    out["sessionActionId"] = value["session_action_id"]
-    import capo_deadline.types.session_action_status
-
-    out["status"] = capo_deadline.types.session_action_status.serialize_json(
-        value["status"]
-    )
-    if "started_at" in value:
-        import capo_deadline.types.started_at
-
-        out["startedAt"] = capo_deadline.types.started_at.serialize_json(
-            value["started_at"]
-        )
-    if "ended_at" in value:
-        import capo_deadline.types.ended_at
-
-        out["endedAt"] = capo_deadline.types.ended_at.serialize_json(value["ended_at"])
-    if "worker_updated_at" in value:
-        import capo_deadline.types.timestamp
-
-        out["workerUpdatedAt"] = capo_deadline.types.timestamp.serialize_json(
-            value["worker_updated_at"]
-        )
-    if "progress_percent" in value:
-        out["progressPercent"] = (
-            "NaN"
-            if value["progress_percent"] != value["progress_percent"]
-            else "Infinity"
-            if value["progress_percent"] == float("inf")
-            else "-Infinity"
-            if value["progress_percent"] == float("-inf")
-            else value["progress_percent"]
-        )
-    if "manifests" in value:
-        import capo_deadline.types.task_run_manifest_properties_list_response
-
-        out["manifests"] = (
-            capo_deadline.types.task_run_manifest_properties_list_response.serialize_json(
-                value["manifests"]
-            )
-        )
-    out["sessionId"] = value["session_id"]
-    if "process_exit_code" in value:
-        out["processExitCode"] = value["process_exit_code"]
-    if "progress_message" in value:
-        out["progressMessage"] = value["progress_message"]
-    if "acquired_limits" in value:
-        import capo_deadline.types.acquired_limits
-
-        out["acquiredLimits"] = capo_deadline.types.acquired_limits.serialize_json(
-            value["acquired_limits"]
-        )
-    import capo_deadline.types.session_action_definition
-
-    out["definition"] = capo_deadline.types.session_action_definition.serialize_json(
-        value["definition"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSessionActionResponse:
     out: GetSessionActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionActionId") is not None:

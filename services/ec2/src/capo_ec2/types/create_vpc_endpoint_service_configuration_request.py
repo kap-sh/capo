@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -98,67 +96,3 @@ def serialize_ec2_query(
         capo_ec2.types.tag_specification_list.serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
-
-
-def deserialize_ec2_query(el: Element) -> CreateVpcEndpointServiceConfigurationRequest:
-    out: CreateVpcEndpointServiceConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_acceptance_required = el.find("AcceptanceRequired")
-    if child_acceptance_required is not None:
-        out["acceptance_required"] = (
-            child_acceptance_required.text or ""
-        ).lower() == "true"
-    child_private_dns_name = el.find("PrivateDnsName")
-    if child_private_dns_name is not None:
-        out["private_dns_name"] = str(child_private_dns_name.text or "")
-    child_network_load_balancer_arns = el.find("NetworkLoadBalancerArn")
-    if child_network_load_balancer_arns is not None:
-        import capo_ec2.types.value_string_list
-
-        out["network_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_network_load_balancer_arns
-            )
-        )
-    child_gateway_load_balancer_arns = el.find("GatewayLoadBalancerArn")
-    if child_gateway_load_balancer_arns is not None:
-        import capo_ec2.types.value_string_list
-
-        out["gateway_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_gateway_load_balancer_arns
-            )
-        )
-    child_supported_ip_address_types = el.find("SupportedIpAddressType")
-    if child_supported_ip_address_types is not None:
-        import capo_ec2.types.value_string_list
-
-        out["supported_ip_address_types"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_supported_ip_address_types
-            )
-        )
-    child_supported_regions = el.find("SupportedRegion")
-    if child_supported_regions is not None:
-        import capo_ec2.types.value_string_list
-
-        out["supported_regions"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_supported_regions
-            )
-        )
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    child_tag_specifications = el.find("TagSpecification")
-    if child_tag_specifications is not None:
-        import capo_ec2.types.tag_specification_list
-
-        out["tag_specifications"] = (
-            capo_ec2.types.tag_specification_list.deserialize_ec2_query(
-                child_tag_specifications
-            )
-        )
-    return out

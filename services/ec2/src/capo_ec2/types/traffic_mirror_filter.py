@@ -35,45 +35,6 @@ class TrafficMirrorFilter(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TrafficMirrorFilter, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "traffic_mirror_filter_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TrafficMirrorFilterId",
-                str(value["traffic_mirror_filter_id"]),
-            )
-        )
-    if "ingress_filter_rules" in value:
-        import capo_ec2.types.traffic_mirror_filter_rule_list
-
-        capo_ec2.types.traffic_mirror_filter_rule_list.serialize_ec2_query(
-            value["ingress_filter_rules"], pairs, f"{key_prefix}IngressFilterRuleSet"
-        )
-    if "egress_filter_rules" in value:
-        import capo_ec2.types.traffic_mirror_filter_rule_list
-
-        capo_ec2.types.traffic_mirror_filter_rule_list.serialize_ec2_query(
-            value["egress_filter_rules"], pairs, f"{key_prefix}EgressFilterRuleSet"
-        )
-    if "network_services" in value:
-        import capo_ec2.types.traffic_mirror_network_service_list
-
-        capo_ec2.types.traffic_mirror_network_service_list.serialize_ec2_query(
-            value["network_services"], pairs, f"{key_prefix}NetworkServiceSet"
-        )
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TrafficMirrorFilter:
     out: TrafficMirrorFilter = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_filter_id = el.find("trafficMirrorFilterId")

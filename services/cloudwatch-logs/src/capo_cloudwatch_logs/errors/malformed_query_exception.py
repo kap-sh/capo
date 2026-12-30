@@ -20,21 +20,6 @@ class MalformedQueryException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MalformedQueryException_) -> dict:
-    out: dict = {}
-    if "query_compile_error" in value:
-        import capo_cloudwatch_logs.types.query_compile_error
-
-        out["queryCompileError"] = (
-            capo_cloudwatch_logs.types.query_compile_error.serialize_aws_json_1_1(
-                value["query_compile_error"]
-            )
-        )
-    if "message" in value:
-        out["message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MalformedQueryException_:
     out: MalformedQueryException_ = {}  # type: ignore[typeddict-item]
     if data.get("queryCompileError") is not None:

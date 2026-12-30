@@ -36,38 +36,6 @@ class LineageNodeTypeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineageNodeTypeItem) -> dict:
-    out: dict = {}
-    out["domainId"] = value["domain_id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "created_by" in value:
-        out["createdBy"] = value["created_by"]
-    if "updated_at" in value:
-        import capo_datazone.types.updated_at
-
-        out["updatedAt"] = capo_datazone.types.updated_at.serialize_json(
-            value["updated_at"]
-        )
-    if "updated_by" in value:
-        out["updatedBy"] = value["updated_by"]
-    out["revision"] = value["revision"]
-    import capo_datazone.types.forms_output_map
-
-    out["formsOutput"] = capo_datazone.types.forms_output_map.serialize_json(
-        value["forms_output"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> LineageNodeTypeItem:
     out: LineageNodeTypeItem = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:

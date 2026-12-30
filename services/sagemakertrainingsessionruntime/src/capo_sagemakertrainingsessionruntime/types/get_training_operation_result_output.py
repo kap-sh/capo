@@ -26,36 +26,6 @@ class GetTrainingOperationResultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTrainingOperationResultOutput) -> dict:
-    out: dict = {}
-    import capo_sagemakertrainingsessionruntime.types.request_status
-
-    out["status"] = (
-        capo_sagemakertrainingsessionruntime.types.request_status.serialize_json(
-            value["status"]
-        )
-    )
-    if "operation_result" in value:
-        import capo_sagemakertrainingsessionruntime.types.operation_result
-
-        out["operationResult"] = (
-            capo_sagemakertrainingsessionruntime.types.operation_result.serialize_json(
-                value["operation_result"]
-            )
-        )
-    if "error_details" in value:
-        out["errorDetails"] = value["error_details"]
-    if "token_usage" in value:
-        import capo_sagemakertrainingsessionruntime.types.training_token_usage
-
-        out["tokenUsage"] = (
-            capo_sagemakertrainingsessionruntime.types.training_token_usage.serialize_json(
-                value["token_usage"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetTrainingOperationResultOutput:
     out: GetTrainingOperationResultOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

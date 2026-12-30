@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_location.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_location.types.map_configuration
     import capo_location.types.pricing_plan
@@ -46,31 +44,6 @@ def serialize_json(value: CreateMapRequest) -> dict:
         import capo_location.types.tag_map
 
         out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> CreateMapRequest:
-    out: CreateMapRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MapName") is not None:
-        out["map_name"] = data["MapName"]
-    else:
-        out["map_name"] = ""
-    if data.get("Configuration") is not None:
-        import capo_location.types.map_configuration
-
-        out["configuration"] = capo_location.types.map_configuration.deserialize_json(
-            data["Configuration"]
-        )
-    else:
-        raise DeserializationError("CreateMapRequest.configuration required")
-    if data.get("PricingPlan") is not None:
-        out["pricing_plan"] = data["PricingPlan"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_location.types.tag_map
-
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
     return out
 
 

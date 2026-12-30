@@ -16,15 +16,6 @@ class DescribePartnerEventSourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePartnerEventSourceResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribePartnerEventSourceResponse:
     out: DescribePartnerEventSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

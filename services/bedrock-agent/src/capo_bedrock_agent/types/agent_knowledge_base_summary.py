@@ -25,26 +25,6 @@ class AgentKnowledgeBaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentKnowledgeBaseSummary) -> dict:
-    out: dict = {}
-    out["knowledgeBaseId"] = value["knowledge_base_id"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agent.types.knowledge_base_state
-
-    out["knowledgeBaseState"] = (
-        capo_bedrock_agent.types.knowledge_base_state.serialize_json(
-            value["knowledge_base_state"]
-        )
-    )
-    import capo_bedrock_agent.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agent.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AgentKnowledgeBaseSummary:
     out: AgentKnowledgeBaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:

@@ -22,18 +22,3 @@ def serialize_json(value: PutAgentPreferencesRequest) -> dict:
         value["preferences"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutAgentPreferencesRequest:
-    out: PutAgentPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("preferences") is not None:
-        import capo_wellarchitected.types.preference_updates
-
-        out["preferences"] = (
-            capo_wellarchitected.types.preference_updates.deserialize_json(
-                data["preferences"]
-            )
-        )
-    else:
-        out["preferences"] = []
-    return out

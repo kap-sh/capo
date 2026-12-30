@@ -40,27 +40,6 @@ def serialize_json(value: UpdateDocumentVersionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateDocumentVersionRequest:
-    out: UpdateDocumentVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DocumentId") is not None:
-        out["document_id"] = data["DocumentId"]
-    else:
-        out["document_id"] = ""
-    if data.get("VersionId") is not None:
-        out["version_id"] = data["VersionId"]
-    else:
-        out["version_id"] = ""
-    if data.get("VersionStatus") is not None:
-        import capo_workdocs.types.document_version_status
-
-        out["version_status"] = (
-            capo_workdocs.types.document_version_status.deserialize_json(
-                data["VersionStatus"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateDocumentVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

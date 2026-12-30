@@ -28,12 +28,3 @@ def serialize_aws_json_1_0(value: UpdateIamIdentityCenterConfigOptions) -> dict:
     if "group_attribute" in value:
         out["groupAttribute"] = value["group_attribute"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdateIamIdentityCenterConfigOptions:
-    out: UpdateIamIdentityCenterConfigOptions = {}  # type: ignore[typeddict-item]
-    if data.get("userAttribute") is not None:
-        out["user_attribute"] = data["userAttribute"]
-    if data.get("groupAttribute") is not None:
-        out["group_attribute"] = data["groupAttribute"]
-    return out

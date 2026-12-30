@@ -20,16 +20,3 @@ class DeleteAgentContextRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAgentContextRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAgentContextRequest:
-    out: DeleteAgentContextRequest = {}  # type: ignore[typeddict-item]
-    if data.get("profileArn") is not None:
-        out["profile_arn"] = data["profileArn"]
-    else:
-        out["profile_arn"] = ""
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = ""
-    return out

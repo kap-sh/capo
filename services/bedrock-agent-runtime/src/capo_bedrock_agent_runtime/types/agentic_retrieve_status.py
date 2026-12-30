@@ -11,9 +11,5 @@ AgenticRetrieveStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AgenticRetrieveStatus:
     return cast(AgenticRetrieveStatus, data)

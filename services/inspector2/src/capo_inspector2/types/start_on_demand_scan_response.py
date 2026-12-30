@@ -14,12 +14,6 @@ class StartOnDemandScanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOnDemandScanResponse) -> dict:
-    out: dict = {}
-    out["scanId"] = value["scan_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartOnDemandScanResponse:
     out: StartOnDemandScanResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanId") is not None:

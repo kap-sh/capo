@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.codegurusecurity#ScanType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ScanType: TypeAlias = Literal[
     "Standard",
@@ -11,7 +11,3 @@ ScanType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ScanType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ScanType:
-    return cast(ScanType, data)

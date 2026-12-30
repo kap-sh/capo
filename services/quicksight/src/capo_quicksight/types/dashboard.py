@@ -37,47 +37,6 @@ class Dashboard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dashboard) -> dict:
-    out: dict = {}
-    if "dashboard_id" in value:
-        out["DashboardId"] = value["dashboard_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "version" in value:
-        import capo_quicksight.types.dashboard_version
-
-        out["Version"] = capo_quicksight.types.dashboard_version.serialize_json(
-            value["version"]
-        )
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_published_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastPublishedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_published_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "link_entities" in value:
-        import capo_quicksight.types.link_entity_arn_list
-
-        out["LinkEntities"] = capo_quicksight.types.link_entity_arn_list.serialize_json(
-            value["link_entities"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Dashboard:
     out: Dashboard = {}  # type: ignore[typeddict-item]
     if data.get("DashboardId") is not None:

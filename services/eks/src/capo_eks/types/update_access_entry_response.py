@@ -14,17 +14,6 @@ class UpdateAccessEntryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessEntryResponse) -> dict:
-    out: dict = {}
-    if "access_entry" in value:
-        import capo_eks.types.access_entry
-
-        out["accessEntry"] = capo_eks.types.access_entry.serialize_json(
-            value["access_entry"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAccessEntryResponse:
     out: UpdateAccessEntryResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessEntry") is not None:

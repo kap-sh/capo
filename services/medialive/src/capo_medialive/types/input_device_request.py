@@ -19,10 +19,3 @@ def serialize_json(value: InputDeviceRequest) -> dict:
     if "id" in value:
         out["id"] = value["id"]
     return out
-
-
-def deserialize_json(data: dict) -> InputDeviceRequest:
-    out: InputDeviceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    return out

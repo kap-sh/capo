@@ -27,16 +27,3 @@ def serialize_json(value: BatchDisableStandardsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchDisableStandardsRequest:
-    out: BatchDisableStandardsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("StandardsSubscriptionArns") is not None:
-        import capo_securityhub.types.standards_subscription_arns
-
-        out["standards_subscription_arns"] = (
-            capo_securityhub.types.standards_subscription_arns.deserialize_json(
-                data["StandardsSubscriptionArns"]
-            )
-        )
-    return out

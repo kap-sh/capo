@@ -29,31 +29,6 @@ class DevicePool(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DevicePool) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "type" in value:
-        import capo_device_farm.types.device_pool_type
-
-        out["type"] = capo_device_farm.types.device_pool_type.serialize_aws_json_1_1(
-            value["type"]
-        )
-    if "rules" in value:
-        import capo_device_farm.types.rules
-
-        out["rules"] = capo_device_farm.types.rules.serialize_aws_json_1_1(
-            value["rules"]
-        )
-    if "max_devices" in value:
-        out["maxDevices"] = value["max_devices"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DevicePool:
     out: DevicePool = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

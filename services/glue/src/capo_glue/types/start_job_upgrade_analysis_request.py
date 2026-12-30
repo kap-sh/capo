@@ -32,22 +32,3 @@ def serialize_aws_json_1_1(value: StartJobUpgradeAnalysisRequest) -> dict:
             value["upgrade_consent"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartJobUpgradeAnalysisRequest:
-    out: StartJobUpgradeAnalysisRequest = {}  # type: ignore[typeddict-item]
-    if data.get("jobName") is not None:
-        out["job_name"] = data["jobName"]
-    else:
-        out["job_name"] = ""
-    if data.get("analysisId") is not None:
-        out["analysis_id"] = data["analysisId"]
-    if data.get("upgradeConsent") is not None:
-        import capo_glue.types.upgrade_consent
-
-        out["upgrade_consent"] = (
-            capo_glue.types.upgrade_consent.deserialize_aws_json_1_1(
-                data["upgradeConsent"]
-            )
-        )
-    return out

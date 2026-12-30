@@ -32,21 +32,6 @@ class ColumnLineageEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnLineageEntry) -> dict:
-    out: dict = {}
-    out["column"] = value["column"]
-    out["sourceColumn"] = value["source_column"]
-    out["sourceName"] = value["source_name"]
-    out["sourceId"] = value["source_id"]
-    import capo_cleanrooms.types.base_table_dependency_type
-
-    out["sourceType"] = capo_cleanrooms.types.base_table_dependency_type.serialize_json(
-        value["source_type"]
-    )
-    out["sourceAccountId"] = value["source_account_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> ColumnLineageEntry:
     out: ColumnLineageEntry = {}  # type: ignore[typeddict-item]
     if data.get("column") is not None:

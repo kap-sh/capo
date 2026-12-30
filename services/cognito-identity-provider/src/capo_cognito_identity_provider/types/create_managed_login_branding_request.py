@@ -59,28 +59,3 @@ def serialize_aws_json_1_1(value: CreateManagedLoginBrandingRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateManagedLoginBrandingRequest:
-    out: CreateManagedLoginBrandingRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("ClientId") is not None:
-        out["client_id"] = data["ClientId"]
-    if data.get("ManagedLoginBrandingName") is not None:
-        out["managed_login_branding_name"] = data["ManagedLoginBrandingName"]
-    if data.get("UseCognitoProvidedValues") is not None:
-        out["use_cognito_provided_values"] = data["UseCognitoProvidedValues"]
-    if data.get("Settings") is not None:
-        out["settings"] = data["Settings"]
-    if data.get("Assets") is not None:
-        import capo_cognito_identity_provider.types.asset_list_type
-
-        out["assets"] = (
-            capo_cognito_identity_provider.types.asset_list_type.deserialize_aws_json_1_1(
-                data["Assets"]
-            )
-        )
-    return out

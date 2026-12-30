@@ -19,20 +19,6 @@ class DescribeUserGroupsResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DescribeUserGroupsResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "user_groups" in value:
-        import capo_elasticache.types.user_group_list
-
-        capo_elasticache.types.user_group_list.serialize_query(
-            value["user_groups"], pairs, f"{key_prefix}UserGroups"
-        )
-    if "marker" in value:
-        pairs.append((f"{key_prefix}Marker", str(value["marker"])))
-
-
 def deserialize_query(el: Element) -> DescribeUserGroupsResult:
     out: DescribeUserGroupsResult = {}  # type: ignore[typeddict-item]
     child_user_groups = el.find("UserGroups")

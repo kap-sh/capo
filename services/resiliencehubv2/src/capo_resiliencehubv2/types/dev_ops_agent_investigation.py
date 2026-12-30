@@ -30,39 +30,6 @@ class DevOpsAgentInvestigation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DevOpsAgentInvestigation) -> dict:
-    out: dict = {}
-    if "verdict" in value:
-        import capo_resiliencehubv2.types.dev_ops_agent_verdict
-
-        out["verdict"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_verdict.serialize_json(
-                value["verdict"]
-            )
-        )
-    if "confidence" in value:
-        import capo_resiliencehubv2.types.dev_ops_agent_confidence
-
-        out["confidence"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_confidence.serialize_json(
-                value["confidence"]
-            )
-        )
-    if "deep_link" in value:
-        out["deepLink"] = value["deep_link"]
-    if "status" in value:
-        import capo_resiliencehubv2.types.dev_ops_agent_investigation_status
-
-        out["status"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_investigation_status.serialize_json(
-                value["status"]
-            )
-        )
-    if "summary" in value:
-        out["summary"] = value["summary"]
-    return out
-
-
 def deserialize_json(data: dict) -> DevOpsAgentInvestigation:
     out: DevOpsAgentInvestigation = {}  # type: ignore[typeddict-item]
     if data.get("verdict") is not None:

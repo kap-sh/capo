@@ -19,9 +19,5 @@ BridgeState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BridgeState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BridgeState:
     return cast(BridgeState, data)

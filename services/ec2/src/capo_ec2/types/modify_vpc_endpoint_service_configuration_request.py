@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -149,99 +147,3 @@ def serialize_ec2_query(
             pairs,
             f"{key_prefix}RemoveSupportedRegion",
         )
-
-
-def deserialize_ec2_query(el: Element) -> ModifyVpcEndpointServiceConfigurationRequest:
-    out: ModifyVpcEndpointServiceConfigurationRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_service_id = el.find("ServiceId")
-    if child_service_id is not None:
-        out["service_id"] = str(child_service_id.text or "")
-    child_private_dns_name = el.find("PrivateDnsName")
-    if child_private_dns_name is not None:
-        out["private_dns_name"] = str(child_private_dns_name.text or "")
-    child_remove_private_dns_name = el.find("RemovePrivateDnsName")
-    if child_remove_private_dns_name is not None:
-        out["remove_private_dns_name"] = (
-            child_remove_private_dns_name.text or ""
-        ).lower() == "true"
-    child_acceptance_required = el.find("AcceptanceRequired")
-    if child_acceptance_required is not None:
-        out["acceptance_required"] = (
-            child_acceptance_required.text or ""
-        ).lower() == "true"
-    child_add_network_load_balancer_arns = el.find("AddNetworkLoadBalancerArn")
-    if child_add_network_load_balancer_arns is not None:
-        import capo_ec2.types.value_string_list
-
-        out["add_network_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_add_network_load_balancer_arns
-            )
-        )
-    child_remove_network_load_balancer_arns = el.find("RemoveNetworkLoadBalancerArn")
-    if child_remove_network_load_balancer_arns is not None:
-        import capo_ec2.types.value_string_list
-
-        out["remove_network_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_remove_network_load_balancer_arns
-            )
-        )
-    child_add_gateway_load_balancer_arns = el.find("AddGatewayLoadBalancerArn")
-    if child_add_gateway_load_balancer_arns is not None:
-        import capo_ec2.types.value_string_list
-
-        out["add_gateway_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_add_gateway_load_balancer_arns
-            )
-        )
-    child_remove_gateway_load_balancer_arns = el.find("RemoveGatewayLoadBalancerArn")
-    if child_remove_gateway_load_balancer_arns is not None:
-        import capo_ec2.types.value_string_list
-
-        out["remove_gateway_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_remove_gateway_load_balancer_arns
-            )
-        )
-    child_add_supported_ip_address_types = el.find("AddSupportedIpAddressType")
-    if child_add_supported_ip_address_types is not None:
-        import capo_ec2.types.value_string_list
-
-        out["add_supported_ip_address_types"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_add_supported_ip_address_types
-            )
-        )
-    child_remove_supported_ip_address_types = el.find("RemoveSupportedIpAddressType")
-    if child_remove_supported_ip_address_types is not None:
-        import capo_ec2.types.value_string_list
-
-        out["remove_supported_ip_address_types"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_remove_supported_ip_address_types
-            )
-        )
-    child_add_supported_regions = el.find("AddSupportedRegion")
-    if child_add_supported_regions is not None:
-        import capo_ec2.types.value_string_list
-
-        out["add_supported_regions"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_add_supported_regions
-            )
-        )
-    child_remove_supported_regions = el.find("RemoveSupportedRegion")
-    if child_remove_supported_regions is not None:
-        import capo_ec2.types.value_string_list
-
-        out["remove_supported_regions"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
-                child_remove_supported_regions
-            )
-        )
-    return out

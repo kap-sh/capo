@@ -16,18 +16,6 @@ class DescribeBatchLoadTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeBatchLoadTaskResponse) -> dict:
-    out: dict = {}
-    import capo_timestream_write.types.batch_load_task_description
-
-    out["BatchLoadTaskDescription"] = (
-        capo_timestream_write.types.batch_load_task_description.serialize_aws_json_1_0(
-            value["batch_load_task_description"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DescribeBatchLoadTaskResponse:
     out: DescribeBatchLoadTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("BatchLoadTaskDescription") is not None:

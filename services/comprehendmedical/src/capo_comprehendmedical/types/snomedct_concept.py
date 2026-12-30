@@ -19,25 +19,6 @@ class SNOMEDCTConcept(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SNOMEDCTConcept) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "score" in value:
-        out["Score"] = (
-            "NaN"
-            if value["score"] != value["score"]
-            else "Infinity"
-            if value["score"] == float("inf")
-            else "-Infinity"
-            if value["score"] == float("-inf")
-            else value["score"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTConcept:
     out: SNOMEDCTConcept = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -50,17 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTConcept:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SNOMEDCTConcept) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "score" in value:
-        out["Score"] = value["score"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> SNOMEDCTConcept:
     out: SNOMEDCTConcept = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

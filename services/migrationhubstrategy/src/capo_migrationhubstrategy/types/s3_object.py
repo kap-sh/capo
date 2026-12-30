@@ -17,15 +17,6 @@ class S3Object(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Object) -> dict:
-    out: dict = {}
-    if "s3_bucket" in value:
-        out["s3Bucket"] = value["s3_bucket"]
-    if "s3key" in value:
-        out["s3key"] = value["s3key"]
-    return out
-
-
 def deserialize_json(data: dict) -> S3Object:
     out: S3Object = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:

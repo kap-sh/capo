@@ -23,14 +23,3 @@ def serialize_json(value: GetRetrievedTracesGraphRequest) -> dict:
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> GetRetrievedTracesGraphRequest:
-    out: GetRetrievedTracesGraphRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RetrievalToken") is not None:
-        out["retrieval_token"] = data["RetrievalToken"]
-    else:
-        out["retrieval_token"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

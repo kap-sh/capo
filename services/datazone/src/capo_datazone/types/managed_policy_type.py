@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#ManagedPolicyType``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 ManagedPolicyType: TypeAlias = Literal[
     "CREATE_DOMAIN_UNIT",
@@ -23,7 +23,3 @@ ManagedPolicyType: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: ManagedPolicyType) -> str:
     return value
-
-
-def deserialize_json(data: str) -> ManagedPolicyType:
-    return cast(ManagedPolicyType, data)

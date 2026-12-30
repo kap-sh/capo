@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteModelRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteModelRequest:
-    out: DeleteModelRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ModelName") is not None:
-        out["model_name"] = data["ModelName"]
-    else:
-        out["model_name"] = ""
-    return out

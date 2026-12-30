@@ -24,22 +24,6 @@ class AppliedExtension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppliedExtension) -> dict:
-    out: dict = {}
-    if "extension_id" in value:
-        out["ExtensionId"] = value["extension_id"]
-    if "extension_association_id" in value:
-        out["ExtensionAssociationId"] = value["extension_association_id"]
-    out["VersionNumber"] = value.get("version_number", 0)
-    if "parameters" in value:
-        import capo_appconfig.types.parameter_value_map
-
-        out["Parameters"] = capo_appconfig.types.parameter_value_map.serialize_json(
-            value["parameters"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppliedExtension:
     out: AppliedExtension = {}  # type: ignore[typeddict-item]
     if data.get("ExtensionId") is not None:

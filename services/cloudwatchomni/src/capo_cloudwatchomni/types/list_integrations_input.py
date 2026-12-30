@@ -50,28 +50,3 @@ def serialize_cbor(value: ListIntegrationsInput) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_cbor(data: dict) -> ListIntegrationsInput:
-    out: ListIntegrationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("integrationType") is not None:
-        import capo_cloudwatchomni.types.integration_type
-
-        out["integration_type"] = (
-            capo_cloudwatchomni.types.integration_type.deserialize_cbor(
-                data["integrationType"]
-            )
-        )
-    if data.get("status") is not None:
-        import capo_cloudwatchomni.types.integration_status
-
-        out["status"] = capo_cloudwatchomni.types.integration_status.deserialize_cbor(
-            data["status"]
-        )
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

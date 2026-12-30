@@ -4,9 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_sts._protocol.xml import Element
-from capo_sts.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_sts.types.minimum_session_token_size_type
     import capo_sts.types.policy_descriptor_type
@@ -48,32 +45,3 @@ def serialize_query(
                 str(value["minimum_session_token_size"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> AssumeRootRequest:
-    out: AssumeRootRequest = {}  # type: ignore[typeddict-item]
-    child_target_principal = el.find("TargetPrincipal")
-    if child_target_principal is not None:
-        out["target_principal"] = str(child_target_principal.text or "")
-    else:
-        out["target_principal"] = ""
-    child_task_policy_arn = el.find("TaskPolicyArn")
-    if child_task_policy_arn is not None:
-        import capo_sts.types.policy_descriptor_type
-
-        out["task_policy_arn"] = (
-            capo_sts.types.policy_descriptor_type.deserialize_query(
-                child_task_policy_arn
-            )
-        )
-    else:
-        raise DeserializationError("AssumeRootRequest.task_policy_arn required")
-    child_duration_seconds = el.find("DurationSeconds")
-    if child_duration_seconds is not None:
-        out["duration_seconds"] = int(child_duration_seconds.text or "")
-    child_minimum_session_token_size = el.find("MinimumSessionTokenSize")
-    if child_minimum_session_token_size is not None:
-        out["minimum_session_token_size"] = int(
-            child_minimum_session_token_size.text or ""
-        )
-    return out

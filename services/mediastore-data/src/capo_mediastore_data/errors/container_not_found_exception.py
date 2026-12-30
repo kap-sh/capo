@@ -16,13 +16,6 @@ class ContainerNotFoundException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerNotFoundException_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> ContainerNotFoundException_:
     out: ContainerNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

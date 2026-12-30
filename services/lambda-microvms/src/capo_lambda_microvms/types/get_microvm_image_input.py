@@ -19,12 +19,3 @@ class GetMicrovmImageInput(TypedDict, closed=True):
 def serialize_json(value: GetMicrovmImageInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetMicrovmImageInput:
-    out: GetMicrovmImageInput = {}  # type: ignore[typeddict-item]
-    if data.get("imageIdentifier") is not None:
-        out["image_identifier"] = data["imageIdentifier"]
-    else:
-        out["image_identifier"] = ""
-    return out

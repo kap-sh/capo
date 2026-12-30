@@ -2,7 +2,7 @@
 
 from typing_extensions import TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 
 class PutJobTaggingResult(TypedDict, closed=True):
@@ -10,10 +10,6 @@ class PutJobTaggingResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutJobTaggingResult, parent: Element, tag: str) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> PutJobTaggingResult:
     out: PutJobTaggingResult = {}  # type: ignore[typeddict-item]
     return out

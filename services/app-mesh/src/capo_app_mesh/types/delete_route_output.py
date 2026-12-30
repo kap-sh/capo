@@ -16,14 +16,6 @@ class DeleteRouteOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRouteOutput) -> dict:
-    out: dict = {}
-    import capo_app_mesh.types.route_data
-
-    out["route"] = capo_app_mesh.types.route_data.serialize_json(value["route"])
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteRouteOutput:
     out: DeleteRouteOutput = {}  # type: ignore[typeddict-item]
     if data.get("route") is not None:

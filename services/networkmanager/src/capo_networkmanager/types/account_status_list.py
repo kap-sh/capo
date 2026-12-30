@@ -11,15 +11,6 @@ AccountStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountStatusList) -> list:
-    import capo_networkmanager.types.account_status
-
-    out: list = []
-    for item in value:
-        out.append(capo_networkmanager.types.account_status.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AccountStatusList:
     import capo_networkmanager.types.account_status
 

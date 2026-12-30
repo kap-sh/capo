@@ -19,21 +19,6 @@ class ImportCustomWorkspaceImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportCustomWorkspaceImageResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "state" in value:
-        import capo_workspaces.types.custom_workspace_image_import_state
-
-        out["State"] = (
-            capo_workspaces.types.custom_workspace_image_import_state.serialize_aws_json_1_1(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportCustomWorkspaceImageResult:
     out: ImportCustomWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ImportCustomWorkspaceImageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportCustomWorkspaceImageResult) -> dict:
-    out: dict = {}
-    if "image_id" in value:
-        out["ImageId"] = value["image_id"]
-    if "state" in value:
-        import capo_workspaces.types.custom_workspace_image_import_state
-
-        out["State"] = (
-            capo_workspaces.types.custom_workspace_image_import_state.serialize_cbor(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ImportCustomWorkspaceImageResult:
     out: ImportCustomWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:

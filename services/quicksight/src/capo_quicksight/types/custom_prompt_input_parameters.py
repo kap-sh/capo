@@ -43,21 +43,6 @@ def serialize_json(value: CustomPromptInputParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomPromptInputParameters:
-    out: CustomPromptInputParameters = {}  # type: ignore[typeddict-item]
-    if data.get("ResponseLength") is not None:
-        out["response_length"] = data["ResponseLength"]
-    if data.get("OutputStyle") is not None:
-        out["output_style"] = data["OutputStyle"]
-    if data.get("Identity") is not None:
-        out["identity"] = data["Identity"]
-    if data.get("Tone") is not None:
-        out["tone"] = data["Tone"]
-    if data.get("CustomInstructions") is not None:
-        out["custom_instructions"] = data["CustomInstructions"]
-    return out
-
-
 def redact_sensitive(value: CustomPromptInputParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "response_length" in value:

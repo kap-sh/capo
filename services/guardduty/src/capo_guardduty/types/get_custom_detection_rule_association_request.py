@@ -20,16 +20,3 @@ class GetCustomDetectionRuleAssociationRequest(TypedDict, closed=True):
 def serialize_json(value: GetCustomDetectionRuleAssociationRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetCustomDetectionRuleAssociationRequest:
-    out: GetCustomDetectionRuleAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RuleId") is not None:
-        out["rule_id"] = data["RuleId"]
-    else:
-        out["rule_id"] = ""
-    if data.get("AssociationId") is not None:
-        out["association_id"] = data["AssociationId"]
-    else:
-        out["association_id"] = ""
-    return out

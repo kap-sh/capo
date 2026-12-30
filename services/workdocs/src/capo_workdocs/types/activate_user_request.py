@@ -24,15 +24,6 @@ def serialize_json(value: ActivateUserRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActivateUserRequest:
-    out: ActivateUserRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserId") is not None:
-        out["user_id"] = data["UserId"]
-    else:
-        out["user_id"] = ""
-    return out
-
-
 def redact_sensitive(value: ActivateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:

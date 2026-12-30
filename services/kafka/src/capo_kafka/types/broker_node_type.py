@@ -10,9 +10,5 @@ BrokerNodeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerNodeType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> BrokerNodeType:
     return cast(BrokerNodeType, data)

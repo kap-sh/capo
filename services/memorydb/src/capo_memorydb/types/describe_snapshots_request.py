@@ -43,23 +43,6 @@ def serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DescribeSnapshotsRequest:
-    out: DescribeSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    if data.get("SnapshotName") is not None:
-        out["snapshot_name"] = data["SnapshotName"]
-    if data.get("Source") is not None:
-        out["source"] = data["Source"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ShowDetail") is not None:
-        out["show_detail"] = data["ShowDetail"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeSnapshotsRequest) -> dict:
     out: dict = {}
@@ -75,21 +58,4 @@ def serialize_cbor(value: DescribeSnapshotsRequest) -> dict:
         out["MaxResults"] = value["max_results"]
     if "show_detail" in value:
         out["ShowDetail"] = value["show_detail"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeSnapshotsRequest:
-    out: DescribeSnapshotsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClusterName") is not None:
-        out["cluster_name"] = data["ClusterName"]
-    if data.get("SnapshotName") is not None:
-        out["snapshot_name"] = data["SnapshotName"]
-    if data.get("Source") is not None:
-        out["source"] = data["Source"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("ShowDetail") is not None:
-        out["show_detail"] = data["ShowDetail"]
     return out

@@ -34,28 +34,3 @@ def serialize_json(value: ResetCacheInput) -> dict:
         value["cache_tags"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> ResetCacheInput:
-    out: ResetCacheInput = {}  # type: ignore[typeddict-item]
-    if data.get("AppName") is not None:
-        out["app_name"] = data["AppName"]
-    else:
-        out["app_name"] = ""
-    if data.get("EnvironmentName") is not None:
-        out["environment_name"] = data["EnvironmentName"]
-    else:
-        out["environment_name"] = ""
-    if data.get("DeploymentId") is not None:
-        out["deployment_id"] = data["DeploymentId"]
-    else:
-        out["deployment_id"] = ""
-    if data.get("CacheTags") is not None:
-        import capo_amplifygen3.types.cache_tag_list
-
-        out["cache_tags"] = capo_amplifygen3.types.cache_tag_list.deserialize_json(
-            data["CacheTags"]
-        )
-    else:
-        out["cache_tags"] = []
-    return out

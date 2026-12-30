@@ -16,9 +16,5 @@ CanaryState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryState) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> CanaryState:
     return cast(CanaryState, data)

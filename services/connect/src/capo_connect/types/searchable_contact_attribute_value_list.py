@@ -15,9 +15,5 @@ def serialize_json(value: SearchableContactAttributeValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SearchableContactAttributeValueList:
-    return [item for item in data if item is not None]
-
-
 def redact_sensitive(value: SearchableContactAttributeValueList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

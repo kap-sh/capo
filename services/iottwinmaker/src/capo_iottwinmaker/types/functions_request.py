@@ -20,14 +20,3 @@ def serialize_json(input_to_serialize: FunctionsRequest) -> dict:
 
         out[key] = capo_iottwinmaker.types.function_request.serialize_json(value)
     return out
-
-
-def deserialize_json(data: dict) -> FunctionsRequest:
-    out: FunctionsRequest = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        import capo_iottwinmaker.types.function_request
-
-        out[key] = capo_iottwinmaker.types.function_request.deserialize_json(value)
-    return out

@@ -19,10 +19,3 @@ def serialize_aws_json_1_1(value: DescribeImageRequest) -> dict:
     if "image_name" in value:
         out["ImageName"] = value["image_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageRequest:
-    out: DescribeImageRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ImageName") is not None:
-        out["image_name"] = data["ImageName"]
-    return out

@@ -19,21 +19,6 @@ class ListAvailabilityConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAvailabilityConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "availability_configurations" in value:
-        import capo_workmail.types.availability_configuration_list
-
-        out["AvailabilityConfigurations"] = (
-            capo_workmail.types.availability_configuration_list.serialize_aws_json_1_1(
-                value["availability_configurations"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAvailabilityConfigurationsResponse:
     out: ListAvailabilityConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityConfigurations") is not None:

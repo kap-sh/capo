@@ -23,14 +23,3 @@ def serialize_json(value: DeleteResourcePermissionStatementInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResourcePermissionStatementInput:
-    out: DeleteResourcePermissionStatementInput = {}  # type: ignore[typeddict-item]
-    if data.get("statementId") is not None:
-        out["statement_id"] = data["statementId"]
-    else:
-        out["statement_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

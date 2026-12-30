@@ -9,15 +9,6 @@ TreatmentList: TypeAlias = list["capo_appconfig.types.treatment.Treatment"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreatmentList) -> list:
-    import capo_appconfig.types.treatment
-
-    out: list = []
-    for item in value:
-        out.append(capo_appconfig.types.treatment.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> TreatmentList:
     import capo_appconfig.types.treatment
 

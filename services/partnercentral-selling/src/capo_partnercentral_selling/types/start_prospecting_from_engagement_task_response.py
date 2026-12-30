@@ -37,41 +37,6 @@ class StartProspectingFromEngagementTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartProspectingFromEngagementTaskResponse) -> dict:
-    out: dict = {}
-    import capo_partnercentral_selling.types.engagement_identifier_list
-
-    out["Identifiers"] = (
-        capo_partnercentral_selling.types.engagement_identifier_list.serialize_aws_json_1_0(
-            value["identifiers"]
-        )
-    )
-    out["TaskName"] = value["task_name"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "reason_code" in value:
-        out["ReasonCode"] = value["reason_code"]
-    import capo_partnercentral_selling.types.date_time
-
-    out["StartTime"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-            value["start_time"]
-        )
-    )
-    if "task_id" in value:
-        out["TaskId"] = value["task_id"]
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    import capo_partnercentral_selling.types.prospecting_task_status
-
-    out["TaskStatus"] = (
-        capo_partnercentral_selling.types.prospecting_task_status.serialize_aws_json_1_0(
-            value["task_status"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> StartProspectingFromEngagementTaskResponse:
     out: StartProspectingFromEngagementTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Identifiers") is not None:

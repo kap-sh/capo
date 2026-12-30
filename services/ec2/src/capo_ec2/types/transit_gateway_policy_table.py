@@ -34,41 +34,6 @@ class TransitGatewayPolicyTable(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: TransitGatewayPolicyTable, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "transit_gateway_policy_table_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}TransitGatewayPolicyTableId",
-                str(value["transit_gateway_policy_table_id"]),
-            )
-        )
-    if "transit_gateway_id" in value:
-        pairs.append(
-            (f"{key_prefix}TransitGatewayId", str(value["transit_gateway_id"]))
-        )
-    if "state" in value:
-        import capo_ec2.types.transit_gateway_policy_table_state
-
-        capo_ec2.types.transit_gateway_policy_table_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "creation_time" in value:
-        import capo_ec2.types.date_time
-
-        capo_ec2.types.date_time.serialize_ec2_query(
-            value["creation_time"], pairs, f"{key_prefix}CreationTime"
-        )
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTable:
     out: TransitGatewayPolicyTable = {}  # type: ignore[typeddict-item]
     child_transit_gateway_policy_table_id = el.find("transitGatewayPolicyTableId")

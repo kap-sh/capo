@@ -27,33 +27,6 @@ class ListDisksDiskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDisksDiskSummary) -> dict:
-    out: dict = {}
-    out["DiskIdentifier"] = value["disk_identifier"]
-    out["DevicePath"] = value["device_path"]
-    out["SizeInBytes"] = value["size_in_bytes"]
-    import capo_backup_external.types.disk_status
-
-    out["Status"] = capo_backup_external.types.disk_status.serialize_json(
-        value["status"]
-    )
-    if "associated_at" in value:
-        import capo_backup_external.types._prelude.timestamp
-
-        out["AssociatedAt"] = (
-            capo_backup_external.types._prelude.timestamp.serialize_json(
-                value["associated_at"]
-            )
-        )
-    if "disk_type" in value:
-        import capo_backup_external.types.disk_type
-
-        out["DiskType"] = capo_backup_external.types.disk_type.serialize_json(
-            value["disk_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListDisksDiskSummary:
     out: ListDisksDiskSummary = {}  # type: ignore[typeddict-item]
     if data.get("DiskIdentifier") is not None:

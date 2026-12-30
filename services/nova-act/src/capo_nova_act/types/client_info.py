@@ -22,14 +22,3 @@ def serialize_json(value: ClientInfo) -> dict:
     if "sdk_version" in value:
         out["sdkVersion"] = value["sdk_version"]
     return out
-
-
-def deserialize_json(data: dict) -> ClientInfo:
-    out: ClientInfo = {}  # type: ignore[typeddict-item]
-    if data.get("compatibilityVersion") is not None:
-        out["compatibility_version"] = data["compatibilityVersion"]
-    else:
-        out["compatibility_version"] = 0
-    if data.get("sdkVersion") is not None:
-        out["sdk_version"] = data["sdkVersion"]
-    return out

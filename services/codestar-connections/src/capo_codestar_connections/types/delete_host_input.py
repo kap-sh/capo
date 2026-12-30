@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteHostInput) -> dict:
     out: dict = {}
     out["HostArn"] = value["host_arn"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteHostInput:
-    out: DeleteHostInput = {}  # type: ignore[typeddict-item]
-    if data.get("HostArn") is not None:
-        out["host_arn"] = data["HostArn"]
-    else:
-        out["host_arn"] = ""
-    return out

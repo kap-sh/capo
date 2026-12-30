@@ -4,9 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-from capo_iam.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_iam.types.account_id_type
     import capo_iam.types.boolean_type
@@ -77,53 +74,3 @@ def serialize_query(
                 "true" if value["only_send_by_owner"] else "false",
             )
         )
-
-
-def deserialize_query(el: Element) -> CreateDelegationRequestRequest:
-    out: CreateDelegationRequestRequest = {}  # type: ignore[typeddict-item]
-    child_owner_account_id = el.find("OwnerAccountId")
-    if child_owner_account_id is not None:
-        out["owner_account_id"] = str(child_owner_account_id.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    else:
-        out["description"] = ""
-    child_permissions = el.find("Permissions")
-    if child_permissions is not None:
-        import capo_iam.types.delegation_permission
-
-        out["permissions"] = capo_iam.types.delegation_permission.deserialize_query(
-            child_permissions
-        )
-    else:
-        raise DeserializationError(
-            "CreateDelegationRequestRequest.permissions required"
-        )
-    child_request_message = el.find("RequestMessage")
-    if child_request_message is not None:
-        out["request_message"] = str(child_request_message.text or "")
-    child_requestor_workflow_id = el.find("RequestorWorkflowId")
-    if child_requestor_workflow_id is not None:
-        out["requestor_workflow_id"] = str(child_requestor_workflow_id.text or "")
-    else:
-        out["requestor_workflow_id"] = ""
-    child_redirect_url = el.find("RedirectUrl")
-    if child_redirect_url is not None:
-        out["redirect_url"] = str(child_redirect_url.text or "")
-    child_notification_channel = el.find("NotificationChannel")
-    if child_notification_channel is not None:
-        out["notification_channel"] = str(child_notification_channel.text or "")
-    else:
-        out["notification_channel"] = ""
-    child_session_duration = el.find("SessionDuration")
-    if child_session_duration is not None:
-        out["session_duration"] = int(child_session_duration.text or "")
-    else:
-        out["session_duration"] = 0
-    child_only_send_by_owner = el.find("OnlySendByOwner")
-    if child_only_send_by_owner is not None:
-        out["only_send_by_owner"] = (
-            child_only_send_by_owner.text or ""
-        ).lower() == "true"
-    return out

@@ -37,30 +37,6 @@ InvokeWithResponseStreamResponseEvent: TypeAlias = AnyIterator[
 ]
 
 
-def serialize_event_json(value: _InvokeWithResponseStreamResponseEvent) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"InvokeWithResponseStreamResponseEvent: cannot serialize unknown event {name!r}"
-            )
-        case {"PayloadChunk": payload}:
-            import capo_lambda.types.invoke_response_stream_update
-
-            return capo_lambda.types.invoke_response_stream_update.serialize_event_json(
-                payload
-            )
-        case {"InvokeComplete": payload}:
-            import capo_lambda.types.invoke_with_response_stream_complete_event
-
-            return capo_lambda.types.invoke_with_response_stream_complete_event.serialize_event_json(
-                payload
-            )
-        case _:
-            raise ValueError(
-                f"InvokeWithResponseStreamResponseEvent: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _InvokeWithResponseStreamResponseEvent:

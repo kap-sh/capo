@@ -43,18 +43,3 @@ def serialize_aws_json_1_1(value: DescribeQueryRequest) -> dict:
     if "event_data_store_owner_account_id" in value:
         out["EventDataStoreOwnerAccountId"] = value["event_data_store_owner_account_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeQueryRequest:
-    out: DescribeQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("EventDataStore") is not None:
-        out["event_data_store"] = data["EventDataStore"]
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    if data.get("QueryAlias") is not None:
-        out["query_alias"] = data["QueryAlias"]
-    if data.get("RefreshId") is not None:
-        out["refresh_id"] = data["RefreshId"]
-    if data.get("EventDataStoreOwnerAccountId") is not None:
-        out["event_data_store_owner_account_id"] = data["EventDataStoreOwnerAccountId"]
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.recommended_action_update_list
     import capo_rds.types.string
@@ -43,26 +41,3 @@ def serialize_query(
             pairs,
             f"{key_prefix}RecommendedActionUpdates",
         )
-
-
-def deserialize_query(el: Element) -> ModifyDBRecommendationMessage:
-    out: ModifyDBRecommendationMessage = {}  # type: ignore[typeddict-item]
-    child_recommendation_id = el.find("RecommendationId")
-    if child_recommendation_id is not None:
-        out["recommendation_id"] = str(child_recommendation_id.text or "")
-    child_locale = el.find("Locale")
-    if child_locale is not None:
-        out["locale"] = str(child_locale.text or "")
-    child_status = el.find("Status")
-    if child_status is not None:
-        out["status"] = str(child_status.text or "")
-    child_recommended_action_updates = el.find("RecommendedActionUpdates")
-    if child_recommended_action_updates is not None:
-        import capo_rds.types.recommended_action_update_list
-
-        out["recommended_action_updates"] = (
-            capo_rds.types.recommended_action_update_list.deserialize_query(
-                child_recommended_action_updates
-            )
-        )
-    return out

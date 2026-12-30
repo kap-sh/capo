@@ -61,30 +61,3 @@ def serialize_aws_json_1_1(value: CreateSnapshotPolicyRequest) -> dict:
 
         out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotPolicyRequest:
-    out: CreateSnapshotPolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientRequestToken") is not None:
-        out["client_request_token"] = data["ClientRequestToken"]
-    if data.get("FileSystemId") is not None:
-        out["file_system_id"] = data["FileSystemId"]
-    if data.get("StorageVirtualMachineId") is not None:
-        out["storage_virtual_machine_id"] = data["StorageVirtualMachineId"]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Enabled") is not None:
-        out["enabled"] = data["Enabled"]
-    if data.get("Schedules") is not None:
-        import capo_fsx.types.snapshot_policy_schedule_list
-
-        out["schedules"] = (
-            capo_fsx.types.snapshot_policy_schedule_list.deserialize_aws_json_1_1(
-                data["Schedules"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_fsx.types.tags
-
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
-    return out

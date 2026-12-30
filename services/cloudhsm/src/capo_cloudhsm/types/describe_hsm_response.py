@@ -68,67 +68,6 @@ class DescribeHsmResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHsmResponse) -> dict:
-    out: dict = {}
-    if "hsm_arn" in value:
-        out["HsmArn"] = value["hsm_arn"]
-    if "status" in value:
-        import capo_cloudhsm.types.hsm_status
-
-        out["Status"] = capo_cloudhsm.types.hsm_status.serialize_aws_json_1_1(
-            value["status"]
-        )
-    if "status_details" in value:
-        out["StatusDetails"] = value["status_details"]
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "eni_id" in value:
-        out["EniId"] = value["eni_id"]
-    if "eni_ip" in value:
-        out["EniIp"] = value["eni_ip"]
-    if "subscription_type" in value:
-        import capo_cloudhsm.types.subscription_type
-
-        out["SubscriptionType"] = (
-            capo_cloudhsm.types.subscription_type.serialize_aws_json_1_1(
-                value["subscription_type"]
-            )
-        )
-    if "subscription_start_date" in value:
-        out["SubscriptionStartDate"] = value["subscription_start_date"]
-    if "subscription_end_date" in value:
-        out["SubscriptionEndDate"] = value["subscription_end_date"]
-    if "vpc_id" in value:
-        out["VpcId"] = value["vpc_id"]
-    if "subnet_id" in value:
-        out["SubnetId"] = value["subnet_id"]
-    if "iam_role_arn" in value:
-        out["IamRoleArn"] = value["iam_role_arn"]
-    if "serial_number" in value:
-        out["SerialNumber"] = value["serial_number"]
-    if "vendor_name" in value:
-        out["VendorName"] = value["vendor_name"]
-    if "hsm_type" in value:
-        out["HsmType"] = value["hsm_type"]
-    if "software_version" in value:
-        out["SoftwareVersion"] = value["software_version"]
-    if "ssh_public_key" in value:
-        out["SshPublicKey"] = value["ssh_public_key"]
-    if "ssh_key_last_updated" in value:
-        out["SshKeyLastUpdated"] = value["ssh_key_last_updated"]
-    if "server_cert_uri" in value:
-        out["ServerCertUri"] = value["server_cert_uri"]
-    if "server_cert_last_updated" in value:
-        out["ServerCertLastUpdated"] = value["server_cert_last_updated"]
-    if "partitions" in value:
-        import capo_cloudhsm.types.partition_list
-
-        out["Partitions"] = capo_cloudhsm.types.partition_list.serialize_aws_json_1_1(
-            value["partitions"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeHsmResponse:
     out: DescribeHsmResponse = {}  # type: ignore[typeddict-item]
     if data.get("HsmArn") is not None:

@@ -11,9 +11,5 @@ AlarmModelVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlarmModelVersionStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> AlarmModelVersionStatus:
     return cast(AlarmModelVersionStatus, data)

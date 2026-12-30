@@ -22,26 +22,6 @@ class StartIdMappingJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartIdMappingJobOutput) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    if "output_source_config" in value:
-        import capo_entityresolution.types.id_mapping_job_output_source_config
-
-        out["outputSourceConfig"] = (
-            capo_entityresolution.types.id_mapping_job_output_source_config.serialize_json(
-                value["output_source_config"]
-            )
-        )
-    if "job_type" in value:
-        import capo_entityresolution.types.job_type
-
-        out["jobType"] = capo_entityresolution.types.job_type.serialize_json(
-            value["job_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartIdMappingJobOutput:
     out: StartIdMappingJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

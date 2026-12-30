@@ -26,24 +26,6 @@ class ExecuteCommandResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecuteCommandResponse) -> dict:
-    out: dict = {}
-    if "cluster_arn" in value:
-        out["clusterArn"] = value["cluster_arn"]
-    if "container_arn" in value:
-        out["containerArn"] = value["container_arn"]
-    if "container_name" in value:
-        out["containerName"] = value["container_name"]
-    out["interactive"] = value.get("interactive", False)
-    if "session" in value:
-        import capo_ecs.types.session
-
-        out["session"] = capo_ecs.types.session.serialize_aws_json_1_1(value["session"])
-    if "task_arn" in value:
-        out["taskArn"] = value["task_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandResponse:
     out: ExecuteCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:

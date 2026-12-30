@@ -11,17 +11,6 @@ ScheduleList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduleList) -> list:
-    import capo_marketplace_agreement.types.schedule_item
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_agreement.types.schedule_item.serialize_aws_json_1_0(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: list) -> ScheduleList:
     import capo_marketplace_agreement.types.schedule_item
 
@@ -38,15 +27,6 @@ def deserialize_aws_json_1_0(data: list) -> ScheduleList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScheduleList) -> list:
-    import capo_marketplace_agreement.types.schedule_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_marketplace_agreement.types.schedule_item.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> ScheduleList:
     import capo_marketplace_agreement.types.schedule_item
 

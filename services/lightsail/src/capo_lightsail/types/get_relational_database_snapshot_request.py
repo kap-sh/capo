@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: GetRelationalDatabaseSnapshotRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseSnapshotName"] = value["relational_database_snapshot_name"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseSnapshotRequest:
-    out: GetRelationalDatabaseSnapshotRequest = {}  # type: ignore[typeddict-item]
-    if data.get("relationalDatabaseSnapshotName") is not None:
-        out["relational_database_snapshot_name"] = data[
-            "relationalDatabaseSnapshotName"
-        ]
-    else:
-        out["relational_database_snapshot_name"] = ""
-    return out

@@ -29,18 +29,6 @@ class LogPattern(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogPattern) -> dict:
-    out: dict = {}
-    if "pattern_set_name" in value:
-        out["PatternSetName"] = value["pattern_set_name"]
-    if "pattern_name" in value:
-        out["PatternName"] = value["pattern_name"]
-    if "pattern" in value:
-        out["Pattern"] = value["pattern"]
-    out["Rank"] = value.get("rank", 0)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> LogPattern:
     out: LogPattern = {}  # type: ignore[typeddict-item]
     if data.get("PatternSetName") is not None:
@@ -57,18 +45,6 @@ def deserialize_aws_json_1_1(data: dict) -> LogPattern:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogPattern) -> dict:
-    out: dict = {}
-    if "pattern_set_name" in value:
-        out["PatternSetName"] = value["pattern_set_name"]
-    if "pattern_name" in value:
-        out["PatternName"] = value["pattern_name"]
-    if "pattern" in value:
-        out["Pattern"] = value["pattern"]
-    out["Rank"] = value.get("rank", 0)
-    return out
-
-
 def deserialize_cbor(data: dict) -> LogPattern:
     out: LogPattern = {}  # type: ignore[typeddict-item]
     if data.get("PatternSetName") is not None:

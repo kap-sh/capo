@@ -25,33 +25,6 @@ class EdgeDeployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EdgeDeployment) -> dict:
-    out: dict = {}
-    if "deployment_name" in value:
-        out["DeploymentName"] = value["deployment_name"]
-    if "type" in value:
-        import capo_sagemaker_edge.types.deployment_type
-
-        out["Type"] = capo_sagemaker_edge.types.deployment_type.serialize_json(
-            value["type"]
-        )
-    if "failure_handling_policy" in value:
-        import capo_sagemaker_edge.types.failure_handling_policy
-
-        out["FailureHandlingPolicy"] = (
-            capo_sagemaker_edge.types.failure_handling_policy.serialize_json(
-                value["failure_handling_policy"]
-            )
-        )
-    if "definitions" in value:
-        import capo_sagemaker_edge.types.definitions
-
-        out["Definitions"] = capo_sagemaker_edge.types.definitions.serialize_json(
-            value["definitions"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EdgeDeployment:
     out: EdgeDeployment = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentName") is not None:

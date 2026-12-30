@@ -20,16 +20,3 @@ def serialize_json(value: RemediationCompositeFilterList) -> list:
             capo_securityhub.types.remediation_composite_filter.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> RemediationCompositeFilterList:
-    import capo_securityhub.types.remediation_composite_filter
-
-    out: RemediationCompositeFilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_securityhub.types.remediation_composite_filter.deserialize_json(item)
-        )
-    return out

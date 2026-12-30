@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.db_capacity_reservation_identifier
     import capo_rds.types.filter_list
@@ -50,26 +48,3 @@ def serialize_query(
         capo_rds.types.filter_list.serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
-
-
-def deserialize_query(el: Element) -> DescribeDBCapacityReservationsRequest:
-    out: DescribeDBCapacityReservationsRequest = {}  # type: ignore[typeddict-item]
-    child_db_capacity_reservation_identifier = el.find(
-        "DBCapacityReservationIdentifier"
-    )
-    if child_db_capacity_reservation_identifier is not None:
-        out["db_capacity_reservation_identifier"] = str(
-            child_db_capacity_reservation_identifier.text or ""
-        )
-    child_marker = el.find("Marker")
-    if child_marker is not None:
-        out["marker"] = str(child_marker.text or "")
-    child_max_records = el.find("MaxRecords")
-    if child_max_records is not None:
-        out["max_records"] = int(child_max_records.text or "")
-    child_filters = el.find("Filters")
-    if child_filters is not None:
-        import capo_rds.types.filter_list
-
-        out["filters"] = capo_rds.types.filter_list.deserialize_query(child_filters)
-    return out

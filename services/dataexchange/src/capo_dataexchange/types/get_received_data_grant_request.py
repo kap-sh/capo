@@ -17,12 +17,3 @@ class GetReceivedDataGrantRequest(TypedDict, closed=True):
 def serialize_json(value: GetReceivedDataGrantRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetReceivedDataGrantRequest:
-    out: GetReceivedDataGrantRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DataGrantArn") is not None:
-        out["data_grant_arn"] = data["DataGrantArn"]
-    else:
-        out["data_grant_arn"] = ""
-    return out

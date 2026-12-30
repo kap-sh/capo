@@ -30,33 +30,6 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceNotFoundException_) -> dict:
-    out: dict = {}
-    if "resource_type" in value:
-        import capo_identitystore.types.resource_type
-
-        out["ResourceType"] = (
-            capo_identitystore.types.resource_type.serialize_aws_json_1_1(
-                value["resource_type"]
-            )
-        )
-    if "resource_id" in value:
-        out["ResourceId"] = value["resource_id"]
-    if "reason" in value:
-        import capo_identitystore.types.resource_not_found_exception_reason
-
-        out["Reason"] = (
-            capo_identitystore.types.resource_not_found_exception_reason.serialize_aws_json_1_1(
-                value["reason"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:

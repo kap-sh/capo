@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: StartDashboardRefreshRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> StartDashboardRefreshRequest:
-    out: StartDashboardRefreshRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DashboardId") is not None:
-        out["dashboard_id"] = data["DashboardId"]
-    else:
-        out["dashboard_id"] = ""
-    if data.get("QueryParameterValues") is not None:
-        import capo_cloudtrail.types.query_parameter_values
-
-        out["query_parameter_values"] = (
-            capo_cloudtrail.types.query_parameter_values.deserialize_aws_json_1_1(
-                data["QueryParameterValues"]
-            )
-        )
-    return out

@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_network_security_manager.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_network_security_manager.types._unknown import UnknownUnionMember
 
@@ -31,19 +30,6 @@ AssociatedTemplateOrRule: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedTemplateOrRule) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"AssociatedTemplateOrRule: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "templateArn" in value:
-        return {"templateArn": value["templateArn"]}
-    elif "ruleArn" in value:
-        return {"ruleArn": value["ruleArn"]}
-    else:
-        raise SerializationError("AssociatedTemplateOrRule: no variant present")
-
-
 def deserialize_json(data: dict) -> AssociatedTemplateOrRule:
     if data.get("templateArn") is not None:
         return {"templateArn": data["templateArn"]}

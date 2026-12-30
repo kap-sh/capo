@@ -33,29 +33,6 @@ class StartTagSyncTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTagSyncTaskOutput) -> dict:
-    out: dict = {}
-    if "group_arn" in value:
-        out["GroupArn"] = value["group_arn"]
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "task_arn" in value:
-        out["TaskArn"] = value["task_arn"]
-    if "tag_key" in value:
-        out["TagKey"] = value["tag_key"]
-    if "tag_value" in value:
-        out["TagValue"] = value["tag_value"]
-    if "resource_query" in value:
-        import capo_resource_groups.types.resource_query
-
-        out["ResourceQuery"] = capo_resource_groups.types.resource_query.serialize_json(
-            value["resource_query"]
-        )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> StartTagSyncTaskOutput:
     out: StartTagSyncTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("GroupArn") is not None:

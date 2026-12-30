@@ -16,20 +16,6 @@ class FailedReportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedReportOutput) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.report_generation_error_code
-
-    out["errorCode"] = (
-        capo_resiliencehubv2.types.report_generation_error_code.serialize_json(
-            value["error_code"]
-        )
-    )
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedReportOutput:
     out: FailedReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:

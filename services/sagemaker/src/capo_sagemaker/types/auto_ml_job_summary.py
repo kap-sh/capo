@@ -44,59 +44,6 @@ class AutoMLJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLJobSummary) -> dict:
-    out: dict = {}
-    if "auto_ml_job_name" in value:
-        out["AutoMLJobName"] = value["auto_ml_job_name"]
-    if "auto_ml_job_arn" in value:
-        out["AutoMLJobArn"] = value["auto_ml_job_arn"]
-    if "auto_ml_job_status" in value:
-        import capo_sagemaker.types.auto_ml_job_status
-
-        out["AutoMLJobStatus"] = (
-            capo_sagemaker.types.auto_ml_job_status.serialize_aws_json_1_1(
-                value["auto_ml_job_status"]
-            )
-        )
-    if "auto_ml_job_secondary_status" in value:
-        import capo_sagemaker.types.auto_ml_job_secondary_status
-
-        out["AutoMLJobSecondaryStatus"] = (
-            capo_sagemaker.types.auto_ml_job_secondary_status.serialize_aws_json_1_1(
-                value["auto_ml_job_secondary_status"]
-            )
-        )
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "end_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["EndTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["end_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "partial_failure_reasons" in value:
-        import capo_sagemaker.types.auto_ml_partial_failure_reasons
-
-        out["PartialFailureReasons"] = (
-            capo_sagemaker.types.auto_ml_partial_failure_reasons.serialize_aws_json_1_1(
-                value["partial_failure_reasons"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AutoMLJobSummary:
     out: AutoMLJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLJobName") is not None:

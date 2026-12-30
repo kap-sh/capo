@@ -23,16 +23,3 @@ class ListMonitorsInput(TypedDict, closed=True):
 def serialize_json(value: ListMonitorsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListMonitorsInput:
-    out: ListMonitorsInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("MonitorStatus") is not None:
-        out["monitor_status"] = data["MonitorStatus"]
-    if data.get("IncludeLinkedAccounts") is not None:
-        out["include_linked_accounts"] = data["IncludeLinkedAccounts"]
-    return out

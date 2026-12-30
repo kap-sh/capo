@@ -14,17 +14,6 @@ class ListTagsLogGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsLogGroupResponse) -> dict:
-    out: dict = {}
-    if "tags" in value:
-        import capo_cloudwatch_logs.types.tags
-
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTagsLogGroupResponse:
     out: ListTagsLogGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:

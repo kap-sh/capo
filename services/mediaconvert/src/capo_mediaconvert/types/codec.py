@@ -43,9 +43,5 @@ Codec: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Codec) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> Codec:
     return cast(Codec, data)

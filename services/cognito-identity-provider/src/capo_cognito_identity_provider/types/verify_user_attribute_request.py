@@ -30,23 +30,6 @@ def serialize_aws_json_1_1(value: VerifyUserAttributeRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VerifyUserAttributeRequest:
-    out: VerifyUserAttributeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AccessToken") is not None:
-        out["access_token"] = data["AccessToken"]
-    else:
-        out["access_token"] = ""
-    if data.get("AttributeName") is not None:
-        out["attribute_name"] = data["AttributeName"]
-    else:
-        out["attribute_name"] = ""
-    if data.get("Code") is not None:
-        out["code"] = data["Code"]
-    else:
-        out["code"] = ""
-    return out
-
-
 def redact_sensitive(value: VerifyUserAttributeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:

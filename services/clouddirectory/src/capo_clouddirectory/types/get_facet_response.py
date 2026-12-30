@@ -14,15 +14,6 @@ class GetFacetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFacetResponse) -> dict:
-    out: dict = {}
-    if "facet" in value:
-        import capo_clouddirectory.types.facet
-
-        out["Facet"] = capo_clouddirectory.types.facet.serialize_json(value["facet"])
-    return out
-
-
 def deserialize_json(data: dict) -> GetFacetResponse:
     out: GetFacetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Facet") is not None:

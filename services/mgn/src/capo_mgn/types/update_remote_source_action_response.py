@@ -45,29 +45,6 @@ class UpdateRemoteSourceActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRemoteSourceActionResponse) -> dict:
-    out: dict = {}
-    if "remote_source_action_id" in value:
-        out["remoteSourceActionID"] = value["remote_source_action_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "ssm_parameter_name" in value:
-        out["ssmParameterName"] = value["ssm_parameter_name"]
-    if "timeout_seconds" in value:
-        out["timeoutSeconds"] = value["timeout_seconds"]
-    if "operating_system" in value:
-        out["operatingSystem"] = value["operating_system"]
-    if "tags" in value:
-        import capo_mgn.types.tags_map
-
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRemoteSourceActionResponse:
     out: UpdateRemoteSourceActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("remoteSourceActionID") is not None:

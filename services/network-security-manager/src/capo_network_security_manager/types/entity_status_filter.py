@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.networksecuritymanager#EntityStatusFilter``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 EntityStatusFilter: TypeAlias = Literal[
     "ACTIVE",
@@ -12,7 +12,3 @@ EntityStatusFilter: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: EntityStatusFilter) -> str:
     return value
-
-
-def deserialize_json(data: str) -> EntityStatusFilter:
-    return cast(EntityStatusFilter, data)

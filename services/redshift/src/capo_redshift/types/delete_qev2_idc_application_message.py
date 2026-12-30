@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_redshift._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_redshift.types.string
 
@@ -27,11 +25,3 @@ def serialize_query(
                 str(value["qev2_idc_application_arn"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> DeleteQev2IdcApplicationMessage:
-    out: DeleteQev2IdcApplicationMessage = {}  # type: ignore[typeddict-item]
-    child_qev2_idc_application_arn = el.find("Qev2IdcApplicationArn")
-    if child_qev2_idc_application_arn is not None:
-        out["qev2_idc_application_arn"] = str(child_qev2_idc_application_arn.text or "")
-    return out

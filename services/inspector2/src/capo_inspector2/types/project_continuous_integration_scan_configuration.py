@@ -21,27 +21,6 @@ class ProjectContinuousIntegrationScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectContinuousIntegrationScanConfiguration) -> dict:
-    out: dict = {}
-    if "supported_event" in value:
-        import capo_inspector2.types.continuous_integration_scan_event
-
-        out["supportedEvent"] = (
-            capo_inspector2.types.continuous_integration_scan_event.serialize_json(
-                value["supported_event"]
-            )
-        )
-    if "rule_set_categories" in value:
-        import capo_inspector2.types.rule_set_categories
-
-        out["ruleSetCategories"] = (
-            capo_inspector2.types.rule_set_categories.serialize_json(
-                value["rule_set_categories"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProjectContinuousIntegrationScanConfiguration:
     out: ProjectContinuousIntegrationScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("supportedEvent") is not None:

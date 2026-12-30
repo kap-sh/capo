@@ -18,18 +18,6 @@ class DetectStackResourceDriftOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DetectStackResourceDriftOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_resource_drift" in value:
-        import capo_cloudformation.types.stack_resource_drift
-
-        capo_cloudformation.types.stack_resource_drift.serialize_query(
-            value["stack_resource_drift"], pairs, f"{key_prefix}StackResourceDrift"
-        )
-
-
 def deserialize_query(el: Element) -> DetectStackResourceDriftOutput:
     out: DetectStackResourceDriftOutput = {}  # type: ignore[typeddict-item]
     child_stack_resource_drift = el.find("StackResourceDrift")

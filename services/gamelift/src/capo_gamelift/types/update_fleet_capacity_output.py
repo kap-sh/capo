@@ -27,25 +27,6 @@ class UpdateFleetCapacityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFleetCapacityOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "managed_capacity_configuration" in value:
-        import capo_gamelift.types.managed_capacity_configuration
-
-        out["ManagedCapacityConfiguration"] = (
-            capo_gamelift.types.managed_capacity_configuration.serialize_aws_json_1_1(
-                value["managed_capacity_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateFleetCapacityOutput:
     out: UpdateFleetCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
@@ -66,25 +47,6 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateFleetCapacityOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFleetCapacityOutput) -> dict:
-    out: dict = {}
-    if "fleet_id" in value:
-        out["FleetId"] = value["fleet_id"]
-    if "fleet_arn" in value:
-        out["FleetArn"] = value["fleet_arn"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "managed_capacity_configuration" in value:
-        import capo_gamelift.types.managed_capacity_configuration
-
-        out["ManagedCapacityConfiguration"] = (
-            capo_gamelift.types.managed_capacity_configuration.serialize_cbor(
-                value["managed_capacity_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateFleetCapacityOutput:
     out: UpdateFleetCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:

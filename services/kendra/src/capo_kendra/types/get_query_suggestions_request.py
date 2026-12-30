@@ -51,34 +51,3 @@ def serialize_aws_json_1_1(value: GetQuerySuggestionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetQuerySuggestionsRequest:
-    out: GetQuerySuggestionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("IndexId") is not None:
-        out["index_id"] = data["IndexId"]
-    else:
-        out["index_id"] = ""
-    if data.get("QueryText") is not None:
-        out["query_text"] = data["QueryText"]
-    else:
-        out["query_text"] = ""
-    if data.get("MaxSuggestionsCount") is not None:
-        out["max_suggestions_count"] = data["MaxSuggestionsCount"]
-    if data.get("SuggestionTypes") is not None:
-        import capo_kendra.types.suggestion_types
-
-        out["suggestion_types"] = (
-            capo_kendra.types.suggestion_types.deserialize_aws_json_1_1(
-                data["SuggestionTypes"]
-            )
-        )
-    if data.get("AttributeSuggestionsConfig") is not None:
-        import capo_kendra.types.attribute_suggestions_get_config
-
-        out["attribute_suggestions_config"] = (
-            capo_kendra.types.attribute_suggestions_get_config.deserialize_aws_json_1_1(
-                data["AttributeSuggestionsConfig"]
-            )
-        )
-    return out

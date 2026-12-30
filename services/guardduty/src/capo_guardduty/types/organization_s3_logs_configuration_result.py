@@ -14,13 +14,6 @@ class OrganizationS3LogsConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationS3LogsConfigurationResult) -> dict:
-    out: dict = {}
-    if "auto_enable" in value:
-        out["autoEnable"] = value["auto_enable"]
-    return out
-
-
 def deserialize_json(data: dict) -> OrganizationS3LogsConfigurationResult:
     out: OrganizationS3LogsConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("autoEnable") is not None:

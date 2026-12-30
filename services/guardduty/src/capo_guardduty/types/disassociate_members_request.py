@@ -26,18 +26,3 @@ def serialize_json(value: DisassociateMembersRequest) -> dict:
             value["account_ids"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> DisassociateMembersRequest:
-    out: DisassociateMembersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DetectorId") is not None:
-        out["detector_id"] = data["DetectorId"]
-    else:
-        out["detector_id"] = ""
-    if data.get("accountIds") is not None:
-        import capo_guardduty.types.account_ids
-
-        out["account_ids"] = capo_guardduty.types.account_ids.deserialize_json(
-            data["accountIds"]
-        )
-    return out

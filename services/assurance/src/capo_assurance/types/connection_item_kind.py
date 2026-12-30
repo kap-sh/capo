@@ -13,9 +13,5 @@ ConnectionItemKind: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionItemKind) -> str:
-    return value
-
-
 def deserialize_cbor(data: str) -> ConnectionItemKind:
     return cast(ConnectionItemKind, data)

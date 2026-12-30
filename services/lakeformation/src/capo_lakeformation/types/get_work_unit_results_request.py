@@ -28,23 +28,6 @@ def serialize_json(value: GetWorkUnitResultsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetWorkUnitResultsRequest:
-    out: GetWorkUnitResultsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryId") is not None:
-        out["query_id"] = data["QueryId"]
-    else:
-        out["query_id"] = ""
-    if data.get("WorkUnitId") is not None:
-        out["work_unit_id"] = data["WorkUnitId"]
-    else:
-        out["work_unit_id"] = 0
-    if data.get("WorkUnitToken") is not None:
-        out["work_unit_token"] = data["WorkUnitToken"]
-    else:
-        out["work_unit_token"] = ""
-    return out
-
-
 def redact_sensitive(value: GetWorkUnitResultsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "work_unit_token" in value:

@@ -33,35 +33,6 @@ class CommentsForPullRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommentsForPullRequest) -> dict:
-    out: dict = {}
-    if "pull_request_id" in value:
-        out["pullRequestId"] = value["pull_request_id"]
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "before_commit_id" in value:
-        out["beforeCommitId"] = value["before_commit_id"]
-    if "after_commit_id" in value:
-        out["afterCommitId"] = value["after_commit_id"]
-    if "before_blob_id" in value:
-        out["beforeBlobId"] = value["before_blob_id"]
-    if "after_blob_id" in value:
-        out["afterBlobId"] = value["after_blob_id"]
-    if "location" in value:
-        import capo_codecommit.types.location
-
-        out["location"] = capo_codecommit.types.location.serialize_aws_json_1_1(
-            value["location"]
-        )
-    if "comments" in value:
-        import capo_codecommit.types.comments
-
-        out["comments"] = capo_codecommit.types.comments.serialize_aws_json_1_1(
-            value["comments"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CommentsForPullRequest:
     out: CommentsForPullRequest = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestId") is not None:

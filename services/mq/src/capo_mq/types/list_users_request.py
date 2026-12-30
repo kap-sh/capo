@@ -22,16 +22,3 @@ class ListUsersRequest(TypedDict, closed=True):
 def serialize_json(value: ListUsersRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListUsersRequest:
-    out: ListUsersRequest = {}  # type: ignore[typeddict-item]
-    if data.get("BrokerId") is not None:
-        out["broker_id"] = data["BrokerId"]
-    else:
-        out["broker_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

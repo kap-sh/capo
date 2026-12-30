@@ -17,13 +17,6 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Endpoint) -> dict:
-    out: dict = {}
-    out["Address"] = value["address"]
-    out["CachePeriodInMinutes"] = value.get("cache_period_in_minutes", 0)
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.instance_profile_name_type
     import capo_iam.types.role_name_type
@@ -31,18 +29,3 @@ def serialize_query(
         (f"{key_prefix}InstanceProfileName", str(value["instance_profile_name"]))
     )
     pairs.append((f"{key_prefix}RoleName", str(value["role_name"])))
-
-
-def deserialize_query(el: Element) -> RemoveRoleFromInstanceProfileRequest:
-    out: RemoveRoleFromInstanceProfileRequest = {}  # type: ignore[typeddict-item]
-    child_instance_profile_name = el.find("InstanceProfileName")
-    if child_instance_profile_name is not None:
-        out["instance_profile_name"] = str(child_instance_profile_name.text or "")
-    else:
-        out["instance_profile_name"] = ""
-    child_role_name = el.find("RoleName")
-    if child_role_name is not None:
-        out["role_name"] = str(child_role_name.text or "")
-    else:
-        out["role_name"] = ""
-    return out

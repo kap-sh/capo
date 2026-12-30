@@ -17,21 +17,6 @@ class ListAttacksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAttacksResponse) -> dict:
-    out: dict = {}
-    if "attack_summaries" in value:
-        import capo_shield.types.attack_summaries
-
-        out["AttackSummaries"] = (
-            capo_shield.types.attack_summaries.serialize_aws_json_1_1(
-                value["attack_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAttacksResponse:
     out: ListAttacksResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttackSummaries") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAttacksResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAttacksResponse) -> dict:
-    out: dict = {}
-    if "attack_summaries" in value:
-        import capo_shield.types.attack_summaries
-
-        out["AttackSummaries"] = capo_shield.types.attack_summaries.serialize_cbor(
-            value["attack_summaries"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAttacksResponse:
     out: ListAttacksResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttackSummaries") is not None:

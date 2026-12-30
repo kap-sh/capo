@@ -18,16 +18,3 @@ def serialize_json(value: ControlOperationTypes) -> list:
     for item in value:
         out.append(capo_controltower.types.control_operation_type.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> ControlOperationTypes:
-    import capo_controltower.types.control_operation_type
-
-    out: ControlOperationTypes = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_controltower.types.control_operation_type.deserialize_json(item)
-        )
-    return out

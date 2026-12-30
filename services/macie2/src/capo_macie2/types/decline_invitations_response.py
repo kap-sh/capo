@@ -16,19 +16,6 @@ class DeclineInvitationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeclineInvitationsResponse) -> dict:
-    out: dict = {}
-    if "unprocessed_accounts" in value:
-        import capo_macie2.types.__list_of_unprocessed_account
-
-        out["unprocessedAccounts"] = (
-            capo_macie2.types.__list_of_unprocessed_account.serialize_json(
-                value["unprocessed_accounts"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeclineInvitationsResponse:
     out: DeclineInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("unprocessedAccounts") is not None:

@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: TimestampRange) -> dict:
 
         out["End"] = capo_acm.types.t_stamp.serialize_aws_json_1_1(value["end"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> TimestampRange:
-    out: TimestampRange = {}  # type: ignore[typeddict-item]
-    if data.get("Start") is not None:
-        import capo_acm.types.t_stamp
-
-        out["start"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(data["Start"])
-    if data.get("End") is not None:
-        import capo_acm.types.t_stamp
-
-        out["end"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(data["End"])
-    return out

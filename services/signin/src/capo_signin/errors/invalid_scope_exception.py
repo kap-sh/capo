@@ -18,15 +18,6 @@ class InvalidScopeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidScopeException_) -> dict:
-    out: dict = {}
-    import capo_signin.types.o_auth2_error_code
-
-    out["error"] = capo_signin.types.o_auth2_error_code.serialize_json(value["error"])
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidScopeException_:
     out: InvalidScopeException_ = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:

@@ -21,31 +21,6 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Snapshot) -> dict:
-    out: dict = {}
-    if "snapshot_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["SnapshotTime"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["snapshot_time"]
-        )
-    if "expiration_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["ExpirationTime"] = capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-            value["expiration_time"]
-        )
-    if "snapshot_properties" in value:
-        import capo_workspaces.types.snapshot_properties
-
-        out["SnapshotProperties"] = (
-            capo_workspaces.types.snapshot_properties.serialize_aws_json_1_1(
-                value["snapshot_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotTime") is not None:
@@ -74,31 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Snapshot) -> dict:
-    out: dict = {}
-    if "snapshot_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["SnapshotTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["snapshot_time"]
-        )
-    if "expiration_time" in value:
-        import capo_workspaces.types.timestamp
-
-        out["ExpirationTime"] = capo_workspaces.types.timestamp.serialize_cbor(
-            value["expiration_time"]
-        )
-    if "snapshot_properties" in value:
-        import capo_workspaces.types.snapshot_properties
-
-        out["SnapshotProperties"] = (
-            capo_workspaces.types.snapshot_properties.serialize_cbor(
-                value["snapshot_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotTime") is not None:

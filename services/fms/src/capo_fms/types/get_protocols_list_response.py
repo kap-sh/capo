@@ -17,21 +17,6 @@ class GetProtocolsListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetProtocolsListResponse) -> dict:
-    out: dict = {}
-    if "protocols_list" in value:
-        import capo_fms.types.protocols_list_data
-
-        out["ProtocolsList"] = (
-            capo_fms.types.protocols_list_data.serialize_aws_json_1_1(
-                value["protocols_list"]
-            )
-        )
-    if "protocols_list_arn" in value:
-        out["ProtocolsListArn"] = value["protocols_list_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetProtocolsListResponse:
     out: GetProtocolsListResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtocolsList") is not None:
@@ -48,19 +33,6 @@ def deserialize_aws_json_1_1(data: dict) -> GetProtocolsListResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProtocolsListResponse) -> dict:
-    out: dict = {}
-    if "protocols_list" in value:
-        import capo_fms.types.protocols_list_data
-
-        out["ProtocolsList"] = capo_fms.types.protocols_list_data.serialize_cbor(
-            value["protocols_list"]
-        )
-    if "protocols_list_arn" in value:
-        out["ProtocolsListArn"] = value["protocols_list_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetProtocolsListResponse:
     out: GetProtocolsListResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtocolsList") is not None:

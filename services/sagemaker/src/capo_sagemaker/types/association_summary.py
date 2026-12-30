@@ -44,43 +44,6 @@ class AssociationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationSummary) -> dict:
-    out: dict = {}
-    if "source_arn" in value:
-        out["SourceArn"] = value["source_arn"]
-    if "destination_arn" in value:
-        out["DestinationArn"] = value["destination_arn"]
-    if "source_type" in value:
-        out["SourceType"] = value["source_type"]
-    if "destination_type" in value:
-        out["DestinationType"] = value["destination_type"]
-    if "association_type" in value:
-        import capo_sagemaker.types.association_edge_type
-
-        out["AssociationType"] = (
-            capo_sagemaker.types.association_edge_type.serialize_aws_json_1_1(
-                value["association_type"]
-            )
-        )
-    if "source_name" in value:
-        out["SourceName"] = value["source_name"]
-    if "destination_name" in value:
-        out["DestinationName"] = value["destination_name"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "created_by" in value:
-        import capo_sagemaker.types.user_context
-
-        out["CreatedBy"] = capo_sagemaker.types.user_context.serialize_aws_json_1_1(
-            value["created_by"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssociationSummary:
     out: AssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:

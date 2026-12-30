@@ -23,16 +23,3 @@ class ListApplicationAssociationsRequest(TypedDict, closed=True):
 def serialize_json(value: ListApplicationAssociationsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListApplicationAssociationsRequest:
-    out: ListApplicationAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

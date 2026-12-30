@@ -27,28 +27,6 @@ class EvaluatorMetric(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvaluatorMetric) -> dict:
-    out: dict = {}
-    out["evaluatorId"] = value["evaluator_id"]
-    if "average" in value:
-        out["average"] = value["average"]
-    if "min" in value:
-        out["min"] = value["min"]
-    if "max" in value:
-        out["max"] = value["max"]
-    if "label_counts" in value:
-        import capo_cloudwatchomni.types.label_count_map
-
-        out["labelCounts"] = capo_cloudwatchomni.types.label_count_map.serialize_cbor(
-            value["label_counts"]
-        )
-    if "scored_count" in value:
-        out["scoredCount"] = value["scored_count"]
-    if "passed_count" in value:
-        out["passedCount"] = value["passed_count"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> EvaluatorMetric:
     out: EvaluatorMetric = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:

@@ -22,16 +22,3 @@ def serialize_json(value: DeleteTenantResourceAssociationRequest) -> dict:
     out["TenantName"] = value["tenant_name"]
     out["ResourceArn"] = value["resource_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteTenantResourceAssociationRequest:
-    out: DeleteTenantResourceAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TenantName") is not None:
-        out["tenant_name"] = data["TenantName"]
-    else:
-        out["tenant_name"] = ""
-    if data.get("ResourceArn") is not None:
-        out["resource_arn"] = data["ResourceArn"]
-    else:
-        out["resource_arn"] = ""
-    return out

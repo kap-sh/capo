@@ -53,42 +53,6 @@ _StartLiveTailResponseStream: TypeAlias = (
 StartLiveTailResponseStream: TypeAlias = AnyIterator[_StartLiveTailResponseStream]
 
 
-def serialize_event_aws_json_1_1(value: _StartLiveTailResponseStream) -> bytes:
-    match value:
-        case {"$unknown": {"name": name}}:
-            raise ValueError(
-                f"StartLiveTailResponseStream: cannot serialize unknown event {name!r}"
-            )
-        case {"sessionStart": payload}:
-            import capo_cloudwatch_logs.types.live_tail_session_start
-
-            return capo_cloudwatch_logs.types.live_tail_session_start.serialize_event_aws_json_1_1(
-                payload
-            )
-        case {"sessionUpdate": payload}:
-            import capo_cloudwatch_logs.types.live_tail_session_update
-
-            return capo_cloudwatch_logs.types.live_tail_session_update.serialize_event_aws_json_1_1(
-                payload
-            )
-        case {"SessionTimeoutException": payload}:
-            import capo_cloudwatch_logs.errors.session_timeout_exception
-
-            return capo_cloudwatch_logs.errors.session_timeout_exception.serialize_event_aws_json_1_1(
-                payload
-            )
-        case {"SessionStreamingException": payload}:
-            import capo_cloudwatch_logs.errors.session_streaming_exception
-
-            return capo_cloudwatch_logs.errors.session_streaming_exception.serialize_event_aws_json_1_1(
-                payload
-            )
-        case _:
-            raise ValueError(
-                f"StartLiveTailResponseStream: unrecognized variant {value!r}"
-            )
-
-
 def deserialize_event_aws_json_1_1(
     message: Message, *, response: zapros.Response
 ) -> _StartLiveTailResponseStream:

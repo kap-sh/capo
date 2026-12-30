@@ -31,20 +31,3 @@ def serialize_aws_json_1_1(value: InputConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> InputConfiguration:
-    out: InputConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("s3Uri") is not None:
-        out["s3_uri"] = data["s3Uri"]
-    else:
-        out["s3_uri"] = ""
-    if data.get("assetProcessingConfiguration") is not None:
-        import capo_bedrock_data_automation_runtime.types.asset_processing_configuration
-
-        out["asset_processing_configuration"] = (
-            capo_bedrock_data_automation_runtime.types.asset_processing_configuration.deserialize_aws_json_1_1(
-                data["assetProcessingConfiguration"]
-            )
-        )
-    return out

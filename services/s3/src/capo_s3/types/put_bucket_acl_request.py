@@ -58,22 +58,3 @@ def serialize_xml(value: PutBucketAclRequest, parent: Element, tag: str) -> None
         capo_s3.types.access_control_policy.serialize_xml(
             value["access_control_policy"], el, "AccessControlPolicy"
         )
-
-
-def deserialize_xml(el: Element) -> PutBucketAclRequest:
-    out: PutBucketAclRequest = {}  # type: ignore[typeddict-item]
-    child_access_control_policy = el.find("AccessControlPolicy")
-    if child_access_control_policy is not None:
-        import capo_s3.types.access_control_policy
-
-        out["access_control_policy"] = (
-            capo_s3.types.access_control_policy.deserialize_xml(
-                child_access_control_policy
-            )
-        )
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    return out

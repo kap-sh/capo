@@ -20,21 +20,6 @@ class ListSignalMapsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSignalMapsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "signal_maps" in value:
-        import capo_medialive.types.__list_of_signal_map_summary
-
-        out["signalMaps"] = (
-            capo_medialive.types.__list_of_signal_map_summary.serialize_json(
-                value["signal_maps"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSignalMapsResponse:
     out: ListSignalMapsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

@@ -11,17 +11,6 @@ AccessReceiverList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessReceiverList) -> list:
-    import capo_lightsail.types.resource_receiving_access
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_lightsail.types.resource_receiving_access.serialize_aws_json_1_1(item)
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> AccessReceiverList:
     import capo_lightsail.types.resource_receiving_access
 

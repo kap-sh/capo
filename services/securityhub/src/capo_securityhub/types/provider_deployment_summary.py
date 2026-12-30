@@ -53,57 +53,6 @@ class ProviderDeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderDeploymentSummary) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["DeploymentId"] = value["deployment_id"]
-    if "deployment_arn" in value:
-        out["DeploymentArn"] = value["deployment_arn"]
-    if "tenant_id" in value:
-        out["TenantId"] = value["tenant_id"]
-    if "product_id" in value:
-        out["ProductId"] = value["product_id"]
-    if "capability_id" in value:
-        out["CapabilityId"] = value["capability_id"]
-    if "capability_version" in value:
-        out["CapabilityVersion"] = value["capability_version"]
-    if "deployment_status" in value:
-        import capo_securityhub.types.deployment_status
-
-        out["DeploymentStatus"] = (
-            capo_securityhub.types.deployment_status.serialize_json(
-                value["deployment_status"]
-            )
-        )
-    if "auto_deployment_mode" in value:
-        import capo_securityhub.types.auto_deployment_mode
-
-        out["AutoDeploymentMode"] = (
-            capo_securityhub.types.auto_deployment_mode.serialize_json(
-                value["auto_deployment_mode"]
-            )
-        )
-    if "created_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["CreatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["UpdatedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "started_at" in value:
-        import capo_securityhub.types.timestamp
-
-        out["StartedAt"] = capo_securityhub.types.timestamp.serialize_json(
-            value["started_at"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ProviderDeploymentSummary:
     out: ProviderDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:

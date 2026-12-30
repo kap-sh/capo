@@ -18,14 +18,6 @@ class ProcessType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: ProcessType, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "process_name" in value:
-        pairs.append((f"{key_prefix}ProcessName", str(value["process_name"])))
-
-
 def deserialize_query(el: Element) -> ProcessType:
     out: ProcessType = {}  # type: ignore[typeddict-item]
     child_process_name = el.find("ProcessName")

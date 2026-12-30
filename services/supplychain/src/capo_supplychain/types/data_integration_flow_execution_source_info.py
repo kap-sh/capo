@@ -24,34 +24,6 @@ class DataIntegrationFlowExecutionSourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowExecutionSourceInfo) -> dict:
-    out: dict = {}
-    import capo_supplychain.types.data_integration_flow_source_type
-
-    out["sourceType"] = (
-        capo_supplychain.types.data_integration_flow_source_type.serialize_json(
-            value["source_type"]
-        )
-    )
-    if "s3_source" in value:
-        import capo_supplychain.types.data_integration_flow_s3_source
-
-        out["s3Source"] = (
-            capo_supplychain.types.data_integration_flow_s3_source.serialize_json(
-                value["s3_source"]
-            )
-        )
-    if "dataset_source" in value:
-        import capo_supplychain.types.data_integration_flow_dataset_source
-
-        out["datasetSource"] = (
-            capo_supplychain.types.data_integration_flow_dataset_source.serialize_json(
-                value["dataset_source"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataIntegrationFlowExecutionSourceInfo:
     out: DataIntegrationFlowExecutionSourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:

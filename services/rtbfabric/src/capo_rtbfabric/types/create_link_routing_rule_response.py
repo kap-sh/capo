@@ -21,20 +21,6 @@ class CreateLinkRoutingRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLinkRoutingRuleResponse) -> dict:
-    out: dict = {}
-    out["ruleId"] = value["rule_id"]
-    import capo_rtbfabric.types.rule_status
-
-    out["status"] = capo_rtbfabric.types.rule_status.serialize_json(value["status"])
-    import capo_rtbfabric.types._prelude.timestamp
-
-    out["createdAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateLinkRoutingRuleResponse:
     out: CreateLinkRoutingRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:

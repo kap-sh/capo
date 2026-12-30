@@ -29,33 +29,6 @@ class WebExperience(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebExperience) -> dict:
-    out: dict = {}
-    if "web_experience_id" in value:
-        out["webExperienceId"] = value["web_experience_id"]
-    if "created_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["createdAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_qbusiness.types.timestamp
-
-        out["updatedAt"] = capo_qbusiness.types.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "default_endpoint" in value:
-        out["defaultEndpoint"] = value["default_endpoint"]
-    if "status" in value:
-        import capo_qbusiness.types.web_experience_status
-
-        out["status"] = capo_qbusiness.types.web_experience_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> WebExperience:
     out: WebExperience = {}  # type: ignore[typeddict-item]
     if data.get("webExperienceId") is not None:

@@ -41,26 +41,3 @@ def serialize_aws_json_1_1(value: WorkforceVpcConfigRequest) -> dict:
             value["subnets"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> WorkforceVpcConfigRequest:
-    out: WorkforceVpcConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VpcId") is not None:
-        out["vpc_id"] = data["VpcId"]
-    if data.get("SecurityGroupIds") is not None:
-        import capo_sagemaker.types.workforce_security_group_ids
-
-        out["security_group_ids"] = (
-            capo_sagemaker.types.workforce_security_group_ids.deserialize_aws_json_1_1(
-                data["SecurityGroupIds"]
-            )
-        )
-    if data.get("Subnets") is not None:
-        import capo_sagemaker.types.workforce_subnets
-
-        out["subnets"] = (
-            capo_sagemaker.types.workforce_subnets.deserialize_aws_json_1_1(
-                data["Subnets"]
-            )
-        )
-    return out

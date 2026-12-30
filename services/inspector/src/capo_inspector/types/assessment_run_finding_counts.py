@@ -13,15 +13,6 @@ AssessmentRunFindingCounts: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: AssessmentRunFindingCounts) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_inspector.types.severity
-
-        out[capo_inspector.types.severity.serialize_aws_json_1_1(key)] = value
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AssessmentRunFindingCounts:
     out: AssessmentRunFindingCounts = {}
     for key, value in data.items():

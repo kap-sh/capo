@@ -16,19 +16,6 @@ class CreateDocumentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDocumentResult) -> dict:
-    out: dict = {}
-    if "document_description" in value:
-        import capo_ssm.types.document_description
-
-        out["DocumentDescription"] = (
-            capo_ssm.types.document_description.serialize_aws_json_1_1(
-                value["document_description"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateDocumentResult:
     out: CreateDocumentResult = {}  # type: ignore[typeddict-item]
     if data.get("DocumentDescription") is not None:

@@ -29,42 +29,6 @@ class GetAccountPlanStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAccountPlanStateResponse) -> dict:
-    out: dict = {}
-    out["accountId"] = value["account_id"]
-    import capo_freetier.types.account_plan_type
-
-    out["accountPlanType"] = (
-        capo_freetier.types.account_plan_type.serialize_aws_json_1_0(
-            value["account_plan_type"]
-        )
-    )
-    import capo_freetier.types.account_plan_status
-
-    out["accountPlanStatus"] = (
-        capo_freetier.types.account_plan_status.serialize_aws_json_1_0(
-            value["account_plan_status"]
-        )
-    )
-    if "account_plan_remaining_credits" in value:
-        import capo_freetier.types.monetary_amount
-
-        out["accountPlanRemainingCredits"] = (
-            capo_freetier.types.monetary_amount.serialize_aws_json_1_0(
-                value["account_plan_remaining_credits"]
-            )
-        )
-    if "account_plan_expiration_date" in value:
-        import capo_freetier._protocol.serialize
-
-        out["accountPlanExpirationDate"] = (
-            capo_freetier._protocol.serialize.fmt_date_time(
-                value["account_plan_expiration_date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetAccountPlanStateResponse:
     out: GetAccountPlanStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:

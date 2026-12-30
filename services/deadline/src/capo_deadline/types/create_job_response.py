@@ -14,12 +14,6 @@ class CreateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobResponse) -> dict:
-    out: dict = {}
-    out["jobId"] = value["job_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateJobResponse:
     out: CreateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:

@@ -37,26 +37,3 @@ def serialize_aws_json_1_1(value: SendBonusRequest) -> dict:
     if "unique_request_token" in value:
         out["UniqueRequestToken"] = value["unique_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SendBonusRequest:
-    out: SendBonusRequest = {}  # type: ignore[typeddict-item]
-    if data.get("WorkerId") is not None:
-        out["worker_id"] = data["WorkerId"]
-    else:
-        out["worker_id"] = ""
-    if data.get("BonusAmount") is not None:
-        out["bonus_amount"] = data["BonusAmount"]
-    else:
-        out["bonus_amount"] = ""
-    if data.get("AssignmentId") is not None:
-        out["assignment_id"] = data["AssignmentId"]
-    else:
-        out["assignment_id"] = ""
-    if data.get("Reason") is not None:
-        out["reason"] = data["Reason"]
-    else:
-        out["reason"] = ""
-    if data.get("UniqueRequestToken") is not None:
-        out["unique_request_token"] = data["UniqueRequestToken"]
-    return out

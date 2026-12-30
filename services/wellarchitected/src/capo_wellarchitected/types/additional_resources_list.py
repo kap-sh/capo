@@ -11,15 +11,6 @@ AdditionalResourcesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalResourcesList) -> list:
-    import capo_wellarchitected.types.additional_resources
-
-    out: list = []
-    for item in value:
-        out.append(capo_wellarchitected.types.additional_resources.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AdditionalResourcesList:
     import capo_wellarchitected.types.additional_resources
 

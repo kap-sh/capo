@@ -32,26 +32,6 @@ class LayerVersionContentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayerVersionContentOutput) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "code_sha256" in value:
-        out["CodeSha256"] = value["code_sha256"]
-    out["CodeSize"] = value.get("code_size", 0)
-    if "signing_profile_version_arn" in value:
-        out["SigningProfileVersionArn"] = value["signing_profile_version_arn"]
-    if "signing_job_arn" in value:
-        out["SigningJobArn"] = value["signing_job_arn"]
-    if "resolved_s3_object" in value:
-        import capo_lambda.types.resolved_s3_object
-
-        out["ResolvedS3Object"] = capo_lambda.types.resolved_s3_object.serialize_json(
-            value["resolved_s3_object"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> LayerVersionContentOutput:
     out: LayerVersionContentOutput = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:

@@ -20,19 +20,6 @@ class BucketCountByEncryptionType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketCountByEncryptionType) -> dict:
-    out: dict = {}
-    if "kms_managed" in value:
-        out["kmsManaged"] = value["kms_managed"]
-    if "s3_managed" in value:
-        out["s3Managed"] = value["s3_managed"]
-    if "unencrypted" in value:
-        out["unencrypted"] = value["unencrypted"]
-    if "unknown" in value:
-        out["unknown"] = value["unknown"]
-    return out
-
-
 def deserialize_json(data: dict) -> BucketCountByEncryptionType:
     out: BucketCountByEncryptionType = {}  # type: ignore[typeddict-item]
     if data.get("kmsManaged") is not None:

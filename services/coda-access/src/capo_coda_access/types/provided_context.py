@@ -17,13 +17,6 @@ class ProvidedContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProvidedContext) -> dict:
-    out: dict = {}
-    out["ProviderArn"] = value["provider_arn"]
-    out["ContextAssertion"] = value["context_assertion"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProvidedContext:
     out: ProvidedContext = {}  # type: ignore[typeddict-item]
     if data.get("ProviderArn") is not None:

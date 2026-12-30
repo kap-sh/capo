@@ -31,23 +31,6 @@ def serialize_aws_json_1_0(value: UpdateOpenIdConnectAccessTokenConfiguration) -
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UpdateOpenIdConnectAccessTokenConfiguration:
-    out: UpdateOpenIdConnectAccessTokenConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("principalIdClaim") is not None:
-        out["principal_id_claim"] = data["principalIdClaim"]
-    else:
-        out["principal_id_claim"] = "sub"
-    if data.get("audiences") is not None:
-        import capo_verifiedpermissions.types.audiences
-
-        out["audiences"] = (
-            capo_verifiedpermissions.types.audiences.deserialize_aws_json_1_0(
-                data["audiences"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(
     value: UpdateOpenIdConnectAccessTokenConfiguration,
 ) -> dict[str, Any]:

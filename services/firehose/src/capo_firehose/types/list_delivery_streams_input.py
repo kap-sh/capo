@@ -43,22 +43,3 @@ def serialize_aws_json_1_1(value: ListDeliveryStreamsInput) -> dict:
             "exclusive_start_delivery_stream_name"
         ]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDeliveryStreamsInput:
-    out: ListDeliveryStreamsInput = {}  # type: ignore[typeddict-item]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    if data.get("DeliveryStreamType") is not None:
-        import capo_firehose.types.delivery_stream_type
-
-        out["delivery_stream_type"] = (
-            capo_firehose.types.delivery_stream_type.deserialize_aws_json_1_1(
-                data["DeliveryStreamType"]
-            )
-        )
-    if data.get("ExclusiveStartDeliveryStreamName") is not None:
-        out["exclusive_start_delivery_stream_name"] = data[
-            "ExclusiveStartDeliveryStreamName"
-        ]
-    return out

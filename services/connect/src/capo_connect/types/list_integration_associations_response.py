@@ -19,21 +19,6 @@ class ListIntegrationAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntegrationAssociationsResponse) -> dict:
-    out: dict = {}
-    if "integration_association_summary_list" in value:
-        import capo_connect.types.integration_association_summary_list
-
-        out["IntegrationAssociationSummaryList"] = (
-            capo_connect.types.integration_association_summary_list.serialize_json(
-                value["integration_association_summary_list"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListIntegrationAssociationsResponse:
     out: ListIntegrationAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationAssociationSummaryList") is not None:

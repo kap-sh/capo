@@ -11,17 +11,6 @@ RouterNetworkInterfaceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterNetworkInterfaceList) -> list:
-    import capo_mediaconnect.types.router_network_interface
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_mediaconnect.types.router_network_interface.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> RouterNetworkInterfaceList:
     import capo_mediaconnect.types.router_network_interface
 

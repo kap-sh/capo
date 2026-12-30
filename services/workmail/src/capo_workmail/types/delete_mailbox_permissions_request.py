@@ -25,20 +25,3 @@ def serialize_aws_json_1_1(value: DeleteMailboxPermissionsRequest) -> dict:
     out["EntityId"] = value["entity_id"]
     out["GranteeId"] = value["grantee_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DeleteMailboxPermissionsRequest:
-    out: DeleteMailboxPermissionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("OrganizationId") is not None:
-        out["organization_id"] = data["OrganizationId"]
-    else:
-        out["organization_id"] = ""
-    if data.get("EntityId") is not None:
-        out["entity_id"] = data["EntityId"]
-    else:
-        out["entity_id"] = ""
-    if data.get("GranteeId") is not None:
-        out["grantee_id"] = data["GranteeId"]
-    else:
-        out["grantee_id"] = ""
-    return out

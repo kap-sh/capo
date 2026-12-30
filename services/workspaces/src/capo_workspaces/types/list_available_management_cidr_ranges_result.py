@@ -19,21 +19,6 @@ class ListAvailableManagementCidrRangesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAvailableManagementCidrRangesResult) -> dict:
-    out: dict = {}
-    if "management_cidr_ranges" in value:
-        import capo_workspaces.types.dedicated_tenancy_cidr_range_list
-
-        out["ManagementCidrRanges"] = (
-            capo_workspaces.types.dedicated_tenancy_cidr_range_list.serialize_aws_json_1_1(
-                value["management_cidr_ranges"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAvailableManagementCidrRangesResult:
     out: ListAvailableManagementCidrRangesResult = {}  # type: ignore[typeddict-item]
     if data.get("ManagementCidrRanges") is not None:
@@ -50,21 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> ListAvailableManagementCidrRangesRes
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAvailableManagementCidrRangesResult) -> dict:
-    out: dict = {}
-    if "management_cidr_ranges" in value:
-        import capo_workspaces.types.dedicated_tenancy_cidr_range_list
-
-        out["ManagementCidrRanges"] = (
-            capo_workspaces.types.dedicated_tenancy_cidr_range_list.serialize_cbor(
-                value["management_cidr_ranges"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListAvailableManagementCidrRangesResult:
     out: ListAvailableManagementCidrRangesResult = {}  # type: ignore[typeddict-item]
     if data.get("ManagementCidrRanges") is not None:

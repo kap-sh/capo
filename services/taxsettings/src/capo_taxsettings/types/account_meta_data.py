@@ -29,31 +29,6 @@ class AccountMetaData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountMetaData) -> dict:
-    out: dict = {}
-    if "account_name" in value:
-        out["accountName"] = value["account_name"]
-    if "seller" in value:
-        out["seller"] = value["seller"]
-    if "address" in value:
-        import capo_taxsettings.types.address
-
-        out["address"] = capo_taxsettings.types.address.serialize_json(value["address"])
-    if "address_type" in value:
-        import capo_taxsettings.types.address_role_type
-
-        out["addressType"] = capo_taxsettings.types.address_role_type.serialize_json(
-            value["address_type"]
-        )
-    if "address_role_map" in value:
-        import capo_taxsettings.types.address_role_map
-
-        out["addressRoleMap"] = capo_taxsettings.types.address_role_map.serialize_json(
-            value["address_role_map"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AccountMetaData:
     out: AccountMetaData = {}  # type: ignore[typeddict-item]
     if data.get("accountName") is not None:

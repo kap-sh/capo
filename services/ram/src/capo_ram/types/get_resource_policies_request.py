@@ -36,22 +36,3 @@ def serialize_json(value: GetResourcePoliciesRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> GetResourcePoliciesRequest:
-    out: GetResourcePoliciesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceArns") is not None:
-        import capo_ram.types.resource_arn_list
-
-        out["resource_arns"] = capo_ram.types.resource_arn_list.deserialize_json(
-            data["resourceArns"]
-        )
-    else:
-        out["resource_arns"] = []
-    if data.get("principal") is not None:
-        out["principal"] = data["principal"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

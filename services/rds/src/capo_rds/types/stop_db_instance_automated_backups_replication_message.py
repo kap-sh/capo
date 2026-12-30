@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.string
 
@@ -26,11 +24,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}SourceDBInstanceArn", str(value["source_db_instance_arn"]))
         )
-
-
-def deserialize_query(el: Element) -> StopDBInstanceAutomatedBackupsReplicationMessage:
-    out: StopDBInstanceAutomatedBackupsReplicationMessage = {}  # type: ignore[typeddict-item]
-    child_source_db_instance_arn = el.find("SourceDBInstanceArn")
-    if child_source_db_instance_arn is not None:
-        out["source_db_instance_arn"] = str(child_source_db_instance_arn.text or "")
-    return out

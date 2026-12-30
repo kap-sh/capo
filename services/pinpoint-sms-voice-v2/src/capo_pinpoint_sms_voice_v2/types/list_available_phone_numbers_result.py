@@ -17,20 +17,6 @@ class ListAvailablePhoneNumbersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAvailablePhoneNumbersResult) -> dict:
-    out: dict = {}
-    import capo_pinpoint_sms_voice_v2.types.available_phone_number_list
-
-    out["AvailablePhoneNumbers"] = (
-        capo_pinpoint_sms_voice_v2.types.available_phone_number_list.serialize_aws_json_1_0(
-            value["available_phone_numbers"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListAvailablePhoneNumbersResult:
     out: ListAvailablePhoneNumbersResult = {}  # type: ignore[typeddict-item]
     if data.get("AvailablePhoneNumbers") is not None:

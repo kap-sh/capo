@@ -31,43 +31,6 @@ class DetectLabelsImageProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectLabelsImageProperties) -> dict:
-    out: dict = {}
-    if "quality" in value:
-        import capo_rekognition.types.detect_labels_image_quality
-
-        out["Quality"] = (
-            capo_rekognition.types.detect_labels_image_quality.serialize_aws_json_1_1(
-                value["quality"]
-            )
-        )
-    if "dominant_colors" in value:
-        import capo_rekognition.types.dominant_colors
-
-        out["DominantColors"] = (
-            capo_rekognition.types.dominant_colors.serialize_aws_json_1_1(
-                value["dominant_colors"]
-            )
-        )
-    if "foreground" in value:
-        import capo_rekognition.types.detect_labels_image_foreground
-
-        out["Foreground"] = (
-            capo_rekognition.types.detect_labels_image_foreground.serialize_aws_json_1_1(
-                value["foreground"]
-            )
-        )
-    if "background" in value:
-        import capo_rekognition.types.detect_labels_image_background
-
-        out["Background"] = (
-            capo_rekognition.types.detect_labels_image_background.serialize_aws_json_1_1(
-                value["background"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DetectLabelsImageProperties:
     out: DetectLabelsImageProperties = {}  # type: ignore[typeddict-item]
     if data.get("Quality") is not None:

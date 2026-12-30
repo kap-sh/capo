@@ -13,17 +13,6 @@ RegionStatusMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: RegionStatusMap) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_license_manager.types.region_status
-
-        out[key] = capo_license_manager.types.region_status.serialize_aws_json_1_1(
-            value
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RegionStatusMap:
     out: RegionStatusMap = {}
     for key, value in data.items():

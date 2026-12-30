@@ -16,19 +16,6 @@ class ApiRequestBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiRequestBody) -> dict:
-    out: dict = {}
-    if "content" in value:
-        import capo_bedrock_agent_runtime.types.api_content_map
-
-        out["content"] = (
-            capo_bedrock_agent_runtime.types.api_content_map.serialize_json(
-                value["content"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ApiRequestBody:
     out: ApiRequestBody = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:

@@ -19,20 +19,6 @@ class ListDataTransformationProfilesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDataTransformationProfilesResponse) -> dict:
-    out: dict = {}
-    import capo_healthlake.types.data_transformation_profile_summary_list
-
-    out["Items"] = (
-        capo_healthlake.types.data_transformation_profile_summary_list.serialize_aws_json_1_0(
-            value["items"]
-        )
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListDataTransformationProfilesResponse:
     out: ListDataTransformationProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:

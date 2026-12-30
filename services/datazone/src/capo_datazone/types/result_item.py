@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import DeserializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -19,23 +19,6 @@ ResultItem: TypeAlias = ResultItemLineageNodeMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultItem) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ResultItem: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "lineageNode" in value:
-        import capo_datazone.types.lineage_node_item
-
-        return {
-            "lineageNode": capo_datazone.types.lineage_node_item.serialize_json(
-                value["lineageNode"]
-            )
-        }
-    else:
-        raise SerializationError("ResultItem: no variant present")
-
-
 def deserialize_json(data: dict) -> ResultItem:
     if data.get("lineageNode") is not None:
         import capo_datazone.types.lineage_node_item

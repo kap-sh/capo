@@ -26,14 +26,3 @@ def serialize_aws_json_1_1(value: SortCriterion) -> dict:
 
         out["Sort"] = capo_glue.types.sort.serialize_aws_json_1_1(value["sort"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SortCriterion:
-    out: SortCriterion = {}  # type: ignore[typeddict-item]
-    if data.get("FieldName") is not None:
-        out["field_name"] = data["FieldName"]
-    if data.get("Sort") is not None:
-        import capo_glue.types.sort
-
-        out["sort"] = capo_glue.types.sort.deserialize_aws_json_1_1(data["Sort"])
-    return out

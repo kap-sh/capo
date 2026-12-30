@@ -11,15 +11,6 @@ ListingSummaryItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListingSummaryItems) -> list:
-    import capo_datazone.types.listing_summary_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_datazone.types.listing_summary_item.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ListingSummaryItems:
     import capo_datazone.types.listing_summary_item
 

@@ -39,41 +39,6 @@ class GetPositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPositionResponse) -> dict:
-    out: dict = {}
-    if "position" in value:
-        import capo_iot_wireless.types.position_coordinate
-
-        out["Position"] = capo_iot_wireless.types.position_coordinate.serialize_json(
-            value["position"]
-        )
-    if "accuracy" in value:
-        import capo_iot_wireless.types.accuracy
-
-        out["Accuracy"] = capo_iot_wireless.types.accuracy.serialize_json(
-            value["accuracy"]
-        )
-    if "solver_type" in value:
-        import capo_iot_wireless.types.position_solver_type
-
-        out["SolverType"] = capo_iot_wireless.types.position_solver_type.serialize_json(
-            value["solver_type"]
-        )
-    if "solver_provider" in value:
-        import capo_iot_wireless.types.position_solver_provider
-
-        out["SolverProvider"] = (
-            capo_iot_wireless.types.position_solver_provider.serialize_json(
-                value["solver_provider"]
-            )
-        )
-    if "solver_version" in value:
-        out["SolverVersion"] = value["solver_version"]
-    if "timestamp" in value:
-        out["Timestamp"] = value["timestamp"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetPositionResponse:
     out: GetPositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Position") is not None:

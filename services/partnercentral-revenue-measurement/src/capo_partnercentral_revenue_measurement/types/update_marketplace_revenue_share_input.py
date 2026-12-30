@@ -53,45 +53,6 @@ def serialize_cbor(value: UpdateMarketplaceRevenueShareInput) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UpdateMarketplaceRevenueShareInput:
-    out: UpdateMarketplaceRevenueShareInput = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        import capo_partnercentral_revenue_measurement.types.catalog_name
-
-        out["catalog"] = (
-            capo_partnercentral_revenue_measurement.types.catalog_name.deserialize_cbor(
-                data["Catalog"]
-            )
-        )
-    else:
-        import typing
-
-        out["catalog"] = typing.cast(
-            "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName", ""
-        )
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Revision") is not None:
-        out["revision"] = data["Revision"]
-    else:
-        out["revision"] = ""
-    if data.get("Products") is not None:
-        import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list
-
-        out["products"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list.deserialize_cbor(
-                data["Products"]
-            )
-        )
-    else:
-        out["products"] = []
-    return out
-
-
 def redact_sensitive(value: UpdateMarketplaceRevenueShareInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "products" in value:

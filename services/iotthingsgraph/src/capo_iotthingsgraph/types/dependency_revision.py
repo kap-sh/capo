@@ -17,15 +17,6 @@ class DependencyRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DependencyRevision) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "revision_number" in value:
-        out["revisionNumber"] = value["revision_number"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DependencyRevision:
     out: DependencyRevision = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

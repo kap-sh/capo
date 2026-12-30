@@ -11,7 +11,3 @@ CostAllocationTagKeyList: TypeAlias = list["capo_cost_explorer.types.tag_key.Tag
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: CostAllocationTagKeyList) -> list:
     return list(value)
-
-
-def deserialize_aws_json_1_1(data: list) -> CostAllocationTagKeyList:
-    return [item for item in data if item is not None]

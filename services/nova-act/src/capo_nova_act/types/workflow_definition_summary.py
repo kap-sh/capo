@@ -27,23 +27,6 @@ class WorkflowDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowDefinitionSummary) -> dict:
-    out: dict = {}
-    out["workflowDefinitionArn"] = value["workflow_definition_arn"]
-    out["workflowDefinitionName"] = value["workflow_definition_name"]
-    import capo_nova_act.types.date_timestamp
-
-    out["createdAt"] = capo_nova_act.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_nova_act.types.workflow_definition_status
-
-    out["status"] = capo_nova_act.types.workflow_definition_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> WorkflowDefinitionSummary:
     out: WorkflowDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("workflowDefinitionArn") is not None:

@@ -13,20 +13,6 @@ PartnerIntegrationInfoList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: PartnerIntegrationInfoList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.partner_integration_info
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.partner_integration_info.serialize_query(
-            item, pairs, f"{prefix}.PartnerIntegrationInfo.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> PartnerIntegrationInfoList:
     import capo_redshift.types.partner_integration_info
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> PartnerIntegrationInfoList:
             capo_redshift.types.partner_integration_info.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: PartnerIntegrationInfoList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_redshift.types.partner_integration_info
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_redshift.types.partner_integration_info.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> PartnerIntegrationInfoList:

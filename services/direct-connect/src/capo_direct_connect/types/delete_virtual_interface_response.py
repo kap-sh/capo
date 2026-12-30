@@ -16,19 +16,6 @@ class DeleteVirtualInterfaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteVirtualInterfaceResponse) -> dict:
-    out: dict = {}
-    if "virtual_interface_state" in value:
-        import capo_direct_connect.types.virtual_interface_state
-
-        out["virtualInterfaceState"] = (
-            capo_direct_connect.types.virtual_interface_state.serialize_aws_json_1_1(
-                value["virtual_interface_state"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteVirtualInterfaceResponse:
     out: DeleteVirtualInterfaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceState") is not None:
@@ -43,19 +30,6 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteVirtualInterfaceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteVirtualInterfaceResponse) -> dict:
-    out: dict = {}
-    if "virtual_interface_state" in value:
-        import capo_direct_connect.types.virtual_interface_state
-
-        out["virtualInterfaceState"] = (
-            capo_direct_connect.types.virtual_interface_state.serialize_cbor(
-                value["virtual_interface_state"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> DeleteVirtualInterfaceResponse:
     out: DeleteVirtualInterfaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceState") is not None:

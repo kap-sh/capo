@@ -16,18 +16,6 @@ class CreateIpamResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: CreateIpamResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "ipam" in value:
-        import capo_ec2.types.ipam
-
-        capo_ec2.types.ipam.serialize_ec2_query(
-            value["ipam"], pairs, f"{key_prefix}Ipam"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> CreateIpamResult:
     out: CreateIpamResult = {}  # type: ignore[typeddict-item]
     child_ipam = el.find("ipam")

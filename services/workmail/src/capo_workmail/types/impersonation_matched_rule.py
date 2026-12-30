@@ -21,15 +21,6 @@ class ImpersonationMatchedRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImpersonationMatchedRule) -> dict:
-    out: dict = {}
-    if "impersonation_rule_id" in value:
-        out["ImpersonationRuleId"] = value["impersonation_rule_id"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImpersonationMatchedRule:
     out: ImpersonationMatchedRule = {}  # type: ignore[typeddict-item]
     if data.get("ImpersonationRuleId") is not None:

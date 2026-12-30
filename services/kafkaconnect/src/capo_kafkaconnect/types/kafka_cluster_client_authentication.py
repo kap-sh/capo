@@ -18,12 +18,3 @@ def serialize_json(value: KafkaClusterClientAuthentication) -> dict:
     out: dict = {}
     out["authenticationType"] = value["authentication_type"]
     return out
-
-
-def deserialize_json(data: dict) -> KafkaClusterClientAuthentication:
-    out: KafkaClusterClientAuthentication = {}  # type: ignore[typeddict-item]
-    if data.get("authenticationType") is not None:
-        out["authentication_type"] = data["authenticationType"]
-    else:
-        out["authentication_type"] = ""
-    return out

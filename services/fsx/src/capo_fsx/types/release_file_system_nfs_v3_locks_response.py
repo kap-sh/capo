@@ -13,17 +13,6 @@ class ReleaseFileSystemNfsV3LocksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReleaseFileSystemNfsV3LocksResponse) -> dict:
-    out: dict = {}
-    if "file_system" in value:
-        import capo_fsx.types.file_system
-
-        out["FileSystem"] = capo_fsx.types.file_system.serialize_aws_json_1_1(
-            value["file_system"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ReleaseFileSystemNfsV3LocksResponse:
     out: ReleaseFileSystemNfsV3LocksResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystem") is not None:

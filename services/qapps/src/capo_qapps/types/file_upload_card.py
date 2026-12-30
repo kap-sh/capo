@@ -29,27 +29,6 @@ class FileUploadCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileUploadCard) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["title"] = value["title"]
-    import capo_qapps.types.dependency_list
-
-    out["dependencies"] = capo_qapps.types.dependency_list.serialize_json(
-        value["dependencies"]
-    )
-    import capo_qapps.types.card_type
-
-    out["type"] = capo_qapps.types.card_type.serialize_json(value["type"])
-    if "filename" in value:
-        out["filename"] = value["filename"]
-    if "file_id" in value:
-        out["fileId"] = value["file_id"]
-    if "allow_override" in value:
-        out["allowOverride"] = value["allow_override"]
-    return out
-
-
 def deserialize_json(data: dict) -> FileUploadCard:
     out: FileUploadCard = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

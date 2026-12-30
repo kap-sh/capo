@@ -32,22 +32,3 @@ def serialize_json(value: GetBuyerDashboardInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> GetBuyerDashboardInput:
-    out: GetBuyerDashboardInput = {}  # type: ignore[typeddict-item]
-    if data.get("dashboardIdentifier") is not None:
-        out["dashboard_identifier"] = data["dashboardIdentifier"]
-    else:
-        out["dashboard_identifier"] = ""
-    if data.get("embeddingDomains") is not None:
-        import capo_marketplace_reporting.types.embedding_domains
-
-        out["embedding_domains"] = (
-            capo_marketplace_reporting.types.embedding_domains.deserialize_json(
-                data["embeddingDomains"]
-            )
-        )
-    else:
-        out["embedding_domains"] = []
-    return out

@@ -14,17 +14,6 @@ class Row(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Row) -> dict:
-    out: dict = {}
-    if "row_data" in value:
-        import capo_iottwinmaker.types.row_data
-
-        out["rowData"] = capo_iottwinmaker.types.row_data.serialize_json(
-            value["row_data"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Row:
     out: Row = {}  # type: ignore[typeddict-item]
     if data.get("rowData") is not None:

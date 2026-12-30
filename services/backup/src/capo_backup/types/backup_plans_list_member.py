@@ -36,47 +36,6 @@ class BackupPlansListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackupPlansListMember) -> dict:
-    out: dict = {}
-    if "backup_plan_arn" in value:
-        out["BackupPlanArn"] = value["backup_plan_arn"]
-    if "backup_plan_id" in value:
-        out["BackupPlanId"] = value["backup_plan_id"]
-    if "creation_date" in value:
-        import capo_backup.types.timestamp
-
-        out["CreationDate"] = capo_backup.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "deletion_date" in value:
-        import capo_backup.types.timestamp
-
-        out["DeletionDate"] = capo_backup.types.timestamp.serialize_json(
-            value["deletion_date"]
-        )
-    if "version_id" in value:
-        out["VersionId"] = value["version_id"]
-    if "backup_plan_name" in value:
-        out["BackupPlanName"] = value["backup_plan_name"]
-    if "creator_request_id" in value:
-        out["CreatorRequestId"] = value["creator_request_id"]
-    if "last_execution_date" in value:
-        import capo_backup.types.timestamp
-
-        out["LastExecutionDate"] = capo_backup.types.timestamp.serialize_json(
-            value["last_execution_date"]
-        )
-    if "advanced_backup_settings" in value:
-        import capo_backup.types.advanced_backup_settings
-
-        out["AdvancedBackupSettings"] = (
-            capo_backup.types.advanced_backup_settings.serialize_json(
-                value["advanced_backup_settings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BackupPlansListMember:
     out: BackupPlansListMember = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanArn") is not None:

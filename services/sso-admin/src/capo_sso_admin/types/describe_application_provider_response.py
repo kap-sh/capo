@@ -29,34 +29,6 @@ class DescribeApplicationProviderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationProviderResponse) -> dict:
-    out: dict = {}
-    out["ApplicationProviderArn"] = value["application_provider_arn"]
-    if "federation_protocol" in value:
-        import capo_sso_admin.types.federation_protocol
-
-        out["FederationProtocol"] = (
-            capo_sso_admin.types.federation_protocol.serialize_aws_json_1_1(
-                value["federation_protocol"]
-            )
-        )
-    if "display_data" in value:
-        import capo_sso_admin.types.display_data
-
-        out["DisplayData"] = capo_sso_admin.types.display_data.serialize_aws_json_1_1(
-            value["display_data"]
-        )
-    if "resource_server_config" in value:
-        import capo_sso_admin.types.resource_server_config
-
-        out["ResourceServerConfig"] = (
-            capo_sso_admin.types.resource_server_config.serialize_aws_json_1_1(
-                value["resource_server_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationProviderResponse:
     out: DescribeApplicationProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationProviderArn") is not None:

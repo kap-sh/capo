@@ -17,19 +17,6 @@ class ListTokensResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTokensResponse) -> dict:
-    out: dict = {}
-    if "tokens" in value:
-        import capo_license_manager.types.token_list
-
-        out["Tokens"] = capo_license_manager.types.token_list.serialize_aws_json_1_1(
-            value["tokens"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListTokensResponse:
     out: ListTokensResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tokens") is not None:

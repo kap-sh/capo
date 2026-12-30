@@ -32,24 +32,3 @@ def serialize_aws_json_1_0(value: GetAccountBalanceRequest) -> dict:
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetAccountBalanceRequest:
-    out: GetAccountBalanceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("balanceType") is not None:
-        import capo_payments.types.balance_type
-
-        out["balance_type"] = capo_payments.types.balance_type.deserialize_aws_json_1_0(
-            data["balanceType"]
-        )
-    else:
-        import typing
-
-        out["balance_type"] = typing.cast(
-            "capo_payments.types.balance_type.BalanceType", ""
-        )
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

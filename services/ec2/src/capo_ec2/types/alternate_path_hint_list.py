@@ -13,19 +13,6 @@ AlternatePathHintList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AlternatePathHintList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.alternate_path_hint
-
-        capo_ec2.types.alternate_path_hint.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> AlternatePathHintList:
     import capo_ec2.types.alternate_path_hint
 

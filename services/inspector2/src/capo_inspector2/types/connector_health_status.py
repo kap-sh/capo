@@ -13,9 +13,5 @@ ConnectorHealthStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorHealthStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ConnectorHealthStatus:
     return cast(ConnectorHealthStatus, data)

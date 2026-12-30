@@ -18,19 +18,6 @@ class ReverseGeocodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReverseGeocodeResponse) -> dict:
-    out: dict = {}
-    if "result_items" in value:
-        import capo_geo_places.types.reverse_geocode_result_item_list
-
-        out["ResultItems"] = (
-            capo_geo_places.types.reverse_geocode_result_item_list.serialize_json(
-                value["result_items"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ReverseGeocodeResponse:
     out: ReverseGeocodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultItems") is not None:

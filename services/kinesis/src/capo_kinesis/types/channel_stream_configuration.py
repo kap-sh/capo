@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_kinesis.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_kinesis.types.record_configuration
     import capo_kinesis.types.stream_arn
@@ -29,25 +27,4 @@ def serialize_aws_json_1_1(value: ChannelStreamConfiguration) -> dict:
             value["record_configuration"]
         )
     )
-    return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ChannelStreamConfiguration:
-    out: ChannelStreamConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    else:
-        out["stream_arn"] = ""
-    if data.get("RecordConfiguration") is not None:
-        import capo_kinesis.types.record_configuration
-
-        out["record_configuration"] = (
-            capo_kinesis.types.record_configuration.deserialize_aws_json_1_1(
-                data["RecordConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "ChannelStreamConfiguration.record_configuration required"
-        )
     return out

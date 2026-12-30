@@ -11,19 +11,6 @@ AccountRecommendationLifecycleSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountRecommendationLifecycleSummaryList) -> list:
-    import capo_trustedadvisor.types.account_recommendation_lifecycle_summary
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_trustedadvisor.types.account_recommendation_lifecycle_summary.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AccountRecommendationLifecycleSummaryList:
     import capo_trustedadvisor.types.account_recommendation_lifecycle_summary
 

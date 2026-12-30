@@ -27,16 +27,3 @@ def serialize_json(value: BatchGetConfigurationPolicyAssociationsRequest) -> dic
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> BatchGetConfigurationPolicyAssociationsRequest:
-    out: BatchGetConfigurationPolicyAssociationsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ConfigurationPolicyAssociationIdentifiers") is not None:
-        import capo_securityhub.types.configuration_policy_associations_list
-
-        out["configuration_policy_association_identifiers"] = (
-            capo_securityhub.types.configuration_policy_associations_list.deserialize_json(
-                data["ConfigurationPolicyAssociationIdentifiers"]
-            )
-        )
-    return out

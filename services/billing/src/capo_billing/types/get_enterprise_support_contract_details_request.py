@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: GetEnterpriseSupportContractDetailsRequest) ->
     out: dict = {}
     out["billingMonth"] = value["billing_month"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetEnterpriseSupportContractDetailsRequest:
-    out: GetEnterpriseSupportContractDetailsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("billingMonth") is not None:
-        out["billing_month"] = data["billingMonth"]
-    else:
-        out["billing_month"] = ""
-    return out

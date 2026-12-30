@@ -24,25 +24,6 @@ class GpuDevice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GpuDevice) -> dict:
-    out: dict = {}
-    if "gpu_id" in value:
-        out["gpuId"] = value["gpu_id"]
-    if "sharing_mode" in value:
-        import capo_ecs.types.gpu_sharing_mode
-
-        out["sharingMode"] = capo_ecs.types.gpu_sharing_mode.serialize_aws_json_1_1(
-            value["sharing_mode"]
-        )
-    if "total_memory_in_mi_b" in value:
-        out["totalMemoryInMiB"] = value["total_memory_in_mi_b"]
-    if "remaining_memory_in_mi_b" in value:
-        out["remainingMemoryInMiB"] = value["remaining_memory_in_mi_b"]
-    if "container_count" in value:
-        out["containerCount"] = value["container_count"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GpuDevice:
     out: GpuDevice = {}  # type: ignore[typeddict-item]
     if data.get("gpuId") is not None:

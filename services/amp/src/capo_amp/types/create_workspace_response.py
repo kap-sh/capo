@@ -28,22 +28,6 @@ class CreateWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceResponse) -> dict:
-    out: dict = {}
-    out["workspaceId"] = value["workspace_id"]
-    out["arn"] = value["arn"]
-    import capo_amp.types.workspace_status
-
-    out["status"] = capo_amp.types.workspace_status.serialize_json(value["status"])
-    if "tags" in value:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateWorkspaceResponse:
     out: CreateWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:

@@ -11,17 +11,6 @@ OfferTargetingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferTargetingList) -> list:
-    import capo_marketplace_catalog.types.offer_targeting_string
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_marketplace_catalog.types.offer_targeting_string.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> OfferTargetingList:
     import capo_marketplace_catalog.types.offer_targeting_string
 

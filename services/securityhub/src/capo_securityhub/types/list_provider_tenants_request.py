@@ -23,14 +23,3 @@ class ListProviderTenantsRequest(TypedDict, closed=True):
 def serialize_json(value: ListProviderTenantsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListProviderTenantsRequest:
-    out: ListProviderTenantsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

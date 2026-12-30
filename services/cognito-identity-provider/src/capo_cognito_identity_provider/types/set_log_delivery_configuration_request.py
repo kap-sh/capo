@@ -30,22 +30,3 @@ def serialize_aws_json_1_1(value: SetLogDeliveryConfigurationRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> SetLogDeliveryConfigurationRequest:
-    out: SetLogDeliveryConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("UserPoolId") is not None:
-        out["user_pool_id"] = data["UserPoolId"]
-    else:
-        out["user_pool_id"] = ""
-    if data.get("LogConfigurations") is not None:
-        import capo_cognito_identity_provider.types.log_configuration_list_type
-
-        out["log_configurations"] = (
-            capo_cognito_identity_provider.types.log_configuration_list_type.deserialize_aws_json_1_1(
-                data["LogConfigurations"]
-            )
-        )
-    else:
-        out["log_configurations"] = []
-    return out

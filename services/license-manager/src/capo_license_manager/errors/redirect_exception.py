@@ -18,15 +18,6 @@ class RedirectException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedirectException_) -> dict:
-    out: dict = {}
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RedirectException_:
     out: RedirectException_ = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:

@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateDocumentDefaultVersionRequest) -> dict:
     out["Name"] = value["name"]
     out["DocumentVersion"] = value["document_version"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateDocumentDefaultVersionRequest:
-    out: UpdateDocumentDefaultVersionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DocumentVersion") is not None:
-        out["document_version"] = data["DocumentVersion"]
-    else:
-        out["document_version"] = ""
-    return out

@@ -8,11 +8,6 @@ class RejectInvitationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectInvitationOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> RejectInvitationOutput:
     out: RejectInvitationOutput = {}  # type: ignore[typeddict-item]
     return out

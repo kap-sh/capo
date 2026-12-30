@@ -8,11 +8,6 @@ class DisassociateApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateApplicationsResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> DisassociateApplicationsResponse:
     out: DisassociateApplicationsResponse = {}  # type: ignore[typeddict-item]
     return out

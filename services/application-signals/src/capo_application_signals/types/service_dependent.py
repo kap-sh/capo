@@ -28,29 +28,6 @@ class ServiceDependent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceDependent) -> dict:
-    out: dict = {}
-    if "operation_name" in value:
-        out["OperationName"] = value["operation_name"]
-    import capo_application_signals.types.attributes
-
-    out["DependentKeyAttributes"] = (
-        capo_application_signals.types.attributes.serialize_json(
-            value["dependent_key_attributes"]
-        )
-    )
-    if "dependent_operation_name" in value:
-        out["DependentOperationName"] = value["dependent_operation_name"]
-    import capo_application_signals.types.metric_references
-
-    out["MetricReferences"] = (
-        capo_application_signals.types.metric_references.serialize_json(
-            value["metric_references"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceDependent:
     out: ServiceDependent = {}  # type: ignore[typeddict-item]
     if data.get("OperationName") is not None:

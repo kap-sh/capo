@@ -22,23 +22,6 @@ class ItemDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemDetails) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["resourceArn"] = value["resource_arn"]
-    if "item_path" in value:
-        out["itemPath"] = value["item_path"]
-    if "hash" in value:
-        out["hash"] = value["hash"]
-    if "additional_info" in value:
-        import capo_guardduty.types.additional_info
-
-        out["additionalInfo"] = capo_guardduty.types.additional_info.serialize_json(
-            value["additional_info"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ItemDetails:
     out: ItemDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:

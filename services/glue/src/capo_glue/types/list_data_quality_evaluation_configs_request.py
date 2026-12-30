@@ -39,20 +39,3 @@ def serialize_aws_json_1_1(value: ListDataQualityEvaluationConfigsRequest) -> di
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> ListDataQualityEvaluationConfigsRequest:
-    out: ListDataQualityEvaluationConfigsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Level") is not None:
-        import capo_glue.types.data_quality_evaluation_config_level
-
-        out["level"] = (
-            capo_glue.types.data_quality_evaluation_config_level.deserialize_aws_json_1_1(
-                data["Level"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    return out

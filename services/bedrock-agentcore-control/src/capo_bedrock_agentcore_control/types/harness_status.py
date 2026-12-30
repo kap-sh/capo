@@ -14,9 +14,5 @@ HarnessStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> HarnessStatus:
     return cast(HarnessStatus, data)

@@ -14,15 +14,6 @@ class JwtAuth(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: JwtAuth) -> dict:
-    out: dict = {}
-    if "jwt_key" in value:
-        import capo_pcs.types.jwt_key
-
-        out["jwtKey"] = capo_pcs.types.jwt_key.serialize_aws_json_1_0(value["jwt_key"])
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> JwtAuth:
     out: JwtAuth = {}  # type: ignore[typeddict-item]
     if data.get("jwtKey") is not None:

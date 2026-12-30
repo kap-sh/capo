@@ -20,26 +20,8 @@ def serialize_aws_json_1_0(value: DescribeVpcEndpointAssociationRequest) -> dict
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DescribeVpcEndpointAssociationRequest:
-    out: DescribeVpcEndpointAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VpcEndpointAssociationArn") is not None:
-        out["vpc_endpoint_association_arn"] = data["VpcEndpointAssociationArn"]
-    else:
-        out["vpc_endpoint_association_arn"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: DescribeVpcEndpointAssociationRequest) -> dict:
     out: dict = {}
     out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> DescribeVpcEndpointAssociationRequest:
-    out: DescribeVpcEndpointAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("VpcEndpointAssociationArn") is not None:
-        out["vpc_endpoint_association_arn"] = data["VpcEndpointAssociationArn"]
-    else:
-        out["vpc_endpoint_association_arn"] = ""
     return out

@@ -107,65 +107,6 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateRegistryRecordRequest:
-    out: UpdateRegistryRecordRequest = {}  # type: ignore[typeddict-item]
-    if data.get("registryId") is not None:
-        out["registry_id"] = data["registryId"]
-    else:
-        out["registry_id"] = ""
-    if data.get("recordId") is not None:
-        out["record_id"] = data["recordId"]
-    else:
-        out["record_id"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        import capo_bedrock_agentcore_control.types.updated_description
-
-        out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.deserialize_json(
-                data["description"]
-            )
-        )
-    if data.get("descriptorType") is not None:
-        import capo_bedrock_agentcore_control.types.descriptor_type
-
-        out["descriptor_type"] = (
-            capo_bedrock_agentcore_control.types.descriptor_type.deserialize_json(
-                data["descriptorType"]
-            )
-        )
-    if data.get("descriptors") is not None:
-        import capo_bedrock_agentcore_control.types.updated_descriptors
-
-        out["descriptors"] = (
-            capo_bedrock_agentcore_control.types.updated_descriptors.deserialize_json(
-                data["descriptors"]
-            )
-        )
-    if data.get("recordVersion") is not None:
-        out["record_version"] = data["recordVersion"]
-    if data.get("synchronizationType") is not None:
-        import capo_bedrock_agentcore_control.types.updated_synchronization_type
-
-        out["synchronization_type"] = (
-            capo_bedrock_agentcore_control.types.updated_synchronization_type.deserialize_json(
-                data["synchronizationType"]
-            )
-        )
-    if data.get("synchronizationConfiguration") is not None:
-        import capo_bedrock_agentcore_control.types.updated_synchronization_configuration
-
-        out["synchronization_configuration"] = (
-            capo_bedrock_agentcore_control.types.updated_synchronization_configuration.deserialize_json(
-                data["synchronizationConfiguration"]
-            )
-        )
-    if data.get("triggerSynchronization") is not None:
-        out["trigger_synchronization"] = data["triggerSynchronization"]
-    return out
-
-
 def redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

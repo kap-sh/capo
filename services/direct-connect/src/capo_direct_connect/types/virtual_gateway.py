@@ -21,15 +21,6 @@ class VirtualGateway(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VirtualGateway) -> dict:
-    out: dict = {}
-    if "virtual_gateway_id" in value:
-        out["virtualGatewayId"] = value["virtual_gateway_id"]
-    if "virtual_gateway_state" in value:
-        out["virtualGatewayState"] = value["virtual_gateway_state"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> VirtualGateway:
     out: VirtualGateway = {}  # type: ignore[typeddict-item]
     if data.get("virtualGatewayId") is not None:
@@ -40,15 +31,6 @@ def deserialize_aws_json_1_1(data: dict) -> VirtualGateway:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VirtualGateway) -> dict:
-    out: dict = {}
-    if "virtual_gateway_id" in value:
-        out["virtualGatewayId"] = value["virtual_gateway_id"]
-    if "virtual_gateway_state" in value:
-        out["virtualGatewayState"] = value["virtual_gateway_state"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> VirtualGateway:
     out: VirtualGateway = {}  # type: ignore[typeddict-item]
     if data.get("virtualGatewayId") is not None:

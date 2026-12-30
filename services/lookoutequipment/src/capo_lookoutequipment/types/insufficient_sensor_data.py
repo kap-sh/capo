@@ -19,25 +19,6 @@ class InsufficientSensorData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InsufficientSensorData) -> dict:
-    out: dict = {}
-    import capo_lookoutequipment.types.missing_complete_sensor_data
-
-    out["MissingCompleteSensorData"] = (
-        capo_lookoutequipment.types.missing_complete_sensor_data.serialize_aws_json_1_0(
-            value["missing_complete_sensor_data"]
-        )
-    )
-    import capo_lookoutequipment.types.sensors_with_short_date_range
-
-    out["SensorsWithShortDateRange"] = (
-        capo_lookoutequipment.types.sensors_with_short_date_range.serialize_aws_json_1_0(
-            value["sensors_with_short_date_range"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> InsufficientSensorData:
     out: InsufficientSensorData = {}  # type: ignore[typeddict-item]
     if data.get("MissingCompleteSensorData") is not None:

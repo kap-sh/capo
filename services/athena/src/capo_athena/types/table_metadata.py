@@ -30,42 +30,6 @@ class TableMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableMetadata) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    if "create_time" in value:
-        import capo_athena.types.timestamp
-
-        out["CreateTime"] = capo_athena.types.timestamp.serialize_json(
-            value["create_time"]
-        )
-    if "last_access_time" in value:
-        import capo_athena.types.timestamp
-
-        out["LastAccessTime"] = capo_athena.types.timestamp.serialize_json(
-            value["last_access_time"]
-        )
-    if "table_type" in value:
-        out["TableType"] = value["table_type"]
-    if "columns" in value:
-        import capo_athena.types.column_list
-
-        out["Columns"] = capo_athena.types.column_list.serialize_json(value["columns"])
-    if "partition_keys" in value:
-        import capo_athena.types.column_list
-
-        out["PartitionKeys"] = capo_athena.types.column_list.serialize_json(
-            value["partition_keys"]
-        )
-    if "parameters" in value:
-        import capo_athena.types.parameters_map
-
-        out["Parameters"] = capo_athena.types.parameters_map.serialize_json(
-            value["parameters"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TableMetadata:
     out: TableMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

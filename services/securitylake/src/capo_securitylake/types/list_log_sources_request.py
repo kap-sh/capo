@@ -55,32 +55,3 @@ def serialize_json(value: ListLogSourcesRequest) -> dict:
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     return out
-
-
-def deserialize_json(data: dict) -> ListLogSourcesRequest:
-    out: ListLogSourcesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accounts") is not None:
-        import capo_securitylake.types.account_list
-
-        out["accounts"] = capo_securitylake.types.account_list.deserialize_json(
-            data["accounts"]
-        )
-    if data.get("regions") is not None:
-        import capo_securitylake.types.region_list
-
-        out["regions"] = capo_securitylake.types.region_list.deserialize_json(
-            data["regions"]
-        )
-    if data.get("sources") is not None:
-        import capo_securitylake.types.log_source_resource_list
-
-        out["sources"] = (
-            capo_securitylake.types.log_source_resource_list.deserialize_json(
-                data["sources"]
-            )
-        )
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    return out

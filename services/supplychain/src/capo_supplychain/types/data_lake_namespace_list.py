@@ -11,15 +11,6 @@ DataLakeNamespaceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeNamespaceList) -> list:
-    import capo_supplychain.types.data_lake_namespace
-
-    out: list = []
-    for item in value:
-        out.append(capo_supplychain.types.data_lake_namespace.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> DataLakeNamespaceList:
     import capo_supplychain.types.data_lake_namespace
 

@@ -33,20 +33,3 @@ def serialize_json(value: DevEnvironmentSessionConfiguration) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> DevEnvironmentSessionConfiguration:
-    out: DevEnvironmentSessionConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("sessionType") is not None:
-        out["session_type"] = data["sessionType"]
-    else:
-        out["session_type"] = ""
-    if data.get("executeCommandSessionConfiguration") is not None:
-        import capo_codecatalyst.types.execute_command_session_configuration
-
-        out["execute_command_session_configuration"] = (
-            capo_codecatalyst.types.execute_command_session_configuration.deserialize_json(
-                data["executeCommandSessionConfiguration"]
-            )
-        )
-    return out

@@ -14,18 +14,8 @@ FastSnapshotRestoreStateCode: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: FastSnapshotRestoreStateCode) -> str:
-    return value
-
-
 def from_ec2_query_text(text: str) -> FastSnapshotRestoreStateCode:
     return cast(FastSnapshotRestoreStateCode, text)
-
-
-def serialize_ec2_query(
-    value: FastSnapshotRestoreStateCode, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
 
 
 def deserialize_ec2_query(el: Element) -> FastSnapshotRestoreStateCode:

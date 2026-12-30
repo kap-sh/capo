@@ -24,31 +24,6 @@ class BotRecommendationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotRecommendationSummary) -> dict:
-    out: dict = {}
-    import capo_lex_models_v2.types.bot_recommendation_status
-
-    out["botRecommendationStatus"] = (
-        capo_lex_models_v2.types.bot_recommendation_status.serialize_json(
-            value["bot_recommendation_status"]
-        )
-    )
-    out["botRecommendationId"] = value["bot_recommendation_id"]
-    if "creation_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["creationDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["creation_date_time"]
-        )
-    if "last_updated_date_time" in value:
-        import capo_lex_models_v2.types.timestamp
-
-        out["lastUpdatedDateTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
-            value["last_updated_date_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BotRecommendationSummary:
     out: BotRecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("botRecommendationStatus") is not None:

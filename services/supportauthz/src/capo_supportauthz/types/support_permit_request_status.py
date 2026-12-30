@@ -12,9 +12,5 @@ SupportPermitRequestStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportPermitRequestStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> SupportPermitRequestStatus:
     return cast(SupportPermitRequestStatus, data)

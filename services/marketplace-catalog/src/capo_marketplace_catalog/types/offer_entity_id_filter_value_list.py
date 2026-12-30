@@ -13,7 +13,3 @@ OfferEntityIdFilterValueList: TypeAlias = list[
 # --- restJson1 ser/de ---
 def serialize_json(value: OfferEntityIdFilterValueList) -> list:
     return list(value)
-
-
-def deserialize_json(data: list) -> OfferEntityIdFilterValueList:
-    return [item for item in data if item is not None]

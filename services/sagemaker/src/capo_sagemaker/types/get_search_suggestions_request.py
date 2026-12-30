@@ -36,22 +36,3 @@ def serialize_aws_json_1_1(value: GetSearchSuggestionsRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetSearchSuggestionsRequest:
-    out: GetSearchSuggestionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Resource") is not None:
-        import capo_sagemaker.types.resource_type
-
-        out["resource"] = capo_sagemaker.types.resource_type.deserialize_aws_json_1_1(
-            data["Resource"]
-        )
-    if data.get("SuggestionQuery") is not None:
-        import capo_sagemaker.types.suggestion_query
-
-        out["suggestion_query"] = (
-            capo_sagemaker.types.suggestion_query.deserialize_aws_json_1_1(
-                data["SuggestionQuery"]
-            )
-        )
-    return out

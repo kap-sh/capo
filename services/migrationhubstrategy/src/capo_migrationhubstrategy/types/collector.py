@@ -36,33 +36,6 @@ class Collector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Collector) -> dict:
-    out: dict = {}
-    if "collector_id" in value:
-        out["collectorId"] = value["collector_id"]
-    if "ip_address" in value:
-        out["ipAddress"] = value["ip_address"]
-    if "host_name" in value:
-        out["hostName"] = value["host_name"]
-    if "collector_health" in value:
-        out["collectorHealth"] = value["collector_health"]
-    if "collector_version" in value:
-        out["collectorVersion"] = value["collector_version"]
-    if "registered_time_stamp" in value:
-        out["registeredTimeStamp"] = value["registered_time_stamp"]
-    if "last_activity_time_stamp" in value:
-        out["lastActivityTimeStamp"] = value["last_activity_time_stamp"]
-    if "configuration_summary" in value:
-        import capo_migrationhubstrategy.types.configuration_summary
-
-        out["configurationSummary"] = (
-            capo_migrationhubstrategy.types.configuration_summary.serialize_json(
-                value["configuration_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Collector:
     out: Collector = {}  # type: ignore[typeddict-item]
     if data.get("collectorId") is not None:

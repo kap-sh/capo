@@ -23,14 +23,3 @@ def serialize_aws_json_1_0(value: RedriveExecutionInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> RedriveExecutionInput:
-    out: RedriveExecutionInput = {}  # type: ignore[typeddict-item]
-    if data.get("executionArn") is not None:
-        out["execution_arn"] = data["executionArn"]
-    else:
-        out["execution_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

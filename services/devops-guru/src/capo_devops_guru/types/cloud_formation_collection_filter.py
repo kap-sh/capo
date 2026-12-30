@@ -14,17 +14,6 @@ class CloudFormationCollectionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudFormationCollectionFilter) -> dict:
-    out: dict = {}
-    if "stack_names" in value:
-        import capo_devops_guru.types.stack_names
-
-        out["StackNames"] = capo_devops_guru.types.stack_names.serialize_json(
-            value["stack_names"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CloudFormationCollectionFilter:
     out: CloudFormationCollectionFilter = {}  # type: ignore[typeddict-item]
     if data.get("StackNames") is not None:

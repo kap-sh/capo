@@ -16,19 +16,6 @@ class GetMediaPipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMediaPipelineResponse) -> dict:
-    out: dict = {}
-    if "media_pipeline" in value:
-        import capo_chime_sdk_media_pipelines.types.media_pipeline
-
-        out["MediaPipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline.serialize_json(
-                value["media_pipeline"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMediaPipelineResponse:
     out: GetMediaPipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipeline") is not None:

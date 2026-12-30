@@ -19,19 +19,6 @@ class CustomEntityType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomEntityType) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["RegexString"] = value["regex_string"]
-    if "context_words" in value:
-        import capo_glue.types.context_words
-
-        out["ContextWords"] = capo_glue.types.context_words.serialize_aws_json_1_1(
-            value["context_words"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CustomEntityType:
     out: CustomEntityType = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

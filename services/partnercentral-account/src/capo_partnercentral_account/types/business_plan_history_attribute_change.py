@@ -23,16 +23,6 @@ class BusinessPlanHistoryAttributeChange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BusinessPlanHistoryAttributeChange) -> dict:
-    out: dict = {}
-    out["AttributeName"] = value["attribute_name"]
-    if "old_value" in value:
-        out["OldValue"] = value["old_value"]
-    if "new_value" in value:
-        out["NewValue"] = value["new_value"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BusinessPlanHistoryAttributeChange:
     out: BusinessPlanHistoryAttributeChange = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:

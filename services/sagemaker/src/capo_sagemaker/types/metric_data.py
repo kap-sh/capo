@@ -20,29 +20,6 @@ class MetricData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricData) -> dict:
-    out: dict = {}
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    if "value" in value:
-        out["Value"] = (
-            "NaN"
-            if value["value"] != value["value"]
-            else "Infinity"
-            if value["value"] == float("inf")
-            else "-Infinity"
-            if value["value"] == float("-inf")
-            else value["value"]
-        )
-    if "timestamp" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["Timestamp"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["timestamp"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MetricData:
     out: MetricData = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:

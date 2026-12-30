@@ -17,12 +17,3 @@ class GetIamPortalLoginUrlInput(TypedDict, closed=True):
 def serialize_json(value: GetIamPortalLoginUrlInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetIamPortalLoginUrlInput:
-    out: GetIamPortalLoginUrlInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    return out

@@ -18,12 +18,3 @@ def serialize_json(value: ResetEnabledControlInput) -> dict:
     out: dict = {}
     out["enabledControlIdentifier"] = value["enabled_control_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> ResetEnabledControlInput:
-    out: ResetEnabledControlInput = {}  # type: ignore[typeddict-item]
-    if data.get("enabledControlIdentifier") is not None:
-        out["enabled_control_identifier"] = data["enabledControlIdentifier"]
-    else:
-        out["enabled_control_identifier"] = ""
-    return out

@@ -62,45 +62,6 @@ def serialize_json(value: ConfigurationEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConfigurationEvent:
-    out: ConfigurationEvent = {}  # type: ignore[typeddict-item]
-    if data.get("requestAttributes") is not None:
-        import capo_lex_runtime_v2.types.string_map
-
-        out["request_attributes"] = (
-            capo_lex_runtime_v2.types.string_map.deserialize_json(
-                data["requestAttributes"]
-            )
-        )
-    if data.get("responseContentType") is not None:
-        out["response_content_type"] = data["responseContentType"]
-    else:
-        out["response_content_type"] = ""
-    if data.get("sessionState") is not None:
-        import capo_lex_runtime_v2.types.session_state
-
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.deserialize_json(
-            data["sessionState"]
-        )
-    if data.get("welcomeMessages") is not None:
-        import capo_lex_runtime_v2.types.messages
-
-        out["welcome_messages"] = capo_lex_runtime_v2.types.messages.deserialize_json(
-            data["welcomeMessages"]
-        )
-    if data.get("disablePlayback") is not None:
-        out["disable_playback"] = data["disablePlayback"]
-    else:
-        out["disable_playback"] = False
-    if data.get("eventId") is not None:
-        out["event_id"] = data["eventId"]
-    if data.get("clientTimestampMillis") is not None:
-        out["client_timestamp_millis"] = data["clientTimestampMillis"]
-    else:
-        out["client_timestamp_millis"] = 0
-    return out
-
-
 def serialize_event_json(value: ConfigurationEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
@@ -110,15 +71,6 @@ def serialize_event_json(value: ConfigurationEvent) -> bytes:
     payload = b""
     payload = json.dumps(serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
-
-
-def deserialize_event_json(message: Message) -> ConfigurationEvent:
-    headers = message.headers  # noqa: F841
-    payload = message.payload  # noqa: F841
-    out: ConfigurationEvent = {}  # type: ignore[typeddict-item]
-    if payload:
-        out = deserialize_json(json.loads(payload))
-    return out
 
 
 def redact_sensitive(value: ConfigurationEvent) -> dict[str, Any]:

@@ -13,20 +13,6 @@ TagDescriptionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TagDescriptionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.tag_description
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.tag_description.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> TagDescriptionList:
     import capo_auto_scaling.types.tag_description
 
@@ -34,20 +20,6 @@ def deserialize_query(el: Element) -> TagDescriptionList:
     for child in el.findall("member"):
         out.append(capo_auto_scaling.types.tag_description.deserialize_query(child))
     return out
-
-
-def serialize_query_flat(
-    value: TagDescriptionList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_auto_scaling.types.tag_description
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.tag_description.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(parent: Element, tag: str) -> TagDescriptionList:

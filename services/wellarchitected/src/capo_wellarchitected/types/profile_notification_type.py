@@ -9,9 +9,5 @@ ProfileNotificationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileNotificationType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ProfileNotificationType:
     return cast(ProfileNotificationType, data)

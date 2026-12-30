@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: UpdateKeyDescriptionRequest) -> dict:
     out["KeyId"] = value["key_id"]
     out["Description"] = value["description"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateKeyDescriptionRequest:
-    out: UpdateKeyDescriptionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    else:
-        out["description"] = ""
-    return out

@@ -24,12 +24,3 @@ def serialize_json(value: DeleteEdgeConfigurationInput) -> dict:
     if "stream_arn" in value:
         out["StreamARN"] = value["stream_arn"]
     return out
-
-
-def deserialize_json(data: dict) -> DeleteEdgeConfigurationInput:
-    out: DeleteEdgeConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("StreamName") is not None:
-        out["stream_name"] = data["StreamName"]
-    if data.get("StreamARN") is not None:
-        out["stream_arn"] = data["StreamARN"]
-    return out

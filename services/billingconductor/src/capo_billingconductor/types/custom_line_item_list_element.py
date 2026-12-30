@@ -67,56 +67,6 @@ class CustomLineItemListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemListElement) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "charge_details" in value:
-        import capo_billingconductor.types.list_custom_line_item_charge_details
-
-        out["ChargeDetails"] = (
-            capo_billingconductor.types.list_custom_line_item_charge_details.serialize_json(
-                value["charge_details"]
-            )
-        )
-    if "currency_code" in value:
-        import capo_billingconductor.types.currency_code
-
-        out["CurrencyCode"] = capo_billingconductor.types.currency_code.serialize_json(
-            value["currency_code"]
-        )
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "product_code" in value:
-        out["ProductCode"] = value["product_code"]
-    if "billing_group_arn" in value:
-        out["BillingGroupArn"] = value["billing_group_arn"]
-    out["CreationTime"] = value.get("creation_time", 0)
-    out["LastModifiedTime"] = value.get("last_modified_time", 0)
-    out["AssociationSize"] = value.get("association_size", 0)
-    if "account_id" in value:
-        out["AccountId"] = value["account_id"]
-    if "computation_rule" in value:
-        import capo_billingconductor.types.computation_rule_enum
-
-        out["ComputationRule"] = (
-            capo_billingconductor.types.computation_rule_enum.serialize_json(
-                value["computation_rule"]
-            )
-        )
-    if "presentation_details" in value:
-        import capo_billingconductor.types.presentation_object
-
-        out["PresentationDetails"] = (
-            capo_billingconductor.types.presentation_object.serialize_json(
-                value["presentation_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CustomLineItemListElement:
     out: CustomLineItemListElement = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

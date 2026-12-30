@@ -20,16 +20,6 @@ class BatchGetControlError(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetControlError) -> dict:
-    out: dict = {}
-    import capo_assurance.types.control_key
-
-    out["key"] = capo_assurance.types.control_key.serialize_cbor(value["key"])
-    out["code"] = value["code"]
-    out["message"] = value["message"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetControlError:
     out: BatchGetControlError = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:

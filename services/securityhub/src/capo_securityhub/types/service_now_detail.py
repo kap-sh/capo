@@ -21,21 +21,6 @@ class ServiceNowDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowDetail) -> dict:
-    out: dict = {}
-    if "instance_name" in value:
-        out["InstanceName"] = value["instance_name"]
-    if "secret_arn" in value:
-        out["SecretArn"] = value["secret_arn"]
-    if "auth_status" in value:
-        import capo_securityhub.types.connector_auth_status
-
-        out["AuthStatus"] = capo_securityhub.types.connector_auth_status.serialize_json(
-            value["auth_status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ServiceNowDetail:
     out: ServiceNowDetail = {}  # type: ignore[typeddict-item]
     if data.get("InstanceName") is not None:

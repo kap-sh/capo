@@ -38,24 +38,3 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
         )
     out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> CreateApplicationRequest:
-    out: CreateApplicationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_service_catalog_appregistry.types.tags
-
-        out["tags"] = capo_service_catalog_appregistry.types.tags.deserialize_json(
-            data["tags"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    else:
-        out["client_token"] = ""
-    return out

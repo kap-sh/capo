@@ -22,23 +22,6 @@ class SearchSchemaVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSchemaVersionSummary) -> dict:
-    out: dict = {}
-    if "created_date" in value:
-        import capo_schemas.types.__timestamp_iso8601
-
-        out["CreatedDate"] = capo_schemas.types.__timestamp_iso8601.serialize_json(
-            value["created_date"]
-        )
-    if "schema_version" in value:
-        out["SchemaVersion"] = value["schema_version"]
-    if "type" in value:
-        import capo_schemas.types.type
-
-        out["Type"] = capo_schemas.types.type.serialize_json(value["type"])
-    return out
-
-
 def deserialize_json(data: dict) -> SearchSchemaVersionSummary:
     out: SearchSchemaVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("CreatedDate") is not None:

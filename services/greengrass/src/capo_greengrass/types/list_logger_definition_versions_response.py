@@ -19,21 +19,6 @@ class ListLoggerDefinitionVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLoggerDefinitionVersionsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "versions" in value:
-        import capo_greengrass.types.__list_of_version_information
-
-        out["Versions"] = (
-            capo_greengrass.types.__list_of_version_information.serialize_json(
-                value["versions"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ListLoggerDefinitionVersionsResponse:
     out: ListLoggerDefinitionVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

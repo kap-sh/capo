@@ -38,16 +38,3 @@ def serialize_aws_json_1_1(value: UpdateMLModelInput) -> dict:
             else value["score_threshold"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> UpdateMLModelInput:
-    out: UpdateMLModelInput = {}  # type: ignore[typeddict-item]
-    if data.get("MLModelId") is not None:
-        out["ml_model_id"] = data["MLModelId"]
-    else:
-        out["ml_model_id"] = ""
-    if data.get("MLModelName") is not None:
-        out["ml_model_name"] = data["MLModelName"]
-    if data.get("ScoreThreshold") is not None:
-        out["score_threshold"] = float(data["ScoreThreshold"])
-    return out

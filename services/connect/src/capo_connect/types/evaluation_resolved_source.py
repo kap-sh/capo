@@ -24,31 +24,6 @@ class EvaluationResolvedSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationResolvedSource) -> dict:
-    out: dict = {}
-    import capo_connect.types.evaluation_form_item_enablement_source
-
-    out["Source"] = (
-        capo_connect.types.evaluation_form_item_enablement_source.serialize_json(
-            value["source"]
-        )
-    )
-    import capo_connect.types.evaluation_item_resolution_status
-
-    out["Status"] = capo_connect.types.evaluation_item_resolution_status.serialize_json(
-        value["status"]
-    )
-    if "values" in value:
-        import capo_connect.types.evaluation_resolved_source_value_list
-
-        out["Values"] = (
-            capo_connect.types.evaluation_resolved_source_value_list.serialize_json(
-                value["values"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EvaluationResolvedSource:
     out: EvaluationResolvedSource = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:

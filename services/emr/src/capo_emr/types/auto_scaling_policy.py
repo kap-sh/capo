@@ -32,22 +32,3 @@ def serialize_aws_json_1_1(value: AutoScalingPolicy) -> dict:
             value["rules"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AutoScalingPolicy:
-    out: AutoScalingPolicy = {}  # type: ignore[typeddict-item]
-    if data.get("Constraints") is not None:
-        import capo_emr.types.scaling_constraints
-
-        out["constraints"] = (
-            capo_emr.types.scaling_constraints.deserialize_aws_json_1_1(
-                data["Constraints"]
-            )
-        )
-    if data.get("Rules") is not None:
-        import capo_emr.types.scaling_rule_list
-
-        out["rules"] = capo_emr.types.scaling_rule_list.deserialize_aws_json_1_1(
-            data["Rules"]
-        )
-    return out

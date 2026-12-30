@@ -36,32 +36,3 @@ def serialize_json(value: ListMonitoredResourcesFilters) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ListMonitoredResourcesFilters:
-    out: ListMonitoredResourcesFilters = {}  # type: ignore[typeddict-item]
-    if data.get("ResourcePermission") is not None:
-        import capo_devops_guru.types.resource_permission
-
-        out["resource_permission"] = (
-            capo_devops_guru.types.resource_permission.deserialize_json(
-                data["ResourcePermission"]
-            )
-        )
-    else:
-        import typing
-
-        out["resource_permission"] = typing.cast(
-            "capo_devops_guru.types.resource_permission.ResourcePermission", ""
-        )
-    if data.get("ResourceTypeFilters") is not None:
-        import capo_devops_guru.types.resource_type_filters
-
-        out["resource_type_filters"] = (
-            capo_devops_guru.types.resource_type_filters.deserialize_json(
-                data["ResourceTypeFilters"]
-            )
-        )
-    else:
-        out["resource_type_filters"] = []
-    return out

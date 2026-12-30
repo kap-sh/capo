@@ -47,48 +47,6 @@ class GetConfiguredModelAlgorithmResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfiguredModelAlgorithmResponse) -> dict:
-    out: dict = {}
-    import capo_cleanroomsml._protocol.serialize
-
-    out["createTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["create_time"]
-    )
-    import capo_cleanroomsml._protocol.serialize
-
-    out["updateTime"] = capo_cleanroomsml._protocol.serialize.fmt_date_time(
-        value["update_time"]
-    )
-    out["configuredModelAlgorithmArn"] = value["configured_model_algorithm_arn"]
-    out["name"] = value["name"]
-    if "training_container_config" in value:
-        import capo_cleanroomsml.types.container_config
-
-        out["trainingContainerConfig"] = (
-            capo_cleanroomsml.types.container_config.serialize_json(
-                value["training_container_config"]
-            )
-        )
-    if "inference_container_config" in value:
-        import capo_cleanroomsml.types.inference_container_config
-
-        out["inferenceContainerConfig"] = (
-            capo_cleanroomsml.types.inference_container_config.serialize_json(
-                value["inference_container_config"]
-            )
-        )
-    out["roleArn"] = value["role_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "tags" in value:
-        import capo_cleanroomsml.types.tag_map
-
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
-    if "kms_key_arn" in value:
-        out["kmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetConfiguredModelAlgorithmResponse:
     out: GetConfiguredModelAlgorithmResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:

@@ -34,39 +34,6 @@ class DataProductListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataProductListing) -> dict:
-    out: dict = {}
-    if "data_product_id" in value:
-        out["dataProductId"] = value["data_product_id"]
-    if "data_product_revision" in value:
-        out["dataProductRevision"] = value["data_product_revision"]
-    if "created_at" in value:
-        import capo_datazone.types.created_at
-
-        out["createdAt"] = capo_datazone.types.created_at.serialize_json(
-            value["created_at"]
-        )
-    if "forms" in value:
-        out["forms"] = value["forms"]
-    if "glossary_terms" in value:
-        import capo_datazone.types.detailed_glossary_terms
-
-        out["glossaryTerms"] = (
-            capo_datazone.types.detailed_glossary_terms.serialize_json(
-                value["glossary_terms"]
-            )
-        )
-    if "owning_project_id" in value:
-        out["owningProjectId"] = value["owning_project_id"]
-    if "items" in value:
-        import capo_datazone.types.listing_summaries
-
-        out["items"] = capo_datazone.types.listing_summaries.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DataProductListing:
     out: DataProductListing = {}  # type: ignore[typeddict-item]
     if data.get("dataProductId") is not None:

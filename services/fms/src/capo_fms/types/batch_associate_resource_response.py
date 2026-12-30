@@ -17,17 +17,6 @@ class BatchAssociateResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchAssociateResourceResponse) -> dict:
-    out: dict = {}
-    out["ResourceSetIdentifier"] = value["resource_set_identifier"]
-    import capo_fms.types.failed_item_list
-
-    out["FailedItems"] = capo_fms.types.failed_item_list.serialize_aws_json_1_1(
-        value["failed_items"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchAssociateResourceResponse:
     out: BatchAssociateResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSetIdentifier") is not None:
@@ -46,17 +35,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchAssociateResourceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchAssociateResourceResponse) -> dict:
-    out: dict = {}
-    out["ResourceSetIdentifier"] = value["resource_set_identifier"]
-    import capo_fms.types.failed_item_list
-
-    out["FailedItems"] = capo_fms.types.failed_item_list.serialize_cbor(
-        value["failed_items"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchAssociateResourceResponse:
     out: BatchAssociateResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSetIdentifier") is not None:

@@ -48,28 +48,3 @@ def serialize_aws_json_1_1(
             value["filters"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> ListLicenseConfigurationsForOrganizationRequest:
-    out: ListLicenseConfigurationsForOrganizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LicenseConfigurationArns") is not None:
-        import capo_license_manager.types.string_list
-
-        out["license_configuration_arns"] = (
-            capo_license_manager.types.string_list.deserialize_aws_json_1_1(
-                data["LicenseConfigurationArns"]
-            )
-        )
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("Filters") is not None:
-        import capo_license_manager.types.filters
-
-        out["filters"] = capo_license_manager.types.filters.deserialize_aws_json_1_1(
-            data["Filters"]
-        )
-    return out

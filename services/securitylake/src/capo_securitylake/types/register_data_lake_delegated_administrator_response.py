@@ -8,11 +8,6 @@ class RegisterDataLakeDelegatedAdministratorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterDataLakeDelegatedAdministratorResponse) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterDataLakeDelegatedAdministratorResponse:
     out: RegisterDataLakeDelegatedAdministratorResponse = {}  # type: ignore[typeddict-item]
     return out

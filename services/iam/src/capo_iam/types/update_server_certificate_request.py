@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_iam._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_iam.types.path_type
     import capo_iam.types.server_certificate_name_type
@@ -41,21 +39,3 @@ def serialize_query(
                 str(value["new_server_certificate_name"]),
             )
         )
-
-
-def deserialize_query(el: Element) -> UpdateServerCertificateRequest:
-    out: UpdateServerCertificateRequest = {}  # type: ignore[typeddict-item]
-    child_server_certificate_name = el.find("ServerCertificateName")
-    if child_server_certificate_name is not None:
-        out["server_certificate_name"] = str(child_server_certificate_name.text or "")
-    else:
-        out["server_certificate_name"] = ""
-    child_new_path = el.find("NewPath")
-    if child_new_path is not None:
-        out["new_path"] = str(child_new_path.text or "")
-    child_new_server_certificate_name = el.find("NewServerCertificateName")
-    if child_new_server_certificate_name is not None:
-        out["new_server_certificate_name"] = str(
-            child_new_server_certificate_name.text or ""
-        )
-    return out

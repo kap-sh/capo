@@ -24,20 +24,5 @@ def serialize_json(value: MetadataAttributeSchemaList) -> list:
     return out
 
 
-def deserialize_json(data: list) -> MetadataAttributeSchemaList:
-    import capo_bedrock_agent_runtime.types.metadata_attribute_schema
-
-    out: MetadataAttributeSchemaList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_bedrock_agent_runtime.types.metadata_attribute_schema.deserialize_json(
-                item
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: MetadataAttributeSchemaList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -40,52 +40,6 @@ class QuotaUtilizationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QuotaUtilizationInfo) -> dict:
-    out: dict = {}
-    if "quota_code" in value:
-        out["QuotaCode"] = value["quota_code"]
-    if "service_code" in value:
-        out["ServiceCode"] = value["service_code"]
-    if "quota_name" in value:
-        out["QuotaName"] = value["quota_name"]
-    if "namespace" in value:
-        out["Namespace"] = value["namespace"]
-    if "utilization" in value:
-        out["Utilization"] = (
-            "NaN"
-            if value["utilization"] != value["utilization"]
-            else "Infinity"
-            if value["utilization"] == float("inf")
-            else "-Infinity"
-            if value["utilization"] == float("-inf")
-            else value["utilization"]
-        )
-    if "default_value" in value:
-        out["DefaultValue"] = (
-            "NaN"
-            if value["default_value"] != value["default_value"]
-            else "Infinity"
-            if value["default_value"] == float("inf")
-            else "-Infinity"
-            if value["default_value"] == float("-inf")
-            else value["default_value"]
-        )
-    if "applied_value" in value:
-        out["AppliedValue"] = (
-            "NaN"
-            if value["applied_value"] != value["applied_value"]
-            else "Infinity"
-            if value["applied_value"] == float("inf")
-            else "-Infinity"
-            if value["applied_value"] == float("-inf")
-            else value["applied_value"]
-        )
-    if "service_name" in value:
-        out["ServiceName"] = value["service_name"]
-    out["Adjustable"] = value.get("adjustable", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> QuotaUtilizationInfo:
     out: QuotaUtilizationInfo = {}  # type: ignore[typeddict-item]
     if data.get("QuotaCode") is not None:

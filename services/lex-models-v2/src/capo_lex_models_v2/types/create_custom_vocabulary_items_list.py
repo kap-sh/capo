@@ -20,16 +20,3 @@ def serialize_json(value: CreateCustomVocabularyItemsList) -> list:
             capo_lex_models_v2.types.new_custom_vocabulary_item.serialize_json(item)
         )
     return out
-
-
-def deserialize_json(data: list) -> CreateCustomVocabularyItemsList:
-    import capo_lex_models_v2.types.new_custom_vocabulary_item
-
-    out: CreateCustomVocabularyItemsList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_lex_models_v2.types.new_custom_vocabulary_item.deserialize_json(item)
-        )
-    return out

@@ -43,39 +43,6 @@ class AnnotationImportJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnnotationImportJobItem) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["destinationName"] = value["destination_name"]
-    out["versionName"] = value["version_name"]
-    out["roleArn"] = value["role_arn"]
-    out["status"] = value["status"]
-    import capo_omics.types.creation_time
-
-    out["creationTime"] = capo_omics.types.creation_time.serialize_json(
-        value["creation_time"]
-    )
-    import capo_omics.types.update_time
-
-    out["updateTime"] = capo_omics.types.update_time.serialize_json(
-        value["update_time"]
-    )
-    if "completion_time" in value:
-        import capo_omics.types.completion_time
-
-        out["completionTime"] = capo_omics.types.completion_time.serialize_json(
-            value["completion_time"]
-        )
-    out["runLeftNormalization"] = value.get("run_left_normalization", False)
-    if "annotation_fields" in value:
-        import capo_omics.types.annotation_field_map
-
-        out["annotationFields"] = capo_omics.types.annotation_field_map.serialize_json(
-            value["annotation_fields"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AnnotationImportJobItem:
     out: AnnotationImportJobItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

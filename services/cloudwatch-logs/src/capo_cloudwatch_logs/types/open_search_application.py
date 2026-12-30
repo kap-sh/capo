@@ -29,25 +29,6 @@ class OpenSearchApplication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenSearchApplication) -> dict:
-    out: dict = {}
-    if "application_endpoint" in value:
-        out["applicationEndpoint"] = value["application_endpoint"]
-    if "application_arn" in value:
-        out["applicationArn"] = value["application_arn"]
-    if "application_id" in value:
-        out["applicationId"] = value["application_id"]
-    if "status" in value:
-        import capo_cloudwatch_logs.types.open_search_resource_status
-
-        out["status"] = (
-            capo_cloudwatch_logs.types.open_search_resource_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> OpenSearchApplication:
     out: OpenSearchApplication = {}  # type: ignore[typeddict-item]
     if data.get("applicationEndpoint") is not None:

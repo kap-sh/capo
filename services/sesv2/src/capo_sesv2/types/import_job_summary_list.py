@@ -11,15 +11,6 @@ ImportJobSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportJobSummaryList) -> list:
-    import capo_sesv2.types.import_job_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_sesv2.types.import_job_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ImportJobSummaryList:
     import capo_sesv2.types.import_job_summary
 

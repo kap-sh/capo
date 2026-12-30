@@ -28,21 +28,6 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceProvisioningArtifactPropertiesMap:
-    out: SourceProvisioningArtifactPropertiesMap = {}
-    for key, value in data.items():
-        import capo_service_catalog.types.provisioning_artifact_property_name
-
-        if value is None:
-            continue
-        out[
-            capo_service_catalog.types.provisioning_artifact_property_name.deserialize_aws_json_1_1(
-                key
-            )
-        ] = value
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(input_to_serialize: SourceProvisioningArtifactPropertiesMap) -> dict:
     out: dict = {}
@@ -51,21 +36,6 @@ def serialize_cbor(input_to_serialize: SourceProvisioningArtifactPropertiesMap) 
 
         out[
             capo_service_catalog.types.provisioning_artifact_property_name.serialize_cbor(
-                key
-            )
-        ] = value
-    return out
-
-
-def deserialize_cbor(data: dict) -> SourceProvisioningArtifactPropertiesMap:
-    out: SourceProvisioningArtifactPropertiesMap = {}
-    for key, value in data.items():
-        import capo_service_catalog.types.provisioning_artifact_property_name
-
-        if value is None:
-            continue
-        out[
-            capo_service_catalog.types.provisioning_artifact_property_name.deserialize_cbor(
                 key
             )
         ] = value

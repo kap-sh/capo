@@ -31,25 +31,6 @@ class GameServerInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameServerInstance) -> dict:
-    out: dict = {}
-    if "game_server_group_name" in value:
-        out["GameServerGroupName"] = value["game_server_group_name"]
-    if "game_server_group_arn" in value:
-        out["GameServerGroupArn"] = value["game_server_group_arn"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "instance_status" in value:
-        import capo_gamelift.types.game_server_instance_status
-
-        out["InstanceStatus"] = (
-            capo_gamelift.types.game_server_instance_status.serialize_aws_json_1_1(
-                value["instance_status"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GameServerInstance:
     out: GameServerInstance = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroupName") is not None:
@@ -70,25 +51,6 @@ def deserialize_aws_json_1_1(data: dict) -> GameServerInstance:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameServerInstance) -> dict:
-    out: dict = {}
-    if "game_server_group_name" in value:
-        out["GameServerGroupName"] = value["game_server_group_name"]
-    if "game_server_group_arn" in value:
-        out["GameServerGroupArn"] = value["game_server_group_arn"]
-    if "instance_id" in value:
-        out["InstanceId"] = value["instance_id"]
-    if "instance_status" in value:
-        import capo_gamelift.types.game_server_instance_status
-
-        out["InstanceStatus"] = (
-            capo_gamelift.types.game_server_instance_status.serialize_cbor(
-                value["instance_status"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> GameServerInstance:
     out: GameServerInstance = {}  # type: ignore[typeddict-item]
     if data.get("GameServerGroupName") is not None:

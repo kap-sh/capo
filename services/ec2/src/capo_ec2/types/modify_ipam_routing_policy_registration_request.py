@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.asn_list
     import capo_ec2.types.boolean
@@ -81,45 +79,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Force", "true" if value["force"] else "false"))
     if "client_token" in value:
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
-
-
-def deserialize_ec2_query(el: Element) -> ModifyIpamRoutingPolicyRegistrationRequest:
-    out: ModifyIpamRoutingPolicyRegistrationRequest = {}  # type: ignore[typeddict-item]
-    child_dry_run = el.find("DryRun")
-    if child_dry_run is not None:
-        out["dry_run"] = (child_dry_run.text or "").lower() == "true"
-    child_ipam_internet_registry_association_id = el.find(
-        "IpamInternetRegistryAssociationId"
-    )
-    if child_ipam_internet_registry_association_id is not None:
-        out["ipam_internet_registry_association_id"] = str(
-            child_ipam_internet_registry_association_id.text or ""
-        )
-    child_cidr = el.find("Cidr")
-    if child_cidr is not None:
-        out["cidr"] = str(child_cidr.text or "")
-    child_asns = el.find("Asn")
-    if child_asns is not None:
-        import capo_ec2.types.asn_list
-
-        out["asns"] = capo_ec2.types.asn_list.deserialize_ec2_query(child_asns)
-    child_permit_more_specific_announcements = el.find(
-        "PermitMoreSpecificAnnouncements"
-    )
-    if child_permit_more_specific_announcements is not None:
-        out["permit_more_specific_announcements"] = (
-            child_permit_more_specific_announcements.text or ""
-        ).lower() == "true"
-    child_max_length = el.find("MaxLength")
-    if child_max_length is not None:
-        out["max_length"] = int(child_max_length.text or "")
-    child_description = el.find("Description")
-    if child_description is not None:
-        out["description"] = str(child_description.text or "")
-    child_force = el.find("Force")
-    if child_force is not None:
-        out["force"] = (child_force.text or "").lower() == "true"
-    child_client_token = el.find("ClientToken")
-    if child_client_token is not None:
-        out["client_token"] = str(child_client_token.text or "")
-    return out

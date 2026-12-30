@@ -35,30 +35,6 @@ def serialize_xml(value: Encryption, parent: Element, tag: str) -> None:
         SubElement(el, "KMSContext").text = str(value["kms_context"])
 
 
-def deserialize_xml(el: Element) -> Encryption:
-    out: Encryption = {}  # type: ignore[typeddict-item]
-    child_encryption_type = el.find("EncryptionType")
-    if child_encryption_type is not None:
-        import capo_s3.types.server_side_encryption
-
-        out["encryption_type"] = capo_s3.types.server_side_encryption.deserialize_xml(
-            child_encryption_type
-        )
-    else:
-        import typing
-
-        out["encryption_type"] = typing.cast(
-            "capo_s3.types.server_side_encryption.ServerSideEncryption", ""
-        )
-    child_kms_key_id = el.find("KMSKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    child_kms_context = el.find("KMSContext")
-    if child_kms_context is not None:
-        out["kms_context"] = str(child_kms_context.text or "")
-    return out
-
-
 def redact_sensitive(value: Encryption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_id" in value:

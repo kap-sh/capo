@@ -21,12 +21,3 @@ def serialize_json(value: PutSchemaFromJsonRequest) -> dict:
     out: dict = {}
     out["Document"] = value["document"]
     return out
-
-
-def deserialize_json(data: dict) -> PutSchemaFromJsonRequest:
-    out: PutSchemaFromJsonRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Document") is not None:
-        out["document"] = data["Document"]
-    else:
-        out["document"] = ""
-    return out

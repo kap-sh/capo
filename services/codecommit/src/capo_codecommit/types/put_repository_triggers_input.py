@@ -28,22 +28,3 @@ def serialize_aws_json_1_1(value: PutRepositoryTriggersInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> PutRepositoryTriggersInput:
-    out: PutRepositoryTriggersInput = {}  # type: ignore[typeddict-item]
-    if data.get("repositoryName") is not None:
-        out["repository_name"] = data["repositoryName"]
-    else:
-        out["repository_name"] = ""
-    if data.get("triggers") is not None:
-        import capo_codecommit.types.repository_triggers_list
-
-        out["triggers"] = (
-            capo_codecommit.types.repository_triggers_list.deserialize_aws_json_1_1(
-                data["triggers"]
-            )
-        )
-    else:
-        out["triggers"] = []
-    return out

@@ -21,21 +21,6 @@ class GetSetupHistoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSetupHistoryResult) -> dict:
-    out: dict = {}
-    if "setup_history" in value:
-        import capo_lightsail.types.setup_history_list
-
-        out["setupHistory"] = (
-            capo_lightsail.types.setup_history_list.serialize_aws_json_1_1(
-                value["setup_history"]
-            )
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSetupHistoryResult:
     out: GetSetupHistoryResult = {}  # type: ignore[typeddict-item]
     if data.get("setupHistory") is not None:

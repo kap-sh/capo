@@ -38,49 +38,6 @@ class GetAutomatedDiscoveryConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAutomatedDiscoveryConfigurationResponse) -> dict:
-    out: dict = {}
-    if "auto_enable_organization_members" in value:
-        import capo_macie2.types.auto_enable_mode
-
-        out["autoEnableOrganizationMembers"] = (
-            capo_macie2.types.auto_enable_mode.serialize_json(
-                value["auto_enable_organization_members"]
-            )
-        )
-    if "classification_scope_id" in value:
-        out["classificationScopeId"] = value["classification_scope_id"]
-    if "disabled_at" in value:
-        import capo_macie2.types.timestamp
-
-        out["disabledAt"] = capo_macie2.types.timestamp.serialize_json(
-            value["disabled_at"]
-        )
-    if "first_enabled_at" in value:
-        import capo_macie2.types.timestamp
-
-        out["firstEnabledAt"] = capo_macie2.types.timestamp.serialize_json(
-            value["first_enabled_at"]
-        )
-    if "last_updated_at" in value:
-        import capo_macie2.types.timestamp
-
-        out["lastUpdatedAt"] = capo_macie2.types.timestamp.serialize_json(
-            value["last_updated_at"]
-        )
-    if "sensitivity_inspection_template_id" in value:
-        out["sensitivityInspectionTemplateId"] = value[
-            "sensitivity_inspection_template_id"
-        ]
-    if "status" in value:
-        import capo_macie2.types.automated_discovery_status
-
-        out["status"] = capo_macie2.types.automated_discovery_status.serialize_json(
-            value["status"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAutomatedDiscoveryConfigurationResponse:
     out: GetAutomatedDiscoveryConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("autoEnableOrganizationMembers") is not None:

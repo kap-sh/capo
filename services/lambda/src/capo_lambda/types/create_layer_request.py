@@ -30,18 +30,3 @@ def serialize_json(value: CreateLayerRequest) -> dict:
 
         out["Tags"] = capo_lambda.types.tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateLayerRequest:
-    out: CreateLayerRequest = {}  # type: ignore[typeddict-item]
-    if data.get("LayerName") is not None:
-        out["layer_name"] = data["LayerName"]
-    else:
-        out["layer_name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Tags") is not None:
-        import capo_lambda.types.tags
-
-        out["tags"] = capo_lambda.types.tags.deserialize_json(data["Tags"])
-    return out

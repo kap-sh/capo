@@ -22,20 +22,6 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Endpoint) -> dict:
-    out: dict = {}
-    import capo_pcs.types.endpoint_type
-
-    out["type"] = capo_pcs.types.endpoint_type.serialize_aws_json_1_0(value["type"])
-    out["privateIpAddress"] = value["private_ip_address"]
-    if "public_ip_address" in value:
-        out["publicIpAddress"] = value["public_ip_address"]
-    if "ipv6_address" in value:
-        out["ipv6Address"] = value["ipv6_address"]
-    out["port"] = value["port"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:

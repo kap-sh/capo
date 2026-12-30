@@ -64,34 +64,3 @@ def serialize_aws_json_1_1(value: CreateLeaderboardRequest) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateLeaderboardRequest:
-    out: CreateLeaderboardRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Type") is not None:
-        import capo_sagemaker.types.leaderboard_type
-
-        out["type"] = capo_sagemaker.types.leaderboard_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RequiredMetrics") is not None:
-        import capo_sagemaker.types.leaderboard_required_metric_list
-
-        out["required_metrics"] = (
-            capo_sagemaker.types.leaderboard_required_metric_list.deserialize_aws_json_1_1(
-                data["RequiredMetrics"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

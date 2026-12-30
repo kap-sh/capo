@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_ec2._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.string
@@ -27,14 +25,3 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
     if "banner_text" in value:
         pairs.append((f"{key_prefix}BannerText", str(value["banner_text"])))
-
-
-def deserialize_ec2_query(el: Element) -> ClientLoginBannerOptions:
-    out: ClientLoginBannerOptions = {}  # type: ignore[typeddict-item]
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    child_banner_text = el.find("BannerText")
-    if child_banner_text is not None:
-        out["banner_text"] = str(child_banner_text.text or "")
-    return out

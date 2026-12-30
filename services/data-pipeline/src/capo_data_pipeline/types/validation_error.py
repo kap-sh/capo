@@ -19,21 +19,6 @@ class ValidationError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidationError) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "errors" in value:
-        import capo_data_pipeline.types.validation_messages
-
-        out["errors"] = (
-            capo_data_pipeline.types.validation_messages.serialize_aws_json_1_1(
-                value["errors"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ValidationError:
     out: ValidationError = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

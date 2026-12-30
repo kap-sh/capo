@@ -39,43 +39,6 @@ class MembershipSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipSummary) -> dict:
-    out: dict = {}
-    out["membershipId"] = value["membership_id"]
-    out["applicationId"] = value["application_id"]
-    out["agentSpaceId"] = value["agent_space_id"]
-    import capo_securityagent.types.membership_type
-
-    out["memberType"] = capo_securityagent.types.membership_type.serialize_json(
-        value["member_type"]
-    )
-    if "config" in value:
-        import capo_securityagent.types.membership_config
-
-        out["config"] = capo_securityagent.types.membership_config.serialize_json(
-            value["config"]
-        )
-    if "metadata" in value:
-        import capo_securityagent.types.member_metadata
-
-        out["metadata"] = capo_securityagent.types.member_metadata.serialize_json(
-            value["metadata"]
-        )
-    import capo_securityagent._protocol.serialize
-
-    out["createdAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["created_at"]
-    )
-    import capo_securityagent._protocol.serialize
-
-    out["updatedAt"] = capo_securityagent._protocol.serialize.fmt_date_time(
-        value["updated_at"]
-    )
-    out["createdBy"] = value["created_by"]
-    out["updatedBy"] = value["updated_by"]
-    return out
-
-
 def deserialize_json(data: dict) -> MembershipSummary:
     out: MembershipSummary = {}  # type: ignore[typeddict-item]
     if data.get("membershipId") is not None:

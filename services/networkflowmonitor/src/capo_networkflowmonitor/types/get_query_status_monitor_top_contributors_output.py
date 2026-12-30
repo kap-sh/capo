@@ -14,16 +14,6 @@ class GetQueryStatusMonitorTopContributorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryStatusMonitorTopContributorsOutput) -> dict:
-    out: dict = {}
-    import capo_networkflowmonitor.types.query_status
-
-    out["status"] = capo_networkflowmonitor.types.query_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> GetQueryStatusMonitorTopContributorsOutput:
     out: GetQueryStatusMonitorTopContributorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

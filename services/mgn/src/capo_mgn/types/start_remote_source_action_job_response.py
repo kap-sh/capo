@@ -16,19 +16,6 @@ class StartRemoteSourceActionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRemoteSourceActionJobResponse) -> dict:
-    out: dict = {}
-    if "remote_source_action_job" in value:
-        import capo_mgn.types.remote_source_action_job
-
-        out["remoteSourceActionJob"] = (
-            capo_mgn.types.remote_source_action_job.serialize_json(
-                value["remote_source_action_job"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> StartRemoteSourceActionJobResponse:
     out: StartRemoteSourceActionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("remoteSourceActionJob") is not None:

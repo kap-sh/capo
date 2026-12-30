@@ -20,20 +20,6 @@ class PropertyValidationException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyValidationException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    if "property_list" in value:
-        import capo_connect.types.property_validation_exception_property_list
-
-        out["PropertyList"] = (
-            capo_connect.types.property_validation_exception_property_list.serialize_json(
-                value["property_list"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> PropertyValidationException_:
     out: PropertyValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

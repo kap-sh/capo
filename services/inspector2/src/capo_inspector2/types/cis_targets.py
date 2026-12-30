@@ -21,25 +21,6 @@ class CisTargets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisTargets) -> dict:
-    out: dict = {}
-    if "account_ids" in value:
-        import capo_inspector2.types.cis_account_id_list
-
-        out["accountIds"] = capo_inspector2.types.cis_account_id_list.serialize_json(
-            value["account_ids"]
-        )
-    if "target_resource_tags" in value:
-        import capo_inspector2.types.target_resource_tags
-
-        out["targetResourceTags"] = (
-            capo_inspector2.types.target_resource_tags.serialize_json(
-                value["target_resource_tags"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CisTargets:
     out: CisTargets = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:

@@ -14,13 +14,6 @@ class RuntimePlatformOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuntimePlatformOverride) -> dict:
-    out: dict = {}
-    if "cpu_architecture" in value:
-        out["cpuArchitecture"] = value["cpu_architecture"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RuntimePlatformOverride:
     out: RuntimePlatformOverride = {}  # type: ignore[typeddict-item]
     if data.get("cpuArchitecture") is not None:

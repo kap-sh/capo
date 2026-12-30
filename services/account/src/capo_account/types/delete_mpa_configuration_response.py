@@ -14,13 +14,6 @@ class DeleteMpaConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMpaConfigurationResponse) -> dict:
-    out: dict = {}
-    if "mpa_session_arn" in value:
-        out["MpaSessionArn"] = value["mpa_session_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteMpaConfigurationResponse:
     out: DeleteMpaConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("MpaSessionArn") is not None:

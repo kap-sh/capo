@@ -22,18 +22,3 @@ def serialize_aws_json_1_0(value: SenderIdList) -> list:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(data: list) -> SenderIdList:
-    import capo_pinpoint_sms_voice_v2.types.sender_id_and_country
-
-    out: SenderIdList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_pinpoint_sms_voice_v2.types.sender_id_and_country.deserialize_aws_json_1_0(
-                item
-            )
-        )
-    return out

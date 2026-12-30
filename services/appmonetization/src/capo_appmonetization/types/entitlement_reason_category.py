@@ -11,9 +11,5 @@ EntitlementReasonCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitlementReasonCategory) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> EntitlementReasonCategory:
     return cast(EntitlementReasonCategory, data)

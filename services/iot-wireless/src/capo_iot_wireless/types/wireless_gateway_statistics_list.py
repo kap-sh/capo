@@ -11,17 +11,6 @@ WirelessGatewayStatisticsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessGatewayStatisticsList) -> list:
-    import capo_iot_wireless.types.wireless_gateway_statistics
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_iot_wireless.types.wireless_gateway_statistics.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> WirelessGatewayStatisticsList:
     import capo_iot_wireless.types.wireless_gateway_statistics
 

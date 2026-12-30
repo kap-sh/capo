@@ -17,22 +17,6 @@ class CreateDBClusterParameterGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateDBClusterParameterGroupResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_parameter_group" in value:
-        import capo_rds.types.db_cluster_parameter_group
-
-        capo_rds.types.db_cluster_parameter_group.serialize_query(
-            value["db_cluster_parameter_group"],
-            pairs,
-            f"{key_prefix}DBClusterParameterGroup",
-        )
-
-
 def deserialize_query(el: Element) -> CreateDBClusterParameterGroupResult:
     out: CreateDBClusterParameterGroupResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_parameter_group = el.find("DBClusterParameterGroup")

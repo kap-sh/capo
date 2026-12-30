@@ -98,53 +98,6 @@ def serialize_aws_json_1_1(value: UpdateProductInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateProductInput:
-    out: UpdateProductInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Distributor") is not None:
-        out["distributor"] = data["Distributor"]
-    if data.get("SupportDescription") is not None:
-        out["support_description"] = data["SupportDescription"]
-    if data.get("SupportEmail") is not None:
-        out["support_email"] = data["SupportEmail"]
-    if data.get("SupportUrl") is not None:
-        out["support_url"] = data["SupportUrl"]
-    if data.get("AddTags") is not None:
-        import capo_service_catalog.types.add_tags
-
-        out["add_tags"] = capo_service_catalog.types.add_tags.deserialize_aws_json_1_1(
-            data["AddTags"]
-        )
-    if data.get("RemoveTags") is not None:
-        import capo_service_catalog.types.tag_keys
-
-        out["remove_tags"] = (
-            capo_service_catalog.types.tag_keys.deserialize_aws_json_1_1(
-                data["RemoveTags"]
-            )
-        )
-    if data.get("SourceConnection") is not None:
-        import capo_service_catalog.types.source_connection
-
-        out["source_connection"] = (
-            capo_service_catalog.types.source_connection.deserialize_aws_json_1_1(
-                data["SourceConnection"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateProductInput) -> dict:
     out: dict = {}
@@ -183,51 +136,6 @@ def serialize_cbor(value: UpdateProductInput) -> dict:
         out["SourceConnection"] = (
             capo_service_catalog.types.source_connection.serialize_cbor(
                 value["source_connection"]
-            )
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateProductInput:
-    out: UpdateProductInput = {}  # type: ignore[typeddict-item]
-    if data.get("AcceptLanguage") is not None:
-        out["accept_language"] = data["AcceptLanguage"]
-    if data.get("Id") is not None:
-        out["id"] = data["Id"]
-    else:
-        out["id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Owner") is not None:
-        out["owner"] = data["Owner"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Distributor") is not None:
-        out["distributor"] = data["Distributor"]
-    if data.get("SupportDescription") is not None:
-        out["support_description"] = data["SupportDescription"]
-    if data.get("SupportEmail") is not None:
-        out["support_email"] = data["SupportEmail"]
-    if data.get("SupportUrl") is not None:
-        out["support_url"] = data["SupportUrl"]
-    if data.get("AddTags") is not None:
-        import capo_service_catalog.types.add_tags
-
-        out["add_tags"] = capo_service_catalog.types.add_tags.deserialize_cbor(
-            data["AddTags"]
-        )
-    if data.get("RemoveTags") is not None:
-        import capo_service_catalog.types.tag_keys
-
-        out["remove_tags"] = capo_service_catalog.types.tag_keys.deserialize_cbor(
-            data["RemoveTags"]
-        )
-    if data.get("SourceConnection") is not None:
-        import capo_service_catalog.types.source_connection
-
-        out["source_connection"] = (
-            capo_service_catalog.types.source_connection.deserialize_cbor(
-                data["SourceConnection"]
             )
         )
     return out

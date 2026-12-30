@@ -16,19 +16,6 @@ class GetChallengeMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChallengeMetadataResponse) -> dict:
-    out: dict = {}
-    if "challenge_metadata" in value:
-        import capo_pca_connector_scep.types.challenge_metadata
-
-        out["ChallengeMetadata"] = (
-            capo_pca_connector_scep.types.challenge_metadata.serialize_json(
-                value["challenge_metadata"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetChallengeMetadataResponse:
     out: GetChallengeMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChallengeMetadata") is not None:

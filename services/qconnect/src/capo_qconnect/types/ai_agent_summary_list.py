@@ -11,15 +11,6 @@ AIAgentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIAgentSummaryList) -> list:
-    import capo_qconnect.types.ai_agent_summary
-
-    out: list = []
-    for item in value:
-        out.append(capo_qconnect.types.ai_agent_summary.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> AIAgentSummaryList:
     import capo_qconnect.types.ai_agent_summary
 

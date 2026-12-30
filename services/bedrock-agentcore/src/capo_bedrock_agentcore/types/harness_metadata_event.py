@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agentcore._protocol.eventstream import HeaderValue, Message
+from capo_bedrock_agentcore._protocol.eventstream import Message
 from capo_bedrock_agentcore.errors import DeserializationError
 
 if TYPE_CHECKING:
@@ -21,21 +21,6 @@ class HarnessMetadataEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessMetadataEvent) -> dict:
-    out: dict = {}
-    import capo_bedrock_agentcore.types.harness_token_usage
-
-    out["usage"] = capo_bedrock_agentcore.types.harness_token_usage.serialize_json(
-        value["usage"]
-    )
-    import capo_bedrock_agentcore.types.harness_stream_metrics
-
-    out["metrics"] = capo_bedrock_agentcore.types.harness_stream_metrics.serialize_json(
-        value["metrics"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> HarnessMetadataEvent:
     out: HarnessMetadataEvent = {}  # type: ignore[typeddict-item]
     if data.get("usage") is not None:
@@ -59,17 +44,6 @@ def deserialize_json(data: dict) -> HarnessMetadataEvent:
     else:
         raise DeserializationError("HarnessMetadataEvent.metrics required")
     return out
-
-
-def serialize_event_json(value: HarnessMetadataEvent) -> bytes:
-    headers: dict[str, HeaderValue] = {
-        ":message-type": "event",
-        ":event-type": "metadata",
-        ":content-type": "application/json",
-    }
-    payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
-    return Message(headers=headers, payload=payload).encode()
 
 
 def deserialize_event_json(message: Message) -> HarnessMetadataEvent:

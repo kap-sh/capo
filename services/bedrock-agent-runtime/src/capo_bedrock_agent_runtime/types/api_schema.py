@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import SerializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -41,26 +41,6 @@ def serialize_json(value: APISchema) -> dict:
         return {"payload": value["payload"]}
     else:
         raise SerializationError("APISchema: no variant present")
-
-
-def deserialize_json(data: dict) -> APISchema:
-    if data.get("s3") is not None:
-        import capo_bedrock_agent_runtime.types.s3_identifier
-
-        return {
-            "s3": capo_bedrock_agent_runtime.types.s3_identifier.deserialize_json(
-                data["s3"]
-            )
-        }
-    elif data.get("payload") is not None:
-        return {"payload": data["payload"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("APISchema: no recognized variant key")
 
 
 def redact_sensitive(value: APISchema) -> dict[str, Any]:

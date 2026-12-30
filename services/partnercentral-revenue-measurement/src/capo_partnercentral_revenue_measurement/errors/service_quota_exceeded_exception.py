@@ -19,19 +19,6 @@ class ServiceQuotaExceededException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServiceQuotaExceededException_) -> dict:
-    out: dict = {}
-    out["Message"] = value["message"]
-    import capo_partnercentral_revenue_measurement.types.service_quota_exceeded_exception_reason
-
-    out["Reason"] = (
-        capo_partnercentral_revenue_measurement.types.service_quota_exceeded_exception_reason.serialize_cbor(
-            value["reason"]
-        )
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ServiceQuotaExceededException_:
     out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

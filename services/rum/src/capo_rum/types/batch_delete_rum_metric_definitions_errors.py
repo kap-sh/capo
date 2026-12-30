@@ -11,19 +11,6 @@ BatchDeleteRumMetricDefinitionsErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteRumMetricDefinitionsErrors) -> list:
-    import capo_rum.types.batch_delete_rum_metric_definitions_error
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_rum.types.batch_delete_rum_metric_definitions_error.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> BatchDeleteRumMetricDefinitionsErrors:
     import capo_rum.types.batch_delete_rum_metric_definitions_error
 

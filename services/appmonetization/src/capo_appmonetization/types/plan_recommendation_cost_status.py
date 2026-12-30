@@ -11,9 +11,5 @@ PlanRecommendationCostStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanRecommendationCostStatus) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> PlanRecommendationCostStatus:
     return cast(PlanRecommendationCostStatus, data)

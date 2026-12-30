@@ -26,20 +26,3 @@ class ListAIGuardrailVersionsRequest(TypedDict, closed=True):
 def serialize_json(value: ListAIGuardrailVersionsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListAIGuardrailVersionsRequest:
-    out: ListAIGuardrailVersionsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("assistantId") is not None:
-        out["assistant_id"] = data["assistantId"]
-    else:
-        out["assistant_id"] = ""
-    if data.get("aiGuardrailId") is not None:
-        out["ai_guardrail_id"] = data["aiGuardrailId"]
-    else:
-        out["ai_guardrail_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

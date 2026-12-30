@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_elasticache._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_elasticache.types.string
     import capo_elasticache.types.subnet_identifier_list
@@ -44,25 +42,3 @@ def serialize_query(
         capo_elasticache.types.subnet_identifier_list.serialize_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetIds"
         )
-
-
-def deserialize_query(el: Element) -> ModifyCacheSubnetGroupMessage:
-    out: ModifyCacheSubnetGroupMessage = {}  # type: ignore[typeddict-item]
-    child_cache_subnet_group_name = el.find("CacheSubnetGroupName")
-    if child_cache_subnet_group_name is not None:
-        out["cache_subnet_group_name"] = str(child_cache_subnet_group_name.text or "")
-    child_cache_subnet_group_description = el.find("CacheSubnetGroupDescription")
-    if child_cache_subnet_group_description is not None:
-        out["cache_subnet_group_description"] = str(
-            child_cache_subnet_group_description.text or ""
-        )
-    child_subnet_ids = el.find("SubnetIds")
-    if child_subnet_ids is not None:
-        import capo_elasticache.types.subnet_identifier_list
-
-        out["subnet_ids"] = (
-            capo_elasticache.types.subnet_identifier_list.deserialize_query(
-                child_subnet_ids
-            )
-        )
-    return out

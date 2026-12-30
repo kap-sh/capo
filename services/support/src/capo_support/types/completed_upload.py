@@ -22,16 +22,3 @@ def serialize_aws_json_1_1(value: CompletedUpload) -> dict:
     out["partIndex"] = value["part_index"]
     out["eTag"] = value["e_tag"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CompletedUpload:
-    out: CompletedUpload = {}  # type: ignore[typeddict-item]
-    if data.get("partIndex") is not None:
-        out["part_index"] = data["partIndex"]
-    else:
-        out["part_index"] = 0
-    if data.get("eTag") is not None:
-        out["e_tag"] = data["eTag"]
-    else:
-        out["e_tag"] = ""
-    return out

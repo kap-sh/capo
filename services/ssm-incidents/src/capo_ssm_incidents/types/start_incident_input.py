@@ -55,34 +55,3 @@ def serialize_json(value: StartIncidentInput) -> dict:
             value["related_items"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> StartIncidentInput:
-    out: StartIncidentInput = {}  # type: ignore[typeddict-item]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("responsePlanArn") is not None:
-        out["response_plan_arn"] = data["responsePlanArn"]
-    else:
-        out["response_plan_arn"] = ""
-    if data.get("title") is not None:
-        out["title"] = data["title"]
-    if data.get("impact") is not None:
-        out["impact"] = data["impact"]
-    if data.get("triggerDetails") is not None:
-        import capo_ssm_incidents.types.trigger_details
-
-        out["trigger_details"] = (
-            capo_ssm_incidents.types.trigger_details.deserialize_json(
-                data["triggerDetails"]
-            )
-        )
-    if data.get("relatedItems") is not None:
-        import capo_ssm_incidents.types.related_item_list
-
-        out["related_items"] = (
-            capo_ssm_incidents.types.related_item_list.deserialize_json(
-                data["relatedItems"]
-            )
-        )
-    return out

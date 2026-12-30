@@ -53,28 +53,3 @@ def serialize_aws_json_1_1(value: GetScalingConfigurationRecommendationRequest) 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> GetScalingConfigurationRecommendationRequest:
-    out: GetScalingConfigurationRecommendationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InferenceRecommendationsJobName") is not None:
-        out["inference_recommendations_job_name"] = data[
-            "InferenceRecommendationsJobName"
-        ]
-    if data.get("RecommendationId") is not None:
-        out["recommendation_id"] = data["RecommendationId"]
-    if data.get("EndpointName") is not None:
-        out["endpoint_name"] = data["EndpointName"]
-    if data.get("TargetCpuUtilizationPerCore") is not None:
-        out["target_cpu_utilization_per_core"] = data["TargetCpuUtilizationPerCore"]
-    if data.get("ScalingPolicyObjective") is not None:
-        import capo_sagemaker.types.scaling_policy_objective
-
-        out["scaling_policy_objective"] = (
-            capo_sagemaker.types.scaling_policy_objective.deserialize_aws_json_1_1(
-                data["ScalingPolicyObjective"]
-            )
-        )
-    return out

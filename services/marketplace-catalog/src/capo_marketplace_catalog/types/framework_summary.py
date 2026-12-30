@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_marketplace_catalog.errors import DeserializationError, SerializationError
+from capo_marketplace_catalog.errors import DeserializationError
 from capo_marketplace_catalog.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -44,47 +44,6 @@ FrameworkSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameworkSummary) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"FrameworkSummary: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "AMISecuritySummary" in value:
-        import capo_marketplace_catalog.types.ami_security_summary
-
-        return {
-            "AMISecuritySummary": capo_marketplace_catalog.types.ami_security_summary.serialize_json(
-                value["AMISecuritySummary"]
-            )
-        }
-    elif "ContainerSecuritySummary" in value:
-        import capo_marketplace_catalog.types.container_security_summary
-
-        return {
-            "ContainerSecuritySummary": capo_marketplace_catalog.types.container_security_summary.serialize_json(
-                value["ContainerSecuritySummary"]
-            )
-        }
-    elif "ListingQualitySummary" in value:
-        import capo_marketplace_catalog.types.listing_quality_summary
-
-        return {
-            "ListingQualitySummary": capo_marketplace_catalog.types.listing_quality_summary.serialize_json(
-                value["ListingQualitySummary"]
-            )
-        }
-    elif "ListingRecommendationsSummary" in value:
-        import capo_marketplace_catalog.types.listing_recommendations_summary
-
-        return {
-            "ListingRecommendationsSummary": capo_marketplace_catalog.types.listing_recommendations_summary.serialize_json(
-                value["ListingRecommendationsSummary"]
-            )
-        }
-    else:
-        raise SerializationError("FrameworkSummary: no variant present")
-
-
 def deserialize_json(data: dict) -> FrameworkSummary:
     if data.get("AMISecuritySummary") is not None:
         import capo_marketplace_catalog.types.ami_security_summary

@@ -23,20 +23,6 @@ class ForecastGeofenceEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForecastGeofenceEventsResponse) -> dict:
-    out: dict = {}
-    import capo_location.types.forecasted_events_list
-
-    out["ForecastedEvents"] = capo_location.types.forecasted_events_list.serialize_json(
-        value["forecasted_events"]
-    )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    out["DistanceUnit"] = value["distance_unit"]
-    out["SpeedUnit"] = value["speed_unit"]
-    return out
-
-
 def deserialize_json(data: dict) -> ForecastGeofenceEventsResponse:
     out: ForecastGeofenceEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ForecastedEvents") is not None:

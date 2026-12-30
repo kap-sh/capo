@@ -42,37 +42,6 @@ class Vocabulary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vocabulary) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Id"] = value["id"]
-    out["Arn"] = value["arn"]
-    import capo_connect.types.vocabulary_language_code
-
-    out["LanguageCode"] = capo_connect.types.vocabulary_language_code.serialize_json(
-        value["language_code"]
-    )
-    import capo_connect.types.vocabulary_state
-
-    out["State"] = capo_connect.types.vocabulary_state.serialize_json(value["state"])
-    import capo_connect.types.vocabulary_last_modified_time
-
-    out["LastModifiedTime"] = (
-        capo_connect.types.vocabulary_last_modified_time.serialize_json(
-            value["last_modified_time"]
-        )
-    )
-    if "failure_reason" in value:
-        out["FailureReason"] = value["failure_reason"]
-    if "content" in value:
-        out["Content"] = value["content"]
-    if "tags" in value:
-        import capo_connect.types.tag_map
-
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> Vocabulary:
     out: Vocabulary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

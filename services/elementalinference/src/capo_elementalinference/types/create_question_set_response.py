@@ -58,58 +58,6 @@ class CreateQuestionSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuestionSetResponse) -> dict:
-    out: dict = {}
-    if "yes_no" in value:
-        import capo_elementalinference.types.yes_no_question_list
-
-        out["yesNo"] = (
-            capo_elementalinference.types.yes_no_question_list.serialize_json(
-                value["yes_no"]
-            )
-        )
-    if "yes_no_per_option" in value:
-        import capo_elementalinference.types.yes_no_per_option_question_list
-
-        out["yesNoPerOption"] = (
-            capo_elementalinference.types.yes_no_per_option_question_list.serialize_json(
-                value["yes_no_per_option"]
-            )
-        )
-    if "choose_one" in value:
-        import capo_elementalinference.types.choose_one_question_list
-
-        out["chooseOne"] = (
-            capo_elementalinference.types.choose_one_question_list.serialize_json(
-                value["choose_one"]
-            )
-        )
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    out["name"] = value["name"]
-    out["version"] = value["version"]
-    if "description" in value:
-        out["description"] = value["description"]
-    if "latest_version" in value:
-        out["latestVersion"] = value["latest_version"]
-    out["sha256"] = value["sha256"]
-    if "references" in value:
-        import capo_elementalinference.types.feed_references
-
-        out["references"] = (
-            capo_elementalinference.types.feed_references.serialize_json(
-                value["references"]
-            )
-        )
-    if "tags" in value:
-        import capo_elementalinference.types.tag_map
-
-        out["tags"] = capo_elementalinference.types.tag_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateQuestionSetResponse:
     out: CreateQuestionSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("yesNo") is not None:

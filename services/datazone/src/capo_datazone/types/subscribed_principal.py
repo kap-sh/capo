@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_datazone.errors import DeserializationError, SerializationError
+from capo_datazone.errors import DeserializationError
 from capo_datazone.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -40,43 +40,6 @@ SubscribedPrincipal: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscribedPrincipal) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"SubscribedPrincipal: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "project" in value:
-        import capo_datazone.types.subscribed_project
-
-        return {
-            "project": capo_datazone.types.subscribed_project.serialize_json(
-                value["project"]
-            )
-        }
-    elif "user" in value:
-        import capo_datazone.types.subscribed_user
-
-        return {
-            "user": capo_datazone.types.subscribed_user.serialize_json(value["user"])
-        }
-    elif "group" in value:
-        import capo_datazone.types.subscribed_group
-
-        return {
-            "group": capo_datazone.types.subscribed_group.serialize_json(value["group"])
-        }
-    elif "iam" in value:
-        import capo_datazone.types.subscribed_iam_principal
-
-        return {
-            "iam": capo_datazone.types.subscribed_iam_principal.serialize_json(
-                value["iam"]
-            )
-        }
-    else:
-        raise SerializationError("SubscribedPrincipal: no variant present")
-
-
 def deserialize_json(data: dict) -> SubscribedPrincipal:
     if data.get("project") is not None:
         import capo_datazone.types.subscribed_project

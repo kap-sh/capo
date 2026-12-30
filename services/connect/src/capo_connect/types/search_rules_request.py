@@ -50,30 +50,3 @@ def serialize_json(value: SearchRulesRequest) -> dict:
             value["search_filter"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> SearchRulesRequest:
-    out: SearchRulesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("SearchCriteria") is not None:
-        import capo_connect.types.rules_search_criteria
-
-        out["search_criteria"] = (
-            capo_connect.types.rules_search_criteria.deserialize_json(
-                data["SearchCriteria"]
-            )
-        )
-    if data.get("SearchFilter") is not None:
-        import capo_connect.types.rules_search_filter
-
-        out["search_filter"] = capo_connect.types.rules_search_filter.deserialize_json(
-            data["SearchFilter"]
-        )
-    return out

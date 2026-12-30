@@ -39,41 +39,6 @@ class AccountJiraConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountJiraConfigurationOutput) -> dict:
-    out: dict = {}
-    if "integration_status" in value:
-        import capo_wellarchitected.types.integration_status
-
-        out["IntegrationStatus"] = (
-            capo_wellarchitected.types.integration_status.serialize_json(
-                value["integration_status"]
-            )
-        )
-    if "issue_management_status" in value:
-        import capo_wellarchitected.types.account_jira_issue_management_status
-
-        out["IssueManagementStatus"] = (
-            capo_wellarchitected.types.account_jira_issue_management_status.serialize_json(
-                value["issue_management_status"]
-            )
-        )
-    if "issue_management_type" in value:
-        import capo_wellarchitected.types.issue_management_type
-
-        out["IssueManagementType"] = (
-            capo_wellarchitected.types.issue_management_type.serialize_json(
-                value["issue_management_type"]
-            )
-        )
-    if "subdomain" in value:
-        out["Subdomain"] = value["subdomain"]
-    if "jira_project_key" in value:
-        out["JiraProjectKey"] = value["jira_project_key"]
-    if "status_message" in value:
-        out["StatusMessage"] = value["status_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> AccountJiraConfigurationOutput:
     out: AccountJiraConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationStatus") is not None:

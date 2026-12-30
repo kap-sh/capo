@@ -25,28 +25,6 @@ class LakeFormationDataPermissionAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LakeFormationDataPermissionAsset) -> dict:
-    out: dict = {}
-    import capo_dataexchange.types.lake_formation_data_permission_details
-
-    out["LakeFormationDataPermissionDetails"] = (
-        capo_dataexchange.types.lake_formation_data_permission_details.serialize_json(
-            value["lake_formation_data_permission_details"]
-        )
-    )
-    out["LakeFormationDataPermissionType"] = value[
-        "lake_formation_data_permission_type"
-    ]
-    import capo_dataexchange.types.list_of_lf_permissions
-
-    out["Permissions"] = capo_dataexchange.types.list_of_lf_permissions.serialize_json(
-        value["permissions"]
-    )
-    if "role_arn" in value:
-        out["RoleArn"] = value["role_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> LakeFormationDataPermissionAsset:
     out: LakeFormationDataPermissionAsset = {}  # type: ignore[typeddict-item]
     if data.get("LakeFormationDataPermissionDetails") is not None:

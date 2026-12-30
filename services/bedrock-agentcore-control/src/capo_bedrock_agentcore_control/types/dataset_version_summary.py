@@ -27,28 +27,6 @@ class DatasetVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetVersionSummary) -> dict:
-    out: dict = {}
-    out["datasetVersion"] = value["dataset_version"]
-    out["exampleCount"] = value["example_count"]
-    if "example_count_by_field" in value:
-        import capo_bedrock_agentcore_control.types.example_count_by_field
-
-        out["exampleCountByField"] = (
-            capo_bedrock_agentcore_control.types.example_count_by_field.serialize_json(
-                value["example_count_by_field"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DatasetVersionSummary:
     out: DatasetVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("datasetVersion") is not None:

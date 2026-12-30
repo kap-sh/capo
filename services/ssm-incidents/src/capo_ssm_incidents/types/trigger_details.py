@@ -37,26 +37,3 @@ def serialize_json(value: TriggerDetails) -> dict:
     if "raw_data" in value:
         out["rawData"] = value["raw_data"]
     return out
-
-
-def deserialize_json(data: dict) -> TriggerDetails:
-    out: TriggerDetails = {}  # type: ignore[typeddict-item]
-    if data.get("source") is not None:
-        out["source"] = data["source"]
-    else:
-        out["source"] = ""
-    if data.get("triggerArn") is not None:
-        out["trigger_arn"] = data["triggerArn"]
-    if data.get("timestamp") is not None:
-        import capo_ssm_incidents.types._prelude.timestamp
-
-        out["timestamp"] = capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
-            data["timestamp"]
-        )
-    else:
-        import datetime
-
-        out["timestamp"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
-    if data.get("rawData") is not None:
-        out["raw_data"] = data["rawData"]
-    return out

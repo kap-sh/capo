@@ -19,21 +19,6 @@ class DeleteRealtimeEndpointOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRealtimeEndpointOutput) -> dict:
-    out: dict = {}
-    if "ml_model_id" in value:
-        out["MLModelId"] = value["ml_model_id"]
-    if "realtime_endpoint_info" in value:
-        import capo_machine_learning.types.realtime_endpoint_info
-
-        out["RealtimeEndpointInfo"] = (
-            capo_machine_learning.types.realtime_endpoint_info.serialize_aws_json_1_1(
-                value["realtime_endpoint_info"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DeleteRealtimeEndpointOutput:
     out: DeleteRealtimeEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("MLModelId") is not None:

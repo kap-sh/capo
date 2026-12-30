@@ -38,35 +38,6 @@ class GetSbomExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSbomExportResponse) -> dict:
-    out: dict = {}
-    if "report_id" in value:
-        out["reportId"] = value["report_id"]
-    if "format" in value:
-        out["format"] = value["format"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "error_code" in value:
-        out["errorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["errorMessage"] = value["error_message"]
-    if "s3_destination" in value:
-        import capo_inspector2.types.destination
-
-        out["s3Destination"] = capo_inspector2.types.destination.serialize_json(
-            value["s3_destination"]
-        )
-    if "filter_criteria" in value:
-        import capo_inspector2.types.resource_filter_criteria
-
-        out["filterCriteria"] = (
-            capo_inspector2.types.resource_filter_criteria.serialize_json(
-                value["filter_criteria"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetSbomExportResponse:
     out: GetSbomExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:

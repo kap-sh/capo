@@ -17,19 +17,6 @@ class ListAliasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAliasesResponse) -> dict:
-    out: dict = {}
-    if "aliases" in value:
-        import capo_workmail.types.aliases
-
-        out["Aliases"] = capo_workmail.types.aliases.serialize_aws_json_1_1(
-            value["aliases"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListAliasesResponse:
     out: ListAliasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Aliases") is not None:

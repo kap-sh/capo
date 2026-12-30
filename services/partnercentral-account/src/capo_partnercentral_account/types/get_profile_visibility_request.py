@@ -22,16 +22,3 @@ def serialize_aws_json_1_0(value: GetProfileVisibilityRequest) -> dict:
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> GetProfileVisibilityRequest:
-    out: GetProfileVisibilityRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("Identifier") is not None:
-        out["identifier"] = data["Identifier"]
-    else:
-        out["identifier"] = ""
-    return out

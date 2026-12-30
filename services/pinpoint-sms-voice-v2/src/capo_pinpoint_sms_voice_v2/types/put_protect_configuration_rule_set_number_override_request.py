@@ -49,32 +49,3 @@ def serialize_aws_json_1_0(
             )
         )
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> PutProtectConfigurationRuleSetNumberOverrideRequest:
-    out: PutProtectConfigurationRuleSetNumberOverrideRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    if data.get("ProtectConfigurationId") is not None:
-        out["protect_configuration_id"] = data["ProtectConfigurationId"]
-    else:
-        out["protect_configuration_id"] = ""
-    if data.get("DestinationPhoneNumber") is not None:
-        out["destination_phone_number"] = data["DestinationPhoneNumber"]
-    else:
-        out["destination_phone_number"] = ""
-    if data.get("Action") is not None:
-        out["action"] = data["Action"]
-    else:
-        out["action"] = ""
-    if data.get("ExpirationTimestamp") is not None:
-        import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-        out["expiration_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
-                data["ExpirationTimestamp"]
-            )
-        )
-    return out

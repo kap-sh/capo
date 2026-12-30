@@ -45,30 +45,3 @@ def serialize_json(value: CreateAliasRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateAliasRequest:
-    out: CreateAliasRequest = {}  # type: ignore[typeddict-item]
-    if data.get("FunctionName") is not None:
-        out["function_name"] = data["FunctionName"]
-    else:
-        out["function_name"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("FunctionVersion") is not None:
-        out["function_version"] = data["FunctionVersion"]
-    else:
-        out["function_version"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RoutingConfig") is not None:
-        import capo_lambda.types.alias_routing_configuration
-
-        out["routing_config"] = (
-            capo_lambda.types.alias_routing_configuration.deserialize_json(
-                data["RoutingConfig"]
-            )
-        )
-    return out

@@ -18,12 +18,3 @@ def serialize_json(value: DatabaseConfigRequest) -> dict:
     if "backup_retention_days" in value:
         out["BackupRetentionDays"] = value["backup_retention_days"]
     return out
-
-
-def deserialize_json(data: dict) -> DatabaseConfigRequest:
-    out: DatabaseConfigRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MaxBackendCapacityUnits") is not None:
-        out["max_backend_capacity_units"] = data["MaxBackendCapacityUnits"]
-    if data.get("BackupRetentionDays") is not None:
-        out["backup_retention_days"] = data["BackupRetentionDays"]
-    return out

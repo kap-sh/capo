@@ -16,14 +16,6 @@ class ImportPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportPolicyResponse) -> dict:
-    out: dict = {}
-    import capo_resiliencehubv2.types.policy
-
-    out["policy"] = capo_resiliencehubv2.types.policy.serialize_json(value["policy"])
-    return out
-
-
 def deserialize_json(data: dict) -> ImportPolicyResponse:
     out: ImportPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:

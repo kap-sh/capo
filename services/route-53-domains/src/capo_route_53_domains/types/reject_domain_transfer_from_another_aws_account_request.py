@@ -22,28 +22,8 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
-    data: dict,
-) -> RejectDomainTransferFromAnotherAwsAccountRequest:
-    out: RejectDomainTransferFromAnotherAwsAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: RejectDomainTransferFromAnotherAwsAccountRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> RejectDomainTransferFromAnotherAwsAccountRequest:
-    out: RejectDomainTransferFromAnotherAwsAccountRequest = {}  # type: ignore[typeddict-item]
-    if data.get("DomainName") is not None:
-        out["domain_name"] = data["DomainName"]
-    else:
-        out["domain_name"] = ""
     return out

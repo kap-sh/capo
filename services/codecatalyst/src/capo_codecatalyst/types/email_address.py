@@ -11,15 +11,6 @@ class EmailAddress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddress) -> dict:
-    out: dict = {}
-    if "email" in value:
-        out["email"] = value["email"]
-    if "verified" in value:
-        out["verified"] = value["verified"]
-    return out
-
-
 def deserialize_json(data: dict) -> EmailAddress:
     out: EmailAddress = {}  # type: ignore[typeddict-item]
     if data.get("email") is not None:

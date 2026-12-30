@@ -16,13 +16,6 @@ class CreateApplicationPresignedUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationPresignedUrlResponse) -> dict:
-    out: dict = {}
-    if "authorized_url" in value:
-        out["AuthorizedUrl"] = value["authorized_url"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateApplicationPresignedUrlResponse:
     out: CreateApplicationPresignedUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedUrl") is not None:

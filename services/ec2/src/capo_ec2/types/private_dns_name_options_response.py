@@ -21,32 +21,6 @@ class PrivateDnsNameOptionsResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PrivateDnsNameOptionsResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "hostname_type" in value:
-        import capo_ec2.types.hostname_type
-
-        capo_ec2.types.hostname_type.serialize_ec2_query(
-            value["hostname_type"], pairs, f"{key_prefix}HostnameType"
-        )
-    if "enable_resource_name_dns_a_record" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EnableResourceNameDnsARecord",
-                "true" if value["enable_resource_name_dns_a_record"] else "false",
-            )
-        )
-    if "enable_resource_name_dns_aaaa_record" in value:
-        pairs.append(
-            (
-                f"{key_prefix}EnableResourceNameDnsAAAARecord",
-                "true" if value["enable_resource_name_dns_aaaa_record"] else "false",
-            )
-        )
-
-
 def deserialize_ec2_query(el: Element) -> PrivateDnsNameOptionsResponse:
     out: PrivateDnsNameOptionsResponse = {}  # type: ignore[typeddict-item]
     child_hostname_type = el.find("hostnameType")

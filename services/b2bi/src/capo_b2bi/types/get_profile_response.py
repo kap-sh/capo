@@ -41,37 +41,6 @@ class GetProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetProfileResponse) -> dict:
-    out: dict = {}
-    out["profileId"] = value["profile_id"]
-    out["profileArn"] = value["profile_arn"]
-    out["name"] = value["name"]
-    if "email" in value:
-        out["email"] = value["email"]
-    out["phone"] = value["phone"]
-    out["businessName"] = value["business_name"]
-    if "logging" in value:
-        import capo_b2bi.types.logging
-
-        out["logging"] = capo_b2bi.types.logging.serialize_aws_json_1_0(
-            value["logging"]
-        )
-    if "log_group_name" in value:
-        out["logGroupName"] = value["log_group_name"]
-    import capo_b2bi.types.created_date
-
-    out["createdAt"] = capo_b2bi.types.created_date.serialize_aws_json_1_0(
-        value["created_at"]
-    )
-    if "modified_at" in value:
-        import capo_b2bi.types.modified_date
-
-        out["modifiedAt"] = capo_b2bi.types.modified_date.serialize_aws_json_1_0(
-            value["modified_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetProfileResponse:
     out: GetProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:

@@ -17,12 +17,3 @@ class GetImportTaskInput(TypedDict, closed=True):
 def serialize_json(value: GetImportTaskInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetImportTaskInput:
-    out: GetImportTaskInput = {}  # type: ignore[typeddict-item]
-    if data.get("taskIdentifier") is not None:
-        out["task_identifier"] = data["taskIdentifier"]
-    else:
-        out["task_identifier"] = ""
-    return out

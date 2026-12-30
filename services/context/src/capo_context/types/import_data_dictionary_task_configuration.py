@@ -24,19 +24,6 @@ def serialize_cbor(value: ImportDataDictionaryTaskConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ImportDataDictionaryTaskConfiguration:
-    out: ImportDataDictionaryTaskConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("documents") is not None:
-        import capo_context.types.input_document_list
-
-        out["documents"] = capo_context.types.input_document_list.deserialize_cbor(
-            data["documents"]
-        )
-    else:
-        out["documents"] = []
-    return out
-
-
 def redact_sensitive(value: ImportDataDictionaryTaskConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "documents" in value:

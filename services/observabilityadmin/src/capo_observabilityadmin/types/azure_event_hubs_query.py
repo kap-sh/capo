@@ -37,18 +37,3 @@ def serialize_json(value: AzureEventHubsQuery) -> dict:
     if "region" in value:
         out["Region"] = value["region"]
     return out
-
-
-def deserialize_json(data: dict) -> AzureEventHubsQuery:
-    out: AzureEventHubsQuery = {}  # type: ignore[typeddict-item]
-    if data.get("Scope") is not None:
-        import capo_observabilityadmin.types.azure_query_scope
-
-        out["scope"] = capo_observabilityadmin.types.azure_query_scope.deserialize_json(
-            data["Scope"]
-        )
-    if data.get("NamespaceName") is not None:
-        out["namespace_name"] = data["NamespaceName"]
-    if data.get("Region") is not None:
-        out["region"] = data["Region"]
-    return out

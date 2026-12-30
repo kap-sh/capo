@@ -85,71 +85,6 @@ class MatchmakingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MatchmakingConfiguration) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "configuration_arn" in value:
-        out["ConfigurationArn"] = value["configuration_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "game_session_queue_arns" in value:
-        import capo_gamelift.types.queue_arns_list
-
-        out["GameSessionQueueArns"] = (
-            capo_gamelift.types.queue_arns_list.serialize_aws_json_1_1(
-                value["game_session_queue_arns"]
-            )
-        )
-    if "request_timeout_seconds" in value:
-        out["RequestTimeoutSeconds"] = value["request_timeout_seconds"]
-    if "acceptance_timeout_seconds" in value:
-        out["AcceptanceTimeoutSeconds"] = value["acceptance_timeout_seconds"]
-    if "acceptance_required" in value:
-        out["AcceptanceRequired"] = value["acceptance_required"]
-    if "rule_set_name" in value:
-        out["RuleSetName"] = value["rule_set_name"]
-    if "rule_set_arn" in value:
-        out["RuleSetArn"] = value["rule_set_arn"]
-    if "notification_target" in value:
-        out["NotificationTarget"] = value["notification_target"]
-    if "additional_player_count" in value:
-        out["AdditionalPlayerCount"] = value["additional_player_count"]
-    if "custom_event_data" in value:
-        out["CustomEventData"] = value["custom_event_data"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "game_properties" in value:
-        import capo_gamelift.types.game_property_list
-
-        out["GameProperties"] = (
-            capo_gamelift.types.game_property_list.serialize_aws_json_1_1(
-                value["game_properties"]
-            )
-        )
-    if "game_session_data" in value:
-        out["GameSessionData"] = value["game_session_data"]
-    if "backfill_mode" in value:
-        import capo_gamelift.types.backfill_mode
-
-        out["BackfillMode"] = capo_gamelift.types.backfill_mode.serialize_aws_json_1_1(
-            value["backfill_mode"]
-        )
-    if "flex_match_mode" in value:
-        import capo_gamelift.types.flex_match_mode
-
-        out["FlexMatchMode"] = (
-            capo_gamelift.types.flex_match_mode.serialize_aws_json_1_1(
-                value["flex_match_mode"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
     out: MatchmakingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
@@ -218,67 +153,6 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MatchmakingConfiguration) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "configuration_arn" in value:
-        out["ConfigurationArn"] = value["configuration_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "game_session_queue_arns" in value:
-        import capo_gamelift.types.queue_arns_list
-
-        out["GameSessionQueueArns"] = (
-            capo_gamelift.types.queue_arns_list.serialize_cbor(
-                value["game_session_queue_arns"]
-            )
-        )
-    if "request_timeout_seconds" in value:
-        out["RequestTimeoutSeconds"] = value["request_timeout_seconds"]
-    if "acceptance_timeout_seconds" in value:
-        out["AcceptanceTimeoutSeconds"] = value["acceptance_timeout_seconds"]
-    if "acceptance_required" in value:
-        out["AcceptanceRequired"] = value["acceptance_required"]
-    if "rule_set_name" in value:
-        out["RuleSetName"] = value["rule_set_name"]
-    if "rule_set_arn" in value:
-        out["RuleSetArn"] = value["rule_set_arn"]
-    if "notification_target" in value:
-        out["NotificationTarget"] = value["notification_target"]
-    if "additional_player_count" in value:
-        out["AdditionalPlayerCount"] = value["additional_player_count"]
-    if "custom_event_data" in value:
-        out["CustomEventData"] = value["custom_event_data"]
-    if "creation_time" in value:
-        import capo_gamelift.types.timestamp
-
-        out["CreationTime"] = capo_gamelift.types.timestamp.serialize_cbor(
-            value["creation_time"]
-        )
-    if "game_properties" in value:
-        import capo_gamelift.types.game_property_list
-
-        out["GameProperties"] = capo_gamelift.types.game_property_list.serialize_cbor(
-            value["game_properties"]
-        )
-    if "game_session_data" in value:
-        out["GameSessionData"] = value["game_session_data"]
-    if "backfill_mode" in value:
-        import capo_gamelift.types.backfill_mode
-
-        out["BackfillMode"] = capo_gamelift.types.backfill_mode.serialize_cbor(
-            value["backfill_mode"]
-        )
-    if "flex_match_mode" in value:
-        import capo_gamelift.types.flex_match_mode
-
-        out["FlexMatchMode"] = capo_gamelift.types.flex_match_mode.serialize_cbor(
-            value["flex_match_mode"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> MatchmakingConfiguration:
     out: MatchmakingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

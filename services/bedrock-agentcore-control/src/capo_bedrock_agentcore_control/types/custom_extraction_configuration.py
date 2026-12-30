@@ -6,7 +6,6 @@ from typing_extensions import TypedDict
 
 from capo_bedrock_agentcore_control.errors import (
     DeserializationError,
-    SerializationError,
 )
 from capo_bedrock_agentcore_control.types._unknown import UnknownUnionMember
 
@@ -43,39 +42,6 @@ CustomExtractionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomExtractionConfiguration) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"CustomExtractionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "semanticExtractionOverride" in value:
-        import capo_bedrock_agentcore_control.types.semantic_extraction_override
-
-        return {
-            "semanticExtractionOverride": capo_bedrock_agentcore_control.types.semantic_extraction_override.serialize_json(
-                value["semanticExtractionOverride"]
-            )
-        }
-    elif "userPreferenceExtractionOverride" in value:
-        import capo_bedrock_agentcore_control.types.user_preference_extraction_override
-
-        return {
-            "userPreferenceExtractionOverride": capo_bedrock_agentcore_control.types.user_preference_extraction_override.serialize_json(
-                value["userPreferenceExtractionOverride"]
-            )
-        }
-    elif "episodicExtractionOverride" in value:
-        import capo_bedrock_agentcore_control.types.episodic_extraction_override
-
-        return {
-            "episodicExtractionOverride": capo_bedrock_agentcore_control.types.episodic_extraction_override.serialize_json(
-                value["episodicExtractionOverride"]
-            )
-        }
-    else:
-        raise SerializationError("CustomExtractionConfiguration: no variant present")
-
-
 def deserialize_json(data: dict) -> CustomExtractionConfiguration:
     if data.get("semanticExtractionOverride") is not None:
         import capo_bedrock_agentcore_control.types.semantic_extraction_override

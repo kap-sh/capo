@@ -24,23 +24,6 @@ class AppComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppComponent) -> dict:
-    out: dict = {}
-    out["name"] = value["name"]
-    out["type"] = value["type"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "additional_info" in value:
-        import capo_resiliencehub.types.additional_info_map
-
-        out["additionalInfo"] = (
-            capo_resiliencehub.types.additional_info_map.serialize_json(
-                value["additional_info"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> AppComponent:
     out: AppComponent = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:

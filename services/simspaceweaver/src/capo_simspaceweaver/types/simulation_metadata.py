@@ -30,25 +30,6 @@ class SimulationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimulationMetadata) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "creation_time" in value:
-        import capo_simspaceweaver.types.timestamp
-
-        out["CreationTime"] = capo_simspaceweaver.types.timestamp.serialize_json(
-            value["creation_time"]
-        )
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "target_status" in value:
-        out["TargetStatus"] = value["target_status"]
-    return out
-
-
 def deserialize_json(data: dict) -> SimulationMetadata:
     out: SimulationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

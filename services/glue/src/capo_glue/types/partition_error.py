@@ -17,25 +17,6 @@ class PartitionError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionError) -> dict:
-    out: dict = {}
-    if "partition_values" in value:
-        import capo_glue.types.value_string_list
-
-        out["PartitionValues"] = (
-            capo_glue.types.value_string_list.serialize_aws_json_1_1(
-                value["partition_values"]
-            )
-        )
-    if "error_detail" in value:
-        import capo_glue.types.error_detail
-
-        out["ErrorDetail"] = capo_glue.types.error_detail.serialize_aws_json_1_1(
-            value["error_detail"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> PartitionError:
     out: PartitionError = {}  # type: ignore[typeddict-item]
     if data.get("PartitionValues") is not None:

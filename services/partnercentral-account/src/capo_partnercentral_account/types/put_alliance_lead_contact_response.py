@@ -27,21 +27,6 @@ class PutAllianceLeadContactResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutAllianceLeadContactResponse) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Arn"] = value["arn"]
-    out["Id"] = value["id"]
-    import capo_partnercentral_account.types.alliance_lead_contact
-
-    out["AllianceLeadContact"] = (
-        capo_partnercentral_account.types.alliance_lead_contact.serialize_aws_json_1_0(
-            value["alliance_lead_contact"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> PutAllianceLeadContactResponse:
     out: PutAllianceLeadContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

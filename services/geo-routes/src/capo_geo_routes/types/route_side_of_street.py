@@ -9,9 +9,5 @@ RouteSideOfStreet: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSideOfStreet) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> RouteSideOfStreet:
     return cast(RouteSideOfStreet, data)

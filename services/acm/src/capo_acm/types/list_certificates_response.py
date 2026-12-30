@@ -19,21 +19,6 @@ class ListCertificatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCertificatesResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "certificate_summary_list" in value:
-        import capo_acm.types.certificate_summary_list
-
-        out["CertificateSummaryList"] = (
-            capo_acm.types.certificate_summary_list.serialize_aws_json_1_1(
-                value["certificate_summary_list"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListCertificatesResponse:
     out: ListCertificatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

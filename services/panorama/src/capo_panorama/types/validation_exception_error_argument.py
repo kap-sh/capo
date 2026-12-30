@@ -16,13 +16,6 @@ class ValidationExceptionErrorArgument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationExceptionErrorArgument) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> ValidationExceptionErrorArgument:
     out: ValidationExceptionErrorArgument = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

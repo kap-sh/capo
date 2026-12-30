@@ -48,41 +48,6 @@ class LaunchConfigurationTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchConfigurationTemplate) -> dict:
-    out: dict = {}
-    if "launch_configuration_template_id" in value:
-        out["launchConfigurationTemplateID"] = value["launch_configuration_template_id"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "tags" in value:
-        import capo_drs.types.tags_map
-
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
-    if "launch_disposition" in value:
-        out["launchDisposition"] = value["launch_disposition"]
-    if "target_instance_type_right_sizing_method" in value:
-        out["targetInstanceTypeRightSizingMethod"] = value[
-            "target_instance_type_right_sizing_method"
-        ]
-    if "copy_private_ip" in value:
-        out["copyPrivateIp"] = value["copy_private_ip"]
-    if "copy_tags" in value:
-        out["copyTags"] = value["copy_tags"]
-    if "licensing" in value:
-        import capo_drs.types.licensing
-
-        out["licensing"] = capo_drs.types.licensing.serialize_json(value["licensing"])
-    if "export_bucket_arn" in value:
-        out["exportBucketArn"] = value["export_bucket_arn"]
-    if "post_launch_enabled" in value:
-        out["postLaunchEnabled"] = value["post_launch_enabled"]
-    if "launch_into_source_instance" in value:
-        out["launchIntoSourceInstance"] = value["launch_into_source_instance"]
-    if "recovery_mode" in value:
-        out["recoveryMode"] = value["recovery_mode"]
-    return out
-
-
 def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     out: LaunchConfigurationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("launchConfigurationTemplateID") is not None:

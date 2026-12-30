@@ -17,23 +17,6 @@ class QueueSnapshotCapacityUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueSnapshotCapacityUsage) -> dict:
-    out: dict = {}
-    if "capacity_unit" in value:
-        out["capacityUnit"] = value["capacity_unit"]
-    if "quantity" in value:
-        out["quantity"] = (
-            "NaN"
-            if value["quantity"] != value["quantity"]
-            else "Infinity"
-            if value["quantity"] == float("inf")
-            else "-Infinity"
-            if value["quantity"] == float("-inf")
-            else value["quantity"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QueueSnapshotCapacityUsage:
     out: QueueSnapshotCapacityUsage = {}  # type: ignore[typeddict-item]
     if data.get("capacityUnit") is not None:

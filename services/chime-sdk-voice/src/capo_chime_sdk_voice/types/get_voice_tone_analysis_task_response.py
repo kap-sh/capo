@@ -16,19 +16,6 @@ class GetVoiceToneAnalysisTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVoiceToneAnalysisTaskResponse) -> dict:
-    out: dict = {}
-    if "voice_tone_analysis_task" in value:
-        import capo_chime_sdk_voice.types.voice_tone_analysis_task
-
-        out["VoiceToneAnalysisTask"] = (
-            capo_chime_sdk_voice.types.voice_tone_analysis_task.serialize_json(
-                value["voice_tone_analysis_task"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetVoiceToneAnalysisTaskResponse:
     out: GetVoiceToneAnalysisTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("VoiceToneAnalysisTask") is not None:

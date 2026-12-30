@@ -18,12 +18,3 @@ def serialize_aws_json_1_1(value: DescribeGatewayRequest) -> dict:
     out: dict = {}
     out["gateway"] = value["gateway"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayRequest:
-    out: DescribeGatewayRequest = {}  # type: ignore[typeddict-item]
-    if data.get("gateway") is not None:
-        out["gateway"] = data["gateway"]
-    else:
-        out["gateway"] = ""
-    return out

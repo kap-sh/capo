@@ -43,54 +43,6 @@ class UserType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserType) -> dict:
-    out: dict = {}
-    if "username" in value:
-        out["Username"] = value["username"]
-    if "attributes" in value:
-        import capo_cognito_identity_provider.types.attribute_list_type
-
-        out["Attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
-                value["attributes"]
-            )
-        )
-    if "user_create_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["UserCreateDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["user_create_date"]
-            )
-        )
-    if "user_last_modified_date" in value:
-        import capo_cognito_identity_provider.types.date_type
-
-        out["UserLastModifiedDate"] = (
-            capo_cognito_identity_provider.types.date_type.serialize_aws_json_1_1(
-                value["user_last_modified_date"]
-            )
-        )
-    out["Enabled"] = value.get("enabled", False)
-    if "user_status" in value:
-        import capo_cognito_identity_provider.types.user_status_type
-
-        out["UserStatus"] = (
-            capo_cognito_identity_provider.types.user_status_type.serialize_aws_json_1_1(
-                value["user_status"]
-            )
-        )
-    if "mfa_options" in value:
-        import capo_cognito_identity_provider.types.mfa_option_list_type
-
-        out["MFAOptions"] = (
-            capo_cognito_identity_provider.types.mfa_option_list_type.serialize_aws_json_1_1(
-                value["mfa_options"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UserType:
     out: UserType = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:

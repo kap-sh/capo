@@ -22,21 +22,6 @@ class InvalidConfigurationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvalidConfigurationDetail) -> dict:
-    out: dict = {}
-    if "constraint" in value:
-        out["Constraint"] = value["constraint"]
-    if "location" in value:
-        out["Location"] = value["location"]
-    if "reason" in value:
-        out["Reason"] = value["reason"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> InvalidConfigurationDetail:
     out: InvalidConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("Constraint") is not None:

@@ -17,15 +17,6 @@ class RepositoryNameIdPair(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryNameIdPair) -> dict:
-    out: dict = {}
-    if "repository_name" in value:
-        out["repositoryName"] = value["repository_name"]
-    if "repository_id" in value:
-        out["repositoryId"] = value["repository_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RepositoryNameIdPair:
     out: RepositoryNameIdPair = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:

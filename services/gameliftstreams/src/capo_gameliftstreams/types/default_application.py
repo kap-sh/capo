@@ -17,15 +17,6 @@ class DefaultApplication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultApplication) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> DefaultApplication:
     out: DefaultApplication = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

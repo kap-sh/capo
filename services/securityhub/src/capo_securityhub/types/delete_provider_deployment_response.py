@@ -31,25 +31,6 @@ class DeleteProviderDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProviderDeploymentResponse) -> dict:
-    out: dict = {}
-    if "deployment_id" in value:
-        out["DeploymentId"] = value["deployment_id"]
-    if "deployment_arn" in value:
-        out["DeploymentArn"] = value["deployment_arn"]
-    if "deployment_status" in value:
-        import capo_securityhub.types.deployment_status
-
-        out["DeploymentStatus"] = (
-            capo_securityhub.types.deployment_status.serialize_json(
-                value["deployment_status"]
-            )
-        )
-    if "deployment_status_reason" in value:
-        out["DeploymentStatusReason"] = value["deployment_status_reason"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteProviderDeploymentResponse:
     out: DeleteProviderDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:

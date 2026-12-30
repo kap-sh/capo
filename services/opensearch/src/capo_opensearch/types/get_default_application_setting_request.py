@@ -11,8 +11,3 @@ class GetDefaultApplicationSettingRequest(TypedDict, closed=True):
 def serialize_json(value: GetDefaultApplicationSettingRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetDefaultApplicationSettingRequest:
-    out: GetDefaultApplicationSettingRequest = {}  # type: ignore[typeddict-item]
-    return out

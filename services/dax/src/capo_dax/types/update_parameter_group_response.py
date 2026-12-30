@@ -14,17 +14,6 @@ class UpdateParameterGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateParameterGroupResponse) -> dict:
-    out: dict = {}
-    if "parameter_group" in value:
-        import capo_dax.types.parameter_group
-
-        out["ParameterGroup"] = capo_dax.types.parameter_group.serialize_aws_json_1_1(
-            value["parameter_group"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> UpdateParameterGroupResponse:
     out: UpdateParameterGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ParameterGroup") is not None:

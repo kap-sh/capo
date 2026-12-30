@@ -26,27 +26,6 @@ class ExecutionStartedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecutionStartedEventDetails) -> dict:
-    out: dict = {}
-    if "input" in value:
-        out["input"] = value["input"]
-    if "input_details" in value:
-        import capo_sfn.types.history_event_execution_data_details
-
-        out["inputDetails"] = (
-            capo_sfn.types.history_event_execution_data_details.serialize_aws_json_1_0(
-                value["input_details"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "state_machine_alias_arn" in value:
-        out["stateMachineAliasArn"] = value["state_machine_alias_arn"]
-    if "state_machine_version_arn" in value:
-        out["stateMachineVersionArn"] = value["state_machine_version_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ExecutionStartedEventDetails:
     out: ExecutionStartedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:

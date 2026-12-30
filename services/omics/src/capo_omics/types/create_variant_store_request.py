@@ -48,30 +48,3 @@ def serialize_json(value: CreateVariantStoreRequest) -> dict:
             value["sse_config"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> CreateVariantStoreRequest:
-    out: CreateVariantStoreRequest = {}  # type: ignore[typeddict-item]
-    if data.get("reference") is not None:
-        import capo_omics.types.reference_item
-
-        out["reference"] = capo_omics.types.reference_item.deserialize_json(
-            data["reference"]
-        )
-    else:
-        out["reference"] = {"$unknown": {"name": ""}}
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("tags") is not None:
-        import capo_omics.types.tag_map
-
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
-    if data.get("sseConfig") is not None:
-        import capo_omics.types.sse_config
-
-        out["sse_config"] = capo_omics.types.sse_config.deserialize_json(
-            data["sseConfig"]
-        )
-    return out

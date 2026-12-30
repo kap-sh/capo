@@ -25,31 +25,6 @@ class DynamoDbReservedCapacityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DynamoDbReservedCapacityConfiguration) -> dict:
-    out: dict = {}
-    if "account_scope" in value:
-        out["accountScope"] = value["account_scope"]
-    if "service" in value:
-        out["service"] = value["service"]
-    if "term" in value:
-        out["term"] = value["term"]
-    if "payment_option" in value:
-        out["paymentOption"] = value["payment_option"]
-    if "reserved_instances_region" in value:
-        out["reservedInstancesRegion"] = value["reserved_instances_region"]
-    if "upfront_cost" in value:
-        out["upfrontCost"] = value["upfront_cost"]
-    if "monthly_recurring_cost" in value:
-        out["monthlyRecurringCost"] = value["monthly_recurring_cost"]
-    if "number_of_capacity_units_to_purchase" in value:
-        out["numberOfCapacityUnitsToPurchase"] = value[
-            "number_of_capacity_units_to_purchase"
-        ]
-    if "capacity_units" in value:
-        out["capacityUnits"] = value["capacity_units"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DynamoDbReservedCapacityConfiguration:
     out: DynamoDbReservedCapacityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountScope") is not None:

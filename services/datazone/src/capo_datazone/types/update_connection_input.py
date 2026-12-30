@@ -56,39 +56,6 @@ def serialize_json(value: UpdateConnectionInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateConnectionInput:
-    out: UpdateConnectionInput = {}  # type: ignore[typeddict-item]
-    if data.get("configurations") is not None:
-        import capo_datazone.types.configurations
-
-        out["configurations"] = capo_datazone.types.configurations.deserialize_json(
-            data["configurations"]
-        )
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("awsLocation") is not None:
-        import capo_datazone.types.aws_location
-
-        out["aws_location"] = capo_datazone.types.aws_location.deserialize_json(
-            data["awsLocation"]
-        )
-    if data.get("props") is not None:
-        import capo_datazone.types.connection_properties_patch
-
-        out["props"] = capo_datazone.types.connection_properties_patch.deserialize_json(
-            data["props"]
-        )
-    return out
-
-
 def redact_sensitive(value: UpdateConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

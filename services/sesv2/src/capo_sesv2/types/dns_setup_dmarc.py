@@ -11,8 +11,3 @@ class DnsSetupDmarc(TypedDict, closed=True):
 def serialize_json(value: DnsSetupDmarc) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DnsSetupDmarc:
-    out: DnsSetupDmarc = {}  # type: ignore[typeddict-item]
-    return out

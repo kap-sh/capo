@@ -31,20 +31,3 @@ def serialize_aws_json_1_0(value: TransferCreditRequest) -> dict:
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> TransferCreditRequest:
-    out: TransferCreditRequest = {}  # type: ignore[typeddict-item]
-    if data.get("creditId") is not None:
-        out["credit_id"] = data["creditId"]
-    else:
-        out["credit_id"] = ""
-    if data.get("destinationAccountId") is not None:
-        out["destination_account_id"] = data["destinationAccountId"]
-    else:
-        out["destination_account_id"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    if data.get("dryRun") is not None:
-        out["dry_run"] = data["dryRun"]
-    return out

@@ -21,27 +21,6 @@ class AuditEventField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditEventField) -> dict:
-    out: dict = {}
-    out["eventFieldId"] = value["event_field_id"]
-    if "old_value" in value:
-        import capo_connectcases.types.audit_event_field_value_union
-
-        out["oldValue"] = (
-            capo_connectcases.types.audit_event_field_value_union.serialize_json(
-                value["old_value"]
-            )
-        )
-    import capo_connectcases.types.audit_event_field_value_union
-
-    out["newValue"] = (
-        capo_connectcases.types.audit_event_field_value_union.serialize_json(
-            value["new_value"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> AuditEventField:
     out: AuditEventField = {}  # type: ignore[typeddict-item]
     if data.get("eventFieldId") is not None:

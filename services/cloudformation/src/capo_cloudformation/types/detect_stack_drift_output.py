@@ -18,19 +18,6 @@ class DetectStackDriftOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DetectStackDriftOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_drift_detection_id" in value:
-        pairs.append(
-            (
-                f"{key_prefix}StackDriftDetectionId",
-                str(value["stack_drift_detection_id"]),
-            )
-        )
-
-
 def deserialize_query(el: Element) -> DetectStackDriftOutput:
     out: DetectStackDriftOutput = {}  # type: ignore[typeddict-item]
     child_stack_drift_detection_id = el.find("StackDriftDetectionId")

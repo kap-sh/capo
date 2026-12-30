@@ -28,12 +28,3 @@ def serialize_json(value: InterpolationParameters) -> dict:
     if "interval_in_seconds" in value:
         out["intervalInSeconds"] = value["interval_in_seconds"]
     return out
-
-
-def deserialize_json(data: dict) -> InterpolationParameters:
-    out: InterpolationParameters = {}  # type: ignore[typeddict-item]
-    if data.get("interpolationType") is not None:
-        out["interpolation_type"] = data["interpolationType"]
-    if data.get("intervalInSeconds") is not None:
-        out["interval_in_seconds"] = data["intervalInSeconds"]
-    return out

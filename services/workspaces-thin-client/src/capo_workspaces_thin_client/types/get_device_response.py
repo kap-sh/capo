@@ -14,17 +14,6 @@ class GetDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeviceResponse) -> dict:
-    out: dict = {}
-    if "device" in value:
-        import capo_workspaces_thin_client.types.device
-
-        out["device"] = capo_workspaces_thin_client.types.device.serialize_json(
-            value["device"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetDeviceResponse:
     out: GetDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("device") is not None:

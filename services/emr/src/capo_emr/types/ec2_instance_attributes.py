@@ -44,59 +44,6 @@ class Ec2InstanceAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Ec2InstanceAttributes) -> dict:
-    out: dict = {}
-    if "ec2_key_name" in value:
-        out["Ec2KeyName"] = value["ec2_key_name"]
-    if "ec2_subnet_id" in value:
-        out["Ec2SubnetId"] = value["ec2_subnet_id"]
-    if "requested_ec2_subnet_ids" in value:
-        import capo_emr.types.xml_string_max_len256_list
-
-        out["RequestedEc2SubnetIds"] = (
-            capo_emr.types.xml_string_max_len256_list.serialize_aws_json_1_1(
-                value["requested_ec2_subnet_ids"]
-            )
-        )
-    if "ec2_availability_zone" in value:
-        out["Ec2AvailabilityZone"] = value["ec2_availability_zone"]
-    if "requested_ec2_availability_zones" in value:
-        import capo_emr.types.xml_string_max_len256_list
-
-        out["RequestedEc2AvailabilityZones"] = (
-            capo_emr.types.xml_string_max_len256_list.serialize_aws_json_1_1(
-                value["requested_ec2_availability_zones"]
-            )
-        )
-    if "iam_instance_profile" in value:
-        out["IamInstanceProfile"] = value["iam_instance_profile"]
-    if "emr_managed_master_security_group" in value:
-        out["EmrManagedMasterSecurityGroup"] = value[
-            "emr_managed_master_security_group"
-        ]
-    if "emr_managed_slave_security_group" in value:
-        out["EmrManagedSlaveSecurityGroup"] = value["emr_managed_slave_security_group"]
-    if "service_access_security_group" in value:
-        out["ServiceAccessSecurityGroup"] = value["service_access_security_group"]
-    if "additional_master_security_groups" in value:
-        import capo_emr.types.string_list
-
-        out["AdditionalMasterSecurityGroups"] = (
-            capo_emr.types.string_list.serialize_aws_json_1_1(
-                value["additional_master_security_groups"]
-            )
-        )
-    if "additional_slave_security_groups" in value:
-        import capo_emr.types.string_list
-
-        out["AdditionalSlaveSecurityGroups"] = (
-            capo_emr.types.string_list.serialize_aws_json_1_1(
-                value["additional_slave_security_groups"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Ec2InstanceAttributes:
     out: Ec2InstanceAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Ec2KeyName") is not None:

@@ -18,22 +18,6 @@ class DescribeReservedInstancesListingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: DescribeReservedInstancesListingsResult,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "reserved_instances_listings" in value:
-        import capo_ec2.types.reserved_instances_listing_list
-
-        capo_ec2.types.reserved_instances_listing_list.serialize_ec2_query(
-            value["reserved_instances_listings"],
-            pairs,
-            f"{key_prefix}ReservedInstancesListingsSet",
-        )
-
-
 def deserialize_ec2_query(el: Element) -> DescribeReservedInstancesListingsResult:
     out: DescribeReservedInstancesListingsResult = {}  # type: ignore[typeddict-item]
     child_reserved_instances_listings = el.find("reservedInstancesListingsSet")

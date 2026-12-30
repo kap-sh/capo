@@ -17,25 +17,6 @@ class TestSetDiscrepancyErrors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetDiscrepancyErrors) -> dict:
-    out: dict = {}
-    import capo_lex_models_v2.types.test_set_intent_discrepancy_list
-
-    out["intentDiscrepancies"] = (
-        capo_lex_models_v2.types.test_set_intent_discrepancy_list.serialize_json(
-            value["intent_discrepancies"]
-        )
-    )
-    import capo_lex_models_v2.types.test_set_slot_discrepancy_list
-
-    out["slotDiscrepancies"] = (
-        capo_lex_models_v2.types.test_set_slot_discrepancy_list.serialize_json(
-            value["slot_discrepancies"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> TestSetDiscrepancyErrors:
     out: TestSetDiscrepancyErrors = {}  # type: ignore[typeddict-item]
     if data.get("intentDiscrepancies") is not None:

@@ -17,17 +17,6 @@ class RestApis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestApis) -> dict:
-    out: dict = {}
-    if "items" in value:
-        import capo_api_gateway.types.list_of_rest_api
-
-        out["item"] = capo_api_gateway.types.list_of_rest_api.serialize_json(
-            value["items"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> RestApis:
     out: RestApis = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:

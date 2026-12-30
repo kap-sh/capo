@@ -46,24 +46,3 @@ def serialize_json(value: LambdaContainerParams) -> dict:
             value["devices"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> LambdaContainerParams:
-    out: LambdaContainerParams = {}  # type: ignore[typeddict-item]
-    if data.get("memorySizeInKB") is not None:
-        out["memory_size_in_kb"] = data["memorySizeInKB"]
-    if data.get("mountROSysfs") is not None:
-        out["mount_ro_sysfs"] = data["mountROSysfs"]
-    if data.get("volumes") is not None:
-        import capo_greengrassv2.types.lambda_volume_list
-
-        out["volumes"] = capo_greengrassv2.types.lambda_volume_list.deserialize_json(
-            data["volumes"]
-        )
-    if data.get("devices") is not None:
-        import capo_greengrassv2.types.lambda_device_list
-
-        out["devices"] = capo_greengrassv2.types.lambda_device_list.deserialize_json(
-            data["devices"]
-        )
-    return out

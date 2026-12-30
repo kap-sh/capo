@@ -26,19 +26,6 @@ def serialize_json(value: UpdateOutboundRawMessage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateOutboundRawMessage:
-    out: UpdateOutboundRawMessage = {}  # type: ignore[typeddict-item]
-    if data.get("Body") is not None:
-        out["body"] = data["Body"]
-    else:
-        out["body"] = ""
-    if data.get("ContentType") is not None:
-        out["content_type"] = data["ContentType"]
-    else:
-        out["content_type"] = ""
-    return out
-
-
 def redact_sensitive(value: UpdateOutboundRawMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:

@@ -22,29 +22,6 @@ class ProvisionedCapacityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProvisionedCapacityResponse) -> dict:
-    out: dict = {}
-    if "active_query_tcu" in value:
-        out["ActiveQueryTCU"] = value["active_query_tcu"]
-    if "notification_configuration" in value:
-        import capo_timestream_query.types.account_settings_notification_configuration
-
-        out["NotificationConfiguration"] = (
-            capo_timestream_query.types.account_settings_notification_configuration.serialize_aws_json_1_0(
-                value["notification_configuration"]
-            )
-        )
-    if "last_update" in value:
-        import capo_timestream_query.types.last_update
-
-        out["LastUpdate"] = (
-            capo_timestream_query.types.last_update.serialize_aws_json_1_0(
-                value["last_update"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ProvisionedCapacityResponse:
     out: ProvisionedCapacityResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActiveQueryTCU") is not None:

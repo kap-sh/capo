@@ -23,23 +23,6 @@ class AppsListDataSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppsListDataSummary) -> dict:
-    out: dict = {}
-    if "list_arn" in value:
-        out["ListArn"] = value["list_arn"]
-    if "list_id" in value:
-        out["ListId"] = value["list_id"]
-    if "list_name" in value:
-        out["ListName"] = value["list_name"]
-    if "apps_list" in value:
-        import capo_fms.types.apps_list
-
-        out["AppsList"] = capo_fms.types.apps_list.serialize_aws_json_1_1(
-            value["apps_list"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AppsListDataSummary:
     out: AppsListDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("ListArn") is not None:
@@ -58,21 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> AppsListDataSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AppsListDataSummary) -> dict:
-    out: dict = {}
-    if "list_arn" in value:
-        out["ListArn"] = value["list_arn"]
-    if "list_id" in value:
-        out["ListId"] = value["list_id"]
-    if "list_name" in value:
-        out["ListName"] = value["list_name"]
-    if "apps_list" in value:
-        import capo_fms.types.apps_list
-
-        out["AppsList"] = capo_fms.types.apps_list.serialize_cbor(value["apps_list"])
-    return out
-
-
 def deserialize_cbor(data: dict) -> AppsListDataSummary:
     out: AppsListDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("ListArn") is not None:

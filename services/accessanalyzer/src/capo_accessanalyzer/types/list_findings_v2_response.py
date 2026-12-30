@@ -17,18 +17,6 @@ class ListFindingsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFindingsV2Response) -> dict:
-    out: dict = {}
-    import capo_accessanalyzer.types.findings_list_v2
-
-    out["findings"] = capo_accessanalyzer.types.findings_list_v2.serialize_json(
-        value["findings"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListFindingsV2Response:
     out: ListFindingsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:

@@ -14,17 +14,6 @@ class BatchGetInvoiceProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetInvoiceProfileResponse) -> dict:
-    out: dict = {}
-    if "profiles" in value:
-        import capo_invoicing.types.profile_list
-
-        out["Profiles"] = capo_invoicing.types.profile_list.serialize_aws_json_1_0(
-            value["profiles"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> BatchGetInvoiceProfileResponse:
     out: BatchGetInvoiceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Profiles") is not None:

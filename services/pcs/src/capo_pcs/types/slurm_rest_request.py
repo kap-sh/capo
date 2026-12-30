@@ -20,18 +20,3 @@ def serialize_aws_json_1_0(value: SlurmRestRequest) -> dict:
 
     out["mode"] = capo_pcs.types.slurm_rest_mode.serialize_aws_json_1_0(value["mode"])
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> SlurmRestRequest:
-    out: SlurmRestRequest = {}  # type: ignore[typeddict-item]
-    if data.get("mode") is not None:
-        import capo_pcs.types.slurm_rest_mode
-
-        out["mode"] = capo_pcs.types.slurm_rest_mode.deserialize_aws_json_1_0(
-            data["mode"]
-        )
-    else:
-        import typing
-
-        out["mode"] = typing.cast("capo_pcs.types.slurm_rest_mode.SlurmRestMode", "")
-    return out

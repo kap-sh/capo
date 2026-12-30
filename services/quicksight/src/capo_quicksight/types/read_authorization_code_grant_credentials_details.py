@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_quicksight.errors import DeserializationError, SerializationError
+from capo_quicksight.errors import DeserializationError
 from capo_quicksight.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -24,25 +24,6 @@ ReadAuthorizationCodeGrantCredentialsDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadAuthorizationCodeGrantCredentialsDetails) -> dict:
-    if "$unknown" in value:
-        raise SerializationError(
-            f"ReadAuthorizationCodeGrantCredentialsDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
-        )
-    elif "ReadAuthorizationCodeGrantDetails" in value:
-        import capo_quicksight.types.read_authorization_code_grant_details
-
-        return {
-            "ReadAuthorizationCodeGrantDetails": capo_quicksight.types.read_authorization_code_grant_details.serialize_json(
-                value["ReadAuthorizationCodeGrantDetails"]
-            )
-        }
-    else:
-        raise SerializationError(
-            "ReadAuthorizationCodeGrantCredentialsDetails: no variant present"
-        )
-
-
 def deserialize_json(data: dict) -> ReadAuthorizationCodeGrantCredentialsDetails:
     if data.get("ReadAuthorizationCodeGrantDetails") is not None:
         import capo_quicksight.types.read_authorization_code_grant_details

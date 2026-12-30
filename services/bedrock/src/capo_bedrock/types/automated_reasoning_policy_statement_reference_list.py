@@ -11,19 +11,6 @@ AutomatedReasoningPolicyStatementReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyStatementReferenceList) -> list:
-    import capo_bedrock.types.automated_reasoning_policy_statement_reference
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_bedrock.types.automated_reasoning_policy_statement_reference.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> AutomatedReasoningPolicyStatementReferenceList:
     import capo_bedrock.types.automated_reasoning_policy_statement_reference
 

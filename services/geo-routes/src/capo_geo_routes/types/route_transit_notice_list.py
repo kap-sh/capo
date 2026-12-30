@@ -11,15 +11,6 @@ RouteTransitNoticeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTransitNoticeList) -> list:
-    import capo_geo_routes.types.route_transit_notice
-
-    out: list = []
-    for item in value:
-        out.append(capo_geo_routes.types.route_transit_notice.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> RouteTransitNoticeList:
     import capo_geo_routes.types.route_transit_notice
 

@@ -35,33 +35,6 @@ class SolutionBase(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SolutionBase) -> dict:
-    out: dict = {}
-    out["Catalog"] = value["catalog"]
-    out["Id"] = value["id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    out["Name"] = value["name"]
-    import capo_partnercentral_selling.types.solution_status
-
-    out["Status"] = (
-        capo_partnercentral_selling.types.solution_status.serialize_aws_json_1_0(
-            value["status"]
-        )
-    )
-    out["Category"] = value["category"]
-    import capo_partnercentral_selling.types.date_time
-
-    out["CreatedDate"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
-            value["created_date"]
-        )
-    )
-    if "aws_marketplace_solution_arn" in value:
-        out["AwsMarketplaceSolutionArn"] = value["aws_marketplace_solution_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> SolutionBase:
     out: SolutionBase = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:

@@ -9,15 +9,6 @@ ActionTargetList: TypeAlias = list["capo_securityhub.types.action_target.ActionT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionTargetList) -> list:
-    import capo_securityhub.types.action_target
-
-    out: list = []
-    for item in value:
-        out.append(capo_securityhub.types.action_target.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> ActionTargetList:
     import capo_securityhub.types.action_target
 

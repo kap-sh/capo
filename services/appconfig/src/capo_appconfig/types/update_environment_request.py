@@ -37,26 +37,3 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
             value["monitors"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateEnvironmentRequest:
-    out: UpdateEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("EnvironmentId") is not None:
-        out["environment_id"] = data["EnvironmentId"]
-    else:
-        out["environment_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Monitors") is not None:
-        import capo_appconfig.types.monitor_list
-
-        out["monitors"] = capo_appconfig.types.monitor_list.deserialize_json(
-            data["Monitors"]
-        )
-    return out

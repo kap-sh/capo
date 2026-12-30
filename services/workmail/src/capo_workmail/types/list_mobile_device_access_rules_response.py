@@ -16,19 +16,6 @@ class ListMobileDeviceAccessRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMobileDeviceAccessRulesResponse) -> dict:
-    out: dict = {}
-    if "rules" in value:
-        import capo_workmail.types.mobile_device_access_rules_list
-
-        out["Rules"] = (
-            capo_workmail.types.mobile_device_access_rules_list.serialize_aws_json_1_1(
-                value["rules"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListMobileDeviceAccessRulesResponse:
     out: ListMobileDeviceAccessRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:

@@ -17,13 +17,6 @@ class FrameworkMappingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameworkMappingDetails) -> dict:
-    out: dict = {}
-    out["Name"] = value["name"]
-    out["Item"] = value["item"]
-    return out
-
-
 def deserialize_json(data: dict) -> FrameworkMappingDetails:
     out: FrameworkMappingDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

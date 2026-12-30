@@ -27,16 +27,3 @@ class ListDataLakeNamespacesRequest(TypedDict, closed=True):
 def serialize_json(value: ListDataLakeNamespacesRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> ListDataLakeNamespacesRequest:
-    out: ListDataLakeNamespacesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("instanceId") is not None:
-        out["instance_id"] = data["instanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    return out

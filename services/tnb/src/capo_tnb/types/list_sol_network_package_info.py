@@ -46,49 +46,6 @@ class ListSolNetworkPackageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSolNetworkPackageInfo) -> dict:
-    out: dict = {}
-    out["id"] = value["id"]
-    out["arn"] = value["arn"]
-    import capo_tnb.types.nsd_onboarding_state
-
-    out["nsdOnboardingState"] = capo_tnb.types.nsd_onboarding_state.serialize_json(
-        value["nsd_onboarding_state"]
-    )
-    import capo_tnb.types.nsd_operational_state
-
-    out["nsdOperationalState"] = capo_tnb.types.nsd_operational_state.serialize_json(
-        value["nsd_operational_state"]
-    )
-    import capo_tnb.types.nsd_usage_state
-
-    out["nsdUsageState"] = capo_tnb.types.nsd_usage_state.serialize_json(
-        value["nsd_usage_state"]
-    )
-    if "nsd_id" in value:
-        out["nsdId"] = value["nsd_id"]
-    if "nsd_name" in value:
-        out["nsdName"] = value["nsd_name"]
-    if "nsd_version" in value:
-        out["nsdVersion"] = value["nsd_version"]
-    if "nsd_designer" in value:
-        out["nsdDesigner"] = value["nsd_designer"]
-    if "nsd_invariant_id" in value:
-        out["nsdInvariantId"] = value["nsd_invariant_id"]
-    if "vnf_pkg_ids" in value:
-        import capo_tnb.types.vnf_pkg_id_list
-
-        out["vnfPkgIds"] = capo_tnb.types.vnf_pkg_id_list.serialize_json(
-            value["vnf_pkg_ids"]
-        )
-    import capo_tnb.types.list_sol_network_package_metadata
-
-    out["metadata"] = capo_tnb.types.list_sol_network_package_metadata.serialize_json(
-        value["metadata"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListSolNetworkPackageInfo:
     out: ListSolNetworkPackageInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

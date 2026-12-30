@@ -20,20 +20,6 @@ class Topic(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Topic) -> dict:
-    out: dict = {}
-    out["subject"] = value["subject"]
-    import capo_datazone.types.notification_resource
-
-    out["resource"] = capo_datazone.types.notification_resource.serialize_json(
-        value["resource"]
-    )
-    import capo_datazone.types.notification_role
-
-    out["role"] = capo_datazone.types.notification_role.serialize_json(value["role"])
-    return out
-
-
 def deserialize_json(data: dict) -> Topic:
     out: Topic = {}  # type: ignore[typeddict-item]
     if data.get("subject") is not None:

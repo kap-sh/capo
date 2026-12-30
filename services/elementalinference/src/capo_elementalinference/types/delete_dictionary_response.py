@@ -20,18 +20,6 @@ class DeleteDictionaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDictionaryResponse) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["id"] = value["id"]
-    import capo_elementalinference.types.dictionary_status
-
-    out["status"] = capo_elementalinference.types.dictionary_status.serialize_json(
-        value["status"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteDictionaryResponse:
     out: DeleteDictionaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

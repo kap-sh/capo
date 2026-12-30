@@ -31,27 +31,6 @@ class GetCalculatedAttributeForProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCalculatedAttributeForProfileResponse) -> dict:
-    out: dict = {}
-    if "calculated_attribute_name" in value:
-        out["CalculatedAttributeName"] = value["calculated_attribute_name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "is_data_partial" in value:
-        out["IsDataPartial"] = value["is_data_partial"]
-    if "value" in value:
-        out["Value"] = value["value"]
-    if "last_object_timestamp" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["LastObjectTimestamp"] = (
-            capo_customer_profiles.types.timestamp.serialize_json(
-                value["last_object_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetCalculatedAttributeForProfileResponse:
     out: GetCalculatedAttributeForProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("CalculatedAttributeName") is not None:

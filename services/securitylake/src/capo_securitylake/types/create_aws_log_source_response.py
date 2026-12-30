@@ -14,17 +14,6 @@ class CreateAwsLogSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAwsLogSourceResponse) -> dict:
-    out: dict = {}
-    if "failed" in value:
-        import capo_securitylake.types.account_list
-
-        out["failed"] = capo_securitylake.types.account_list.serialize_json(
-            value["failed"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateAwsLogSourceResponse:
     out: CreateAwsLogSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("failed") is not None:

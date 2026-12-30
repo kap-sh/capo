@@ -18,21 +18,6 @@ class UpdateTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTemplateResponse) -> dict:
-    out: dict = {}
-    if "template_id" in value:
-        out["templateId"] = value["template_id"]
-    if "template_arn" in value:
-        out["templateArn"] = value["template_arn"]
-    if "tags" in value:
-        import capo_migrationhuborchestrator.types.string_map
-
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.serialize_json(
-            value["tags"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateTemplateResponse:
     out: UpdateTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateId") is not None:

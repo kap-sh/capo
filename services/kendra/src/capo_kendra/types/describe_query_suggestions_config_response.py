@@ -49,59 +49,6 @@ class DescribeQuerySuggestionsConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeQuerySuggestionsConfigResponse) -> dict:
-    out: dict = {}
-    if "mode" in value:
-        import capo_kendra.types.mode
-
-        out["Mode"] = capo_kendra.types.mode.serialize_aws_json_1_1(value["mode"])
-    if "status" in value:
-        import capo_kendra.types.query_suggestions_status
-
-        out["Status"] = (
-            capo_kendra.types.query_suggestions_status.serialize_aws_json_1_1(
-                value["status"]
-            )
-        )
-    if "query_log_look_back_window_in_days" in value:
-        out["QueryLogLookBackWindowInDays"] = value[
-            "query_log_look_back_window_in_days"
-        ]
-    if "include_queries_without_user_information" in value:
-        out["IncludeQueriesWithoutUserInformation"] = value[
-            "include_queries_without_user_information"
-        ]
-    if "minimum_number_of_querying_users" in value:
-        out["MinimumNumberOfQueryingUsers"] = value["minimum_number_of_querying_users"]
-    if "minimum_query_count" in value:
-        out["MinimumQueryCount"] = value["minimum_query_count"]
-    if "last_suggestions_build_time" in value:
-        import capo_kendra.types.timestamp
-
-        out["LastSuggestionsBuildTime"] = (
-            capo_kendra.types.timestamp.serialize_aws_json_1_1(
-                value["last_suggestions_build_time"]
-            )
-        )
-    if "last_clear_time" in value:
-        import capo_kendra.types.timestamp
-
-        out["LastClearTime"] = capo_kendra.types.timestamp.serialize_aws_json_1_1(
-            value["last_clear_time"]
-        )
-    if "total_suggestions_count" in value:
-        out["TotalSuggestionsCount"] = value["total_suggestions_count"]
-    if "attribute_suggestions_config" in value:
-        import capo_kendra.types.attribute_suggestions_describe_config
-
-        out["AttributeSuggestionsConfig"] = (
-            capo_kendra.types.attribute_suggestions_describe_config.serialize_aws_json_1_1(
-                value["attribute_suggestions_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> DescribeQuerySuggestionsConfigResponse:
     out: DescribeQuerySuggestionsConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:

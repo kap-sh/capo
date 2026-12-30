@@ -48,36 +48,3 @@ def serialize_aws_json_1_1(value: AddOnRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AddOnRequest:
-    out: AddOnRequest = {}  # type: ignore[typeddict-item]
-    if data.get("addOnType") is not None:
-        import capo_lightsail.types.add_on_type
-
-        out["add_on_type"] = capo_lightsail.types.add_on_type.deserialize_aws_json_1_1(
-            data["addOnType"]
-        )
-    else:
-        import typing
-
-        out["add_on_type"] = typing.cast(
-            "capo_lightsail.types.add_on_type.AddOnType", ""
-        )
-    if data.get("autoSnapshotAddOnRequest") is not None:
-        import capo_lightsail.types.auto_snapshot_add_on_request
-
-        out["auto_snapshot_add_on_request"] = (
-            capo_lightsail.types.auto_snapshot_add_on_request.deserialize_aws_json_1_1(
-                data["autoSnapshotAddOnRequest"]
-            )
-        )
-    if data.get("stopInstanceOnIdleRequest") is not None:
-        import capo_lightsail.types.stop_instance_on_idle_request
-
-        out["stop_instance_on_idle_request"] = (
-            capo_lightsail.types.stop_instance_on_idle_request.deserialize_aws_json_1_1(
-                data["stopInstanceOnIdleRequest"]
-            )
-        )
-    return out

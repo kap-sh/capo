@@ -34,38 +34,3 @@ def serialize_json(value: SearchContactsTimestampCondition) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> SearchContactsTimestampCondition:
-    out: SearchContactsTimestampCondition = {}  # type: ignore[typeddict-item]
-    if data.get("Type") is not None:
-        import capo_connect.types.search_contacts_time_range_type
-
-        out["type"] = (
-            capo_connect.types.search_contacts_time_range_type.deserialize_json(
-                data["Type"]
-            )
-        )
-    else:
-        import typing
-
-        out["type"] = typing.cast(
-            "capo_connect.types.search_contacts_time_range_type.SearchContactsTimeRangeType",
-            "",
-        )
-    if data.get("ConditionType") is not None:
-        import capo_connect.types.search_contacts_time_range_condition_type
-
-        out["condition_type"] = (
-            capo_connect.types.search_contacts_time_range_condition_type.deserialize_json(
-                data["ConditionType"]
-            )
-        )
-    else:
-        import typing
-
-        out["condition_type"] = typing.cast(
-            "capo_connect.types.search_contacts_time_range_condition_type.SearchContactsTimeRangeConditionType",
-            "",
-        )
-    return out

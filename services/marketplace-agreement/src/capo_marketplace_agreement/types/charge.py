@@ -42,31 +42,6 @@ class Charge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Charge) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "agreement_id" in value:
-        out["agreementId"] = value["agreement_id"]
-    if "agreement_type" in value:
-        out["agreementType"] = value["agreement_type"]
-    if "purchase_order_reference" in value:
-        out["purchaseOrderReference"] = value["purchase_order_reference"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "amount" in value:
-        out["amount"] = value["amount"]
-    if "time" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["time"] = capo_marketplace_agreement.types.timestamp.serialize_aws_json_1_0(
-            value["time"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> Charge:
     out: Charge = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
@@ -95,31 +70,6 @@ def deserialize_aws_json_1_0(data: dict) -> Charge:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Charge) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["id"] = value["id"]
-    if "revision" in value:
-        out["revision"] = value["revision"]
-    if "agreement_id" in value:
-        out["agreementId"] = value["agreement_id"]
-    if "agreement_type" in value:
-        out["agreementType"] = value["agreement_type"]
-    if "purchase_order_reference" in value:
-        out["purchaseOrderReference"] = value["purchase_order_reference"]
-    if "currency_code" in value:
-        out["currencyCode"] = value["currency_code"]
-    if "amount" in value:
-        out["amount"] = value["amount"]
-    if "time" in value:
-        import capo_marketplace_agreement.types.timestamp
-
-        out["time"] = capo_marketplace_agreement.types.timestamp.serialize_cbor(
-            value["time"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> Charge:
     out: Charge = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:

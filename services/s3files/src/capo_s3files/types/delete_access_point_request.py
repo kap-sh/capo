@@ -17,12 +17,3 @@ class DeleteAccessPointRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteAccessPointRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteAccessPointRequest:
-    out: DeleteAccessPointRequest = {}  # type: ignore[typeddict-item]
-    if data.get("accessPointId") is not None:
-        out["access_point_id"] = data["accessPointId"]
-    else:
-        out["access_point_id"] = ""
-    return out

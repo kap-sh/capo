@@ -14,13 +14,6 @@ class StartMLLabelingSetGenerationTaskRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMLLabelingSetGenerationTaskRunResponse) -> dict:
-    out: dict = {}
-    if "task_run_id" in value:
-        out["TaskRunId"] = value["task_run_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartMLLabelingSetGenerationTaskRunResponse:
     out: StartMLLabelingSetGenerationTaskRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskRunId") is not None:

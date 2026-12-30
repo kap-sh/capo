@@ -71,47 +71,6 @@ def serialize_json(value: KnowledgeBaseVectorSearchConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseVectorSearchConfiguration:
-    out: KnowledgeBaseVectorSearchConfiguration = {}  # type: ignore[typeddict-item]
-    if data.get("numberOfResults") is not None:
-        out["number_of_results"] = data["numberOfResults"]
-    else:
-        out["number_of_results"] = 5
-    if data.get("overrideSearchType") is not None:
-        import capo_bedrock_agent_runtime.types.search_type
-
-        out["override_search_type"] = (
-            capo_bedrock_agent_runtime.types.search_type.deserialize_json(
-                data["overrideSearchType"]
-            )
-        )
-    if data.get("filter") is not None:
-        import capo_bedrock_agent_runtime.types.retrieval_filter
-
-        out["filter"] = (
-            capo_bedrock_agent_runtime.types.retrieval_filter.deserialize_json(
-                data["filter"]
-            )
-        )
-    if data.get("rerankingConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.vector_search_reranking_configuration
-
-        out["reranking_configuration"] = (
-            capo_bedrock_agent_runtime.types.vector_search_reranking_configuration.deserialize_json(
-                data["rerankingConfiguration"]
-            )
-        )
-    if data.get("implicitFilterConfiguration") is not None:
-        import capo_bedrock_agent_runtime.types.implicit_filter_configuration
-
-        out["implicit_filter_configuration"] = (
-            capo_bedrock_agent_runtime.types.implicit_filter_configuration.deserialize_json(
-                data["implicitFilterConfiguration"]
-            )
-        )
-    return out
-
-
 def redact_sensitive(value: KnowledgeBaseVectorSearchConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:

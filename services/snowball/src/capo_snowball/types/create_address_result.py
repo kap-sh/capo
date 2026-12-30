@@ -14,13 +14,6 @@ class CreateAddressResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAddressResult) -> dict:
-    out: dict = {}
-    if "address_id" in value:
-        out["AddressId"] = value["address_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateAddressResult:
     out: CreateAddressResult = {}  # type: ignore[typeddict-item]
     if data.get("AddressId") is not None:
@@ -29,13 +22,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAddressResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAddressResult) -> dict:
-    out: dict = {}
-    if "address_id" in value:
-        out["AddressId"] = value["address_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateAddressResult:
     out: CreateAddressResult = {}  # type: ignore[typeddict-item]
     if data.get("AddressId") is not None:

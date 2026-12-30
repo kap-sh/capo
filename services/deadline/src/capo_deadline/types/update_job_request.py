@@ -90,51 +90,6 @@ def serialize_json(value: UpdateJobRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateJobRequest:
-    out: UpdateJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("farmId") is not None:
-        out["farm_id"] = data["farmId"]
-    else:
-        out["farm_id"] = ""
-    if data.get("queueId") is not None:
-        out["queue_id"] = data["queueId"]
-    else:
-        out["queue_id"] = ""
-    if data.get("jobId") is not None:
-        out["job_id"] = data["jobId"]
-    else:
-        out["job_id"] = ""
-    if data.get("targetTaskRunStatus") is not None:
-        import capo_deadline.types.job_target_task_run_status
-
-        out["target_task_run_status"] = (
-            capo_deadline.types.job_target_task_run_status.deserialize_json(
-                data["targetTaskRunStatus"]
-            )
-        )
-    if data.get("priority") is not None:
-        out["priority"] = data["priority"]
-    if data.get("maxFailedTasksCount") is not None:
-        out["max_failed_tasks_count"] = data["maxFailedTasksCount"]
-    if data.get("maxRetriesPerTask") is not None:
-        out["max_retries_per_task"] = data["maxRetriesPerTask"]
-    if data.get("lifecycleStatus") is not None:
-        import capo_deadline.types.update_job_lifecycle_status
-
-        out["lifecycle_status"] = (
-            capo_deadline.types.update_job_lifecycle_status.deserialize_json(
-                data["lifecycleStatus"]
-            )
-        )
-    if data.get("maxWorkerCount") is not None:
-        out["max_worker_count"] = data["maxWorkerCount"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    return out
-
-
 def redact_sensitive(value: UpdateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:

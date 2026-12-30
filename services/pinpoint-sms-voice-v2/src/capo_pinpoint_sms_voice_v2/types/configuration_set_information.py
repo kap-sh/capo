@@ -44,35 +44,6 @@ class ConfigurationSetInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConfigurationSetInformation) -> dict:
-    out: dict = {}
-    out["ConfigurationSetArn"] = value["configuration_set_arn"]
-    out["ConfigurationSetName"] = value["configuration_set_name"]
-    import capo_pinpoint_sms_voice_v2.types.event_destination_list
-
-    out["EventDestinations"] = (
-        capo_pinpoint_sms_voice_v2.types.event_destination_list.serialize_aws_json_1_0(
-            value["event_destinations"]
-        )
-    )
-    if "default_message_type" in value:
-        out["DefaultMessageType"] = value["default_message_type"]
-    if "default_sender_id" in value:
-        out["DefaultSenderId"] = value["default_sender_id"]
-    if "default_message_feedback_enabled" in value:
-        out["DefaultMessageFeedbackEnabled"] = value["default_message_feedback_enabled"]
-    import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-    out["CreatedTimestamp"] = (
-        capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-            value["created_timestamp"]
-        )
-    )
-    if "protect_configuration_id" in value:
-        out["ProtectConfigurationId"] = value["protect_configuration_id"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ConfigurationSetInformation:
     out: ConfigurationSetInformation = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetArn") is not None:

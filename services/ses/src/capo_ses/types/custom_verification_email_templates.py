@@ -13,20 +13,6 @@ CustomVerificationEmailTemplates: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CustomVerificationEmailTemplates, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_ses.types.custom_verification_email_template
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_ses.types.custom_verification_email_template.serialize_query(
-            item, pairs, f"{prefix}.member.{n}"
-        )
-
-
 def deserialize_query(el: Element) -> CustomVerificationEmailTemplates:
     import capo_ses.types.custom_verification_email_template
 
@@ -36,20 +22,6 @@ def deserialize_query(el: Element) -> CustomVerificationEmailTemplates:
             capo_ses.types.custom_verification_email_template.deserialize_query(child)
         )
     return out
-
-
-def serialize_query_flat(
-    value: CustomVerificationEmailTemplates, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    import capo_ses.types.custom_verification_email_template
-
-    if not value:
-        pairs.append((prefix, ""))
-        return
-    for n, item in enumerate(value, 1):
-        capo_ses.types.custom_verification_email_template.serialize_query(
-            item, pairs, f"{prefix}.{n}"
-        )
 
 
 def deserialize_query_flat(

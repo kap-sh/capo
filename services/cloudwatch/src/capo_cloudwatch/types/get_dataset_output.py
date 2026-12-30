@@ -22,17 +22,6 @@ class GetDatasetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDatasetOutput) -> dict:
-    out: dict = {}
-    if "dataset_id" in value:
-        out["DatasetId"] = value["dataset_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> GetDatasetOutput:
     out: GetDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("DatasetId") is not None:
@@ -45,18 +34,6 @@ def deserialize_aws_json_1_0(data: dict) -> GetDatasetOutput:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: GetDatasetOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "dataset_id" in value:
-        pairs.append((f"{key_prefix}DatasetId", str(value["dataset_id"])))
-    if "arn" in value:
-        pairs.append((f"{key_prefix}Arn", str(value["arn"])))
-    if "kms_key_arn" in value:
-        pairs.append((f"{key_prefix}KmsKeyArn", str(value["kms_key_arn"])))
-
-
 def deserialize_query(el: Element) -> GetDatasetOutput:
     out: GetDatasetOutput = {}  # type: ignore[typeddict-item]
     child_dataset_id = el.find("DatasetId")
@@ -72,17 +49,6 @@ def deserialize_query(el: Element) -> GetDatasetOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDatasetOutput) -> dict:
-    out: dict = {}
-    if "dataset_id" in value:
-        out["DatasetId"] = value["dataset_id"]
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "kms_key_arn" in value:
-        out["KmsKeyArn"] = value["kms_key_arn"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> GetDatasetOutput:
     out: GetDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("DatasetId") is not None:

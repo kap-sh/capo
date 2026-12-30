@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_verifiedpermissions.errors import DeserializationError, SerializationError
+from capo_verifiedpermissions.errors import SerializationError
 from capo_verifiedpermissions.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -123,54 +123,6 @@ def serialize_aws_json_1_0(value: CedarTagValue) -> dict:
         return {"duration": value["duration"]}
     else:
         raise SerializationError("CedarTagValue: no variant present")
-
-
-def deserialize_aws_json_1_0(data: dict) -> CedarTagValue:
-    if data.get("boolean") is not None:
-        return {"boolean": data["boolean"]}
-    elif data.get("entityIdentifier") is not None:
-        import capo_verifiedpermissions.types.entity_identifier
-
-        return {
-            "entityIdentifier": capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
-                data["entityIdentifier"]
-            )
-        }
-    elif data.get("long") is not None:
-        return {"long": data["long"]}
-    elif data.get("string") is not None:
-        return {"string": data["string"]}
-    elif data.get("set") is not None:
-        import capo_verifiedpermissions.types.cedar_tag_set_attribute
-
-        return {
-            "set": capo_verifiedpermissions.types.cedar_tag_set_attribute.deserialize_aws_json_1_0(
-                data["set"]
-            )
-        }
-    elif data.get("record") is not None:
-        import capo_verifiedpermissions.types.cedar_tag_record_attribute
-
-        return {
-            "record": capo_verifiedpermissions.types.cedar_tag_record_attribute.deserialize_aws_json_1_0(
-                data["record"]
-            )
-        }
-    elif data.get("ipaddr") is not None:
-        return {"ipaddr": data["ipaddr"]}
-    elif data.get("decimal") is not None:
-        return {"decimal": data["decimal"]}
-    elif data.get("datetime") is not None:
-        return {"datetime": data["datetime"]}
-    elif data.get("duration") is not None:
-        return {"duration": data["duration"]}
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("CedarTagValue: no recognized variant key")
 
 
 def redact_sensitive(value: CedarTagValue) -> dict[str, Any]:

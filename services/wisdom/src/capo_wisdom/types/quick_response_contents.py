@@ -18,27 +18,6 @@ class QuickResponseContents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseContents) -> dict:
-    out: dict = {}
-    if "plain_text" in value:
-        import capo_wisdom.types.quick_response_content_provider
-
-        out["plainText"] = (
-            capo_wisdom.types.quick_response_content_provider.serialize_json(
-                value["plain_text"]
-            )
-        )
-    if "markdown" in value:
-        import capo_wisdom.types.quick_response_content_provider
-
-        out["markdown"] = (
-            capo_wisdom.types.quick_response_content_provider.serialize_json(
-                value["markdown"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> QuickResponseContents:
     out: QuickResponseContents = {}  # type: ignore[typeddict-item]
     if data.get("plainText") is not None:

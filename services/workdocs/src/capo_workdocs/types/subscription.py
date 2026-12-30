@@ -24,21 +24,6 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Subscription) -> dict:
-    out: dict = {}
-    if "subscription_id" in value:
-        out["SubscriptionId"] = value["subscription_id"]
-    if "end_point" in value:
-        out["EndPoint"] = value["end_point"]
-    if "protocol" in value:
-        import capo_workdocs.types.subscription_protocol_type
-
-        out["Protocol"] = capo_workdocs.types.subscription_protocol_type.serialize_json(
-            value["protocol"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionId") is not None:

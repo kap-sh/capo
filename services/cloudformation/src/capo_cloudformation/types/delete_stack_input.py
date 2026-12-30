@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_cloudformation._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_cloudformation.types.client_request_token
     import capo_cloudformation.types.deletion_mode
@@ -67,44 +65,3 @@ def serialize_query(
         capo_cloudformation.types.deployment_config.serialize_query(
             value["deployment_config"], pairs, f"{key_prefix}DeploymentConfig"
         )
-
-
-def deserialize_query(el: Element) -> DeleteStackInput:
-    out: DeleteStackInput = {}  # type: ignore[typeddict-item]
-    child_stack_name = el.find("StackName")
-    if child_stack_name is not None:
-        out["stack_name"] = str(child_stack_name.text or "")
-    child_retain_resources = el.find("RetainResources")
-    if child_retain_resources is not None:
-        import capo_cloudformation.types.retain_resources
-
-        out["retain_resources"] = (
-            capo_cloudformation.types.retain_resources.deserialize_query(
-                child_retain_resources
-            )
-        )
-    child_role_arn = el.find("RoleARN")
-    if child_role_arn is not None:
-        out["role_arn"] = str(child_role_arn.text or "")
-    child_client_request_token = el.find("ClientRequestToken")
-    if child_client_request_token is not None:
-        out["client_request_token"] = str(child_client_request_token.text or "")
-    child_deletion_mode = el.find("DeletionMode")
-    if child_deletion_mode is not None:
-        import capo_cloudformation.types.deletion_mode
-
-        out["deletion_mode"] = (
-            capo_cloudformation.types.deletion_mode.deserialize_query(
-                child_deletion_mode
-            )
-        )
-    child_deployment_config = el.find("DeploymentConfig")
-    if child_deployment_config is not None:
-        import capo_cloudformation.types.deployment_config
-
-        out["deployment_config"] = (
-            capo_cloudformation.types.deployment_config.deserialize_query(
-                child_deployment_config
-            )
-        )
-    return out

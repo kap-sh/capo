@@ -43,28 +43,3 @@ def serialize_json(value: UpdateContactFlowMetadataRequest) -> dict:
             value["contact_flow_state"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateContactFlowMetadataRequest:
-    out: UpdateContactFlowMetadataRequest = {}  # type: ignore[typeddict-item]
-    if data.get("InstanceId") is not None:
-        out["instance_id"] = data["InstanceId"]
-    else:
-        out["instance_id"] = ""
-    if data.get("ContactFlowId") is not None:
-        out["contact_flow_id"] = data["ContactFlowId"]
-    else:
-        out["contact_flow_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("ContactFlowState") is not None:
-        import capo_connect.types.contact_flow_state
-
-        out["contact_flow_state"] = (
-            capo_connect.types.contact_flow_state.deserialize_json(
-                data["ContactFlowState"]
-            )
-        )
-    return out

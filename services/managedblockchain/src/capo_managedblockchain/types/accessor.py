@@ -39,49 +39,6 @@ class Accessor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Accessor) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "type" in value:
-        import capo_managedblockchain.types.accessor_type
-
-        out["Type"] = capo_managedblockchain.types.accessor_type.serialize_json(
-            value["type"]
-        )
-    if "billing_token" in value:
-        out["BillingToken"] = value["billing_token"]
-    if "status" in value:
-        import capo_managedblockchain.types.accessor_status
-
-        out["Status"] = capo_managedblockchain.types.accessor_status.serialize_json(
-            value["status"]
-        )
-    if "creation_date" in value:
-        import capo_managedblockchain.types.timestamp
-
-        out["CreationDate"] = capo_managedblockchain.types.timestamp.serialize_json(
-            value["creation_date"]
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "tags" in value:
-        import capo_managedblockchain.types.output_tag_map
-
-        out["Tags"] = capo_managedblockchain.types.output_tag_map.serialize_json(
-            value["tags"]
-        )
-    if "network_type" in value:
-        import capo_managedblockchain.types.accessor_network_type
-
-        out["NetworkType"] = (
-            capo_managedblockchain.types.accessor_network_type.serialize_json(
-                value["network_type"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> Accessor:
     out: Accessor = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

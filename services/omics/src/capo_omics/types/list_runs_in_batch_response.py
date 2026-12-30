@@ -17,17 +17,6 @@ class ListRunsInBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRunsInBatchResponse) -> dict:
-    out: dict = {}
-    if "runs" in value:
-        import capo_omics.types.run_batch_list
-
-        out["runs"] = capo_omics.types.run_batch_list.serialize_json(value["runs"])
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRunsInBatchResponse:
     out: ListRunsInBatchResponse = {}  # type: ignore[typeddict-item]
     if data.get("runs") is not None:

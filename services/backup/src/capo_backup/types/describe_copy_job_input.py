@@ -17,12 +17,3 @@ class DescribeCopyJobInput(TypedDict, closed=True):
 def serialize_json(value: DescribeCopyJobInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DescribeCopyJobInput:
-    out: DescribeCopyJobInput = {}  # type: ignore[typeddict-item]
-    if data.get("CopyJobId") is not None:
-        out["copy_job_id"] = data["CopyJobId"]
-    else:
-        out["copy_job_id"] = ""
-    return out

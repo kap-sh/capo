@@ -22,19 +22,6 @@ def serialize_json(value: TemplateInstructions) -> list:
     return out
 
 
-def deserialize_json(data: list) -> TemplateInstructions:
-    import capo_connecthealth.types.template_section_instruction
-
-    out: TemplateInstructions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(
-            capo_connecthealth.types.template_section_instruction.deserialize_json(item)
-        )
-    return out
-
-
 def redact_sensitive(value: TemplateInstructions) -> list[Any]:
     import capo_connecthealth.types.template_section_instruction
 

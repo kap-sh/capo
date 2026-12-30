@@ -19,30 +19,6 @@ class RoadSnapSnappedTracePoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoadSnapSnappedTracePoint) -> dict:
-    out: dict = {}
-    out["Confidence"] = (
-        "NaN"
-        if value["confidence"] != value["confidence"]
-        else "Infinity"
-        if value["confidence"] == float("inf")
-        else "-Infinity"
-        if value["confidence"] == float("-inf")
-        else value["confidence"]
-    )
-    import capo_geo_routes.types.position
-
-    out["OriginalPosition"] = capo_geo_routes.types.position.serialize_json(
-        value["original_position"]
-    )
-    import capo_geo_routes.types.position
-
-    out["SnappedPosition"] = capo_geo_routes.types.position.serialize_json(
-        value["snapped_position"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RoadSnapSnappedTracePoint:
     out: RoadSnapSnappedTracePoint = {}  # type: ignore[typeddict-item]
     if data.get("Confidence") is not None:

@@ -21,21 +21,6 @@ class AddCustomRoutingEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddCustomRoutingEndpointsResponse) -> dict:
-    out: dict = {}
-    if "endpoint_descriptions" in value:
-        import capo_global_accelerator.types.custom_routing_endpoint_descriptions
-
-        out["EndpointDescriptions"] = (
-            capo_global_accelerator.types.custom_routing_endpoint_descriptions.serialize_aws_json_1_1(
-                value["endpoint_descriptions"]
-            )
-        )
-    if "endpoint_group_arn" in value:
-        out["EndpointGroupArn"] = value["endpoint_group_arn"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AddCustomRoutingEndpointsResponse:
     out: AddCustomRoutingEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointDescriptions") is not None:

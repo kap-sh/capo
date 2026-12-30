@@ -40,24 +40,3 @@ def serialize_json(value: LinkAttributeAction) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> LinkAttributeAction:
-    out: LinkAttributeAction = {}  # type: ignore[typeddict-item]
-    if data.get("AttributeActionType") is not None:
-        import capo_clouddirectory.types.update_action_type
-
-        out["attribute_action_type"] = (
-            capo_clouddirectory.types.update_action_type.deserialize_json(
-                data["AttributeActionType"]
-            )
-        )
-    if data.get("AttributeUpdateValue") is not None:
-        import capo_clouddirectory.types.typed_attribute_value
-
-        out["attribute_update_value"] = (
-            capo_clouddirectory.types.typed_attribute_value.deserialize_json(
-                data["AttributeUpdateValue"]
-            )
-        )
-    return out

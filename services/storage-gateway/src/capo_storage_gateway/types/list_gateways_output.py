@@ -17,19 +17,6 @@ class ListGatewaysOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGatewaysOutput) -> dict:
-    out: dict = {}
-    if "gateways" in value:
-        import capo_storage_gateway.types.gateways
-
-        out["Gateways"] = capo_storage_gateway.types.gateways.serialize_aws_json_1_1(
-            value["gateways"]
-        )
-    if "marker" in value:
-        out["Marker"] = value["marker"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListGatewaysOutput:
     out: ListGatewaysOutput = {}  # type: ignore[typeddict-item]
     if data.get("Gateways") is not None:

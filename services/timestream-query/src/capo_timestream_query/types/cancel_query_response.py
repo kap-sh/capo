@@ -14,13 +14,6 @@ class CancelQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelQueryResponse) -> dict:
-    out: dict = {}
-    if "cancellation_message" in value:
-        out["CancellationMessage"] = value["cancellation_message"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> CancelQueryResponse:
     out: CancelQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("CancellationMessage") is not None:

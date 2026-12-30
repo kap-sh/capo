@@ -21,15 +21,6 @@ class ClusterPeerAuthenticationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterPeerAuthenticationStatus) -> dict:
-    out: dict = {}
-    if "state" in value:
-        out["State"] = value["state"]
-    if "in_use" in value:
-        out["InUse"] = value["in_use"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ClusterPeerAuthenticationStatus:
     out: ClusterPeerAuthenticationStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:

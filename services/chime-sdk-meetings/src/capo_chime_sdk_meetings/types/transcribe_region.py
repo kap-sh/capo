@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.chimesdkmeetings#TranscribeRegion``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 TranscribeRegion: TypeAlias = Literal[
     "us-east-2",
@@ -22,7 +22,3 @@ TranscribeRegion: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: TranscribeRegion) -> str:
     return value
-
-
-def deserialize_json(data: str) -> TranscribeRegion:
-    return cast(TranscribeRegion, data)

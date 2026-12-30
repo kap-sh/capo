@@ -30,27 +30,6 @@ class SeverityTrendsCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SeverityTrendsCount) -> dict:
-    out: dict = {}
-    if "unknown" in value:
-        out["Unknown"] = value["unknown"]
-    if "informational" in value:
-        out["Informational"] = value["informational"]
-    if "low" in value:
-        out["Low"] = value["low"]
-    if "medium" in value:
-        out["Medium"] = value["medium"]
-    if "high" in value:
-        out["High"] = value["high"]
-    if "critical" in value:
-        out["Critical"] = value["critical"]
-    if "fatal" in value:
-        out["Fatal"] = value["fatal"]
-    if "other" in value:
-        out["Other"] = value["other"]
-    return out
-
-
 def deserialize_json(data: dict) -> SeverityTrendsCount:
     out: SeverityTrendsCount = {}  # type: ignore[typeddict-item]
     if data.get("Unknown") is not None:

@@ -37,59 +37,6 @@ class BudgetPerformanceHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BudgetPerformanceHistory) -> dict:
-    out: dict = {}
-    if "budget_name" in value:
-        out["BudgetName"] = value["budget_name"]
-    if "budget_type" in value:
-        import capo_budgets.types.budget_type
-
-        out["BudgetType"] = capo_budgets.types.budget_type.serialize_aws_json_1_1(
-            value["budget_type"]
-        )
-    if "cost_filters" in value:
-        import capo_budgets.types.cost_filters
-
-        out["CostFilters"] = capo_budgets.types.cost_filters.serialize_aws_json_1_1(
-            value["cost_filters"]
-        )
-    if "cost_types" in value:
-        import capo_budgets.types.cost_types
-
-        out["CostTypes"] = capo_budgets.types.cost_types.serialize_aws_json_1_1(
-            value["cost_types"]
-        )
-    if "time_unit" in value:
-        import capo_budgets.types.time_unit
-
-        out["TimeUnit"] = capo_budgets.types.time_unit.serialize_aws_json_1_1(
-            value["time_unit"]
-        )
-    if "billing_view_arn" in value:
-        out["BillingViewArn"] = value["billing_view_arn"]
-    if "budgeted_and_actual_amounts_list" in value:
-        import capo_budgets.types.budgeted_and_actual_amounts_list
-
-        out["BudgetedAndActualAmountsList"] = (
-            capo_budgets.types.budgeted_and_actual_amounts_list.serialize_aws_json_1_1(
-                value["budgeted_and_actual_amounts_list"]
-            )
-        )
-    if "filter_expression" in value:
-        import capo_budgets.types.expression
-
-        out["FilterExpression"] = capo_budgets.types.expression.serialize_aws_json_1_1(
-            value["filter_expression"]
-        )
-    if "metrics" in value:
-        import capo_budgets.types.metrics
-
-        out["Metrics"] = capo_budgets.types.metrics.serialize_aws_json_1_1(
-            value["metrics"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BudgetPerformanceHistory:
     out: BudgetPerformanceHistory = {}  # type: ignore[typeddict-item]
     if data.get("BudgetName") is not None:

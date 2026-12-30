@@ -44,49 +44,6 @@ class User(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: User) -> dict:
-    out: dict = {}
-    if "id" in value:
-        out["Id"] = value["id"]
-    if "email" in value:
-        out["Email"] = value["email"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "state" in value:
-        import capo_workmail.types.entity_state
-
-        out["State"] = capo_workmail.types.entity_state.serialize_aws_json_1_1(
-            value["state"]
-        )
-    if "user_role" in value:
-        import capo_workmail.types.user_role
-
-        out["UserRole"] = capo_workmail.types.user_role.serialize_aws_json_1_1(
-            value["user_role"]
-        )
-    if "enabled_date" in value:
-        import capo_workmail.types.timestamp
-
-        out["EnabledDate"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["enabled_date"]
-        )
-    if "disabled_date" in value:
-        import capo_workmail.types.timestamp
-
-        out["DisabledDate"] = capo_workmail.types.timestamp.serialize_aws_json_1_1(
-            value["disabled_date"]
-        )
-    if "identity_provider_user_id" in value:
-        out["IdentityProviderUserId"] = value["identity_provider_user_id"]
-    if "identity_provider_identity_store_id" in value:
-        out["IdentityProviderIdentityStoreId"] = value[
-            "identity_provider_identity_store_id"
-        ]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

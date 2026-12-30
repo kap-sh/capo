@@ -24,16 +24,3 @@ def serialize_json(value: ListMilestonesInput) -> dict:
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     return out
-
-
-def deserialize_json(data: dict) -> ListMilestonesInput:
-    out: ListMilestonesInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkloadId") is not None:
-        out["workload_id"] = data["WorkloadId"]
-    else:
-        out["workload_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    return out

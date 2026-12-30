@@ -18,22 +18,6 @@ class MembershipInterval(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: MembershipInterval, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "start" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(
-            value["start"], pairs, f"{key_prefix}Start"
-        )
-    if "end" in value:
-        import capo_rds.types.t_stamp
-
-        capo_rds.types.t_stamp.serialize_query(value["end"], pairs, f"{key_prefix}End")
-
-
 def deserialize_query(el: Element) -> MembershipInterval:
     out: MembershipInterval = {}  # type: ignore[typeddict-item]
     child_start = el.find("Start")

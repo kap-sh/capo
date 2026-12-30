@@ -29,18 +29,3 @@ def serialize_aws_json_1_1(value: CreateAdditionalAssignmentsForHITRequest) -> d
     if "unique_request_token" in value:
         out["UniqueRequestToken"] = value["unique_request_token"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateAdditionalAssignmentsForHITRequest:
-    out: CreateAdditionalAssignmentsForHITRequest = {}  # type: ignore[typeddict-item]
-    if data.get("HITId") is not None:
-        out["hit_id"] = data["HITId"]
-    else:
-        out["hit_id"] = ""
-    if data.get("NumberOfAdditionalAssignments") is not None:
-        out["number_of_additional_assignments"] = data["NumberOfAdditionalAssignments"]
-    else:
-        out["number_of_additional_assignments"] = 0
-    if data.get("UniqueRequestToken") is not None:
-        out["unique_request_token"] = data["UniqueRequestToken"]
-    return out

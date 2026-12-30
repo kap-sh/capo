@@ -24,25 +24,6 @@ class GetDataRetentionBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataRetentionBotResponse) -> dict:
-    out: dict = {}
-    if "bot_name" in value:
-        out["botName"] = value["bot_name"]
-    if "bot_exists" in value:
-        out["botExists"] = value["bot_exists"]
-    if "is_bot_active" in value:
-        out["isBotActive"] = value["is_bot_active"]
-    if "is_data_retention_bot_registered" in value:
-        out["isDataRetentionBotRegistered"] = value["is_data_retention_bot_registered"]
-    if "is_data_retention_service_enabled" in value:
-        out["isDataRetentionServiceEnabled"] = value[
-            "is_data_retention_service_enabled"
-        ]
-    if "is_pubkey_msg_acked" in value:
-        out["isPubkeyMsgAcked"] = value["is_pubkey_msg_acked"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetDataRetentionBotResponse:
     out: GetDataRetentionBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("botName") is not None:

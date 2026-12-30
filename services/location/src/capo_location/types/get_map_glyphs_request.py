@@ -26,25 +26,6 @@ def serialize_json(value: GetMapGlyphsRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GetMapGlyphsRequest:
-    out: GetMapGlyphsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("MapName") is not None:
-        out["map_name"] = data["MapName"]
-    else:
-        out["map_name"] = ""
-    if data.get("FontStack") is not None:
-        out["font_stack"] = data["FontStack"]
-    else:
-        out["font_stack"] = ""
-    if data.get("FontUnicodeRange") is not None:
-        out["font_unicode_range"] = data["FontUnicodeRange"]
-    else:
-        out["font_unicode_range"] = ""
-    if data.get("Key") is not None:
-        out["key"] = data["Key"]
-    return out
-
-
 def redact_sensitive(value: GetMapGlyphsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:

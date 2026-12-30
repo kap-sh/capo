@@ -26,35 +26,6 @@ class GetGlobalSettingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGlobalSettingsOutput) -> dict:
-    out: dict = {}
-    if "organization_sharing_status" in value:
-        import capo_wellarchitected.types.organization_sharing_status
-
-        out["OrganizationSharingStatus"] = (
-            capo_wellarchitected.types.organization_sharing_status.serialize_json(
-                value["organization_sharing_status"]
-            )
-        )
-    if "discovery_integration_status" in value:
-        import capo_wellarchitected.types.discovery_integration_status
-
-        out["DiscoveryIntegrationStatus"] = (
-            capo_wellarchitected.types.discovery_integration_status.serialize_json(
-                value["discovery_integration_status"]
-            )
-        )
-    if "jira_configuration" in value:
-        import capo_wellarchitected.types.account_jira_configuration_output
-
-        out["JiraConfiguration"] = (
-            capo_wellarchitected.types.account_jira_configuration_output.serialize_json(
-                value["jira_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetGlobalSettingsOutput:
     out: GetGlobalSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationSharingStatus") is not None:

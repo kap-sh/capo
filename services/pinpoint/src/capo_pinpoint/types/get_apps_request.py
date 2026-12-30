@@ -19,12 +19,3 @@ class GetAppsRequest(TypedDict, closed=True):
 def serialize_json(value: GetAppsRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetAppsRequest:
-    out: GetAppsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PageSize") is not None:
-        out["page_size"] = data["PageSize"]
-    if data.get("Token") is not None:
-        out["token"] = data["Token"]
-    return out

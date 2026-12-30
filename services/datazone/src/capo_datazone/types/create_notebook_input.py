@@ -60,43 +60,6 @@ def serialize_json(value: CreateNotebookInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreateNotebookInput:
-    out: CreateNotebookInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("owningProjectIdentifier") is not None:
-        out["owning_project_identifier"] = data["owningProjectIdentifier"]
-    else:
-        out["owning_project_identifier"] = ""
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    else:
-        out["name"] = ""
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("type") is not None:
-        import capo_datazone.types.notebook_type
-
-        out["type"] = capo_datazone.types.notebook_type.deserialize_json(data["type"])
-    if data.get("metadata") is not None:
-        import capo_datazone.types.metadata
-
-        out["metadata"] = capo_datazone.types.metadata.deserialize_json(
-            data["metadata"]
-        )
-    if data.get("parameters") is not None:
-        import capo_datazone.types.parameters
-
-        out["parameters"] = capo_datazone.types.parameters.deserialize_json(
-            data["parameters"]
-        )
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out
-
-
 def redact_sensitive(value: CreateNotebookInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:

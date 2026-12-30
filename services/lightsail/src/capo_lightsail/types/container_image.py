@@ -19,21 +19,6 @@ class ContainerImage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerImage) -> dict:
-    out: dict = {}
-    if "image" in value:
-        out["image"] = value["image"]
-    if "digest" in value:
-        out["digest"] = value["digest"]
-    if "created_at" in value:
-        import capo_lightsail.types.iso_date
-
-        out["createdAt"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
-            value["created_at"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ContainerImage:
     out: ContainerImage = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:

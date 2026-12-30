@@ -16,14 +16,6 @@ class PrivateDnsDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: PrivateDnsDetails, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "private_dns_name" in value:
-        pairs.append((f"{key_prefix}PrivateDnsName", str(value["private_dns_name"])))
-
-
 def deserialize_ec2_query(el: Element) -> PrivateDnsDetails:
     out: PrivateDnsDetails = {}  # type: ignore[typeddict-item]
     child_private_dns_name = el.find("privateDnsName")

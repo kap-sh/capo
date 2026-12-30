@@ -11,15 +11,6 @@ class KeyspacesMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeyspacesMetadata) -> dict:
-    out: dict = {}
-    if "expiration_time" in value:
-        out["expirationTime"] = value["expiration_time"]
-    if "write_time" in value:
-        out["writeTime"] = value["write_time"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> KeyspacesMetadata:
     out: KeyspacesMetadata = {}  # type: ignore[typeddict-item]
     if data.get("expirationTime") is not None:

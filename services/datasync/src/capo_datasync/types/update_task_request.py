@@ -90,59 +90,6 @@ def serialize_aws_json_1_1(value: UpdateTaskRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateTaskRequest:
-    out: UpdateTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TaskArn") is not None:
-        out["task_arn"] = data["TaskArn"]
-    else:
-        out["task_arn"] = ""
-    if data.get("Options") is not None:
-        import capo_datasync.types.options
-
-        out["options"] = capo_datasync.types.options.deserialize_aws_json_1_1(
-            data["Options"]
-        )
-    if data.get("Excludes") is not None:
-        import capo_datasync.types.filter_list
-
-        out["excludes"] = capo_datasync.types.filter_list.deserialize_aws_json_1_1(
-            data["Excludes"]
-        )
-    if data.get("Schedule") is not None:
-        import capo_datasync.types.task_schedule
-
-        out["schedule"] = capo_datasync.types.task_schedule.deserialize_aws_json_1_1(
-            data["Schedule"]
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("CloudWatchLogGroupArn") is not None:
-        out["cloud_watch_log_group_arn"] = data["CloudWatchLogGroupArn"]
-    if data.get("Includes") is not None:
-        import capo_datasync.types.filter_list
-
-        out["includes"] = capo_datasync.types.filter_list.deserialize_aws_json_1_1(
-            data["Includes"]
-        )
-    if data.get("ManifestConfig") is not None:
-        import capo_datasync.types.manifest_config
-
-        out["manifest_config"] = (
-            capo_datasync.types.manifest_config.deserialize_aws_json_1_1(
-                data["ManifestConfig"]
-            )
-        )
-    if data.get("TaskReportConfig") is not None:
-        import capo_datasync.types.task_report_config
-
-        out["task_report_config"] = (
-            capo_datasync.types.task_report_config.deserialize_aws_json_1_1(
-                data["TaskReportConfig"]
-            )
-        )
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: UpdateTaskRequest) -> dict:
     out: dict = {}
@@ -184,54 +131,5 @@ def serialize_cbor(value: UpdateTaskRequest) -> dict:
 
         out["TaskReportConfig"] = capo_datasync.types.task_report_config.serialize_cbor(
             value["task_report_config"]
-        )
-    return out
-
-
-def deserialize_cbor(data: dict) -> UpdateTaskRequest:
-    out: UpdateTaskRequest = {}  # type: ignore[typeddict-item]
-    if data.get("TaskArn") is not None:
-        out["task_arn"] = data["TaskArn"]
-    else:
-        out["task_arn"] = ""
-    if data.get("Options") is not None:
-        import capo_datasync.types.options
-
-        out["options"] = capo_datasync.types.options.deserialize_cbor(data["Options"])
-    if data.get("Excludes") is not None:
-        import capo_datasync.types.filter_list
-
-        out["excludes"] = capo_datasync.types.filter_list.deserialize_cbor(
-            data["Excludes"]
-        )
-    if data.get("Schedule") is not None:
-        import capo_datasync.types.task_schedule
-
-        out["schedule"] = capo_datasync.types.task_schedule.deserialize_cbor(
-            data["Schedule"]
-        )
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("CloudWatchLogGroupArn") is not None:
-        out["cloud_watch_log_group_arn"] = data["CloudWatchLogGroupArn"]
-    if data.get("Includes") is not None:
-        import capo_datasync.types.filter_list
-
-        out["includes"] = capo_datasync.types.filter_list.deserialize_cbor(
-            data["Includes"]
-        )
-    if data.get("ManifestConfig") is not None:
-        import capo_datasync.types.manifest_config
-
-        out["manifest_config"] = capo_datasync.types.manifest_config.deserialize_cbor(
-            data["ManifestConfig"]
-        )
-    if data.get("TaskReportConfig") is not None:
-        import capo_datasync.types.task_report_config
-
-        out["task_report_config"] = (
-            capo_datasync.types.task_report_config.deserialize_cbor(
-                data["TaskReportConfig"]
-            )
         )
     return out

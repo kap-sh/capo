@@ -33,31 +33,6 @@ class CreateNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNamespaceResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "capacity_region" in value:
-        out["CapacityRegion"] = value["capacity_region"]
-    if "creation_status" in value:
-        import capo_quicksight.types.namespace_status
-
-        out["CreationStatus"] = capo_quicksight.types.namespace_status.serialize_json(
-            value["creation_status"]
-        )
-    if "identity_store" in value:
-        import capo_quicksight.types.identity_store
-
-        out["IdentityStore"] = capo_quicksight.types.identity_store.serialize_json(
-            value["identity_store"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateNamespaceResponse:
     out: CreateNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:

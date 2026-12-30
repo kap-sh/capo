@@ -24,18 +24,3 @@ def serialize_json(value: ModelInput) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> ModelInput:
-    out: ModelInput = {}  # type: ignore[typeddict-item]
-    if data.get("chunks") is not None:
-        import capo_sagemakertrainingsessionruntime.types.encoded_text_chunk_list
-
-        out["chunks"] = (
-            capo_sagemakertrainingsessionruntime.types.encoded_text_chunk_list.deserialize_json(
-                data["chunks"]
-            )
-        )
-    else:
-        out["chunks"] = []
-    return out

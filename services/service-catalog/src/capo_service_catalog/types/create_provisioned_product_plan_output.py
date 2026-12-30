@@ -28,21 +28,6 @@ class CreateProvisionedProductPlanOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProvisionedProductPlanOutput) -> dict:
-    out: dict = {}
-    if "plan_name" in value:
-        out["PlanName"] = value["plan_name"]
-    if "plan_id" in value:
-        out["PlanId"] = value["plan_id"]
-    if "provision_product_id" in value:
-        out["ProvisionProductId"] = value["provision_product_id"]
-    if "provisioned_product_name" in value:
-        out["ProvisionedProductName"] = value["provisioned_product_name"]
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateProvisionedProductPlanOutput:
     out: CreateProvisionedProductPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("PlanName") is not None:
@@ -59,21 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> CreateProvisionedProductPlanOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProvisionedProductPlanOutput) -> dict:
-    out: dict = {}
-    if "plan_name" in value:
-        out["PlanName"] = value["plan_name"]
-    if "plan_id" in value:
-        out["PlanId"] = value["plan_id"]
-    if "provision_product_id" in value:
-        out["ProvisionProductId"] = value["provision_product_id"]
-    if "provisioned_product_name" in value:
-        out["ProvisionedProductName"] = value["provisioned_product_name"]
-    if "provisioning_artifact_id" in value:
-        out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> CreateProvisionedProductPlanOutput:
     out: CreateProvisionedProductPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("PlanName") is not None:

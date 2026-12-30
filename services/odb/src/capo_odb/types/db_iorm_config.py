@@ -13,17 +13,6 @@ class DbIormConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbIormConfig) -> dict:
-    out: dict = {}
-    if "db_name" in value:
-        out["dbName"] = value["db_name"]
-    if "flash_cache_limit" in value:
-        out["flashCacheLimit"] = value["flash_cache_limit"]
-    if "share" in value:
-        out["share"] = value["share"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> DbIormConfig:
     out: DbIormConfig = {}  # type: ignore[typeddict-item]
     if data.get("dbName") is not None:

@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wafv2#SortOrder``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SortOrder: TypeAlias = Literal[
     "ASC",
@@ -11,7 +11,3 @@ SortOrder: TypeAlias = Literal[
 # --- awsJson1_1 ser/de ---
 def serialize_aws_json_1_1(value: SortOrder) -> str:
     return value
-
-
-def deserialize_aws_json_1_1(data: str) -> SortOrder:
-    return cast(SortOrder, data)

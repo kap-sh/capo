@@ -31,39 +31,6 @@ class MemorySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemorySummary) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "status" in value:
-        import capo_bedrock_agentcore_control.types.memory_status
-
-        out["status"] = (
-            capo_bedrock_agentcore_control.types.memory_status.serialize_json(
-                value["status"]
-            )
-        )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["createdAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    )
-    import capo_bedrock_agentcore_control.types._prelude.timestamp
-
-    out["updatedAt"] = (
-        capo_bedrock_agentcore_control.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    )
-    if "managed_by_resource_arn" in value:
-        out["managedByResourceArn"] = value["managed_by_resource_arn"]
-    return out
-
-
 def deserialize_json(data: dict) -> MemorySummary:
     out: MemorySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

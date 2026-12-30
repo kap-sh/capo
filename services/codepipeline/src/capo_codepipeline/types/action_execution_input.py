@@ -37,49 +37,6 @@ class ActionExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionExecutionInput) -> dict:
-    out: dict = {}
-    if "action_type_id" in value:
-        import capo_codepipeline.types.action_type_id
-
-        out["actionTypeId"] = (
-            capo_codepipeline.types.action_type_id.serialize_aws_json_1_1(
-                value["action_type_id"]
-            )
-        )
-    if "configuration" in value:
-        import capo_codepipeline.types.action_configuration_map
-
-        out["configuration"] = (
-            capo_codepipeline.types.action_configuration_map.serialize_aws_json_1_1(
-                value["configuration"]
-            )
-        )
-    if "resolved_configuration" in value:
-        import capo_codepipeline.types.resolved_action_configuration_map
-
-        out["resolvedConfiguration"] = (
-            capo_codepipeline.types.resolved_action_configuration_map.serialize_aws_json_1_1(
-                value["resolved_configuration"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "input_artifacts" in value:
-        import capo_codepipeline.types.artifact_detail_list
-
-        out["inputArtifacts"] = (
-            capo_codepipeline.types.artifact_detail_list.serialize_aws_json_1_1(
-                value["input_artifacts"]
-            )
-        )
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ActionExecutionInput:
     out: ActionExecutionInput = {}  # type: ignore[typeddict-item]
     if data.get("actionTypeId") is not None:
@@ -124,47 +81,6 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionInput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionExecutionInput) -> dict:
-    out: dict = {}
-    if "action_type_id" in value:
-        import capo_codepipeline.types.action_type_id
-
-        out["actionTypeId"] = capo_codepipeline.types.action_type_id.serialize_cbor(
-            value["action_type_id"]
-        )
-    if "configuration" in value:
-        import capo_codepipeline.types.action_configuration_map
-
-        out["configuration"] = (
-            capo_codepipeline.types.action_configuration_map.serialize_cbor(
-                value["configuration"]
-            )
-        )
-    if "resolved_configuration" in value:
-        import capo_codepipeline.types.resolved_action_configuration_map
-
-        out["resolvedConfiguration"] = (
-            capo_codepipeline.types.resolved_action_configuration_map.serialize_cbor(
-                value["resolved_configuration"]
-            )
-        )
-    if "role_arn" in value:
-        out["roleArn"] = value["role_arn"]
-    if "region" in value:
-        out["region"] = value["region"]
-    if "input_artifacts" in value:
-        import capo_codepipeline.types.artifact_detail_list
-
-        out["inputArtifacts"] = (
-            capo_codepipeline.types.artifact_detail_list.serialize_cbor(
-                value["input_artifacts"]
-            )
-        )
-    if "namespace" in value:
-        out["namespace"] = value["namespace"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ActionExecutionInput:
     out: ActionExecutionInput = {}  # type: ignore[typeddict-item]
     if data.get("actionTypeId") is not None:

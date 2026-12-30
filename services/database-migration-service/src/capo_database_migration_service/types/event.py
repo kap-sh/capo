@@ -31,39 +31,6 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Event) -> dict:
-    out: dict = {}
-    if "source_identifier" in value:
-        out["SourceIdentifier"] = value["source_identifier"]
-    if "source_type" in value:
-        import capo_database_migration_service.types.source_type
-
-        out["SourceType"] = (
-            capo_database_migration_service.types.source_type.serialize_aws_json_1_1(
-                value["source_type"]
-            )
-        )
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "event_categories" in value:
-        import capo_database_migration_service.types.event_categories_list
-
-        out["EventCategories"] = (
-            capo_database_migration_service.types.event_categories_list.serialize_aws_json_1_1(
-                value["event_categories"]
-            )
-        )
-    if "date" in value:
-        import capo_database_migration_service.types.t_stamp
-
-        out["Date"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
-                value["date"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("SourceIdentifier") is not None:

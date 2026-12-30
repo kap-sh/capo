@@ -24,21 +24,6 @@ class SubscribedWorkteam(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubscribedWorkteam) -> dict:
-    out: dict = {}
-    if "workteam_arn" in value:
-        out["WorkteamArn"] = value["workteam_arn"]
-    if "marketplace_title" in value:
-        out["MarketplaceTitle"] = value["marketplace_title"]
-    if "seller_name" in value:
-        out["SellerName"] = value["seller_name"]
-    if "marketplace_description" in value:
-        out["MarketplaceDescription"] = value["marketplace_description"]
-    if "listing_id" in value:
-        out["ListingId"] = value["listing_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> SubscribedWorkteam:
     out: SubscribedWorkteam = {}  # type: ignore[typeddict-item]
     if data.get("WorkteamArn") is not None:

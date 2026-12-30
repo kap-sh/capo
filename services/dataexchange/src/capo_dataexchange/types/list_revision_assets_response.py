@@ -17,19 +17,6 @@ class ListRevisionAssetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRevisionAssetsResponse) -> dict:
-    out: dict = {}
-    if "assets" in value:
-        import capo_dataexchange.types.list_of_asset_entry
-
-        out["Assets"] = capo_dataexchange.types.list_of_asset_entry.serialize_json(
-            value["assets"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListRevisionAssetsResponse:
     out: ListRevisionAssetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Assets") is not None:

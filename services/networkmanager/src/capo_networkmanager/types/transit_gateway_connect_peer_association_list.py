@@ -11,19 +11,6 @@ TransitGatewayConnectPeerAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitGatewayConnectPeerAssociationList) -> list:
-    import capo_networkmanager.types.transit_gateway_connect_peer_association
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_networkmanager.types.transit_gateway_connect_peer_association.serialize_json(
-                item
-            )
-        )
-    return out
-
-
 def deserialize_json(data: list) -> TransitGatewayConnectPeerAssociationList:
     import capo_networkmanager.types.transit_gateway_connect_peer_association
 

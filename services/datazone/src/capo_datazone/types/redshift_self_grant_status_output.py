@@ -16,18 +16,6 @@ class RedshiftSelfGrantStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftSelfGrantStatusOutput) -> dict:
-    out: dict = {}
-    import capo_datazone.types.self_grant_status_details
-
-    out["selfGrantStatusDetails"] = (
-        capo_datazone.types.self_grant_status_details.serialize_json(
-            value["self_grant_status_details"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RedshiftSelfGrantStatusOutput:
     out: RedshiftSelfGrantStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("selfGrantStatusDetails") is not None:

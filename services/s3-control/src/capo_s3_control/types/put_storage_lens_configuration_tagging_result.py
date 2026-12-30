@@ -2,7 +2,7 @@
 
 from typing_extensions import TypedDict
 
-from capo_s3_control._protocol.xml import Element, SubElement
+from capo_s3_control._protocol.xml import Element
 
 
 class PutStorageLensConfigurationTaggingResult(TypedDict, closed=True):
@@ -10,12 +10,6 @@ class PutStorageLensConfigurationTaggingResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
-    value: PutStorageLensConfigurationTaggingResult, parent: Element, tag: str
-) -> None:
-    SubElement(parent, tag)
-
-
 def deserialize_xml(el: Element) -> PutStorageLensConfigurationTaggingResult:
     out: PutStorageLensConfigurationTaggingResult = {}  # type: ignore[typeddict-item]
     return out

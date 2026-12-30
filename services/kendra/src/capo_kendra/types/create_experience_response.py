@@ -14,12 +14,6 @@ class CreateExperienceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExperienceResponse) -> dict:
-    out: dict = {}
-    out["Id"] = value["id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> CreateExperienceResponse:
     out: CreateExperienceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:

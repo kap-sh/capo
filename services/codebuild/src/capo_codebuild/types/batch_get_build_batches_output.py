@@ -19,25 +19,6 @@ class BatchGetBuildBatchesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetBuildBatchesOutput) -> dict:
-    out: dict = {}
-    if "build_batches" in value:
-        import capo_codebuild.types.build_batches
-
-        out["buildBatches"] = capo_codebuild.types.build_batches.serialize_aws_json_1_1(
-            value["build_batches"]
-        )
-    if "build_batches_not_found" in value:
-        import capo_codebuild.types.build_batch_ids
-
-        out["buildBatchesNotFound"] = (
-            capo_codebuild.types.build_batch_ids.serialize_aws_json_1_1(
-                value["build_batches_not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BatchGetBuildBatchesOutput:
     out: BatchGetBuildBatchesOutput = {}  # type: ignore[typeddict-item]
     if data.get("buildBatches") is not None:
@@ -60,25 +41,6 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetBuildBatchesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetBuildBatchesOutput) -> dict:
-    out: dict = {}
-    if "build_batches" in value:
-        import capo_codebuild.types.build_batches
-
-        out["buildBatches"] = capo_codebuild.types.build_batches.serialize_cbor(
-            value["build_batches"]
-        )
-    if "build_batches_not_found" in value:
-        import capo_codebuild.types.build_batch_ids
-
-        out["buildBatchesNotFound"] = (
-            capo_codebuild.types.build_batch_ids.serialize_cbor(
-                value["build_batches_not_found"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> BatchGetBuildBatchesOutput:
     out: BatchGetBuildBatchesOutput = {}  # type: ignore[typeddict-item]
     if data.get("buildBatches") is not None:

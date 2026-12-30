@@ -26,18 +26,3 @@ def serialize_aws_json_1_0(value: ListAutonomousDatabaseRefreshableClonesInput) 
         out["nextToken"] = value["next_token"]
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     return out
-
-
-def deserialize_aws_json_1_0(
-    data: dict,
-) -> ListAutonomousDatabaseRefreshableClonesInput:
-    out: ListAutonomousDatabaseRefreshableClonesInput = {}  # type: ignore[typeddict-item]
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("autonomousDatabaseId") is not None:
-        out["autonomous_database_id"] = data["autonomousDatabaseId"]
-    else:
-        out["autonomous_database_id"] = ""
-    return out

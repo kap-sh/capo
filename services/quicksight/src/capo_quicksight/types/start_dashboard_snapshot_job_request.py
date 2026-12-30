@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_quicksight.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_quicksight.types.aws_account_id
     import capo_quicksight.types.short_restrictive_resource_id
@@ -53,43 +51,6 @@ def serialize_json(value: StartDashboardSnapshotJobRequest) -> dict:
             value["snapshot_configuration"]
         )
     )
-    return out
-
-
-def deserialize_json(data: dict) -> StartDashboardSnapshotJobRequest:
-    out: StartDashboardSnapshotJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("DashboardId") is not None:
-        out["dashboard_id"] = data["DashboardId"]
-    else:
-        out["dashboard_id"] = ""
-    if data.get("SnapshotJobId") is not None:
-        out["snapshot_job_id"] = data["SnapshotJobId"]
-    else:
-        out["snapshot_job_id"] = ""
-    if data.get("UserConfiguration") is not None:
-        import capo_quicksight.types.snapshot_user_configuration
-
-        out["user_configuration"] = (
-            capo_quicksight.types.snapshot_user_configuration.deserialize_json(
-                data["UserConfiguration"]
-            )
-        )
-    if data.get("SnapshotConfiguration") is not None:
-        import capo_quicksight.types.snapshot_configuration
-
-        out["snapshot_configuration"] = (
-            capo_quicksight.types.snapshot_configuration.deserialize_json(
-                data["SnapshotConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "StartDashboardSnapshotJobRequest.snapshot_configuration required"
-        )
     return out
 
 

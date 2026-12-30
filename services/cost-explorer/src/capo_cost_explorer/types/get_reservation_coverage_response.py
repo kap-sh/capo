@@ -22,26 +22,6 @@ class GetReservationCoverageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetReservationCoverageResponse) -> dict:
-    out: dict = {}
-    import capo_cost_explorer.types.coverages_by_time
-
-    out["CoveragesByTime"] = (
-        capo_cost_explorer.types.coverages_by_time.serialize_aws_json_1_1(
-            value["coverages_by_time"]
-        )
-    )
-    if "total" in value:
-        import capo_cost_explorer.types.coverage
-
-        out["Total"] = capo_cost_explorer.types.coverage.serialize_aws_json_1_1(
-            value["total"]
-        )
-    if "next_page_token" in value:
-        out["NextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetReservationCoverageResponse:
     out: GetReservationCoverageResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoveragesByTime") is not None:

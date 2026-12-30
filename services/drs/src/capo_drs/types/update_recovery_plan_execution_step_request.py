@@ -41,22 +41,3 @@ def serialize_json(value: UpdateRecoveryPlanExecutionStepRequest) -> dict:
     if "wait_duration_minutes" in value:
         out["waitDurationMinutes"] = value["wait_duration_minutes"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateRecoveryPlanExecutionStepRequest:
-    out: UpdateRecoveryPlanExecutionStepRequest = {}  # type: ignore[typeddict-item]
-    if data.get("recoveryPlanExecutionStepArn") is not None:
-        out["recovery_plan_execution_step_arn"] = data["recoveryPlanExecutionStepArn"]
-    else:
-        out["recovery_plan_execution_step_arn"] = ""
-    if data.get("status") is not None:
-        out["status"] = data["status"]
-    if data.get("servers") is not None:
-        import capo_drs.types.recovery_plan_servers
-
-        out["servers"] = capo_drs.types.recovery_plan_servers.deserialize_json(
-            data["servers"]
-        )
-    if data.get("waitDurationMinutes") is not None:
-        out["wait_duration_minutes"] = data["waitDurationMinutes"]
-    return out

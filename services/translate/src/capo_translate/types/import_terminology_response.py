@@ -21,27 +21,6 @@ class ImportTerminologyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportTerminologyResponse) -> dict:
-    out: dict = {}
-    if "terminology_properties" in value:
-        import capo_translate.types.terminology_properties
-
-        out["TerminologyProperties"] = (
-            capo_translate.types.terminology_properties.serialize_aws_json_1_1(
-                value["terminology_properties"]
-            )
-        )
-    if "auxiliary_data_location" in value:
-        import capo_translate.types.terminology_data_location
-
-        out["AuxiliaryDataLocation"] = (
-            capo_translate.types.terminology_data_location.serialize_aws_json_1_1(
-                value["auxiliary_data_location"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ImportTerminologyResponse:
     out: ImportTerminologyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TerminologyProperties") is not None:
@@ -64,27 +43,6 @@ def deserialize_aws_json_1_1(data: dict) -> ImportTerminologyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportTerminologyResponse) -> dict:
-    out: dict = {}
-    if "terminology_properties" in value:
-        import capo_translate.types.terminology_properties
-
-        out["TerminologyProperties"] = (
-            capo_translate.types.terminology_properties.serialize_cbor(
-                value["terminology_properties"]
-            )
-        )
-    if "auxiliary_data_location" in value:
-        import capo_translate.types.terminology_data_location
-
-        out["AuxiliaryDataLocation"] = (
-            capo_translate.types.terminology_data_location.serialize_cbor(
-                value["auxiliary_data_location"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> ImportTerminologyResponse:
     out: ImportTerminologyResponse = {}  # type: ignore[typeddict-item]
     if data.get("TerminologyProperties") is not None:

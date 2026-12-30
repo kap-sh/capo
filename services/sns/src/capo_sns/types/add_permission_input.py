@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import TypedDict
 
-from capo_sns._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_sns.types.actions_list
     import capo_sns.types.delegates_list
@@ -41,36 +39,3 @@ def serialize_query(
     capo_sns.types.actions_list.serialize_query(
         value["action_name"], pairs, f"{key_prefix}ActionName"
     )
-
-
-def deserialize_query(el: Element) -> AddPermissionInput:
-    out: AddPermissionInput = {}  # type: ignore[typeddict-item]
-    child_topic_arn = el.find("TopicArn")
-    if child_topic_arn is not None:
-        out["topic_arn"] = str(child_topic_arn.text or "")
-    else:
-        out["topic_arn"] = ""
-    child_label = el.find("Label")
-    if child_label is not None:
-        out["label"] = str(child_label.text or "")
-    else:
-        out["label"] = ""
-    child_aws_account_id = el.find("AWSAccountId")
-    if child_aws_account_id is not None:
-        import capo_sns.types.delegates_list
-
-        out["aws_account_id"] = capo_sns.types.delegates_list.deserialize_query(
-            child_aws_account_id
-        )
-    else:
-        out["aws_account_id"] = []
-    child_action_name = el.find("ActionName")
-    if child_action_name is not None:
-        import capo_sns.types.actions_list
-
-        out["action_name"] = capo_sns.types.actions_list.deserialize_query(
-            child_action_name
-        )
-    else:
-        out["action_name"] = []
-    return out

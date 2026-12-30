@@ -19,21 +19,6 @@ class GetUnfilteredPartitionsMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUnfilteredPartitionsMetadataResponse) -> dict:
-    out: dict = {}
-    if "unfiltered_partitions" in value:
-        import capo_glue.types.unfiltered_partition_list
-
-        out["UnfilteredPartitions"] = (
-            capo_glue.types.unfiltered_partition_list.serialize_aws_json_1_1(
-                value["unfiltered_partitions"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetUnfilteredPartitionsMetadataResponse:
     out: GetUnfilteredPartitionsMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("UnfilteredPartitions") is not None:

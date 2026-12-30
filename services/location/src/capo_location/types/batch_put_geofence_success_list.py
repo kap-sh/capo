@@ -11,15 +11,6 @@ BatchPutGeofenceSuccessList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutGeofenceSuccessList) -> list:
-    import capo_location.types.batch_put_geofence_success
-
-    out: list = []
-    for item in value:
-        out.append(capo_location.types.batch_put_geofence_success.serialize_json(item))
-    return out
-
-
 def deserialize_json(data: list) -> BatchPutGeofenceSuccessList:
     import capo_location.types.batch_put_geofence_success
 

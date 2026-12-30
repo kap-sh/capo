@@ -17,18 +17,6 @@ class CreateDBClusterSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateDBClusterSnapshotResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "db_cluster_snapshot" in value:
-        import capo_rds.types.db_cluster_snapshot
-
-        capo_rds.types.db_cluster_snapshot.serialize_query(
-            value["db_cluster_snapshot"], pairs, f"{key_prefix}DBClusterSnapshot"
-        )
-
-
 def deserialize_query(el: Element) -> CreateDBClusterSnapshotResult:
     out: CreateDBClusterSnapshotResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_snapshot = el.find("DBClusterSnapshot")

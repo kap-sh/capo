@@ -44,30 +44,3 @@ def serialize_json(value: UpdateServiceNetworkVpcAssociationRequest) -> dict:
             value["dns_options"]
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateServiceNetworkVpcAssociationRequest:
-    out: UpdateServiceNetworkVpcAssociationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("serviceNetworkVpcAssociationIdentifier") is not None:
-        out["service_network_vpc_association_identifier"] = data[
-            "serviceNetworkVpcAssociationIdentifier"
-        ]
-    else:
-        out["service_network_vpc_association_identifier"] = ""
-    if data.get("securityGroupIds") is not None:
-        import capo_vpc_lattice.types.security_group_list
-
-        out["security_group_ids"] = (
-            capo_vpc_lattice.types.security_group_list.deserialize_json(
-                data["securityGroupIds"]
-            )
-        )
-    if data.get("privateDnsEnabled") is not None:
-        out["private_dns_enabled"] = data["privateDnsEnabled"]
-    if data.get("dnsOptions") is not None:
-        import capo_vpc_lattice.types.dns_options
-
-        out["dns_options"] = capo_vpc_lattice.types.dns_options.deserialize_json(
-            data["dnsOptions"]
-        )
-    return out

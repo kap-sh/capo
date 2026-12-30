@@ -19,21 +19,6 @@ class GetMetricDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMetricDataResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "metric_results" in value:
-        import capo_connect.types.historical_metric_results
-
-        out["MetricResults"] = (
-            capo_connect.types.historical_metric_results.serialize_json(
-                value["metric_results"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetMetricDataResponse:
     out: GetMetricDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

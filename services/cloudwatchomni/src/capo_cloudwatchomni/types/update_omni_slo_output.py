@@ -8,11 +8,6 @@ class UpdateOmniSloOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateOmniSloOutput) -> dict:
-    out: dict = {}
-    return out
-
-
 def deserialize_cbor(data: dict) -> UpdateOmniSloOutput:
     out: UpdateOmniSloOutput = {}  # type: ignore[typeddict-item]
     return out

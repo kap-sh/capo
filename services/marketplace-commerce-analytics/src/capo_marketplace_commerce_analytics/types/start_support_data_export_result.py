@@ -16,13 +16,6 @@ class StartSupportDataExportResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSupportDataExportResult) -> dict:
-    out: dict = {}
-    if "data_set_request_id" in value:
-        out["dataSetRequestId"] = value["data_set_request_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> StartSupportDataExportResult:
     out: StartSupportDataExportResult = {}  # type: ignore[typeddict-item]
     if data.get("dataSetRequestId") is not None:

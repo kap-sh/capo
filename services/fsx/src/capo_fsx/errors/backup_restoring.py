@@ -19,15 +19,6 @@ class BackupRestoring_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BackupRestoring_) -> dict:
-    out: dict = {}
-    if "message" in value:
-        out["Message"] = value["message"]
-    if "file_system_id" in value:
-        out["FileSystemId"] = value["file_system_id"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> BackupRestoring_:
     out: BackupRestoring_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:

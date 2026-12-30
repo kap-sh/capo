@@ -13,19 +13,6 @@ Phase1DHGroupNumbersList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: Phase1DHGroupNumbersList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    if not value:
-        return
-    for n, item in enumerate(value, 1):
-        import capo_ec2.types.phase1_dh_group_numbers_list_value
-
-        capo_ec2.types.phase1_dh_group_numbers_list_value.serialize_ec2_query(
-            item, pairs, f"{prefix}.{n}"
-        )
-
-
 def deserialize_ec2_query(el: Element) -> Phase1DHGroupNumbersList:
     import capo_ec2.types.phase1_dh_group_numbers_list_value
 

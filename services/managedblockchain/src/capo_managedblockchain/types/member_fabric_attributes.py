@@ -19,15 +19,6 @@ class MemberFabricAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberFabricAttributes) -> dict:
-    out: dict = {}
-    if "admin_username" in value:
-        out["AdminUsername"] = value["admin_username"]
-    if "ca_endpoint" in value:
-        out["CaEndpoint"] = value["ca_endpoint"]
-    return out
-
-
 def deserialize_json(data: dict) -> MemberFabricAttributes:
     out: MemberFabricAttributes = {}  # type: ignore[typeddict-item]
     if data.get("AdminUsername") is not None:

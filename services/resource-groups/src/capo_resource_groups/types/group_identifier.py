@@ -29,23 +29,6 @@ class GroupIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupIdentifier) -> dict:
-    out: dict = {}
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    if "group_arn" in value:
-        out["GroupArn"] = value["group_arn"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "criticality" in value:
-        out["Criticality"] = value["criticality"]
-    if "owner" in value:
-        out["Owner"] = value["owner"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> GroupIdentifier:
     out: GroupIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:

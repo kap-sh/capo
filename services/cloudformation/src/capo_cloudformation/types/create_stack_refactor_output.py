@@ -18,14 +18,6 @@ class CreateStackRefactorOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: CreateStackRefactorOutput, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "stack_refactor_id" in value:
-        pairs.append((f"{key_prefix}StackRefactorId", str(value["stack_refactor_id"])))
-
-
 def deserialize_query(el: Element) -> CreateStackRefactorOutput:
     out: CreateStackRefactorOutput = {}  # type: ignore[typeddict-item]
     child_stack_refactor_id = el.find("StackRefactorId")

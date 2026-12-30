@@ -48,50 +48,6 @@ class ModelCustomizationJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelCustomizationJobSummary) -> dict:
-    out: dict = {}
-    out["jobArn"] = value["job_arn"]
-    out["baseModelArn"] = value["base_model_arn"]
-    out["jobName"] = value["job_name"]
-    import capo_bedrock.types.model_customization_job_status
-
-    out["status"] = capo_bedrock.types.model_customization_job_status.serialize_json(
-        value["status"]
-    )
-    if "status_details" in value:
-        import capo_bedrock.types.status_details
-
-        out["statusDetails"] = capo_bedrock.types.status_details.serialize_json(
-            value["status_details"]
-        )
-    if "last_modified_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["lastModifiedTime"] = capo_bedrock.types.timestamp.serialize_json(
-            value["last_modified_time"]
-        )
-    import capo_bedrock.types.timestamp
-
-    out["creationTime"] = capo_bedrock.types.timestamp.serialize_json(
-        value["creation_time"]
-    )
-    if "end_time" in value:
-        import capo_bedrock.types.timestamp
-
-        out["endTime"] = capo_bedrock.types.timestamp.serialize_json(value["end_time"])
-    if "custom_model_arn" in value:
-        out["customModelArn"] = value["custom_model_arn"]
-    if "custom_model_name" in value:
-        out["customModelName"] = value["custom_model_name"]
-    if "customization_type" in value:
-        import capo_bedrock.types.customization_type
-
-        out["customizationType"] = capo_bedrock.types.customization_type.serialize_json(
-            value["customization_type"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> ModelCustomizationJobSummary:
     out: ModelCustomizationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:

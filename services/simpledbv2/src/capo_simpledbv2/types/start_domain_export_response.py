@@ -20,18 +20,6 @@ class StartDomainExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDomainExportResponse) -> dict:
-    out: dict = {}
-    out["clientToken"] = value["client_token"]
-    out["exportArn"] = value["export_arn"]
-    import capo_simpledbv2.types.requested_at
-
-    out["requestedAt"] = capo_simpledbv2.types.requested_at.serialize_json(
-        value["requested_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> StartDomainExportResponse:
     out: StartDomainExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:

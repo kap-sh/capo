@@ -19,14 +19,3 @@ class DeleteResourceShareRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteResourceShareRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteResourceShareRequest:
-    out: DeleteResourceShareRequest = {}  # type: ignore[typeddict-item]
-    if data.get("resourceShareArn") is not None:
-        out["resource_share_arn"] = data["resourceShareArn"]
-    else:
-        out["resource_share_arn"] = ""
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

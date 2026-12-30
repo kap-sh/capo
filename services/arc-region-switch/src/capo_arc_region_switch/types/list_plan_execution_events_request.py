@@ -40,25 +40,6 @@ def serialize_aws_json_1_0(value: ListPlanExecutionEventsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ListPlanExecutionEventsRequest:
-    out: ListPlanExecutionEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("planArn") is not None:
-        out["plan_arn"] = data["planArn"]
-    else:
-        out["plan_arn"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListPlanExecutionEventsRequest) -> dict:
     out: dict = {}
@@ -70,23 +51,4 @@ def serialize_cbor(value: ListPlanExecutionEventsRequest) -> dict:
         out["nextToken"] = value["next_token"]
     if "name" in value:
         out["name"] = value["name"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> ListPlanExecutionEventsRequest:
-    out: ListPlanExecutionEventsRequest = {}  # type: ignore[typeddict-item]
-    if data.get("planArn") is not None:
-        out["plan_arn"] = data["planArn"]
-    else:
-        out["plan_arn"] = ""
-    if data.get("executionId") is not None:
-        out["execution_id"] = data["executionId"]
-    else:
-        out["execution_id"] = ""
-    if data.get("maxResults") is not None:
-        out["max_results"] = data["maxResults"]
-    if data.get("nextToken") is not None:
-        out["next_token"] = data["nextToken"]
-    if data.get("name") is not None:
-        out["name"] = data["name"]
     return out

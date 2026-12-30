@@ -28,34 +28,6 @@ class SessionFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionFinding) -> dict:
-    out: dict = {}
-    if "target_id" in value:
-        out["targetId"] = value["target_id"]
-    if "target_type" in value:
-        import capo_bedrock_agentcore.types.finding_target_type
-
-        out["targetType"] = (
-            capo_bedrock_agentcore.types.finding_target_type.serialize_json(
-                value["target_type"]
-            )
-        )
-    out["description"] = value["description"]
-    if "category" in value:
-        out["category"] = value["category"]
-    if "confidence" in value:
-        out["confidence"] = (
-            "NaN"
-            if value["confidence"] != value["confidence"]
-            else "Infinity"
-            if value["confidence"] == float("inf")
-            else "-Infinity"
-            if value["confidence"] == float("-inf")
-            else value["confidence"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> SessionFinding:
     out: SessionFinding = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:

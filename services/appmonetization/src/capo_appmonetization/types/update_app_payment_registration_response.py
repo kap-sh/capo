@@ -18,18 +18,6 @@ class UpdateAppPaymentRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppPaymentRegistrationResponse) -> dict:
-    out: dict = {}
-    import capo_appmonetization.types.app_payment_registration
-
-    out["appPaymentRegistration"] = (
-        capo_appmonetization.types.app_payment_registration.serialize_json(
-            value["app_payment_registration"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateAppPaymentRegistrationResponse:
     out: UpdateAppPaymentRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("appPaymentRegistration") is not None:

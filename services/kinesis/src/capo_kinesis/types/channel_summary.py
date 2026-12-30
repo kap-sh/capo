@@ -41,42 +41,6 @@ class ChannelSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelSummary) -> dict:
-    out: dict = {}
-    out["ChannelName"] = value["channel_name"]
-    out["ChannelARN"] = value["channel_arn"]
-    out["ChannelId"] = value["channel_id"]
-    import capo_kinesis.types.channel_status
-
-    out["ChannelStatus"] = capo_kinesis.types.channel_status.serialize_aws_json_1_1(
-        value["channel_status"]
-    )
-    if "channel_status_reason" in value:
-        out["ChannelStatusReason"] = value["channel_status_reason"]
-    import capo_kinesis.types.timestamp
-
-    out["ChannelCreationTimestamp"] = (
-        capo_kinesis.types.timestamp.serialize_aws_json_1_1(
-            value["channel_creation_timestamp"]
-        )
-    )
-    import capo_kinesis.types.channel_destination_type
-
-    out["ChannelDestinationType"] = (
-        capo_kinesis.types.channel_destination_type.serialize_aws_json_1_1(
-            value["channel_destination_type"]
-        )
-    )
-    import capo_kinesis.types.channel_stream_identifier_list
-
-    out["Streams"] = (
-        capo_kinesis.types.channel_stream_identifier_list.serialize_aws_json_1_1(
-            value["streams"]
-        )
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ChannelSummary:
     out: ChannelSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:

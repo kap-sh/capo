@@ -22,23 +22,6 @@ class NatRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NatRule) -> dict:
-    out: dict = {}
-    if "rule_number" in value:
-        out["RuleNumber"] = value["rule_number"]
-    if "match_source_cidr" in value:
-        out["MatchSourceCidr"] = value["match_source_cidr"]
-    if "nat_cidr" in value:
-        out["NatCidr"] = value["nat_cidr"]
-    if "state" in value:
-        import capo_networkmanager.types.nat_rule_state
-
-        out["State"] = capo_networkmanager.types.nat_rule_state.serialize_json(
-            value["state"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> NatRule:
     out: NatRule = {}  # type: ignore[typeddict-item]
     if data.get("RuleNumber") is not None:

@@ -54,57 +54,6 @@ class AnomalyDetectorDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalyDetectorDescription) -> dict:
-    out: dict = {}
-    out["arn"] = value["arn"]
-    out["anomalyDetectorId"] = value["anomaly_detector_id"]
-    out["alias"] = value["alias"]
-    if "evaluation_interval_in_seconds" in value:
-        out["evaluationIntervalInSeconds"] = value["evaluation_interval_in_seconds"]
-    if "missing_data_action" in value:
-        import capo_amp.types.anomaly_detector_missing_data_action
-
-        out["missingDataAction"] = (
-            capo_amp.types.anomaly_detector_missing_data_action.serialize_json(
-                value["missing_data_action"]
-            )
-        )
-    if "configuration" in value:
-        import capo_amp.types.anomaly_detector_configuration
-
-        out["configuration"] = (
-            capo_amp.types.anomaly_detector_configuration.serialize_json(
-                value["configuration"]
-            )
-        )
-    if "labels" in value:
-        import capo_amp.types.prometheus_metric_label_map
-
-        out["labels"] = capo_amp.types.prometheus_metric_label_map.serialize_json(
-            value["labels"]
-        )
-    import capo_amp.types.anomaly_detector_status
-
-    out["status"] = capo_amp.types.anomaly_detector_status.serialize_json(
-        value["status"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["createdAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_amp.types._prelude.timestamp
-
-    out["modifiedAt"] = capo_amp.types._prelude.timestamp.serialize_json(
-        value["modified_at"]
-    )
-    if "tags" in value:
-        import capo_amp.types.tag_map
-
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> AnomalyDetectorDescription:
     out: AnomalyDetectorDescription = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

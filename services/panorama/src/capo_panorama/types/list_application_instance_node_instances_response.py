@@ -17,19 +17,6 @@ class ListApplicationInstanceNodeInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApplicationInstanceNodeInstancesResponse) -> dict:
-    out: dict = {}
-    if "node_instances" in value:
-        import capo_panorama.types.node_instances
-
-        out["NodeInstances"] = capo_panorama.types.node_instances.serialize_json(
-            value["node_instances"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListApplicationInstanceNodeInstancesResponse:
     out: ListApplicationInstanceNodeInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NodeInstances") is not None:

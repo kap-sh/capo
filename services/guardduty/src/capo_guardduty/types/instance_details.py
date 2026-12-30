@@ -46,55 +46,6 @@ class InstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceDetails) -> dict:
-    out: dict = {}
-    if "availability_zone" in value:
-        out["availabilityZone"] = value["availability_zone"]
-    if "iam_instance_profile" in value:
-        import capo_guardduty.types.iam_instance_profile
-
-        out["iamInstanceProfile"] = (
-            capo_guardduty.types.iam_instance_profile.serialize_json(
-                value["iam_instance_profile"]
-            )
-        )
-    if "image_description" in value:
-        out["imageDescription"] = value["image_description"]
-    if "image_id" in value:
-        out["imageId"] = value["image_id"]
-    if "instance_id" in value:
-        out["instanceId"] = value["instance_id"]
-    if "instance_state" in value:
-        out["instanceState"] = value["instance_state"]
-    if "instance_type" in value:
-        out["instanceType"] = value["instance_type"]
-    if "outpost_arn" in value:
-        out["outpostArn"] = value["outpost_arn"]
-    if "launch_time" in value:
-        out["launchTime"] = value["launch_time"]
-    if "network_interfaces" in value:
-        import capo_guardduty.types.network_interfaces
-
-        out["networkInterfaces"] = (
-            capo_guardduty.types.network_interfaces.serialize_json(
-                value["network_interfaces"]
-            )
-        )
-    if "platform" in value:
-        out["platform"] = value["platform"]
-    if "product_codes" in value:
-        import capo_guardduty.types.product_codes
-
-        out["productCodes"] = capo_guardduty.types.product_codes.serialize_json(
-            value["product_codes"]
-        )
-    if "tags" in value:
-        import capo_guardduty.types.tags
-
-        out["tags"] = capo_guardduty.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> InstanceDetails:
     out: InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:

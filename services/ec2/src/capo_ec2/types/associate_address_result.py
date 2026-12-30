@@ -16,14 +16,6 @@ class AssociateAddressResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: AssociateAddressResult, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "association_id" in value:
-        pairs.append((f"{key_prefix}AssociationId", str(value["association_id"])))
-
-
 def deserialize_ec2_query(el: Element) -> AssociateAddressResult:
     out: AssociateAddressResult = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")

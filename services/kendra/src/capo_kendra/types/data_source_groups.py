@@ -18,14 +18,3 @@ def serialize_aws_json_1_1(value: DataSourceGroups) -> list:
     for item in value:
         out.append(capo_kendra.types.data_source_group.serialize_aws_json_1_1(item))
     return out
-
-
-def deserialize_aws_json_1_1(data: list) -> DataSourceGroups:
-    import capo_kendra.types.data_source_group
-
-    out: DataSourceGroups = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_kendra.types.data_source_group.deserialize_aws_json_1_1(item))
-    return out

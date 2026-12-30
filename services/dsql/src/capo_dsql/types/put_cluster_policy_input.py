@@ -38,24 +38,3 @@ def serialize_json(value: PutClusterPolicyInput) -> dict:
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> PutClusterPolicyInput:
-    out: PutClusterPolicyInput = {}  # type: ignore[typeddict-item]
-    if data.get("identifier") is not None:
-        out["identifier"] = data["identifier"]
-    else:
-        out["identifier"] = ""
-    if data.get("policy") is not None:
-        out["policy"] = data["policy"]
-    else:
-        out["policy"] = ""
-    if data.get("bypassPolicyLockoutSafetyCheck") is not None:
-        out["bypass_policy_lockout_safety_check"] = data[
-            "bypassPolicyLockoutSafetyCheck"
-        ]
-    if data.get("expectedPolicyVersion") is not None:
-        out["expected_policy_version"] = data["expectedPolicyVersion"]
-    if data.get("clientToken") is not None:
-        out["client_token"] = data["clientToken"]
-    return out

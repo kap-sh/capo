@@ -11,15 +11,6 @@ class CancelOpenCypherQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelOpenCypherQueryOutput) -> dict:
-    out: dict = {}
-    if "status" in value:
-        out["status"] = value["status"]
-    if "payload" in value:
-        out["payload"] = value["payload"]
-    return out
-
-
 def deserialize_json(data: dict) -> CancelOpenCypherQueryOutput:
     out: CancelOpenCypherQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:

@@ -30,16 +30,3 @@ def serialize_json(value: ListAttachedLinksInput) -> dict:
         out["NextToken"] = value["next_token"]
     out["SinkIdentifier"] = value["sink_identifier"]
     return out
-
-
-def deserialize_json(data: dict) -> ListAttachedLinksInput:
-    out: ListAttachedLinksInput = {}  # type: ignore[typeddict-item]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("SinkIdentifier") is not None:
-        out["sink_identifier"] = data["SinkIdentifier"]
-    else:
-        out["sink_identifier"] = ""
-    return out

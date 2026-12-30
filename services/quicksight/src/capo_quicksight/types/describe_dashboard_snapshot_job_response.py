@@ -52,56 +52,6 @@ class DescribeDashboardSnapshotJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDashboardSnapshotJobResponse) -> dict:
-    out: dict = {}
-    if "aws_account_id" in value:
-        out["AwsAccountId"] = value["aws_account_id"]
-    if "dashboard_id" in value:
-        out["DashboardId"] = value["dashboard_id"]
-    if "snapshot_job_id" in value:
-        out["SnapshotJobId"] = value["snapshot_job_id"]
-    if "user_configuration" in value:
-        import capo_quicksight.types.snapshot_user_configuration_redacted
-
-        out["UserConfiguration"] = (
-            capo_quicksight.types.snapshot_user_configuration_redacted.serialize_json(
-                value["user_configuration"]
-            )
-        )
-    if "snapshot_configuration" in value:
-        import capo_quicksight.types.snapshot_configuration
-
-        out["SnapshotConfiguration"] = (
-            capo_quicksight.types.snapshot_configuration.serialize_json(
-                value["snapshot_configuration"]
-            )
-        )
-    if "arn" in value:
-        out["Arn"] = value["arn"]
-    if "job_status" in value:
-        import capo_quicksight.types.snapshot_job_status
-
-        out["JobStatus"] = capo_quicksight.types.snapshot_job_status.serialize_json(
-            value["job_status"]
-        )
-    if "created_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["CreatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["created_time"]
-        )
-    if "last_updated_time" in value:
-        import capo_quicksight.types.timestamp
-
-        out["LastUpdatedTime"] = capo_quicksight.types.timestamp.serialize_json(
-            value["last_updated_time"]
-        )
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    out["Status"] = value.get("status", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeDashboardSnapshotJobResponse:
     out: DescribeDashboardSnapshotJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:

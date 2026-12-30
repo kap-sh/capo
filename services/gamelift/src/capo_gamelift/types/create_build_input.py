@@ -63,39 +63,6 @@ def serialize_aws_json_1_1(value: CreateBuildInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateBuildInput:
-    out: CreateBuildInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    if data.get("StorageLocation") is not None:
-        import capo_gamelift.types.s3_location
-
-        out["storage_location"] = (
-            capo_gamelift.types.s3_location.deserialize_aws_json_1_1(
-                data["StorageLocation"]
-            )
-        )
-    if data.get("OperatingSystem") is not None:
-        import capo_gamelift.types.operating_system
-
-        out["operating_system"] = (
-            capo_gamelift.types.operating_system.deserialize_aws_json_1_1(
-                data["OperatingSystem"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_gamelift.types.tag_list
-
-        out["tags"] = capo_gamelift.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    if data.get("ServerSdkVersion") is not None:
-        out["server_sdk_version"] = data["ServerSdkVersion"]
-    return out
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateBuildInput) -> dict:
     out: dict = {}
@@ -121,31 +88,4 @@ def serialize_cbor(value: CreateBuildInput) -> dict:
         out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
     if "server_sdk_version" in value:
         out["ServerSdkVersion"] = value["server_sdk_version"]
-    return out
-
-
-def deserialize_cbor(data: dict) -> CreateBuildInput:
-    out: CreateBuildInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    if data.get("Version") is not None:
-        out["version"] = data["Version"]
-    if data.get("StorageLocation") is not None:
-        import capo_gamelift.types.s3_location
-
-        out["storage_location"] = capo_gamelift.types.s3_location.deserialize_cbor(
-            data["StorageLocation"]
-        )
-    if data.get("OperatingSystem") is not None:
-        import capo_gamelift.types.operating_system
-
-        out["operating_system"] = capo_gamelift.types.operating_system.deserialize_cbor(
-            data["OperatingSystem"]
-        )
-    if data.get("Tags") is not None:
-        import capo_gamelift.types.tag_list
-
-        out["tags"] = capo_gamelift.types.tag_list.deserialize_cbor(data["Tags"])
-    if data.get("ServerSdkVersion") is not None:
-        out["server_sdk_version"] = data["ServerSdkVersion"]
     return out

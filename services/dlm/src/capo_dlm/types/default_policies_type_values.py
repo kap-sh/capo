@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.dlm#DefaultPoliciesTypeValues``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 DefaultPoliciesTypeValues: TypeAlias = Literal[
     "VOLUME",
@@ -12,7 +12,3 @@ DefaultPoliciesTypeValues: TypeAlias = Literal[
 # --- restJson1 ser/de ---
 def serialize_json(value: DefaultPoliciesTypeValues) -> str:
     return value
-
-
-def deserialize_json(data: str) -> DefaultPoliciesTypeValues:
-    return cast(DefaultPoliciesTypeValues, data)

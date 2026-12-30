@@ -40,24 +40,3 @@ def serialize_json(value: UpdateResourceCollectionFilter) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> UpdateResourceCollectionFilter:
-    out: UpdateResourceCollectionFilter = {}  # type: ignore[typeddict-item]
-    if data.get("CloudFormation") is not None:
-        import capo_devops_guru.types.update_cloud_formation_collection_filter
-
-        out["cloud_formation"] = (
-            capo_devops_guru.types.update_cloud_formation_collection_filter.deserialize_json(
-                data["CloudFormation"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_devops_guru.types.update_tag_collection_filters
-
-        out["tags"] = (
-            capo_devops_guru.types.update_tag_collection_filters.deserialize_json(
-                data["Tags"]
-            )
-        )
-    return out

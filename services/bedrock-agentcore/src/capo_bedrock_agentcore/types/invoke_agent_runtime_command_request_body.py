@@ -17,14 +17,3 @@ def serialize_json(value: InvokeAgentRuntimeCommandRequestBody) -> dict:
     if "timeout" in value:
         out["timeout"] = value["timeout"]
     return out
-
-
-def deserialize_json(data: dict) -> InvokeAgentRuntimeCommandRequestBody:
-    out: InvokeAgentRuntimeCommandRequestBody = {}  # type: ignore[typeddict-item]
-    if data.get("command") is not None:
-        out["command"] = data["command"]
-    else:
-        out["command"] = ""
-    if data.get("timeout") is not None:
-        out["timeout"] = data["timeout"]
-    return out

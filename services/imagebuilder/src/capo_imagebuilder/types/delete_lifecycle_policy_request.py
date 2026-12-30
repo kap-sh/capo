@@ -19,12 +19,3 @@ class DeleteLifecyclePolicyRequest(TypedDict, closed=True):
 def serialize_json(value: DeleteLifecyclePolicyRequest) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> DeleteLifecyclePolicyRequest:
-    out: DeleteLifecyclePolicyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("lifecyclePolicyArn") is not None:
-        out["lifecycle_policy_arn"] = data["lifecyclePolicyArn"]
-    else:
-        out["lifecycle_policy_arn"] = ""
-    return out

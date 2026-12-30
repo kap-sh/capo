@@ -47,26 +47,3 @@ def serialize_aws_json_1_1(value: CreateEndpointInput) -> dict:
             value["tags"]
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateEndpointInput:
-    out: CreateEndpointInput = {}  # type: ignore[typeddict-item]
-    if data.get("EndpointName") is not None:
-        out["endpoint_name"] = data["EndpointName"]
-    if data.get("EndpointConfigName") is not None:
-        out["endpoint_config_name"] = data["EndpointConfigName"]
-    if data.get("DeploymentConfig") is not None:
-        import capo_sagemaker.types.deployment_config
-
-        out["deployment_config"] = (
-            capo_sagemaker.types.deployment_config.deserialize_aws_json_1_1(
-                data["DeploymentConfig"]
-            )
-        )
-    if data.get("Tags") is not None:
-        import capo_sagemaker.types.tag_list
-
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
-        )
-    return out

@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_s3tables.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_s3tables.types.storage_lens_configuration
     import capo_s3tables.types.storage_lens_configuration_id
@@ -39,29 +37,4 @@ def serialize_json(value: PutStorageLensConfigurationRequest) -> dict:
         import capo_s3tables.types.tags
 
         out["tags"] = capo_s3tables.types.tags.serialize_json(value["tags"])
-    return out
-
-
-def deserialize_json(data: dict) -> PutStorageLensConfigurationRequest:
-    out: PutStorageLensConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("storageLensId") is not None:
-        out["storage_lens_id"] = data["storageLensId"]
-    else:
-        out["storage_lens_id"] = ""
-    if data.get("storageLensConfiguration") is not None:
-        import capo_s3tables.types.storage_lens_configuration
-
-        out["storage_lens_configuration"] = (
-            capo_s3tables.types.storage_lens_configuration.deserialize_json(
-                data["storageLensConfiguration"]
-            )
-        )
-    else:
-        raise DeserializationError(
-            "PutStorageLensConfigurationRequest.storage_lens_configuration required"
-        )
-    if data.get("tags") is not None:
-        import capo_s3tables.types.tags
-
-        out["tags"] = capo_s3tables.types.tags.deserialize_json(data["tags"])
     return out

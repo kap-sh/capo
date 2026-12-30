@@ -50,26 +50,3 @@ def serialize_json(value: ComponentRequest) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> ComponentRequest:
-    out: ComponentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("description") is not None:
-        out["description"] = data["description"]
-    if data.get("componentTypeId") is not None:
-        out["component_type_id"] = data["componentTypeId"]
-    if data.get("properties") is not None:
-        import capo_iottwinmaker.types.property_requests
-
-        out["properties"] = capo_iottwinmaker.types.property_requests.deserialize_json(
-            data["properties"]
-        )
-    if data.get("propertyGroups") is not None:
-        import capo_iottwinmaker.types.component_property_group_requests
-
-        out["property_groups"] = (
-            capo_iottwinmaker.types.component_property_group_requests.deserialize_json(
-                data["propertyGroups"]
-            )
-        )
-    return out

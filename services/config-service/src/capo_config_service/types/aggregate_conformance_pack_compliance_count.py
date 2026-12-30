@@ -16,17 +16,6 @@ class AggregateConformancePackComplianceCount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateConformancePackComplianceCount) -> dict:
-    out: dict = {}
-    out["CompliantConformancePackCount"] = value.get(
-        "compliant_conformance_pack_count", 0
-    )
-    out["NonCompliantConformancePackCount"] = value.get(
-        "non_compliant_conformance_pack_count", 0
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AggregateConformancePackComplianceCount:
     out: AggregateConformancePackComplianceCount = {}  # type: ignore[typeddict-item]
     if data.get("CompliantConformancePackCount") is not None:

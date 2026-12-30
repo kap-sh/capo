@@ -38,24 +38,3 @@ def serialize_aws_json_1_1(value: AttachVolumeInput) -> dict:
     if "disk_id" in value:
         out["DiskId"] = value["disk_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> AttachVolumeInput:
-    out: AttachVolumeInput = {}  # type: ignore[typeddict-item]
-    if data.get("GatewayARN") is not None:
-        out["gateway_arn"] = data["GatewayARN"]
-    else:
-        out["gateway_arn"] = ""
-    if data.get("TargetName") is not None:
-        out["target_name"] = data["TargetName"]
-    if data.get("VolumeARN") is not None:
-        out["volume_arn"] = data["VolumeARN"]
-    else:
-        out["volume_arn"] = ""
-    if data.get("NetworkInterfaceId") is not None:
-        out["network_interface_id"] = data["NetworkInterfaceId"]
-    else:
-        out["network_interface_id"] = ""
-    if data.get("DiskId") is not None:
-        out["disk_id"] = data["DiskId"]
-    return out

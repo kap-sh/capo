@@ -37,29 +37,6 @@ def serialize_json(value: UpdateAppAuthorizationRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateAppAuthorizationRequest:
-    out: UpdateAppAuthorizationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("appBundleIdentifier") is not None:
-        out["app_bundle_identifier"] = data["appBundleIdentifier"]
-    else:
-        out["app_bundle_identifier"] = ""
-    if data.get("appAuthorizationIdentifier") is not None:
-        out["app_authorization_identifier"] = data["appAuthorizationIdentifier"]
-    else:
-        out["app_authorization_identifier"] = ""
-    if data.get("credential") is not None:
-        import capo_appfabric.types.credential
-
-        out["credential"] = capo_appfabric.types.credential.deserialize_json(
-            data["credential"]
-        )
-    if data.get("tenant") is not None:
-        import capo_appfabric.types.tenant
-
-        out["tenant"] = capo_appfabric.types.tenant.deserialize_json(data["tenant"])
-    return out
-
-
 def redact_sensitive(value: UpdateAppAuthorizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:

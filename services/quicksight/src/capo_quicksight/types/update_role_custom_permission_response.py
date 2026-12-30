@@ -17,14 +17,6 @@ class UpdateRoleCustomPermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoleCustomPermissionResponse) -> dict:
-    out: dict = {}
-    if "request_id" in value:
-        out["RequestId"] = value["request_id"]
-    out["Status"] = value.get("status", 0)
-    return out
-
-
 def deserialize_json(data: dict) -> UpdateRoleCustomPermissionResponse:
     out: UpdateRoleCustomPermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:

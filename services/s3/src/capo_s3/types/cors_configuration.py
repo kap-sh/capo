@@ -21,16 +21,3 @@ def serialize_xml(value: CORSConfiguration, parent: Element, tag: str) -> None:
     import capo_s3.types.cors_rules
 
     capo_s3.types.cors_rules.serialize_xml_flat(value["cors_rules"], el, "CORSRule")
-
-
-def deserialize_xml(el: Element) -> CORSConfiguration:
-    out: CORSConfiguration = {}  # type: ignore[typeddict-item]
-    if el.find("CORSRule") is not None:
-        import capo_s3.types.cors_rules
-
-        out["cors_rules"] = capo_s3.types.cors_rules.deserialize_xml_flat(
-            el, "CORSRule"
-        )
-    else:
-        out["cors_rules"] = []
-    return out

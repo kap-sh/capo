@@ -26,23 +26,6 @@ class AIRecommendationInstanceDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationInstanceDetail) -> dict:
-    out: dict = {}
-    if "instance_type" in value:
-        import capo_sagemaker.types.ai_recommendation_instance_type
-
-        out["InstanceType"] = (
-            capo_sagemaker.types.ai_recommendation_instance_type.serialize_aws_json_1_1(
-                value["instance_type"]
-            )
-        )
-    if "instance_count" in value:
-        out["InstanceCount"] = value["instance_count"]
-    if "copy_count_per_instance" in value:
-        out["CopyCountPerInstance"] = value["copy_count_per_instance"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationInstanceDetail:
     out: AIRecommendationInstanceDetail = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:

@@ -38,37 +38,6 @@ def serialize_aws_json_1_0(value: StartOpportunityBulkJobRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StartOpportunityBulkJobRequest:
-    out: StartOpportunityBulkJobRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Catalog") is not None:
-        out["catalog"] = data["Catalog"]
-    else:
-        out["catalog"] = ""
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    else:
-        out["client_token"] = ""
-    if data.get("FileURI") is not None:
-        out["file_uri"] = data["FileURI"]
-    else:
-        out["file_uri"] = ""
-    if data.get("FileFormat") is not None:
-        import capo_partnercentral_selling.types.bulk_file_format
-
-        out["file_format"] = (
-            capo_partnercentral_selling.types.bulk_file_format.deserialize_aws_json_1_0(
-                data["FileFormat"]
-            )
-        )
-    else:
-        import typing
-
-        out["file_format"] = typing.cast(
-            "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat", ""
-        )
-    return out
-
-
 def redact_sensitive(value: StartOpportunityBulkJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_uri" in value:

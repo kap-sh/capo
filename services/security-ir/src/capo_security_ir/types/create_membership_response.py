@@ -14,12 +14,6 @@ class CreateMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMembershipResponse) -> dict:
-    out: dict = {}
-    out["membershipId"] = value["membership_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> CreateMembershipResponse:
     out: CreateMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("membershipId") is not None:

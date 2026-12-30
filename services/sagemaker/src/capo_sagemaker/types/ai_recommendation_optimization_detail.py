@@ -21,27 +21,6 @@ class AIRecommendationOptimizationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationOptimizationDetail) -> dict:
-    out: dict = {}
-    if "optimization_type" in value:
-        import capo_sagemaker.types.ai_recommendation_optimization_type
-
-        out["OptimizationType"] = (
-            capo_sagemaker.types.ai_recommendation_optimization_type.serialize_aws_json_1_1(
-                value["optimization_type"]
-            )
-        )
-    if "optimization_config" in value:
-        import capo_sagemaker.types.ai_recommendation_optimization_config_map
-
-        out["OptimizationConfig"] = (
-            capo_sagemaker.types.ai_recommendation_optimization_config_map.serialize_aws_json_1_1(
-                value["optimization_config"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AIRecommendationOptimizationDetail:
     out: AIRecommendationOptimizationDetail = {}  # type: ignore[typeddict-item]
     if data.get("OptimizationType") is not None:

@@ -46,56 +46,6 @@ class SnapshotInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: SnapshotInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "description" in value:
-        pairs.append((f"{key_prefix}Description", str(value["description"])))
-    if "tags" in value:
-        import capo_ec2.types.tag_list
-
-        capo_ec2.types.tag_list.serialize_ec2_query(
-            value["tags"], pairs, f"{key_prefix}TagSet"
-        )
-    if "encrypted" in value:
-        pairs.append(
-            (f"{key_prefix}Encrypted", "true" if value["encrypted"] else "false")
-        )
-    if "volume_id" in value:
-        pairs.append((f"{key_prefix}VolumeId", str(value["volume_id"])))
-    if "state" in value:
-        import capo_ec2.types.snapshot_state
-
-        capo_ec2.types.snapshot_state.serialize_ec2_query(
-            value["state"], pairs, f"{key_prefix}State"
-        )
-    if "volume_size" in value:
-        pairs.append((f"{key_prefix}VolumeSize", str(value["volume_size"])))
-    if "start_time" in value:
-        import capo_ec2.types.millisecond_date_time
-
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
-            value["start_time"], pairs, f"{key_prefix}StartTime"
-        )
-    if "progress" in value:
-        pairs.append((f"{key_prefix}Progress", str(value["progress"])))
-    if "owner_id" in value:
-        pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
-    if "snapshot_id" in value:
-        pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
-    if "outpost_arn" in value:
-        pairs.append((f"{key_prefix}OutpostArn", str(value["outpost_arn"])))
-    if "sse_type" in value:
-        import capo_ec2.types.sse_type
-
-        capo_ec2.types.sse_type.serialize_ec2_query(
-            value["sse_type"], pairs, f"{key_prefix}SseType"
-        )
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-
-
 def deserialize_ec2_query(el: Element) -> SnapshotInfo:
     out: SnapshotInfo = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")

@@ -17,19 +17,6 @@ class GetSubdomainsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSubdomainsResult) -> dict:
-    out: dict = {}
-    if "subdomains" in value:
-        import capo_lightsail.types.subdomain_list
-
-        out["subdomains"] = capo_lightsail.types.subdomain_list.serialize_aws_json_1_1(
-            value["subdomains"]
-        )
-    if "next_page_token" in value:
-        out["nextPageToken"] = value["next_page_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetSubdomainsResult:
     out: GetSubdomainsResult = {}  # type: ignore[typeddict-item]
     if data.get("subdomains") is not None:

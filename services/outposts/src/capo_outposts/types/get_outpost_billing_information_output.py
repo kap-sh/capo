@@ -25,33 +25,6 @@ class GetOutpostBillingInformationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutpostBillingInformationOutput) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "subscriptions" in value:
-        import capo_outposts.types.subscription_list
-
-        out["Subscriptions"] = capo_outposts.types.subscription_list.serialize_json(
-            value["subscriptions"]
-        )
-    if "contract_end_date" in value:
-        out["ContractEndDate"] = value["contract_end_date"]
-    if "payment_term" in value:
-        import capo_outposts.types.payment_term
-
-        out["PaymentTerm"] = capo_outposts.types.payment_term.serialize_json(
-            value["payment_term"]
-        )
-    if "payment_option" in value:
-        import capo_outposts.types.payment_option
-
-        out["PaymentOption"] = capo_outposts.types.payment_option.serialize_json(
-            value["payment_option"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetOutpostBillingInformationOutput:
     out: GetOutpostBillingInformationOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:

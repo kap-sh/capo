@@ -19,21 +19,6 @@ class DisableHttpEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: DisableHttpEndpointResponse, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "resource_arn" in value:
-        pairs.append((f"{key_prefix}ResourceArn", str(value["resource_arn"])))
-    if "http_endpoint_enabled" in value:
-        pairs.append(
-            (
-                f"{key_prefix}HttpEndpointEnabled",
-                "true" if value["http_endpoint_enabled"] else "false",
-            )
-        )
-
-
 def deserialize_query(el: Element) -> DisableHttpEndpointResponse:
     out: DisableHttpEndpointResponse = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")

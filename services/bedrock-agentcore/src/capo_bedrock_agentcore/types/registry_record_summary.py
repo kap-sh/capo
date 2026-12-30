@@ -47,43 +47,6 @@ class RegistryRecordSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordSummary) -> dict:
-    out: dict = {}
-    out["registryArn"] = value["registry_arn"]
-    out["recordArn"] = value["record_arn"]
-    out["recordId"] = value["record_id"]
-    out["name"] = value["name"]
-    if "description" in value:
-        out["description"] = value["description"]
-    import capo_bedrock_agentcore.types.descriptor_type
-
-    out["descriptorType"] = capo_bedrock_agentcore.types.descriptor_type.serialize_json(
-        value["descriptor_type"]
-    )
-    import capo_bedrock_agentcore.types.descriptors
-
-    out["descriptors"] = capo_bedrock_agentcore.types.descriptors.serialize_json(
-        value["descriptors"]
-    )
-    out["version"] = value["version"]
-    import capo_bedrock_agentcore.types.registry_record_status
-
-    out["status"] = capo_bedrock_agentcore.types.registry_record_status.serialize_json(
-        value["status"]
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["createdAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["created_at"]
-    )
-    import capo_bedrock_agentcore.types.date_timestamp
-
-    out["updatedAt"] = capo_bedrock_agentcore.types.date_timestamp.serialize_json(
-        value["updated_at"]
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> RegistryRecordSummary:
     out: RegistryRecordSummary = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:

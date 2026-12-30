@@ -31,39 +31,6 @@ class MultiplexProgram(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexProgram) -> dict:
-    out: dict = {}
-    if "channel_id" in value:
-        out["channelId"] = value["channel_id"]
-    if "multiplex_program_settings" in value:
-        import capo_medialive.types.multiplex_program_settings
-
-        out["multiplexProgramSettings"] = (
-            capo_medialive.types.multiplex_program_settings.serialize_json(
-                value["multiplex_program_settings"]
-            )
-        )
-    if "packet_identifiers_map" in value:
-        import capo_medialive.types.multiplex_program_packet_identifiers_map
-
-        out["packetIdentifiersMap"] = (
-            capo_medialive.types.multiplex_program_packet_identifiers_map.serialize_json(
-                value["packet_identifiers_map"]
-            )
-        )
-    if "pipeline_details" in value:
-        import capo_medialive.types.__list_of_multiplex_program_pipeline_detail
-
-        out["pipelineDetails"] = (
-            capo_medialive.types.__list_of_multiplex_program_pipeline_detail.serialize_json(
-                value["pipeline_details"]
-            )
-        )
-    if "program_name" in value:
-        out["programName"] = value["program_name"]
-    return out
-
-
 def deserialize_json(data: dict) -> MultiplexProgram:
     out: MultiplexProgram = {}  # type: ignore[typeddict-item]
     if data.get("channelId") is not None:

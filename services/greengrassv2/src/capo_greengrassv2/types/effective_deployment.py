@@ -45,47 +45,6 @@ class EffectiveDeployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EffectiveDeployment) -> dict:
-    out: dict = {}
-    out["deploymentId"] = value["deployment_id"]
-    out["deploymentName"] = value["deployment_name"]
-    if "iot_job_id" in value:
-        out["iotJobId"] = value["iot_job_id"]
-    if "iot_job_arn" in value:
-        out["iotJobArn"] = value["iot_job_arn"]
-    if "description" in value:
-        out["description"] = value["description"]
-    out["targetArn"] = value["target_arn"]
-    import capo_greengrassv2.types.effective_deployment_execution_status
-
-    out["coreDeviceExecutionStatus"] = (
-        capo_greengrassv2.types.effective_deployment_execution_status.serialize_json(
-            value["core_device_execution_status"]
-        )
-    )
-    if "reason" in value:
-        out["reason"] = value["reason"]
-    import capo_greengrassv2.types.timestamp
-
-    out["creationTimestamp"] = capo_greengrassv2.types.timestamp.serialize_json(
-        value["creation_timestamp"]
-    )
-    import capo_greengrassv2.types.timestamp
-
-    out["modifiedTimestamp"] = capo_greengrassv2.types.timestamp.serialize_json(
-        value["modified_timestamp"]
-    )
-    if "status_details" in value:
-        import capo_greengrassv2.types.effective_deployment_status_details
-
-        out["statusDetails"] = (
-            capo_greengrassv2.types.effective_deployment_status_details.serialize_json(
-                value["status_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EffectiveDeployment:
     out: EffectiveDeployment = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:

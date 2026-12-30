@@ -17,19 +17,6 @@ class GetPartitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPartitionsResponse) -> dict:
-    out: dict = {}
-    if "partitions" in value:
-        import capo_glue.types.partition_list
-
-        out["Partitions"] = capo_glue.types.partition_list.serialize_aws_json_1_1(
-            value["partitions"]
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GetPartitionsResponse:
     out: GetPartitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Partitions") is not None:

@@ -23,16 +23,6 @@ class StorageLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLocation) -> dict:
-    out: dict = {}
-    out["Bucket"] = value["bucket"]
-    out["RepoPrefixLocation"] = value["repo_prefix_location"]
-    out["GeneratedPrefixLocation"] = value["generated_prefix_location"]
-    out["BinaryPrefixLocation"] = value["binary_prefix_location"]
-    out["ManifestPrefixLocation"] = value["manifest_prefix_location"]
-    return out
-
-
 def deserialize_json(data: dict) -> StorageLocation:
     out: StorageLocation = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:

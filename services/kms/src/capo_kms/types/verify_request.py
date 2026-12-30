@@ -69,59 +69,6 @@ def serialize_aws_json_1_1(value: VerifyRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VerifyRequest:
-    out: VerifyRequest = {}  # type: ignore[typeddict-item]
-    if data.get("KeyId") is not None:
-        out["key_id"] = data["KeyId"]
-    else:
-        out["key_id"] = ""
-    if data.get("Message") is not None:
-        import capo_kms.types.plaintext_type
-
-        out["message"] = capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
-            data["Message"]
-        )
-    else:
-        out["message"] = b""
-    if data.get("MessageType") is not None:
-        import capo_kms.types.message_type
-
-        out["message_type"] = capo_kms.types.message_type.deserialize_aws_json_1_1(
-            data["MessageType"]
-        )
-    if data.get("Signature") is not None:
-        import capo_kms.types.ciphertext_type
-
-        out["signature"] = capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
-            data["Signature"]
-        )
-    else:
-        out["signature"] = b""
-    if data.get("SigningAlgorithm") is not None:
-        import capo_kms.types.signing_algorithm_spec
-
-        out["signing_algorithm"] = (
-            capo_kms.types.signing_algorithm_spec.deserialize_aws_json_1_1(
-                data["SigningAlgorithm"]
-            )
-        )
-    else:
-        import typing
-
-        out["signing_algorithm"] = typing.cast(
-            "capo_kms.types.signing_algorithm_spec.SigningAlgorithmSpec", ""
-        )
-    if data.get("GrantTokens") is not None:
-        import capo_kms.types.grant_token_list
-
-        out["grant_tokens"] = capo_kms.types.grant_token_list.deserialize_aws_json_1_1(
-            data["GrantTokens"]
-        )
-    if data.get("DryRun") is not None:
-        out["dry_run"] = data["DryRun"]
-    return out
-
-
 def redact_sensitive(value: VerifyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:

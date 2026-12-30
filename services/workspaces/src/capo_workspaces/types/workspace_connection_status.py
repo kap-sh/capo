@@ -28,37 +28,6 @@ class WorkspaceConnectionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceConnectionStatus) -> dict:
-    out: dict = {}
-    if "workspace_id" in value:
-        out["WorkspaceId"] = value["workspace_id"]
-    if "connection_state" in value:
-        import capo_workspaces.types.connection_state
-
-        out["ConnectionState"] = (
-            capo_workspaces.types.connection_state.serialize_aws_json_1_1(
-                value["connection_state"]
-            )
-        )
-    if "connection_state_check_timestamp" in value:
-        import capo_workspaces.types.timestamp
-
-        out["ConnectionStateCheckTimestamp"] = (
-            capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-                value["connection_state_check_timestamp"]
-            )
-        )
-    if "last_known_user_connection_timestamp" in value:
-        import capo_workspaces.types.timestamp
-
-        out["LastKnownUserConnectionTimestamp"] = (
-            capo_workspaces.types.timestamp.serialize_aws_json_1_1(
-                value["last_known_user_connection_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> WorkspaceConnectionStatus:
     out: WorkspaceConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
@@ -91,35 +60,6 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceConnectionStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceConnectionStatus) -> dict:
-    out: dict = {}
-    if "workspace_id" in value:
-        out["WorkspaceId"] = value["workspace_id"]
-    if "connection_state" in value:
-        import capo_workspaces.types.connection_state
-
-        out["ConnectionState"] = capo_workspaces.types.connection_state.serialize_cbor(
-            value["connection_state"]
-        )
-    if "connection_state_check_timestamp" in value:
-        import capo_workspaces.types.timestamp
-
-        out["ConnectionStateCheckTimestamp"] = (
-            capo_workspaces.types.timestamp.serialize_cbor(
-                value["connection_state_check_timestamp"]
-            )
-        )
-    if "last_known_user_connection_timestamp" in value:
-        import capo_workspaces.types.timestamp
-
-        out["LastKnownUserConnectionTimestamp"] = (
-            capo_workspaces.types.timestamp.serialize_cbor(
-                value["last_known_user_connection_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> WorkspaceConnectionStatus:
     out: WorkspaceConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:

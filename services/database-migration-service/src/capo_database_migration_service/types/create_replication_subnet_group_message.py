@@ -50,38 +50,3 @@ def serialize_aws_json_1_1(value: CreateReplicationSubnetGroupMessage) -> dict:
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateReplicationSubnetGroupMessage:
-    out: CreateReplicationSubnetGroupMessage = {}  # type: ignore[typeddict-item]
-    if data.get("ReplicationSubnetGroupIdentifier") is not None:
-        out["replication_subnet_group_identifier"] = data[
-            "ReplicationSubnetGroupIdentifier"
-        ]
-    else:
-        out["replication_subnet_group_identifier"] = ""
-    if data.get("ReplicationSubnetGroupDescription") is not None:
-        out["replication_subnet_group_description"] = data[
-            "ReplicationSubnetGroupDescription"
-        ]
-    else:
-        out["replication_subnet_group_description"] = ""
-    if data.get("SubnetIds") is not None:
-        import capo_database_migration_service.types.subnet_identifier_list
-
-        out["subnet_ids"] = (
-            capo_database_migration_service.types.subnet_identifier_list.deserialize_aws_json_1_1(
-                data["SubnetIds"]
-            )
-        )
-    else:
-        out["subnet_ids"] = []
-    if data.get("Tags") is not None:
-        import capo_database_migration_service.types.tag_list
-
-        out["tags"] = (
-            capo_database_migration_service.types.tag_list.deserialize_aws_json_1_1(
-                data["Tags"]
-            )
-        )
-    return out

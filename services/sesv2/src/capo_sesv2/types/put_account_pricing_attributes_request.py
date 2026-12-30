@@ -20,16 +20,3 @@ def serialize_json(value: PutAccountPricingAttributesRequest) -> dict:
 
     out["Plan"] = capo_sesv2.types.pricing_plan.serialize_json(value["plan"])
     return out
-
-
-def deserialize_json(data: dict) -> PutAccountPricingAttributesRequest:
-    out: PutAccountPricingAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Plan") is not None:
-        import capo_sesv2.types.pricing_plan
-
-        out["plan"] = capo_sesv2.types.pricing_plan.deserialize_json(data["Plan"])
-    else:
-        import typing
-
-        out["plan"] = typing.cast("capo_sesv2.types.pricing_plan.PricingPlan", "")
-    return out

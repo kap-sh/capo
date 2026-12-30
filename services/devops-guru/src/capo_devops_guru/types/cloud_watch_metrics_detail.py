@@ -44,40 +44,6 @@ class CloudWatchMetricsDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchMetricsDetail) -> dict:
-    out: dict = {}
-    if "metric_name" in value:
-        out["MetricName"] = value["metric_name"]
-    if "namespace" in value:
-        out["Namespace"] = value["namespace"]
-    if "dimensions" in value:
-        import capo_devops_guru.types.cloud_watch_metrics_dimensions
-
-        out["Dimensions"] = (
-            capo_devops_guru.types.cloud_watch_metrics_dimensions.serialize_json(
-                value["dimensions"]
-            )
-        )
-    if "stat" in value:
-        import capo_devops_guru.types.cloud_watch_metrics_stat
-
-        out["Stat"] = capo_devops_guru.types.cloud_watch_metrics_stat.serialize_json(
-            value["stat"]
-        )
-    if "unit" in value:
-        out["Unit"] = value["unit"]
-    out["Period"] = value.get("period", 0)
-    if "metric_data_summary" in value:
-        import capo_devops_guru.types.cloud_watch_metrics_data_summary
-
-        out["MetricDataSummary"] = (
-            capo_devops_guru.types.cloud_watch_metrics_data_summary.serialize_json(
-                value["metric_data_summary"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CloudWatchMetricsDetail:
     out: CloudWatchMetricsDetail = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:

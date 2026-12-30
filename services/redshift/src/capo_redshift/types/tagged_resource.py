@@ -21,20 +21,6 @@ class TaggedResource(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TaggedResource, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "tag" in value:
-        import capo_redshift.types.tag
-
-        capo_redshift.types.tag.serialize_query(value["tag"], pairs, f"{key_prefix}Tag")
-    if "resource_name" in value:
-        pairs.append((f"{key_prefix}ResourceName", str(value["resource_name"])))
-    if "resource_type" in value:
-        pairs.append((f"{key_prefix}ResourceType", str(value["resource_type"])))
-
-
 def deserialize_query(el: Element) -> TaggedResource:
     out: TaggedResource = {}  # type: ignore[typeddict-item]
     child_tag = el.find("Tag")

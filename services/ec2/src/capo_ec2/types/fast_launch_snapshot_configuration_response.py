@@ -16,18 +16,6 @@ class FastLaunchSnapshotConfigurationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
-    value: FastLaunchSnapshotConfigurationResponse,
-    pairs: list[tuple[str, str]],
-    prefix: str,
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "target_resource_count" in value:
-        pairs.append(
-            (f"{key_prefix}TargetResourceCount", str(value["target_resource_count"]))
-        )
-
-
 def deserialize_ec2_query(el: Element) -> FastLaunchSnapshotConfigurationResponse:
     out: FastLaunchSnapshotConfigurationResponse = {}  # type: ignore[typeddict-item]
     child_target_resource_count = el.find("targetResourceCount")

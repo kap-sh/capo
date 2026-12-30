@@ -55,26 +55,3 @@ def serialize_aws_json_1_0(value: UpdatePoolRequest) -> dict:
     if "deletion_protection_enabled" in value:
         out["DeletionProtectionEnabled"] = value["deletion_protection_enabled"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> UpdatePoolRequest:
-    out: UpdatePoolRequest = {}  # type: ignore[typeddict-item]
-    if data.get("PoolId") is not None:
-        out["pool_id"] = data["PoolId"]
-    else:
-        out["pool_id"] = ""
-    if data.get("TwoWayEnabled") is not None:
-        out["two_way_enabled"] = data["TwoWayEnabled"]
-    if data.get("TwoWayChannelArn") is not None:
-        out["two_way_channel_arn"] = data["TwoWayChannelArn"]
-    if data.get("TwoWayChannelRole") is not None:
-        out["two_way_channel_role"] = data["TwoWayChannelRole"]
-    if data.get("SelfManagedOptOutsEnabled") is not None:
-        out["self_managed_opt_outs_enabled"] = data["SelfManagedOptOutsEnabled"]
-    if data.get("OptOutListName") is not None:
-        out["opt_out_list_name"] = data["OptOutListName"]
-    if data.get("SharedRoutesEnabled") is not None:
-        out["shared_routes_enabled"] = data["SharedRoutesEnabled"]
-    if data.get("DeletionProtectionEnabled") is not None:
-        out["deletion_protection_enabled"] = data["DeletionProtectionEnabled"]
-    return out

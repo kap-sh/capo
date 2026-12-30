@@ -20,16 +20,3 @@ class GetEnvironmentCredentialsInput(TypedDict, closed=True):
 def serialize_json(value: GetEnvironmentCredentialsInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_json(data: dict) -> GetEnvironmentCredentialsInput:
-    out: GetEnvironmentCredentialsInput = {}  # type: ignore[typeddict-item]
-    if data.get("domainIdentifier") is not None:
-        out["domain_identifier"] = data["domainIdentifier"]
-    else:
-        out["domain_identifier"] = ""
-    if data.get("environmentIdentifier") is not None:
-        out["environment_identifier"] = data["environmentIdentifier"]
-    else:
-        out["environment_identifier"] = ""
-    return out

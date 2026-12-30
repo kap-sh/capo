@@ -37,24 +37,3 @@ def serialize_json(value: RedshiftDataShareDetails) -> dict:
     if "view" in value:
         out["View"] = value["view"]
     return out
-
-
-def deserialize_json(data: dict) -> RedshiftDataShareDetails:
-    out: RedshiftDataShareDetails = {}  # type: ignore[typeddict-item]
-    if data.get("Arn") is not None:
-        out["arn"] = data["Arn"]
-    else:
-        out["arn"] = ""
-    if data.get("Database") is not None:
-        out["database"] = data["Database"]
-    else:
-        out["database"] = ""
-    if data.get("Function") is not None:
-        out["function"] = data["Function"]
-    if data.get("Table") is not None:
-        out["table"] = data["Table"]
-    if data.get("Schema") is not None:
-        out["schema"] = data["Schema"]
-    if data.get("View") is not None:
-        out["view"] = data["View"]
-    return out

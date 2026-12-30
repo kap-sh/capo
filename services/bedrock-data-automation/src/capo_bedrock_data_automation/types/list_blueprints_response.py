@@ -15,18 +15,6 @@ class ListBlueprintsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBlueprintsResponse) -> dict:
-    out: dict = {}
-    import capo_bedrock_data_automation.types.blueprints
-
-    out["blueprints"] = capo_bedrock_data_automation.types.blueprints.serialize_json(
-        value["blueprints"]
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListBlueprintsResponse:
     out: ListBlueprintsResponse = {}  # type: ignore[typeddict-item]
     if data.get("blueprints") is not None:

@@ -18,14 +18,3 @@ def serialize_json(value: AssetPermissions) -> list:
     for item in value:
         out.append(capo_datazone.types.asset_permission.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> AssetPermissions:
-    import capo_datazone.types.asset_permission
-
-    out: AssetPermissions = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_datazone.types.asset_permission.deserialize_json(item))
-    return out

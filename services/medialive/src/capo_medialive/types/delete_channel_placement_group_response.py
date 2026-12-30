@@ -30,39 +30,6 @@ class DeleteChannelPlacementGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteChannelPlacementGroupResponse) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "channels" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["channels"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["channels"]
-        )
-    if "cluster_id" in value:
-        out["clusterId"] = value["cluster_id"]
-    if "id" in value:
-        out["id"] = value["id"]
-    if "name" in value:
-        out["name"] = value["name"]
-    if "nodes" in value:
-        import capo_medialive.types.__list_of__string
-
-        out["nodes"] = capo_medialive.types.__list_of__string.serialize_json(
-            value["nodes"]
-        )
-    if "state" in value:
-        import capo_medialive.types.channel_placement_group_state
-
-        out["state"] = (
-            capo_medialive.types.channel_placement_group_state.serialize_json(
-                value["state"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DeleteChannelPlacementGroupResponse:
     out: DeleteChannelPlacementGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

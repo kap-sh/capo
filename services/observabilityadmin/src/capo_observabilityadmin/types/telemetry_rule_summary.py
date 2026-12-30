@@ -36,43 +36,6 @@ class TelemetryRuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryRuleSummary) -> dict:
-    out: dict = {}
-    if "rule_name" in value:
-        out["RuleName"] = value["rule_name"]
-    if "rule_arn" in value:
-        out["RuleArn"] = value["rule_arn"]
-    if "created_time_stamp" in value:
-        out["CreatedTimeStamp"] = value["created_time_stamp"]
-    if "last_update_time_stamp" in value:
-        out["LastUpdateTimeStamp"] = value["last_update_time_stamp"]
-    if "resource_type" in value:
-        import capo_observabilityadmin.types.resource_type
-
-        out["ResourceType"] = (
-            capo_observabilityadmin.types.resource_type.serialize_json(
-                value["resource_type"]
-            )
-        )
-    if "telemetry_type" in value:
-        import capo_observabilityadmin.types.telemetry_type
-
-        out["TelemetryType"] = (
-            capo_observabilityadmin.types.telemetry_type.serialize_json(
-                value["telemetry_type"]
-            )
-        )
-    if "telemetry_source_types" in value:
-        import capo_observabilityadmin.types.telemetry_source_types
-
-        out["TelemetrySourceTypes"] = (
-            capo_observabilityadmin.types.telemetry_source_types.serialize_json(
-                value["telemetry_source_types"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> TelemetryRuleSummary:
     out: TelemetryRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:

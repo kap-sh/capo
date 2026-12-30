@@ -26,31 +26,6 @@ class Node(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Node) -> dict:
-    out: dict = {}
-    if "node_id" in value:
-        out["NodeId"] = value["node_id"]
-    if "endpoint" in value:
-        import capo_dax.types.endpoint
-
-        out["Endpoint"] = capo_dax.types.endpoint.serialize_aws_json_1_1(
-            value["endpoint"]
-        )
-    if "node_create_time" in value:
-        import capo_dax.types.t_stamp
-
-        out["NodeCreateTime"] = capo_dax.types.t_stamp.serialize_aws_json_1_1(
-            value["node_create_time"]
-        )
-    if "availability_zone" in value:
-        out["AvailabilityZone"] = value["availability_zone"]
-    if "node_status" in value:
-        out["NodeStatus"] = value["node_status"]
-    if "parameter_group_status" in value:
-        out["ParameterGroupStatus"] = value["parameter_group_status"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("NodeId") is not None:

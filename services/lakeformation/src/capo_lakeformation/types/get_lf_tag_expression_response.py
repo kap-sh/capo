@@ -27,23 +27,6 @@ class GetLFTagExpressionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLFTagExpressionResponse) -> dict:
-    out: dict = {}
-    if "name" in value:
-        out["Name"] = value["name"]
-    if "description" in value:
-        out["Description"] = value["description"]
-    if "catalog_id" in value:
-        out["CatalogId"] = value["catalog_id"]
-    if "expression" in value:
-        import capo_lakeformation.types.expression
-
-        out["Expression"] = capo_lakeformation.types.expression.serialize_json(
-            value["expression"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetLFTagExpressionResponse:
     out: GetLFTagExpressionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:

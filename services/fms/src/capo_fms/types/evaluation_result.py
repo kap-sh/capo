@@ -22,21 +22,6 @@ class EvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationResult) -> dict:
-    out: dict = {}
-    if "compliance_status" in value:
-        import capo_fms.types.policy_compliance_status_type
-
-        out["ComplianceStatus"] = (
-            capo_fms.types.policy_compliance_status_type.serialize_aws_json_1_1(
-                value["compliance_status"]
-            )
-        )
-    out["ViolatorCount"] = value.get("violator_count", 0)
-    out["EvaluationLimitExceeded"] = value.get("evaluation_limit_exceeded", False)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceStatus") is not None:
@@ -59,21 +44,6 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvaluationResult) -> dict:
-    out: dict = {}
-    if "compliance_status" in value:
-        import capo_fms.types.policy_compliance_status_type
-
-        out["ComplianceStatus"] = (
-            capo_fms.types.policy_compliance_status_type.serialize_cbor(
-                value["compliance_status"]
-            )
-        )
-    out["ViolatorCount"] = value.get("violator_count", 0)
-    out["EvaluationLimitExceeded"] = value.get("evaluation_limit_exceeded", False)
-    return out
-
-
 def deserialize_cbor(data: dict) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceStatus") is not None:

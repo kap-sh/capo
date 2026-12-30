@@ -23,28 +23,6 @@ class TrackedActionLastAccessed(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: TrackedActionLastAccessed, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "action_name" in value:
-        pairs.append((f"{key_prefix}ActionName", str(value["action_name"])))
-    if "last_accessed_entity" in value:
-        pairs.append(
-            (f"{key_prefix}LastAccessedEntity", str(value["last_accessed_entity"]))
-        )
-    if "last_accessed_time" in value:
-        import capo_iam.types.date_type
-
-        capo_iam.types.date_type.serialize_query(
-            value["last_accessed_time"], pairs, f"{key_prefix}LastAccessedTime"
-        )
-    if "last_accessed_region" in value:
-        pairs.append(
-            (f"{key_prefix}LastAccessedRegion", str(value["last_accessed_region"]))
-        )
-
-
 def deserialize_query(el: Element) -> TrackedActionLastAccessed:
     out: TrackedActionLastAccessed = {}  # type: ignore[typeddict-item]
     child_action_name = el.find("ActionName")

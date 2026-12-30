@@ -19,21 +19,6 @@ class ListTestCaseExecutionRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTestCaseExecutionRecordsResponse) -> dict:
-    out: dict = {}
-    if "execution_records" in value:
-        import capo_connect.types.execution_record_list
-
-        out["ExecutionRecords"] = (
-            capo_connect.types.execution_record_list.serialize_json(
-                value["execution_records"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListTestCaseExecutionRecordsResponse:
     out: ListTestCaseExecutionRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionRecords") is not None:

@@ -37,38 +37,3 @@ def serialize_json(value: DiscoveryData) -> dict:
         value["capability_arns"]
     )
     return out
-
-
-def deserialize_json(data: dict) -> DiscoveryData:
-    out: DiscoveryData = {}  # type: ignore[typeddict-item]
-    if data.get("publicIpAddresses") is not None:
-        import capo_groundstation.types.ip_address_list
-
-        out["public_ip_addresses"] = (
-            capo_groundstation.types.ip_address_list.deserialize_json(
-                data["publicIpAddresses"]
-            )
-        )
-    else:
-        out["public_ip_addresses"] = []
-    if data.get("privateIpAddresses") is not None:
-        import capo_groundstation.types.ip_address_list
-
-        out["private_ip_addresses"] = (
-            capo_groundstation.types.ip_address_list.deserialize_json(
-                data["privateIpAddresses"]
-            )
-        )
-    else:
-        out["private_ip_addresses"] = []
-    if data.get("capabilityArns") is not None:
-        import capo_groundstation.types.capability_arn_list
-
-        out["capability_arns"] = (
-            capo_groundstation.types.capability_arn_list.deserialize_json(
-                data["capabilityArns"]
-            )
-        )
-    else:
-        out["capability_arns"] = []
-    return out

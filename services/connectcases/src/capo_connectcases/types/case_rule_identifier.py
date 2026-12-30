@@ -23,14 +23,3 @@ def serialize_json(value: CaseRuleIdentifier) -> dict:
     if "name" in value:
         out["name"] = value["name"]
     return out
-
-
-def deserialize_json(data: dict) -> CaseRuleIdentifier:
-    out: CaseRuleIdentifier = {}  # type: ignore[typeddict-item]
-    if data.get("id") is not None:
-        out["id"] = data["id"]
-    else:
-        out["id"] = "NULL"
-    if data.get("name") is not None:
-        out["name"] = data["name"]
-    return out

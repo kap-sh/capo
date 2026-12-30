@@ -21,21 +21,6 @@ class ListRecommendedActionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRecommendedActionsResponse) -> dict:
-    out: dict = {}
-    if "recommended_actions" in value:
-        import capo_compute_optimizer_automation.types.recommended_actions
-
-        out["recommendedActions"] = (
-            capo_compute_optimizer_automation.types.recommended_actions.serialize_aws_json_1_0(
-                value["recommended_actions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListRecommendedActionsResponse:
     out: ListRecommendedActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActions") is not None:
@@ -52,21 +37,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListRecommendedActionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRecommendedActionsResponse) -> dict:
-    out: dict = {}
-    if "recommended_actions" in value:
-        import capo_compute_optimizer_automation.types.recommended_actions
-
-        out["recommendedActions"] = (
-            capo_compute_optimizer_automation.types.recommended_actions.serialize_cbor(
-                value["recommended_actions"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_cbor(data: dict) -> ListRecommendedActionsResponse:
     out: ListRecommendedActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActions") is not None:

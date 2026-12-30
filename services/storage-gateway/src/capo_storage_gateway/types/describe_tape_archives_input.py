@@ -35,20 +35,3 @@ def serialize_aws_json_1_1(value: DescribeTapeArchivesInput) -> dict:
     if "limit" in value:
         out["Limit"] = value["limit"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeTapeArchivesInput:
-    out: DescribeTapeArchivesInput = {}  # type: ignore[typeddict-item]
-    if data.get("TapeARNs") is not None:
-        import capo_storage_gateway.types.tape_ar_ns
-
-        out["tape_ar_ns"] = (
-            capo_storage_gateway.types.tape_ar_ns.deserialize_aws_json_1_1(
-                data["TapeARNs"]
-            )
-        )
-    if data.get("Marker") is not None:
-        out["marker"] = data["Marker"]
-    if data.get("Limit") is not None:
-        out["limit"] = data["Limit"]
-    return out

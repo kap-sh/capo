@@ -21,27 +21,6 @@ class BatchUpdateFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateFindingsResponse) -> dict:
-    out: dict = {}
-    if "processed_findings" in value:
-        import capo_securityhub.types.aws_security_finding_identifier_list
-
-        out["ProcessedFindings"] = (
-            capo_securityhub.types.aws_security_finding_identifier_list.serialize_json(
-                value["processed_findings"]
-            )
-        )
-    if "unprocessed_findings" in value:
-        import capo_securityhub.types.batch_update_findings_unprocessed_findings_list
-
-        out["UnprocessedFindings"] = (
-            capo_securityhub.types.batch_update_findings_unprocessed_findings_list.serialize_json(
-                value["unprocessed_findings"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> BatchUpdateFindingsResponse:
     out: BatchUpdateFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcessedFindings") is not None:

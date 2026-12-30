@@ -37,26 +37,3 @@ def serialize_json(value: AssociateProfileRequest) -> dict:
     if "priority" in value:
         out["Priority"] = value["priority"]
     return out
-
-
-def deserialize_json(data: dict) -> AssociateProfileRequest:
-    out: AssociateProfileRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ProfileId") is not None:
-        out["profile_id"] = data["ProfileId"]
-    else:
-        out["profile_id"] = ""
-    if data.get("ResourceId") is not None:
-        out["resource_id"] = data["ResourceId"]
-    else:
-        out["resource_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Tags") is not None:
-        import capo_route53profiles.types.tag_list
-
-        out["tags"] = capo_route53profiles.types.tag_list.deserialize_json(data["Tags"])
-    if data.get("Priority") is not None:
-        out["priority"] = data["Priority"]
-    return out

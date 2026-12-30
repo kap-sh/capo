@@ -55,32 +55,3 @@ def serialize_json(value: UpdateAttachmentNatConfigurationRequest) -> dict:
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
-
-
-def deserialize_json(data: dict) -> UpdateAttachmentNatConfigurationRequest:
-    out: UpdateAttachmentNatConfigurationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AttachmentId") is not None:
-        out["attachment_id"] = data["AttachmentId"]
-    else:
-        out["attachment_id"] = ""
-    if data.get("NatGatewaySupport") is not None:
-        import capo_networkmanager.types.nat_gateway_support_value
-
-        out["nat_gateway_support"] = (
-            capo_networkmanager.types.nat_gateway_support_value.deserialize_json(
-                data["NatGatewaySupport"]
-            )
-        )
-    if data.get("NatSystemRouteSupport") is not None:
-        out["nat_system_route_support"] = data["NatSystemRouteSupport"]
-    if data.get("NatGatewayRules") is not None:
-        import capo_networkmanager.types.nat_rule_request_list
-
-        out["nat_gateway_rules"] = (
-            capo_networkmanager.types.nat_rule_request_list.deserialize_json(
-                data["NatGatewayRules"]
-            )
-        )
-    if data.get("ClientToken") is not None:
-        out["client_token"] = data["ClientToken"]
-    return out

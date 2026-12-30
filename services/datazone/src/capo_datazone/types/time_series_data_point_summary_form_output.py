@@ -29,24 +29,6 @@ class TimeSeriesDataPointSummaryFormOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSeriesDataPointSummaryFormOutput) -> dict:
-    out: dict = {}
-    out["formName"] = value["form_name"]
-    out["typeIdentifier"] = value["type_identifier"]
-    if "type_revision" in value:
-        out["typeRevision"] = value["type_revision"]
-    import capo_datazone.types._prelude.timestamp
-
-    out["timestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
-        value["timestamp"]
-    )
-    if "content_summary" in value:
-        out["contentSummary"] = value["content_summary"]
-    if "id" in value:
-        out["id"] = value["id"]
-    return out
-
-
 def deserialize_json(data: dict) -> TimeSeriesDataPointSummaryFormOutput:
     out: TimeSeriesDataPointSummaryFormOutput = {}  # type: ignore[typeddict-item]
     if data.get("formName") is not None:

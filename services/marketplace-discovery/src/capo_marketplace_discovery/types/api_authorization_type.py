@@ -11,9 +11,5 @@ ApiAuthorizationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiAuthorizationType) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ApiAuthorizationType:
     return cast(ApiAuthorizationType, data)

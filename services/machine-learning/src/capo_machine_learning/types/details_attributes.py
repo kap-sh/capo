@@ -10,9 +10,5 @@ DetailsAttributes: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetailsAttributes) -> str:
-    return value
-
-
 def deserialize_aws_json_1_1(data: str) -> DetailsAttributes:
     return cast(DetailsAttributes, data)

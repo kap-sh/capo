@@ -36,32 +36,3 @@ def serialize_json(value: CreateNamespaceRequest) -> dict:
 
         out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateNamespaceRequest:
-    out: CreateNamespaceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("AwsAccountId") is not None:
-        out["aws_account_id"] = data["AwsAccountId"]
-    else:
-        out["aws_account_id"] = ""
-    if data.get("Namespace") is not None:
-        out["namespace"] = data["Namespace"]
-    else:
-        out["namespace"] = ""
-    if data.get("IdentityStore") is not None:
-        import capo_quicksight.types.identity_store
-
-        out["identity_store"] = capo_quicksight.types.identity_store.deserialize_json(
-            data["IdentityStore"]
-        )
-    else:
-        import typing
-
-        out["identity_store"] = typing.cast(
-            "capo_quicksight.types.identity_store.IdentityStore", ""
-        )
-    if data.get("Tags") is not None:
-        import capo_quicksight.types.tag_list
-
-        out["tags"] = capo_quicksight.types.tag_list.deserialize_json(data["Tags"])
-    return out

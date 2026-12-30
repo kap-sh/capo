@@ -33,32 +33,6 @@ class PermissionSetAssignment(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PermissionSetAssignment) -> dict:
-    out: dict = {}
-    out["assignmentId"] = value["assignment_id"]
-    import capo_assurance.types.principal_type
-
-    out["principalType"] = capo_assurance.types.principal_type.serialize_cbor(
-        value["principal_type"]
-    )
-    out["principalId"] = value["principal_id"]
-    out["permissionSetId"] = value["permission_set_id"]
-    if "scope_type" in value:
-        import capo_assurance.types.scope_type
-
-        out["scopeType"] = capo_assurance.types.scope_type.serialize_cbor(
-            value["scope_type"]
-        )
-    if "scope_id" in value:
-        out["scopeId"] = value["scope_id"]
-    import capo_assurance.types._prelude.timestamp
-
-    out["createdAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
-        value["created_at"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> PermissionSetAssignment:
     out: PermissionSetAssignment = {}  # type: ignore[typeddict-item]
     if data.get("assignmentId") is not None:

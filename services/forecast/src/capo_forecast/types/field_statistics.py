@@ -12,15 +12,6 @@ FieldStatistics: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: FieldStatistics) -> dict:
-    out: dict = {}
-    for key, value in input_to_serialize.items():
-        import capo_forecast.types.statistics
-
-        out[key] = capo_forecast.types.statistics.serialize_aws_json_1_1(value)
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> FieldStatistics:
     out: FieldStatistics = {}
     for key, value in data.items():

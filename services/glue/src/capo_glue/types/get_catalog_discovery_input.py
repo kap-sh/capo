@@ -11,8 +11,3 @@ class GetCatalogDiscoveryInput(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: GetCatalogDiscoveryInput) -> dict:
     out: dict = {}
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetCatalogDiscoveryInput:
-    out: GetCatalogDiscoveryInput = {}  # type: ignore[typeddict-item]
-    return out

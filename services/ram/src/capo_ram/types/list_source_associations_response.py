@@ -19,21 +19,6 @@ class ListSourceAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSourceAssociationsResponse) -> dict:
-    out: dict = {}
-    if "source_associations" in value:
-        import capo_ram.types.associated_source_list
-
-        out["sourceAssociations"] = (
-            capo_ram.types.associated_source_list.serialize_json(
-                value["source_associations"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListSourceAssociationsResponse:
     out: ListSourceAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceAssociations") is not None:

@@ -18,13 +18,3 @@ class ListTagsForResourceRequest(TypedDict, closed=True):
 # --- restXml ser/de ---
 def serialize_xml(value: ListTagsForResourceRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
-
-
-def deserialize_xml(el: Element) -> ListTagsForResourceRequest:
-    out: ListTagsForResourceRequest = {}  # type: ignore[typeddict-item]
-    child_resource = el.find("Resource")
-    if child_resource is not None:
-        out["resource"] = str(child_resource.text or "")
-    else:
-        out["resource"] = ""
-    return out

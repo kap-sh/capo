@@ -17,19 +17,6 @@ class ListRateBasedRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRateBasedRulesResponse) -> dict:
-    out: dict = {}
-    if "next_marker" in value:
-        out["NextMarker"] = value["next_marker"]
-    if "rules" in value:
-        import capo_waf_regional.types.rule_summaries
-
-        out["Rules"] = capo_waf_regional.types.rule_summaries.serialize_aws_json_1_1(
-            value["rules"]
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListRateBasedRulesResponse:
     out: ListRateBasedRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:

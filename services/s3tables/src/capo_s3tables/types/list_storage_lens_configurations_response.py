@@ -17,20 +17,6 @@ class ListStorageLensConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStorageLensConfigurationsResponse) -> dict:
-    out: dict = {}
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    import capo_s3tables.types.storage_lens_configuration_summary_list
-
-    out["storageLensConfigurations"] = (
-        capo_s3tables.types.storage_lens_configuration_summary_list.serialize_json(
-            value["storage_lens_configurations"]
-        )
-    )
-    return out
-
-
 def deserialize_json(data: dict) -> ListStorageLensConfigurationsResponse:
     out: ListStorageLensConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:

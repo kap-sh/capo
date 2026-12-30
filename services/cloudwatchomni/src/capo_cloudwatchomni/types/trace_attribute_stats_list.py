@@ -11,15 +11,6 @@ TraceAttributeStatsList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceAttributeStatsList) -> list:
-    import capo_cloudwatchomni.types.trace_attribute_stats
-
-    out: list = []
-    for item in value:
-        out.append(capo_cloudwatchomni.types.trace_attribute_stats.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> TraceAttributeStatsList:
     import capo_cloudwatchomni.types.trace_attribute_stats
 

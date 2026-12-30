@@ -13,12 +13,3 @@ def serialize_cbor(value: SloReportBurnRateInput) -> dict:
     out: dict = {}
     out["windowMinutes"] = value.get("window_minutes", 60)
     return out
-
-
-def deserialize_cbor(data: dict) -> SloReportBurnRateInput:
-    out: SloReportBurnRateInput = {}  # type: ignore[typeddict-item]
-    if data.get("windowMinutes") is not None:
-        out["window_minutes"] = data["windowMinutes"]
-    else:
-        out["window_minutes"] = 60
-    return out

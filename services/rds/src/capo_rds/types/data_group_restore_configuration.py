@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.data_group_identifier
     import capo_rds.types.encryption_context_map
@@ -41,25 +39,3 @@ def serialize_query(
         )
     if "kms_key_id" in value:
         pairs.append((f"{key_prefix}KmsKeyId", str(value["kms_key_id"])))
-
-
-def deserialize_query(el: Element) -> DataGroupRestoreConfiguration:
-    out: DataGroupRestoreConfiguration = {}  # type: ignore[typeddict-item]
-    child_data_group_identifier = el.find("DataGroupIdentifier")
-    if child_data_group_identifier is not None:
-        out["data_group_identifier"] = str(child_data_group_identifier.text or "")
-    else:
-        out["data_group_identifier"] = ""
-    child_additional_encryption_context = el.find("AdditionalEncryptionContext")
-    if child_additional_encryption_context is not None:
-        import capo_rds.types.encryption_context_map
-
-        out["additional_encryption_context"] = (
-            capo_rds.types.encryption_context_map.deserialize_query(
-                child_additional_encryption_context
-            )
-        )
-    child_kms_key_id = el.find("KmsKeyId")
-    if child_kms_key_id is not None:
-        out["kms_key_id"] = str(child_kms_key_id.text or "")
-    return out

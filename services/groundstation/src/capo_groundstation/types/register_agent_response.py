@@ -14,13 +14,6 @@ class RegisterAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterAgentResponse) -> dict:
-    out: dict = {}
-    if "agent_id" in value:
-        out["agentId"] = value["agent_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> RegisterAgentResponse:
     out: RegisterAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:

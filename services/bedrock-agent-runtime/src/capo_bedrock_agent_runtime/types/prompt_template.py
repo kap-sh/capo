@@ -23,13 +23,6 @@ def serialize_json(value: PromptTemplate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PromptTemplate:
-    out: PromptTemplate = {}  # type: ignore[typeddict-item]
-    if data.get("textPromptTemplate") is not None:
-        out["text_prompt_template"] = data["textPromptTemplate"]
-    return out
-
-
 def redact_sensitive(value: PromptTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_prompt_template" in value:

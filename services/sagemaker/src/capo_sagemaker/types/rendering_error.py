@@ -16,15 +16,6 @@ class RenderingError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenderingError) -> dict:
-    out: dict = {}
-    if "code" in value:
-        out["Code"] = value["code"]
-    if "message" in value:
-        out["Message"] = value["message"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> RenderingError:
     out: RenderingError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:

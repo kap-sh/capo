@@ -9,15 +9,6 @@ TaskOutputList: TypeAlias = list["capo_context.types.task_output.TaskOutput"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskOutputList) -> list:
-    import capo_context.types.task_output
-
-    out: list = []
-    for item in value:
-        out.append(capo_context.types.task_output.serialize_cbor(item))
-    return out
-
-
 def deserialize_cbor(data: list) -> TaskOutputList:
     import capo_context.types.task_output
 

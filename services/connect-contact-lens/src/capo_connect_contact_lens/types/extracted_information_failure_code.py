@@ -12,9 +12,5 @@ ExtractedInformationFailureCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractedInformationFailureCode) -> str:
-    return value
-
-
 def deserialize_json(data: str) -> ExtractedInformationFailureCode:
     return cast(ExtractedInformationFailureCode, data)

@@ -20,16 +20,3 @@ def serialize_aws_json_1_1(value: DescribeApplicationOperationRequest) -> dict:
     out["ApplicationName"] = value["application_name"]
     out["OperationId"] = value["operation_id"]
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationOperationRequest:
-    out: DescribeApplicationOperationRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationName") is not None:
-        out["application_name"] = data["ApplicationName"]
-    else:
-        out["application_name"] = ""
-    if data.get("OperationId") is not None:
-        out["operation_id"] = data["OperationId"]
-    else:
-        out["operation_id"] = ""
-    return out

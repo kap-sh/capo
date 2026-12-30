@@ -27,31 +27,6 @@ class Widget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Widget) -> dict:
-    out: dict = {}
-    if "query_alias" in value:
-        out["QueryAlias"] = value["query_alias"]
-    if "query_statement" in value:
-        out["QueryStatement"] = value["query_statement"]
-    if "query_parameters" in value:
-        import capo_cloudtrail.types.query_parameters
-
-        out["QueryParameters"] = (
-            capo_cloudtrail.types.query_parameters.serialize_aws_json_1_1(
-                value["query_parameters"]
-            )
-        )
-    if "view_properties" in value:
-        import capo_cloudtrail.types.view_properties_map
-
-        out["ViewProperties"] = (
-            capo_cloudtrail.types.view_properties_map.serialize_aws_json_1_1(
-                value["view_properties"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> Widget:
     out: Widget = {}  # type: ignore[typeddict-item]
     if data.get("QueryAlias") is not None:

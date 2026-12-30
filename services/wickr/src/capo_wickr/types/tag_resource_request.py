@@ -23,18 +23,3 @@ def serialize_json(value: TagResourceRequest) -> dict:
 
     out["tags"] = capo_wickr.types.network_tags.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> TagResourceRequest:
-    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
-    if data.get("arn") is not None:
-        out["arn"] = data["arn"]
-    else:
-        out["arn"] = ""
-    if data.get("tags") is not None:
-        import capo_wickr.types.network_tags
-
-        out["tags"] = capo_wickr.types.network_tags.deserialize_json(data["tags"])
-    else:
-        out["tags"] = {}
-    return out

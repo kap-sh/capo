@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.blue_green_deployment_identifier
     import capo_rds.types.boolean_optional
@@ -36,16 +34,3 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}DeleteTarget", "true" if value["delete_target"] else "false")
         )
-
-
-def deserialize_query(el: Element) -> DeleteBlueGreenDeploymentRequest:
-    out: DeleteBlueGreenDeploymentRequest = {}  # type: ignore[typeddict-item]
-    child_blue_green_deployment_identifier = el.find("BlueGreenDeploymentIdentifier")
-    if child_blue_green_deployment_identifier is not None:
-        out["blue_green_deployment_identifier"] = str(
-            child_blue_green_deployment_identifier.text or ""
-        )
-    child_delete_target = el.find("DeleteTarget")
-    if child_delete_target is not None:
-        out["delete_target"] = (child_delete_target.text or "").lower() == "true"
-    return out

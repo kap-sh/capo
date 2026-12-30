@@ -55,53 +55,6 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: User) -> dict:
-    out: dict = {}
-    if "user_id" in value:
-        out["userId"] = value["user_id"]
-    if "first_name" in value:
-        out["firstName"] = value["first_name"]
-    if "last_name" in value:
-        out["lastName"] = value["last_name"]
-    if "username" in value:
-        out["username"] = value["username"]
-    if "security_groups" in value:
-        import capo_wickr.types.security_group_id_list
-
-        out["securityGroups"] = capo_wickr.types.security_group_id_list.serialize_json(
-            value["security_groups"]
-        )
-    if "is_admin" in value:
-        out["isAdmin"] = value["is_admin"]
-    if "suspended" in value:
-        out["suspended"] = value["suspended"]
-    if "status" in value:
-        out["status"] = value["status"]
-    if "otp_enabled" in value:
-        out["otpEnabled"] = value["otp_enabled"]
-    if "scim_id" in value:
-        out["scimId"] = value["scim_id"]
-    if "type" in value:
-        out["type"] = value["type"]
-    if "cell" in value:
-        out["cell"] = value["cell"]
-    if "country_code" in value:
-        out["countryCode"] = value["country_code"]
-    if "challenge_failures" in value:
-        out["challengeFailures"] = value["challenge_failures"]
-    if "is_invite_expired" in value:
-        out["isInviteExpired"] = value["is_invite_expired"]
-    if "is_user" in value:
-        out["isUser"] = value["is_user"]
-    if "invite_code" in value:
-        out["inviteCode"] = value["invite_code"]
-    if "code_validation" in value:
-        out["codeValidation"] = value["code_validation"]
-    if "uname" in value:
-        out["uname"] = value["uname"]
-    return out
-
-
 def deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:

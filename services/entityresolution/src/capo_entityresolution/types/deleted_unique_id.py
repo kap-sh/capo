@@ -14,12 +14,6 @@ class DeletedUniqueId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletedUniqueId) -> dict:
-    out: dict = {}
-    out["uniqueId"] = value["unique_id"]
-    return out
-
-
 def deserialize_json(data: dict) -> DeletedUniqueId:
     out: DeletedUniqueId = {}  # type: ignore[typeddict-item]
     if data.get("uniqueId") is not None:

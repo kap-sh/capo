@@ -56,32 +56,3 @@ def serialize_json(value: TopicReplicationUpdate) -> dict:
             )
         )
     return out
-
-
-def deserialize_json(data: dict) -> TopicReplicationUpdate:
-    out: TopicReplicationUpdate = {}  # type: ignore[typeddict-item]
-    if data.get("copyAccessControlListsForTopics") is not None:
-        out["copy_access_control_lists_for_topics"] = data[
-            "copyAccessControlListsForTopics"
-        ]
-    if data.get("copyTopicConfigurations") is not None:
-        out["copy_topic_configurations"] = data["copyTopicConfigurations"]
-    if data.get("detectAndCopyNewTopics") is not None:
-        out["detect_and_copy_new_topics"] = data["detectAndCopyNewTopics"]
-    if data.get("topicsToExclude") is not None:
-        import capo_kafka.types.__list_of__string_max249
-
-        out["topics_to_exclude"] = (
-            capo_kafka.types.__list_of__string_max249.deserialize_json(
-                data["topicsToExclude"]
-            )
-        )
-    if data.get("topicsToReplicate") is not None:
-        import capo_kafka.types.__list_of__string_max249
-
-        out["topics_to_replicate"] = (
-            capo_kafka.types.__list_of__string_max249.deserialize_json(
-                data["topicsToReplicate"]
-            )
-        )
-    return out

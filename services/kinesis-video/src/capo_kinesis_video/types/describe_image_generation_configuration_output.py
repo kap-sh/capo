@@ -16,19 +16,6 @@ class DescribeImageGenerationConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeImageGenerationConfigurationOutput) -> dict:
-    out: dict = {}
-    if "image_generation_configuration" in value:
-        import capo_kinesis_video.types.image_generation_configuration
-
-        out["ImageGenerationConfiguration"] = (
-            capo_kinesis_video.types.image_generation_configuration.serialize_json(
-                value["image_generation_configuration"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeImageGenerationConfigurationOutput:
     out: DescribeImageGenerationConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("ImageGenerationConfiguration") is not None:

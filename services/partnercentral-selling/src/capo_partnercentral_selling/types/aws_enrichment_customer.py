@@ -38,43 +38,6 @@ class AwsEnrichmentCustomer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AwsEnrichmentCustomer) -> dict:
-    out: dict = {}
-    if "account_name" in value:
-        out["AccountName"] = value["account_name"]
-    if "industry" in value:
-        out["Industry"] = value["industry"]
-    if "sub_industry" in value:
-        out["SubIndustry"] = value["sub_industry"]
-    if "sector" in value:
-        out["Sector"] = value["sector"]
-    if "segment" in value:
-        out["Segment"] = value["segment"]
-    if "company_size" in value:
-        out["CompanySize"] = value["company_size"]
-    if "region" in value:
-        out["Region"] = value["region"]
-    if "sub_region" in value:
-        out["SubRegion"] = value["sub_region"]
-    if "geo" in value:
-        out["Geo"] = value["geo"]
-    if "country" in value:
-        out["Country"] = value["country"]
-    if "customer_account_planning_qualification" in value:
-        out["CustomerAccountPlanningQualification"] = value[
-            "customer_account_planning_qualification"
-        ]
-    if "eligible_programs" in value:
-        import capo_partnercentral_selling.types.eligible_program_list
-
-        out["EligiblePrograms"] = (
-            capo_partnercentral_selling.types.eligible_program_list.serialize_aws_json_1_0(
-                value["eligible_programs"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> AwsEnrichmentCustomer:
     out: AwsEnrichmentCustomer = {}  # type: ignore[typeddict-item]
     if data.get("AccountName") is not None:

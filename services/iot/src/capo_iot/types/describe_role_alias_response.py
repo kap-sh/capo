@@ -16,19 +16,6 @@ class DescribeRoleAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRoleAliasResponse) -> dict:
-    out: dict = {}
-    if "role_alias_description" in value:
-        import capo_iot.types.role_alias_description
-
-        out["roleAliasDescription"] = (
-            capo_iot.types.role_alias_description.serialize_json(
-                value["role_alias_description"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> DescribeRoleAliasResponse:
     out: DescribeRoleAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleAliasDescription") is not None:

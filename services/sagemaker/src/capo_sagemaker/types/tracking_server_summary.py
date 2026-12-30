@@ -39,45 +39,6 @@ class TrackingServerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrackingServerSummary) -> dict:
-    out: dict = {}
-    if "tracking_server_arn" in value:
-        out["TrackingServerArn"] = value["tracking_server_arn"]
-    if "tracking_server_name" in value:
-        out["TrackingServerName"] = value["tracking_server_name"]
-    if "creation_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["CreationTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["creation_time"]
-        )
-    if "last_modified_time" in value:
-        import capo_sagemaker.types.timestamp
-
-        out["LastModifiedTime"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
-            value["last_modified_time"]
-        )
-    if "tracking_server_status" in value:
-        import capo_sagemaker.types.tracking_server_status
-
-        out["TrackingServerStatus"] = (
-            capo_sagemaker.types.tracking_server_status.serialize_aws_json_1_1(
-                value["tracking_server_status"]
-            )
-        )
-    if "is_active" in value:
-        import capo_sagemaker.types.is_tracking_server_active
-
-        out["IsActive"] = (
-            capo_sagemaker.types.is_tracking_server_active.serialize_aws_json_1_1(
-                value["is_active"]
-            )
-        )
-    if "mlflow_version" in value:
-        out["MlflowVersion"] = value["mlflow_version"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> TrackingServerSummary:
     out: TrackingServerSummary = {}  # type: ignore[typeddict-item]
     if data.get("TrackingServerArn") is not None:

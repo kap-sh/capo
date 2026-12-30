@@ -50,37 +50,6 @@ class UpdatePoolResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePoolResult) -> dict:
-    out: dict = {}
-    if "pool_arn" in value:
-        out["PoolArn"] = value["pool_arn"]
-    if "pool_id" in value:
-        out["PoolId"] = value["pool_id"]
-    if "status" in value:
-        out["Status"] = value["status"]
-    if "message_type" in value:
-        out["MessageType"] = value["message_type"]
-    out["TwoWayEnabled"] = value.get("two_way_enabled", False)
-    if "two_way_channel_arn" in value:
-        out["TwoWayChannelArn"] = value["two_way_channel_arn"]
-    if "two_way_channel_role" in value:
-        out["TwoWayChannelRole"] = value["two_way_channel_role"]
-    out["SelfManagedOptOutsEnabled"] = value.get("self_managed_opt_outs_enabled", False)
-    if "opt_out_list_name" in value:
-        out["OptOutListName"] = value["opt_out_list_name"]
-    out["SharedRoutesEnabled"] = value.get("shared_routes_enabled", False)
-    out["DeletionProtectionEnabled"] = value.get("deletion_protection_enabled", False)
-    if "created_timestamp" in value:
-        import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
-
-        out["CreatedTimestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
-                value["created_timestamp"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> UpdatePoolResult:
     out: UpdatePoolResult = {}  # type: ignore[typeddict-item]
     if data.get("PoolArn") is not None:

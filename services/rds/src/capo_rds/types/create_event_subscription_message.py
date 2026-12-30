@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_rds._protocol.xml import Element
-
 if TYPE_CHECKING:
     import capo_rds.types.boolean_optional
     import capo_rds.types.event_categories_list
@@ -63,41 +61,3 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
-
-
-def deserialize_query(el: Element) -> CreateEventSubscriptionMessage:
-    out: CreateEventSubscriptionMessage = {}  # type: ignore[typeddict-item]
-    child_subscription_name = el.find("SubscriptionName")
-    if child_subscription_name is not None:
-        out["subscription_name"] = str(child_subscription_name.text or "")
-    child_sns_topic_arn = el.find("SnsTopicArn")
-    if child_sns_topic_arn is not None:
-        out["sns_topic_arn"] = str(child_sns_topic_arn.text or "")
-    child_source_type = el.find("SourceType")
-    if child_source_type is not None:
-        out["source_type"] = str(child_source_type.text or "")
-    child_event_categories = el.find("EventCategories")
-    if child_event_categories is not None:
-        import capo_rds.types.event_categories_list
-
-        out["event_categories"] = (
-            capo_rds.types.event_categories_list.deserialize_query(
-                child_event_categories
-            )
-        )
-    child_source_ids = el.find("SourceIds")
-    if child_source_ids is not None:
-        import capo_rds.types.source_ids_list
-
-        out["source_ids"] = capo_rds.types.source_ids_list.deserialize_query(
-            child_source_ids
-        )
-    child_enabled = el.find("Enabled")
-    if child_enabled is not None:
-        out["enabled"] = (child_enabled.text or "").lower() == "true"
-    child_tags = el.find("Tags")
-    if child_tags is not None:
-        import capo_rds.types.tag_list
-
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
-    return out

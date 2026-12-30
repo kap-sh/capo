@@ -18,12 +18,3 @@ def serialize_aws_json_1_0(value: DeleteRcsAgentRequest) -> dict:
     out: dict = {}
     out["RcsAgentId"] = value["rcs_agent_id"]
     return out
-
-
-def deserialize_aws_json_1_0(data: dict) -> DeleteRcsAgentRequest:
-    out: DeleteRcsAgentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("RcsAgentId") is not None:
-        out["rcs_agent_id"] = data["RcsAgentId"]
-    else:
-        out["rcs_agent_id"] = ""
-    return out

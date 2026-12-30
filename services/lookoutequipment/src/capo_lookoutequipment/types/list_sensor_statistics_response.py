@@ -19,21 +19,6 @@ class ListSensorStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListSensorStatisticsResponse) -> dict:
-    out: dict = {}
-    if "sensor_statistics_summaries" in value:
-        import capo_lookoutequipment.types.sensor_statistics_summaries
-
-        out["SensorStatisticsSummaries"] = (
-            capo_lookoutequipment.types.sensor_statistics_summaries.serialize_aws_json_1_0(
-                value["sensor_statistics_summaries"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> ListSensorStatisticsResponse:
     out: ListSensorStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SensorStatisticsSummaries") is not None:

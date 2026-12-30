@@ -13,16 +13,6 @@ class SemanticError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SemanticError) -> dict:
-    out: dict = {}
-    out["problem"] = value["problem"]
-    if "item" in value:
-        out["item"] = value["item"]
-    if "value" in value:
-        out["value"] = value["value"]
-    return out
-
-
 def deserialize_json(data: dict) -> SemanticError:
     out: SemanticError = {}  # type: ignore[typeddict-item]
     if data.get("problem") is not None:

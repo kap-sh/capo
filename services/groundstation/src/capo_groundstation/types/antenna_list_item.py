@@ -22,14 +22,6 @@ class AntennaListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AntennaListItem) -> dict:
-    out: dict = {}
-    out["groundStationName"] = value["ground_station_name"]
-    out["antennaName"] = value["antenna_name"]
-    out["region"] = value["region"]
-    return out
-
-
 def deserialize_json(data: dict) -> AntennaListItem:
     out: AntennaListItem = {}  # type: ignore[typeddict-item]
     if data.get("groundStationName") is not None:

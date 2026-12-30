@@ -41,28 +41,3 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
 
         out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
     return out
-
-
-def deserialize_json(data: dict) -> CreateEnvironmentRequest:
-    out: CreateEnvironmentRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ApplicationId") is not None:
-        out["application_id"] = data["ApplicationId"]
-    else:
-        out["application_id"] = ""
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("Monitors") is not None:
-        import capo_appconfig.types.monitor_list
-
-        out["monitors"] = capo_appconfig.types.monitor_list.deserialize_json(
-            data["Monitors"]
-        )
-    if data.get("Tags") is not None:
-        import capo_appconfig.types.tag_map
-
-        out["tags"] = capo_appconfig.types.tag_map.deserialize_json(data["Tags"])
-    return out

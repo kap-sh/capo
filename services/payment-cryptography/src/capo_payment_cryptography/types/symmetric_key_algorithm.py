@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.paymentcryptography#SymmetricKeyAlgorithm``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 SymmetricKeyAlgorithm: TypeAlias = Literal[
     "TDES_2KEY",
@@ -18,7 +18,3 @@ SymmetricKeyAlgorithm: TypeAlias = Literal[
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: SymmetricKeyAlgorithm) -> str:
     return value
-
-
-def deserialize_aws_json_1_0(data: str) -> SymmetricKeyAlgorithm:
-    return cast(SymmetricKeyAlgorithm, data)

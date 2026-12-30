@@ -24,17 +24,6 @@ class FailedBatchAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailedBatchAssociationSummary) -> dict:
-    out: dict = {}
-    if "resource_arn" in value:
-        out["ResourceArn"] = value["resource_arn"]
-    if "error_code" in value:
-        out["ErrorCode"] = value["error_code"]
-    if "error_message" in value:
-        out["ErrorMessage"] = value["error_message"]
-    return out
-
-
 def deserialize_json(data: dict) -> FailedBatchAssociationSummary:
     out: FailedBatchAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:

@@ -24,29 +24,6 @@ class UserTurnSlotOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserTurnSlotOutput) -> dict:
-    out: dict = {}
-    if "value" in value:
-        out["value"] = value["value"]
-    if "values" in value:
-        import capo_lex_models_v2.types.user_turn_slot_output_list
-
-        out["values"] = (
-            capo_lex_models_v2.types.user_turn_slot_output_list.serialize_json(
-                value["values"]
-            )
-        )
-    if "sub_slots" in value:
-        import capo_lex_models_v2.types.user_turn_slot_output_map
-
-        out["subSlots"] = (
-            capo_lex_models_v2.types.user_turn_slot_output_map.serialize_json(
-                value["sub_slots"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> UserTurnSlotOutput:
     out: UserTurnSlotOutput = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:

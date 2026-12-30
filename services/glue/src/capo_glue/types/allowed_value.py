@@ -19,14 +19,6 @@ class AllowedValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllowedValue) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    out["Value"] = value["value"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> AllowedValue:
     out: AllowedValue = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

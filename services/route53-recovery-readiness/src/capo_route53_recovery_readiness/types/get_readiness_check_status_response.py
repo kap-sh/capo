@@ -27,37 +27,6 @@ class GetReadinessCheckStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetReadinessCheckStatusResponse) -> dict:
-    out: dict = {}
-    if "messages" in value:
-        import capo_route53_recovery_readiness.types.__list_of_message
-
-        out["messages"] = (
-            capo_route53_recovery_readiness.types.__list_of_message.serialize_json(
-                value["messages"]
-            )
-        )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    if "readiness" in value:
-        import capo_route53_recovery_readiness.types.readiness
-
-        out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.serialize_json(
-                value["readiness"]
-            )
-        )
-    if "resources" in value:
-        import capo_route53_recovery_readiness.types.__list_of_resource_result
-
-        out["resources"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource_result.serialize_json(
-                value["resources"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetReadinessCheckStatusResponse:
     out: GetReadinessCheckStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:

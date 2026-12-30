@@ -27,38 +27,6 @@ class InferSNOMEDCTResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferSNOMEDCTResponse) -> dict:
-    out: dict = {}
-    import capo_comprehendmedical.types.snomedct_entity_list
-
-    out["Entities"] = (
-        capo_comprehendmedical.types.snomedct_entity_list.serialize_aws_json_1_1(
-            value["entities"]
-        )
-    )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    if "model_version" in value:
-        out["ModelVersion"] = value["model_version"]
-    if "snomedct_details" in value:
-        import capo_comprehendmedical.types.snomedct_details
-
-        out["SNOMEDCTDetails"] = (
-            capo_comprehendmedical.types.snomedct_details.serialize_aws_json_1_1(
-                value["snomedct_details"]
-            )
-        )
-    if "characters" in value:
-        import capo_comprehendmedical.types.characters
-
-        out["Characters"] = (
-            capo_comprehendmedical.types.characters.serialize_aws_json_1_1(
-                value["characters"]
-            )
-        )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> InferSNOMEDCTResponse:
     out: InferSNOMEDCTResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
@@ -95,34 +63,6 @@ def deserialize_aws_json_1_1(data: dict) -> InferSNOMEDCTResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InferSNOMEDCTResponse) -> dict:
-    out: dict = {}
-    import capo_comprehendmedical.types.snomedct_entity_list
-
-    out["Entities"] = capo_comprehendmedical.types.snomedct_entity_list.serialize_cbor(
-        value["entities"]
-    )
-    if "pagination_token" in value:
-        out["PaginationToken"] = value["pagination_token"]
-    if "model_version" in value:
-        out["ModelVersion"] = value["model_version"]
-    if "snomedct_details" in value:
-        import capo_comprehendmedical.types.snomedct_details
-
-        out["SNOMEDCTDetails"] = (
-            capo_comprehendmedical.types.snomedct_details.serialize_cbor(
-                value["snomedct_details"]
-            )
-        )
-    if "characters" in value:
-        import capo_comprehendmedical.types.characters
-
-        out["Characters"] = capo_comprehendmedical.types.characters.serialize_cbor(
-            value["characters"]
-        )
-    return out
-
-
 def deserialize_cbor(data: dict) -> InferSNOMEDCTResponse:
     out: InferSNOMEDCTResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:

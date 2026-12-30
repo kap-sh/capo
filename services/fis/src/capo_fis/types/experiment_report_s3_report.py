@@ -21,15 +21,6 @@ class ExperimentReportS3Report(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentReportS3Report) -> dict:
-    out: dict = {}
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "report_type" in value:
-        out["reportType"] = value["report_type"]
-    return out
-
-
 def deserialize_json(data: dict) -> ExperimentReportS3Report:
     out: ExperimentReportS3Report = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:

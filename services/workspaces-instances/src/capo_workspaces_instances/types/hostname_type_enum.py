@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workspacesinstances#HostnameTypeEnum``."""
 
-from typing import Literal, TypeAlias, cast
+from typing import Literal, TypeAlias
 
 HostnameTypeEnum: TypeAlias = Literal[
     "ip-name",
@@ -13,14 +13,6 @@ def serialize_aws_json_1_0(value: HostnameTypeEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> HostnameTypeEnum:
-    return cast(HostnameTypeEnum, data)
-
-
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: HostnameTypeEnum) -> str:
     return value
-
-
-def deserialize_cbor(data: str) -> HostnameTypeEnum:
-    return cast(HostnameTypeEnum, data)

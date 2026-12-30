@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 from capo_s3._protocol.xml import Element, SubElement
-from capo_s3.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_s3.types.account_id
@@ -43,20 +42,3 @@ def serialize_xml(value: DeleteObjectsRequest, parent: Element, tag: str) -> Non
     import capo_s3.types.delete
 
     capo_s3.types.delete.serialize_xml(value["delete"], el, "Delete")
-
-
-def deserialize_xml(el: Element) -> DeleteObjectsRequest:
-    out: DeleteObjectsRequest = {}  # type: ignore[typeddict-item]
-    child_bucket = el.find("Bucket")
-    if child_bucket is not None:
-        out["bucket"] = str(child_bucket.text or "")
-    else:
-        out["bucket"] = ""
-    child_delete = el.find("Delete")
-    if child_delete is not None:
-        import capo_s3.types.delete
-
-        out["delete"] = capo_s3.types.delete.deserialize_xml(child_delete)
-    else:
-        raise DeserializationError("DeleteObjectsRequest.delete required")
-    return out

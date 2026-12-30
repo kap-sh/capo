@@ -16,14 +16,3 @@ def serialize_json(value: FilterList) -> list:
     for item in value:
         out.append(capo_elasticsearch_service.types.filter.serialize_json(item))
     return out
-
-
-def deserialize_json(data: list) -> FilterList:
-    import capo_elasticsearch_service.types.filter
-
-    out: FilterList = []
-    for item in data:
-        if item is None:
-            continue
-        out.append(capo_elasticsearch_service.types.filter.deserialize_json(item))
-    return out

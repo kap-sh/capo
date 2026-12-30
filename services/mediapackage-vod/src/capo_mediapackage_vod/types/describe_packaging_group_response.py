@@ -35,39 +35,6 @@ class DescribePackagingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePackagingGroupResponse) -> dict:
-    out: dict = {}
-    if "approximate_asset_count" in value:
-        out["approximateAssetCount"] = value["approximate_asset_count"]
-    if "arn" in value:
-        out["arn"] = value["arn"]
-    if "authorization" in value:
-        import capo_mediapackage_vod.types.authorization
-
-        out["authorization"] = capo_mediapackage_vod.types.authorization.serialize_json(
-            value["authorization"]
-        )
-    if "created_at" in value:
-        out["createdAt"] = value["created_at"]
-    if "domain_name" in value:
-        out["domainName"] = value["domain_name"]
-    if "egress_access_logs" in value:
-        import capo_mediapackage_vod.types.egress_access_logs
-
-        out["egressAccessLogs"] = (
-            capo_mediapackage_vod.types.egress_access_logs.serialize_json(
-                value["egress_access_logs"]
-            )
-        )
-    if "id" in value:
-        out["id"] = value["id"]
-    if "tags" in value:
-        import capo_mediapackage_vod.types.tags
-
-        out["tags"] = capo_mediapackage_vod.types.tags.serialize_json(value["tags"])
-    return out
-
-
 def deserialize_json(data: dict) -> DescribePackagingGroupResponse:
     out: DescribePackagingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("approximateAssetCount") is not None:

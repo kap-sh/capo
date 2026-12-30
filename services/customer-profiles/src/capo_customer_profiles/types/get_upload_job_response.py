@@ -48,57 +48,6 @@ class GetUploadJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUploadJobResponse) -> dict:
-    out: dict = {}
-    if "job_id" in value:
-        out["JobId"] = value["job_id"]
-    if "display_name" in value:
-        out["DisplayName"] = value["display_name"]
-    if "status" in value:
-        import capo_customer_profiles.types.upload_job_status
-
-        out["Status"] = capo_customer_profiles.types.upload_job_status.serialize_json(
-            value["status"]
-        )
-    if "status_reason" in value:
-        import capo_customer_profiles.types.status_reason
-
-        out["StatusReason"] = capo_customer_profiles.types.status_reason.serialize_json(
-            value["status_reason"]
-        )
-    if "created_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CreatedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "completed_at" in value:
-        import capo_customer_profiles.types.timestamp
-
-        out["CompletedAt"] = capo_customer_profiles.types.timestamp.serialize_json(
-            value["completed_at"]
-        )
-    if "fields" in value:
-        import capo_customer_profiles.types.field_map
-
-        out["Fields"] = capo_customer_profiles.types.field_map.serialize_json(
-            value["fields"]
-        )
-    if "unique_key" in value:
-        out["UniqueKey"] = value["unique_key"]
-    if "results_summary" in value:
-        import capo_customer_profiles.types.results_summary
-
-        out["ResultsSummary"] = (
-            capo_customer_profiles.types.results_summary.serialize_json(
-                value["results_summary"]
-            )
-        )
-    if "data_expiry" in value:
-        out["DataExpiry"] = value["data_expiry"]
-    return out
-
-
 def deserialize_json(data: dict) -> GetUploadJobResponse:
     out: GetUploadJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:

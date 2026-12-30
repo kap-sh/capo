@@ -22,33 +22,6 @@ class GetAssociatedResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssociatedResourceResponse) -> dict:
-    out: dict = {}
-    if "resource" in value:
-        import capo_service_catalog_appregistry.types.resource
-
-        out["resource"] = (
-            capo_service_catalog_appregistry.types.resource.serialize_json(
-                value["resource"]
-            )
-        )
-    if "options" in value:
-        import capo_service_catalog_appregistry.types.options
-
-        out["options"] = capo_service_catalog_appregistry.types.options.serialize_json(
-            value["options"]
-        )
-    if "application_tag_result" in value:
-        import capo_service_catalog_appregistry.types.application_tag_result
-
-        out["applicationTagResult"] = (
-            capo_service_catalog_appregistry.types.application_tag_result.serialize_json(
-                value["application_tag_result"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> GetAssociatedResourceResponse:
     out: GetAssociatedResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:

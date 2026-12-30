@@ -16,16 +16,6 @@ class RejectDelegationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RejectDelegationOutput) -> dict:
-    out: dict = {}
-    import capo_coda.types.delegation_transition
-
-    out["Delegation"] = capo_coda.types.delegation_transition.serialize_aws_json_1_0(
-        value["delegation"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_0(data: dict) -> RejectDelegationOutput:
     out: RejectDelegationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Delegation") is not None:

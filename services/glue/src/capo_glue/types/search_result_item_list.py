@@ -11,15 +11,6 @@ SearchResultItemList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchResultItemList) -> list:
-    import capo_glue.types.search_result_item
-
-    out: list = []
-    for item in value:
-        out.append(capo_glue.types.search_result_item.serialize_aws_json_1_1(item))
-    return out
-
-
 def deserialize_aws_json_1_1(data: list) -> SearchResultItemList:
     import capo_glue.types.search_result_item
 

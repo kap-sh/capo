@@ -20,27 +20,6 @@ class EbsVolumeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsVolumeDetails) -> dict:
-    out: dict = {}
-    if "scanned_volume_details" in value:
-        import capo_guardduty.types.volume_details
-
-        out["scannedVolumeDetails"] = (
-            capo_guardduty.types.volume_details.serialize_json(
-                value["scanned_volume_details"]
-            )
-        )
-    if "skipped_volume_details" in value:
-        import capo_guardduty.types.volume_details
-
-        out["skippedVolumeDetails"] = (
-            capo_guardduty.types.volume_details.serialize_json(
-                value["skipped_volume_details"]
-            )
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> EbsVolumeDetails:
     out: EbsVolumeDetails = {}  # type: ignore[typeddict-item]
     if data.get("scannedVolumeDetails") is not None:

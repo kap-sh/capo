@@ -14,18 +14,8 @@ ApplicationVersionStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ApplicationVersionStatus) -> str:
-    return value
-
-
 def from_query_text(text: str) -> ApplicationVersionStatus:
     return cast(ApplicationVersionStatus, text)
-
-
-def serialize_query(
-    value: ApplicationVersionStatus, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    pairs.append((prefix, to_query_text(value)))
 
 
 def deserialize_query(el: Element) -> ApplicationVersionStatus:

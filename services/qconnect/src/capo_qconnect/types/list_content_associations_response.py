@@ -17,20 +17,6 @@ class ListContentAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContentAssociationsResponse) -> dict:
-    out: dict = {}
-    import capo_qconnect.types.content_association_summary_list
-
-    out["contentAssociationSummaries"] = (
-        capo_qconnect.types.content_association_summary_list.serialize_json(
-            value["content_association_summaries"]
-        )
-    )
-    if "next_token" in value:
-        out["nextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_json(data: dict) -> ListContentAssociationsResponse:
     out: ListContentAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentAssociationSummaries") is not None:

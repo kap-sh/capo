@@ -27,17 +27,6 @@ def serialize_aws_json_1_0(value: PrepareQueryRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PrepareQueryRequest:
-    out: PrepareQueryRequest = {}  # type: ignore[typeddict-item]
-    if data.get("QueryString") is not None:
-        out["query_string"] = data["QueryString"]
-    else:
-        out["query_string"] = ""
-    if data.get("ValidateOnly") is not None:
-        out["validate_only"] = data["ValidateOnly"]
-    return out
-
-
 def redact_sensitive(value: PrepareQueryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:

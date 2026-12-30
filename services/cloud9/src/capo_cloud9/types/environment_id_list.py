@@ -9,9 +9,5 @@ EnvironmentIdList: TypeAlias = list["capo_cloud9.types.environment_id.Environmen
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnvironmentIdList) -> list:
-    return list(value)
-
-
 def deserialize_aws_json_1_1(data: list) -> EnvironmentIdList:
     return [item for item in data if item is not None]

@@ -21,20 +21,6 @@ class SecondaryClusterInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: SecondaryClusterInfo, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "availability_zone" in value:
-        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
-    if "cluster_nodes" in value:
-        import capo_redshift.types.cluster_nodes_list
-
-        capo_redshift.types.cluster_nodes_list.serialize_query(
-            value["cluster_nodes"], pairs, f"{key_prefix}ClusterNodes"
-        )
-
-
 def deserialize_query(el: Element) -> SecondaryClusterInfo:
     out: SecondaryClusterInfo = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("AvailabilityZone")

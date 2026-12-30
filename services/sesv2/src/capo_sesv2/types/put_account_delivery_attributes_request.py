@@ -24,23 +24,3 @@ def serialize_json(value: PutAccountDeliveryAttributesRequest) -> dict:
         )
     )
     return out
-
-
-def deserialize_json(data: dict) -> PutAccountDeliveryAttributesRequest:
-    out: PutAccountDeliveryAttributesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SharedPoolDeliveryMode") is not None:
-        import capo_sesv2.types.account_shared_pool_delivery_mode
-
-        out["shared_pool_delivery_mode"] = (
-            capo_sesv2.types.account_shared_pool_delivery_mode.deserialize_json(
-                data["SharedPoolDeliveryMode"]
-            )
-        )
-    else:
-        import typing
-
-        out["shared_pool_delivery_mode"] = typing.cast(
-            "capo_sesv2.types.account_shared_pool_delivery_mode.AccountSharedPoolDeliveryMode",
-            "",
-        )
-    return out

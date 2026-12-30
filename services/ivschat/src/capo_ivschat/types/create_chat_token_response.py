@@ -19,25 +19,6 @@ class CreateChatTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChatTokenResponse) -> dict:
-    out: dict = {}
-    if "token" in value:
-        out["token"] = value["token"]
-    if "token_expiration_time" in value:
-        import capo_ivschat.types.time
-
-        out["tokenExpirationTime"] = capo_ivschat.types.time.serialize_json(
-            value["token_expiration_time"]
-        )
-    if "session_expiration_time" in value:
-        import capo_ivschat.types.time
-
-        out["sessionExpirationTime"] = capo_ivschat.types.time.serialize_json(
-            value["session_expiration_time"]
-        )
-    return out
-
-
 def deserialize_json(data: dict) -> CreateChatTokenResponse:
     out: CreateChatTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:

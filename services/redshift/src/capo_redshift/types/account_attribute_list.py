@@ -21,24 +21,6 @@ class AccountAttributeList(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
-    value: AccountAttributeList, pairs: list[tuple[str, str]], prefix: str
-) -> None:
-    key_prefix = f"{prefix}." if prefix else ""
-    if "account_attributes" in value:
-        import capo_redshift.types.attribute_list
-
-        capo_redshift.types.attribute_list.serialize_query(
-            value["account_attributes"], pairs, f"{key_prefix}AccountAttributes"
-        )
-    if "identity_configuration" in value:
-        import capo_redshift.types.account_identity_configuration
-
-        capo_redshift.types.account_identity_configuration.serialize_query(
-            value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
-        )
-
-
 def deserialize_query(el: Element) -> AccountAttributeList:
     out: AccountAttributeList = {}  # type: ignore[typeddict-item]
     child_account_attributes = el.find("AccountAttributes")

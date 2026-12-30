@@ -21,21 +21,6 @@ class ListUserPoolClientsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUserPoolClientsResponse) -> dict:
-    out: dict = {}
-    if "user_pool_clients" in value:
-        import capo_cognito_identity_provider.types.user_pool_client_list_type
-
-        out["UserPoolClients"] = (
-            capo_cognito_identity_provider.types.user_pool_client_list_type.serialize_aws_json_1_1(
-                value["user_pool_clients"]
-            )
-        )
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> ListUserPoolClientsResponse:
     out: ListUserPoolClientsResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolClients") is not None:

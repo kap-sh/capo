@@ -27,16 +27,3 @@ def serialize_aws_json_1_1(value: GetComplianceSummaryByResourceTypeRequest) -> 
             )
         )
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryByResourceTypeRequest:
-    out: GetComplianceSummaryByResourceTypeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("ResourceTypes") is not None:
-        import capo_config_service.types.resource_types
-
-        out["resource_types"] = (
-            capo_config_service.types.resource_types.deserialize_aws_json_1_1(
-                data["ResourceTypes"]
-            )
-        )
-    return out

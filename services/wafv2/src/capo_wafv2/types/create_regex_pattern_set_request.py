@@ -48,36 +48,3 @@ def serialize_aws_json_1_1(value: CreateRegexPatternSetRequest) -> dict:
 
         out["Tags"] = capo_wafv2.types.tag_list.serialize_aws_json_1_1(value["tags"])
     return out
-
-
-def deserialize_aws_json_1_1(data: dict) -> CreateRegexPatternSetRequest:
-    out: CreateRegexPatternSetRequest = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("Scope") is not None:
-        import capo_wafv2.types.scope
-
-        out["scope"] = capo_wafv2.types.scope.deserialize_aws_json_1_1(data["Scope"])
-    else:
-        import typing
-
-        out["scope"] = typing.cast("capo_wafv2.types.scope.Scope", "")
-    if data.get("Description") is not None:
-        out["description"] = data["Description"]
-    if data.get("RegularExpressionList") is not None:
-        import capo_wafv2.types.regular_expression_list
-
-        out["regular_expression_list"] = (
-            capo_wafv2.types.regular_expression_list.deserialize_aws_json_1_1(
-                data["RegularExpressionList"]
-            )
-        )
-    else:
-        out["regular_expression_list"] = []
-    if data.get("Tags") is not None:
-        import capo_wafv2.types.tag_list
-
-        out["tags"] = capo_wafv2.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
-    return out

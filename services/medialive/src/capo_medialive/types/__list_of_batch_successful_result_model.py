@@ -11,17 +11,6 @@ __listOfBatchSuccessfulResultModel: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfBatchSuccessfulResultModel) -> list:
-    import capo_medialive.types.batch_successful_result_model
-
-    out: list = []
-    for item in value:
-        out.append(
-            capo_medialive.types.batch_successful_result_model.serialize_json(item)
-        )
-    return out
-
-
 def deserialize_json(data: list) -> __listOfBatchSuccessfulResultModel:
     import capo_medialive.types.batch_successful_result_model
 

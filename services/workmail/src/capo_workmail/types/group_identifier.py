@@ -17,15 +17,6 @@ class GroupIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GroupIdentifier) -> dict:
-    out: dict = {}
-    if "group_id" in value:
-        out["GroupId"] = value["group_id"]
-    if "group_name" in value:
-        out["GroupName"] = value["group_name"]
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> GroupIdentifier:
     out: GroupIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:

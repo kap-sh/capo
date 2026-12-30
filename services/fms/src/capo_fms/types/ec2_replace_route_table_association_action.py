@@ -21,23 +21,6 @@ class EC2ReplaceRouteTableAssociationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EC2ReplaceRouteTableAssociationAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.action_target
-
-    out["AssociationId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-        value["association_id"]
-    )
-    import capo_fms.types.action_target
-
-    out["RouteTableId"] = capo_fms.types.action_target.serialize_aws_json_1_1(
-        value["route_table_id"]
-    )
-    return out
-
-
 def deserialize_aws_json_1_1(data: dict) -> EC2ReplaceRouteTableAssociationAction:
     out: EC2ReplaceRouteTableAssociationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
@@ -66,23 +49,6 @@ def deserialize_aws_json_1_1(data: dict) -> EC2ReplaceRouteTableAssociationActio
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EC2ReplaceRouteTableAssociationAction) -> dict:
-    out: dict = {}
-    if "description" in value:
-        out["Description"] = value["description"]
-    import capo_fms.types.action_target
-
-    out["AssociationId"] = capo_fms.types.action_target.serialize_cbor(
-        value["association_id"]
-    )
-    import capo_fms.types.action_target
-
-    out["RouteTableId"] = capo_fms.types.action_target.serialize_cbor(
-        value["route_table_id"]
-    )
-    return out
-
-
 def deserialize_cbor(data: dict) -> EC2ReplaceRouteTableAssociationAction:
     out: EC2ReplaceRouteTableAssociationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:

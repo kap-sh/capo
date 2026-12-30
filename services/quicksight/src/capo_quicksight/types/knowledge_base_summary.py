@@ -46,42 +46,6 @@ class KnowledgeBaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseSummary) -> dict:
-    out: dict = {}
-    out["KnowledgeBaseArn"] = value["knowledge_base_arn"]
-    out["KnowledgeBaseId"] = value["knowledge_base_id"]
-    out["Name"] = value["name"]
-    import capo_quicksight.types.data_set_status
-
-    out["Status"] = capo_quicksight.types.data_set_status.serialize_json(
-        value["status"]
-    )
-    out["DataSourceArn"] = value["data_source_arn"]
-    if "type" in value:
-        out["Type"] = value["type"]
-    if "created_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["CreatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["created_at"]
-        )
-    if "updated_at" in value:
-        import capo_quicksight.types._prelude.timestamp
-
-        out["UpdatedAt"] = capo_quicksight.types._prelude.timestamp.serialize_json(
-            value["updated_at"]
-        )
-    if "knowledge_base_size_bytes" in value:
-        out["KnowledgeBaseSizeBytes"] = value["knowledge_base_size_bytes"]
-    if "document_count" in value:
-        out["DocumentCount"] = value["document_count"]
-    if "primary_owner_arn" in value:
-        out["PrimaryOwnerArn"] = value["primary_owner_arn"]
-    if "primary_owner_username" in value:
-        out["PrimaryOwnerUsername"] = value["primary_owner_username"]
-    return out
-
-
 def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     out: KnowledgeBaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseArn") is not None:

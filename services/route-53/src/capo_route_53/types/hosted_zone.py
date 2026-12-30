@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_route_53._protocol.xml import Element, SubElement
+from capo_route_53._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_route_53.types.dns_name
@@ -36,35 +36,6 @@ class HostedZone(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HostedZone, parent: Element, tag: str) -> None:
-    el = SubElement(parent, tag)
-    SubElement(el, "Id").text = str(value["id"])
-    SubElement(el, "Name").text = str(value["name"])
-    SubElement(el, "CallerReference").text = str(value["caller_reference"])
-    if "config" in value:
-        import capo_route_53.types.hosted_zone_config
-
-        capo_route_53.types.hosted_zone_config.serialize_xml(
-            value["config"], el, "Config"
-        )
-    if "resource_record_set_count" in value:
-        SubElement(el, "ResourceRecordSetCount").text = str(
-            value["resource_record_set_count"]
-        )
-    if "linked_service" in value:
-        import capo_route_53.types.linked_service
-
-        capo_route_53.types.linked_service.serialize_xml(
-            value["linked_service"], el, "LinkedService"
-        )
-    if "features" in value:
-        import capo_route_53.types.hosted_zone_features
-
-        capo_route_53.types.hosted_zone_features.serialize_xml(
-            value["features"], el, "Features"
-        )
-
-
 def deserialize_xml(el: Element) -> HostedZone:
     out: HostedZone = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")

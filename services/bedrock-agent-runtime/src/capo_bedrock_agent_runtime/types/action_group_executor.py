@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeAlias
 
 from typing_extensions import TypedDict
 
-from capo_bedrock_agent_runtime.errors import DeserializationError, SerializationError
+from capo_bedrock_agent_runtime.errors import SerializationError
 from capo_bedrock_agent_runtime.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
@@ -51,23 +51,3 @@ def serialize_json(value: ActionGroupExecutor) -> dict:
         }
     else:
         raise SerializationError("ActionGroupExecutor: no variant present")
-
-
-def deserialize_json(data: dict) -> ActionGroupExecutor:
-    if data.get("lambda") is not None:
-        return {"lambda": data["lambda"]}
-    elif data.get("customControl") is not None:
-        import capo_bedrock_agent_runtime.types.custom_control_method
-
-        return {
-            "customControl": capo_bedrock_agent_runtime.types.custom_control_method.deserialize_json(
-                data["customControl"]
-            )
-        }
-    else:
-        name = next(
-            (k for k, v in data.items() if v is not None and k != "__type"), None
-        )
-        if name is not None:
-            return {"$unknown": {"name": name}}
-        raise DeserializationError("ActionGroupExecutor: no recognized variant key")
